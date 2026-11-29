@@ -17,6 +17,13 @@ REMAIN = r"D:/Dev/kat_work/import/remaining_status.csv"
 MARK = {
     "ci": "🟢", "imported": "🟡", "staged": "🔵", "planned": "⚪", "nocode": "⚫",
 }
+# Inline tag colours (rendered by the project site; github.com strips style and shows plain <kbd> tags).
+STYLE = {
+    "ci": "background:#12351f;color:#7ee787;border:1px solid #238636;border-radius:6px;padding:2px 8px",
+    "imported": "background:#3b2f0b;color:#e3b341;border:1px solid #9e6a03;border-radius:6px;padding:2px 8px",
+    "staged": "background:#0c2d4a;color:#79c0ff;border:1px solid #1f6feb;border-radius:6px;padding:2px 8px",
+    "planned": "background:#2a2a2a;color:#c9d1d9;border:1px solid #484f58;border-radius:6px;padding:2px 8px",
+}
 LEGEND = [
     ("🟢", "in the library, builds on Linux/Windows/wasm, KATs replayed in CI"),
     ("🟡", "imported (verbatim upstream wired), build/KAT pass in progress"),
@@ -106,7 +113,7 @@ def main():
         if ks:
             out.append("<sub>" + " · ".join("%s %d" % (k, v) for k, v in ks.most_common()) + "</sub>")
         out.append("")
-        out.append(" ".join("<kbd>%s %s</kbd>" % (MARK[st], html.escape(aid)) for _, aid, st, _, _ in items))
+        out.append(" ".join('<kbd style="%s">%s %s</kbd>' % (STYLE[st], MARK[st], html.escape(aid)) for _, aid, st, _, _ in items))
         out.append("")
     out.append("<!-- ALGOS:END -->")
     p = os.path.join(ROOT, "README.md")
