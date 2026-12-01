@@ -1,0 +1,38 @@
+# Publishes the early test releases under packaging/pypi/ to PyPI (nextssl, commonssl, tinyssl).
+# Flagged run only: push a tag named pypi-reserve*. Versions already on PyPI are skipped.
+name: pypi-reserve
+
+on:
+  push:
+    tags: ['pypi-reserve*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: publish ${{ matrix.package }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        package: [nextssl, commonssl, tinyssl]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Build and check
+        run: |
+          python -m pip install --upgrade build twine
+          python -m build --outdir dist "packaging/pypi/${{ matrix.package }}"
+          python -m twine check --strict dist/*
+          python -m pip install dist/*.whl
+          python -c "import ${{ matrix.package }} as p; print(p.__version__, p.status())"
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          password: ${{ secrets.PYPI_API_TOKEN }}
+          skip-existing: true
