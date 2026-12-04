@@ -1,0 +1,23 @@
+id        = "dags5"
+kind      = "kem"
+category  = "kem"
+family    = "dags"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/DAGS.zip", sha256 = "fee1255d854d7303bb86d8aa1ff80141a949ea9577adad579c34b749e1e2f0d7", license = "NOASSERTION", files = ["LICENSE", "dags/api.h", "dags/cycles.h", "dags/decapsulation.c", "dags/decapsulation.h", "dags/decoding.c", "dags/decoding.h", "dags/encapsulation.c", "dags/encapsulation.h", "dags/fichier.c", "dags/fichier.h", "dags/gf.c", "dags/gf.h", "dags/keccak_f.h", "dags/kem.c", "dags/key_gen.c", "dags/key_gen.h", "dags/matrix.c", "dags/matrix.h", "dags/param.h", "dags/poly.c", "dags/poly.h", "dags/util.c", "dags/util.h", "xkcp/LICENSE", "xkcp/lib/common/PlSnP-common.h", "xkcp/lib/common/SnP-common.h", "xkcp/lib/common/align.h", "xkcp/lib/common/brg_endian.h", "xkcp/lib/high/KangarooTwelve/KangarooTwelve.c", "xkcp/lib/high/KangarooTwelve/KangarooTwelve.h", "xkcp/lib/high/Keccak/KeccakSponge.h", "xkcp/lib/high/Keccak/KeccakSponge.inc", "xkcp/lib/high/TurboSHAKE/TurboSHAKE.c", "xkcp/lib/high/TurboSHAKE/TurboSHAKE.h", "xkcp/lib/high/common/Phases.h", "xkcp/lib/low/KeccakP-1600-times2/ARMv7A-NEON/KeccakP-1600-times2-SnP.h", "xkcp/lib/low/KeccakP-1600-times4/ARMv8A/KeccakP-1600-times4-SnP.h", "xkcp/lib/low/KeccakP-1600-times8/AVX512/KeccakP-1600-times8-AVX512.h", "xkcp/lib/low/KeccakP-1600-times8/AVX512/SnP/KeccakP-1600-times8-SnP.h", "xkcp/lib/low/KeccakP-1600/ref-64bits/KeccakP-1600-SnP.h", "xkcp/lib/low/KeccakP-1600/ref-64bits/KeccakP-1600-reference.c", "xkcp/lib/low/common/SIMD-types.h"] }
+# DAGS parameter set 5 of the round-1 package; KangarooTwelve (KT128) and the reference permutation from XKCP.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 11616
+sk = 2973704
+ct = 2144
+ss = 64
+seed = 0
+coins = 0

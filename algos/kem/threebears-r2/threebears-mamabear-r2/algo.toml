@@ -1,0 +1,25 @@
+id        = "threebears-mamabear-r2"
+kind      = "kem"
+category  = "kem"
+family    = "threebears-r2"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/ThreeBears-Round2.zip", sha256 = "9385c993ee199f8e2f9a9dddb54fc9e5627839f9ce1e43568028a06a92e30fb3", license = "NOASSERTION", files = ["crypto_kem/MamaBear/NIST/rng.h", "crypto_kem/MamaBear/api.h", "crypto_kem/MamaBear/common.h", "crypto_kem/MamaBear/kem.c", "crypto_kem/MamaBear/melas_fec.c", "crypto_kem/MamaBear/melas_fec.h", "crypto_kem/MamaBear/params.h", "crypto_kem/MamaBear/ring.c", "crypto_kem/MamaBear/ring.h", "crypto_kem/MamaBear/shake.c", "crypto_kem/MamaBear/shake.h", "crypto_kem/MamaBear/threebears.c", "crypto_kem/MamaBear/threebears.h", "LICENSE"] }
+
+# Variant wired: crypto_kem/MamaBear (kem). Other variants not wired: none.
+# no vectors replayed by the build check (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1194
+sk = 40
+ct = 1307
+ss = 32
+seed = 0
+coins = 0

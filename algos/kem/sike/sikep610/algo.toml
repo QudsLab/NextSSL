@@ -1,0 +1,25 @@
+id        = "sikep610"
+kind      = "kem"
+category  = "kem"
+family    = "sike"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "MIT", files = ["arm/P610.c", "arm/P610_internal.h", "arm/api.h", "arm/config.h", "arm/ec_isogeny.inc", "arm/fips202.c", "arm/fips202.h", "arm/fp_generic.c", "arm/fpx.inc", "arm/internal.h", "arm/sidh.inc", "arm/sike.inc", "LICENSE"] }
+
+# SIKE p610 (NIST round 3), uncompressed, SUPERCOP variant arm = generic C. BROKEN: Castryck-Decru 2022 (SIDH/SIKE key recovery); root API only.
+# KAT: NIST round 3 PQCkemKAT_524.rsp (authors' file), recorded in kat/kat.json, see kat/README.md. License MIT from the NIST package SIKE/License.txt.
+# Upstream rng.c is not compiled; randombytes is supplied by shim.c. Decapsulation uses implicit rejection.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 462
+sk = 524
+ct = 486
+ss = 24
+seed = 0
+coins = 0

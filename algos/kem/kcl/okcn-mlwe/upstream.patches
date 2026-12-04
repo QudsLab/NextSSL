@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: okcn-rng-randombytes
+why: rng.c (NIST AES-CTR-DRBG helper) defines seedexpander, which the scheme needs, and also randombytes, which shim.c
+why: already defines (routed to the caller's EntropySource, so every random byte comes from nextssl). Two definitions would
+why: not link. The patch only renames the unused upstream DRBG entry point; seedexpander and its AES code are untouched.
+file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/OKCN-MLWE/ref/rng.c
+count: 1
+find: randombytes(unsigned char *x, unsigned long long xlen)
+replace: nextssl_unused_upstream_randombytes(unsigned char *x, unsigned long long xlen)

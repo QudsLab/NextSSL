@@ -1,0 +1,24 @@
+id        = "rqc-256"
+kind      = "kem"
+category  = "kem"
+family    = "rqc"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/gabidulin.c", "ref/gabidulin.h", "ref/hash.h", "ref/kem.c", "ref/parameters.h", "ref/parsing.c", "ref/parsing.h", "ref/qpoly.c", "ref/qpoly.h", "ref/rbc.h", "ref/rbc_elt.c", "ref/rbc_elt.h", "ref/rbc_poly.c", "ref/rbc_poly.h", "ref/rbc_qre.c", "ref/rbc_qre.h", "ref/rbc_vec.c", "ref/rbc_vec.h", "ref/rbc_vspace.c", "ref/rbc_vspace.h", "ref/rqc.c", "ref/rqc.h", "ref/seedexpander.c", "ref/seedexpander.h", "LICENSE"] }
+# RQC-256 (SUPERCOP reference code, rank-metric rbc library). AES seed expander and SHA-2/SHA-3 from nextssl-ossl-min.
+# The code keeps static state (tables, modulus): calls are serialised. Rank-metric parameters of this family were attacked in 2020: do not rely on the claimed strength.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 4090
+sk = 4130
+ct = 8164
+ss = 64
+seed = 0
+coins = 0

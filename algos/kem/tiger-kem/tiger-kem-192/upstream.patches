@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: tiger192-kem-dec-missing-decryption
+why: KEM_dec never calls Decryption(), so delta_hat stays all-zero, the re-encryption never matches and every
+why: decapsulation returns the implicit-rejection key. TIGER128/TIGER256 call Decryption(delta_hat, c, sk_CPA) right
+why: after reading u; the same line is restored here.
+file: upstream/TIGER192/TIGER_CCAKEM.c
+count: 1
+find: memcpy(u, sk+LWE_N, MESSAGE_LEN);
+replace: memcpy(u, sk+LWE_N, MESSAGE_LEN); Decryption(delta_hat, c, sk_CPA); /* nextssl: missing upstream, as in TIGER128 */

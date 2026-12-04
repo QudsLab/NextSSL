@@ -1,0 +1,23 @@
+id        = "bike1-l3-fo-r2"
+kind      = "kem"
+category  = "kem"
+family    = "bike-r2"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/open-quantum-safe/liboqs", commit = "f6ca3dca5e95e77267dd0d7f5480c512cd6a4d6d", license = "BSD-3-Clause", files = ["LICENSE", "additional/LICENSE", "additional/aes_ctr_prf.c", "additional/aes_ctr_prf.h", "additional/aes_wrap.h", "additional/bike_defs.h", "additional/cleanup.h", "additional/decode.c", "additional/decode.h", "additional/defs.h", "additional/error.c", "additional/error.h", "additional/gf2x.h", "additional/gf2x_internal.h", "additional/gf2x_mul.c", "additional/gf2x_portable.c", "additional/kem.c", "additional/kem_cpa.c", "additional/openssl_utils.c", "additional/openssl_utils.h", "additional/parallel_hash.c", "additional/parallel_hash.h", "additional/sampling.c", "additional/sampling.h", "additional/sampling_portable.c", "additional/secure_decode_avx2.c", "additional/secure_decode_avx512.c", "additional/secure_decode_portable.c", "additional/sha.h", "additional/types.h", "additional/utilities.c", "additional/utilities.h", "functions_renaming.h"] }
+# BIKE-1 level 3, round 2, CCA variant (AWS portable code as in liboqs 0.3.0). AES, SHA-384 from nextssl-ossl-min.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 6206
+sk = 13236
+ct = 6206
+ss = 32
+seed = 0
+coins = 0

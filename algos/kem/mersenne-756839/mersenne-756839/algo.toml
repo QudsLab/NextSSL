@@ -1,0 +1,26 @@
+id        = "mersenne-756839"
+kind      = "kem"
+category  = "kem"
+family    = "mersenne-756839"
+aliases   = ["mersenne756839"]
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/Mersenne_kem.c", "ref/api.h", "ref/rng.c", "ref/rng.h", "LICENSE"] }
+
+# Variant wired: ref (kem). Compiled sources: Mersenne_kem.c, rng_nist.c, shim.c.
+# Shared dependencies: nextssl-ossl-min, nextssl-bignum (staging crates; DEP_*_INCLUDE comes first on the include path). rng.c is not compiled; randombytes is supplied by shim.c.
+# NO license file in the SUPERCOP/NIST tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license (NOASSERTION); owner adds the real text. Not compiled or tested at wiring time (owner rule: one build pass at the end).
+# no vectors replayed (untested, tier unverified).
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 189248
+sk = 32
+ct = 160160
+ss = 32
+seed = 0
+coins = 0

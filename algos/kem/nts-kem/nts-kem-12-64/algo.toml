@@ -1,0 +1,25 @@
+id        = "nts-kem-12-64"
+kind      = "kem"
+category  = "kem"
+family    = "nts-kem"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/post-quantum/nts-kem", commit = "04d3a1e91875b365acffb7d3f3cf61771a23ba60", license = "MIT", files = ["submission/Reference_Implementation/kem/nts_kem_12_64/additive_fft.c", "submission/Reference_Implementation/kem/nts_kem_12_64/additive_fft.h", "submission/Reference_Implementation/kem/nts_kem_12_64/api.h", "submission/Reference_Implementation/kem/nts_kem_12_64/berlekamp_massey.c", "submission/Reference_Implementation/kem/nts_kem_12_64/berlekamp_massey.h", "submission/Reference_Implementation/kem/nts_kem_12_64/bits.h", "submission/Reference_Implementation/kem/nts_kem_12_64/ff.c", "submission/Reference_Implementation/kem/nts_kem_12_64/ff.h", "submission/Reference_Implementation/kem/nts_kem_12_64/keccak.c", "submission/Reference_Implementation/kem/nts_kem_12_64/keccak.h", "submission/Reference_Implementation/kem/nts_kem_12_64/kem.c", "submission/Reference_Implementation/kem/nts_kem_12_64/m4r.c", "submission/Reference_Implementation/kem/nts_kem_12_64/m4r.h", "submission/Reference_Implementation/kem/nts_kem_12_64/matrix_ff2.c", "submission/Reference_Implementation/kem/nts_kem_12_64/matrix_ff2.h", "submission/Reference_Implementation/kem/nts_kem_12_64/nts_kem.c", "submission/Reference_Implementation/kem/nts_kem_12_64/nts_kem.h", "submission/Reference_Implementation/kem/nts_kem_12_64/nts_kem_errors.h", "submission/Reference_Implementation/kem/nts_kem_12_64/nts_kem_params.h", "submission/Reference_Implementation/kem/nts_kem_12_64/polynomial.c", "submission/Reference_Implementation/kem/nts_kem_12_64/polynomial.h", "submission/Reference_Implementation/kem/nts_kem_12_64/random.c", "submission/Reference_Implementation/kem/nts_kem_12_64/random.h", "submission/Reference_Implementation/kem/nts_kem_12_64/stack.c", "submission/Reference_Implementation/kem/nts_kem_12_64/stack.h", "LICENSE"] }
+
+# NTS-KEM reference implementation (NIST PQC round 2 submission, PQ Solutions). random.c is compiled with NIST_DRBG_AES so only random_uint16_bounded() and randombit()
+# come from it; randombytes() is shim.c's (caller's EntropySource). Round-trip + sizes only (the NIST KAT needs the NIST DRBG).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 319488
+sk = 328736
+ct = 128
+ss = 32
+seed = 0
+coins = 0

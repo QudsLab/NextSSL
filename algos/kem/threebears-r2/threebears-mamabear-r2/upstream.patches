@@ -1,0 +1,11 @@
+
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: threebears-no-weak-symbols
+why: ThreeBears marks ring.c (contract, expand, mac, canon) and secure_bzero as WEAK so that a vendor assembly file can
+why: replace them. Every symbol of ring.o is then weak, and a static archive does not extract an object that only weak
+why: references need: the weak calls stay unresolved (null) and the first keygen jumps to a bogus address (SIGSEGV).
+why: Making them ordinary strong symbols links the portable C definitions in; no value changes.
+file: upstream/crypto_kem/MamaBear/common.h
+count: 1
+find: #define WEAK INTERNAL __attribute__((weak))
+replace: #define WEAK INTERNAL /* nextssl: strong symbols, see upstream.patches */

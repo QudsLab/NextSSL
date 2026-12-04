@@ -1,0 +1,26 @@
+id        = "lepton"
+kind      = "kem"
+category  = "kem"
+family    = "lepton"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Lepton.zip", sha256 = "92ba7cf1d4aa71e69c1f3643ff5d6e0e888ad69ba849f53b6aee42c8351924b0", license = "NOASSERTION", files = ["Lepton/Reference_Implementation/api.h", "Lepton/Reference_Implementation/bch_codec.c", "Lepton/Reference_Implementation/bch_codec.h", "Lepton/Reference_Implementation/fips202.c", "Lepton/Reference_Implementation/fips202.h", "Lepton/Reference_Implementation/lepton_kem.c", "Lepton/Reference_Implementation/lepton_kem.h", "Lepton/Reference_Implementation/lepton_kex.c", "Lepton/Reference_Implementation/lepton_kex.h", "Lepton/Reference_Implementation/lepton_ow.c", "Lepton/Reference_Implementation/lepton_ow.h", "Lepton/Reference_Implementation/params.h", "Lepton/Reference_Implementation/poly.c", "Lepton/Reference_Implementation/poly.h", "Lepton/Reference_Implementation/precomp9-30-256.c", "Lepton/Reference_Implementation/rng.h", "LICENSE"] }
+
+# Variant wired: Lepton/Reference_Implementation (kem). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+# Sizes corrected 2026-11-29 to the upstream api.h values (scan_api_sizes.py); the generator had copied another variant's sizes.
+[sizes]
+pk = 4128
+sk = 4208
+ct = 5589
+ss = 32
+seed = 0
+coins = 0

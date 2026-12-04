@@ -1,0 +1,23 @@
+id        = "ntrulpr4591761"
+kind      = "kem"
+category  = "kem"
+family    = "ntrulpr"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["aes256ctr/stream.c", "cryptoint/LICENSE", "cryptoint/crypto_int16.h", "cryptoint/crypto_int32.h", "cryptoint/crypto_int8.h", "cryptoint/crypto_uint16.h", "cryptoint/crypto_uint32.h", "cryptoint/int16_optblocker.c", "cryptoint/int32_optblocker.c", "cryptoint/int8_optblocker.c", "cryptoint/uint16_optblocker.c", "cryptoint/uint32_optblocker.c", "ref/api.h", "ref/dec.c", "ref/enc.c", "ref/hide.c", "ref/hide.h", "ref/keypair.c", "ref/modq.h", "ref/params.h", "ref/randomweightw.c", "ref/rq.h", "ref/rq_fromseed.c", "ref/rq_mult.c", "ref/rq_round3.c", "ref/rq_rounded.c", "ref/small.c", "ref/small.h", "sha512/hash.c", "sort/sort.c", "LICENSE"] }
+# NTRU LPRime 4591^761, NIST round 1 version (SUPERCOP ref).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1047
+sk = 1238
+ct = 1175
+ss = 32
+seed = 0
+coins = 0

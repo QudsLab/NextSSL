@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: bigquake-dec-init-error
+why: crypto_kem_dec indexes e[] with error[i], which decrypt_nied fills only when decoding succeeds; for an invalid
+why: ciphertext the array holds stack garbage and the write goes out of bounds (SIGSEGV). Zero-initialised, every
+why: index stays in range and the upstream re-encryption check rejects the ciphertext.
+file: upstream/ref/kem.c
+count: 1
+find:     int error[NB_ERRORS], error_bis[NB_ERRORS];
+replace:     int error[NB_ERRORS] = {0}, error_bis[NB_ERRORS] = {0}; /* nextssl: initialised, see upstream.patches */

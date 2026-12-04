@@ -16,10 +16,11 @@ upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", 
 [kat]
 files = ["kat/kat.json"]
 
+# Sizes corrected 2026-11-29 to the upstream api.h values (scan_api_sizes.py); the generator had copied another variant's sizes.
 [sizes]
 pk = 672
 sk = 1504
-ct = 672
+ct = 608
 ss = 32
 seed = 0
 coins = 0

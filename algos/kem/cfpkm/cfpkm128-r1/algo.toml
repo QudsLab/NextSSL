@@ -1,0 +1,23 @@
+id        = "cfpkm128-r1"
+kind      = "kem"
+category  = "kem"
+family    = "cfpkm"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/CFPKM.zip", sha256 = "78b96d8acbba0e944d3adea64071264728c08494de4245f5b744e9988d9d0d86", license = "NOASSERTION", files = ["ref/include/KEMheader.h", "ref/include/api.h", "ref/include/randombytes.h", "ref/include/rng.h", "ref/src/kem.c", "ref/src/rng.c", "LICENSE"] }
+# CFPKM-128 (NIST PQC round 1)
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 696
+sk = 128
+ct = 729
+ss = 81
+seed = 0
+coins = 0

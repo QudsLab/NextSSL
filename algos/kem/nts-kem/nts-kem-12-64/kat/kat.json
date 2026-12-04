@@ -1,0 +1,5 @@
+{
+ "algorithm": "nts-kem-12-64",
+ "vectors": [],
+ "note": "no vectors replayed: the source ships none usable without its NIST DRBG; never invented"
+}

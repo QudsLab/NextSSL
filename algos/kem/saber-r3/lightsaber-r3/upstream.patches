@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: saber-r3-lightsaber-r3-security-level
+why: The Round 3 reference code selects the security level by editing one line of SABER_params.h (its own comment: "Change this for different security strengths").
+why: One package ships three levels (Saber, LightSaber, FireSaber) with one source tree, so each crate sets SABER_L in a build-time copy; upstream/ on disk stays verbatim.
+why: This is exactly the edit the authors prescribe; no other line changes.
+file: upstream/SABER_params.h
+count: 1
+find: #define SABER_L 3 /* Saber */
+replace: #define SABER_L 2 /* LightSaber */

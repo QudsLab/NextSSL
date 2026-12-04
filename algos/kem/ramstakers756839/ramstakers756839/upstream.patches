@@ -1,0 +1,17 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: ramstake-binary-compare-e
+why: ramstake_decaps decides whether the re-encapsulated ciphertext equals the received one with strncmp on the
+why: binary seed encoding and hash. strncmp stops at the first zero byte, so any change after a zero byte goes
+why: unnoticed: a modified ciphertext whose seed the Reed-Solomon decoder still recovers decapsulates to the
+why: original key (seen in the registry smoke test). memcmp compares all RAMSTAKE_SEEDENC_LENGTH and
+why: RAMSTAKE_SEED_LENGTH bytes, as the comment above the line says ("the entire recreated ciphertext").
+file: upstream/ref/ramstake.c
+count: 1
+find: strncmp((const char *)rec.e, (const char *)c.e, RAMSTAKE_SEEDENC_LENGTH) == 0
+replace: memcmp(rec.e, c.e, RAMSTAKE_SEEDENC_LENGTH) == 0 /* nextssl: binary compare, see docs/UPSTREAM_CHANGES.md */
+patch: ramstake-binary-compare-h
+why: (see ramstake-binary-compare-e)
+file: upstream/ref/ramstake.c
+count: 1
+find: strncmp((const char *)rec.h, (const char *)c.h, RAMSTAKE_SEED_LENGTH) == 0
+replace: memcmp(rec.h, c.h, RAMSTAKE_SEED_LENGTH) == 0 /* nextssl: binary compare */

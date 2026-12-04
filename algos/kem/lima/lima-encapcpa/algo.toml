@@ -1,0 +1,26 @@
+id        = "lima-encapcpa"
+kind      = "kem"
+category  = "kem"
+family    = "lima"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Lima.zip", sha256 = "4b6e7ccc4a55762e23fd2e23faa2cf5d96c82ef974439c4f5da5eaffc029603c", license = "NOASSERTION", files = ["Lima/Reference_Implementation/Lib/LimaAPI.c", "Lima/Reference_Implementation/Lib/LimaAPI.h", "Lima/Reference_Implementation/Lib/fft.c", "Lima/Reference_Implementation/Lib/fft.h", "Lima/Reference_Implementation/Lib/lima.c", "Lima/Reference_Implementation/Lib/lima.h", "Lima/Reference_Implementation/Lib/modp.c", "Lima/Reference_Implementation/Lib/modp.h", "Lima/Reference_Implementation/Lib/xof.c", "Lima/Reference_Implementation/Lib/xof.h", "Lima/Reference_Implementation/NIST/EncapCPA/api.h", "Lima/Reference_Implementation/NIST/EncapCPA/kem.c", "Lima/Reference_Implementation/NIST/EncapCPA/rng.h", "LICENSE"] }
+
+# Variant wired: Lima/Reference_Implementation/NIST/EncapCPA (kem). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+# Sizes corrected 2026-11-29 to the upstream api.h values (scan_api_sizes.py); the generator had copied another variant's sizes.
+[sizes]
+pk = 6145
+sk = 9217
+ct = 3843
+ss = 32
+seed = 0
+coins = 0

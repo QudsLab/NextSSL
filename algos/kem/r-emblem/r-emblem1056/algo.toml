@@ -1,0 +1,23 @@
+id        = "r-emblem1056"
+kind      = "kem"
+category  = "kem"
+family    = "r-emblem"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/const.inc", "ref/kem.c", "ref/rng.c", "ref/rng.h", "sibling/aes256ctr/stream.c", "LICENSE"] }
+# R.EMBLEM KEM, n = 1056 (SUPERCOP).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1056
+sk = 32
+ct = 1568
+ss = 32
+seed = 0
+coins = 0

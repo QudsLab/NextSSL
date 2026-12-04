@@ -1,0 +1,22 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: randombytes
+why: the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy source is used instead
+file: upstream/ref/src/rng.c
+count: 1
+find: randombytes(unsigned char *x, unsigned long long xlen)
+replace: ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+patch: nist-drbg-init-rename
+why: crypto_kem_enc / crypto_kem_dec reseed the NIST DRBG with randombytes_init(seed) and draw the noise of the
+why: re-encryption from randombytes() (derandomised FO). The shim keeps that: its randombytes_init() calls this
+why: renamed DRBG init and switches randombytes() to the seeded DRBG until the next rng_set (shim.c).
+file: upstream/ref/src/rng.c
+count: 1
+find: randombytes_init(unsigned char *entropy_input,
+replace: ns_nist_randombytes_init(unsigned char *entropy_input, /* nextssl: called by shim.c randombytes_init */
+patch: nist-drbg-thread-local
+why: The NIST DRBG state is a global: two threads in crypto_kem_enc / crypto_kem_dec at once would share one
+why: stream and break each other's re-encryption. _Thread_local gives each thread its own (same as shim.c).
+file: upstream/ref/src/rng.c
+count: 1
+find: AES256_CTR_DRBG_struct  DRBG_ctx;
+replace: _Thread_local AES256_CTR_DRBG_struct  DRBG_ctx; /* nextssl: per thread, see docs/UPSTREAM_CHANGES.md */

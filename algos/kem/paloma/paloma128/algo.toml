@@ -1,0 +1,25 @@
+id        = "paloma128"
+kind      = "kem"
+category  = "kem"
+family    = "paloma"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/kpqclib/kpqclib", commit = "c702522b5c8387af52fc143b84e5cfe61ddfd2ad", license = "NOASSERTION", files = ["PALOMA128/include/config.h", "PALOMA128/include/gf.h", "PALOMA128/kat/api.h", "PALOMA128/src/gf.c", "PALOMA128/include/common.h", "PALOMA128/include/decap.h", "PALOMA128/include/encap.h", "PALOMA128/include/gf_table_gen.h", "PALOMA128/include/gfpoly.h", "PALOMA128/include/goppa_instance.h", "PALOMA128/include/hmac.h", "PALOMA128/include/keygen.h", "PALOMA128/include/lsh.h", "PALOMA128/include/lsh512.h", "PALOMA128/include/lsh_def.h", "PALOMA128/include/lsh_local.h", "PALOMA128/include/mat_mul.h", "PALOMA128/include/params.h", "PALOMA128/include/rng.h", "PALOMA128/src/PALOMA.c", "PALOMA128/src/common.c", "PALOMA128/src/decap.c", "PALOMA128/src/encap.c", "PALOMA128/src/gf_table_gen.c", "PALOMA128/src/gfpoly.c", "PALOMA128/src/goppa_instance.c", "PALOMA128/src/keygen.c", "PALOMA128/src/lsh.c", "PALOMA128/src/lsh512.c", "PALOMA128/src/mat_mul.c", "PALOMA128/src/rng.c", "LICENSE"] }
+
+# Variant wired: PALOMA128/kat (kem). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 319488
+sk = 93008
+ct = 136
+ss = 32
+seed = 0
+coins = 0

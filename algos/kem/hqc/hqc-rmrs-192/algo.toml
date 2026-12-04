@@ -1,0 +1,23 @@
+id        = "hqc-rmrs-192"
+kind      = "kem"
+category  = "kem"
+family    = "hqc"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/code.c", "ref/code.h", "ref/fft.c", "ref/fft.h", "ref/gf.c", "ref/gf.h", "ref/gf2x.c", "ref/gf2x.h", "ref/hash.h", "ref/hqc.c", "ref/hqc.h", "ref/kem.c", "ref/parameters.h", "ref/parsing.c", "ref/parsing.h", "ref/reed_muller.c", "ref/reed_muller.h", "ref/reed_solomon.c", "ref/reed_solomon.h", "ref/rng.c", "ref/rng.h", "ref/vector.c", "ref/vector.h", "sibling/sha3512/hash.c", "sibling/sha512/hash.c", "LICENSE"] }
+# HQC-RMRS 192 (NIST round 3 era, AVX2 code through SIMDe).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 4906
+sk = 4946
+ct = 9794
+ss = 64
+seed = 0
+coins = 0

@@ -1,0 +1,27 @@
+id        = "ntrulpr1013"
+kind      = "kem"
+category  = "kem"
+family    = "ntruprime"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "(LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT", files = ["common/LICENSE-aes", "common/aes.c", "common/aes.h", "cryptoint/crypto_int16.h", "cryptoint/crypto_int32.h", "cryptoint/crypto_int64.h", "cryptoint/crypto_int8.h", "cryptoint/int16_optblocker.c", "cryptoint/int32_optblocker.c", "cryptoint/int64_optblocker.c", "cryptoint/int8_optblocker.c", "ref/Decode.c", "ref/Decode.h", "ref/Encode.c", "ref/Encode.h", "ref/api.h", "ref/int16.h", "ref/int32.c", "ref/int32.h", "ref/int8.h", "ref/kem.c", "ref/params.h", "ref/paramsmenu.h", "ref/uint16.h", "ref/uint32.c", "ref/uint32.h", "ref/uint64.h", "support/hash_sha512/api.h", "support/hash_sha512/hash.c", "support/hashblocks_sha512/api.h", "support/hashblocks_sha512/blocks.c", "support/sort_uint32/api.h", "support/sort_uint32/sort.c", "LICENSE"] }
+
+# NTRU LPRime 1013 (NIST round-3 parameter set, not a NIST standard): SUPERCOP-20261018 crypto_kem/ntrulpr1013 ref, verbatim.
+# tier unverified (owner rule: root only): the published NIST round-3 KAT is recorded in kat/kat.json but not replayed (DRBG-driven,
+# no replay harness for kem yet); only a round trip and size checks run. Implicit-rejection KEM: decapsulation never fails on a well-formed ciphertext.
+# AES-256-CTR for the public-key expansion comes from PQClean common/aes.c (MIT, BearSSL-derived), see upstream/ORIGIN.md; ns_aes256ctr.c is glue.
+# Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1455
+sk = 1773
+ct = 1583
+ss = 32
+seed = 0
+coins = 0

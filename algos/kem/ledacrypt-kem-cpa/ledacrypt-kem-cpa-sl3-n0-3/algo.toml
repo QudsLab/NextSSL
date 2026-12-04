@@ -1,0 +1,24 @@
+id        = "ledacrypt-kem-cpa-sl3-n0-3"
+kind      = "kem"
+category  = "kem"
+family    = "ledacrypt-kem-cpa"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip", sha256 = "6a7e5a2bf47b5fe1bb10435c49044acfa4d51a40f699b1c41a763450f915adf8", license = "NOASSERTION", files = ["ref/include/H_Q_matrices_generation.h", "ref/include/aes256.h", "ref/include/api.h", "ref/include/bf_decoding.h", "ref/include/gf2x_arith.h", "ref/include/gf2x_arith_mod_xPplusOne.h", "ref/include/gf2x_limbs.h", "ref/include/niederreiter.h", "ref/include/niederreiter_decrypt.h", "ref/include/niederreiter_encrypt.h", "ref/include/niederreiter_keygen.h", "ref/include/qc_ldpc_parameters.h", "ref/include/rng.h", "ref/include/sha3.h", "ref/library/H_Q_matrices_generation.c", "ref/library/aes256.c", "ref/library/bf_decoding.c", "ref/library/gf2x_arith.c", "ref/library/gf2x_arith_mod_xPplusOne.c", "ref/library/kem.c", "ref/library/niederreiter_decrypt.c", "ref/library/niederreiter_encrypt.c", "ref/library/niederreiter_keygen.c", "ref/library/rng.c", "LICENSE"] }
+# LEDAcrypt round 2 KEM, category 3, n0=3
+
+# Keccak: XKCP files (upstream/xkcp) copied from kem/lima/lima-encapcca.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 4032
+sk = 32
+ct = 2016
+ss = 48
+seed = 0
+coins = 0

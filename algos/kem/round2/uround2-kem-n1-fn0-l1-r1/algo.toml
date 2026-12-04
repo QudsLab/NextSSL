@@ -1,0 +1,24 @@
+id        = "uround2-kem-n1-fn0-l1-r1"
+kind      = "kem"
+category  = "kem"
+family    = "round2"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip", sha256 = "eefe964b0d3a9e4d0c3753d9feee4c817c91d67b3fc57e5b73281fa7b0dc47f2", license = "NOASSERTION", files = ["ref/a_fixed.h", "ref/api.h", "ref/api_to_internal_parameters.h", "ref/cca_encrypt.c", "ref/cca_encrypt.h", "ref/cca_kem.c", "ref/cca_kem.h", "ref/cpa_kem.c", "ref/cpa_kem.h", "ref/drng.c", "ref/drng.h", "ref/hash.c", "ref/hash.h", "ref/misc.c", "ref/misc.h", "ref/pack.c", "ref/pack.h", "ref/parameters.c", "ref/parameters.h", "ref/pst_api.h", "ref/pst_core.c", "ref/pst_core.h", "ref/pst_dem.c", "ref/pst_dem.h", "ref/pst_encrypt.c", "ref/pst_encrypt.h", "ref/randombytes.h", "ref/rng.c", "ref/rng.h", "LICENSE"] }
+# Round2 uround2_kem_n1_fn0_l1 (NIST PQC round 1 package)
+
+# SHA-3/SHAKE: liboqs plain C (upstream/liboqs, MIT), copied from kem/hqc/hqc-128-r3.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 3455
+sk = 625
+ct = 4837
+ss = 16
+seed = 0
+coins = 0

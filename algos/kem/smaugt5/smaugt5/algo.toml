@@ -1,0 +1,26 @@
+id        = "smaugt5"
+kind      = "kem"
+category  = "kem"
+family    = "smaugt5"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/cbd.c", "ref/cbd.h", "ref/ciphertext.c", "ref/ciphertext.h", "ref/dg.c", "ref/dg.h", "ref/fips202.c", "ref/fips202.h", "ref/hash.c", "ref/hash.h", "ref/hwt.c", "ref/hwt.h", "ref/indcpa.c", "ref/indcpa.h", "ref/io.c", "ref/io.h", "ref/kem.c", "ref/kem.h", "ref/key.c", "ref/key.h", "ref/pack.c", "ref/pack.h", "ref/parameters.h", "ref/poly.c", "ref/poly.h", "ref/toomcook.c", "ref/toomcook.h", "ref/verify.c", "ref/verify.h", "LICENSE"] }
+
+# Variant wired: ref (kem). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+# Sizes corrected 2026-11-29 to the upstream api.h values (scan_api_sizes.py); the generator had copied another variant's sizes.
+[sizes]
+pk = 1440
+sk = 3168
+ct = 1376
+ss = 32
+seed = 0
+coins = 0

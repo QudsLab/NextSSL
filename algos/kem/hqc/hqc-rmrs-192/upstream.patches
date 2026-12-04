@@ -1,0 +1,41 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: hqc-rmrs-align-globals
+why: reduce() accesses the uint64_t globals a1_times_a2 and tmp_reduce as __m256i (aligned 32-byte loads and
+why: stores), but uint64_t arrays are only 8-byte aligned: SIGSEGV (misaligned movdqa) depending on link layout.
+why: _Alignas(32) gives the alignment the code assumes; no value changes.
+file: upstream/ref/gf2x.c
+count: 1
+find: uint64_t a1_times_a2[VEC_N_256_SIZE_64 << 1];
+replace: _Alignas(32) uint64_t a1_times_a2[VEC_N_256_SIZE_64 << 1]; /* nextssl: see upstream.patches */
+patch: hqc-rmrs-align-tmp-reduce
+why: (see hqc-rmrs-align-globals)
+file: upstream/ref/gf2x.c
+count: 1
+find: uint64_t tmp_reduce[VEC_N_ARRAY_SIZE_VEC << 2];
+replace: _Alignas(32) uint64_t tmp_reduce[VEC_N_ARRAY_SIZE_VEC << 2]; /* nextssl: see upstream.patches */
+patch: hqc-rmrs-unaligned-toom-1
+why: TOOM3Mult accesses __m256i through uint64_t pointers offset by +1 or -2 words (8/16-byte aligned). The build maps
+why: the intrinsics to SIMDe, whose vector type is 32-byte aligned, so the compiler emits aligned loads: SIGSEGV.
+why: The access uses the unaligned load/store intrinsics instead; the values are unchanged.
+file: upstream/ref/gf2x.c
+count: 1
+find: tmp[i] = W2[i] ^ W3[i] ^ W4[i] ^ U1_256[i - 1];
+replace: tmp[i] = W2[i] ^ W3[i] ^ W4[i] ^ _mm256_loadu_si256(&U1_256[i - 1]); /* nextssl: unaligned, see upstream.patches */
+patch: hqc-rmrs-unaligned-toom-2
+why: (see hqc-rmrs-unaligned-toom-1)
+file: upstream/ref/gf2x.c
+count: 1
+find: tmp[i] = U1_256[i] ^ U2_256[i];
+replace: tmp[i] = _mm256_loadu_si256(&U1_256[i]) ^ _mm256_loadu_si256(&U2_256[i]); /* nextssl: unaligned, see upstream.patches */
+patch: hqc-rmrs-unaligned-toom-3
+why: (see hqc-rmrs-unaligned-toom-1)
+file: upstream/ref/gf2x.c
+count: 1
+find: U1_256[i] ^= W1[i];
+replace: _mm256_storeu_si256(&U1_256[i], _mm256_loadu_si256(&U1_256[i]) ^ W1[i]); /* nextssl: unaligned, see upstream.patches */
+patch: hqc-rmrs-unaligned-toom-4
+why: (see hqc-rmrs-unaligned-toom-1)
+file: upstream/ref/gf2x.c
+count: 1
+find: U2_256[i] ^= W3[i];
+replace: _mm256_storeu_si256(&U2_256[i], _mm256_loadu_si256(&U2_256[i]) ^ W3[i]); /* nextssl: unaligned, see upstream.patches */

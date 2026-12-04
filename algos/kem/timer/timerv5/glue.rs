@@ -11,7 +11,7 @@ use nextssl_core::{
 
 const PK: usize = 672;
 const SK: usize = 1504;
-const CT: usize = 672;
+const CT: usize = 608;
 const SS: usize = 32;
 
 mod ffi {

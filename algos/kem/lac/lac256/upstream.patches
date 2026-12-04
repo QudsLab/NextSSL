@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: lac-select-256
+why: lac_param.h hard-codes the parameter set by its selector line; this crate builds LAC256.
+file: upstream/ref/lac_param.h
+count: 1
+find: #define LAC128
+replace: #define LAC256

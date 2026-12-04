@@ -1,0 +1,23 @@
+id        = "bike2-l1-r2"
+kind      = "kem"
+category  = "kem"
+family    = "bike-r2"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/BIKE-Round2.zip", sha256 = "aa2f9c1129d7803ba5d7605b300e31ed00843fd749157d3aec1f790dd84c0139", license = "Apache-2.0 AND OpenSSL", files = ["LICENSE", "bike/LICENSE", "bike/api.h", "bike/common/bike_defs.h", "bike/common/defs.h", "bike/common/measurements.h", "bike/common/types.h", "bike/common/utilities.c", "bike/common/utilities.h", "bike/decode/converts_portable.c", "bike/decode/decode.c", "bike/decode/decode.h", "bike/decode/secure_decode_portable.c", "bike/gf2x/gf2x.h", "bike/gf2x/ntl.h", "bike/gf2x/openssl_utils.c", "bike/gf2x/openssl_utils.h", "bike/hash/parallel_hash.c", "bike/hash/parallel_hash.h", "bike/hash/sha.h", "bike/hash/sha384.h", "bike/kem.c", "bike/kem.h", "bike/prf/aes.h", "bike/prf/aes_ctr_prf.c", "bike/prf/aes_ctr_prf.h", "bike/prf/sampling.c", "bike/prf/sampling.h", "bike/prf/sampling_portable.c", "ossl/LICENSE", "ossl/crypto/aes/aes_core.c", "ossl/crypto/aes/aes_locl.h", "ossl/crypto/bn/bn_add.c", "ossl/crypto/bn/bn_asm.c", "ossl/crypto/bn/bn_ctx.c", "ossl/crypto/bn/bn_div.c", "ossl/crypto/bn/bn_gf2m.c", "ossl/crypto/bn/bn_lcl.h", "ossl/crypto/bn/bn_lib.c", "ossl/crypto/bn/bn_mod.c", "ossl/crypto/bn/bn_mul.c", "ossl/crypto/bn/bn_shift.c", "ossl/crypto/bn/bn_sqr.c", "ossl/crypto/bn/bn_word.c", "ossl/crypto/sha/sha512.c", "ossl/include/openssl/aes.h", "ossl/include/openssl/bn.h", "ossl/include/openssl/e_os2.h", "ossl/include/openssl/opensslv.h", "ossl/include/openssl/ossl_typ.h", "ossl/include/openssl/sha.h", "ossl/include/openssl/symhacks.h"] }
+# BIKE-2 level 1, NIST round 2, portable additional implementation, constant-time decoder option.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1271
+sk = 5941
+ct = 1271
+ss = 32
+seed = 0
+coins = 0

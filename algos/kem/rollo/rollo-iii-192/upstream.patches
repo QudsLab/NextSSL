@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: static-init-flag
+why: ffi_field.cpp defines a global `int init` as a once-flag; the symbol-rename macro for it would also rewrite the NTL member functions named init (GF2E::init). Nothing outside the file uses it, so it becomes file-local
+file: upstream/src/ffi/ffi_field.cpp
+count: 1
+find: int init = 0;
+replace: static int init = 0;

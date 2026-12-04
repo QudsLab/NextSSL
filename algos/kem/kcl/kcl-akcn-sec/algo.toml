@@ -1,0 +1,25 @@
+id        = "kcl-akcn-sec"
+kind      = "kem"
+category  = "kem"
+family    = "kcl"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/OKCN_AKCN_CNKE.zip", sha256 = "d945fc436668d6e6b41f764bd5ca6b1fb99fd8d29d3ae296b547da5f57da54ca", license = "NOASSERTION", files = ["OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/rng.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/akcn.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/akcn.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/api.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/io.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/io.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/kem.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/parameter.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/polynomial.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/polynomial.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/reduce.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/reduce.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/rng.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/sec.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/sec.h", "LICENSE"] }
+
+# Variant wired: OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref (kem). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1696
+sk = 1664
+ct = 2083
+ss = 95
+seed = 0
+coins = 0

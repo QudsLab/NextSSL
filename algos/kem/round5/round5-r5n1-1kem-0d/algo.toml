@@ -1,0 +1,29 @@
+id        = "round5-r5n1-1kem-0d"
+kind      = "kem"
+category  = "kem"
+family    = "round5"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/a_fixed.c", "ref/a_fixed.h", "ref/a_random.c", "ref/a_random.h", "ref/api.h", "ref/cca_encrypt.c", "ref/cca_encrypt.h", "ref/cpa_kem.c", "ref/cpa_kem.h", "ref/drbg.c", "ref/drbg.h", "ref/little_endian.c", "ref/little_endian.h", "ref/misc.c", "ref/misc.h", "ref/pack.c", "ref/pack.h", "ref/parameters.c", "ref/parameters.h", "ref/r5_cca_kem.c", "ref/r5_cca_kem.h", "ref/r5_cca_pke.c", "ref/r5_cca_pke.h", "ref/r5_core.c", "ref/r5_core.h", "ref/r5_cpa_kem.c", "ref/r5_cpa_kem.h", "ref/r5_cpa_pke.c", "ref/r5_cpa_pke.h", "ref/r5_dem.c", "ref/r5_dem.h", "ref/r5_hash.c", "ref/r5_hash.h", "ref/r5_memory.c", "ref/r5_memory.h", "ref/r5_parameter_sets.c", "ref/r5_parameter_sets.h", "ref/rng.h", "ref/shake.c", "ref/shake.h", "ref/xef.h", "ref/xef_ref.c", "LICENSE"] }
+
+# Variant wired: ref (kem), SUPERCOP crypto_kem/r5n11kem0d: the Round5 CPA KEM (NIST round-2 parameter set R5N1_1KEM_0d). Other variants not wired: opt, avx2.
+# OpenSSL is not used: NO_OPENSSL_SHAKE selects the upstream's own libkeccak (XKCP) path and the cSHAKE DRBG (USE_AES_DRBG stays off).
+# r5_dem.c, r5_cca_pke.c and cca_encrypt.c (CCA PKE, OpenSSL AES-GCM) are copied but not compiled: the KEM does not use them.
+# published vectors: first 3 blocks of the NIST round-2 Round5 package KAT/kem/R5N1_1KEM_0d (kat/kat.json); not replayed at import time. Source and sha256 in kat/README.md.
+# License: NOASSERTION (Copyright Koninklijke Philips N.V. / PQShield; no license text in the SUPERCOP tree or the NIST package; owner accepts NOASSERTION).
+# upstream/LICENSE is a NextSSL placeholder: owner must add the real text. XKCP files in upstream/xkcp are CC0. Same code also at https://github.com/round5/code@35e97f07c313ecd651ac66fb55127218f7933dba.
+# Not thread-safe: the upstream keeps parameter and DRBG state in C statics. Not compiled or tested at wiring time (owner order 2026-11-08).
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 5214
+sk = 16
+ct = 5236
+ss = 16
+seed = 0
+coins = 0

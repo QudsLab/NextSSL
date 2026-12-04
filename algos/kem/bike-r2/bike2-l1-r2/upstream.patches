@@ -1,0 +1,49 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: bike-secure_cmp32-portable
+why: x86 inline asm (xor/cmp/set, clobbering rdx) does not assemble on other targets; the portable C computes the same constant-time result (checked against the asm on 20,000,000 inputs)
+file: upstream/bike/common/utilities.h
+count: 1
+find:     __asm__ __volatile__("xor  %%edx, %%edx; \n"<<NL>>                         "cmp  %1, %2; \n "<<NL>>                         "sete %%dl; \n"<<NL>>                         "mov %%edx, %0; \n"<<NL>>                         : "=r" (res)<<NL>>                         : "r"(v1), "r"(v2)<<NL>>                         : "rdx");
+replace: #if defined(__x86_64__)<<NL>>    __asm__ __volatile__("xor  %%edx, %%edx; \n"<<NL>>                         "cmp  %1, %2; \n "<<NL>>                         "sete %%dl; \n"<<NL>>                         "mov %%edx, %0; \n"<<NL>>                         : "=r" (res)<<NL>>                         : "r"(v1), "r"(v2)<<NL>>                         : "rdx");<<NL>>#else<<NL>>    res = 1u ^ ((((v1 ^ v2) | (0u - (v1 ^ v2))) >> 31));<<NL>>#endif
+patch: bike-secure_ge32-portable
+why: x86 inline asm (xor/cmp/set, clobbering rdx) does not assemble on other targets; the portable C computes the same constant-time result (checked against the asm on 20,000,000 inputs)
+file: upstream/bike/common/utilities.h
+count: 1
+find:     __asm__ __volatile__("xor  %%edx, %%edx; \n"<<NL>>                         "cmp  %1, %2; \n "<<NL>>                         "setge %%dl; \n"<<NL>>                         "mov %%edx, %0; \n"<<NL>>                         : "=r" (res)<<NL>>                         : "r"(v2), "r"(v1)<<NL>>                         : "rdx");
+replace: #if defined(__x86_64__)<<NL>>    __asm__ __volatile__("xor  %%edx, %%edx; \n"<<NL>>                         "cmp  %1, %2; \n "<<NL>>                         "setge %%dl; \n"<<NL>>                         "mov %%edx, %0; \n"<<NL>>                         : "=r" (res)<<NL>>                         : "r"(v2), "r"(v1)<<NL>>                         : "rdx");<<NL>>#else<<NL>>    res = 1u ^ (uint32_t)((uint64_t)((int64_t)(int32_t)v1 - (int64_t)(int32_t)v2) >> 63);<<NL>>#endif
+patch: bike-secure_l32_mask-portable
+why: x86 inline asm (xor/cmp/set, clobbering rdx) does not assemble on other targets; the portable C computes the same constant-time result (checked against the asm on 20,000,000 inputs)
+file: upstream/bike/common/utilities.h
+count: 1
+find:     __asm__ __volatile__("xor  %%edx, %%edx; \n"<<NL>>                         "cmp  %1, %2; \n "<<NL>>                         "setl %%dl; \n"<<NL>>                         "dec %%edx; \n"<<NL>>                         "mov %%edx, %0; \n"<<NL>>                         <<NL>>                         : "=r" (res)<<NL>>                         : "r"(v2), "r"(v1)<<NL>>                         : "rdx");
+replace: #if defined(__x86_64__)<<NL>>    __asm__ __volatile__("xor  %%edx, %%edx; \n"<<NL>>                         "cmp  %1, %2; \n "<<NL>>                         "setl %%dl; \n"<<NL>>                         "dec %%edx; \n"<<NL>>                         "mov %%edx, %0; \n"<<NL>>                         <<NL>>                         : "=r" (res)<<NL>>                         : "r"(v2), "r"(v1)<<NL>>                         : "rdx");<<NL>>#else<<NL>>    res = (uint32_t)((uint64_t)((int64_t)(int32_t)v1 - (int64_t)(int32_t)v2) >> 63) - 1u;<<NL>>#endif
+patch: bike-securezero
+why: SecureZeroMemory is declared by windows.h, which this build does not include; use the volatile memset pointer the non-Windows branch of the same function uses
+file: upstream/bike/common/utilities.h
+count: 1
+find:         SecureZeroMemory(p, len);
+replace:         { typedef void *(*memset_t)(void *, int, size_t); static volatile memset_t memset_func = memset; memset_func(p, 0, len); }
+patch: keep-rename-bn_mul_comba8
+why: bn_asm.c undefines the name before defining the function (for the symbol hacks of other platforms); that would also drop the symbol-rename macro, leaving the function unprefixed. Nothing else defines the name as a macro
+file: upstream/ossl/crypto/bn/bn_asm.c
+count: 1
+find: # undef bn_mul_comba8
+replace: /* NextSSL: # undef bn_mul_comba8 dropped (the rename macro must stay) */
+patch: keep-rename-bn_mul_comba4
+why: bn_asm.c undefines the name before defining the function (for the symbol hacks of other platforms); that would also drop the symbol-rename macro, leaving the function unprefixed. Nothing else defines the name as a macro
+file: upstream/ossl/crypto/bn/bn_asm.c
+count: 1
+find: # undef bn_mul_comba4
+replace: /* NextSSL: # undef bn_mul_comba4 dropped (the rename macro must stay) */
+patch: keep-rename-bn_sqr_comba8
+why: bn_asm.c undefines the name before defining the function (for the symbol hacks of other platforms); that would also drop the symbol-rename macro, leaving the function unprefixed. Nothing else defines the name as a macro
+file: upstream/ossl/crypto/bn/bn_asm.c
+count: 2
+find: # undef bn_sqr_comba8
+replace: /* NextSSL: # undef bn_sqr_comba8 dropped (the rename macro must stay) */
+patch: keep-rename-bn_sqr_comba4
+why: bn_asm.c undefines the name before defining the function (for the symbol hacks of other platforms); that would also drop the symbol-rename macro, leaving the function unprefixed. Nothing else defines the name as a macro
+file: upstream/ossl/crypto/bn/bn_asm.c
+count: 2
+find: # undef bn_sqr_comba4
+replace: /* NextSSL: # undef bn_sqr_comba4 dropped (the rename macro must stay) */

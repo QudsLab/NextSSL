@@ -1,0 +1,5 @@
+{
+  "algorithm": "hqc-128-v5",
+  "vectors": [],
+  "note": "package KAT seeds the upstream PRNG; checked in a C harness only"
+}

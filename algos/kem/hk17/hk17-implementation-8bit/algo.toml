@@ -1,0 +1,25 @@
+id        = "hk17-implementation-8bit"
+kind      = "kem"
+category  = "kem"
+family    = "hk17"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/HK17.zip", sha256 = "52ce5ceafbfdb829bd4739b6eb5b639dce7c519e3196bad17975c02c5c326c56", license = "NOASSERTION", files = ["HK17/Reference_Implementation/implementation-8bit/HK17.c", "HK17/Reference_Implementation/implementation-8bit/HK17.h", "HK17/Reference_Implementation/implementation-8bit/HK17_api.c", "HK17/Reference_Implementation/implementation-8bit/IntermediateKAT.c", "HK17/Reference_Implementation/implementation-8bit/IntermediateKAT.h", "HK17/Reference_Implementation/implementation-8bit/api.h", "HK17/Reference_Implementation/implementation-8bit/lib.c", "HK17/Reference_Implementation/implementation-8bit/lib.h", "HK17/Reference_Implementation/implementation-8bit/octonionTest.c", "HK17/Reference_Implementation/implementation-8bit/octonionTest.h", "HK17/Reference_Implementation/implementation-8bit/octonions.c", "HK17/Reference_Implementation/implementation-8bit/octonions.h", "HK17/Reference_Implementation/implementation-8bit/rng.h", "LICENSE"] }
+
+# Variant wired: HK17/Reference_Implementation/implementation-8bit (kem). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 464
+sk = 336
+ct = 64
+ss = 64
+seed = 0
+coins = 0

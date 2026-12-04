@@ -1,0 +1,25 @@
+id        = "rlce-kem-128a-r1"
+kind      = "kem"
+category  = "kem"
+family    = "rlce-r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/RLCE.zip", sha256 = "124b57702fdb7b498f4e2feb4ef74c9d03127a56caff29afff081011729c9bdc", license = "NOASSERTION", files = ["RLCE_KEM_128A/GaloisField.c", "RLCE_KEM_128A/aes.c", "RLCE_KEM_128A/api.h", "RLCE_KEM_128A/drbg.c", "RLCE_KEM_128A/fieldMatrix.c", "RLCE_KEM_128A/fieldPoly.c", "RLCE_KEM_128A/kem.c", "RLCE_KEM_128A/reedsolomon.c", "RLCE_KEM_128A/rlce.c", "RLCE_KEM_128A/rlce.h", "RLCE_KEM_128A/rng.h", "RLCE_KEM_128A/sha.c", "LICENSE"] }
+
+# Variant wired: RLCE_KEM_128A (kem). Other variants not wired: none.
+# no vectors replayed by the build check (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 118441
+sk = 179946
+ct = 785
+ss = 64
+seed = 0
+coins = 0

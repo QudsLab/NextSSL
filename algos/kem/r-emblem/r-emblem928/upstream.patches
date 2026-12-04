@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: remblem-no-immintrin
+why: kem.c includes <immintrin.h> without using an intrinsic; the header does not exist on wasm/AArch64.
+file: upstream/ref/kem.c
+count: 1
+find: #include <immintrin.h>
+replace: /* nextssl: unused x86 include removed */

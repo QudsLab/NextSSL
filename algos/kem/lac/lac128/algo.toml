@@ -1,0 +1,23 @@
+id        = "lac128"
+kind      = "kem"
+category  = "kem"
+family    = "lac"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LAC-Round2.zip", sha256 = "e5cf8e60893195ce27de236244f1534f7ac5df5b240cd8296be2d387fe1bfcf3", license = "NOASSERTION", files = ["ref/api.h", "ref/bch.c", "ref/bch.h", "ref/bch128.h", "ref/bch192.h", "ref/bch256.h", "ref/bin-lwe.c", "ref/bin-lwe.h", "ref/ecc.c", "ref/ecc.h", "ref/encrypt.c", "ref/kem.c", "ref/lac_param.h", "ref/rand.c", "ref/rand.h", "ref/rng.h", "LICENSE"] }
+# LAC-128 KEM, NIST round 2 reference. AES-CTR and SHA-256 from nextssl-ossl-min.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 544
+sk = 1056
+ct = 712
+ss = 32
+seed = 0
+coins = 0

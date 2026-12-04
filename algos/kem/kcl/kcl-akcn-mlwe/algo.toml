@@ -1,0 +1,25 @@
+id        = "kcl-akcn-mlwe"
+kind      = "kem"
+category  = "kem"
+family    = "kcl"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/OKCN_AKCN_CNKE.zip", sha256 = "d945fc436668d6e6b41f764bd5ca6b1fb99fd8d29d3ae296b547da5f57da54ca", license = "NOASSERTION", files = ["OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/rng.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/akcn.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/akcn.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/api.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/io.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/io.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/kem.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/parameter.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/polynomial.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/polynomial.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/reduce.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/reduce.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/rng.h", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/vector.c", "OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/vector.h", "LICENSE"] }
+
+# Variant wired: OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref (kem). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 992
+sk = 288
+ct = 1120
+ss = 32
+seed = 0
+coins = 0

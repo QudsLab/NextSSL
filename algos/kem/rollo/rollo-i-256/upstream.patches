@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: bsr
+why: x86 inline assembly (bit scan reverse) replaced by the compiler builtin / intrinsic, so the code builds on every target
+file: upstream/ref/rbc_elt.c
+count: 1
+find: __asm__ volatile("bsr %1,%0;" : "=r"(index) : "r"(e[0]));
+replace: index = ns_bsr64(e[0]);
+patch: bsr
+why: x86 inline assembly (bit scan reverse) replaced by the compiler builtin / intrinsic, so the code builds on every target
+file: upstream/ref/rbc_elt.c
+count: 1
+find: __asm__ volatile("bsr %1,%0;" : "=r"(index) : "r"(e[1]));
+replace: index = ns_bsr64(e[1]);

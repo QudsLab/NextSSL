@@ -1,0 +1,25 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: hqc-v5-no-immintrin-hqc
+why: hqc.h includes the x86 header <immintrin.h> but the reference code uses no intrinsic; it does not exist on wasm/AArch64.
+file: upstream/src/ref/hqc.h
+count: 1
+find: #include <immintrin.h>
+replace: #include <stdint.h>
+patch: hqc-v5-no-immintrin-parsing
+why: parsing.h includes the x86 header <immintrin.h> but the reference code uses no intrinsic; it does not exist on wasm/AArch64.
+file: upstream/src/ref/parsing.h
+count: 1
+find: #include <immintrin.h>
+replace: #include <stdint.h>
+patch: hqc-v5-no-immintrin-vector
+why: vector.h includes the x86 header <immintrin.h> but the reference code uses no intrinsic; it does not exist on wasm/AArch64.
+file: upstream/src/ref/vector.h
+count: 1
+find: #include <immintrin.h>
+replace: #include <stdint.h>
+patch: hqc-v5-external-randombytes
+why: The package PRNG (global SHAKE state) is the only source of randomness; its output function is renamed so that prng_get_bytes() is the NextSSL shim that reads the caller entropy source.
+file: upstream/src/common/symmetric.c
+count: 1
+find: void prng_get_bytes(uint8_t *output, uint32_t outlen) {
+replace: void nextssl_unused_prng_get_bytes(uint8_t *output, uint32_t outlen) {

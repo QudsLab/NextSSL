@@ -1,0 +1,26 @@
+id        = "tiger-kem-256"
+kind      = "kem"
+category  = "kem"
+family    = "tiger-kem"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/kpqclib/kpqclib", commit = "c702522b5c8387af52fc143b84e5cfe61ddfd2ad", license = "NOASSERTION", files = ["TIGER256/D2.h", "TIGER256/TIGER_CCAKEM.c", "TIGER256/TIGER_CCAKEM.h", "TIGER256/TIGER_CPAPKE.c", "TIGER256/TIGER_CPAPKE.h", "TIGER256/aes.c", "TIGER256/aes.h", "TIGER256/api.h", "TIGER256/fips202.c", "TIGER256/fips202.h", "TIGER256/kem.c", "TIGER256/params.h", "TIGER256/rng.h", "TIGER256/xe5.c", "TIGER256/xef.h", "TIGER256/xef_ref.c", "LICENSE"] }
+
+# Variant wired: TIGER256 (kem). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+# sk size = upstream sk (1056) + pk (1056): private key bytes are sk||pk (owner decision 2026-11-30).
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1056
+sk = 2112
+ct = 2048
+ss = 32
+seed = 0
+coins = 0

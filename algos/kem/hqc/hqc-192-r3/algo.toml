@@ -1,0 +1,26 @@
+id        = "hqc-192-r3"
+kind      = "kem"
+category  = "kem"
+family    = "hqc"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/HQC-Round3.zip", sha256 = "665ebce28d87e7e7ac445059fef6ad276afc38f155221abe1dd2b42667936b79", license = "NOASSERTION", files = ["HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/lib/rng/rng.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/lib/fips202/fips202.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/lib/fips202/fips202.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/lib/hash/hash.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/lib/hash/hash.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/lib/rng/rng.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/api.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/code.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/code.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/fft.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/fft.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/gf.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/gf.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/gf2x.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/gf2x.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/hqc.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/hqc.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/kem.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/parameters.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/parsing.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/parsing.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/reed_muller.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/reed_muller.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/reed_solomon.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/reed_solomon.h", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/vector.c", "HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/vector.h", "LICENSE"] }
+
+# Variant wired: HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src (kem). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# License file kept in upstream/. Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 4522
+sk = 4562
+ct = 9026
+ss = 64
+seed = 0
+coins = 0
+# OpenSSL calls in the reference code (openssl/sha) are served by compat/openssl/*.h (NextSSL glue) over liboqs' plain C SHA-2/SHA-3/AES copied verbatim under upstream/liboqs/ (MIT, commit 7bf154f1; ORIGIN.md there).

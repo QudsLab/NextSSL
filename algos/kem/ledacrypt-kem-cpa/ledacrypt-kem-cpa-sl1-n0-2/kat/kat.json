@@ -1,0 +1,5 @@
+{
+  "algorithm": "ledacrypt-kem-cpa-sl1-n0-2",
+  "vectors": [],
+  "note": "no published vectors replayed (tier unverified)"
+}

@@ -1,0 +1,27 @@
+id        = "hqc2562"
+kind      = "kem"
+category  = "kem"
+family    = "hqc"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/HQC.zip", sha256 = "f3c4c4404b2f83a5f1b10a60390dd6803a658d5dea9e23088510735b78ccd079", license = "NOASSERTION", files = ["src/api.h", "src/bch.c", "src/bch.h", "src/hqc.c", "src/hqc.h", "src/kem.c", "src/parameters.h", "src/parsing.c", "src/parsing.h", "src/repetition.c", "src/repetition.h", "src/tensor.c", "src/tensor.h", "src/vector.c", "src/vector.h", "lib/rng/rng.c", "lib/rng/rng.h", "pqclean/aes.c", "pqclean/aes.h", "pqclean/sha2.c", "pqclean/sha2.h", "pqclean/compat.h"] }
+
+# HQC NIST round-1 parameter set hqc-paranoiac-III (SUPERCOP id hqc2562). Round-1 code, NOT the round-4 / liboqs HQC of ids hqc-128/192/256.
+# Code: the authors' NIST submission Reference_Implementation/hqc-paranoiac-III (portable C). The SUPERCOP copy was not used: its ref is C++ over NTL, its opt needs AVX2, and its ciphertext size differs from the NIST KAT.
+# OpenSSL is replaced without editing upstream: compat/hash.h routes sha512 to PQClean sha2.c, compat/openssl/*.h answers the EVP calls of rng.c with PQClean aes.c, compat/rng_wrap.c renames the KAT DRBG randombytes so shim.c owns randombytes.
+# License: the package has no license file (NOASSERTION, accepted by owner policy). PQClean aes.c is MIT (BearSSL), sha2.c public domain.
+# KAT: KAT_HQC.zip PQCkemKAT_8543.rsp, authors' own file (same package as the code); first 3 of 100 vectors recorded in kat/kat.json, not replayed (needs the NIST AES-CTR DRBG). Round-trip + sizes by the registry smoke.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 8503
+sk = 8543
+ct = 16990
+ss = 64
+seed = 0
+coins = 0

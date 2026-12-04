@@ -134,6 +134,15 @@ fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
             // (`_Z<len><name>`) or the class of a member, vtable, typeinfo or thunk
             // (`_ZN[rVK]<len><class>`, `_ZTV/_ZTI/_ZTS<len><class>`, `_ZTh/_ZTv<offsets>_N..`).
             // std names (`_ZNSt..`, `_ZSt..`) have no length digit there and are left alone.
+            // MSVC-mangled C++ name (`?name@scope@@...`): the outermost identifier, as for the Itanium names below.
+            if n.starts_with('?') {
+                if let Some(id) = msvc_outermost(n) {
+                    if !toolchain_name(id) && !id.starts_with("nextssl__") {
+                        out.insert(id.to_string());
+                    }
+                }
+                continue;
+            }
             if let Some(r) = n.strip_prefix("_Z").map(|r| {
                 let r = ["TV", "TI", "TS"]
                     .iter()
@@ -344,4 +353,49 @@ fn check_prefixed(out: &std::path::Path) {
         missed.is_empty(),
         "globals defined by the optimised build but not renamed (the -O0 probe missed them): {missed:?}"
     );
+}
+
+/// Outermost identifier of an MSVC-mangled name: the last scope component (`?f@C@ns@@..` gives `ns`), the name itself for a
+/// free function or variable, the class for a constructor, destructor or vtable. `None` for names without a plain identifier.
+fn msvc_outermost(n: &str) -> Option<&str> {
+    // namespace std (library templates and inline functions) is never renamed
+    if n.contains("@std@@") || n.contains("@NTL@@") || n.contains("nextssl__NTL@@") {
+        return None;
+    }
+    let mut s = n.strip_prefix('?')?;
+    if let Some(r) = s.strip_prefix('?') {
+        // special names: `??0C@@`, `??_7C@@`; function templates `??$f@<args>@@scope@@<type>`
+        if let Some(t) = r.strip_prefix('$') {
+            let name = t.split('@').next()?;
+            // the scope (if any) follows the argument list and is closed by its own `@@`
+            let scope = t
+                .find("@@")
+                .map(|i| &t[i + 2..])
+                .and_then(|rest| rest.find("@@").map(|j| &rest[..j]));
+            s = match scope {
+                Some(sc) if !sc.is_empty() => sc,
+                _ => name,
+            };
+        } else if let Some(t) = r.strip_prefix('_') {
+            s = t.get(1..)?;
+        } else {
+            s = r.get(1..)?;
+        }
+    }
+    let mut last = None;
+    for c in s.split('@') {
+        if c.is_empty() {
+            break;
+        }
+        if let Some(t) = c.find("?$").map(|p| &c[p + 2..]) {
+            // class template: its name is the scope; what follows are template arguments
+            last = Some(t);
+            break;
+        }
+        last = Some(c);
+    }
+    let id = last?;
+    (id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
+        && !id.as_bytes()[0].is_ascii_digit())
+    .then_some(id)
 }

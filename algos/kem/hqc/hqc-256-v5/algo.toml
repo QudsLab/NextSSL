@@ -1,0 +1,25 @@
+id        = "hqc-256-v5"
+kind      = "kem"
+category  = "kem"
+family    = "hqc"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://gitlab.com/api/v4/projects/pqc-hqc%2Fhqc/repository/archive.tar.gz?sha=f46e54222ffb76706678a9ec8a43cd2188a12ab1", sha256 = "99d286b3256688c70e9f721c5bf17d77e5e743c1f46b85595d83c2d0de63c67f", license = "LicenseRef-Public-Domain", files = ["LICENSE", "lib/fips202/fips202.c", "lib/fips202/fips202.h", "src/common/code.c", "src/common/code.h", "src/common/crypto_memset.c", "src/common/crypto_memset.h", "src/common/fft.c", "src/common/fft.h", "src/common/hqc-5/api.h", "src/common/kem.c", "src/common/reed_muller.h", "src/common/symmetric.c", "src/common/symmetric.h", "src/ref/data_structures.h", "src/ref/gf.c", "src/ref/gf.h", "src/ref/gf2x.c", "src/ref/gf2x.h", "src/ref/hqc-5/parameters.h", "src/ref/hqc-5/reed_solomon.h", "src/ref/hqc.c", "src/ref/hqc.h", "src/ref/parsing.c", "src/ref/parsing.h", "src/ref/reed_muller.c", "src/ref/reed_solomon.c", "src/ref/vector.c", "src/ref/vector.h"] }
+# HQC v5.0.0 (2025-08-22), HQC-5. Different from hqc-256 (PQClean round-4 code: other key/secret sizes).
+# Randomness only from the caller (prng_get_bytes patched to the shim). Implicit rejection in decapsulation.
+# Package KAT checked once in a gcc harness at import; not replayed by the registry (seeded package PRNG).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 7237
+sk = 7333
+ct = 14421
+ss = 32
+seed = 0
+coins = 0

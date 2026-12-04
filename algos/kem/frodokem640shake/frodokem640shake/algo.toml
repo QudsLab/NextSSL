@@ -1,0 +1,25 @@
+id        = "frodokem640shake"
+kind      = "kem"
+category  = "kem"
+family    = "frodokem640shake"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["optimized/api.h", "optimized/apiorig.h", "optimized/config.h", "optimized/fips202.c", "optimized/fips202.h", "optimized/frodo640.c", "optimized/frodo_macrify.h", "optimized/frodo_macrify.inc", "optimized/kem.inc", "optimized/noise.inc", "optimized/util.c", "LICENSE"] }
+
+# Variant wired: optimized (kem; portable C). Other variants not wired: x64.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 9616
+sk = 19888
+ct = 9720
+ss = 16
+seed = 0
+coins = 0

@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: tiger256-kem-dec-missing-sk-copy
+why: KEM_dec passes sk_CPA to Decryption() without ever filling it (uninitialised stack array): decapsulation
+why: decrypts with garbage and always takes the implicit-rejection branch. TIGER128/TIGER192 copy the first LWE_N
+why: bytes of sk into sk_CPA first; the same line is restored here.
+file: upstream/TIGER256/TIGER_CCAKEM.c
+count: 1
+find: memcpy(u, sk+LWE_N, MESSAGE_LEN);
+replace: memcpy(sk_CPA, sk, LWE_N); /* nextssl: missing upstream, as in TIGER128 */ memcpy(u, sk+LWE_N, MESSAGE_LEN);

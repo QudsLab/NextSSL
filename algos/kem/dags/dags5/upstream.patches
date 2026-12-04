@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: turboshake-oneshot-decl
+why: the one-shot function TurboSHAKE has the name of the prefix passed to XKCP_DeclareSpongeStructure; once every upstream name is a rename macro, the pasted type names of the two uses differ. Renamed (nothing else calls it)
+file: upstream/xkcp/lib/high/TurboSHAKE/TurboSHAKE.h
+count: 1
+find: int TurboSHAKE(unsigned int capacity
+replace: int TurboSHAKE_OneShot(unsigned int capacity
+patch: turboshake-oneshot-def
+why: same rename at the definition
+file: upstream/xkcp/lib/high/TurboSHAKE/TurboSHAKE.c
+count: 1
+find: int TurboSHAKE(unsigned int capacity
+replace: int TurboSHAKE_OneShot(unsigned int capacity

@@ -1,0 +1,23 @@
+id        = "ledakem-sl1-n0-2"
+kind      = "kem"
+category  = "kem"
+family    = "ledakem"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip", sha256 = "3f407582799c7c4a3ef2c52596c84caf0d7dfce58e0491d8e0e76a5246965140", license = "NOASSERTION", files = ["ref/include/H_Q_matrices_generation.h", "ref/include/aes256.h", "ref/include/api.h", "ref/include/bf_decoding.h", "ref/include/gf2x_arith.h", "ref/include/gf2x_arith_mod_xPplusOne.h", "ref/include/gf2x_limbs.h", "ref/include/niederreiter.h", "ref/include/niederreiter_decrypt.h", "ref/include/niederreiter_encrypt.h", "ref/include/niederreiter_keygen.h", "ref/include/qc_ldpc_parameters.h", "ref/include/rng.h", "ref/include/sha3.h", "ref/library/H_Q_matrices_generation.c", "ref/library/aes256.c", "ref/library/bf_decoding.c", "ref/library/gf2x_arith.c", "ref/library/gf2x_arith_mod_xPplusOne.c", "ref/library/kem.c", "ref/library/niederreiter_decrypt.c", "ref/library/niederreiter_encrypt.c", "ref/library/niederreiter_keygen.c", "ref/library/rng.c", "ref/library/sha3.c", "LICENSE"] }
+# LEDAkem round 1, security category 1, n0=2
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 3480
+sk = 24
+ct = 3480
+ss = 32
+seed = 0
+coins = 0

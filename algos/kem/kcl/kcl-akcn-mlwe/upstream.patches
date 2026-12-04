@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: nist-randombytes
+why: the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy source is used instead
+file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/rng.c
+count: 1
+find: randombytes(unsigned char *x, unsigned long long xlen)
+replace: ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)

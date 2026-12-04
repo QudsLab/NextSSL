@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: nts-kem-win32-aligned-malloc-nrows
+why: matrix_ff2.c has a Windows-only branch (#if defined(_WIN32)) that reads M->rows, a member that does not exist
+why: (the struct field is `nrows`, which the POSIX branch uses): the upstream never compiled on Windows.
+why: The patch uses the real member name, the same value the POSIX branch passes to posix_memalign.
+file: upstream/submission/Reference_Implementation/kem/nts_kem_12_64/matrix_ff2.c
+count: 1
+find: if (!(M->v = _aligned_malloc(M->stride * M->rows, ALIGNMENT)))
+replace: if (!(M->v = _aligned_malloc(M->stride * M->nrows, ALIGNMENT)))

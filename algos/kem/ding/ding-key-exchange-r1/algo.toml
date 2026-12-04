@@ -1,0 +1,25 @@
+# TARGETS: built on LP64 targets only (Linux, macOS). The upstream needs a 64-bit `unsigned long`; on Windows (LLP64) and wasm32 (ILP32) the
+# algorithm is a stub that returns Unsupported, never a different result (owner decision pending 2026-12-02, see docs/p2/HANDOFF.md).
+id        = "ding-key-exchange-r1"
+kind      = "kem"
+category  = "kem"
+family    = "ding"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["NIST PQC round 1 submission"]
+fips      = false
+copyleft  = true
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Ding_LWE_Key_Exchange.zip", sha256 = "c07c75ac923ecf69039b85336c41c7a97075ac6fd8d66155550b879bf526c974", license = "NOASSERTION AND LGPL-2.1-or-later", files = ["src/api.h", "src/kem.c", "LICENSE"] }
+# BROKEN: kem.c seeds the encapsulator's sampler from the seed in the public key, so the shared secret follows from public data. Kept as published.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1040
+sk = 1536
+ct = 1088
+ss = 64
+seed = 0
+coins = 0
