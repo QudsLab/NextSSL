@@ -1,0 +1,20 @@
+id        = "xoroshiro128-plus-2016-55-14-36"
+kind      = "prng"
+category  = "prng"
+family    = "xoshiro"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "http://web.archive.org/web/20160601000000id_/http://xoroshiro.di.unimi.it/xoroshiro128plus.c", sha256 = "a1477202d915b941dbec8ce4919acee8eee563b5d7bdd12026604f325422cb99", license = "CC0-1.0", files = ["xoroshiro128plus.c", "LICENSE"] }
+
+# NOT a cryptographic generator (kind prng is root only). The original 2016 xoroshiro128+ (55, 14, 36); verbatim C from a Wayback snapshot of the author's page.
+# Seed 16 bytes (s[0] then s[1], little endian); stream = next() words little endian. Not compiled or run (owner rule 2026-11-29: files only); KAT file empty.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+seed = 16
+out = { min = 1, max = 268435456 }

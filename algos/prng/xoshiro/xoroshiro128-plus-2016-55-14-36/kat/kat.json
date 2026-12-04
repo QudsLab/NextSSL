@@ -1,0 +1,5 @@
+{
+ "algorithm": "xoroshiro128-plus-2016-55-14-36",
+ "vectors": [],
+ "note": "no published vector matched; never invented. Tier unverified."
+}
