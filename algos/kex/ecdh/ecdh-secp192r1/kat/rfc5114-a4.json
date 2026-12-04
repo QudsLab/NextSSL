@@ -1,0 +1,14 @@
+{
+ "algorithm": "ecdh-secp192r1",
+ "source": "RFC 5114 appendix A.4 (192-bit Random ECP Group = secp192r1), extracted by script from rfc5114.txt",
+ "vectors": [
+  {
+   "id": "rfc5114-a4-192-bit-random-ecp-group",
+   "d_a_hex": "323fa3169d8e9c6593f59476bc142000ab5be0e249c43426",
+   "d_b_hex": "631f95bb4a67632c9c476eee9ab695ab240a0499307fcf62",
+   "q_a_hex": "04cd46489ecfd6c105e7b3d32566e2b122e249abaadd87061268887b4877df51dd4dc3d6fd11f0a26f8fd3844317916e9a",
+   "q_b_hex": "04519a121680e0045466ba21df2eee47f5973b500577ef13d5ff613ab4d64cee3a20875bdb10f953f6b30ca072c60aa57f",
+   "x_z_hex": "ad420182633f8526bfe954acda376f05e5ff4f837f54febe"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+kum_fp_dbl_2e127m1_g_ym_x8664_asm
+kum_fp_dbladd_2e127m1_g_ym_x8664_asm
+fp_cpy_2e127m1_x8664
+fp_set_1_2e127m1_x8664
+fp_neg_2e127m1_x8664
+fp_add_1_2e127m1_x8664
+fp_sub_1_2e127m1_x8664
+fp_sub_2_2e127m1_x8664
+fp_mul_2e127m1_x8664
+fp_inv_2e127m1_x8664_asm
+fp_sqrt_2e127m1_x8664_asm

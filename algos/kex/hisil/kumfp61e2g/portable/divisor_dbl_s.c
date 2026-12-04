@@ -1,0 +1,633 @@
+#include "ns_asm2c.h"
+#include "_core.h"
+#include "finite128.h"
+
+typedef uni ns_ty0_kum_fp_dbl_2e061m1e2_g_x8664_asm;
+typedef void * ns_ty1_kum_fp_dbl_2e061m1e2_g_x8664_asm;
+typedef void * ns_ty2_kum_fp_dbl_2e061m1e2_g_x8664_asm;
+typedef uni ns_ty3_kum_fp_dbl_2e061m1e2_g_x8664_asm;
+typedef void * ns_ty4_kum_fp_dbl_2e061m1e2_g_x8664_asm;
+typedef uni ns_ty5_kum_fp_dbl_2e061m1e2_g_x8664_asm;
+void kum_fp_dbl_2e061m1e2_g_x8664_asm(ns_ty0_kum_fp_dbl_2e061m1e2_g_x8664_asm a0, ns_ty1_kum_fp_dbl_2e061m1e2_g_x8664_asm a1, ns_ty2_kum_fp_dbl_2e061m1e2_g_x8664_asm a2, ns_ty3_kum_fp_dbl_2e061m1e2_g_x8664_asm a3, ns_ty4_kum_fp_dbl_2e061m1e2_g_x8664_asm a4, ns_ty5_kum_fp_dbl_2e061m1e2_g_x8664_asm a5)
+{
+    NS_REGS;
+    rdi = (uint64_t)(uintptr_t)a0;
+    rsi = (uint64_t)(uintptr_t)a1;
+    rdx = (uint64_t)(uintptr_t)a2;
+    rcx = (uint64_t)(uintptr_t)a3;
+    r8 = (uint64_t)(uintptr_t)a4;
+    r9 = (uint64_t)(uintptr_t)a5;
+#define NS_RETURN return
+    ns_stack[ns_sp++] = rbx;  /* pushq %rbx */
+    ns_stack[ns_sp++] = r12;  /* pushq %r12 */
+    ns_stack[ns_sp++] = r13;  /* pushq %r13 */
+    ns_stack[ns_sp++] = r14;  /* pushq %r14 */
+    ns_stack[ns_sp++] = r15;  /* pushq %r15 */
+    rsi = (uint64_t)(0x1FFFFFFFFFFFFFFF);  /* movq $0x1FFFFFFFFFFFFFFF, %rsi */
+    rax = NS_LD(rcx);  /* movq (%rcx), %rax */
+    ns_w = (ns_u128)rax + NS_LD(rcx + (uint64_t)(int64_t)(16)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq 16(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r11 = NS_LD(rcx + (uint64_t)(int64_t)(8));  /* movq 8(%rcx), %r11 */
+    ns_w = (ns_u128)r11 + NS_LD(rcx + (uint64_t)(int64_t)(24)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* addq 24(%rcx), %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r11; cf = (ns_t >> ns_n) & 1; r11 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r11 */
+    ns_w = (ns_u128)r11 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq $0, %r11 */
+    r12 = NS_LD(rcx);  /* movq (%rcx), %r12 */
+    ns_w = (ns_u128)r12 - NS_LD(rcx + (uint64_t)(int64_t)(16)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r12 = (uint64_t)ns_w;  /* subq 16(%rcx), %r12 */
+    ns_w = (ns_u128)r12 - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r12 = (uint64_t)ns_w;  /* sbbq $0, %r12 */
+    ns_t = r12 & rsi; cf = 0; zf = ns_t == 0; r12 = ns_t;  /* andq %rsi, %r12 */
+    r13 = NS_LD(rcx + (uint64_t)(int64_t)(8));  /* movq 8(%rcx), %r13 */
+    ns_w = (ns_u128)r13 - NS_LD(rcx + (uint64_t)(int64_t)(24)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r13 = (uint64_t)ns_w;  /* subq 24(%rcx), %r13 */
+    ns_w = (ns_u128)r13 - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r13 = (uint64_t)ns_w;  /* sbbq $0, %r13 */
+    ns_t = r13 & rsi; cf = 0; zf = ns_t == 0; r13 = ns_t;  /* andq %rsi, %r13 */
+    r10 = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %r10 */
+    ns_w = (ns_u128)r10 + NS_LD(rcx + (uint64_t)(int64_t)(48)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* addq 48(%rcx), %r10 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r10; cf = (ns_t >> ns_n) & 1; r10 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r10 */
+    ns_w = (ns_u128)r10 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* adcq $0, %r10 */
+    rbx = NS_LD(rcx + (uint64_t)(int64_t)(40));  /* movq 40(%rcx), %rbx */
+    ns_w = (ns_u128)rbx + NS_LD(rcx + (uint64_t)(int64_t)(56)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rbx = (uint64_t)ns_w;  /* addq 56(%rcx), %rbx */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rbx; cf = (ns_t >> ns_n) & 1; rbx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rbx */
+    ns_w = (ns_u128)rbx + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rbx = (uint64_t)ns_w;  /* adcq $0, %rbx */
+    r14 = rax;  /* movq %rax, %r14 */
+    ns_w = (ns_u128)r14 + r10; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* addq %r10, %r14 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r14; cf = (ns_t >> ns_n) & 1; r14 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r14 */
+    ns_w = (ns_u128)r14 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* adcq $0, %r14 */
+    NS_LD(rcx) = r14;  /* movq %r14, (%rcx) */
+    r14 = r11;  /* movq %r11, %r14 */
+    ns_w = (ns_u128)r14 + rbx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* addq %rbx, %r14 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r14; cf = (ns_t >> ns_n) & 1; r14 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r14 */
+    ns_w = (ns_u128)r14 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* adcq $0, %r14 */
+    NS_LD(rcx + (uint64_t)(int64_t)(8)) = r14;  /* movq %r14, 8(%rcx) */
+    r14 = rax;  /* movq %rax, %r14 */
+    ns_w = (ns_u128)r14 - r10; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* subq %r10, %r14 */
+    ns_w = (ns_u128)r14 - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* sbbq $0, %r14 */
+    ns_t = r14 & rsi; cf = 0; zf = ns_t == 0; r14 = ns_t;  /* andq %rsi, %r14 */
+    NS_LD(rcx + (uint64_t)(int64_t)(16)) = r14;  /* movq %r14, 16(%rcx) */
+    r14 = r11;  /* movq %r11, %r14 */
+    ns_w = (ns_u128)r14 - rbx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* subq %rbx, %r14 */
+    ns_w = (ns_u128)r14 - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* sbbq $0, %r14 */
+    ns_t = r14 & rsi; cf = 0; zf = ns_t == 0; r14 = ns_t;  /* andq %rsi, %r14 */
+    NS_LD(rcx + (uint64_t)(int64_t)(24)) = r14;  /* movq %r14, 24(%rcx) */
+    r14 = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %r14 */
+    ns_w = (ns_u128)r14 - NS_LD(rcx + (uint64_t)(int64_t)(48)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* subq 48(%rcx), %r14 */
+    ns_w = (ns_u128)r14 - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* sbbq $0, %r14 */
+    ns_t = r14 & rsi; cf = 0; zf = ns_t == 0; r14 = ns_t;  /* andq %rsi, %r14 */
+    r15 = NS_LD(rcx + (uint64_t)(int64_t)(40));  /* movq 40(%rcx), %r15 */
+    ns_w = (ns_u128)r15 - NS_LD(rcx + (uint64_t)(int64_t)(56)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r15 = (uint64_t)ns_w;  /* subq 56(%rcx), %r15 */
+    ns_w = (ns_u128)r15 - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r15 = (uint64_t)ns_w;  /* sbbq $0, %r15 */
+    ns_t = r15 & rsi; cf = 0; zf = ns_t == 0; r15 = ns_t;  /* andq %rsi, %r15 */
+    rax = r12;  /* movq %r12, %rax */
+    ns_w = (ns_u128)rax + r14; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %r14, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(32)) = rax;  /* movq %rax, 32(%rcx) */
+    rax = r13;  /* movq %r13, %rax */
+    ns_w = (ns_u128)rax + r15; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %r15, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(40)) = rax;  /* movq %rax, 40(%rcx) */
+    rax = r12;  /* movq %r12, %rax */
+    ns_w = (ns_u128)rax - r14; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq %r14, %rax */
+    ns_w = (ns_u128)rax - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* sbbq $0, %rax */
+    ns_t = rax & rsi; cf = 0; zf = ns_t == 0; rax = ns_t;  /* andq %rsi, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(48)) = rax;  /* movq %rax, 48(%rcx) */
+    rax = r13;  /* movq %r13, %rax */
+    ns_w = (ns_u128)rax - r15; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq %r15, %rax */
+    ns_w = (ns_u128)rax - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* sbbq $0, %rax */
+    ns_t = rax & rsi; cf = 0; zf = ns_t == 0; rax = ns_t;  /* andq %rsi, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(56)) = rax;  /* movq %rax, 56(%rcx) */
+    rax = NS_LD(rcx);  /* movq (%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(rcx + (uint64_t)(int64_t)(8)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 8(%rcx) */
+    ns_w = (ns_u128)rax + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rax, %rax */
+    ns_w = (ns_u128)rdx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* adcq %rdx, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rdx; cf = (ns_t >> ns_n) & 1; rdx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rdx */
+    ns_w = (ns_u128)rax + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r11 = rax;  /* movq %rax, %r11 */
+    r10 = NS_LD(rcx);  /* movq (%rcx), %r10 */
+    ns_w = (ns_u128)r10 + NS_LD(rcx + (uint64_t)(int64_t)(8)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* addq 8(%rcx), %r10 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r10; cf = (ns_t >> ns_n) & 1; r10 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r10 */
+    ns_w = (ns_u128)r10 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* adcq $0, %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r10; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } r10 = ns_t;  /* shlq $3, %r10 */
+    rax = NS_LD(rcx);  /* movq (%rcx), %rax */
+    ns_w = (ns_u128)rax - NS_LD(rcx + (uint64_t)(int64_t)(8)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq 8(%rcx), %rax */
+    ns_w = (ns_u128)rax - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* sbbq $0, %rax */
+    ns_t = rax & rsi; cf = 0; zf = ns_t == 0; rax = ns_t;  /* andq %rsi, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)r10; rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r10 = rax;  /* movq %rax, %r10 */
+    NS_LD(rcx) = r10;  /* movq %r10, (%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(8)) = r11;  /* movq %r11, 8(%rcx) */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(16));  /* movq 16(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(rcx + (uint64_t)(int64_t)(24)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 24(%rcx) */
+    ns_w = (ns_u128)rax + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rax, %rax */
+    ns_w = (ns_u128)rdx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* adcq %rdx, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rdx; cf = (ns_t >> ns_n) & 1; rdx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rdx */
+    ns_w = (ns_u128)rax + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r11 = rax;  /* movq %rax, %r11 */
+    r10 = NS_LD(rcx + (uint64_t)(int64_t)(16));  /* movq 16(%rcx), %r10 */
+    ns_w = (ns_u128)r10 + NS_LD(rcx + (uint64_t)(int64_t)(24)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* addq 24(%rcx), %r10 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r10; cf = (ns_t >> ns_n) & 1; r10 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r10 */
+    ns_w = (ns_u128)r10 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* adcq $0, %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r10; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } r10 = ns_t;  /* shlq $3, %r10 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(16));  /* movq 16(%rcx), %rax */
+    ns_w = (ns_u128)rax - NS_LD(rcx + (uint64_t)(int64_t)(24)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq 24(%rcx), %rax */
+    ns_w = (ns_u128)rax - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* sbbq $0, %rax */
+    ns_t = rax & rsi; cf = 0; zf = ns_t == 0; rax = ns_t;  /* andq %rsi, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)r10; rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r10 = rax;  /* movq %rax, %r10 */
+    NS_LD(rcx + (uint64_t)(int64_t)(16)) = r10;  /* movq %r10, 16(%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(24)) = r11;  /* movq %r11, 24(%rcx) */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(rcx + (uint64_t)(int64_t)(40)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 40(%rcx) */
+    ns_w = (ns_u128)rax + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rax, %rax */
+    ns_w = (ns_u128)rdx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* adcq %rdx, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rdx; cf = (ns_t >> ns_n) & 1; rdx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rdx */
+    ns_w = (ns_u128)rax + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r11 = rax;  /* movq %rax, %r11 */
+    r10 = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %r10 */
+    ns_w = (ns_u128)r10 + NS_LD(rcx + (uint64_t)(int64_t)(40)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* addq 40(%rcx), %r10 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r10; cf = (ns_t >> ns_n) & 1; r10 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r10 */
+    ns_w = (ns_u128)r10 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* adcq $0, %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r10; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } r10 = ns_t;  /* shlq $3, %r10 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %rax */
+    ns_w = (ns_u128)rax - NS_LD(rcx + (uint64_t)(int64_t)(40)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq 40(%rcx), %rax */
+    ns_w = (ns_u128)rax - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* sbbq $0, %rax */
+    ns_t = rax & rsi; cf = 0; zf = ns_t == 0; rax = ns_t;  /* andq %rsi, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)r10; rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r10 = rax;  /* movq %rax, %r10 */
+    NS_LD(rcx + (uint64_t)(int64_t)(32)) = r10;  /* movq %r10, 32(%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(40)) = r11;  /* movq %r11, 40(%rcx) */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(48));  /* movq 48(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(rcx + (uint64_t)(int64_t)(56)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 56(%rcx) */
+    ns_w = (ns_u128)rax + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rax, %rax */
+    ns_w = (ns_u128)rdx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* adcq %rdx, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rdx; cf = (ns_t >> ns_n) & 1; rdx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rdx */
+    ns_w = (ns_u128)rax + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r11 = rax;  /* movq %rax, %r11 */
+    r10 = NS_LD(rcx + (uint64_t)(int64_t)(48));  /* movq 48(%rcx), %r10 */
+    ns_w = (ns_u128)r10 + NS_LD(rcx + (uint64_t)(int64_t)(56)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* addq 56(%rcx), %r10 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r10; cf = (ns_t >> ns_n) & 1; r10 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r10 */
+    ns_w = (ns_u128)r10 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* adcq $0, %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r10; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } r10 = ns_t;  /* shlq $3, %r10 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(48));  /* movq 48(%rcx), %rax */
+    ns_w = (ns_u128)rax - NS_LD(rcx + (uint64_t)(int64_t)(56)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq 56(%rcx), %rax */
+    ns_w = (ns_u128)rax - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* sbbq $0, %rax */
+    ns_t = rax & rsi; cf = 0; zf = ns_t == 0; rax = ns_t;  /* andq %rsi, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)r10; rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r10 = rax;  /* movq %rax, %r10 */
+    NS_LD(rcx + (uint64_t)(int64_t)(48)) = r10;  /* movq %r10, 48(%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(56)) = r11;  /* movq %r11, 56(%rcx) */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(16));  /* movq 16(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(8)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 8(%r9) */
+    r11 = rax;  /* movq %rax, %r11 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(24));  /* movq 24(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq (%r9) */
+    ns_w = (ns_u128)r11 + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* addq %rax, %r11 */
+    ns_w = (ns_u128)rbx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rbx = (uint64_t)ns_w;  /* adcq %rdx, %rbx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r11; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } r11 = ns_t;  /* shrq $3, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rbx; cf = (ns_t >> ns_n) & 1; rbx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rbx */
+    ns_w = (ns_u128)r11 + rbx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq %rbx, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r11; cf = (ns_t >> ns_n) & 1; r11 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r11 */
+    ns_w = (ns_u128)r11 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq $0, %r11 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(24));  /* movq 24(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(8)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 8(%r9) */
+    r10 = rax;  /* movq %rax, %r10 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(16));  /* movq 16(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq (%r9) */
+    ns_w = (ns_u128)rax - r10; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq %r10, %rax */
+    ns_w = (ns_u128)rdx - rbx - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq %rbx, %rdx */
+    ns_w = (ns_u128)rdx - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq $0, %rdx */
+    ns_t = rdx & rsi; cf = 0; zf = ns_t == 0; rdx = ns_t;  /* andq %rsi, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(16)) = rax;  /* movq %rax, 16(%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(24)) = r11;  /* movq %r11, 24(%rcx) */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(24)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 24(%r9) */
+    r11 = rax;  /* movq %rax, %r11 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(40));  /* movq 40(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(16)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 16(%r9) */
+    ns_w = (ns_u128)r11 + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* addq %rax, %r11 */
+    ns_w = (ns_u128)rbx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rbx = (uint64_t)ns_w;  /* adcq %rdx, %rbx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r11; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } r11 = ns_t;  /* shrq $3, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rbx; cf = (ns_t >> ns_n) & 1; rbx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rbx */
+    ns_w = (ns_u128)r11 + rbx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq %rbx, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r11; cf = (ns_t >> ns_n) & 1; r11 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r11 */
+    ns_w = (ns_u128)r11 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq $0, %r11 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(40));  /* movq 40(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(24)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 24(%r9) */
+    r10 = rax;  /* movq %rax, %r10 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(16)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 16(%r9) */
+    ns_w = (ns_u128)rax - r10; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq %r10, %rax */
+    ns_w = (ns_u128)rdx - rbx - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq %rbx, %rdx */
+    ns_w = (ns_u128)rdx - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq $0, %rdx */
+    ns_t = rdx & rsi; cf = 0; zf = ns_t == 0; rdx = ns_t;  /* andq %rsi, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(32)) = rax;  /* movq %rax, 32(%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(40)) = r11;  /* movq %r11, 40(%rcx) */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(48));  /* movq 48(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(40)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 40(%r9) */
+    r11 = rax;  /* movq %rax, %r11 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(56));  /* movq 56(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(32)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 32(%r9) */
+    ns_w = (ns_u128)r11 + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* addq %rax, %r11 */
+    ns_w = (ns_u128)rbx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rbx = (uint64_t)ns_w;  /* adcq %rdx, %rbx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r11; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } r11 = ns_t;  /* shrq $3, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rbx; cf = (ns_t >> ns_n) & 1; rbx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rbx */
+    ns_w = (ns_u128)r11 + rbx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq %rbx, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r11; cf = (ns_t >> ns_n) & 1; r11 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r11 */
+    ns_w = (ns_u128)r11 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq $0, %r11 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(56));  /* movq 56(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(40)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 40(%r9) */
+    r10 = rax;  /* movq %rax, %r10 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(48));  /* movq 48(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(32)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 32(%r9) */
+    ns_w = (ns_u128)rax - r10; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq %r10, %rax */
+    ns_w = (ns_u128)rdx - rbx - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq %rbx, %rdx */
+    ns_w = (ns_u128)rdx - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq $0, %rdx */
+    ns_t = rdx & rsi; cf = 0; zf = ns_t == 0; rdx = ns_t;  /* andq %rsi, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(48)) = rax;  /* movq %rax, 48(%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(56)) = r11;  /* movq %r11, 56(%rcx) */
+    rax = NS_LD(rcx);  /* movq (%rcx), %rax */
+    ns_w = (ns_u128)rax + NS_LD(rcx + (uint64_t)(int64_t)(16)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq 16(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r11 = NS_LD(rcx + (uint64_t)(int64_t)(8));  /* movq 8(%rcx), %r11 */
+    ns_w = (ns_u128)r11 + NS_LD(rcx + (uint64_t)(int64_t)(24)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* addq 24(%rcx), %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r11; cf = (ns_t >> ns_n) & 1; r11 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r11 */
+    ns_w = (ns_u128)r11 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq $0, %r11 */
+    r12 = NS_LD(rcx);  /* movq (%rcx), %r12 */
+    ns_w = (ns_u128)r12 - NS_LD(rcx + (uint64_t)(int64_t)(16)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r12 = (uint64_t)ns_w;  /* subq 16(%rcx), %r12 */
+    ns_w = (ns_u128)r12 - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r12 = (uint64_t)ns_w;  /* sbbq $0, %r12 */
+    ns_t = r12 & rsi; cf = 0; zf = ns_t == 0; r12 = ns_t;  /* andq %rsi, %r12 */
+    r13 = NS_LD(rcx + (uint64_t)(int64_t)(8));  /* movq 8(%rcx), %r13 */
+    ns_w = (ns_u128)r13 - NS_LD(rcx + (uint64_t)(int64_t)(24)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r13 = (uint64_t)ns_w;  /* subq 24(%rcx), %r13 */
+    ns_w = (ns_u128)r13 - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r13 = (uint64_t)ns_w;  /* sbbq $0, %r13 */
+    ns_t = r13 & rsi; cf = 0; zf = ns_t == 0; r13 = ns_t;  /* andq %rsi, %r13 */
+    r10 = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %r10 */
+    ns_w = (ns_u128)r10 + NS_LD(rcx + (uint64_t)(int64_t)(48)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* addq 48(%rcx), %r10 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r10; cf = (ns_t >> ns_n) & 1; r10 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r10 */
+    ns_w = (ns_u128)r10 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* adcq $0, %r10 */
+    rbx = NS_LD(rcx + (uint64_t)(int64_t)(40));  /* movq 40(%rcx), %rbx */
+    ns_w = (ns_u128)rbx + NS_LD(rcx + (uint64_t)(int64_t)(56)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rbx = (uint64_t)ns_w;  /* addq 56(%rcx), %rbx */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rbx; cf = (ns_t >> ns_n) & 1; rbx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rbx */
+    ns_w = (ns_u128)rbx + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rbx = (uint64_t)ns_w;  /* adcq $0, %rbx */
+    r14 = rax;  /* movq %rax, %r14 */
+    ns_w = (ns_u128)r14 + r10; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* addq %r10, %r14 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r14; cf = (ns_t >> ns_n) & 1; r14 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r14 */
+    ns_w = (ns_u128)r14 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* adcq $0, %r14 */
+    NS_LD(rcx) = r14;  /* movq %r14, (%rcx) */
+    r14 = r11;  /* movq %r11, %r14 */
+    ns_w = (ns_u128)r14 + rbx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* addq %rbx, %r14 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r14; cf = (ns_t >> ns_n) & 1; r14 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r14 */
+    ns_w = (ns_u128)r14 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* adcq $0, %r14 */
+    NS_LD(rcx + (uint64_t)(int64_t)(8)) = r14;  /* movq %r14, 8(%rcx) */
+    r14 = rax;  /* movq %rax, %r14 */
+    ns_w = (ns_u128)r14 - r10; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* subq %r10, %r14 */
+    ns_w = (ns_u128)r14 - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* sbbq $0, %r14 */
+    ns_t = r14 & rsi; cf = 0; zf = ns_t == 0; r14 = ns_t;  /* andq %rsi, %r14 */
+    NS_LD(rcx + (uint64_t)(int64_t)(16)) = r14;  /* movq %r14, 16(%rcx) */
+    r14 = r11;  /* movq %r11, %r14 */
+    ns_w = (ns_u128)r14 - rbx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* subq %rbx, %r14 */
+    ns_w = (ns_u128)r14 - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* sbbq $0, %r14 */
+    ns_t = r14 & rsi; cf = 0; zf = ns_t == 0; r14 = ns_t;  /* andq %rsi, %r14 */
+    NS_LD(rcx + (uint64_t)(int64_t)(24)) = r14;  /* movq %r14, 24(%rcx) */
+    r14 = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %r14 */
+    ns_w = (ns_u128)r14 - NS_LD(rcx + (uint64_t)(int64_t)(48)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* subq 48(%rcx), %r14 */
+    ns_w = (ns_u128)r14 - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r14 = (uint64_t)ns_w;  /* sbbq $0, %r14 */
+    ns_t = r14 & rsi; cf = 0; zf = ns_t == 0; r14 = ns_t;  /* andq %rsi, %r14 */
+    r15 = NS_LD(rcx + (uint64_t)(int64_t)(40));  /* movq 40(%rcx), %r15 */
+    ns_w = (ns_u128)r15 - NS_LD(rcx + (uint64_t)(int64_t)(56)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r15 = (uint64_t)ns_w;  /* subq 56(%rcx), %r15 */
+    ns_w = (ns_u128)r15 - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r15 = (uint64_t)ns_w;  /* sbbq $0, %r15 */
+    ns_t = r15 & rsi; cf = 0; zf = ns_t == 0; r15 = ns_t;  /* andq %rsi, %r15 */
+    rax = r12;  /* movq %r12, %rax */
+    ns_w = (ns_u128)rax + r14; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %r14, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(32)) = rax;  /* movq %rax, 32(%rcx) */
+    rax = r13;  /* movq %r13, %rax */
+    ns_w = (ns_u128)rax + r15; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %r15, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(40)) = rax;  /* movq %rax, 40(%rcx) */
+    rax = r12;  /* movq %r12, %rax */
+    ns_w = (ns_u128)rax - r14; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq %r14, %rax */
+    ns_w = (ns_u128)rax - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* sbbq $0, %rax */
+    ns_t = rax & rsi; cf = 0; zf = ns_t == 0; rax = ns_t;  /* andq %rsi, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(48)) = rax;  /* movq %rax, 48(%rcx) */
+    rax = r13;  /* movq %r13, %rax */
+    ns_w = (ns_u128)rax - r15; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq %r15, %rax */
+    ns_w = (ns_u128)rax - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* sbbq $0, %rax */
+    ns_t = rax & rsi; cf = 0; zf = ns_t == 0; rax = ns_t;  /* andq %rsi, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(56)) = rax;  /* movq %rax, 56(%rcx) */
+    rax = NS_LD(rcx);  /* movq (%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(rcx + (uint64_t)(int64_t)(8)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 8(%rcx) */
+    ns_w = (ns_u128)rax + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rax, %rax */
+    ns_w = (ns_u128)rdx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* adcq %rdx, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rdx; cf = (ns_t >> ns_n) & 1; rdx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rdx */
+    ns_w = (ns_u128)rax + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r11 = rax;  /* movq %rax, %r11 */
+    r10 = NS_LD(rcx);  /* movq (%rcx), %r10 */
+    ns_w = (ns_u128)r10 + NS_LD(rcx + (uint64_t)(int64_t)(8)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* addq 8(%rcx), %r10 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r10; cf = (ns_t >> ns_n) & 1; r10 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r10 */
+    ns_w = (ns_u128)r10 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* adcq $0, %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r10; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } r10 = ns_t;  /* shlq $3, %r10 */
+    rax = NS_LD(rcx);  /* movq (%rcx), %rax */
+    ns_w = (ns_u128)rax - NS_LD(rcx + (uint64_t)(int64_t)(8)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq 8(%rcx), %rax */
+    ns_w = (ns_u128)rax - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* sbbq $0, %rax */
+    ns_t = rax & rsi; cf = 0; zf = ns_t == 0; rax = ns_t;  /* andq %rsi, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)r10; rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r10 = rax;  /* movq %rax, %r10 */
+    NS_LD(rcx) = r10;  /* movq %r10, (%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(8)) = r11;  /* movq %r11, 8(%rcx) */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(16));  /* movq 16(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(rcx + (uint64_t)(int64_t)(24)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 24(%rcx) */
+    ns_w = (ns_u128)rax + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rax, %rax */
+    ns_w = (ns_u128)rdx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* adcq %rdx, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rdx; cf = (ns_t >> ns_n) & 1; rdx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rdx */
+    ns_w = (ns_u128)rax + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r11 = rax;  /* movq %rax, %r11 */
+    r10 = NS_LD(rcx + (uint64_t)(int64_t)(16));  /* movq 16(%rcx), %r10 */
+    ns_w = (ns_u128)r10 + NS_LD(rcx + (uint64_t)(int64_t)(24)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* addq 24(%rcx), %r10 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r10; cf = (ns_t >> ns_n) & 1; r10 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r10 */
+    ns_w = (ns_u128)r10 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* adcq $0, %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r10; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } r10 = ns_t;  /* shlq $3, %r10 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(16));  /* movq 16(%rcx), %rax */
+    ns_w = (ns_u128)rax - NS_LD(rcx + (uint64_t)(int64_t)(24)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq 24(%rcx), %rax */
+    ns_w = (ns_u128)rax - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* sbbq $0, %rax */
+    ns_t = rax & rsi; cf = 0; zf = ns_t == 0; rax = ns_t;  /* andq %rsi, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)r10; rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r10 = rax;  /* movq %rax, %r10 */
+    NS_LD(rcx + (uint64_t)(int64_t)(16)) = r10;  /* movq %r10, 16(%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(24)) = r11;  /* movq %r11, 24(%rcx) */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(rcx + (uint64_t)(int64_t)(40)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 40(%rcx) */
+    ns_w = (ns_u128)rax + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rax, %rax */
+    ns_w = (ns_u128)rdx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* adcq %rdx, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rdx; cf = (ns_t >> ns_n) & 1; rdx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rdx */
+    ns_w = (ns_u128)rax + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r11 = rax;  /* movq %rax, %r11 */
+    r10 = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %r10 */
+    ns_w = (ns_u128)r10 + NS_LD(rcx + (uint64_t)(int64_t)(40)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* addq 40(%rcx), %r10 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r10; cf = (ns_t >> ns_n) & 1; r10 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r10 */
+    ns_w = (ns_u128)r10 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* adcq $0, %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r10; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } r10 = ns_t;  /* shlq $3, %r10 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %rax */
+    ns_w = (ns_u128)rax - NS_LD(rcx + (uint64_t)(int64_t)(40)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq 40(%rcx), %rax */
+    ns_w = (ns_u128)rax - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* sbbq $0, %rax */
+    ns_t = rax & rsi; cf = 0; zf = ns_t == 0; rax = ns_t;  /* andq %rsi, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)r10; rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r10 = rax;  /* movq %rax, %r10 */
+    NS_LD(rcx + (uint64_t)(int64_t)(32)) = r10;  /* movq %r10, 32(%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(40)) = r11;  /* movq %r11, 40(%rcx) */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(48));  /* movq 48(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(rcx + (uint64_t)(int64_t)(56)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 56(%rcx) */
+    ns_w = (ns_u128)rax + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rax, %rax */
+    ns_w = (ns_u128)rdx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* adcq %rdx, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rdx; cf = (ns_t >> ns_n) & 1; rdx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rdx */
+    ns_w = (ns_u128)rax + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r11 = rax;  /* movq %rax, %r11 */
+    r10 = NS_LD(rcx + (uint64_t)(int64_t)(48));  /* movq 48(%rcx), %r10 */
+    ns_w = (ns_u128)r10 + NS_LD(rcx + (uint64_t)(int64_t)(56)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* addq 56(%rcx), %r10 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r10; cf = (ns_t >> ns_n) & 1; r10 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r10 */
+    ns_w = (ns_u128)r10 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r10 = (uint64_t)ns_w;  /* adcq $0, %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r10; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } r10 = ns_t;  /* shlq $3, %r10 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(48));  /* movq 48(%rcx), %rax */
+    ns_w = (ns_u128)rax - NS_LD(rcx + (uint64_t)(int64_t)(56)); cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq 56(%rcx), %rax */
+    ns_w = (ns_u128)rax - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* sbbq $0, %rax */
+    ns_t = rax & rsi; cf = 0; zf = ns_t == 0; rax = ns_t;  /* andq %rsi, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)r10; rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq %r10 */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    r10 = rax;  /* movq %rax, %r10 */
+    NS_LD(rcx + (uint64_t)(int64_t)(48)) = r10;  /* movq %r10, 48(%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(56)) = r11;  /* movq %r11, 56(%rcx) */
+    rax = NS_LD(rcx);  /* movq (%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(56)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 56(%r9) */
+    r11 = rax;  /* movq %rax, %r11 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(8));  /* movq 8(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(48)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 48(%r9) */
+    ns_w = (ns_u128)r11 + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* addq %rax, %r11 */
+    ns_w = (ns_u128)rbx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rbx = (uint64_t)ns_w;  /* adcq %rdx, %rbx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r11; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } r11 = ns_t;  /* shrq $3, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rbx; cf = (ns_t >> ns_n) & 1; rbx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rbx */
+    ns_w = (ns_u128)r11 + rbx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq %rbx, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r11; cf = (ns_t >> ns_n) & 1; r11 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r11 */
+    ns_w = (ns_u128)r11 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq $0, %r11 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(8));  /* movq 8(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(56)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 56(%r9) */
+    r10 = rax;  /* movq %rax, %r10 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx);  /* movq (%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(48)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 48(%r9) */
+    ns_w = (ns_u128)rax - r10; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq %r10, %rax */
+    ns_w = (ns_u128)rdx - rbx - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq %rbx, %rdx */
+    ns_w = (ns_u128)rdx - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq $0, %rdx */
+    ns_t = rdx & rsi; cf = 0; zf = ns_t == 0; rdx = ns_t;  /* andq %rsi, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    NS_LD(rcx) = rax;  /* movq %rax, (%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(8)) = r11;  /* movq %r11, 8(%rcx) */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(16));  /* movq 16(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(72)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 72(%r9) */
+    r11 = rax;  /* movq %rax, %r11 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(24));  /* movq 24(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(64)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 64(%r9) */
+    ns_w = (ns_u128)r11 + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* addq %rax, %r11 */
+    ns_w = (ns_u128)rbx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rbx = (uint64_t)ns_w;  /* adcq %rdx, %rbx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r11; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } r11 = ns_t;  /* shrq $3, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rbx; cf = (ns_t >> ns_n) & 1; rbx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rbx */
+    ns_w = (ns_u128)r11 + rbx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq %rbx, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r11; cf = (ns_t >> ns_n) & 1; r11 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r11 */
+    ns_w = (ns_u128)r11 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq $0, %r11 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(24));  /* movq 24(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(72)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 72(%r9) */
+    r10 = rax;  /* movq %rax, %r10 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(16));  /* movq 16(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(64)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 64(%r9) */
+    ns_w = (ns_u128)rax - r10; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq %r10, %rax */
+    ns_w = (ns_u128)rdx - rbx - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq %rbx, %rdx */
+    ns_w = (ns_u128)rdx - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq $0, %rdx */
+    ns_t = rdx & rsi; cf = 0; zf = ns_t == 0; rdx = ns_t;  /* andq %rsi, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(16)) = rax;  /* movq %rax, 16(%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(24)) = r11;  /* movq %r11, 24(%rcx) */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(88)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 88(%r9) */
+    r11 = rax;  /* movq %rax, %r11 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(40));  /* movq 40(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(80)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 80(%r9) */
+    ns_w = (ns_u128)r11 + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* addq %rax, %r11 */
+    ns_w = (ns_u128)rbx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rbx = (uint64_t)ns_w;  /* adcq %rdx, %rbx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r11; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } r11 = ns_t;  /* shrq $3, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rbx; cf = (ns_t >> ns_n) & 1; rbx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rbx */
+    ns_w = (ns_u128)r11 + rbx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq %rbx, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r11; cf = (ns_t >> ns_n) & 1; r11 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r11 */
+    ns_w = (ns_u128)r11 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq $0, %r11 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(40));  /* movq 40(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(88)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 88(%r9) */
+    r10 = rax;  /* movq %rax, %r10 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(32));  /* movq 32(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(80)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 80(%r9) */
+    ns_w = (ns_u128)rax - r10; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq %r10, %rax */
+    ns_w = (ns_u128)rdx - rbx - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq %rbx, %rdx */
+    ns_w = (ns_u128)rdx - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq $0, %rdx */
+    ns_t = rdx & rsi; cf = 0; zf = ns_t == 0; rdx = ns_t;  /* andq %rsi, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(32)) = rax;  /* movq %rax, 32(%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(40)) = r11;  /* movq %r11, 40(%rcx) */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(48));  /* movq 48(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(104)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 104(%r9) */
+    r11 = rax;  /* movq %rax, %r11 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(56));  /* movq 56(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(96)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 96(%r9) */
+    ns_w = (ns_u128)r11 + rax; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* addq %rax, %r11 */
+    ns_w = (ns_u128)rbx + rdx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rbx = (uint64_t)ns_w;  /* adcq %rdx, %rbx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = r11; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } r11 = ns_t;  /* shrq $3, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rbx; cf = (ns_t >> ns_n) & 1; rbx = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rbx */
+    ns_w = (ns_u128)r11 + rbx + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq %rbx, %r11 */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = r11; cf = (ns_t >> ns_n) & 1; r11 = ns_t & ~(1ULL << ns_n);  /* btrq $61, %r11 */
+    ns_w = (ns_u128)r11 + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; r11 = (uint64_t)ns_w;  /* adcq $0, %r11 */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(56));  /* movq 56(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(104)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 104(%r9) */
+    r10 = rax;  /* movq %rax, %r10 */
+    rbx = rdx;  /* movq %rdx, %rbx */
+    rax = NS_LD(rcx + (uint64_t)(int64_t)(48));  /* movq 48(%rcx), %rax */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (64 - ns_n)) & 1; ns_t = (ns_t << ns_n) & 0xffffffffffffffffULL; zf = ns_t == 0; } rax = ns_t;  /* shlq $3, %rax */
+    ns_w = (ns_u128)rax * (ns_u128)NS_LD(r9 + (uint64_t)(int64_t)(96)); rax = (uint64_t)ns_w; rdx = (uint64_t)(ns_w >> 64); cf = rdx != 0;  /* mulq 96(%r9) */
+    ns_w = (ns_u128)rax - r10; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* subq %r10, %rax */
+    ns_w = (ns_u128)rdx - rbx - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq %rbx, %rdx */
+    ns_w = (ns_u128)rdx - (uint64_t)(0) - cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rdx = (uint64_t)ns_w;  /* sbbq $0, %rdx */
+    ns_t = rdx & rsi; cf = 0; zf = ns_t == 0; rdx = ns_t;  /* andq %rsi, %rdx */
+    ns_n = (unsigned)((uint64_t)(3)) & 63; ns_t = rax; if (ns_n) { cf = (ns_t >> (ns_n - 1)) & 1; ns_t >>= ns_n; zf = ns_t == 0; } rax = ns_t;  /* shrq $3, %rax */
+    ns_w = (ns_u128)rax + rdx; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* addq %rdx, %rax */
+    ns_n = (unsigned)((uint64_t)(61)) & 63; ns_t = rax; cf = (ns_t >> ns_n) & 1; rax = ns_t & ~(1ULL << ns_n);  /* btrq $61, %rax */
+    ns_w = (ns_u128)rax + (uint64_t)(0) + cf; cf = (unsigned)(ns_w >> 64) & 1; zf = (uint64_t)ns_w == 0; rax = (uint64_t)ns_w;  /* adcq $0, %rax */
+    NS_LD(rcx + (uint64_t)(int64_t)(48)) = rax;  /* movq %rax, 48(%rcx) */
+    NS_LD(rcx + (uint64_t)(int64_t)(56)) = r11;  /* movq %r11, 56(%rcx) */
+    r15 = ns_stack[--ns_sp];  /* popq %r15 */
+    r14 = ns_stack[--ns_sp];  /* popq %r14 */
+    r13 = ns_stack[--ns_sp];  /* popq %r13 */
+    r12 = ns_stack[--ns_sp];  /* popq %r12 */
+    rbx = ns_stack[--ns_sp];  /* popq %rbx */
+    NS_RETURN;  /* ret */
+#undef NS_RETURN
+}

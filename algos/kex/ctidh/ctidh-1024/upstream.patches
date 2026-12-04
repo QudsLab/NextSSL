@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: qbatch-vla
+why: zero-length variable length array when Plen is 0 (undefined behaviour, found by UBSan); never accessed
+file: upstream/src/mont.c
+count: 1
+find:     proj Qbatch[Plen];
+replace:     proj Qbatch[Plen > 0 ? Plen : 1];
+patch: psum-vla
+why: zero-length variable length array when Plen is 0 (undefined behaviour, found by UBSan); never accessed
+file: upstream/src/mont.c
+count: 1
+find:     fp Psum[Plen], Pdif[Plen];
+replace:     fp Psum[Plen > 0 ? Plen : 1], Pdif[Plen > 0 ? Plen : 1];

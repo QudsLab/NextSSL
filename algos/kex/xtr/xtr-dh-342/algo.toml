@@ -1,0 +1,21 @@
+id        = "xtr-dh-342"
+kind      = "kex"
+category  = "kex"
+family    = "xtr"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/weidai11/cryptopp", commit = "5873a73a231c95771f5bbf3466a484952fb22780", license = "BSL-1.0", files = ["authenc.h", "cbcmac.h", "ccm.h", "channels.h", "cmac.h", "cpu.cpp", "dll.cpp", "dll.h", "dsa.h", "emsa2.h", "files.h", "gcm.h", "hashfwd.h", "hrtimer.cpp", "oaep.cpp", "oaep.h", "osrng.cpp", "pkcspad.h", "primetab.cpp", "pssr.h", "rdtables.cpp", "rsa.h", "rw.h", "skipjack.h", "aes.h", "algebra.cpp", "algebra.h", "algparam.h", "allocate.h", "argnames.h", "asn.h", "basecode.h", "config.h", "config_align.h", "config_asm.h", "config_cpu.h", "config_cxx.h", "config_dll.h", "config_int.h", "config_misc.h", "config_ns.h", "config_os.h", "config_ver.h", "cpu.h", "cryptlib.h", "des.h", "dh.h", "drbg.h", "ec2n.h", "eccrypto.cpp", "eccrypto.h", "ecp.h", "ecpoint.h", "eprecomp.cpp", "eprecomp.h", "fhmqv.h", "filters.h", "fips140.h", "fltrimpl.h", "gf2n.h", "gfpcrypt.h", "hex.h", "hkdf.h", "hmac.h", "hmqv.h", "hrtimer.h", "integer.h", "iterhash.h", "mdc.h", "misc.h", "modarith.h", "modes.h", "modexppc.h", "mqueue.h", "mqv.h", "nbtheory.h", "oids.h", "osrng.h", "ossig.h", "pch.h", "pubkey.h", "queue.h", "randpool.h", "rijndael.h", "rng.h", "secblock.h", "secblockfwd.h", "seckey.h", "sha.h", "simple.h", "smartptr.h", "stdcpp.h", "strciphr.cpp", "strciphr.h", "trap.h", "words.h", "algparam.cpp", "allocate.cpp", "asn.cpp", "basecode.cpp", "cryptlib.cpp", "des.cpp", "dh.cpp", "ec2n.cpp", "ecp.cpp", "filters.cpp", "fips140.cpp", "gf2n.cpp", "gfpcrypt.cpp", "hex.cpp", "hmac.cpp", "integer.cpp", "iterhash.cpp", "misc.cpp", "modes.cpp", "mqueue.cpp", "mqv.cpp", "nbtheory.cpp", "pubkey.cpp", "queue.cpp", "randpool.cpp", "rijndael.cpp", "rng.cpp", "sha.cpp", "simple.cpp", "xtrcrypt.cpp", "xtrcrypt.h", "xtr.h", "xtr.cpp", "LICENSE"] }
+# Crypto++ XTR Diffie-Hellman over the parameters of Crypto++'s xtrdh342.dat; sources built as in kex/ecdh/ecdh-sect163k1. The sizes come from the parameters at run time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 86
+sk = 29
+ss = 86
+seed = 48

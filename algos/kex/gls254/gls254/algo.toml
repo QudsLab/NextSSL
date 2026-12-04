@@ -1,0 +1,22 @@
+id        = "gls254"
+kind      = "kex"
+category  = "kex"
+family    = "gls254"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/LICENSE.txt", "ref/api.h", "ref/curves.incl", "ref/dh.c", "ref/ec.incl", "ref/gls254.h", "ref/low.incl", "ref/scmul.incl", "ref/tables.h", "LICENSE"] }
+
+# Variant wired: ref (SUPERCOP crypto_dh/gls254). Randomness comes from the caller's entropy source (shim.c).
+# No vectors replayed (SUPERCOP ships a checksum only): tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 64
+sk = 32
+ss = 64
+seed = 0

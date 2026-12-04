@@ -1,0 +1,5 @@
+{
+ "algorithm": "ecdh-gc512c",
+ "vectors": [],
+ "note": "no published ECC CDH vector for this curve collected yet"
+}

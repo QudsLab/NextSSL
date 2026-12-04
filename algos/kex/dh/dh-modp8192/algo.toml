@@ -1,0 +1,22 @@
+id        = "dh-modp8192"
+kind      = "kex"
+category  = "kex"
+family    = "dh"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 3526 group 18", "NIST SP 800-56A Rev. 3 (FFC DH, safe-prime groups)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/randombit/botan", commit = "ed2948428f5dfcd893e251d0ba44954b135756cf", license = "BSD-2-Clause", files = ["botan_all.cpp", "botan_all.h", "LICENSE"] }
+# Botan 3.14.1 DH over the named group modp/ietf/8192 (amalgamation from the upstream configure.py, see upstream/ORIGIN.md).
+# Seeded keygen via Botan's HMAC_DRBG(SHA-512); raw shared secret (the safe layer feeds it to a KDF). Not compiled yet.
+# KAT: NIST CAVP KAS-FFC-SSC vectors for this safe-prime group not fetched yet: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 1024
+sk   = 1024
+ss   = 1024
+seed = 48

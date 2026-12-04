@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: smu-x86-name
+why: the x86-64 assembly macro is used only on x86-64; compat/ns_smu.h selects it or the C version
+file: upstream/ref/smu.h
+count: 1
+find: #define smu_sum_192(c0, c1, c2, a0, a1, a2)\
+replace: #define ns_x86_smu_sum_192(c0, c1, c2, a0, a1, a2)\

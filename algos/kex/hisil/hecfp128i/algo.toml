@@ -1,0 +1,22 @@
+id        = "hecfp128i"
+kind      = "kex"
+category  = "kex"
+family    = "hisil"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["var/README.txt", "var/_config.h", "var/_core.h", "var/api.h", "var/architectures", "var/base.h", "var/constants.h", "var/divisor.c", "var/divisor_aadd.S", "var/divisor_add.s", "var/divisor_dbl.s", "var/divisor_dbl_a2is0_a3is0.s", "var/divisor_madd.s", "var/finite128.h", "var/fp_2e128mc.s", "var/fp_2e128mc_x8664.c", "var/fpx.c", "var/fpx.h", "var/smul.c", "var/test.c", "var/testbox.h", "LICENSE"] }
+
+# x86-64 assembly translated to portable C (see upstream/ORIGIN.md for the proof). Vectors come from the
+# upstream assembly build. No timing-safety claim; the upstream does not validate public keys.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 64
+sk = 32
+ss = 64
+seed = 0

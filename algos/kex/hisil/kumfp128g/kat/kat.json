@@ -1,0 +1,43 @@
+{
+  "algorithm": "kumfp128g",
+  "replay": "registry",
+  "source": "recorded from the upstream x86-64 assembly build (SUPERCOP 9a44c3e619632d14); not published vectors",
+  "vectors": [
+    {
+      "id": "asm-0-a",
+      "sk_hex": "815c907524a63d30d8b4d63ca6f0fd42f475c3f5b573794ba49fce4404e39011",
+      "peer_pk_hex": "a10b64e3487f76a2287b20c41cc7434b3f3c6523cbfe923d9aff49086c5509c9f61b14a631c350d5fc784fc18b08262d",
+      "ss_hex": "388823a5c165bc7a53b903540fc597124b349f5aca96832044ce1f7d41e35f4df02375c336df9fee7ca6b1719be0355f"
+    },
+    {
+      "id": "asm-0-b",
+      "sk_hex": "48eb59232e20b73860aa1926dece32f00d5b8c1414ccfe4068d49c4a1df5c61a",
+      "peer_pk_hex": "7276026accab6615dfa9ac9b0c92eb60f1f90f86cdef2098fb203c93fdfb667cd72fe00bb45ca9d1d8c16832d5436f44",
+      "ss_hex": "388823a5c165bc7a53b903540fc597124b349f5aca96832044ce1f7d41e35f4df02375c336df9fee7ca6b1719be0355f"
+    },
+    {
+      "id": "asm-1-a",
+      "sk_hex": "25e127919ba61757ac92ef2686c26df25559d3d7b2f37ef32f55162d0313b317",
+      "peer_pk_hex": "1338574b20eb08d0f59b8adc4e93d2e8837f2532b92bacc71956ddebcfb6da33ccc942b6ef768815dec1e8542f4db61d",
+      "ss_hex": "99cb6365ca651679878af4d7270582616baaf38fac4072d5b4655b619ffa7c23c58e864d66c20a87de1a7149246dfe52"
+    },
+    {
+      "id": "asm-1-b",
+      "sk_hex": "4b4ee2d027ce686e28edf96535921b3880f914364b32717a4f58143ecf897d1d",
+      "peer_pk_hex": "2ae6228a07be36b9773ead9dff2deb410c704f08317893a13c59d7234c9764a34885463702e1fa1f724f85e303b3a317",
+      "ss_hex": "99cb6365ca651679878af4d7270582616baaf38fac4072d5b4655b619ffa7c23c58e864d66c20a87de1a7149246dfe52"
+    },
+    {
+      "id": "asm-2-a",
+      "sk_hex": "90f2d129a4bc572fd66adf0c3eb9c89173fd61bd27b952218ddd75bf1aba931a",
+      "peer_pk_hex": "98a174040bfda5814b34441a69b1ba7c6b719b542a5a62f27ef86a236ff05778a4f8640bb008b9fff6aec3dde7072f10",
+      "ss_hex": "08d848ab3f0d16511e158c6d7dc284e3cf635188ed38ff51f58388c24102c6fd88c3896ac6bfdacbcd6c1307f4a9fbd3"
+    },
+    {
+      "id": "asm-2-b",
+      "sk_hex": "27769ef583ed8d10aa41f146de4f13bf3ee0a0afe8a42ea2c04c04266e4de21a",
+      "peer_pk_hex": "ea2603f6f911dc3975f66f65b8e97b95fff9a780f1bf20be7afd9f4726ed9ab6a4d7973df7b879986ba62493b5083056",
+      "ss_hex": "08d848ab3f0d16511e158c6d7dc284e3cf635188ed38ff51f58388c24102c6fd88c3896ac6bfdacbcd6c1307f4a9fbd3"
+    }
+  ]
+}

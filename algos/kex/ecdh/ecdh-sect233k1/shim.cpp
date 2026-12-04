@@ -1,0 +1,42 @@
+// NextSSL adapter (not upstream code). Crypto++ ECDH over the binary curve sect233k1 (EC2N, ASN1::sect233k1()).
+// Owns Crypto++ objects behind an extern "C" surface; every C++ exception is caught, nothing unwinds into Rust.
+// Seeded keygen: Crypto++'s HMAC_DRBG<SHA256> instantiated with the caller's seed drives the key generation.
+// The namespace is renamed by the build (-DCryptoPP=nextssl_ecdh_sect233k1_CryptoPP).
+#include "eccrypto.h"
+#include "ec2n.h"
+#include "oids.h"
+#include "drbg.h"
+#include "sha.h"
+#include "secblock.h"
+#include <cstring>
+
+using namespace CryptoPP;
+
+static ECDH<EC2N>::Domain domain() { return ECDH<EC2N>::Domain(ASN1::sect233k1()); }
+
+extern "C" int nextssl__ecdh_sect233k1__keygen(const unsigned char *seed, size_t seedlen, unsigned char *sk, size_t sklen,
+                                     unsigned char *pk, size_t pklen) {
+    try {
+        ECDH<EC2N>::Domain dh = domain();
+        if (dh.PrivateKeyLength() != sklen || dh.PublicKeyLength() != pklen || seedlen < 32) return -1;
+        HMAC_DRBG<SHA256, 128 / 8, 440 / 8> drbg(seed, seedlen);
+        dh.GenerateKeyPair(drbg, sk, pk);
+        return 0;
+    } catch (...) {
+        return -1;
+    }
+}
+
+extern "C" int nextssl__ecdh_sect233k1__agree(const unsigned char *sk, size_t sklen, const unsigned char *peer, size_t peerlen,
+                                    unsigned char *ss, size_t sslen) {
+    try {
+        ECDH<EC2N>::Domain dh = domain();
+        if (dh.PrivateKeyLength() != sklen || dh.PublicKeyLength() != peerlen || dh.AgreedValueLength() != sslen) return -1;
+        if (!dh.Agree(ss, sk, peer, true)) return -1;
+        unsigned char acc = 0;
+        for (size_t i = 0; i < sslen; i++) acc |= ss[i];
+        return acc == 0 ? -1 : 0;
+    } catch (...) {
+        return -1;
+    }
+}

@@ -1,0 +1,5 @@
+{
+ "algorithm": "ecdh-sect163k1",
+ "vectors": [],
+ "note": "NIST CAVP ECC CDH vectors not fetched yet"
+}

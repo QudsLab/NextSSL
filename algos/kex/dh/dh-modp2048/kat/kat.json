@@ -1,0 +1,5 @@
+{
+ "algorithm": "dh-modp2048",
+ "vectors": [],
+ "note": "NIST CAVP KAS-FFC-SSC vectors not fetched yet"
+}

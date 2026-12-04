@@ -1,0 +1,43 @@
+{
+  "algorithm": "prjfp128bk",
+  "replay": "registry",
+  "source": "recorded from the upstream x86-64 assembly build (SUPERCOP 9a44c3e619632d14); not published vectors",
+  "vectors": [
+    {
+      "id": "asm-0-a",
+      "sk_hex": "815c907524a63d30d8b4d63ca6f0fd42f475c3f5b573794ba49fce4404e39003",
+      "peer_pk_hex": "0175a45bc40640a255dbfd42de867b83ca065e5627ebcf1795c1d64b95c57f2884e62026a90a7d7c6711cb3dc1e768a3b5d0ca762e9756454f07e3847d5cac9b",
+      "ss_hex": "93896f4ae5d027f2be53cd15ae577df4d935b982e9817d6590ac4397c261c868834fa84ec5b0a6a7a7f3dbe122699113c8fc0f56c197b71f01afd6e5fdf78027"
+    },
+    {
+      "id": "asm-0-b",
+      "sk_hex": "48eb59232e20b73860aa1926dece32f00d5b8c1414ccfe4068d49c4a1df5c602",
+      "peer_pk_hex": "f832ea8837e88dbbef4840136bf5b68448b762101c21225f883536897cac2f52e679184871d95ca112ac13453f2a97786999a679ee837fe6b22c22346684fefe",
+      "ss_hex": "93896f4ae5d027f2be53cd15ae577df4d935b982e9817d6590ac4397c261c868834fa84ec5b0a6a7a7f3dbe122699113c8fc0f56c197b71f01afd6e5fdf78027"
+    },
+    {
+      "id": "asm-1-a",
+      "sk_hex": "25e127919ba61757ac92ef2686c26df25559d3d7b2f37ef32f55162d0313b303",
+      "peer_pk_hex": "2fb4c65f41f378bfafada1d49477a5c540b294c96cfb43f4264b66b00f37e5e3376e3f678aa00ccc84767fa0609cad2cd537f8b8ee45e24685fdde2a9fa94f52",
+      "ss_hex": "3dd98fb84c366517cc5b7efaca71a36497409506a1ed51171750bb9e36b5d0647d9e8d368807c4de57efc11411a43c4b3429e2e12e38790d5c4c2eb2f432756b"
+    },
+    {
+      "id": "asm-1-b",
+      "sk_hex": "4b4ee2d027ce686e28edf96535921b3880f914364b32717a4f58143ecf897d03",
+      "peer_pk_hex": "f59db5a243f320532f4305e3188deeb16d84c429e9a3d13d7cbefbfebd5450d057a4564468b3a81fbf89172b1dbb1b769bb890f11cfffc159a151b13949c8233",
+      "ss_hex": "3dd98fb84c366517cc5b7efaca71a36497409506a1ed51171750bb9e36b5d0647d9e8d368807c4de57efc11411a43c4b3429e2e12e38790d5c4c2eb2f432756b"
+    },
+    {
+      "id": "asm-2-a",
+      "sk_hex": "90f2d129a4bc572fd66adf0c3eb9c89173fd61bd27b952218ddd75bf1aba9302",
+      "peer_pk_hex": "0f4586091ac9d5b80e3125305f63cc6c077144e32cffaed9c4b2d033d8ab0dcbf50794421cd246b3041b54f58f77ef26c0542d62a5223a954f4b6039d2010b94",
+      "ss_hex": "7fae05ba85c2de403efaebcdf8f1b389b3b078889a0a017f939a7952ccf2fa4d73600c7d0d8f16607297f5bc3cc46da10679f2f0e13db379ca53c440f026db5c"
+    },
+    {
+      "id": "asm-2-b",
+      "sk_hex": "27769ef583ed8d10aa41f146de4f13bf3ee0a0afe8a42ea2c04c04266e4de202",
+      "peer_pk_hex": "1bd5d8aad4d8983793eecd13382bffcb21df4a573ed7ee580d91d57e32d935c99653a8c2f2b250526b9e166e74ae1553f39a6278bbb2dce903e899fe9783e4c2",
+      "ss_hex": "7fae05ba85c2de403efaebcdf8f1b389b3b078889a0a017f939a7952ccf2fa4d73600c7d0d8f16607297f5bc3cc46da10679f2f0e13db379ca53c440f026db5c"
+    }
+  ]
+}

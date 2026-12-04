@@ -1,0 +1,22 @@
+id        = "k298"
+kind      = "kex"
+category  = "kex"
+family    = "k298"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/dh.c", "ref/eca.h", "ref/ffa.h", "ref/lib.h", "ref/msq_04.h", "ref/msq_08.h", "ref/msq_16.h", "ref/msq_33.h", "ref/msq_74.h", "ref/smu.h", "LICENSE"] }
+
+# Variant wired: ref (SUPERCOP crypto_dh/k298). Randomness comes from the caller's entropy source (shim.c).
+# No vectors replayed (SUPERCOP ships a checksum only): tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 96
+sk = 32
+ss = 48
+seed = 0

@@ -1,0 +1,22 @@
+id        = "ctidh-511"
+kind      = "kex"
+category  = "kex"
+family    = "ctidh"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://codeberg.org/vula/highctidh", commit = "15e284352a9db95838744cbfe9fe7c570b262d17", license = "LicenseRef-PD-2", files = ["src/crypto_classify.c", "src/crypto_declassify.c", "src/csidh.c", "src/elligator.c", "src/fiat_p511.c", "src/fp2fiat.c", "src/fp_inv511.c", "src/fp_sqrt511.c", "src/int32_sort.c", "src/mont.c", "src/poly.c", "src/primes511.c", "src/random.c", "src/skgen.c", "src/steps.c", "src/steps_untuned.c", "src/validate.c", "src/annotations.h", "src/binding1024.h", "src/binding2048.h", "src/binding511.h", "src/binding512.h", "src/cgo.h", "src/cpucycles.h", "src/crypto_classify.h", "src/crypto_classify_namespace.h", "src/crypto_declassify.h", "src/crypto_declassify_namespace.h", "src/csidh.h", "src/csidh_all_clearnamespaces.h", "src/csidh_namespace.h", "src/elligator.h", "src/elligator_namespace.h", "src/fiat_p1024.h", "src/fiat_p2048.h", "src/fiat_p511.h", "src/fiat_p512.h", "src/fp.h", "src/fp_namespace.h", "src/highctidh.h", "src/highctidh_macros.h", "src/int32_minmax.h", "src/int32_sort.h", "src/int32mask.h", "src/int64mask.h", "src/mont.h", "src/mont_namespace.h", "src/naidne.h", "src/poly.h", "src/poly_namespace.h", "src/primes.h", "src/primes_namespace.h", "src/proj.h", "src/random.h", "src/random_namespace.h", "src/randombytes.h", "src/steps.h", "src/steps_namespace.h", "src/uintbig.h", "src/uintbig_namespace.h", "src/int32_sort_x86.c", "LICENSE"] }
+
+# CTIDH-511, portable fiat-crypto backend. The group action draws randomness: use agree_with_rng.
+# Published vectors of the same commit are replayed (shared secret, both directions).
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 64
+sk = 74
+ss = 64
+seed = 0

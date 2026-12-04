@@ -1,0 +1,22 @@
+id        = "ecfp256i"
+kind      = "kex"
+category  = "kex"
+family    = "hisil"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["var/README.txt", "var/_config.h", "var/_core.h", "var/alloc.c", "var/api.h", "var/architectures", "var/array_lo.c", "var/crympix.h", "var/ec_fp_256i.c", "var/ec_fp_256i.h", "var/error.c", "var/finite.h", "var/finite256.h", "var/fp_256x8664.c", "var/fp_256x8664.h", "var/implementors", "var/integer_hi_stack.c", "var/integer_lo.c", "var/io.c", "var/kernel.h", "var/multiprecision.h", "var/multiprecision256.h", "var/rand.c", "var/testbox.h", "var/try_ec_fp_256i.c", "LICENSE"] }
+
+# x86-64 assembly translated to portable C (see upstream/ORIGIN.md for the proof). Vectors come from the
+# upstream assembly build. No timing-safety claim; the upstream does not validate public keys.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 96
+sk = 32
+ss = 32
+seed = 0

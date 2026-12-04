@@ -1,0 +1,14 @@
+kum_fp_dbl_2e064mce2_g_x8664_asm
+kum_fp_dbladd_2e064mce2_g_x8664_asm
+fp_cpy_2e064mc_x8664_asm
+fp_st1_2e064mc_x8664_asm
+fp_neg_2e064mc_x8664_asm
+fp_add_2e064mc_x8664_asm
+fp_mul_2e064mc_x8664_asm
+fp_sqr_2e064mc_x8664_asm
+fp_cpy_2e064mce2_x8664
+fp_st1_2e064mce2_x8664
+fp_neg_2e064mce2_x8664
+fp_cjg_2e064mce2_x8664
+fp_mld_2e064mce2_x8664
+fp_mul_2e064mce2_x8664
