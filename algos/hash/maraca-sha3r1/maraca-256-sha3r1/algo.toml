@@ -1,0 +1,22 @@
+id        = "maraca-256-sha3r1"
+kind      = "hash"
+category  = "hash"
+family    = "maraca-sha3r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "http://burtleburtle.net/bob/crypto/maraca/", sha256 = "4bb8a8d61f53290185f3dced635a7ce89b7f9c57864c387358397841de942975", license = "NOASSERTION", files = ["Maraca/reference.c", "Maraca/reference.h", "LICENSE"] }
+
+# SHA-3 competition round-1 candidate Maraca, 256-bit digest (native 1024). One-shot Hash() through shim.c.
+# Public domain per the header comment of reference.c (no license file in the package; upstream/LICENSE is a NextSSL note).
+# 3 patches (upstream.patches): windows.h/GetTickCount, benchmark main(), bare `return;` in Update(). Known upstream quirk: a multi-call
+# Update() after an unaligned first call mis-counts; the glue only uses the one-shot Hash(), which is unaffected.
+# No vectors (see kat/kat.json). Not compiled or tested: files-only staging.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 32

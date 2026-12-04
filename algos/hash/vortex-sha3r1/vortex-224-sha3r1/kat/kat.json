@@ -1,0 +1,31 @@
+{
+  "algorithm": "vortex-224-sha3r1",
+  "source": "NIST SHA-3 round-1 package vortex: sha3r1-vortex/VortexUpdate.zip VortexUpdate/KAT_MCT/test_vectors/10_round_integer/ShortMsgKAT_224.txt",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "9b75d97fbc5b5097b609393b674a700103423b9d3a7ba702e5e19b3d"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "b1d4875cb8b48bccb474a94d257c85e63461cdb7b80d2bbb5b5db568"
+    },
+    {
+      "id": "shortmsg-len16",
+      "msg_hex": "41fb",
+      "out_hex": "f188983f9757e754822113cd668e96dde1c6dc5e1523321b50df79a4"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "d214da9b5c11991df47baafbb32aad6887aab0b61d473d48ca5d4113"
+    },
+    {
+      "id": "shortmsg-len32",
+      "msg_hex": "c1ecfdfc",
+      "out_hex": "6c0f7895133f78111e3bbabf4aed131db889af8d6c2a28517ebe1dbd"
+    }
+  ]
+}

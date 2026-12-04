@@ -1,0 +1,57 @@
+{
+  "algorithm": "snefru-8pass-128",
+  "source": "header comment of snefru.c (Snefru 2.5a)",
+  "vectors": [
+    {
+      "id": "hdr-0",
+      "msg_hex": "0a",
+      "out_hex": "d9fcb3171c097fbba8c8f12aa0906bad"
+    },
+    {
+      "id": "hdr-1",
+      "msg_hex": "310a",
+      "out_hex": "44ec420ce99c1f62feb66c53c24ae453"
+    },
+    {
+      "id": "hdr-2",
+      "msg_hex": "31320a",
+      "out_hex": "7182051aa852ef6fba4b6c9c9b79b317"
+    },
+    {
+      "id": "hdr-3",
+      "msg_hex": "3132330a",
+      "out_hex": "bc3a50af82bf56d6a64732bc7b050a93"
+    },
+    {
+      "id": "hdr-4",
+      "msg_hex": "313233340a",
+      "out_hex": "c5b8a04985a8eadfb4331a8988752b77"
+    },
+    {
+      "id": "hdr-5",
+      "msg_hex": "31323334350a",
+      "out_hex": "d559a2b62f6f44111324f85208723707"
+    },
+    {
+      "id": "hdr-6",
+      "msg_hex": "3132333435360a",
+      "out_hex": "6cfb5e8f1da02bd167b01e4816686c30"
+    },
+    {
+      "id": "hdr-7",
+      "msg_hex": "313233343536370a",
+      "out_hex": "29aa48325f275a8a7a01ba1543c54ba5"
+    },
+    {
+      "id": "hdr-8",
+      "msg_hex": "31323334353637380a",
+      "out_hex": "be862a6b68b7df887ebe00319cbc4a47"
+    },
+    {
+      "id": "hdr-9",
+      "msg_hex": "3132333435363738390a",
+      "out_hex": "6103721ccd8ad565d68e90b0f8906163"
+    }
+  ],
+  "note": "Vectors: the ten test cases in the header comment of snefru.c (8-pass, 128-bit output). The first input is a single newline (0x0a), the others are \"1\", \"12\", ... \"123456789\" each followed by a newline (typed at a terminal, per the header text). Replay not yet run (no cargo in this batch)."
+}

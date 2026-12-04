@@ -1,0 +1,31 @@
+{
+  "algorithm": "ecoh-224-sha3r1",
+  "source": "NIST SHA-3 round-1 package ecoh: sha3r1-ecoh/ECOH/KAT_MCT/ShortMsgKAT_224.64.txt",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "c86a6dba2030177d298a1104ef3d575466d6b3ddf306f94ebe96cfa4"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "60102bbf4d997be46c754a6367c0fad8c55207d6cde0212891d0c792"
+    },
+    {
+      "id": "shortmsg-len16",
+      "msg_hex": "41fb",
+      "out_hex": "6f4d8cb9c9a89881463ec28f20fd903c833092b4655379b7fa2dffca"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "30789844ac486d819c46b72758be72220db951dd7585a150b4a49f10"
+    },
+    {
+      "id": "shortmsg-len32",
+      "msg_hex": "c1ecfdfc",
+      "out_hex": "775c5b5f0fe856724267cb759a281fd49b425b937ccf6da17c978db4"
+    }
+  ]
+}

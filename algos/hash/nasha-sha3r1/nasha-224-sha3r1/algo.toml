@@ -1,0 +1,20 @@
+id        = "nasha-224-sha3r1"
+kind      = "hash"
+category  = "hash"
+family    = "nasha-sha3r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/NaSHAUpdate.zip", sha256 = "aa06b381b20ce4b75e57226448efc92ff4eb89ba11f1506950a26ddc92ef8a11", license = "NOASSERTION", files = ["NaSHA/ReferenceImplementation/Nasha.c", "NaSHA/ReferenceImplementation/Nasha.h", "NaSHA/ReferenceImplementation/brg_endian.h", "NaSHA/ReferenceImplementation/brg_types.h", "LICENSE"] }
+
+# SHA-3 competition round-1 candidate nasha, 224-bit digest. Implementation wired: NaSHA/ReferenceImplementation (zip NaSHAUpdate.zip). Other implementations and digest sizes not wired.
+# Vectors: first 5 byte-aligned entries of the designers' ShortMsgKAT_224.txt (sha3r1-nasha/NaSHAUpdate/NaSHA/KAT_MCT/ShortMsgKAT_224.txt).
+# NO license file in the NIST package: upstream/LICENSE is a NextSSL placeholder naming the manifest license (unknown); owner must add the real terms (rule 8).
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 28

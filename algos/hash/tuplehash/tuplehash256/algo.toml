@@ -1,0 +1,41 @@
+id        = "tuplehash256"
+kind      = "hash"
+category  = "hash"
+family    = "tuplehash"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-185"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "tiny-keccak", version = "=2.0.2", license = "CC0-1.0" }
+# TupleHash256 (fixed-length variant; the output length L is part of the hash input, so a shorter output is NOT a
+# prefix of a longer one). A one-shot hash takes one byte string, so the tuple is given by params:
+#   lens (bytes, optional): item lengths as 4-byte big-endian values. Absent: the whole message is a 1-tuple.
+#   Present: the sum must equal the message length, else an error; present-but-empty is the empty tuple.
+#   custom (bytes, optional): the customization string S.
+# Triage listed this as an xof; the registry xof smoke needs the prefix property, which TupleHash does not have, so it is a hash.
+
+[params.out_len]
+type    = "u64"
+min     = 1
+max     = 65536
+default = 64
+
+[params.custom]
+type     = "bytes"
+min      = 0
+max      = 65536
+required = false
+
+[params.lens]
+type     = "bytes"
+min      = 0
+max      = 65536
+required = false
+
+[kat]
+files = ["kat/tuplehash256.json"]
+
+[sizes]
+out = { min = 1, max = 65536 }

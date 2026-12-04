@@ -1,0 +1,31 @@
+{
+  "algorithm": "spectralhash-512-sha3r1",
+  "source": "NIST SHA-3 round-1 package spectralhash: sha3r1-spectralhash/SpectralHashUpdate.zip SpectralHash/KAT_MCT/SHORTMS5.TXT",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "fac1e798195e8d353f77f2a4c2a6fcf5d90b210df742a0d880d8a89a253bc6a0bc54345ac683dec96ef9495b3bf11862162edb7f0cbd71669324574743b01ee1"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "4ef71bb0f72a00500a4927a3dbb6515e8f5b706742158c6e7501f2eba21ddb2ee42f719a3fe7b73869518f946749a11b627920bdf24894e6dee998924274d1a2"
+    },
+    {
+      "id": "shortmsg-len16",
+      "msg_hex": "41fb",
+      "out_hex": "c18efabb65257d6f7aa9cebf4e26c2553bfa12799046cae1ab7fc27fb92d9294990d9713913b0d1d9dc1aed06231cef1c3bbe7f910ed64bf04765f9a2c97ea82"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "d40a2366f1a091b82d70e655fa24787bfa4f86aa66df9e03d30bdfdd753be3351cb6414cc4c367c5516be1a3b36f33cb421eec25b291c7209520135a487790c3"
+    },
+    {
+      "id": "shortmsg-len32",
+      "msg_hex": "c1ecfdfc",
+      "out_hex": "acb1dc1d2a30870245feadf22d7fb1ee4d844442f39879e1d6408fe6b555924289e57a80adb6ac9b5b711de5ef3e9cdb47f41c4bb091bedbb0867d81dc6e017b"
+    }
+  ]
+}

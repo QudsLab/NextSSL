@@ -1,0 +1,18 @@
+{
+ "algorithm": "mdc-2",
+ "source": "OpenSSL a957a4bfc0b9691b20c9036b6ecc110f89f8d15c test/recipes/30-test_evp_data/evpmd_mdc2.txt",
+ "independence": "same project as the code",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "evpmd-0",
+   "msg_hex": "4e6f77206973207468652074696d6520666f7220616c6c20",
+   "out_hex": "42e50cd224baceba760bdd2bd409281a"
+  },
+  {
+   "id": "evpmd-1",
+   "msg_hex": "4e6f77206973207468652074696d6520666f7220616c6c20",
+   "out_hex": "42e50cd224baceba760bdd2bd409281a"
+  }
+ ]
+}

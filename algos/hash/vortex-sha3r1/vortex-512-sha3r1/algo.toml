@@ -1,0 +1,22 @@
+id        = "vortex-512-sha3r1"
+kind      = "hash"
+category  = "hash"
+family    = "vortex-sha3r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/VortexUpdate.zip", sha256 = "2fb9aefc5ec4c08b662ccbef528ac97f3faff216fa993a1a2cf7121f1dd90b43", license = "NOASSERTION", files = ["VortexUpdate/Reference_Implementation/SHA3_vortex/int_types.h", "VortexUpdate/Reference_Implementation/SHA3_vortex/SHA3api_ref.c", "VortexUpdate/Reference_Implementation/SHA3_vortex/SHA3api_ref.h", "VortexUpdate/Reference_Implementation/SHA3_vortex/vortex_core.c", "VortexUpdate/Reference_Implementation/SHA3_vortex/vortex_core.h", "VortexUpdate/Reference_Implementation/SHA3_vortex/vortex_misc.c", "VortexUpdate/Reference_Implementation/SHA3_vortex/vortex_misc.h", "VortexUpdate/Reference_Implementation/SHA3_vortex/vortex_tables.c", "LICENSE"] }
+
+# SHA-3 competition round-1 candidate vortex, 512-bit digest. Implementation wired: VortexUpdate/Reference_Implementation/SHA3_vortex (zip VortexUpdate.zip). Other implementations and digest sizes not wired.
+# Vectors: first 5 byte-aligned entries of the designers' short-message KAT file (sha3r1-vortex/VortexUpdate.zip VortexUpdate/KAT_MCT/test_vectors/10_round_integer/ShortMsgKAT_512.txt).
+# NO license file in the NIST package: upstream/LICENSE is a NextSSL placeholder naming the manifest license (unknown); owner must add the real terms (rule 8).
+# The update (VortexUpdate.zip, changelist.txt) fixes the 384/512 block offset (&data[64]) and sets the default parameters to 10 rounds, integer multiplication (KAT set 10_round_integer); it is the version wired. The first submission (Vortex.zip, sha256 3c963a17f586d7d5f8ac214c6e031c18c54ca09fd46fed55e7349288b11f113e, 3 rounds carryless) is NOT wired. Upstream keeps all tunable state in globals (the Rust glue serialises calls with a lock) and leaks 96 bytes per Hash() call (first ta_tb_* malloc in generate_constants is overwritten); shim.c frees the rest. boolean_t is renamed by the force-included preamble (int_types.h typedefs it, macOS system headers do too). build.rs adds -fno-strict-aliasing (upstream type-puns uint8_t buffers as uint64_t).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 64

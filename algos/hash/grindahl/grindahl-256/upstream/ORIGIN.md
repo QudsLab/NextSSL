@@ -1,0 +1,4 @@
+# ORIGIN: grindahl-256
+
+- repo = https://github.com/ron4fun/HashLibPlus, commit = bd6759e0861780902a46eefecc5b86a3196960fd
+- files byte-identical: Base/Hash.cpp, Base/Hash.h, Base/HashBuffer.h, Base/HashCryptoNotBuildIn.h, Base/HashResult.cpp, Base/HashResult.h, Crypto/Grindahl256.h, Enum/Argon2Type.h, Enum/Argon2Version.h, Enum/HashSize.h, Interfaces/IBlake2BConfigurations/IBlake2BConfig.h, Interfaces/IBlake2BConfigurations/IBlake2BTreeConfig.h, Interfaces/IBlake2SConfigurations/IBlake2SConfig.h, Interfaces/IBlake2SConfigurations/IBlake2STreeConfig.h, Interfaces/IHash.h, Interfaces/IHashInfo.h, Interfaces/IHashResult.h, Interfaces/IKDF.h, Nullable/Nullable.h, Utils/ArrayUtils.h, Utils/BitConverter.cpp, Utils/BitConverter.h, Utils/Bits.h, Utils/Converters.h, Utils/HashLibTypes.h, Utils/Utils.h

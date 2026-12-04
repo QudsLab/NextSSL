@@ -1,0 +1,21 @@
+id        = "lesamnta-lw"
+kind      = "hash"
+category  = "hash"
+family    = "lesamnta-lw"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Lesamnta-LW (Hirose et al., IEICE 2012), ISO/IEC 29192-5, 256-bit digest"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/kuwakado/Lesamnta-LW", commit = "dc73cfc67118b52705ed9ffaad6e3a2c5542a1a7", license = "MIT", files = ["lesamnta-LW.c", "lesamnta-LW.h", "LICENSE"] }
+# Wired: the one-shot Hash(hashbitlen, data, databitlen, hashval) of Hidenori Kuwakado's C99 reference (same API as the SHA-3 competition) via shim.c; digest 256 bits only (any other size is an error). Input is whole bytes (the bit length passed is 8 * len).
+# Distinct from the SHA-3 round-1 candidate Lesamnta (crates lesamnta-*-sha3r1).
+# KAT: the three values printed in the upstream README (messages 'abc', 32 x 'L', 1000 bytes of '0123456789' x 100 = message3.txt). They are the output of this very code (same-source, not independent). The README states that the value for 'abc' printed in the paper differs and calls the paper's value incorrect; the paper value is not reproduced here, so the vectors give no independent check yet.
+# Not yet compiled or run (no cargo in this batch). Lesamnta is a registered trademark of Hitachi, Ltd. in Japan (note in the upstream files).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 32

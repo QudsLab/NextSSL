@@ -1,0 +1,20 @@
+id        = "whirlpool-t"
+kind      = "hash"
+category  = "hash"
+family    = "whirlpool"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Whirlpool-T (2001 revision with the new S-box, NESSIE final; sphlib calls it WHIRLPOOL-1)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/pornin/sphlib", commit = "15b6b8d8f3e4a43c58ba102d712fa6b8a3317035", license = "MIT", files = ["c/whirlpool.c", "c/md_helper.c", "c/sph_whirlpool.h", "c/sph_types.h", "LICENSE"] }
+# Superseded variant kept for completeness and old-data verification: not the ISO/IEC 10118-3 Whirlpool (that is `whirlpool`).
+# Verbatim sphlib files (MIT, Projet RNRT SAPHIR); entry points sph_whirlpool1_init / sph_whirlpool1 / sph_whirlpool1_close via shim.c (ours). 512-bit digest.
+# KAT: the 3 digests sphlib's own test_whirlpool.c lists for whirlpool1 (published values, independent of this build).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 64

@@ -1,0 +1,31 @@
+{
+  "algorithm": "shamata-384-sha3r1",
+  "source": "NIST SHA-3 round-1 package shamata: sha3r1-shamata/SHAMATA Tubitak UEKAE/KAT_MCT/ShortMsgKAT_384.txt",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "41cd168382c1fd8c7e23eb08f4a2e04310ee2ccc030542867ca82f4e4a74d66c4460a943cba39f066b37dbd7108f6fb0"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "dd30710832ff97076d32174b5f53ec84e5b90dd501d482092ec322164e5bf76af0aed78e2f575c3ae1df1f4ea9a80fca"
+    },
+    {
+      "id": "shortmsg-len16",
+      "msg_hex": "41fb",
+      "out_hex": "f07ecadff41bbb2b97a8bb3a8fab907fddc15e745c500c614caa80c7438ab1adf7fe365914287897d253af6da41c0c36"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "8df502f467679fd12e51703829d6a6ab914fc18450a2204ca858938afefe674fc74e84ec41c7e05884331c0a7f12e25c"
+    },
+    {
+      "id": "shortmsg-len32",
+      "msg_hex": "c1ecfdfc",
+      "out_hex": "a40a789f28dd3a799472dc0a8a5cb66d6e14c53151f3667592edd16c7921b6307e8d9db10bc2c64c4db980e938dcfc8a"
+    }
+  ]
+}

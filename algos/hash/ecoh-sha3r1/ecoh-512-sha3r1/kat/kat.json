@@ -1,0 +1,31 @@
+{
+  "algorithm": "ecoh-512-sha3r1",
+  "source": "NIST SHA-3 round-1 package ecoh: sha3r1-ecoh/ECOH/KAT_MCT/ShortMsgKAT_512.64.txt",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "757ab7847f7a720fa639b6e8cba29eb135c2a9586dc8bc8b99cd5444aa69113d5112147ed12c1e7bb8c9fdedfc0ba560312c6e15e40b901a53881f3cdcfe4156"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "3e305821e741e4ce19df34a1ea2d5befb8db4e9a0c95586c4055eaa51b02d7baa56631e8f61a33762c4eaa86aa9eddfbfe179398f1d93baabe8d656852cd820d"
+    },
+    {
+      "id": "shortmsg-len16",
+      "msg_hex": "41fb",
+      "out_hex": "5c2b8b336b222ff45ad552a861c63f07c9ef820e4d862023481805b9a812a68d3d853d1582dd8573c144659f79da8d6ca890f5026b7fbfd5aab37e69a8c3eef8"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "0ce6fde01f0c63665d17da4c3d546b966040c6a04430420f44fc0acb2cd800435dba29e1cd8222e42f1269efa9cf5766be7c91f5535be70e59d5adacbef7ccf3"
+    },
+    {
+      "id": "shortmsg-len32",
+      "msg_hex": "c1ecfdfc",
+      "out_hex": "65e11ee18a46b23bd3694b2f67316439d92afad2086c64f1322cb40cedf1134548b6078d1a665013c6b7c7b5d8b31b124d0b4d29b0324d3686a6dae7b7c5638c"
+    }
+  ]
+}

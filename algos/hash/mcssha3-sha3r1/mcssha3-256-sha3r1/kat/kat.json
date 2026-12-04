@@ -1,0 +1,31 @@
+{
+  "algorithm": "mcssha3-256-sha3r1",
+  "source": "NIST SHA-3 round-1 package mcssha3: sha3r1-mcssha3/MCSSHA3/MCSSHA3/KAT_MCT/ShortMsgKAT_256.txt",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "98860db896bdf160b8c085213f72da607ce6a75d2c6814b706a4a75aae6aa10f"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "a900c97bc33008f878bf97c2d4eccab89a8fe1425af3754eafe6ca5bd74b1d9a"
+    },
+    {
+      "id": "shortmsg-len16",
+      "msg_hex": "41fb",
+      "out_hex": "702ebebdb6ce2772e014d8a780c5fc5acf602b6b3d564363d4f8f13674f1d849"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "157b1b34b10d02056e48983d575bf3d88be2b9bd499c138a8c3e1e654ca53512"
+    },
+    {
+      "id": "shortmsg-len32",
+      "msg_hex": "c1ecfdfc",
+      "out_hex": "8d9935586688f76fe5575861f48d71376478e8bd01b425d833ed8a9923584ea9"
+    }
+  ]
+}

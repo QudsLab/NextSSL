@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: photon-messbitlen-uint64
+why: compat/pre.h (force-included) redefines `long` as `int` so that the historic 32-bit-long code is 32 bit everywhere;
+why: the one declaration `unsigned long long MessBitLen` then becomes `unsigned int int`, a syntax error on every compiler.
+why: The patch gives the 64-bit message-bit counter its fixed-width type (what `unsigned long long` is on all targets here).
+file: upstream/photon.c
+count: 1
+find: unsigned long long MessBitLen = 0;
+replace: uint64_t MessBitLen = 0;

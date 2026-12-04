@@ -1,0 +1,18 @@
+id        = "bblake512"
+kind      = "hash"
+category  = "hash"
+family    = "bblake512"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["xop/api.h", "xop/config.h", "xop/hash.c", "xop/rounds.h", "LICENSE"] }
+# crypto_hash/bblake512/xop; SIMDe 0.8.2 (third_party/simde) provides the XOP intrinsics. compat headers and shim.c are ours.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 64

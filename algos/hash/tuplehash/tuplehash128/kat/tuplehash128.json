@@ -1,0 +1,36 @@
+{
+ "algorithm": "tuplehash128",
+ "source": "NIST SP 800-185 TupleHash examples (TupleHash_samples.pdf), samples 1-3; msg_hex = the tuple strings concatenated, params.lens_hex = their lengths as 4-byte big-endian values, params.custom_hex = S",
+ "independence": "independent (NIST examples)",
+ "vectors": [
+  {
+   "id": "nist-sp800-185-sample1",
+   "msg_hex": "000102101112131415",
+   "params": {
+    "lens_hex": "0000000300000006",
+    "out_len": 32
+   },
+   "out_hex": "c5d8786c1afb9b82111ab34b65b2c0048fa64e6d48e263264ce1707d3ffc8ed1"
+  },
+  {
+   "id": "nist-sp800-185-sample2",
+   "msg_hex": "000102101112131415",
+   "params": {
+    "lens_hex": "0000000300000006",
+    "out_len": 32,
+    "custom_hex": "4d79205475706c6520417070"
+   },
+   "out_hex": "75cdb20ff4db1154e841d758e24160c54bae86eb8c13e7f5f40eb35588e96dfb"
+  },
+  {
+   "id": "nist-sp800-185-sample3",
+   "msg_hex": "000102101112131415202122232425262728",
+   "params": {
+    "lens_hex": "000000030000000600000009",
+    "out_len": 32,
+    "custom_hex": "4d79205475706c6520417070"
+   },
+   "out_hex": "e60f202c89a2631eda8d4c588ca5fd07f39e5151998deccf973adb3804bb6e84"
+  }
+ ]
+}

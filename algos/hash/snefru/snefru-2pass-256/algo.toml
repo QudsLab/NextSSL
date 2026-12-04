@@ -1,0 +1,22 @@
+id        = "snefru-2pass-256"
+kind      = "hash"
+category  = "hash"
+family    = "snefru"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Snefru (Merkle, CRYPTO 1989), version 2.5a: 2 passes, 256-bit output"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://ftp.nluug.nl/security/coast/crypto/snefru/snefru.c", sha256 = "a8b6bce38055ac92c721c11690f54c49048568ba22ddd18841d632d2dd7897e8", license = "NOASSERTION", files = ["snefru.c", "LICENSE"] }
+# Wired: ConvertChunkOfBytes, Hash512 and Increment64BitCounter of snefru.c, built with SECURITY_LEVEL=2 (passes) and OUTPUT_BLOCK_SIZE=8 (32-bit words) as the upstream documents. The upstream main() (stdin reader) is renamed by -Dmain; shim.c repeats its loop over a memory buffer (chunking, zero pad, bit counter, final length block).
+# Output 32 bytes, the words printed big endian as in the upstream. Input length is limited so the 64-bit bit counter cannot overflow (the upstream aborts there; this crate returns an error instead).
+# `long` is defined away in compat/pre.h so that the upstream `word32` (unsigned long int) is 32 bit on LP64 targets; the upstream file is unchanged.
+# License: Xerox 1989 notice (use and derivative works allowed if identified as "Xerox Secure Hash Function" / "derived from ..."): NOASSERTION, owner must review (see upstream/LICENSE, ORIGIN.md). The upstream also mentions a Stanford patent on tree-structured use of one-way hashes (not used here).
+# KAT: none (the file only gives 8-pass vectors). Tier unverified.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 32

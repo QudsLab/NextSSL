@@ -1,0 +1,46 @@
+{
+  "algorithm": "twister-224",
+  "source": "NIST SHA-3 round-1 package Twister: KAT_MCT/ShortMsgKAT_224.txt",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "93cfde255c161d1d06644413c6d7d7c1442e4654671afafc09d4a40e"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "0e276a36ba7a2e8d7202078dc2d9347a7038d54452f1c29fa09a6029"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "41206bcaa721318a3de71b318612f8b71a26c5ab43c92caff6ec8b53"
+    },
+    {
+      "id": "shortmsg-len504",
+      "msg_hex": "f57c64006d9ea761892e145c99df1b24640883da79d9ed5262859dcda8c3c32e05b03d984f1ab4a230242ab6b78d368dc5aaa1e6d3498d53371e84b0c1d4ba",
+      "out_hex": "032eccf377bf2632333ceb230bf1daee5aeba4b82daad5ae0d9b6d13"
+    },
+    {
+      "id": "shortmsg-len512",
+      "msg_hex": "e926ae8b0af6e53176dbffcc2a6b88c6bd765f939d3d178a9bde9ef3aa131c61e31c1e42cdfaf4b4dcde579a37e150efbef5555b4c1cb40439d835a724e2fae7",
+      "out_hex": "f3ea9b1d0e7c34e96d6aacab1c49ce1f948fff7d28d9c8afdb174a32"
+    },
+    {
+      "id": "shortmsg-len520",
+      "msg_hex": "16e8b3d8f988e9bb04de9c96f2627811c973ce4a5296b4772ca3eefeb80a652bdf21f50df79f32db23f9f73d393b2d57d9a0297f7a2f2e79cfda39fa393df1ac00",
+      "out_hex": "7af278a4653369f0b631a39eb30ae4170e4c0621725cbef0d04687fe"
+    },
+    {
+      "id": "shortmsg-len1024",
+      "msg_hex": "2b6db7ced8665ebe9deb080295218426bdaa7c6da9add2088932cdffbaa1c14129bccdd70f369efb149285858d2b1d155d14de2fdb680a8b027284055182a0cae275234cc9c92863c1b4ab66f304cf0621cd54565f5bff461d3b461bd40df28198e3732501b4860eadd503d26d6e69338f4e0456e9e9baf3d827ae685fb1d817",
+      "out_hex": "2da7d2747402d800b3209d42355dda1465fc4574d488e5dd2ff257f1"
+    },
+    {
+      "id": "shortmsg-len2040",
+      "msg_hex": "3a3a819c48efde2ad914fbf00e18ab6bc4f14513ab27d0c178a188b61431e7f5623cb66b23346775d386b50e982c493adbbfc54b9a3cd383382336a1a0b2150a15358f336d03ae18f666c7573d55c4fd181c29e6ccfde63ea35f0adf5885cfc0a3d84a2b2e4dd24496db789e663170cef74798aa1bbcd4574ea0bba40489d764b2f83aadc66b148b4a0cd95246c127d5871c4f11418690a5ddf01246a0c80a43c70088b6183639dcfda4125bd113a8f49ee23ed306faac576c3fb0c1e256671d817fc2534a52f5b439f72e424de376f4c565cca82307dd9ef76da5b7c4eb7e085172e328807c02d011ffbf33785378d79dc266f6a5be6bb0e4a92eceebaeb1",
+      "out_hex": "f18bd5a35e6fffb015ef4ce5b339a16a2abe6dedb47e854456f1abcc"
+    }
+  ]
+}

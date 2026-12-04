@@ -1,0 +1,22 @@
+id        = "ecoh-512-sha3r1"
+kind      = "hash"
+category  = "hash"
+family    = "ecoh-sha3r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/ECOH.zip", sha256 = "bd90c59186707e577c2390df926b0d7a9b55940c9a1ffdadc9ec589f979a8fc0", license = "NOASSERTION", files = ["ECOH/Reference_Implementation/ecoh.c", "ECOH/Reference_Implementation/ecoh.h", "ECOH/Reference_Implementation/ecoh.param.c", "LICENSE"] }
+
+# SHA-3 competition round-1 candidate ecoh, 512-bit digest. Implementation wired: ECOH/Reference_Implementation (zip ECOH.zip). Other implementations and digest sizes not wired.
+# Vectors: first 5 byte-aligned entries of the designers' short-message KAT file (sha3r1-ecoh/ECOH/KAT_MCT/ShortMsgKAT_512.64.txt).
+# NO license file in the NIST package: upstream/LICENSE is a NextSSL placeholder naming the manifest license (unknown); owner must add the real terms (rule 8).
+# ECOHUpdate.zip (sha256 57701377eaf8cdecba27b53b80065dc36d2f49b55dfbb33526458dacc3e5f9ac) only merges the Optimized_32bit/Optimized_64bit sources and leaves the reference code unchanged, so the original package is wired and the update is not used. Self-contained C (curve constants in ecoh.param.c), no bignum library. The preamble defines _x64_ (64-bit limbs, the variant of the *.64.txt KAT files; plain unsigned long long, so it also builds on 32-bit targets). compat/memory.h (ours) maps the non-standard <memory.h> to <string.h>.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 64

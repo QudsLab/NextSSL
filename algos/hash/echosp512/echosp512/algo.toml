@@ -1,0 +1,19 @@
+id        = "echosp512"
+kind      = "hash"
+category  = "hash"
+family    = "echosp512"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["generic/opt32/api.h", "generic/opt32/echo32.c", "generic/opt32/echo32.h", "LICENSE"] }
+# ECHO-SP-512 (single-pipe ECHO variant), Benadjila and Billet opt32.
+# No published vectors replayed (SUPERCOP checksum only).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 64

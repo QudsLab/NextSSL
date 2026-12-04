@@ -1,0 +1,46 @@
+{
+  "algorithm": "twister-384",
+  "source": "NIST SHA-3 round-1 package Twister: KAT_MCT/ShortMsgKAT_384.txt",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "c19f4457e1b269f4c4502a54f5c1946544a0f1b6d1c9985b5c94137806c4f8d7f188374a2d7e01685b97e40f18dd6808"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "6d1172b5f7a5d3dc97d351f1901b71d46397ae267dde4cba48f5a56c19fe905b55e22c84d9c4e18a920cab462a970935"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "f36e571e3f7bd2b0f781713e9b907472f17205ba128dc746fb5780cc29bebb37b039ac7adf430cfbbbf822e1d46fb824"
+    },
+    {
+      "id": "shortmsg-len504",
+      "msg_hex": "f57c64006d9ea761892e145c99df1b24640883da79d9ed5262859dcda8c3c32e05b03d984f1ab4a230242ab6b78d368dc5aaa1e6d3498d53371e84b0c1d4ba",
+      "out_hex": "e0b381c832a0ddeb3f3465423983423ac460bacb481120ad7e4ac44982b3449c0fbef02bfb697371ecd818800d7d8aba"
+    },
+    {
+      "id": "shortmsg-len512",
+      "msg_hex": "e926ae8b0af6e53176dbffcc2a6b88c6bd765f939d3d178a9bde9ef3aa131c61e31c1e42cdfaf4b4dcde579a37e150efbef5555b4c1cb40439d835a724e2fae7",
+      "out_hex": "feefbc8cdbb8de527bc2d9fefa91816062b001114dbbc9d59640af204d03483fb0fea8bc68a8f8f8534b66cc9d55f737"
+    },
+    {
+      "id": "shortmsg-len520",
+      "msg_hex": "16e8b3d8f988e9bb04de9c96f2627811c973ce4a5296b4772ca3eefeb80a652bdf21f50df79f32db23f9f73d393b2d57d9a0297f7a2f2e79cfda39fa393df1ac00",
+      "out_hex": "12080b188cb69668f5188bd10a57d55b0b03d38bb8df6c6609ad8ed59a9747f62ebe3c041106657107304fb18bf023b2"
+    },
+    {
+      "id": "shortmsg-len1024",
+      "msg_hex": "2b6db7ced8665ebe9deb080295218426bdaa7c6da9add2088932cdffbaa1c14129bccdd70f369efb149285858d2b1d155d14de2fdb680a8b027284055182a0cae275234cc9c92863c1b4ab66f304cf0621cd54565f5bff461d3b461bd40df28198e3732501b4860eadd503d26d6e69338f4e0456e9e9baf3d827ae685fb1d817",
+      "out_hex": "9c153c7361e14d2be752c64610b4218c9f138969f5b3f098fdca8f3ef420cacf23f3938d00416a6194237dc4fcf9abed"
+    },
+    {
+      "id": "shortmsg-len2040",
+      "msg_hex": "3a3a819c48efde2ad914fbf00e18ab6bc4f14513ab27d0c178a188b61431e7f5623cb66b23346775d386b50e982c493adbbfc54b9a3cd383382336a1a0b2150a15358f336d03ae18f666c7573d55c4fd181c29e6ccfde63ea35f0adf5885cfc0a3d84a2b2e4dd24496db789e663170cef74798aa1bbcd4574ea0bba40489d764b2f83aadc66b148b4a0cd95246c127d5871c4f11418690a5ddf01246a0c80a43c70088b6183639dcfda4125bd113a8f49ee23ed306faac576c3fb0c1e256671d817fc2534a52f5b439f72e424de376f4c565cca82307dd9ef76da5b7c4eb7e085172e328807c02d011ffbf33785378d79dc266f6a5be6bb0e4a92eceebaeb1",
+      "out_hex": "b4457be082471d58603965a871f591d7fba59e4469bacce41cf244dad618b8dcddabde4ab6ec0a80aceb21b56e7ebfc3"
+    }
+  ]
+}

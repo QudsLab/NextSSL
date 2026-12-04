@@ -1,0 +1,18 @@
+id        = "photon-hash-160"
+kind      = "hash"
+category  = "hash"
+family    = "photon"
+aliases   = ["photon-160"]
+tier      = "unverified"
+status    = "active"
+standards = ["Guo, Peyrin, Poschmann: The PHOTON Family of Lightweight Hash Functions (CRYPTO 2011)", "ISO/IEC 29192-5"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://drive.google.com/folderview?id=1kQZ-m3nwwk1AWRsXagjM-BbPZhvt7JYk", sha256 = "c6d9941bbe38f6d7ecac69af619737007b4e385ab8be60575792f9f1858fb9a5", license = "NOASSERTION", files = ["photon.c", "photon.h", "LICENSE"] }
+# Designers' reference (ref.zip from their Drive folder), built with -D_PHOTON160_. Global state: calls serialised. Not compiled yet.
+# KAT: the designers' tv.zip (same folder) is not replayed yet.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 20

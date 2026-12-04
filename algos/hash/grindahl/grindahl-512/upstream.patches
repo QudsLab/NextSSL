@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: include-arrayutils
+why: Grindahl512.h calls ArrayUtils::zeroFill without including its header (the library's umbrella header includes it first)
+file: upstream/Crypto/Grindahl512.h
+count: 1
+find: #include "../Base/HashCryptoNotBuildIn.h"
+replace: #include "../Base/HashCryptoNotBuildIn.h"<<NL>>#include "../Utils/ArrayUtils.h"

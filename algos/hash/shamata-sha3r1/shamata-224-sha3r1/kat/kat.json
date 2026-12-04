@@ -1,0 +1,31 @@
+{
+  "algorithm": "shamata-224-sha3r1",
+  "source": "NIST SHA-3 round-1 package shamata: sha3r1-shamata/SHAMATA Tubitak UEKAE/KAT_MCT/ShortMsgKAT_224.txt",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "6fce4182d4aab5dbc4e4f3cd4de5d7672f07482c0b6672faf7c53fc2"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "c6f7182884ccffed6209891916d8b2c4502e630796fa579e446a1f32"
+    },
+    {
+      "id": "shortmsg-len16",
+      "msg_hex": "41fb",
+      "out_hex": "75e6529415c5c8118dc23b2b5b09b85dfdd2d55272cda7cd530efce1"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "60f68eb3f15ca477425ebff8ce3aa9e73d35b023a98ad7bbffd91b5e"
+    },
+    {
+      "id": "shortmsg-len32",
+      "msg_hex": "c1ecfdfc",
+      "out_hex": "a44675a6504a58c95184c2e8217535686224d100d0f53f5663ef6d79"
+    }
+  ]
+}

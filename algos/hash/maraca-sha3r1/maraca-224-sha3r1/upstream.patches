@@ -1,0 +1,19 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: maraca-no-windows-h
+why: reference.c includes <windows.h> only for GetTickCount() in the benchmark main(); not available off Windows (and wasm/macOS).
+file: upstream/Maraca/reference.c
+count: 1
+find: #include <windows.h>
+replace: #define GetTickCount() 0UL /* nextssl: benchmark main() is not built, see maraca-no-main */
+patch: maraca-no-main
+why: The benchmark main() would define a global `main` in every library crate. Renamed to an unused static function; no hash code changes.
+file: upstream/Maraca/reference.c
+count: 1
+find: int main()
+replace: static int nextssl_unused_bench_main(void)
+patch: maraca-update-return-value
+why: Update() ends one path with a bare `return;` in a function returning HashReturn (undefined value; a hard error in GCC 14). The path is a successful partial-block update, so SUCCESS.
+file: upstream/Maraca/reference.c
+count: 1
+find:       return;
+replace:       return SUCCESS;

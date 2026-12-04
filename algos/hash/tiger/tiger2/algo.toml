@@ -1,0 +1,19 @@
+id        = "tiger2"
+kind      = "hash"
+category  = "hash"
+family    = "tiger"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["Tiger2/192 (Anderson, Biham 1996), MD-style 0x80 padding"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "tiger", version = "=0.3.0", license = "MIT OR Apache-2.0" }
+digest    = "tiger::Tiger2"
+# RustCrypto tiger 0.3.0 exposes Tiger2 (TigerCore<true>), so the libgcrypt LGPL source is not needed.
+
+[kat]
+files = ["kat/tiger2.json"]
+
+[sizes]
+out = 24

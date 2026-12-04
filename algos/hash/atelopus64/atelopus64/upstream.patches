@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: no-filestreams-open
+why: wasm32 has no file streams (std::ifstream is an incomplete type there); FileLength and HashFile, which read files by name, are left out on the wasm targets
+file: upstream/ref/Atelopus.cpp
+count: 1
+find: // Input File Length
+replace: // Input File Length<<NL>>#if !defined(__wasm__)
+patch: no-filestreams-close
+why: end of the left-out region
+file: upstream/ref/Atelopus.cpp
+count: 1
+find: throw runtime_error("Atelopus::HashFile(), file read error: " + string(ex.what()));<<NL>>    }<<NL>>}
+replace: throw runtime_error("Atelopus::HashFile(), file read error: " + string(ex.what()));<<NL>>    }<<NL>>}<<NL>>#endif

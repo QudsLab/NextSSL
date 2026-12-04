@@ -1,0 +1,31 @@
+{
+  "algorithm": "vortex-512-sha3r1",
+  "source": "NIST SHA-3 round-1 package vortex: sha3r1-vortex/VortexUpdate.zip VortexUpdate/KAT_MCT/test_vectors/10_round_integer/ShortMsgKAT_512.txt",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "4d887965ab96cb60307ed0bd07ec0cba6676d529fa503bd2cab9b21c8fde6e19f930ebc90f33cb5107cfeb937926709986fe8bf0e46cc0d0876740cd01aacda2"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "f11a047fc0781b059dbdd01b515b6be3446d2279190f65f263cb9fa3f56f117d2e6120a94d1ed726613f96934bde4e0367b66264cd640c8b352dd598625ec2a0"
+    },
+    {
+      "id": "shortmsg-len16",
+      "msg_hex": "41fb",
+      "out_hex": "49ffdf3476aadc9bfd1e1a5786a9a29f10712622111c7ea95f60d46ebdc1bb107836141837916825651e64bdeaf8b2fe0156e2503e06c9902242f504911e8cdf"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "ccef8e56718f8fac4e8f0ad32fb68d1fd665b8c57e7f6158b68db1865aa04314d20df17f4e26f72ded36ddf946b35d625910db2c66c14166a32ccf40ac511183"
+    },
+    {
+      "id": "shortmsg-len32",
+      "msg_hex": "c1ecfdfc",
+      "out_hex": "afbfb65a6218db67e6c30268a2df14bdf2c156a6205c3e2133840315b8faac049929bd7f3872869cff387a2e48ab9ee066cbc31f7fd5db39578a63b53d725ca2"
+    }
+  ]
+}

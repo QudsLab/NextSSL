@@ -1,0 +1,5 @@
+{
+  "algorithm": "echosp512",
+  "vectors": [],
+  "note": "SUPERCOP ships checksums only; no vectors replayed"
+}

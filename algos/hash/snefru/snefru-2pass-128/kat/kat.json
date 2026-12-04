@@ -1,0 +1,6 @@
+{
+  "algorithm": "snefru-2pass-128",
+  "source": "none",
+  "vectors": [],
+  "note": "no vectors replayed (untested, tier unverified). snefru.c only publishes 8-pass vectors; the 2-pass outputs are not given in the downloaded file."
+}

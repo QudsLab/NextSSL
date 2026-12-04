@@ -1,0 +1,21 @@
+{
+ "algorithm": "tiger2",
+ "source": "RustCrypto/hashes tiger-0.3.0 tests/data/tiger2_kat.blb (3 message/digest pairs, decoded from the blobby file; matches the published Tiger2 empty-string digest)",
+ "vectors": [
+  {
+   "id": "empty",
+   "msg_hex": "",
+   "out_hex": "4441be75f6018773c206c22745374b924aa8313fef919f41"
+  },
+  {
+   "id": "quick-brown-fox-dog",
+   "msg_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67",
+   "out_hex": "976abff8062a2e9dcea3a1ace966ed9c19cb85558b4976d8"
+  },
+  {
+   "id": "quick-brown-fox-cog",
+   "msg_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920636f67",
+   "out_hex": "09c11330283a27efb51930aa7dc1ec624ff738a8d9bdd3df"
+  }
+ ]
+}

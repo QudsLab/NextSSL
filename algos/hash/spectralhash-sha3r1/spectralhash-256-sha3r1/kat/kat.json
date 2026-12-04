@@ -1,0 +1,31 @@
+{
+  "algorithm": "spectralhash-256-sha3r1",
+  "source": "NIST SHA-3 round-1 package spectralhash: sha3r1-spectralhash/SpectralHashUpdate.zip SpectralHash/KAT_MCT/SHORTMS3.TXT",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "ec7c8524cdfabab3f4447d06464409f5420274f6b755fe0c45ee16ad64eaf47f"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "6f3af204253bfb2a5aa3b0c328f7d0f961ac1ff255b87591670be48eef8846da"
+    },
+    {
+      "id": "shortmsg-len16",
+      "msg_hex": "41fb",
+      "out_hex": "d8eb5295dafad8b94f89e13bedfbe9d448d8c988cb58c7df97bf0f4b067809e8"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "c14db6a685b97891fcb54db43e3faa7fc295335eabeddb9eb061d4f9491a278d"
+    },
+    {
+      "id": "shortmsg-len32",
+      "msg_hex": "c1ecfdfc",
+      "out_hex": "8a3064560bd3c2f3cb089f25fe4bed58a4fb44d449dc7fc4d7e05a7b621ce417"
+    }
+  ]
+}

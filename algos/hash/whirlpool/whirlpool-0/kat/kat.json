@@ -1,0 +1,21 @@
+{
+  "algorithm": "whirlpool-0",
+  "source": "sphlib c/test_whirlpool.c (pornin/sphlib commit 15b6b8d8f3e4a43c58ba102d712fa6b8a3317035), test_whirlpool0_internal() vectors for whirlpool0; the published digests, none computed here",
+  "vectors": [
+    {
+      "id": "empty",
+      "msg_hex": "",
+      "out_hex": "b3e1ab6eaf640a34f784593f2074416accd3b8e62c620175fca0997b1ba2347339aa0d79e754c308209ea36811dfa40c1c32f1a2b9004725d987d3635165d3c8"
+    },
+    {
+      "id": "fox-dog",
+      "msg_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67",
+      "out_hex": "4f8f5cb531e3d49a61cf417cd133792ccfa501fd8da53ee368fed20e5fe0248c3a0b64f98a6533cee1da614c3a8ddec791ff05fee6d971d57c1348320f4eb42d"
+    },
+    {
+      "id": "fox-eog",
+      "msg_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920656f67",
+      "out_hex": "228fbf76b2a93469d4b25929836a12b7d7f2a0803e43daba0c7fc38bc11c8f2a9416bbcf8ab8392eb2ab7bcb565a64ac50c26179164b26084a253caf2e012676"
+    }
+  ]
+}

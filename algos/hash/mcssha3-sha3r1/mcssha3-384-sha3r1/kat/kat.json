@@ -1,0 +1,31 @@
+{
+  "algorithm": "mcssha3-384-sha3r1",
+  "source": "NIST SHA-3 round-1 package mcssha3: sha3r1-mcssha3/MCSSHA3/MCSSHA3/KAT_MCT/ShortMsgKAT_384.txt",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "8c5f0a85fe328244123a409c5a1e137655e0cb5efbe8480975c5a8db33b7353e3f52335a130626ad5235e93b5a0f3277"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "0d693a3fc5f10baa1b8e8748bc84e55b98257884d7c382a04ef215e2886555fcabf098d9f009739d30b0a1e7d4d9824d"
+    },
+    {
+      "id": "shortmsg-len16",
+      "msg_hex": "41fb",
+      "out_hex": "630ca17dc01a07ee5d209b6b73fe533f1cde82258e967cc2521b78ade910289ddc670fd3ff095ede93c99c58a494d155"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "25acf9374458dbad6bf04d74954bed11157bdc78df3d62cae142c9bb951c871a2fc882659a2dc0ecc866d25c3fdfb47d"
+    },
+    {
+      "id": "shortmsg-len32",
+      "msg_hex": "c1ecfdfc",
+      "out_hex": "83a4592d9d68b6f129b239ef5258d378becbd2b58fa1ad1dcf4546f0d41371ec5cd6af35f5430761ecd8b98812ade4e8"
+    }
+  ]
+}

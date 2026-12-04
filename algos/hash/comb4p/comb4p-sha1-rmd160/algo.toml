@@ -1,0 +1,18 @@
+id        = "comb4p-sha1-rmd160"
+kind      = "hash"
+category  = "hash"
+family    = "comb4p"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = ["Hoch-Shamir hash combiner Comb4P (2008)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/randombit/botan", commit = "ed2948428f5dfcd893e251d0ba44954b135756cf", license = "BSD-2-Clause", files = ["botan_all.cpp", "botan_all.h", "LICENSE"] }
+# Botan 3.14.1 Comb4P(SHA-1,RIPEMD-160) via its amalgamation (upstream configure.py, see upstream/ORIGIN.md). Comb4P(SHA-1, RIPEMD-160): a 4-round Feistel combiner of two hashes; output 40 bytes.
+# Not compiled yet; independent vectors not fetched yet.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 40

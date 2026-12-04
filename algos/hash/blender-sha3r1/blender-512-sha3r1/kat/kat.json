@@ -1,0 +1,31 @@
+{
+  "algorithm": "blender-512-sha3r1",
+  "source": "NIST SHA-3 round-1 package blender: sha3r1-blender/Blender.zip Blender/KAT_MCT/ShortMsgKAT_512.txt",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "03485eed66c2417466c7f774a119844caa1e0f1333a2c3a7f80bc3af475b765518256c0c1fb96e0aafbd0f7de8bf16f28a961b5849edcfb5cad3fd1edefaf1db"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "397ff362fca1f9c140378c5a356695040f239fddaf5e39737db39f75d3a0a9dbd581119a9053167c54a3f3fc800a2715d5f35e158ef7b3b788981b4e8edcbbfd"
+    },
+    {
+      "id": "shortmsg-len16",
+      "msg_hex": "41fb",
+      "out_hex": "e7cc52c38bae6cf47433fe7301fdbc9f402564ae19aecbb5464afd3e2c581304d9fdf1345c6d49a9bcc8ada0f47f4d084cb2baee3a9b4ca2080c38a9d186025f"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "99fe0ded98769f0a50adfa64294913ddeb854872ac13fb6e6e717156b229301b85eafa17b75fdf301f4520b5c656a9a313de9596c56b2177aced929b3781beed"
+    },
+    {
+      "id": "shortmsg-len32",
+      "msg_hex": "c1ecfdfc",
+      "out_hex": "aa0cdef1b44ca278fbd2278671b4a4b4d862476e13261ee10d300b5dc43ac89cfa1d9216655e4cc39bb866ecbe6f1807e41cd77989ba085b4cd35dbf0ec379ec"
+    }
+  ]
+}

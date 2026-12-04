@@ -1,0 +1,5 @@
+{
+  "algorithm": "maraca-512-sha3r1",
+  "vectors": [],
+  "note": "no published vectors in the package (reference.c main() only prints timing hashes of the empty string without recording expected values). Not generated here: no compiler allowed (owner rule 2026-11-29)."
+}

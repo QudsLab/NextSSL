@@ -1,0 +1,31 @@
+{
+  "algorithm": "nasha-512-sha3r1",
+  "source": "NIST SHA-3 round-1 package nasha: sha3r1-nasha/NaSHAUpdate/NaSHA/KAT_MCT/ShortMsgKAT_512.txt",
+  "vectors": [
+    {
+      "id": "shortmsg-len0",
+      "msg_hex": "",
+      "out_hex": "20c011b1270b8ad29f95767162e28bba1e60f052728e6e8453ad1a0b6dd0b99081ab6bb0ecb055ed19f74d1cfe738765094e597f4e82155b0bf3929735802560"
+    },
+    {
+      "id": "shortmsg-len8",
+      "msg_hex": "cc",
+      "out_hex": "42295afd4e88582d63fe28284911aafab097c39b8988a32c6909c9b1757810e7592c7afe57952e90c15ebd5d00563bf6ee986d8193f6d0fda0bd97cf8cebf3ba"
+    },
+    {
+      "id": "shortmsg-len16",
+      "msg_hex": "41fb",
+      "out_hex": "fb84c9e384ba87274ca417b2d07d01afb01b2b6ac91c571d03e9c7fd0c2929bd86d7bd4fc380ecbddb4b19334cfe628613b89c4a4dac175e8d720be4c16f8999"
+    },
+    {
+      "id": "shortmsg-len24",
+      "msg_hex": "1f877c",
+      "out_hex": "06c8c5375d09d903dc3ebac21300eaf0f4ae7f20a4ab6b8c63f2dc3c1f1ad5782161f638c0c380931d91f00872cce80a73229a65e3b8010e5756848c4cfe5505"
+    },
+    {
+      "id": "shortmsg-len32",
+      "msg_hex": "c1ecfdfc",
+      "out_hex": "3556ce965789243c0509ebfefbf7c8b77d9d96048076c0e6f6a996ad7cf84e29db360a6952bcb146fa69fa7e0a7cd54756c20c0228038f8d7d8d5937177c2ea8"
+    }
+  ]
+}

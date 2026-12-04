@@ -1,0 +1,20 @@
+id        = "mcssha3-512-sha3r1"
+kind      = "hash"
+category  = "hash"
+family    = "mcssha3-sha3r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/MCSSHA3.zip", sha256 = "99fbc5de176d153e85018c33161d33c5d9dc51ab9c963c8c9e51cf8a368ab818", license = "NOASSERTION", files = ["MCSSHA3/Reference Implementation/mcssha3.c", "MCSSHA3/Reference Implementation/mcssha3.h", "LICENSE"] }
+
+# SHA-3 competition round-1 candidate mcssha3, 512-bit digest. Implementation wired: MCSSHA3/Reference Implementation (zip MCSSHA3.zip). Other implementations and digest sizes not wired.
+# Vectors: first 5 byte-aligned entries of the designers' ShortMsgKAT_512.txt (sha3r1-mcssha3/MCSSHA3/MCSSHA3/KAT_MCT/ShortMsgKAT_512.txt).
+# NO license file in the NIST package: upstream/LICENSE is a NextSSL placeholder naming the manifest license (unknown); owner must add the real terms (rule 8).
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 64
