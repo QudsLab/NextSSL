@@ -1,0 +1,19 @@
+id        = "abc"
+kind      = "streamcipher"
+category  = "stream"
+family    = "abc"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p2ciphers/abc/abc_p2source.zip", sha256 = "600e937f356eb09b31a5afc5764d706dd12a7ea0499e055a6526336dcd98b247", license = "NOASSERTION", files = ["src/Readme", "src/abc-tables.h", "src/abc.c", "src/abc.h", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "LICENSE"] }
+# eSTREAM package p2ciphers_abc_abc_p2source.zip, directory abc-reference, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 128 bits, IV 128 bits (first size of the header's profile). No vectors replayed yet: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16

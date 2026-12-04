@@ -1,0 +1,22 @@
+id        = "turing"
+kind      = "streamcipher"
+category  = "stream"
+family    = "turing"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://wiretapped.mirrorservice.org/cryptography/algorithms/turing/Turing.tgz", sha256 = "81b0282e6c1d3853ea78cb7df273d621b9be73b4891df9deaf60a45578231cf8", license = "LicenseRef-Qualcomm-Turing", files = ["Turing.h", "TuringRef.c", "TuringSbox.h", "QUTsbox.h", "TuringMultab.h", "LICENSE"] }
+
+# Qualcomm Turing 1.4 reference implementation (Greg Rose, 2002). Entry point wired: TuringKey/TuringIV/TuringGen via shim.c
+# (20-byte blocks XORed into the buffer; key 4..32 bytes multiple of 4, IV 0..44 bytes multiple of 4, key+IV <= 48; state is global, so glue.rs holds a mutex).
+# compat/nextssl_pre.h replaces Turing.h's `unsigned long WORD` by uint32_t (needed on LP64) and masks ROTL counts. Not compiled or tested at wiring time.
+# License: Qualcomm BSD-style with attribution ("Encryption by QUALCOMM" on commercial products); owner decision: import normally.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 4, max = 32 }
+nonce = { min = 0, max = 44 }

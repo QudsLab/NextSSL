@@ -1,0 +1,22 @@
+id        = "chacha8-djb"
+kind      = "streamcipher"
+category  = "stream"
+family    = "chacha"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["ChaCha8 (Bernstein 2008): 64-bit nonce, 64-bit block counter"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/nsacyber/simon-speck-supercop", commit = "5bba85c3094029eb73b7077441e5c6ea2f2cb1c6", license = "NOASSERTION", files = ["src/chacha.c", "src/ecrypt-sync.h", "src/ecrypt-config.h", "src/ecrypt-portable.h", "src/ecrypt-machine.h", "LICENSE"] }
+# Bernstein's original ChaCha8 (chacha-ref.c 20080118, SUPERCOP crypto_stream/chacha8/e/ref, public domain per its header), verbatim C via the eSTREAM ECRYPT API
+# (ECRYPT_keysetup 256 bits, ECRYPT_ivsetup, ECRYPT_encrypt_bytes through shim_apply). Key 32 bytes, nonce 8 bytes, 64-bit block counter from 0 (no counter param).
+# Distinct from chacha8 (IETF layout crate). Input longer than u32::MAX bytes is an error.
+# License: SPDX NOASSERTION because the snapshot repo's LICENSE.md is a CC0 waiver for that repo's own work and chacha.c only says "Public domain": owner decides.
+
+[kat]
+files = ["kat/djb-layout.json"]
+
+[sizes]
+key   = 32
+nonce = 8

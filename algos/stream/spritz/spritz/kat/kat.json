@@ -1,0 +1,28 @@
+{
+ "algorithm": "spritz",
+ "source": "examples/SpritzStreamTest/SpritzStreamTest.ino (keystream vectors of the Spritz paper)",
+ "independence": "independent (paper vectors)",
+ "vectors": [
+  {
+   "id": "paper-ABC",
+   "key_hex": "414243",
+   "nonce_hex": "",
+   "data_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "out_hex": "779a8e01f9e9cbc07fb96b7ec1936e242e54f18b6c3c76cf8fc82f222b20e4bb"
+  },
+  {
+   "id": "paper-spam",
+   "key_hex": "7370616d",
+   "nonce_hex": "",
+   "data_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "out_hex": "f0609a1df143cebf58dcff3d30b7c2599d2fb0dc2b7a12c4e89216cc5de92967"
+  },
+  {
+   "id": "paper-arcfour",
+   "key_hex": "617263666f7572",
+   "nonce_hex": "",
+   "data_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "out_hex": "1afa8b5ee337dbc722597f0fdc3a42c7754bf1036f54fb4aeb0335d4a4e9a36e"
+  }
+ ]
+}

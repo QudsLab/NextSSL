@@ -1,0 +1,3 @@
+# KAT provenance: fubuki
+
+Empty: the package's published vectors (if any) are not extracted yet. Tier unverified.

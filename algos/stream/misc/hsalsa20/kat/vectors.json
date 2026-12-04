@@ -1,0 +1,18 @@
+{
+ "algorithm": "hsalsa20",
+ "source": "NaCl core1/core2 vectors (Bernstein), as shipped in libsodium test/default/core1.c core2.c + .exp at commit 8524e1f3129409416e66cb27c921d44fb70b4c87; extracted by script",
+ "vectors": [
+  {
+   "id": "nacl-core1",
+   "key_hex": "4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742",
+   "info_hex": "00000000000000000000000000000000",
+   "out_hex": "1b27556473e985d462cd51197a9a46c76009549eac6474f206c4ee0844f68389"
+  },
+  {
+   "id": "nacl-core2",
+   "key_hex": "1b27556473e985d462cd51197a9a46c76009549eac6474f206c4ee0844f68389",
+   "info_hex": "69696ee955b62b73cd62bda875fc73d6",
+   "out_hex": "dc908dda0b9344a953629b733820778880f3ceb421bb61b91cbd4c3e66256ce4"
+  }
+ ]
+}

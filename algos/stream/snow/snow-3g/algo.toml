@@ -1,0 +1,21 @@
+id        = "snow-3g"
+kind      = "streamcipher"
+category  = "stream"
+family    = "snow"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["3GPP TS 35.215 (UEA2/UIA2 SNOW 3G)", "ETSI/SAGE SNOW 3G specification v1.1"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/mitshell/CryptoMobile", commit = "0857cbbf140c05c54688bdb2076c25eb8f3ddb89", license = "NOASSERTION", files = ["C_alg/SNOW_3G.c", "C_alg/SNOW_3G.h", "LICENSE"] }
+# Wired: Initialize() + GenerateKeystream() of the ETSI/SAGE reference code (verbatim). Key 128 bits, IV 128 bits (16 bytes each); words are big-endian loads, keystream words big-endian bytes (3GPP convention). Raw keystream XOR, unauthenticated.
+# The upstream keeps state in globals: the glue serialises calls with a mutex and shim.c re-initialises the state with a zero key/IV after use. Limit 2^28 bytes per call (explicit error above).
+# License: none stated (NOASSERTION); GSMA/ETSI usage terms apply, see upstream/ORIGIN.md. KATs: 4 3GPP test sets via CryptoMobile (same-source).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16

@@ -1,0 +1,17 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: nls-ecrypt-key-bits-to-bytes
+why: ECRYPT_keysetup receives the key and IV sizes in bits (ECRYPT API; ECRYPT_KEYSIZE(0) = 80) but hands them to
+why: nls_key / nls_nonce, which take byte counts (nlsfast.c loops `for (i = 0; i < keylen; ...) key[i]`, and the
+why: package test in ecrypt-nls.c passes strlen(key)). With bits as bytes the 10-byte key is read as 80 bytes and the
+why: 4-byte IV as 32 bytes: reads past both buffers (ASan stack-buffer-overflow in nls_loadkey) and a keystream that
+why: depends on whatever lies behind them. The patch converts bits to bytes at the two calls.
+file: upstream/src/ecrypt-nls.c
+count: 1
+find: nls_key(&ctx->ctx, (UCHAR *)key, keysize);
+replace: nls_key(&ctx->ctx, (UCHAR *)key, keysize / 8); /* nextssl: bits to bytes, see docs/UPSTREAM_CHANGES.md */
+patch: nls-ecrypt-iv-bits-to-bytes
+why: (see nls-ecrypt-key-bits-to-bytes)
+file: upstream/src/ecrypt-nls.c
+count: 1
+find: nls_nonce(&ctx->ctx, (UCHAR *)iv, ctx->ivsize);
+replace: nls_nonce(&ctx->ctx, (UCHAR *)iv, ctx->ivsize / 8); /* nextssl: bits to bytes */

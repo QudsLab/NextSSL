@@ -1,0 +1,27 @@
+{
+ "algorithm": "camellia-256-ctr",
+ "source": "RFC 5528 section 4.1 Camellia-CTR test vectors (nonce_hex = counter block (1): nonce || IV || 00000001)",
+ "vectors": [
+  {
+   "id": "rfc5528-tv7",
+   "key_hex": "776beff2851db06f4c8a0542c8696f6c6a81af1eec96b4d37fc1d689e6c1c104",
+   "nonce_hex": "00000060db5672c97aa8f0b200000001",
+   "data_hex": "53696e676c6520626c6f636b206d7367",
+   "out_hex": "3401f9c8247effcebd6994714c1bbb11"
+  },
+  {
+   "id": "rfc5528-tv8",
+   "key_hex": "f6d66d6bd52d59bb0796365879eff886c66dd51a5b6a99744b50590c87a23884",
+   "nonce_hex": "00faac24c1585ef15a43d87500000001",
+   "data_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "out_hex": "d6c30392246f7808a83c2b22a8839e45e51cd48a1cdf406ebc9cc2d3ab834108"
+  },
+  {
+   "id": "rfc5528-tv9",
+   "key_hex": "ff7a617ce69148e4f1726e2f43581de2aa62d9f805532edff1eed687fb54153d",
+   "nonce_hex": "001cc5b751a51d70a1c1114800000001",
+   "data_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20212223",
+   "out_hex": "a4da23fce6a5ffaa6d64ae9a0652a42cd161a34b65f9679f75c01f101f71276f15ef0d8d"
+  }
+ ]
+}

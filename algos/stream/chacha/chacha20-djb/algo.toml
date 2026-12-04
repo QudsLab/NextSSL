@@ -1,0 +1,21 @@
+id        = "chacha20-djb"
+kind      = "streamcipher"
+category  = "stream"
+family    = "chacha"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["ChaCha20 (Bernstein 2008): 64-bit nonce, 64-bit block counter"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "chacha20", version = "=0.10.2", license = "MIT OR Apache-2.0" }
+# Bernstein's original ChaCha20 layout (crate type ChaCha20Legacy, cargo feature `legacy`): key 32 bytes, nonce 8 bytes, 64-bit block counter
+# that always starts at 0 (no counter parameter). Distinct from chacha20 (RFC 8439: 12-byte nonce, 32-bit counter, counter param).
+# Unauthenticated: pair with a MAC. Input beyond the 64-bit counter space is refused by the upstream and returned as an error.
+
+[kat]
+files = ["kat/rfc8439-as-djb.json"]
+
+[sizes]
+key   = 32
+nonce = 8

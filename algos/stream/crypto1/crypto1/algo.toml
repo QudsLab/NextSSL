@@ -1,0 +1,19 @@
+id        = "crypto1"
+kind      = "streamcipher"
+category  = "stream"
+family    = "crypto1"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["MIFARE Classic Crypto-1 (reverse engineered)"]
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/Tilka/crapto1", commit = "af011751f994513845b35ca5c1fb7b7b1b4ac2a3", license = "GPL-2.0-or-later", files = ["crypto1.c", "crapto1.h", "LICENSE"] }
+# crapto1 crypto1.c verbatim (compat/nextssl_pre.h makes its allocation zeroed); shim.c is ours. Key 6 bytes, nonce 4 bytes. No vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 6
+nonce = 4

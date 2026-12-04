@@ -1,0 +1,19 @@
+id        = "hermes8-128"
+kind      = "streamcipher"
+category  = "stream"
+family    = "hermes8"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p2ciphers/hermes8/hermes8_p2source.zip", sha256 = "b8ca3fd416a78520d2986387d3cc9b134c0d2f545e97e55af09fc3f7e8e54938", license = "NOASSERTION", files = ["src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sc.h", "src/ecrypt-sync.c", "src/ecrypt-sync.h", "src/hermes.c", "src/hermes_core.h", "src/hermes_core2.h", "LICENSE"] }
+# Hermes8 at a 128-bit key (package testvectors_128.txt is a decimal console log, not replayed); ECRYPT_init is declared but not defined by the package, so shim.c omits that call. Package p2ciphers_hermes8_hermes8_p2source.zip, directory p2ciphers_hermes8_hermes8_p2source, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 128 bits, IV 184 bits. No vectors replayed: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 23

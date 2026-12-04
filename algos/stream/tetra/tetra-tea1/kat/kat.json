@@ -1,0 +1,5 @@
+{
+ "algorithm": "tetra-tea1",
+ "vectors": [],
+ "note": "no independent vectors (tests.c is the same reconstruction)"
+}

@@ -1,0 +1,20 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: mir1-i64-suffix-c0
+why: mir1.h writes 64-bit literals with the MSVC-only suffix I64 (0x...I64); GCC and clang reject it ("invalid suffix").
+why: The patch replaces the suffix with the standard ULL; the value is the same 64-bit unsigned constant (type ull = unsigned long long).
+file: upstream/src/mir1.h
+count: 1
+find: const ull C0=0x1248842112488421I64;
+replace: const ull C0=0x1248842112488421ULL;
+patch: mir1-i64-suffix-c1
+why: Same as mir1-i64-suffix-c0 (MSVC-only literal suffix I64 replaced by ULL, same value).
+file: upstream/src/mir1.h
+count: 1
+find: const ull C1=0x1248124812481248I64;
+replace: const ull C1=0x1248124812481248ULL;
+patch: mir1-i64-suffix-c3
+why: Same as mir1-i64-suffix-c0 (MSVC-only literal suffix I64 replaced by ULL, same value).
+file: upstream/src/mir1.h
+count: 1
+find: const ull C3=0x4812481248124812I64;
+replace: const ull C3=0x4812481248124812ULL;

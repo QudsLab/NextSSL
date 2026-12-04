@@ -1,0 +1,19 @@
+id        = "polar-bear"
+kind      = "streamcipher"
+category  = "stream"
+family    = "polar-bear"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p2ciphers/polarbear/polarbear_p2source.zip", sha256 = "4cc7c43bcde6533d6bf6ea9f42fe9c192252d3abeb8f5cc0e7c1c89cd5139c3d", license = "NOASSERTION", files = ["src/aes.h", "src/aescrypt.c", "src/aesopt.h", "src/aestab.c", "src/ecrypt-sync.h", "src/polar-bear.c", "src/whirltab.c", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "LICENSE"] }
+# Polar Bear (AES + Whirlpool tables); package has no ecrypt-portable.h, framework headers added from the cryptmt eSTREAM framework copy. Package p2ciphers_polarbear_polarbear_p2source.zip, directory p2ciphers_polarbear_polarbear_p2source, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 128 bits, IV 8 bits. No vectors replayed: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 1

@@ -1,0 +1,19 @@
+id        = "vmpc"
+kind      = "streamcipher"
+category  = "stream"
+family    = "vmpc"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2024id_/https://vmpcfunction.com/implem/VMPC-CipherMAC-C-ENG.txt", sha256 = "5af0175b95b5c3459a7f0fb54640d35c4c84137f56b82445fde0b1c42ca9f583", license = "NOASSERTION", files = ["vmpc.h", "LICENSE"] }
+# VMPC with the basic key schedule, the file published by the designer (copied as vmpc.h). shim.c is ours.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 64 }
+nonce = { min = 1, max = 64 }

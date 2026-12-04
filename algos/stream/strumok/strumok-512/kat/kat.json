@@ -1,0 +1,8 @@
+{
+ "algorithm": "strumok-512",
+ "source": "none",
+ "independence": "n/a",
+ "replay": "registry",
+ "vectors": [],
+ "note": "the dstu8845 repository has no test vectors (main.c is a benchmark); DSTU 8845:2019 vectors are not on disk; never invented"
+}

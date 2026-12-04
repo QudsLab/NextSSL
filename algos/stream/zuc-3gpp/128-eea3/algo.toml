@@ -1,0 +1,21 @@
+id        = "128-eea3"
+kind      = "streamcipher"
+category  = "stream"
+family    = "zuc-3gpp"
+aliases   = ["eea3", "128eea3"]
+tier      = "research"
+status    = "active"
+standards = ["3GPP TS 35.221 (128-EEA3)", "3GPP TS 35.222 (test data)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "zuc", version = "=0.4.1", license = "MIT" }
+# 128-EEA3 on ZUC-128. Key 16 bytes. Nonce 6 bytes = COUNT (u32 BE) || BEARER (0..=31) || DIRECTION (0|1);
+# out-of-range BEARER or DIRECTION is rejected (the crate would silently mask them). Whole bytes only
+# (bit length = 8 * data.len()), unauthenticated: pair with 128-EIA3 or another MAC.
+
+[kat]
+files = ["kat/vectors.json"]
+
+[sizes]
+key   = 16
+nonce = 6

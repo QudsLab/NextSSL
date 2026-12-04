@@ -1,0 +1,19 @@
+id        = "dragon-128"
+kind      = "streamcipher"
+category  = "stream"
+family    = "dragon"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/p3ciphers/dragon/dragon_p3source.zip", sha256 = "bd29f8658fc57c092de33e367f615267c3acd3259bb4f2003bbac6c2c3cb6a4b", license = "NOASSERTION", files = ["src/dragon-ref.c", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.c", "src/ecrypt-sync.h", "src/dragon-sboxes.c", "LICENSE"] }
+# Dragon, reference C of the eSTREAM package (128-bit key and IV). Key 16 bytes, IV 16 bytes. No vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16

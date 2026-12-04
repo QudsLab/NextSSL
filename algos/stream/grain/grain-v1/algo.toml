@@ -1,0 +1,19 @@
+id        = "grain-v1"
+kind      = "streamcipher"
+category  = "stream"
+family    = "grain"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2008id_/http://www.ecrypt.eu.org/stream/p3ciphers/grain/grain_p3source.zip", sha256 = "a3989ae76231077586f2bb7ac342d2cedaf775a0b4a783faea1506ccebb66e7c", license = "NOASSERTION", files = ["src/grain.c", "src/grain.h", "src/ecrypt-sync.c", "src/ecrypt-sync.h", "src/ecrypt-portable.h", "src/ecrypt-config.h", "src/ecrypt-machine.h", "LICENSE"] }
+# Grain v1 (eSTREAM portfolio), the designers' reference C. Key 10 bytes, IV 8 bytes. No vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+nonce = 8

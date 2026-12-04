@@ -1,0 +1,19 @@
+id        = "decim-128"
+kind      = "streamcipher"
+category  = "stream"
+family    = "decim"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p3ciphers/decim/decim128_p3source.zip", sha256 = "642140ab0f6bbb701c1866bc87e9e296708689642e82a67740e6509ce26422ea", license = "NOASSERTION", files = ["src/decim-128.c", "src/decim-128.h", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "LICENSE"] }
+# eSTREAM package p3ciphers_decim_decim128_p3source.zip, directory decim-128, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 128 bits, IV 128 bits (first size of the header's profile). No vectors replayed yet: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16

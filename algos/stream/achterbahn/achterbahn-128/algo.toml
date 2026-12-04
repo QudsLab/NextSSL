@@ -1,0 +1,19 @@
+id        = "achterbahn-128"
+kind      = "streamcipher"
+category  = "stream"
+family    = "achterbahn"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/p2ciphers/achterbahn/achterbahn_p2source_updated20061126.zip", sha256 = "17642d689fa86a3f3780de63b106199b938e5d727e2d83e3413102b317dc8d1e", license = "NOASSERTION", files = ["src/README", "src/achterbahn.c", "src/ecrypt-sync.h", "src/include/ecrypt-config.h", "src/include/ecrypt-machine.h", "src/include/ecrypt-portable.h", "LICENSE"] }
+# ACHTERBAHN-128/80 reference code at a 128-bit key (same source as achterbahn-80; key length selects the variant). Package p2ciphers_achterbahn_achterbahn_p2source_updated20061126.zip, directory p2ciphers_achterbahn_achterbahn_p2source_updated20061126/achterbahn-128-80/ref, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 128 bits, IV 128 bits. 12 vectors from verified.test-vectors (designers' own file).
+[kat]
+files = ["kat/kat.json", "kat/verified.test-vectors"]
+
+[sizes]
+key = 16
+nonce = 16

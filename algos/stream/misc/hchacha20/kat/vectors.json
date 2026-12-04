@@ -1,0 +1,12 @@
+{
+ "algorithm": "hchacha20",
+ "source": "draft-irtf-cfrg-xchacha-03 section 2.2.1 (HChaCha20 block function test vector); extracted by script",
+ "vectors": [
+  {
+   "id": "draft-irtf-cfrg-xchacha-03-2.2.1",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "info_hex": "000000090000004a0000000031415927",
+   "out_hex": "82413b4227b27bfed30e42508a877d73a0f9e4d58a74a853c12ec41326d3ecdc"
+  }
+ ]
+}

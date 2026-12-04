@@ -1,0 +1,21 @@
+id        = "spritz"
+kind      = "streamcipher"
+category  = "stream"
+family    = "spritz"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Spritz (Rivest and Schuldt, 2014), ArduinoSpritzCipher C implementation 1.2.0"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/abderraouf-adjal/ArduinoSpritzCipher", commit = "d089f3683b16d86d38086c6ca68ac20bef304fd3", license = "ISC", files = ["SpritzCipher.c", "SpritzCipher.h", "LICENSE"] }
+# Wired: spritz_setup + spritz_crypt_inplace of the third-party (not Rivest's own) ISC-licensed C library via shim_apply; data is processed in chunks of 65535 bytes because the upstream length type is uint16_t. Key 1..=255 bytes, no nonce (the library's spritz_setup_withIV is not wired).
+# The library XORs the keystream (Rivest's reference adds it modulo 256), so ciphertext differs from the paper's encryption examples; the keystream itself is the paper's.
+# KAT: the three 32-byte keystreams of the upstream examples/SpritzStreamTest (keys 'ABC', 'spam', 'arcfour'), which are the vectors of the Spritz paper (independent of this code); replayed as keystream (data = zeros). Not yet compiled or run (no cargo in this batch).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 255 }
+nonce = 0

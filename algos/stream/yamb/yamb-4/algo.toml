@@ -1,0 +1,19 @@
+id        = "yamb-4"
+kind      = "streamcipher"
+category  = "stream"
+family    = "yamb"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/yamb/yambsource.zip", sha256 = "ac22ecf9e10d419edc3e7d65c14e328b7f87f9f8b6ce2fdebc51cd20132e78a4", license = "NOASSERTION", files = ["src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "src/yamb.c", "LICENSE"] }
+# eSTREAM package ciphers_yamb_yambsource.zip, directory C1. Implementations and test values/1. Reference implementation/Yamb4, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 80 bits, IV 32 bits (first size of the header's profile). No vectors replayed yet: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+nonce = 4

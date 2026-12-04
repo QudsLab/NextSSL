@@ -1,0 +1,20 @@
+id        = "enocoro-128v2"
+kind      = "streamcipher"
+category  = "stream"
+family    = "hitachi"
+aliases   = ["enocoro128v2"]
+tier      = "research"
+status    = "active"
+standards = ["ISO/IEC 29192-3 (Enocoro-128v2)", "CRYPTREC candidate"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "enocoro128v2", version = "=0.1.6", license = "MIT" }
+# Third-party Rust crate (no_std, forbid(unsafe)); repo head 4aedd63e9fcb965d80dd2b04dd94b5617e502697.
+# Key 16 bytes, IV 8 bytes. Raw keystream XOR, unauthenticated.
+
+[kat]
+files = ["kat/vectors.json"]
+
+[sizes]
+key   = 16
+nonce = 8

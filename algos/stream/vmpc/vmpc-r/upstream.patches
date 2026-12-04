@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: comment-end
+why: the header comment mentions the sign "/**/", which closes the comment and leaves the rest as code
+file: upstream/vmpcr.h
+count: 1
+find: The /**/ sign marks
+replace: The / ** / sign marks

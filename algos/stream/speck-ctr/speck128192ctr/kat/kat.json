@@ -1,0 +1,5 @@
+{
+  "algorithm": "speck128192ctr",
+  "vectors": [],
+  "note": "SUPERCOP ships checksums only; no vectors replayed"
+}

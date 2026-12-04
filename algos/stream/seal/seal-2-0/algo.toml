@@ -1,0 +1,22 @@
+id        = "seal-2-0"
+kind      = "streamcipher"
+category  = "stream"
+family    = "seal"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/seal/seal-2.c", sha256 = "433ad684e939cf765d15435abf29bc8879c33df02e04310691418b892a933879", license = "NOASSERTION", files = ["seal-2.c", "LICENSE"] }
+# Wired: seal_init() + seal() from seal-2.c (SEAL 2.0, Rogaway and Coppersmith, 160-bit key, funet archive), shim.c mirrors seal_ctx.
+# Nonce encoding (ours, shim.c + glue.rs): 4 bytes = the 32-bit position index n, big endian. Keystream = the 1024 words seal() returns for that n, each serialised little endian (same convention as id `seal`; not specified by the file).
+# Data length is limited to 4096 bytes (one n); longer is an error. Key exactly 20 bytes. Old C with a 32-bit `long`: compat/pre.h maps `long` to `int`; its test `main` is renamed. seal-2.c unchanged.
+# License: none stated in the file. Package has no test vectors (its own main prints an XOR value without an expected result): kat.json is empty, never invented. Byte order unverified against the SEAL paper.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 20
+nonce = 4

@@ -1,0 +1,5 @@
+{
+ "algorithm": "panama-cipher-le",
+ "vectors": [],
+ "note": "independent vectors not fetched yet"
+}

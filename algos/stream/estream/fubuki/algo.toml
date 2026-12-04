@@ -1,0 +1,21 @@
+id        = "fubuki"
+kind      = "blockmode"
+category  = "stream"
+family    = "estream"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/cryptmtfubuki/fubukisource.zip", sha256 = "48fb122a9b734840610b5df41594d310d713f02ef64162a17456e3379901cba4", license = "NOASSERTION", files = ["src/README", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "src/fubuki-ref.c", "src/mt-fubuki.c", "LICENSE"] }
+# eSTREAM package ciphers_cryptmtfubuki_fubukisource.zip, directory fubuki, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes/ECRYPT_decrypt_bytes via shim_crypt
+# (encryption and decryption differ, whole 16-byte blocks: kind blockmode, block 16).
+# Key 128 bits, IV 128 bits (first size of the header's profile). No vectors replayed yet: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16
+block = 16

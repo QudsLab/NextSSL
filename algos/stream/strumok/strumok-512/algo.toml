@@ -1,0 +1,23 @@
+id        = "strumok-512"
+kind      = "streamcipher"
+category  = "stream"
+family    = "strumok"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["DSTU 8845:2019 (Strumok), 512 bit key"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/outspace/dstu8845", commit = "752b1e0c5f69f95e128738cf3c450ac8b49675a2", license = "BSD-2-Clause", files = ["strumok.c", "strumok.h", "LICENSE"] }
+# Wired: dstu8845_alloc, dstu8845_init (key_size 64), dstu8845_crypt, dstu8845_free from outspace/dstu8845 (third-party C implementation, verbatim). shim.c (ours) loads key and IV as little-endian 64 bit words, runs the cipher over an aligned work buffer and wipes the context.
+# Key exactly 64 bytes, nonce (IV) exactly 32 bytes; any other length is an error. The 256 bit key variant of the standard is not wired (separate id, not part of this row).
+# The upstream's dstu8845_init keeps temporaries in a function-level static: the glue serialises every call with a process-wide Mutex.
+# License: BSD-2-Clause notice in the header of strumok.h (no LICENSE file in the repository); upstream/LICENSE is that notice extracted verbatim.
+# No test vectors in the repository: kat.json is empty, never invented. The byte order of key and IV words is a shim choice not checked against the standard's vectors. Tier unverified: third-party implementation, root only.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 64
+nonce = 32

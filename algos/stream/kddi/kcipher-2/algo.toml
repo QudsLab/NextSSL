@@ -1,0 +1,21 @@
+id        = "kcipher-2"
+kind      = "streamcipher"
+category  = "stream"
+family    = "kddi"
+aliases   = ["kcipher2"]
+tier      = "research"
+status    = "active"
+standards = ["RFC 7008", "ISO/IEC 18033-4 (KCipher-2)", "CRYPTREC e-government recommended (stream cipher)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "kcipher2", version = "=0.1.3", license = "Apache-2.0 OR MIT" }
+# Third-party Rust crate (no_std, forbid(unsafe)); repo head 511afd994b8d5847e22aef812ceb7b0cc9de93b8.
+# Key 16 bytes, IV 16 bytes. Raw keystream XOR, unauthenticated. The crate needs rustc >= 1.85 (edition 2024)
+# and pulls `cipher` 0.5; the workspace rust-version is 1.81 (owner note in the import report).
+
+[kat]
+files = ["kat/vectors.json"]
+
+[sizes]
+key   = 16
+nonce = 16

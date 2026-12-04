@@ -1,0 +1,7 @@
+ecrypt-config.h, ecrypt-portable.h, 
+ecrypt-machine.h, ecrypt-sync.h, ecrypt-sync.c: these are common ECRYPT files. 
+fubuki-ref.c:  ECRYPT_keysetup(), ECRYPT_ivsetup(), ECRYPT_encrypt_bytes(), 
+                     ECRYPT_decrypt_bytes() and ECRYPT_keystream_bytes() 
+                     are defined in this file.
+mt-fubiki.c: a pseudorandom number generator. Complie with fubuki-ref.c
+             (eg. gcc mt-fubuki.c fubuki-ref.c)

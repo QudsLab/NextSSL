@@ -1,0 +1,15 @@
+{
+ "algorithm": "mickey-v2-80",
+ "source": "kat/MICKEY2 test vectors.txt (eSTREAM submission package)",
+ "independence": "same-author (designers' own test file)",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "example-2",
+   "key_hex": "f11a5627ce43b61f8912",
+   "nonce_hex": "9c532f8ac3ea4b2ea0f5",
+   "data_hex": "00000000000000000000000000000000",
+   "out_hex": "21a0436619cb9f3f6f1fb303f56a09a9"
+  }
+ ]
+}

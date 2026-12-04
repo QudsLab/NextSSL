@@ -1,0 +1,19 @@
+id        = "achterbahn-v1"
+kind      = "streamcipher"
+category  = "stream"
+family    = "achterbahn"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/achterbahn/achterbahnsource.zip", sha256 = "52644f19610368ac0f4ec4706abc6137d84888ebc301eed7a225858408d895ea", license = "NOASSERTION", files = ["src/README", "src/achterbahn.c", "src/achterbahn.h", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "LICENSE"] }
+# ACHTERBAHN (phase 1, 80-bit key, IV up to 64 bits; header achterbahn.h acts as the ECRYPT API header). Package ciphers_achterbahn_achterbahnsource.zip, directory ciphers_achterbahn_achterbahnsource/c_sources, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 80 bits, IV 64 bits. No vectors replayed: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+nonce = 8

@@ -1,0 +1,19 @@
+id        = "sfinks"
+kind      = "streamcipher"
+category  = "stream"
+family    = "estream"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/ciphers/sfinks/sfinkssource.zip", sha256 = "0e122fa6a59e335f553c1df63b1873e8f538843159cebe102ebba20c9dd3a1ed", license = "NOASSERTION", files = ["src/README.txt", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "src/sfinks.c", "LICENSE"] }
+# eSTREAM package ciphers_sfinks_sfinkssource.zip, directory C/Sync, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 80 bits, IV 80 bits (first size of the header's profile). No vectors replayed yet: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+nonce = 10

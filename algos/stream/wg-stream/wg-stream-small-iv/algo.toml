@@ -1,0 +1,19 @@
+id        = "wg-stream-small-iv"
+kind      = "streamcipher"
+category  = "stream"
+family    = "wg-stream"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p2ciphers/wg/wg_p2source.zip", sha256 = "c78d06364195a32a2fc6e6133c66760898167e5cb7045b28744cee52a7d659f3", license = "NOASSERTION", files = ["src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "src/readme.txt", "src/wg_cipher_smallIVs.c", "LICENSE"] }
+# eSTREAM package p2ciphers_wg_wg_p2source.zip, directory primitive_implementation/wg_cipher_small_IVs, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 80 bits, IV 32 bits (first size of the header's profile). No vectors replayed yet: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+nonce = 4

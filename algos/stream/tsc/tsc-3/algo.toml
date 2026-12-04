@@ -1,0 +1,19 @@
+id        = "tsc-3"
+kind      = "streamcipher"
+category  = "stream"
+family    = "tsc"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/tsc3/tsc3source.zip", sha256 = "1197eafbd8e737e8adc297a82b34b47f241a9ce409835c88df1ae6b10212c04c", license = "NOASSERTION", files = ["src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "src/tsc-3.c", "LICENSE"] }
+# TSC-3 reference code (the package also ships a P4/VC6 optimized variant, not wired). Package ciphers_tsc3_tsc3source.zip, directory ciphers_tsc3_tsc3source/C. implementation/reference code, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 80 bits, IV 8 bits. No vectors replayed: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+nonce = 1

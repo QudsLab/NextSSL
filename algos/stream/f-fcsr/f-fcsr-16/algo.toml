@@ -1,0 +1,19 @@
+id        = "f-fcsr-16"
+kind      = "streamcipher"
+category  = "stream"
+family    = "f-fcsr"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p3ciphers/ffcsr/ffcsr_p3source.zip", sha256 = "75eaa6ef64465e3c4cafeb0df8b8bfeaa8e84e90d8fec65025ff33cdf6ed9c75", license = "NOASSERTION", files = ["src/README", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "src/ffcsr16-sync.h", "src/ffcsr16.c", "LICENSE"] }
+# F-FCSR-16 (ECRYPT name F-FCSR-8.2 in the header), 128-bit key, 128-bit IV max; package test is a binary only; ECRYPT_init is declared but not defined by the package, so shim.c omits that call. Package p3ciphers_ffcsr_ffcsr_p3source.zip, directory p3ciphers_ffcsr_ffcsr_p3source/F-FCSR-16, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 128 bits, IV 128 bits. No vectors replayed: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16

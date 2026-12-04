@@ -1,0 +1,8 @@
+{
+  "algorithm": "pomaranch",
+  "source": "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/pomaranch/pomaranchsource.zip",
+  "vectors": [
+    {"id": "TestV1 first", "key_hex": "00800000000000000000000000000000", "nonce_hex": "f6adc71a4e87c071", "data_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000", "out_hex": "47afab9519e1bc76127cec5be87e9e79b15a6b465d6cc0c6406676bc8c111412adecf614dbfa76d2"},
+    {"id": "TestV2 first", "key_hex": "af00ab3daebb71ccf3003af9babbc0c7", "nonce_hex": "8000000000000000", "data_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000", "out_hex": "f3cc4f0cd27280f705b45dc5e0ce5f49e35c5bc8746f871bef4b717fa586ec687f12ca384c55fc9b"}
+  ]
+}

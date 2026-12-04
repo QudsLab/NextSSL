@@ -1,0 +1,19 @@
+id        = "vmpc-r"
+kind      = "streamcipher"
+category  = "stream"
+family    = "vmpc"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2024id_/https://vmpcfunction.com/implem/VMPC-R-CSPRNG-C-ENG.txt", sha256 = "6da1cbc8a199f409281da26d88c9609cdf595bdc060fa33026562685b2cbeb22", license = "NOASSERTION", files = ["vmpcr.h", "LICENSE"] }
+# VMPC-R, the file published by the designer (copied under the name vmpcr.h). shim.c is ours.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 256 }
+nonce = { min = 1, max = 256 }

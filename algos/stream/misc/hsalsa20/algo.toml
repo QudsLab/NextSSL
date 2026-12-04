@@ -1,0 +1,22 @@
+id        = "hsalsa20"
+kind      = "kdf"
+category  = "stream"
+family    = "misc"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = ["NaCl crypto_core_hsalsa20", "Bernstein, Extending the Salsa20 nonce"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "salsa20", version = "=0.11.0", license = "MIT OR Apache-2.0" }
+# HSalsa20 (salsa20 0.11.0). A keyed core, not a general KDF: tier research keeps it out of the safe API.
+# Shape: ikm = key (32), salt = none, info = 16-byte input, out = 32 (see glue.rs). KAT: NaCl core1/core2 (the box key chain), independent of the crate.
+
+[kat]
+files = ["kat/vectors.json"]
+
+[sizes]
+key = 32
+salt = 0
+info = 16
+out = 32

@@ -1,0 +1,19 @@
+id        = "py"
+kind      = "streamcipher"
+category  = "stream"
+family    = "py"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p2ciphers/py/py_p2source.zip", sha256 = "383ef41277c86380378266b8936082c5dc64cd6d792701236158c780e0989705", license = "NOASSERTION", files = ["src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "src/py.c", "LICENSE"] }
+# eSTREAM package p2ciphers_py_py_p2source.zip, directory Clight/Py, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 8 bits, IV 8 bits (first size of the header's profile). No vectors replayed yet: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 1
+nonce = 1

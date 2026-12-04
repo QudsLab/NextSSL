@@ -1,0 +1,19 @@
+id        = "f-fcsr-8"
+kind      = "streamcipher"
+category  = "stream"
+family    = "f-fcsr"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/ffcsr/ffcsrsource.zip", sha256 = "0d3eaeb52ced2d22a9210ef56e31f2e834b056ea84602e9ec2b159d3e052c775", license = "NOASSERTION", files = ["src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "src/ecrypt-sync.c", "src/ffcsr8-sync.c", "src/ffcsr8-sync.h", "LICENSE"] }
+# F-FCSR first-round version (cryptanalysed; revised in later phases). Key 16 bytes, IV 16 bytes. No vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16

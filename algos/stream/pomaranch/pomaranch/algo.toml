@@ -1,0 +1,20 @@
+id        = "pomaranch"
+kind      = "streamcipher"
+category  = "stream"
+family    = "pomaranch"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/pomaranch/pomaranchsource.zip", sha256 = "78520de74fca5107bfb57447470094990d3677e4cfe275a48d4a8ffb47abd9c7", license = "NOASSERTION", files = ["src/Implem.c", "src/ecrypt-sync.h", "LICENSE"] }
+# Pomaranch, the package's ECRYPT API code (128-bit key). Cryptanalysed (distinguishing and key-recovery attacks): tier broken.
+# Key 16 bytes, IV 8 bytes. Vectors: first 40 keystream bytes of TestV1.txt and TestV2.txt of the package.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 8

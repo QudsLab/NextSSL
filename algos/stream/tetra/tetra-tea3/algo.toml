@@ -1,0 +1,19 @@
+id        = "tetra-tea3"
+kind      = "streamcipher"
+category  = "stream"
+family    = "tetra"
+aliases   = ["tea3"]
+tier      = "legacy"
+status    = "active"
+standards = ["ETSI EN 300 392-7 (TETRA air interface encryption, TEA3)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/midnightbluelabs/tetra_crypto", commit = "defed030f6155ac70ff5d8bea97b348cb92ee1f6", license = "Apache-2.0", files = ["tea3.c", "tea3.h", "LICENSE"] }
+# TEA3 (non-European public safety). Reconstructed from firmware by Midnight Blue (TETRA:BURST). Not compiled yet.
+# KAT: the repo's tests.c vectors come from the same reconstruction (not independent); none replayed yet.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+nonce = 4

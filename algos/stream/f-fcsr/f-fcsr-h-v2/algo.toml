@@ -1,0 +1,19 @@
+id        = "f-fcsr-h-v2"
+kind      = "streamcipher"
+category  = "stream"
+family    = "f-fcsr"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p3ciphers/ffcsr/ffcsr_p3source.zip", sha256 = "75eaa6ef64465e3c4cafeb0df8b8bfeaa8e84e90d8fec65025ff33cdf6ed9c75", license = "NOASSERTION", files = ["src/README", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "src/ffcsr-h.c", "src/ffcsrh-sync.h", "LICENSE"] }
+# F-FCSR-H v2 (phase 3), 80-bit key, 80-bit IV; ECRYPT_init is declared but not defined by the package, so shim.c omits that call. Package p3ciphers_ffcsr_ffcsr_p3source.zip, directory p3ciphers_ffcsr_ffcsr_p3source/F-FCSR-H, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 80 bits, IV 80 bits. No vectors replayed: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+nonce = 10

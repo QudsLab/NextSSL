@@ -1,0 +1,19 @@
+id        = "mickey-v2-80"
+kind      = "streamcipher"
+category  = "stream"
+family    = "mickey"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p3ciphers/mickey/mickey_p3source.zip", sha256 = "d42977773d6b8d911e2ecdf4c248dcbb88594130b17a707967f68081d5f5d2a8", license = "NOASSERTION", files = ["src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "src/mickey2.c", "LICENSE"] }
+# MICKEY 2.0 (80-bit key), 'faster' implementation; the package's bit-by-bit implementation is the same algorithm. Package p3ciphers_mickey_mickey_p3source.zip, directory p3ciphers_mickey_mickey_p3source/C code MICKEY 2 faster, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 80 bits, IV 80 bits. 1 vectors from MICKEY2 test vectors.txt (designers' own file).
+[kat]
+files = ["kat/kat.json", "kat/MICKEY2 test vectors.txt"]
+
+[sizes]
+key = 10
+nonce = 10

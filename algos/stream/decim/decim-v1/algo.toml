@@ -1,0 +1,19 @@
+id        = "decim-v1"
+kind      = "streamcipher"
+category  = "stream"
+family    = "decim"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/decim/decimsource.zip", sha256 = "e051cb1942a13509b4e0d9863cc68e24a850764bfc9a0ceb782cc5e9361c3650", license = "NOASSERTION", files = ["src/decim.c", "src/decim.h", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "LICENSE"] }
+# DECIM first version (key-recovery attack published; replaced by DECIM v2). Key 10 bytes, IV 8 bytes. No vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+nonce = 8

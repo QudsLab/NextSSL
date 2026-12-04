@@ -1,0 +1,20 @@
+id        = "abc-v1"
+kind      = "streamcipher"
+category  = "stream"
+family    = "abc"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["eSTREAM submission (first round)"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/abc/abcsource.zip", sha256 = "b77498671e6ad8e26a82f8d95f1cda4b8d67d68e338f29212aad4febb2733035", license = "NOASSERTION", files = ["src/Readme", "src/abc.c", "src/abc.h", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "src/ecrypt-sync.c", "LICENSE"] }
+# ABC first-round reference code. Cryptanalysed (key-recovery attacks led to versions 2 and 3): tier broken.
+# Key 128 bits, IV 128 bits. No vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16

@@ -1,0 +1,33 @@
+/* Generated shim (not crypto): one-shot wrapper over the eSTREAM ECRYPT API; it only calls the upstream functions.
+   CryptMT-Fubuki is not a keystream XOR: ECRYPT_encrypt_bytes and ECRYPT_decrypt_bytes are different functions
+   (hmnencode / hmndecode) over whole 16-byte blocks (4 * Tuple), so the shim takes a direction. The upstream keeps
+   its key tables in globals (multi_table, add_table, the Mersenne Twister state); the Rust glue serialises calls. */
+#include <stdlib.h>
+#include <string.h>
+#include "ecrypt-sync.h"
+
+int shim_crypt(const unsigned char *key, int keylen, const unsigned char *iv, int ivlen, const unsigned char *in,
+               unsigned char *out, unsigned int len, int decrypt) {
+    unsigned char *raw, *p;
+    ECRYPT_ctx *ctx;
+    volatile unsigned char *w;
+    size_t n = sizeof(ECRYPT_ctx) + 64, i;
+    raw = (unsigned char *)calloc(1, n);
+    if (raw == NULL) return -1;
+    p = raw + ((64 - ((size_t)raw & 63)) & 63);
+    ctx = (ECRYPT_ctx *)p;
+    ECRYPT_init();
+    ECRYPT_keysetup(ctx, key, (u32)keylen * 8, (u32)ivlen * 8);
+    ECRYPT_ivsetup(ctx, iv);
+    if (len > 0) {
+        if (decrypt) {
+            ECRYPT_decrypt_bytes(ctx, in, out, len);
+        } else {
+            ECRYPT_encrypt_bytes(ctx, in, out, len);
+        }
+    }
+    w = raw;
+    for (i = 0; i < n; i++) w[i] = 0;
+    free(raw);
+    return 0;
+}

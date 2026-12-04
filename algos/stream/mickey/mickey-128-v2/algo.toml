@@ -1,0 +1,19 @@
+id        = "mickey-128-v2"
+kind      = "streamcipher"
+category  = "stream"
+family    = "mickey"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p3ciphers/mickey/mickey128_p3source.zip", sha256 = "51ff96498d19342eb09102041be2a8553a86b221bba1fcdcb344ee79cdff9a37", license = "NOASSERTION", files = ["src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync.h", "src/mickey128_2.c", "LICENSE"] }
+# MICKEY-128 2.0, 'faster' implementation; the package's bit-by-bit implementation is the same algorithm. Package p3ciphers_mickey_mickey128_p3source.zip, directory p3ciphers_mickey_mickey128_p3source/C code MICKEY-128 2 faster, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 128 bits, IV 128 bits. 1 vectors from MICKEY128_2 test vectors.txt (designers' own file).
+[kat]
+files = ["kat/kat.json", "kat/MICKEY128_2 test vectors.txt"]
+
+[sizes]
+key = 16
+nonce = 16

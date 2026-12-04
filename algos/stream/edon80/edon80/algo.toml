@@ -1,0 +1,19 @@
+id        = "edon80"
+kind      = "streamcipher"
+category  = "stream"
+family    = "edon80"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/p3ciphers/edon80/edon80_p3Fixed_source.zip", sha256 = "00188f82110aaa0bef4e3285fb508d9a66f23cc58d0619bfc4e8a2225bfb7f28", license = "NOASSERTION", files = ["src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync-Edon80.c", "src/ecrypt-sync-Edon80.h", "LICENSE"] }
+# Edon80 phase-3 fixed package; ECRYPT_init is declared but not defined by the package, so shim.c omits that call. Package p3ciphers_edon80_edon80_p3Fixed_source.zip, directory p3ciphers_edon80_edon80_p3Fixed_source, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 80 bits, IV 64 bits. 12 vectors from Edon80TestVectors.txt (designers' own file).
+[kat]
+files = ["kat/kat.json", "kat/Edon80TestVectors.txt"]
+
+[sizes]
+key = 10
+nonce = 8

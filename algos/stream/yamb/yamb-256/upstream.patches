@@ -1,0 +1,31 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: yamb-asm-only-32bit-x86-a
+why: yamb.c selects its x86 inline-assembly path (MS `_asm{}` / GNU `asm`, 32-bit register names such as esi/edi) when
+why: _MSC_VER or __INTEL_COMPILER is defined, whatever the CPU. On x86-64 and ARM64 Windows (cl.exe, clang-cl) that path
+why: cannot assemble (`movzx` with ambiguous operand size, `_asm` unsupported on 64-bit MSVC). The patch limits the asm path
+why: to real 32-bit x86 (_M_IX86, i386, __i386); every other target takes the portable C path the file already contains
+why: (the `#if !defined(_M_IX86) && ...` block), which is the one Linux x86-64 and wasm already use.
+file: upstream/src/yamb.c
+count: 1
+find: #if( defined( _M_IX86 ) || defined( _MSC_VER ) || defined( __INTEL_COMPILER ) || defined( i386 ) || defined( __i386 ) )
+replace: #if( defined( _M_IX86 ) || defined( i386 ) || defined( __i386 ) )
+patch: yamb-asm-only-32bit-x86-b
+why: yamb.c selects its x86 inline-assembly path (MS `_asm{}` / GNU `asm`, 32-bit register names such as esi/edi) when
+why: _MSC_VER or __INTEL_COMPILER is defined, whatever the CPU. On x86-64 and ARM64 Windows (cl.exe, clang-cl) that path
+why: cannot assemble (`movzx` with ambiguous operand size, `_asm` unsupported on 64-bit MSVC). The patch limits the asm path
+why: to real 32-bit x86 (_M_IX86, i386, __i386); every other target takes the portable C path the file already contains
+why: (the `#if !defined(_M_IX86) && ...` block), which is the one Linux x86-64 and wasm already use.
+file: upstream/src/yamb.c
+count: 2
+find: #if( defined( _M_IX86 ) || defined( _MSC_VER ) || defined( __INTEL_COMPILER ) )
+replace: #if( defined( _M_IX86 ) )
+patch: yamb-asm-only-32bit-x86-c
+why: yamb.c selects its x86 inline-assembly path (MS `_asm{}` / GNU `asm`, 32-bit register names such as esi/edi) when
+why: _MSC_VER or __INTEL_COMPILER is defined, whatever the CPU. On x86-64 and ARM64 Windows (cl.exe, clang-cl) that path
+why: cannot assemble (`movzx` with ambiguous operand size, `_asm` unsupported on 64-bit MSVC). The patch limits the asm path
+why: to real 32-bit x86 (_M_IX86, i386, __i386); every other target takes the portable C path the file already contains
+why: (the `#if !defined(_M_IX86) && ...` block), which is the one Linux x86-64 and wasm already use.
+file: upstream/src/yamb.c
+count: 1
+find: #if( !defined( _M_IX86 ) && !defined( _MSC_VER ) && !defined( __INTEL_COMPILER ) && !defined( i386 ) && !defined( __i386 ) )
+replace: #if( !defined( _M_IX86 ) && !defined( i386 ) && !defined( __i386 ) )

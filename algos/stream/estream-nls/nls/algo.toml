@@ -1,0 +1,19 @@
+id        = "nls"
+kind      = "streamcipher"
+category  = "stream"
+family    = "estream-nls"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p2ciphers/nls/nls_p2source.zip", sha256 = "b206f3a03ab78ea15ab3bdf4e07134903ba93dbb1da38a124fb49027b080c864", license = "NOASSERTION", files = ["src/README.ECRYPT-NLS", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync-ae.h", "src/ecrypt-sync.h", "src/ecrypt-nls.c", "src/hexlib.c", "src/hexlib.h", "src/nls.h", "src/nlsfast.c", "src/nlsmultab.h", "src/nlsref.c", "src/nlssbox.h", "LICENSE"] }
+# eSTREAM package p3ciphers_nls_nls_p3source.zip, directory ., verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 80 bits, IV 32 bits (first size of the header's profile). No vectors replayed yet: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+nonce = 4

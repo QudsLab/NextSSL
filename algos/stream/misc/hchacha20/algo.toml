@@ -1,0 +1,22 @@
+id        = "hchacha20"
+kind      = "kdf"
+category  = "stream"
+family    = "misc"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = ["draft-irtf-cfrg-xchacha (HChaCha20, XChaCha20)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "chacha20", version = "=0.10.2", license = "MIT OR Apache-2.0" }
+# HChaCha20 (chacha20 0.10.2). A keyed core, not a general KDF: tier research keeps it out of the safe API.
+# Shape: ikm = key (32), salt = none, info = 16-byte input, out = 32 (see glue.rs). KAT: draft-irtf-cfrg-xchacha-03 section 2.2.1.
+
+[kat]
+files = ["kat/vectors.json"]
+
+[sizes]
+key = 32
+salt = 0
+info = 16
+out = 32

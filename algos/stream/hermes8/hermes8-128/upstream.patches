@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: hermes8-no-gui-state-copy
+why: ECRYPT_encrypt_bytes/decrypt_bytes copy the state into the display array y[32] for j <= STATEBYTES; for
+why: Hermes8-128 (37) that writes past y and reads past state. The copy only feeds the test GUI and is dropped.
+file: upstream/src/hermes.c
+count: 2
+find:    for(j=0; j<=STATEBYTES; j++){ y[j] = ctx->state[j]; }
+replace:    /* nextssl: GUI display copy dropped (out of bounds), see upstream.patches */

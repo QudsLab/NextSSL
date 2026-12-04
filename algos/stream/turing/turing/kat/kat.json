@@ -1,0 +1,15 @@
+{
+ "algorithm": "turing",
+ "source": "TuringTest.c in Turing.tgz (testkey \"test key 128bits\", frame 00000000, first 20 stream bytes)",
+ "independence": "same-author (Qualcomm's own test harness). Not replayed: the 9999-byte-offset, 1M-iteration key and 1M-iteration IV checks need the harness loops.",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "turing-testkey-128-frame0",
+   "key_hex": "74657374206b65792031323862697473",
+   "nonce_hex": "00000000",
+   "data_hex": "0000000000000000000000000000000000000000",
+   "out_hex": "696626bbdc6e09f6da9abab5b56c14878246df18"
+  }
+ ]
+}

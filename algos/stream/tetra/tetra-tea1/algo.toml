@@ -1,0 +1,19 @@
+id        = "tetra-tea1"
+kind      = "streamcipher"
+category  = "stream"
+family    = "tetra"
+aliases   = ["tea1"]
+tier      = "broken"
+status    = "active"
+standards = ["ETSI EN 300 392-7 (TETRA air interface encryption, TEA1)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/midnightbluelabs/tetra_crypto", commit = "defed030f6155ac70ff5d8bea97b348cb92ee1f6", license = "Apache-2.0", files = ["tea1.c", "tea1.h", "LICENSE"] }
+# TEA1 (exportable; effective key reduced to 32 bits, CVE-2022-24402). Reconstructed from firmware by Midnight Blue (TETRA:BURST). Not compiled yet.
+# KAT: the repo's tests.c vectors come from the same reconstruction (not independent); none replayed yet.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+nonce = 4

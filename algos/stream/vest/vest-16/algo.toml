@@ -1,0 +1,19 @@
+id        = "vest-16"
+kind      = "streamcipher"
+category  = "stream"
+family    = "vest"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/p2ciphers/vest/vest_p2source.zip", sha256 = "ef6139c2d222e6f1f394a7d5b55a21b7098239bc5f659187a46502e06953f250", license = "NOASSERTION", files = ["src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "src/ecrypt-sync-ae.h", "src/ecrypt-sync.h", "src/vest.c", "src/vest_16.h", "src/vest_32.h", "src/vest_4.h", "src/vest_8.h", "src/vest_f.h", "LICENSE"] }
+# VEST-16 via -DECRYPT_VARIANT=3; package vectors are for the root cipher without IV, not the ECRYPT stream mode. Package p2ciphers_vest_vest_p2source.zip, directory p2ciphers_vest_vest_p2source/C, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 64 bits, IV 32 bits. No vectors replayed: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 8
+nonce = 4

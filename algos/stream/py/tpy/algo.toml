@@ -1,0 +1,19 @@
+id        = "tpy"
+kind      = "streamcipher"
+category  = "stream"
+family    = "py"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#crypto_stream/tpy/e/tpy", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["src/ecrypt-sync.h", "src/tpy.c", "src/ecrypt-config.h", "src/ecrypt-machine.h", "src/ecrypt-portable.h", "LICENSE"] }
+# TPY from the SUPERCOP eSTREAM import (e/tpy/e), key/IV = CRYPTO_KEYBYTES/NONCEBYTES of its api.h; framework headers from SUPERCOP include/. Package supercop-20261018.tar.xz, directory supercop-20261018/crypto_stream/tpy/e/tpy/e, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
+# Key 256 bits, IV 128 bits. No vectors replayed: tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 16
