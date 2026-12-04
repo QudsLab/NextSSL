@@ -1,0 +1,23 @@
+id        = "kt256"
+kind      = "xof"
+category  = "xof"
+family    = "k12"
+aliases   = ["kangarootwelve-256"]
+tier      = "standard"
+status    = "active"
+standards = ["RFC 9861"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "k12", version = "=0.5.1", license = "Apache-2.0 OR MIT" }
+# KT256 (TurboSHAKE256-based KangarooTwelve, RFC 9861). Route changed from the triage row (C, XKCP) to the RustCrypto
+# `k12` crate: XKCP's KangarooTwelve needs a Makefile-generated Keccak backend selection; the crate is safe Rust with
+# the same RFC vectors. The crate needs rustc >= 1.85 (edition 2024) and digest 0.11.
+
+[params.custom]
+type     = "bytes"
+min      = 0
+max      = 1048576
+required = false
+
+[kat]
+files = ["kat/kt256.json"]

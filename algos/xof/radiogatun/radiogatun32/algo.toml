@@ -1,0 +1,17 @@
+id        = "radiogatun32"
+kind      = "xof"
+category  = "xof"
+family    = "radiogatun"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/samboy/rg32hash", commit = "b0caf16ffb0872b61a48659a483a9cbd601b9146", license = "LicenseRef-Public-Domain", files = ["C/miniBinAPI.c", "LICENSE"] }
+# RadioGatun[32], C/miniBinAPI.c verbatim (included by shim.c; its example main is renamed). shim.c is ours.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
