@@ -86,11 +86,13 @@ pub enum Kind {
     Prng,
     HashToCurve,
     Oprf,
+    /// AEAD with a secret message number (CAESAR `nsec`). Root only.
+    AeadNsec,
 }
 
 impl Kind {
     /// Every kind, in a stable order.
-    pub const ALL: [Kind; 28] = [
+    pub const ALL: [Kind; 29] = [
         Kind::Hash,
         Kind::Xof,
         Kind::Mac,
@@ -119,6 +121,7 @@ impl Kind {
         Kind::Prng,
         Kind::HashToCurve,
         Kind::Oprf,
+        Kind::AeadNsec,
     ];
 
     /// The string used in `algo.toml` `kind = "..."`.
@@ -152,6 +155,7 @@ impl Kind {
             Kind::Prng => "prng",
             Kind::HashToCurve => "h2c",
             Kind::Oprf => "oprf",
+            Kind::AeadNsec => "aeadnsec",
         }
     }
 
@@ -165,7 +169,7 @@ impl Kind {
             Kind::Hash | Kind::Kdf | Kind::Checksum => &["out"],
             Kind::Mac => &["key", "tag"],
             Kind::PwHash => &["salt", "out"],
-            Kind::Aead => &["key", "nonce", "tag"],
+            Kind::Aead | Kind::AeadNsec => &["key", "nonce", "tag"],
             Kind::BlockCipher => &["key", "block"],
             Kind::StreamCipher | Kind::BlockMode => &["key", "nonce"],
             Kind::Kem => &["pk", "sk", "ct", "ss", "seed", "coins"],
@@ -205,6 +209,7 @@ impl Kind {
                 | Kind::Prng
                 | Kind::HashToCurve
                 | Kind::Oprf
+                | Kind::AeadNsec
         )
     }
 }

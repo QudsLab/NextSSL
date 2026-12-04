@@ -14,6 +14,8 @@ pub fn ops_for(kind: Kind) -> &'static [&'static str] {
         Kind::Kdf => &["kdf"],
         Kind::PwHash => &["pwhash", "pwhash_salted", "pwhash_verify", "pwhash_derive"],
         Kind::Aead => &["aead_seal", "aead_open"],
+        // no C ABI entry point yet: reachable from the Rust root API only
+        Kind::AeadNsec => &[],
         Kind::BlockCipher => &["blockcipher_encrypt", "blockcipher_decrypt"],
         Kind::StreamCipher => &["stream_apply"],
         Kind::Mode => &["mode_encrypt", "mode_decrypt"],

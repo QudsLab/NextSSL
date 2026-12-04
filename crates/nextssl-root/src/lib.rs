@@ -505,7 +505,13 @@ pub fn kex_agree_with(
     sk: &PrivateKey,
     peer_pk: &PublicKey,
 ) -> Result<SharedSecret> {
-    new_kex_in(reg(), Policy::Any, alg, params)?.agree(sk, peer_pk)
+    let k = new_kex_in(reg(), Policy::Any, alg, params)?;
+    if k.agree_needs_rng() {
+        // Same source as `kex_keygen_with`.
+        k.agree_with_rng(sk, peer_pk, &mut *os_rng()?)
+    } else {
+        k.agree(sk, peer_pk)
+    }
 }
 
 pub fn kex_agree(alg: &str, sk: &PrivateKey, peer_pk: &PublicKey) -> Result<SharedSecret> {

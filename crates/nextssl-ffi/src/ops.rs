@@ -525,7 +525,12 @@ pub fn kex_keygen(policy: Policy, alg: &str, params: Option<&str>) -> R {
 
 pub fn kex_agree(policy: Policy, alg: &str, params: Option<&str>, sk: &[u8], peer: &[u8]) -> R {
     let k = make!(new_kex_in, Kind::Kex, policy, alg, params);
-    let ss = k.agree(&privkey(sk)?, &pubkey(peer)?)?;
+    let (sk, peer) = (privkey(sk)?, pubkey(peer)?);
+    let ss = if k.agree_needs_rng() {
+        k.agree_with_rng(&sk, &peer, &mut *rng(policy)?)?
+    } else {
+        k.agree(&sk, &peer)?
+    };
     one(ss.as_bytes().to_vec())
 }
 

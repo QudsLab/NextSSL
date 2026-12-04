@@ -6,7 +6,7 @@
 //! table only when the `copyleft` cargo feature is on.
 
 use nextssl_core::{
-    Aead, BlockCipher, BlockMode, Checksum, Drbg, Encoding, EntropySource, Error, Hash,
+    Aead, AeadNsec, BlockCipher, BlockMode, Checksum, Drbg, Encoding, EntropySource, Error, Hash,
     HashToCurve, He, Kdf, Kem, Kex, Kind, Len, Mac, Mode, Oprf, Pake, ParamSpec, Params, Pke, Pow,
     Prng, PwHash, Result, Sign, Sizes, StatefulSign, Status, StreamCipher, Threshold, Tier, Vdf,
     Xof, Zk, MAX_INPUT_LEN,
@@ -114,6 +114,7 @@ kinds! {
     Prng => Prng, new_prng_in;
     HashToCurve => HashToCurve, new_hashtocurve_in;
     Oprf => Oprf, new_oprf_in;
+    AeadNsec => AeadNsec, new_aeadnsec_in;
 }
 
 impl Instance {
@@ -145,6 +146,7 @@ impl Instance {
             Instance::Prng(x) => x.sizes(),
             Instance::HashToCurve(x) => x.sizes(),
             Instance::Oprf(x) => x.sizes(),
+            Instance::AeadNsec(x) => x.sizes(),
             Instance::Xof(_)
             | Instance::Mode(_)
             | Instance::Rng(_)
@@ -291,7 +293,8 @@ pub fn instantiate_in(
         He,
         Prng,
         HashToCurve,
-        Oprf
+        Oprf,
+        AeadNsec
     ))
 }
 

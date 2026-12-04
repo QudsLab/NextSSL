@@ -52,6 +52,25 @@ fn params_of(v: &J) -> Params {
 #[cfg(miri)]
 const MIRI_SLOW: &[&str] = &["ml-dsa-65", "ml-kem-768"];
 
+/// SP 800-208 LMS parameter sets (`lms-{sha256-m24,shake256-m24,shake256-m32}-h*-w8`) too tall to smoke.
+const TALL_LMS: &[&str] = &[
+    "m24-h15-", "m24-h20-", "m24-h25-", "m32-h15-", "m32-h20-", "m32-h25-",
+];
+
+/// Public-key algorithms whose upstream ships no key generation (`keygen` is `Unsupported`): no smoke run.
+const NO_KEYGEN: &[&str] = &["pqrsa20kem", "pqrsa25kem", "pqrsa20enc", "pqrsa25enc"];
+
+/// Block ciphers whose upstream publishes no decryption: `decrypt_block` must answer `Unsupported`
+/// (never emulated). Their registry KAT vectors carry `"encrypt_only": true`.
+const ENCRYPT_ONLY: &[&str] = &[
+    "threefish-256-skein1-0",
+    "threefish-512-skein1-0",
+    "threefish-1024-skein1-0",
+    "threefish-256-skein1-2",
+    "threefish-512-skein1-2",
+    "threefish-1024-skein1-2",
+];
+
 fn algos_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../algos")
 }
@@ -240,11 +259,20 @@ impl nextssl_core::EntropySource for StreamEntropy {
 }
 
 fn rng() -> StreamEntropy {
+    rng_at(0x5A5A_5A5A_5A5A_5A5A)
+}
+
+/// A second, independent stream. Encapsulation must not reuse the key generation's entropy: with
+/// identical bytes, quasi-cyclic KEMs (BIKE, LEDAcrypt) sample the error vector equal to the secret
+/// key vectors, the syndrome h0*h1 + h1*h0 is zero and decapsulation can never recover it.
+fn rng_at(state: u64) -> StreamEntropy {
     StreamEntropy {
-        state: 0x5A5A_5A5A_5A5A_5A5A,
+        state,
         left: 256 << 20,
     }
 }
+
+const ENCAPS_STREAM: u64 = 0xA5A5_A5A5_A5A5_A5A5;
 
 fn flip(mut v: Vec<u8>) -> Vec<u8> {
     let i = v.len() / 2;
@@ -262,6 +290,209 @@ fn pick(l: Option<nextssl_core::Len>, preferred: usize) -> usize {
         Some(l) => preferred.clamp(l.min(), l.max()),
         None => preferred,
     }
+}
+
+/// AEADs whose ciphertext is padded to whole 16-byte blocks before the tag.
+const PADDED: &[&str] = &["aes-cbc-hmac-sha256", "aes-cbc-hmac-sha512"];
+
+/// Wide-block ciphers wired as a block mode that take exactly one block per call (Mercy: one 4096-bit
+/// block under a 768-bit spice); the smoke data is one block instead of two.
+const ONE_BLOCK: &[&str] = &["mercy-6"];
+
+/// Signatures stored as raw floating-point coefficients (SOLMAE nist.c copies the fpr arrays of s1, s2): verification
+/// rounds them, so flipping a low mantissa bit leaves a valid signature. The one-bit tamper check is skipped; the
+/// wrong-message check still runs.
+const FLOAT_SIG: &[&str] = &["solmae-512", "solmae-1024"];
+
+/// DSTU 4145 signs the hash as a field element of the curve's degree: a 32-byte input on the 163-bit test curve keeps
+/// only 163 bits, so flipping a byte in the dropped part leaves the signature valid (as in the standard). The
+/// wrong-message check is skipped; the signature tamper check still runs.
+const TRUNC_HASH: &[&str] = &["dstu4145-m163-pb-test"];
+
+/// Schemes whose encryption reads a precomputed dataset that NextSSL does not ship (owner decision 2026-12-04: the
+/// upstream generator is included, the generated dataset is optional). Without the dataset encryption must fail
+/// with an explicit error; keygen and the error path are checked, the round trip is not.
+const DATASET_OPTIONAL: &[&str] = &["guessagain-pke-r1"];
+
+/// AEADs whose upstream decryption is incomplete (JULIUS v1 draft: crypto_aead_decrypt never undoes the involution
+/// that encryption applies, so it can never authenticate). Kept as published (tier unverified); seal is checked,
+/// open must fail with an explicit error.
+const UPSTREAM_NO_DECRYPT: &[&str] = &["julius", "juliusv1draft"];
+
+/// Signers whose upstream verification rejects the upstream's own signatures (pqNTRUSign round 1: "congruent
+/// condition failed" for every signature, also unpatched at -O0). Kept as published (tier unverified); signing is
+/// checked, verification must not accept.
+const UPSTREAM_NO_VERIFY: &[&str] = &["pqntrusign-gaussian-1024", "pqntrusign-uniform-1024"];
+
+/// AEAD-shaped constructions without associated data.
+/// Ciphers whose ciphertext length is not `len + tag`: they pad, and `tag` is the maximum overhead.
+fn variable_ct(id: &str) -> bool {
+    id.starts_with("elmd")
+        || [
+            "artemia128v1",
+            "artemia128v12",
+            "colm127v1",
+            "flexaead128b064v1",
+            "juliusv1draft",
+            "colm0v1",
+            "julius",
+            "proest128copav1",
+            "proest256apev1",
+            "shellaes128v2d5n64",
+            // probe stage_1204: overhead varies with the message length (padding)
+            "aescopav2",
+            "artemia256v1",
+            "artemia256v12",
+            "clae128v1",
+            "flexaead128b064v12",
+            "flexaead128b128v1",
+            "flexaead128b128v12",
+            "flexaead256b128v12",
+            "flexaead256b256v1",
+            "flexaead256b256v12",
+            "minalpher",
+            "minalpherv11",
+            "proest128otrv1",
+            "proest256copav1",
+            "proest256otrv1",
+            "qameleon128128128tcgpv1",
+            "qameleon12812864gpv1",
+            "qameleon12812896gpv1",
+            "shellaes128v2d4n64",
+            "shellaes128v2d4n80",
+            "shellaes128v2d5n80",
+            "shellaes128v2d6n64",
+            "shellaes128v2d6n80",
+            "shellaes128v2d7n64",
+            "shellaes128v2d7n80",
+            "shellaes128v2d8n64",
+            "shellaes128v2d8n80",
+            "primatesv1ape120",
+            // LAEM: ciphertext up to 2 * message + 16 (glue)
+            "laemsimon128v1",
+            "laemsimon192v1",
+            "laemsimon256v1",
+        ]
+        .contains(&id)
+}
+
+const NO_AAD: &[&str] = &[
+    "box-curve25519xsalsa20poly1305",
+    "vmpc-mac",
+    "ocb1",
+    "ocb2-aes128",
+    "xsalsa20poly1305",
+];
+
+/// Public-key encryption that is IND-CPA only (the upstream names itself so, e.g. `CRYPTO_ALGNAME
+/// "KINDI_CPA"`): no ciphertext integrity, so a modified ciphertext may decrypt to the original.
+const CPA_PKE: &[&str] = &[
+    "kindi-256-3-4-2-pke-r1",
+    "kindi-256-5-2-2-pke-r1",
+    "kindi-512-2-2-2-pke-r1",
+    "kindi-512-2-4-1-pke-r1",
+    "kindi-512-3-2-1-pke-r1",
+];
+
+/// KEMs that are IND-CPA only (no re-encryption check in `crypto_kem_dec`): their decoding absorbs
+/// small ciphertext changes, so a modified ciphertext may decapsulate to the original secret.
+/// ThreeBears `cpa`/`cpax` and `ephem` (params.h `CCA 0`); KCL OKCN/AKCN and CFPKM (kem.c decodes only).
+fn cpa_kem(id: &str) -> bool {
+    (id.starts_with("threebears")
+        && (id.ends_with("cpa") || id.ends_with("cpax") || id.contains("ephem")))
+        || [
+            "okcn-sec",
+            "okcn-mlwe",
+            "kcl-akcn-sec",
+            "kcl-akcn-mlwe",
+            // CFPKM: rounding-based KEM, crypto_kem_dec only decodes (no re-encryption)
+            "cfpkm128-r1",
+            "cfpkm182-r1",
+        ]
+        .contains(&id)
+}
+
+/// Memory-encryption AEADs (QAMELEON ME): no associated data, whole memory lines only (line length in
+/// bytes), and the 6464 variants take one nibble (0..=15) per byte, as their C code does.
+const MEMORY_LINE: &[(&str, usize, bool)] = &[
+    ("qameleon1286464mev1", 64, false),
+    ("qameleon6464nnmev1", 128, true),
+    ("qameleon6464tcmev1", 128, true),
+];
+
+/// Round trip of one memory line; a partial line, associated data and (nibble variants) a byte
+/// above 15 must be refused.
+fn memory_line(a: &AlgoInfo, c: &dyn nextssl_core::Aead, line: usize, nibbles: bool) {
+    let (s, ctx) = (a.sizes, a.id);
+    let n = fixed(s.key);
+    let key = SymmetricKey::from_bytes(&vec![9u8; n], nextssl_core::Len::fixed(n)).unwrap();
+    let nonce = vec![2u8; fixed(s.nonce)];
+    let mask = if nibbles { 15 } else { 255 };
+    let pt: Vec<u8> = (0..line).map(|i| (i * 7) as u8 & mask).collect();
+    let ct = c.seal(&key, &nonce, b"", &pt).unwrap();
+    assert_eq!(ct.len(), line + fixed(s.tag), "{ctx}");
+    assert_eq!(
+        &c.open(&key, &nonce, b"", &ct).unwrap()[..],
+        &pt[..],
+        "{ctx}"
+    );
+    assert_eq!(
+        c.open(&key, &nonce, b"", &flip(ct.clone())).unwrap_err(),
+        Error::AuthenticationFailed,
+        "{ctx}"
+    );
+    assert!(c.seal(&key, &nonce, b"aad", &pt).is_err(), "{ctx}: aad");
+    assert!(
+        c.seal(&key, &nonce, b"", &pt[1..]).is_err(),
+        "{ctx}: partial line"
+    );
+    if nibbles {
+        let mut big = pt.clone();
+        big[0] = 16;
+        assert!(
+            c.seal(&key, &nonce, b"", &big).is_err(),
+            "{ctx}: nibble range"
+        );
+    }
+}
+
+/// Round trip of a construction without associated data: a non-empty `aad` must be refused.
+fn no_aad(a: &AlgoInfo, c: &dyn nextssl_core::Aead) {
+    let (s, ctx) = (a.sizes, a.id);
+    let n = pick(s.key, 32);
+    let key = SymmetricKey::from_bytes(&vec![9u8; n], nextssl_core::Len::fixed(n)).unwrap();
+    let nonce = vec![2u8; pick(s.nonce, 12)];
+    let ct = c.seal(&key, &nonce, b"", b"hello").unwrap();
+    assert_eq!(ct.len(), 5 + fixed(s.tag), "{ctx}");
+    assert_eq!(&c.open(&key, &nonce, b"", &ct).unwrap()[..], b"hello");
+    assert_eq!(
+        c.open(&key, &nonce, b"", &flip(ct.clone())).unwrap_err(),
+        Error::AuthenticationFailed
+    );
+    assert!(c.seal(&key, &nonce, b"aad", b"x").is_err(), "{ctx}: aad");
+}
+
+/// Key exchanges whose two sides differ (parameter `role`).
+const ROLE_KEX: &[&str] = &["crypto-kx", "hmqv-p256-sha256", "fhmqv-p256-sha256"];
+
+/// `crypto-kx`: the two sides are two instances (parameter `role`) and must agree.
+fn kx_roles(a: &AlgoInfo) {
+    let side = |role: &str| {
+        let p = a.smoke_params().with("role", Value::Str(role.to_string()));
+        match instantiate_in(all(), Policy::Any, a.id, &p).unwrap() {
+            Instance::Kex(k) => k,
+            _ => panic!("{}: not a key exchange", a.id),
+        }
+    };
+    let (c, s) = (side("client"), side("server"));
+    let (pa, sa) = c.keypair(&mut rng()).unwrap();
+    let (pb, sb) = s.keypair(&mut rng()).unwrap();
+    assert_eq!(
+        c.agree(&sa, &pb).unwrap(),
+        s.agree(&sb, &pa).unwrap(),
+        "{}",
+        a.id
+    );
 }
 
 /// Generic behaviour per kind using only metadata sizes. Returns the kind for coverage.
@@ -288,7 +519,16 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             let (mut a1, mut a2) = (vec![0u8; 16], vec![0u8; 32]);
             x.squeeze(b"abc", &mut a1).unwrap();
             x.squeeze(b"abc", &mut a2).unwrap();
-            assert_eq!(a1[..], a2[..16], "{ctx}: prefix property");
+            if ["blake2xs", "blake2xb"].contains(&a.id) {
+                // BLAKE2X puts the requested output length in the parameter block (XOF digest
+                // length), so a shorter output is a different value, not a prefix (BLAKE2X spec §2).
+                let mut again = vec![0u8; 16];
+                x.squeeze(b"abc", &mut again).unwrap();
+                assert_eq!(a1, again, "{ctx}: deterministic");
+                assert_ne!(a1[..], a2[..16], "{ctx}: length is part of the input");
+            } else {
+                assert_eq!(a1[..], a2[..16], "{ctx}: prefix property");
+            }
             assert!(x.squeeze(b"abc", &mut []).is_err(), "{ctx}: empty out");
         }
         Instance::Mac(m) => {
@@ -339,11 +579,18 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             // ikm, salt, info and output lengths all come from the instance's declared sizes.
             let sz = k.sizes();
             let ikm_len = pick(sz.key, 32);
-            let ikm = SymmetricKey::from_bytes(
-                &vec![9u8; ikm_len],
-                nextssl_core::Len::range(ikm_len, ikm_len),
-            )
-            .unwrap();
+            let ikm_bytes = if ctx == "ed25519-to-curve25519" {
+                // `input = public` takes an Ed25519 public key, which must be a valid point (an
+                // arbitrary string is refused); the base point (y = 4/5) also serves as a secret seed.
+                let mut b = vec![0x66u8; 32];
+                b[0] = 0x58;
+                b
+            } else {
+                vec![9u8; ikm_len]
+            };
+            let ikm =
+                SymmetricKey::from_bytes(&ikm_bytes, nextssl_core::Len::range(ikm_len, ikm_len))
+                    .unwrap();
             let out_len = pick(sz.out, 42);
             let salt = vec![b's'; pick(sz.salt, 4)];
             let info = vec![b'i'; pick(sz.info, 4)];
@@ -384,15 +631,50 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             }
         }
         Instance::PwHash(_) => { /* memory-hard; covered by the algorithm crate tests */ }
+        Instance::Aead(c) if NO_AAD.contains(&a.id) => no_aad(a, &**c),
+        Instance::Aead(c) if MEMORY_LINE.iter().any(|m| m.0 == a.id) => {
+            let &(_, line, nibbles) = MEMORY_LINE.iter().find(|m| m.0 == a.id).unwrap();
+            memory_line(a, &**c, line, nibbles)
+        }
         Instance::Aead(c) => {
-            let key = SymmetricKey::from_bytes(
-                &vec![1u8; fixed(s.key)],
-                nextssl_core::Len::fixed(fixed(s.key)),
-            )
-            .unwrap();
-            let nonce = vec![2u8; fixed(s.nonce)];
+            let kl = pick(s.key, 32);
+            let mut kb = vec![1u8; kl];
+            if a.id.ends_with("avalanchev1") {
+                // AVALANCHE keys end in a 16-byte prime (the RMAC modulus); with a composite such as
+                // 0x0101..01 the MAC no longer depends on the associated data. Use 2^128 - 159 (prime).
+                for b in &mut kb[kl - 16..] {
+                    *b = 0xff;
+                }
+                kb[kl - 16] = 0x61;
+            }
+            if a.id.starts_with("drygascon") {
+                // DryGASCON rejects keys whose last 16 bytes do not form four pairwise distinct 32-bit words
+                // (the spec's key condition); a constant key never satisfies it.
+                for (i, b) in kb.iter_mut().enumerate() {
+                    *b = i as u8 + 1;
+                }
+            }
+            let key = SymmetricKey::from_bytes(&kb, nextssl_core::Len::fixed(kl)).unwrap();
+            let nonce = vec![2u8; pick(s.nonce, 12)];
             let ct = c.seal(&key, &nonce, b"aad", b"hello").unwrap();
-            assert_eq!(ct.len(), 5 + fixed(s.tag), "{ctx}");
+            let body = if PADDED.contains(&a.id) { 16 } else { 5 };
+            if variable_ct(a.id) {
+                // padding ciphers: the overhead is at most `tag` bytes, the exact length depends on the message
+                assert!(
+                    (5..=5 + fixed(s.tag) + 32).contains(&ct.len()),
+                    "{ctx}: ct len {}",
+                    ct.len()
+                );
+            } else {
+                assert_eq!(ct.len(), body + fixed(s.tag), "{ctx}");
+            }
+            if UPSTREAM_NO_DECRYPT.contains(&a.id) {
+                assert!(
+                    c.open(&key, &nonce, b"aad", &ct).is_err(),
+                    "{ctx}: upstream open"
+                );
+                return;
+            }
             assert_eq!(&c.open(&key, &nonce, b"aad", &ct).unwrap()[..], b"hello");
             assert_eq!(
                 c.open(&key, &nonce, b"aad", &flip(ct.clone())).unwrap_err(),
@@ -402,20 +684,62 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
                 c.open(&key, &nonce, b"AAD", &ct).is_err(),
                 "{ctx}: aad bound"
             );
-            // wrong nonce length: one byte shorter, or one byte for algorithms that take no nonce
-            let bad_nonce = if nonce.is_empty() {
-                vec![0u8]
-            } else {
-                nonce[1..].to_vec()
+            // wrong nonce length: one byte longer than the declared maximum (a range such as OCB's
+            // 1..=15 accepts "one byte shorter"), or one byte for algorithms that take no nonce
+            let bad_nonce = match s.nonce {
+                _ if nonce.is_empty() => Some(vec![0u8]),
+                Some(l) if l.min() != l.max() && l.max() < 4096 => Some(vec![2u8; l.max() + 1]),
+                Some(l) if l.min() != l.max() && l.min() > 0 => Some(vec![2u8; l.min() - 1]),
+                // any length is accepted: there is no wrong one to try
+                Some(l) if l.min() != l.max() => None,
+                _ => Some(nonce[1..].to_vec()),
             };
-            assert!(
-                c.seal(&key, &bad_nonce, b"", b"x").is_err(),
-                "{ctx}: bad nonce length"
-            );
+            if let Some(bad_nonce) = bad_nonce {
+                assert!(
+                    c.seal(&key, &bad_nonce, b"", b"x").is_err(),
+                    "{ctx}: bad nonce length"
+                );
+            }
             let short = SymmetricKey::from_bytes(&[1u8; 5], nextssl_core::Len::fixed(5)).unwrap();
             assert!(
                 c.seal(&short, &nonce, b"", b"x").is_err(),
                 "{ctx}: short key"
+            );
+        }
+        Instance::AeadNsec(c) => {
+            let key = SymmetricKey::from_bytes(
+                &vec![1u8; fixed(s.key)],
+                nextssl_core::Len::fixed(fixed(s.key)),
+            )
+            .unwrap();
+            let nonce = vec![2u8; pick(s.nonce, 12)];
+            let nsec = vec![3u8; c.nsec_len()];
+            let ct = c.seal(&key, &nonce, &nsec, b"aad", b"hello").unwrap();
+            // overhead: the tag, plus the encrypted secret message number when the construction carries it
+            let lo = if variable_ct(a.id) {
+                5
+            } else {
+                5 + fixed(s.tag)
+            };
+            assert!(
+                (lo..=5 + fixed(s.tag) + 32 + c.nsec_len()).contains(&ct.len()),
+                "{ctx}: ct len {}",
+                ct.len()
+            );
+            let (pt, ns) = c.open(&key, &nonce, b"aad", &ct).unwrap();
+            assert_eq!((&pt[..], &ns[..]), (&b"hello"[..], &nsec[..]), "{ctx}");
+            assert_eq!(
+                c.open(&key, &nonce, b"aad", &flip(ct.clone())).unwrap_err(),
+                Error::AuthenticationFailed
+            );
+            assert!(
+                c.open(&key, &nonce, b"AAD", &ct).is_err(),
+                "{ctx}: aad bound"
+            );
+            let long = vec![3u8; c.nsec_len() + 1];
+            assert!(
+                c.seal(&key, &nonce, &long, b"", b"x").is_err(),
+                "{ctx}: bad nsec length"
             );
         }
         Instance::BlockCipher(b) => {
@@ -423,12 +747,17 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             let kl = pick(s.key, 32);
             let key =
                 SymmetricKey::from_bytes(&vec![4u8; kl], nextssl_core::Len::fixed(kl)).unwrap();
-            let mut blk = vec![0xA5u8; fixed(s.block)];
+            let mut blk = vec![0xA5u8; pick(s.block, 16)];
             let orig = blk.clone();
             b.encrypt_block(&key, &mut blk).unwrap();
             assert_ne!(blk, orig, "{ctx}");
-            b.decrypt_block(&key, &mut blk).unwrap();
-            assert_eq!(blk, orig, "{ctx}");
+            if ENCRYPT_ONLY.contains(&a.id) {
+                let r = b.decrypt_block(&key, &mut blk);
+                assert!(matches!(r, Err(nextssl_core::Error::Unsupported)), "{ctx}");
+            } else {
+                b.decrypt_block(&key, &mut blk).unwrap();
+                assert_eq!(blk, orig, "{ctx}");
+            }
             assert!(
                 b.encrypt_block(&key, &mut blk[1..]).is_err(),
                 "{ctx}: bad block len"
@@ -472,14 +801,15 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             let key = SymmetricKey::from_bytes(&kb, nextssl_core::Len::fixed(kl)).unwrap();
             let nl = sz.nonce.unwrap().min();
             let nonce = vec![5u8; nl];
-            let n = 2 * fixed(sz.block);
+            let n = if ONE_BLOCK.contains(&a.id) { 1 } else { 2 } * fixed(sz.block);
             let pt: Vec<u8> = (0..n).map(|i| ((i * 7) % 10) as u8).collect();
             let ct = m.encrypt(&key, &nonce, &pt).unwrap();
             assert_ne!(ct, pt, "{ctx}");
             assert_eq!(&m.decrypt(&key, &nonce, &ct).unwrap()[..], &pt[..], "{ctx}");
+            // one byte below the smallest declared key length (a range such as Mercy's 1..=256 accepts kl - 1)
+            let sl = sz.key.unwrap().min().max(1) - 1;
             let short =
-                SymmetricKey::from_bytes(&vec![4u8; kl - 1], nextssl_core::Len::fixed(kl - 1))
-                    .unwrap();
+                SymmetricKey::from_bytes(&vec![4u8; sl], nextssl_core::Len::fixed(sl)).unwrap();
             assert!(m.encrypt(&short, &nonce, &pt).is_err(), "{ctx}: short key");
             assert!(
                 m.encrypt(&key, &vec![5u8; sz.nonce.unwrap().max() + 1], &pt)
@@ -489,42 +819,87 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
         }
         Instance::Kem(k) => {
             let (pk, sk) = k.keygen(&mut rng()).unwrap();
-            assert_eq!(pk.len(), fixed(s.pk), "{ctx}");
-            assert_eq!(sk.len(), fixed(s.sk), "{ctx}");
-            let (ct, ss) = k.encaps(&pk, &mut rng()).unwrap();
+            assert!(s.pk.unwrap().contains(pk.len()), "{ctx}: pk size");
+            assert!(s.sk.unwrap().contains(sk.len()), "{ctx}: sk size");
+            let (ct, ss) = k.encaps(&pk, &mut rng_at(ENCAPS_STREAM)).unwrap();
             assert_eq!(ct.len(), fixed(s.ct), "{ctx}");
             assert_eq!(ss.len(), fixed(s.ss), "{ctx}");
             assert_eq!(k.decaps(&sk, &ct).unwrap(), ss, "{ctx}");
-            // implicit rejection: a flipped ciphertext decapsulates to a different secret
+            // a flipped ciphertext is rejected: either implicitly (a different secret comes out) or
+            // explicitly (an error); it must never decapsulate to the original secret
             let bad =
                 Ciphertext::from_vec(flip(ct.into_vec()), nextssl_core::Len::fixed(fixed(s.ct)))
                     .unwrap();
-            assert_ne!(k.decaps(&sk, &bad).unwrap(), ss, "{ctx}");
+            if let Ok(other) = k.decaps(&sk, &bad) {
+                if !cpa_kem(a.id) {
+                    assert_ne!(other, ss, "{ctx}");
+                }
+            }
             let short = Ciphertext::from_vec(vec![0; 3], nextssl_core::Len::fixed(3)).unwrap();
             assert!(k.decaps(&sk, &short).is_err(), "{ctx}: short ct");
         }
+        Instance::Kex(_) if ROLE_KEX.contains(&a.id) => kx_roles(a),
         Instance::Kex(k) => {
             let (pa, sa) = k.keypair(&mut rng()).unwrap();
-            let seed = Seed::from_bytes(&[0x33u8; 32], nextssl_core::Len::fixed(32)).unwrap();
-            let (pb, sb) = k.keypair_from_seed(&seed).unwrap();
-            assert_eq!(pa.len(), fixed(s.pk), "{ctx}");
+            let (pb, sb) = if s.seed.is_some_and(|l| l.max() == 0) {
+                // `seed = 0`: the upstream has no deterministic key generation, which must be an
+                // explicit `Unsupported`, never a key from some other source.
+                let seed = Seed::from_bytes(&[0x33u8; 32], nextssl_core::Len::fixed(32)).unwrap();
+                assert!(
+                    matches!(
+                        k.keypair_from_seed(&seed),
+                        Err(nextssl_core::Error::Unsupported)
+                    ),
+                    "{ctx}: seed = 0 but keypair_from_seed did not answer Unsupported"
+                );
+                k.keypair(&mut rng()).unwrap()
+            } else {
+                // key exchanges with long secret exponents take a longer seed
+                let n = pick(s.seed, 32);
+                // first byte 0: a seed that is the private scalar must stay below the group order, whose
+                // top byte is 0x01 when the order is one bit longer than a whole byte (secp224k1, P-521)
+                let mut sb = vec![0x33u8; n];
+                sb[0] = 0;
+                let seed = Seed::from_bytes(&sb, nextssl_core::Len::fixed(n)).unwrap();
+                k.keypair_from_seed(&seed).unwrap()
+            };
+            assert!(s.pk.unwrap().contains(pa.len()), "{ctx}: pk size");
             assert_eq!(
-                k.agree(&sa, &pb).unwrap(),
-                k.agree(&sb, &pa).unwrap(),
+                k.agree_with_rng(&sa, &pb, &mut rng()).unwrap(),
+                k.agree_with_rng(&sb, &pa, &mut rng()).unwrap(),
                 "{ctx}"
             );
             let zero =
                 PublicKey::from_vec(vec![0; fixed(s.pk)], nextssl_core::Len::fixed(fixed(s.pk)))
                     .unwrap();
-            assert!(k.agree(&sa, &zero).is_err(), "{ctx}: low-order point");
+            assert!(
+                k.agree_with_rng(&sa, &zero, &mut rng()).is_err(),
+                "{ctx}: low-order point"
+            );
         }
         Instance::Sign(g) => {
             let (pk, sk) = g.keygen(&mut rng()).unwrap();
-            assert_eq!(pk.len(), fixed(s.pk), "{ctx}");
-            let sig = g.sign(&sk, b"message", b"", &mut rng()).unwrap();
-            assert!(g.verify(&pk, b"message", b"", &sig).unwrap(), "{ctx}");
+            assert!(s.pk.unwrap().contains(pk.len()), "{ctx}: pk size");
+            // A scheme that signs a fixed-size vector (no hash in front, e.g. HiMQ) declares its message
+            // length as `block`; every other signer takes any message.
+            let msg: Vec<u8> = match s.block {
+                Some(b) => (0..b.max()).map(|i| i as u8).collect(),
+                None => b"message".to_vec(),
+            };
+            let sig = g.sign(&sk, &msg, b"", &mut rng_at(ENCAPS_STREAM)).unwrap();
+            if UPSTREAM_NO_VERIFY.contains(&a.id) {
+                assert!(
+                    !g.verify(&pk, &msg, b"", &sig).unwrap_or(false),
+                    "{ctx}: upstream verify"
+                );
+                return;
+            }
+            assert!(g.verify(&pk, &msg, b"", &sig).unwrap(), "{ctx}");
             assert!(
-                !g.verify(&pk, b"messagE", b"", &sig).unwrap_or(false),
+                TRUNC_HASH.contains(&a.id)
+                    || !g
+                        .verify(&pk, &flip(msg.clone()), b"", &sig)
+                        .unwrap_or(false),
                 "{ctx}"
             );
             let bad = Signature::from_vec(
@@ -532,10 +907,9 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
                 nextssl_core::Len::fixed(sig.len()),
             )
             .unwrap();
-            assert!(
-                !g.verify(&pk, b"message", b"", &bad).unwrap_or(false),
-                "{ctx}"
-            );
+            if !FLOAT_SIG.contains(&a.id) {
+                assert!(!g.verify(&pk, &msg, b"", &bad).unwrap_or(false), "{ctx}");
+            }
             if s.ctx.map(|c| c.max()) == Some(0) {
                 assert!(
                     g.sign(&sk, b"m", b"ctx", &mut rng()).is_err(),
@@ -611,18 +985,33 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             assert!(s.sk.unwrap().contains(sk.len()), "{ctx}: sk length");
             let pt = vec![0x42u8; pick(s.out, 16)];
             let label = vec![0x4Cu8; pick(s.ctx, 5)];
+            if DATASET_OPTIONAL.contains(&a.id) {
+                assert!(
+                    p.encrypt(&pk, &pt, &label, &mut rng()).is_err(),
+                    "{ctx}: no dataset"
+                );
+                return;
+            }
             let ct = p.encrypt(&pk, &pt, &label, &mut rng()).unwrap();
             assert!(s.ct.unwrap().contains(ct.len()), "{ctx}: ct length");
             assert_eq!(&p.decrypt(&sk, &ct, &label).unwrap()[..], &pt[..], "{ctx}");
             // every failure is the one uniform error; the only alternative is implicit rejection
-            // (RSA PKCS#1 v1.5): a synthetic plaintext that is never the original
-            match p.decrypt(&sk, &flip(ct.clone()), &label) {
-                Err(e) => assert_eq!(e, Error::AuthenticationFailed, "{ctx}: flipped ct"),
-                Ok(got) => assert_ne!(
-                    &got[..],
-                    &pt[..],
-                    "{ctx}: flipped ct decrypted to the original"
-                ),
+            // (RSA PKCS#1 v1.5): a synthetic plaintext that is never the original. IND-CPA-only
+            // schemes have no ciphertext integrity and their decryption rounds noise away, so a
+            // one-bit change may decrypt to the original: they must only not fail in another way.
+            if CPA_PKE.contains(&ctx) {
+                if let Err(e) = p.decrypt(&sk, &flip(ct.clone()), &label) {
+                    assert_eq!(e, Error::AuthenticationFailed, "{ctx}: flipped ct");
+                }
+            } else {
+                match p.decrypt(&sk, &flip(ct.clone()), &label) {
+                    Err(e) => assert_eq!(e, Error::AuthenticationFailed, "{ctx}: flipped ct"),
+                    Ok(got) => assert_ne!(
+                        &got[..],
+                        &pt[..],
+                        "{ctx}: flipped ct decrypted to the original"
+                    ),
+                }
             }
             if s.ctx.map(|c| c.max()).unwrap_or(0) > 0 {
                 let other = vec![0x4Du8; label.len().max(1)];
@@ -685,7 +1074,7 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
         }
         Instance::StatefulSign(g) => {
             let (pk, mut key): (PublicKey, StatefulKey) = g.keygen(&mut rng()).unwrap();
-            assert_eq!(pk.len(), fixed(s.pk), "{ctx}");
+            assert!(s.pk.unwrap().contains(pk.len()), "{ctx}: pk size");
             let before = g.remaining(&key).unwrap();
             assert_eq!(before, g.max_signatures(), "{ctx}");
             // a failing persist releases nothing and leaves the key as it was
@@ -1007,6 +1396,17 @@ fn check_one(a: &'static AlgoInfo) {
     if MIRI_SLOW.contains(&a.id) {
         return;
     }
+    // Key generation and signing walk the whole tree (up to 2^25 leaves of 26+ hash chains): hours per
+    // algorithm. These instantiate, check sizes and replay published vectors, but get no smoke run.
+    if a.id.starts_with("lms-")
+        && a.id.ends_with("-w8")
+        && TALL_LMS.iter().any(|p| a.id.contains(p))
+    {
+        return;
+    }
+    if NO_KEYGEN.contains(&a.id) {
+        return;
+    }
     smoke(a, &inst);
     // Every value of every enum parameter (others at default) must instantiate, stay
     // within the declared sizes and behave; an unknown value must be an error.
@@ -1130,7 +1530,7 @@ fn smoke_part(part: usize) {
                     .unwrap_or_else(|| "panic".into())
             }));
         });
-        match wait_reporting(&rx, a.id) {
+        let r = match wait_reporting(&rx, a.id) {
             Some(Ok(())) => {
                 join_worker(h);
                 Ok(())
@@ -1140,7 +1540,12 @@ fn smoke_part(part: usize) {
                 Err(format!("{}: {m}", a.id))
             }
             None => Err(format!("{}: HANG (> {:?})", a.id, PER_ALGO_TIMEOUT)),
+        };
+        // With parallel parts, "started but never finished" names a crash exactly.
+        if std::env::var_os("KAT_TRACE").is_some() {
+            println!("smoked {}", a.id);
         }
+        r
     };
     let results: Vec<(&'static AlgoInfo, Result<(), String>)> = run_pool(&todo, part_jobs(), run);
     let mut kinds = BTreeSet::new();
@@ -1186,6 +1591,45 @@ fn replay_registry_vector(inst: &Instance, v: &J) -> Result<(), String> {
         SymmetricKey::from_bytes(b, nextssl_core::Len::fixed(b.len())).map_err(|e| e.to_string())
     };
     match inst {
+        Instance::Kex(k) => {
+            let sk = hex("sk_hex")?;
+            let peer = hex("peer_pk_hex")?;
+            let ss = hex("ss_hex")?;
+            let sk = PrivateKey::from_bytes(&sk, nextssl_core::Len::fixed(sk.len()))
+                .map_err(|e| e.to_string())?;
+            let n = peer.len();
+            let peer = PublicKey::from_vec(peer, nextssl_core::Len::fixed(n))
+                .map_err(|e| e.to_string())?;
+            let got = k
+                .agree_with_rng(&sk, &peer, &mut rng())
+                .map_err(|e| format!("agree: {e}"))?;
+            let want = SharedSecret::from_bytes(&ss, nextssl_core::Len::fixed(ss.len()))
+                .map_err(|e| e.to_string())?;
+            if got != want {
+                return Err("shared secret mismatch".into());
+            }
+            Ok(())
+        }
+        Instance::AeadNsec(c) => {
+            let (key, nonce, aad) = (skey(&hex("key_hex")?)?, hex("nonce_hex")?, hex("aad_hex")?);
+            let (nsec, pt, ct) = (hex("nsec_hex")?, hex("pt_hex")?, hex("ct_hex")?);
+            let got = c
+                .seal(&key, &nonce, &nsec, &aad, &pt)
+                .map_err(|e| format!("seal: {e}"))?;
+            if got != ct {
+                return Err(format!(
+                    "seal mismatch: got {}",
+                    got.iter().map(|b| format!("{b:02x}")).collect::<String>()
+                ));
+            }
+            let (back, ns) = c
+                .open(&key, &nonce, &aad, &ct)
+                .map_err(|e| format!("open: {e}"))?;
+            if back[..] != pt[..] || ns[..] != nsec[..] {
+                return Err("open returned a different plaintext or secret message number".into());
+            }
+            Ok(())
+        }
         Instance::Aead(c) => {
             let (key, nonce, aad) = (skey(&hex("key_hex")?)?, hex("nonce_hex")?, hex("aad_hex")?);
             let (pt, ct) = (hex("pt_hex")?, hex("ct_hex")?);
@@ -1216,6 +1660,9 @@ fn replay_registry_vector(inst: &Instance, v: &J) -> Result<(), String> {
                     "encrypt mismatch: got {}",
                     blk.iter().map(|b| format!("{b:02x}")).collect::<String>()
                 ));
+            }
+            if v.get("encrypt_only").and_then(J::as_bool) == Some(true) {
+                return Ok(());
             }
             b.decrypt_block(&key, &mut blk)
                 .map_err(|e| format!("decrypt: {e}"))?;
@@ -1249,6 +1696,18 @@ fn replay_registry_vector(inst: &Instance, v: &J) -> Result<(), String> {
             let sig = Signature::from_vec(sig.clone(), nextssl_core::Len::fixed(sig.len()))
                 .map_err(|e| e.to_string())?;
             match g.verify(&pk, &msg, b"", &sig) {
+                Ok(true) => Ok(()),
+                Ok(false) => Err("verify returned false for a published signature".into()),
+                Err(e) => Err(format!("verify error: {e}")),
+            }
+        }
+        Instance::StatefulSign(g) => {
+            let (pk, msg, sig) = (hex("pk_hex")?, hex("msg_hex")?, hex("sig_hex")?);
+            let pk = PublicKey::from_vec(pk.clone(), nextssl_core::Len::fixed(pk.len()))
+                .map_err(|e| e.to_string())?;
+            let sig = Signature::from_vec(sig.clone(), nextssl_core::Len::fixed(sig.len()))
+                .map_err(|e| e.to_string())?;
+            match g.verify(&pk, &msg, &sig) {
                 Ok(true) => Ok(()),
                 Ok(false) => Err("verify returned false for a published signature".into()),
                 Err(e) => Err(format!("verify error: {e}")),

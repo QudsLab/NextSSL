@@ -1,0 +1,19 @@
+[package]
+name = "nextssl-bignum"
+description = "Shared bignum resource: libtommath (public domain, verbatim) plus a thin NextSSL <gmp.h> and <openssl/bn.h> layer that only routes to it; exports the headers via DEP_NEXTSSL_BIGNUM_INCLUDE"
+version.workspace = true
+edition.workspace = true
+license = "Unlicense AND Apache-2.0"
+rust-version.workspace = true
+publish.workspace = true
+build = "build.rs"
+links = "nextssl_bignum"
+
+[lib]
+path = "src/lib.rs"
+
+[build-dependencies]
+cc = { version = "1", features = ["parallel"] }
+
+[lints]
+workspace = true

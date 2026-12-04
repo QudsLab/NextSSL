@@ -23,4 +23,10 @@
 #include "../x86/avx2.h"
 #include "../x86/aes.h"
 #include "../x86/clmul.h"
+/* _mm256_lddqu_si256 is an unaligned load, but SIMDe v0.8.2's portable version tells the compiler the pointer is
+ * aligned like __m256i (SIMDE_ALIGN_ASSUME_LIKE), so callers that pass 8-byte aligned pointers (HQC-RMRS
+ * TOOM3Mult, as the intrinsic allows) get aligned SSE loads and crash. loadu is the same load without that
+ * assumption; the values are identical. */
+#undef _mm256_lddqu_si256
+#define _mm256_lddqu_si256(mem_addr) simde_mm256_loadu_si256(mem_addr)
 #endif

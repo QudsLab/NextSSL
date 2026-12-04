@@ -468,7 +468,8 @@ fn ops(kind: Kind) -> Vec<Op> {
         | Kind::Pow
         | Kind::Pake
         | Kind::StatefulSign
-        | Kind::He => vec![],
+        | Kind::He
+        | Kind::AeadNsec => vec![],
     }
 }
 

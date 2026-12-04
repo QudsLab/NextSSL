@@ -159,6 +159,37 @@ pub trait Aead: Send + Sync {
     ) -> Result<Zeroizing<Vec<u8>>>;
 }
 
+/// Authenticated encryption with a *secret message number* (the CAESAR `nsec` input): `nsec` is encrypted inside the
+/// ciphertext and recovered by `open`. Root only.
+pub trait AeadNsec: Send + Sync {
+    /// Sizes: `key`, `nonce` (the public message number), `tag` (total ciphertext expansion, including the encrypted
+    /// secret message number).
+    fn sizes(&self) -> Sizes;
+
+    /// Exact length of the secret message number; any other length is `Error::InvalidLength`.
+    fn nsec_len(&self) -> usize;
+
+    /// Returns the ciphertext (`pt.len() + sizes().tag` bytes).
+    fn seal(
+        &self,
+        key: &SymmetricKey,
+        npub: &[u8],
+        nsec: &[u8],
+        aad: &[u8],
+        pt: &[u8],
+    ) -> Result<Vec<u8>>;
+
+    /// Returns `(plaintext, nsec)`. Failure is `Error::AuthenticationFailed` and releases neither.
+    #[allow(clippy::type_complexity)]
+    fn open(
+        &self,
+        key: &SymmetricKey,
+        npub: &[u8],
+        aad: &[u8],
+        ct: &[u8],
+    ) -> Result<(Zeroizing<Vec<u8>>, Zeroizing<Vec<u8>>)>;
+}
+
 /// Raw block permutation, one block at a time (AES, Camellia, ARIA, ...). Tweakable or
 /// wide-block variants take their extra input as params.
 pub trait BlockCipher: Send + Sync {
@@ -302,6 +333,23 @@ pub trait Kex: Send + Sync {
     /// `Err(InvalidInput)`, never a zero secret. The raw secret is not hashed; the safe layer
     /// feeds it to a KDF.
     fn agree(&self, sk: &PrivateKey, peer_pk: &PublicKey) -> Result<SharedSecret>;
+
+    /// `true` when the agreement itself draws randomness (CTIDH). Such an algorithm answers
+    /// `agree` with `Err(Unsupported)`; callers use `agree_with_rng`.
+    fn agree_needs_rng(&self) -> bool {
+        false
+    }
+
+    /// `agree` with a caller-supplied randomness source. Algorithms with a deterministic
+    /// agreement do not read `rng`.
+    fn agree_with_rng(
+        &self,
+        sk: &PrivateKey,
+        peer_pk: &PublicKey,
+        _rng: &mut dyn EntropySource,
+    ) -> Result<SharedSecret> {
+        self.agree(sk, peer_pk)
+    }
 }
 
 /// Digital signature (ML-DSA, SLH-DSA, Ed25519, ECDSA, RSA-PSS, ...).

@@ -32,7 +32,12 @@ pub fn random_key(alg: &str, rng_spec: &str, policy: Policy) -> Result<Symmetric
     }
     if !matches!(
         info.kind,
-        Kind::Aead | Kind::Mac | Kind::StreamCipher | Kind::BlockCipher | Kind::BlockMode
+        Kind::Aead
+            | Kind::AeadNsec
+            | Kind::Mac
+            | Kind::StreamCipher
+            | Kind::BlockCipher
+            | Kind::BlockMode
     ) {
         return Err(Error::WrongKind);
     }

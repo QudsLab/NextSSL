@@ -1,0 +1,19 @@
+[package]
+name = "nextssl-ntl"
+description = "Shared C++ resource: NTL 11.5.1 (LGPL-2.1+, verbatim, without GMP) for the algorithms that need it; exports its headers through DEP_NEXTSSL_NTL_INCLUDE and DEP_NEXTSSL_NTL_COMPAT"
+version.workspace = true
+edition.workspace = true
+license = "LGPL-2.1-or-later"
+rust-version.workspace = true
+publish.workspace = true
+build = "build.rs"
+links = "nextssl_ntl"
+
+[lib]
+path = "src/lib.rs"
+
+[build-dependencies]
+cc = { version = "1", features = ["parallel"] }
+
+[lints]
+workspace = true

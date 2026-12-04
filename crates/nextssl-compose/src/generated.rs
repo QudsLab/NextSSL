@@ -249,6 +249,13 @@ pub const DIGESTS: &[Part] = &[
         compiled: cfg!(feature = "compose-all"),
     },
     Part {
+        name: "tiger2",
+        aliases: &[],
+        algo: "tiger2",
+        tier: Tier::Legacy,
+        compiled: cfg!(feature = "compose-all"),
+    },
+    Part {
         name: "whirlpool",
         aliases: &[],
         algo: "whirlpool",
@@ -571,6 +578,13 @@ macro_rules! with_digest {
             }
             #[cfg(not(feature = "compose-all"))]
             "tiger" => Err(nextssl_core::Error::Unsupported),
+            #[cfg(feature = "compose-all")]
+            "tiger2" => {
+                type $t = tiger::Tiger2;
+                $body
+            }
+            #[cfg(not(feature = "compose-all"))]
+            "tiger2" => Err(nextssl_core::Error::Unsupported),
             #[cfg(feature = "compose-all")]
             "whirlpool" => {
                 type $t = whirlpool::Whirlpool;

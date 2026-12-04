@@ -354,6 +354,7 @@ fn sweep_every_algorithm_through_the_root_abi() {
                 | Kind::HashToCurve
                 | Kind::Oprf
                 | Kind::He
+                | Kind::AeadNsec
                 | Kind::Mode => {
                     // Interactive, heavy-setup or cipher-dependent kinds: pake has its own test;
                     // the rest are listed as not swept.

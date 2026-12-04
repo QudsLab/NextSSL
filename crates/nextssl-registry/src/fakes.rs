@@ -220,6 +220,36 @@ impl Aead for FAead {
     }
 }
 
+struct FAeadNsec;
+impl nextssl_core::AeadNsec for FAeadNsec {
+    fn sizes(&self) -> Sizes {
+        FAead.sizes()
+    }
+    fn nsec_len(&self) -> usize {
+        0
+    }
+    fn seal(
+        &self,
+        key: &SymmetricKey,
+        npub: &[u8],
+        nsec: &[u8],
+        aad: &[u8],
+        pt: &[u8],
+    ) -> Result<Vec<u8>> {
+        Len::fixed(0).check("nsec", nsec.len())?;
+        FAead.seal(key, npub, aad, pt)
+    }
+    fn open(
+        &self,
+        key: &SymmetricKey,
+        npub: &[u8],
+        aad: &[u8],
+        ct: &[u8],
+    ) -> Result<(Zeroizing<Vec<u8>>, Zeroizing<Vec<u8>>)> {
+        Ok((FAead.open(key, npub, aad, ct)?, Zeroizing::new(Vec::new())))
+    }
+}
+
 struct FBlock;
 struct FKeyed(Zeroizing<Vec<u8>>);
 impl KeyedBlockCipher for FKeyed {
@@ -1021,6 +1051,7 @@ fn ctor_for(kind: Kind) -> (Ctor, Sizes) {
         Kind::Kdf => (c!(Kdf, FKdf), FKdf.sizes()),
         Kind::PwHash => (c!(PwHash, FPwHash), FPwHash.sizes()),
         Kind::Aead => (c!(Aead, FAead), FAead.sizes()),
+        Kind::AeadNsec => (c!(AeadNsec, FAeadNsec), FAead.sizes()),
         Kind::BlockCipher => (c!(BlockCipher, FBlock), FBlock.sizes()),
         Kind::StreamCipher => (c!(StreamCipher, FStream), FStream.sizes()),
         Kind::Mode => (c!(Mode, FMode), Sizes::NONE),
@@ -1047,7 +1078,7 @@ fn ctor_for(kind: Kind) -> (Ctor, Sizes) {
 }
 
 // Indexed like `Kind::ALL`. Static (not leaked) so Miri reports no leaks.
-const IDS: [&str; 28] = [
+const IDS: [&str; 29] = [
     "fake-hash",
     "fake-xof",
     "fake-mac",
@@ -1076,8 +1107,9 @@ const IDS: [&str; 28] = [
     "fake-prng",
     "fake-h2c",
     "fake-oprf",
+    "fake-aeadnsec",
 ];
-const ALIASES: [[&str; 1]; 28] = [
+const ALIASES: [[&str; 1]; 29] = [
     ["f-hash"],
     ["f-xof"],
     ["f-mac"],
@@ -1106,6 +1138,7 @@ const ALIASES: [[&str; 1]; 28] = [
     ["f-prng"],
     ["f-h2c"],
     ["f-oprf"],
+    ["f-aeadnsec"],
 ];
 
 /// One fake per kind, ids `fake-<kind>`, alias `f-<kind>`, all at `tier`.
@@ -1444,6 +1477,7 @@ fn keyless_kinds_and_reserved_stubs() {
         Kind::Prng,
         Kind::HashToCurve,
         Kind::Oprf,
+        Kind::AeadNsec,
     ] {
         let id = format!("fake-{}", kind.as_str());
         assert_eq!(

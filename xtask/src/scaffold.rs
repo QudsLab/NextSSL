@@ -595,6 +595,25 @@ fn stub_parts(kind: Kind) -> (&'static str, &'static str) {
     }
 "#,
         ),
+        Kind::AeadNsec => (
+            "AeadNsec, Error, Params, Result, Sizes, SymmetricKey, Zeroizing",
+            r#"    fn sizes(&self) -> Sizes {
+        Sizes::NONE // TODO: key, nonce, tag
+    }
+
+    fn nsec_len(&self) -> usize {
+        0 // TODO
+    }
+
+    fn seal(&self, _key: &SymmetricKey, _npub: &[u8], _nsec: &[u8], _aad: &[u8], _pt: &[u8]) -> Result<Vec<u8>> {
+        Err(Error::Unimplemented)
+    }
+
+    fn open(&self, _key: &SymmetricKey, _npub: &[u8], _aad: &[u8], _ct: &[u8]) -> Result<(Zeroizing<Vec<u8>>, Zeroizing<Vec<u8>>)> {
+        Err(Error::Unimplemented)
+    }
+"#,
+        ),
         Kind::Vdf => (
             "Error, Params, Result, Vdf",
             r#"    fn max_t(&self) -> u64 {
@@ -743,6 +762,7 @@ fn trait_name(kind: Kind) -> &'static str {
         Kind::Pake => "Pake",
         Kind::StatefulSign => "StatefulSign",
         Kind::He => "He",
+        Kind::AeadNsec => "AeadNsec",
     }
 }
 

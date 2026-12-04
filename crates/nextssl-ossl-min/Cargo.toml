@@ -1,0 +1,19 @@
+[package]
+name = "nextssl-ossl-min"
+description = "Minimal OpenSSL subset (AES, CBC/CTR/GCM, SHA-1/2/3, MD5, DES, MDC-2, HMAC; verbatim C, no asm) plus a thin NextSSL header layer, as a shared C dependency of algorithm crates; exports <openssl/...> via DEP_NEXTSSL_OSSL_MIN_INCLUDE"
+version.workspace = true
+edition.workspace = true
+license = "Apache-2.0"
+rust-version.workspace = true
+publish.workspace = true
+build = "build.rs"
+links = "nextssl_ossl_min"
+
+[lib]
+path = "src/lib.rs"
+
+[build-dependencies]
+cc = { version = "1", features = ["parallel"] }
+
+[lints]
+workspace = true
