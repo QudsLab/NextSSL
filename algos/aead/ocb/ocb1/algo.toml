@@ -1,0 +1,24 @@
+id        = "ocb1"
+kind      = "aead"
+category  = "aead"
+family    = "ocb"
+aliases   = ["ocb-aes-128-v1"]
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012if_/http://www.cs.ucdavis.edu/~rogaway/ocb/ocb-ref.tar", sha256 = "af77ec16ab13553b7f2fa6eb6575479f46478ccf87e93a2836fa76ae9ba2e183", license = "LicenseRef-OCB-Reference-v0.9", files = ["ocb.c", "ocb.h", "rijndael-alg-fst.c", "rijndael-alg-fst.h", "LICENSE"] }
+
+# OCB version 1 (Rogaway et al., 2001), reference code v0.9 by Ted Krovetz, AES-128 build (AES_KEY_BITLEN 128). No associated data: aad must be empty.
+# Entry points wired: ocb_aes_init/ocb_aes_encrypt/ocb_aes_decrypt via shim.c (aligned copies; tag compared in constant time in the shim, not by the upstream memcmp). pmac_aes is compiled but not exposed.
+# upstream.patches: one patch gives the `block` type 16-byte alignment. Not compiled or tested at wiring time.
+# Patent note: OCB mode was patented (Rogaway); see the OCB patent notices before use. The bundled Rijndael code is public domain.
+# 192/256-bit key builds of the same code (AES_KEY_BITLEN) are not wired.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16
+tag = 16

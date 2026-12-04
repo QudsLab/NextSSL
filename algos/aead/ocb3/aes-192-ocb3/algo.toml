@@ -1,0 +1,22 @@
+id        = "aes-192-ocb3"
+kind      = "aead"
+category  = "aead"
+family    = "ocb3"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 7253"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/libtom/libtomcrypt", commit = "6c6d5104de66f3ca0dfd7b68540ef86869982b07", license = "Unlicense", files = ["src/headers/tomcrypt.h", "src/headers/tomcrypt_argchk.h", "src/headers/tomcrypt_cfg.h", "src/headers/tomcrypt_cipher.h", "src/headers/tomcrypt_custom.h", "src/headers/tomcrypt_hash.h", "src/headers/tomcrypt_mac.h", "src/headers/tomcrypt_macros.h", "src/headers/tomcrypt_math.h", "src/headers/tomcrypt_misc.h", "src/headers/tomcrypt_pk.h", "src/headers/tomcrypt_pkcs.h", "src/headers/tomcrypt_private.h", "src/headers/tomcrypt_prng.h", "src/misc/zeromem.c", "src/ciphers/aes/aes.c", "src/ciphers/aes/aes_tab.c", "src/ciphers/aes/aes_desc.c", "src/misc/mem_neq.c", "src/misc/crypt/crypt_argchk.c", "src/misc/crypt/crypt_cipher_descriptor.c", "src/misc/crypt/crypt_cipher_is_valid.c", "src/misc/crypt/crypt_find_cipher.c", "src/misc/crypt/crypt_register_cipher.c", "src/modes/ecb/ecb_start.c", "src/modes/ecb/ecb_encrypt.c", "src/modes/ecb/ecb_decrypt.c", "src/modes/ecb/ecb_done.c", "src/encauth/ocb3/ocb3_add_aad.c", "src/encauth/ocb3/ocb3_decrypt.c", "src/encauth/ocb3/ocb3_decrypt_last.c", "src/encauth/ocb3/ocb3_decrypt_verify_memory.c", "src/encauth/ocb3/ocb3_done.c", "src/encauth/ocb3/ocb3_encrypt.c", "src/encauth/ocb3/ocb3_encrypt_authenticate_memory.c", "src/encauth/ocb3/ocb3_encrypt_last.c", "src/encauth/ocb3/ocb3_init.c", "src/encauth/ocb3/ocb3_int_ntz.c", "src/encauth/ocb3/ocb3_int_xor_blocks.c", "LICENSE"] }
+
+# Wired: ocb3_encrypt_authenticate_memory / ocb3_decrypt_verify_memory over the AES cipher descriptor (register_cipher once), tag 16 bytes, nonce 1..=15 bytes.
+# libtomcrypt is public domain (Unlicense); LICENSE is the verbatim upstream file. LTC_NO_ACCEL: portable C only (no AES-NI).
+# No published vectors for this key size in libtomcrypt: kat.json is empty (never invented).
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 24
+nonce = { min = 1, max = 15 }
+tag = 16

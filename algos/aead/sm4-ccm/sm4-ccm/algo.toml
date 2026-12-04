@@ -1,0 +1,20 @@
+id        = "sm4-ccm"
+kind      = "aead"
+category  = "aead"
+family    = "sm4-ccm"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 8998", "GB/T 32907-2016 (SM4)", "NIST SP 800-38C (CCM mode)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "ccm", version = "=0.6.1", license = "MIT OR Apache-2.0" }
+# Generic CCM mode over sm4::Sm4 (sm4 =0.6.0): glue only. KAT not yet fetched (source per the import list: RFC 8998 appendix A.2): tier unverified.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 12
+tag = 16

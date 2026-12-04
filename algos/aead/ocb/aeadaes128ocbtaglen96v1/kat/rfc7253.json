@@ -1,0 +1,20 @@
+{
+ "algorithm": "aeadaes128ocbtaglen96v1",
+ "source": "RFC 7253 Appendix A (https://www.rfc-editor.org/rfc/rfc7253.txt, sha256 c32892a848c40853a13f2ac087c7a847707a1d9d5d22678c84125954f7e72545). iterated = the RFC's 128-iteration test, output as printed in the RFC.",
+ "vectors": [
+  {
+   "id": "rfc7253-A-taglen96-tuple",
+   "key_hex": "0f0e0d0c0b0a09080706050403020100",
+   "nonce_hex": "bbaa9988776655443322110d",
+   "aad_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627",
+   "ct_hex": "1792a4e31e0755fb03e31b22116e6c2ddf9efd6e33d536f1a0124b0a55bae884ed93481529c76b6ad0c515f4d1cdd4fdac4f02aa"
+  }
+ ],
+ "iterated": {
+  "keylen_bytes": 16,
+  "taglen_bits": 96,
+  "c_len": 20864,
+  "output_hex": "77a3d8e73589158d25d01209"
+ }
+}

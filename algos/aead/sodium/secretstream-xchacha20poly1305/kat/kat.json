@@ -1,0 +1,5 @@
+{
+ "algorithm": "secretstream-xchacha20poly1305",
+ "vectors": [],
+ "note": "no vectors replayed"
+}

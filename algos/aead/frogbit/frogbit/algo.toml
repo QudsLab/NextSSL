@@ -1,0 +1,20 @@
+id        = "frogbit"
+kind      = "aead"
+category  = "aead"
+family    = "frogbit"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/ciphers/frogbit/frogbitsource.zip", sha256 = "11bb11c3c7a6e119581459326b607fd76c90ce0921533a6da6d8b32fbdc494dc", license = "NOASSERTION", files = ["ecrypt-config.h", "ecrypt-frogbit-prng.c", "ecrypt-frogbit-prng.h", "ecrypt-frogbit.c", "ecrypt-machine.h", "ecrypt-portable.h", "ecrypt-sync-ae.h", "LICENSE"] }
+# Frogbit reference code. ecrypt-portable/config/machine.h (standard eSTREAM framework headers, not in this zip) are taken from phelix_p2source.zip. shim.c is ours.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16
+tag = 16

@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: ocb-block-alignment
+why: ocb.c keeps its 16-byte blocks in `block` locals and reads and writes them as `unsigned *` words (xor_block). A plain
+why: unsigned char array is only 1-byte aligned, so those typed accesses can be misaligned (undefined behaviour, UBSan
+why: "misaligned address", strict-alignment CPUs). The patch gives the `block` type 16-byte alignment; no code or value changes.
+file: upstream/ocb.c
+count: 1
+find: typedef unsigned char block[16];
+replace: typedef unsigned char block[16] __attribute__((aligned(16)));

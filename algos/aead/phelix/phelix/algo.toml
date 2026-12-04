@@ -1,0 +1,20 @@
+id        = "phelix"
+kind      = "aead"
+category  = "aead"
+family    = "phelix"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["eSTREAM submission (phase 2)"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/p2ciphers/phelix/phelix_p2source.zip", sha256 = "2a61947cb2596020ecb0c50decb40f4c1d558fab9edc5e2df4cae0cddd5dc41d", license = "NOASSERTION", files = ["ecrypt-config.h", "ecrypt-machine.h", "ecrypt-portable.h", "ecrypt-sync-ae.h", "phelix.c", "phelix.h", "platform.h", "LICENSE"] }
+# Phelix reference C (compiled with ECRYPT_API). Differential-linear key recovery is published for nonce reuse. shim.c is ours.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 16
+tag = 16

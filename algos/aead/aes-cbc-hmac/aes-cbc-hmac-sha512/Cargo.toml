@@ -1,0 +1,18 @@
+[package]
+name = "nextssl-algo-aes-cbc-hmac-sha512"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+askar-crypto = { version = "=0.3.7", default-features = false, features = ["aes", "alloc"] }
+
+
+[lints]
+workspace = true

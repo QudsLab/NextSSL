@@ -1,0 +1,22 @@
+{
+ "algorithm": "xaes-256-gcm",
+ "source": "C2SP XAES-256-GCM spec, section Test vectors (two vectors; ct_hex = ciphertext || tag128; ASCII strings of the spec converted to hex by script)",
+ "vectors": [
+  {
+   "id": "c2sp-xaes-tv1",
+   "key_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+   "nonce_hex": "4142434445464748494a4b4c4d4e4f505152535455565758",
+   "aad_hex": "",
+   "pt_hex": "584145532d3235362d47434d",
+   "ct_hex": "ce546ef63c9cc60765923609b33a9a1974e96e52daf2fcf7075e2271"
+  },
+  {
+   "id": "c2sp-xaes-tv2",
+   "key_hex": "0303030303030303030303030303030303030303030303030303030303030303",
+   "nonce_hex": "4142434445464748494a4b4c4d4e4f505152535455565758",
+   "aad_hex": "633273702e6f72672f584145532d3235362d47434d",
+   "pt_hex": "584145532d3235362d47434d",
+   "ct_hex": "986ec1832593df5443a179437fd083bf3fdb41abd740a21f71eb769d"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: cba-zero-length-vla
+why: An empty message declares a zero-length variable length array (undefined behaviour, trapped by UBSan); one extra byte is reserved, never read.
+file: upstream/ref/encrypt.c
+count: 1
+find: unsigned char C_0[inbytes];
+replace: unsigned char C_0[inbytes + 1];
+patch: cba-zero-length-vla-l
+why: Parameter sets with l_par = 0 declare zero-length variable length arrays (undefined behaviour); one extra byte, never read.
+file: upstream/ref/encrypt.c
+count: 1
+find: unsigned char temp_l[(l_bytes)], C_0[(l_bytes)];
+replace: unsigned char temp_l[(l_bytes) + 1], C_0[(l_bytes) + 1];
+patch: cba-zero-length-vla-l-open
+why: Same zero-length array in decryption.
+file: upstream/ref/encrypt.c
+count: 1
+find: unsigned char temp_l[(l_bytes)];
+replace: unsigned char temp_l[(l_bytes) + 1];

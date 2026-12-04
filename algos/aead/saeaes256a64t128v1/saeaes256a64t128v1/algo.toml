@@ -2,7 +2,7 @@ id        = "saeaes256a64t128v1"
 kind      = "aead"
 category  = "aead"
 family    = "saeaes256a64t128v1"
-aliases   = []
+aliases   = ["saeaes256a64t128"]
 tier      = "unverified"
 status    = "active"
 standards = []
@@ -13,6 +13,7 @@ upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", 
 # Variant wired: ref (aead). Other variants not wired: none.
 # no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
 # License file kept in upstream/. Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+# Merged 2026-11-29: the crate `saeaes256a64t128` carried byte-identical upstream code and glue; its id is an alias here.
 [kat]
 files = ["kat/kat.json"]
 

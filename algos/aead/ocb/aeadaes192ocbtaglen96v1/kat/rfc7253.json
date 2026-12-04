@@ -1,0 +1,11 @@
+{
+ "algorithm": "aeadaes192ocbtaglen96v1",
+ "source": "RFC 7253 Appendix A (https://www.rfc-editor.org/rfc/rfc7253.txt, sha256 c32892a848c40853a13f2ac087c7a847707a1d9d5d22678c84125954f7e72545). iterated = the RFC's 128-iteration test, output as printed in the RFC.",
+ "vectors": [],
+ "iterated": {
+  "keylen_bytes": 24,
+  "taglen_bits": 96,
+  "c_len": 20864,
+  "output_hex": "05d56ead2752c86be6932c5e"
+ }
+}

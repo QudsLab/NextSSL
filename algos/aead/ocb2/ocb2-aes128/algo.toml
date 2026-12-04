@@ -1,0 +1,20 @@
+id        = "ocb2-aes128"
+kind      = "aead"
+category  = "aead"
+family    = "ocb2"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/mumble-voip/mumble", commit = "0d30a6da86c4b2ffd42db13bba62abbed0618ff6", license = "BSD-3-Clause", files = ["src/crypto/CryptState.h", "src/crypto/CryptStateOCB2.cpp", "src/crypto/CryptStateOCB2.h", "LICENSE"] }
+# OCB2-AES128 of Mumble (includes its XEX* countermeasure, which refuses such inputs here). OCB2 is broken (Inoue, Iwata, Minematsu, Poettering 2019).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16
+tag = 16

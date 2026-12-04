@@ -1,0 +1,2 @@
+// NextSSL compat (not upstream code): see QtCore/QtGlobal.
+#include "QtCore/QtGlobal"

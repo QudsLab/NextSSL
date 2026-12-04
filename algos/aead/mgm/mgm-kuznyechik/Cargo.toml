@@ -1,0 +1,20 @@
+[package]
+name = "nextssl-algo-mgm-kuznyechik"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+# mgm 0.4.6 is vendored (third_party/mgm): it sits on aead 0.4 / cipher 0.3; the cipher crates are the matching 0.7 releases.
+mgm = { path = "../../../../third_party/mgm", version = "=0.4.6", default-features = false }
+aead04 = { package = "aead", version = "=0.4.3", default-features = false }
+kuznyechik07 = { package = "kuznyechik", version = "=0.7.2", default-features = false }
+
+[lints]
+workspace = true

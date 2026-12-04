@@ -1,0 +1,21 @@
+id        = "ketjejrv2"
+kind      = "aead"
+category  = "aead"
+family    = "ketje-v2"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "CC0-1.0", files = ["compact/KeccakCodePackage.h", "compact/KeccakP-200-SnP.h", "compact/KeccakP-200-compact.c", "compact/Ket-common.h", "compact/Ket.inc", "compact/KetJr.c", "compact/KetJr.h", "compact/Ketje-common.h", "compact/KetjeJr.c", "compact/KetjeJr.h", "compact/Ketjev2.inc", "compact/align.h", "compact/api.h", "compact/encrypt.c", "LICENSE"] }
+# Ketje Jr v2, KeccakCodePackage compact C. KeccakCodePackage.h (which names KangarooTwelve.h) is not included by any compiled file.
+# No published vectors replayed (SUPERCOP checksum only).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 12
+nonce = 10
+tag = 12

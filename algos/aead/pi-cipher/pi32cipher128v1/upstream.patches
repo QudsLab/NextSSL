@@ -1,0 +1,16 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: pi-v1-unsequenced-ad
+why: v1 writes `InternalState8[i1] = InternalState8[i1++] ^ x;`: i1 is read and incremented without a sequence
+why: point, which is undefined behaviour (GCC and Clang pick different array slots, so encryption and decryption
+why: disagree on partial blocks). Version 2 of the same submission writes it as `X[i1] = X[i1] ^ x; i1++;`, which
+why: is also how the v1 decryption updates the state (`InternalState8[i1++] = c`); this patch uses that order.
+file: upstream/ref/encrypt.c
+count: 2
+find: InternalState8[i1] = InternalState8[i1++] ^ ad[b+i];
+replace: InternalState8[i1] = InternalState8[i1] ^ ad[b+i]; i1++; /* nextssl: sequenced, see docs/UPSTREAM_CHANGES.md */
+patch: pi-v1-unsequenced-msg
+why: (see pi-v1-unsequenced-ad)
+file: upstream/ref/encrypt.c
+count: 1
+find: = InternalState8[i1] = InternalState8[i1++] ^ m[b+i];
+replace: = InternalState8[i1] = InternalState8[i1] ^ m[b+i]; i1++; /* nextssl: sequenced, see docs/UPSTREAM_CHANGES.md */

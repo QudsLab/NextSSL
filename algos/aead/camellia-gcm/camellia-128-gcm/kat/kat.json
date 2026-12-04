@@ -1,0 +1,5 @@
+{
+ "algorithm": "camellia-128-gcm",
+ "vectors": [],
+ "note": "not yet fetched: RFC 6367 / NTT Camellia-GCM vectors"
+}

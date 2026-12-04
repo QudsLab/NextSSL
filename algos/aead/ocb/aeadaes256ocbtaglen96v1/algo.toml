@@ -1,0 +1,30 @@
+id        = "aeadaes256ocbtaglen96v1"
+kind      = "aead"
+category  = "aead"
+family    = "ocb"
+aliases   = ["AEAD_AES_256_OCB_TAGLEN96"]
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 7253"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "Unlicense", files = ["ref/api.h", "ref/encrypt.c", "aes/aes.c", "aes/aes.h", "LICENSE"] }
+
+# OCB3 as in RFC 7253, AEAD_AES_256_OCB_TAGLEN96: 32-byte key, 12-byte nonce, 12-byte tag. Other nonce lengths (RFC 7253 allows 1..15) and tag lengths are NOT
+# offered: the Aead sizes are fixed per algorithm id.
+# Source: SUPERCOP crypto_aead/aeadaes256ocbtaglen96v1/ref (CAESAR OCB v1 reference code by Krovetz/Rogaway, Unlicense). ref/encrypt.c includes <openssl/aes.h>: NextSSL
+# ships no OpenSSL, so the AES comes verbatim from SUPERCOP crypto_aead/aes128poetv2aes128/ref (aes.c/aes.h: OpenSSL aes_core.c, Rijndael authors' code public domain, aes.h under the old OpenSSL licence, see upstream/LICENSE);
+# compat/openssl/aes.h only maps the OpenSSL names onto it. The licence recorded is the Unlicense of the OCB code; aes/ keeps its own notices.
+# tier unverified: the upstream says "slow and susceptible to side-channel attacks. Do not use for any purpose other than to understand OCB" (table AES, non-constant-time tag compare, key schedule on the stack, never wiped).
+# The CAESAR OCB code is the OCB3 of RFC 7253 (checked against the RFC's published iterated output, see kat/README.md), but it is a reference implementation, so it stays root-only until reviewed.
+# OCB patents: Phillip Rogaway holds patents relevant to OCB (free grant for open-source/non-military use, see http://www.cs.ucdavis.edu/~rogaway/ocb/grant.htm); this is a patent licence, not a copyright licence.
+# The C code decrypts before it verifies the tag; the glue wipes the buffer on failure and never returns unauthenticated plaintext. Lengths are 32-bit in the C code: longer inputs are rejected.
+# Known gap (rule 9): the AES key schedule lives on the C stack and is not zeroized.
+
+[kat]
+files = ["kat/rfc7253.json"]
+
+[sizes]
+key = 32
+nonce = 12
+tag = 12

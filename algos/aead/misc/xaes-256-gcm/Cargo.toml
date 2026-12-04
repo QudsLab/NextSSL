@@ -1,0 +1,20 @@
+[package]
+name = "nextssl-algo-xaes-256-gcm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+xaes-256-gcm = { version = "=0.1.0", default-features = false, features = ["alloc", "zeroize"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

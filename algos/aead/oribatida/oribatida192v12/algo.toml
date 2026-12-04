@@ -2,7 +2,7 @@ id        = "oribatida192v12"
 kind      = "aead"
 category  = "aead"
 family    = "oribatida"
-aliases   = []
+aliases   = ["oribatida192v11"]
 tier      = "unverified"
 status    = "active"
 standards = []
@@ -13,8 +13,9 @@ upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/lightweight-crypt
 # Variant wired: ref (aead). Other variants not wired: none.
 # KAT: first 3 vectors of LWC_AEAD_KAT_128_64.txt from the NIST package nist-lwc-r2-oribatida (designers' own KAT; replayed through this glue in Docker/Linux at wiring time, seal+open or digest, all pass). Tier unverified.
 # NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+# Merged 2026-11-29: the crate `oribatida192v11` carried byte-identical upstream code and glue; its id is an alias here and its KAT vectors are in kat/kat-from-oribatida192v11.json.
 [kat]
-files = ["kat/kat.json"]
+files = ["kat/kat.json", "kat/kat-from-oribatida192v11.json"]
 
 [sizes]
 key = 16

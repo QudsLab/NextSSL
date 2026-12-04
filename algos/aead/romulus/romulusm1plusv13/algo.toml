@@ -1,0 +1,21 @@
+id        = "romulusm1plusv13"
+kind      = "aead"
+category  = "aead"
+family    = "romulus"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["aadomn/opt32/api.h", "aadomn/opt32/encrypt.c", "aadomn/opt32/romulus.h", "aadomn/opt32/skinny128.c", "aadomn/opt32/skinny128.h", "aadomn/opt32/tk_schedule.c", "aadomn/opt32/tk_schedule.h", "LICENSE"] }
+# Romulus-M v1.3 (SKINNY-128-384+), A. Adomnicai fixsliced opt32.
+# No published vectors replayed (SUPERCOP checksum only).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16
+tag = 16

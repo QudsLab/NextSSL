@@ -1,0 +1,5 @@
+{
+ "algorithm": "aria-128-gcm",
+ "vectors": [],
+ "note": "not yet fetched: RFC 6209 / KISA ARIA-GCM vectors"
+}

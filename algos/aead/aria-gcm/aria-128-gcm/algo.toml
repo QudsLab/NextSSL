@@ -1,0 +1,20 @@
+id        = "aria-128-gcm"
+kind      = "aead"
+category  = "aead"
+family    = "aria-gcm"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 5794 (ARIA)", "RFC 6209 (ARIA-GCM in TLS)", "NIST SP 800-38D (GCM mode)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes-gcm", version = "=0.11.1", license = "MIT OR Apache-2.0" }
+# Generic GCM mode over aria::Aria128 (aria =0.2.0): glue only. KAT not yet fetched (source per the import list: RFC 6209 / KISA ARIA-GCM vectors): tier unverified.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 12
+tag = 16

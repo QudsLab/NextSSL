@@ -1,0 +1,7 @@
+{
+ "algorithm": "aes-256-ocb3",
+ "source": "src/encauth/ocb3/ocb3_test.c",
+ "independence": "same-author (libtomcrypt's own self-test table)",
+ "replay": "registry",
+ "vectors": []
+}

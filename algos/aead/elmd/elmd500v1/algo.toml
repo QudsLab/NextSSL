@@ -1,0 +1,21 @@
+id        = "elmd500v1"
+kind      = "aeadnsec"
+category  = "aead"
+family    = "elmd"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/aes_round_5.h", "ref/api.h", "ref/encrypt.c", "ref/module.h", "ref/crypto_uint8.h", "ref/crypto_uint32.h", "ref/crypto_uint64.h", "LICENSE"] }
+# Variant wired: ref. Uses a secret message number (CRYPTO_NSECBYTES = 8). AES from the shared crate nextssl-ossl-min.
+# No published vectors (SUPERCOP checksum only): tier unverified.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 8
+tag = 40

@@ -1,0 +1,55 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: avalanche-no-unistd
+why: avalanche.h includes the POSIX header <unistd.h> and uses nothing from it; it does not exist on MSVC/wasm.
+file: upstream/ref/avalanche.h
+count: 1
+find: #include <unistd.h>
+replace: /* nextssl: unused POSIX include removed */
+patch: avalanche-no-sys-wait
+why: avalanche.h includes the POSIX header <sys/wait.h> and uses nothing from it; it does not exist on MSVC/wasm.
+file: upstream/ref/avalanche.h
+count: 1
+find: #include <sys/wait.h>
+replace: /* nextssl: unused POSIX include removed */
+patch: avalanche-no-sys-time
+why: avalanche.h includes the POSIX header <sys/time.h> and uses nothing from it; it does not exist on MSVC/wasm.
+file: upstream/ref/avalanche.h
+count: 1
+find: #include <sys/time.h>
+replace: /* nextssl: unused POSIX include removed */
+patch: avalanche-no-utmpx
+why: avalanche.h includes the POSIX header <utmpx.h> and uses nothing from it; it does not exist on MSVC/wasm.
+file: upstream/ref/avalanche.h
+count: 1
+find: #include <utmpx.h>
+replace: /* nextssl: unused POSIX include removed */
+patch: avalanche-no-time-seed
+why: NumRand seeds from time(0). It is never called by the cipher, but no OS clock or libc RNG may be reachable: the clock read is removed.
+file: upstream/ref/pcmac.c
+count: 1
+find: rand = (unsigned char) time(0) + j;
+replace: rand = (unsigned char) j;
+patch: avalanche-no-srand
+why: NumRand (never called) calls srand(): libc RNG state must not be touched.
+file: upstream/ref/pcmac.c
+count: 1
+find: srand(rand);
+replace: (void)0;
+patch: avalanche-reduce-alloc
+why: Reduce() allocates `length` bytes and ConvertLongNum writes 16: heap overflow for inputs shorter than 16 bytes. Allocation is at least 16; only the first `length` bytes are read, outputs unchanged.
+file: upstream/ref/largenumbers.c
+count: 1
+find: Modulus = (Byte*) malloc((length) * sizeof(Byte));
+replace: Modulus = (Byte*) malloc((length < SIZE ? SIZE : length) * sizeof(Byte));
+patch: avalanche-appendone-index
+why: AppendOne() scans back for a non-zero byte with an unsigned index and runs off the buffer when the input is all zero; the scan stops at index 0.
+file: upstream/ref/rmac.c
+count: 1
+find: while (!mApp[i])
+replace: while (i > 0 && !mApp[i])
+patch: avalanche-appendone-mask
+why: AppendOne() loops for ever when the byte found is zero (all-zero input: the 8-bit mask shifts to 0); the loop stops at mask 0. Inputs the upstream could process are unaffected.
+file: upstream/ref/rmac.c
+count: 1
+find: while (!(mask & mApp[i]))
+replace: while (mask && !(mask & mApp[i]))

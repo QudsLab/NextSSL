@@ -1,0 +1,20 @@
+[package]
+name = "nextssl-algo-mgm-magma"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+# mgm 0.4.6 is vendored (third_party/mgm): it sits on aead 0.4 / cipher 0.3; the cipher crates are the matching 0.7 releases.
+mgm = { path = "../../../../third_party/mgm", version = "=0.4.6", default-features = false }
+aead04 = { package = "aead", version = "=0.4.3", default-features = false }
+magma07 = { package = "magma", version = "=0.7.0", default-features = false }
+
+[lints]
+workspace = true

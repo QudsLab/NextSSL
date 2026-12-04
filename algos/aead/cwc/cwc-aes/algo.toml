@@ -1,0 +1,20 @@
+id        = "cwc-aes"
+kind      = "aead"
+category  = "aead"
+family    = "cwc"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["IETF draft-irtf-cfrg-cwc-01"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/BrianGladman/modes", commit = "16b9647b542ece7e5120f9acbcca851dec6b8199", license = "LicenseRef-Gladman", files = ["aes/aes.h", "aes/aes_ni.h", "aes/aes_via_ace.h", "aes/aesaux.h", "aes/aescpp.h", "aes/aescrypt.c", "aes/aeskey.c", "aes/aesopt.h", "aes/aestab.c", "aes/aestab.h", "aes/aestst.h", "aes/brg_endian.h", "aes/brg_types.h", "aes/rdtsc.h", "cwc.c", "cwc.h", "mode_hdr.h", "LICENSE"] }
+# CWC from Gladman modes (commit above) with AES from github.com/BrianGladman/aes commit 6c53847f1259d4dff0b240dba3916d9b766624c7 (upstream/aes). shim.c is ours.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 16, max = 32 }
+nonce = 11
+tag = 16

@@ -1,0 +1,5 @@
+{
+ "algorithm": "sm4-gcm",
+ "vectors": [],
+ "note": "not yet fetched: RFC 8998 appendix A.1"
+}

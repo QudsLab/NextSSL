@@ -1,0 +1,20 @@
+id        = "lea-192-gcm"
+kind      = "aead"
+category  = "aead"
+family    = "lea-gcm"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["KS X 3246 (LEA)", "NIST SP 800-38D (GCM mode)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/weidai11/cryptopp", commit = "5873a73a231c95771f5bbf3466a484952fb22780", license = "BSL-1.0", files = ["algebra.cpp", "algebra.h", "asn.cpp", "asn.h", "basecode.cpp", "basecode.h", "cbcmac.h", "ccm.h", "channels.h", "cmac.h", "cpu.cpp", "dh.h", "dll.cpp", "dll.h", "dsa.h", "ec2n.cpp", "ec2n.h", "eccrypto.cpp", "eccrypto.h", "ecp.cpp", "ecp.h", "ecpoint.h", "emsa2.h", "eprecomp.cpp", "eprecomp.h", "fhmqv.h", "files.h", "gf2n.cpp", "gf2n.h", "gfpcrypt.cpp", "gfpcrypt.h", "hashfwd.h", "hex.cpp", "hex.h", "hmac.cpp", "hmqv.h", "hrtimer.cpp", "hrtimer.h", "integer.cpp", "iterhash.cpp", "mdc.h", "modarith.h", "modexppc.h", "mqv.h", "nbtheory.cpp", "nbtheory.h", "oaep.cpp", "oaep.h", "oids.h", "osrng.cpp", "pkcspad.h", "primetab.cpp", "pssr.h", "pubkey.cpp", "pubkey.h", "randpool.cpp", "rdtables.cpp", "rijndael.cpp", "rng.cpp", "rsa.h", "rw.h", "sha.cpp", "skipjack.h", "aes.h", "algparam.h", "allocate.h", "argnames.h", "authenc.h", "config.h", "config_align.h", "config_asm.h", "config_cpu.h", "config_cxx.h", "config_dll.h", "config_int.h", "config_misc.h", "config_ns.h", "config_os.h", "config_ver.h", "cpu.h", "cryptlib.h", "des.h", "filters.h", "fips140.h", "fltrimpl.h", "gcm.h", "hkdf.h", "hmac.h", "integer.h", "iterhash.h", "lea.h", "misc.h", "modes.h", "mqueue.h", "osrng.h", "ossig.h", "pch.h", "queue.h", "randpool.h", "rijndael.h", "rng.h", "secblock.h", "secblockfwd.h", "seckey.h", "sha.h", "simple.h", "smartptr.h", "stdcpp.h", "strciphr.cpp", "strciphr.h", "trap.h", "words.h", "cryptlib.cpp", "misc.cpp", "algparam.cpp", "queue.cpp", "filters.cpp", "fips140.cpp", "allocate.cpp", "mqueue.cpp", "authenc.cpp", "gcm.cpp", "lea.cpp", "modes.cpp", "strciphr.cpp", "LICENSE"] }
+# version not verified locally for lea (=0.5.4) usage beyond lea-128-gcm. Generic GCM mode over lea::Lea192 (lea =0.5.4): glue only. KAT not yet fetched (source per the import list: KISA LEA-GCM test vectors): tier unverified.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 24
+nonce = 12
+tag = 16

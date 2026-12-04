@@ -1,0 +1,21 @@
+id        = "aes-cbc-hmac-sha256"
+kind      = "aead"
+category  = "aead"
+family    = "aes-cbc-hmac"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 7518 section 5.2"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "askar-crypto", version = "=0.3.7", license = "MIT OR Apache-2.0" }
+# askar-crypto decrypts before it compares the tag (padding errors return earlier than tag errors): a timing difference
+# remains; the adapter reports one error for both.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 16
+tag = 16

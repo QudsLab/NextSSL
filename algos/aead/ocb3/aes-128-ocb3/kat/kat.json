@@ -1,0 +1,48 @@
+{
+ "algorithm": "aes-128-ocb3",
+ "source": "src/encauth/ocb3/ocb3_test.c",
+ "independence": "same-author (libtomcrypt's own self-test table)",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "ltc-ocb3-0",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "000102030405060708090a0b",
+   "aad_hex": "",
+   "pt_hex": "",
+   "ct_hex": "197b9c3c441d3c83eafb2bef633b9182"
+  },
+  {
+   "id": "ltc-ocb3-1",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "000102030405060708090a0b",
+   "aad_hex": "0001020304050607",
+   "pt_hex": "0001020304050607",
+   "ct_hex": "92b657130a74b85a16dc76a46d47e1ead537209e8a96d14e"
+  },
+  {
+   "id": "ltc-ocb3-2",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "000102030405060708090a0b",
+   "aad_hex": "0001020304050607",
+   "pt_hex": "",
+   "ct_hex": "98b91552c8c009185044e30a6eb2fe21"
+  },
+  {
+   "id": "ltc-ocb3-3",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "000102030405060708090a0b",
+   "aad_hex": "",
+   "pt_hex": "0001020304050607",
+   "ct_hex": "92b657130a74b85a971effcae19ad4716f88e87b871fbeed"
+  },
+  {
+   "id": "ltc-ocb3-4",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "000102030405060708090a0b",
+   "aad_hex": "000102030405060708090a0b0c0d0e0f",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f",
+   "ct_hex": "bea5e8798dbe7110031c144da0b26122776c9924d6723a1fc4524532ac3e5beb"
+  }
+ ]
+}

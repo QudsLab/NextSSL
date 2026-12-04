@@ -1,0 +1,20 @@
+id        = "sss"
+kind      = "aead"
+category  = "aead"
+family    = "sss"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["eSTREAM submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/ciphers/sss/ssssource.tgz", sha256 = "7a4dad9e53036b07d14989be0be3fa97fb387c67f1c6a8c5034b014a08231b59", license = "NOASSERTION", files = ["sss.h", "sssmultab.h", "sssref.c", "ssssbox.h", "LICENSE"] }
+# SSS reference C (sssref.c). Broken by chosen-ciphertext attacks (Daemen, Lano, Preneel 2005). shim.c is ours.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16
+tag = 16

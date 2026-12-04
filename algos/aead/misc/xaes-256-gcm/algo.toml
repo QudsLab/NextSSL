@@ -1,0 +1,23 @@
+id        = "xaes-256-gcm"
+kind      = "aead"
+category  = "aead"
+family    = "misc"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["C2SP XAES-256-GCM"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "xaes-256-gcm", version = "=0.1.0", license = "Apache-2.0 OR MIT" }
+# XAES-256-GCM: 192-bit nonce, 256-bit key, 128-bit tag. A NIST SP 800-108r1 CMAC-AES256 KDF derives an AES-256-GCM
+# subkey from the key and the first 96 bits of the nonce; the last 96 bits are the GCM nonce. Not nonce misuse-resistant
+# and not key-committing. KAT: the two vectors of the C2SP spec (the 10 000 / 1 000 000-iteration accumulated hashes need
+# a SHAKE-128 driver and are recorded in kat/README.md only, not replayed).
+
+[kat]
+files = ["kat/c2sp-xaes.json"]
+
+[sizes]
+key = 32
+nonce = 24
+tag = 16

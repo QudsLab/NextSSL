@@ -1,0 +1,25 @@
+id        = "camellia-ccm"
+kind      = "aead"
+category  = "aead"
+family    = "camellia-ccm"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["RFC 5528", "RFC 5529", "RFC 3610", "ISO/IEC 18033-3"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "ccm", version = "=0.6.1", license = "Apache-2.0 OR MIT" }
+# Camellia-128-CCM as in RFC 5528: 16-byte key, 13-byte nonce (L=2), 8-byte tag. Other nonce lengths (7..13),
+# tag lengths (4..16) and Camellia-192/256 are NOT offered: the Aead sizes are fixed per algorithm id.
+# Message length must stay below 2^16 bytes with a 13-byte nonce (the crate returns an error above that).
+# Glue over the generic RustCrypto `ccm` mode with the RustCrypto `camellia` 0.2.1 block cipher (MIT OR Apache-2.0).
+# KAT: RFC 5528 section 4.2 packet vectors #1-#24 (8-byte-tag vectors in kat/rfc5528.json "vectors" run through
+# the public API; the 10-byte-tag vectors are run against the generic mode only, since the API tag size is 8).
+
+[kat]
+files = ["kat/rfc5528.json"]
+
+[sizes]
+key = 16
+nonce = 13
+tag = 8

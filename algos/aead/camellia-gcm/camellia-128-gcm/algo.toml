@@ -1,0 +1,20 @@
+id        = "camellia-128-gcm"
+kind      = "aead"
+category  = "aead"
+family    = "camellia-gcm"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 3713 (Camellia)", "RFC 6367 (Camellia-GCM in TLS)", "NIST SP 800-38D (GCM mode)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes-gcm", version = "=0.11.1", license = "MIT OR Apache-2.0" }
+# Generic GCM mode over camellia::Camellia128 (camellia =0.2.1): glue only. KAT not yet fetched (source per the import list: RFC 6367 / NTT Camellia-GCM vectors): tier unverified.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 12
+tag = 16

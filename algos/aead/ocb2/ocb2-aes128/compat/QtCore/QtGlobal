@@ -1,0 +1,10 @@
+// NextSSL compat (not upstream code): the Qt names the two classes use.
+#ifndef NS_QTGLOBAL
+#define NS_QTGLOBAL
+#include <cstdint>
+#include <cstdlib>
+typedef uint64_t quint64;
+typedef uint32_t quint32;
+#define Q_DECL_OVERRIDE override
+#define Q_DISABLE_COPY(C) C(const C &) = delete; C &operator=(const C &) = delete;
+#endif

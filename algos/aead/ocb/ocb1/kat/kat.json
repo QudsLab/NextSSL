@@ -1,0 +1,5 @@
+{
+ "algorithm": "ocb1",
+ "vectors": [],
+ "note": "ocb_main.c in ocb-ref.tar prints vectors but holds no fixed expected values, so the package ships none. Inputs of its generator: key 00..0f, nonce 00..00 01, plaintext 00..21 (lengths 0,3,16,20,32,34) and 1000 zero bytes; outputs must come from an independent OCB1 implementation before this can become a KAT."
+}

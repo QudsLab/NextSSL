@@ -1,0 +1,5 @@
+{
+  "algorithm": "aes128avalanchev1",
+  "vectors": [],
+  "note": "SUPERCOP ships checksums only; no vectors replayed"
+}

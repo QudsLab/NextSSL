@@ -1,0 +1,5 @@
+{
+ "algorithm": "lea-192-gcm",
+ "vectors": [],
+ "note": "not yet fetched: KISA LEA-GCM test vectors"
+}

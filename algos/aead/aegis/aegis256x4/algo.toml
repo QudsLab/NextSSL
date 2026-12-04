@@ -1,0 +1,21 @@
+id        = "aegis256x4"
+kind      = "aead"
+category  = "aead"
+family    = "aegis"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["draft-irtf-cfrg-aegis-aead"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "aegis", version = "=0.9.20", license = "MIT" }
+# Aegis256X4 (4-lane parallel AEGIS-256) with a 128-bit tag. Built with the crate `pure-rust` feature (no C backend; the crate itself uses
+# unsafe SIMD intrinsics internally, outside our glue). KAT: draft test vectors 1-2 only (the draft publishes two per X4 variant).
+
+[kat]
+files = ["kat/draft-aegis.json"]
+
+[sizes]
+key = 32
+nonce = 32
+tag = 16
