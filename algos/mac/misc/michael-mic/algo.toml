@@ -1,0 +1,22 @@
+id        = "michael-mic"
+kind      = "mac"
+category  = "mac"
+family    = "misc"
+aliases   = ["michael"]
+tier      = "broken"
+status    = "active"
+standards = ["IEEE 802.11i-2004 (TKIP) section 11.4.2.3 / Annex H.2"]
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/torvalds/linux", commit = "adc218676eef25575469234709c2d87185ca223a", license = "GPL-2.0-only", files = ["crypto/michael_mic.c", "LICENSE"] }
+# Michael MIC (TKIP). BROKEN BY DESIGN: about 20 bits of security, known forgery and key-recovery attacks (Beck-Tews); kept for TKIP interoperability and research only.
+# Source: Linux kernel crypto/michael_mic.c v6.12, byte-identical, GPL-2.0-only, hence copyleft = true. compat/kernel/ (ours) supplies the few kernel API names, shim.c (ours) is the one-shot entry.
+# KAT: Linux crypto/testmgr.h michael_mic_tv_template (6 vectors, the chain of IEEE 802.11i Annex H.2); extracted by script, see kat/README.md.
+# Known gap (rule 9): the kernel code keeps key-derived state in a local context, which shim.c wipes after use; the key copy in the Rust SymmetricKey is zeroized by core.
+
+[kat]
+files = ["kat/michael-testmgr.json"]
+
+[sizes]
+key = 8
+tag = 8

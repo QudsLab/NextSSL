@@ -1,0 +1,19 @@
+id        = "hmac-gostr3411-2012-512"
+kind      = "mac"
+category  = "mac"
+family    = "hmac"
+aliases   = ["hmac-streebog-512"]
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 7836 section 4.1.2 (HMAC_GOSTR3411_2012_512)", "R 50.1.113-2016"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "hmac", version = "=0.13.0", license = "MIT OR Apache-2.0" }
+# HMAC (SimpleHmac) over RustCrypto `streebog` =0.11.0 (streebog::Streebog512). KAT: RFC 7836 appendix vectors not extracted yet: tier unverified.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 268435456 }
+tag = { min = 16, max = 64 }

@@ -1,0 +1,5 @@
+{
+ "algorithm": "hmac-blake2b",
+ "vectors": [],
+ "note": "no published HMAC-BLAKE2b vector collected yet"
+}

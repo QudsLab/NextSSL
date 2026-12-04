@@ -1,0 +1,19 @@
+id        = "ansi-x919-mac"
+kind      = "mac"
+category  = "mac"
+family    = "x919"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["ANSI X9.19 (retail MAC)", "ISO/IEC 9797-1 MAC algorithm 3"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/randombit/botan", commit = "ed2948428f5dfcd893e251d0ba44954b135756cf", license = "BSD-2-Clause", files = ["botan_all.cpp", "botan_all.h", "LICENSE"] }
+# Botan 3.14.1 X9.19-MAC via its amalgamation (upstream configure.py, see upstream/ORIGIN.md). ANSI X9.19 retail MAC: single-DES CBC-MAC with a final 3DES (EDE) step; key = K1||K2 (16 bytes), 8-byte tag.
+# Not compiled yet; independent vectors not fetched yet.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+tag = 8

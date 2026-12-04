@@ -1,0 +1,21 @@
+id        = "aes-xcbc-mac-96"
+kind      = "mac"
+category  = "mac"
+family    = "xcbc"
+aliases   = ["auth-aes-xcbc-96"]
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 3566 (AES-XCBC-MAC-96)", "IKEv2 AUTH_AES_XCBC_96 (transform type 3, id 5)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/libtom/libtomcrypt", commit = "6c6d5104de66f3ca0dfd7b68540ef86869982b07", license = "Unlicense", files = ["src/headers/tomcrypt.h", "src/headers/tomcrypt_argchk.h", "src/headers/tomcrypt_cfg.h", "src/headers/tomcrypt_cipher.h", "src/headers/tomcrypt_custom.h", "src/headers/tomcrypt_hash.h", "src/headers/tomcrypt_mac.h", "src/headers/tomcrypt_macros.h", "src/headers/tomcrypt_math.h", "src/headers/tomcrypt_misc.h", "src/headers/tomcrypt_pk.h", "src/headers/tomcrypt_pkcs.h", "src/headers/tomcrypt_private.h", "src/headers/tomcrypt_prng.h", "src/misc/zeromem.c", "src/ciphers/aes/aes.c", "src/ciphers/aes/aes_tab.c", "src/ciphers/aes/aes_desc.c", "src/misc/crypt/crypt_argchk.c", "src/misc/crypt/crypt_cipher_descriptor.c", "src/misc/crypt/crypt_cipher_is_valid.c", "src/misc/crypt/crypt_find_cipher.c", "src/misc/crypt/crypt_register_cipher.c", "src/modes/ecb/ecb_start.c", "src/modes/ecb/ecb_encrypt.c", "src/modes/ecb/ecb_decrypt.c", "src/modes/ecb/ecb_done.c", "src/mac/xcbc/xcbc_init.c", "src/mac/xcbc/xcbc_process.c", "src/mac/xcbc/xcbc_done.c", "src/mac/xcbc/xcbc_memory.c", "LICENSE"] }
+
+# Wired: xcbc_memory over the AES cipher descriptor (register_cipher once). RFC 3566 AES-XCBC-MAC-96: 16-byte key, the XCBC-MAC output truncated to its first 12 bytes.
+# libtomcrypt is public domain (Unlicense); LICENSE is the verbatim upstream file. LTC_NO_ACCEL: portable C only. aes_tab.c is #included by aes.c.
+# KAT: the 5 vectors of src/mac/xcbc/xcbc_test.c (16-byte key; identical to RFC 3566 section 4 test cases 1-5, truncated to 12 bytes). Not compiled yet.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+tag = 12

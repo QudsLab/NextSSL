@@ -1,0 +1,19 @@
+id        = "hmac-blake2b"
+kind      = "mac"
+category  = "mac"
+family    = "hmac"
+aliases   = ["hmac-blake2b-512"]
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 2104 (HMAC)", "RFC 7693 (BLAKE2b-512)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "hmac", version = "=0.13.0", license = "MIT OR Apache-2.0" }
+# HMAC (SimpleHmac) over RustCrypto `blake2` =0.11.0 (blake2::Blake2b512). KAT: no published HMAC-BLAKE2b vector collected yet: tier unverified.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 268435456 }
+tag = { min = 16, max = 64 }

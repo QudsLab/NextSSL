@@ -1,0 +1,24 @@
+{
+ "algorithm": "belt-hmac",
+ "source": "bee2 (agievich/bee2 commit 4341f7a5c300f8e6dc292559e671eb899d831433) test/crypto/belt_test.c, which encodes the vectors of STB 34.101.31-2020 annex A and STB 34.101.47 annex B; the H table is src/crypto/belt/belt_block.c. Extracted by script, not typed.",
+ "vectors": [
+  {
+   "id": "stb-34.101.47-b1-1",
+   "key_hex": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303",
+   "data_hex": "be32971343fc9a48a02a885f194b09a17ecda4d01544af8ca58450bf66d2e88a",
+   "tag_hex": "d4828e6312b08bb83c9fa6535a4635549e411fd11c0d8289359a1130e930676b"
+  },
+  {
+   "id": "stb-34.101.47-b1-2",
+   "key_hex": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+   "data_hex": "be32971343fc9a48a02a885f194b09a17ecda4d01544af8ca58450bf66d2e88a",
+   "tag_hex": "41ffe8645aec0612e952d2cdf8dd508f3e4a1d9b53f6a1db293b19fe76b1879f"
+  },
+  {
+   "id": "stb-34.101.47-b1-3",
+   "key_hex": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf692bd9b1ce5d141015445",
+   "data_hex": "be32971343fc9a48a02a885f194b09a17ecda4d01544af8ca58450bf66d2e88a",
+   "tag_hex": "7d01b84d2315c332277b3653d7ec64707eba7cdff7ff70077b1decbd68f2a144"
+  }
+ ]
+}

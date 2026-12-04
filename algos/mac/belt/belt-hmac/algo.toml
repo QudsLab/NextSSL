@@ -1,0 +1,20 @@
+id        = "belt-hmac"
+kind      = "mac"
+category  = "mac"
+family    = "belt"
+aliases   = ["hmac-belt"]
+tier      = "unverified"
+status    = "active"
+standards = ["STB 34.101.47-2017 (HMAC over belt-hash), Belarus"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "hmac", version = "=0.13.0", license = "MIT OR Apache-2.0" }
+# RustCrypto hmac 0.13.0 over belt-hash 0.2.1 (MIT OR Apache-2.0). Tier unverified (same tier as belt-hash): the vectors are
+# the standard's own (STB 34.101.47 annex B.1, taken from bee2's belt_test.c), no independent review of belt-hash yet.
+
+[kat]
+files = ["kat/stb.json"]
+
+[sizes]
+key = { min = 1, max = 268435456 }
+tag = 32

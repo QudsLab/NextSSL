@@ -1,0 +1,35 @@
+id        = "aegis128l-mac"
+kind      = "mac"
+category  = "mac"
+family    = "misc"
+aliases   = ["aegismac-128l"]
+tier      = "standard"
+status    = "active"
+standards = ["draft-irtf-cfrg-aegis-aead"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "aegis", version = "=0.9.20", license = "MIT" }
+# AEGISMAC-128L (draft-irtf-cfrg-aegis-aead section 8.1), pure-rust backend of the crate `aegis` (Aegis128LMac::new_with_nonce).
+# Key 16 bytes. The AEGIS MAC also takes a 16-byte nonce; it is the optional parameter `nonce` (default all zero, which the draft allows only
+# when every key is used for one message stream; a key/nonce pair must not be reused across different messages if the nonce is meant to differ).
+# Tag 16 or 32 bytes by parameter `tag_len`. The draft is an Internet-Draft (check whether it became an RFC before public claims).
+# KAT: draft appendix A.8.1, one vector (16- and 32-byte tag).
+
+[params.tag_len]
+type    = "u64"
+min     = 16
+max     = 32
+default = 16
+
+[params.nonce]
+type     = "bytes"
+min      = 16
+max      = 16
+required = false
+
+[kat]
+files = ["kat/draft-aegismac.json"]
+
+[sizes]
+key = 16
+tag = { min = 16, max = 32 }

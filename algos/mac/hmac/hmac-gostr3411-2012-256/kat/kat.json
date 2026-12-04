@@ -1,0 +1,5 @@
+{
+ "algorithm": "hmac-gostr3411-2012-256",
+ "vectors": [],
+ "note": "RFC 7836 appendix vectors not extracted yet"
+}

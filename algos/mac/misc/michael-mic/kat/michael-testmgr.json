@@ -1,0 +1,42 @@
+{
+ "algorithm": "michael-mic",
+ "source": "Linux v6.12 crypto/testmgr.h michael_mic_tv_template (chain from IEEE 802.11i-2004 Annex H.2: each key is the previous tag)",
+ "vectors": [
+  {
+   "id": "tv0-len0",
+   "key_hex": "0000000000000000",
+   "data_hex": "",
+   "tag_hex": "82925c1ca1d130b8"
+  },
+  {
+   "id": "tv1-len1",
+   "key_hex": "82925c1ca1d130b8",
+   "data_hex": "4d",
+   "tag_hex": "434721ca40639b3f"
+  },
+  {
+   "id": "tv2-len2",
+   "key_hex": "434721ca40639b3f",
+   "data_hex": "4d69",
+   "tag_hex": "e8f9becae97e5d29"
+  },
+  {
+   "id": "tv3-len3",
+   "key_hex": "e8f9becae97e5d29",
+   "data_hex": "4d6963",
+   "tag_hex": "90038fc6cf13c1db"
+  },
+  {
+   "id": "tv4-len4",
+   "key_hex": "90038fc6cf13c1db",
+   "data_hex": "4d696368",
+   "tag_hex": "d55e100510128986"
+  },
+  {
+   "id": "tv5-len7",
+   "key_hex": "d55e100510128986",
+   "data_hex": "4d69636861656c",
+   "tag_hex": "0a942b124ecaa546"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+id        = "belt-mac"
+kind      = "mac"
+category  = "mac"
+family    = "belt"
+aliases   = ["belt-mac-64"]
+tier      = "unverified"
+status    = "active"
+standards = ["STB 34.101.31-2020 (BelT, belt-mac), Belarus"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "belt-mac", version = "=0.2.0", license = "MIT OR Apache-2.0" }
+# RustCrypto belt-mac 0.2.0 (belt-block 0.2.0). Tier unverified (same tier as belt-hash): the vectors are the standard's
+# own (STB 34.101.31-2020 annex A.17, taken from bee2's belt_test.c), no independent review of the crate yet.
+# Tag is the standard 64-bit MAC (leftmost 8 of the 16-byte crate output); key exactly 32 bytes.
+
+[kat]
+files = ["kat/stb.json"]
+
+[sizes]
+key = 32
+tag = 8

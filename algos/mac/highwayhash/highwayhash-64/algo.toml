@@ -1,0 +1,25 @@
+id        = "highwayhash-64"
+kind      = "mac"
+category  = "mac"
+family    = "highwayhash"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/google/highwayhash", commit = "f8381f3331d9c56a9792f9b4a35f61c41108c39e", license = "Apache-2.0", files = ["c/highwayhash.c", "c/highwayhash.h", "LICENSE"] }
+# HighwayHash-64, portable C. Published vectors of the upstream tests replayed by the crate tests.
+
+[params.out_len]
+type    = "u64"
+min     = 8
+max     = 8
+default = 8
+
+[kat]
+files = ["kat/highwayhash-64.json"]
+
+[sizes]
+key = 32
+tag = 8

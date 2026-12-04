@@ -1,0 +1,26 @@
+id        = "halfsiphash"
+kind      = "mac"
+category  = "mac"
+family    = "misc"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["HalfSipHash-2-4 (Aumasson), reference C"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/veorq/SipHash", commit = "32d067603b93b47828700880649198e0bfbbcffa", license = "CC0-1.0", files = ["halfsiphash.c", "halfsiphash.h", "LICENSE"] }
+# HalfSipHash-2-4 (32-bit variant, 64-bit key, 32 or 64-bit tag). Same upstream and pin as siphash-2-4. Weak by design (tiny state and key); for hash-table keying only, tier legacy.
+# KAT: the authors' own vectors.h (hsip32 / hsip64), see kat/README.md. Known gap (rule 9): upstream does not wipe the key-derived state.
+
+[params.out_len]
+type    = "u64"
+min     = 4
+max     = 8
+default = 4
+
+[kat]
+files = ["kat/halfsiphash.json"]
+
+[sizes]
+key = 8
+tag = { min = 4, max = 8 }

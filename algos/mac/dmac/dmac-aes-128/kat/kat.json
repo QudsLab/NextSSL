@@ -1,0 +1,5 @@
+{
+ "algorithm": "dmac-aes-128",
+ "vectors": [],
+ "note": "independent vectors not fetched yet"
+}
