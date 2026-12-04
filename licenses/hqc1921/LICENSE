@@ -1,0 +1,8 @@
+NO LICENSE in the HQC round-1 submission package (NIST HQC.zip, Reference_Implementation): license NOASSERTION.
+Owner policy accepts NOASSERTION; the package states no terms. The files under upstream/src and upstream/lib/rng are the
+authors' unmodified submission files (the NIST rng.c is (c) Bassham, Lawrence E (Fed), NIST PQC API file).
+
+upstream/pqclean/ holds PQClean common files (commit 0586a824fc0d49df0b6b6e9179d8d15d06d0974f) used instead of OpenSSL:
+- aes.c: AES implementation based on BearSSL by Thomas Pornin, MIT license (full text in the file header).
+- sha2.c / sha2.h: public domain (PQClean common, derived from the SUPERCOP reference).
+- aes.h, compat.h: PQClean (public domain / CC0 / MIT per file).

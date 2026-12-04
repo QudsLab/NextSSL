@@ -1,0 +1,7 @@
+Robert Scott's NEWDES revision (newdes.c, 3-2-96) carries this header in the source:
+
+  /* newdes.c  -  Revised 3-2-96 to include better key expansion */
+  /*           -  Released to the public domain by Robert Scott  */
+  /*           -  Originally published in Cryptologia, Jan. 1985 */
+
+There is no separate license file. NextSSL records the SPDX id as NOASSERTION; the owner decides how to treat this notice.

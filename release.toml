@@ -2,10 +2,9 @@
 #
 # The version is Cargo.toml's [workspace.package] version, set by hand and nowhere else; the tag is
 # v<version> (the commit is named in the release notes and BUILD_INFO.txt, not in the tag).
-# CI on main publishes a version once: when no release v<version> exists yet, the run builds every
-# platform's release archive and, after every job passed, publishes one release v<version> with all of
-# them (owner decision 2026-11-27: one release, no per-platform releases).
-# Every other push to main only builds and tests. To publish, raise the version in Cargo.toml.
+# Publishing is manual (owner decision 2026-12-03, docs/RELEASING.md): a push only builds and tests. To publish, raise the
+# version in Cargo.toml, push, then run workflow `ci` by hand on main with publish = "yes"; it builds every platform and, after
+# every job passed, publishes one release v<version>.
 # Releases are public (no drafts).
 #
 #   stage = "release"      a full release; it becomes Latest (owner decision 2026-11-27, also for beta);

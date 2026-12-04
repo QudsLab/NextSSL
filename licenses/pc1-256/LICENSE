@@ -1,0 +1,29 @@
+PC1 (Pukall Cipher 1), Alexander Pukall 1991. Terms as stated by the author in the source header and the package readme ("free code no restriction to use", "please include the name of the Author in the final software"); the author's page https://alexpukall.github.io/pc1/ says "Code free for all, even commercial applications."
+
+--- header of pc1cod.c (verbatim) ---
+/* File PC1COD.c */
+/* written in Borland Turbo C 2.0 on PC */
+/* PC1 Cipher Algorithm ( Pukall Cipher 1 ) */
+/* By Alexander PUKALL 1991 */
+/* free code no restriction to use */
+/* please include the name of the Author in the final software */
+/* the Key is 256 bits */
+/* Tested with Turbo C 2.0 for DOS and Microsoft Visual C++ 5.0 for Win 32 */
+/* Note that PC1COD256.c is the encryption routine */
+/* PC1DEC256.c is the decryption routine */
+/* Only the K zone change in the two routines */
+/* You can create a single routine with the two parts in it */
+
+--- readme.txt of pc1-256.zip (verbatim) ---
+The PC1 Encryption Algorithm
+Alexander Pukall 1991
+Code free for all
+PC1COD.c : the encryption algorithm
+PC1DEC.c : the decryption algorithm
+The PC1 cipher uses a 256-bit key.
+It's a stream cipher with a retroaction function.
+Tested with Turbo C 2.0 for DOS
+and Microsoft Visual C++ 5.0 for Win 32
+
+Run PC1DEC.EXE, this will decrypt the included file OUT.BIN
+the password is 'testtest'

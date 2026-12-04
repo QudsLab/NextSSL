@@ -1,0 +1,2 @@
+Maraca (Bob Jenkins, August 2008): reference.c states "public domain" in its header comment.
+No separate license file ships in the package. SPDX: LicenseRef-PD-hp / NOASSERTION in algo.toml.

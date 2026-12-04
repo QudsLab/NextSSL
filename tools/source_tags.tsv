@@ -59,3 +59,65 @@ repo:amoallim15	third-party	third-party implementation
 repo:obfusk	third-party	third-party implementation
 repo:Vozec	third-party	third-party implementation
 repo:jackiecan	third-party	third-party implementation
+repo:mikedld	third-party	individual's implementation (HAVAL)
+repo:torvalds	library	Linux kernel crypto
+url:ecrypt.eu.org	designer	eSTREAM submission package (designers' code)
+url:ecrypt.eu.org	designer	eSTREAM submission package (designers' code)
+repo:PQCMayo	designer	designers' reference (MAYO)
+url:ciphergoth.org	designer	designer's page (Mercy, Paul Crowley)
+url:sony.co.jp	designer	designers' reference (CLEFIA, Sony)
+repo:randombit	library	Botan (randombit)
+repo:midnightbluelabs	third-party	reconstruction from firmware (Midnight Blue, TETRA:BURST)
+repo:ogay	third-party	individual's implementation (IDEA NXT, Olivier Gay)
+repo:winlibs	mirror	libmcrypt 2.5.8 mirror (winlibs)
+repo:kpqclib	library	KpqClib (Korean PQC competition library)
+url:drive.google.com	designer	designers' shared folder (Google Drive)
+url:embeddedsw.net	third-party	individual's implementation archive (embeddedsw.net)
+repo:agievich	library	library (bee2, STB reference)
+repo:kurtfu	third-party	individual or small project repository (kurtfu)
+repo:sebastien-riou	third-party	individual or small project repository (sebastien-riou)
+repo:Phantom1003	third-party	individual or small project repository (Phantom1003)
+repo:kuwakado	third-party	individual or small project repository (kuwakado)
+repo:abderraouf-adjal	third-party	individual or small project repository (abderraouf-adjal)
+repo:giftcipher	third-party	individual or small project source (giftcipher)
+url:sources.debian.org	third-party	individual or small project source (sources.debian.org)
+url:ftp.nluug.nl	third-party	individual or small project source (ftp.nluug.nl)
+repo:nsacyber	third-party	individual or small project source (nsacyber)
+repo:inmcm	third-party	individual or small project repository (inmcm)
+repo:outspace	third-party	individual or small project source (outspace)
+repo:bsdphk	third-party	individual or small project source (bsdphk)
+repo:besser82	third-party	individual or small project source (besser82)
+url:cs.ucdavis.edu	third-party	individual or small project source (cs.ucdavis.edu)
+url:alexpukall.github.io	third-party	individual or small project source (alexpukall.github.io)
+url:wiretapped.mirrorservice.org	third-party	individual or small project source (wiretapped.mirrorservice.org)
+url:xoroshiro.di.unimi.it	third-party	individual or small project source (xoroshiro.di.unimi.it)
+repo:specinfo-ua	third-party	individual or small project source (specinfo-ua)
+repo:WardBeullens	third-party	individual or small project source (WardBeullens)
+repo:QAPP-tech	third-party	individual or small project source (QAPP-tech)
+repo:mitshell	third-party	individual or small project source (mitshell)
+repo:Mbed-TLS	library	library (Mbed TLS)
+repo:Tilka	third-party	crapto1
+repo:altoplano	mirror	Password Hashing Competition code mirror
+repo:coreutils	library	GNU coreutils
+repo:google	designer	HighwayHash (Google, the designers)
+repo:jedisct1	library	library (libsodium)
+repo:openssl	library	library (OpenSSL)
+repo:vula	designer	highctidh (Vula)
+repo:wolfSSL	library	library (wolfSSL)
+url:github.com	third-party	GitHub repository archive
+url:gitlab.com	designer	HQC team repository archive
+url:cs.ucdavis.edu	designer	OCB reference code (Rogaway)
+url:openwall.com	designer	crypt_blowfish (Openwall)
+repo:BrianGladman	designer	author's own repository (Brian Gladman)
+repo:XKCP	designer	Keccak team repository (XKCP)
+repo:akielaries	third-party	individual or small project source (openGPMP)
+repo:apache	library	library (Apache APR-util)
+repo:dect	third-party	individual or small project source (dectmon)
+repo:mumble-voip	library	library (Mumble)
+repo:ron4fun	third-party	individual or small project source (HashLibPlus)
+repo:samboy	third-party	individual or small project source (rg32hash)
+repo:supranational	library	library (blst)
+repo:zOrg1331	third-party	individual or small project source (libdect)
+url:tosc.iacr.org	designer	code printed in the designers' paper
+url:vmpcfunction.com	designer	designer's site
+url:cix.co.uk	designer	code printed in the designers' paper

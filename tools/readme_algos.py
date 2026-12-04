@@ -3,32 +3,40 @@
 
 Universe = every crate in docs/algo.generated.json + crates staged in D:/Dev/kat_work/stage_1129/algos (if present)
 + every still-open row of D:/Dev/kat_work/import/remaining_status.csv (if present). Every label is taken from data:
-- status: committed and CI-tested / imported (uncommitted) / staged / planned (with reason);
+- status of library rows: the evidence in docs/evidence.json (tools/evidence.py, from test results): KAT verified /
+  self-tested / upstream limited / pending; then staged / planned (with reason);
 - KAT source: from the crate's kat file + algo.toml text (NIST/ACVP, RFC, Wycheproof, authors' package, none).
-Nothing is called "verified" unless it is committed (CI replays the KATs of committed crates).
+Security status (tier broken) is shown as a mark on the name, not as evidence.
 GitHub strips HTML colour styles, so colour is shown with coloured status marks.
 Usage: python tools/readme_algos.py"""
-import csv, json, os, re, subprocess, collections, html
+import csv, glob, json, os, re, subprocess, collections, html
+
+from algo_links import anchor, urls
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STAGE = r"D:/Dev/kat_work/stage_1129/algos"
 REMAIN = r"D:/Dev/kat_work/import/remaining_status.csv"
+REPORTS = r"D:/Dev/kat_work/stage_1129/report_b*.csv"
 
 MARK = {
-    "ci": "🟢", "imported": "🟡", "staged": "🔵", "planned": "⚪", "nocode": "⚫",
+    "kat": "🟢", "self-tested": "🔷", "upstream-limited": "🟠", "pending": "⚪", "staged": "🟣", "planned": "⚫",
 }
 # Inline tag colours (rendered by the project site; github.com strips style and shows plain <kbd> tags).
 STYLE = {
-    "ci": "background:#12351f;color:#7ee787;border:1px solid #238636;border-radius:6px;padding:2px 8px",
-    "imported": "background:#3b2f0b;color:#e3b341;border:1px solid #9e6a03;border-radius:6px;padding:2px 8px",
-    "staged": "background:#0c2d4a;color:#79c0ff;border:1px solid #1f6feb;border-radius:6px;padding:2px 8px",
-    "planned": "background:#2a2a2a;color:#c9d1d9;border:1px solid #484f58;border-radius:6px;padding:2px 8px",
+    "kat": "background:#12351f;color:#7ee787;border:1px solid #238636;border-radius:6px;padding:2px 8px",
+    "self-tested": "background:#0c2d4a;color:#79c0ff;border:1px solid #1f6feb;border-radius:6px;padding:2px 8px",
+    "upstream-limited": "background:#3b2300;color:#ffa657;border:1px solid #bd561d;border-radius:6px;padding:2px 8px",
+    "pending": "background:#2a2a2a;color:#c9d1d9;border:1px solid #484f58;border-radius:6px;padding:2px 8px",
+    "staged": "background:#271a3d;color:#d2a8ff;border:1px solid #8957e5;border-radius:6px;padding:2px 8px",
+    "planned": "background:#161b22;color:#8b949e;border:1px solid #30363d;border-radius:6px;padding:2px 8px",
 }
 LEGEND = [
-    ("🟢", "in the library, builds on Linux/Windows/wasm, KATs replayed in CI"),
-    ("🟡", "imported (verbatim upstream wired), build/KAT pass in progress"),
-    ("🔵", "code staged for import"),
-    ("⚪", "planned: source found or being sourced"),
+    ("🟢", "KAT verified: published test vectors replayed, all checks pass"),
+    ("🔷", "self-tested: no published vectors exist; round trip, tamper and size checks pass"),
+    ("🟠", "upstream limited: the published code itself is incomplete (kept as published)"),
+    ("⚪", "pending: in the library, checks not passing yet"),
+    ("🟣", "code staged for import"),
+    ("⚫", "planned: source found or being sourced"),
 ]
 
 
@@ -60,40 +68,60 @@ def kat_source(d):
     return "authors' test vectors" if n_vec else "no KAT yet"
 
 
+def tag(aid, st, link, tier=""):
+    """One coloured name; a link to the algorithm's external references (planned rows: to the recorded source).
+    Algorithms of tier broken carry a warning sign (security status, independent of the evidence colour)."""
+    t = '<kbd style="%s">%s %s%s</kbd>' % (STYLE[st], MARK[st], html.escape(aid), " ⚠" if tier == "broken" else "")
+    return '<a href="%s">%s</a>' % (html.escape(link), t) if link else t
+
+
 def main():
     gen = json.load(open(os.path.join(ROOT, "docs", "algo.generated.json"), encoding="utf-8"))["algorithms"]
-    head = set(subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD", "algos"], cwd=ROOT,
-                              capture_output=True, text=True).stdout.split())
+    ev = json.load(open(os.path.join(ROOT, "docs", "evidence.json"), encoding="utf-8"))["algorithms"]
     rows = []
     for a in gen:
         d = os.path.join(ROOT, "algos", a["dir"])
-        committed = ("algos/%s/algo.toml" % a["dir"]) in head
-        st = "ci" if committed else "imported"
-        rows.append((a["category"], a["id"], st, kat_source(d), a.get("tier", "")))
+        st = ev[a["id"]]["evidence"] if a["id"] in ev else "pending"
+        rows.append((a["category"], a["id"], st, kat_source(d), a.get("tier", ""),
+                     "docs/algorithms/%s.md#%s" % (a["category"], anchor(a["id"]))))
     n_gen = len(rows)
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+    have = {norm(x) for a in gen for x in [a["id"]] + a.get("aliases", [])}
+    staged = []
+    # import batch reports: rows closed after remaining_status.csv was written
+    closed = {}
+    for f in sorted(glob.glob(REPORTS)):
+        for x in csv.DictReader(open(f, encoding="utf-8", errors="replace")):
+            closed[norm(x["row_id"])] = x["result"].strip()
     n_stage = 0
     if os.path.isdir(STAGE):
         for r, ds, fs in os.walk(STAGE):
             if "algo.toml" in fs:
+                staged.append(norm(os.path.basename(r)))
+                if staged[-1] in have:
+                    continue
                 rel = os.path.relpath(r, STAGE).replace(os.sep, "/").split("/")
-                rows.append((rel[0], rel[-1], "staged", kat_source(r), "unverified"))
+                rows.append((rel[0], rel[-1], "staged", kat_source(r), "unverified", ""))
                 n_stage += 1
     n_plan = 0
     if os.path.exists(REMAIN):
         for x in csv.DictReader(open(REMAIN, encoding="utf-8")):
-            if x["final"] in ("present", "duplicate"):
+            k = norm(x["id"])
+            if x["final"] in ("present", "duplicate") or closed.get(k) in ("present", "duplicate"):
+                continue
+            if k in staged or (len(k) >= 5 and any(s.startswith(k) for s in staged)):
                 continue
             cat = (x.get("category") or "").strip() or "other"
             reason = {"blocked": "needs a shared dependency, port or trait", "not-done": "being sourced",
                       "owner": "later phase (protocols)", "maybe-duplicate": "duplicate check pending"}.get(x["final"], x["final"])
-            rows.append((cat, x["id"], "planned", reason, ""))
+            rows.append((cat, x["id"], "planned", reason, "", next(urls(x.get("upstream") or ""), "")))
             n_plan += 1
     by = collections.defaultdict(list)
     for r in rows:
         by[r[0]].append(r)
     cnt = collections.Counter(r[2] for r in rows)
-    order = {"ci": 0, "imported": 1, "staged": 2, "planned": 3}
-    names = {"aead": "Authenticated encryption", "block": "Block ciphers", "checksum": "Checksums", "drbg": "DRBG",
+    order = {"kat": 0, "self-tested": 1, "upstream-limited": 2, "pending": 3, "staged": 4, "planned": 5}
+    names = {"aead": "Authenticated encryption", "aeadnsec": "Authenticated encryption (secret nonce)", "block": "Block ciphers", "checksum": "Checksums", "drbg": "DRBG",
              "encoding": "Encodings", "h2c": "Hash to curve", "hash": "Hash functions", "kdf": "Key derivation",
              "kem": "Key encapsulation (KEM)", "kex": "Key exchange", "mac": "MAC", "mode": "Block cipher modes",
              "oprf": "OPRF", "pake": "PAKE", "pke": "Public-key encryption", "prng": "PRNG", "pwhash": "Password hashing",
@@ -101,11 +129,13 @@ def main():
              "xof": "XOF", "zk": "Zero knowledge"}
     head_txt = open(os.path.join(ROOT, "tools", "readme_head.md"), encoding="utf-8").read().rstrip() + "\n"
     out = [head_txt, "<!-- ALGOS:BEGIN (generated by tools/readme_algos.py; do not edit by hand) -->", "",
+           "Click a name for its source, documentation and reference links ([all pages](docs/algorithms/README.md)).", "",
            "**%d algorithms listed.** " % len(rows) + " · ".join(
                "%s %s %d" % (m, txt.split(",")[0].split(":")[0], cnt.get([k for k, v in MARK.items() if v == m][0], 0))
                for m, txt in LEGEND), "",
            "<sub>" + " · ".join("%s %s" % (m, txt) for m, txt in LEGEND) + ". KAT vector sources: NIST KAT, NIST "
-           "ACVP/CAVP, RFC, Wycheproof, standards' and authors' vectors; only 🟢 are replayed in CI.</sub>", ""]
+           "ACVP/CAVP, RFC, Wycheproof, standards' and authors' vectors. ⚠ = tier broken (kept for completeness and "
+           "interoperability, not for new security use).</sub>", ""]
     for cat in sorted(by, key=lambda c: (-len(by[c]), c)):
         items = sorted(by[cat], key=lambda r: (order[r[2]], r[1].lower()))
         ks = collections.Counter(r[3] for r in items if r[2] != "planned")
@@ -113,12 +143,12 @@ def main():
         if ks:
             out.append("<sub>" + " · ".join("%s %d" % (k, v) for k, v in ks.most_common()) + "</sub>")
         out.append("")
-        out.append(" ".join('<kbd style="%s">%s %s</kbd>' % (STYLE[st], MARK[st], html.escape(aid)) for _, aid, st, _, _ in items))
+        out.append(" ".join(tag(aid, st, link, tier) for _, aid, st, _, tier, link in items))
         out.append("")
     out.append("<!-- ALGOS:END -->")
     p = os.path.join(ROOT, "README.md")
     open(p, "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
-    print("listed", len(rows), "| library", n_gen, "(committed", cnt["ci"], "+ imported", cnt["imported"], ") | staged", n_stage,
+    print("listed", len(rows), "| library", n_gen, "| staged", n_stage,
           "| planned rows", n_plan, "| by status", dict(cnt))
 
 

@@ -1,0 +1,3 @@
+Skein reference implementation, author Doug Whiting, 2008. File headers of skein_block.c, skein.h and skein_port.h state:
+"This algorithm and source code is released to the public domain."
+brg_types.h and brg_endian.h carry Brian Gladman's own permissive notice in their headers (kept verbatim).

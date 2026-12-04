@@ -1,0 +1,7 @@
+# ORIGIN: qruov-r1-qruov3q31l10v890m100aes
+
+- package: QR-UOV round 1 package (NIST additional signatures), Reference_Implementation/ref (all .c/.h files copied byte-identical)
+- parameter set: qruov3q31L10v890m100 (-DQRUOV_* values from qruov_config.src; PRG: aes)
+- rng.c (NIST AES-CTR-DRBG helper, OpenSSL) is copied but not compiled: randombytes comes from shim.c (the caller's EntropySource)
+- qruov_config.h and api.h are generated at build time by the package's Makefile (it compiles and runs qruov_config_h_gen.c / api_h_gen.c); compat/ holds the same content, see the comments there
+- license: NOASSERTION (package License file copied as ref/License)

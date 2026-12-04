@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (346 distinct, in 232 crates)
+## 1. Patches (1031 distinct, in 639 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -320,6 +320,123 @@ Static helper functions for the memcpy-based word accesses of the other unaligne
 + static __inline unsigned int jb_ld32(const void *p, size_t i) { unsigned int v; memcpy(&v, (const unsigned char *)p + 4 * i, 4); return v; } static __inline void jb_st32(void *p, size_t i, unsigned int v) { memcpy((unsigned char *)p + 4 * i, &v, 4); } static inline void jambu_initialization(
 ```
 
+### avalanche-no-unistd
+
+Crates: aes128avalanchev1, aes192avalanchev1, aes256avalanchev1
+
+File: `upstream/*/avalanche.h` (1 occurrence(s))
+
+avalanche.h includes the POSIX header <unistd.h> and uses nothing from it; it does not exist on MSVC/wasm.
+
+```diff
+- #include <unistd.h>
++ /* nextssl: unused POSIX include removed */
+```
+
+### avalanche-no-sys-wait
+
+Crates: aes128avalanchev1, aes192avalanchev1, aes256avalanchev1
+
+File: `upstream/*/avalanche.h` (1 occurrence(s))
+
+avalanche.h includes the POSIX header <sys/wait.h> and uses nothing from it; it does not exist on MSVC/wasm.
+
+```diff
+- #include <sys/wait.h>
++ /* nextssl: unused POSIX include removed */
+```
+
+### avalanche-no-sys-time
+
+Crates: aes128avalanchev1, aes192avalanchev1, aes256avalanchev1
+
+File: `upstream/*/avalanche.h` (1 occurrence(s))
+
+avalanche.h includes the POSIX header <sys/time.h> and uses nothing from it; it does not exist on MSVC/wasm.
+
+```diff
+- #include <sys/time.h>
++ /* nextssl: unused POSIX include removed */
+```
+
+### avalanche-no-utmpx
+
+Crates: aes128avalanchev1, aes192avalanchev1, aes256avalanchev1
+
+File: `upstream/*/avalanche.h` (1 occurrence(s))
+
+avalanche.h includes the POSIX header <utmpx.h> and uses nothing from it; it does not exist on MSVC/wasm.
+
+```diff
+- #include <utmpx.h>
++ /* nextssl: unused POSIX include removed */
+```
+
+### avalanche-no-time-seed
+
+Crates: aes128avalanchev1, aes192avalanchev1, aes256avalanchev1
+
+File: `upstream/*/pcmac.c` (1 occurrence(s))
+
+NumRand seeds from time(0). It is never called by the cipher, but no OS clock or libc RNG may be reachable: the clock read is removed.
+
+```diff
+- rand = (unsigned char) time(0) + j;
++ rand = (unsigned char) j;
+```
+
+### avalanche-no-srand
+
+Crates: aes128avalanchev1, aes192avalanchev1, aes256avalanchev1
+
+File: `upstream/*/pcmac.c` (1 occurrence(s))
+
+NumRand (never called) calls srand(): libc RNG state must not be touched.
+
+```diff
+- srand(rand);
++ (void)0;
+```
+
+### avalanche-reduce-alloc
+
+Crates: aes128avalanchev1, aes192avalanchev1, aes256avalanchev1
+
+File: `upstream/*/largenumbers.c` (1 occurrence(s))
+
+Reduce() allocates `length` bytes and ConvertLongNum writes 16: heap overflow for inputs shorter than 16 bytes. Allocation is at least 16; only the first `length` bytes are read, outputs unchanged.
+
+```diff
+- Modulus = (Byte*) malloc((length) * sizeof(Byte));
++ Modulus = (Byte*) malloc((length < SIZE ? SIZE : length) * sizeof(Byte));
+```
+
+### avalanche-appendone-index
+
+Crates: aes128avalanchev1, aes192avalanchev1, aes256avalanchev1
+
+File: `upstream/*/rmac.c` (1 occurrence(s))
+
+AppendOne() scans back for a non-zero byte with an unsigned index and runs off the buffer when the input is all zero; the scan stops at index 0.
+
+```diff
+- while (!mApp[i])
++ while (i > 0 && !mApp[i])
+```
+
+### avalanche-appendone-mask
+
+Crates: aes128avalanchev1, aes192avalanchev1, aes256avalanchev1
+
+File: `upstream/*/rmac.c` (1 occurrence(s))
+
+AppendOne() loops for ever when the byte found is zero (all-zero input: the 8-bit mask shifts to 0); the loop stops at mask 0. Inputs the upstream could process are unaffected.
+
+```diff
+- while (!(mask & mApp[i]))
++ while (mask && !(mask & mApp[i]))
+```
+
 ### bleep64-key-word-4-wraps
 
 Crates: bleep64
@@ -331,6 +448,45 @@ The key is CRYPTO_KEYBYTES = 16 bytes = 4 words (key[0..3]), but the IV setup re
 ```diff
 -   t  = key[0] * (iv[0] + key[4]);
 +   t  = key[0] * (iv[0] + key[0]);
+```
+
+### cba-zero-length-vla
+
+Crates: cba1, cba10, cba2, cba3, cba4, cba5, cba6, cba7, cba8, cba9
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+An empty message declares a zero-length variable length array (undefined behaviour, trapped by UBSan); one extra byte is reserved, never read.
+
+```diff
+- unsigned char C_0[inbytes];
++ unsigned char C_0[inbytes + 1];
+```
+
+### cba-zero-length-vla-l
+
+Crates: cba1, cba10, cba2, cba3, cba4, cba5, cba6, cba7, cba8, cba9
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+Parameter sets with l_par = 0 declare zero-length variable length arrays (undefined behaviour); one extra byte, never read.
+
+```diff
+- unsigned char temp_l[(l_bytes)], C_0[(l_bytes)];
++ unsigned char temp_l[(l_bytes) + 1], C_0[(l_bytes) + 1];
+```
+
+### cba-zero-length-vla-l-open
+
+Crates: cba1, cba10, cba2, cba3, cba4, cba5, cba6, cba7, cba8, cba9
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+Same zero-length array in decryption.
+
+```diff
+- unsigned char temp_l[(l_bytes)];
++ unsigned char temp_l[(l_bytes) + 1];
 ```
 
 ### cmcc-decrypt-free-on-reject-1
@@ -1423,6 +1579,45 @@ The reference code declares array parameters whose bound is a runtime length (e.
 ```diff
 -     uint8_t       message[ciphertext_len]
 +     uint8_t       *message
+```
+
+### ocb-block-alignment
+
+Crates: ocb1
+
+File: `upstream/ocb.c` (1 occurrence(s))
+
+ocb.c keeps its 16-byte blocks in `block` locals and reads and writes them as `unsigned *` words (xor_block). A plain unsigned char array is only 1-byte aligned, so those typed accesses can be misaligned (undefined behaviour, UBSan "misaligned address", strict-alignment CPUs). The patch gives the `block` type 16-byte alignment; no code or value changes.
+
+```diff
+- typedef unsigned char block[16];
++ typedef unsigned char block[16] __attribute__((aligned(16)));
+```
+
+### pi-v1-unsequenced-ad
+
+Crates: pi16cipher096v1, pi16cipher128v1, pi32cipher128v1, pi32cipher256v1, pi64cipher128v1, pi64cipher256v1
+
+File: `upstream/*/encrypt.c` (2 occurrence(s))
+
+v1 writes `InternalState8[i1] = InternalState8[i1++] ^ x;`: i1 is read and incremented without a sequence point, which is undefined behaviour (GCC and Clang pick different array slots, so encryption and decryption disagree on partial blocks). Version 2 of the same submission writes it as `X[i1] = X[i1] ^ x; i1++;`, which is also how the v1 decryption updates the state (`InternalState8[i1++] = c`); this patch uses that order.
+
+```diff
+- InternalState8[i1] = InternalState8[i1++] ^ ad[b+i];
++ InternalState8[i1] = InternalState8[i1] ^ ad[b+i]; i1++; /* nextssl: sequenced, see docs/UPSTREAM_CHANGES.md */
+```
+
+### pi-v1-unsequenced-msg
+
+Crates: pi16cipher096v1, pi16cipher128v1, pi32cipher128v1, pi32cipher256v1, pi64cipher128v1, pi64cipher256v1
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+(see pi-v1-unsequenced-ad)
+
+```diff
+- = InternalState8[i1] = InternalState8[i1++] ^ m[b+i];
++ = InternalState8[i1] = InternalState8[i1] ^ m[b+i]; i1++; /* nextssl: sequenced, see docs/UPSTREAM_CHANGES.md */
 ```
 
 ### silc-free-context
@@ -2569,6 +2764,305 @@ UBSan: memset(m, 0, mlen_) in crypto_aead_decrypt (encrypt.c, empty plaintext wi
 +         if (mlen_ != 0) memset(m, 0, (size_t)mlen_);
 ```
 
+### u32-c
+
+Crates: deal
+
+File: `upstream/*/des.c` (18 occurrence(s))
+
+the DES code assumes a 32-bit unsigned long; on LP64 targets it is 64 bits wide, so the 32-bit type is named
+
+```diff
+- unsigned long
++ unsigned int
+```
+
+### u32-h
+
+Crates: deal
+
+File: `upstream/*/des.h` (4 occurrence(s))
+
+the DES code assumes a 32-bit unsigned long; on LP64 targets it is 64 bits wide, so the 32-bit type is named
+
+```diff
+- unsigned long
++ unsigned int
+```
+
+### u32-k
+
+Crates: deal
+
+File: `upstream/*/key.c` (6 occurrence(s))
+
+the DES code assumes a 32-bit unsigned long; on LP64 targets it is 64 bits wide, so the 32-bit type is named
+
+```diff
+- unsigned long
++ unsigned int
+```
+
+### hierocrypt-stdlib-include-typo
+
+Crates: hierocrypt-3
+
+File: `upstream/hc3.c` (1 occurrence(s))
+
+The source has a typo in its include line (`<stdlib. h>` with a space): no compiler or platform can find that header, so the file never compiled as shipped. The patch writes the standard header name.
+
+```diff
+- #include <stdlib. h>
++ #include <stdlib.h>
+```
+
+### hierocrypt-stdlib-include-typo
+
+Crates: hierocrypt-l1
+
+File: `upstream/hc-l1.c` (1 occurrence(s))
+
+The source has a typo in its include line (`<stdlib. h>` with a space): no compiler or platform can find that header, so the file never compiled as shipped. The patch writes the standard header name.
+
+```diff
+- #include <stdlib. h>
++ #include <stdlib.h>
+```
+
+### idea-nxt-pad-extern
+
+Crates: idea-nxt-128, idea-nxt-64
+
+File: `upstream/nxt_common.h` (1 occurrence(s))
+
+nxt_common.h declares the table `const uint8 pad[32];` without extern, so every file that includes it (nxt64.c or nxt128.c and nxt_common.c) holds a tentative definition. That relies on -fcommon merging them; clang for wasm32 (and GCC 10+ elsewhere) uses -fno-common, so the link fails with "duplicate symbol pad" (wasm CI). The patch makes the header line a declaration; the one definition with the initial values stays in nxt_common.c. No code or value changes.
+
+```diff
+- const uint8 pad[32];
++ extern const uint8 pad[32];
+```
+
+### no-asm
+
+Crates: mmb
+
+File: `upstream/mmb20.c` (1 occurrence(s))
+
+the MSVC branch is 32-bit x86 inline assembly; the portable C multiplication is used
+
+```diff
+- 	#define ASMV /* modular multiplication coded in assembler */
++ 	/* NextSSL: ASMV off */
+```
+
+### word32
+
+Crates: mmb
+
+File: `upstream/mmb20.c` (1 occurrence(s))
+
+word32 must be 32 bits; unsigned long is 64 bits on LP64 targets
+
+```diff
+- 	typedef unsigned long  word32;
++ 	typedef unsigned int   word32;
+```
+
+### rotl
+
+Crates: red-pike
+
+File: `upstream/*/nt/redpike.cpp` (1 occurrence(s))
+
+a rotation by 0 shifts a 32-bit value by 32 (undefined); the shift count is taken modulo 32, which keeps the rotation
+
+```diff
+- ((X) >> (32 - ((R)&31)))
++ ((X) >> ((32 - ((R)&31)) & 31))
+```
+
+### rotr
+
+Crates: red-pike
+
+File: `upstream/*/nt/redpike.cpp` (1 occurrence(s))
+
+a rotation by 0 shifts a 32-bit value by 32 (undefined); the shift count is taken modulo 32, which keeps the rotation
+
+```diff
+- ((X) << (32 - ((R)&31)))
++ ((X) << ((32 - ((R)&31)) & 31))
+```
+
+### polyfill-off-lshift_mod_384
+
+Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
+
+File: `upstream/*/vect.c` (1 occurrence(s))
+
+vect.c switches its reference C polyfills on when the name is a macro; the symbol-rename header defines every upstream name as a macro, which would redefine the functions no_asm.h already implements
+
+```diff
+- #ifdef lshift_mod_384<<NL>>
++ #if 0 /* NextSSL: no_asm.h implements it, as in upstream's own portable build */<<NL>>
+```
+
+### polyfill-off-mul_by_3_mod_384
+
+Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
+
+File: `upstream/*/vect.c` (1 occurrence(s))
+
+vect.c switches its reference C polyfills on when the name is a macro; the symbol-rename header defines every upstream name as a macro, which would redefine the functions no_asm.h already implements
+
+```diff
+- #ifdef mul_by_3_mod_384<<NL>>
++ #if 0 /* NextSSL: no_asm.h implements it, as in upstream's own portable build */<<NL>>
+```
+
+### polyfill-off-mul_mont_384x
+
+Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
+
+File: `upstream/*/vect.c` (1 occurrence(s))
+
+vect.c switches its reference C polyfills on when the name is a macro; the symbol-rename header defines every upstream name as a macro, which would redefine the functions no_asm.h already implements
+
+```diff
+- #if defined(mul_mont_384x) && !(defined(__ADX__) && !defined(__BLST_PORTABLE__))<<NL>>
++ #if 0 /* NextSSL: no_asm.h implements it, as in upstream's own portable build */<<NL>>
+```
+
+### polyfill-keep-mul_by_8_mod_384
+
+Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
+
+File: `upstream/*/no_asm.h` (1 occurrence(s))
+
+no_asm.h ends with `#define name name` to unlock the polyfill in vect.c; the rename header already defines name, and a second definition would drop the rename: define it only when it is not defined yet
+
+```diff
+- #define mul_by_8_mod_384 mul_by_8_mod_384
++ #ifndef mul_by_8_mod_384<<NL>>#define mul_by_8_mod_384 mul_by_8_mod_384<<NL>>#endif
+```
+
+### polyfill-keep-mul_by_8_mod_384x
+
+Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
+
+File: `upstream/*/no_asm.h` (1 occurrence(s))
+
+no_asm.h ends with `#define name name` to unlock the polyfill in vect.c; the rename header already defines name, and a second definition would drop the rename: define it only when it is not defined yet
+
+```diff
+- #define mul_by_8_mod_384x mul_by_8_mod_384x
++ #ifndef mul_by_8_mod_384x<<NL>>#define mul_by_8_mod_384x mul_by_8_mod_384x<<NL>>#endif
+```
+
+### polyfill-keep-mul_by_3_mod_384x
+
+Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
+
+File: `upstream/*/no_asm.h` (1 occurrence(s))
+
+no_asm.h ends with `#define name name` to unlock the polyfill in vect.c; the rename header already defines name, and a second definition would drop the rename: define it only when it is not defined yet
+
+```diff
+- #define mul_by_3_mod_384x mul_by_3_mod_384x
++ #ifndef mul_by_3_mod_384x<<NL>>#define mul_by_3_mod_384x mul_by_3_mod_384x<<NL>>#endif
+```
+
+### polyfill-keep-mul_by_1_plus_i_mod_384x
+
+Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
+
+File: `upstream/*/no_asm.h` (1 occurrence(s))
+
+no_asm.h ends with `#define name name` to unlock the polyfill in vect.c; the rename header already defines name, and a second definition would drop the rename: define it only when it is not defined yet
+
+```diff
+- #define mul_by_1_plus_i_mod_384x mul_by_1_plus_i_mod_384x
++ #ifndef mul_by_1_plus_i_mod_384x<<NL>>#define mul_by_1_plus_i_mod_384x mul_by_1_plus_i_mod_384x<<NL>>#endif
+```
+
+### polyfill-keep-add_mod_384x
+
+Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
+
+File: `upstream/*/no_asm.h` (1 occurrence(s))
+
+no_asm.h ends with `#define name name` to unlock the polyfill in vect.c; the rename header already defines name, and a second definition would drop the rename: define it only when it is not defined yet
+
+```diff
+- #define add_mod_384x add_mod_384x
++ #ifndef add_mod_384x<<NL>>#define add_mod_384x add_mod_384x<<NL>>#endif
+```
+
+### polyfill-keep-sub_mod_384x
+
+Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
+
+File: `upstream/*/no_asm.h` (1 occurrence(s))
+
+no_asm.h ends with `#define name name` to unlock the polyfill in vect.c; the rename header already defines name, and a second definition would drop the rename: define it only when it is not defined yet
+
+```diff
+- #define sub_mod_384x sub_mod_384x
++ #ifndef sub_mod_384x<<NL>>#define sub_mod_384x sub_mod_384x<<NL>>#endif
+```
+
+### polyfill-keep-lshift_mod_384x
+
+Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
+
+File: `upstream/*/no_asm.h` (1 occurrence(s))
+
+no_asm.h ends with `#define name name` to unlock the polyfill in vect.c; the rename header already defines name, and a second definition would drop the rename: define it only when it is not defined yet
+
+```diff
+- #define lshift_mod_384x lshift_mod_384x
++ #ifndef lshift_mod_384x<<NL>>#define lshift_mod_384x lshift_mod_384x<<NL>>#endif
+```
+
+### polyfill-keep-sqr_mont_384x
+
+Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
+
+File: `upstream/*/no_asm.h` (1 occurrence(s))
+
+no_asm.h ends with `#define name name` to unlock the polyfill in vect.c; the rename header already defines name, and a second definition would drop the rename: define it only when it is not defined yet
+
+```diff
+- #define sqr_mont_384x sqr_mont_384x
++ #ifndef sqr_mont_384x<<NL>>#define sqr_mont_384x sqr_mont_384x<<NL>>#endif
+```
+
+### no-filestreams-open
+
+Crates: atelopus32, atelopus64
+
+File: `upstream/*/Atelopus.cpp` (1 occurrence(s))
+
+wasm32 has no file streams (std::ifstream is an incomplete type there); FileLength and HashFile, which read files by name, are left out on the wasm targets
+
+```diff
+- // Input File Length
++ // Input File Length<<NL>>#if !defined(__wasm__)
+```
+
+### no-filestreams-close
+
+Crates: atelopus32, atelopus64
+
+File: `upstream/*/Atelopus.cpp` (1 occurrence(s))
+
+end of the left-out region
+
+```diff
+- throw runtime_error("Atelopus::HashFile(), file read error: " + string(ex.what()));<<NL>>    }<<NL>>}
++ throw runtime_error("Atelopus::HashFile(), file read error: " + string(ex.what()));<<NL>>    }<<NL>>}<<NL>>#endif
+```
+
 ### dsha-rotr64-count-mask
 
 Crates: dynamicsha-384-sha3r1, dynamicsha-512-sha3r1
@@ -2738,6 +3232,32 @@ sph_types.h defines SPH_DETECT_UNALIGNED=1 on x86/x86-64, so sph_enc64be/sph_dec
 + #define SPH_DETECT_UNALIGNED         0
 ```
 
+### include-arrayutils
+
+Crates: grindahl-256
+
+File: `upstream/*/Grindahl256.h` (1 occurrence(s))
+
+Grindahl256.h calls ArrayUtils::zeroFill without including its header (the library's umbrella header includes it first)
+
+```diff
+- #include "../Base/HashCryptoNotBuildIn.h"
++ #include "../Base/HashCryptoNotBuildIn.h"<<NL>>#include "../Utils/ArrayUtils.h"
+```
+
+### include-arrayutils
+
+Crates: grindahl-512
+
+File: `upstream/*/Grindahl512.h` (1 occurrence(s))
+
+Grindahl512.h calls ArrayUtils::zeroFill without including its header (the library's umbrella header includes it first)
+
+```diff
+- #include "../Base/HashCryptoNotBuildIn.h"
++ #include "../Base/HashCryptoNotBuildIn.h"<<NL>>#include "../Utils/ArrayUtils.h"
+```
+
 ### luffa-tweak-rotate-count-mask
 
 Crates: luffa-224-sha3r1, luffa-224-sha3r2, luffa-256-sha3r1, luffa-256-sha3r2, luffa-384-sha3r1, luffa-384-sha3r2, luffa-512-sha3r1, luffa-512-sha3r2
@@ -2762,6 +3282,45 @@ UBSan: shift exponent 32 is too large for 32-bit type 'uint32' in the Luffa twea
 ```diff
 - >>(32-j))
 + >>((32-(j))&31))
+```
+
+### maraca-no-windows-h
+
+Crates: maraca-1024-sha3r1, maraca-224-sha3r1, maraca-256-sha3r1, maraca-384-sha3r1, maraca-512-sha3r1
+
+File: `upstream/*/reference.c` (1 occurrence(s))
+
+reference.c includes <windows.h> only for GetTickCount() in the benchmark main(); not available off Windows (and wasm/macOS).
+
+```diff
+- #include <windows.h>
++ #define GetTickCount() 0UL /* nextssl: benchmark main() is not built, see maraca-no-main */
+```
+
+### maraca-no-main
+
+Crates: maraca-1024-sha3r1, maraca-224-sha3r1, maraca-256-sha3r1, maraca-384-sha3r1, maraca-512-sha3r1
+
+File: `upstream/*/reference.c` (1 occurrence(s))
+
+The benchmark main() would define a global `main` in every library crate. Renamed to an unused static function; no hash code changes.
+
+```diff
+- int main()
++ static int nextssl_unused_bench_main(void)
+```
+
+### maraca-update-return-value
+
+Crates: maraca-1024-sha3r1, maraca-224-sha3r1, maraca-256-sha3r1, maraca-384-sha3r1, maraca-512-sha3r1
+
+File: `upstream/*/reference.c` (1 occurrence(s))
+
+Update() ends one path with a bare `return;` in a function returning HashReturn (undefined value; a hard error in GCC 14). The path is a successful partial-block update, so SUCCESS.
+
+```diff
+-       return;
++       return SUCCESS;
 ```
 
 ### mcssha-remainder-in-bounds
@@ -2907,6 +3466,19 @@ Nasha*_Update copies the last partial block with memcpy(..., len/8+1), one byte 
 + memcpy((unsigned char *)state->M, sp, (len+7)/8);
 ```
 
+### photon-messbitlen-uint64
+
+Crates: photon-hash-128, photon-hash-160, photon-hash-192, photon-hash-224, photon-hash-256, photon-hash-80
+
+File: `upstream/photon.c` (1 occurrence(s))
+
+compat/pre.h (force-included) redefines `long` as `int` so that the historic 32-bit-long code is 32 bit everywhere; the one declaration `unsigned long long MessBitLen` then becomes `unsigned int int`, a syntax error on every compiler. The patch gives the 64-bit message-bit counter its fixed-width type (what `unsigned long long` is on all targets here).
+
+```diff
+- unsigned long long MessBitLen = 0;
++ uint64_t MessBitLen = 0;
+```
+
 ### simd-keep-allocations
 
 Crates: simd-224-sha3r1, simd-224-sha3r2, simd-256-sha3r1, simd-256-sha3r2, simd-384-sha3r1, simd-384-sha3r2, simd-512-sha3r1, simd-512-sha3r2
@@ -3024,6 +3596,123 @@ Init() calls InitErrorMessageBuffer(), which mallocs the global error-message bu
 + 	if (_WaMM_ErrorMesssage == NULL) _WaMM_ErrorMesssage = (char*) malloc(WaMM_ErrorMessageBufferSize);
 ```
 
+### bigquake-dec-init-error
+
+Crates: bigquake1, bigquake3, bigquake5
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+crypto_kem_dec indexes e[] with error[i], which decrypt_nied fills only when decoding succeeds; for an invalid ciphertext the array holds stack garbage and the write goes out of bounds (SIGSEGV). Zero-initialised, every index stays in range and the upstream re-encryption check rejects the ciphertext.
+
+```diff
+-     int error[NB_ERRORS], error_bis[NB_ERRORS];
++     int error[NB_ERRORS] = {0}, error_bis[NB_ERRORS] = {0}; /* nextssl: initialised, see upstream.patches */
+```
+
+### bike-secure_cmp32-portable
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2
+
+File: `upstream/*/common/utilities.h` (1 occurrence(s))
+
+x86 inline asm (xor/cmp/set, clobbering rdx) does not assemble on other targets; the portable C computes the same constant-time result (checked against the asm on 20,000,000 inputs)
+
+```diff
+-     __asm__ __volatile__("xor  %%edx, %%edx; \n"<<NL>>                         "cmp  %1, %2; \n "<<NL>>                         "sete %%dl; \n"<<NL>>                         "mov %%edx, %0; \n"<<NL>>                         : "=r" (res)<<NL>>                         : "r"(v1), "r"(v2)<<NL>>                         : "rdx");
++ #if defined(__x86_64__)<<NL>>    __asm__ __volatile__("xor  %%edx, %%edx; \n"<<NL>>                         "cmp  %1, %2; \n "<<NL>>                         "sete %%dl; \n"<<NL>>                         "mov %%edx, %0; \n"<<NL>>                         : "=r" (res)<<NL>>                         : "r"(v1), "r"(v2)<<NL>>                         : "rdx");<<NL>>#else<<NL>>    res = 1u ^ ((((v1 ^ v2) | (0u - (v1 ^ v2))) >> 31));<<NL>>#endif
+```
+
+### bike-secure_ge32-portable
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2
+
+File: `upstream/*/common/utilities.h` (1 occurrence(s))
+
+x86 inline asm (xor/cmp/set, clobbering rdx) does not assemble on other targets; the portable C computes the same constant-time result (checked against the asm on 20,000,000 inputs)
+
+```diff
+-     __asm__ __volatile__("xor  %%edx, %%edx; \n"<<NL>>                         "cmp  %1, %2; \n "<<NL>>                         "setge %%dl; \n"<<NL>>                         "mov %%edx, %0; \n"<<NL>>                         : "=r" (res)<<NL>>                         : "r"(v2), "r"(v1)<<NL>>                         : "rdx");
++ #if defined(__x86_64__)<<NL>>    __asm__ __volatile__("xor  %%edx, %%edx; \n"<<NL>>                         "cmp  %1, %2; \n "<<NL>>                         "setge %%dl; \n"<<NL>>                         "mov %%edx, %0; \n"<<NL>>                         : "=r" (res)<<NL>>                         : "r"(v2), "r"(v1)<<NL>>                         : "rdx");<<NL>>#else<<NL>>    res = 1u ^ (uint32_t)((uint64_t)((int64_t)(int32_t)v1 - (int64_t)(int32_t)v2) >> 63);<<NL>>#endif
+```
+
+### bike-secure_l32_mask-portable
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2
+
+File: `upstream/*/common/utilities.h` (1 occurrence(s))
+
+x86 inline asm (xor/cmp/set, clobbering rdx) does not assemble on other targets; the portable C computes the same constant-time result (checked against the asm on 20,000,000 inputs)
+
+```diff
+-     __asm__ __volatile__("xor  %%edx, %%edx; \n"<<NL>>                         "cmp  %1, %2; \n "<<NL>>                         "setl %%dl; \n"<<NL>>                         "dec %%edx; \n"<<NL>>                         "mov %%edx, %0; \n"<<NL>>                         <<NL>>                         : "=r" (res)<<NL>>                         : "r"(v2), "r"(v1)<<NL>>                         : "rdx");
++ #if defined(__x86_64__)<<NL>>    __asm__ __volatile__("xor  %%edx, %%edx; \n"<<NL>>                         "cmp  %1, %2; \n "<<NL>>                         "setl %%dl; \n"<<NL>>                         "dec %%edx; \n"<<NL>>                         "mov %%edx, %0; \n"<<NL>>                         <<NL>>                         : "=r" (res)<<NL>>                         : "r"(v2), "r"(v1)<<NL>>                         : "rdx");<<NL>>#else<<NL>>    res = (uint32_t)((uint64_t)((int64_t)(int32_t)v1 - (int64_t)(int32_t)v2) >> 63) - 1u;<<NL>>#endif
+```
+
+### bike-securezero
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2
+
+File: `upstream/*/common/utilities.h` (1 occurrence(s))
+
+SecureZeroMemory is declared by windows.h, which this build does not include; use the volatile memset pointer the non-Windows branch of the same function uses
+
+```diff
+-         SecureZeroMemory(p, len);
++         { typedef void *(*memset_t)(void *, int, size_t); static volatile memset_t memset_func = memset; memset_func(p, 0, len); }
+```
+
+### keep-rename-bn_mul_comba8
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2, ronald1024, ronald1536, ronald2048, ronald3072, ronald4096, ronald512, ronald768
+
+File: `upstream/*/crypto/bn/bn_asm.c` (1 occurrence(s))
+
+bn_asm.c undefines the name before defining the function (for the symbol hacks of other platforms); that would also drop the symbol-rename macro, leaving the function unprefixed. Nothing else defines the name as a macro
+
+```diff
+- # undef bn_mul_comba8
++ /* NextSSL: # undef bn_mul_comba8 dropped (the rename macro must stay) */
+```
+
+### keep-rename-bn_mul_comba4
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2, ronald1024, ronald1536, ronald2048, ronald3072, ronald4096, ronald512, ronald768
+
+File: `upstream/*/crypto/bn/bn_asm.c` (1 occurrence(s))
+
+bn_asm.c undefines the name before defining the function (for the symbol hacks of other platforms); that would also drop the symbol-rename macro, leaving the function unprefixed. Nothing else defines the name as a macro
+
+```diff
+- # undef bn_mul_comba4
++ /* NextSSL: # undef bn_mul_comba4 dropped (the rename macro must stay) */
+```
+
+### keep-rename-bn_sqr_comba8
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2, ronald1024, ronald1536, ronald2048, ronald3072, ronald4096, ronald512, ronald768
+
+File: `upstream/*/crypto/bn/bn_asm.c` (2 occurrence(s))
+
+bn_asm.c undefines the name before defining the function (for the symbol hacks of other platforms); that would also drop the symbol-rename macro, leaving the function unprefixed. Nothing else defines the name as a macro
+
+```diff
+- # undef bn_sqr_comba8
++ /* NextSSL: # undef bn_sqr_comba8 dropped (the rename macro must stay) */
+```
+
+### keep-rename-bn_sqr_comba4
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2, ronald1024, ronald1536, ronald2048, ronald3072, ronald4096, ronald512, ronald768
+
+File: `upstream/*/crypto/bn/bn_asm.c` (2 occurrence(s))
+
+bn_asm.c undefines the name before defining the function (for the symbol hacks of other platforms); that would also drop the symbol-rename macro, leaving the function unprefixed. Nothing else defines the name as a macro
+
+```diff
+- # undef bn_sqr_comba4
++ /* NextSSL: # undef bn_sqr_comba4 dropped (the rename macro must stay) */
+```
+
 ### bike-sampling-bit-word-size
 
 Crates: bike-l1, bike-l3, bike-l5
@@ -3037,6 +3726,5232 @@ secure_set_bits_port keeps each bit position as BIT(w & 63) = 1ULL << (0..63) in
 +   uint64_t pos_bit[MAX_WLIST_SIZE];
 ```
 
+### randombytes
+
+Crates: cfpkm128-r1, cfpkm182-r1
+
+File: `upstream/*/src/rng.c` (1 occurrence(s))
+
+the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy source is used instead
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### nist-drbg-init-rename
+
+Crates: cfpkm128-r1, cfpkm182-r1
+
+File: `upstream/*/src/rng.c` (1 occurrence(s))
+
+crypto_kem_enc / crypto_kem_dec reseed the NIST DRBG with randombytes_init(seed) and draw the noise of the re-encryption from randombytes() (derandomised FO). The shim keeps that: its randombytes_init() calls this renamed DRBG init and switches randombytes() to the seeded DRBG until the next rng_set (shim.c).
+
+```diff
+- randombytes_init(unsigned char *entropy_input,
++ ns_nist_randombytes_init(unsigned char *entropy_input, /* nextssl: called by shim.c randombytes_init */
+```
+
+### nist-drbg-thread-local
+
+Crates: cfpkm128-r1, cfpkm182-r1
+
+File: `upstream/*/src/rng.c` (1 occurrence(s))
+
+The NIST DRBG state is a global: two threads in crypto_kem_enc / crypto_kem_dec at once would share one stream and break each other's re-encryption. _Thread_local gives each thread its own (same as shim.c).
+
+```diff
+- AES256_CTR_DRBG_struct  DRBG_ctx;
++ _Thread_local AES256_CTR_DRBG_struct  DRBG_ctx; /* nextssl: per thread, see docs/UPSTREAM_CHANGES.md */
+```
+
+### stray-percent
+
+Crates: dags3
+
+File: `upstream/*/api.h` (1 occurrence(s))
+
+upstream/dags/api.h ends with a stray "%" line after the last #endif, which no compiler accepts
+
+```diff
+- %
++ 
+```
+
+### turboshake-oneshot-decl
+
+Crates: dags3, dags5
+
+File: `upstream/*/lib/high/TurboSHAKE/TurboSHAKE.h` (1 occurrence(s))
+
+the one-shot function TurboSHAKE has the name of the prefix passed to XKCP_DeclareSpongeStructure; once every upstream name is a rename macro, the pasted type names of the two uses differ. Renamed (nothing else calls it)
+
+```diff
+- int TurboSHAKE(unsigned int capacity
++ int TurboSHAKE_OneShot(unsigned int capacity
+```
+
+### turboshake-oneshot-def
+
+Crates: dags3, dags5
+
+File: `upstream/*/lib/high/TurboSHAKE/TurboSHAKE.c` (1 occurrence(s))
+
+same rename at the definition
+
+```diff
+- int TurboSHAKE(unsigned int capacity
++ int TurboSHAKE_OneShot(unsigned int capacity
+```
+
+### mpfq-h-1
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- return t[x & 3UL];
++ return t[x & 3ULL];
+```
+
+### mpfq-h-2
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq.h` (6 occurrence(s))
+
+mpfq's field element word: `unsigned long` / `mp_limb_t` (64 bits on LP64 only) -> ns_mpfq_word (compat/ns_mpfq.h), always 64 bits.
+
+```diff
+- unsigned long
++ ns_mpfq_word
+```
+
+### mpfq-h-3
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq.h` (2 occurrence(s))
+
+mpfq's field element word: `unsigned long` / `mp_limb_t` (64 bits on LP64 only) -> ns_mpfq_word (compat/ns_mpfq.h), always 64 bits.
+
+```diff
+- mp_limb_t
++ ns_mpfq_word
+```
+
+### mpfq-h-4
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq.h` (7 occurrence(s))
+
+mpfq requires 64-bit words (it #errors unless GMP_LIMB_BITS == 64); the word is ns_mpfq_word, so its width is NS_MPFQ_LIMB_BITS = 64 regardless of GMP's limb.
+
+```diff
+- GMP_LIMB_BITS
++ NS_MPFQ_LIMB_BITS
+```
+
+### mpfq-h-5
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq.h` (1 occurrence(s))
+
+clz/ctz on a 64-bit word must use the 64-bit builtin (long is 32 bits on Windows and wasm32).
+
+```diff
+- __builtin_clzl(
++ __builtin_clzll(
+```
+
+### mpfq-h-6
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq.h` (1 occurrence(s))
+
+clz/ctz on a 64-bit word must use the 64-bit builtin (long is 32 bits on Windows and wasm32).
+
+```diff
+- __builtin_ctzl(
++ __builtin_ctzll(
+```
+
+### mpfq-h-7
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq.h` (1 occurrence(s))
+
+clz/ctz on a 64-bit word must use the 64-bit builtin (long is 32 bits on Windows and wasm32).
+
+```diff
+- __builtin_parityl(
++ __builtin_parityll(
+```
+
+### mpfq_2_128-c-8
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.c` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- if (x[j/64] >> (j % 64) & 1UL) {
++ if (x[j/64] >> (j % 64) & 1ULL) {
+```
+
+### mpfq_2_128-c-9
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- mp_limb_t tmp[2 + 1];
++ mp_limb_t tmp[2 * 64 / GMP_LIMB_BITS + 1];
+```
+
+### mpfq_2_128-c-10
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- for (i = 0; i < 2; ++i)
++ for (i = 0; i < 2 * 64 / GMP_LIMB_BITS; ++i)
+```
+
+### mpfq_2_128-c-11
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- tmp[i] = x[i];
++ tmp[i] = (mp_limb_t)(x[i * GMP_LIMB_BITS / 64] >> ((i * GMP_LIMB_BITS) % 64));
+```
+
+### mpfq_2_128-c-12
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- int msl = 2 - 1;
++ int msl = 2 * 64 / GMP_LIMB_BITS - 1;
+```
+
+### mpfq_2_128-c-13
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- if (ret > 2) {
++ if (ret > 2 * 64 / GMP_LIMB_BITS) {
+```
+
+### mpfq_2_128-c-14
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- z[i] = zz[i];
++ z[i * GMP_LIMB_BITS / 64] = ((i * GMP_LIMB_BITS) % 64) ? (z[i * GMP_LIMB_BITS / 64] | ((ns_mpfq_word)zz[i] << ((i * GMP_LIMB_BITS) % 64))) : (ns_mpfq_word)zz[i];
+```
+
+### mpfq_2_128-c-15
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- for (i = ret; i < 2; ++i)
++ for (i = (ret * GMP_LIMB_BITS + 63) / 64; i < 2; ++i)
+```
+
+### mpfq_2_128-c-16
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.c` (1 occurrence(s))
+
+mpfq requires 64-bit words (it #errors unless GMP_LIMB_BITS == 64); the word is ns_mpfq_word, so its width is NS_MPFQ_LIMB_BITS = 64 regardless of GMP's limb.
+
+```diff
+- #if !(GMP_LIMB_BITS == 64)
++ #if !(NS_MPFQ_LIMB_BITS == 64)
+```
+
+### mpfq_2_128-h-17
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- r[0] = x & 1UL;
++ r[0] = x & 1ULL;
+```
+
+### mpfq_2_128-h-18
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- return r[0] & 1UL;
++ return r[0] & 1ULL;
+```
+
+### mpfq_2_128-h-19
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- r[0] = LIKELY(n > 0) ? (x[0] & 1UL) : 0;
++ r[0] = LIKELY(n > 0) ? (x[0] & 1ULL) : 0;
+```
+
+### mpfq_2_128-h-20
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- r[0] = mpz_getlimbn(z,0) & 1UL;
++ r[0] = mpz_getlimbn(z,0) & 1ULL;
+```
+
+### mpfq_2_128-h-21
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- p[0] = r[0] & 1UL;
++ p[0] = r[0] & 1ULL;
+```
+
+### mpfq_2_128-h-22
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- mpz_set_ui(z, r[0] & 1UL);
++ mpz_set_ui(z, r[0] & 1ULL);
+```
+
+### mpfq_2_128-h-23
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- mpfq_2_128_elt sqrt_t ={ 0x6db6db6db6db6da4UL, 0x2492492492492492UL, }
++ mpfq_2_128_elt sqrt_t ={ 0x6db6db6db6db6da4ULL, 0x2492492492492492ULL, }
+```
+
+### mpfq_2_128-h-24
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- #define	EVEN_MASK	(((mp_limb_t)-1)/3UL)
++ #define	EVEN_MASK	(((mp_limb_t)-1)/3ULL)
+```
+
+### mpfq_2_128-h-25
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (2 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- mask = (1UL<<j);
++ mask = (1ULL<<j);
+```
+
+### mpfq_2_128-h-26
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- r[0] ^= x & 1UL;
++ r[0] ^= x & 1ULL;
+```
+
+### mpfq_2_128-h-27
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- if (x & 1UL) {
++ if (x & 1ULL) {
+```
+
+### mpfq_2_128-h-28
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- mp_limb_t a[3] = { 0x8000000000000000UL, 0x43UL, 0x8000000000000000UL, };
++ mp_limb_t a[3] = { 0x8000000000000000ULL, 0x43ULL, 0x8000000000000000ULL, };
+```
+
+### mpfq_2_128-h-29
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- if (mpfq_2_128_cmp_ui(K, s, 0UL) == 0)
++ if (mpfq_2_128_cmp_ui(K, s, 0ULL) == 0)
+```
+
+### mpfq_2_128-h-30
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- dst[i] = 0UL;
++ dst[i] = 0ULL;
+```
+
+### mpfq_2_128-h-31
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x676aac9fa4b20b08UL, 0x295ac0b1f4731af9UL, },
++ { 0x676aac9fa4b20b08ULL, 0x295ac0b1f4731af9ULL, },
+```
+
+### mpfq_2_128-h-32
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x929959af766af404UL, 0xe5da5595ee970b89UL, },
++ { 0x929959af766af404ULL, 0xe5da5595ee970b89ULL, },
+```
+
+### mpfq_2_128-h-33
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x929959af766af406UL, 0xe5da5595ee970b89UL, },
++ { 0x929959af766af406ULL, 0xe5da5595ee970b89ULL, },
+```
+
+### mpfq_2_128-h-34
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7783f7333404a20cUL, 0x4e9826c74350bfe6UL, },
++ { 0x7783f7333404a20cULL, 0x4e9826c74350bfe6ULL, },
+```
+
+### mpfq_2_128-h-35
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x929959af766af402UL, 0xe5da5595ee970b89UL, },
++ { 0x929959af766af402ULL, 0xe5da5595ee970b89ULL, },
+```
+
+### mpfq_2_128-h-36
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7dc714cb83074e6aUL, 0x2aaea79ad7da34b0UL, },
++ { 0x7dc714cb83074e6aULL, 0x2aaea79ad7da34b0ULL, },
+```
+
+### mpfq_2_128-h-37
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7783f7333404a204UL, 0x4e9826c74350bfe6UL, },
++ { 0x7783f7333404a204ULL, 0x4e9826c74350bfe6ULL, },
+```
+
+### mpfq_2_128-h-38
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf5f3f531d2d9fe18UL, 0xcc8095241ae41171UL, },
++ { 0xf5f3f531d2d9fe18ULL, 0xcc8095241ae41171ULL, },
+```
+
+### mpfq_2_128-h-39
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x929959af766af412UL, 0xe5da5595ee970b89UL, },
++ { 0x929959af766af412ULL, 0xe5da5595ee970b89ULL, },
+```
+
+### mpfq_2_128-h-40
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x77cb862e8ac85b44UL, 0x4e983687d159ce96UL, },
++ { 0x77cb862e8ac85b44ULL, 0x4e983687d159ce96ULL, },
+```
+
+### mpfq_2_128-h-41
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7dc714cb83074e4aUL, 0x2aaea79ad7da34b0UL, },
++ { 0x7dc714cb83074e4aULL, 0x2aaea79ad7da34b0ULL, },
+```
+
+### mpfq_2_128-h-42
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf73fcb3c06aaff56UL, 0xaae2ab6aaf144aafUL, },
++ { 0xf73fcb3c06aaff56ULL, 0xaae2ab6aaf144aafULL, },
+```
+
+### mpfq_2_128-h-43
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7783f7333404a244UL, 0x4e9826c74350bfe6UL, },
++ { 0x7783f7333404a244ULL, 0x4e9826c74350bfe6ULL, },
+```
+
+### mpfq_2_128-h-44
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x893fe9ca40603f62UL, 0xe62f327ccd5792ddUL, },
++ { 0x893fe9ca40603f62ULL, 0xe62f327ccd5792ddULL, },
+```
+
+### mpfq_2_128-h-45
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf5f3f531d2d9fe98UL, 0xcc8095241ae41171UL, },
++ { 0xf5f3f531d2d9fe98ULL, 0xcc8095241ae41171ULL, },
+```
+
+### mpfq_2_128-h-46
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe1336bc7d453b626UL, 0xab52f0323f47c90bUL, },
++ { 0xe1336bc7d453b626ULL, 0xab52f0323f47c90bULL, },
+```
+
+### mpfq_2_128-h-47
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x929959af766af512UL, 0xe5da5595ee970b89UL, },
++ { 0x929959af766af512ULL, 0xe5da5595ee970b89ULL, },
+```
+
+### mpfq_2_128-h-48
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x79a6a089abf4573aUL, 0x2abe34bad75338b4UL, },
++ { 0x79a6a089abf4573aULL, 0x2abe34bad75338b4ULL, },
+```
+
+### mpfq_2_128-h-49
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x77cb862e8ac85944UL, 0x4e983687d159ce96UL, },
++ { 0x77cb862e8ac85944ULL, 0x4e983687d159ce96ULL, },
+```
+
+### mpfq_2_128-h-50
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x1a9cbef8232562fcUL, 0x1e8ccb9dcc72f2eUL, },
++ { 0x1a9cbef8232562fcULL, 0x1e8ccb9dcc72f2eULL, },
+```
+
+### mpfq_2_128-h-51
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7dc714cb83074a4aUL, 0x2aaea79ad7da34b0UL, },
++ { 0x7dc714cb83074a4aULL, 0x2aaea79ad7da34b0ULL, },
+```
+
+### mpfq_2_128-h-52
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xce869b24a80e48cUL, 0x2442c3221f3dc1aUL, },
++ { 0xce869b24a80e48cULL, 0x2442c3221f3dc1aULL, },
+```
+
+### mpfq_2_128-h-53
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf73fcb3c06aaf756UL, 0xaae2ab6aaf144aafUL, },
++ { 0xf73fcb3c06aaf756ULL, 0xaae2ab6aaf144aafULL, },
+```
+
+### mpfq_2_128-h-54
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xeb3ff936dd9aa228UL, 0xcf64612f39c4323dUL, },
++ { 0xeb3ff936dd9aa228ULL, 0xcf64612f39c4323dULL, },
+```
+
+### mpfq_2_128-h-55
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7783f7333404b244UL, 0x4e9826c74350bfe6UL, },
++ { 0x7783f7333404b244ULL, 0x4e9826c74350bfe6ULL, },
+```
+
+### mpfq_2_128-h-56
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf0d5382a57572458UL, 0xcc911696880d4909UL, },
++ { 0xf0d5382a57572458ULL, 0xcc911696880d4909ULL, },
+```
+
+### mpfq_2_128-h-57
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x893fe9ca40601f62UL, 0xe62f327ccd5792ddUL, },
++ { 0x893fe9ca40601f62ULL, 0xe62f327ccd5792ddULL, },
+```
+
+### mpfq_2_128-h-58
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x697f6478e5db2834UL, 0x4d7cd7cc29d28cf2UL, },
++ { 0x697f6478e5db2834ULL, 0x4d7cd7cc29d28cf2ULL, },
+```
+
+### mpfq_2_128-h-59
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf5f3f531d2d9be98UL, 0xcc8095241ae41171UL, },
++ { 0xf5f3f531d2d9be98ULL, 0xcc8095241ae41171ULL, },
+```
+
+### mpfq_2_128-h-60
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xfc0956ca1a5b86a4UL, 0xccc99127569146a7UL, },
++ { 0xfc0956ca1a5b86a4ULL, 0xccc99127569146a7ULL, },
+```
+
+### mpfq_2_128-h-61
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe1336bc7d4533626UL, 0xab52f0323f47c90bUL, },
++ { 0xe1336bc7d4533626ULL, 0xab52f0323f47c90bULL, },
+```
+
+### mpfq_2_128-h-62
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x14f5986b001eeb82UL, 0x65cece94dacd5b1cUL, },
++ { 0x14f5986b001eeb82ULL, 0x65cece94dacd5b1cULL, },
+```
+
+### mpfq_2_128-h-63
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x929959af766bf512UL, 0xe5da5595ee970b89UL, },
++ { 0x929959af766bf512ULL, 0xe5da5595ee970b89ULL, },
+```
+
+### mpfq_2_128-h-64
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x6fe27169c7c3e73aUL, 0x2b0e7fa2d509ca74UL, },
++ { 0x6fe27169c7c3e73aULL, 0x2b0e7fa2d509ca74ULL, },
+```
+
+### mpfq_2_128-h-65
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x79a6a089abf6573aUL, 0x2abe34bad75338b4UL, },
++ { 0x79a6a089abf6573aULL, 0x2abe34bad75338b4ULL, },
+```
+
+### mpfq_2_128-h-66
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x11d3553885980142UL, 0x65df4d2648241324UL, },
++ { 0x11d3553885980142ULL, 0x65df4d2648241324ULL, },
+```
+
+### mpfq_2_128-h-67
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x77cb862e8acc5944UL, 0x4e983687d159ce96UL, },
++ { 0x77cb862e8acc5944ULL, 0x4e983687d159ce96ULL, },
+```
+
+### mpfq_2_128-h-68
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xef6fd21d2af671a4UL, 0xcf74f70e70ef2af7UL, },
++ { 0xef6fd21d2af671a4ULL, 0xcf74f70e70ef2af7ULL, },
+```
+
+### mpfq_2_128-h-69
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x1a9cbef8232d62fcUL, 0x1e8ccb9dcc72f2eUL, },
++ { 0x1a9cbef8232d62fcULL, 0x1e8ccb9dcc72f2eULL, },
+```
+
+### mpfq_2_128-h-70
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf91a9d8499490f58UL, 0xcec4b9173b16cdf9UL, },
++ { 0xf91a9d8499490f58ULL, 0xcec4b9173b16cdf9ULL, },
+```
+
+### mpfq_2_128-h-71
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7dc714cb83174a4aUL, 0x2aaea79ad7da34b0UL, },
++ { 0x7dc714cb83174a4aULL, 0x2aaea79ad7da34b0ULL, },
+```
+
+### mpfq_2_128-h-72
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x99a6cf206b513bdcUL, 0x83f16f99175f6247UL, },
++ { 0x99a6cf206b513bdcULL, 0x83f16f99175f6247ULL, },
+```
+
+### mpfq_2_128-h-73
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xce869b24aa0e48cUL, 0x2442c3221f3dc1aUL, },
++ { 0xce869b24aa0e48cULL, 0x2442c3221f3dc1aULL, },
+```
+
+### mpfq_2_128-h-74
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x1b9e27ebe84671c0UL, 0x3f562a96a2aa908UL, },
++ { 0x1b9e27ebe84671c0ULL, 0x3f562a96a2aa908ULL, },
+```
+
+### mpfq_2_128-h-75
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf73fcb3c06eaf756UL, 0xaae2ab6aaf144aafUL, },
++ { 0xf73fcb3c06eaf756ULL, 0xaae2ab6aaf144aafULL, },
+```
+
+### mpfq_2_128-h-76
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xfcd6d526cddeebd4UL, 0xccc9c07ae11bcce3UL, },
++ { 0xfcd6d526cddeebd4ULL, 0xccc9c07ae11bcce3ULL, },
+```
+
+### mpfq_2_128-h-77
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xeb3ff936dd1aa228UL, 0xcf64612f39c4323dUL, },
++ { 0xeb3ff936dd1aa228ULL, 0xcf64612f39c4323dULL, },
+```
+
+### mpfq_2_128-h-78
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe461dfebe8467196UL, 0xa95fc803c09556f7UL, },
++ { 0xe461dfebe8467196ULL, 0xa95fc803c09556f7ULL, },
+```
+
+### mpfq_2_128-h-79
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7783f7333504b244UL, 0x4e9826c74350bfe6UL, },
++ { 0x7783f7333504b244ULL, 0x4e9826c74350bfe6ULL, },
+```
+
+### mpfq_2_128-h-80
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7b20ee03c15c7384UL, 0x4cdc1ab0f0ab5b2eUL, },
++ { 0x7b20ee03c15c7384ULL, 0x4cdc1ab0f0ab5b2eULL, },
+```
+
+### mpfq_2_128-h-81
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf0d5382a55572458UL, 0xcc911696880d4909UL, },
++ { 0xf0d5382a55572458ULL, 0xcc911696880d4909ULL, },
+```
+
+### mpfq_2_128-h-82
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xfb48c8c7fe68cf6aUL, 0xaaba68961da11d79UL, },
++ { 0xfb48c8c7fe68cf6aULL, 0xaaba68961da11d79ULL, },
+```
+
+### mpfq_2_128-h-83
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x893fe9ca44601f62UL, 0xe62f327ccd5792ddUL, },
++ { 0x893fe9ca44601f62ULL, 0xe62f327ccd5792ddULL, },
+```
+
+### mpfq_2_128-h-84
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x938b5c70638d3beeUL, 0xe5db5416ee209847UL, },
++ { 0x938b5c70638d3beeULL, 0xe5db5416ee209847ULL, },
+```
+
+### mpfq_2_128-h-85
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x697f6478eddb2834UL, 0x4d7cd7cc29d28cf2UL, },
++ { 0x697f6478eddb2834ULL, 0x4d7cd7cc29d28cf2ULL, },
+```
+
+### mpfq_2_128-h-86
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xb49fa26a7e512ceUL, 0x6437818b95e2e76eUL, },
++ { 0xb49fa26a7e512ceULL, 0x6437818b95e2e76eULL, },
+```
+
+### mpfq_2_128-h-87
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf5f3f531c2d9be98UL, 0xcc8095241ae41171UL, },
++ { 0xf5f3f531c2d9be98ULL, 0xcc8095241ae41171ULL, },
+```
+
+### mpfq_2_128-h-88
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7868a299022ddf34UL, 0x4cd9020746184ba2UL, },
++ { 0x7868a299022ddf34ULL, 0x4cd9020746184ba2ULL, },
+```
+
+### mpfq_2_128-h-89
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xfc0956ca3a5b86a4UL, 0xccc99127569146a7UL, },
++ { 0xfc0956ca3a5b86a4ULL, 0xccc99127569146a7ULL, },
+```
+
+### mpfq_2_128-h-90
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x8f1d24e407e8e76cUL, 0x824171dcefbe4a8bUL, },
++ { 0x8f1d24e407e8e76cULL, 0x824171dcefbe4a8bULL, },
+```
+
+### mpfq_2_128-h-91
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe1336bc794533626UL, 0xab52f0323f47c90bUL, },
++ { 0xe1336bc794533626ULL, 0xab52f0323f47c90bULL, },
+```
+
+### mpfq_2_128-h-92
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x88711e202cdc3b5eUL, 0xe62e22af1f6bf32bUL, },
++ { 0x88711e202cdc3b5eULL, 0xe62e22af1f6bf32bULL, },
+```
+
+### mpfq_2_128-h-93
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x14f5986b801eeb82UL, 0x65cece94dacd5b1cUL, },
++ { 0x14f5986b801eeb82ULL, 0x65cece94dacd5b1cULL, },
+```
+
+### mpfq_2_128-h-94
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9aadb85427b54520UL, 0x83f4672b23a92e49UL, },
++ { 0x9aadb85427b54520ULL, 0x83f4672b23a92e49ULL, },
+```
+
+### mpfq_2_128-h-95
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x929959ae766bf512UL, 0xe5da5595ee970b89UL, },
++ { 0x929959ae766bf512ULL, 0xe5da5595ee970b89ULL, },
+```
+
+### mpfq_2_128-h-96
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x48711dbeccf94cUL, 0x104092097172UL, },
++ { 0x48711dbeccf94cULL, 0x104092097172ULL, },
+```
+
+### mpfq_2_128-h-97
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x6fe2716bc7c3e73aUL, 0x2b0e7fa2d509ca74UL, },
++ { 0x6fe2716bc7c3e73aULL, 0x2b0e7fa2d509ca74ULL, },
+```
+
+### mpfq_2_128-h-98
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x99d6b267d0d7976cUL, 0x81edd40a7a7437cbUL, },
++ { 0x99d6b267d0d7976cULL, 0x81edd40a7a7437cbULL, },
+```
+
+### mpfq_2_128-h-99
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x79a6a08dabf6573aUL, 0x2abe34bad75338b4UL, },
++ { 0x79a6a08dabf6573aULL, 0x2abe34bad75338b4ULL, },
+```
+
+### mpfq_2_128-h-100
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x84dd884d1a5d4462UL, 0xe46a1e8deccdf96dUL, },
++ { 0x84dd884d1a5d4462ULL, 0xe46a1e8deccdf96dULL, },
+```
+
+### mpfq_2_128-h-101
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x11d3553085980142UL, 0x65df4d2648241324UL, },
++ { 0x11d3553085980142ULL, 0x65df4d2648241324ULL, },
+```
+
+### mpfq_2_128-h-102
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x8ab1aeeb3a605920UL, 0x804c1cb1eac70f69UL, },
++ { 0x8ab1aeeb3a605920ULL, 0x804c1cb1eac70f69ULL, },
+```
+
+### mpfq_2_128-h-103
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x77cb863e8acc5944UL, 0x4e983687d159ce96UL, },
++ { 0x77cb863e8acc5944ULL, 0x4e983687d159ce96ULL, },
+```
+
+### mpfq_2_128-h-104
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe04514377dbd55aaUL, 0xa94f4b3252499e01UL, },
++ { 0xe04514377dbd55aaULL, 0xa94f4b3252499e01ULL, },
+```
+
+### mpfq_2_128-h-105
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xef6fd23d2af671a4UL, 0xcf74f70e70ef2af7UL, },
++ { 0xef6fd23d2af671a4ULL, 0xcf74f70e70ef2af7ULL, },
+```
+
+### mpfq_2_128-h-106
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x978a93f3f56f619eUL, 0xe7d77da5831189d3UL, },
++ { 0x978a93f3f56f619eULL, 0xe7d77da5831189d3ULL, },
+```
+
+### mpfq_2_128-h-107
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x1a9cbeb8232d62fcUL, 0x1e8ccb9dcc72f2eUL, },
++ { 0x1a9cbeb8232d62fcULL, 0x1e8ccb9dcc72f2eULL, },
+```
+
+### mpfq_2_128-h-108
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7a5109eab0a16ef4UL, 0x4cdd0f362b68e52aUL, },
++ { 0x7a5109eab0a16ef4ULL, 0x4cdd0f362b68e52aULL, },
+```
+
+### mpfq_2_128-h-109
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf91a9d0499490f58UL, 0xcec4b9173b16cdf9UL, },
++ { 0xf91a9d0499490f58ULL, 0xcec4b9173b16cdf9ULL, },
+```
+
+### mpfq_2_128-h-110
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x8830781e88d05912UL, 0xe4329c3d7bf23369UL, },
++ { 0x8830781e88d05912ULL, 0xe4329c3d7bf23369ULL, },
+```
+
+### mpfq_2_128-h-111
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7dc715cb83174a4aUL, 0x2aaea79ad7da34b0UL, },
++ { 0x7dc715cb83174a4aULL, 0x2aaea79ad7da34b0ULL, },
+```
+
+### mpfq_2_128-h-112
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x8618bcbfcff334e0UL, 0x8208208259738741UL, },
++ { 0x8618bcbfcff334e0ULL, 0x8208208259738741ULL, },
+```
+
+### mpfq_2_128-h-113
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x99a6cd206b513bdcUL, 0x83f16f99175f6247UL, },
++ { 0x99a6cd206b513bdcULL, 0x83f16f99175f6247ULL, },
+```
+
+### mpfq_2_128-h-114
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x6297e291f4adcc3aUL, 0x294b124ed1181a84UL, },
++ { 0x6297e291f4adcc3aULL, 0x294b124ed1181a84ULL, },
+```
+
+### mpfq_2_128-h-115
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xce86db24aa0e48cUL, 0x2442c3221f3dc1aUL, },
++ { 0xce86db24aa0e48cULL, 0x2442c3221f3dc1aULL, },
+```
+
+### mpfq_2_128-h-116
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9b696b666550119eUL, 0xe78fff4114466493UL, },
++ { 0x9b696b666550119eULL, 0xe78fff4114466493ULL, },
+```
+
+### mpfq_2_128-h-117
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x1b9e2febe84671c0UL, 0x3f562a96a2aa908UL, },
++ { 0x1b9e2febe84671c0ULL, 0x3f562a96a2aa908ULL, },
+```
+
+### mpfq_2_128-h-118
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xeb568d9e63d55a14UL, 0xcd78dbfd54a1436bUL, },
++ { 0xeb568d9e63d55a14ULL, 0xcd78dbfd54a1436bULL, },
+```
+
+### mpfq_2_128-h-119
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf73fdb3c06eaf756UL, 0xaae2ab6aaf144aafUL, },
++ { 0xf73fdb3c06eaf756ULL, 0xaae2ab6aaf144aafULL, },
+```
+
+### mpfq_2_128-h-120
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xfacabbbeed722b64UL, 0xccdd4e7b1ce38d0fUL, },
++ { 0xfacabbbeed722b64ULL, 0xccdd4e7b1ce38d0fULL, },
+```
+
+### mpfq_2_128-h-121
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xfcd6f526cddeebd4UL, 0xccc9c07ae11bcce3UL, },
++ { 0xfcd6f526cddeebd4ULL, 0xccc9c07ae11bcce3ULL, },
+```
+
+### mpfq_2_128-h-122
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x1fb4754fa43bbf3cUL, 0x3e5e1ccb1bf89c6UL, },
++ { 0x1fb4754fa43bbf3cULL, 0x3e5e1ccb1bf89c6ULL, },
+```
+
+### mpfq_2_128-h-123
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xeb3fb936dd1aa228UL, 0xcf64612f39c4323dUL, },
++ { 0xeb3fb936dd1aa228ULL, 0xcf64612f39c4323dULL, },
+```
+
+### mpfq_2_128-h-124
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x926f68f4172caea2UL, 0xe5da00893461b455UL, },
++ { 0x926f68f4172caea2ULL, 0xe5da00893461b455ULL, },
+```
+
+### mpfq_2_128-h-125
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe4615febe8467196UL, 0xa95fc803c09556f7UL, },
++ { 0xe4615febe8467196ULL, 0xa95fc803c09556f7ULL, },
+```
+
+### mpfq_2_128-h-126
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x981cf1dccb9d1fd2UL, 0xe78ae2a77b3e87b1UL, },
++ { 0x981cf1dccb9d1fd2ULL, 0xe78ae2a77b3e87b1ULL, },
+```
+
+### mpfq_2_128-h-127
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7782f7333504b244UL, 0x4e9826c74350bfe6UL, },
++ { 0x7782f7333504b244ULL, 0x4e9826c74350bfe6ULL, },
+```
+
+### mpfq_2_128-h-128
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x6fd777b6c15f72c6UL, 0x2912d4222a675b0aUL, },
++ { 0x6fd777b6c15f72c6ULL, 0x2912d4222a675b0aULL, },
+```
+
+### mpfq_2_128-h-129
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7b22ee03c15c7384UL, 0x4cdc1ab0f0ab5b2eUL, },
++ { 0x7b22ee03c15c7384ULL, 0x4cdc1ab0f0ab5b2eULL, },
+```
+
+### mpfq_2_128-h-130
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x96f8740f85956fd2UL, 0xe7d6682e58d237f1UL, },
++ { 0x96f8740f85956fd2ULL, 0xe7d6682e58d237f1ULL, },
+```
+
+### mpfq_2_128-h-131
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf0d1382a55572458UL, 0xcc911696880d4909UL, },
++ { 0xf0d1382a55572458ULL, 0xcc911696880d4909ULL, },
+```
+
+### mpfq_2_128-h-132
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe46143c933474626UL, 0xab4366b0764a0b4bUL, },
++ { 0xe46143c933474626ULL, 0xab4366b0764a0b4bULL, },
+```
+
+### mpfq_2_128-h-133
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xfb40c8c7fe68cf6aUL, 0xaaba68961da11d79UL, },
++ { 0xfb40c8c7fe68cf6aULL, 0xaaba68961da11d79ULL, },
+```
+
+### mpfq_2_128-h-134
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x97849bb7f7de0d9eUL, 0xe7d77d718378aeb3UL, },
++ { 0x97849bb7f7de0d9eULL, 0xe7d77d718378aeb3ULL, },
+```
+
+### mpfq_2_128-h-135
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x892fe9ca44601f62UL, 0xe62f327ccd5792ddUL, },
++ { 0x892fe9ca44601f62ULL, 0xe62f327ccd5792ddULL, },
+```
+
+### mpfq_2_128-h-136
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xd13f9bd382e380eUL, 0x64231d9efb5729d6UL, },
++ { 0xd13f9bd382e380eULL, 0x64231d9efb5729d6ULL, },
+```
+
+### mpfq_2_128-h-137
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x93ab5c70638d3beeUL, 0xe5db5416ee209847UL, },
++ { 0x93ab5c70638d3beeULL, 0xe5db5416ee209847ULL, },
+```
+
+### mpfq_2_128-h-138
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x959811bd9a557220UL, 0x81b51ab7a5fe1499UL, },
++ { 0x959811bd9a557220ULL, 0x81b51ab7a5fe1499ULL, },
+```
+
+### mpfq_2_128-h-139
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x693f6478eddb2834UL, 0x4d7cd7cc29d28cf2UL, },
++ { 0x693f6478eddb2834ULL, 0x4d7cd7cc29d28cf2ULL, },
+```
+
+### mpfq_2_128-h-140
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x678a4ee975a08406UL, 0x295ab4bb43072c12UL, },
++ { 0x678a4ee975a08406ULL, 0x295ab4bb43072c12ULL, },
+```
+
+### mpfq_2_128-h-141
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbc9fa26a7e512ceUL, 0x6437818b95e2e76eUL, },
++ { 0xbc9fa26a7e512ceULL, 0x6437818b95e2e76eULL, },
+```
+
+### mpfq_2_128-h-142
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xef9e1acd25989a26UL, 0xab0eead38eb165ebUL, },
++ { 0xef9e1acd25989a26ULL, 0xab0eead38eb165ebULL, },
+```
+
+### mpfq_2_128-h-143
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf4f3f531c2d9be98UL, 0xcc8095241ae41171UL, },
++ { 0xf4f3f531c2d9be98ULL, 0xcc8095241ae41171ULL, },
+```
+
+### mpfq_2_128-h-144
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x10185b9b29b00000UL, 0x3ba7996db230c00UL, },
++ { 0x10185b9b29b00000ULL, 0x3ba7996db230c00ULL, },
+```
+
+### mpfq_2_128-h-145
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7a68a299022ddf34UL, 0x4cd9020746184ba2UL, },
++ { 0x7a68a299022ddf34ULL, 0x4cd9020746184ba2ULL, },
+```
+
+### mpfq_2_128-h-146
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x8261f45338765990UL, 0x8210932010890d05UL, },
++ { 0x8261f45338765990ULL, 0x8210932010890d05ULL, },
+```
+
+### mpfq_2_128-h-147
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf80956ca3a5b86a4UL, 0xccc99127569146a7UL, },
++ { 0xf80956ca3a5b86a4ULL, 0xccc99127569146a7ULL, },
+```
+
+### mpfq_2_128-h-148
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7f14722e3db361faUL, 0x2a88e0fbb92f0c2cUL, },
++ { 0x7f14722e3db361faULL, 0x2a88e0fbb92f0c2cULL, },
+```
+
+### mpfq_2_128-h-149
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x871d24e407e8e76cUL, 0x824171dcefbe4a8bUL, },
++ { 0x871d24e407e8e76cULL, 0x824171dcefbe4a8bULL, },
+```
+
+### mpfq_2_128-h-150
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x6fb067f47d17578aUL, 0x29b11e87b8989fd8UL, },
++ { 0x6fb067f47d17578aULL, 0x29b11e87b8989fd8ULL, },
+```
+
+### mpfq_2_128-h-151
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf1336bc794533626UL, 0xab52f0323f47c90bUL, },
++ { 0xf1336bc794533626ULL, 0xab52f0323f47c90bULL, },
+```
+
+### mpfq_2_128-h-152
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xdb7ed8c3891e6faUL, 0x38b21c09fae1613cUL, },
++ { 0xdb7ed8c3891e6faULL, 0x38b21c09fae1613cULL, },
+```
+
+### mpfq_2_128-h-153
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xa8711e202cdc3b5eUL, 0xe62e22af1f6bf32bUL, },
++ { 0xa8711e202cdc3b5eULL, 0xe62e22af1f6bf32bULL, },
+```
+
+### mpfq_2_128-h-154
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xa8711e202cdc3b6cUL, 0x862e22af1f6bf32bUL, },
++ { 0xa8711e202cdc3b6cULL, 0x862e22af1f6bf32bULL, },
+```
+
+### mpfq_2_128-h-155
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x54f5986b801eeb82UL, 0x65cece94dacd5b1cUL, },
++ { 0x54f5986b801eeb82ULL, 0x65cece94dacd5b1cULL, },
+```
+
+### mpfq_2_128-h-156
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xb1ef36f7c270bdacUL, 0x8e8cbdc6770aef73UL, },
++ { 0xb1ef36f7c270bdacULL, 0x8e8cbdc6770aef73ULL, },
+```
+
+### mpfq_2_128-h-157
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x1aadb85427b54520UL, 0x83f4672b23a92e49UL, },
++ { 0x1aadb85427b54520ULL, 0x83f4672b23a92e49ULL, },
+```
+
+### mpfq_2_128-h-158
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x0UL, 0x0UL, },
++ { 0x0ULL, 0x0ULL, },
+```
+
+### mpfq_2_128-h-159
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- if (a & 1UL) {
++ if (a & 1ULL) {
+```
+
+### mpfq_2_128-h-160
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- __v2di m = (__v2di) { 0xeeeeeeeeeeeeeeeeUL, 0xeeeeeeeeeeeeeeeeUL, };
++ __v2di m = (__v2di) { 0xeeeeeeeeeeeeeeeeULL, 0xeeeeeeeeeeeeeeeeULL, };
+```
+
+### mpfq_2_128-h-161
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- if (r[0] < (x & 1UL)) return -1;
++ if (r[0] < (x & 1ULL)) return -1;
+```
+
+### mpfq_2_128-h-162
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- if (r[0] > (x & 1UL)) return 1;
++ if (r[0] > (x & 1ULL)) return 1;
+```
+
+### mpfq_2_128-h-163
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (54 occurrence(s))
+
+mpfq's field element word: `unsigned long` / `mp_limb_t` (64 bits on LP64 only) -> ns_mpfq_word (compat/ns_mpfq.h), always 64 bits.
+
+```diff
+- unsigned long
++ ns_mpfq_word
+```
+
+### mpfq_2_128-h-164
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (28 occurrence(s))
+
+mpfq's field element word: `unsigned long` / `mp_limb_t` (64 bits on LP64 only) -> ns_mpfq_word (compat/ns_mpfq.h), always 64 bits.
+
+```diff
+- mp_limb_t
++ ns_mpfq_word
+```
+
+### mpfq_2_128-h-165
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (4 occurrence(s))
+
+mpfq requires 64-bit words (it #errors unless GMP_LIMB_BITS == 64); the word is ns_mpfq_word, so its width is NS_MPFQ_LIMB_BITS = 64 regardless of GMP's limb.
+
+```diff
+- GMP_LIMB_BITS
++ NS_MPFQ_LIMB_BITS
+```
+
+### mpfq_2_128-h-166
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an mpfq element is two 64-bit words; GMP's mpn_* count limbs of the target's width (32 bits on wasm32), so the call is made in limbs of that width / with an explicit comparison.
+
+```diff
+- mpn_random(r, 2)
++ mpn_random((mp_limb_t *)(r), 2 * 64 / GMP_LIMB_BITS)
+```
+
+### mpfq_2_128-h-167
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an mpfq element is two 64-bit words; GMP's mpn_* count limbs of the target's width (32 bits on wasm32), so the call is made in limbs of that width / with an explicit comparison.
+
+```diff
+- mpn_random2(r, 2)
++ mpn_random2((mp_limb_t *)(r), 2 * 64 / GMP_LIMB_BITS)
+```
+
+### mpfq_2_128-h-168
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/mpfq_2_128.h` (1 occurrence(s))
+
+an mpfq element is two 64-bit words; GMP's mpn_* count limbs of the target's width (32 bits on wasm32), so the call is made in limbs of that width / with an explicit comparison.
+
+```diff
+- mpn_cmp(a, b, 2)
++ (a[1] != b[1] ? (a[1] > b[1] ? 1 : -1) : (a[0] != b[0] ? (a[0] > b[0] ? 1 : -1) : 0))
+```
+
+### edonk-addcandidate-capacity
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/dec.c` (1 occurrence(s))
+
+addcandidate() appends one candidate plus up to one sum per stored candidate, while allcandidates[] holds only (1<<(ErrorBasisDimension+1))+2 elements and the caller checks the count only after the call. A tampered ciphertext makes a single call write past the array (ASan: stack-buffer-overflow, SIGSEGV). Both appends are now bounded and report the overflow (return 1 with the count at the capacity), which the caller already rejects as a corrupted ciphertext (count > 1<<(ErrorBasisDimension+1)). Valid ciphertexts never reach the bound.
+
+```diff
+-         Kset(allcandidates[*NumberOfAllCandidates], candidate);
++         if (*NumberOfAllCandidates >= ((1<<(ErrorBasisDimension+1))+2)) { Kclear(NewCandidate); return 1; } Kset(allcandidates[*NumberOfAllCandidates], candidate);
+```
+
+### edonk-addcandidate-capacity-sum
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/dec.c` (1 occurrence(s))
+
+(see edonk-addcandidate-capacity)
+
+```diff
+-                 Kset(allcandidates[*NumberOfAllCandidates], NewCandidate);
++                 if (*NumberOfAllCandidates >= ((1<<(ErrorBasisDimension+1))+2)) { Kclear(NewCandidate); return 1; } Kset(allcandidates[*NumberOfAllCandidates], NewCandidate);
+```
+
+### mpfq_2_192-c-8
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.c` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- if (x[j/64] >> (j % 64) & 1UL) {
++ if (x[j/64] >> (j % 64) & 1ULL) {
+```
+
+### mpfq_2_192-c-9
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- mp_limb_t tmp[3 + 1];
++ mp_limb_t tmp[3 * 64 / GMP_LIMB_BITS + 1];
+```
+
+### mpfq_2_192-c-10
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- for (i = 0; i < 3; ++i)
++ for (i = 0; i < 3 * 64 / GMP_LIMB_BITS; ++i)
+```
+
+### mpfq_2_192-c-11
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- tmp[i] = x[i];
++ tmp[i] = (mp_limb_t)(x[i * GMP_LIMB_BITS / 64] >> ((i * GMP_LIMB_BITS) % 64));
+```
+
+### mpfq_2_192-c-12
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- int msl = 3 - 1;
++ int msl = 3 * 64 / GMP_LIMB_BITS - 1;
+```
+
+### mpfq_2_192-c-13
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- if (ret > 3) {
++ if (ret > 3 * 64 / GMP_LIMB_BITS) {
+```
+
+### mpfq_2_192-c-14
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- z[i] = zz[i];
++ z[i * GMP_LIMB_BITS / 64] = ((i * GMP_LIMB_BITS) % 64) ? (z[i * GMP_LIMB_BITS / 64] | ((ns_mpfq_word)zz[i] << ((i * GMP_LIMB_BITS) % 64))) : (ns_mpfq_word)zz[i];
+```
+
+### mpfq_2_192-c-15
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.c` (1 occurrence(s))
+
+string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+
+```diff
+- for (i = ret; i < 3; ++i)
++ for (i = (ret * GMP_LIMB_BITS + 63) / 64; i < 3; ++i)
+```
+
+### mpfq_2_192-c-16
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.c` (1 occurrence(s))
+
+mpfq requires 64-bit words (it #errors unless GMP_LIMB_BITS == 64); the word is ns_mpfq_word, so its width is NS_MPFQ_LIMB_BITS = 64 regardless of GMP's limb.
+
+```diff
+- #if !(GMP_LIMB_BITS == 64)
++ #if !(NS_MPFQ_LIMB_BITS == 64)
+```
+
+### mpfq_2_192-h-17
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- r[0] = x & 1UL;
++ r[0] = x & 1ULL;
+```
+
+### mpfq_2_192-h-18
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- return r[0] & 1UL;
++ return r[0] & 1ULL;
+```
+
+### mpfq_2_192-h-19
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- r[0] = LIKELY(n > 0) ? (x[0] & 1UL) : 0;
++ r[0] = LIKELY(n > 0) ? (x[0] & 1ULL) : 0;
+```
+
+### mpfq_2_192-h-20
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- r[0] = mpz_getlimbn(z,0) & 1UL;
++ r[0] = mpz_getlimbn(z,0) & 1ULL;
+```
+
+### mpfq_2_192-h-21
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- p[0] = r[0] & 1UL;
++ p[0] = r[0] & 1ULL;
+```
+
+### mpfq_2_192-h-22
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- mpz_set_ui(z, r[0] & 1UL);
++ mpz_set_ui(z, r[0] & 1ULL);
+```
+
+### mpfq_2_192-h-23
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- mpfq_2_192_elt sqrt_t ={ 0xdb6db6db6db6db27UL, 0x24924924b6db6db6UL, 0x9249249249249249UL, }
++ mpfq_2_192_elt sqrt_t ={ 0xdb6db6db6db6db27ULL, 0x24924924b6db6db6ULL, 0x9249249249249249ULL, }
+```
+
+### mpfq_2_192-h-24
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- #define	EVEN_MASK	(((mp_limb_t)-1)/3UL)
++ #define	EVEN_MASK	(((mp_limb_t)-1)/3ULL)
+```
+
+### mpfq_2_192-h-25
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (2 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- mask = (1UL<<j);
++ mask = (1ULL<<j);
+```
+
+### mpfq_2_192-h-26
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- r[0] ^= x & 1UL;
++ r[0] ^= x & 1ULL;
+```
+
+### mpfq_2_192-h-27
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- if (x & 1UL) {
++ if (x & 1ULL) {
+```
+
+### mpfq_2_192-h-28
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- mp_limb_t a[4] = { 0x8000000000000000UL, 0x43UL, 0x0UL, 0x8000000000000000UL, };
++ mp_limb_t a[4] = { 0x8000000000000000ULL, 0x43ULL, 0x0ULL, 0x8000000000000000ULL, };
+```
+
+### mpfq_2_192-h-29
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- if (mpfq_2_192_cmp_ui(K, s, 0UL) == 0)
++ if (mpfq_2_192_cmp_ui(K, s, 0ULL) == 0)
+```
+
+### mpfq_2_192-h-30
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- dst[i] = 0UL;
++ dst[i] = 0ULL;
+```
+
+### mpfq_2_192-h-31
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xde3f68d1db2e8362UL, 0xeb9ecf108dd13746UL, 0x824529f438793366UL, },
++ { 0xde3f68d1db2e8362ULL, 0xeb9ecf108dd13746ULL, 0x824529f438793366ULL, },
+```
+
+### mpfq_2_192-h-32
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x824ef9328c9871a6UL, 0x7dc4332c0e6aa1d2UL, 0x5ccaddd7f44f1aUL, },
++ { 0x824ef9328c9871a6ULL, 0x7dc4332c0e6aa1d2ULL, 0x5ccaddd7f44f1aULL, },
+```
+
+### mpfq_2_192-h-33
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x824ef9328c9871a4UL, 0x7dc4332c0e6aa1d2UL, 0x5ccaddd7f44f1aUL, },
++ { 0x824ef9328c9871a4ULL, 0x7dc4332c0e6aa1d2ULL, 0x5ccaddd7f44f1aULL, },
+```
+
+### mpfq_2_192-h-34
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x620e4336294a637cUL, 0x66b4294274f22e1eUL, 0x4e9d3b31bc0d9af0UL, },
++ { 0x620e4336294a637cULL, 0x66b4294274f22e1eULL, 0x4e9d3b31bc0d9af0ULL, },
+```
+
+### mpfq_2_192-h-35
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x824ef9328c9871a0UL, 0x7dc4332c0e6aa1d2UL, 0x5ccaddd7f44f1aUL, },
++ { 0x824ef9328c9871a0ULL, 0x7dc4332c0e6aa1d2ULL, 0x5ccaddd7f44f1aULL, },
+```
+
+### mpfq_2_192-h-36
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xac22b24301b97a08UL, 0xe0afda9df7b62519UL, 0xce9823d61aa33c2dUL, },
++ { 0xac22b24301b97a08ULL, 0xe0afda9df7b62519ULL, 0xce9823d61aa33c2dULL, },
+```
+
+### mpfq_2_192-h-37
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x620e4336294a6374UL, 0x66b4294274f22e1eUL, 0x4e9d3b31bc0d9af0UL, },
++ { 0x620e4336294a6374ULL, 0x66b4294274f22e1eULL, 0x4e9d3b31bc0d9af0ULL, },
+```
+
+### mpfq_2_192-h-38
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbc302be7f364f054UL, 0x8d2ae653f9231958UL, 0xccd812c58474a996UL, },
++ { 0xbc302be7f364f054ULL, 0x8d2ae653f9231958ULL, 0xccd812c58474a996ULL, },
+```
+
+### mpfq_2_192-h-39
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x824ef9328c9871b0UL, 0x7dc4332c0e6aa1d2UL, 0x5ccaddd7f44f1aUL, },
++ { 0x824ef9328c9871b0ULL, 0x7dc4332c0e6aa1d2ULL, 0x5ccaddd7f44f1aULL, },
+```
+
+### mpfq_2_192-h-40
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x5e6a4c685412e4faUL, 0x6b96003c62cbb84aUL, 0x294b031e47dbbce0UL, },
++ { 0x5e6a4c685412e4faULL, 0x6b96003c62cbb84aULL, 0x294b031e47dbbce0ULL, },
+```
+
+### mpfq_2_192-h-41
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xac22b24301b97a28UL, 0xe0afda9df7b62519UL, 0xce9823d61aa33c2dUL, },
++ { 0xac22b24301b97a28ULL, 0xe0afda9df7b62519ULL, 0xce9823d61aa33c2dULL, },
+```
+
+### mpfq_2_192-h-42
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x53640a6375bbb50UL, 0xb7423d891417e3UL, 0x8255fecc0190cdb5UL, },
++ { 0x53640a6375bbb50ULL, 0xb7423d891417e3ULL, 0x8255fecc0190cdb5ULL, },
+```
+
+### mpfq_2_192-h-43
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x620e4336294a6334UL, 0x66b4294274f22e1eUL, 0x4e9d3b31bc0d9af0UL, },
++ { 0x620e4336294a6334ULL, 0x66b4294274f22e1eULL, 0x4e9d3b31bc0d9af0ULL, },
+```
+
+### mpfq_2_192-h-44
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x90746c1079dfa7b0UL, 0xed29287c14df7bc0UL, 0x3a8acb6e0d60147UL, },
++ { 0x90746c1079dfa7b0ULL, 0xed29287c14df7bc0ULL, 0x3a8acb6e0d60147ULL, },
+```
+
+### mpfq_2_192-h-45
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbc302be7f364f0d4UL, 0x8d2ae653f9231958UL, 0xccd812c58474a996UL, },
++ { 0xbc302be7f364f0d4ULL, 0x8d2ae653f9231958ULL, 0xccd812c58474a996ULL, },
+```
+
+### mpfq_2_192-h-46
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xabeb3f668b064290UL, 0x71d43035889debc2UL, 0x80481091d36417aaUL, },
++ { 0xabeb3f668b064290ULL, 0x71d43035889debc2ULL, 0x80481091d36417aaULL, },
+```
+
+### mpfq_2_192-h-47
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x824ef9328c9870b0UL, 0x7dc4332c0e6aa1d2UL, 0x5ccaddd7f44f1aUL, },
++ { 0x824ef9328c9870b0ULL, 0x7dc4332c0e6aa1d2ULL, 0x5ccaddd7f44f1aULL, },
+```
+
+### mpfq_2_192-h-48
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x88872b6ae009ac56UL, 0xa10f1b1fe5a64d50UL, 0xa95e989976b0774dUL, },
++ { 0x88872b6ae009ac56ULL, 0xa10f1b1fe5a64d50ULL, 0xa95e989976b0774dULL, },
+```
+
+### mpfq_2_192-h-49
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x5e6a4c685412e6faUL, 0x6b96003c62cbb84aUL, 0x294b031e47dbbce0UL, },
++ { 0x5e6a4c685412e6faULL, 0x6b96003c62cbb84aULL, 0x294b031e47dbbce0ULL, },
+```
+
+### mpfq_2_192-h-50
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xcc672cce2752978aUL, 0x7bd79958623420d9UL, 0x2b57f8d00ee96641UL, },
++ { 0xcc672cce2752978aULL, 0x7bd79958623420d9ULL, 0x2b57f8d00ee96641ULL, },
+```
+
+### mpfq_2_192-h-51
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xac22b24301b97e28UL, 0xe0afda9df7b62519UL, 0xce9823d61aa33c2dUL, },
++ { 0xac22b24301b97e28ULL, 0xe0afda9df7b62519ULL, 0xce9823d61aa33c2dULL, },
+```
+
+### mpfq_2_192-h-52
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xdcc0a54266ce0334UL, 0x7a5267027beeef7eUL, 0x4ec0e47ff02fd554UL, },
++ { 0xdcc0a54266ce0334ULL, 0x7a5267027beeef7eULL, 0x4ec0e47ff02fd554ULL, },
+```
+
+### mpfq_2_192-h-53
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x53640a6375bb350UL, 0xb7423d891417e3UL, 0x8255fecc0190cdb5UL, },
++ { 0x53640a6375bb350ULL, 0xb7423d891417e3ULL, 0x8255fecc0190cdb5ULL, },
+```
+
+### mpfq_2_192-h-54
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xc4c7f220455cbdacUL, 0x5a7401739dd82f08UL, 0x83e1fdec064985f0UL, },
++ { 0xc4c7f220455cbdacULL, 0x5a7401739dd82f08ULL, 0x83e1fdec064985f0ULL, },
+```
+
+### mpfq_2_192-h-55
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x620e4336294a7334UL, 0x66b4294274f22e1eUL, 0x4e9d3b31bc0d9af0UL, },
++ { 0x620e4336294a7334ULL, 0x66b4294274f22e1eULL, 0x4e9d3b31bc0d9af0ULL, },
+```
+
+### mpfq_2_192-h-56
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xdbe9387f5035adf2UL, 0x8729d9a8138ad743UL, 0x67c7fa8459e8d87dUL, },
++ { 0xdbe9387f5035adf2ULL, 0x8729d9a8138ad743ULL, 0x67c7fa8459e8d87dULL, },
+```
+
+### mpfq_2_192-h-57
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x90746c1079df87b0UL, 0xed29287c14df7bc0UL, 0x3a8acb6e0d60147UL, },
++ { 0x90746c1079df87b0ULL, 0xed29287c14df7bc0ULL, 0x3a8acb6e0d60147ULL, },
+```
+
+### mpfq_2_192-h-58
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x20d79b53cc6044d2UL, 0x4114a4019535110dUL, 0xe5cf9e1b6dada400UL, },
++ { 0x20d79b53cc6044d2ULL, 0x4114a4019535110dULL, 0xe5cf9e1b6dada400ULL, },
+```
+
+### mpfq_2_192-h-59
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbc302be7f364b0d4UL, 0x8d2ae653f9231958UL, 0xccd812c58474a996UL, },
++ { 0xbc302be7f364b0d4ULL, 0x8d2ae653f9231958ULL, 0xccd812c58474a996ULL, },
+```
+
+### mpfq_2_192-h-60
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x282643a7a34c2aa4UL, 0x60b51047edec7398UL, 0xcf70bf736524a8d1UL, },
++ { 0x282643a7a34c2aa4ULL, 0x60b51047edec7398ULL, 0xcf70bf736524a8d1ULL, },
+```
+
+### mpfq_2_192-h-61
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xabeb3f668b06c290UL, 0x71d43035889debc2UL, 0x80481091d36417aaUL, },
++ { 0xabeb3f668b06c290ULL, 0x71d43035889debc2ULL, 0x80481091d36417aaULL, },
+```
+
+### mpfq_2_192-h-62
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9048c0ac4c01da4UL, 0x4da06c97e6929390UL, 0xcf3df318689ee7caUL, },
++ { 0x9048c0ac4c01da4ULL, 0x4da06c97e6929390ULL, 0xcf3df318689ee7caULL, },
+```
+
+### mpfq_2_192-h-63
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x824ef9328c9970b0UL, 0x7dc4332c0e6aa1d2UL, 0x5ccaddd7f44f1aUL, },
++ { 0x824ef9328c9970b0ULL, 0x7dc4332c0e6aa1d2ULL, 0x5ccaddd7f44f1aULL, },
+```
+
+### mpfq_2_192-h-64
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9fad1c77216303e0UL, 0xce04099186d5093cUL, 0x820870dbeb681120UL, },
++ { 0x9fad1c77216303e0ULL, 0xce04099186d5093cULL, 0x820870dbeb681120ULL, },
+```
+
+### mpfq_2_192-h-65
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x88872b6ae00bac56UL, 0xa10f1b1fe5a64d50UL, 0xa95e989976b0774dUL, },
++ { 0x88872b6ae00bac56ULL, 0xa10f1b1fe5a64d50ULL, 0xa95e989976b0774dULL, },
+```
+
+### mpfq_2_192-h-66
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x74275be8f967973aUL, 0xf66ac434778d2eabUL, 0x28fe40f5747f67b8UL, },
++ { 0x74275be8f967973aULL, 0xf66ac434778d2eabULL, 0x28fe40f5747f67b8ULL, },
+```
+
+### mpfq_2_192-h-67
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x5e6a4c685416e6faUL, 0x6b96003c62cbb84aUL, 0x294b031e47dbbce0UL, },
++ { 0x5e6a4c685416e6faULL, 0x6b96003c62cbb84aULL, 0x294b031e47dbbce0ULL, },
+```
+
+### mpfq_2_192-h-68
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9bbff273058b8406UL, 0xce3d931276d06ddbUL, 0x2ae3ffb014590a45UL, },
++ { 0x9bbff273058b8406ULL, 0xce3d931276d06ddbULL, 0x2ae3ffb014590a45ULL, },
+```
+
+### mpfq_2_192-h-69
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xcc672cce275a978aUL, 0x7bd79958623420d9UL, 0x2b57f8d00ee96641UL, },
++ { 0xcc672cce275a978aULL, 0x7bd79958623420d9ULL, 0x2b57f8d00ee96641ULL, },
+```
+
+### mpfq_2_192-h-70
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x2854e5c8ae956fd2UL, 0x9fe4c7f1943afce6UL, 0xe7d2305ace5880e1UL, },
++ { 0x2854e5c8ae956fd2ULL, 0x9fe4c7f1943afce6ULL, 0xe7d2305ace5880e1ULL, },
+```
+
+### mpfq_2_192-h-71
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xac22b24301a97e28UL, 0xe0afda9df7b62519UL, 0xce9823d61aa33c2dUL, },
++ { 0xac22b24301a97e28ULL, 0xe0afda9df7b62519ULL, 0xce9823d61aa33c2dULL, },
+```
+
+### mpfq_2_192-h-72
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xcd821afb882f543cUL, 0x17de32b61fd5b402UL, 0x1f95b5e9143dc89UL, },
++ { 0xcd821afb882f543cULL, 0x17de32b61fd5b402ULL, 0x1f95b5e9143dc89ULL, },
+```
+
+### mpfq_2_192-h-73
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xdcc0a54266ee0334UL, 0x7a5267027beeef7eUL, 0x4ec0e47ff02fd554UL, },
++ { 0xdcc0a54266ee0334ULL, 0x7a5267027beeef7eULL, 0x4ec0e47ff02fd554ULL, },
+```
+
+### mpfq_2_192-h-74
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x75018012ea521c00UL, 0x9327020053f7318UL, 0x20d2c6020bf6d42UL, },
++ { 0x75018012ea521c00ULL, 0x9327020053f7318ULL, 0x20d2c6020bf6d42ULL, },
+```
+
+### mpfq_2_192-h-75
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x53640a6371bb350UL, 0xb7423d891417e3UL, 0x8255fecc0190cdb5UL, },
++ { 0x53640a6371bb350ULL, 0xb7423d891417e3ULL, 0x8255fecc0190cdb5ULL, },
+```
+
+### mpfq_2_192-h-76
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf1ae4dfe42c551aUL, 0xb07ead6deed80a5dUL, 0xa913d4f23f1f384fUL, },
++ { 0xf1ae4dfe42c551aULL, 0xb07ead6deed80a5dULL, 0xa913d4f23f1f384fULL, },
+```
+
+### mpfq_2_192-h-77
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xc4c7f22045dcbdacUL, 0x5a7401739dd82f08UL, 0x83e1fdec064985f0UL, },
++ { 0xc4c7f22045dcbdacULL, 0x5a7401739dd82f08ULL, 0x83e1fdec064985f0ULL, },
+```
+
+### mpfq_2_192-h-78
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x91464e5d6c240384UL, 0xed869f6e7e610dfdUL, 0x4ed123841eeb9d21UL, },
++ { 0x91464e5d6c240384ULL, 0xed869f6e7e610dfdULL, 0x4ed123841eeb9d21ULL, },
+```
+
+### mpfq_2_192-h-79
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x620e4336284a7334UL, 0x66b4294274f22e1eUL, 0x4e9d3b31bc0d9af0UL, },
++ { 0x620e4336284a7334ULL, 0x66b4294274f22e1eULL, 0x4e9d3b31bc0d9af0ULL, },
+```
+
+### mpfq_2_192-h-80
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x495648e19330d38cUL, 0xfb6882ca043abd36UL, 0x20c2cf670ca2472UL, },
++ { 0x495648e19330d38cULL, 0xfb6882ca043abd36ULL, 0x20c2cf670ca2472ULL, },
+```
+
+### mpfq_2_192-h-81
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xdbe9387f5235adf2UL, 0x8729d9a8138ad743UL, 0x67c7fa8459e8d87dUL, },
++ { 0xdbe9387f5235adf2ULL, 0x8729d9a8138ad743ULL, 0x67c7fa8459e8d87dULL, },
+```
+
+### mpfq_2_192-h-82
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x8225280f84a3a3daUL, 0x7d607e75fb3a6c5fUL, 0xaaba7d92d6465460UL, },
++ { 0x8225280f84a3a3daULL, 0x7d607e75fb3a6c5fULL, 0xaaba7d92d6465460ULL, },
+```
+
+### mpfq_2_192-h-83
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x90746c107ddf87b0UL, 0xed29287c14df7bc0UL, 0x3a8acb6e0d60147UL, },
++ { 0x90746c107ddf87b0ULL, 0xed29287c14df7bc0ULL, 0x3a8acb6e0d60147ULL, },
+```
+
+### mpfq_2_192-h-84
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x5523ccf49c4c8a9eUL, 0xdb5e5fa39079cc89UL, 0xe7c2a77e86b180ccUL, },
++ { 0x5523ccf49c4c8a9eULL, 0xdb5e5fa39079cc89ULL, 0xe7c2a77e86b180ccULL, },
+```
+
+### mpfq_2_192-h-85
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x20d79b53c46044d2UL, 0x4114a4019535110dUL, 0xe5cf9e1b6dada400UL, },
++ { 0x20d79b53c46044d2ULL, 0x4114a4019535110dULL, 0xe5cf9e1b6dada400ULL, },
+```
+
+### mpfq_2_192-h-86
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x4b5a0cce2249cfdaUL, 0x6a214215ebdfafa9UL, 0xab1efdd2464b7155UL, },
++ { 0x4b5a0cce2249cfdaULL, 0x6a214215ebdfafa9ULL, 0xab1efdd2464b7155ULL, },
+```
+
+### mpfq_2_192-h-87
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbc302be7e364b0d4UL, 0x8d2ae653f9231958UL, 0xccd812c58474a996UL, },
++ { 0xbc302be7e364b0d4ULL, 0x8d2ae653f9231958ULL, 0xccd812c58474a996ULL, },
+```
+
+### mpfq_2_192-h-88
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7eb312c79c95e976UL, 0xd74a7a5673108650UL, 0x2af2281e7dd4bda6UL, },
++ { 0x7eb312c79c95e976ULL, 0xd74a7a5673108650ULL, 0x2af2281e7dd4bda6ULL, },
+```
+
+### mpfq_2_192-h-89
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x282643a7834c2aa4UL, 0x60b51047edec7398UL, 0xcf70bf736524a8d1UL, },
++ { 0x282643a7834c2aa4ULL, 0x60b51047edec7398ULL, 0xcf70bf736524a8d1ULL, },
+```
+
+### mpfq_2_192-h-90
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x44ce7e561248f83cUL, 0x979d9056012e5ee9UL, 0x21daa40ee80246aUL, },
++ { 0x44ce7e561248f83cULL, 0x979d9056012e5ee9ULL, 0x21daa40ee80246aULL, },
+```
+
+### mpfq_2_192-h-91
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xabeb3f66cb06c290UL, 0x71d43035889debc2UL, 0x80481091d36417aaUL, },
++ { 0xabeb3f66cb06c290ULL, 0x71d43035889debc2ULL, 0x80481091d36417aaULL, },
+```
+
+### mpfq_2_192-h-92
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x814e45e137bbb1c0UL, 0xe4fe438810bdf8adUL, 0x3b83f93e54a01e1UL, },
++ { 0x814e45e137bbb1c0ULL, 0xe4fe438810bdf8adULL, 0x3b83f93e54a01e1ULL, },
+```
+
+### mpfq_2_192-h-93
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9048c0a44c01da4UL, 0x4da06c97e6929390UL, 0xcf3df318689ee7caUL, },
++ { 0x9048c0a44c01da4ULL, 0x4da06c97e6929390ULL, 0xcf3df318689ee7caULL, },
+```
+
+### mpfq_2_192-h-94
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xa3a1f68db87d6ea2UL, 0x6775e0d5814d7f00UL, 0xe66776b0f41a5b2bUL, },
++ { 0xa3a1f68db87d6ea2ULL, 0x6775e0d5814d7f00ULL, 0xe66776b0f41a5b2bULL, },
+```
+
+### mpfq_2_192-h-95
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x824ef9338c9970b0UL, 0x7dc4332c0e6aa1d2UL, 0x5ccaddd7f44f1aUL, },
++ { 0x824ef9338c9970b0ULL, 0x7dc4332c0e6aa1d2ULL, 0x5ccaddd7f44f1aULL, },
+```
+
+### mpfq_2_192-h-96
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xeec9ca86e1676c82UL, 0x385cad0c176df8c8UL, 0x65cb872b9fa96f3aUL, },
++ { 0xeec9ca86e1676c82ULL, 0x385cad0c176df8c8ULL, 0x65cb872b9fa96f3aULL, },
+```
+
+### mpfq_2_192-h-97
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9fad1c75216303e0UL, 0xce04099186d5093cUL, 0x820870dbeb681120UL, },
++ { 0x9fad1c75216303e0ULL, 0xce04099186d5093cULL, 0x820870dbeb681120ULL, },
+```
+
+### mpfq_2_192-h-98
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x56UL, 0xffffffffffffffffUL, 0xaaaaaaaaaaaaaaaaUL, },
++ { 0x56ULL, 0xffffffffffffffffULL, 0xaaaaaaaaaaaaaaaaULL, },
+```
+
+### mpfq_2_192-h-99
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x88872b6ee00bac56UL, 0xa10f1b1fe5a64d50UL, 0xa95e989976b0774dUL, },
++ { 0x88872b6ee00bac56ULL, 0xa10f1b1fe5a64d50ULL, 0xa95e989976b0774dULL, },
+```
+
+### mpfq_2_192-h-100
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xad1172dc15d07fdaUL, 0x1ff5fed5ead0a447UL, 0xa9035393b1aa55adUL, },
++ { 0xad1172dc15d07fdaULL, 0x1ff5fed5ead0a447ULL, 0xa9035393b1aa55adULL, },
+```
+
+### mpfq_2_192-h-101
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x74275be0f967973aUL, 0xf66ac434778d2eabUL, 0x28fe40f5747f67b8UL, },
++ { 0x74275be0f967973aULL, 0xf66ac434778d2eabULL, 0x28fe40f5747f67b8ULL, },
+```
+
+### mpfq_2_192-h-102
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7164d6f3c0046f62UL, 0xf658a49d91b8f1f5UL, 0xe7c3f7f074c17e1bUL, },
++ { 0x7164d6f3c0046f62ULL, 0xf658a49d91b8f1f5ULL, 0xe7c3f7f074c17e1bULL, },
+```
+
+### mpfq_2_192-h-103
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x5e6a4c785416e6faUL, 0x6b96003c62cbb84aUL, 0x294b031e47dbbce0UL, },
++ { 0x5e6a4c785416e6faULL, 0x6b96003c62cbb84aULL, 0x294b031e47dbbce0ULL, },
+```
+
+### mpfq_2_192-h-104
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x918438ded136575eUL, 0x81287f4b8a948dc5UL, 0xe62a7ec680d4ea5cUL, },
++ { 0x918438ded136575eULL, 0x81287f4b8a948dc5ULL, 0xe62a7ec680d4ea5cULL, },
+```
+
+### mpfq_2_192-h-105
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9bbff253058b8406UL, 0xce3d931276d06ddbUL, 0x2ae3ffb014590a45UL, },
++ { 0x9bbff253058b8406ULL, 0xce3d931276d06ddbULL, 0x2ae3ffb014590a45ULL, },
+```
+
+### mpfq_2_192-h-106
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbf78c8d4eddb2834UL, 0x70cc8cf26f963f76UL, 0x4d680cd42ccc2a66UL, },
++ { 0xbf78c8d4eddb2834ULL, 0x70cc8cf26f963f76ULL, 0x4d680cd42ccc2a66ULL, },
+```
+
+### mpfq_2_192-h-107
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xcc672c8e275a978aUL, 0x7bd79958623420d9UL, 0x2b57f8d00ee96641UL, },
++ { 0xcc672c8e275a978aULL, 0x7bd79958623420d9ULL, 0x2b57f8d00ee96641ULL, },
+```
+
+### mpfq_2_192-h-108
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xd3bae97d8b65276cUL, 0x3556140b88496493UL, 0x8048418964b6a048UL, },
++ { 0xd3bae97d8b65276cULL, 0x3556140b88496493ULL, 0x8048418964b6a048ULL, },
+```
+
+### mpfq_2_192-h-109
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x2854e548ae956fd2UL, 0x9fe4c7f1943afce6UL, 0xe7d2305ace5880e1UL, },
++ { 0x2854e548ae956fd2ULL, 0x9fe4c7f1943afce6ULL, 0xe7d2305ace5880e1ULL, },
+```
+
+### mpfq_2_192-h-110
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xcbfc9a80a1c83642UL, 0xea87e5f4185a516cUL, 0x678af2b3383e4dc9UL, },
++ { 0xcbfc9a80a1c83642ULL, 0xea87e5f4185a516cULL, 0x678af2b3383e4dc9ULL, },
+```
+
+### mpfq_2_192-h-111
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xac22b34301a97e28UL, 0xe0afda9df7b62519UL, 0xce9823d61aa33c2dUL, },
++ { 0xac22b34301a97e28ULL, 0xe0afda9df7b62519ULL, 0xce9823d61aa33c2dULL, },
+```
+
+### mpfq_2_192-h-112
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x6fc05639c388576UL, 0x91ff5f3666d102cfUL, 0x295b857bc8f99827UL, },
++ { 0x6fc05639c388576ULL, 0x91ff5f3666d102cfULL, 0x295b857bc8f99827ULL, },
+```
+
+### mpfq_2_192-h-113
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xcd8218fb882f543cUL, 0x17de32b61fd5b402UL, 0x1f95b5e9143dc89UL, },
++ { 0xcd8218fb882f543cULL, 0x17de32b61fd5b402ULL, 0x1f95b5e9143dc89ULL, },
+```
+
+### mpfq_2_192-h-114
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x378920bb02aadf62UL, 0x2e9ab55d81b8475bUL, 0xe66723a90eadec02UL, },
++ { 0x378920bb02aadf62ULL, 0x2e9ab55d81b8475bULL, 0xe66723a90eadec02ULL, },
+```
+
+### mpfq_2_192-h-115
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xdcc0a14266ee0334UL, 0x7a5267027beeef7eUL, 0x4ec0e47ff02fd554UL, },
++ { 0xdcc0a14266ee0334ULL, 0x7a5267027beeef7eULL, 0x4ec0e47ff02fd554ULL, },
+```
+
+### mpfq_2_192-h-116
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x98143b872fdbd1cUL, 0x21272e1f837ec2c5UL, 0x8219b330099dcb11UL, },
++ { 0x98143b872fdbd1cULL, 0x21272e1f837ec2c5ULL, 0x8219b330099dcb11ULL, },
+```
+
+### mpfq_2_192-h-117
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x75018812ea521c00UL, 0x9327020053f7318UL, 0x20d2c6020bf6d42UL, },
++ { 0x75018812ea521c00ULL, 0x9327020053f7318ULL, 0x20d2c6020bf6d42ULL, },
+```
+
+### mpfq_2_192-h-118
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xefdb85b5f5b50334UL, 0xc781ac026b14de94UL, 0x4f64656a35a90eceUL, },
++ { 0xefdb85b5f5b50334ULL, 0xc781ac026b14de94ULL, 0x4f64656a35a90eceULL, },
+```
+
+### mpfq_2_192-h-119
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x53650a6371bb350UL, 0xb7423d891417e3UL, 0x8255fecc0190cdb5UL, },
++ { 0x53650a6371bb350ULL, 0xb7423d891417e3ULL, 0x8255fecc0190cdb5ULL, },
+```
+
+### mpfq_2_192-h-120
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xc16150bf0c78858UL, 0x4d923ee9ea26210aUL, 0xcf6560e9682a8d09UL, },
++ { 0xc16150bf0c78858ULL, 0x4d923ee9ea26210aULL, 0xcf6560e9682a8d09ULL, },
+```
+
+### mpfq_2_192-h-121
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf1ac4dfe42c551aUL, 0xb07ead6deed80a5dUL, 0xa913d4f23f1f384fUL, },
++ { 0xf1ac4dfe42c551aULL, 0xb07ead6deed80a5dULL, 0xa913d4f23f1f384fULL, },
+```
+
+### mpfq_2_192-h-122
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xd511834eb91ddf2UL, 0x4db2c7e8177ffac4UL, 0x67d728bc68a722aaUL, },
++ { 0xd511834eb91ddf2ULL, 0x4db2c7e8177ffac4ULL, 0x67d728bc68a722aaULL, },
+```
+
+### mpfq_2_192-h-123
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xc4c7b22045dcbdacUL, 0x5a7401739dd82f08UL, 0x83e1fdec064985f0UL, },
++ { 0xc4c7b22045dcbdacULL, 0x5a7401739dd82f08ULL, 0x83e1fdec064985f0ULL, },
+```
+
+### mpfq_2_192-h-124
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe8e1577dc695946aUL, 0x3ad9eec9e5653ed4UL, 0xab42660763385bf1UL, },
++ { 0xe8e1577dc695946aULL, 0x3ad9eec9e5653ed4ULL, 0xab42660763385bf1ULL, },
+```
+
+### mpfq_2_192-h-125
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9146ce5d6c240384UL, 0xed869f6e7e610dfdUL, 0x4ed123841eeb9d21UL, },
++ { 0x9146ce5d6c240384ULL, 0xed869f6e7e610dfdULL, 0x4ed123841eeb9d21ULL, },
+```
+
+### mpfq_2_192-h-126
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x721dda92da97f928UL, 0xb31158dfa67125fUL, 0xccdd0a2222da0f4bUL, },
++ { 0x721dda92da97f928ULL, 0xb31158dfa67125fULL, 0xccdd0a2222da0f4bULL, },
+```
+
+### mpfq_2_192-h-127
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x620f4336284a7334UL, 0x66b4294274f22e1eUL, 0x4e9d3b31bc0d9af0UL, },
++ { 0x620f4336284a7334ULL, 0x66b4294274f22e1eULL, 0x4e9d3b31bc0d9af0ULL, },
+```
+
+### mpfq_2_192-h-128
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x3c640f5e7d588782UL, 0xd22297c16399654UL, 0x67d6382ffbd62610UL, },
++ { 0x3c640f5e7d588782ULL, 0xd22297c16399654ULL, 0x67d6382ffbd62610ULL, },
+```
+
+### mpfq_2_192-h-129
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x495448e19330d38cUL, 0xfb6882ca043abd36UL, 0x20c2cf670ca2472UL, },
++ { 0x495448e19330d38cULL, 0xfb6882ca043abd36ULL, 0x20c2cf670ca2472ULL, },
+```
+
+### mpfq_2_192-h-130
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xcc04fdf32f694520UL, 0x7b73d4499764ed54UL, 0x81b14f9f0f5b7d3bUL, },
++ { 0xcc04fdf32f694520ULL, 0x7b73d4499764ed54ULL, 0x81b14f9f0f5b7d3bULL, },
+```
+
+### mpfq_2_192-h-131
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xdbed387f5235adf2UL, 0x8729d9a8138ad743UL, 0x67c7fa8459e8d87dUL, },
++ { 0xdbed387f5235adf2ULL, 0x8729d9a8138ad743ULL, 0x67c7fa8459e8d87dULL, },
+```
+
+### mpfq_2_192-h-132
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x439d9ab9ffa10e1aUL, 0x27a3aaddeff651b4UL, 0xab0e7eb2d18e1c25UL, },
++ { 0x439d9ab9ffa10e1aULL, 0x27a3aaddeff651b4ULL, 0xab0e7eb2d18e1c25ULL, },
+```
+
+### mpfq_2_192-h-133
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x822d280f84a3a3daUL, 0x7d607e75fb3a6c5fUL, 0xaaba7d92d6465460UL, },
++ { 0x822d280f84a3a3daULL, 0x7d607e75fb3a6c5fULL, 0xaaba7d92d6465460ULL, },
+```
+
+### mpfq_2_192-h-134
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x495548f19234c1c0UL, 0xfb6882c8043abc36UL, 0x20c2cf670cb2472UL, },
++ { 0x495548f19234c1c0ULL, 0xfb6882c8043abc36ULL, 0x20c2cf670cb2472ULL, },
+```
+
+### mpfq_2_192-h-135
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x90646c107ddf87b0UL, 0xed29287c14df7bc0UL, 0x3a8acb6e0d60147UL, },
++ { 0x90646c107ddf87b0ULL, 0xed29287c14df7bc0ULL, 0x3a8acb6e0d60147ULL, },
+```
+
+### mpfq_2_192-h-136
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe5c6ea9a22cca2aaUL, 0x77c79851e4c36ac9UL, 0xab43229c0a793ef1UL, },
++ { 0xe5c6ea9a22cca2aaULL, 0x77c79851e4c36ac9ULL, 0xab43229c0a793ef1ULL, },
+```
+
+### mpfq_2_192-h-137
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x5503ccf49c4c8a9eUL, 0xdb5e5fa39079cc89UL, 0xe7c2a77e86b180ccUL, },
++ { 0x5503ccf49c4c8a9eULL, 0xdb5e5fa39079cc89ULL, 0xe7c2a77e86b180ccULL, },
+```
+
+### mpfq_2_192-h-138
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x8bd9b217f801576cUL, 0x5cc2724b8dd2656dUL, 0x80598762def07a64UL, },
++ { 0x8bd9b217f801576cULL, 0x5cc2724b8dd2656dULL, 0x80598762def07a64ULL, },
+```
+
+### mpfq_2_192-h-139
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x20979b53c46044d2UL, 0x4114a4019535110dUL, 0xe5cf9e1b6dada400UL, },
++ { 0x20979b53c46044d2ULL, 0x4114a4019535110dULL, 0xe5cf9e1b6dada400ULL, },
+```
+
+### mpfq_2_192-h-140
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x933ec0d367b87056UL, 0xef1343bffe1c7aa9UL, 0xa8b750b3e2671df1UL, },
++ { 0x933ec0d367b87056ULL, 0xef1343bffe1c7aa9ULL, 0xa8b750b3e2671df1ULL, },
+```
+
+### mpfq_2_192-h-141
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x4bda0cce2249cfdaUL, 0x6a214215ebdfafa9UL, 0xab1efdd2464b7155UL, },
++ { 0x4bda0cce2249cfdaULL, 0x6a214215ebdfafa9ULL, 0xab1efdd2464b7155ULL, },
+```
+
+### mpfq_2_192-h-142
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbb1eb82dc6d42b82UL, 0x8f8d7c9c16b5b45bUL, 0x65cad6e47857b53fUL, },
++ { 0xbb1eb82dc6d42b82ULL, 0x8f8d7c9c16b5b45bULL, 0x65cad6e47857b53fULL, },
+```
+
+### mpfq_2_192-h-143
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbd302be7e364b0d4UL, 0x8d2ae653f9231958UL, 0xccd812c58474a996UL, },
++ { 0xbd302be7e364b0d4ULL, 0x8d2ae653f9231958ULL, 0xccd812c58474a996ULL, },
+```
+
+### mpfq_2_192-h-144
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x6f482611c55589aaUL, 0x2b2feda1ef356fb3UL, 0xa912802cd457709cUL, },
++ { 0x6f482611c55589aaULL, 0x2b2feda1ef356fb3ULL, 0xa912802cd457709cULL, },
+```
+
+### mpfq_2_192-h-145
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7cb312c79c95e976UL, 0xd74a7a5673108650UL, 0x2af2281e7dd4bda6UL, },
++ { 0x7cb312c79c95e976ULL, 0xd74a7a5673108650ULL, 0x2af2281e7dd4bda6ULL, },
+```
+
+### mpfq_2_192-h-146
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x470b9f9a6c4ad36aUL, 0xb4ea2959ef60f37bUL, 0xab0e3faee50de2c2UL, },
++ { 0x470b9f9a6c4ad36aULL, 0xb4ea2959ef60f37bULL, 0xab0e3faee50de2c2ULL, },
+```
+
+### mpfq_2_192-h-147
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x2c2643a7834c2aa4UL, 0x60b51047edec7398UL, 0xcf70bf736524a8d1UL, },
++ { 0x2c2643a7834c2aa4ULL, 0x60b51047edec7398ULL, 0xcf70bf736524a8d1ULL, },
+```
+
+### mpfq_2_192-h-148
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe5a12d1728977fe8UL, 0x889fd7d5f3ff36b3UL, 0xcc941a25a1ca51d1UL, },
++ { 0xe5a12d1728977fe8ULL, 0x889fd7d5f3ff36b3ULL, 0xcc941a25a1ca51d1ULL, },
+```
+
+### mpfq_2_192-h-149
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x4cce7e561248f83cUL, 0x979d9056012e5ee9UL, 0x21daa40ee80246aUL, },
++ { 0x4cce7e561248f83cULL, 0x979d9056012e5ee9ULL, 0x21daa40ee80246aULL, },
+```
+
+### mpfq_2_192-h-150
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x62ac33bf9dfe4782UL, 0xa98e8fc0732c062UL, 0x646f4227221e02edUL, },
++ { 0x62ac33bf9dfe4782ULL, 0xa98e8fc0732c062ULL, 0x646f4227221e02edULL, },
+```
+
+### mpfq_2_192-h-151
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbbeb3f66cb06c290UL, 0x71d43035889debc2UL, 0x80481091d36417aaUL, },
++ { 0xbbeb3f66cb06c290ULL, 0x71d43035889debc2ULL, 0x80481091d36417aaULL, },
+```
+
+### mpfq_2_192-h-152
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xb70b6ea737dc60eeUL, 0xc22af5f78f7f468cUL, 0xe42703be12ac30fcUL, },
++ { 0xb70b6ea737dc60eeULL, 0xc22af5f78f7f468cULL, 0xe42703be12ac30fcULL, },
+```
+
+### mpfq_2_192-h-153
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xa14e45e137bbb1c0UL, 0xe4fe438810bdf8adUL, 0x3b83f93e54a01e1UL, },
++ { 0xa14e45e137bbb1c0ULL, 0xe4fe438810bdf8adULL, 0x3b83f93e54a01e1ULL, },
+```
+
+### mpfq_2_192-h-154
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x56f3f99b32f68a1cUL, 0x4ae143cf97745f51UL, 0x81b14e9f4ad87d22UL, },
++ { 0x56f3f99b32f68a1cULL, 0x4ae143cf97745f51ULL, 0x81b14e9f4ad87d22ULL, },
+```
+
+### mpfq_2_192-h-155
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x49048c0a44c01da4UL, 0x4da06c97e6929390UL, 0xcf3df318689ee7caUL, },
++ { 0x49048c0a44c01da4ULL, 0x4da06c97e6929390ULL, 0xcf3df318689ee7caULL, },
+```
+
+### mpfq_2_192-h-156
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x29cac811bb657c8aUL, 0x9ea01d2873323e7bUL, 0x28ee8289c769f42bUL, },
++ { 0x29cac811bb657c8aULL, 0x9ea01d2873323e7bULL, 0x28ee8289c769f42bULL, },
+```
+
+### mpfq_2_192-h-157
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x23a1f68db87d6ea2UL, 0x6775e0d5814d7f00UL, 0xe66776b0f41a5b2bUL, },
++ { 0x23a1f68db87d6ea2ULL, 0x6775e0d5814d7f00ULL, 0xe66776b0f41a5b2bULL, },
+```
+
+### mpfq_2_192-h-158
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x85faf16865f47c6cUL, 0xc8e441bb8365e905UL, 0x80051ce6fadaa656UL, },
++ { 0x85faf16865f47c6cULL, 0xc8e441bb8365e905ULL, 0x80051ce6fadaa656ULL, },
+```
+
+### mpfq_2_192-h-159
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x824ef9338c9970b0UL, 0x7dc4332c0e6aa1d3UL, 0x5ccaddd7f44f1aUL, },
++ { 0x824ef9338c9970b0ULL, 0x7dc4332c0e6aa1d3ULL, 0x5ccaddd7f44f1aULL, },
+```
+
+### mpfq_2_192-h-160
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x86ae0fc5105ef8beUL, 0x11dc923a16183656UL, 0x67d63c2eb7a62699UL, },
++ { 0x86ae0fc5105ef8beULL, 0x11dc923a16183656ULL, 0x67d63c2eb7a62699ULL, },
+```
+
+### mpfq_2_192-h-161
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xeec9ca86e1676c82UL, 0x385cad0c176df8caUL, 0x65cb872b9fa96f3aUL, },
++ { 0xeec9ca86e1676c82ULL, 0x385cad0c176df8caULL, 0x65cb872b9fa96f3aULL, },
+```
+
+### mpfq_2_192-h-162
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x88932816e61039ceUL, 0x5ef2749e0cb70387UL, 0x663ef59223d30503UL, },
++ { 0x88932816e61039ceULL, 0x5ef2749e0cb70387ULL, 0x663ef59223d30503ULL, },
+```
+
+### mpfq_2_192-h-163
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9fad1c75216303e0UL, 0xce04099186d50938UL, 0x820870dbeb681120UL, },
++ { 0x9fad1c75216303e0ULL, 0xce04099186d50938ULL, 0x820870dbeb681120ULL, },
+```
+
+### mpfq_2_192-h-164
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xee5c136a5332beceUL, 0x54d9d98e1da370bbUL, 0x65878ecffe85de65UL, },
++ { 0xee5c136a5332beceULL, 0x54d9d98e1da370bbULL, 0x65878ecffe85de65ULL, },
+```
+
+### mpfq_2_192-h-165
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x56UL, 0xfffffffffffffff7UL, 0xaaaaaaaaaaaaaaaaUL, },
++ { 0x56ULL, 0xfffffffffffffff7ULL, 0xaaaaaaaaaaaaaaaaULL, },
+```
+
+### mpfq_2_192-h-166
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x460b8f337c099aa4UL, 0xb4ebd687f8a84a56UL, 0xccd9520fe5583a94UL, },
++ { 0x460b8f337c099aa4ULL, 0xb4ebd687f8a84a56ULL, 0xccd9520fe5583a94ULL, },
+```
+
+### mpfq_2_192-h-167
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x88872b6ee00bac56UL, 0xa10f1b1fe5a64d40UL, 0xa95e989976b0774dUL, },
++ { 0x88872b6ee00bac56ULL, 0xa10f1b1fe5a64d40ULL, 0xa95e989976b0774dULL, },
+```
+
+### mpfq_2_192-h-168
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x2add8c091cac0032UL, 0xe84de000fa53d2dUL, 0x663bfc6107eb6ad6UL, },
++ { 0x2add8c091cac0032ULL, 0xe84de000fa53d2dULL, 0x663bfc6107eb6ad6ULL, },
+```
+
+### mpfq_2_192-h-169
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xad1172dc15d07fdaUL, 0x1ff5fed5ead0a467UL, 0xa9035393b1aa55adUL, },
++ { 0xad1172dc15d07fdaULL, 0x1ff5fed5ead0a467ULL, 0xa9035393b1aa55adULL, },
+```
+
+### mpfq_2_192-h-170
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x770d0a7cee69380eUL, 0xf4dd70d6025a84bbUL, 0x647ed1c177befdc8UL, },
++ { 0x770d0a7cee69380eULL, 0xf4dd70d6025a84bbULL, 0x647ed1c177befdc8ULL, },
+```
+
+### mpfq_2_192-h-171
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x74275be0f967973aUL, 0xf66ac434778d2eebUL, 0x28fe40f5747f67b8UL, },
++ { 0x74275be0f967973aULL, 0xf66ac434778d2eebULL, 0x28fe40f5747f67b8ULL, },
+```
+
+### mpfq_2_192-h-172
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xfae861953739b2c6UL, 0xaa9a428a724649c5UL, 0x2af3398daa279905UL, },
++ { 0xfae861953739b2c6ULL, 0xaa9a428a724649c5ULL, 0x2af3398daa279905ULL, },
+```
+
+### mpfq_2_192-h-173
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7164d6f3c0046f62UL, 0xf658a49d91b8f175UL, 0xe7c3f7f074c17e1bUL, },
++ { 0x7164d6f3c0046f62ULL, 0xf658a49d91b8f175ULL, 0xe7c3f7f074c17e1bULL, },
+```
+
+### mpfq_2_192-h-174
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xc2c9cd4061588782UL, 0xa7a0097c1f026008UL, 0x679f6c2551b294bfUL, },
++ { 0xc2c9cd4061588782ULL, 0xa7a0097c1f026008ULL, 0x679f6c2551b294bfULL, },
+```
+
+### mpfq_2_192-h-175
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x5e6a4c785416e6faUL, 0x6b96003c62cbb94aUL, 0x294b031e47dbbce0UL, },
++ { 0x5e6a4c785416e6faULL, 0x6b96003c62cbb94aULL, 0x294b031e47dbbce0ULL, },
+```
+
+### mpfq_2_192-h-176
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbb7b67f7cca099f4UL, 0x70f5177a6417ede8UL, 0x4f39bb712c02bfc5UL, },
++ { 0xbb7b67f7cca099f4ULL, 0x70f5177a6417ede8ULL, 0x4f39bb712c02bfc5ULL, },
+```
+
+### mpfq_2_192-h-177
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x918438ded136575eUL, 0x81287f4b8a948fc5UL, 0xe62a7ec680d4ea5cUL, },
++ { 0x918438ded136575eULL, 0x81287f4b8a948fc5ULL, 0xe62a7ec680d4ea5cULL, },
+```
+
+### mpfq_2_192-h-178
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xc822cc3d0cf095fcUL, 0x8432977e15c3d100UL, 0x3a9ad61a4346ca4UL, },
++ { 0xc822cc3d0cf095fcULL, 0x8432977e15c3d100ULL, 0x3a9ad61a4346ca4ULL, },
+```
+
+### mpfq_2_192-h-179
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9bbff253058b8406UL, 0xce3d931276d069dbUL, 0x2ae3ffb014590a45UL, },
++ { 0x9bbff253058b8406ULL, 0xce3d931276d069dbULL, 0x2ae3ffb014590a45ULL, },
+```
+
+### mpfq_2_192-h-180
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9105c3a16578108aUL, 0xeda7644867abd75aUL, 0x2b463e2be19b2e34UL, },
++ { 0x9105c3a16578108aULL, 0xeda7644867abd75aULL, 0x2b463e2be19b2e34ULL, },
+```
+
+### mpfq_2_192-h-181
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbf78c8d4eddb2834UL, 0x70cc8cf26f963776UL, 0x4d680cd42ccc2a66UL, },
++ { 0xbf78c8d4eddb2834ULL, 0x70cc8cf26f963776ULL, 0x4d680cd42ccc2a66ULL, },
+```
+
+### mpfq_2_192-h-182
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xa855b2132f6e2b64UL, 0xe0190f0ff7b63419UL, 0xce9823d61b223c2dUL, },
++ { 0xa855b2132f6e2b64ULL, 0xe0190f0ff7b63419ULL, 0xce9823d61b223c2dULL, },
+```
+
+### mpfq_2_192-h-183
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xcc672c8e275a978aUL, 0x7bd79958623430d9UL, 0x2b57f8d00ee96641UL, },
++ { 0xcc672c8e275a978aULL, 0x7bd79958623430d9ULL, 0x2b57f8d00ee96641ULL, },
+```
+
+### mpfq_2_192-h-184
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xa095a05d444f7056UL, 0xc13fb6bffee3403fUL, 0xaaabab7ded51c749UL, },
++ { 0xa095a05d444f7056ULL, 0xc13fb6bffee3403fULL, 0xaaabab7ded51c749ULL, },
+```
+
+### mpfq_2_192-h-185
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xd3bae97d8b65276cUL, 0x3556140b88494493UL, 0x8048418964b6a048UL, },
++ { 0xd3bae97d8b65276cULL, 0x3556140b88494493ULL, 0x8048418964b6a048ULL, },
+```
+
+### mpfq_2_192-h-186
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbc43ba9effd501a4UL, 0x727155b7fdb34b32UL, 0xced47a7fd093c506UL, },
++ { 0xbc43ba9effd501a4ULL, 0x727155b7fdb34b32ULL, 0xced47a7fd093c506ULL, },
+```
+
+### mpfq_2_192-h-187
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x2854e548ae956fd2UL, 0x9fe4c7f1943abce6UL, 0xe7d2305ace5880e1UL, },
++ { 0x2854e548ae956fd2ULL, 0x9fe4c7f1943abce6ULL, 0xe7d2305ace5880e1ULL, },
+```
+
+### mpfq_2_192-h-188
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x38173fb551d3dec6UL, 0xf263feea7743023aUL, 0x2ae2be3a50aabd90UL, },
++ { 0x38173fb551d3dec6ULL, 0xf263feea7743023aULL, 0x2ae2be3a50aabd90ULL, },
+```
+
+### mpfq_2_192-h-189
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xcbfc9a80a1c83642UL, 0xea87e5f4185ad16cUL, 0x678af2b3383e4dc9UL, },
++ { 0xcbfc9a80a1c83642ULL, 0xea87e5f4185ad16cULL, 0x678af2b3383e4dc9ULL, },
+```
+
+### mpfq_2_192-h-190
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xca49edbc0222dcb0UL, 0x868c4bcc11e1476dUL, 0x3b92e44a7b16c02UL, },
++ { 0xca49edbc0222dcb0ULL, 0x868c4bcc11e1476dULL, 0x3b92e44a7b16c02ULL, },
+```
+
+### mpfq_2_192-h-191
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xac22b34301a97e28UL, 0xe0afda9df7b72519UL, 0xce9823d61aa33c2dUL, },
++ { 0xac22b34301a97e28ULL, 0xe0afda9df7b72519ULL, 0xce9823d61aa33c2dULL, },
+```
+
+### mpfq_2_192-h-192
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xd32a72ec3ab8569eUL, 0xa62e0e0392aacf58UL, 0xe7c6fe0150f911cfUL, },
++ { 0xd32a72ec3ab8569eULL, 0xa62e0e0392aacf58ULL, 0xe7c6fe0150f911cfULL, },
+```
+
+### mpfq_2_192-h-193
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x6fc05639c388576UL, 0x91ff5f3666d302cfUL, 0x295b857bc8f99827UL, },
++ { 0x6fc05639c388576ULL, 0x91ff5f3666d302cfULL, 0x295b857bc8f99827ULL, },
+```
+
+### mpfq_2_192-h-194
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x3464c5c8ab3b8462UL, 0x408170ed90b7b124UL, 0xe5de59b993657e76UL, },
++ { 0x3464c5c8ab3b8462ULL, 0x408170ed90b7b124ULL, 0xe5de59b993657e76ULL, },
+```
+
+### mpfq_2_192-h-195
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xcd8218fb882f543cUL, 0x17de32b61fd1b402UL, 0x1f95b5e9143dc89UL, },
++ { 0xcd8218fb882f543cULL, 0x17de32b61fd1b402ULL, 0x1f95b5e9143dc89ULL, },
+```
+
+### mpfq_2_192-h-196
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x154044b7ce7e491aUL, 0x6db75d4dfb10e3dfUL, 0xaaba79f69e697018UL, },
++ { 0x154044b7ce7e491aULL, 0x6db75d4dfb10e3dfULL, 0xaaba79f69e697018ULL, },
+```
+
+### mpfq_2_192-h-197
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x378920bb02aadf62UL, 0x2e9ab55d81b0475bUL, 0xe66723a90eadec02UL, },
++ { 0x378920bb02aadf62ULL, 0x2e9ab55d81b0475bULL, 0xe66723a90eadec02ULL, },
+```
+
+### mpfq_2_192-h-198
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x7cc2946a90321e90UL, 0xd7c9c9958bdaff6dUL, 0x8251a66083337870UL, },
++ { 0x7cc2946a90321e90ULL, 0xd7c9c9958bdaff6dULL, 0x8251a66083337870ULL, },
+```
+
+### mpfq_2_192-h-199
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xdcc0a14266ee0334UL, 0x7a5267027bfeef7eUL, 0x4ec0e47ff02fd554UL, },
++ { 0xdcc0a14266ee0334ULL, 0x7a5267027bfeef7eULL, 0x4ec0e47ff02fd554ULL, },
+```
+
+### mpfq_2_192-h-200
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x628ca6ed9c0236f2UL, 0xa18cd9817647721UL, 0x65cb856adde84bf4UL, },
++ { 0x628ca6ed9c0236f2ULL, 0xa18cd9817647721ULL, 0x65cb856adde84bf4ULL, },
+```
+
+### mpfq_2_192-h-201
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x98143b872fdbd1cUL, 0x21272e1f835ec2c5UL, 0x8219b330099dcb11UL, },
++ { 0x98143b872fdbd1cULL, 0x21272e1f835ec2c5ULL, 0x8219b330099dcb11ULL, },
+```
+
+### mpfq_2_192-h-202
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe35d69fcb43c4a1cUL, 0x1961e44f8d57318cUL, 0x824561e869adcd9aUL, },
++ { 0xe35d69fcb43c4a1cULL, 0x1961e44f8d57318cULL, 0x824561e869adcd9aULL, },
+```
+
+### mpfq_2_192-h-203
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x75018812ea521c00UL, 0x9327020057f7318UL, 0x20d2c6020bf6d42UL, },
++ { 0x75018812ea521c00ULL, 0x9327020057f7318ULL, 0x20d2c6020bf6d42ULL, },
+```
+
+### mpfq_2_192-h-204
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9487c447e09d1f84UL, 0x7eed884e736a7c1fUL, 0x4e88d5ad2a84f460UL, },
++ { 0x9487c447e09d1f84ULL, 0x7eed884e736a7c1fULL, 0x4e88d5ad2a84f460ULL, },
+```
+
+### mpfq_2_192-h-205
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xefdb85b5f5b50334UL, 0xc781ac026b94de94UL, 0x4f64656a35a90eceUL, },
++ { 0xefdb85b5f5b50334ULL, 0xc781ac026b94de94ULL, 0x4f64656a35a90eceULL, },
+```
+
+### mpfq_2_192-h-206
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xb8d780c86c3dddc0UL, 0xe11329e8051c50c7UL, 0x1106d71b456dfeUL, },
++ { 0xb8d780c86c3dddc0ULL, 0xe11329e8051c50c7ULL, 0x1106d71b456dfeULL, },
+```
+
+### mpfq_2_192-h-207
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x53650a6371bb350UL, 0xb7423d881417e3UL, 0x8255fecc0190cdb5UL, },
++ { 0x53650a6371bb350ULL, 0xb7423d881417e3ULL, 0x8255fecc0190cdb5ULL, },
+```
+
+### mpfq_2_192-h-208
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9d967ebd232e63daUL, 0xccb8d0f5fed170c8UL, 0xa8b502f61737712cUL, },
++ { 0x9d967ebd232e63daULL, 0xccb8d0f5fed170c8ULL, 0xa8b502f61737712cULL, },
+```
+
+### mpfq_2_192-h-209
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xc16150bf0c78858UL, 0x4d923ee9e826210aUL, 0xcf6560e9682a8d09UL, },
++ { 0xc16150bf0c78858ULL, 0x4d923ee9e826210aULL, 0xcf6560e9682a8d09ULL, },
+```
+
+### mpfq_2_192-h-210
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x30cd1d414ebdd42UL, 0xfdec938402fe2b57UL, 0x6476b41b5735b546UL, },
++ { 0x30cd1d414ebdd42ULL, 0xfdec938402fe2b57ULL, 0x6476b41b5735b546ULL, },
+```
+
+### mpfq_2_192-h-211
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xf1ac4dfe42c551aUL, 0xb07ead6dead80a5dUL, 0xa913d4f23f1f384fUL, },
++ { 0xf1ac4dfe42c551aULL, 0xb07ead6dead80a5dULL, 0xa913d4f23f1f384fULL, },
+```
+
+### mpfq_2_192-h-212
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x24bdceb0fbd88daUL, 0xfdcc6a85f5a7f099UL, 0xaac4fc4e57b81ae5UL, },
++ { 0x24bdceb0fbd88daULL, 0xfdcc6a85f5a7f099ULL, 0xaac4fc4e57b81ae5ULL, },
+```
+
+### mpfq_2_192-h-213
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xd511834eb91ddf2UL, 0x4db2c7e81f7ffac4UL, 0x67d728bc68a722aaUL, },
++ { 0xd511834eb91ddf2ULL, 0x4db2c7e81f7ffac4ULL, 0x67d728bc68a722aaULL, },
+```
+
+### mpfq_2_192-h-214
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x50718930a12ee57eUL, 0xdbe9ad52133b6929UL, 0x6764613f78c4b460UL, },
++ { 0x50718930a12ee57eULL, 0xdbe9ad52133b6929ULL, 0x6764613f78c4b460ULL, },
+```
+
+### mpfq_2_192-h-215
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xc4c7b22045dcbdacUL, 0x5a7401738dd82f08UL, 0x83e1fdec064985f0UL, },
++ { 0xc4c7b22045dcbdacULL, 0x5a7401738dd82f08ULL, 0x83e1fdec064985f0ULL, },
+```
+
+### mpfq_2_192-h-216
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xbd602b00ef6d2a42UL, 0x8d2b70d476dc1c21UL, 0x7672b86f7b9a4320UL, },
++ { 0xbd602b00ef6d2a42ULL, 0x8d2b70d476dc1c21ULL, 0x7672b86f7b9a4320ULL, },
+```
+
+### mpfq_2_192-h-217
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe8e1577dc695946aUL, 0x3ad9eec9c5653ed4UL, 0xab42660763385bf1UL, },
++ { 0xe8e1577dc695946aULL, 0x3ad9eec9c5653ed4ULL, 0xab42660763385bf1ULL, },
+```
+
+### mpfq_2_192-h-218
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0xe8e1577dc6959458UL, 0x3ad9eec9c5653ed4UL, 0xcb42660763385bf1UL, },
++ { 0xe8e1577dc6959458ULL, 0x3ad9eec9c5653ed4ULL, 0xcb42660763385bf1ULL, },
+```
+
+### mpfq_2_192-h-219
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x9146ce5d6c240384UL, 0xed869f6e3e610dfdUL, 0x4ed123841eeb9d21UL, },
++ { 0x9146ce5d6c240384ULL, 0xed869f6e3e610dfdULL, 0x4ed123841eeb9d21ULL, },
+```
+
+### mpfq_2_192-h-220
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x71067459c9f61178UL, 0xf6f6850044f98231UL, 0x4010d268751248cbUL, },
++ { 0x71067459c9f61178ULL, 0xf6f6850044f98231ULL, 0x4010d268751248cbULL, },
+```
+
+### mpfq_2_192-h-221
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x721dda92da97f928UL, 0xb31158d7a67125fUL, 0xccdd0a2222da0f4bUL, },
++ { 0x721dda92da97f928ULL, 0xb31158d7a67125fULL, 0xccdd0a2222da0f4bULL, },
+```
+
+### mpfq_2_192-h-222
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- { 0x0UL, 0x0UL, 0x0UL, },
++ { 0x0ULL, 0x0ULL, 0x0ULL, },
+```
+
+### mpfq_2_192-h-223
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- if (a & 1UL) {
++ if (a & 1ULL) {
+```
+
+### mpfq_2_192-h-224
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (2 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- __v2di m = (__v2di) { 0x7777777777777777UL, 0x7777777777777777UL, };
++ __v2di m = (__v2di) { 0x7777777777777777ULL, 0x7777777777777777ULL, };
+```
+
+### mpfq_2_192-h-225
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- z^= (t[4] & ~0x7fffffffffffffffUL);
++ z^= (t[4] & ~0x7fffffffffffffffULL);
+```
+
+### mpfq_2_192-h-226
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- if (r[0] < (x & 1UL)) return -1;
++ if (r[0] < (x & 1ULL)) return -1;
+```
+
+### mpfq_2_192-h-227
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+
+```diff
+- if (r[0] > (x & 1UL)) return 1;
++ if (r[0] > (x & 1ULL)) return 1;
+```
+
+### mpfq_2_192-h-228
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (68 occurrence(s))
+
+mpfq's field element word: `unsigned long` / `mp_limb_t` (64 bits on LP64 only) -> ns_mpfq_word (compat/ns_mpfq.h), always 64 bits.
+
+```diff
+- unsigned long
++ ns_mpfq_word
+```
+
+### mpfq_2_192-h-229
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (28 occurrence(s))
+
+mpfq's field element word: `unsigned long` / `mp_limb_t` (64 bits on LP64 only) -> ns_mpfq_word (compat/ns_mpfq.h), always 64 bits.
+
+```diff
+- mp_limb_t
++ ns_mpfq_word
+```
+
+### mpfq_2_192-h-230
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (4 occurrence(s))
+
+mpfq requires 64-bit words (it #errors unless GMP_LIMB_BITS == 64); the word is ns_mpfq_word, so its width is NS_MPFQ_LIMB_BITS = 64 regardless of GMP's limb.
+
+```diff
+- GMP_LIMB_BITS
++ NS_MPFQ_LIMB_BITS
+```
+
+### mpfq_2_192-h-231
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an mpfq element is two 64-bit words; GMP's mpn_* count limbs of the target's width (32 bits on wasm32), so the call is made in limbs of that width / with an explicit comparison.
+
+```diff
+- mpn_random(r, 3)
++ mpn_random((mp_limb_t *)(r), 3 * 64 / GMP_LIMB_BITS)
+```
+
+### mpfq_2_192-h-232
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an mpfq element is two 64-bit words; GMP's mpn_* count limbs of the target's width (32 bits on wasm32), so the call is made in limbs of that width / with an explicit comparison.
+
+```diff
+- mpn_random2(r, 3)
++ mpn_random2((mp_limb_t *)(r), 3 * 64 / GMP_LIMB_BITS)
+```
+
+### mpfq_2_192-h-233
+
+Crates: edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/mpfq_2_192.h` (1 occurrence(s))
+
+an mpfq element is two 64-bit words; GMP's mpn_* count limbs of the target's width (32 bits on wasm32), so the call is made in limbs of that width / with an explicit comparison.
+
+```diff
+- mpn_cmp(a, b, 3)
++ (a[2] != b[2] ? (a[2] > b[2] ? 1 : -1) : (a[1] != b[1] ? (a[1] > b[1] ? 1 : -1) : (a[0] != b[0] ? (a[0] > b[0] ? 1 : -1) : 0)))
+```
+
 ### xkcp-x4-extractbytes-fn-type
 
 Crates: efrodokem1344shake-oqs, efrodokem640shake-oqs, efrodokem976shake-oqs, frodokem1344shake-oqs, frodokem640shake-oqs, frodokem976shake-oqs, sdith-l1-gf2-fast, sdith-l1-gf2-fast-cipherpow, sdith-l1-gf2-short, sdith-l1-gf2-short-cipherpow, sdith-l3-gf2-fast, sdith-l3-gf2-fast-cipherpow, sdith-l3-gf2-short, sdith-l3-gf2-short-cipherpow, sdith-l5-gf2-fast, sdith-l5-gf2-fast-cipherpow, sdith-l5-gf2-short, sdith-l5-gf2-short-cipherpow
@@ -3048,6 +8963,409 @@ KeccakX4ExtractBytesFn declares its state parameter as const void *, but every i
 ```diff
 - typedef void KeccakX4ExtractBytesFn(const void *, unsigned int, unsigned char *, unsigned int, unsigned int);
 + typedef void KeccakX4ExtractBytesFn(void *, unsigned int, unsigned char *, unsigned int, unsigned int);
+```
+
+### randombytes
+
+Crates: biscuit-128f-r1, biscuit-128s-r1, biscuit-192f-r1, biscuit-192s-r1, biscuit-256f-r1, biscuit-256s-r1, drs-r1, emblem-r1, emle-sig-i, emle-sig-iii, emle-sig-v, nround2-kem-nd-l1-r1, nround2-kem-nd-l2-r1, nround2-kem-nd-l3-r1, nround2-kem-nd-l4-r1, nround2-kem-nd-l5-r1, r-emblem-r1, uround2-kem-n1-fn0-l1-r1, uround2-kem-n1-fn0-l2-r1, uround2-kem-n1-fn0-l3-r1, uround2-kem-n1-fn0-l4-r1, uround2-kem-n1-fn0-l5-r1, uround2-kem-n1-fn1-l1-r1, uround2-kem-n1-fn1-l2-r1, uround2-kem-n1-fn1-l3-r1, uround2-kem-n1-fn1-l4-r1, uround2-kem-n1-fn1-l5-r1, uround2-kem-n1-fn2-l1-r1, uround2-kem-n1-fn2-l2-r1, uround2-kem-n1-fn2-l3-r1, uround2-kem-n1-fn2-l4-r1, uround2-kem-n1-fn2-l5-r1, uround2-kem-nd-l1-r1, uround2-kem-nd-l2-r1, uround2-kem-nd-l3-r1, uround2-kem-nd-l4-r1, uround2-kem-nd-l5-r1
+
+File: `upstream/*/rng.c` (1 occurrence(s))
+
+the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy source is used instead
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### nist-drbg-init-rename
+
+Crates: emblem-r1, r-emblem-r1
+
+File: `upstream/*/rng.c` (1 occurrence(s))
+
+crypto_kem_enc / crypto_kem_dec reseed the NIST DRBG with randombytes_init(seed) and draw the noise of the re-encryption from randombytes() (derandomised FO). The shim keeps that: its randombytes_init() calls this renamed DRBG init and switches randombytes() to the seeded DRBG until the next rng_set (shim.c).
+
+```diff
+- randombytes_init(unsigned char *entropy_input,
++ ns_nist_randombytes_init(unsigned char *entropy_input, /* nextssl: called by shim.c randombytes_init */
+```
+
+### nist-drbg-thread-local
+
+Crates: emblem-r1, r-emblem-r1
+
+File: `upstream/*/rng.c` (1 occurrence(s))
+
+The NIST DRBG state is a global: two threads in crypto_kem_enc / crypto_kem_dec at once would share one stream and break each other's re-encryption. _Thread_local gives each thread its own (same as shim.c).
+
+```diff
+- AES256_CTR_DRBG_struct  DRBG_ctx;
++ _Thread_local AES256_CTR_DRBG_struct  DRBG_ctx; /* nextssl: per thread, see docs/UPSTREAM_CHANGES.md */
+```
+
+### r-emblem-dec-return-ret-init
+
+Crates: r-emblem-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+crypto_kem_dec sets ret = -1 when the re-encryption check fails but always ends with `return 0` (and `ret` is never initialised on success), leaving ss unwritten: a modified ciphertext looked like a successful decapsulation with whatever was in the caller's buffer. The patch initialises ret to 0 and returns it after the same frees (EMBLEM, the sibling submission, returns ret).
+
+```diff
+- 	int ret;
++ 	int ret = 0; /* nextssl: initialised, see docs/UPSTREAM_CHANGES.md */
+```
+
+### r-emblem-dec-return-ret
+
+Crates: r-emblem-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+(see r-emblem-dec-return-ret-init)
+
+```diff
+- free(C_tmp);
++ free(C_tmp); free(r); free(K_tmp); free(pPubKey); free(pPriKey); free(C); return ret; /* nextssl: was return 0 */
+```
+
+### nist-randombytes
+
+Crates: hqc-128-r3
+
+File: `upstream/*/hqc-submission_2020-10-14/Reference_Implementation/hqc-128/lib/rng/rng.c` (1 occurrence(s))
+
+the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy source is used instead
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### hqc-v5-no-immintrin-hqc
+
+Crates: hqc-128-v5, hqc-192-v5, hqc-256-v5
+
+File: `upstream/*/ref/hqc.h` (1 occurrence(s))
+
+hqc.h includes the x86 header <immintrin.h> but the reference code uses no intrinsic; it does not exist on wasm/AArch64.
+
+```diff
+- #include <immintrin.h>
++ #include <stdint.h>
+```
+
+### hqc-v5-no-immintrin-parsing
+
+Crates: hqc-128-v5, hqc-192-v5, hqc-256-v5
+
+File: `upstream/*/ref/parsing.h` (1 occurrence(s))
+
+parsing.h includes the x86 header <immintrin.h> but the reference code uses no intrinsic; it does not exist on wasm/AArch64.
+
+```diff
+- #include <immintrin.h>
++ #include <stdint.h>
+```
+
+### hqc-v5-no-immintrin-vector
+
+Crates: hqc-128-v5, hqc-192-v5, hqc-256-v5
+
+File: `upstream/*/ref/vector.h` (1 occurrence(s))
+
+vector.h includes the x86 header <immintrin.h> but the reference code uses no intrinsic; it does not exist on wasm/AArch64.
+
+```diff
+- #include <immintrin.h>
++ #include <stdint.h>
+```
+
+### hqc-v5-external-randombytes
+
+Crates: hqc-128-v5, hqc-192-v5, hqc-256-v5
+
+File: `upstream/*/common/symmetric.c` (1 occurrence(s))
+
+The package PRNG (global SHAKE state) is the only source of randomness; its output function is renamed so that prng_get_bytes() is the NextSSL shim that reads the caller entropy source.
+
+```diff
+- void prng_get_bytes(uint8_t *output, uint32_t outlen) {
++ void nextssl_unused_prng_get_bytes(uint8_t *output, uint32_t outlen) {
+```
+
+### nist-randombytes
+
+Crates: hqc-192-r3
+
+File: `upstream/*/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/lib/rng/rng.c` (1 occurrence(s))
+
+the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy source is used instead
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### nist-randombytes
+
+Crates: hqc-256-r3
+
+File: `upstream/*/hqc-submission_2020-10-14/Reference_Implementation/hqc-256/lib/rng/rng.c` (1 occurrence(s))
+
+the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy source is used instead
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### hqc-rmrs-align-globals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+reduce() accesses the uint64_t globals a1_times_a2 and tmp_reduce as __m256i (aligned 32-byte loads and stores), but uint64_t arrays are only 8-byte aligned: SIGSEGV (misaligned movdqa) depending on link layout. _Alignas(32) gives the alignment the code assumes; no value changes.
+
+```diff
+- uint64_t a1_times_a2[VEC_N_256_SIZE_64 << 1];
++ _Alignas(32) uint64_t a1_times_a2[VEC_N_256_SIZE_64 << 1]; /* nextssl: see upstream.patches */
+```
+
+### hqc-rmrs-align-tmp-reduce
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+(see hqc-rmrs-align-globals)
+
+```diff
+- uint64_t tmp_reduce[VEC_N_ARRAY_SIZE_VEC << 2];
++ _Alignas(32) uint64_t tmp_reduce[VEC_N_ARRAY_SIZE_VEC << 2]; /* nextssl: see upstream.patches */
+```
+
+### hqc-rmrs-unaligned-toom-1
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+TOOM3Mult accesses __m256i through uint64_t pointers offset by +1 or -2 words (8/16-byte aligned). The build maps the intrinsics to SIMDe, whose vector type is 32-byte aligned, so the compiler emits aligned loads: SIGSEGV. The access uses the unaligned load/store intrinsics instead; the values are unchanged.
+
+```diff
+- tmp[i] = W2[i] ^ W3[i] ^ W4[i] ^ U1_256[i - 1];
++ tmp[i] = W2[i] ^ W3[i] ^ W4[i] ^ _mm256_loadu_si256(&U1_256[i - 1]); /* nextssl: unaligned, see upstream.patches */
+```
+
+### hqc-rmrs-unaligned-toom-2
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+(see hqc-rmrs-unaligned-toom-1)
+
+```diff
+- tmp[i] = U1_256[i] ^ U2_256[i];
++ tmp[i] = _mm256_loadu_si256(&U1_256[i]) ^ _mm256_loadu_si256(&U2_256[i]); /* nextssl: unaligned, see upstream.patches */
+```
+
+### hqc-rmrs-unaligned-toom-3
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+(see hqc-rmrs-unaligned-toom-1)
+
+```diff
+- U1_256[i] ^= W1[i];
++ _mm256_storeu_si256(&U1_256[i], _mm256_loadu_si256(&U1_256[i]) ^ W1[i]); /* nextssl: unaligned, see upstream.patches */
+```
+
+### hqc-rmrs-unaligned-toom-4
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+(see hqc-rmrs-unaligned-toom-1)
+
+```diff
+- U2_256[i] ^= W3[i];
++ _mm256_storeu_si256(&U2_256[i], _mm256_loadu_si256(&U2_256[i]) ^ W3[i]); /* nextssl: unaligned, see upstream.patches */
+```
+
+### hqc-r1-shift-by-32
+
+Crates: hqc1281, hqc1921, hqc2561, hqc2562, hqc2563
+
+File: `upstream/*/vector.c` (1 occurrence(s))
+
+vect_fixed_weight case 3 shifts a uint32_t by 32 when i == PARAM_N % 32 (undefined; GCC -O2 then miscompiles it and decapsulation always fails). x86 masks the count to 5 bits, which is how the KAT was made, so `& 31` keeps the KAT result.
+
+```diff
+- o[i] += v[0] >> (32 - i + (PARAM_N % 32));
++ o[i] += v[0] >> ((32 - i + (PARAM_N % 32)) & 31); /* nextssl: x86 count masking, see upstream.patches */
+```
+
+### hqc-r1-signed-shift-vector
+
+Crates: hqc1281, hqc1921, hqc2561, hqc2562, hqc2563
+
+File: `upstream/*/vector.c` (1 occurrence(s))
+
+`1 << 31` on a signed int overflows (undefined). 1u gives the same bit pattern in the uint32_t target.
+
+```diff
+- 1 << (31 - (v1->value[i] % 32));
++ 1u << (31 - (v1->value[i] % 32));
+```
+
+### hqc-r1-signed-shift-repetition
+
+Crates: hqc1281, hqc1921, hqc2561, hqc2562, hqc2563
+
+File: `upstream/*/repetition.c` (1 occurrence(s))
+
+`1 << 31` on a signed int overflows (undefined). 1u gives the same bit pattern in the uint32_t target.
+
+```diff
+- 1 << (31 - (t % 32));
++ 1u << (31 - (t % 32));
+```
+
+### hqc-r1-u8-shift-repetition
+
+Crates: hqc1281, hqc1921, hqc2561, hqc2562, hqc2563
+
+File: `upstream/*/repetition.c` (1 occurrence(s))
+
+A uint8_t promoted to int and shifted left by 31 overflows (undefined). The uint32_t cast gives the same bits.
+
+```diff
+- v[j + i * 32] << (31 - j);
++ (uint32_t)v[j + i * 32] << (31 - j);
+```
+
+### hqc-r1-u8-shift-bch
+
+Crates: hqc1281, hqc1921, hqc2561, hqc2562, hqc2563
+
+File: `upstream/*/bch.c` (1 occurrence(s))
+
+A uint8_t promoted to int and shifted left by 31 overflows (undefined). The uint32_t cast gives the same bits.
+
+```diff
+- v[j + i * 32] << (31 - j);
++ (uint32_t)v[j + i * 32] << (31 - j);
+```
+
+### nist-randombytes
+
+Crates: kcl-akcn-mlwe
+
+File: `upstream/*/Reference_Implementation/kem/AKCN-MLWE/ref/rng.c` (1 occurrence(s))
+
+the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy source is used instead
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### nist-randombytes
+
+Crates: kcl-akcn-sec
+
+File: `upstream/*/Reference_Implementation/kem/AKCN-SEC/ref/rng.c` (1 occurrence(s))
+
+the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy source is used instead
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### okcn-rng-randombytes
+
+Crates: okcn-mlwe
+
+File: `upstream/*/Reference_Implementation/kem/OKCN-MLWE/ref/rng.c` (1 occurrence(s))
+
+rng.c (NIST AES-CTR-DRBG helper) defines seedexpander, which the scheme needs, and also randombytes, which shim.c already defines (routed to the caller's EntropySource, so every random byte comes from nextssl). Two definitions would not link. The patch only renames the unused upstream DRBG entry point; seedexpander and its AES code are untouched.
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ nextssl_unused_upstream_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### nist-randombytes
+
+Crates: okcn-sec
+
+File: `upstream/*/Reference_Implementation/kem/OKCN-SEC/ref/rng.c` (1 occurrence(s))
+
+the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy source is used instead
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### lac-select-192
+
+Crates: lac192
+
+File: `upstream/*/lac_param.h` (1 occurrence(s))
+
+lac_param.h hard-codes the parameter set by its selector line; this crate builds LAC192.
+
+```diff
+- #define LAC128
++ #define LAC192
+```
+
+### lac-select-256
+
+Crates: lac256
+
+File: `upstream/*/lac_param.h` (1 occurrence(s))
+
+lac_param.h hard-codes the parameter set by its selector line; this crate builds LAC256.
+
+```diff
+- #define LAC128
++ #define LAC256
+```
+
+### randombytes
+
+Crates: ledacrypt-kem-cpa-sl1-n0-2, ledacrypt-kem-cpa-sl1-n0-3, ledacrypt-kem-cpa-sl1-n0-4, ledacrypt-kem-cpa-sl3-n0-2, ledacrypt-kem-cpa-sl3-n0-3, ledacrypt-kem-cpa-sl3-n0-4, ledacrypt-kem-cpa-sl5-n0-2, ledacrypt-kem-cpa-sl5-n0-3, ledacrypt-kem-cpa-sl5-n0-4, ledacrypt-kem-lt-sl1-n0-2, ledacrypt-kem-lt-sl3-n0-2, ledacrypt-kem-lt-sl5-n0-2, ledacrypt-pkc-sl1-n0-2, ledacrypt-pkc-sl3-n0-2, ledacrypt-pkc-sl5-n0-2, ledakem-sl1-n0-2, ledakem-sl1-n0-3, ledakem-sl1-n0-4, ledakem-sl3-n0-2, ledakem-sl3-n0-3, ledakem-sl3-n0-4, ledakem-sl5-n0-2, ledakem-sl5-n0-3, ledakem-sl5-n0-4, ledapkc-sl1-n0-2, ledapkc-sl1-n0-3, ledapkc-sl1-n0-4, ledapkc-sl3-n0-2, ledapkc-sl3-n0-3, ledapkc-sl3-n0-4, ledapkc-sl5-n0-2, ledapkc-sl5-n0-3, ledapkc-sl5-n0-4
+
+File: `upstream/*/library/rng.c` (1 occurrence(s))
+
+the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy source is used instead
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### no-clock
+
+Crates: ledacrypt-kem-cpa-sl1-n0-2, ledacrypt-kem-cpa-sl1-n0-3, ledacrypt-kem-cpa-sl1-n0-4, ledacrypt-kem-cpa-sl3-n0-2, ledacrypt-kem-cpa-sl3-n0-3, ledacrypt-kem-cpa-sl3-n0-4, ledacrypt-kem-cpa-sl5-n0-2, ledacrypt-kem-cpa-sl5-n0-3, ledacrypt-kem-cpa-sl5-n0-4, ledacrypt-kem-lt-sl1-n0-2, ledacrypt-kem-lt-sl3-n0-2, ledacrypt-kem-lt-sl5-n0-2, ledacrypt-pkc-sl1-n0-2, ledacrypt-pkc-sl3-n0-2, ledacrypt-pkc-sl5-n0-2, ledakem-sl1-n0-2, ledakem-sl1-n0-3, ledakem-sl1-n0-4, ledakem-sl3-n0-2, ledakem-sl3-n0-3, ledakem-sl3-n0-4, ledakem-sl5-n0-2, ledakem-sl5-n0-3, ledakem-sl5-n0-4, ledapkc-sl1-n0-2, ledapkc-sl1-n0-3, ledapkc-sl1-n0-4, ledapkc-sl3-n0-2, ledapkc-sl3-n0-3, ledapkc-sl3-n0-4, ledapkc-sl5-n0-2, ledapkc-sl5-n0-3, ledapkc-sl5-n0-4
+
+File: `upstream/*/library/rng.c` (1 occurrence(s))
+
+clock_gettime() does not exist on Windows; the function seeding libc rand() from the clock is never called by the library and now aborts instead
+
+```diff
+-       clock_gettime(CLOCK_REALTIME, &seedValue);
++       abort();
 ```
 
 ### ntru-r2-rejection-hash-input
@@ -3115,9 +9433,48 @@ poly_S3_tobytes / poly_S3_frombytes pack NTRU_PACK_DEG = 700 trits five per byte
 +   i = NTRU_PACK_DEG/5 - (NTRU_PACK_DEG % 5 == 0);
 ```
 
+### nts-kem-win32-aligned-malloc-nrows
+
+Crates: nts-kem-12-64
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_12_64/matrix_ff2.c` (1 occurrence(s))
+
+matrix_ff2.c has a Windows-only branch (#if defined(_WIN32)) that reads M->rows, a member that does not exist (the struct field is `nrows`, which the POSIX branch uses): the upstream never compiled on Windows. The patch uses the real member name, the same value the POSIX branch passes to posix_memalign.
+
+```diff
+- if (!(M->v = _aligned_malloc(M->stride * M->rows, ALIGNMENT)))
++ if (!(M->v = _aligned_malloc(M->stride * M->nrows, ALIGNMENT)))
+```
+
+### nts-kem-win32-aligned-malloc-nrows
+
+Crates: nts-kem-13-136
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_136/matrix_ff2.c` (1 occurrence(s))
+
+matrix_ff2.c has a Windows-only branch (#if defined(_WIN32)) that reads M->rows, a member that does not exist (the struct field is `nrows`, which the POSIX branch uses): the upstream never compiled on Windows. The patch uses the real member name, the same value the POSIX branch passes to posix_memalign.
+
+```diff
+- if (!(M->v = _aligned_malloc(M->stride * M->rows, ALIGNMENT)))
++ if (!(M->v = _aligned_malloc(M->stride * M->nrows, ALIGNMENT)))
+```
+
+### nts-kem-win32-aligned-malloc-nrows
+
+Crates: nts-kem-13-80
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_80/matrix_ff2.c` (1 occurrence(s))
+
+matrix_ff2.c has a Windows-only branch (#if defined(_WIN32)) that reads M->rows, a member that does not exist (the struct field is `nrows`, which the POSIX branch uses): the upstream never compiled on Windows. The patch uses the real member name, the same value the POSIX branch passes to posix_memalign.
+
+```diff
+- if (!(M->v = _aligned_malloc(M->stride * M->rows, ALIGNMENT)))
++ if (!(M->v = _aligned_malloc(M->stride * M->nrows, ALIGNMENT)))
+```
+
 ### xkcp-no-misaligned-accesses
 
-Crates: threebears1248r2ccax, threebears624r2ccax, threebears936r2ccax, titaniumccatoy
+Crates: luov4849242, luov6468330, luov8086399, luov863256, luov890351, pqrsa15enc, pqrsa15kem, pqrsa15sign, pqrsa20enc, pqrsa20kem, pqrsa25enc, pqrsa25kem, r5n11pke0d, r5n13kem0d, r5n13pke0d, r5n13pke0smallct, r5n15kem0d, r5n15pke0d, r5nd0kem2iot, r5nd1kem4longkey, r5nd1kem5d, r5nd1pke5d, r5nd3kem5d, r5nd3pke0d, r5nd3pke5d, r5nd5kem5d, r5nd5pke0d, r5nd5pke5d, round5-r5n1-1kem-0d, round5-r5nd-1kem-0d, round5-r5nd-1pke-0d, round5-r5nd-3kem-0d, round5-r5nd-5kem-0d, threebears1248r2ccax, threebears624r2ccax, threebears936r2ccax, titaniumccahi, titaniumccalite, titaniumccamed, titaniumccastd, titaniumccasuper, titaniumccatoy
 
 File: `upstream/*/KeccakP-1600-opt64.c` (1 occurrence(s))
 
@@ -3130,7 +9487,7 @@ XKCP's KeccakP-1600-opt64.c reads input lanes as uint64_t at any address. The in
 
 ### xkcp-no-fast-loop-keccakf1600
 
-Crates: threebears1248r2ccax, threebears624r2ccax, threebears936r2ccax, titaniumccatoy
+Crates: luov4849242, luov6468330, luov8086399, luov863256, luov890351, pqrsa15enc, pqrsa15kem, pqrsa15sign, pqrsa20enc, pqrsa20kem, pqrsa25enc, pqrsa25kem, r5n11pke0d, r5n13kem0d, r5n13pke0d, r5n13pke0smallct, r5n15kem0d, r5n15pke0d, r5nd0kem2iot, r5nd1kem4longkey, r5nd1kem5d, r5nd1pke5d, r5nd3kem5d, r5nd3pke0d, r5nd3pke5d, r5nd5kem5d, r5nd5pke0d, r5nd5pke5d, round5-r5n1-1kem-0d, round5-r5nd-1kem-0d, round5-r5nd-1pke-0d, round5-r5nd-3kem-0d, round5-r5nd-5kem-0d, threebears1248r2ccax, threebears624r2ccax, threebears936r2ccax, titaniumccahi, titaniumccalite, titaniumccamed, titaniumccastd, titaniumccasuper, titaniumccatoy
 
 File: `upstream/*/KeccakP-1600-SnP.h` (1 occurrence(s))
 
@@ -3143,7 +9500,7 @@ File: `upstream/*/KeccakP-1600-SnP.h` (1 occurrence(s))
 
 ### xkcp-no-fast-loop-keccakp1600
 
-Crates: threebears1248r2ccax, threebears624r2ccax, threebears936r2ccax, titaniumccatoy
+Crates: luov4849242, luov6468330, luov8086399, luov863256, luov890351, pqrsa15enc, pqrsa15kem, pqrsa15sign, pqrsa20enc, pqrsa20kem, pqrsa25enc, pqrsa25kem, r5n11pke0d, r5n13kem0d, r5n13pke0d, r5n13pke0smallct, r5n15kem0d, r5n15pke0d, r5nd0kem2iot, r5nd1kem4longkey, r5nd1kem5d, r5nd1pke5d, r5nd3kem5d, r5nd3pke0d, r5nd3pke5d, r5nd5kem5d, r5nd5pke0d, r5nd5pke5d, round5-r5n1-1kem-0d, round5-r5nd-1kem-0d, round5-r5nd-1pke-0d, round5-r5nd-3kem-0d, round5-r5nd-5kem-0d, threebears1248r2ccax, threebears624r2ccax, threebears936r2ccax, titaniumccahi, titaniumccalite, titaniumccamed, titaniumccastd, titaniumccasuper, titaniumccatoy
 
 File: `upstream/*/KeccakP-1600-SnP.h` (1 occurrence(s))
 
@@ -3152,6 +9509,396 @@ File: `upstream/*/KeccakP-1600-SnP.h` (1 occurrence(s))
 ```diff
 - #define KeccakP1600_12rounds_FastLoop_supported
 + /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### remblem-no-immintrin
+
+Crates: r-emblem1056, r-emblem928
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+kem.c includes <immintrin.h> without using an intrinsic; the header does not exist on wasm/AArch64.
+
+```diff
+- #include <immintrin.h>
++ /* nextssl: unused x86 include removed */
+```
+
+### ramstake-binary-compare-e
+
+Crates: ramstakers216091, ramstakers756839
+
+File: `upstream/*/ramstake.c` (1 occurrence(s))
+
+ramstake_decaps decides whether the re-encapsulated ciphertext equals the received one with strncmp on the binary seed encoding and hash. strncmp stops at the first zero byte, so any change after a zero byte goes unnoticed: a modified ciphertext whose seed the Reed-Solomon decoder still recovers decapsulates to the original key (seen in the registry smoke test). memcmp compares all RAMSTAKE_SEEDENC_LENGTH and RAMSTAKE_SEED_LENGTH bytes, as the comment above the line says ("the entire recreated ciphertext").
+
+```diff
+- strncmp((const char *)rec.e, (const char *)c.e, RAMSTAKE_SEEDENC_LENGTH) == 0
++ memcmp(rec.e, c.e, RAMSTAKE_SEEDENC_LENGTH) == 0 /* nextssl: binary compare, see docs/UPSTREAM_CHANGES.md */
+```
+
+### ramstake-binary-compare-h
+
+Crates: ramstakers216091, ramstakers756839
+
+File: `upstream/*/ramstake.c` (1 occurrence(s))
+
+(see ramstake-binary-compare-e)
+
+```diff
+- strncmp((const char *)rec.h, (const char *)c.h, RAMSTAKE_SEED_LENGTH) == 0
++ memcmp(rec.h, c.h, RAMSTAKE_SEED_LENGTH) == 0 /* nextssl: binary compare */
+```
+
+### bsr
+
+Crates: rollo-i-128, rollo-i-192, rollo-i-256, rollo-ii-128, rollo-ii-192, rollo-ii-256, rqc-128, rqc-192, rqc-256
+
+File: `upstream/*/rbc_elt.c` (1 occurrence(s))
+
+x86 inline assembly (bit scan reverse) replaced by the compiler builtin / intrinsic, so the code builds on every target
+
+```diff
+- __asm__ volatile("bsr %1,%0;" : "=r"(index) : "r"(e[0]));
++ index = ns_bsr64(e[0]);
+```
+
+### bsr
+
+Crates: rollo-i-128, rollo-i-192, rollo-i-256, rollo-ii-128, rollo-ii-192, rollo-ii-256, rqc-128, rqc-192, rqc-256
+
+File: `upstream/*/rbc_elt.c` (1 occurrence(s))
+
+x86 inline assembly (bit scan reverse) replaced by the compiler builtin / intrinsic, so the code builds on every target
+
+```diff
+- __asm__ volatile("bsr %1,%0;" : "=r"(index) : "r"(e[1]));
++ index = ns_bsr64(e[1]);
+```
+
+### static-init-flag
+
+Crates: rollo-iii-128, rollo-iii-192, rollo-iii-256, rqc-128-r2-2019, rqc-192-r2-2019, rqc-256-r2-2019
+
+File: `upstream/*/ffi/ffi_field.cpp` (1 occurrence(s))
+
+ffi_field.cpp defines a global `int init` as a once-flag; the symbol-rename macro for it would also rewrite the NTL member functions named init (GF2E::init). Nothing outside the file uses it, so it becomes file-local
+
+```diff
+- int init = 0;
++ static int init = 0;
+```
+
+### r5-memory-inline-static
+
+Crates: r5n11pke0d, r5n13kem0d, r5n13pke0d, r5n13pke0smallct, r5n15kem0d, r5n15pke0d, r5nd0kem2iot, r5nd1kem4longkey, r5nd1kem5d, r5nd1pke5d, r5nd3kem5d, r5nd3pke0d, r5nd3pke5d, r5nd5kem5d, r5nd5pke0d, r5nd5pke5d, round5-r5n1-1kem-0d, round5-r5nd-1kem-0d, round5-r5nd-1pke-0d, round5-r5nd-3kem-0d, round5-r5nd-5kem-0d
+
+File: `upstream/*/r5_memory.h` (1 occurrence(s))
+
+r5_memory.h defines checked_malloc/calloc/realloc as plain `inline` (C99: no external definition in a header-only TU; r5_memory.c adds one through an extern redeclaration) and then redefines each name as a function-like macro that adds __FILE__/__LINE__. NextSSL renames every global with a prefix macro, and the function-like macro replaces that prefix macro, so callers reference the unprefixed name while the definition carries the prefix (implicit declaration, link error). `static inline` gives each file its own copy under the plain name: no global symbol, nothing to rename. Same code.
+
+```diff
+- inline void *checked_malloc(
++ static inline void *checked_malloc(
+```
+
+### r5-memory-inline-static-calloc
+
+Crates: r5n11pke0d, r5n13kem0d, r5n13pke0d, r5n13pke0smallct, r5n15kem0d, r5n15pke0d, r5nd0kem2iot, r5nd1kem4longkey, r5nd1kem5d, r5nd1pke5d, r5nd3kem5d, r5nd3pke0d, r5nd3pke5d, r5nd5kem5d, r5nd5pke0d, r5nd5pke5d, round5-r5n1-1kem-0d, round5-r5nd-1kem-0d, round5-r5nd-1pke-0d, round5-r5nd-3kem-0d, round5-r5nd-5kem-0d
+
+File: `upstream/*/r5_memory.h` (1 occurrence(s))
+
+(see r5-memory-inline-static)
+
+```diff
+- inline void *checked_calloc(
++ static inline void *checked_calloc(
+```
+
+### r5-memory-inline-static-realloc
+
+Crates: r5n11pke0d, r5n13kem0d, r5n13pke0d, r5n13pke0smallct, r5n15kem0d, r5n15pke0d, r5nd0kem2iot, r5nd1kem4longkey, r5nd1kem5d, r5nd1pke5d, r5nd3kem5d, r5nd3pke0d, r5nd3pke5d, r5nd5kem5d, r5nd5pke0d, r5nd5pke5d, round5-r5n1-1kem-0d, round5-r5nd-1kem-0d, round5-r5nd-1pke-0d, round5-r5nd-3kem-0d, round5-r5nd-5kem-0d
+
+File: `upstream/*/r5_memory.h` (1 occurrence(s))
+
+(see r5-memory-inline-static)
+
+```diff
+- inline void *checked_realloc(
++ static inline void *checked_realloc(
+```
+
+### r5-implicit-rejection-mask
+
+Crates: r5n11pke0d, r5n13kem0d, r5n13pke0d, r5n13pke0smallct, r5n15kem0d, r5n15pke0d, r5nd0kem2iot, r5nd1kem4longkey, r5nd1kem5d, r5nd1pke5d, r5nd3kem5d, r5nd3pke0d, r5nd3pke5d, r5nd5kem5d, r5nd5pke0d, r5nd5pke5d, round5-r5n1-1kem-0d, round5-r5nd-1kem-0d, round5-r5nd-1pke-0d, round5-r5nd-3kem-0d, round5-r5nd-5kem-0d
+
+File: `upstream/*/r5_memory.c` (1 occurrence(s))
+
+conditional_constant_time_memcpy() turns the CCA re-encryption check result into a byte mask with `(unsigned char) (-(flag | -flag) >> 7)`. flag is promoted to int, so for every non-zero flag the shift gives 0 (or 1 for flag 0x80), never 0xff: the decapsulation never replaces L' with y, and a tampered ciphertext that still decrypts to the same m' yields the original key (registry smoke: a flipped ciphertext decrypted to the original). The patch computes the documented 0x00/0xff mask in unsigned arithmetic, still branch-free. Valid ciphertexts (all KATs) give the same output as before; only the implicit-rejection path changes, to what the spec requires.
+
+```diff
+- flag = (unsigned char) (-(flag | -flag) >> 7); // Force flag into 0x00 or 0xff
++ flag = (unsigned char) (0u - (((unsigned) flag | (0u - (unsigned) flag)) >> 31)); // nextssl: 0x00 or 0xff, see docs/UPSTREAM_CHANGES.md
+```
+
+### bsr
+
+Crates: rqc-192, rqc-256
+
+File: `upstream/*/rbc_elt.c` (1 occurrence(s))
+
+x86 inline assembly (bit scan reverse) replaced by the compiler builtin / intrinsic, so the code builds on every target
+
+```diff
+- __asm__ volatile("bsr %1,%0;" : "=r"(index) : "r"(e[2]));
++ index = ns_bsr64(e[2]);
+```
+
+### saber-r3-firesaber-r3-security-level
+
+Crates: firesaber-r3
+
+File: `upstream/SABER_params.h` (1 occurrence(s))
+
+The Round 3 reference code selects the security level by editing one line of SABER_params.h (its own comment: "Change this for different security strengths"). One package ships three levels (Saber, LightSaber, FireSaber) with one source tree, so each crate sets SABER_L in a build-time copy; upstream/ on disk stays verbatim. This is exactly the edit the authors prescribe; no other line changes.
+
+```diff
+- #define SABER_L 3 /* Saber */
++ #define SABER_L 4 /* FireSaber */
+```
+
+### saber-r3-lightsaber-r3-security-level
+
+Crates: lightsaber-r3
+
+File: `upstream/SABER_params.h` (1 occurrence(s))
+
+The Round 3 reference code selects the security level by editing one line of SABER_params.h (its own comment: "Change this for different security strengths"). One package ships three levels (Saber, LightSaber, FireSaber) with one source tree, so each crate sets SABER_L in a build-time copy; upstream/ on disk stays verbatim. This is exactly the edit the authors prescribe; no other line changes.
+
+```diff
+- #define SABER_L 3 /* Saber */
++ #define SABER_L 2 /* LightSaber */
+```
+
+### threebears-no-weak-symbols
+
+Crates: threebears-babybear-r1, threebears-babybear-r2
+
+File: `upstream/*/BabyBear/common.h` (1 occurrence(s))
+
+ThreeBears marks ring.c (contract, expand, mac, canon) and secure_bzero as WEAK so that a vendor assembly file can replace them. Every symbol of ring.o is then weak, and a static archive does not extract an object that only weak references need: the weak calls stay unresolved (null) and the first keygen jumps to a bogus address (SIGSEGV). Making them ordinary strong symbols links the portable C definitions in; no value changes.
+
+```diff
+- #define WEAK INTERNAL __attribute__((weak))
++ #define WEAK INTERNAL /* nextssl: strong symbols, see upstream.patches */
+```
+
+### threebears-no-weak-symbols
+
+Crates: threebears-babybearephem-r1, threebears-babybearephem-r2
+
+File: `upstream/*/BabyBearEphem/common.h` (1 occurrence(s))
+
+ThreeBears marks ring.c (contract, expand, mac, canon) and secure_bzero as WEAK so that a vendor assembly file can replace them. Every symbol of ring.o is then weak, and a static archive does not extract an object that only weak references need: the weak calls stay unresolved (null) and the first keygen jumps to a bogus address (SIGSEGV). Making them ordinary strong symbols links the portable C definitions in; no value changes.
+
+```diff
+- #define WEAK INTERNAL __attribute__((weak))
++ #define WEAK INTERNAL /* nextssl: strong symbols, see upstream.patches */
+```
+
+### threebears-no-weak-symbols
+
+Crates: threebears-mamabear-r1, threebears-mamabear-r2
+
+File: `upstream/*/MamaBear/common.h` (1 occurrence(s))
+
+ThreeBears marks ring.c (contract, expand, mac, canon) and secure_bzero as WEAK so that a vendor assembly file can replace them. Every symbol of ring.o is then weak, and a static archive does not extract an object that only weak references need: the weak calls stay unresolved (null) and the first keygen jumps to a bogus address (SIGSEGV). Making them ordinary strong symbols links the portable C definitions in; no value changes.
+
+```diff
+- #define WEAK INTERNAL __attribute__((weak))
++ #define WEAK INTERNAL /* nextssl: strong symbols, see upstream.patches */
+```
+
+### threebears-no-weak-symbols
+
+Crates: threebears-mamabearephem-r1, threebears-mamabearephem-r2
+
+File: `upstream/*/MamaBearEphem/common.h` (1 occurrence(s))
+
+ThreeBears marks ring.c (contract, expand, mac, canon) and secure_bzero as WEAK so that a vendor assembly file can replace them. Every symbol of ring.o is then weak, and a static archive does not extract an object that only weak references need: the weak calls stay unresolved (null) and the first keygen jumps to a bogus address (SIGSEGV). Making them ordinary strong symbols links the portable C definitions in; no value changes.
+
+```diff
+- #define WEAK INTERNAL __attribute__((weak))
++ #define WEAK INTERNAL /* nextssl: strong symbols, see upstream.patches */
+```
+
+### threebears-no-weak-symbols
+
+Crates: threebears-papabear-r1, threebears-papabear-r2
+
+File: `upstream/*/PapaBear/common.h` (1 occurrence(s))
+
+ThreeBears marks ring.c (contract, expand, mac, canon) and secure_bzero as WEAK so that a vendor assembly file can replace them. Every symbol of ring.o is then weak, and a static archive does not extract an object that only weak references need: the weak calls stay unresolved (null) and the first keygen jumps to a bogus address (SIGSEGV). Making them ordinary strong symbols links the portable C definitions in; no value changes.
+
+```diff
+- #define WEAK INTERNAL __attribute__((weak))
++ #define WEAK INTERNAL /* nextssl: strong symbols, see upstream.patches */
+```
+
+### threebears-no-weak-symbols
+
+Crates: threebears-papabearephem-r1, threebears-papabearephem-r2
+
+File: `upstream/*/PapaBearEphem/common.h` (1 occurrence(s))
+
+ThreeBears marks ring.c (contract, expand, mac, canon) and secure_bzero as WEAK so that a vendor assembly file can replace them. Every symbol of ring.o is then weak, and a static archive does not extract an object that only weak references need: the weak calls stay unresolved (null) and the first keygen jumps to a bogus address (SIGSEGV). Making them ordinary strong symbols links the portable C definitions in; no value changes.
+
+```diff
+- #define WEAK INTERNAL __attribute__((weak))
++ #define WEAK INTERNAL /* nextssl: strong symbols, see upstream.patches */
+```
+
+### tiger192-kem-dec-missing-decryption
+
+Crates: tiger-kem-192
+
+File: `upstream/*/TIGER_CCAKEM.c` (1 occurrence(s))
+
+KEM_dec never calls Decryption(), so delta_hat stays all-zero, the re-encryption never matches and every decapsulation returns the implicit-rejection key. TIGER128/TIGER256 call Decryption(delta_hat, c, sk_CPA) right after reading u; the same line is restored here.
+
+```diff
+- memcpy(u, sk+LWE_N, MESSAGE_LEN);
++ memcpy(u, sk+LWE_N, MESSAGE_LEN); Decryption(delta_hat, c, sk_CPA); /* nextssl: missing upstream, as in TIGER128 */
+```
+
+### tiger256-kem-dec-missing-sk-copy
+
+Crates: tiger-kem-256
+
+File: `upstream/*/TIGER_CCAKEM.c` (1 occurrence(s))
+
+KEM_dec passes sk_CPA to Decryption() without ever filling it (uninitialised stack array): decapsulation decrypts with garbage and always takes the implicit-rejection branch. TIGER128/TIGER192 copy the first LWE_N bytes of sk into sk_CPA first; the same line is restored here.
+
+```diff
+- memcpy(u, sk+LWE_N, MESSAGE_LEN);
++ memcpy(sk_CPA, sk, LWE_N); /* nextssl: missing upstream, as in TIGER128 */ memcpy(u, sk+LWE_N, MESSAGE_LEN);
+```
+
+### qbatch-vla
+
+Crates: ctidh-1024, ctidh-2048, ctidh-511, ctidh-512
+
+File: `upstream/*/mont.c` (1 occurrence(s))
+
+zero-length variable length array when Plen is 0 (undefined behaviour, found by UBSan); never accessed
+
+```diff
+-     proj Qbatch[Plen];
++     proj Qbatch[Plen > 0 ? Plen : 1];
+```
+
+### psum-vla
+
+Crates: ctidh-1024, ctidh-2048, ctidh-511, ctidh-512
+
+File: `upstream/*/mont.c` (1 occurrence(s))
+
+zero-length variable length array when Plen is 0 (undefined behaviour, found by UBSan); never accessed
+
+```diff
+-     fp Psum[Plen], Pdif[Plen];
++     fp Psum[Plen > 0 ? Plen : 1], Pdif[Plen > 0 ? Plen : 1];
+```
+
+### smu-x86-name
+
+Crates: k277taa
+
+File: `upstream/*/smu.h` (1 occurrence(s))
+
+the x86-64 assembly macro is used only on x86-64; compat/ns_smu.h selects it or the C version
+
+```diff
+- #define smu_sum_192(c0, c1, c2, a0, a1, a2)\
++ #define ns_x86_smu_sum_192(c0, c1, c2, a0, a1, a2)\
+```
+
+### smu-x86-name
+
+Crates: k298
+
+File: `upstream/*/smu.h` (1 occurrence(s))
+
+the x86-64 assembly macro is used only on x86-64; compat/ns_smu.h selects it or the C version
+
+```diff
+- #define smu_sum_128(c0, c1, a0, a1)\
++ #define ns_x86_smu_sum_128(c0, c1, a0, a1)\
+```
+
+### pc1-drop-file-tool-main
+
+Crates: pc1-128
+
+File: `upstream/pc1cod128.c` (1 occurrence(s))
+
+pc1cod128.c is a file-encryption program: main() reads a password with gets() (removed from C11), opens in.bin/out.bin and calls fin(), which exits. Only the cipher functions assemble() and code() are wanted. The patch makes main() a static, never called function, so no object code and no libc reference (fopen, gets, printf, strcpy) is emitted for it; no code or value changes.
+
+```diff
+- main()
++ static int pc1_file_tool_unused(void)
+```
+
+### pc1-fin-no-exit
+
+Crates: pc1-128
+
+File: `upstream/pc1cod128.c` (1 occurrence(s))
+
+fin() erases the cipher variables and then calls exit(0), which would end the host process. The patch drops only the exit(0) call; the erasing stays, and the shim calls fin() as the wipe step after each message.
+
+```diff
+- exit(0);
++ ;
+```
+
+### pc1-drop-dos-eof-char
+
+Crates: pc1-128
+
+File: `upstream/pc1cod128.c` (1 occurrence(s))
+
+pc1cod128.c ends with a DOS end-of-file marker byte (0x1A, Ctrl-Z) after its last line. It is not valid C: GCC reports "stray  in program", clang "expected identifier". The patch deletes only that one byte; no code or value changes.
+
+```diff
+- 
++ 
+```
+
+### pc1-drop-file-tool-main
+
+Crates: pc1-256
+
+File: `upstream/pc1cod.c` (1 occurrence(s))
+
+pc1cod.c is a file-encryption program: main() reads a password with gets() (removed from C11), opens in.bin/out.bin and calls fin(), which exits. Only the cipher functions assemble() and code() are wanted. The patch makes main() a static, never called function, so no object code and no libc reference (fopen, gets, printf, strcpy) is emitted for it; no code or value changes.
+
+```diff
+- main()
++ static int pc1_file_tool_unused(void)
+```
+
+### pc1-fin-no-exit
+
+Crates: pc1-256
+
+File: `upstream/pc1cod.c` (1 occurrence(s))
+
+fin() erases the cipher variables and then calls exit(0), which would end the host process. The patch drops only the exit(0) call; the erasing stays, and the shim calls fin() as the wipe step after each message.
+
+```diff
+- exit(0);
++ ;
 ```
 
 ### compact-lwe-sk-gen-init-secret-mpz
@@ -3362,6 +10109,279 @@ crypto_encrypt_open freed the parsed struct SK without clearing its mpz fields (
 + 	{ int cj, ci; mpz_clear(sk->wPos); mpz_clear(sk->wNeg); mpz_clear(sk->p); mpz_clear(sk->q); mpz_clear(sk->r); mpz_clear(sk->t); mpz_clear(sk->bv); mpz_clear(sk->ckInv); for(cj=0; cj<F; cj++){ mpz_clear(sk->kInv[cj]); mpz_clear(sk->k[cj]); mpz_clear(sk->ck[cj]); for(ci=0; ci<sk->n; ci++) mpz_clear(sk->s[cj][ci]); } } free(sk);
 ```
 
+### guessagain-missing-library-error
+
+Crates: guessagain-pke-r1
+
+File: `upstream/encrypt.c` (1 occurrence(s))
+
+crypto_encrypt reads the precomputed random-walk libraries libraryF.bin and libraryG.bin from the current directory; no upstream function creates them (createLibrary is never called) and fread on the NULL handle crashed. A missing file is now an explicit error (-1) instead of a crash; nothing else changes.
+
+```diff
+- libG = fopen("libraryG.bin","rb");
++ libG = fopen("libraryG.bin","rb"); if (libF == NULL || libG == NULL) { if (libF) fclose(libF); if (libG) fclose(libG); free(libFStart); free(libFEnd); free(libGStart); free(libGEnd); return -1; } /* nextssl: a missing library file is an error */
+```
+
+### cast
+
+Crates: 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
+
+File: `upstream/*/bqas.h` (1 occurrence(s))
+
+clang rejects the array-pointer declaration inside this template; the same pointer through a typedef
+
+```diff
+- gf<p> (*mat_)[MLPS<p,n,n>::N * 8][8] = (gf<p> (*)[MLPS<p,n,n>::N * 8][8]) mat->l;
++ typedef gf<p> ns_mat_t[MLPS<p,n,n>::N * 8][8]; ns_mat_t *mat_ = reinterpret_cast<ns_mat_t *>(mat->l);
+```
+
+### cast
+
+Crates: 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
+
+File: `upstream/*/bqas.h` (1 occurrence(s))
+
+clang rejects the array-pointer declaration inside this template; the same pointer through a typedef
+
+```diff
+- gf<p> (*inv_)[MLPS<p,n,n>::N * 8][8] = (gf<p> (*)[MLPS<p,n,n>::N * 8][8]) inv->l;
++ typedef gf<p> ns_inv_t[MLPS<p,n,n>::N * 8][8]; ns_inv_t *inv_ = reinterpret_cast<ns_inv_t *>(inv->l);
+```
+
+### cast
+
+Crates: 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
+
+File: `upstream/*/bqas.h` (1 occurrence(s))
+
+clang rejects the array-pointer declaration inside this template; the same pointer through a typedef
+
+```diff
+- short (*mat_)[MLPS<p,m,n>::N * 8][8] = (short (*)[MLPS<p,m,n>::N * 8][8])this->l;
++ typedef short ns_mat_t[MLPS<p,m,n>::N * 8][8]; ns_mat_t *mat_ = reinterpret_cast<ns_mat_t *>(this->l);
+```
+
+### div31
+
+Crates: 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
+
+File: `upstream/*/conversion.h` (1 occurrence(s))
+
+x86-64 inline assembly (division by 31) replaced by the C division of compat/nextssl_pre.h, so the code builds on every target
+
+```diff
+- #define div31_r(x,rr)
++ #define ns_unused_div31_r(x,rr)
+```
+
+### kindi-decrypt-marker-bound
+
+Crates: kindi-256-3-4-2-pke-r1
+
+File: `upstream/*/KINDI-256-3-4-2/core.c` (1 occurrence(s))
+
+kindi_cpa_decrypt scans down for the 0x80 end marker with no lower bound; a ciphertext that decodes to a block without 0x80 drives index below 0 (out-of-bounds read, then memcpy with a negative length). The scan stops at index 0 and a missing marker reports *mlen = ~0, which the caller rejects as a decryption failure.
+
+```diff
+- 	while (message_padded[index] != 0x80)
++ 	while (index >= 0 && message_padded[index] != 0x80) /* nextssl: bounded, see upstream.patches */
+```
+
+### kindi-decrypt-missing-marker
+
+Crates: kindi-256-3-4-2-pke-r1
+
+File: `upstream/*/KINDI-256-3-4-2/core.c` (1 occurrence(s))
+
+(see kindi-decrypt-marker-bound)
+
+```diff
+- 	memcpy(message_out, message_padded, index);
++ 	if (index < 0) *mlen = ~0ULL; else memcpy(message_out, message_padded, index); /* nextssl: see upstream.patches */
+```
+
+### kindi-decrypt-marker-bound
+
+Crates: kindi-256-5-2-2-pke-r1
+
+File: `upstream/*/KINDI-256-5-2-2/core.c` (1 occurrence(s))
+
+kindi_cpa_decrypt scans down for the 0x80 end marker with no lower bound; a ciphertext that decodes to a block without 0x80 drives index below 0 (out-of-bounds read, then memcpy with a negative length). The scan stops at index 0 and a missing marker reports *mlen = ~0, which the caller rejects as a decryption failure.
+
+```diff
+- 	while (message_padded[index] != 0x80)
++ 	while (index >= 0 && message_padded[index] != 0x80) /* nextssl: bounded, see upstream.patches */
+```
+
+### kindi-decrypt-missing-marker
+
+Crates: kindi-256-5-2-2-pke-r1
+
+File: `upstream/*/KINDI-256-5-2-2/core.c` (1 occurrence(s))
+
+(see kindi-decrypt-marker-bound)
+
+```diff
+- 	memcpy(message_out, message_padded, index);
++ 	if (index < 0) *mlen = ~0ULL; else memcpy(message_out, message_padded, index); /* nextssl: see upstream.patches */
+```
+
+### kindi-decrypt-marker-bound
+
+Crates: kindi-512-2-2-2-pke-r1
+
+File: `upstream/*/KINDI-512-2-2-2/core.c` (1 occurrence(s))
+
+kindi_cpa_decrypt scans down for the 0x80 end marker with no lower bound; a ciphertext that decodes to a block without 0x80 drives index below 0 (out-of-bounds read, then memcpy with a negative length). The scan stops at index 0 and a missing marker reports *mlen = ~0, which the caller rejects as a decryption failure.
+
+```diff
+- 	while (message_padded[index] != 0x80)
++ 	while (index >= 0 && message_padded[index] != 0x80) /* nextssl: bounded, see upstream.patches */
+```
+
+### kindi-decrypt-missing-marker
+
+Crates: kindi-512-2-2-2-pke-r1
+
+File: `upstream/*/KINDI-512-2-2-2/core.c` (1 occurrence(s))
+
+(see kindi-decrypt-marker-bound)
+
+```diff
+- 	memcpy(message_out, message_padded, index);
++ 	if (index < 0) *mlen = ~0ULL; else memcpy(message_out, message_padded, index); /* nextssl: see upstream.patches */
+```
+
+### kindi-decrypt-marker-bound
+
+Crates: kindi-512-2-4-1-pke-r1
+
+File: `upstream/*/KINDI-512-2-4-1/core.c` (1 occurrence(s))
+
+kindi_cpa_decrypt scans down for the 0x80 end marker with no lower bound; a ciphertext that decodes to a block without 0x80 drives index below 0 (out-of-bounds read, then memcpy with a negative length). The scan stops at index 0 and a missing marker reports *mlen = ~0, which the caller rejects as a decryption failure.
+
+```diff
+- 	while (message_padded[index] != 0x80)
++ 	while (index >= 0 && message_padded[index] != 0x80) /* nextssl: bounded, see upstream.patches */
+```
+
+### kindi-decrypt-missing-marker
+
+Crates: kindi-512-2-4-1-pke-r1
+
+File: `upstream/*/KINDI-512-2-4-1/core.c` (1 occurrence(s))
+
+(see kindi-decrypt-marker-bound)
+
+```diff
+- 	memcpy(message_out, message_padded, index);
++ 	if (index < 0) *mlen = ~0ULL; else memcpy(message_out, message_padded, index); /* nextssl: see upstream.patches */
+```
+
+### kindi-decrypt-marker-bound
+
+Crates: kindi-512-3-2-1-pke-r1
+
+File: `upstream/*/KINDI-512-3-2-1/core.c` (1 occurrence(s))
+
+kindi_cpa_decrypt scans down for the 0x80 end marker with no lower bound; a ciphertext that decodes to a block without 0x80 drives index below 0 (out-of-bounds read, then memcpy with a negative length). The scan stops at index 0 and a missing marker reports *mlen = ~0, which the caller rejects as a decryption failure.
+
+```diff
+- 	while (message_padded[index] != 0x80)
++ 	while (index >= 0 && message_padded[index] != 0x80) /* nextssl: bounded, see upstream.patches */
+```
+
+### kindi-decrypt-missing-marker
+
+Crates: kindi-512-3-2-1-pke-r1
+
+File: `upstream/*/KINDI-512-3-2-1/core.c` (1 occurrence(s))
+
+(see kindi-decrypt-marker-bound)
+
+```diff
+- 	memcpy(message_out, message_padded, index);
++ 	if (index < 0) *mlen = ~0ULL; else memcpy(message_out, message_padded, index); /* nextssl: see upstream.patches */
+```
+
+### ledapkc-decrypt-checks-error-weight
+
+Crates: ledapkc-sl1-n0-2, ledapkc-sl1-n0-3, ledapkc-sl1-n0-4, ledapkc-sl3-n0-2, ledapkc-sl3-n0-3, ledapkc-sl3-n0-4, ledapkc-sl5-n0-2, ledapkc-sl5-n0-3, ledapkc-sl5-n0-4
+
+File: `upstream/*/library/mceliece_cca2_decrypt.c` (1 occurrence(s))
+
+decrypt_Kobara_Imai() feeds the decoded error vector to constant_weight_to_binary_approximate(), which assert()s that it has exactly NUM_ERRORS_T ones. A tampered ciphertext can decode "successfully" (bf_decoding ok) to a vector of another weight, so the assert aborts the whole process (remote crash by chosen ciphertext). The weight is checked first and a wrong one is a normal decryption failure (return 0); valid ciphertexts are unchanged.
+
+```diff
+-    constant_weight_to_binary_approximate(yBuffer, err);
++    { unsigned nsl_w = 0; for (unsigned nsl_i = 0; nsl_i < N0*P; nsl_i++) nsl_w += (unsigned)gf2x_get_coeff(err + (nsl_i / P) * NUM_DIGITS_GF2X_ELEMENT, nsl_i % P); if (nsl_w != NUM_ERRORS_T) return 0; } constant_weight_to_binary_approximate(yBuffer, err);
+```
+
+### gf-table-macros
+
+Crates: mceliece-pke
+
+File: `upstream/*/gf.h` (1 occurrence(s))
+
+two unused function-like macros named like the tables undo the symbol rename of the tables
+
+```diff
+- #define gf_exp(i) gf_exp[i] /* alpha^i */
++ /* nextssl: gf_exp(i) removed, unused */
+```
+
+### gf-table-macros
+
+Crates: mceliece-pke
+
+File: `upstream/*/gf.h` (1 occurrence(s))
+
+(see above)
+
+```diff
+- #define gf_log(x) gf_log[x] /* retourne i si x=alpha^i */
++ /* nextssl: gf_log(x) removed, unused */
+```
+
+### mceliece-pke-length-check
+
+Crates: mceliece-pke
+
+File: `upstream/*/decrypt.c` (1 occurrence(s))
+
+shortplaintext copies *mlen bytes, a length read from the decrypted block, into a SHORTPLAINTEXT_BYTES buffer; for a corrupted ciphertext the length is garbage and the copy overflows the stack. A length above SHORTPLAINTEXT_BYTES (never produced by encrypt) is rejected.
+
+```diff
+-   memcpy(m,m1+LENGTH_BYTES,*mlen);
++   if (*mlen > SHORTPLAINTEXT_BYTES) { sk_free(); return -1; } /* nextssl: see upstream.patches */ memcpy(m,m1+LENGTH_BYTES,*mlen);
+```
+
+### zero-extract
+
+Crates: catfish
+
+File: `upstream/KeccakF-1600-reference.c` (1 occurrence(s))
+
+the sponge asks for zero lanes with a null output pointer, which memcpy does not allow (traps in the sanitizer build)
+
+```diff
+- memcpy(data, state, laneCount*8);
++ if (laneCount) memcpy(data, state, laneCount*8);
+```
+
+### int-shift
+
+Crates: catfish
+
+File: `upstream/catfish.c` (1 occurrence(s))
+
+an int is shifted by up to 56 places (undefined, and on x86 the result disagrees with the package test vectors); the byte is widened to 64 bits first, as the Python reference computes it
+
+```diff
+- res += str[i] << (8 * i);
++ res += (uint64_t)str[i] << (8 * i);
+```
+
 ### lanarea-rotate-count-mask
 
 Crates: lanarea-phc
@@ -3373,6 +10393,162 @@ UBSan: ROL/ROR compute value << (sizeof(value)*8 - (shift % sizeof(value))); whe
 ```diff
 - (sizeof(value) * 8 - (shift % sizeof(value)))
 + ((sizeof(value) * 8 - (shift % sizeof(value))) & (sizeof(value) * 8 - 1))
+```
+
+### makwa-hmac-ctx-heap-a
+
+Crates: makwa
+
+File: `upstream/*/makwa.c` (1 occurrence(s))
+
+OpenSSL 3 style HMAC_CTX is opaque (nextssl-ossl-min); makwa_kdf declared it on the stack (OpenSSL 1.0). Heap context instead; every use below follows.
+
+```diff
+- HMAC_CTX hc;
++ HMAC_CTX *hc;
+```
+
+### makwa-hmac-ctx-heap-b
+
+Crates: makwa
+
+File: `upstream/*/makwa.c` (1 occurrence(s))
+
+(see makwa-hmac-ctx-heap-a) the 1.0 HMAC_CTX_init call is dropped; the context is allocated just before its first use, after the argument checks, so those early returns leak nothing.
+
+```diff
+- HMAC_CTX_init(&hc);
++ hc = NULL;
+```
+
+### makwa-hmac-ctx-heap-c
+
+Crates: makwa
+
+File: `upstream/*/makwa.c` (1 occurrence(s))
+
+(see makwa-hmac-ctx-heap-a) allocation, failure is an explicit MAKWA_NOMEM.
+
+```diff
+- HMAC_Init_ex(&hc, K, r, mdf, NULL);
++ if ((hc = HMAC_CTX_new()) == NULL) { return MAKWA_NOMEM; } HMAC_Init_ex(hc, K, r, mdf, NULL);
+```
+
+### makwa-hmac-ctx-heap-d
+
+Crates: makwa
+
+File: `upstream/*/makwa.c` (18 occurrence(s))
+
+(see makwa-hmac-ctx-heap-a) the remaining HMAC_Init_ex/HMAC_Update/HMAC_Final calls take the pointer (18 calls).
+
+```diff
+- (&hc,
++ (hc,
+```
+
+### makwa-hmac-ctx-heap-e
+
+Crates: makwa
+
+File: `upstream/*/makwa.c` (1 occurrence(s))
+
+(see makwa-hmac-ctx-heap-a) HMAC_CTX_cleanup of the 1.0 API is HMAC_CTX_free of the heap context.
+
+```diff
+- HMAC_CTX_cleanup(&hc);
++ HMAC_CTX_free(hc);
+```
+
+### rig-rig-h-1
+
+Crates: rig-v1-0-phc
+
+File: `upstream/rig.h` (1 occurrence(s))
+
+a Windows path separator in an #include does not resolve on Linux/macOS/wasm (and works the same on Windows).
+
+```diff
+- #include "BLAKE\blake2.h"
++ #include "BLAKE/blake2.h"
+```
+
+### rig-rig-h-2
+
+Crates: rig-v1-0-phc
+
+File: `upstream/rig.h` (1 occurrence(s))
+
+`__int32` is an MSVC-only type name; uint32_t (already included) is the same type.
+
+```diff
+- typedef unsigned __int32 u32;
++ typedef uint32_t u32;
+```
+
+### rig-rig-h-3
+
+Crates: rig-v1-0-phc
+
+File: `upstream/rig.h` (1 occurrence(s))
+
+`__int64` is an MSVC-only type name; uint64_t (already included) is the same type.
+
+```diff
+- typedef unsigned __int64 u64;
++ typedef uint64_t u64;
+```
+
+### rig-rig-h-4
+
+Crates: rig-v1-0-phc
+
+File: `upstream/rig.h` (1 occurrence(s))
+
+`register` is removed in C++17 (an error in current compilers); it only hints at storage.
+
+```diff
+- static u32 BitReverse32(register u32 x)
++ static u32 BitReverse32(u32 x)
+```
+
+### rig-rig-cpp-5
+
+Crates: rig-v1-0-phc
+
+File: `upstream/rig.cpp` (1 occurrence(s))
+
+<malloc.h> does not exist on macOS; malloc/free come from <stdlib.h>.
+
+```diff
+- #include <malloc.h>
++ #include <stdlib.h>
+```
+
+### rig-rig-cpp-6
+
+Crates: rig-v1-0-phc
+
+File: `upstream/rig.cpp` (1 occurrence(s))
+
+<memory.h> is a legacy alias of <string.h> (memcpy/memset) that is missing on some platforms.
+
+```diff
+- #include <memory.h>
++ #include <string.h>
+```
+
+### rig-blake2-align
+
+Crates: rig-v1-0-phc
+
+File: `upstream/*/blake2.h` (1 occurrence(s))
+
+GCC rejects arrays of the over-aligned BLAKE2 state in C++ (size is not a multiple of the alignment); the alignment only serves SIMD speed.
+
+```diff
+- #define ALIGN(x) __attribute__((aligned(x)))
++ #define ALIGN(x)
 ```
 
 ### turtle-vla-nonzero-L
@@ -3414,6 +10590,45 @@ Same pattern as the other turtle.c VLAs: turtle_inplace's `unsigned char tmp[sz]
 + 	unsigned char tmp[sz ? sz : 1];
 ```
 
+### twocats-blake2-ref-path-internal-h
+
+Crates: twocats
+
+File: `upstream/*/twocats-internal.h` (1 occurrence(s))
+
+TwoCats selects its BLAKE2 implementation with `#if defined(__AVX2__) || defined(__SSE2__)`, which is true on every x86-64 target, and then includes ../blake2-sse/, a directory that is not part of the package (only blake2-ref/ is). The patch takes the `#else` branch, the portable blake2-ref code that the package ships (same BLAKE2 output; SIMD only changes speed).
+
+```diff
+- #if defined(__AVX2__) || defined(__SSE2__)
++ #if 0 /* nextssl: portable blake2-ref path */
+```
+
+### twocats-blake2-ref-path-blake2b
+
+Crates: twocats
+
+File: `upstream/*/twocats-blake2b.c` (1 occurrence(s))
+
+TwoCats selects its BLAKE2 implementation with `#if defined(__AVX2__) || defined(__SSE2__)`, which is true on every x86-64 target, and then includes ../blake2-sse/, a directory that is not part of the package (only blake2-ref/ is). The patch takes the `#else` branch, the portable blake2-ref code that the package ships (same BLAKE2 output; SIMD only changes speed).
+
+```diff
+- #if defined(__AVX2__) || defined(__SSE2__)
++ #if 0 /* nextssl: portable blake2-ref path */
+```
+
+### twocats-blake2-ref-path-blake2s
+
+Crates: twocats
+
+File: `upstream/*/twocats-blake2s.c` (1 occurrence(s))
+
+TwoCats selects its BLAKE2 implementation with `#if defined(__AVX2__) || defined(__SSE2__)`, which is true on every x86-64 target, and then includes ../blake2-sse/, a directory that is not part of the package (only blake2-ref/ is). The patch takes the `#else` branch, the portable blake2-ref code that the package ships (same BLAKE2 output; SIMD only changes speed).
+
+```diff
+- #if defined(__AVX2__) || defined(__SSE2__)
++ #if 0 /* nextssl: portable blake2-ref path */
+```
+
 ### xkcp-no-misaligned-accesses
 
 Crates: aimer-l1-param1-r1, aimer-l1-param2-r1, aimer-l1-param3-r1
@@ -3451,6 +10666,227 @@ File: `upstream/*/shake/KeccakP-1600-SnP.h` (1 occurrence(s))
 ```diff
 - #define KeccakP1600_12rounds_FastLoop_supported
 + /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### alteq-rng-decl
+
+Crates: alteq-1fe, alteq-1lp, alteq-3fe, alteq-3lp, alteq-5fe, alteq-5lp
+
+File: `upstream/*/aes/aes256.h` (1 occurrence(s))
+
+randombytes is the caller's entropy (shim.c): the header declares its signature.
+
+```diff
+- randombytes(uint8_t *x, size_t xlen);
++ randombytes(unsigned char *x, unsigned long long xlen);
+```
+
+### alteq-rng-def
+
+Crates: alteq-1fe, alteq-1lp, alteq-3fe, alteq-3lp, alteq-5fe, alteq-5lp
+
+File: `upstream/*/aes/aes256.c` (1 occurrence(s))
+
+the AES-CTR DRBG version of randombytes of this file is not used.
+
+```diff
+- randombytes(uint8_t *x, size_t xlen)
++ ns_unused_randombytes(uint8_t *x, size_t xlen)
+```
+
+### eht-rng-init-rename
+
+Crates: ehtv3, ehtv3l1
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv3l1/rng.c` (1 occurrence(s))
+
+rng.c (NIST AES-CTR-DRBG helper) defines randombytes_init and randombytes. shim.c must define the public names so that random bytes come from the caller's EntropySource until the scheme seeds its deterministic DRBG (randombytes_init) and from that DRBG afterwards; shim.c then calls these renamed entry points. DRBG code and AES calls are untouched.
+
+```diff
+- randombytes_init(unsigned char *entropy_input,
++ nextssl_upstream_randombytes_init(unsigned char *entropy_input,
+```
+
+### eht-rng-randombytes-rename
+
+Crates: ehtv3, ehtv3l1
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv3l1/rng.c` (1 occurrence(s))
+
+see eht-rng-init-rename (randombytes -> nextssl_upstream_randombytes, called by shim.c once the DRBG is seeded).
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ nextssl_upstream_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### eht-rng-state-thread-local
+
+Crates: ehtv3, ehtv3l1
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv3l1/rng.c` (1 occurrence(s))
+
+the DRBG state is a plain global, so two threads signing at once would share (and corrupt) it and mix secret-derived streams. NS_DRBG_TLS (defined by the force-included preamble of build.rs) makes it per thread; shim.c wipes it after each call.
+
+```diff
+- AES256_CTR_DRBG_struct  DRBG_ctx;
++ NS_DRBG_TLS AES256_CTR_DRBG_struct  DRBG_ctx;
+```
+
+### eht-rng-init-rename
+
+Crates: ehtv3l3
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv3l3/rng.c` (1 occurrence(s))
+
+rng.c (NIST AES-CTR-DRBG helper) defines randombytes_init and randombytes. shim.c must define the public names so that random bytes come from the caller's EntropySource until the scheme seeds its deterministic DRBG (randombytes_init) and from that DRBG afterwards; shim.c then calls these renamed entry points. DRBG code and AES calls are untouched.
+
+```diff
+- randombytes_init(unsigned char *entropy_input,
++ nextssl_upstream_randombytes_init(unsigned char *entropy_input,
+```
+
+### eht-rng-randombytes-rename
+
+Crates: ehtv3l3
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv3l3/rng.c` (1 occurrence(s))
+
+see eht-rng-init-rename (randombytes -> nextssl_upstream_randombytes, called by shim.c once the DRBG is seeded).
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ nextssl_upstream_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### eht-rng-state-thread-local
+
+Crates: ehtv3l3
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv3l3/rng.c` (1 occurrence(s))
+
+the DRBG state is a plain global, so two threads signing at once would share (and corrupt) it and mix secret-derived streams. NS_DRBG_TLS (defined by the force-included preamble of build.rs) makes it per thread; shim.c wipes it after each call.
+
+```diff
+- AES256_CTR_DRBG_struct  DRBG_ctx;
++ NS_DRBG_TLS AES256_CTR_DRBG_struct  DRBG_ctx;
+```
+
+### eht-rng-init-rename
+
+Crates: ehtv3l5
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv3l5/rng.c` (1 occurrence(s))
+
+rng.c (NIST AES-CTR-DRBG helper) defines randombytes_init and randombytes. shim.c must define the public names so that random bytes come from the caller's EntropySource until the scheme seeds its deterministic DRBG (randombytes_init) and from that DRBG afterwards; shim.c then calls these renamed entry points. DRBG code and AES calls are untouched.
+
+```diff
+- randombytes_init(unsigned char *entropy_input,
++ nextssl_upstream_randombytes_init(unsigned char *entropy_input,
+```
+
+### eht-rng-randombytes-rename
+
+Crates: ehtv3l5
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv3l5/rng.c` (1 occurrence(s))
+
+see eht-rng-init-rename (randombytes -> nextssl_upstream_randombytes, called by shim.c once the DRBG is seeded).
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ nextssl_upstream_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### eht-rng-state-thread-local
+
+Crates: ehtv3l5
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv3l5/rng.c` (1 occurrence(s))
+
+the DRBG state is a plain global, so two threads signing at once would share (and corrupt) it and mix secret-derived streams. NS_DRBG_TLS (defined by the force-included preamble of build.rs) makes it per thread; shim.c wipes it after each call.
+
+```diff
+- AES256_CTR_DRBG_struct  DRBG_ctx;
++ NS_DRBG_TLS AES256_CTR_DRBG_struct  DRBG_ctx;
+```
+
+### eht-rng-init-rename
+
+Crates: ehtv4l1
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv4l1/rng.c` (1 occurrence(s))
+
+rng.c (NIST AES-CTR-DRBG helper) defines randombytes_init and randombytes. shim.c must define the public names so that random bytes come from the caller's EntropySource until the scheme seeds its deterministic DRBG (randombytes_init) and from that DRBG afterwards; shim.c then calls these renamed entry points. DRBG code and AES calls are untouched.
+
+```diff
+- randombytes_init(unsigned char *entropy_input,
++ nextssl_upstream_randombytes_init(unsigned char *entropy_input,
+```
+
+### eht-rng-randombytes-rename
+
+Crates: ehtv4l1
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv4l1/rng.c` (1 occurrence(s))
+
+see eht-rng-init-rename (randombytes -> nextssl_upstream_randombytes, called by shim.c once the DRBG is seeded).
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ nextssl_upstream_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### eht-rng-state-thread-local
+
+Crates: ehtv4l1
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv4l1/rng.c` (1 occurrence(s))
+
+the DRBG state is a plain global, so two threads signing at once would share (and corrupt) it and mix secret-derived streams. NS_DRBG_TLS (defined by the force-included preamble of build.rs) makes it per thread; shim.c wipes it after each call.
+
+```diff
+- AES256_CTR_DRBG_struct  DRBG_ctx;
++ NS_DRBG_TLS AES256_CTR_DRBG_struct  DRBG_ctx;
+```
+
+### eht-rng-init-rename
+
+Crates: ehtv4l5
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv4l5/rng.c` (1 occurrence(s))
+
+rng.c (NIST AES-CTR-DRBG helper) defines randombytes_init and randombytes. shim.c must define the public names so that random bytes come from the caller's EntropySource until the scheme seeds its deterministic DRBG (randombytes_init) and from that DRBG afterwards; shim.c then calls these renamed entry points. DRBG code and AES calls are untouched.
+
+```diff
+- randombytes_init(unsigned char *entropy_input,
++ nextssl_upstream_randombytes_init(unsigned char *entropy_input,
+```
+
+### eht-rng-randombytes-rename
+
+Crates: ehtv4l5
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv4l5/rng.c` (1 occurrence(s))
+
+see eht-rng-init-rename (randombytes -> nextssl_upstream_randombytes, called by shim.c once the DRBG is seeded).
+
+```diff
+- randombytes(unsigned char *x, unsigned long long xlen)
++ nextssl_upstream_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### eht-rng-state-thread-local
+
+Crates: ehtv4l5
+
+File: `upstream/*/Reference_Implementation/crypto_sign/ehtv4l5/rng.c` (1 occurrence(s))
+
+the DRBG state is a plain global, so two threads signing at once would share (and corrupt) it and mix secret-derived streams. NS_DRBG_TLS (defined by the force-included preamble of build.rs) makes it per thread; shim.c wipes it after each call.
+
+```diff
+- AES256_CTR_DRBG_struct  DRBG_ctx;
++ NS_DRBG_TLS AES256_CTR_DRBG_struct  DRBG_ctx;
 ```
 
 ### xkcp-no-misaligned-accesses
@@ -3492,9 +10928,22 @@ File: `upstream/*/sha3/KeccakP-1600-SnP.h` (1 occurrence(s))
 + /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### gui-no-dev-random
+
+Crates: gui-184, gui-312, gui-448
+
+File: `upstream/*/prng_utils.c` (1 occurrence(s))
+
+prng_seed_file() (never called by the NIST API) names /dev/random; no OS randomness may be reachable, the name is emptied so the branch cannot match.
+
+```diff
+- 0 == strcmp( "/dev/random" , file_name )
++ 0 == strcmp( "" , file_name )
+```
+
 ### hawk-no-unaligned-access
 
-Crates: hawk1024-r1, hawk1024-r2, hawk512-r1, hawk512-r2
+Crates: hawk1024-r2, hawk512-r2
 
 File: `upstream/*/hawk_inner.h` (1 occurrence(s))
 
@@ -3507,7 +10956,7 @@ HAWK_UNALIGNED=1 on x86-64/aarch64 makes dec16le/dec32le/dec64le/enc*le (and the
 
 ### hawk-ntrugen-no-unaligned-access
 
-Crates: hawk1024-r1, hawk1024-r2, hawk512-r1, hawk512-r2
+Crates: hawk1024-r2, hawk512-r2
 
 File: `upstream/*/ng_inner.h` (1 occurrence(s))
 
@@ -3518,9 +10967,555 @@ Same as hawk-no-unaligned-access for the NTRUGEN_UNALIGNED switch in ng_inner.h 
 + #define NTRUGEN_UNALIGNED   0
 ```
 
+### himq-sign-layer12-temp-ans-size
+
+Crates: himq-3
+
+File: `upstream/*/Reference_Implementation/HiMQ-3/sign.c` (1 occurrence(s))
+
+sign_layer12() declares `unsigned char temp_ans[numfun]` but indexes it with the absolute function number j in [start, start+numfun) (and with j+start later). For layer 2 (start = O1 = 15, numfun = O2 = 15) that writes temp_ans[15..29] of a 15-byte stack array (stack overflow). The array is sized start+numfun so every index the code already uses is in range; no value changes.
+
+```diff
+-     unsigned char temp_ans[numfun];
++     unsigned char temp_ans[start + numfun]; /* nextssl: indexed by absolute j, see upstream.patches */
+```
+
+### himq-free-keypair-buffers
+
+Crates: himq-3
+
+File: `upstream/*/Reference_Implementation/HiMQ-3/sign.c` (1 occurrence(s))
+
+crypto_sign_keypair() frees `temp` but never `F_prototype` (a 247500-byte calloc), leaking it on every key generation.
+
+```diff
+-     free(temp);
++     free(temp); free(F_prototype); /* nextssl: F_prototype was leaked */
+```
+
+### himq-free-sign-temp
+
+Crates: himq-3
+
+File: `upstream/*/Reference_Implementation/HiMQ-3/sign.c` (1 occurrence(s))
+
+crypto_sign() allocates `temp` (N bytes) and never frees it. It is read for the last time by the copy loop, so it is freed with the last copied element.
+
+```diff
+-         sm[i] = temp[i];
++         sm[i] = temp[i]; if (i == N - 1) free(temp); /* nextssl: temp was leaked */
+```
+
+### himq-free-layer3-matrix-on-failure
+
+Crates: himq-3
+
+File: `upstream/*/Reference_Implementation/HiMQ-3/sign.c` (1 occurrence(s))
+
+sign_layer3() returns 0 (no unique solution, the caller retries) without freeing the Lin matrix it allocated.
+
+```diff
+-     if (Solution_LU(temp2, Lin, temp_ans, O3) == 0)
++     if (Solution_LU(temp2, Lin, temp_ans, O3) == 0 && (free(Lin), 1)) /* nextssl: Lin was leaked on this path */
+```
+
+### himq-free-invmatrix
+
+Crates: himq-3
+
+File: `upstream/*/Reference_Implementation/HiMQ-3/mq.c` (1 occurrence(s))
+
+mult_invmatrix() allocates the size*size inverse matrix and never frees it.
+
+```diff
+-     mult_tx(inv, m, result, size);
++     mult_tx(inv, m, result, size); free(inv); /* nextssl: inv was leaked */
+```
+
+### himq-sign-layer12-temp-ans-size
+
+Crates: himq-3f
+
+File: `upstream/*/Reference_Implementation/HiMQ-3F/sign.c` (1 occurrence(s))
+
+sign_layer12() declares `unsigned char temp_ans[numfun]` but indexes it with the absolute function number j in [start, start+numfun) (and with j+start later). For layer 2 (start = O1 = 15, numfun = O2 = 15) that writes temp_ans[15..29] of a 15-byte stack array: UBSan "index 15 out of bounds", a stack overflow that crashes signing. The array is sized start+numfun so every index the code already uses is in range; no value changes.
+
+```diff
+- unsigned char temp_ans[numfun];
++ unsigned char temp_ans[start + numfun]; /* nextssl: indexed by absolute j, see upstream.patches */
+```
+
+### himq-free-keypair-buffers
+
+Crates: himq-3f
+
+File: `upstream/*/Reference_Implementation/HiMQ-3F/sign.c` (1 occurrence(s))
+
+crypto_sign_keypair() frees `temp` but never `F_prototype` (a 247500-byte calloc), leaking it on every key generation.
+
+```diff
+-     free(temp);
++     free(temp); free(F_prototype); /* nextssl: F_prototype was leaked */
+```
+
+### himq-free-sign-temp
+
+Crates: himq-3f
+
+File: `upstream/*/Reference_Implementation/HiMQ-3F/sign.c` (1 occurrence(s))
+
+crypto_sign() allocates `temp` (N bytes) and never frees it. It is read for the last time by the copy loop, so it is freed with the last copied element.
+
+```diff
+-         sm[i] = temp[i];
++         sm[i] = temp[i]; if (i == N - 1) free(temp); /* nextssl: temp was leaked */
+```
+
+### himq-free-layer3-matrix-on-failure
+
+Crates: himq-3f
+
+File: `upstream/*/Reference_Implementation/HiMQ-3F/sign.c` (1 occurrence(s))
+
+sign_layer3() returns 0 (no unique solution, the caller retries) without freeing the L matrix it allocated.
+
+```diff
+-     if (Solution_LU(temp2, L, temp_ans, O3) == 0)
++     if (Solution_LU(temp2, L, temp_ans, O3) == 0 && (free(L), 1)) /* nextssl: L was leaked on this path */
+```
+
+### himq-free-invmatrix
+
+Crates: himq-3f
+
+File: `upstream/*/Reference_Implementation/HiMQ-3F/mq.c` (1 occurrence(s))
+
+mult_invmatrix() allocates the size*size inverse matrix and never frees it (7561 bytes per signature for S and T).
+
+```diff
+-     TMul(inv, m, result, size);
++     TMul(inv, m, result, size); free(inv); /* nextssl: inv was leaked */
+```
+
+### hufu-declare-randombytes
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/sign.c` (1 occurrence(s))
+
+Declaration for the randombytes() calls added by hufu-random-root-seed (sign.c does not include rng.h).
+
+```diff
+- int crypto_sign_keypair(
++ int randombytes(unsigned char *x, unsigned long long xlen); int crypto_sign_keypair(
+```
+
+### hufu-random-root-seed
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/sign.c` (2 occurrence(s))
+
+The submitted code fixes the root seed of key generation and of signing to the bytes 00..1f (the seed = NULL path is commented out), so every key pair is identical and all signing randomness is public. The root seed is now drawn from the caller's entropy source. A failed source zeroes the buffer and latches the failure, which the Rust glue returns as an error.
+
+```diff
+- get_seed(32, &rng, seed);
++ if (randombytes(seed, 32) != 0) memset(seed, 0, 32); get_seed(32, &rng, seed);
+```
+
+### kaz-rand-state
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (2 occurrence(s))
+
+upstream draws the secret key and nonce from unseeded libc rand() / GMP MT: predictable keys; replaced by the caller's EntropySource (randombytes -> our entropy hook), algorithm math unchanged. The value is ub random bits (big-endian, top byte masked) imported with mpz_import, the same distribution as mpz_urandomb(out, state, ub); on an entropy failure out is set to 0 and the function returns, so the rejection loop cannot spin (the glue reports the failed entropy source).
+
+```diff
+- gmp_randstate_t gmpRandState;
++ unsigned char ns_rbuf[1024]; size_t ns_rlen = ((size_t)ub + 7) / 8;
+```
+
+### kaz-rand-init
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (2 occurrence(s))
+
+upstream draws the secret key and nonce from unseeded libc rand() / GMP MT: predictable keys; replaced by the caller's EntropySource (randombytes -> our entropy hook), algorithm math unchanged. The value is ub random bits (big-endian, top byte masked) imported with mpz_import, the same distribution as mpz_urandomb(out, state, ub); on an entropy failure out is set to 0 and the function returns, so the rejection loop cannot spin (the glue reports the failed entropy source).
+
+```diff
+- gmp_randinit_mt(gmpRandState);
++ // no GMP generator state: bytes come from randombytes
+```
+
+### kaz-rand-seed-sd
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+upstream draws the secret key and nonce from unseeded libc rand() / GMP MT: predictable keys; replaced by the caller's EntropySource (randombytes -> our entropy hook), algorithm math unchanged. The value is ub random bits (big-endian, top byte masked) imported with mpz_import, the same distribution as mpz_urandomb(out, state, ub); on an entropy failure out is set to 0 and the function returns, so the rejection loop cannot spin (the glue reports the failed entropy source).
+
+```diff
+- gmp_randseed_ui(gmpRandState, rand()+sd);
++ (void)sd;
+```
+
+### kaz-rand-seed
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+upstream draws the secret key and nonce from unseeded libc rand() / GMP MT: predictable keys; replaced by the caller's EntropySource (randombytes -> our entropy hook), algorithm math unchanged. The value is ub random bits (big-endian, top byte masked) imported with mpz_import, the same distribution as mpz_urandomb(out, state, ub); on an entropy failure out is set to 0 and the function returns, so the rejection loop cannot spin (the glue reports the failed entropy source).
+
+```diff
+- gmp_randseed_ui(gmpRandState, rand());
++ // no seeding
+```
+
+### kaz-rand-draw
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (2 occurrence(s))
+
+upstream draws the secret key and nonce from unseeded libc rand() / GMP MT: predictable keys; replaced by the caller's EntropySource (randombytes -> our entropy hook), algorithm math unchanged. The value is ub random bits (big-endian, top byte masked) imported with mpz_import, the same distribution as mpz_urandomb(out, state, ub); on an entropy failure out is set to 0 and the function returns, so the rejection loop cannot spin (the glue reports the failed entropy source).
+
+```diff
+- mpz_urandomb(out, gmpRandState, ub);
++ if (ns_rlen > sizeof ns_rbuf || randombytes(ns_rbuf, ns_rlen) != 0) { mpz_set_ui(out, 0); return; } ns_rbuf[0] &= (unsigned char)(0xFF >> ((8 - ub % 8) % 8)); mpz_import(out, ns_rlen, 1, 1, 0, 0, ns_rbuf);
+```
+
+### kaz-gmp-include-kaz_api-c
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+the package ships its own copy of the real GMP header next to the sources; a quoted include finds it before the include path, so the build would link against system GMP. <gmp.h> resolves to the shared nextssl-bignum header (first on the include path); the shipped copy is removed.
+
+```diff
+- #include "gmp.h"
++ #include <gmp.h>
+```
+
+### kaz-gmp-include-kaz_api-h
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.h` (1 occurrence(s))
+
+the package ships its own copy of the real GMP header next to the sources; a quoted include finds it before the include path, so the build would link against system GMP. <gmp.h> resolves to the shared nextssl-bignum header (first on the include path); the shipped copy is removed.
+
+```diff
+- #include "gmp.h"
++ #include <gmp.h>
+```
+
+### kaz-gmp-include-sign-c
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/sign.c` (1 occurrence(s))
+
+the package ships its own copy of the real GMP header next to the sources; a quoted include finds it before the include path, so the build would link against system GMP. <gmp.h> resolves to the shared nextssl-bignum header (first on the include path); the shipped copy is removed.
+
+```diff
+- #include "gmp.h"
++ #include <gmp.h>
+```
+
+### rekey
+
+Crates: lattisigns512
+
+File: `upstream/*/fastrandombytes.c` (1 occurrence(s))
+
+the upstream keys its expander once per process, so later calls ignore the caller's entropy source
+
+```diff
+-   if(!init)
++   if(init >= 0)
+```
+
+### randombytes
+
+Crates: less-1b-r1, less-1i-r1, less-1s-r1, less-252-192-r2, less-252-45-r2, less-252-68-r2, less-3b-r1, less-3s-r1, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2, less-5b-r1, less-5s-r1
+
+File: `upstream/*/include/rng.h` (1 occurrence(s))
+
+the header defines randombytes() over a global test state; the caller's entropy source is used instead
+
+```diff
+- void randombytes(unsigned char *x,
++ void ns_unused_less_randombytes(unsigned char *x,
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- void matrix_transpose8x8(uint8_t* dst,
++ static uint64_t ns_ld64(const uint8_t *p) { uint64_t v; memcpy(&v, p, 8); return v; } static void ns_st64(uint8_t *p, uint64_t v) { memcpy(p, &v, 8); } void matrix_transpose8x8(uint8_t* dst,
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *((uint64_t*)(src+0*src_stride))
++ ns_ld64(src+0*src_stride)
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *(uint64_t*)(dst + 0*dst_stride) = d0;
++ ns_st64(dst + 0*dst_stride, d0);
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *((uint64_t*)(src+1*src_stride))
++ ns_ld64(src+1*src_stride)
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *(uint64_t*)(dst + 1*dst_stride) = d1;
++ ns_st64(dst + 1*dst_stride, d1);
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *((uint64_t*)(src+2*src_stride))
++ ns_ld64(src+2*src_stride)
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *(uint64_t*)(dst + 2*dst_stride) = d2;
++ ns_st64(dst + 2*dst_stride, d2);
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *((uint64_t*)(src+3*src_stride))
++ ns_ld64(src+3*src_stride)
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *(uint64_t*)(dst + 3*dst_stride) = d3;
++ ns_st64(dst + 3*dst_stride, d3);
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *((uint64_t*)(src+4*src_stride))
++ ns_ld64(src+4*src_stride)
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *(uint64_t*)(dst + 4*dst_stride) = d4;
++ ns_st64(dst + 4*dst_stride, d4);
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *((uint64_t*)(src+5*src_stride))
++ ns_ld64(src+5*src_stride)
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *(uint64_t*)(dst + 5*dst_stride) = d5;
++ ns_st64(dst + 5*dst_stride, d5);
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *((uint64_t*)(src+6*src_stride))
++ ns_ld64(src+6*src_stride)
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *(uint64_t*)(dst + 6*dst_stride) = d6;
++ ns_st64(dst + 6*dst_stride, d6);
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *((uint64_t*)(src+7*src_stride))
++ ns_ld64(src+7*src_stride)
+```
+
+### unaligned
+
+Crates: less-252-192-r2, less-252-45-r2, less-252-68-r2, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2
+
+File: `upstream/*/lib/transpose.c` (1 occurrence(s))
+
+lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+
+```diff
+- *(uint64_t*)(dst + 7*dst_stride) = d7;
++ ns_st64(dst + 7*dst_stride, d7);
+```
+
+### xkcp-no-misaligned-accesses
+
+Crates: luov47-42-182, luov61-60-261, luov7-110-374, luov7-57-197, luov7-83-283, luov79-76-341
+
+File: `upstream/*/lib/low/KeccakP-1600/Optimized64/KeccakP-1600-opt64.c` (1 occurrence(s))
+
+XKCP's KeccakP-1600-opt64.c reads input lanes as uint64_t at any address. The input often is not 8-byte aligned (UBSan "load of misaligned address"), which is undefined behaviour and faults on strict-alignment CPUs. XKCP ships the fix as the NO_MISALIGNED_ACCESSES option (byte-wise for a misaligned pointer); this patch makes it always on. The lane fast loops have no such path, so their *_supported switches are turned off and the sponge absorbs block by block through the same, now alignment-safe, functions. Every hash value is unchanged (same patch as the other XKCP-based crates, e.g. luov4849242).
+
+```diff
+- #ifdef NO_MISALIGNED_ACCESSES
++ #if 1 /* nextssl: NO_MISALIGNED_ACCESSES path always on */
+```
+
+### xkcp-no-fast-loop-keccakf1600
+
+Crates: luov47-42-182, luov61-60-261, luov7-110-374, luov7-57-197, luov7-83-283, luov79-76-341
+
+File: `upstream/*/lib/low/KeccakP-1600/Optimized64/KeccakP-1600-SnP.h` (1 occurrence(s))
+
+(see xkcp-no-misaligned-accesses)
+
+```diff
+- #define KeccakF1600_FastLoop_supported
++ /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### xkcp-no-fast-loop-keccakp1600
+
+Crates: luov47-42-182, luov61-60-261, luov7-110-374, luov7-57-197, luov7-83-283, luov79-76-341
+
+File: `upstream/*/lib/low/KeccakP-1600/Optimized64/KeccakP-1600-SnP.h` (1 occurrence(s))
+
+(see xkcp-no-misaligned-accesses)
+
+```diff
+- #define KeccakP1600_12rounds_FastLoop_supported
++ /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
 ### mayo-shake256-return-type
 
-Crates: mayo-1-r2, mayo-2-r2, mayo-3-r2, mayo-5-r2
+Crates: mayo-1-r2, mayo-2-r2, mayo-3-r2, mayo-5-r2, mayo1-r3, mayo2-r3, mayo3-r3, mayo5-r3
 
 File: `upstream/*/common/fips202.h` (1 occurrence(s))
 
@@ -3843,6 +11838,175 @@ File: `upstream/*/mirath_tcith_5b_short/common/KeccakHash.h` (1 occurrence(s))
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### mqom3-msvc-align-postfix-opt-align
+
+Crates: mqom3cat1gf16fastct, mqom3cat1gf16fastot, mqom3cat1gf16shortct, mqom3cat1gf16shortot, mqom3cat1gf2shorterct, mqom3cat1gf2shorterot, mqom3cat3gf16fastct, mqom3cat3gf16fastot, mqom3cat3gf16shortct, mqom3cat3gf16shortot, mqom3cat3gf2shorterct, mqom3cat3gf2shorterot, mqom3cat5gf16fastct, mqom3cat5gf16fastot, mqom3cat5gf16shortct, mqom3cat5gf16shortot, mqom3cat5gf2shorterct, mqom3cat5gf2shorterot
+
+File: `upstream/*/align.h` (1 occurrence(s))
+
+upstream/opt/*align*.h define ALIGN(x) as __declspec(align(x)) under _MSC_VER but write it AFTER the declarator (`type name[N] ALIGN(64);`), where MSVC does not accept a declspec (C2146, clang-cl: expected ';'). The patch makes ALIGN a no-op on MSVC. Only GNU/Clang builds need the 64-byte alignment (AVX-512 loads under ASan); MSVC builds here use the portable path (no -mavx512), so no code changes meaning.
+
+```diff
+- #define ALIGN(x) __declspec(align(x))
++ #define ALIGN(x) /* NextSSL: MSVC takes __declspec(align) only before the declarator */
+```
+
+### mqom3-msvc-align-postfix-opt-common
+
+Crates: mqom3cat1gf16fastct, mqom3cat1gf16fastot, mqom3cat1gf16shortct, mqom3cat1gf16shortot, mqom3cat1gf2shorterct, mqom3cat1gf2shorterot, mqom3cat3gf16fastct, mqom3cat3gf16fastot, mqom3cat3gf16shortct, mqom3cat3gf16shortot, mqom3cat3gf2shorterct, mqom3cat3gf2shorterot, mqom3cat5gf16fastct, mqom3cat5gf16fastot, mqom3cat5gf16shortct, mqom3cat5gf16shortot, mqom3cat5gf2shorterct, mqom3cat5gf2shorterot
+
+File: `upstream/*/common.h` (2 occurrence(s))
+
+upstream/opt/*align*.h define ALIGN(x) as __declspec(align(x)) under _MSC_VER but write it AFTER the declarator (`type name[N] ALIGN(64);`), where MSVC does not accept a declspec (C2146, clang-cl: expected ';'). The patch makes ALIGN a no-op on MSVC. Only GNU/Clang builds need the 64-byte alignment (AVX-512 loads under ASan); MSVC builds here use the portable path (no -mavx512), so no code changes meaning.
+
+```diff
+- #define ALIGN(x) __declspec(align(x))
++ #define ALIGN(x) /* NextSSL: MSVC takes __declspec(align) only before the declarator */
+```
+
+### mqom3-msvc-align-postfix-opt-rijndael_common
+
+Crates: mqom3cat1gf16fastct, mqom3cat1gf16fastot, mqom3cat1gf16shortct, mqom3cat1gf16shortot, mqom3cat1gf2shorterct, mqom3cat1gf2shorterot, mqom3cat3gf16fastct, mqom3cat3gf16fastot, mqom3cat3gf16shortct, mqom3cat3gf16shortot, mqom3cat3gf2shorterct, mqom3cat3gf2shorterot, mqom3cat5gf16fastct, mqom3cat5gf16fastot, mqom3cat5gf16shortct, mqom3cat5gf16shortot, mqom3cat5gf2shorterct, mqom3cat5gf2shorterot
+
+File: `upstream/*/rijndael_common.h` (1 occurrence(s))
+
+upstream/opt/*align*.h define ALIGN(x) as __declspec(align(x)) under _MSC_VER but write it AFTER the declarator (`type name[N] ALIGN(64);`), where MSVC does not accept a declspec (C2146, clang-cl: expected ';'). The patch makes ALIGN a no-op on MSVC. Only GNU/Clang builds need the 64-byte alignment (AVX-512 loads under ASan); MSVC builds here use the portable path (no -mavx512), so no code changes meaning.
+
+```diff
+- #define ALIGN(x) __declspec(align(x))
++ #define ALIGN(x) /* NextSSL: MSVC takes __declspec(align) only before the declarator */
+```
+
+### mqom3-msvc-align-postfix-xkcp-align
+
+Crates: mqom3cat1gf16fastct, mqom3cat1gf16fastot, mqom3cat1gf16shortct, mqom3cat1gf16shortot, mqom3cat1gf2shorterct, mqom3cat1gf2shorterot, mqom3cat3gf16fastct, mqom3cat3gf16fastot, mqom3cat3gf16shortct, mqom3cat3gf16shortot, mqom3cat3gf2shorterct, mqom3cat3gf2shorterot, mqom3cat5gf16fastct, mqom3cat5gf16fastot, mqom3cat5gf16shortct, mqom3cat5gf16shortot, mqom3cat5gf2shorterct, mqom3cat5gf2shorterot
+
+File: `upstream/*/align.h` (1 occurrence(s))
+
+upstream/opt/*align*.h define ALIGN(x) as __declspec(align(x)) under _MSC_VER but write it AFTER the declarator (`type name[N] ALIGN(64);`), where MSVC does not accept a declspec (C2146, clang-cl: expected ';'). The patch makes ALIGN a no-op on MSVC. Only GNU/Clang builds need the 64-byte alignment (AVX-512 loads under ASan); MSVC builds here use the portable path (no -mavx512), so no code changes meaning.
+
+```diff
+- #define ALIGN(x) __declspec(align(x))
++ #define ALIGN(x) /* NextSSL: MSVC takes __declspec(align) only before the declarator */
+```
+
+### mqqsig-no-private-key-tables
+
+Crates: mqqsig160, mqqsig192, mqqsig224, mqqsig256
+
+File: `upstream/*/mqqsig.h` (1 occurrence(s))
+
+With lookup tables on, keygen writes the signing table into lookup_table_private_key, which mqqsig.h declares static: keygen.c and mqq-sign.c each get their own copy, sign() reads an all-zero table and no signature verifies (and the table would belong to the last keygen, not to the sk being used). The upstream option 0 rebuilds everything from sk on every call; sk layout and size are the same.
+
+```diff
+- #define PRIVATE_KEY_LOOKUP_TABLES 1
++ #define PRIVATE_KEY_LOOKUP_TABLES 0 /* nextssl: was 1, see upstream.patches */
+```
+
+### mqqsig-no-libc-seed
+
+Crates: mqqsig192, mqqsig224, mqqsig256
+
+File: `upstream/*/keygen.c` (1 occurrence(s))
+
+Key generation draws every random value through randomNum() = randombytes() in this build, but still calls srandom(time(NULL)) on the unused libc generator: time seeding that changes the host process's random() state. The seed call becomes empty and no time is read.
+
+```diff
+- static void srandomNum(int seed) { srandom(seed); }
++ static void srandomNum(int seed) { (void)seed; }
+```
+
+### mqqsig-no-time-seed
+
+Crates: mqqsig192, mqqsig224, mqqsig256
+
+File: `upstream/*/keygen.c` (1 occurrence(s))
+
+(see mqqsig-no-libc-seed)
+
+```diff
+- int seed = (int) time(NULL);
++ int seed = 0;
+```
+
+### mqs-blas-selfref-macro
+
+Crates: mqsignlr25611272, mqsignlr25614896, mqsignlr2567246
+
+File: `upstream/*/mqs_blas.h` (1 occurrence(s))
+
+mqs_blas.h ends with `#define circmat_eval circmat_eval`, a self-referential no-op macro. NextSSL renames every global with a force-included prefix macro (`#define circmat_eval nextssl__<id>__circmat_eval`); this line replaces that macro with the plain name in mqs.c, so the call there refers to a function that only exists under the prefixed name ("implicit declaration of function circmat_eval"). Dropping the no-op line keeps the prefix macro; the code is unchanged.
+
+```diff
+- #define circmat_eval circmat_eval
++ /* nextssl: no-op self-referential macro removed, see docs/UPSTREAM_CHANGES.md */
+```
+
+### peregrine-rng-no-unistd
+
+Crates: peregrine-1024, peregrine-512
+
+File: `upstream/*/rng.c` (1 occurrence(s))
+
+rng.c's get_seed() reads /dev/urandom through <unistd.h> POSIX calls that do not exist on MSVC/wasm. NextSSL never calls get_seed (all randomness comes from the caller's entropy source through shim.c), so the body is made fail-closed: it can only return 0.
+
+```diff
+- #include <unistd.h>
++ /* nextssl: no OS RNG, see peregrine-rng-no-open */
+```
+
+### peregrine-rng-no-open
+
+Crates: peregrine-1024, peregrine-512
+
+File: `upstream/*/rng.c` (1 occurrence(s))
+
+(see peregrine-rng-no-unistd) no OS file is opened; f stays -1 and get_seed() returns 0.
+
+```diff
+- f = open("/dev/urandom", O_RDONLY);
++ f = -1; /* nextssl: no OS RNG, get_seed() fails closed */
+```
+
+### peregrine-rng-no-ssize
+
+Crates: peregrine-1024, peregrine-512
+
+File: `upstream/*/rng.c` (1 occurrence(s))
+
+(see peregrine-rng-no-unistd) ssize_t is POSIX only; the dead read loop uses long.
+
+```diff
+- ssize_t rlen;
++ long rlen;
+```
+
+### peregrine-rng-no-read
+
+Crates: peregrine-1024, peregrine-512
+
+File: `upstream/*/rng.c` (1 occurrence(s))
+
+(see peregrine-rng-no-unistd) read() removed; the loop is unreachable because f < 0.
+
+```diff
+- rlen = read(f, seed, len);
++ rlen = -1;
+```
+
+### peregrine-rng-no-close
+
+Crates: peregrine-1024, peregrine-512
+
+File: `upstream/*/rng.c` (1 occurrence(s))
+
+(see peregrine-rng-no-unistd) close() removed; nothing was opened.
+
+```diff
+- close(f);
++ (void)f;
+```
+
 ### xkcp-no-misaligned-accesses
 
 Crates: perk-128-fast-3-r1, perk-128-fast-3-r2, perk-128-fast-5-r1, perk-128-fast-5-r2, perk-128-short-3-r1, perk-128-short-5-r1, perk-192-fast-3-r1, perk-192-fast-3-r2, perk-192-fast-5-r1, perk-192-fast-5-r2, perk-192-short-3-r1, perk-192-short-5-r1, perk-256-fast-3-r1, perk-256-fast-3-r2, perk-256-fast-5-r1, perk-256-fast-5-r2, perk-256-short-3-r1, perk-256-short-5-r1
@@ -3880,6 +12044,266 @@ File: `upstream/*/lib/XKCP/KeccakP-1600-SnP.h` (1 occurrence(s))
 ```diff
 - #define KeccakP1600_12rounds_FastLoop_supported
 + /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### pqntrusign-sign-bit-entropy
+
+Crates: pqntrusign-gaussian-1024, pqntrusign-uniform-1024
+
+File: `upstream/*/Reference_Implementation/common/pqNTRUSign.c` (1 occurrence(s))
+
+The secret sign bit b of the bimodal Gaussian signature is rand()%2 (unseeded libc rand: the same predictable sequence in every process). It now comes from the caller's entropy source; a failed source latches the failure, which the Rust glue returns as an error.
+
+```diff
+- bit = rand()%2;
++ { int randombytes(unsigned char *, unsigned long long); unsigned char ns_b = 0; if (randombytes(&ns_b, 1) != 0) ns_b = 0; bit = ns_b & 1; }
+```
+
+### pqntrusign-xgcd-static-result
+
+Crates: pqntrusign-gaussian-1024, pqntrusign-uniform-1024
+
+File: `upstream/*/Reference_Implementation/common/NTT.c` (1 occurrence(s))
+
+extendedEuclid returns the address of its local array (undefined behaviour; GCC turns it into NULL and keygen crashes in InvMod). The array is static: each recursion level reads, then rewrites, the same three values, so the results are unchanged. Only keygen reaches it and the glue serialises keygen.
+
+```diff
+-     int64_t array[3];
++     static int64_t array[3]; /* nextssl: was a returned stack array, see upstream.patches */
+```
+
+### preon-no-libc-seed
+
+Crates: preon128a
+
+File: `upstream/*/Reference_Implementation/Preon128/Preon128A/aurora_inner.c` (1 occurrence(s))
+
+sort_and_unique_values() shuffles its array before quicksort with srand(time(NULL))/rand(): libc randomness and time seeding inside sign and verify, which also reseeds the host process's rand() state. The shuffle only avoids the quicksort worst case; the returned sorted unique keys are the same for every permutation, so a fixed index mix replaces it (verify has no entropy source).
+
+```diff
+- srand(time(NULL));
++ /* nextssl: no libc seeding */
+```
+
+### preon-fixed-shuffle
+
+Crates: preon128a
+
+File: `upstream/*/Reference_Implementation/Preon128/Preon128A/aurora_inner.c` (1 occurrence(s))
+
+(see preon-no-libc-seed)
+
+```diff
+- size_t j = rand() % (key_len - i) + i;
++ size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-no-libc-seed
+
+Crates: preon128b
+
+File: `upstream/*/Reference_Implementation/Preon128/Preon128B/aurora_inner.c` (1 occurrence(s))
+
+sort_and_unique_values() shuffles its array before quicksort with srand(time(NULL))/rand(): libc randomness and time seeding inside sign and verify, which also reseeds the host process's rand() state. The shuffle only avoids the quicksort worst case; the returned sorted unique keys are the same for every permutation, so a fixed index mix replaces it (verify has no entropy source).
+
+```diff
+- srand(time(NULL));
++ /* nextssl: no libc seeding */
+```
+
+### preon-fixed-shuffle
+
+Crates: preon128b
+
+File: `upstream/*/Reference_Implementation/Preon128/Preon128B/aurora_inner.c` (1 occurrence(s))
+
+(see preon-no-libc-seed)
+
+```diff
+- size_t j = rand() % (key_len - i) + i;
++ size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-no-libc-seed
+
+Crates: preon128c
+
+File: `upstream/*/Reference_Implementation/Preon128/Preon128C/aurora_inner.c` (1 occurrence(s))
+
+sort_and_unique_values() shuffles its array before quicksort with srand(time(NULL))/rand(): libc randomness and time seeding inside sign and verify, which also reseeds the host process's rand() state. The shuffle only avoids the quicksort worst case; the returned sorted unique keys are the same for every permutation, so a fixed index mix replaces it (verify has no entropy source).
+
+```diff
+- srand(time(NULL));
++ /* nextssl: no libc seeding */
+```
+
+### preon-fixed-shuffle
+
+Crates: preon128c
+
+File: `upstream/*/Reference_Implementation/Preon128/Preon128C/aurora_inner.c` (1 occurrence(s))
+
+(see preon-no-libc-seed)
+
+```diff
+- size_t j = rand() % (key_len - i) + i;
++ size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-no-libc-seed
+
+Crates: preon192a
+
+File: `upstream/*/Reference_Implementation/Preon192/Preon192A/aurora_inner.c` (1 occurrence(s))
+
+sort_and_unique_values() shuffles its array before quicksort with srand(time(NULL))/rand(): libc randomness and time seeding inside sign and verify, which also reseeds the host process's rand() state. The shuffle only avoids the quicksort worst case; the returned sorted unique keys are the same for every permutation, so a fixed index mix replaces it (verify has no entropy source).
+
+```diff
+- srand(time(NULL));
++ /* nextssl: no libc seeding */
+```
+
+### preon-fixed-shuffle
+
+Crates: preon192a
+
+File: `upstream/*/Reference_Implementation/Preon192/Preon192A/aurora_inner.c` (1 occurrence(s))
+
+(see preon-no-libc-seed)
+
+```diff
+- size_t j = rand() % (key_len - i) + i;
++ size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-no-libc-seed
+
+Crates: preon192b
+
+File: `upstream/*/Reference_Implementation/Preon192/Preon192B/aurora_inner.c` (1 occurrence(s))
+
+sort_and_unique_values() shuffles its array before quicksort with srand(time(NULL))/rand(): libc randomness and time seeding inside sign and verify, which also reseeds the host process's rand() state. The shuffle only avoids the quicksort worst case; the returned sorted unique keys are the same for every permutation, so a fixed index mix replaces it (verify has no entropy source).
+
+```diff
+- srand(time(NULL));
++ /* nextssl: no libc seeding */
+```
+
+### preon-fixed-shuffle
+
+Crates: preon192b
+
+File: `upstream/*/Reference_Implementation/Preon192/Preon192B/aurora_inner.c` (1 occurrence(s))
+
+(see preon-no-libc-seed)
+
+```diff
+- size_t j = rand() % (key_len - i) + i;
++ size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-no-libc-seed
+
+Crates: preon192c
+
+File: `upstream/*/Reference_Implementation/Preon192/Preon192C/aurora_inner.c` (1 occurrence(s))
+
+sort_and_unique_values() shuffles its array before quicksort with srand(time(NULL))/rand(): libc randomness and time seeding inside sign and verify, which also reseeds the host process's rand() state. The shuffle only avoids the quicksort worst case; the returned sorted unique keys are the same for every permutation, so a fixed index mix replaces it (verify has no entropy source).
+
+```diff
+- srand(time(NULL));
++ /* nextssl: no libc seeding */
+```
+
+### preon-fixed-shuffle
+
+Crates: preon192c
+
+File: `upstream/*/Reference_Implementation/Preon192/Preon192C/aurora_inner.c` (1 occurrence(s))
+
+(see preon-no-libc-seed)
+
+```diff
+- size_t j = rand() % (key_len - i) + i;
++ size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-no-libc-seed
+
+Crates: preon256a
+
+File: `upstream/*/Reference_Implementation/Preon256/Preon256A/aurora_inner.c` (1 occurrence(s))
+
+sort_and_unique_values() shuffles its array before quicksort with srand(time(NULL))/rand(): libc randomness and time seeding inside sign and verify, which also reseeds the host process's rand() state. The shuffle only avoids the quicksort worst case; the returned sorted unique keys are the same for every permutation, so a fixed index mix replaces it (verify has no entropy source).
+
+```diff
+- srand(time(NULL));
++ /* nextssl: no libc seeding */
+```
+
+### preon-fixed-shuffle
+
+Crates: preon256a
+
+File: `upstream/*/Reference_Implementation/Preon256/Preon256A/aurora_inner.c` (1 occurrence(s))
+
+(see preon-no-libc-seed)
+
+```diff
+- size_t j = rand() % (key_len - i) + i;
++ size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-no-libc-seed
+
+Crates: preon256b
+
+File: `upstream/*/Reference_Implementation/Preon256/Preon256B/aurora_inner.c` (1 occurrence(s))
+
+sort_and_unique_values() shuffles its array before quicksort with srand(time(NULL))/rand(): libc randomness and time seeding inside sign and verify, which also reseeds the host process's rand() state. The shuffle only avoids the quicksort worst case; the returned sorted unique keys are the same for every permutation, so a fixed index mix replaces it (verify has no entropy source).
+
+```diff
+- srand(time(NULL));
++ /* nextssl: no libc seeding */
+```
+
+### preon-fixed-shuffle
+
+Crates: preon256b
+
+File: `upstream/*/Reference_Implementation/Preon256/Preon256B/aurora_inner.c` (1 occurrence(s))
+
+(see preon-no-libc-seed)
+
+```diff
+- size_t j = rand() % (key_len - i) + i;
++ size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-no-libc-seed
+
+Crates: preon256c
+
+File: `upstream/*/Reference_Implementation/Preon256/Preon256C/aurora_inner.c` (1 occurrence(s))
+
+sort_and_unique_values() shuffles its array before quicksort with srand(time(NULL))/rand(): libc randomness and time seeding inside sign and verify, which also reseeds the host process's rand() state. The shuffle only avoids the quicksort worst case; the returned sorted unique keys are the same for every permutation, so a fixed index mix replaces it (verify has no entropy source).
+
+```diff
+- srand(time(NULL));
++ /* nextssl: no libc seeding */
+```
+
+### preon-fixed-shuffle
+
+Crates: preon256c
+
+File: `upstream/*/Reference_Implementation/Preon256/Preon256C/aurora_inner.c` (1 occurrence(s))
+
+(see preon-no-libc-seed)
+
+```diff
+- size_t j = rand() % (key_len - i) + i;
++ size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
 ```
 
 ### qtesla-poly-unaligned-load-1
@@ -4127,6 +12551,175 @@ UBSan 'shift exponent 64 is too large for 64-bit type int64_t' (CI run 456102440
 ```diff
 - rbits <<= (64-bitsremained);
 + if (bitsremained != 0) rbits <<= (64-bitsremained);
+```
+
+### array-params-signatureofshorthash
+
+Crates: rainbow5640, rainbow6440
+
+File: `upstream/*/rainbow_w-test.cpp` (1 occurrence(s))
+
+clang-cl mangles an array parameter as a const pointer (Q) while usehash.cpp declares a plain pointer (P): the two never meet at link; the same parameters as pointers (an array parameter is one)
+
+```diff
+- int signatureofshorthash(<<NL>>  unsigned char sm[SIGNATURE_BYTES],unsigned long long *smlen,<<NL>>  const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>  const unsigned char sk[SECRETKEY_BYTES],const unsigned long long sklen )<<NL>>
++ int signatureofshorthash(<<NL>>  unsigned char *sm,unsigned long long *smlen,<<NL>>  const unsigned char *m,const unsigned long long mlen,<<NL>>  const unsigned char *sk,const unsigned long long sklen )<<NL>>
+```
+
+### array-params-verification
+
+Crates: rainbow5640, rainbow6440
+
+File: `upstream/*/rainbow_w-test.cpp` (1 occurrence(s))
+
+clang-cl mangles an array parameter as a const pointer (Q) while usehash.cpp declares a plain pointer (P): the two never meet at link; the same parameters as pointers (an array parameter is one)
+
+```diff
+- int verification(<<NL>>    const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>    const unsigned char sm[SIGNATURE_BYTES],const unsigned long long smlen,<<NL>>    const unsigned char pk[PUBLICKEY_BYTES],const unsigned long long pklen )<<NL>>
++ int verification(<<NL>>    const unsigned char *m,const unsigned long long mlen,<<NL>>    const unsigned char *sm,const unsigned long long smlen,<<NL>>    const unsigned char *pk,const unsigned long long pklen )<<NL>>
+```
+
+### array-params-signatureofshorthash
+
+Crates: rainbowbinary16242020, rainbowbinary256181212
+
+File: `upstream/*/rainbow-test.cpp` (1 occurrence(s))
+
+clang-cl mangles an array parameter as a const pointer (Q) while usehash.cpp declares a plain pointer (P): the two never meet at link; the same parameters as pointers (an array parameter is one)
+
+```diff
+- int signatureofshorthash(<<NL>>  unsigned char sm[SIGNATURE_BYTES],unsigned long long *smlen,<<NL>>  const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>  const unsigned char sk[SECRETKEY_BYTES],const unsigned long long sklen <<NL>>)<<NL>>
++ int signatureofshorthash(<<NL>>  unsigned char *sm,unsigned long long *smlen,<<NL>>  const unsigned char *m,const unsigned long long mlen,<<NL>>  const unsigned char *sk,const unsigned long long sklen <<NL>>)<<NL>>
+```
+
+### array-params-verification
+
+Crates: rainbowbinary16242020, rainbowbinary256181212
+
+File: `upstream/*/rainbow-test.cpp` (1 occurrence(s))
+
+clang-cl mangles an array parameter as a const pointer (Q) while usehash.cpp declares a plain pointer (P): the two never meet at link; the same parameters as pointers (an array parameter is one)
+
+```diff
+- int verification(<<NL>>    const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>    const unsigned char sm[SIGNATURE_BYTES],const unsigned long long smlen,<<NL>>    const unsigned char pk[PUBLICKEY_BYTES],const unsigned long long pklen )<<NL>>
++ int verification(<<NL>>    const unsigned char *m,const unsigned long long mlen,<<NL>>    const unsigned char *sm,const unsigned long long smlen,<<NL>>    const unsigned char *pk,const unsigned long long pklen )<<NL>>
+```
+
+### fips-md-init-nonfips
+
+Crates: ronald1024, ronald1536, ronald2048, ronald3072, ronald4096, ronald512, ronald768
+
+File: `upstream/*/include/openssl/crypto.h` (1 occurrence(s))
+
+fips_md_init(alg) hands its argument on to fips_md_init_ctx, which expands it first: with every upstream name a rename macro, SHA256 becomes the prefixed name and cx##_CTX pastes a type name that does not exist. Spelled out (this tree is built without FIPS), the ## operands are not expanded
+
+```diff
+- # define fips_md_init(alg) fips_md_init_ctx(alg, alg)
++ # define fips_md_init(alg) int alg##_Init(alg##_CTX *c)
+```
+
+### xkcp-no-misaligned-accesses
+
+Crates: ryde1f-r1, ryde1s-r1, ryde3f-r1, ryde3s-r1, ryde5f-r1, ryde5s-r1
+
+File: `upstream/*/lib/XKCP/opt64/KeccakP-1600-opt64.c` (1 occurrence(s))
+
+XKCP's KeccakP-1600-opt64.c reads input lanes as uint64_t at any address; the input often is not 8-byte aligned (UBSan "load of misaligned address"), undefined behaviour that faults on strict-alignment CPUs. XKCP ships the fix as the NO_MISALIGNED_ACCESSES option; this patch makes it always on. The lane fast loops have no such path, so their *_supported switches are turned off (same patches as ryde1f-r2 and the other XKCP-based crates). Every hash value is unchanged.
+
+```diff
+- #ifdef NO_MISALIGNED_ACCESSES
++ #if 1 /* nextssl: NO_MISALIGNED_ACCESSES path always on */
+```
+
+### xkcp-no-fast-loop-keccakf1600-avx2
+
+Crates: ryde1f-r1, ryde1s-r1, ryde3f-r1, ryde3s-r1, ryde5f-r1, ryde5s-r1
+
+File: `upstream/*/lib/XKCP/avx2/KeccakP-1600-SnP.h` (1 occurrence(s))
+
+(see xkcp-no-misaligned-accesses)
+
+```diff
+- #define KeccakF1600_FastLoop_supported
++ /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### xkcp-no-fast-loop-keccakp1600-avx2
+
+Crates: ryde1f-r1, ryde1s-r1, ryde3f-r1, ryde3s-r1, ryde5f-r1, ryde5s-r1
+
+File: `upstream/*/lib/XKCP/avx2/KeccakP-1600-SnP.h` (1 occurrence(s))
+
+(see xkcp-no-misaligned-accesses)
+
+```diff
+- #define KeccakP1600_12rounds_FastLoop_supported
++ /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### xkcp-no-fast-loop-keccakf1600-opt64
+
+Crates: ryde1f-r1, ryde1s-r1, ryde3f-r1, ryde3s-r1, ryde5f-r1, ryde5s-r1
+
+File: `upstream/*/lib/XKCP/opt64/KeccakP-1600-SnP.h` (1 occurrence(s))
+
+(see xkcp-no-misaligned-accesses)
+
+```diff
+- #define KeccakF1600_FastLoop_supported
++ /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### xkcp-no-fast-loop-keccakp1600-opt64
+
+Crates: ryde1f-r1, ryde1s-r1, ryde3f-r1, ryde3s-r1, ryde5f-r1, ryde5s-r1
+
+File: `upstream/*/lib/XKCP/opt64/KeccakP-1600-SnP.h` (1 occurrence(s))
+
+(see xkcp-no-misaligned-accesses)
+
+```diff
+- #define KeccakP1600_12rounds_FastLoop_supported
++ /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### bsr
+
+Crates: ryde1f-r1, ryde1s-r1
+
+File: `upstream/*/src/rbc-31/rbc_31_elt.c` (1 occurrence(s))
+
+x86 `bsr` only on x86-64 (compat/ns_bsr.h); other CPUs count leading zeros in C
+
+```diff
+- __asm__ volatile("bsr %1,%0;" : "=r"(index) : "r"(e[0]));
++ NS_BSR(index, e[0]);
+```
+
+### bsr
+
+Crates: ryde3f-r1, ryde3s-r1
+
+File: `upstream/*/src/rbc-37/rbc_37_elt.c` (1 occurrence(s))
+
+x86 `bsr` only on x86-64 (compat/ns_bsr.h); other CPUs count leading zeros in C
+
+```diff
+- __asm__ volatile("bsr %1,%0;" : "=r"(index) : "r"(e[0]));
++ NS_BSR(index, e[0]);
+```
+
+### bsr
+
+Crates: ryde5f-r1, ryde5s-r1
+
+File: `upstream/*/src/rbc-43/rbc_43_elt.c` (1 occurrence(s))
+
+x86 `bsr` only on x86-64 (compat/ns_bsr.h); other CPUs count leading zeros in C
+
+```diff
+- __asm__ volatile("bsr %1,%0;" : "=r"(index) : "r"(e[0]));
++ NS_BSR(index, e[0]);
 ```
 
 ### ryde-mat-fq-word-size
@@ -4389,6 +12982,58 @@ use the memcpy helpers instead of misaligned uint64_t accesses (see sdith-ggm-ka
 +     ns_sdith_xor64(data, limb_pos + 1, value >> (64 - limb_rem));
 ```
 
+### solmae-keygen-no-x86intrin
+
+Crates: solmae-1024, solmae-512
+
+File: `upstream/*/keygen.c` (1 occurrence(s))
+
+keygen.c includes <x86intrin.h> but uses no intrinsic (the AVX2 code is only in fft.c/rng.c behind FALCON_AVX2, which is 0 here); the header does not exist on arm/wasm.
+
+```diff
+- #include <x86intrin.h>
++ /* nextssl: <x86intrin.h> unused */
+```
+
+### solmae-normaldist-no-x86intrin
+
+Crates: solmae-1024, solmae-512
+
+File: `upstream/*/normaldist.c` (1 occurrence(s))
+
+(see solmae-keygen-no-x86intrin) same unused include in normaldist.c.
+
+```diff
+- #include <x86intrin.h>
++ /* nextssl: <x86intrin.h> unused */
+```
+
+### solmae-keygen-pow2m64-constant
+
+Crates: solmae-1024, solmae-512
+
+File: `upstream/*/keygen.c` (1 occurrence(s))
+
+keygen.c initialises a `static const double` with pow(2, -64). GCC folds pow() of constants at compile time, so the initializer is a constant there; clang and MSVC do not fold it and reject it (C2099 / 'initializer element is not a compile-time constant'). The patch writes the same value as a literal: 2^-64 is a power of two, so the 17-digit decimal is exactly the double GCC computes.
+
+```diff
+- static const double pow2m64 = pow(2, -64);
++ static const double pow2m64 = 5.4210108624275222e-20; /* 2^-64 */
+```
+
+### zf-paste
+
+Crates: solmae-1024, solmae-512
+
+File: `upstream/*/inner.h` (1 occurrence(s))
+
+Zf(name) expanded name before pasting, so a renamed plain symbol leaked into the falcon_inner_ names
+
+```diff
+- #define Zf(name)             Zf_(FALCON_PREFIX, name)
++ #define Zf(name)             falcon_inner_ ## name
+```
+
 ### sphincs-r1-haraka-bitmask-size
 
 Crates: sphincs-haraka-128f-r1
@@ -4439,6 +13084,136 @@ thash() lets haraka256() write its 32-byte output into bitmask[inblocks * SPX_N]
 ```diff
 -         haraka256(bitmask, buf_tmp);
 +         haraka256(outbuf, buf_tmp); memcpy(bitmask, outbuf, inblocks * SPX_N);
+```
+
+### array-params-signatureofshorthash
+
+Crates: 3icp
+
+File: `upstream/*/ThreeIC_p-test.cpp` (1 occurrence(s))
+
+clang-cl mangles an array parameter as a const pointer (Q) while usehash.cpp declares a plain pointer (P): the two never meet at link; the same parameters as pointers (an array parameter is one)
+
+```diff
+- int signatureofshorthash(<<NL>>  unsigned char sm[SIGNATURE_BYTES],unsigned long long *smlen,<<NL>>  const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>  const unsigned char sk[SECRETKEY_BYTES],const unsigned long long sklen )<<NL>>
++ int signatureofshorthash(<<NL>>  unsigned char *sm,unsigned long long *smlen,<<NL>>  const unsigned char *m,const unsigned long long mlen,<<NL>>  const unsigned char *sk,const unsigned long long sklen )<<NL>>
+```
+
+### array-params-verification
+
+Crates: 3icp
+
+File: `upstream/*/ThreeIC_p-test.cpp` (1 occurrence(s))
+
+clang-cl mangles an array parameter as a const pointer (Q) while usehash.cpp declares a plain pointer (P): the two never meet at link; the same parameters as pointers (an array parameter is one)
+
+```diff
+- int verification(<<NL>>    const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>    const unsigned char sm[SIGNATURE_BYTES],const unsigned long long smlen,<<NL>>    const unsigned char pk[PUBLICKEY_BYTES],const unsigned long long pklen )<<NL>>
++ int verification(<<NL>>    const unsigned char *m,const unsigned long long mlen,<<NL>>    const unsigned char *sm,const unsigned long long smlen,<<NL>>    const unsigned char *pk,const unsigned long long pklen )<<NL>>
+```
+
+### array-params-signatureofshorthash
+
+Crates: tts6440
+
+File: `upstream/*/TTS_simple-test.cpp` (1 occurrence(s))
+
+clang-cl mangles an array parameter as a const pointer (Q) while usehash.cpp declares a plain pointer (P): the two never meet at link; the same parameters as pointers (an array parameter is one)
+
+```diff
+- int signatureofshorthash(<<NL>>  unsigned char sm[SIGNATURE_BYTES],unsigned long long *smlen,<<NL>>  const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>  const unsigned char sk[SECRETKEY_BYTES],const unsigned long long sklen )<<NL>>
++ int signatureofshorthash(<<NL>>  unsigned char *sm,unsigned long long *smlen,<<NL>>  const unsigned char *m,const unsigned long long mlen,<<NL>>  const unsigned char *sk,const unsigned long long sklen )<<NL>>
+```
+
+### array-params-verification
+
+Crates: tts6440
+
+File: `upstream/*/TTS_simple-test.cpp` (1 occurrence(s))
+
+clang-cl mangles an array parameter as a const pointer (Q) while usehash.cpp declares a plain pointer (P): the two never meet at link; the same parameters as pointers (an array parameter is one)
+
+```diff
+- int verification(<<NL>>    const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>    const unsigned char sm[SIGNATURE_BYTES],const unsigned long long smlen,<<NL>>    const unsigned char pk[PUBLICKEY_BYTES],const unsigned long long pklen )<<NL>>
++ int verification(<<NL>>    const unsigned char *m,const unsigned long long mlen,<<NL>>    const unsigned char *sm,const unsigned long long smlen,<<NL>>    const unsigned char *pk,const unsigned long long pklen )<<NL>>
+```
+
+### no-aligned-alloc
+
+Crates: tuov-iii, tuov-iii-pkc, tuov-iii-pkc-skc, tuov-ip, tuov-ip-pkc, tuov-ip-pkc-skc, tuov-is, tuov-is-pkc, tuov-is-pkc-skc, tuov-v, tuov-v-pkc, tuov-v-pkc-skc
+
+File: `upstream/*/utils_malloc.h` (1 occurrence(s))
+
+aligned_alloc() does not exist on Windows; the header's own malloc() branch is used there
+
+```diff
+- #if !defined(PQM4)
++ #if !defined(PQM4) && !defined(_WIN32)
+```
+
+### walnut-vla-pdc
+
+Crates: walnutdsa-128-bkl, walnutdsa-128-sr, walnutdsa-128-srnd, walnutdsa-256-bkl, walnutdsa-256-sr, walnutdsa-256-srnd
+
+File: `upstream/*/ae_lib.c` (1 occurrence(s))
+
+reverse_product_of_disjoint_cycles() declares a variable length array of length 0 for an empty cycle list (undefined behaviour); one extra byte, never read.
+
+```diff
+- uint8_t pdc_local[*length];
++ uint8_t pdc_local[*length + 1];
+```
+
+### walnut-vla-message
+
+Crates: walnutdsa-128-bkl, walnutdsa-128-sr, walnutdsa-128-srnd, walnutdsa-256-bkl, walnutdsa-256-sr, walnutdsa-256-srnd
+
+File: `upstream/*/ae_crypto.c` (1 occurrence(s))
+
+Verification declares a zero-length variable length array for an empty message (undefined behaviour); one extra byte, never read.
+
+```diff
+- uint8_t message[message_length];
++ uint8_t message[message_length + 1];
+```
+
+### walnut-rewrite-sr
+
+Crates: walnutdsa-128-sr, walnutdsa-256-sr
+
+File: `upstream/*/api.h` (1 occurrence(s))
+
+api.h selects the rewriting method by one uncommented define (BKL); this crate builds the STOCHASTIC variant (own KAT directory in the package).
+
+```diff
+- #define BKL
++ #define STOCHASTIC
+```
+
+### walnut-rewrite-srnd
+
+Crates: walnutdsa-128-srnd, walnutdsa-256-srnd
+
+File: `upstream/*/api.h` (1 occurrence(s))
+
+api.h selects the rewriting method by one uncommented define (BKL); this crate builds the STOCHASTIC_WO_DEHORNOY variant (own KAT directory in the package).
+
+```diff
+- #define BKL
++ #define STOCHASTIC_WO_DEHORNOY
+```
+
+### walnut-level-256
+
+Crates: walnutdsa-256-bkl, walnutdsa-256-sr, walnutdsa-256-srnd
+
+File: `upstream/*/api.h` (1 occurrence(s))
+
+api.h defaults the security level to 128; this crate builds the 256-bit set.
+
+```diff
+- #define WALNUT_SECURITY_LEVEL                   128
++ #define WALNUT_SECURITY_LEVEL                   256
 ```
 
 ### wave-1ul-vf2
@@ -4519,7 +13294,137 @@ vf2_vector_1t0 evaluates 0xFFFF...F >> (wl - t) for every word, also when t <= 0
 +               ((t > 0) & (t < wl)) * (0xFFFFFFFFFFFFFFFF >> ((t > 0 && t < wl) ? (wl - t) : 0));
 ```
 
-## 2. Build-time rewrites in build.rs (8 distinct, 64 crates)
+### nls-ecrypt-key-bits-to-bytes
+
+Crates: nls
+
+File: `upstream/*/ecrypt-nls.c` (1 occurrence(s))
+
+ECRYPT_keysetup receives the key and IV sizes in bits (ECRYPT API; ECRYPT_KEYSIZE(0) = 80) but hands them to nls_key / nls_nonce, which take byte counts (nlsfast.c loops `for (i = 0; i < keylen; ...) key[i]`, and the package test in ecrypt-nls.c passes strlen(key)). With bits as bytes the 10-byte key is read as 80 bytes and the 4-byte IV as 32 bytes: reads past both buffers (ASan stack-buffer-overflow in nls_loadkey) and a keystream that depends on whatever lies behind them. The patch converts bits to bytes at the two calls.
+
+```diff
+- nls_key(&ctx->ctx, (UCHAR *)key, keysize);
++ nls_key(&ctx->ctx, (UCHAR *)key, keysize / 8); /* nextssl: bits to bytes, see docs/UPSTREAM_CHANGES.md */
+```
+
+### nls-ecrypt-iv-bits-to-bytes
+
+Crates: nls
+
+File: `upstream/*/ecrypt-nls.c` (1 occurrence(s))
+
+(see nls-ecrypt-key-bits-to-bytes)
+
+```diff
+- nls_nonce(&ctx->ctx, (UCHAR *)iv, ctx->ivsize);
++ nls_nonce(&ctx->ctx, (UCHAR *)iv, ctx->ivsize / 8); /* nextssl: bits to bytes */
+```
+
+### hermes8-no-gui-state-copy
+
+Crates: hermes8-128, hermes8-80
+
+File: `upstream/*/hermes.c` (2 occurrence(s))
+
+ECRYPT_encrypt_bytes/decrypt_bytes copy the state into the display array y[32] for j <= STATEBYTES; for Hermes8-128 (37) that writes past y and reads past state. The copy only feeds the test GUI and is dropped.
+
+```diff
+-    for(j=0; j<=STATEBYTES; j++){ y[j] = ctx->state[j]; }
++    /* nextssl: GUI display copy dropped (out of bounds), see upstream.patches */
+```
+
+### mir1-i64-suffix-c0
+
+Crates: mir-1
+
+File: `upstream/*/mir1.h` (1 occurrence(s))
+
+mir1.h writes 64-bit literals with the MSVC-only suffix I64 (0x...I64); GCC and clang reject it ("invalid suffix"). The patch replaces the suffix with the standard ULL; the value is the same 64-bit unsigned constant (type ull = unsigned long long).
+
+```diff
+- const ull C0=0x1248842112488421I64;
++ const ull C0=0x1248842112488421ULL;
+```
+
+### mir1-i64-suffix-c1
+
+Crates: mir-1
+
+File: `upstream/*/mir1.h` (1 occurrence(s))
+
+Same as mir1-i64-suffix-c0 (MSVC-only literal suffix I64 replaced by ULL, same value).
+
+```diff
+- const ull C1=0x1248124812481248I64;
++ const ull C1=0x1248124812481248ULL;
+```
+
+### mir1-i64-suffix-c3
+
+Crates: mir-1
+
+File: `upstream/*/mir1.h` (1 occurrence(s))
+
+Same as mir1-i64-suffix-c0 (MSVC-only literal suffix I64 replaced by ULL, same value).
+
+```diff
+- const ull C3=0x4812481248124812I64;
++ const ull C3=0x4812481248124812ULL;
+```
+
+### comment-end
+
+Crates: vmpc-r
+
+File: `upstream/vmpcr.h` (1 occurrence(s))
+
+the header comment mentions the sign "/**/", which closes the comment and leaves the rest as code
+
+```diff
+- The /**/ sign marks
++ The / ** / sign marks
+```
+
+### yamb-asm-only-32bit-x86-a
+
+Crates: yamb-256
+
+File: `upstream/*/yamb.c` (1 occurrence(s))
+
+yamb.c selects its x86 inline-assembly path (MS `_asm{}` / GNU `asm`, 32-bit register names such as esi/edi) when _MSC_VER or __INTEL_COMPILER is defined, whatever the CPU. On x86-64 and ARM64 Windows (cl.exe, clang-cl) that path cannot assemble (`movzx` with ambiguous operand size, `_asm` unsupported on 64-bit MSVC). The patch limits the asm path to real 32-bit x86 (_M_IX86, i386, __i386); every other target takes the portable C path the file already contains (the `#if !defined(_M_IX86) && ...` block), which is the one Linux x86-64 and wasm already use.
+
+```diff
+- #if( defined( _M_IX86 ) || defined( _MSC_VER ) || defined( __INTEL_COMPILER ) || defined( i386 ) || defined( __i386 ) )
++ #if( defined( _M_IX86 ) || defined( i386 ) || defined( __i386 ) )
+```
+
+### yamb-asm-only-32bit-x86-b
+
+Crates: yamb-256
+
+File: `upstream/*/yamb.c` (2 occurrence(s))
+
+yamb.c selects its x86 inline-assembly path (MS `_asm{}` / GNU `asm`, 32-bit register names such as esi/edi) when _MSC_VER or __INTEL_COMPILER is defined, whatever the CPU. On x86-64 and ARM64 Windows (cl.exe, clang-cl) that path cannot assemble (`movzx` with ambiguous operand size, `_asm` unsupported on 64-bit MSVC). The patch limits the asm path to real 32-bit x86 (_M_IX86, i386, __i386); every other target takes the portable C path the file already contains (the `#if !defined(_M_IX86) && ...` block), which is the one Linux x86-64 and wasm already use.
+
+```diff
+- #if( defined( _M_IX86 ) || defined( _MSC_VER ) || defined( __INTEL_COMPILER ) )
++ #if( defined( _M_IX86 ) )
+```
+
+### yamb-asm-only-32bit-x86-c
+
+Crates: yamb-256
+
+File: `upstream/*/yamb.c` (1 occurrence(s))
+
+yamb.c selects its x86 inline-assembly path (MS `_asm{}` / GNU `asm`, 32-bit register names such as esi/edi) when _MSC_VER or __INTEL_COMPILER is defined, whatever the CPU. On x86-64 and ARM64 Windows (cl.exe, clang-cl) that path cannot assemble (`movzx` with ambiguous operand size, `_asm` unsupported on 64-bit MSVC). The patch limits the asm path to real 32-bit x86 (_M_IX86, i386, __i386); every other target takes the portable C path the file already contains (the `#if !defined(_M_IX86) && ...` block), which is the one Linux x86-64 and wasm already use.
+
+```diff
+- #if( !defined( _M_IX86 ) && !defined( _MSC_VER ) && !defined( __INTEL_COMPILER ) && !defined( i386 ) && !defined( __i386 ) )
++ #if( !defined( _M_IX86 ) && !defined( i386 ) && !defined( __i386 ) )
+```
+
+## 2. Build-time rewrites in build.rs (8 distinct, 92 crates)
 
 ### `portable_copy` in 1 crate(s)
 
@@ -4597,102 +13502,212 @@ Crates: ryde1f-r2, ryde1s-r2, ryde3f-r2, ryde3s-r2, ryde5f-r2, ryde5s-r2
 
 Non-x86 targets only (wasm32, aarch64): rbc_*_elt.c computes the degree with x86 inline asm `__asm__ volatile("bsr %1,%0;" : "=r"(index) : "r"(X));` (index of the highest set bit of X). The compiled copy (OUT_DIR) replaces exactly those statements with `63 - __builtin_clzll(X)`, the same value for X != 0; for X == 0 bsr leaves the index undefined and the upstream masks it out, so 0 is used there. x86 targets compile the verbatim file.
 
-### `index_fix_source` in 49 crate(s)
+### `index_fix_source` in 77 crate(s)
 
-Crates: xmss-sha2-10-192, xmss-sha2-10-256, xmss-sha2-10-512, xmss-shake-10-256, xmss-shake-10-512, xmss-shake256-10-192, xmss-shake256-10-256, xmssmt-sha2-20-2-192, xmssmt-sha2-20-2-256, xmssmt-sha2-20-2-512, xmssmt-sha2-20-4-192, xmssmt-sha2-20-4-256, xmssmt-sha2-20-4-512, xmssmt-sha2-40-4-192, xmssmt-sha2-40-4-256, xmssmt-sha2-40-4-512, xmssmt-sha2-40-8-192, xmssmt-sha2-40-8-256, xmssmt-sha2-40-8-512, xmssmt-sha2-60-12-192, xmssmt-sha2-60-12-256, xmssmt-sha2-60-12-512, xmssmt-sha2-60-6-192, xmssmt-sha2-60-6-256, xmssmt-sha2-60-6-512, xmssmt-shake-20-2-256, xmssmt-shake-20-2-512, xmssmt-shake-20-4-256, xmssmt-shake-20-4-512, xmssmt-shake-40-4-256, xmssmt-shake-40-4-512, xmssmt-shake-40-8-256, xmssmt-shake-40-8-512, xmssmt-shake-60-12-256, xmssmt-shake-60-12-512, xmssmt-shake-60-6-256, xmssmt-shake-60-6-512, xmssmt-shake256-20-2-192, xmssmt-shake256-20-2-256, xmssmt-shake256-20-4-192, xmssmt-shake256-20-4-256, xmssmt-shake256-40-4-192, xmssmt-shake256-40-4-256, xmssmt-shake256-40-8-192, xmssmt-shake256-40-8-256, xmssmt-shake256-60-12-192, xmssmt-shake256-60-12-256, xmssmt-shake256-60-6-192, xmssmt-shake256-60-6-256
+Crates: xmss-sha2-10-192, xmss-sha2-10-256, xmss-sha2-10-512, xmss-sha2-16-192, xmss-sha2-16-256, xmss-sha2-16-512, xmss-sha2-20-192, xmss-sha2-20-256, xmss-sha2-20-512, xmss-shake-10-256, xmss-shake-10-512, xmss-shake-16-256, xmss-shake-16-512, xmss-shake-20-256, xmss-shake-20-512, xmss-shake256-10-192, xmss-shake256-10-256, xmss-shake256-16-192, xmss-shake256-16-256, xmss-shake256-20-192, xmss-shake256-20-256, xmssmt-sha2-20-2-192, xmssmt-sha2-20-2-256, xmssmt-sha2-20-2-512, xmssmt-sha2-20-4-192, xmssmt-sha2-20-4-256, xmssmt-sha2-20-4-512, xmssmt-sha2-40-2-192, xmssmt-sha2-40-2-256, xmssmt-sha2-40-2-512, xmssmt-sha2-40-4-192, xmssmt-sha2-40-4-256, xmssmt-sha2-40-4-512, xmssmt-sha2-40-8-192, xmssmt-sha2-40-8-256, xmssmt-sha2-40-8-512, xmssmt-sha2-60-12-192, xmssmt-sha2-60-12-256, xmssmt-sha2-60-12-512, xmssmt-sha2-60-3-192, xmssmt-sha2-60-3-256, xmssmt-sha2-60-3-512, xmssmt-sha2-60-6-192, xmssmt-sha2-60-6-256, xmssmt-sha2-60-6-512, xmssmt-shake-20-2-256, xmssmt-shake-20-2-512, xmssmt-shake-20-4-256, xmssmt-shake-20-4-512, xmssmt-shake-40-2-256, xmssmt-shake-40-2-512, xmssmt-shake-40-4-256, xmssmt-shake-40-4-512, xmssmt-shake-40-8-256, xmssmt-shake-40-8-512, xmssmt-shake-60-12-256, xmssmt-shake-60-12-512, xmssmt-shake-60-3-256, xmssmt-shake-60-3-512, xmssmt-shake-60-6-256, xmssmt-shake-60-6-512, xmssmt-shake256-20-2-192, xmssmt-shake256-20-2-256, xmssmt-shake256-20-4-192, xmssmt-shake256-20-4-256, xmssmt-shake256-40-2-192, xmssmt-shake256-40-2-256, xmssmt-shake256-40-4-192, xmssmt-shake256-40-4-256, xmssmt-shake256-40-8-192, xmssmt-shake256-40-8-256, xmssmt-shake256-60-12-192, xmssmt-shake256-60-12-256, xmssmt-shake256-60-3-192, xmssmt-shake256-60-3-256, xmssmt-shake256-60-6-192, xmssmt-shake256-60-6-256
 
 Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c reads the signing index with `idx = (unsigned long)bytes_to_ull(...)` into an `unsigned long long`. With a 32-bit `long` the cast drops the high bits, so an index >= 2^32 (total height 40/60) would sign with a reused one-time key, and an exhausted key (index set to all ones) would sign again. The compiled copy (OUT_DIR) casts to `unsigned long long`, the value the code means on LP64; LP64 targets compile the verbatim file.
 
-## 3. Compatibility files (125 distinct files, 102 names)
+## 3. Compatibility files (528 distinct files, 248 names)
 
 | file | variants | crates | purpose (first comment) |
 |---|---|---|---|
+| `AES/aes.c` | 2 | 2 | NextSSL compat (not upstream): the SUPERCOP package keeps this file in an AES/ directory; the import copied it flat. |
+| `ByteSwap.h` | 1 | 1 | NextSSL compat (not upstream code): the 64-bit byte swap (every target of the library is little-endian). |
+| `CryptographicRandom.h` | 1 | 1 | NextSSL compat (not upstream code): only genKey() draws random bytes and the adapter never calls it. |
+| `FromNIST/rng.h` | 1 | 3 | NextSSL compat (not upstream code): the submission's seeds come from the caller's entropy. |
+| `NIST/rng.h` | 1 | 3 | NextSSL compat header (not upstream code): upstream includes "NIST/rng.h" (NIST submission RNG header, not imported). |
+| `P434_api.h` | 1 | 1 | NextSSL compat header (not upstream code): P434.c includes "P434_api.h", which SUPERCOP ships only in its |
+| `P503_api.h` | 1 | 1 | NextSSL compat header (not upstream code): P503.c includes "P503_api.h", which SUPERCOP ships only in its |
+| `P610_api.h` | 1 | 1 | NextSSL compat header (not upstream code): P610.c includes "P610_api.h", which SUPERCOP ships only in its |
+| `P751_api.h` | 1 | 1 | NextSSL compat header (not upstream code): P751.c includes "P751_api.h", which SUPERCOP ships only in its |
+| `QtCore/QtGlobal` | 1 | 1 | NextSSL compat (not upstream code): the Qt names the two classes use. |
+| `QtGlobal` | 1 | 1 | NextSSL compat (not upstream code): see QtCore/QtGlobal. |
+| `Timer.h` | 1 | 1 | NextSSL compat (not upstream code): the packet statistics timer is not used by one-block calls. |
+| `aes_drbg.h` | 1 | 3 | NextSSL compat header (not upstream code): random.c is built with NIST_DRBG_AES so that it does not define randombytes() |
 | `alloc.h` | 1 | 1 | ours: Borland <alloc.h> (fealnx.c includes it for malloc) |
+| `api.h` | 9 | 44 | NextSSL compat (not upstream code): NIST names and the sizes of kem_bike.h. |
 | `apple/byteswap.h` | 1 | 3 | NextSSL compat (not upstream), macOS only: glibc <byteswap.h> names for the Darwin byte swaps. |
 | `apple/endian.h` | 1 | 3 | NextSSL compat (not upstream), macOS only: glibc <endian.h> names for the Darwin byte-order macros. |
 | `apple/malloc.h` | 1 | 11 | NextSSL compat (not upstream), macOS only: glibc <malloc.h> is absent there; the upstream |
+| `apr_lib.h` | 1 | 1 | NextSSL compat (not upstream code): nothing of apr_lib.h is used by the compiled code. |
+| `apr_strings.h` | 1 | 1 | NextSSL compat (not upstream code): apr_cpystrn is in apu.h. |
+| `apr_xlate.h` | 1 | 1 | NextSSL compat (not upstream code): no character set translation (APR_HAS_XLATE is 0). |
+| `apu.h` | 1 | 1 | NextSSL compat (not upstream code): the APR types and switches apr_md5.c and apr_md5.h use. |
+| `apu_config.h` | 1 | 1 | NextSSL compat (not upstream code): no configuration values are needed. |
+| `arpa/inet.h` | 1 | 1 | NextSSL compat (not upstream code): htonl for the 32-bit block code (little-endian targets). |
+| `bn_rand_stub.c` | 1 | 3 | NextSSL compat (not upstream code): bn_gf2m.c refers to BN_rand from its quadratic solver, which BIKE never calls: it fails. |
 | `brg_endian.h` | 1 | 2 | --------------------------------------------------------------------------- |
-| `config.h` | 2 | 12 | ours, not upstream: libosmocore's autoconf config.h; nothing in the wired files needs a macro from it. |
-| `crypto_aead.h` | 1 | 329 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
+| `conf.h` | 1 | 1 | ours, NOT upstream: replaces upstream conf/conf.h (the upstream asks every user to configure that file). |
+| `config.h` | 5 | 21 | NextSSL compat (not upstream): src/sum.c needs nothing from config.h. |
+| `core/crypto_core.h` | 1 | 5 |  |
+| `crypt-port.h` | 1 | 1 | NextSSL compat header (not upstream code): the small part of libxcrypt's lib/crypt-port.h that crypt-sunmd5.c and alg-md5.c use. |
+| `cryptlib.h` | 2 | 10 | NextSSL compat (not upstream code): the parts of crypto/cryptlib.h the BIGNUM files use. |
+| `crypto_aead.h` | 3 | 454 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
+| `crypto_aead_aes256gcmv1.h` | 1 | 3 | NextSSL compat header (not upstream code): SUPERCOP aes256gcmv1 constants. |
 | `crypto_auth.h` | 1 | 2 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
-| `crypto_core.h` | 3 | 8 | NextSSL compat header (not upstream code): stand-in for the header SUPERCOP's build generates. |
+| `crypto_core.h` | 4 | 20 | NextSSL compat header (not upstream code): stand-in for the header SUPERCOP's build generates. |
 | `crypto_core_aes128decrypt.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_core_aes128decrypt built from core_aes128decrypt/api.h (implementation ref). |
 | `crypto_core_aes128encrypt.h` | 2 | 7 | NextSSL compat header (not upstream code): stand-in for the header SUPERCOP's build generates. |
 | `crypto_core_aes256encrypt.h` | 1 | 1 | NextSSL compat header (not upstream code): stand-in for the header SUPERCOP's build generates. |
-| `crypto_declassify.h` | 1 | 61 | NextSSL compat header (not upstream code): valgrind-style declassify marker, a no-op. |
-| `crypto_hash.h` | 2 | 127 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
-| `crypto_hash_sha256.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_hash_sha256 built from hash_sha256/api.h (implementation ref). |
-| `crypto_hash_sha512.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_hash_sha512 built from hash_sha512/api.h (implementation ref). |
-| `crypto_hashblocks.h` | 1 | 3 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_hashblocks onto that SUPERCOP lib. |
-| `crypto_hashblocks_sha256.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_hashblocks_sha256 built from hashblocks_sha256/api.h (implementation ref). |
-| `crypto_hashblocks_sha512.h` | 1 | 2 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_hashblocks_sha512 built from hashblocks_sha512/api.h (implementation ref). |
-| `crypto_int16.h` | 1 | 12 | NextSSL compat header (not upstream code). |
-| `crypto_int32.h` | 1 | 13 | NextSSL compat header (not upstream code). |
-| `crypto_int64.h` | 1 | 45 | NextSSL compat header (not upstream code). |
-| `crypto_int8.h` | 1 | 1 | NextSSL compat header (not upstream code). |
-| `crypto_kem.h` | 2 | 30 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
-| `crypto_sign.h` | 1 | 68 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
-| `crypto_sort.h` | 1 | 2 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_sort onto that SUPERCOP lib. |
-| `crypto_sort_int32.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_sort_int32 built from sort_int32/api.h (implementation portable3). |
-| `crypto_sort_int64.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_sort_int64 built from sort_int64/api.h (implementation portable4). |
-| `crypto_sort_uint32.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_sort_uint32 built from sort_uint32/api.h (implementation compact). |
-| `crypto_stream.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
-| `crypto_uint16.h` | 1 | 15 | NextSSL compat header (not upstream code). |
-| `crypto_uint32.h` | 1 | 41 | NextSSL compat header (not upstream code). |
-| `crypto_uint64.h` | 1 | 26 | NextSSL compat header (not upstream code). |
-| `crypto_uint8.h` | 1 | 27 | NextSSL compat header (not upstream code). |
-| `crypto_verify.h` | 2 | 10 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_verify onto that SUPERCOP lib. |
-| `crypto_verify_16.h` | 2 | 8 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_verify_16 built from verify_16/api.h (implementation ref). |
-| `crypto_verify_32.h` | 1 | 3 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_verify_32 built from verify_32/api.h (implementation ref). |
+| `crypto_core_hsalsa20.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_core_hsalsa20 built from core_hsalsa20/api.h (implementation ref). |
+| `crypto_core_rainbowcalsecret363232.h` | 3 | 3 | NextSSL compat header (not upstream code). SUPERCOP's crypto_sign/rainbow1aclassic363232 calls the crypto_core |
+| `crypto_core_rainbowcalsecret683248.h` | 3 | 3 | NextSSL compat header (not upstream code). SUPERCOP's crypto_sign/rainbow3cclassic683248 calls the crypto_core |
+| `crypto_core_rainbowcalsecret963664.h` | 3 | 3 | NextSSL compat header (not upstream code). SUPERCOP's crypto_sign/rainbow5cclassic963664 calls the crypto_core |
+| `crypto_core_salsa20.h` | 3 | 17 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_core_salsa20 built from core_salsa20/api.h (implementation ref). |
+| `crypto_declassify.h` | 1 | 157 | NextSSL compat header (not upstream code): valgrind-style declassify marker, a no-op. |
+| `crypto_dh.h` | 3 | 31 | NextSSL compat (not upstream code): SUPERCOP prototypes. |
+| `crypto_encrypt.h` | 4 | 35 | NextSSL compat (not upstream code): SUPERCOP prototypes with C linkage. |
+| `crypto_hash.h` | 5 | 188 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
+| `crypto_hash_blake256.h` | 1 | 1 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
+| `crypto_hash_blake512.h` | 1 | 1 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
+| `crypto_hash_sha1.h` | 2 | 2 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
+| `crypto_hash_sha256.h` | 7 | 45 | NextSSL compat header (not upstream code): SUPERCOP crypto_hash_sha256 as a call of the verbatim OpenSSL SHA256 (nextssl-ossl-min). |
+| `crypto_hash_sha3512.h` | 2 | 9 | NextSSL compat (not upstream code): SUPERCOP prototype of the sibling hash. |
+| `crypto_hash_sha384.h` | 2 | 13 | NextSSL compat header (not upstream code): SUPERCOP crypto_hash_sha384 as a call of the verbatim OpenSSL SHA384 (nextssl-ossl-min). |
+| `crypto_hash_sha512.h` | 6 | 62 | NextSSL compat (not upstream code): SUPERCOP prototype of the sibling hash. |
+| `crypto_hashblocks.h` | 2 | 40 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_hashblocks onto that SUPERCOP lib. |
+| `crypto_hashblocks_rfsb509.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_hashblocks_rfsb509 built from hashblocks_rfsb509/api.h (implementation ref). |
+| `crypto_hashblocks_sha256.h` | 1 | 10 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_hashblocks_sha256 built from hashblocks_sha256/api.h (implementation ref). |
+| `crypto_hashblocks_sha512.h` | 2 | 36 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_hashblocks_sha512 built from hashblocks_sha512/api.h (implementation ref). |
+| `crypto_int16.h` | 1 | 19 | NextSSL compat header (not upstream code). |
+| `crypto_int32.h` | 1 | 16 | NextSSL compat header (not upstream code). |
+| `crypto_int64.h` | 1 | 60 | NextSSL compat header (not upstream code). |
+| `crypto_int8.h` | 1 | 3 | NextSSL compat header (not upstream code). |
+| `crypto_kem.h` | 5 | 137 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
+| `crypto_onetimeauth.h` | 1 | 1 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_onetimeauth onto that SUPERCOP lib. |
+| `crypto_onetimeauth_poly1305.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_onetimeauth_poly1305 built from onetimeauth_poly1305/api.h (implementation ref). |
+| `crypto_secretbox.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
+| `crypto_sign.h` | 10 | 262 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
+| `crypto_sort.h` | 2 | 26 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_sort onto that SUPERCOP lib. |
+| `crypto_sort_int32.h` | 2 | 15 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_sort_int32 built from sort_int32/api.h (implementation portable3). |
+| `crypto_sort_int64.h` | 1 | 10 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_sort_int64 built from sort_int64/api.h (implementation portable4). |
+| `crypto_sort_uint32.h` | 1 | 11 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_sort_uint32 built from sort_uint32/api.h (implementation compact). |
+| `crypto_stream.h` | 5 | 18 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_stream onto that SUPERCOP lib. |
+| `crypto_stream_aes256ctr.h` | 3 | 9 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
+| `crypto_stream_chacha12.h` | 1 | 1 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
+| `crypto_stream_salsa20.h` | 4 | 17 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_stream_salsa20 built from stream_salsa20/api.h (implementation ref). |
+| `crypto_stream_xsalsa20.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_stream_xsalsa20 built from stream_xsalsa20/api.h (implementation ref). |
+| `crypto_uint16.h` | 1 | 70 | NextSSL compat header (not upstream code). |
+| `crypto_uint32.h` | 1 | 104 | NextSSL compat header (not upstream code). |
+| `crypto_uint64.h` | 1 | 89 | NextSSL compat header (not upstream code). |
+| `crypto_uint8.h` | 1 | 37 | NextSSL compat header (not upstream code). |
+| `crypto_verify.h` | 2 | 17 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_verify onto that SUPERCOP lib. |
+| `crypto_verify_16.h` | 2 | 12 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_verify_16 built from verify_16/api.h (implementation ref). |
+| `crypto_verify_32.h` | 2 | 9 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_verify_32 built from verify_32/api.h (implementation ref). |
 | `crypto_verify_8.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_verify_8 built from verify_8/api.h (implementation ref). |
-| `crypto_xof.h` | 1 | 1 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_xof onto that SUPERCOP lib. |
-| `crypto_xof_shake256.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_xof_shake256 built from xof_shake256/api.h (implementation mlkn-ref). |
-| `libkeccak.a.headers/KeccakHash.h` | 1 | 4 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
-| `libkeccak.a.headers/KeccakP-1600-SnP.h` | 1 | 3 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
-| `libkeccak.a.headers/KeccakSponge.h` | 1 | 4 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
-| `libkeccak.a.headers/SP800-185.h` | 1 | 1 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
-| `libkeccak.a.headers/SimpleFIPS202.h` | 1 | 4 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
-| `libkeccak.a.headers/align.h` | 1 | 4 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
-| `libkeccak.a.headers/brg_endian.h` | 1 | 4 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
+| `crypto_xof.h` | 1 | 10 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_xof onto that SUPERCOP lib. |
+| `crypto_xof_shake256.h` | 1 | 10 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_xof_shake256 built from xof_shake256/api.h (implementation mlkn-ref). |
+| `cryptopp/dh.h` | 1 | 3 | NextSSL compat (not upstream code): <cryptopp/dh.h> of the installed layout. |
+| `dectmon.h` | 1 | 1 | NextSSL compat (not upstream code): dsc.c needs only the integer types of dectmon.h. |
+| `e_os.h` | 1 | 7 | NextSSL compat (not upstream code): nothing of e_os.h is needed by the compiled files. |
+| `ecrypt-config.h` | 1 | 2 | ecrypt-config.h |
+| `ecrypt-machine.h` | 1 | 2 | ecrypt-machine.h |
+| `ecrypt-portable.h` | 1 | 2 | ecrypt-portable.h |
+| `ecrypt-sync.h` | 2 | 3 | NextSSL forwarder (not crypto): the package names its ECRYPT API header "achterbahn.h". |
+| `emmintrin.h` | 1 | 11 | NextSSL compat header (NOT upstream code, not crypto): <emmintrin.h> for targets without SSE2. The mpfq sources use the GCC |
+| `endian.h` | 1 | 2 | NextSSL compat (not upstream): htobe16 is used only by the never called print functions of src/sum.c. |
+| `estream-functions.h` | 1 | 3 | Key size in bits. |
+| `gmp.h` | 1 | 21 | NextSSL compat (not upstream code): ffi includes <gmp.h> and uses nothing of it. |
+| `hash.h` | 1 | 6 | NextSSL compat (not upstream): replaces lib/hash/hash.h of the HQC package, an OpenSSL SHA-512 wrapper. |
+| `hash/crypto_hash.h` | 1 | 6 |  |
+| `hash_sha256.c` | 1 | 7 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha256, computed by SHA256() of nextssl-ossl-min. |
+| `hash_sha3512.c` | 1 | 6 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha3512, computed by EVP_sha3_512 of nextssl-ossl-min. |
+| `hash_sha512.c` | 1 | 9 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha512, computed by EVP_sha512 of nextssl-ossl-min. |
+| `human.h` | 1 | 2 | NextSSL compat (not upstream): only the never called print functions of src/sum.c use these. |
+| `keccak/KangarooTwelve.h` | 1 | 2 | NextSSL compat (not upstream code): the 2017 KangarooTwelve call of the package is XKCP's KT128 (same function). |
+| `kernel/crypto/internal/hash.h` | 1 | 1 |  |
+| `kernel/linux/init.h` | 1 | 1 |  |
+| `kernel/linux/module.h` | 1 | 1 |  |
+| `kernel/linux/string.h` | 1 | 1 |  |
+| `kernel/linux/types.h` | 1 | 1 |  |
+| `kernel/linux/unaligned.h` | 1 | 1 |  |
+| `kernel/nsl_kernel.h` | 1 | 1 | NextSSL compat header (not upstream code): the minimal subset of the Linux kernel API that |
+| `libdect.h` | 1 | 1 | NextSSL compat (not upstream code): dsaa.c needs only the C headers it includes through libdect.h. |
+| `libkeccak.a.headers/KeccakHash.h` | 5 | 136 | NextSSL compat (not upstream code): the package expects an installed libkeccak; these are XKCP's own files. |
+| `libkeccak.a.headers/KeccakP-1600-SnP.h` | 1 | 9 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
+| `libkeccak.a.headers/KeccakSponge.h` | 1 | 103 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
+| `libkeccak.a.headers/KeccakSpongeWidth1600.h` | 2 | 13 | NextSSL include shim: NIST-package spelling of an XKCP header. |
+| `libkeccak.a.headers/SP800-185.h` | 2 | 44 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
+| `libkeccak.a.headers/SimpleFIPS202.h` | 3 | 177 | NextSSL compat header (not upstream code): XKCP's SimpleFIPS202 one-shot API mapped onto liboqs' plain C SHA-3/SHAKE |
+| `libkeccak.a.headers/align.h` | 1 | 103 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
+| `libkeccak.a.headers/brg_endian.h` | 2 | 115 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
+| `linux/byteorder/little_endian.h` | 1 | 1 | NextSSL compat (not upstream code): every target of the library is little-endian. |
 | `mem.h` | 1 | 1 | ours: Borland <mem.h>: memcpy/memset plus movmem(src, dst, n), which is memmove with swapped arguments |
-| `msvc/alloca.h` | 1 | 1 | NextSSL compat (not upstream), MSVC targets only: alloca lives in <malloc.h> there. |
+| `memory.h` | 1 | 5 | NextSSL compat header (not upstream code): <memory.h> is a non-standard alias of <string.h> (absent on wasi). |
+| `mir1_cxx.cpp` | 1 | 1 | NextSSL wrapper (not upstream code): mir1.c is C++ (references); built through this unit so every compiler treats |
+| `mm_malloc.h` | 1 | 6 | NextSSL compat (not upstream code): aligned allocation for every target (the compiler header is x86 only). |
+| `msvc/alloca.h` | 1 | 3 | NextSSL compat (not upstream), MSVC targets only: alloca lives in <malloc.h> there. |
 | `msvc/byteswap.h` | 1 | 2 | NextSSL compat (not upstream), MSVC targets only: glibc <byteswap.h> names on the CRT byte swaps. |
 | `msvc/endian.h` | 1 | 3 | NextSSL compat (not upstream), MSVC targets only: glibc <endian.h> names. Every MSVC target |
-| `msvc/nextssl_msvc_types.h` | 1 | 4 | NextSSL compat (not upstream), MSVC targets only: POSIX ssize_t, which the CRT lacks. |
+| `msvc/nextssl_msvc_types.h` | 1 | 5 | NextSSL compat (not upstream), MSVC targets only: POSIX ssize_t, which the CRT lacks. |
 | `msvc/nextssl_posix_memalign.h` | 1 | 1 | NextSSL compat (not upstream), MSVC targets only. word.h allocates with posix_memalign and the callers |
 | `msvc/pthread.h` | 1 | 1 | NextSSL compat (not upstream), MSVC targets only. goldilocks.c (GOLDILOCKS_USE_PTHREAD) uses one |
-| `msvc/strings.h` | 1 | 1 | NextSSL compat (not upstream), MSVC targets only: POSIX <strings.h>; crandom.h includes it, the |
+| `msvc/strings.h` | 2 | 25 | NextSSL compat (not upstream), MSVC targets only: POSIX <strings.h>; crandom.h includes it, the |
 | `msvc/sys/param.h` | 1 | 2 | NextSSL compat (not upstream), MSVC targets only: catena.c includes <sys/param.h> and uses nothing |
-| `msvc/unistd.h` | 2 | 25 | NextSSL compat (not upstream), MSVC only: upstream ref/hanmre.c includes <unistd.h> but uses |
+| `msvc/sys/time.h` | 1 | 6 | NextSSL compat (not upstream), MSVC targets only: POSIX <sys/time.h>; the upstream includes it but does not call anything from it. |
+| `msvc/unistd.h` | 3 | 85 | NextSSL compat (not upstream), MSVC only: upstream ref/hanmre.c includes <unistd.h> but uses |
 | `newdes2p.h` | 1 | 1 | ours: NEWDES2.C includes "newdes2p.h" (lower case); the file in the archive is NEWDES2P.H |
 | `nextssl_ketje_tag.h` | 1 | 3 | NextSSL compat (not upstream): force-included in this crate's C++ build; see upstream.patches. |
-| `nextssl_pre.h` | 6 | 7 | NextSSL compat header (not upstream code): cl.exe has no GNU __attribute__; the annotations (aligned(16)) carry no semantics for the portable C. |
+| `nextssl_pre.h` | 59 | 70 | NextSSL compat header (not upstream code): cl.exe has no GNU __attribute__; the annotations (aligned(16)) carry no semantics for the portable C. |
+| `nist.c` | 1 | 1 | NextSSL compat (not upstream code): BLS signatures of draft-irtf-cfrg-bls-signature (minimal public key size, basic scheme) as calls of blst; no arithmetic here |
 | `noglibc/printf.h` | 1 | 12 | NextSSL compat (not upstream): glibc-only <printf.h> is included but unused; empty stand-in for other C libraries |
 | `nox86/immintrin.h` | 1 | 6 | NextSSL compat (not upstream), non-x86 targets only. ref/sign.h and ref/poly.h include |
-| `ns_pre.h` | 2 | 48 | NextSSL compat header (not upstream code), force-included into every libecc source. |
-| `ns_xkcp_plain64.c` | 1 | 98 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
-| `ns_xkcp_sha3.c` | 1 | 98 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
-| `ns_xkcp_sha3x4.c` | 2 | 98 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
-| `ns_xkcp_times4.c` | 1 | 98 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
+| `ns_barrier.c` | 1 | 1 | NextSSL compat (not upstream code): wolfCrypt's cl.exe optimisation barrier (wc_port.c is not compiled here). |
+| `ns_bsr.h` | 1 | 6 | NextSSL compat (not upstream code): index of the highest set bit; x86-64 keeps the upstream instruction. The caller |
+| `ns_c_linkage.h` | 1 | 3 | NextSSL compat header (not upstream code): the upstream mixes C and C++ files that call each other (sign.c / sign_openHFE.c call |
+| `ns_crand.c` | 1 | 7 | NextSSL compat (not upstream code): rand() of the reference code, from the caller's entropy through randombytes(). |
+| `ns_decls.h` | 2 | 2 | NextSSL compat (not upstream): declarations mq.c / sign.c rely on without including them. |
+| `ns_drbg_init.c` | 1 | 13 | NextSSL compat (not upstream code): set_prng_seed() is never called (it asserts after this call); the |
+| `ns_dump.c` | 1 | 2 | NextSSL compat (not upstream code): the debug printer of intermediate values; the library prints nothing. |
+| `ns_explicit_bzero.c` | 1 | 1 | NextSSL compat (not upstream code): explicit_bzero is glibc/BSD only. The volatile function pointer keeps the compiler from |
+| `ns_gui_nodrbg.c` | 1 | 3 | NextSSL (not upstream code): randombytes_init belongs to the uncompiled NIST rng.c. Only prng_seed() calls it and |
+| `ns_hash.cpp` | 1 | 21 | NextSSL wrapper (not upstream code): the package builds hash.c with the C++ compiler. |
+| `ns_mpfq.h` | 1 | 11 | NextSSL compat header (NOT upstream code, not crypto), force-included before every source of this crate. |
+| `ns_msvc_bswap.h` | 1 | 6 | NextSSL compat (not upstream code), cl.exe only: the GCC byte-swap builtins. |
+| `ns_msvc_pre.h` | 4 | 35 | NextSSL compat (not upstream), force-included on MSVC targets only. |
+| `ns_msvc_uint.h` | 1 | 1 | NextSSL compat (not upstream code), MSVC only: arch.h declares its own 64-bit UINT; windows.h has a 32-bit one. |
+| `ns_nofs.h` | 1 | 2 | NextSSL compat (not upstream code), wasm32-unknown-unknown only: that target has no file streams (libc++ leaves std::ifstream |
+| `ns_pre.h` | 2 | 108 | NextSSL compat header (not upstream code), force-included into every libecc source. |
+| `ns_rand.c` | 1 | 1 | NextSSL (not upstream code): the upstream draws its key material from libc rand() seeded with time(). |
+| `ns_rng.cpp` | 1 | 21 | NextSSL wrapper (not upstream code): the seed expander of rng.c is part of the scheme; its randombytes is renamed, |
+| `ns_seedexp.c` | 1 | 1 | NextSSL compat (not upstream code): the seed expander of the package rng.c. Its DRBG entry points are renamed away; |
+| `ns_smu.h` | 2 | 2 | NextSSL compat (not upstream code): smu_sum_192 is x86-64 add-with-carry assembly. Other CPUs get the same addition in C. |
+| `ns_wasm_clock.h` | 1 | 1 | NextSSL compat (not upstream code), wasm32 only: WASI has no process clock. rng.cpp mixes clock() into an unused |
+| `ns_wasm_fstream.h` | 1 | 1 | NextSSL compat (not upstream code), force-included on wasm32 only: wasi libc++ has no filesystem, so it declares no file |
+| `ns_xkcp_plain64.c` | 2 | 176 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
+| `ns_xkcp_sha3.c` | 2 | 176 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
+| `ns_xkcp_sha3x4.c` | 3 | 151 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
+| `ns_xkcp_times4.c` | 2 | 151 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
 | `omp.h` | 1 | 1 | NextSSL compat stub (not upstream). Lyra2.c includes <omp.h> unconditionally, but with |
-| `openssl/crypto.h` | 1 | 6 | NextSSL compat header (not upstream code): gost89.c includes <openssl/crypto.h> only for OPENSSL_cleanse. |
-| `openssl/rand.h` | 1 | 6 | NextSSL compat header (not upstream code): gost89.c includes <openssl/rand.h> only for RAND_priv_bytes inside gost_key() |
-| `openssl/sha.h` | 1 | 49 | NextSSL compat header (not upstream code): hash.c includes <openssl/sha.h> for SHA256() / SHA512(). There is no OpenSSL here; |
-| `oqs/aes.h` | 1 | 88 | NextSSL compat wrapper (not upstream code): provides <oqs/aes.h> from the verbatim copy. |
-| `oqs/aes_ops.h` | 1 | 88 | NextSSL compat wrapper (not upstream code): provides <oqs/aes_ops.h> from the verbatim copy. |
-| `oqs/common.h` | 2 | 147 | NextSSL compat wrapper (not upstream code): provides <oqs/common.h> from the verbatim copy. |
+| `openssl/aes.h` | 3 | 61 | NextSSL compat header (not upstream code): the CAESAR OCB reference code includes <openssl/aes.h>. |
+| `openssl/conf.h` | 3 | 68 | NextSSL compat header (not upstream code): <openssl/conf.h>. |
+| `openssl/crypto.h` | 4 | 77 | NextSSL compat header (not upstream code): <openssl/crypto.h>. |
+| `openssl/e_os2.h` | 1 | 36 | ours: refcount.h (a shrunk copy of OpenSSL internal header) includes it for OPENSSL_THREADS and types; the shared nextssl-ossl-min header set has no e_os2.h. |
+| `openssl/err.h` | 4 | 71 | NextSSL compat header (not upstream code): <openssl/err.h>. |
+| `openssl/evp.h` | 7 | 72 | NextSSL compat header (not upstream code): the slice of the OpenSSL EVP API that NIST/SUPERCOP reference code calls, |
+| `openssl/ns_ossl_misc.h` | 2 | 53 | NextSSL compat header (not upstream code): no-op OpenSSL housekeeping calls (error queue, config, FIPS switch). |
+| `openssl/objects.h` | 1 | 53 | NextSSL compat header (not upstream code): <openssl/objects.h>. |
+| `openssl/opensslconf.h` | 2 | 10 | NextSSL compat (not upstream code): the word-size choice that OpenSSL's Configure writes. |
+| `openssl/opensslv.h` | 1 | 53 | NextSSL compat header (not upstream code): <openssl/opensslv.h>. |
+| `openssl/rand.h` | 3 | 75 | NextSSL compat header (not upstream code): RAND_bytes is the caller's entropy source (shim.c randombytes). |
+| `openssl/sha.h` | 5 | 184 | NextSSL compat header (not upstream code): the OpenSSL SHA-2 context API (SHA256_Init/Update/Final, SHA384_*, SHA512_*) |
+| `openssl/trace.h` | 1 | 36 | ours: refcount.h includes <openssl/trace.h> but uses nothing from it. |
+| `oqs/aes.h` | 4 | 177 | NextSSL compat wrapper (not upstream code): provides <oqs/aes.h> from the verbatim copy. |
+| `oqs/aes_ops.h` | 3 | 175 | NextSSL compat wrapper (not upstream code): provides <oqs/aes_ops.h> from the verbatim copy. |
+| `oqs/common.h` | 4 | 273 | NextSSL compat wrapper (not upstream code): provides <oqs/common.h> from the verbatim copy. |
 | `oqs/kem.h` | 1 | 98 | NextSSL compat wrapper (not upstream code): provides <oqs/kem.h> from the verbatim copy. |
 | `oqs/kem_bike.h` | 1 | 3 | NextSSL compat wrapper (not upstream code): provides <oqs/kem_bike.h> from the verbatim copy. |
 | `oqs/kem_frodokem.h` | 1 | 12 | NextSSL compat wrapper (not upstream code): provides <oqs/kem_frodokem.h> from the verbatim copy. |
-| `oqs/oqs.h` | 4 | 147 | NextSSL compat header (not upstream code): the slice of <oqs/oqs.h> the portable build needs. |
-| `oqs/oqsconfig.h` | 1 | 147 | NextSSL compat header (not upstream code): a fixed, portable-C liboqs configuration. No OpenSSL, no CPU-specific |
-| `oqs/rand.h` | 1 | 98 | NextSSL compat wrapper (not upstream code): provides <oqs/rand.h> from the verbatim copy. |
-| `oqs/sha2.h` | 2 | 50 | NextSSL compat wrapper (not upstream code): provides <oqs/sha2.h> from the verbatim copy. |
-| `oqs/sha2_ops.h` | 2 | 50 | NextSSL compat wrapper (not upstream code): provides <oqs/sha2_ops.h> from the verbatim copy. |
-| `oqs/sha3.h` | 1 | 98 | NextSSL compat wrapper (not upstream code): provides <oqs/sha3.h> from the verbatim copy. |
-| `oqs/sha3_ops.h` | 1 | 98 | NextSSL compat wrapper (not upstream code): provides <oqs/sha3_ops.h> from the verbatim copy. |
-| `oqs/sha3x4.h` | 1 | 98 | NextSSL compat wrapper (not upstream code): provides <oqs/sha3x4.h> from the verbatim copy. |
-| `oqs/sha3x4_ops.h` | 1 | 98 | NextSSL compat wrapper (not upstream code): provides <oqs/sha3x4_ops.h> from the verbatim copy. |
+| `oqs/oqs.h` | 7 | 271 | NextSSL compat header (not upstream code): the slice of <oqs/oqs.h> the portable build needs. |
+| `oqs/oqsconfig.h` | 3 | 273 | NextSSL compat header (not upstream code): a fixed, portable-C liboqs configuration. No OpenSSL, no CPU-specific |
+| `oqs/rand.h` | 3 | 178 | NextSSL compat wrapper (not upstream code): provides <oqs/rand.h> from the verbatim copy. |
+| `oqs/sha2.h` | 3 | 176 | NextSSL compat wrapper (not upstream code): provides <oqs/sha2.h> from the verbatim liboqs copy. |
+| `oqs/sha2_ops.h` | 2 | 174 | NextSSL compat wrapper (not upstream code): provides <oqs/sha2_ops.h> from the verbatim liboqs copy. |
+| `oqs/sha3.h` | 2 | 176 | NextSSL compat wrapper (not upstream code): provides <oqs/sha3.h> from the verbatim copy. |
+| `oqs/sha3_ops.h` | 2 | 176 | NextSSL compat wrapper (not upstream code): provides <oqs/sha3_ops.h> from the verbatim copy. |
+| `oqs/sha3x4.h` | 2 | 176 | NextSSL compat wrapper (not upstream code): provides <oqs/sha3x4.h> from the verbatim copy. |
+| `oqs/sha3x4_ops.h` | 2 | 176 | NextSSL compat wrapper (not upstream code): provides <oqs/sha3x4_ops.h> from the verbatim copy. |
 | `oqs/sig.h` | 1 | 98 | NextSSL compat wrapper (not upstream code): provides <oqs/sig.h> from the verbatim copy. |
 | `osmocom/core/bit16gen.h` | 1 | 11 | * bit16gen.h |
 | `osmocom/core/bit32gen.h` | 1 | 11 | * bit32gen.h |
@@ -4700,15 +13715,51 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `osmocom/core/utils.h` | 1 | 11 | ours: replaces libosmocore's core/utils.h (talloc, backtrace, panic ...) for the wired files; only OSMO_ASSERT is used. |
 | `osmocom/crypt/auth.h` | 1 | 11 | ours: replaces libosmocore's crypt/auth.h (needs linuxlist, plugins, talloc). Declares the three tiny conversion helpers |
 | `osmocom/crypt/gprs_cipher.h` | 1 | 11 | ours: replaces libosmocore's crypt/gprs_cipher.h (plugin registry) for gea.c. Enum values are copied from the upstream header. |
-| `pre.h` | 1 | 4 | ours, NOT upstream: force-included before every source of this crate. |
-| `randombytes.h` | 1 | 106 | NextSSL compat header (not upstream code): randombytes is supplied by shim.c. |
-| `sha3/KeccakHash.h` | 1 | 4 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
-| `sha3/KeccakP-1600-SnP.h` | 1 | 3 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
-| `sha3/KeccakSponge.h` | 1 | 4 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
-| `sha3/align.h` | 1 | 4 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
-| `sha3/brg_endian.h` | 1 | 4 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
-| `sys/param.h` | 2 | 26 | NextSSL compat header (not upstream code): endianness macros for MSVC. |
-| `xkcp/config.h` | 1 | 4 | NextSSL: stand-in for the config.h that XKCP's build system generates (not upstream code). |
+| `pre.h` | 11 | 89 | ours, NOT upstream: force-included before every source of this crate. |
+| `qruov_config.h` | 25 | 36 | ours, NOT upstream: exactly what qruov_config_h_gen.c of the package prints for this set (-DQRUOV_* values of qruov_config.src, platform refa, PRG aes). |
+| `randombytes.h` | 20 | 522 | NextSSL compat header (not upstream code): randombytes is supplied by shim.c. |
+| `rng.h` | 2 | 20 | NextSSL compat (not upstream code): the package's DRBG header; randombytes is the caller's entropy. |
+| `rng_nist.c` | 1 | 15 | NextSSL wrapper (not upstream code): compiles the verbatim NIST rng.c for its seedexpander_init/seedexpander only. |
+| `rng_wrap.c` | 1 | 6 | NextSSL compat (not upstream): compiles the verbatim NIST rng.c with its KAT DRBG entry points renamed, so |
+| `salsa_core.c` | 1 | 1 | NextSSL wrapper (not upstream code): SUPERCOP crypto_core/salsa20/ref/core.c as crypto_core_salsa20. |
+| `salsa_xor.c` | 1 | 1 | NextSSL wrapper (not upstream code): SUPERCOP crypto_stream/salsa20/ref/xor.c as crypto_stream_salsa20_xor. |
+| `services.c` | 1 | 7 | NextSSL compat (not upstream code): memory, locks, extra data, errors and the random generator of libcrypto: single-threaded use (the adapter serialises calls), |
+| `sha3/KeccakHash.h` | 1 | 95 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
+| `sha3/KeccakP-1600-SnP.h` | 1 | 6 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
+| `sha3/KeccakSponge.h` | 1 | 95 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
+| `sha3/align.h` | 1 | 95 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
+| `sha3/brg_endian.h` | 1 | 95 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
+| `sibling_aes256ctr.c` | 1 | 2 | NextSSL wrapper (not upstream code). |
+| `sibling_sha1.c` | 1 | 1 | NextSSL wrapper (not upstream code): builds SUPERCOP crypto_hash/sha1/openssl/hash.c as crypto_hash_sha1. |
+| `sibling_sha256.c` | 1 | 3 | NextSSL wrapper (not upstream code): builds SUPERCOP crypto_hash/sha256/openssl/hash.c as crypto_hash_sha256. |
+| `sibling_sha3512.c` | 1 | 3 | NextSSL wrapper (not upstream code): builds SUPERCOP crypto_hash/sha3512/openssl/hash.c as crypto_hash_sha3512. |
+| `sibling_sha512.c` | 2 | 8 | NextSSL wrapper (not upstream code): builds SUPERCOP crypto_hash/sha512/openssl/hash.c as crypto_hash_sha512. |
+| `sizes.c` | 3 | 3 | NextSSL compat (not upstream code): compile-time check of the sizes the adapter states. |
+| `std_defs.h` | 2 | 8 | ours, NOT upstream: a reconstruction of the std_defs.h that Brian Gladman's 1999 AES-candidate sources include as |
+| `stream/crypto_stream.h` | 4 | 7 | NextSSL compat for the sibling eSTREAM wrapper: the SUPERCOP names of this primitive. |
+| `strings.h` | 2 | 37 | NextSSL compat header (not upstream code): <strings.h> does not exist on MSVC; twocats-common.c includes it but uses nothing from it. |
+| `sys/endian.h` | 1 | 1 | NextSSL compat header (not upstream code): <sys/endian.h> (BSD) as used by Gladman's Sha2.c: BYTE_ORDER, LITTLE_ENDIAN, BIG_ENDIAN |
+| `sys/param.h` | 2 | 41 | NextSSL compat header (not upstream code): endianness macros for MSVC. |
+| `system.h` | 1 | 2 | NextSSL compat (not upstream): the few declarations src/sum.c takes from coreutils' system.h. FILE becomes a cursor over |
+| `unistd.h` | 2 | 45 | NextSSL compat (not upstream code): included by rbc.h, nothing of it is used. |
+| `user_settings.h` | 2 | 4 | NextSSL build configuration (not upstream) for wolfCrypt. |
+| `utils.h` | 1 | 1 | NextSSL compat (not upstream code): nothing of utils.h is used by dsaa.c. |
+| `w_aes256ctr.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
+| `w_api.c` | 2 | 2 | NextSSL wrapper (not upstream code). |
+| `w_blake256.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
+| `w_blake512.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
+| `w_chacha.c` | 1 | 1 | NextSSL wrapper (not upstream code): SUPERCOP passes CRYPTO_NAMESPACE on the command line. |
+| `w_core.c` | 1 | 5 | NextSSL wrapper (not upstream code). |
+| `w_hash.c` | 1 | 3 | NextSSL wrapper (not upstream code). |
+| `w_kem.cpp` | 1 | 1 | NextSSL wrapper (not upstream code): the package builds kem.c with the C++ compiler. |
+| `w_rand.c` | 1 | 2 | NextSSL wrapper (not upstream code): the upstream's randombytes(uint8_t *, size_t) over the shim's. |
+| `w_sha1.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
+| `w_sha512.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
+| `w_sort.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
+| `windows.h` | 1 | 1 | NextSSL compat header (not upstream code): the few Windows types and status codes mcs_psw.cpp uses, with their |
+| `wrapper.c` | 3 | 3 | NextSSL wrapper (not upstream code): one-shot LSH-224 through the verbatim KISA reference. |
+| `x86intrin.h` | 2 | 10 | NextSSL compat (not upstream code): XOP and the SSE sets below it, done by SIMDe in portable C on every target. |
+| `xkcp/config.h` | 1 | 133 | NextSSL: stand-in for the config.h that XKCP's build system generates (not upstream code). |
 
 ## 4. Preambles and defines
 
@@ -4716,34 +13767,96 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 
 | line | crates |
 |---|---|
-| `#define __attribute__(x)` | 1033 |
+| `#define __attribute__(x)` | 1904 |
+| `#define weak selectany` | 31 |
+| `#define SUPERCOP 1` | 27 |
+| `#define RIJNDAEL_CONSTANT_TIME_REF` | 24 |
+| `#endif` | 21 |
+| `#include <stdlib.h>` | 9 |
 | `#define _AMD64_` | 6 |
 | `#define _ARM64_` | 6 |
 | `#define _ARM_` | 6 |
 | `#define _X86_` | 6 |
-| `#endif` | 6 |
+| `#define __builtin_popcount ns_builtin_popcount` | 6 |
+| `#define aligned_alloc(a, n) malloc(n)` | 6 |
+| `#ifdef _MSC_VER` | 6 |
 | `#ifndef _AMD64_` | 6 |
+| `#include <intrin.h>` | 6 |
+| `#include <stdio.h>` | 6 |
 | `#define _NO_CRT_STDIO_INLINE` | 5 |
-| `#include <stdio.h>` | 5 |
-| `#include <stdlib.h>` | 3 |
+| `#else` | 4 |
+| `#define __WORDSIZE 32` | 3 |
+| `#define __WORDSIZE 64` | 3 |
+| `#if defined(_WIN64) \|\| defined(__x86_64__) \|\| defined(__aarch64__) \|\| defined(__LP64__)` | 3 |
+| `#ifndef __WORDSIZE` | 3 |
+| `#define _USE_MATH_DEFINES` | 2 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat1gf16fastct__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat1gf16fastot__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat1gf16shortct__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat1gf16shortot__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat1gf2shorterct__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat1gf2shorterot__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat3gf16fastct__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat3gf16fastot__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat3gf16shortct__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat3gf16shortot__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat3gf2shorterct__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat3gf2shorterot__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat5gf16fastct__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat5gf16fastot__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat5gf16shortct__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat5gf16shortot__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat5gf2shorterct__int_` | 1 |
+| `#define APPLY_NAMESPACE nextssl__mqom3cat5gf2shorterot__int_` | 1 |
 | `#define CRYPTO_NAMESPACE(s) nextssl__dilithium2__crypto_sign_##s` | 1 |
 | `#define CRYPTO_NAMESPACE(s) nextssl__dilithium2aes__crypto_sign_##s` | 1 |
 | `#define CRYPTO_NAMESPACE(s) nextssl__dilithium3__crypto_sign_##s` | 1 |
 | `#define CRYPTO_NAMESPACE(s) nextssl__dilithium3aes__crypto_sign_##s` | 1 |
 | `#define CRYPTO_NAMESPACE(s) nextssl__dilithium5__crypto_sign_##s` | 1 |
 | `#define CRYPTO_NAMESPACE(s) nextssl__dilithium5aes__crypto_sign_##s` | 1 |
+| `#define CRYPTO_NAMESPACE(s) nextssl__kyber1024__crypto_kem_##s` | 1 |
 | `#define CRYPTO_NAMESPACE(s) nextssl__kyber512__crypto_kem_##s` | 1 |
 | `#define CRYPTO_NAMESPACE(s) nextssl__kyber768__crypto_kem_##s` | 1 |
+| `#define CRYPTO_NAMESPACE(s) nextssl__kyber90s1024__crypto_kem_##s` | 1 |
 | `#define CRYPTO_NAMESPACE(s) nextssl__kyber90s512__crypto_kem_##s` | 1 |
 | `#define CRYPTO_NAMESPACE(s) nextssl__kyber90s768__crypto_kem_##s` | 1 |
 | `#define CRYPTO_NAMESPACE(s) nextssl__smaugt1v5__crypto_kem_##s` | 1 |
+| `#define CRYPTO_NAMESPACE(s) nextssl__smaugt3v5__crypto_kem_##s` | 1 |
+| `#define CRYPTO_NAMESPACE(s) nextssl__smaugt5v5__crypto_kem_##s` | 1 |
 | `#define CRYPTO_NAMESPACE(s) nextssl__timerv5__crypto_kem_##s` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat1gf16fastct__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat1gf16fastot__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat1gf16shortct__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat1gf16shortot__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat1gf2shorterct__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat1gf2shorterot__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat3gf16fastct__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat3gf16fastot__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat3gf16shortct__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat3gf16shortot__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat3gf2shorterct__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat3gf2shorterot__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat5gf16fastct__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat5gf16fastot__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat5gf16shortct__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat5gf16shortot__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat5gf2shorterct__##x` | 1 |
+| `#define MQOM_PUBLIC_API_NAMESPACE(x) nextssl__mqom3cat5gf2shorterot__##x` | 1 |
 | `#define _MT nextssl__pflash1__static_MT` | 1 |
+| `#define __builtin_assume(c) ((void)(c))` | 1 |
+| `#define _mm_aeskeygenassist_si128(a, rcon) (__builtin_trap(), (a))` | 1 |
 | `#define free(p) nextssl__aceae128v1__mem_free(p)` | 1 |
 | `#define free(p) nextssl__aceae128v1_lwc1__mem_free(p)` | 1 |
+| `#define htobe32(x) ((((uint32_t)(x) & 0xffu) << 24) \| (((uint32_t)(x) & 0xff00u) << 8) \| (((uint32_t)(x) >> 8) & 0xff00u) \| ((uint32_t)(x) >> 24))` | 1 |
+| `#define htobe32(x) ((uint32_t)(x))` | 1 |
 | `#define malloc(n) nextssl__aceae128v1__mem_alloc(n)` | 1 |
 | `#define malloc(n) nextssl__aceae128v1_lwc1__mem_alloc(n)` | 1 |
+| `#if !defined(__GLIBC__) && !defined(htobe32)` | 1 |
+| `#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__` | 1 |
+| `#if defined(__GNUC__) && !defined(__clang__)` | 1 |
+| `#include <stdint.h>` | 1 |
 | `#include <string.h>` | 1 |
+| `#include <time.h>` | 1 |
 | `#undef _MT` | 1 |
 | `void *nextssl__aceae128v1__mem_alloc(size_t n);` | 1 |
 | `void *nextssl__aceae128v1_lwc1__mem_alloc(size_t n);` | 1 |
@@ -4754,37 +13867,73 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 
 | define | crates |
 |---|---|
-| `WITH_LIBECC_CONFIG_OVERRIDE` | 45 |
-| `WITH_STDLIB` | 45 |
+| `WITH_LIBECC_CONFIG_OVERRIDE` | 105 |
+| `WITH_STDLIB` | 105 |
+| `WITH_HASH_SHA256` | 47 |
+| `NS_HASH=SHA256` | 33 |
 | `QRUOV_PRIM_OQS` | 30 |
-| `ARGTYPE=4` | 18 |
-| `LTC_NO_TEST` | 18 |
+| `WITH_SIG_ECFSDSA` | 27 |
+| `WITH_SIG_ECSDSA` | 26 |
+| `NDEBUG` | 25 |
+| `WITH_HASH_STREEBOG256` | 24 |
+| `WITH_HASH_STREEBOG512` | 24 |
+| `ARGTYPE=4` | 23 |
+| `LTC_NO_TEST` | 23 |
+| `NS_HASH=SHA384` | 20 |
+| `WITH_HASH_SHA384` | 20 |
 | `SNOVA_OPT=10` | 18 |
 | `SNOVA_q=16` | 18 |
-| `NS_HASH=SHA256` | 16 |
-| `WITH_HASH_SHA256` | 16 |
+| `NS_HASH=STREEBOG256` | 16 |
 | `PRG_IS_AES=0` | 15 |
 | `PRG_IS_AES=1` | 15 |
-| `NDEBUG` | 13 |
+| `WITH_ECCCDH` | 14 |
+| `NS_HASH=SHA512` | 13 |
+| `NS_SIG=DECDSA` | 13 |
 | `NS_SIG=ECFSDSA` | 13 |
 | `NS_SIG=ECGDSA` | 13 |
 | `NS_SIG=ECKCDSA` | 13 |
-| `WITH_SIG_ECFSDSA` | 13 |
+| `NS_SIG=ECOSDSA` | 13 |
+| `NS_SIG=ECSDSA` | 13 |
+| `WITH_HASH_SHA512` | 13 |
+| `WITH_HMAC` | 13 |
+| `WITH_SIG_DECDSA` | 13 |
 | `WITH_SIG_ECGDSA` | 13 |
 | `WITH_SIG_ECKCDSA` | 13 |
+| `WITH_SIG_ECOSDSA` | 13 |
 | `APPLY_NAMESPACE=oqs_sig_private_sdith_ref_` | 12 |
 | `ONLY_REF_IMPLEMENTATION` | 12 |
 | `SDITH3_FOR_LIBOQS` | 12 |
 | `SNOVA_l=4` | 12 |
-| `WITH_HASH_STREEBOG256` | 12 |
-| `WITH_HASH_STREEBOG512` | 12 |
 | `_UTILS_OQS_` | 12 |
 | `AESCTR` | 9 |
-| `NS_HASH=SHA384` | 9 |
-| `WITH_HASH_SHA384` | 9 |
-| `NS_HASH=STREEBOG256` | 8 |
-| `NS_HASH=SHA512` | 7 |
-| `WITH_HASH_SHA512` | 7 |
+| `NS_SIG=ECDSA` | 9 |
+| `WITH_SIG_ECDSA` | 9 |
+| `NS_CURVE=BRAINPOOLP256R1` | 8 |
+| `NS_CURVE=GOST256` | 8 |
+| `NS_CURVE=GOST512` | 8 |
+| `NS_CURVE=GOST_R3410_2001_CRYPTOPRO_A_PARAMSET` | 8 |
+| `NS_HASH=STREEBOG512` | 8 |
+| `WITH_CURVE_BRAINPOOLP256R1` | 8 |
+| `WITH_CURVE_GOST256` | 8 |
+| `WITH_CURVE_GOST512` | 8 |
+| `WITH_CURVE_GOST_R3410_2001_CRYPTOPRO_A_PARAMSET` | 8 |
+| `LTC_NO_ACCEL` | 7 |
+| `NS_CURVE=BRAINPOOLP320R1` | 7 |
+| `NS_CURVE=BRAINPOOLP384R1` | 7 |
+| `NS_CURVE=BRAINPOOLP512R1` | 7 |
+| `NS_CURVE=FRP256V1` | 7 |
+| `NS_CURVE=SECP224R1` | 7 |
+| `WITH_CURVE_BRAINPOOLP320R1` | 7 |
+| `WITH_CURVE_BRAINPOOLP384R1` | 7 |
+| `WITH_CURVE_BRAINPOOLP512R1` | 7 |
+| `WITH_CURVE_FRP256V1` | 7 |
+| `WITH_CURVE_SECP224R1` | 7 |
+| `CONFIGURED=1` | 6 |
+| `NS_CURVE=SECP256K1` | 6 |
+| `NS_CURVE=SECP256R1` | 6 |
+| `NS_CURVE=SECP384R1` | 6 |
+| `NS_CURVE=SECP521R1` | 6 |
+| `PARAM_THRESHOLD_NFPR_REF` | 6 |
 | `SNOVA_l=5` | 6 |
 | `SNOVA_o=4` | 6 |
 | `SNOVA_o=5` | 6 |
@@ -4792,23 +13941,19 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `SNOVA_r=8` | 6 |
 | `SNOVA_v=38` | 6 |
 | `SNOVA_v=40` | 6 |
+| `SODIUM_STATIC=1` | 6 |
+| `WITH_CURVE_SECP256K1` | 6 |
+| `WITH_CURVE_SECP256R1` | 6 |
+| `WITH_CURVE_SECP384R1` | 6 |
+| `WITH_CURVE_SECP521R1` | 6 |
+| `main=nextssl_unused_main` | 6 |
 | `HAVE_RANDOMBYTES_NORETVAL` | 4 |
 | `MAYO_BUILD_TYPE_OPT` | 4 |
-| `NS_CURVE=GOST256` | 4 |
-| `NS_CURVE=GOST512` | 4 |
-| `NS_CURVE=GOST_R3410_2001_CRYPTOPRO_A_PARAMSET` | 4 |
-| `NS_CURVE=SECP224R1` | 4 |
-| `NS_CURVE=SECP521R1` | 4 |
-| `NS_HASH=STREEBOG512` | 4 |
 | `NS_KEYLEN=8` | 4 |
 | `SNOVA_m1=5` | 4 |
 | `SNOVA_o=6` | 4 |
 | `SNOVA_v=27` | 4 |
-| `WITH_CURVE_GOST256` | 4 |
-| `WITH_CURVE_GOST512` | 4 |
-| `WITH_CURVE_GOST_R3410_2001_CRYPTOPRO_A_PARAMSET` | 4 |
-| `WITH_CURVE_SECP224R1` | 4 |
-| `WITH_CURVE_SECP521R1` | 4 |
+| `WOLFSSL_USER_SETTINGS` | 4 |
 | `_OV_CLASSIC` | 4 |
 | `_OV_PKC` | 4 |
 | `_OV_PKC_SKC` | 4 |
@@ -4816,35 +13961,39 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `ENABLE_SIGN=ON` | 3 |
 | `HAVE_STACKEFFICIENT` | 3 |
 | `HQC_ARCH_REF=1` | 3 |
-| `NS_CURVE=BRAINPOOLP256R1` | 3 |
-| `NS_CURVE=BRAINPOOLP320R1` | 3 |
-| `NS_CURVE=BRAINPOOLP384R1` | 3 |
-| `NS_CURVE=BRAINPOOLP512R1` | 3 |
-| `NS_CURVE=FRP256V1` | 3 |
-| `NS_CURVE=SECP256K1` | 3 |
-| `NS_CURVE=SECP256R1` | 3 |
-| `NS_CURVE=SECP384R1` | 3 |
+| `NIST_DRBG_AES=1` | 3 |
 | `NS_SIG=ECRDSA` | 3 |
+| `OUTPUT_BLOCK_SIZE=4` | 3 |
+| `OUTPUT_BLOCK_SIZE=8` | 3 |
+| `PARAM_GF251` | 3 |
+| `PARAM_GF256` | 3 |
 | `SQISIGN_BUILD_TYPE_REF=ON` | 3 |
 | `SQISIGN_GF_IMPL_REF=ON` | 3 |
 | `SQISIGN_NAMESPACE_GENERIC_AS_VARIANT=1` | 3 |
 | `USE_OQS_RANDOMBYTES` | 3 |
-| `WITH_CURVE_BRAINPOOLP256R1` | 3 |
-| `WITH_CURVE_BRAINPOOLP320R1` | 3 |
-| `WITH_CURVE_BRAINPOOLP384R1` | 3 |
-| `WITH_CURVE_BRAINPOOLP512R1` | 3 |
-| `WITH_CURVE_FRP256V1` | 3 |
-| `WITH_CURVE_SECP256K1` | 3 |
-| `WITH_CURVE_SECP256R1` | 3 |
-| `WITH_CURVE_SECP384R1` | 3 |
 | `WITH_SIG_ECRDSA` | 3 |
 | `_OV16_160_64` | 3 |
 | `_OV256_119_45` | 3 |
 | `_OV256_193_72` | 3 |
 | `_OV256_259_96` | 3 |
+| `main=ns_upstream_main` | 3 |
+| `CAT_1` | 2 |
+| `CAT_3` | 2 |
+| `CAT_5` | 2 |
+| `ECRYPT_API` | 2 |
+| `ECRYPT_VARIANT=1` | 2 |
 | `FAST` | 2 |
-| `LTC_NO_ACCEL` | 2 |
+| `HAVE_MEMMOVE=1` | 2 |
 | `NS_KEYLEN=16` | 2 |
+| `NS_SBOX=Gost28147_CryptoProParamSetA` | 2 |
+| `NS_SBOX=Gost28147_CryptoProParamSetB` | 2 |
+| `NS_SBOX=Gost28147_CryptoProParamSetC` | 2 |
+| `NS_SBOX=Gost28147_CryptoProParamSetD` | 2 |
+| `NS_SBOX=Gost28147_TC26ParamSetZ` | 2 |
+| `NS_SBOX=Gost28147_TestParamSet` | 2 |
+| `PARAM_L1` | 2 |
+| `PARAM_L3` | 2 |
+| `PARAM_L5` | 2 |
 | `QRUOV_PARAM_1q127L10` | 2 |
 | `QRUOV_PARAM_1q127L3` | 2 |
 | `QRUOV_PARAM_1q31L10` | 2 |
@@ -4860,10 +14009,20 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `QRUOV_PARAM_5q31L10` | 2 |
 | `QRUOV_PARAM_5q31L3` | 2 |
 | `QRUOV_PARAM_5q7L10` | 2 |
+| `SECURITY_LEVEL=2` | 2 |
+| `SECURITY_LEVEL=4` | 2 |
+| `SECURITY_LEVEL=8` | 2 |
+| `SIZEOF_UNSIGNED_CHAR=1` | 2 |
+| `SIZEOF_UNSIGNED_INT=4` | 2 |
+| `SIZEOF_UNSIGNED_LONG_INT=0` | 2 |
+| `SIZEOF_UNSIGNED_SHORT_INT=2` | 2 |
 | `SNOVA_m1=7` | 2 |
 | `SNOVA_o=3` | 2 |
 | `SNOVA_r=5` | 2 |
 | `SNOVA_v=29` | 2 |
+| `STDC_HEADERS=1` | 2 |
+| `__BLST_NO_ASM__` | 2 |
+| `__BLST_PORTABLE__` | 2 |
 | `AES_128_CTR=pqmayo_MAYO_1_opt_AES_128_CTR` | 1 |
 | `AES_128_CTR=pqmayo_MAYO_2_opt_AES_128_CTR` | 1 |
 | `AES_128_CTR=pqmayo_MAYO_3_opt_AES_128_CTR` | 1 |
@@ -4875,6 +14034,9 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `BENCH=0` | 1 |
 | `BLOCK_LEN_INT64=12` | 1 |
 | `EARWORM_BUILD_REF` | 1 |
+| `ECRYPT_LITTLE_ENDIAN` | 1 |
+| `ECRYPT_VARIANT=2` | 1 |
+| `ECRYPT_VARIANT=3` | 1 |
 | `FUNC_PREFIX=OQS_KEM_bike_l1` | 1 |
 | `FUNC_PREFIX=OQS_KEM_bike_l3` | 1 |
 | `FUNC_PREFIX=OQS_KEM_bike_l5` | 1 |
@@ -4889,19 +14051,25 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `NS_A5_ALGO=2` | 1 |
 | `NS_A5_ALGO=3` | 1 |
 | `NS_A5_ALGO=4` | 1 |
+| `NS_CURVE=BIGN256V1` | 1 |
+| `NS_CURVE=BIGN384V1` | 1 |
+| `NS_CURVE=BIGN512V1` | 1 |
+| `NS_CURVE=BRAINPOOLP224R1` | 1 |
+| `NS_CURVE=GOST_R3410_2001_CRYPTOPRO_B_PARAMSET` | 1 |
+| `NS_CURVE=GOST_R3410_2001_CRYPTOPRO_C_PARAMSET` | 1 |
+| `NS_CURVE=GOST_R3410_2012_256_PARAMSETA` | 1 |
+| `NS_CURVE=GOST_R3410_2012_512_PARAMSETA` | 1 |
+| `NS_CURVE=GOST_R3410_2012_512_PARAMSETB` | 1 |
+| `NS_CURVE=GOST_R3410_2012_512_PARAMSETC` | 1 |
+| `NS_CURVE=SECP192K1` | 1 |
+| `NS_CURVE=SECP192R1` | 1 |
+| `NS_CURVE=SECP224K1` | 1 |
 | `NS_GEA=gea1` | 1 |
 | `NS_GEA=gea2` | 1 |
 | `NS_GEA=gea3` | 1 |
 | `NS_GEA=gea4` | 1 |
-| `NS_SBOX=Gost28147_CryptoProParamSetA` | 1 |
-| `NS_SBOX=Gost28147_CryptoProParamSetB` | 1 |
-| `NS_SBOX=Gost28147_CryptoProParamSetC` | 1 |
-| `NS_SBOX=Gost28147_CryptoProParamSetD` | 1 |
-| `NS_SBOX=Gost28147_TC26ParamSetZ` | 1 |
-| `NS_SBOX=Gost28147_TestParamSet` | 1 |
-| `NS_SIG=ECDSA` | 1 |
-| `NS_SIG=ECSDSA` | 1 |
 | `N_COLS=256` | 1 |
+| `OPTIMIZED` | 1 |
 | `OQS_ENABLE_KEM_bike_l1=1` | 1 |
 | `OQS_ENABLE_KEM_bike_l3=1` | 1 |
 | `OQS_ENABLE_KEM_bike_l5=1` | 1 |
@@ -4970,25 +14138,48 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `SNOVA_NAME=SNOVA_V_K_AES` | 1 |
 | `SNOVA_NAME=SNOVA_V_S` | 1 |
 | `SNOVA_NAME=SNOVA_V_S_AES` | 1 |
+| `SOLARIS2X=1` | 1 |
 | `SPONGE=0` | 1 |
 | `SQISIGN_VARIANT=p324_3` | 1 |
 | `SQISIGN_VARIANT=p500_27` | 1 |
 | `SQISIGN_VARIANT=p664_17` | 1 |
 | `SUFFIX=_ref` | 1 |
 | `USE_SNTRUP761X25519=1` | 1 |
+| `WITH_CURVE_BIGN256V1` | 1 |
+| `WITH_CURVE_BIGN384V1` | 1 |
+| `WITH_CURVE_BIGN512V1` | 1 |
+| `WITH_CURVE_BRAINPOOLP224R1` | 1 |
+| `WITH_CURVE_GOST_R3410_2001_CRYPTOPRO_B_PARAMSET` | 1 |
+| `WITH_CURVE_GOST_R3410_2001_CRYPTOPRO_C_PARAMSET` | 1 |
+| `WITH_CURVE_GOST_R3410_2012_256_PARAMSETA` | 1 |
+| `WITH_CURVE_GOST_R3410_2012_512_PARAMSETA` | 1 |
+| `WITH_CURVE_GOST_R3410_2012_512_PARAMSETB` | 1 |
+| `WITH_CURVE_GOST_R3410_2012_512_PARAMSETC` | 1 |
+| `WITH_CURVE_SECP192K1` | 1 |
+| `WITH_CURVE_SECP192R1` | 1 |
+| `WITH_CURVE_SECP224K1` | 1 |
 | `WITH_HASH_BASH224` | 1 |
-| `WITH_SIG_ECDSA` | 1 |
-| `WITH_SIG_ECSDSA` | 1 |
+| `_HF=0` | 1 |
+| `_PHOTON128_` | 1 |
+| `_PHOTON160_` | 1 |
+| `_PHOTON192_` | 1 |
+| `_PHOTON224_` | 1 |
+| `_PHOTON256_` | 1 |
+| `_PHOTON80_` | 1 |
 | `main=nextssl_lookup3_unused_main` | 1 |
+| `main=nextssl_qarma_main` | 1 |
 | `nPARALLEL=1` | 1 |
 
-### Windows on ARM64 (aarch64-pc-windows-msvc) only (114 crates)
+### Windows on ARM64 (aarch64-pc-windows-msvc) only (168 crates)
 
 Compiler defines and flags given only when the target is aarch64 with the MSVC environment;
 every other target compiles these crates unchanged.
 
 - `__LITTLE_ENDIAN__`: the upstream's endianness check lists _M_ARM but not _M_ARM64 and says to define __LITTLE_ENDIAN__ in the compiler flags instead. Windows on ARM64 is always little-endian. Other targets compile unchanged.
   Crates: ace, ascon-80pq, ascon-aead128a, ascon-hash-v12, comet-128-cham, comet-64-cham, comet-64-speck, drygascon, drygascon-128-hash, drygascon-256, drygascon-256-hash, elephant-delirium, elephant-dumbo, elephant-jumbo, esch-384, estate-twegift, forkae-paef-128-192, forkae-paef-128-256, forkae-paef-128-288, forkae-paef-64-192, forkae-saef-128-192, forkae-saef-128-256, gift-cofb, gimli, gimli24-hash, grain-128aead, hyena-v1, hyena-v2, isap-a-128a, isap-k-128a, knot-aead-128-256, knot-aead-128-384, knot-aead-192-384, knot-aead-256-512, knot-hash-256-256, knot-hash-256-384, knot-hash-384-384, knot-hash-512-512, locus, lotus, orange, orangish-hash, oribatida-192, oribatida-256, photon-beetle, photon-beetle-hash, pyjamask, pyjamask-96, romulus-m1, romulus-m2, romulus-m3, romulus-n2, romulus-n3, saturnin, saturnin-hash, schwaemm-128-128, schwaemm-192-192, schwaemm-256-256, skinny-aead-m1, skinny-aead-m2, skinny-aead-m3, skinny-aead-m4, skinny-aead-m5, skinny-aead-m6, skinny-tk2-hash, skinny-tk3-hash, spix, spoc-128, spoc-64, spook, spook-su, subterranean, subterranean-hash, sundae, sundae-0, sundae-128, sundae-64, tinyjambu, tinyjambu-192, tinyjambu-256, wage, xoodyak, xoodyak-hash
+
+- `USE_SOFT_INTRINSICS /FIintrin.h`: ecrypt-config.h takes <xmmintrin.h> for every MSVC (only for the __m128 alignment type); on ARM64 MSVC provides that header only with USE_SOFT_INTRINSICS (Microsoft's portable implementation). Other targets compile unchanged.
+  Crates: abc, abc-v1, achterbahn-128, achterbahn-80, achterbahn-v1, chacha12-djb, chacha8-djb, cryptmt, crypto1, decim-128, decim-v1, decim-v2, dicing, dragon, dragon-128, edon80, edon80-p3source, f-fcsr-16, f-fcsr-8, f-fcsr-h-v1, f-fcsr-h-v2, fubuki, grain-128, grain-v1, hermes8-128, hermes8-80, lex, mickey-128-v2, mickey-v2-80, mir-1, nls, ocb1, pc1-128, pc1-256, polar-bear, pomaranch, py, py6, pypy, sfinks, snow-2-0, tetra-tea1, tetra-tea2, tetra-tea3, tpy, tpy6, tpypy, trivium, tsc-3, tsc-4, turing, vest, vest-16, vest-4, vest-8, wg-stream-long-iv, wg-stream-small-iv, yamb-256, yamb-4
 
 - `_MSC_STDINT_H_ /FIstdint.h`: stdint_win.h (a stdint.h for Visual C++ before 2010) clashes with the compiler's own <stdint.h> there (int_fast16_t); its include guard is defined and the compiler's <stdint.h> is used. Other targets compile unchanged.
   Crates: omdsha256k128n96tau128v1, omdsha256k128n96tau128v2, omdsha256k128n96tau64v1, omdsha256k128n96tau64v2, omdsha256k128n96tau96v1, omdsha256k128n96tau96v2, omdsha256k192n104tau128v1, omdsha256k192n104tau128v2, omdsha256k256n104tau160v1, omdsha256k256n104tau160v2, omdsha256k256n248tau256v1, omdsha256k256n248tau256v2, omdsha512k128n128tau128v1, omdsha512k128n128tau128v2, omdsha512k256n256tau256v1, omdsha512k256n256tau256v2, omdsha512k512n256tau256v1, omdsha512k512n256tau256v2
@@ -4998,6 +14189,3 @@ every other target compiles these crates unchanged.
 
 - `__LITTLE_ENDIAN__`: brg_endian.h does not know _M_ARM64; it reads __LITTLE_ENDIAN__ as the byte order. Windows on ARM64 is always little-endian. Other targets compile unchanged.
   Crates: keccak-224-sha3r2, keccak-256-sha3r2, keccak-384-sha3r2, keccak-512-sha3r2
-
-- `USE_SOFT_INTRINSICS /FIintrin.h`: ecrypt-config.h takes <xmmintrin.h> for every MSVC (only for the __m128 alignment type); on ARM64 MSVC provides that header only with USE_SOFT_INTRINSICS (Microsoft's portable implementation). Other targets compile unchanged.
-  Crates: cryptmt, dragon, lex, snow-2-0, trivium

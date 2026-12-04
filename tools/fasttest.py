@@ -198,7 +198,7 @@ def main():
         EXTRA_ENV['SMOKE_JOBS'] = str(min(os.cpu_count() or 4, 12))
     print(f'mode {a.mode}' + (f', SMOKE_JOBS={EXTRA_ENV["SMOKE_JOBS"]}' if EXTRA_ENV else ''), flush=True)
     # linux runs clippy + test builds of the biggest graph, so it gets the largest share
-    weight = {'linux': 4, 'wasm': 3, 'msvc': 3, 'macos': 3}
+    weight = {'linux': 4, 'wasm': 5, 'msvc': 2, 'macos': 3}
     total = sum(weight.get(t, 3) for t in targets)
     for t in targets:
         BUDGET[t] = max(1, a.mem_gb * weight.get(t, 3) // total)
