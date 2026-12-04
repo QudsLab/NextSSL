@@ -1,0 +1,22 @@
+id        = "gravitysphincsm"
+kind      = "sign"
+category  = "sign"
+family    = "gravitysphincs"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "Apache-2.0 / CC0-1.0 / MIT per file", files = ["LICENSE", "ref/aes.c", "ref/aes.h", "ref/api.h", "ref/batch.c", "ref/batch.h", "ref/common.h", "ref/gravity.c", "ref/gravity.h", "ref/haraka.c", "ref/haraka.h", "ref/hash.c", "ref/hash.h", "ref/ltree.c", "ref/ltree.h", "ref/merkle.c", "ref/merkle.h", "ref/pors.c", "ref/pors.h", "ref/sign.c", "ref/wots.c", "ref/wots.h"] }
+# Gravity-SPHINCS M (NIST round 1), SUPERCOP ref. AES-256-CTR and SHA-256 from nextssl-ossl-min.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 32
+sk = 2097184
+sig = { min = 1, max = 34064 }
+seed = 0
+ctx = 0

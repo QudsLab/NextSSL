@@ -1,0 +1,25 @@
+id        = "shipovnik"
+kind      = "sign"
+category  = "sign"
+family    = "shipovnik"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/QAPP-tech/shipovnik_tc26", commit = "a9139ef6178a6dfebac3ae328817a361f0e85256", license = "BSD-2-Clause", files = ["LICENSE", "include/shipovnik/params.h", "include/shipovnik/shipovnik.h", "src/genvector.c", "src/h_prime.c", "src/hash.c", "src/multiword.c", "src/shipovnik.c", "src/sign.c", "src/syndrome.c", "src/utils.c", "streebog/gost3411-2012-core.c", "streebog/LICENSE"] }
+
+# Shipovnik (TC26 Stern-based signature), Streebog reference path (no SSE/MMX). randombytes() is supplied by shim.c (upstream's reads a file).
+# Signatures are variable length (200604..1072662 bytes). Upstream verify() has no length argument and does not reject trailing bytes, so:
+# the glue derives the exact length with upstream's own routines (shim ns_shipovnik_sig_len) and rejects any other length. VLAs in upstream: MSVC targets compile with clang-cl (template build.rs).
+# No vectors (see kat/kat.json). Not compiled or tested: files-only staging, no compiler.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 181
+sk = 362
+sig = { min = 200604, max = 1072662 }
+seed = 0
+ctx = 0

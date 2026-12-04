@@ -1,0 +1,24 @@
+id        = "racoss-r1"
+kind      = "sign"
+category  = "sign"
+family    = "racoss-r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/RaCoSS.zip", sha256 = "37efc30b6075b6b880829424974796a2803f08dfc0c92705c16896e1730d5c81", license = "NOASSERTION", files = ["api.h", "rng.h", "sha3.c", "sha3.h", "sign.c", "sign.h", "sign_tab.h", "LICENSE"] }
+
+# Variant wired: . (sign). Other variants not wired: none.
+# no vectors replayed by the build check (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 102000
+sk = 720000
+sig = { min = 1, max = 600 }
+seed = 0
+ctx = 0

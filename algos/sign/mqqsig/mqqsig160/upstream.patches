@@ -1,0 +1,10 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: mqqsig-no-private-key-tables
+why: With lookup tables on, keygen writes the signing table into lookup_table_private_key, which mqqsig.h
+why: declares static: keygen.c and mqq-sign.c each get their own copy, sign() reads an all-zero table and no
+why: signature verifies (and the table would belong to the last keygen, not to the sk being used). The
+why: upstream option 0 rebuilds everything from sk on every call; sk layout and size are the same.
+file: upstream/ref/mqqsig.h
+count: 1
+find: #define PRIVATE_KEY_LOOKUP_TABLES 1
+replace: #define PRIVATE_KEY_LOOKUP_TABLES 0 /* nextssl: was 1, see upstream.patches */

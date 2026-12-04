@@ -1,0 +1,24 @@
+id        = "mira-128s"
+kind      = "sign"
+category  = "sign"
+family    = "mira"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MIRA-submission.zip", sha256 = "5e33757218ee34e9ea74eacc82d4584abdc7bbe456aadf5c3761e5e4ad85f845", license = "NOASSERTION", files = ["MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/KeccakHash.c", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/KeccakHash.h", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/KeccakHashtimes4.c", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/KeccakHashtimes4.h", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/KeccakSponge.c", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/KeccakSponge.h", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/KeccakSponge.inc", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/KeccakSpongetimes4.c", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/KeccakSpongetimes4.h", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/KeccakSpongetimes4.inc", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/SimpleFIPS202.c", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/SimpleFIPS202.h", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/align.h", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/avx2/KeccakP-1600-SnP.h", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/avx2/KeccakP-1600-times4-SnP.h", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/avx2/SIMD256-config.h", "MIRA/Reference_Implementation/MIRA-128s/lib/XKCP/config.h", "MIRA/Reference_Implementation/MIRA-128s/lib/randombytes/randombytes.h", "MIRA/Reference_Implementation/MIRA-128s/src/api.h", "MIRA/Reference_Implementation/MIRA-128s/src/finite_fields/finite_fields.c", "MIRA/Reference_Implementation/MIRA-128s/src/finite_fields/finite_fields.h", "MIRA/Reference_Implementation/MIRA-128s/src/keygen.c", "MIRA/Reference_Implementation/MIRA-128s/src/keygen.h", "MIRA/Reference_Implementation/MIRA-128s/src/mpc.c", "MIRA/Reference_Implementation/MIRA-128s/src/mpc.h", "MIRA/Reference_Implementation/MIRA-128s/src/nist_sign.c", "MIRA/Reference_Implementation/MIRA-128s/src/parameters.h", "MIRA/Reference_Implementation/MIRA-128s/src/parsing.c", "MIRA/Reference_Implementation/MIRA-128s/src/parsing.h", "MIRA/Reference_Implementation/MIRA-128s/src/sign.c", "MIRA/Reference_Implementation/MIRA-128s/src/sign.h", "MIRA/Reference_Implementation/MIRA-128s/src/tree.c", "MIRA/Reference_Implementation/MIRA-128s/src/tree.h", "MIRA/Reference_Implementation/MIRA-128s/src/verify.c", "MIRA/Reference_Implementation/MIRA-128s/src/verify.h", "MIRA/Reference_Implementation/MIRA-128s/src/wrapper/hash_fips202.h", "MIRA/Reference_Implementation/MIRA-128s/src/wrapper/seedexpander_shake.h", "LICENSE"] }
+
+# Variant wired: MIRA/Reference_Implementation/MIRA-128s/src (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 84
+sk = 32
+sig = { min = 1, max = 5640 }
+seed = 0
+ctx = 0

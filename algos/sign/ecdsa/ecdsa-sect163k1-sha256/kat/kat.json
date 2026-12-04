@@ -1,0 +1,5 @@
+{
+ "algorithm": "ecdsa-sect163k1-sha256",
+ "vectors": [],
+ "note": "NIST CAVP ECDSA vectors not fetched yet"
+}

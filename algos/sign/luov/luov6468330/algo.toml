@@ -1,0 +1,24 @@
+id        = "luov6468330"
+kind      = "sign"
+category  = "sign"
+family    = "luov"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/Bitcontainer.c", "ref/Bitcontainer.h", "ref/F16Field.c", "ref/F16Field.h", "ref/F32Field.c", "ref/F32Field.h", "ref/F48Field.c", "ref/F48Field.h", "ref/F64Field.c", "ref/F64Field.h", "ref/F80Field.c", "ref/F80Field.h", "ref/F8Field.c", "ref/F8Field.h", "ref/LUOV.c", "ref/LUOV.h", "ref/LinearAlgebra.c", "ref/LinearAlgebra.h", "ref/api.h", "ref/apiorig.h", "ref/buffer.c", "ref/buffer.h", "ref/intermediateValues.c", "ref/intermediateValues.h", "ref/keccakrng.c", "ref/keccakrng.h", "ref/parameters.h", "ref/sign.c", "LICENSE"] }
+
+# Variant wired: ref (sign), NIST round-1 LUOV parameter set luov-64-68-330, no message recovery. XKCP Keccak from the same SUPERCOP tree (upstream/xkcp).
+# published vectors: first 3 blocks of KAT/luov-64-68-330/PQCsignKAT_32.rsp (NIST round-1 KAT_LUOV.zip) in kat/kat.json, verify-only; not replayed at import time. Source and sha256 in kat/README.md.
+# NO license file in the SUPERCOP submission: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at import time (the gate runs once at the end). randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 19973
+sk = 32
+sig = 3184
+seed = 0
+ctx = 0

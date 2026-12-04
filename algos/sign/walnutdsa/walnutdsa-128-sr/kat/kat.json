@@ -1,0 +1,5 @@
+{
+  "algorithm": "walnutdsa-128-sr",
+  "vectors": [],
+  "note": "no published vectors replayed (tier unverified)"
+}

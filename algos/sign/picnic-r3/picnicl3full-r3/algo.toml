@@ -1,0 +1,24 @@
+id        = "picnicl3full-r3"
+kind      = "sign"
+category  = "sign"
+family    = "picnic-r3"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Picnic-Round3.zip", sha256 = "addcfd924a95e6ed0b0e26f579ec88e9657e0e8e27a956cbd8480d7451260935", license = "NOASSERTION", files = ["picnicl3full/NIST-KATs/rng.h", "picnicl3full/api.c", "picnicl3full/api.h", "picnicl3full/hash.c", "picnicl3full/hash.h", "picnicl3full/lowmc_constants.c", "picnicl3full/lowmc_constants.h", "picnicl3full/picnic.c", "picnicl3full/picnic.h", "picnicl3full/picnic3_impl.c", "picnicl3full/picnic3_impl.h", "picnicl3full/picnic_impl.c", "picnicl3full/picnic_impl.h", "picnicl3full/picnic_types.c", "picnicl3full/picnic_types.h", "picnicl3full/platform.h", "picnicl3full/sha3/KeccakHash.c", "picnicl3full/sha3/KeccakHash.h", "picnicl3full/sha3/KeccakP-1600-SnP.h", "picnicl3full/sha3/KeccakSponge-common.h", "picnicl3full/sha3/KeccakSponge.inc", "picnicl3full/sha3/KeccakSpongeWidth1600.c", "picnicl3full/sha3/KeccakSpongeWidth1600.h", "picnicl3full/sha3/align.h", "picnicl3full/sha3/brg_endian.h", "picnicl3full/tree.c", "picnicl3full/tree.h", "LICENSE"] }
+
+# Variant wired: picnicl3full (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# License file kept in upstream/. Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 49
+sk = 73
+sig = { min = 1, max = 71179 }
+seed = 0
+ctx = 0

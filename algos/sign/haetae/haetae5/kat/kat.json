@@ -1,0 +1,5 @@
+{
+  "algorithm": "haetae5",
+  "vectors": [],
+  "note": "no vectors replayed (tier unverified). The NIST additional-signatures round-1 KAT (HAETAE-submission.zip, PQCsignKAT_2752.rsp) was checked against this code and does NOT apply: that package is the original submission (CRYPTO_BYTES 2908, different B0/B1/B2/GAMMA and rANS tables), while SUPERCOP crypto_sign/haetae5 is a later revision (crypto_BYTES 2948); Reference_Implementation sources differ in every file except fips202/ntt/polymat. No published vector file for this revision was found."
+}

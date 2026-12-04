@@ -1,0 +1,22 @@
+id        = "lms-sha256-m24-h25-w8"
+kind      = "statefulsign"
+category  = "sign"
+family    = "lms"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["NIST SP 800-208"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/randombit/botan", commit = "f7b97c4aadd71c3e0644fa083e7ae458b71f75f9", license = "BSD-2-Clause", files = ["botan_all.cpp", "botan_all.h", "LICENSE"] }
+# LMS SHA256-M24 H25, LMOTS W8, single tree, 33554432 signatures. Published vectors: 0 (verification).
+# Tier unverified until the Rust tests of this crate have run.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 52
+sk   = 60
+sig  = 1264
+seed = 40

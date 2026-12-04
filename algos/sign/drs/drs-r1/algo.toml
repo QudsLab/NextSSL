@@ -1,0 +1,22 @@
+id        = "drs-r1"
+kind      = "sign"
+category  = "sign"
+family    = "drs"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/DRS.zip", sha256 = "a1e727d892573e8b7b26cc0e25ad0745e94f43aa1c8908998af271a728a229a7", license = "NOASSERTION", files = ["ref/Keccak-readable-and-compact.c", "ref/SHAKE512.h", "ref/api.h", "ref/char_key_conv.h", "ref/crypto_struct.h", "ref/custom_rand.h", "ref/rng.c", "ref/rng.h", "ref/setup.h", "ref/sign.c", "ref/sign_algorithm.h", "ref/verify.h", "LICENSE"] }
+# DRS (NIST PQC round 1)
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 28987
+sk = 122
+sig = { min = 1, max = 639 }
+seed = 0
+ctx = 0

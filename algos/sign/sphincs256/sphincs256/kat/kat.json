@@ -1,0 +1,5 @@
+{
+  "algorithm": "sphincs256",
+  "vectors": [],
+  "note": "no published vectors replayed (tier unverified)"
+}

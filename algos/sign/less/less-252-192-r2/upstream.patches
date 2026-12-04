@@ -1,0 +1,109 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: randombytes
+why: the header defines randombytes() over a global test state; the caller's entropy source is used instead
+file: upstream/ref/include/rng.h
+count: 1
+find: void randombytes(unsigned char *x,
+replace: void ns_unused_less_randombytes(unsigned char *x,
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: void matrix_transpose8x8(uint8_t* dst,
+replace: static uint64_t ns_ld64(const uint8_t *p) { uint64_t v; memcpy(&v, p, 8); return v; } static void ns_st64(uint8_t *p, uint64_t v) { memcpy(p, &v, 8); } void matrix_transpose8x8(uint8_t* dst,
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *((uint64_t*)(src+0*src_stride))
+replace: ns_ld64(src+0*src_stride)
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *(uint64_t*)(dst + 0*dst_stride) = d0;
+replace: ns_st64(dst + 0*dst_stride, d0);
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *((uint64_t*)(src+1*src_stride))
+replace: ns_ld64(src+1*src_stride)
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *(uint64_t*)(dst + 1*dst_stride) = d1;
+replace: ns_st64(dst + 1*dst_stride, d1);
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *((uint64_t*)(src+2*src_stride))
+replace: ns_ld64(src+2*src_stride)
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *(uint64_t*)(dst + 2*dst_stride) = d2;
+replace: ns_st64(dst + 2*dst_stride, d2);
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *((uint64_t*)(src+3*src_stride))
+replace: ns_ld64(src+3*src_stride)
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *(uint64_t*)(dst + 3*dst_stride) = d3;
+replace: ns_st64(dst + 3*dst_stride, d3);
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *((uint64_t*)(src+4*src_stride))
+replace: ns_ld64(src+4*src_stride)
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *(uint64_t*)(dst + 4*dst_stride) = d4;
+replace: ns_st64(dst + 4*dst_stride, d4);
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *((uint64_t*)(src+5*src_stride))
+replace: ns_ld64(src+5*src_stride)
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *(uint64_t*)(dst + 5*dst_stride) = d5;
+replace: ns_st64(dst + 5*dst_stride, d5);
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *((uint64_t*)(src+6*src_stride))
+replace: ns_ld64(src+6*src_stride)
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *(uint64_t*)(dst + 6*dst_stride) = d6;
+replace: ns_st64(dst + 6*dst_stride, d6);
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *((uint64_t*)(src+7*src_stride))
+replace: ns_ld64(src+7*src_stride)
+patch: unaligned
+why: lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefined behaviour, traps in the sanitizer build); the same bytes go through memcpy
+file: upstream/ref/lib/transpose.c
+count: 1
+find: *(uint64_t*)(dst + 7*dst_stride) = d7;
+replace: ns_st64(dst + 7*dst_stride, d7);

@@ -1,0 +1,22 @@
+id        = "emle-sig-iii"
+kind      = "sign"
+category  = "sign"
+family    = "emle-sig"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/eMLE2.0-submission.zip", sha256 = "7b7ff8df9c124ca13b3ebf92c788074b2994efb833ef30f07182da9237729c2a", license = "NOASSERTION", files = ["ref/aes256ctr.c", "ref/aes256ctr.h", "ref/api.h", "ref/conv.c", "ref/conv.h", "ref/fips202.c", "ref/fips202.h", "ref/impl.c", "ref/impl.h", "ref/littleendian.h", "ref/mod.h", "ref/nist.c", "ref/randvec.c", "ref/randvec.h", "ref/rng.c", "ref/rng.h", "LICENSE"] }
+# eMLE-Sig 2.0 level III (NIST additional signatures round 1)
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 672
+sk = 1200
+sig = { min = 1, max = 456 }
+seed = 0
+ctx = 0

@@ -1,0 +1,25 @@
+id        = "preon192b"
+kind      = "sign"
+category  = "sign"
+family    = "preon"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Preon-submission-noKAT.zip", sha256 = "6672aa9ded283989e3b747bebdea72ff2fc0cdb54f463a215d98e86682e475dc", license = "NOASSERTION", files = ["Preon_submission/Reference_Implementation/Preon192/Preon192B/aes.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/aes.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/api.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/api.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/aurora.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/aurora_inner.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/aurora_inner.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/domain.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/fft.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/fft.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/field.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/field.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/format.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/format.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/fri_ldt.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/fri_ldt.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/lincheck.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/lincheck.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/merkle_tree.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/merkle_tree.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/oracles.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/oracles.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/params.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/params.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/poly.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/poly.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/preon.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/preon.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/prover.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/query.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/query.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/r1cs.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/r1cs.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/r1cs_128_ABC.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/r1cs_192_ABC.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/r1cs_256_ABC.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/r1cs_ABC.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/r1cs_rs_iop.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/r1cs_rs_iop.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/rand.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/rand.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/rng.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/sumcheck.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/sumcheck.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/util.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/util.h", "Preon_submission/Reference_Implementation/Preon192/Preon192B/verify.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/virtual_oracles.c", "Preon_submission/Reference_Implementation/Preon192/Preon192B/virtual_oracles.h", "LICENSE"] }
+
+# Variant wired: Preon_submission/Reference_Implementation/Preon192/Preon192B (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 56
+sk = 80
+sig = { min = 1, max = 934529 }
+seed = 0
+ctx = 0
+# OpenSSL calls in the reference code (openssl/evp) are served by compat/openssl/*.h (NextSSL glue) over liboqs' plain C SHA-2/SHA-3/AES copied verbatim under upstream/liboqs/ (MIT, commit 7bf154f1; ORIGIN.md there).

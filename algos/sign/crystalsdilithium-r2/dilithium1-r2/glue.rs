@@ -8,9 +8,9 @@ use nextssl_core::{
     Zeroizing,
 };
 
-const PK: usize = 1472;
-const SK: usize = 3504;
-const SIG_MAX: usize = 2701;
+const PK: usize = 896;
+const SK: usize = 2096;
+const SIG_MAX: usize = 1387;
 const SIG_MIN: usize = 1;
 
 mod ffi {

@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: no-aligned-alloc
+why: aligned_alloc() does not exist on Windows; the header's own malloc() branch is used there
+file: upstream/ref/utils_malloc.h
+count: 1
+find: #if !defined(PQM4)
+replace: #if !defined(PQM4) && !defined(_WIN32)

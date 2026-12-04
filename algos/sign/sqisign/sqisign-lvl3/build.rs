@@ -1,0 +1,332 @@
+//! Generated wiring. Compiles the verbatim PQClean sources in two passes: pass 1 finds every
+//! global symbol the C code defines, pass 2 force-includes a header that renames each of them to
+//! `nextssl__sqisign_lvl3__<name>` (no two upstreams can collide). `NEXTSSL_C_SANITIZE=1` adds ASan/UBSan(trap).
+use std::collections::BTreeSet;
+use std::io::Write;
+use std::path::PathBuf;
+
+const SOURCES: &[&str] = &[
+    "upstream/Reference_Implementation/src/nistapi/lvl3/api.c",
+    "upstream/Reference_Implementation/src/common/generic/fips202.c",
+    "upstream/Reference_Implementation/src/common/generic/mem.c",
+    "upstream/Reference_Implementation/src/common/generic/tools.c",
+    "upstream/Reference_Implementation/src/mini-gmp/mini-gmp.c",
+    "upstream/Reference_Implementation/src/mini-gmp/mini-gmp-extra.c",
+    "upstream/Reference_Implementation/src/mp/ref/generic/mp.c",
+    "upstream/Reference_Implementation/src/gf/ref/lvlx/fp.c",
+    "upstream/Reference_Implementation/src/gf/ref/lvlx/fp2.c",
+    "upstream/Reference_Implementation/src/precomp/ref/lvl3/ec_params.c",
+    "upstream/Reference_Implementation/src/precomp/ref/lvl3/e0_basis.c",
+    "upstream/Reference_Implementation/src/precomp/ref/lvl3/hd_splitting_transforms.c",
+    "upstream/Reference_Implementation/src/precomp/ref/lvl3/torsion_constants.c",
+    "upstream/Reference_Implementation/src/precomp/ref/lvl3/quaternion_data.c",
+    "upstream/Reference_Implementation/src/precomp/ref/lvl3/endomorphism_action.c",
+    "upstream/Reference_Implementation/src/ec/ref/lvlx/ec.c",
+    "upstream/Reference_Implementation/src/ec/ref/lvlx/ec_jac.c",
+    "upstream/Reference_Implementation/src/ec/ref/lvlx/xisog.c",
+    "upstream/Reference_Implementation/src/ec/ref/lvlx/xeval.c",
+    "upstream/Reference_Implementation/src/ec/ref/lvlx/isog_chains.c",
+    "upstream/Reference_Implementation/src/ec/ref/lvlx/basis.c",
+    "upstream/Reference_Implementation/src/ec/ref/lvlx/biextension.c",
+    "upstream/Reference_Implementation/src/hd/ref/lvlx/hd.c",
+    "upstream/Reference_Implementation/src/hd/ref/lvlx/theta_structure.c",
+    "upstream/Reference_Implementation/src/hd/ref/lvlx/theta_isogenies.c",
+    "upstream/Reference_Implementation/src/id2iso/ref/lvlx/id2iso.c",
+    "upstream/Reference_Implementation/src/id2iso/ref/lvlx/dim2id2iso.c",
+    "upstream/Reference_Implementation/src/signature/ref/lvlx/encode_signature.c",
+    "upstream/Reference_Implementation/src/signature/ref/lvlx/keygen.c",
+    "upstream/Reference_Implementation/src/signature/ref/lvlx/sign.c",
+    "upstream/Reference_Implementation/src/verification/ref/lvlx/common.c",
+    "upstream/Reference_Implementation/src/verification/ref/lvlx/encode_verification.c",
+    "upstream/Reference_Implementation/src/verification/ref/lvlx/verify.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/intbig.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/algebra.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/ideal.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/dim4.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/dim2.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/integers.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/lattice.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/lat_ball.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/finit.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/printer.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/normeq.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/lll/rationals.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/lll/l2.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/lll/lll_verification.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/lll/lll_applications.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/hnf/ibz_division.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/hnf/hnf_internal.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/hnf/hnf.c",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/test/random_input_generation.c",
+    "upstream/Reference_Implementation/src/sqisign.c",
+    "shim.c",
+];
+const INCLUDES: &[&str] = &[
+    "upstream/Reference_Implementation/src/nistapi/lvl3",
+    "upstream/Reference_Implementation/include",
+    "upstream/Reference_Implementation/src/common/generic/include",
+    "upstream/Reference_Implementation/src/mini-gmp",
+    "upstream/Reference_Implementation/src/mp/ref/generic/include",
+    "upstream/Reference_Implementation/src/gf/ref/include",
+    "upstream/Reference_Implementation/src/precomp/ref/lvl3/include",
+    "upstream/Reference_Implementation/src/ec/ref/include",
+    "upstream/Reference_Implementation/src/hd/ref/include",
+    "upstream/Reference_Implementation/src/id2iso/ref/include",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/include",
+    "upstream/Reference_Implementation/src/quaternion/ref/generic/internal_quaternion_headers",
+    "upstream/Reference_Implementation/src/signature/ref/include",
+    "upstream/Reference_Implementation/src/verification/ref/include",
+];
+const PREFIX: &str = "nextssl__sqisign_lvl3__";
+
+fn base() -> cc::Build {
+    let mut b = cc::Build::new();
+    // The upstream needs GNU C (variable-length arrays, __int128, asm or GNU extensions), which cl.exe cannot
+    // compile. On MSVC targets it is compiled with clang-cl instead: same ABI and object format, linked by link.exe.
+    if b.get_compiler().is_like_msvc() {
+        b.compiler(clang_cl());
+        // cl.exe merges C tentative definitions (common symbols); clang-cl defaults to -fno-common.
+        b.flag("/clang:-fcommon");
+    }
+    if b.get_compiler().is_like_msvc() {
+        b.flag(format!(
+            "/FI{}/compat/ns_msvc_pre.h",
+            std::env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR")
+        ));
+    }
+    b.warnings(false).opt_level(2);
+    // The reference relies on wrapping signed arithmetic (UBSan: signed integer overflow in dpe.h) and aliased
+    // byte/word access; at -O2 that is undefined behaviour and breaks the arithmetic asserts.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag_if_supported("-fwrapv");
+        b.flag_if_supported("-fno-strict-aliasing");
+    }
+    // Upstream's own configuration (Reference_Implementation CMake: build type "ref", GMP_LIBRARY=MINI, sign enabled).
+    // GF radix: 64 on 64-bit targets (HAVE_UINT128 where the compiler has __uint128_t; MSVC takes the _umul128 path of mp.c),
+    // 32 otherwise (wasm32, 32-bit). mini-gmp's limb is `unsigned long`: 32 bits on Windows and 32-bit targets, 64 elsewhere.
+    let w64 = std::env::var("CARGO_CFG_TARGET_POINTER_WIDTH").is_ok_and(|v| v == "64");
+    let os_windows = std::env::var("CARGO_CFG_TARGET_OS").is_ok_and(|v| v == "windows");
+    let msvc_like = b.get_compiler().is_like_msvc();
+    for d in [
+        "SQISIGN_BUILD_TYPE_REF",
+        "SQISIGN_GF_IMPL_REF",
+        "ENABLE_SIGN",
+        "MINI_GMP",
+    ] {
+        b.define(d, None);
+    }
+    b.define("SQISIGN_VARIANT", Some("lvl3"));
+    b.define(
+        "GMP_LIMB_BITS",
+        Some(if w64 && !os_windows { "64" } else { "32" }),
+    );
+    if std::env::var("CARGO_CFG_UNIX").is_ok() {
+        b.define("TARGET_OS_UNIX", None);
+    }
+    if w64 {
+        b.define("RADIX_64", None);
+        if !msvc_like {
+            b.define("HAVE_UINT128", None);
+        }
+        b.file("upstream/Reference_Implementation/src/gf/ref/lvl3/fp_p65376_64.c");
+    } else {
+        b.define("RADIX_32", None);
+        b.file("upstream/Reference_Implementation/src/gf/ref/lvl3/fp_p65376_32.c");
+    }
+
+    // Force-included preamble: scheme macros upstream's own build passes on the command line, plus (MSVC only) a no-op
+    // `__attribute__` (GNU annotations carry no semantics for the portable C; cl.exe cannot take a function-like macro with /D).
+    let mut pre = String::from("");
+    let msvc = b.get_compiler().is_like_msvc();
+    if msvc && !b.get_compiler().is_like_clang_cl() {
+        pre.push_str("#define __attribute__(x)\n");
+    }
+    if !pre.is_empty() {
+        let h = PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("nextssl_pre.h");
+        std::fs::write(&h, pre).unwrap();
+        if msvc {
+            b.flag(format!("/FI{}", h.display()));
+        } else {
+            b.flag("-include").flag(h.to_str().unwrap());
+        }
+    }
+    for i in INCLUDES {
+        b.include(i);
+    }
+    for s in SOURCES {
+        b.file(s);
+    }
+    if std::env::var("NEXTSSL_C_SANITIZE").is_ok_and(|v| v == "1") {
+        b.flag("-fsanitize=address,undefined")
+            .flag("-fsanitize-trap=undefined")
+            .flag("-fno-omit-frame-pointer")
+            .flag("-g")
+            .opt_level(1);
+    }
+    b
+}
+
+/// Names the compiler, sanitizers or linker define in an object; never renamed. Every other
+/// global (including upstream names that start with `__`) gets the per-algorithm prefix.
+fn toolchain_name(n: &str) -> bool {
+    const P: &[&str] = &[
+        "__asan",
+        // ASan module globals (three underscores, e.g. ___asan_globals_registered).
+        "___asan",
+        "__odr_asan",
+        "__ubsan",
+        "__sancov",
+        "__llvm",
+        "__prof",
+        "__covrec",
+        "__gcov",
+        "__imp_",
+        "__start_",
+        "__stop_",
+        "__cxa",
+        "__gxx",
+        "__clang",
+        "__emutls",
+        "__tls",
+        // MSVC auto-vectorizer flag (COMDAT, merged by the linker; emitted only at -O2).
+        "__isa_available",
+    ];
+    P.iter().any(|p| n.starts_with(p))
+}
+
+fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
+    use object::{Architecture, BinaryFormat, Object, ObjectSymbol, SymbolKind};
+    let mut out = BTreeSet::new();
+    for o in objs {
+        let data = std::fs::read(o).expect("read object");
+        let f = object::File::parse(&*data).expect("parse object");
+        let strip = f.format() == BinaryFormat::MachO
+            || (f.format() == BinaryFormat::Coff && f.architecture() == Architecture::I386);
+        for s in f.symbols() {
+            if (s.is_undefined() && s.address() == 0) || !s.is_global() {
+                continue;
+            }
+            if !matches!(
+                s.kind(),
+                SymbolKind::Text | SymbolKind::Data | SymbolKind::Tls | SymbolKind::Unknown
+            ) {
+                continue;
+            }
+            let Ok(mut n) = s.name() else { continue };
+            if strip {
+                n = n.strip_prefix('_').unwrap_or(n);
+            }
+            let ok = !n.is_empty()
+                && !toolchain_name(n)
+                && !n.starts_with("nextssl__")
+                && n != "_fltused"
+                && n.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
+                && !n.as_bytes()[0].is_ascii_digit();
+            if ok {
+                out.insert(n.to_string());
+            }
+        }
+    }
+    out
+}
+
+fn main() {
+    let out = PathBuf::from(std::env::var("OUT_DIR").unwrap());
+    let mut probe = base();
+    probe.out_dir(out.join("probe"));
+    std::fs::create_dir_all(out.join("probe")).unwrap();
+    let objs = probe.compile_intermediates();
+    let syms = defined_symbols(&objs);
+    let hdr = out.join("nextssl_prefix.h");
+    let mut f = std::fs::File::create(&hdr).unwrap();
+    for s in &syms {
+        // Export the API under its plain NIST name (strip upstream's sqisign_lvl3_ref_ namespace).
+        let short = s
+            .strip_prefix("sqisign_lvl3_ref_")
+            .filter(|r| r.starts_with("crypto_sign"))
+            .unwrap_or(s);
+        writeln!(f, "#define {s} {PREFIX}{short}").unwrap();
+    }
+    drop(f);
+    let mut b = base();
+    if b.get_compiler().is_like_msvc() {
+        b.flag(format!("/FI{}", hdr.display()));
+    } else {
+        b.flag("-include").flag(hdr.to_str().unwrap());
+    }
+    link_shared(&mut b, "nextssl_sqisign_lvl3", false);
+    println!("cargo:rerun-if-env-changed=NEXTSSL_C_SANITIZE");
+    println!("cargo:rerun-if-changed=upstream");
+    println!("cargo:rerun-if-changed=shim.c");
+    println!("cargo:rerun-if-changed=build.rs");
+}
+
+fn clang_cl() -> PathBuf {
+    nextssl_cbuild::directive!("cargo:rerun-if-env-changed=NEXTSSL_CLANG_CL");
+    if let Some(p) = std::env::var_os("NEXTSSL_CLANG_CL") {
+        return PathBuf::from(p);
+    }
+    let mut dirs: Vec<PathBuf> = std::env::var_os("PATH")
+        .map(|p| std::env::split_paths(&p).collect())
+        .unwrap_or_default();
+    dirs.push(PathBuf::from(r"C:\Program Files\LLVM\bin"));
+    for d in dirs {
+        let c = d.join("clang-cl.exe");
+        if c.is_file() {
+            return c;
+        }
+    }
+    panic!(
+        "this algorithm's C upstream needs clang-cl on MSVC targets (GNU C: variable-length arrays, __int128 or inline asm): \
+         install LLVM or set NEXTSSL_CLANG_CL to clang-cl.exe"
+    );
+}
+
+// BEGIN SHARED LINK (cargo xtask build-link)
+// Compiles `b`, then publishes the static library into one directory shared by every C-backed
+// algorithm (see xtask/src/buildlink.rs). The library is renamed `<lib>_<hash>` so names stay unique.
+fn link_shared(b: &mut cc::Build, lib: &str, cpp: bool) {
+    let out = std::path::PathBuf::from(std::env::var("OUT_DIR").expect("OUT_DIR"));
+    b.cargo_metadata(false).compile(lib);
+    let msvc = b.get_compiler().is_like_msvc();
+    let pkg_dir = out.parent().expect("OUT_DIR has a parent");
+    let tag = pkg_dir
+        .file_name()
+        .and_then(|n| n.to_str())
+        .and_then(|n| n.rsplit('-').next())
+        .unwrap_or("0");
+    let shared = pkg_dir.parent().expect("build dir").join("nextssl-c-libs");
+    std::fs::create_dir_all(&shared).expect("create shared lib dir");
+    let uniq = format!("{lib}_{tag}");
+    let file = |n: &str| {
+        if msvc {
+            format!("{n}.lib")
+        } else {
+            format!("lib{n}.a")
+        }
+    };
+    let tmp = shared.join(format!("{}.tmp", file(&uniq)));
+    std::fs::copy(out.join(file(lib)), &tmp).expect("copy static library");
+    std::fs::rename(&tmp, shared.join(file(&uniq))).expect("publish static library");
+    println!("cargo:rustc-link-search=native={}", shared.display());
+    println!("cargo:rustc-link-lib=static={uniq}");
+    println!("cargo:rerun-if-env-changed=CC");
+    println!("cargo:rerun-if-env-changed=CFLAGS");
+    if cpp {
+        let env = std::env::var("CARGO_CFG_TARGET_ENV").unwrap_or_default();
+        let os = std::env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
+        let std_lib = std::env::var("CXXSTDLIB").ok().unwrap_or_else(|| {
+            match os.as_str() {
+                _ if env == "msvc" => "",
+                "macos" | "ios" | "tvos" | "watchos" | "freebsd" | "openbsd" | "android"
+                | "wasi" | "emscripten" => "c++",
+                _ => "stdc++",
+            }
+            .to_string()
+        });
+        if !std_lib.is_empty() {
+            println!("cargo:rustc-link-lib={std_lib}");
+        }
+    }
+}
+// END SHARED LINK

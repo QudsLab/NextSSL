@@ -1,0 +1,252 @@
+//! Generated wiring. Compiles the verbatim PQClean sources in two passes: pass 1 finds every
+//! global symbol the C code defines, pass 2 force-includes a header that renames each of them to
+//! `nextssl__kaz_sign__<name>` (no two upstreams can collide). `NEXTSSL_C_SANITIZE=1` adds ASan/UBSan(trap).
+use std::collections::BTreeSet;
+use std::io::Write;
+use std::path::PathBuf;
+
+const SOURCES: &[&str] = &[
+    "upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c",
+    "upstream/KAZ-SIGN/Reference_Implementation/kaz458/sha256.c",
+    "upstream/KAZ-SIGN/Reference_Implementation/kaz458/sign.c",
+    "shim.c",
+];
+const INCLUDES: &[&str] = &["upstream/KAZ-SIGN/Reference_Implementation/kaz458"];
+const PREFIX: &str = "nextssl__kaz_sign__";
+
+fn base() -> cc::Build {
+    let mut b = cc::Build::new();
+    b.warnings(false).opt_level(2);
+
+    // Force-included preamble: scheme macros upstream's own build passes on the command line, plus (MSVC only) a no-op
+    // `__attribute__` (GNU annotations carry no semantics for the portable C; cl.exe cannot take a function-like macro with /D).
+    let mut pre = String::from("");
+    let msvc = b.get_compiler().is_like_msvc();
+    if msvc {
+        pre.push_str("#define __attribute__(x)\n");
+    }
+    if !pre.is_empty() {
+        let h = PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("nextssl_pre.h");
+        std::fs::write(&h, pre).unwrap();
+        if msvc {
+            b.flag(format!("/FI{}", h.display()));
+        } else {
+            b.flag("-include").flag(h.to_str().unwrap());
+        }
+    }
+    // Shared bignum resource (crates/nextssl-bignum): its <gmp.h> / <openssl/bn.h> come first on the include path.
+    b.include(
+        std::env::var_os("DEP_NEXTSSL_BIGNUM_INCLUDE")
+            .expect("DEP_NEXTSSL_BIGNUM_INCLUDE (nextssl-bignum dependency)"),
+    );
+    // NS-FIX crt-stdio: UCRT stdio is declared, not defined inline, so it is not renamed with the upstream symbols.
+    if b.get_compiler().is_like_msvc() {
+        b.define("_NO_CRT_STDIO_INLINE", None);
+        println!("cargo:rustc-link-lib=legacy_stdio_definitions");
+    }
+    for i in INCLUDES {
+        b.include(up(i));
+    }
+    for s in SOURCES {
+        b.file(up(s));
+    }
+    if std::env::var("NEXTSSL_C_SANITIZE").is_ok_and(|v| v == "1") {
+        b.flag("-fsanitize=address,undefined")
+            .flag("-fsanitize-trap=undefined")
+            .flag("-fno-omit-frame-pointer")
+            .flag("-g")
+            .opt_level(1);
+    }
+    b
+}
+
+/// Names the compiler, sanitizers or linker define in an object; never renamed. Every other
+/// global (including upstream names that start with `__`) gets the per-algorithm prefix.
+fn toolchain_name(n: &str) -> bool {
+    const P: &[&str] = &[
+        "__asan",
+        // ASan module globals (three underscores, e.g. ___asan_globals_registered).
+        "___asan",
+        "__odr_asan",
+        "__ubsan",
+        "__sancov",
+        "__llvm",
+        "__prof",
+        "__covrec",
+        "__gcov",
+        "__imp_",
+        "__start_",
+        "__stop_",
+        "__cxa",
+        "__gxx",
+        "__clang",
+        "__emutls",
+        "__tls",
+        // MSVC auto-vectorizer flag (COMDAT, merged by the linker; emitted only at -O2).
+        "__isa_available",
+    ];
+    P.iter().any(|p| n.starts_with(p))
+}
+
+fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
+    use object::{Architecture, BinaryFormat, Object, ObjectSymbol, SymbolKind};
+    let mut out = BTreeSet::new();
+    for o in objs {
+        let data = std::fs::read(o).expect("read object");
+        let f = object::File::parse(&*data).expect("parse object");
+        let strip = f.format() == BinaryFormat::MachO
+            || (f.format() == BinaryFormat::Coff && f.architecture() == Architecture::I386);
+        for s in f.symbols() {
+            if (s.is_undefined() && s.address() == 0) || !s.is_global() {
+                continue;
+            }
+            if !matches!(
+                s.kind(),
+                SymbolKind::Text | SymbolKind::Data | SymbolKind::Tls | SymbolKind::Unknown
+            ) {
+                continue;
+            }
+            let Ok(mut n) = s.name() else { continue };
+            if strip {
+                n = n.strip_prefix('_').unwrap_or(n);
+            }
+            let ok = !n.is_empty()
+                && !toolchain_name(n)
+                && !n.starts_with("nextssl__")
+                && n != "_fltused"
+                && n.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
+                && !n.as_bytes()[0].is_ascii_digit();
+            if ok {
+                out.insert(n.to_string());
+            }
+        }
+    }
+    out
+}
+
+fn main() {
+    let out = PathBuf::from(std::env::var("OUT_DIR").unwrap());
+    let mut probe = base();
+    probe.out_dir(out.join("probe"));
+    std::fs::create_dir_all(out.join("probe")).unwrap();
+    let objs = probe.compile_intermediates();
+    let syms = defined_symbols(&objs);
+    let hdr = out.join("nextssl_prefix.h");
+    let mut f = std::fs::File::create(&hdr).unwrap();
+    for s in &syms {
+        writeln!(f, "#define {s} {PREFIX}{s}").unwrap();
+    }
+    drop(f);
+    let mut b = base();
+    if b.get_compiler().is_like_msvc() {
+        b.flag(format!("/FI{}", hdr.display()));
+    } else {
+        b.flag("-include").flag(hdr.to_str().unwrap());
+    }
+    b.compile("nextssl_kaz_sign");
+    println!("cargo:rerun-if-env-changed=NEXTSSL_C_SANITIZE");
+    if std::path::Path::new("upstream").exists() {
+        println!("cargo:rerun-if-changed=upstream");
+    }
+    if std::path::Path::new("shim.c").exists() {
+        println!("cargo:rerun-if-changed=shim.c");
+    }
+    println!("cargo:rerun-if-changed=upstream.patches");
+    println!("cargo:rerun-if-changed=build.rs");
+}
+
+// BEGIN UPSTREAM PATCHES (upstream.patches, listed in docs/UPSTREAM_CHANGES.md)
+/// A path under `upstream/` mapped into the patched copy of the tree; other paths are unchanged.
+fn up(p: &str) -> PathBuf {
+    match p.strip_prefix("upstream") {
+        Some(rest) if rest.is_empty() || rest.starts_with('/') => {
+            patched_upstream().join(rest.trim_start_matches('/'))
+        }
+        _ => PathBuf::from(p),
+    }
+}
+
+/// Copy of upstream/ in OUT_DIR with the replacements of `upstream.patches` applied; the files on
+/// disk stay verbatim. Each patch names a file, the exact text to find, how many times it occurs
+/// and its replacement; any other count stops the build, so a changed upstream is never patched
+/// blindly. The reason for every patch is in upstream.patches and docs/UPSTREAM_CHANGES.md.
+fn patched_upstream() -> &'static std::path::Path {
+    static DIR: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DIR.get_or_init(|| {
+        let dst = PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("patched-upstream");
+        let _ = std::fs::remove_dir_all(&dst);
+        copy_tree(std::path::Path::new("upstream"), &dst);
+        let spec = std::fs::read_to_string("upstream.patches").expect("read upstream.patches");
+        for p in parse_patches(&spec) {
+            let rel = p
+                .file
+                .strip_prefix("upstream/")
+                .expect("patch file under upstream/");
+            let path = dst.join(rel);
+            let text = std::fs::read_to_string(&path).expect("read patched file");
+            let n = text.matches(p.find.as_str()).count();
+            assert_eq!(
+                n, p.count,
+                "{}: `{}` occurs {n} times, expected {}",
+                p.file, p.find, p.count
+            );
+            std::fs::write(&path, text.replace(p.find.as_str(), p.replace.as_str()))
+                .expect("write patched file");
+        }
+        dst
+    })
+}
+
+struct Patch {
+    file: String,
+    count: usize,
+    find: String,
+    replace: String,
+}
+
+/// `patch:` starts a record; `file:`, `count:`, `find:` and `replace:` follow (the value is the
+/// rest of the line after `key: `). `why:` lines and lines starting with `#` are documentation.
+fn parse_patches(spec: &str) -> Vec<Patch> {
+    let mut out: Vec<Patch> = Vec::new();
+    for line in spec.lines() {
+        let line = line.trim_end_matches('\r');
+        if line.starts_with("patch:") {
+            out.push(Patch {
+                file: String::new(),
+                count: 0,
+                find: String::new(),
+                replace: String::new(),
+            });
+        } else if let Some(p) = out.last_mut() {
+            if let Some(v) = line.strip_prefix("file: ") {
+                p.file = v.to_string();
+            } else if let Some(v) = line.strip_prefix("count: ") {
+                p.count = v.parse().expect("count is a number");
+            } else if let Some(v) = line.strip_prefix("find: ") {
+                p.find = v.to_string();
+            } else if let Some(v) = line.strip_prefix("replace: ") {
+                p.replace = v.to_string();
+            }
+        }
+    }
+    for p in &out {
+        assert!(
+            !p.file.is_empty() && p.count > 0 && !p.find.is_empty(),
+            "upstream.patches: incomplete record"
+        );
+    }
+    out
+}
+
+fn copy_tree(from: &std::path::Path, to: &std::path::Path) {
+    std::fs::create_dir_all(to).expect("create patched tree");
+    for e in std::fs::read_dir(from).expect("read upstream dir") {
+        let e = e.expect("dir entry");
+        let target = to.join(e.file_name());
+        if e.file_type().expect("file type").is_dir() {
+            copy_tree(&e.path(), &target);
+        } else {
+            std::fs::copy(e.path(), &target).expect("copy upstream file");
+        }
+    }
+}

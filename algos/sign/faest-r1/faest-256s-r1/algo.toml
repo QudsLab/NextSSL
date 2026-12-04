@@ -1,0 +1,24 @@
+id        = "faest-256s-r1"
+kind      = "sign"
+category  = "sign"
+family    = "faest-r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/FAEST-submission.zip", sha256 = "73d144a9ed9e7f023bfc365de0ed440ff388acf9f2c4bea437a7a69dc6c9c5ff", license = "NOASSERTION", files = ["faest_256s/aes.c", "faest_256s/aes.h", "faest_256s/api.h", "faest_256s/compat.c", "faest_256s/compat.h", "faest_256s/crypto_sign.c", "faest_256s/crypto_sign.h", "faest_256s/endian_compat.h", "faest_256s/faest.c", "faest_256s/faest.h", "faest_256s/faest_256s.c", "faest_256s/faest_256s.h", "faest_256s/faest_aes.c", "faest_256s/faest_aes.h", "faest_256s/faest_defines.h", "faest_256s/fields.c", "faest_256s/fields.h", "faest_256s/hash_shake.h", "faest_256s/instances.c", "faest_256s/instances.h", "faest_256s/macros.h", "faest_256s/owf.c", "faest_256s/owf.h", "faest_256s/parameters.h", "faest_256s/random_oracle.c", "faest_256s/random_oracle.h", "faest_256s/randomness.c", "faest_256s/randomness.h", "faest_256s/sha3/KeccakHash.c", "faest_256s/sha3/KeccakHash.h", "faest_256s/sha3/KeccakHashtimes4.c", "faest_256s/sha3/KeccakHashtimes4.h", "faest_256s/sha3/KeccakP-1600-64.macros", "faest_256s/sha3/KeccakP-1600-SnP.h", "faest_256s/sha3/KeccakP-1600-opt64-config.h", "faest_256s/sha3/KeccakP-1600-opt64.c", "faest_256s/sha3/KeccakP-1600-times4-SnP.h", "faest_256s/sha3/KeccakP-1600-times4-on1.c", "faest_256s/sha3/KeccakP-1600-unrolling.macros", "faest_256s/sha3/KeccakSponge.c", "faest_256s/sha3/KeccakSponge.h", "faest_256s/sha3/KeccakSponge.inc", "faest_256s/sha3/KeccakSpongetimes4.c", "faest_256s/sha3/KeccakSpongetimes4.h", "faest_256s/sha3/KeccakSpongetimes4.inc", "faest_256s/sha3/PlSnP-Fallback.inc", "faest_256s/sha3/SnP-Relaned.h", "faest_256s/sha3/align.h", "faest_256s/sha3/brg_endian.h", "faest_256s/sha3/config.h", "faest_256s/sha3/s390_cpacf.h", "faest_256s/universal_hashing.c", "faest_256s/universal_hashing.h", "faest_256s/utils.c", "faest_256s/utils.h", "faest_256s/vc.c", "faest_256s/vc.h", "faest_256s/vole.c", "faest_256s/vole.h", "LICENSE"] }
+
+# Variant wired: faest_256s (sign). Other variants not wired: none.
+# published vectors: first 3 blocks of PQCsignKAT_faest_256s.rsp in kat/kat.json (verify-only); not replayed at wiring time. Sources and sha256 in kat/README.md.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 64
+sk = 64
+sig = { min = 1, max = 22100 }
+seed = 0
+ctx = 0

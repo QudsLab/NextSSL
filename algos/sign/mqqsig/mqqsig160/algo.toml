@@ -1,0 +1,22 @@
+id        = "mqqsig160"
+kind      = "sign"
+category  = "sign"
+family    = "mqqsig"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/keygen.c", "ref/mqq-sign.c", "ref/mqq-verify.c", "ref/mqqsig.h", "sibling/sha512/hash.c", "LICENSE"] }
+# MQQ-SIG 160 (SSE code through SIMDe). The upstream rand()/srand() calls are served by the caller's entropy source.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 206112
+sk = 401
+sig = { min = 1, max = 20 }
+seed = 0
+ctx = 0

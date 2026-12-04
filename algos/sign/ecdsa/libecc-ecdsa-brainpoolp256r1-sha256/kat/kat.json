@@ -1,0 +1,14 @@
+{
+ "algorithm": "libecc-ecdsa-brainpoolp256r1-sha256",
+ "source": "libecc src/tests/ec_self_tests_core.h (ECDSA-SHA256/brainpoolp256r1)",
+ "independence": "same-author (libecc's own self-test vectors); pk derived by libecc from the published private scalar",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "libecc-selftest-0",
+   "pk_hex": "8ecb57aae85aef654714190b8be11e2890863e2e286b6aec37506bdb67bddd250e4ed4d828a303b0fffa35f8e1a98707cc0a28aa83299509a516e61d5bc3d4e4",
+   "msg_hex": "616263",
+   "sig_hex": "a3fa539ac2cffbd5c5adb6648cb3b5e36a087dccd5daae8a0587ac37887879b5a7ff72a9d85c6edd48562e8cd8f76dabe3dbc3960569df5d13f9835cf4ca723b"
+  }
+ ]
+}

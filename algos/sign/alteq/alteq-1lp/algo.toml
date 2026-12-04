@@ -1,0 +1,22 @@
+id        = "alteq-1lp"
+kind      = "sign"
+category  = "sign"
+family    = "alteq"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/ALTEQnoKATs-submission.zip", sha256 = "d7b23f5a4bd71f67a9694b614a5bc1e10f3ed3e274d1496fb2592a32df768b96", license = "NOASSERTION", files = ["ref/aes/aes256.c", "ref/aes/aes256.h", "ref/api.h", "ref/atf.c", "ref/atf.h", "ref/compress.c", "ref/compress.h", "ref/expand.c", "ref/expand.h", "ref/field.c", "ref/field.h", "ref/keccak/Keccak-readable-and-compact.c", "ref/keccak/keccak.h", "ref/matrix.c", "ref/matrix.h", "ref/sign.c", "LICENSE"] }
+# ALTEQ parameter set 1.lp (NIST additional signatures, round 1 reference). AES from nextssl-ossl-min.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 523968
+sk = 16
+sig = { min = 1, max = 9528 }
+seed = 0
+ctx = 0

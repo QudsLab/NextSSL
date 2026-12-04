@@ -1,0 +1,22 @@
+id        = "eaglesign3-r1"
+kind      = "sign"
+category  = "sign"
+family    = "eaglesign"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/EagleSign-submission.zip", sha256 = "e5ec2d62b5fd0d4ab2822fec9ce1a783177a6e0f8112eaeadb86c5087dc02589", license = "NOASSERTION", files = ["ref/api.h", "ref/config.h", "ref/fips202.c", "ref/fips202.h", "ref/ntt.c", "ref/ntt.h", "ref/packing.c", "ref/packing.h", "ref/params.h", "ref/poly.c", "ref/poly.h", "ref/polymatrix.c", "ref/polymatrix.h", "ref/polyvec.c", "ref/polyvec.h", "ref/randombytes.h", "ref/reduce.c", "ref/reduce.h", "ref/rng.h", "ref/sign.c", "ref/sign.h", "ref/symmetric-shake.c", "ref/symmetric.h", "LICENSE"] }
+# EagleSign3 (NIST additional signatures round 1).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1824
+sk = 576
+sig = { min = 1, max = 2336 }
+seed = 0
+ctx = 0

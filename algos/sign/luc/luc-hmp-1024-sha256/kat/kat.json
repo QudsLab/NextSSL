@@ -1,0 +1,5 @@
+{
+ "algorithm": "luc-hmp-1024-sha256",
+ "vectors": [],
+ "note": "no independent vectors collected yet"
+}

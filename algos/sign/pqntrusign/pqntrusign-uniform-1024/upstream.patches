@@ -1,0 +1,17 @@
+# Security patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: pqntrusign-sign-bit-entropy
+why: The secret sign bit b of the bimodal Gaussian signature is rand()%2 (unseeded libc rand: the same
+why: predictable sequence in every process). It now comes from the caller's entropy source; a failed
+why: source latches the failure, which the Rust glue returns as an error.
+file: upstream/pqNTRUsign/Reference_Implementation/common/pqNTRUSign.c
+count: 1
+find: bit = rand()%2;
+replace: { int randombytes(unsigned char *, unsigned long long); unsigned char ns_b = 0; if (randombytes(&ns_b, 1) != 0) ns_b = 0; bit = ns_b & 1; }
+patch: pqntrusign-xgcd-static-result
+why: extendedEuclid returns the address of its local array (undefined behaviour; GCC turns it into NULL and keygen
+why: crashes in InvMod). The array is static: each recursion level reads, then rewrites, the same three values, so the
+why: results are unchanged. Only keygen reaches it and the glue serialises keygen.
+file: upstream/pqNTRUsign/Reference_Implementation/common/NTT.c
+count: 1
+find:     int64_t array[3];
+replace:     static int64_t array[3]; /* nextssl: was a returned stack array, see upstream.patches */

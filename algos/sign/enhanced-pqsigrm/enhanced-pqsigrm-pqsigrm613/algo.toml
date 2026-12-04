@@ -1,0 +1,25 @@
+id        = "enhanced-pqsigrm-pqsigrm613"
+kind      = "sign"
+category  = "sign"
+family    = "enhanced-pqsigrm"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Enhanced_pqsigRM-submission.zip", sha256 = "c68bff118b088cc70020e9cdb0251dd34ffa85b9c4fae208a7f7c70018d7d440", license = "NOASSERTION", files = ["Reference_Implementation/pqsigrm613/src/api.h", "Reference_Implementation/pqsigrm613/src/common.c", "Reference_Implementation/pqsigrm613/src/common.h", "Reference_Implementation/pqsigrm613/src/keypair.c", "Reference_Implementation/pqsigrm613/src/matrix.c", "Reference_Implementation/pqsigrm613/src/matrix.h", "Reference_Implementation/pqsigrm613/src/nearest_vector.c", "Reference_Implementation/pqsigrm613/src/nearest_vector.h", "Reference_Implementation/pqsigrm613/src/open.c", "Reference_Implementation/pqsigrm613/src/parm.h", "Reference_Implementation/pqsigrm613/src/rm.c", "Reference_Implementation/pqsigrm613/src/rm.h", "Reference_Implementation/pqsigrm613/src/rng.h", "Reference_Implementation/pqsigrm613/src/sign.c", "LICENSE"] }
+
+# Variant wired: Reference_Implementation/pqsigrm613/src (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+# OpenSSL EVP calls (SHAKE256) are served by crates/nextssl-ossl-min (verbatim OpenSSL C, Apache-2.0), reached through DEP_NEXTSSL_OSSL_MIN_INCLUDE; no system OpenSSL, so no msvc exclusion.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 2129400
+sk = 24592
+sig = { min = 1, max = 1040 }
+seed = 0
+ctx = 0

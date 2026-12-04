@@ -1,0 +1,5 @@
+{
+  "algorithm": "solmae-512",
+  "vectors": [],
+  "note": "no published vectors in the package (KAT harness drives a clock-seeded global PRNG, not reproducible). Not generated."
+}

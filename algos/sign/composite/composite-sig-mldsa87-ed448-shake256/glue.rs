@@ -1,0 +1,167 @@
+//! Adapter: composite signature `id-MLDSA87-Ed448-SHAKE256` (draft-ietf-lamps-pq-composite-sigs): ML-DSA-87 with ed448,
+//! built on the nextssl component adapters. No primitive is implemented here; this file follows the draft's reference
+//! generator: `M' = Prefix || Label || len(ctx) || ctx || PH(M)`; ML-DSA signs `M'` with context `Label`, the other
+//! half signs `M'`; keys and signatures are the concatenation of both halves. A signature is valid only if both are.
+//! Tier unverified: the draft's test vector has not been replayed.
+
+use nextssl_core::{
+    EntropySource, Error, Len, Params, PrivateKey, PublicKey, Result, Seed, Sign, Signature, Sizes,
+    Zeroizing,
+};
+use sha3::digest::{ExtendableOutput, Update, XofReader};
+use sha3::Shake256;
+
+const PREFIX: &[u8] = b"CompositeAlgorithmSignatures2025";
+const LABEL: &[u8] = b"COMPSIG-MLDSA87-Ed448-SHAKE256";
+/// ML-DSA secret keys are the 32-byte seed.
+const MSK: usize = 32;
+const MPK: usize = 2592;
+const MSIG: usize = 4627;
+/// Encoded length of the second secret key, of its raw secret, of its public key and of its raw signature.
+const TRAD_SK: usize = 57;
+const TRAD_RAW: usize = 57;
+const TRAD_PK: usize = 57;
+const TRAD_SIG_RAW: usize = 114;
+const PK: usize = MPK + TRAD_PK;
+const SK: usize = MSK + TRAD_SK;
+const SIG_MIN: usize = 4741;
+const SIG_MAX: usize = 4741;
+const SEED: usize = MSK + TRAD_RAW;
+
+fn prehash(msg: &[u8]) -> Vec<u8> {
+    let mut h = Shake256::default();
+    h.update(msg);
+    let mut out = vec![0u8; 64];
+    h.finalize_xof().read(&mut out);
+    out
+}
+
+/// Second half of the secret key: the raw RFC 8032 seed.
+fn trad_sk_encode(raw: &[u8]) -> Zeroizing<Vec<u8>> {
+    Zeroizing::new(raw.to_vec())
+}
+
+fn trad_sk_decode(enc: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
+    Ok(Zeroizing::new(enc.to_vec()))
+}
+
+fn trad_sig_encode(raw: &[u8]) -> Vec<u8> {
+    raw.to_vec()
+}
+
+fn trad_sig_decode(enc: &[u8]) -> Option<Vec<u8>> {
+    (enc.len() == TRAD_SIG_RAW).then(|| enc.to_vec())
+}
+
+fn message_representative(msg: &[u8], ctx: &[u8]) -> Result<Vec<u8>> {
+    let n =
+        u8::try_from(ctx.len()).map_err(|_| Error::InvalidInput("ctx longer than 255 bytes"))?;
+    let mut m = Vec::with_capacity(PREFIX.len() + LABEL.len() + 1 + ctx.len() + 64);
+    m.extend_from_slice(PREFIX);
+    m.extend_from_slice(LABEL);
+    m.push(n);
+    m.extend_from_slice(ctx);
+    m.extend_from_slice(&prehash(msg));
+    Ok(m)
+}
+
+struct Composite {
+    ml: Box<dyn Sign>,
+    trad: Box<dyn Sign>,
+}
+
+impl Composite {
+    fn join(
+        ml: (PublicKey, PrivateKey),
+        trad: (PublicKey, PrivateKey),
+    ) -> Result<(PublicKey, PrivateKey)> {
+        let mut pk = Vec::with_capacity(PK);
+        pk.extend_from_slice(ml.0.as_bytes());
+        pk.extend_from_slice(trad.0.as_bytes());
+        let mut sk = Zeroizing::new(Vec::with_capacity(SK));
+        sk.extend_from_slice(ml.1.as_bytes());
+        sk.extend_from_slice(&trad_sk_encode(trad.1.as_bytes()));
+        Ok((
+            PublicKey::from_vec(pk, Len::fixed(PK))?,
+            PrivateKey::from_bytes(&sk, Len::fixed(SK))?,
+        ))
+    }
+}
+
+impl Sign for Composite {
+    fn sizes(&self) -> Sizes {
+        Sizes {
+            pk: Some(Len::fixed(PK)),
+            sk: Some(Len::fixed(SK)),
+            sig: Some(Len::range(SIG_MIN, SIG_MAX)),
+            seed: Some(Len::fixed(SEED)),
+            ctx: Some(Len::range(0, 255)),
+            ..Sizes::NONE
+        }
+    }
+
+    fn keygen_from_seed(&self, seed: &Seed) -> Result<(PublicKey, PrivateKey)> {
+        Len::fixed(SEED).check("seed", seed.len())?;
+        let (a, b) = seed.as_bytes().split_at(MSK);
+        let a = Seed::from_bytes(a, Len::fixed(MSK))?;
+        let b = Seed::from_bytes(b, Len::fixed(TRAD_RAW))?;
+        Self::join(
+            self.ml.keygen_from_seed(&a)?,
+            self.trad.keygen_from_seed(&b)?,
+        )
+    }
+
+    fn keygen(&self, rng: &mut dyn EntropySource) -> Result<(PublicKey, PrivateKey)> {
+        // each half draws its own key (the ECDSA half rejects out-of-range scalars)
+        let ml = self.ml.keygen(rng)?;
+        let trad = self.trad.keygen(rng)?;
+        Self::join(ml, trad)
+    }
+
+    fn sign(
+        &self,
+        sk: &PrivateKey,
+        msg: &[u8],
+        ctx: &[u8],
+        rng: &mut dyn EntropySource,
+    ) -> Result<Signature> {
+        Len::fixed(SK).check("sk", sk.len())?;
+        let m = message_representative(msg, ctx)?;
+        let (a, b) = sk.as_bytes().split_at(MSK);
+        let a = PrivateKey::from_bytes(a, Len::fixed(MSK))?;
+        let raw = trad_sk_decode(b)?;
+        let b = PrivateKey::from_bytes(&raw, Len::fixed(TRAD_RAW))?;
+        let s1 = self.ml.sign(&a, &m, LABEL, rng)?;
+        let s2 = self.trad.sign(&b, &m, b"", rng)?;
+        let mut out = Vec::with_capacity(SIG_MAX);
+        out.extend_from_slice(s1.as_bytes());
+        out.extend_from_slice(&trad_sig_encode(s2.as_bytes()));
+        Signature::from_vec(out, Len::range(SIG_MIN, SIG_MAX))
+    }
+
+    fn verify(&self, pk: &PublicKey, msg: &[u8], ctx: &[u8], sig: &Signature) -> Result<bool> {
+        Len::fixed(PK).check("pk", pk.len())?;
+        Len::range(SIG_MIN, SIG_MAX).check("sig", sig.len())?;
+        let m = message_representative(msg, ctx)?;
+        let (a, b) = pk.as_bytes().split_at(MPK);
+        let a = PublicKey::from_bytes(a, Len::fixed(MPK))?;
+        let b = PublicKey::from_bytes(b, Len::fixed(TRAD_PK))?;
+        let (s1, s2) = sig.as_bytes().split_at(MSIG);
+        let s1 = Signature::from_vec(s1.to_vec(), Len::fixed(MSIG))?;
+        let Some(raw) = trad_sig_decode(s2) else {
+            return Ok(false);
+        };
+        let s2 = Signature::from_vec(raw, Len::fixed(TRAD_SIG_RAW))?;
+        let first = self.ml.verify(&a, &m, LABEL, &s1)?;
+        let second = self.trad.verify(&b, &m, b"", &s2)?;
+        Ok(first && second)
+    }
+}
+
+/// Registry constructor. No parameters.
+pub fn new(_params: &Params) -> Result<Box<dyn Sign>> {
+    Ok(Box::new(Composite {
+        ml: nextssl_algo_ml_dsa_87::new(&Params::new())?,
+        trad: nextssl_algo_ed448::new(&Params::new())?,
+    }))
+}

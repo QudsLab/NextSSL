@@ -1,0 +1,24 @@
+id        = "falcon1024-r1"
+kind      = "sign"
+category  = "sign"
+family    = "falcon-r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Falcon.zip", sha256 = "ec5989895972f05291b0856cd29e1979774f3fe5dba0d2b040eb734c4bf7f81e", license = "NOASSERTION", files = ["falcon1024/api.h", "falcon1024/falcon-enc.c", "falcon1024/falcon-fft.c", "falcon1024/falcon-keygen.c", "falcon1024/falcon-sign.c", "falcon1024/falcon-vrfy.c", "falcon1024/falcon.h", "falcon1024/fpr-double.h", "falcon1024/frng.c", "falcon1024/internal.h", "falcon1024/nist.c", "falcon1024/rng.h", "falcon1024/shake.c", "falcon1024/shake.h", "LICENSE"] }
+
+# Variant wired: falcon1024 (sign). Other variants not wired: none.
+# no vectors replayed by the build check (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1793
+sk = 8193
+sig = { min = 1, max = 1330 }
+seed = 0
+ctx = 0

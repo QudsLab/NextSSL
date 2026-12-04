@@ -1,0 +1,31 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: fips-md-init-nonfips
+why: fips_md_init(alg) hands its argument on to fips_md_init_ctx, which expands it first: with every upstream name a rename macro, SHA256 becomes the prefixed name and cx##_CTX pastes a type name that does not exist. Spelled out (this tree is built without FIPS), the ## operands are not expanded
+file: upstream/ossl/include/openssl/crypto.h
+count: 1
+find: # define fips_md_init(alg) fips_md_init_ctx(alg, alg)
+replace: # define fips_md_init(alg) int alg##_Init(alg##_CTX *c)
+patch: keep-rename-bn_mul_comba8
+why: bn_asm.c undefines the name before defining the function (for the symbol hacks of other platforms); that would also drop the symbol-rename macro, leaving the function unprefixed. Nothing else defines the name as a macro
+file: upstream/ossl/crypto/bn/bn_asm.c
+count: 1
+find: # undef bn_mul_comba8
+replace: /* NextSSL: # undef bn_mul_comba8 dropped (the rename macro must stay) */
+patch: keep-rename-bn_mul_comba4
+why: bn_asm.c undefines the name before defining the function (for the symbol hacks of other platforms); that would also drop the symbol-rename macro, leaving the function unprefixed. Nothing else defines the name as a macro
+file: upstream/ossl/crypto/bn/bn_asm.c
+count: 1
+find: # undef bn_mul_comba4
+replace: /* NextSSL: # undef bn_mul_comba4 dropped (the rename macro must stay) */
+patch: keep-rename-bn_sqr_comba8
+why: bn_asm.c undefines the name before defining the function (for the symbol hacks of other platforms); that would also drop the symbol-rename macro, leaving the function unprefixed. Nothing else defines the name as a macro
+file: upstream/ossl/crypto/bn/bn_asm.c
+count: 2
+find: # undef bn_sqr_comba8
+replace: /* NextSSL: # undef bn_sqr_comba8 dropped (the rename macro must stay) */
+patch: keep-rename-bn_sqr_comba4
+why: bn_asm.c undefines the name before defining the function (for the symbol hacks of other platforms); that would also drop the symbol-rename macro, leaving the function unprefixed. Nothing else defines the name as a macro
+file: upstream/ossl/crypto/bn/bn_asm.c
+count: 2
+find: # undef bn_sqr_comba4
+replace: /* NextSSL: # undef bn_sqr_comba4 dropped (the rename macro must stay) */

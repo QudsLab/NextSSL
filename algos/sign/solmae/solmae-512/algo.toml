@@ -1,0 +1,28 @@
+id        = "solmae-512"
+kind      = "sign"
+category  = "sign"
+family    = "solmae"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/kpqclib/kpqclib", commit = "c702522b5c8387af52fc143b84e5cfe61ddfd2ad", license = "NOASSERTION", files = ["src/codec.c", "src/common.c", "src/falcon_keygen.c", "src/fft.c", "src/fips202.c", "src/fpr.c", "src/keygen.c", "src/normaldist.c", "src/poly.c", "src/precomp.c", "src/rng.c", "src/samplerZ.c", "src/shake.c", "src/sign.c", "src/vrfy.c", "LICENSE"] }
+
+# Solmae-512. src/randombytes.c (clock-seeded global PRNG) and src/nist.c are NOT compiled: shim.c supplies randombytes/get64/get8/seed_rng from the entropy callback and the entry points.
+# Message is exactly 32 bytes (upstream signs only the first MSG_BYTES bytes: the glue refuses other lengths). Detached sig = nonce40||0x29||s1||s2 doubles (s2 unauthenticated upstream).
+# FALCON_AVX2 and FALCON_RAND_* forced to 0 (get_seed() then fails closed). api.h CRYPTO_BYTES (8273/16425) is not used: sizes follow the code (8233 for 512).
+# Native doubles: built with -ffp-contract=off.
+# No vectors (see kat/kat.json). Not compiled or tested: files-only staging, no compiler.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 4097
+sk = 16385
+sig = { min = 8233, max = 8233 }
+seed = 0
+ctx = 0
+# fixed 32-byte message (no hash in front), see glue.rs MSG_LEN
+block = 32

@@ -1,0 +1,25 @@
+id        = "rainbow5ccompres963664"
+kind      = "sign"
+category  = "sign"
+family    = "rainbow"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "CC0-1.0", files = ["ref/api.h", "ref/api_config.h", "ref/blas.h", "ref/blas_comm.c", "ref/blas_comm.h", "ref/blas_matrix.c", "ref/blas_matrix.h", "ref/blas_matrix_ref.c", "ref/blas_matrix_ref.h", "ref/blas_u32.h", "ref/gf16.h", "ref/hash_len_config.h", "ref/parallel_matrix_op.c", "ref/parallel_matrix_op.h", "ref/rainbow.c", "ref/rainbow.h", "ref/rainbow_blas.h", "ref/rainbow_config.h", "ref/rainbow_keypair.c", "ref/rainbow_keypair.h", "ref/rainbow_keypair_computation.c", "ref/rainbow_keypair_computation.h", "ref/rainbow_publicmap.c", "ref/rng.c", "ref/rng.h", "ref/sign.c", "ref/utils.c", "ref/utils.h", "ref/utils_hash.c", "ref/utils_hash.h", "ref/utils_malloc.h", "ref/utils_prng.c", "ref/utils_prng.h", "LICENSE"] }
+
+# Rainbow round-2 Vc, SUPERCOP crypto_sign/rainbow5ccompres963664, variant wired: ref (plain C, verbatim). Rainbow was broken in 2022 (Beullens, key recovery on the round-3 sets of the same level), so root API only.
+# OpenSSL calls in the reference (SHA-2 and AES-256-ECB for rng.c) are provided by compat/openssl/*.h over liboqs' plain C code, copied verbatim under upstream/liboqs/ (liboqs @ 7bf154f197696f5bf04be2ea4c576db86bb6a238, MIT; upstream/liboqs/ORIGIN.md). The `files` list above names the SUPERCOP files only.
+# no vectors in kat/kat.json: the round-2 KAT in the collection (PQCsignKAT_64.rsp) is for other parameters than this SUPERCOP set (KAT pk/sk/sig = 491936/64/204 bytes, code = 536136/64/212): the code is the round-3 set, the round-3 KAT package (Rainbow-Round3.zip) is not in the collection and was not downloaded (kat/README.md); tier unverified.
+# License: the authors' round-2 repo license.txt (CC0 waiver) is kept as upstream/LICENSE (https://github.com/fast-crypto-lab/rainbow-submission-round2 @ 173ada0e077e1b9dbd8e4a78994f87acc0c92263). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng/prng sources use randombytes(), supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 536136
+sk = 64
+sig = 212
+seed = 0
+ctx = 0

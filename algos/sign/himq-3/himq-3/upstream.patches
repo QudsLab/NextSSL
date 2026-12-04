@@ -1,0 +1,35 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: himq-sign-layer12-temp-ans-size
+why: sign_layer12() declares `unsigned char temp_ans[numfun]` but indexes it with the absolute function number
+why: j in [start, start+numfun) (and with j+start later). For layer 2 (start = O1 = 15, numfun = O2 = 15) that writes
+why: temp_ans[15..29] of a 15-byte stack array (stack overflow). The array is sized start+numfun so every index the
+why: code already uses is in range; no value changes.
+file: upstream/HiMQ-3/Reference_Implementation/HiMQ-3/sign.c
+count: 1
+find:     unsigned char temp_ans[numfun];
+replace:     unsigned char temp_ans[start + numfun]; /* nextssl: indexed by absolute j, see upstream.patches */
+patch: himq-free-keypair-buffers
+why: crypto_sign_keypair() frees `temp` but never `F_prototype` (a 247500-byte calloc), leaking it on every key generation.
+file: upstream/HiMQ-3/Reference_Implementation/HiMQ-3/sign.c
+count: 1
+find:     free(temp);
+replace:     free(temp); free(F_prototype); /* nextssl: F_prototype was leaked */
+patch: himq-free-sign-temp
+why: crypto_sign() allocates `temp` (N bytes) and never frees it. It is read for the last time by the copy loop, so it is
+why: freed with the last copied element.
+file: upstream/HiMQ-3/Reference_Implementation/HiMQ-3/sign.c
+count: 1
+find:         sm[i] = temp[i];
+replace:         sm[i] = temp[i]; if (i == N - 1) free(temp); /* nextssl: temp was leaked */
+patch: himq-free-layer3-matrix-on-failure
+why: sign_layer3() returns 0 (no unique solution, the caller retries) without freeing the Lin matrix it allocated.
+file: upstream/HiMQ-3/Reference_Implementation/HiMQ-3/sign.c
+count: 1
+find:     if (Solution_LU(temp2, Lin, temp_ans, O3) == 0)
+replace:     if (Solution_LU(temp2, Lin, temp_ans, O3) == 0 && (free(Lin), 1)) /* nextssl: Lin was leaked on this path */
+patch: himq-free-invmatrix
+why: mult_invmatrix() allocates the size*size inverse matrix and never frees it.
+file: upstream/HiMQ-3/Reference_Implementation/HiMQ-3/mq.c
+count: 1
+find:     mult_tx(inv, m, result, size);
+replace:     mult_tx(inv, m, result, size); free(inv); /* nextssl: inv was leaked */

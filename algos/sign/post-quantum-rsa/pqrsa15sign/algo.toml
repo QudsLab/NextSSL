@@ -1,0 +1,27 @@
+id        = "pqrsa15sign"
+kind      = "sign"
+category  = "sign"
+family    = "post-quantum-rsa"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/gmp_export.c", "ref/gmp_export.h", "ref/gmp_import.c", "ref/gmp_import.h", "ref/internal.h", "ref/open.c", "ref/sign.c", "LICENSE"] }
+
+# Variant wired: ref (sign). Compiled sources: gmp_export.c, gmp_import.c, open.c, sign.c, KeccakHash.c, KeccakSponge.c, KeccakP-1600-opt64.c, shim.c.
+# Shared dependencies: nextssl-bignum (staging crates; DEP_*_INCLUDE comes first on the include path). rng.c is not compiled; randombytes is supplied by shim.c.
+# Signed-message layout: signature || message.
+# Very large keys (pk 32768, sk 98304 bytes): keygen and the smoke round trip are slow; run them last.
+# NO license file in the SUPERCOP/NIST tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license (NOASSERTION); owner adds the real text. Not compiled or tested at wiring time (owner rule: one build pass at the end).
+# no vectors replayed (untested, tier unverified).
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 32768
+sk = 98304
+sig = { min = 1, max = 32800 }
+seed = 0
+ctx = 0

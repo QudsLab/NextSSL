@@ -1,0 +1,10 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: mqs-blas-selfref-macro
+why: mqs_blas.h ends with `#define circmat_eval circmat_eval`, a self-referential no-op macro. NextSSL renames every global
+why: with a force-included prefix macro (`#define circmat_eval nextssl__<id>__circmat_eval`); this line replaces that macro
+why: with the plain name in mqs.c, so the call there refers to a function that only exists under the prefixed name
+why: ("implicit declaration of function circmat_eval"). Dropping the no-op line keeps the prefix macro; the code is unchanged.
+file: upstream/ref/mqs_blas.h
+count: 1
+find: #define circmat_eval circmat_eval
+replace: /* nextssl: no-op self-referential macro removed, see docs/UPSTREAM_CHANGES.md */

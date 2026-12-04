@@ -1,0 +1,5 @@
+{
+  "algorithm": "peregrine-1024",
+  "vectors": [],
+  "note": "no published vectors: the harness only prints a SHA-1 of the generated .rsp (not reproducible here without a compiler). Not generated."
+}

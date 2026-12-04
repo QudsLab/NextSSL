@@ -1,0 +1,5 @@
+{
+  "algorithm": "shipovnik",
+  "vectors": [],
+  "note": "no published vectors: upstream README only describes KAT generation with a deterministic ENTROPY_SOURCE (/dev/zero); no vector file ships. Not generated here (no compiler allowed, owner rule 2026-11-29)."
+}

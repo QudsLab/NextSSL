@@ -1,0 +1,22 @@
+id        = "lattisigns512"
+kind      = "sign"
+category  = "sign"
+family    = "lattisigns"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["core/core.c", "cryptoint/crypto_int16.h", "cryptoint/crypto_int32.h", "cryptoint/crypto_int64.h", "cryptoint/crypto_int8.h", "cryptoint/crypto_uint16.h", "cryptoint/crypto_uint32.h", "cryptoint/crypto_uint64.h", "cryptoint/crypto_uint8.h", "cryptoint/int16_optblocker.c", "cryptoint/int32_optblocker.c", "cryptoint/int64_optblocker.c", "cryptoint/int8_optblocker.c", "cryptoint/uint16_optblocker.c", "cryptoint/uint32_optblocker.c", "cryptoint/uint64_optblocker.c", "cryptoint/uint8_optblocker.c", "ref/a.data", "ref/api.h", "ref/bitrev.code", "ref/crypto_sign.h", "ref/fastrandombytes.c", "ref/fastrandombytes.h", "ref/inverse_omegas.data", "ref/inverse_psi_n.data", "ref/ntt_const512.h", "ref/ntt_transform.c", "ref/omegas.data", "ref/params.h", "ref/poly.c", "ref/poly.h", "ref/psis.data", "ref/sign.c", "salsa20/stream.c", "sibling/sha512/hash.c", "LICENSE"] }
+# Lattice signature "lattisigns512" (AVX code through SIMDe). One upstream patch: fresh randomness on every fastrandombytes call.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1536
+sk = 256
+sig = { min = 1, max = 1184 }
+seed = 0
+ctx = 0

@@ -1,0 +1,37 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: mqom3-msvc-align-postfix-opt-align
+why: upstream/opt/*align*.h define ALIGN(x) as __declspec(align(x)) under _MSC_VER but write it AFTER the declarator
+why: (`type name[N] ALIGN(64);`), where MSVC does not accept a declspec (C2146, clang-cl: expected ';').
+why: The patch makes ALIGN a no-op on MSVC. Only GNU/Clang builds need the 64-byte alignment (AVX-512 loads under ASan);
+why: MSVC builds here use the portable path (no -mavx512), so no code changes meaning.
+file: upstream/opt/align.h
+count: 1
+find: #define ALIGN(x) __declspec(align(x))
+replace: #define ALIGN(x) /* NextSSL: MSVC takes __declspec(align) only before the declarator */
+patch: mqom3-msvc-align-postfix-opt-common
+why: upstream/opt/*align*.h define ALIGN(x) as __declspec(align(x)) under _MSC_VER but write it AFTER the declarator
+why: (`type name[N] ALIGN(64);`), where MSVC does not accept a declspec (C2146, clang-cl: expected ';').
+why: The patch makes ALIGN a no-op on MSVC. Only GNU/Clang builds need the 64-byte alignment (AVX-512 loads under ASan);
+why: MSVC builds here use the portable path (no -mavx512), so no code changes meaning.
+file: upstream/opt/common.h
+count: 2
+find: #define ALIGN(x) __declspec(align(x))
+replace: #define ALIGN(x) /* NextSSL: MSVC takes __declspec(align) only before the declarator */
+patch: mqom3-msvc-align-postfix-opt-rijndael_common
+why: upstream/opt/*align*.h define ALIGN(x) as __declspec(align(x)) under _MSC_VER but write it AFTER the declarator
+why: (`type name[N] ALIGN(64);`), where MSVC does not accept a declspec (C2146, clang-cl: expected ';').
+why: The patch makes ALIGN a no-op on MSVC. Only GNU/Clang builds need the 64-byte alignment (AVX-512 loads under ASan);
+why: MSVC builds here use the portable path (no -mavx512), so no code changes meaning.
+file: upstream/opt/rijndael_common.h
+count: 1
+find: #define ALIGN(x) __declspec(align(x))
+replace: #define ALIGN(x) /* NextSSL: MSVC takes __declspec(align) only before the declarator */
+patch: mqom3-msvc-align-postfix-xkcp-align
+why: upstream/opt/*align*.h define ALIGN(x) as __declspec(align(x)) under _MSC_VER but write it AFTER the declarator
+why: (`type name[N] ALIGN(64);`), where MSVC does not accept a declspec (C2146, clang-cl: expected ';').
+why: The patch makes ALIGN a no-op on MSVC. Only GNU/Clang builds need the 64-byte alignment (AVX-512 loads under ASan);
+why: MSVC builds here use the portable path (no -mavx512), so no code changes meaning.
+file: upstream/xkcp/align.h
+count: 1
+find: #define ALIGN(x) __declspec(align(x))
+replace: #define ALIGN(x) /* NextSSL: MSVC takes __declspec(align) only before the declarator */

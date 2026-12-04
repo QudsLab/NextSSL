@@ -1,0 +1,22 @@
+id        = "sdith-r1-hypercube-cat1-p251"
+kind      = "sign"
+category  = "sign"
+family    = "sdith"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SDitH-submission.zip", sha256 = "bfe09ef29f6d35537f386f101210f59a6f137137a2c014f04536f6b9448195c4", license = "NOASSERTION", files = ["api.h", "assertions.h", "hash-sha3.c", "p251.c", "p251.h", "p251p4.c", "p251p4.h", "param.h", "precomputed.c", "rng.c", "rng.h", "sdith.c", "sdith.h", "sign.c", "timer.c", "timer.h", "treeprg.c", "types.h", "sha3/align.h", "sha3/brg_endian.h", "sha3/config.h", "sha3/endian_compat.h", "sha3/KeccakHash.c", "sha3/KeccakHash.h", "sha3/KeccakHashtimes4.c", "sha3/KeccakHashtimes4.h", "sha3/KeccakSponge.c", "sha3/KeccakSponge.h", "sha3/KeccakSponge.inc", "sha3/KeccakSpongetimes4.c", "sha3/KeccakSpongetimes4.h", "sha3/KeccakSpongetimes4.inc", "sha3/macros.h", "sha3/s390_cpacf.h", "sha3/SnP-Relaned.h", "sha3/opt64/KeccakP-1600-64.macros", "sha3/opt64/KeccakP-1600-opt64-config.h", "sha3/opt64/KeccakP-1600-opt64.c", "sha3/opt64/KeccakP-1600-SnP.h", "sha3/opt64/KeccakP-1600-times4-on1.c", "sha3/opt64/KeccakP-1600-times4-SnP.h", "sha3/opt64/KeccakP-1600-unrolling.macros", "sha3/opt64/PlSnP-Fallback.inc", "LICENSE"] }
+# SDitH round 1, hypercube variant, cat 1, p251, Reference_Implementation (portable C, Keccak opt64). Sizes = the package's sizeof() constants, read from shim.c; algo.toml numbers = the package KAT lengths.
+# KAT: one verify-only vector. The upstream key struct is cast from the key bytes: shim.c copies keys to malloc'ed memory first. Calls are serialised by a mutex (static buffers). Tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 120
+sk = 404
+sig = 8224
+seed = 0
+ctx = 0

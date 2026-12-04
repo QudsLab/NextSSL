@@ -1,0 +1,1179 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+# mpfq assumes a 64-bit `unsigned long` (LP64). These patches make the field code independent of the width of `long`
+# (msvc = LLP64, wasm32 = ILP32). No arithmetic is changed: only the word type, literal suffixes and limb-count calls.
+
+patch: mpfq-h-1
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq.h
+count: 1
+find: return t[x & 3UL];
+replace: return t[x & 3ULL];
+
+patch: mpfq-h-2
+why: mpfq's field element word: `unsigned long` / `mp_limb_t` (64 bits on LP64 only) -> ns_mpfq_word (compat/ns_mpfq.h), always 64 bits.
+file: upstream/ref/mpfq.h
+count: 6
+find: unsigned long
+replace: ns_mpfq_word
+
+patch: mpfq-h-3
+why: mpfq's field element word: `unsigned long` / `mp_limb_t` (64 bits on LP64 only) -> ns_mpfq_word (compat/ns_mpfq.h), always 64 bits.
+file: upstream/ref/mpfq.h
+count: 2
+find: mp_limb_t
+replace: ns_mpfq_word
+
+patch: mpfq-h-4
+why: mpfq requires 64-bit words (it #errors unless GMP_LIMB_BITS == 64); the word is ns_mpfq_word, so its width is NS_MPFQ_LIMB_BITS = 64 regardless of GMP's limb.
+file: upstream/ref/mpfq.h
+count: 7
+find: GMP_LIMB_BITS
+replace: NS_MPFQ_LIMB_BITS
+
+patch: mpfq-h-5
+why: clz/ctz on a 64-bit word must use the 64-bit builtin (long is 32 bits on Windows and wasm32).
+file: upstream/ref/mpfq.h
+count: 1
+find: __builtin_clzl(
+replace: __builtin_clzll(
+
+patch: mpfq-h-6
+why: clz/ctz on a 64-bit word must use the 64-bit builtin (long is 32 bits on Windows and wasm32).
+file: upstream/ref/mpfq.h
+count: 1
+find: __builtin_ctzl(
+replace: __builtin_ctzll(
+
+patch: mpfq-h-7
+why: clz/ctz on a 64-bit word must use the 64-bit builtin (long is 32 bits on Windows and wasm32).
+file: upstream/ref/mpfq.h
+count: 1
+find: __builtin_parityl(
+replace: __builtin_parityll(
+
+patch: mpfq_2_128-c-8
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.c
+count: 1
+find: if (x[j/64] >> (j % 64) & 1UL) {
+replace: if (x[j/64] >> (j % 64) & 1ULL) {
+
+patch: mpfq_2_128-c-9
+why: string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+file: upstream/ref/mpfq_2_128.c
+count: 1
+find: mp_limb_t tmp[2 + 1];
+replace: mp_limb_t tmp[2 * 64 / GMP_LIMB_BITS + 1];
+
+patch: mpfq_2_128-c-10
+why: string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+file: upstream/ref/mpfq_2_128.c
+count: 1
+find: for (i = 0; i < 2; ++i)
+replace: for (i = 0; i < 2 * 64 / GMP_LIMB_BITS; ++i)
+
+patch: mpfq_2_128-c-11
+why: string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+file: upstream/ref/mpfq_2_128.c
+count: 1
+find: tmp[i] = x[i];
+replace: tmp[i] = (mp_limb_t)(x[i * GMP_LIMB_BITS / 64] >> ((i * GMP_LIMB_BITS) % 64));
+
+patch: mpfq_2_128-c-12
+why: string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+file: upstream/ref/mpfq_2_128.c
+count: 1
+find: int msl = 2 - 1;
+replace: int msl = 2 * 64 / GMP_LIMB_BITS - 1;
+
+patch: mpfq_2_128-c-13
+why: string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+file: upstream/ref/mpfq_2_128.c
+count: 1
+find: if (ret > 2) {
+replace: if (ret > 2 * 64 / GMP_LIMB_BITS) {
+
+patch: mpfq_2_128-c-14
+why: string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+file: upstream/ref/mpfq_2_128.c
+count: 1
+find: z[i] = zz[i];
+replace: z[i * GMP_LIMB_BITS / 64] = ((i * GMP_LIMB_BITS) % 64) ? (z[i * GMP_LIMB_BITS / 64] | ((ns_mpfq_word)zz[i] << ((i * GMP_LIMB_BITS) % 64))) : (ns_mpfq_word)zz[i];
+
+patch: mpfq_2_128-c-15
+why: string io passes element words to GMP's mpn_get_str / mpn_set_str, which count limbs of the target's width (32 bits on wasm32): convert between 64-bit element words and GMP limbs of any width.
+file: upstream/ref/mpfq_2_128.c
+count: 1
+find: for (i = ret; i < 2; ++i)
+replace: for (i = (ret * GMP_LIMB_BITS + 63) / 64; i < 2; ++i)
+
+patch: mpfq_2_128-c-16
+why: mpfq requires 64-bit words (it #errors unless GMP_LIMB_BITS == 64); the word is ns_mpfq_word, so its width is NS_MPFQ_LIMB_BITS = 64 regardless of GMP's limb.
+file: upstream/ref/mpfq_2_128.c
+count: 1
+find: #if !(GMP_LIMB_BITS == 64)
+replace: #if !(NS_MPFQ_LIMB_BITS == 64)
+
+patch: mpfq_2_128-h-17
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: r[0] = x & 1UL;
+replace: r[0] = x & 1ULL;
+
+patch: mpfq_2_128-h-18
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: return r[0] & 1UL;
+replace: return r[0] & 1ULL;
+
+patch: mpfq_2_128-h-19
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: r[0] = LIKELY(n > 0) ? (x[0] & 1UL) : 0;
+replace: r[0] = LIKELY(n > 0) ? (x[0] & 1ULL) : 0;
+
+patch: mpfq_2_128-h-20
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: r[0] = mpz_getlimbn(z,0) & 1UL;
+replace: r[0] = mpz_getlimbn(z,0) & 1ULL;
+
+patch: mpfq_2_128-h-21
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: p[0] = r[0] & 1UL;
+replace: p[0] = r[0] & 1ULL;
+
+patch: mpfq_2_128-h-22
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: mpz_set_ui(z, r[0] & 1UL);
+replace: mpz_set_ui(z, r[0] & 1ULL);
+
+patch: mpfq_2_128-h-23
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: mpfq_2_128_elt sqrt_t ={ 0x6db6db6db6db6da4UL, 0x2492492492492492UL, }
+replace: mpfq_2_128_elt sqrt_t ={ 0x6db6db6db6db6da4ULL, 0x2492492492492492ULL, }
+
+patch: mpfq_2_128-h-24
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: #define	EVEN_MASK	(((mp_limb_t)-1)/3UL)
+replace: #define	EVEN_MASK	(((mp_limb_t)-1)/3ULL)
+
+patch: mpfq_2_128-h-25
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 2
+find: mask = (1UL<<j);
+replace: mask = (1ULL<<j);
+
+patch: mpfq_2_128-h-26
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: r[0] ^= x & 1UL;
+replace: r[0] ^= x & 1ULL;
+
+patch: mpfq_2_128-h-27
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: if (x & 1UL) {
+replace: if (x & 1ULL) {
+
+patch: mpfq_2_128-h-28
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: mp_limb_t a[3] = { 0x8000000000000000UL, 0x43UL, 0x8000000000000000UL, };
+replace: mp_limb_t a[3] = { 0x8000000000000000ULL, 0x43ULL, 0x8000000000000000ULL, };
+
+patch: mpfq_2_128-h-29
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: if (mpfq_2_128_cmp_ui(K, s, 0UL) == 0)
+replace: if (mpfq_2_128_cmp_ui(K, s, 0ULL) == 0)
+
+patch: mpfq_2_128-h-30
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: dst[i] = 0UL;
+replace: dst[i] = 0ULL;
+
+patch: mpfq_2_128-h-31
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x676aac9fa4b20b08UL, 0x295ac0b1f4731af9UL, },
+replace: { 0x676aac9fa4b20b08ULL, 0x295ac0b1f4731af9ULL, },
+
+patch: mpfq_2_128-h-32
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x929959af766af404UL, 0xe5da5595ee970b89UL, },
+replace: { 0x929959af766af404ULL, 0xe5da5595ee970b89ULL, },
+
+patch: mpfq_2_128-h-33
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x929959af766af406UL, 0xe5da5595ee970b89UL, },
+replace: { 0x929959af766af406ULL, 0xe5da5595ee970b89ULL, },
+
+patch: mpfq_2_128-h-34
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7783f7333404a20cUL, 0x4e9826c74350bfe6UL, },
+replace: { 0x7783f7333404a20cULL, 0x4e9826c74350bfe6ULL, },
+
+patch: mpfq_2_128-h-35
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x929959af766af402UL, 0xe5da5595ee970b89UL, },
+replace: { 0x929959af766af402ULL, 0xe5da5595ee970b89ULL, },
+
+patch: mpfq_2_128-h-36
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7dc714cb83074e6aUL, 0x2aaea79ad7da34b0UL, },
+replace: { 0x7dc714cb83074e6aULL, 0x2aaea79ad7da34b0ULL, },
+
+patch: mpfq_2_128-h-37
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7783f7333404a204UL, 0x4e9826c74350bfe6UL, },
+replace: { 0x7783f7333404a204ULL, 0x4e9826c74350bfe6ULL, },
+
+patch: mpfq_2_128-h-38
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf5f3f531d2d9fe18UL, 0xcc8095241ae41171UL, },
+replace: { 0xf5f3f531d2d9fe18ULL, 0xcc8095241ae41171ULL, },
+
+patch: mpfq_2_128-h-39
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x929959af766af412UL, 0xe5da5595ee970b89UL, },
+replace: { 0x929959af766af412ULL, 0xe5da5595ee970b89ULL, },
+
+patch: mpfq_2_128-h-40
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x77cb862e8ac85b44UL, 0x4e983687d159ce96UL, },
+replace: { 0x77cb862e8ac85b44ULL, 0x4e983687d159ce96ULL, },
+
+patch: mpfq_2_128-h-41
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7dc714cb83074e4aUL, 0x2aaea79ad7da34b0UL, },
+replace: { 0x7dc714cb83074e4aULL, 0x2aaea79ad7da34b0ULL, },
+
+patch: mpfq_2_128-h-42
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf73fcb3c06aaff56UL, 0xaae2ab6aaf144aafUL, },
+replace: { 0xf73fcb3c06aaff56ULL, 0xaae2ab6aaf144aafULL, },
+
+patch: mpfq_2_128-h-43
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7783f7333404a244UL, 0x4e9826c74350bfe6UL, },
+replace: { 0x7783f7333404a244ULL, 0x4e9826c74350bfe6ULL, },
+
+patch: mpfq_2_128-h-44
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x893fe9ca40603f62UL, 0xe62f327ccd5792ddUL, },
+replace: { 0x893fe9ca40603f62ULL, 0xe62f327ccd5792ddULL, },
+
+patch: mpfq_2_128-h-45
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf5f3f531d2d9fe98UL, 0xcc8095241ae41171UL, },
+replace: { 0xf5f3f531d2d9fe98ULL, 0xcc8095241ae41171ULL, },
+
+patch: mpfq_2_128-h-46
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xe1336bc7d453b626UL, 0xab52f0323f47c90bUL, },
+replace: { 0xe1336bc7d453b626ULL, 0xab52f0323f47c90bULL, },
+
+patch: mpfq_2_128-h-47
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x929959af766af512UL, 0xe5da5595ee970b89UL, },
+replace: { 0x929959af766af512ULL, 0xe5da5595ee970b89ULL, },
+
+patch: mpfq_2_128-h-48
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x79a6a089abf4573aUL, 0x2abe34bad75338b4UL, },
+replace: { 0x79a6a089abf4573aULL, 0x2abe34bad75338b4ULL, },
+
+patch: mpfq_2_128-h-49
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x77cb862e8ac85944UL, 0x4e983687d159ce96UL, },
+replace: { 0x77cb862e8ac85944ULL, 0x4e983687d159ce96ULL, },
+
+patch: mpfq_2_128-h-50
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x1a9cbef8232562fcUL, 0x1e8ccb9dcc72f2eUL, },
+replace: { 0x1a9cbef8232562fcULL, 0x1e8ccb9dcc72f2eULL, },
+
+patch: mpfq_2_128-h-51
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7dc714cb83074a4aUL, 0x2aaea79ad7da34b0UL, },
+replace: { 0x7dc714cb83074a4aULL, 0x2aaea79ad7da34b0ULL, },
+
+patch: mpfq_2_128-h-52
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xce869b24a80e48cUL, 0x2442c3221f3dc1aUL, },
+replace: { 0xce869b24a80e48cULL, 0x2442c3221f3dc1aULL, },
+
+patch: mpfq_2_128-h-53
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf73fcb3c06aaf756UL, 0xaae2ab6aaf144aafUL, },
+replace: { 0xf73fcb3c06aaf756ULL, 0xaae2ab6aaf144aafULL, },
+
+patch: mpfq_2_128-h-54
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xeb3ff936dd9aa228UL, 0xcf64612f39c4323dUL, },
+replace: { 0xeb3ff936dd9aa228ULL, 0xcf64612f39c4323dULL, },
+
+patch: mpfq_2_128-h-55
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7783f7333404b244UL, 0x4e9826c74350bfe6UL, },
+replace: { 0x7783f7333404b244ULL, 0x4e9826c74350bfe6ULL, },
+
+patch: mpfq_2_128-h-56
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf0d5382a57572458UL, 0xcc911696880d4909UL, },
+replace: { 0xf0d5382a57572458ULL, 0xcc911696880d4909ULL, },
+
+patch: mpfq_2_128-h-57
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x893fe9ca40601f62UL, 0xe62f327ccd5792ddUL, },
+replace: { 0x893fe9ca40601f62ULL, 0xe62f327ccd5792ddULL, },
+
+patch: mpfq_2_128-h-58
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x697f6478e5db2834UL, 0x4d7cd7cc29d28cf2UL, },
+replace: { 0x697f6478e5db2834ULL, 0x4d7cd7cc29d28cf2ULL, },
+
+patch: mpfq_2_128-h-59
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf5f3f531d2d9be98UL, 0xcc8095241ae41171UL, },
+replace: { 0xf5f3f531d2d9be98ULL, 0xcc8095241ae41171ULL, },
+
+patch: mpfq_2_128-h-60
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xfc0956ca1a5b86a4UL, 0xccc99127569146a7UL, },
+replace: { 0xfc0956ca1a5b86a4ULL, 0xccc99127569146a7ULL, },
+
+patch: mpfq_2_128-h-61
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xe1336bc7d4533626UL, 0xab52f0323f47c90bUL, },
+replace: { 0xe1336bc7d4533626ULL, 0xab52f0323f47c90bULL, },
+
+patch: mpfq_2_128-h-62
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x14f5986b001eeb82UL, 0x65cece94dacd5b1cUL, },
+replace: { 0x14f5986b001eeb82ULL, 0x65cece94dacd5b1cULL, },
+
+patch: mpfq_2_128-h-63
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x929959af766bf512UL, 0xe5da5595ee970b89UL, },
+replace: { 0x929959af766bf512ULL, 0xe5da5595ee970b89ULL, },
+
+patch: mpfq_2_128-h-64
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x6fe27169c7c3e73aUL, 0x2b0e7fa2d509ca74UL, },
+replace: { 0x6fe27169c7c3e73aULL, 0x2b0e7fa2d509ca74ULL, },
+
+patch: mpfq_2_128-h-65
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x79a6a089abf6573aUL, 0x2abe34bad75338b4UL, },
+replace: { 0x79a6a089abf6573aULL, 0x2abe34bad75338b4ULL, },
+
+patch: mpfq_2_128-h-66
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x11d3553885980142UL, 0x65df4d2648241324UL, },
+replace: { 0x11d3553885980142ULL, 0x65df4d2648241324ULL, },
+
+patch: mpfq_2_128-h-67
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x77cb862e8acc5944UL, 0x4e983687d159ce96UL, },
+replace: { 0x77cb862e8acc5944ULL, 0x4e983687d159ce96ULL, },
+
+patch: mpfq_2_128-h-68
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xef6fd21d2af671a4UL, 0xcf74f70e70ef2af7UL, },
+replace: { 0xef6fd21d2af671a4ULL, 0xcf74f70e70ef2af7ULL, },
+
+patch: mpfq_2_128-h-69
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x1a9cbef8232d62fcUL, 0x1e8ccb9dcc72f2eUL, },
+replace: { 0x1a9cbef8232d62fcULL, 0x1e8ccb9dcc72f2eULL, },
+
+patch: mpfq_2_128-h-70
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf91a9d8499490f58UL, 0xcec4b9173b16cdf9UL, },
+replace: { 0xf91a9d8499490f58ULL, 0xcec4b9173b16cdf9ULL, },
+
+patch: mpfq_2_128-h-71
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7dc714cb83174a4aUL, 0x2aaea79ad7da34b0UL, },
+replace: { 0x7dc714cb83174a4aULL, 0x2aaea79ad7da34b0ULL, },
+
+patch: mpfq_2_128-h-72
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x99a6cf206b513bdcUL, 0x83f16f99175f6247UL, },
+replace: { 0x99a6cf206b513bdcULL, 0x83f16f99175f6247ULL, },
+
+patch: mpfq_2_128-h-73
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xce869b24aa0e48cUL, 0x2442c3221f3dc1aUL, },
+replace: { 0xce869b24aa0e48cULL, 0x2442c3221f3dc1aULL, },
+
+patch: mpfq_2_128-h-74
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x1b9e27ebe84671c0UL, 0x3f562a96a2aa908UL, },
+replace: { 0x1b9e27ebe84671c0ULL, 0x3f562a96a2aa908ULL, },
+
+patch: mpfq_2_128-h-75
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf73fcb3c06eaf756UL, 0xaae2ab6aaf144aafUL, },
+replace: { 0xf73fcb3c06eaf756ULL, 0xaae2ab6aaf144aafULL, },
+
+patch: mpfq_2_128-h-76
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xfcd6d526cddeebd4UL, 0xccc9c07ae11bcce3UL, },
+replace: { 0xfcd6d526cddeebd4ULL, 0xccc9c07ae11bcce3ULL, },
+
+patch: mpfq_2_128-h-77
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xeb3ff936dd1aa228UL, 0xcf64612f39c4323dUL, },
+replace: { 0xeb3ff936dd1aa228ULL, 0xcf64612f39c4323dULL, },
+
+patch: mpfq_2_128-h-78
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xe461dfebe8467196UL, 0xa95fc803c09556f7UL, },
+replace: { 0xe461dfebe8467196ULL, 0xa95fc803c09556f7ULL, },
+
+patch: mpfq_2_128-h-79
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7783f7333504b244UL, 0x4e9826c74350bfe6UL, },
+replace: { 0x7783f7333504b244ULL, 0x4e9826c74350bfe6ULL, },
+
+patch: mpfq_2_128-h-80
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7b20ee03c15c7384UL, 0x4cdc1ab0f0ab5b2eUL, },
+replace: { 0x7b20ee03c15c7384ULL, 0x4cdc1ab0f0ab5b2eULL, },
+
+patch: mpfq_2_128-h-81
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf0d5382a55572458UL, 0xcc911696880d4909UL, },
+replace: { 0xf0d5382a55572458ULL, 0xcc911696880d4909ULL, },
+
+patch: mpfq_2_128-h-82
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xfb48c8c7fe68cf6aUL, 0xaaba68961da11d79UL, },
+replace: { 0xfb48c8c7fe68cf6aULL, 0xaaba68961da11d79ULL, },
+
+patch: mpfq_2_128-h-83
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x893fe9ca44601f62UL, 0xe62f327ccd5792ddUL, },
+replace: { 0x893fe9ca44601f62ULL, 0xe62f327ccd5792ddULL, },
+
+patch: mpfq_2_128-h-84
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x938b5c70638d3beeUL, 0xe5db5416ee209847UL, },
+replace: { 0x938b5c70638d3beeULL, 0xe5db5416ee209847ULL, },
+
+patch: mpfq_2_128-h-85
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x697f6478eddb2834UL, 0x4d7cd7cc29d28cf2UL, },
+replace: { 0x697f6478eddb2834ULL, 0x4d7cd7cc29d28cf2ULL, },
+
+patch: mpfq_2_128-h-86
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xb49fa26a7e512ceUL, 0x6437818b95e2e76eUL, },
+replace: { 0xb49fa26a7e512ceULL, 0x6437818b95e2e76eULL, },
+
+patch: mpfq_2_128-h-87
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf5f3f531c2d9be98UL, 0xcc8095241ae41171UL, },
+replace: { 0xf5f3f531c2d9be98ULL, 0xcc8095241ae41171ULL, },
+
+patch: mpfq_2_128-h-88
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7868a299022ddf34UL, 0x4cd9020746184ba2UL, },
+replace: { 0x7868a299022ddf34ULL, 0x4cd9020746184ba2ULL, },
+
+patch: mpfq_2_128-h-89
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xfc0956ca3a5b86a4UL, 0xccc99127569146a7UL, },
+replace: { 0xfc0956ca3a5b86a4ULL, 0xccc99127569146a7ULL, },
+
+patch: mpfq_2_128-h-90
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x8f1d24e407e8e76cUL, 0x824171dcefbe4a8bUL, },
+replace: { 0x8f1d24e407e8e76cULL, 0x824171dcefbe4a8bULL, },
+
+patch: mpfq_2_128-h-91
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xe1336bc794533626UL, 0xab52f0323f47c90bUL, },
+replace: { 0xe1336bc794533626ULL, 0xab52f0323f47c90bULL, },
+
+patch: mpfq_2_128-h-92
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x88711e202cdc3b5eUL, 0xe62e22af1f6bf32bUL, },
+replace: { 0x88711e202cdc3b5eULL, 0xe62e22af1f6bf32bULL, },
+
+patch: mpfq_2_128-h-93
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x14f5986b801eeb82UL, 0x65cece94dacd5b1cUL, },
+replace: { 0x14f5986b801eeb82ULL, 0x65cece94dacd5b1cULL, },
+
+patch: mpfq_2_128-h-94
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x9aadb85427b54520UL, 0x83f4672b23a92e49UL, },
+replace: { 0x9aadb85427b54520ULL, 0x83f4672b23a92e49ULL, },
+
+patch: mpfq_2_128-h-95
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x929959ae766bf512UL, 0xe5da5595ee970b89UL, },
+replace: { 0x929959ae766bf512ULL, 0xe5da5595ee970b89ULL, },
+
+patch: mpfq_2_128-h-96
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x48711dbeccf94cUL, 0x104092097172UL, },
+replace: { 0x48711dbeccf94cULL, 0x104092097172ULL, },
+
+patch: mpfq_2_128-h-97
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x6fe2716bc7c3e73aUL, 0x2b0e7fa2d509ca74UL, },
+replace: { 0x6fe2716bc7c3e73aULL, 0x2b0e7fa2d509ca74ULL, },
+
+patch: mpfq_2_128-h-98
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x99d6b267d0d7976cUL, 0x81edd40a7a7437cbUL, },
+replace: { 0x99d6b267d0d7976cULL, 0x81edd40a7a7437cbULL, },
+
+patch: mpfq_2_128-h-99
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x79a6a08dabf6573aUL, 0x2abe34bad75338b4UL, },
+replace: { 0x79a6a08dabf6573aULL, 0x2abe34bad75338b4ULL, },
+
+patch: mpfq_2_128-h-100
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x84dd884d1a5d4462UL, 0xe46a1e8deccdf96dUL, },
+replace: { 0x84dd884d1a5d4462ULL, 0xe46a1e8deccdf96dULL, },
+
+patch: mpfq_2_128-h-101
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x11d3553085980142UL, 0x65df4d2648241324UL, },
+replace: { 0x11d3553085980142ULL, 0x65df4d2648241324ULL, },
+
+patch: mpfq_2_128-h-102
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x8ab1aeeb3a605920UL, 0x804c1cb1eac70f69UL, },
+replace: { 0x8ab1aeeb3a605920ULL, 0x804c1cb1eac70f69ULL, },
+
+patch: mpfq_2_128-h-103
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x77cb863e8acc5944UL, 0x4e983687d159ce96UL, },
+replace: { 0x77cb863e8acc5944ULL, 0x4e983687d159ce96ULL, },
+
+patch: mpfq_2_128-h-104
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xe04514377dbd55aaUL, 0xa94f4b3252499e01UL, },
+replace: { 0xe04514377dbd55aaULL, 0xa94f4b3252499e01ULL, },
+
+patch: mpfq_2_128-h-105
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xef6fd23d2af671a4UL, 0xcf74f70e70ef2af7UL, },
+replace: { 0xef6fd23d2af671a4ULL, 0xcf74f70e70ef2af7ULL, },
+
+patch: mpfq_2_128-h-106
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x978a93f3f56f619eUL, 0xe7d77da5831189d3UL, },
+replace: { 0x978a93f3f56f619eULL, 0xe7d77da5831189d3ULL, },
+
+patch: mpfq_2_128-h-107
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x1a9cbeb8232d62fcUL, 0x1e8ccb9dcc72f2eUL, },
+replace: { 0x1a9cbeb8232d62fcULL, 0x1e8ccb9dcc72f2eULL, },
+
+patch: mpfq_2_128-h-108
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7a5109eab0a16ef4UL, 0x4cdd0f362b68e52aUL, },
+replace: { 0x7a5109eab0a16ef4ULL, 0x4cdd0f362b68e52aULL, },
+
+patch: mpfq_2_128-h-109
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf91a9d0499490f58UL, 0xcec4b9173b16cdf9UL, },
+replace: { 0xf91a9d0499490f58ULL, 0xcec4b9173b16cdf9ULL, },
+
+patch: mpfq_2_128-h-110
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x8830781e88d05912UL, 0xe4329c3d7bf23369UL, },
+replace: { 0x8830781e88d05912ULL, 0xe4329c3d7bf23369ULL, },
+
+patch: mpfq_2_128-h-111
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7dc715cb83174a4aUL, 0x2aaea79ad7da34b0UL, },
+replace: { 0x7dc715cb83174a4aULL, 0x2aaea79ad7da34b0ULL, },
+
+patch: mpfq_2_128-h-112
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x8618bcbfcff334e0UL, 0x8208208259738741UL, },
+replace: { 0x8618bcbfcff334e0ULL, 0x8208208259738741ULL, },
+
+patch: mpfq_2_128-h-113
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x99a6cd206b513bdcUL, 0x83f16f99175f6247UL, },
+replace: { 0x99a6cd206b513bdcULL, 0x83f16f99175f6247ULL, },
+
+patch: mpfq_2_128-h-114
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x6297e291f4adcc3aUL, 0x294b124ed1181a84UL, },
+replace: { 0x6297e291f4adcc3aULL, 0x294b124ed1181a84ULL, },
+
+patch: mpfq_2_128-h-115
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xce86db24aa0e48cUL, 0x2442c3221f3dc1aUL, },
+replace: { 0xce86db24aa0e48cULL, 0x2442c3221f3dc1aULL, },
+
+patch: mpfq_2_128-h-116
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x9b696b666550119eUL, 0xe78fff4114466493UL, },
+replace: { 0x9b696b666550119eULL, 0xe78fff4114466493ULL, },
+
+patch: mpfq_2_128-h-117
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x1b9e2febe84671c0UL, 0x3f562a96a2aa908UL, },
+replace: { 0x1b9e2febe84671c0ULL, 0x3f562a96a2aa908ULL, },
+
+patch: mpfq_2_128-h-118
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xeb568d9e63d55a14UL, 0xcd78dbfd54a1436bUL, },
+replace: { 0xeb568d9e63d55a14ULL, 0xcd78dbfd54a1436bULL, },
+
+patch: mpfq_2_128-h-119
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf73fdb3c06eaf756UL, 0xaae2ab6aaf144aafUL, },
+replace: { 0xf73fdb3c06eaf756ULL, 0xaae2ab6aaf144aafULL, },
+
+patch: mpfq_2_128-h-120
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xfacabbbeed722b64UL, 0xccdd4e7b1ce38d0fUL, },
+replace: { 0xfacabbbeed722b64ULL, 0xccdd4e7b1ce38d0fULL, },
+
+patch: mpfq_2_128-h-121
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xfcd6f526cddeebd4UL, 0xccc9c07ae11bcce3UL, },
+replace: { 0xfcd6f526cddeebd4ULL, 0xccc9c07ae11bcce3ULL, },
+
+patch: mpfq_2_128-h-122
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x1fb4754fa43bbf3cUL, 0x3e5e1ccb1bf89c6UL, },
+replace: { 0x1fb4754fa43bbf3cULL, 0x3e5e1ccb1bf89c6ULL, },
+
+patch: mpfq_2_128-h-123
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xeb3fb936dd1aa228UL, 0xcf64612f39c4323dUL, },
+replace: { 0xeb3fb936dd1aa228ULL, 0xcf64612f39c4323dULL, },
+
+patch: mpfq_2_128-h-124
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x926f68f4172caea2UL, 0xe5da00893461b455UL, },
+replace: { 0x926f68f4172caea2ULL, 0xe5da00893461b455ULL, },
+
+patch: mpfq_2_128-h-125
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xe4615febe8467196UL, 0xa95fc803c09556f7UL, },
+replace: { 0xe4615febe8467196ULL, 0xa95fc803c09556f7ULL, },
+
+patch: mpfq_2_128-h-126
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x981cf1dccb9d1fd2UL, 0xe78ae2a77b3e87b1UL, },
+replace: { 0x981cf1dccb9d1fd2ULL, 0xe78ae2a77b3e87b1ULL, },
+
+patch: mpfq_2_128-h-127
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7782f7333504b244UL, 0x4e9826c74350bfe6UL, },
+replace: { 0x7782f7333504b244ULL, 0x4e9826c74350bfe6ULL, },
+
+patch: mpfq_2_128-h-128
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x6fd777b6c15f72c6UL, 0x2912d4222a675b0aUL, },
+replace: { 0x6fd777b6c15f72c6ULL, 0x2912d4222a675b0aULL, },
+
+patch: mpfq_2_128-h-129
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7b22ee03c15c7384UL, 0x4cdc1ab0f0ab5b2eUL, },
+replace: { 0x7b22ee03c15c7384ULL, 0x4cdc1ab0f0ab5b2eULL, },
+
+patch: mpfq_2_128-h-130
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x96f8740f85956fd2UL, 0xe7d6682e58d237f1UL, },
+replace: { 0x96f8740f85956fd2ULL, 0xe7d6682e58d237f1ULL, },
+
+patch: mpfq_2_128-h-131
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf0d1382a55572458UL, 0xcc911696880d4909UL, },
+replace: { 0xf0d1382a55572458ULL, 0xcc911696880d4909ULL, },
+
+patch: mpfq_2_128-h-132
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xe46143c933474626UL, 0xab4366b0764a0b4bUL, },
+replace: { 0xe46143c933474626ULL, 0xab4366b0764a0b4bULL, },
+
+patch: mpfq_2_128-h-133
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xfb40c8c7fe68cf6aUL, 0xaaba68961da11d79UL, },
+replace: { 0xfb40c8c7fe68cf6aULL, 0xaaba68961da11d79ULL, },
+
+patch: mpfq_2_128-h-134
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x97849bb7f7de0d9eUL, 0xe7d77d718378aeb3UL, },
+replace: { 0x97849bb7f7de0d9eULL, 0xe7d77d718378aeb3ULL, },
+
+patch: mpfq_2_128-h-135
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x892fe9ca44601f62UL, 0xe62f327ccd5792ddUL, },
+replace: { 0x892fe9ca44601f62ULL, 0xe62f327ccd5792ddULL, },
+
+patch: mpfq_2_128-h-136
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xd13f9bd382e380eUL, 0x64231d9efb5729d6UL, },
+replace: { 0xd13f9bd382e380eULL, 0x64231d9efb5729d6ULL, },
+
+patch: mpfq_2_128-h-137
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x93ab5c70638d3beeUL, 0xe5db5416ee209847UL, },
+replace: { 0x93ab5c70638d3beeULL, 0xe5db5416ee209847ULL, },
+
+patch: mpfq_2_128-h-138
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x959811bd9a557220UL, 0x81b51ab7a5fe1499UL, },
+replace: { 0x959811bd9a557220ULL, 0x81b51ab7a5fe1499ULL, },
+
+patch: mpfq_2_128-h-139
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x693f6478eddb2834UL, 0x4d7cd7cc29d28cf2UL, },
+replace: { 0x693f6478eddb2834ULL, 0x4d7cd7cc29d28cf2ULL, },
+
+patch: mpfq_2_128-h-140
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x678a4ee975a08406UL, 0x295ab4bb43072c12UL, },
+replace: { 0x678a4ee975a08406ULL, 0x295ab4bb43072c12ULL, },
+
+patch: mpfq_2_128-h-141
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xbc9fa26a7e512ceUL, 0x6437818b95e2e76eUL, },
+replace: { 0xbc9fa26a7e512ceULL, 0x6437818b95e2e76eULL, },
+
+patch: mpfq_2_128-h-142
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xef9e1acd25989a26UL, 0xab0eead38eb165ebUL, },
+replace: { 0xef9e1acd25989a26ULL, 0xab0eead38eb165ebULL, },
+
+patch: mpfq_2_128-h-143
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf4f3f531c2d9be98UL, 0xcc8095241ae41171UL, },
+replace: { 0xf4f3f531c2d9be98ULL, 0xcc8095241ae41171ULL, },
+
+patch: mpfq_2_128-h-144
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x10185b9b29b00000UL, 0x3ba7996db230c00UL, },
+replace: { 0x10185b9b29b00000ULL, 0x3ba7996db230c00ULL, },
+
+patch: mpfq_2_128-h-145
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7a68a299022ddf34UL, 0x4cd9020746184ba2UL, },
+replace: { 0x7a68a299022ddf34ULL, 0x4cd9020746184ba2ULL, },
+
+patch: mpfq_2_128-h-146
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x8261f45338765990UL, 0x8210932010890d05UL, },
+replace: { 0x8261f45338765990ULL, 0x8210932010890d05ULL, },
+
+patch: mpfq_2_128-h-147
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf80956ca3a5b86a4UL, 0xccc99127569146a7UL, },
+replace: { 0xf80956ca3a5b86a4ULL, 0xccc99127569146a7ULL, },
+
+patch: mpfq_2_128-h-148
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x7f14722e3db361faUL, 0x2a88e0fbb92f0c2cUL, },
+replace: { 0x7f14722e3db361faULL, 0x2a88e0fbb92f0c2cULL, },
+
+patch: mpfq_2_128-h-149
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x871d24e407e8e76cUL, 0x824171dcefbe4a8bUL, },
+replace: { 0x871d24e407e8e76cULL, 0x824171dcefbe4a8bULL, },
+
+patch: mpfq_2_128-h-150
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x6fb067f47d17578aUL, 0x29b11e87b8989fd8UL, },
+replace: { 0x6fb067f47d17578aULL, 0x29b11e87b8989fd8ULL, },
+
+patch: mpfq_2_128-h-151
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xf1336bc794533626UL, 0xab52f0323f47c90bUL, },
+replace: { 0xf1336bc794533626ULL, 0xab52f0323f47c90bULL, },
+
+patch: mpfq_2_128-h-152
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xdb7ed8c3891e6faUL, 0x38b21c09fae1613cUL, },
+replace: { 0xdb7ed8c3891e6faULL, 0x38b21c09fae1613cULL, },
+
+patch: mpfq_2_128-h-153
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xa8711e202cdc3b5eUL, 0xe62e22af1f6bf32bUL, },
+replace: { 0xa8711e202cdc3b5eULL, 0xe62e22af1f6bf32bULL, },
+
+patch: mpfq_2_128-h-154
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xa8711e202cdc3b6cUL, 0x862e22af1f6bf32bUL, },
+replace: { 0xa8711e202cdc3b6cULL, 0x862e22af1f6bf32bULL, },
+
+patch: mpfq_2_128-h-155
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x54f5986b801eeb82UL, 0x65cece94dacd5b1cUL, },
+replace: { 0x54f5986b801eeb82ULL, 0x65cece94dacd5b1cULL, },
+
+patch: mpfq_2_128-h-156
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0xb1ef36f7c270bdacUL, 0x8e8cbdc6770aef73UL, },
+replace: { 0xb1ef36f7c270bdacULL, 0x8e8cbdc6770aef73ULL, },
+
+patch: mpfq_2_128-h-157
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x1aadb85427b54520UL, 0x83f4672b23a92e49UL, },
+replace: { 0x1aadb85427b54520ULL, 0x83f4672b23a92e49ULL, },
+
+patch: mpfq_2_128-h-158
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: { 0x0UL, 0x0UL, },
+replace: { 0x0ULL, 0x0ULL, },
+
+patch: mpfq_2_128-h-159
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: if (a & 1UL) {
+replace: if (a & 1ULL) {
+
+patch: mpfq_2_128-h-160
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: __v2di m = (__v2di) { 0xeeeeeeeeeeeeeeeeUL, 0xeeeeeeeeeeeeeeeeUL, };
+replace: __v2di m = (__v2di) { 0xeeeeeeeeeeeeeeeeULL, 0xeeeeeeeeeeeeeeeeULL, };
+
+patch: mpfq_2_128-h-161
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: if (r[0] < (x & 1UL)) return -1;
+replace: if (r[0] < (x & 1ULL)) return -1;
+
+patch: mpfq_2_128-h-162
+why: an `UL` literal is 32 bits where long is 32 bits (Windows, wasm32): `1UL << j` with j >= 32 is undefined; `ULL` is 64 bits everywhere.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: if (r[0] > (x & 1UL)) return 1;
+replace: if (r[0] > (x & 1ULL)) return 1;
+
+patch: mpfq_2_128-h-163
+why: mpfq's field element word: `unsigned long` / `mp_limb_t` (64 bits on LP64 only) -> ns_mpfq_word (compat/ns_mpfq.h), always 64 bits.
+file: upstream/ref/mpfq_2_128.h
+count: 54
+find: unsigned long
+replace: ns_mpfq_word
+
+patch: mpfq_2_128-h-164
+why: mpfq's field element word: `unsigned long` / `mp_limb_t` (64 bits on LP64 only) -> ns_mpfq_word (compat/ns_mpfq.h), always 64 bits.
+file: upstream/ref/mpfq_2_128.h
+count: 28
+find: mp_limb_t
+replace: ns_mpfq_word
+
+patch: mpfq_2_128-h-165
+why: mpfq requires 64-bit words (it #errors unless GMP_LIMB_BITS == 64); the word is ns_mpfq_word, so its width is NS_MPFQ_LIMB_BITS = 64 regardless of GMP's limb.
+file: upstream/ref/mpfq_2_128.h
+count: 4
+find: GMP_LIMB_BITS
+replace: NS_MPFQ_LIMB_BITS
+
+patch: mpfq_2_128-h-166
+why: an mpfq element is two 64-bit words; GMP's mpn_* count limbs of the target's width (32 bits on wasm32), so the call is made in limbs of that width / with an explicit comparison.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: mpn_random(r, 2)
+replace: mpn_random((mp_limb_t *)(r), 2 * 64 / GMP_LIMB_BITS)
+
+patch: mpfq_2_128-h-167
+why: an mpfq element is two 64-bit words; GMP's mpn_* count limbs of the target's width (32 bits on wasm32), so the call is made in limbs of that width / with an explicit comparison.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: mpn_random2(r, 2)
+replace: mpn_random2((mp_limb_t *)(r), 2 * 64 / GMP_LIMB_BITS)
+
+patch: mpfq_2_128-h-168
+why: an mpfq element is two 64-bit words; GMP's mpn_* count limbs of the target's width (32 bits on wasm32), so the call is made in limbs of that width / with an explicit comparison.
+file: upstream/ref/mpfq_2_128.h
+count: 1
+find: mpn_cmp(a, b, 2)
+replace: (a[1] != b[1] ? (a[1] > b[1] ? 1 : -1) : (a[0] != b[0] ? (a[0] > b[0] ? 1 : -1) : 0))

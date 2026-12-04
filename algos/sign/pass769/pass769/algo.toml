@@ -1,0 +1,24 @@
+id        = "pass769"
+kind      = "sign"
+category  = "sign"
+family    = "pass769"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref-karatsuba/api.h", "ref-karatsuba/bsparseconv.c", "ref-karatsuba/bsparseconv.h", "ref-karatsuba/constants.h", "ref-karatsuba/fastrandombytes.c", "ref-karatsuba/fastrandombytes.h", "ref-karatsuba/formatc.c", "ref-karatsuba/formatc.h", "ref-karatsuba/hash.c", "ref-karatsuba/hash.h", "ref-karatsuba/ntt.c", "ref-karatsuba/ntt.h", "ref-karatsuba/pass.h", "ref-karatsuba/pass_types.h", "ref-karatsuba/poly.c", "ref-karatsuba/poly.h", "ref-karatsuba/sign.c", "support/core_salsa20/api.h", "support/core_salsa20/core.c", "support/hash_sha512/api.h", "support/hash_sha512/hash.c", "support/hashblocks_sha512/api.h", "support/hashblocks_sha512/blocks.c", "support/stream_salsa20/api.h", "support/stream_salsa20/stream.c", "support/stream_salsa20/xor.c", "LICENSE"] }
+
+# Variant wired: ref-karatsuba (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# License file kept in upstream/. Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1544
+sk = 193
+sig = { min = 1, max = 1602 }
+seed = 0
+ctx = 0

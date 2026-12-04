@@ -1,0 +1,22 @@
+id        = "sdith-r1-threshold-cat1-p251"
+kind      = "sign"
+category  = "sign"
+family    = "sdith"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SDitH-submission.zip", sha256 = "bfe09ef29f6d35537f386f101210f59a6f137137a2c014f04536f6b9448195c4", license = "NOASSERTION", files = [".gitignore", "api.h", "architectures", "commit.c", "commit.h", "field.h", "gf251-internal.h", "gf251-matrix.c", "gf251.c", "gf251.h", "gf251to4.c", "hash.c", "hash.h", "implementors", "keygen.c", "keygen.h", "merkle-tree.c", "merkle-tree.h", "mpc-all.h", "mpc-struct.h", "mpc-utils.h", "mpc.c", "mpc.h", "parameters-all.h", "parameters.h", "platform.h", "poly.c", "poly.h", "precomputed.c", "precomputed.h", "rnd.c", "rnd.h", "sample.h", "serialization.h", "share.c", "share.h", "sign-mpcith-threshold-nfpr.c", "sign-mpcith.h", "sign.c", "views.c", "views.h", "witness.c", "witness.h", "xof.c", "xof.h", "sha3/.gitignore", "sha3/align.h", "sha3/brg_endian.h", "sha3/config.h", "sha3/endian_compat.h", "sha3/KeccakHash.c", "sha3/KeccakHash.h", "sha3/KeccakHashtimes4.c", "sha3/KeccakHashtimes4.h", "sha3/KeccakSponge.c", "sha3/KeccakSponge.h", "sha3/KeccakSponge.inc", "sha3/KeccakSpongetimes4.c", "sha3/KeccakSpongetimes4.h", "sha3/KeccakSpongetimes4.inc", "sha3/macros.h", "sha3/s390_cpacf.h", "sha3/SnP-Relaned.h", "sha3/opt64/KeccakP-1600-64.macros", "sha3/opt64/KeccakP-1600-opt64-config.h", "sha3/opt64/KeccakP-1600-opt64.c", "sha3/opt64/KeccakP-1600-SnP.h", "sha3/opt64/KeccakP-1600-times4-on1.c", "sha3/opt64/KeccakP-1600-times4-SnP.h", "sha3/opt64/KeccakP-1600-unrolling.macros", "sha3/opt64/PlSnP-Fallback.inc", "LICENSE"] }
+# SDitH round 1, threshold variant, cat 1, p251, Reference_Implementation (portable C, Keccak opt64). Sizes = the package's constants, read from shim.c (sig max = PARAM_SIGNATURE_SIZEBYTES; the detached signature length varies with the opened views, e.g. KAT counts span several hundred bytes).
+# KAT: one verify-only vector. The upstream key struct is cast from the key bytes: shim.c copies keys to malloc'ed memory first. Calls are serialised by a mutex (static buffers). Tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 120
+sk = 404
+sig = { min = 1, max = 10424 }
+seed = 0
+ctx = 0

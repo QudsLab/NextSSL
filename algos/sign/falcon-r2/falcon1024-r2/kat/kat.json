@@ -1,0 +1,5 @@
+{
+ "algorithm": "falcon1024-r2",
+ "vectors": [],
+ "note": "no vectors replayed by the build check (untested, tier unverified). No .rsp/.kat file found for this row. No .rsp for this parameter set whose sizes match (checked 3 .rsp files in the package)."
+}

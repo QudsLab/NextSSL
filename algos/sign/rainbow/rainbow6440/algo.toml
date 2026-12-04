@@ -1,0 +1,23 @@
+id        = "rainbow6440"
+kind      = "sign"
+category  = "sign"
+family    = "rainbow"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/bqas.h", "ref/conversion.h", "ref/gf.h", "ref/gfv.h", "ref/rainbow_w-test.cpp", "ref/rainbow_w.h", "ref/sizes.h", "ref/transpose8.h", "ref/usehash.cpp", "ref/wiedemann.h", "LICENSE"] }
+# rainbow6440 (SUPERCOP reference code, C++). The multivariate parameter sets of this age are broken or far below current security: for study only.
+# SHA-256 from nextssl-ossl-min; the code's rand() reads the caller's entropy.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 57600
+sk = 150512
+sig = { min = 1, max = 43 }
+seed = 0
+ctx = 0

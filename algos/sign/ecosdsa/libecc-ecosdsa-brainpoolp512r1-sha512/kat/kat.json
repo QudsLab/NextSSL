@@ -1,0 +1,14 @@
+{
+ "algorithm": "libecc-ecosdsa-brainpoolp512r1-sha512",
+ "source": "libecc src/tests/ec_self_tests_core.h (ECOSDSA-SHA512/brainpoolp512r1)",
+ "independence": "same-author (libecc's own self-test vectors); pk derived by libecc from the published private scalar",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "libecc-selftest-0",
+   "pk_hex": "1a195f112b3498f1820d0f71a7b9359508102c6b11038688e50ed34375b42c7da6d00fa048c02ee582a9ee6195c26a0cddd92d54c6634040d28a3c02c66d0fa2a104d1eac74828b260c690cf40a7b10eb5719ced60e0c9d8e59f8612ac42037bf449b94d81df27c17e230f3be0943fd3c9913798788b89d09da82e623e2cebff",
+   "msg_hex": "616263",
+   "sig_hex": "b208eba4f6872bd6cdefad6e7250b0b143b14dfdf610e8b59560ece6f70356f6acc06957b53130600f583f6a8df81d4bb0e305e8db5aee7f15dba8acbc3eba5d79c7adc84a09d284309b09dce37969334bb53e574c571ff74148eb27f9ccb99c23d7edd27e46b6d91e59c3b562666a88ab3c66489657bbd4d74cac9159fcb208"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{
+ "algorithm": "xmss-sha2-20-512",
+ "vectors": [],
+ "note": "no published vector for this parameter set collected yet"
+}

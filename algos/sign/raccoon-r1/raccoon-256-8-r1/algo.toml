@@ -1,0 +1,25 @@
+id        = "raccoon-256-8-r1"
+kind      = "sign"
+category  = "sign"
+family    = "raccoon-r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip", sha256 = "5987c78c646d73d895ed4aac8c452336a9b8cb8d3e145fbbbde313802cb877df", license = "MIT", files = ["Raccoon-256-8/api.h", "Raccoon-256-8/ct_util.c", "Raccoon-256-8/ct_util.h", "Raccoon-256-8/keccakf1600.c", "Raccoon-256-8/keccakf1600.h", "Raccoon-256-8/mask_random.c", "Raccoon-256-8/mask_random.h", "Raccoon-256-8/mont32.h", "Raccoon-256-8/mont64.h", "Raccoon-256-8/nist_random.h", "Raccoon-256-8/ntt32.c", "Raccoon-256-8/ntt64.c", "Raccoon-256-8/param_list.h", "Raccoon-256-8/param_select.h", "Raccoon-256-8/plat_local.h", "Raccoon-256-8/polyr.c", "Raccoon-256-8/polyr.h", "Raccoon-256-8/racc_api.c", "Raccoon-256-8/racc_core.c", "Raccoon-256-8/racc_core.h", "Raccoon-256-8/racc_param.h", "Raccoon-256-8/racc_serial.c", "Raccoon-256-8/racc_serial.h", "Raccoon-256-8/rng.h", "Raccoon-256-8/sha3_t.c", "Raccoon-256-8/sha3_t.h", "Raccoon-256-8/xof_sample.c", "Raccoon-256-8/xof_sample.h", "LICENSE"] }
+
+# Variant wired: Raccoon-256-8 (sign). Other variants not wired: none.
+# no vectors in kat/kat.json: no unique rsp (0 candidates with matching pk/sk sizes, 1 named).
+# License file kept in upstream/ (SPDX MIT identified from its text). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+# Sizes corrected 2026-11-29 to the upstream api.h values (scan_api_sizes.py); the generator had copied another variant's sizes.
+[sizes]
+pk = 4064
+sk = 26240
+sig = { min = 1, max = 20330 }
+seed = 0
+ctx = 0

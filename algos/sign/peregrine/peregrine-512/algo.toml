@@ -1,0 +1,25 @@
+id        = "peregrine-512"
+kind      = "sign"
+category  = "sign"
+family    = "peregrine"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/kpqclib/kpqclib", commit = "c702522b5c8387af52fc143b84e5cfe61ddfd2ad", license = "NOASSERTION", files = ["src/codec.c", "src/common.c", "src/fft.c", "src/fpr.c", "src/keygen.c", "src/rng.c", "src/shake.c", "src/sign.c", "src/vrfy.c", "LICENSE"] }
+
+# Peregrine-512 (Falcon-derived, logn 9). The library has no NIST API: shim.c implements keygen/sign/verify from the upstream KAT harness encoding.
+# Detached signature = len2 || nonce40 || hdr || comp(s2); SIG_MAX = harness overhead bound (comp_encode limit over_len-17) + 43. Upstream rng.c get_seed patched fail-closed (upstream.patches).
+# Native doubles: built with -ffp-contract=off; results are bit-exact only with IEEE-754 round-to-nearest.
+# No vectors (see kat/kat.json). Not compiled or tested: files-only staging, no compiler.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 897
+sk = 1281
+sig = { min = 44, max = 716 }
+seed = 0
+ctx = 0

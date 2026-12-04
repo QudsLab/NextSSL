@@ -1,0 +1,24 @@
+id        = "enhanced-pqsigrm-pqsigrm612-kpqc"
+kind      = "sign"
+category  = "sign"
+family    = "enhanced-pqsigrm"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/kpqclib/kpqclib", commit = "c702522b5c8387af52fc143b84e5cfe61ddfd2ad", license = "NOASSERTION", files = ["EnhpqsigRM612/aes.c", "EnhpqsigRM612/aes.h", "EnhpqsigRM612/api.h", "EnhpqsigRM612/common.c", "EnhpqsigRM612/common.h", "EnhpqsigRM612/keypair.c", "EnhpqsigRM612/matrix.c", "EnhpqsigRM612/matrix.h", "EnhpqsigRM612/nearest_vector.c", "EnhpqsigRM612/nearest_vector.h", "EnhpqsigRM612/open.c", "EnhpqsigRM612/parm.h", "EnhpqsigRM612/rm.c", "EnhpqsigRM612/rm.h", "EnhpqsigRM612/rng.h", "EnhpqsigRM612/sha2.c", "EnhpqsigRM612/sha2.h", "EnhpqsigRM612/sign.c", "LICENSE"] }
+
+# Variant wired: EnhpqsigRM612 (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1285120
+sk = 331074
+sig = { min = 1, max = 528 }
+seed = 0
+ctx = 0

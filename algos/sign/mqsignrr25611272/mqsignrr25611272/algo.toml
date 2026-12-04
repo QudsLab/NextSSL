@@ -1,0 +1,25 @@
+id        = "mqsignrr25611272"
+kind      = "sign"
+category  = "sign"
+family    = "mqsignrr25611272"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["cryptoint/crypto_uint32.h", "cryptoint/crypto_uint8.h", "cryptoint/uint32_optblocker.c", "cryptoint/uint8_optblocker.c", "ref/aes.c", "ref/aes.h", "ref/api.h", "ref/blas.h", "ref/blas_comm.c", "ref/blas_comm.h", "ref/blas_matrix.c", "ref/blas_matrix.h", "ref/blas_matrix_ref.c", "ref/blas_matrix_ref.h", "ref/blas_u32.h", "ref/fips202.c", "ref/fips202.h", "ref/gf16.h", "ref/hash_len_config.h", "ref/mpkc.h", "ref/mqs.c", "ref/mqs.h", "ref/mqs_blas.h", "ref/mqs_config.h", "ref/mqs_keypair.c", "ref/mqs_keypair.h", "ref/mqs_keypair_computation.c", "ref/mqs_keypair_computation.h", "ref/parallel_matrix_op.c", "ref/parallel_matrix_op.h", "ref/rng.h", "ref/sign.c", "ref/utils_hash.c", "ref/utils_hash.h", "ref/utils_malloc.h", "ref/utils_prng.c", "ref/utils_prng.h", "support/hash_sha256/api.h", "support/hash_sha256/hash.c", "support/hash_sha512/api.h", "support/hash_sha512/hash.c", "support/hashblocks_sha256/api.h", "support/hashblocks_sha256/blocks.c", "support/hashblocks_sha512/api.h", "support/hashblocks_sha512/blocks.c", "ref/rng.c", "LICENSE"] }
+
+# Variant wired: ref (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# License file kept in upstream/. Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+# Sizes corrected 2026-11-29 to the upstream api.h values (scan_api_sizes.py); the generator had copied another variant's sizes.
+[sizes]
+pk = 1225505
+sk = 1044385
+sig = { min = 1, max = 216 }
+seed = 0
+ctx = 0

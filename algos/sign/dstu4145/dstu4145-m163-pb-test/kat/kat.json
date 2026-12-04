@@ -1,0 +1,15 @@
+{
+  "algorithm": "dstu4145-m163-pb-test",
+  "source": "ДСТУ 4145-2002 Annex B example, as embedded in upstream dstu4145_self_test() (library/uapkic/src/dstu4145.c); verify-only (k is fixed in the example, our sign() draws k from the entropy source)",
+  "independence": "same-source: the vector sits in the library the code was copied from; the numbers originate from the standard's own Annex B",
+  "gen": "stage_1129-agentD",
+  "replay": "registry",
+  "vectors": [
+    {
+      "id": "dstu4145-annex-b",
+      "pk_hex": "dac2bd4af69cb7e45c78acb69c92ff23e0fde77d05aab9320577345f7badf6ab85ad06cf4b324454e803",
+      "msg_hex": "ff4722f5aeed76eb2e5373df6d1680715bb92e3a8886e4ae9a0c917742c4c909",
+      "sig_hex": "a7088d06937ade9af524a4800d4a01aa0c2cea7402ca5a61b332a3d65b0f238c8e2b83317395860d1002"
+    }
+  ]
+}

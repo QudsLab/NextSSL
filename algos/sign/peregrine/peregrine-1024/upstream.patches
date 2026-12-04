@@ -1,0 +1,31 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: peregrine-rng-no-unistd
+why: rng.c's get_seed() reads /dev/urandom through <unistd.h> POSIX calls that do not exist on MSVC/wasm. NextSSL never calls get_seed (all randomness comes from the caller's entropy source through shim.c), so the body is made fail-closed: it can only return 0.
+file: upstream/src/rng.c
+count: 1
+find: #include <unistd.h>
+replace: /* nextssl: no OS RNG, see peregrine-rng-no-open */
+patch: peregrine-rng-no-open
+why: (see peregrine-rng-no-unistd) no OS file is opened; f stays -1 and get_seed() returns 0.
+file: upstream/src/rng.c
+count: 1
+find: f = open("/dev/urandom", O_RDONLY);
+replace: f = -1; /* nextssl: no OS RNG, get_seed() fails closed */
+patch: peregrine-rng-no-ssize
+why: (see peregrine-rng-no-unistd) ssize_t is POSIX only; the dead read loop uses long.
+file: upstream/src/rng.c
+count: 1
+find: ssize_t rlen;
+replace: long rlen;
+patch: peregrine-rng-no-read
+why: (see peregrine-rng-no-unistd) read() removed; the loop is unreachable because f < 0.
+file: upstream/src/rng.c
+count: 1
+find: rlen = read(f, seed, len);
+replace: rlen = -1;
+patch: peregrine-rng-no-close
+why: (see peregrine-rng-no-unistd) close() removed; nothing was opened.
+file: upstream/src/rng.c
+count: 1
+find: close(f);
+replace: (void)f;

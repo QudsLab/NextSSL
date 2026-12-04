@@ -1,0 +1,25 @@
+id        = "sphincs-a-shake-128f"
+kind      = "sign"
+category  = "sign"
+family    = "sphincs-alpha"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip", sha256 = "36de951e68b9f4c702f8cb07d15da4a1b5118eae60aeed8c54f62ea6354cf38c", license = "NOASSERTION", files = ["SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/address.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/address.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/api.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/context.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/fips202.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/fips202.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/fors.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/fors.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/haraka.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/haraka.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/haraka_offsets.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/hash.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/hash_haraka.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/hash_sha2.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/hash_shake.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/merkle.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/merkle.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/params.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/randombytes.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/rng.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/sha2.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/sha2.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/sha2_offsets.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/shake_offsets.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/sign.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/thash.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/thash_haraka_robust.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/thash_haraka_simple.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/thash_sha2_robust.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/thash_sha2_simple.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/thash_shake_robust.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/thash_shake_simple.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/uintx.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/uintx.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/utils.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/utils.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/utilsx1.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/utilsx1.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/wots.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/wots.h", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/wotsx1.c", "SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f/wotsx1.h", "LICENSE"] }
+
+# Variant wired: SPHINCS-ALPHA/Reference_Implementation/sphincs-a-shake-128f (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 32
+sk = 64
+sig = { min = 1, max = 16720 }
+seed = 0
+ctx = 0
+# Sizes were evaluated by compiling api.h with the host clang (Windows x86_64) plus the Makefile -D flags (run_sizes.py); recheck on Linux at build time.

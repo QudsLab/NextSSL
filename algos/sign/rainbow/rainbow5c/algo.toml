@@ -1,0 +1,25 @@
+id        = "rainbow5c"
+kind      = "sign"
+category  = "sign"
+family    = "rainbow"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/blas.h", "ref/blas_config.h", "ref/gf16.h", "ref/hash_len_config.h", "ref/hash_utils.c", "ref/hash_utils.h", "ref/mpkc.h", "ref/prng_utils.c", "ref/prng_utils.h", "ref/rainbow.c", "ref/rainbow.h", "ref/rainbow_config.h", "ref/sign.c", "LICENSE"] }
+
+# Rainbow round-1 Vc, SUPERCOP crypto_sign/rainbow5c, variant wired: ref (plain C, verbatim). Rainbow was broken in 2022 (Beullens, key recovery on the round-3 sets of the same level), so root API only.
+# OpenSSL calls in the reference (SHA-2) are provided by compat/openssl/*.h over liboqs' plain C code, copied verbatim under upstream/liboqs/ (liboqs @ 7bf154f197696f5bf04be2ea4c576db86bb6a238, MIT; upstream/liboqs/ORIGIN.md). The `files` list above names the SUPERCOP files only.
+# published vectors: first 1 block(s) of PQCsignKAT_1274317.rsp in kat/kat.json (verify-only, sm = msg||sig). Sources and sha256 in kat/README.md.
+# NO license file in the SUPERCOP copy: upstream/LICENSE is a NextSSL placeholder; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng/prng sources use randombytes(), supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1723681
+sk = 1274317
+sig = 204
+seed = 0
+ctx = 0

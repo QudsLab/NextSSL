@@ -1,0 +1,5 @@
+{
+  "algorithm": "bls12381-sig",
+  "vectors": [],
+  "note": "no published vectors replayed (tier unverified)"
+}

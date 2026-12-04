@@ -1,0 +1,24 @@
+id        = "lms-sha256-h5-w8"
+kind      = "statefulsign"
+category  = "sign"
+family    = "lms"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 8554", "NIST SP 800-208"]
+fips      = false
+copyleft  = false
+feature   = "hbs-lms"
+upstream  = { crate = "hbs-lms", version = "=0.2.0-alpha.1", license = "Apache-2.0" }
+# Fraunhofer-AISEC hbs-lms 0.2.0-alpha.1 (an alpha release): LMS_SHA256_M32_H5 with LMOTS_SHA256_N32_W8, single level, 32 signatures.
+# The crate does not zeroize SigningKey. The crate uses the RFC 8554 typecodes for every hash (so only the SHA-256/M32 sets here are wire-compatible).
+# KAT: RFC 8554 Appendix F test case 1 (verify-only, 2-level HSS H5/W8), see kat/README.md.
+
+[kat]
+files = ["kat/vectors.json"]
+
+[sizes]
+pk   = 60
+sk   = { min = 32, max = 512 }
+sig  = { min = 256, max = 65536 }
+seed = 32

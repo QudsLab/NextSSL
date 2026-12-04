@@ -1,0 +1,25 @@
+id        = "ryde1s-r1"
+kind      = "sign"
+category  = "sign"
+family    = "ryde-r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/ryde-submission.zip", sha256 = "07cffde9a5f9bce46a71700b139b278829ada08060e4882dce0cb76ce3b06fdb", license = "NOASSERTION", files = ["ryde128s/lib/XKCP/KeccakHash.c", "ryde128s/lib/XKCP/KeccakHash.h", "ryde128s/lib/XKCP/KeccakHashtimes4.c", "ryde128s/lib/XKCP/KeccakHashtimes4.h", "ryde128s/lib/XKCP/KeccakSponge.c", "ryde128s/lib/XKCP/KeccakSponge.h", "ryde128s/lib/XKCP/KeccakSponge.inc", "ryde128s/lib/XKCP/KeccakSpongetimes4.c", "ryde128s/lib/XKCP/KeccakSpongetimes4.h", "ryde128s/lib/XKCP/KeccakSpongetimes4.inc", "ryde128s/lib/XKCP/SimpleFIPS202.c", "ryde128s/lib/XKCP/SimpleFIPS202.h", "ryde128s/lib/XKCP/align.h", "ryde128s/lib/XKCP/avx2/KeccakP-1600-SnP.h", "ryde128s/lib/XKCP/avx2/KeccakP-1600-times4-SnP.h", "ryde128s/lib/XKCP/avx2/SIMD256-config.h", "ryde128s/lib/XKCP/config.h", "ryde128s/lib/randombytes/randombytes.h", "ryde128s/src/api.h", "ryde128s/src/keypair.c", "ryde128s/src/keypair.h", "ryde128s/src/mpc.c", "ryde128s/src/mpc.h", "ryde128s/src/parameters.h", "ryde128s/src/parsing.c", "ryde128s/src/parsing.h", "ryde128s/src/rbc-31/rbc_31.h", "ryde128s/src/rbc-31/rbc_31_elt.c", "ryde128s/src/rbc-31/rbc_31_elt.h", "ryde128s/src/rbc-31/rbc_31_mat.c", "ryde128s/src/rbc-31/rbc_31_mat.h", "ryde128s/src/rbc-31/rbc_31_qpoly.c", "ryde128s/src/rbc-31/rbc_31_qpoly.h", "ryde128s/src/rbc-31/rbc_31_vec.c", "ryde128s/src/rbc-31/rbc_31_vec.h", "ryde128s/src/rbc-31/rbc_31_vspace.c", "ryde128s/src/rbc-31/rbc_31_vspace.h", "ryde128s/src/sign.c", "ryde128s/src/signature.c", "ryde128s/src/signature.h", "ryde128s/src/tree.c", "ryde128s/src/tree.h", "ryde128s/src/verification.c", "ryde128s/src/verification.h", "ryde128s/src/wrapper/hash_fips202.h", "ryde128s/src/wrapper/seedexpander_shake.h", "LICENSE", "ryde128s/lib/XKCP/opt64/KeccakP-1600-64.macros", "ryde128s/lib/XKCP/opt64/KeccakP-1600-SnP.h", "ryde128s/lib/XKCP/opt64/KeccakP-1600-opt64-config.h", "ryde128s/lib/XKCP/opt64/KeccakP-1600-opt64.c", "ryde128s/lib/XKCP/opt64/KeccakP-1600-times4-SnP.h", "ryde128s/lib/XKCP/opt64/KeccakP-1600-times4-on1.c", "ryde128s/lib/XKCP/opt64/KeccakP-1600-unrolling.macros", "ryde128s/lib/XKCP/opt64/PlSnP-Fallback.inc", "ryde128s/lib/XKCP/opt64/SnP-Relaned.h"] }
+
+# Variant wired: ryde128s/src (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 86
+sk = 32
+sig = { min = 1, max = 5956 }
+seed = 0
+ctx = 0
+# Fixed up by stage_1129 ryde_fix.py: the generic walker had picked the AVX2 XKCP headers; the portable opt64 Keccak-p[1600] files were added (as in ryde1f-r2) with the same alignment patches, plus compat/msvc/unistd.h. UNTESTED: the round-2 crate also needed word-size patches (rbc mat_fq, tcith) that were not checked for this round-1 code.

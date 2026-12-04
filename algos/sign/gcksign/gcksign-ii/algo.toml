@@ -1,0 +1,24 @@
+id        = "gcksign-ii"
+kind      = "sign"
+category  = "sign"
+family    = "gcksign"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/kpqclib/kpqclib", commit = "c702522b5c8387af52fc143b84e5cfe61ddfd2ad", license = "NOASSERTION", files = ["GCKSign-II/aes256ctr.c", "GCKSign-II/aes256ctr.h", "GCKSign-II/api.h", "GCKSign-II/fips202.c", "GCKSign-II/fips202.h", "GCKSign-II/pack.c", "GCKSign-II/pack.h", "GCKSign-II/params.h", "GCKSign-II/poly.c", "GCKSign-II/poly.h", "GCKSign-II/reduce.c", "GCKSign-II/reduce.h", "GCKSign-II/sample.c", "GCKSign-II/sample.h", "GCKSign-II/sha2.c", "GCKSign-II/sha2.h", "GCKSign-II/sign.c", "GCKSign-II/sign.h", "GCKSign-II/symmetric.c", "GCKSign-II/symmetric.h", "LICENSE"] }
+
+# Variant wired: GCKSign-II (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1760
+sk = 288
+sig = { min = 1, max = 1952 }
+seed = 0
+ctx = 0

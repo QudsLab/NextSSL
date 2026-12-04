@@ -1,0 +1,5 @@
+{
+ "algorithm": "rainbow6b",
+ "vectors": [],
+ "note": "no published KAT replayed: the round-1 KAT package (KAT_Rainbow.zip) has no VIb directory"
+}

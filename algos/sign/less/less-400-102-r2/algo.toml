@@ -1,0 +1,22 @@
+id        = "less-400-102-r2"
+kind      = "sign"
+category  = "sign"
+family    = "less"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/less-submission-round2.zip", sha256 = "978efb3ae2ed11a738accaeb0c0d18f204500e57a652719a128ab14dfc88187c", license = "NOASSERTION", files = ["ref/include/LESS.h", "ref/include/api.h", "ref/include/canonical.h", "ref/include/codes.h", "ref/include/fips202.h", "ref/include/fq_arith.h", "ref/include/keccakf1600.h", "ref/include/monomial_mat.h", "ref/include/parameters.h", "ref/include/rng.h", "ref/include/seedtree.h", "ref/include/sha3.h", "ref/include/sort.h", "ref/include/transpose.h", "ref/include/utils.h", "ref/lib/LESS.c", "ref/lib/canonical.c", "ref/lib/codes.c", "ref/lib/fips202.c", "ref/lib/keccakf1600.c", "ref/lib/monomial.c", "ref/lib/rng.c", "ref/lib/seedtree.c", "ref/lib/sign.c", "ref/lib/sort.c", "ref/lib/transpose.c", "ref/lib/utils.c", "LICENSE"] }
+# LESS-400-102 (NIST additional signatures round 2).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 105174
+sk = 48
+sig = { min = 1, max = 4131 }
+seed = 0
+ctx = 0

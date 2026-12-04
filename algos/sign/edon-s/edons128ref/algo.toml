@@ -1,0 +1,29 @@
+id        = "edons128ref"
+kind      = "sign"
+category  = "sign"
+family    = "edon-s"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/EdonS128.h", "ref/KATNUM", "ref/api.h", "ref/field.h", "ref/gmp_export.c", "ref/gmp_import.c", "ref/implementors", "ref/mpfq.h", "ref/mpfq_2_128.c", "ref/mpfq_2_128.h", "ref/mpfq_gf2n_common.h", "ref/mpfq_name_K.h", "ref/rng.c", "ref/rng.h", "ref/sign.c", "LICENSE"] }
+
+# Variant wired: ref (sign). Compiled sources: gmp_export.c, gmp_import.c, mpfq_2_128.c, sign.c, rng_nist.c, shim.c.
+# Shared dependencies: nextssl-ossl-min, nextssl-bignum (staging crates; DEP_*_INCLUDE comes first on the include path). rng.c is not compiled; randombytes is supplied by shim.c.
+# shim.c also feeds the shared random hooks (nextssl_bignum_rand_set) from the caller's EntropySource.
+# Signed-message layout: message || signature.
+# NO license file in the SUPERCOP/NIST tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license (NOASSERTION); owner adds the real text. Not compiled or tested at wiring time (owner rule: one build pass at the end).
+# no vectors replayed (untested, tier unverified).
+# mpfq 64-bit word on every target (LP64, LLP64 msvc, ILP32 wasm32): upstream.patches + compat/ns_mpfq.h; compat/emmintrin.h is only used where SSE2 is absent
+# (no portable path in mpfq: its multiplication is written with SSE2 / GCC vector types only).
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 2576
+sk = 32
+sig = { min = 1, max = 304 }
+seed = 0
+ctx = 0

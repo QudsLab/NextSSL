@@ -1,0 +1,24 @@
+id        = "mqom3cat5gf16fastct"
+kind      = "sign"
+category  = "sign"
+family    = "mqom3cat5gf16fastct"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["opt/KeccakHashtimes4.c", "opt/KeccakHashtimes4.h", "opt/KeccakHashtimes8.c", "opt/KeccakHashtimes8.h", "opt/KeccakSpongetimes4.c", "opt/KeccakSpongetimes4.h", "opt/KeccakSpongetimes4.inc", "opt/KeccakSpongetimes8.c", "opt/KeccakSpongetimes8.h", "opt/KeccakSpongetimes8.inc", "opt/align.h", "opt/api.h", "opt/benchmark.h", "opt/blc.h", "opt/blc_common.h", "opt/blc_convert.h", "opt/blc_ct.h", "opt/blc_ct_common.h", "opt/blc_ct_default.c", "opt/blc_ct_default.h", "opt/blc_ct_memopt.c", "opt/blc_ct_memopt.h", "opt/blc_memopt.h", "opt/blc_memopt_folding.h", "opt/blc_memopt_seedcommit.h", "opt/blc_ot.h", "opt/blc_ot_default.c", "opt/blc_ot_default.h", "opt/blc_ot_memopt.c", "opt/blc_ot_memopt.h", "opt/common.h", "opt/config.h", "opt/crypto_sign.c", "opt/domain_separation.h", "opt/enc.h", "opt/enc_liboqs.h", "opt/enc_local.h", "opt/enc_mupq.h", "opt/endian_compat.h", "opt/expand_mq.c", "opt/expand_mq.h", "opt/fields.h", "opt/fields_arm_neon.h", "opt/fields_avx2.h", "opt/fields_avx512.h", "opt/fields_bitsliced.h", "opt/fields_bitsliced_branchconst.h", "opt/fields_bitsliced_branchconst_composite.h", "opt/fields_common.h", "opt/fields_handling.h", "opt/fields_ref.h", "opt/gf256_mult_table.h", "opt/ggm_tree_common.h", "opt/ggm_tree_common_ecb.h", "opt/ggm_tree_large.h", "opt/ggm_tree_large_bfs.c", "opt/ggm_tree_large_bfs.h", "opt/ggm_tree_large_common.h", "opt/ggm_tree_large_common_impl.c", "opt/ggm_tree_large_dfs.c", "opt/ggm_tree_large_dfs.h", "opt/ggm_tree_large_incr.c", "opt/ggm_tree_large_incr.h", "opt/ggm_tree_large_incr_batch.c", "opt/ggm_tree_large_incr_batch.h", "opt/ggm_tree_small.c", "opt/ggm_tree_small.h", "opt/ggm_tree_small_incr.c", "opt/ggm_tree_small_incr.h", "opt/ggm_tree_small_incr_batch.c", "opt/ggm_tree_small_incr_batch.h", "opt/keygen.c", "opt/keygen.h", "opt/macros.h", "opt/mqom3_parameters.h", "opt/mqom3_parameters_cat5_gf16_fast_ct.h", "opt/parameters.h", "opt/piop.h", "opt/piop_bitslice.c", "opt/piop_bitslice.h", "opt/piop_cache.h", "opt/piop_common.h", "opt/piop_default.c", "opt/piop_default.h", "opt/piop_memopt.c", "opt/piop_memopt.h", "opt/prg.c", "opt/prg.h", "opt/rijndael.h", "opt/rijndael_aes_ni.c", "opt/rijndael_aes_ni.h", "opt/rijndael_arm_aes.c", "opt/rijndael_arm_aes.h", "opt/rijndael_common.h", "opt/rijndael_ct64.c", "opt/rijndael_ct64.h", "opt/rijndael_ct64_enc.h", "opt/rijndael_external.c", "opt/rijndael_external.h", "opt/rijndael_platform.h", "opt/rijndael_ref.c", "opt/rijndael_ref.h", "opt/rijndael_table.c", "opt/rijndael_table.h", "opt/rijndael_vaes.c", "opt/rijndael_vaes.h", "opt/sample_challenge_common.h", "opt/sample_challenge_sign.h", "opt/sample_challenge_verify.h", "opt/seed_commit.h", "opt/seed_commit_default.h", "opt/seed_commit_impl.h", "opt/seed_commit_memopt.h", "opt/seed_commit_memopt_impl.h", "opt/seed_expand.c", "opt/seed_expand.h", "opt/seed_expand_cache.h", "opt/seed_expand_impl.h", "opt/seed_expand_xn_impl.h", "opt/sign.c", "opt/sign.h", "opt/sign_memopt.c", "opt/sign_pre.c", "opt/sign_pre.h", "opt/verify_stream.h", "opt/verify_stream_ct.c", "opt/verify_stream_ct.h", "opt/verify_stream_ot.c", "opt/verify_stream_ot.h", "opt/xof.c", "opt/xof.h", "LICENSE"] }
+
+# Variant wired: opt (sign). Other variants not wired: memopt.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 128
+sk = 192
+sig = { min = 1, max = 13540 }
+seed = 0
+ctx = 0

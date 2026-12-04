@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: rekey
+why: the upstream keys its expander once per process, so later calls ignore the caller's entropy source
+file: upstream/ref/fastrandombytes.c
+count: 1
+find:   if(!init)
+replace:   if(init >= 0)

@@ -1,0 +1,40 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: xkcp-no-misaligned-accesses
+why: XKCP's KeccakP-1600-opt64.c reads input lanes as uint64_t at any address; the input often is not 8-byte aligned
+why: (UBSan "load of misaligned address"), undefined behaviour that faults on strict-alignment CPUs. XKCP ships the fix as the
+why: NO_MISALIGNED_ACCESSES option; this patch makes it always on. The lane fast loops have no such path, so their *_supported
+why: switches are turned off (same patches as ryde1f-r2 and the other XKCP-based crates). Every hash value is unchanged.
+file: upstream/ryde192f/lib/XKCP/opt64/KeccakP-1600-opt64.c
+count: 1
+find: #ifdef NO_MISALIGNED_ACCESSES
+replace: #if 1 /* nextssl: NO_MISALIGNED_ACCESSES path always on */
+patch: xkcp-no-fast-loop-keccakf1600-avx2
+why: (see xkcp-no-misaligned-accesses)
+file: upstream/ryde192f/lib/XKCP/avx2/KeccakP-1600-SnP.h
+count: 1
+find: #define KeccakF1600_FastLoop_supported
+replace: /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+patch: xkcp-no-fast-loop-keccakp1600-avx2
+why: (see xkcp-no-misaligned-accesses)
+file: upstream/ryde192f/lib/XKCP/avx2/KeccakP-1600-SnP.h
+count: 1
+find: #define KeccakP1600_12rounds_FastLoop_supported
+replace: /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+patch: xkcp-no-fast-loop-keccakf1600-opt64
+why: (see xkcp-no-misaligned-accesses)
+file: upstream/ryde192f/lib/XKCP/opt64/KeccakP-1600-SnP.h
+count: 1
+find: #define KeccakF1600_FastLoop_supported
+replace: /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+patch: xkcp-no-fast-loop-keccakp1600-opt64
+why: (see xkcp-no-misaligned-accesses)
+file: upstream/ryde192f/lib/XKCP/opt64/KeccakP-1600-SnP.h
+count: 1
+find: #define KeccakP1600_12rounds_FastLoop_supported
+replace: /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+patch: bsr
+why: x86 `bsr` only on x86-64 (compat/ns_bsr.h); other CPUs count leading zeros in C
+file: upstream/ryde192f/src/rbc-37/rbc_37_elt.c
+count: 1
+find: __asm__ volatile("bsr %1,%0;" : "=r"(index) : "r"(e[0]));
+replace: NS_BSR(index, e[0]);

@@ -1,0 +1,25 @@
+id        = "rsassa-pkcs1v15-3072-sha256"
+kind      = "sign"
+category  = "sign"
+family    = "rsassa-pkcs1v15"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["RFC 8017 section 8.2", "FIPS 186-5 section 5.4"]
+fips      = false
+copyleft  = false
+feature   = "rsa"
+upstream  = { crate = "rsa", version = "=0.10.0", license = "MIT OR Apache-2.0" }
+# RustCrypto rsa 0.10.0 (+ sha2 =0.11.1 with the `oid` feature for the DigestInfo prefix, rand_core =0.10.1), same pins and reasons as rsa-oaep-3072.
+# RSASSA-PKCS1-v1_5, SHA-256, e = 65537. 3072-bit modulus. pk = PKCS#1 DER RSAPublicKey, sk = PKCS#1 DER RSAPrivateKey. Tier legacy: constant-time hardening of the crate is still being finished upstream (RUSTSEC-2023-0071). One id per modulus size; other hashes (SHA-384/512, SHA-1 legacy) are not imported yet. Batch b13.
+# KAT: Wycheproof rsa_signature_3072_sha256_test.json, valid and invalid vectors of the public key group with e = 65537 (see kat/README.md); valid ones replay through the registry harness, the glue test also checks that no invalid one verifies.
+
+[kat]
+files = ["kat/wycheproof.json"]
+
+[sizes]
+pk  = { min = 392, max = 416 }
+sk  = { min = 1152, max = 1984 }
+sig = 384
+seed = 0
+ctx = 0

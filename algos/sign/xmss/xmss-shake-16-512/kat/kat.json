@@ -1,0 +1,5 @@
+{
+ "algorithm": "xmss-shake-16-512",
+ "vectors": [],
+ "note": "no published vector for this parameter set collected yet"
+}

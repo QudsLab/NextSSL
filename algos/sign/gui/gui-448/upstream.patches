@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: gui-no-dev-random
+why: prng_seed_file() (never called by the NIST API) names /dev/random; no OS randomness may be reachable, the name is emptied so the branch cannot match.
+file: upstream/ref/prng_utils.c
+count: 1
+find: 0 == strcmp( "/dev/random" , file_name )
+replace: 0 == strcmp( "" , file_name )

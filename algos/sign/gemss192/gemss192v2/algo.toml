@@ -1,0 +1,25 @@
+id        = "gemss192v2"
+kind      = "sign"
+category  = "sign"
+family    = "gemss192"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/KAT_int.h", "ref/MQS_gf2.h", "ref/MQ_gf2.h", "ref/add_gf2n.c", "ref/add_gf2n.h", "ref/add_gf2nx.h", "ref/add_gf2x.h", "ref/api.h", "ref/arch.h", "ref/bit.h", "ref/changeVariablesMQS_gf2.c", "ref/changeVariablesMQS_gf2.h", "ref/choice_crypto.h", "ref/chooseRootHFE_gf2nx.c", "ref/chooseRootHFE_gf2nx.h", "ref/config_HFE.h", "ref/config_gf2n.h", "ref/convMQS_gf2.c", "ref/convMQS_gf2.h", "ref/convMQ_gf2.c", "ref/convMQ_gf2.h", "ref/conv_gf2nx.c", "ref/conv_gf2nx.h", "ref/debug.h", "ref/determinantn_gf2.c", "ref/determinantn_gf2.h", "ref/determinantnv_gf2.c", "ref/determinantnv_gf2.h", "ref/div_gf2nx.c", "ref/div_gf2nx.h", "ref/dotProduct_gf2.h", "ref/dotProduct_gf2n.c", "ref/dotProduct_gf2n.h", "ref/evalMQShybrid_gf2.c", "ref/evalMQShybrid_gf2.h", "ref/evalMQSnocst8_gf2.c", "ref/evalMQSnocst8_gf2.h", "ref/evalMQSnocst8_quo_gf2.c", "ref/evalMQSnocst8_quo_gf2.h", "ref/evalMQSv_gf2.c", "ref/evalMQSv_gf2.h", "ref/evalMQnocst_gf2.c", "ref/evalMQnocst_gf2.h", "ref/findRootsSplit_gf2nx.c", "ref/findRootsSplit_gf2nx.h", "ref/findRoots_gf2nx.c", "ref/findRoots_gf2nx.h", "ref/frobeniusMap_gf2nx.c", "ref/frobeniusMap_gf2nx.h", "ref/gcd_gf2nx.c", "ref/gcd_gf2nx.h", "ref/genCanonicalBasis_gf2n.c", "ref/genCanonicalBasis_gf2n.h", "ref/genSecretMQS_gf2.c", "ref/genSecretMQS_gf2.h", "ref/gf2.h", "ref/gf2nx.h", "ref/gf2x.h", "ref/hash.c", "ref/hash.h", "ref/init.h", "ref/initListDifferences_gf2nx.c", "ref/initListDifferences_gf2nx.h", "ref/initMatrixId_gf2.c", "ref/initMatrixId_gf2.h", "ref/invMatrixn_gf2.c", "ref/invMatrixn_gf2.h", "ref/invMatrixnv_gf2.c", "ref/invMatrixnv_gf2.h", "ref/inv_gf2n.c", "ref/inv_gf2n.h", "ref/loadMask.h", "ref/macro.h", "ref/matrix_gf2.h", "ref/matrix_gf2n.h", "ref/mixEquationsMQS_gf2.c", "ref/mixEquationsMQS_gf2.h", "ref/mul_gf2n.c", "ref/mul_gf2n.h", "ref/mul_gf2x.h", "ref/parameters_HFE.h", "ref/predicate.c", "ref/predicate.h", "ref/prefix_name.h", "ref/randMatrix_gf2.c", "ref/randMatrix_gf2.h", "ref/rand_gf2n.h", "ref/rand_gf2nx.c", "ref/rand_gf2nx.h", "ref/rem5_gf2n.h", "ref/rem_gf2n.c", "ref/rem_gf2n.h", "ref/sign.c", "ref/signHFE.c", "ref/signHFE.h", "ref/sign_keypairHFE.c", "ref/sign_keypairHFE.h", "ref/sign_openHFE.c", "ref/sign_openHFE.h", "ref/simd.h", "ref/sizes_HFE.h", "ref/sizes_crypto.h", "ref/sort_gf2n.c", "ref/sort_gf2n.h", "ref/sqr_gf2n.c", "ref/sqr_gf2n.h", "ref/sqr_gf2nx.c", "ref/sqr_gf2nx.h", "ref/tools_gf2m.h", "ref/tools_gf2n.h", "ref/tools_gf2nv.h", "ref/tools_gf2v.h", "ref/vecMatProduct_gf2.c", "ref/vecMatProduct_gf2.h", "ref/xor.h", "LICENSE"] }
+
+# Variant wired: ref (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+# Sizes corrected 2026-11-29 to the upstream api.h values (scan_api_sizes.py); the generator had copied another variant's sizes.
+[sizes]
+pk = 1237964
+sk = 24
+sig = { min = 1, max = 52 }
+seed = 0
+ctx = 0

@@ -1,0 +1,24 @@
+id        = "luov79-76-341"
+kind      = "sign"
+category  = "sign"
+family    = "luov"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/WardBeullens/LUOV", commit = "d4f397b1160ed97acb3c2a84ae774dc0a1e107e8", license = "NOASSERTION", files = ["Reference_Implementation/luov-79-76-341-keccak/chacha.c", "Reference_Implementation/luov-79-76-341-keccak/Column.c", "Reference_Implementation/luov-79-76-341-keccak/F7Field.c", "Reference_Implementation/luov-79-76-341-keccak/F79Field.c", "Reference_Implementation/luov-79-76-341-keccak/F47Field.c", "Reference_Implementation/luov-79-76-341-keccak/F61Field.c", "Reference_Implementation/luov-79-76-341-keccak/LUOV.c", "Reference_Implementation/luov-79-76-341-keccak/LinearAlgebra.c", "Reference_Implementation/luov-79-76-341-keccak/buffer.c", "Reference_Implementation/luov-79-76-341-keccak/prng.c", "Reference_Implementation/luov-79-76-341-keccak/intermediateValues.c", "Reference_Implementation/luov-79-76-341-keccak/Column.h", "Reference_Implementation/luov-79-76-341-keccak/F47Field.h", "Reference_Implementation/luov-79-76-341-keccak/F61Field.h", "Reference_Implementation/luov-79-76-341-keccak/F79Field.h", "Reference_Implementation/luov-79-76-341-keccak/F7Field.h", "Reference_Implementation/luov-79-76-341-keccak/LUOV.h", "Reference_Implementation/luov-79-76-341-keccak/LinearAlgebra.h", "Reference_Implementation/luov-79-76-341-keccak/api.h", "Reference_Implementation/luov-79-76-341-keccak/buffer.h", "Reference_Implementation/luov-79-76-341-keccak/chacha.h", "Reference_Implementation/luov-79-76-341-keccak/intermediateValues.h", "Reference_Implementation/luov-79-76-341-keccak/parameters.h", "Reference_Implementation/luov-79-76-341-keccak/prng.h", "Reference_Implementation/luov-79-76-341-keccak/rng.h", "XKCP/lib/common/align.h", "XKCP/lib/common/brg_endian.h", "XKCP/lib/high/Keccak/KeccakSponge-common.h", "XKCP/lib/high/Keccak/KeccakSponge.inc", "XKCP/lib/high/Keccak/KeccakSpongeWidth1600.c", "XKCP/lib/high/Keccak/KeccakSpongeWidth1600.h", "XKCP/lib/high/Keccak/FIPS202/KeccakHash.c", "XKCP/lib/high/Keccak/FIPS202/KeccakHash.h", "XKCP/lib/low/common/SnP-Relaned.h", "XKCP/lib/low/KeccakP-1600/Optimized/KeccakP-1600-64.macros", "XKCP/lib/low/KeccakP-1600/Optimized/KeccakP-1600-unrolling.macros", "XKCP/lib/low/KeccakP-1600/Optimized64/KeccakP-1600-SnP.h", "XKCP/lib/low/KeccakP-1600/Optimized64/KeccakP-1600-opt64.c", "XKCP/lib/low/KeccakP-1600/Optimized64/ufull/KeccakP-1600-opt64-config.h", "XKCP/LICENSE", "XKCP/README.markdown", "LICENSE"] }
+
+# NIST PQC round 2, LUOV version 2.1 (2019-08-29), parameter set LUOV-79-76-341, Keccak PRNG variant, no message recovery. Wired: Reference_Implementation/luov-79-76-341-keccak. Not wired: the chacha PRNG variant, the Optimized and AVX2 implementations.
+# KAT: first 3 blocks of the designers' PQCsignKAT_32.rsp, verify-only (same-source). Scratch clang driver on the verbatim sources verified 3/3 .rsp signed messages, a sign/open round trip and a tampered-message reject.
+# NO license file in the upstream repository: upstream/LICENSE is a NextSSL placeholder; owner policy (2026-11-29) accepts NOASSERTION. The XKCP subtree is CC0/public domain (brg_endian.h BSD-3). randombytes is supplied by shim.c (upstream rng.c, OpenSSL based, is not compiled).
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 27829
+sk = 32
+sig = { min = 4134, max = 4134 }
+seed = 0
+ctx = 0

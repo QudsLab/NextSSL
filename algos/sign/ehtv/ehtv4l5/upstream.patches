@@ -1,0 +1,24 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: eht-rng-init-rename
+why: rng.c (NIST AES-CTR-DRBG helper) defines randombytes_init and randombytes. shim.c must define the public names so that
+why: random bytes come from the caller's EntropySource until the scheme seeds its deterministic DRBG (randombytes_init) and from
+why: that DRBG afterwards; shim.c then calls these renamed entry points. DRBG code and AES calls are untouched.
+file: upstream/EHTv3v4/Reference_Implementation/crypto_sign/ehtv4l5/rng.c
+count: 1
+find: randombytes_init(unsigned char *entropy_input,
+replace: nextssl_upstream_randombytes_init(unsigned char *entropy_input,
+
+patch: eht-rng-randombytes-rename
+why: see eht-rng-init-rename (randombytes -> nextssl_upstream_randombytes, called by shim.c once the DRBG is seeded).
+file: upstream/EHTv3v4/Reference_Implementation/crypto_sign/ehtv4l5/rng.c
+count: 1
+find: randombytes(unsigned char *x, unsigned long long xlen)
+replace: nextssl_upstream_randombytes(unsigned char *x, unsigned long long xlen)
+
+patch: eht-rng-state-thread-local
+why: the DRBG state is a plain global, so two threads signing at once would share (and corrupt) it and mix secret-derived
+why: streams. NS_DRBG_TLS (defined by the force-included preamble of build.rs) makes it per thread; shim.c wipes it after each call.
+file: upstream/EHTv3v4/Reference_Implementation/crypto_sign/ehtv4l5/rng.c
+count: 1
+find: AES256_CTR_DRBG_struct  DRBG_ctx;
+replace: NS_DRBG_TLS AES256_CTR_DRBG_struct  DRBG_ctx;

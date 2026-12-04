@@ -1,0 +1,22 @@
+id        = "tuov-ip-pkc"
+kind      = "sign"
+category  = "sign"
+family    = "tuov"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/TUOV-submission.zip", sha256 = "8304de875db662c5e7316b3e4249559a4bffee36dd97759d770aedd3b9ab4cd3", license = "NOASSERTION", files = ["ref/aes128_4r_ffs.c", "ref/aes128_4r_ffs.h", "ref/api.h", "ref/blas.h", "ref/blas_comm.h", "ref/blas_matrix.c", "ref/blas_matrix.h", "ref/blas_matrix_ref.c", "ref/blas_matrix_ref.h", "ref/blas_u32.h", "ref/blas_u64.h", "ref/config.h", "ref/gf16.h", "ref/gf16_u64.h", "ref/parallel_matrix_op.c", "ref/parallel_matrix_op.h", "ref/params.h", "ref/sign.c", "ref/tuov.c", "ref/tuov.h", "ref/tuov_blas.h", "ref/tuov_keypair.c", "ref/tuov_keypair.h", "ref/tuov_keypair_computation.c", "ref/tuov_keypair_computation.h", "ref/tuov_publicmap.c", "ref/utils_hash.c", "ref/utils_hash.h", "ref/utils_malloc.h", "ref/utils_prng.c", "ref/utils_prng.h", "ref/utils_randombytes.c", "ref/utils_randombytes.h", "LICENSE"] }
+# TUOV Ip_pkc (NIST additional signatures round 1)
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 42608
+sk = 239391
+sig = { min = 1, max = 112 }
+seed = 0
+ctx = 0

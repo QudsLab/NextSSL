@@ -1,0 +1,57 @@
+# Portability and security patches (format and list: docs/UPSTREAM_CHANGES.md).
+
+patch: kaz-rand-state
+why: upstream draws the secret key and nonce from unseeded libc rand() / GMP MT: predictable keys; replaced by the caller's EntropySource (randombytes -> our entropy hook), algorithm math unchanged. The value is ub random bits (big-endian, top byte masked) imported with mpz_import, the same distribution as mpz_urandomb(out, state, ub); on an entropy failure out is set to 0 and the function returns, so the rejection loop cannot spin (the glue reports the failed entropy source).
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 2
+find: gmp_randstate_t gmpRandState;
+replace: unsigned char ns_rbuf[1024]; size_t ns_rlen = ((size_t)ub + 7) / 8;
+
+patch: kaz-rand-init
+why: upstream draws the secret key and nonce from unseeded libc rand() / GMP MT: predictable keys; replaced by the caller's EntropySource (randombytes -> our entropy hook), algorithm math unchanged. The value is ub random bits (big-endian, top byte masked) imported with mpz_import, the same distribution as mpz_urandomb(out, state, ub); on an entropy failure out is set to 0 and the function returns, so the rejection loop cannot spin (the glue reports the failed entropy source).
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 2
+find: gmp_randinit_mt(gmpRandState);
+replace: // no GMP generator state: bytes come from randombytes
+
+patch: kaz-rand-seed-sd
+why: upstream draws the secret key and nonce from unseeded libc rand() / GMP MT: predictable keys; replaced by the caller's EntropySource (randombytes -> our entropy hook), algorithm math unchanged. The value is ub random bits (big-endian, top byte masked) imported with mpz_import, the same distribution as mpz_urandomb(out, state, ub); on an entropy failure out is set to 0 and the function returns, so the rejection loop cannot spin (the glue reports the failed entropy source).
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: gmp_randseed_ui(gmpRandState, rand()+sd);
+replace: (void)sd;
+
+patch: kaz-rand-seed
+why: upstream draws the secret key and nonce from unseeded libc rand() / GMP MT: predictable keys; replaced by the caller's EntropySource (randombytes -> our entropy hook), algorithm math unchanged. The value is ub random bits (big-endian, top byte masked) imported with mpz_import, the same distribution as mpz_urandomb(out, state, ub); on an entropy failure out is set to 0 and the function returns, so the rejection loop cannot spin (the glue reports the failed entropy source).
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: gmp_randseed_ui(gmpRandState, rand());
+replace: // no seeding
+
+patch: kaz-rand-draw
+why: upstream draws the secret key and nonce from unseeded libc rand() / GMP MT: predictable keys; replaced by the caller's EntropySource (randombytes -> our entropy hook), algorithm math unchanged. The value is ub random bits (big-endian, top byte masked) imported with mpz_import, the same distribution as mpz_urandomb(out, state, ub); on an entropy failure out is set to 0 and the function returns, so the rejection loop cannot spin (the glue reports the failed entropy source).
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 2
+find: mpz_urandomb(out, gmpRandState, ub);
+replace: if (ns_rlen > sizeof ns_rbuf || randombytes(ns_rbuf, ns_rlen) != 0) { mpz_set_ui(out, 0); return; } ns_rbuf[0] &= (unsigned char)(0xFF >> ((8 - ub % 8) % 8)); mpz_import(out, ns_rlen, 1, 1, 0, 0, ns_rbuf);
+
+patch: kaz-gmp-include-kaz_api-c
+why: the package ships its own copy of the real GMP header next to the sources; a quoted include finds it before the include path, so the build would link against system GMP. <gmp.h> resolves to the shared nextssl-bignum header (first on the include path); the shipped copy is removed.
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: #include "gmp.h"
+replace: #include <gmp.h>
+
+patch: kaz-gmp-include-kaz_api-h
+why: the package ships its own copy of the real GMP header next to the sources; a quoted include finds it before the include path, so the build would link against system GMP. <gmp.h> resolves to the shared nextssl-bignum header (first on the include path); the shipped copy is removed.
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.h
+count: 1
+find: #include "gmp.h"
+replace: #include <gmp.h>
+
+patch: kaz-gmp-include-sign-c
+why: the package ships its own copy of the real GMP header next to the sources; a quoted include finds it before the include path, so the build would link against system GMP. <gmp.h> resolves to the shared nextssl-bignum header (first on the include path); the shipped copy is removed.
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/sign.c
+count: 1
+find: #include "gmp.h"
+replace: #include <gmp.h>

@@ -1,0 +1,5 @@
+{
+  "algorithm": "lms-shake256-m32-h20-w8",
+  "vectors": [],
+  "note": "no published vector for this height found (Botan test data, NIST ACVP sample files)"
+}

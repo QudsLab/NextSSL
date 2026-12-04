@@ -1,0 +1,22 @@
+id        = "sphincs256"
+kind      = "sign"
+category  = "sign"
+family    = "sphincs256"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["blake256/hash.c", "blake512/hash.c", "chacha12/api.c", "chacha12/chacha.c", "chacha12/e/Makefile", "chacha12/e/chacha.c", "chacha12/e/ecrypt-sync.h", "cryptoint/LICENSE", "cryptoint/crypto_int16.h", "cryptoint/crypto_int32.h", "cryptoint/crypto_int64.h", "cryptoint/crypto_int8.h", "cryptoint/crypto_uint16.h", "cryptoint/crypto_uint32.h", "cryptoint/crypto_uint64.h", "cryptoint/crypto_uint8.h", "cryptoint/int16_optblocker.c", "cryptoint/int32_optblocker.c", "cryptoint/int64_optblocker.c", "cryptoint/int8_optblocker.c", "cryptoint/uint16_optblocker.c", "cryptoint/uint32_optblocker.c", "cryptoint/uint64_optblocker.c", "cryptoint/uint8_optblocker.c", "include/ecrypt-config.h", "include/ecrypt-machine.h", "include/ecrypt-portable.h", "include/estream-convert-api.h", "include/estream-functions.h", "ref/api.h", "ref/consts.c", "ref/hash.c", "ref/hash.h", "ref/horst.c", "ref/horst.h", "ref/params.h", "ref/permute.c", "ref/permute.h", "ref/prg.c", "ref/prg.h", "ref/sign.c", "ref/wots.c", "ref/wots.h", "ref/zerobytes.c", "ref/zerobytes.h", "LICENSE"] }
+# Original SPHINCS-256 (2015), SUPERCOP ref.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1056
+sk = 1088
+sig = { min = 1, max = 41000 }
+seed = 0
+ctx = 0

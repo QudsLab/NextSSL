@@ -1,0 +1,31 @@
+[package]
+name = "nextssl-algo-eaglesign3-r1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+zeroize.workspace = true
+nextssl-ossl-min = { path = "../../../../crates/nextssl-ossl-min" }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+
+[build-dependencies]
+nextssl-cbuild.workspace = true
+cc = "1"
+object = { version = "0.37", default-features = false, features = ["read_core", "std", "coff", "elf", "macho", "wasm"] }
+
+# Per-algo C wrapper: the only place besides nextssl-ffi allowed to use unsafe.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

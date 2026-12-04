@@ -1,0 +1,27 @@
+id        = "dstu4145-m163-pb-test"
+kind      = "sign"
+category  = "sign"
+family    = "dstu4145"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/specinfo-ua/UAPKI", commit = "1996c0fe56dbbc69f5b00d67784a5bc3033b57fe", license = "NOASSERTION", files = ["src/byte-array-internal.c", "src/byte-array.c", "src/byte-utils-internal.c", "src/dstu4145.c", "src/ec-cache.c", "src/ec-default-params.c", "src/ec-internal.c", "src/ec.c", "src/math-ec-point-internal.c", "src/math-ec-precomp-internal.c", "src/math-ec2m-internal.c", "src/math-ecp-internal.c", "src/math-gf2m-internal.c", "src/math-gfp-internal.c", "src/math-int-internal.c", "src/pthread-impl.c", "src/stacktrace.c", "src/word-internal.c", "LICENSE"] }
+
+# DSTU 4145-2002 (binary-field ECDSA variant), curve M163_PB_TEST (Annex B test curve: the only curve of the library with vectors). 163-bit field: NOT a production curve.
+# Signs/verifies the hash value H (32/48/64 bytes) given by the caller. Upstream drbg.c is not compiled; shim.c provides drbg_random() from the entropy callback.
+# pk = Qx||Qy (21+21 LE), sk = d (21 LE), sig = R||S (21+21). wasm32-unknown-unknown: compat-wasm/ pthread stubs (that target only).
+# KAT: Annex B example (verify-only). Source closure checked by name only (no compiler): upstream functions called but defined in uncompiled files: drbg_random only.
+# No vectors (see kat/kat.json). Not compiled or tested: files-only staging, no compiler.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 42
+sk = 21
+sig = { min = 42, max = 42 }
+seed = 0
+block = { min = 32, max = 64 }
+ctx = 0

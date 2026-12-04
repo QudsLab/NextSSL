@@ -1,0 +1,22 @@
+id        = "gui-312"
+kind      = "sign"
+category  = "sign"
+family    = "gui"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Gui.zip", sha256 = "23728387519ec2489ca666ac9512ca237e558289f43f8dcd7c93594762d6e7e1", license = "NOASSERTION", files = ["ref/api.h", "ref/blas.h", "ref/blas_config.h", "ref/gf16.h", "ref/gfext.h", "ref/gfext_config.h", "ref/gfext_poly_gf2.c", "ref/gfext_poly_gf2.h", "ref/gui.c", "ref/gui.h", "ref/gui_config.h", "ref/gui_sig.c", "ref/gui_sig.h", "ref/hash_len_config.h", "ref/hash_utils.c", "ref/hash_utils.h", "ref/mpkc.h", "ref/mpkc_config.h", "ref/prng_utils.c", "ref/prng_utils.h", "ref/rng.h", "ref/sign.c", "LICENSE"] }
+# Gui-312 (HFEv- multivariate signature), NIST round 1 reference. SHA-2 from nextssl-ossl-min.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1990045
+sk = 41755
+sig = { min = 1, max = 63 }
+seed = 0
+ctx = 0

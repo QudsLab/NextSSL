@@ -13,6 +13,7 @@ upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryp
 # Variant wired: crypto_sign/dilithium3 (sign). Other variants not wired: none.
 # no vectors replayed by the build check (untested, tier unverified). No .rsp/.kat file found for this row.
 # NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+# Fixed 2026-11-29: built with -DMODE=3 as the package Makefile does (before, no MODE define: config.h default MODE 3, i.e. the code was Dilithium3).
 [kat]
 files = ["kat/kat.json"]
 

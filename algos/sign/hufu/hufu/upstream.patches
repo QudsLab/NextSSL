@@ -1,0 +1,17 @@
+# Security patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: hufu-declare-randombytes
+why: Declaration for the randombytes() calls added by hufu-random-root-seed (sign.c does not
+why: include rng.h).
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/sign.c
+count: 1
+find: int crypto_sign_keypair(
+replace: int randombytes(unsigned char *x, unsigned long long xlen); int crypto_sign_keypair(
+patch: hufu-random-root-seed
+why: The submitted code fixes the root seed of key generation and of signing to the bytes 00..1f
+why: (the seed = NULL path is commented out), so every key pair is identical and all signing
+why: randomness is public. The root seed is now drawn from the caller's entropy source. A failed
+why: source zeroes the buffer and latches the failure, which the Rust glue returns as an error.
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/sign.c
+count: 2
+find: get_seed(32, &rng, seed);
+replace: if (randombytes(seed, 32) != 0) memset(seed, 0, 32); get_seed(32, &rng, seed);

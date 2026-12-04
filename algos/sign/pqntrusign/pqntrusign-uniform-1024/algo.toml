@@ -1,0 +1,24 @@
+id        = "pqntrusign-uniform-1024"
+kind      = "sign"
+category  = "sign"
+family    = "pqntrusign"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/pqNTRUSign.zip", sha256 = "35a2c77220e6b1f4ff337ed324e3adafd6ed842460f6bd1c327e0b27fd66078c", license = "NOASSERTION", files = ["pqNTRUsign/Reference_Implementation/Uniform-1024/api.h", "pqNTRUsign/Reference_Implementation/Uniform-1024/sign.c", "pqNTRUsign/Reference_Implementation/common/crypto_hash_sha512.c", "pqNTRUsign/Reference_Implementation/common/crypto_hash_sha512.h", "pqNTRUsign/Reference_Implementation/common/crypto_stream_salsa20.h", "pqNTRUsign/Reference_Implementation/common/fastrandombytes.c", "pqNTRUsign/Reference_Implementation/common/fastrandombytes.h", "pqNTRUsign/Reference_Implementation/common/packing.c", "pqNTRUsign/Reference_Implementation/common/packing.h", "pqNTRUsign/Reference_Implementation/common/param.c", "pqNTRUsign/Reference_Implementation/common/param.h", "pqNTRUsign/Reference_Implementation/common/poly.c", "pqNTRUsign/Reference_Implementation/common/poly.h", "pqNTRUsign/Reference_Implementation/common/pqNTRUSign.c", "pqNTRUsign/Reference_Implementation/common/pqNTRUSign.h", "pqNTRUsign/Reference_Implementation/common/rng.h", "pqNTRUsign/Reference_Implementation/common/shred.c", "pqNTRUsign/Reference_Implementation/common/shred.h", "pqNTRUsign/Reference_Implementation/common/crypto_stream.c", "pqNTRUsign/Reference_Implementation/common/DGS.c", "pqNTRUsign/Reference_Implementation/common/misc.c", "pqNTRUsign/Reference_Implementation/common/NTT.c", "pqNTRUsign/Reference_Implementation/common/NTT.h", "LICENSE"] }
+
+# Variant wired: pqNTRUsign/Reference_Implementation/Uniform-1024 (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 2065
+sk = 2604
+sig = { min = 1, max = 2065 }
+seed = 0
+ctx = 0

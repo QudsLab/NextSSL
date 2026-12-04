@@ -33,6 +33,8 @@ const PREFIX: &str = "nextssl__aimer_l1_param3_r1__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // Package Makefile builds this set with -D_AIMER_L=1 (aimer.h defaults to level 1).
+    b.define("_AIMER_L", Some("1"));
     // Plain `char` is unsigned on Linux ARM but signed on x86, Windows and Apple, where the
     // upstreams were written and tested (Khichidi-1's `char i; i >= 0` loop never ends unsigned).
     if !b.get_compiler().is_like_msvc() {

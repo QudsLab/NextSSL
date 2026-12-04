@@ -1,0 +1,25 @@
+id        = "mirith-hypercube-ib-short"
+kind      = "sign"
+category  = "sign"
+family    = "mirith"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip", sha256 = "4bf17715b5250e2b7ec8b7ad8f37bfe4ea49e97a1b1c38008e813c38d6e1cbf8", license = "NOASSERTION", files = ["mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/api.h", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/challenges.c", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/challenges.h", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/config.h", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/fips202.c", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/fips202.h", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/hash.c", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/hash.h", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/hash_types.h", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/matrix.c", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/matrix.h", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/packing.c", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/packing.h", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/params.h", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/prng.c", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/prng.h", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/random.h", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/seed_tree.c", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/seed_tree.h", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/sign.c", "mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short/sign.h", "LICENSE"] }
+
+# Variant wired: mirith_nist_submission-main/Reference_Implementation/mirith_hypercube_Ib_short (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# License file kept in upstream/. Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 144
+sk = 160
+sig = { min = 1, max = 6309 }
+seed = 0
+ctx = 0
+# OpenSSL calls in the reference code (openssl/evp) are served by compat/openssl/*.h (NextSSL glue) over liboqs' plain C SHA-2/SHA-3/AES copied verbatim under upstream/liboqs/ (MIT, commit 7bf154f1; ORIGIN.md there).

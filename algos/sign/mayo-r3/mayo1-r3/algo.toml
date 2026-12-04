@@ -1,0 +1,24 @@
+id        = "mayo1-r3"
+kind      = "sign"
+category  = "sign"
+family    = "mayo-r3"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/PQCMayo/MAYO-C", commit = "805d5705581810f0529f6ae0c398e3d83c3fec29", license = "Apache-2.0", files = ["LICENSE", "NOTICE", "include/mayo.h", "include/mayo_constants.h", "include/mem.h", "include/randombytes.h", "src/AVX2/arithmetic_common.h", "src/AVX2/echelon_form.h", "src/AVX2/echelon_form_loop.h", "src/AVX2/gfni_arithmetic.h", "src/AVX2/shuffle_arithmetic.h", "src/arithmetic.c", "src/arithmetic.h", "src/common/aes128ctr.c", "src/common/aes_c.c", "src/common/aes_ctr.h", "src/common/aes_neon.c", "src/common/debug_bench_tools.h", "src/common/fips202.c", "src/common/fips202.h", "src/common/mem.c", "src/common/randombytes_ctrdrbg.c", "src/common/randombytes_system.c", "src/generic/arithmetic_dynamic.h", "src/generic/arithmetic_fixed.h", "src/generic/echelon_form.h", "src/generic/ef_inner_loop.h", "src/generic/generic_arithmetic.h", "src/mayo.c", "src/mayo_1/api.c", "src/mayo_1/api.h", "src/mayo_2/api.c", "src/mayo_2/api.h", "src/mayo_3/api.c", "src/mayo_3/api.h", "src/mayo_5/api.c", "src/mayo_5/api.h", "src/neon/arithmetic_common.h", "src/neon/echelon_form.h", "src/neon/echelon_form_loop.h", "src/neon/shuffle_arithmetic.h", "src/params.c", "src/simple_arithmetic.h"] }
+
+# Variant wired: src/mayo_1 (sign). Other variants not wired: mayo_1, mayo_2, mayo_3, mayo_5 are separate crates; AVX2/neon not wired.
+# KAT: first 3 vectors of KAT/PQCsignKAT_24_MAYO_1.rsp (authors' own .rsp, same repository), replayed through kat/kat.json.
+# License file kept in upstream/. Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1456
+sk = 24
+sig = { min = 1, max = 464 }
+seed = 0
+ctx = 0

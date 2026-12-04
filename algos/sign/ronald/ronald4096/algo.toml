@@ -1,0 +1,22 @@
+id        = "ronald4096"
+kind      = "sign"
+category  = "sign"
+family    = "ronald"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION AND OpenSSL", files = ["LICENSE", "ossl/LICENSE", "ossl/crypto/bn/bn_add.c", "ossl/crypto/bn/bn_asm.c", "ossl/crypto/bn/bn_blind.c", "ossl/crypto/bn/bn_ctx.c", "ossl/crypto/bn/bn_div.c", "ossl/crypto/bn/bn_exp.c", "ossl/crypto/bn/bn_gcd.c", "ossl/crypto/bn/bn_lib.c", "ossl/crypto/bn/bn_mod.c", "ossl/crypto/bn/bn_mont.c", "ossl/crypto/bn/bn_mul.c", "ossl/crypto/bn/bn_prime.c", "ossl/crypto/bn/bn_rand.c", "ossl/crypto/bn/bn_recp.c", "ossl/crypto/bn/bn_shift.c", "ossl/crypto/bn/bn_sqr.c", "ossl/crypto/bn/bn_word.c", "ossl/crypto/internal_headers/bn_lcl.h", "ossl/crypto/internal_headers/bn_prime.h", "ossl/crypto/internal_headers/constant_time_locl.h", "ossl/crypto/internal_headers/md32_common.h", "ossl/crypto/internal_headers/rsaz_exp.h", "ossl/crypto/internal_headers/sparc_arch.h", "ossl/crypto/rsa/rsa_crpt.c", "ossl/crypto/rsa/rsa_depr.c", "ossl/crypto/rsa/rsa_eay.c", "ossl/crypto/rsa/rsa_gen.c", "ossl/crypto/rsa/rsa_lib.c", "ossl/crypto/rsa/rsa_none.c", "ossl/crypto/rsa/rsa_pk1.c", "ossl/crypto/rsa/rsa_ssl.c", "ossl/crypto/rsa/rsa_x931.c", "ossl/crypto/sha/sha256.c", "ossl/include/openssl/asn1.h", "ossl/include/openssl/bio.h", "ossl/include/openssl/bn.h", "ossl/include/openssl/buffer.h", "ossl/include/openssl/crypto.h", "ossl/include/openssl/dh.h", "ossl/include/openssl/dsa.h", "ossl/include/openssl/e_os2.h", "ossl/include/openssl/ebcdic.h", "ossl/include/openssl/ec.h", "ossl/include/openssl/ecdh.h", "ossl/include/openssl/ecdsa.h", "ossl/include/openssl/engine.h", "ossl/include/openssl/err.h", "ossl/include/openssl/evp.h", "ossl/include/openssl/lhash.h", "ossl/include/openssl/obj_mac.h", "ossl/include/openssl/objects.h", "ossl/include/openssl/opensslv.h", "ossl/include/openssl/ossl_typ.h", "ossl/include/openssl/pkcs7.h", "ossl/include/openssl/rand.h", "ossl/include/openssl/rsa.h", "ossl/include/openssl/safestack.h", "ossl/include/openssl/sha.h", "ossl/include/openssl/stack.h", "ossl/include/openssl/symhacks.h", "ossl/include/openssl/ui.h", "ossl/include/openssl/x509.h", "ossl/include/openssl/x509_vfy.h", "ronald/api.h", "ronald/keypair.c", "ronald/shortmessagesigned.c", "ronald/signedshortmessage.c", "ronald/sizes.h", "ronald/useshort.c"] }
+# 4096-bit RSA with public exponent 3 and message recovery (SUPERCOP ronald); RSA, BIGNUM and SHA-256 of OpenSSL 1.0.2.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 512
+sk = 4096
+sig = { min = 512, max = 4294967295 }
+seed = 0
+ctx = 0

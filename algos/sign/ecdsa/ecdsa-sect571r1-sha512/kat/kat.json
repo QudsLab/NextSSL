@@ -1,0 +1,5 @@
+{
+ "algorithm": "ecdsa-sect571r1-sha512",
+ "vectors": [],
+ "note": "NIST CAVP ECDSA vectors not fetched yet"
+}

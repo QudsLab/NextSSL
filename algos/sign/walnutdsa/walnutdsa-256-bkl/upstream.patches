@@ -1,0 +1,19 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: walnut-level-256
+why: api.h defaults the security level to 128; this crate builds the 256-bit set.
+file: upstream/ref/api.h
+count: 1
+find: #define WALNUT_SECURITY_LEVEL                   128
+replace: #define WALNUT_SECURITY_LEVEL                   256
+patch: walnut-vla-pdc
+why: reverse_product_of_disjoint_cycles() declares a variable length array of length 0 for an empty cycle list (undefined behaviour); one extra byte, never read.
+file: upstream/ref/ae_lib.c
+count: 1
+find: uint8_t pdc_local[*length];
+replace: uint8_t pdc_local[*length + 1];
+patch: walnut-vla-message
+why: Verification declares a zero-length variable length array for an empty message (undefined behaviour); one extra byte, never read.
+file: upstream/ref/ae_crypto.c
+count: 1
+find: uint8_t message[message_length];
+replace: uint8_t message[message_length + 1];

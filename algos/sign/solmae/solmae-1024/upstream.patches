@@ -1,0 +1,28 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: solmae-keygen-no-x86intrin
+why: keygen.c includes <x86intrin.h> but uses no intrinsic (the AVX2 code is only in fft.c/rng.c behind FALCON_AVX2, which is 0 here); the header does not exist on arm/wasm.
+file: upstream/src/keygen.c
+count: 1
+find: #include <x86intrin.h>
+replace: /* nextssl: <x86intrin.h> unused */
+patch: solmae-normaldist-no-x86intrin
+why: (see solmae-keygen-no-x86intrin) same unused include in normaldist.c.
+file: upstream/src/normaldist.c
+count: 1
+find: #include <x86intrin.h>
+replace: /* nextssl: <x86intrin.h> unused */
+patch: solmae-keygen-pow2m64-constant
+why: keygen.c initialises a `static const double` with pow(2, -64). GCC folds pow() of constants at compile time, so the
+why: initializer is a constant there; clang and MSVC do not fold it and reject it (C2099 / 'initializer element is not a
+why: compile-time constant'). The patch writes the same value as a literal: 2^-64 is a power of two, so the 17-digit
+why: decimal is exactly the double GCC computes.
+file: upstream/src/keygen.c
+count: 1
+find: static const double pow2m64 = pow(2, -64);
+replace: static const double pow2m64 = 5.4210108624275222e-20; /* 2^-64 */
+patch: zf-paste
+why: Zf(name) expanded name before pasting, so a renamed plain symbol leaked into the falcon_inner_ names
+file: upstream/include/inner.h
+count: 1
+find: #define Zf(name)             Zf_(FALCON_PREFIX, name)
+replace: #define Zf(name)             falcon_inner_ ## name

@@ -1,0 +1,14 @@
+{
+ "algorithm": "libecc-ecosdsa-secp521r1-sha512",
+ "source": "libecc src/tests/ec_self_tests_core.h (ECOSDSA-SHA512/secp521r1)",
+ "independence": "same-author (libecc's own self-test vectors); pk derived by libecc from the published private scalar",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "libecc-selftest-0",
+   "pk_hex": "017ea2d36992de6c27ea27fb1741f4ea7d608477bdac9c850f5f7c599582b5ed972e4a4a0b94b2ca5629170f132ba6f22c850db8791a0494d9dd80cdab706cc656c901ee6feb432bc3edefbf9e0c819a2eb31550087a2929f586645d877ec2726bd06b91985ea75e3f6d075766b44dc1056987ed220adcd56942eb110bf449702b4b5543",
+   "msg_hex": "616263",
+   "sig_hex": "bd54e8d7271ccc1e0addc3338a99eb945e654018056faf7ec76c0aa6b4d2628900e05c052495a0917d808514d91e4142c5ae53062431e231058db5192e3590e300527bab84c9af15cfa7d92529dc15d21745ee048891f5e06a0665e5cb162e622a0a62c31223cc216d8ffec33acddde50d58efe387893a5cbce2ea076e3b7ce79500"
+  }
+ ]
+}

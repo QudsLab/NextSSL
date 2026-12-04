@@ -1,0 +1,22 @@
+id        = "qruov-r1-qruov5q7l10v1490m190aes"
+kind      = "sign"
+category  = "sign"
+family    = "qruov"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/qr-uov-submission-r1.zip", sha256 = "f650ac9ef30ddba9109c26b535a5724098b429e52e60c2ee9eb80593d14a5289", license = "NOASSERTION", files = ["ref/Fql.c", "ref/Fql.h", "ref/License", "ref/PQCgenKAT_sign.c", "ref/api_h_gen.c", "ref/matrix.c", "ref/matrix.h", "ref/mgf.c", "ref/mgf.h", "ref/qruov.c", "ref/qruov.h", "ref/qruov_config_h_gen.c", "ref/qruov_misc.h", "ref/refcount.h", "ref/rng.c", "ref/rng.h", "ref/sign.c", "LICENSE"] }
+# QR-UOV round 1, Reference_Implementation/ref, set qruov5q7L10v1490m190, PRG aes: OpenSSL EVP via the shared nextssl-ossl-min crate; qruov_config.h/api.h in compat/ replace the generated ones. sizes: the package KAT lengths.
+# KAT: one verify-only vector. Upstream keeps a static P3 buffer: the glue serialises calls with a mutex. Tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 135439
+sk = 128
+sig = 662
+seed = 0
+ctx = 0

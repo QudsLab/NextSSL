@@ -1,0 +1,25 @@
+id        = "falcon512-r2"
+kind      = "sign"
+category  = "sign"
+family    = "falcon-r2"
+aliases   = ["falcon512-r1"]
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/Falcon-Round2.zip", sha256 = "8d12605f7be624559404644dbda83c2fdcf17c685ff4336964ab1bc2cbf40208", license = "NOASSERTION", files = ["falcon512/api.h", "falcon512/falcon-enc.c", "falcon512/falcon-fft.c", "falcon512/falcon-keygen.c", "falcon512/falcon-sign.c", "falcon512/falcon-vrfy.c", "falcon512/falcon.h", "falcon512/fpr-double.h", "falcon512/frng.c", "falcon512/internal.h", "falcon512/nist.c", "falcon512/shake.c", "falcon512/shake.h", "LICENSE"] }
+
+# Variant wired: falcon512 (sign). Other variants not wired: none.
+# no vectors replayed by the build check (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+# Merged 2026-11-29: the crate `falcon512-r1` carried byte-identical upstream code and glue; its id is an alias here.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 897
+sk = 4097
+sig = { min = 1, max = 690 }
+seed = 0
+ctx = 0

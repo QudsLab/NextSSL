@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: array-params-signatureofshorthash
+why: clang-cl mangles an array parameter as a const pointer (Q) while usehash.cpp declares a plain pointer (P): the two never meet at link; the same parameters as pointers (an array parameter is one)
+file: upstream/ref/rainbow-test.cpp
+count: 1
+find: int signatureofshorthash(<<NL>>  unsigned char sm[SIGNATURE_BYTES],unsigned long long *smlen,<<NL>>  const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>  const unsigned char sk[SECRETKEY_BYTES],const unsigned long long sklen <<NL>>)<<NL>>
+replace: int signatureofshorthash(<<NL>>  unsigned char *sm,unsigned long long *smlen,<<NL>>  const unsigned char *m,const unsigned long long mlen,<<NL>>  const unsigned char *sk,const unsigned long long sklen <<NL>>)<<NL>>
+patch: array-params-verification
+why: clang-cl mangles an array parameter as a const pointer (Q) while usehash.cpp declares a plain pointer (P): the two never meet at link; the same parameters as pointers (an array parameter is one)
+file: upstream/ref/rainbow-test.cpp
+count: 1
+find: int verification(<<NL>>    const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>    const unsigned char sm[SIGNATURE_BYTES],const unsigned long long smlen,<<NL>>    const unsigned char pk[PUBLICKEY_BYTES],const unsigned long long pklen )<<NL>>
+replace: int verification(<<NL>>    const unsigned char *m,const unsigned long long mlen,<<NL>>    const unsigned char *sm,const unsigned long long smlen,<<NL>>    const unsigned char *pk,const unsigned long long pklen )<<NL>>

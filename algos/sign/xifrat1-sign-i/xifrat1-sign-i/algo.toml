@@ -1,0 +1,25 @@
+id        = "xifrat1-sign-i"
+kind      = "sign"
+category  = "sign"
+family    = "xifrat1-sign-i"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Xifrat-submission.zip", sha256 = "a75b8c31ba45fc9005fbef402f26dd016c8d97e4870e99c2b7ea7a52ce8f6979", license = "NOASSERTION", files = ["Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/api.h", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/common.h", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/endian.c", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/endian.h", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/keccak-f-1600.c", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/keccak.c.h", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/keccak.h", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/mysuitea-common.h", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/rijndael.c", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/rijndael.h", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/rng.h", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/shake.c", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/shake.h", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/sign.c", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/sponge.c", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/sponge.h", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/xifrat-funcs.c", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/xifrat-funcs.h", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/xifrat-sign.c", "Xifrat-NIST-Submission-2023-05-16/Reference_Implementation/xifrat-sign.h", "LICENSE"] }
+
+# Variant wired: Xifrat-NIST-Submission-2023-05-16/Reference_Implementation (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 288
+sk = 480
+sig = { min = 1, max = 96 }
+seed = 0
+ctx = 0
+# Sizes were evaluated by compiling api.h with the host clang (Windows x86_64) plus the Makefile -D flags (run_sizes.py); recheck on Linux at build time.

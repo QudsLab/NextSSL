@@ -1,0 +1,24 @@
+id        = "prov3-r1"
+kind      = "sign"
+category  = "sign"
+family    = "prov-r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/PROV-submission-noKAT.zip", sha256 = "43a3e6d73fe4f72990444e080b6c07550b2bf5e23d9a24c0a3d161e94e863acd", license = "MIT", files = ["prov3/SHAKE/hash.c", "prov3/SHAKE/hash.h", "prov3/SHAKE/sha3/KeccakHash.c", "prov3/SHAKE/sha3/KeccakHash.h", "prov3/SHAKE/sha3/KeccakP-1600-SnP.h", "prov3/SHAKE/sha3/KeccakP-1600-reference.c", "prov3/SHAKE/sha3/KeccakSponge-common.h", "prov3/SHAKE/sha3/KeccakSponge.inc", "prov3/SHAKE/sha3/KeccakSpongeWidth1600.c", "prov3/SHAKE/sha3/KeccakSpongeWidth1600.h", "prov3/SHAKE/sha3/align.h", "prov3/SHAKE/sha3/brg_endian.h", "prov3/api.c", "prov3/api.h", "prov3/field.c", "prov3/field.h", "prov3/matrix.c", "prov3/matrix.h", "prov3/prov.c", "prov3/prov.h", "prov3/rng.h", "LICENSE"] }
+
+# Variant wired: prov3 (sign). Other variants not wired: none.
+# no vectors in kat/kat.json: no unique rsp (0 candidates with matching pk/sk sizes, 0 named).
+# License file kept in upstream/ (SPDX MIT identified from its text). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 524192
+sk = 1597568
+sig = { min = 1, max = 304 }
+seed = 0
+ctx = 0

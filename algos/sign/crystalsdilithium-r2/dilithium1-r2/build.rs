@@ -26,6 +26,8 @@ const PREFIX: &str = "nextssl__dilithium1_r2__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // The package Makefile builds this parameter set with -DMODE=1 (config.h defaults to MODE 3).
+    b.define("MODE", Some("1"));
     // Plain `char` is unsigned on Linux ARM but signed on x86, Windows and Apple, where the
     // upstreams were written and tested (Khichidi-1's `char i; i >= 0` loop never ends unsigned).
     if !b.get_compiler().is_like_msvc() {

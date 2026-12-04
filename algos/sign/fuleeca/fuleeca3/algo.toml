@@ -1,0 +1,25 @@
+id        = "fuleeca3"
+kind      = "sign"
+category  = "sign"
+family    = "fuleeca"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/FuLeeca-submission.zip", sha256 = "b4dc985c5175b9c3cf55fd0e3d3cc3c4b76dc4648d0778888e4a80ee4cbc1bc8", license = "NOASSERTION", files = ["Submission_Package/Reference_Implementation/FuLeeca3/api.h", "Submission_Package/Reference_Implementation/FuLeeca3/coeff.c", "Submission_Package/Reference_Implementation/FuLeeca3/coeff.h", "Submission_Package/Reference_Implementation/FuLeeca3/config.h", "Submission_Package/Reference_Implementation/FuLeeca3/encode.c", "Submission_Package/Reference_Implementation/FuLeeca3/encode.h", "Submission_Package/Reference_Implementation/FuLeeca3/fips202.c", "Submission_Package/Reference_Implementation/FuLeeca3/fips202.h", "Submission_Package/Reference_Implementation/FuLeeca3/params.h", "Submission_Package/Reference_Implementation/FuLeeca3/poly.c", "Submission_Package/Reference_Implementation/FuLeeca3/poly.h", "Submission_Package/Reference_Implementation/FuLeeca3/randombytes.h", "Submission_Package/Reference_Implementation/FuLeeca3/rng.h", "Submission_Package/Reference_Implementation/FuLeeca3/sign.c", "Submission_Package/Reference_Implementation/FuLeeca3/sign.h", "Submission_Package/Reference_Implementation/FuLeeca3/utils.c", "Submission_Package/Reference_Implementation/FuLeeca3/utils.h", "LICENSE"] }
+
+# Variant wired: Submission_Package/Reference_Implementation/FuLeeca3 (sign). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+# Sizes corrected 2026-11-29 to the upstream api.h values (scan_api_sizes.py); the generator had copied another variant's sizes.
+[sizes]
+pk = 1982
+sk = 3964
+sig = { min = 1, max = 1620 }
+seed = 0
+ctx = 0

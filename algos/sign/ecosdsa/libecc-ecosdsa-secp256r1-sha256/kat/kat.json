@@ -1,0 +1,14 @@
+{
+ "algorithm": "libecc-ecosdsa-secp256r1-sha256",
+ "source": "libecc src/tests/ec_self_tests_core.h (ECOSDSA-SHA256/secp256r1)",
+ "independence": "same-author (libecc's own self-test vectors); pk derived by libecc from the published private scalar",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "libecc-selftest-0",
+   "pk_hex": "09b58b88323c52d1080aa525c89e8e12c6f40fcb014640fa88081ed9e9352de75ccbbd189538516238b0b0b28acb5f0b5e27217c3a9872421219de0aeebf1080",
+   "msg_hex": "616263",
+   "sig_hex": "d7fb8135d8ea45e8fb3c9059f146e2630ef4bd51c4006a92edb4c8b0849963fbb46d1525379e02e232d97928265b7254ea2ed97813454388c1a08f62dccd70b3"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+id        = "redgemss192"
+kind      = "sign"
+category  = "sign"
+family    = "redgemss192"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION AND LGPL-2.1-or-later AND CC0-1.0", files = ["ref/KAT_int.c", "ref/KAT_int.h", "ref/add.h", "ref/api.h", "ref/arch.h", "ref/bit.c", "ref/bit.h", "ref/chooseRootHFE.cpp", "ref/chooseRootHFE.hpp", "ref/config_HFE.h", "ref/config_gf2n.h", "ref/convMQS_gf2.c", "ref/convMQS_gf2.h", "ref/convNTL.cpp", "ref/convNTL.hpp", "ref/evalMQnocst_gf2.c", "ref/evalMQnocst_gf2.h", "ref/evaluateMQS.cpp", "ref/evaluateMQS.hpp", "ref/genHFEtab.cpp", "ref/genHFEtab.hpp", "ref/genSecretMQS.cpp", "ref/genSecretMQS.hpp", "ref/init.h", "ref/printgf2x.c", "ref/printgf2x.h", "ref/sign.c", "ref/signHFE.cpp", "ref/signHFE.hpp", "ref/sign_keypairHFE.cpp", "ref/sign_keypairHFE.hpp", "ref/sign_openHFE.c", "ref/sign_openHFE.h", "ref/types_HFE.h", "xkcp/lib/common/SnP-common.h", "xkcp/lib/common/align.h", "xkcp/lib/common/brg_endian.h", "xkcp/lib/high/Keccak/FIPS202/SimpleFIPS202.c", "xkcp/lib/high/Keccak/FIPS202/SimpleFIPS202.h", "xkcp/lib/high/Keccak/KeccakSponge.c", "xkcp/lib/high/Keccak/KeccakSponge.h", "xkcp/lib/high/Keccak/KeccakSponge.inc", "xkcp/lib/low/KeccakP-1600/ref-32bits/KeccakP-1600-SnP.h", "xkcp/lib/low/KeccakP-1600/ref-64bits/KeccakP-1600-SnP.h", "xkcp/lib/low/KeccakP-1600/ref-64bits/KeccakP-1600-reference.c", "LICENSE"] }
+# RedGeMSS (first SUPERCOP version, ref). Broken by the MinRank attacks on HFEv- (2020). NTL from crates/nextssl-ntl; SHAKE: XKCP commit d789b57c26dd7d5f628f7527c2bd006bc33b6a93.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1359584
+sk = 40760
+sig = { min = 1, max = 55 }
+seed = 0
+ctx = 0

@@ -1,0 +1,19 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: fslwe-aux-include-aux
+why: aux.h is stored as fslwe_aux.h (`aux` is a reserved device name on Windows; git there cannot store it)
+file: upstream/ref/fslwe_aux.cpp
+count: 1
+find: #include "aux.h"
+replace: #include "fslwe_aux.h"
+patch: fslwe-aux-include-sign
+why: aux.h is stored as fslwe_aux.h (`aux` is a reserved device name on Windows; git there cannot store it)
+file: upstream/ref/fs_lwe_sign.cpp
+count: 1
+find: #include "aux.h"
+replace: #include "fslwe_aux.h"
+patch: fslwe-aux-include-header
+why: aux.h is stored as fslwe_aux.h (`aux` is a reserved device name on Windows; git there cannot store it)
+file: upstream/ref/fs_lwe_sign.h
+count: 1
+find: #include "aux.h"
+replace: #include "fslwe_aux.h"

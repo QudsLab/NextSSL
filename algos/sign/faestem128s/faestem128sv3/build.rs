@@ -1,0 +1,261 @@
+//! Generated wiring. Compiles the verbatim PQClean sources in two passes: pass 1 finds every
+//! global symbol the C code defines, pass 2 force-includes a header that renames each of them to
+//! `nextssl__faestem128sv3__<name>` (no two upstreams can collide). `NEXTSSL_C_SANITIZE=1` adds ASan/UBSan(trap).
+use std::collections::BTreeSet;
+use std::io::Write;
+use std::path::PathBuf;
+
+const SOURCES: &[&str] = &[
+    "upstream/ref/aes.c",
+    "upstream/ref/bavc.c",
+    "upstream/ref/compat.c",
+    "upstream/ref/cpu.c",
+    "upstream/ref/crypto_sign.c",
+    "upstream/ref/faest_aes_128.c",
+    "upstream/ref/faest_aes_192.c",
+    "upstream/ref/faest_aes_256.c",
+    "upstream/ref/faest_em_128s.c",
+    "upstream/ref/faest_impl.c",
+    "upstream/ref/fields.c",
+    "upstream/ref/instances.c",
+    "upstream/ref/owf.c",
+    "upstream/ref/random_oracle.c",
+    "upstream/ref/randomness.c",
+    "upstream/ref/universal_hashing.c",
+    "upstream/ref/utils.c",
+    "upstream/ref/vole.c",
+    "upstream/xkcp/KeccakHash.c",
+    "upstream/xkcp/SimpleFIPS202.c",
+    "upstream/xkcp/KeccakSponge.c",
+    "upstream/xkcp/KeccakP-1600-opt64.c",
+    "shim.c",
+];
+const INCLUDES: &[&str] = &["upstream/ref", "upstream/xkcp", "compat/xkcp", "compat"];
+const PREFIX: &str = "nextssl__faestem128sv3__";
+
+fn base() -> cc::Build {
+    let mut b = cc::Build::new();
+    // The upstream needs GNU C (variable-length arrays, __int128 or asm), which cl.exe cannot compile. On MSVC
+    // targets it is compiled with clang-cl instead: same ABI and object format, linked by link.exe.
+    if b.get_compiler().is_like_msvc() {
+        b.compiler(clang_cl());
+        // cl.exe merges C tentative definitions (common symbols); clang-cl defaults to -fno-common.
+        b.flag("/clang:-fcommon");
+    }
+    // faest_*.c calls memcpy/memset without <string.h> (x86 builds got it through the intrinsics
+    // headers); include it for every non-MSVC target.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-include").flag("string.h");
+    }
+    // FAEST randomness.c: take the NIST/SUPERCOP `randombytes` path (served by shim.c from the
+    // caller's EntropySource) instead of reading the OS generator (getrandom, /dev/urandom, ...).
+    b.define("HAVE_RANDOMBYTES", None);
+    // Static library: without FAEST_STATIC faest_defines.h marks the API __declspec(dllimport) on
+    // Windows and the MSVC link fails.
+    b.define("FAEST_STATIC", None);
+    b.warnings(false).opt_level(2);
+
+    // Force-included preamble: scheme macros upstream's own build passes on the command line, plus (MSVC only) a no-op
+    // `__attribute__` (GNU annotations carry no semantics for the portable C; cl.exe cannot take a function-like macro with /D).
+    let mut pre = String::from("");
+    let msvc = b.get_compiler().is_like_msvc();
+    if msvc && !b.get_compiler().is_like_clang_cl() {
+        pre.push_str("#define __attribute__(x)\n");
+    }
+    if !pre.is_empty() {
+        let h = PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("nextssl_pre.h");
+        std::fs::write(&h, pre).unwrap();
+        if msvc {
+            b.flag(format!("/FI{}", h.display()));
+        } else {
+            b.flag("-include").flag(h.to_str().unwrap());
+        }
+    }
+    // NS-FIX cpu-builtins: the compiler-rt CPU detection symbols do not exist for link.exe; use the portable code.
+    if b.get_compiler().is_like_clang_cl() {
+        b.flag("/clang:-D__builtin_cpu_supports(x)=0");
+        b.flag("/clang:-D__builtin_cpu_init()=((void)0)");
+    }
+    // NS-FIX bcrypt: the upstream references Windows CNG (BCrypt*) on Windows.
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
+        nextssl_cbuild::directive!("cargo:rustc-link-lib=bcrypt");
+    }
+    for i in INCLUDES {
+        b.include(i);
+    }
+    for s in SOURCES {
+        b.file(s);
+    }
+    if std::env::var("NEXTSSL_C_SANITIZE").is_ok_and(|v| v == "1") {
+        b.flag("-fsanitize=address,undefined")
+            .flag("-fsanitize-trap=undefined")
+            .flag("-fno-omit-frame-pointer")
+            .flag("-g")
+            .opt_level(1);
+    }
+    b
+}
+
+/// Names the compiler, sanitizers or linker define in an object; never renamed. Every other
+/// global (including upstream names that start with `__`) gets the per-algorithm prefix.
+fn toolchain_name(n: &str) -> bool {
+    const P: &[&str] = &[
+        "__asan",
+        // ASan module globals (three underscores, e.g. ___asan_globals_registered).
+        "___asan",
+        "__odr_asan",
+        "__ubsan",
+        "__sancov",
+        "__llvm",
+        "__prof",
+        "__covrec",
+        "__gcov",
+        "__imp_",
+        "__start_",
+        "__stop_",
+        "__cxa",
+        "__gxx",
+        "__clang",
+        "__emutls",
+        "__tls",
+        // MSVC auto-vectorizer flag (COMDAT, merged by the linker; emitted only at -O2).
+        "__isa_available",
+    ];
+    P.iter().any(|p| n.starts_with(p))
+}
+
+fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
+    use object::{Architecture, BinaryFormat, Object, ObjectSymbol, SymbolKind};
+    let mut out = BTreeSet::new();
+    for o in objs {
+        let data = std::fs::read(o).expect("read object");
+        let f = object::File::parse(&*data).expect("parse object");
+        let strip = f.format() == BinaryFormat::MachO
+            || (f.format() == BinaryFormat::Coff && f.architecture() == Architecture::I386);
+        for s in f.symbols() {
+            if (s.is_undefined() && s.address() == 0) || !s.is_global() {
+                continue;
+            }
+            if !matches!(
+                s.kind(),
+                SymbolKind::Text | SymbolKind::Data | SymbolKind::Tls | SymbolKind::Unknown
+            ) {
+                continue;
+            }
+            let Ok(mut n) = s.name() else { continue };
+            if strip {
+                n = n.strip_prefix('_').unwrap_or(n);
+            }
+            let ok = !n.is_empty()
+                && !toolchain_name(n)
+                && !n.starts_with("nextssl__")
+                && n != "_fltused"
+                && n.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
+                && !n.as_bytes()[0].is_ascii_digit();
+            if ok {
+                out.insert(n.to_string());
+            }
+        }
+    }
+    out
+}
+
+fn main() {
+    let out = PathBuf::from(std::env::var("OUT_DIR").unwrap());
+    let mut probe = base();
+    probe.out_dir(out.join("probe"));
+    std::fs::create_dir_all(out.join("probe")).unwrap();
+    let objs = probe.compile_intermediates();
+    let syms = defined_symbols(&objs);
+    let hdr = out.join("nextssl_prefix.h");
+    let mut f = std::fs::File::create(&hdr).unwrap();
+    for s in &syms {
+        writeln!(f, "#define {s} {PREFIX}{s}").unwrap();
+    }
+    drop(f);
+    let mut b = base();
+    if b.get_compiler().is_like_msvc() {
+        b.flag(format!("/FI{}", hdr.display()));
+    } else {
+        b.flag("-include").flag(hdr.to_str().unwrap());
+    }
+    link_shared(&mut b, "nextssl_faestem128sv3", false);
+    println!("cargo:rerun-if-env-changed=NEXTSSL_C_SANITIZE");
+    if std::path::Path::new("upstream").exists() {
+        println!("cargo:rerun-if-changed=upstream");
+    }
+    if std::path::Path::new("shim.c").exists() {
+        println!("cargo:rerun-if-changed=shim.c");
+    }
+    println!("cargo:rerun-if-changed=build.rs");
+}
+
+fn clang_cl() -> PathBuf {
+    nextssl_cbuild::directive!("cargo:rerun-if-env-changed=NEXTSSL_CLANG_CL");
+    if let Some(p) = std::env::var_os("NEXTSSL_CLANG_CL") {
+        return PathBuf::from(p);
+    }
+    let mut dirs: Vec<PathBuf> = std::env::var_os("PATH")
+        .map(|p| std::env::split_paths(&p).collect())
+        .unwrap_or_default();
+    dirs.push(PathBuf::from(r"C:\Program Files\LLVM\bin"));
+    for d in dirs {
+        let c = d.join("clang-cl.exe");
+        if c.is_file() {
+            return c;
+        }
+    }
+    panic!(
+        "this algorithm's C upstream needs clang-cl on MSVC targets (GNU C: variable-length arrays, __int128 or inline asm): \
+         install LLVM or set NEXTSSL_CLANG_CL to clang-cl.exe"
+    );
+}
+
+// BEGIN SHARED LINK (cargo xtask build-link)
+// Compiles `b`, then publishes the static library into one directory shared by every C-backed
+// algorithm (see xtask/src/buildlink.rs). The library is renamed `<lib>_<hash>` so names stay unique.
+fn link_shared(b: &mut cc::Build, lib: &str, cpp: bool) {
+    let out = std::path::PathBuf::from(std::env::var("OUT_DIR").expect("OUT_DIR"));
+    b.cargo_metadata(false).compile(lib);
+    let msvc = b.get_compiler().is_like_msvc();
+    let pkg_dir = out.parent().expect("OUT_DIR has a parent");
+    let tag = pkg_dir
+        .file_name()
+        .and_then(|n| n.to_str())
+        .and_then(|n| n.rsplit('-').next())
+        .unwrap_or("0");
+    let shared = pkg_dir.parent().expect("build dir").join("nextssl-c-libs");
+    std::fs::create_dir_all(&shared).expect("create shared lib dir");
+    let uniq = format!("{lib}_{tag}");
+    let file = |n: &str| {
+        if msvc {
+            format!("{n}.lib")
+        } else {
+            format!("lib{n}.a")
+        }
+    };
+    let tmp = shared.join(format!("{}.tmp", file(&uniq)));
+    std::fs::copy(out.join(file(lib)), &tmp).expect("copy static library");
+    std::fs::rename(&tmp, shared.join(file(&uniq))).expect("publish static library");
+    println!("cargo:rustc-link-search=native={}", shared.display());
+    println!("cargo:rustc-link-lib=static={uniq}");
+    println!("cargo:rerun-if-env-changed=CC");
+    println!("cargo:rerun-if-env-changed=CFLAGS");
+    if cpp {
+        let env = std::env::var("CARGO_CFG_TARGET_ENV").unwrap_or_default();
+        let os = std::env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
+        let std_lib = std::env::var("CXXSTDLIB").ok().unwrap_or_else(|| {
+            match os.as_str() {
+                _ if env == "msvc" => "",
+                "macos" | "ios" | "tvos" | "watchos" | "freebsd" | "openbsd" | "android"
+                | "wasi" | "emscripten" => "c++",
+                _ => "stdc++",
+            }
+            .to_string()
+        });
+        if !std_lib.is_empty() {
+            println!("cargo:rustc-link-lib={std_lib}");
+        }
+    }
+}
+// END SHARED LINK

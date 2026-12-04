@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: alteq-rng-decl
+why: randombytes is the caller's entropy (shim.c): the header declares its signature.
+file: upstream/ref/aes/aes256.h
+count: 1
+find: randombytes(uint8_t *x, size_t xlen);
+replace: randombytes(unsigned char *x, unsigned long long xlen);
+patch: alteq-rng-def
+why: the AES-CTR DRBG version of randombytes of this file is not used.
+file: upstream/ref/aes/aes256.c
+count: 1
+find: randombytes(uint8_t *x, size_t xlen)
+replace: ns_unused_randombytes(uint8_t *x, size_t xlen)

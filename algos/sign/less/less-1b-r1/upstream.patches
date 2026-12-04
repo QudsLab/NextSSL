@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: randombytes
+why: the header defines randombytes() over a global test state; the caller's entropy source is used instead
+file: upstream/ref/include/rng.h
+count: 1
+find: void randombytes(unsigned char *x,
+replace: void ns_unused_less_randombytes(unsigned char *x,

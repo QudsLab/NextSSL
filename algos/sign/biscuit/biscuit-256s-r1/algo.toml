@@ -1,0 +1,22 @@
+id        = "biscuit-256s-r1"
+kind      = "sign"
+category  = "sign"
+family    = "biscuit"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Biscuit-submission.zip", sha256 = "0201c61809d22269d04ce7902551c6bfe20ec07b048ee9c6fb0b29ff6ef26751", license = "NOASSERTION", files = ["ref/api.c", "ref/api.h", "ref/batch_tools.c", "ref/batch_tools.h", "ref/biscuit.h", "ref/biscuit_mq_ref.c", "ref/params.h", "ref/params_biscuit.h", "ref/params_instance.h", "ref/params_mpcith.h", "ref/params_posso.h", "ref/rng.c", "ref/rng.h", "ref/sha3/KeccakHash.c", "ref/sha3/KeccakHash.h", "ref/sha3/KeccakSponge.c", "ref/sha3/KeccakSponge.h", "ref/sha3/KeccakSponge.inc", "ref/sha3/align.h", "ref/sha3/config.h", "ref/sha3/generic64/KeccakP-1600-64.macros", "ref/sha3/generic64/KeccakP-1600-SnP.h", "ref/sha3/generic64/KeccakP-1600-opt64-config.h", "ref/sha3/generic64/KeccakP-1600-opt64.c", "ref/sha3/generic64/KeccakP-1600-unrolling.macros", "ref/sha3/generic64/SnP-Relaned.h", "ref/sha3/generic64/brg_endian.h", "ref/utils.c", "ref/utils.h", "LICENSE"] }
+# Biscuit biscuit256s (NIST additional signatures round 1)
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 93
+sk = 212
+sig = { min = 1, max = 20192 }
+seed = 0
+ctx = 0

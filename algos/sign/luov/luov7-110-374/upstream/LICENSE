@@ -1,0 +1,5 @@
+NextSSL placeholder (NOT the upstream license text).
+The LUOV repository (WardBeullens/LUOV) contains no license file.
+Manifest license field: NOASSERTION (owner policy 2026-11-29: code without a license is imported as NOASSERTION).
+The bundled XKCP files are CC0 / public domain except lib/common/brg_endian.h (BSD 3-clause, Brian Gladman); see upstream/XKCP/LICENSE and README.markdown.
+Replace with the real terms before release.

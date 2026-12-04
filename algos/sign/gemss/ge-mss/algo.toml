@@ -1,0 +1,25 @@
+id        = "ge-mss"
+kind      = "sign"
+category  = "sign"
+family    = "gemss"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["xkcp/Phases.h", "xkcp/SP800-185.c", "xkcp/SP800-185.h", "xkcp/SP800-185.inc", "gemss128/ITMIA_addchains.h", "gemss128/KAT_int.c", "gemss128/KAT_int.h", "gemss128/MQS_gf2.h", "gemss128/MQ_gf2.h", "gemss128/add_gf2nx.h", "gemss128/add_gf2x.h", "gemss128/api.h", "gemss128/arch.h", "gemss128/arith_gf2n.c", "gemss128/arith_gf2n.h", "gemss128/bit.h", "gemss128/boolean.h", "gemss128/changeVariablesMQS_gf2.c", "gemss128/changeVariablesMQS_gf2.h", "gemss128/choice_crypto.h", "gemss128/chooseRootHFE_gf2nx.c", "gemss128/chooseRootHFE_gf2nx.h", "gemss128/config_HFE.h", "gemss128/config_gf2n.h", "gemss128/convMQS_gf2.c", "gemss128/convMQS_gf2.h", "gemss128/conv_gf2nx.c", "gemss128/conv_gf2nx.h", "gemss128/debug.h", "gemss128/determinantn_gf2.c", "gemss128/determinantn_gf2.h", "gemss128/determinantnv_gf2.c", "gemss128/determinantnv_gf2.h", "gemss128/div_gf2nx.c", "gemss128/div_gf2nx.h", "gemss128/dotProduct_gf2.h", "gemss128/dotProduct_gf2n.c", "gemss128/dotProduct_gf2n.h", "gemss128/evalMQS_gf2.c", "gemss128/evalMQS_gf2.h", "gemss128/evalMQShybrid_gf2.c", "gemss128/evalMQShybrid_gf2.h", "gemss128/evalMQSnocst_gf2.c", "gemss128/evalMQSnocst_gf2.h", "gemss128/evalMQSnocst_quo_gf2.c", "gemss128/evalMQSnocst_quo_gf2.h", "gemss128/evalMQSv_gf2.c", "gemss128/evalMQSv_gf2.h", "gemss128/evalMQnocst_gf2.c", "gemss128/evalMQnocst_gf2.h", "gemss128/findRootsSplit_gf2nx.c", "gemss128/findRootsSplit_gf2nx.h", "gemss128/findRoots_gf2nx.c", "gemss128/findRoots_gf2nx.h", "gemss128/frobeniusMap_gf2nx.c", "gemss128/frobeniusMap_gf2nx.h", "gemss128/gcd_gf2nx.c", "gemss128/gcd_gf2nx.h", "gemss128/genCanonicalBasis_gf2n.c", "gemss128/genCanonicalBasis_gf2n.h", "gemss128/genSecretMQS_gf2.c", "gemss128/genSecretMQS_gf2.h", "gemss128/gf2nx.h", "gemss128/hash.h", "gemss128/init.h", "gemss128/initListDifferences_gf2nx.c", "gemss128/initListDifferences_gf2nx.h", "gemss128/initMatrixId_gf2.c", "gemss128/initMatrixId_gf2.h", "gemss128/invMatrixn_gf2.c", "gemss128/invMatrixn_gf2.h", "gemss128/invMatrixnv_gf2.c", "gemss128/invMatrixnv_gf2.h", "gemss128/inv_gf2n.c", "gemss128/inv_gf2n.h", "gemss128/macro.h", "gemss128/matVecProduct_gf2.c", "gemss128/matVecProduct_gf2.h", "gemss128/matrix_gf2.h", "gemss128/matrix_gf2n.h", "gemss128/mixEquationsMQS_gf2.c", "gemss128/mixEquationsMQS_gf2.h", "gemss128/mul_gf2x.c", "gemss128/mul_gf2x.h", "gemss128/parameters_HFE.h", "gemss128/predicate.c", "gemss128/predicate.h", "gemss128/prefix_name.h", "gemss128/printHFE.c", "gemss128/printHFE.h", "gemss128/print_gf2n.h", "gemss128/print_gf2x.c", "gemss128/print_gf2x.h", "gemss128/quickSort_gf2n.c", "gemss128/quickSort_gf2n.h", "gemss128/randHFE.h", "gemss128/randMatrix_gf2.c", "gemss128/randMatrix_gf2.h", "gemss128/rand_gf2n.h", "gemss128/rand_gf2nx.c", "gemss128/rand_gf2nx.h", "gemss128/rem5_gf2n.h", "gemss128/rem_gf2n.c", "gemss128/rem_gf2n.h", "gemss128/rem_gf2x.c", "gemss128/rem_gf2x.h", "gemss128/sign.c", "gemss128/signHFE.c", "gemss128/signHFE.h", "gemss128/sign_keypairHFE.c", "gemss128/sign_keypairHFE.h", "gemss128/sign_openHFE.c", "gemss128/sign_openHFE.h", "gemss128/simd.h", "gemss128/simd_intel.h", "gemss128/sizes_HFE.h", "gemss128/sizes_crypto.h", "gemss128/sqr_gf2nx.c", "gemss128/sqr_gf2nx.h", "gemss128/sqr_gf2x.c", "gemss128/sqr_gf2x.h", "gemss128/tools_gf2m.h", "gemss128/tools_gf2n.h", "gemss128/tools_gf2nv.h", "gemss128/tools_gf2v.h", "gemss128/vecMatProduct_gf2.c", "gemss128/vecMatProduct_gf2.h", "LICENSE"] }
+
+# Variant wired: gemss128 (sign), SUPERCOP opt directory (all C). Other variants not wired: gemss192, gemss256, gemss128v2, gemss192v2, gemss256v2.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+# Sizes corrected 2026-11-29 to the upstream api.h values (scan_api_sizes.py); the generator had copied another variant's sizes.
+[sizes]
+pk = 417408
+sk = 14520
+sig = { min = 1, max = 33 }
+seed = 0
+ctx = 0
