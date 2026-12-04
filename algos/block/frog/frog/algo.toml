@@ -1,0 +1,20 @@
+id        = "frog"
+kind      = "blockcipher"
+category  = "block"
+family    = "frog"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/frog/frog.c", sha256 = "064b83a1e07baa9dabec00b1039dac737f80fb04b090e992cb21e982b50fb83c", license = "NOASSERTION", files = ["frog.c", "LICENSE"] }
+# Brian Gladman's independent implementation (14 Jan 1999); the file header grants free use subject to acknowledgment. The upstream keeps its schedule in static variables: the glue serialises every call.
+# No vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 16, max = 32 }
+block = 16

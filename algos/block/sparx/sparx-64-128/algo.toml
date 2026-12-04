@@ -1,0 +1,19 @@
+id        = "sparx-64-128"
+kind      = "blockcipher"
+category  = "block"
+family    = "sparx"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Dinu et al., SPARX (ASIACRYPT 2016)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/cryptolu/sparx", commit = "f98e7fcc46591581d6d40d5700924a01effcf18f", license = "CC0-1.0", files = ["sparx.c", "LICENSE"] }
+
+# sparx-64-128: 8-byte block, 16-byte key. Word byte order (little endian) to be confirmed against the paper's vectors. Not compiled yet.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

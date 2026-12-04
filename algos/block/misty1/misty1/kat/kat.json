@@ -1,0 +1,193 @@
+{
+  "algorithm": "misty1",
+  "replay": "registry",
+  "source": "Botan 935055e83979 src/tests/data/block/misty.vec",
+  "vectors": [
+    {
+      "id": "botan-0",
+      "key_hex": "00112233445566778899aabbccddeeff",
+      "pt_hex": "0123456789abcdef",
+      "ct_hex": "8b1da5f56ab3d07c"
+    },
+    {
+      "id": "botan-1",
+      "key_hex": "00112233445566778899aabbccddeeff",
+      "pt_hex": "fedcba9876543210",
+      "ct_hex": "04b68240b13be95d"
+    },
+    {
+      "id": "botan-2",
+      "key_hex": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+      "pt_hex": "0a0a0a0a0a0a0a0a",
+      "ct_hex": "dad2cffb201c00df"
+    },
+    {
+      "id": "botan-3",
+      "key_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+      "pt_hex": "0b0b0b0b0b0b0b0b",
+      "ct_hex": "ebcf435b23cfb4c9"
+    },
+    {
+      "id": "botan-4",
+      "key_hex": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+      "pt_hex": "0c0c0c0c0c0c0c0c",
+      "ct_hex": "92e00981e5350015"
+    },
+    {
+      "id": "botan-5",
+      "key_hex": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+      "pt_hex": "0d0d0d0d0d0d0d0d",
+      "ct_hex": "cd70199048adb686"
+    },
+    {
+      "id": "botan-6",
+      "key_hex": "0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e",
+      "pt_hex": "0e0e0e0e0e0e0e0e",
+      "ct_hex": "acad6c19ae66eb41"
+    },
+    {
+      "id": "botan-7",
+      "key_hex": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+      "pt_hex": "0f0f0f0f0f0f0f0f",
+      "ct_hex": "4ecfe751e0e6a16f"
+    },
+    {
+      "id": "botan-8",
+      "key_hex": "10101010101010101010101010101010",
+      "pt_hex": "1010101010101010",
+      "ct_hex": "c7a91953216f1b61"
+    },
+    {
+      "id": "botan-9",
+      "key_hex": "11111111111111111111111111111111",
+      "pt_hex": "1111111111111111",
+      "ct_hex": "0227eb3422109682"
+    },
+    {
+      "id": "botan-10",
+      "key_hex": "12121212121212121212121212121212",
+      "pt_hex": "1212121212121212",
+      "ct_hex": "5b88eb8714b2ce08"
+    },
+    {
+      "id": "botan-11",
+      "key_hex": "13131313131313131313131313131313",
+      "pt_hex": "1313131313131313",
+      "ct_hex": "e325b133ab02c021"
+    },
+    {
+      "id": "botan-12",
+      "key_hex": "14141414141414141414141414141414",
+      "pt_hex": "1414141414141414",
+      "ct_hex": "93a4074ee9c38ae3"
+    },
+    {
+      "id": "botan-13",
+      "key_hex": "15151515151515151515151515151515",
+      "pt_hex": "1515151515151515",
+      "ct_hex": "15ab85b70f337868"
+    },
+    {
+      "id": "botan-14",
+      "key_hex": "16161616161616161616161616161616",
+      "pt_hex": "1616161616161616",
+      "ct_hex": "7efd6e05d384512f"
+    },
+    {
+      "id": "botan-15",
+      "key_hex": "17171717171717171717171717171717",
+      "pt_hex": "1717171717171717",
+      "ct_hex": "c1e46e7b54bad271"
+    },
+    {
+      "id": "botan-16",
+      "key_hex": "18181818181818181818181818181818",
+      "pt_hex": "1818181818181818",
+      "ct_hex": "956504e0f372d380"
+    },
+    {
+      "id": "botan-17",
+      "key_hex": "19191919191919191919191919191919",
+      "pt_hex": "1919191919191919",
+      "ct_hex": "667c8bb548330e81"
+    },
+    {
+      "id": "botan-18",
+      "key_hex": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a",
+      "pt_hex": "1a1a1a1a1a1a1a1a",
+      "ct_hex": "1f8787df7582dcd0"
+    },
+    {
+      "id": "botan-19",
+      "key_hex": "1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b",
+      "pt_hex": "1b1b1b1b1b1b1b1b",
+      "ct_hex": "47f4eaf5ba82c610"
+    },
+    {
+      "id": "botan-20",
+      "key_hex": "1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c",
+      "pt_hex": "1c1c1c1c1c1c1c1c",
+      "ct_hex": "0f772431c6e54f3c"
+    },
+    {
+      "id": "botan-21",
+      "key_hex": "1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d",
+      "pt_hex": "1d1d1d1d1d1d1d1d",
+      "ct_hex": "51cf4361b3ef3eac"
+    },
+    {
+      "id": "botan-22",
+      "key_hex": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+      "pt_hex": "1e1e1e1e1e1e1e1e",
+      "ct_hex": "7ac52498328c66be"
+    },
+    {
+      "id": "botan-23",
+      "key_hex": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+      "pt_hex": "1f1f1f1f1f1f1f1f",
+      "ct_hex": "9c4e0f782bbbd830"
+    },
+    {
+      "id": "botan-24",
+      "key_hex": "81818181818181818181818181818181",
+      "pt_hex": "8181818181818181",
+      "ct_hex": "2ffaf44121e4f834"
+    },
+    {
+      "id": "botan-25",
+      "key_hex": "82828282828282828282828282828282",
+      "pt_hex": "8282828282828282",
+      "ct_hex": "4eed79d6916aa112"
+    },
+    {
+      "id": "botan-26",
+      "key_hex": "83838383838383838383838383838383",
+      "pt_hex": "8383838383838383",
+      "ct_hex": "12b62b3c7fcaa24b"
+    },
+    {
+      "id": "botan-27",
+      "key_hex": "84848484848484848484848484848484",
+      "pt_hex": "8484848484848484",
+      "ct_hex": "f7faf70c7e4ed8b7"
+    },
+    {
+      "id": "botan-28",
+      "key_hex": "85858585858585858585858585858585",
+      "pt_hex": "8585858585858585",
+      "ct_hex": "c58ec8fee9dd45cf"
+    },
+    {
+      "id": "botan-29",
+      "key_hex": "86868686868686868686868686868686",
+      "pt_hex": "8686868686868686",
+      "ct_hex": "a6159bd7c1e24b82"
+    },
+    {
+      "id": "botan-30",
+      "key_hex": "ffffffffffffffffffffffffffffffff",
+      "pt_hex": "ffffffffffffffff",
+      "ct_hex": "651f3092afa551d0"
+    }
+  ]
+}

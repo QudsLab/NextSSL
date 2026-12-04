@@ -1,0 +1,22 @@
+id        = "present-128"
+kind      = "blockcipher"
+category  = "block"
+family    = "present"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["PRESENT (Bogdanov et al., CHES 2007), 128-bit key; ISO/IEC 29192-2"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/kurtfu/present", commit = "2ba82b54b90975193ef8fec70a032e56ffd7394e", license = "MIT", files = ["present.c", "assert.c", "present.h", "assert.h", "macros.h", "id.h", "LICENSE"] }
+# Wired: present_encrypt / present_decrypt of Furkan Kurt's PRESENT module (compile-time configured). The 128-bit key variant is selected by compat/conf.h (ours, replaces upstream conf/conf.h; only PRESENT_USE_KEY80/KEY128 differ).
+# Key 16 bytes, block 8 bytes, 31 rounds; any other key length is an error. The upstream assert_failed() is an endless loop (embedded design): the Rust glue validates every length, so the C asserts are never reached.
+# NO test vector for the 128-bit key exists in the upstream repository (its test uses the four 80-bit vectors of the PRESENT paper only), so kat.json is empty and the glue tests only round trip and lengths. Never invent values; add ISO 29192-2 / paper vectors later.
+# Not yet compiled or run (no cargo in this batch). Note: upstream/assert.h shadows the system <assert.h> inside this crate's include path (upstream design).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

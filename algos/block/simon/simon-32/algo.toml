@@ -1,0 +1,22 @@
+id        = "simon-32"
+kind      = "blockcipher"
+category  = "block"
+family    = "simon"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["SIMON32/64 (NSA, ePrint 2013/404)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/inmcm/Simon_Speck_Ciphers", commit = "9eec98160fa27e73a6f3938c1af988caddb158a9", license = "MIT", files = ["simon.c", "simon.h", "cipher_constants.h", "LICENSE"] }
+# Wired: Simon32/64 only (cfg_64_32): Simon_Init, Simon_Encrypt, Simon_Decrypt from inmcm/Simon_Speck_Ciphers C/simon.c (MIT, Calvin McCoy), verbatim. shim.c (ours) calls them on aligned 4 byte buffers and wipes the key schedule.
+# Key exactly 8 bytes, block 4 bytes; bytes map to little-endian 16 bit words as the library defines. Any other key or block length is an error.
+# Other sizes of the Simon family (48/72, 48/96, 96/96, 96/144 and the 64/128 bit sizes) are NOT wired from this library: its 48 and 96 bit paths read 4 or 8 byte bitfield structs at unaligned offsets (over-read, UBSan alignment) and the 64/128 bit paths cast a 4 byte aligned key schedule to uint64_t*. They need another upstream.
+# KAT: the cfg_64_32 vector of the upstream's own tests.c (same-source), which is the paper's test vector. Tier unverified: third-party implementation, no independent review.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 8
+block = 4

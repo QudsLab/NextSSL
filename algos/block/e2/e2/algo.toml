@@ -1,0 +1,25 @@
+id        = "e2"
+kind      = "blockcipher"
+category  = "block"
+family    = "e2"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/e2/e2.c", sha256 = "e144722aad4dadcfb08b9e7c8f9f5c905e622f93a5ecc2a934aa0bc35504e14f", license = "NOASSERTION", files = ["e2.c", "LICENSE"] }
+# Wired: E2 (NTT, AES candidate) from the funet archive (Brian Gladman's independent implementation, 14 Jan 1999; copyright Dr B R Gladman, free use subject to acknowledgment). Entry points set_key/encrypt/decrypt.
+# Key 16, 24 or 32 bytes (set_key gets the bit length); block 16 bytes. Any other key length is an error. Block and key bytes are mapped to 32 bit words little endian (shim.c); BYTE_SWAP ciphers byte-reverse them via io_swap.
+# compat/std_defs.h is OURS: the original header (types, rotl/rotr/byte/bswap/io_swap) is not in the funet package and was reconstructed from how the sources use it. The cipher output has NOT been checked against the designers' vectors (none in the package): root only.
+# The upstream keeps its key schedule in static variables: the glue serialises every call with a process-wide Mutex, rebuilds the schedule per block and wipes l_key after each call (best effort; the other statics are constant tables).
+# License: no license file in the package; the file header grants free use subject to acknowledgment (upstream/LICENSE is a NextSSL placeholder, owner must add real text). NTT's wish in the file header: 'available for academic and study purposes only' (a use restriction; recorded, license stays NOASSERTION).
+# No vectors in the package for this file: kat.json is empty, never invented.
+
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 16, max = 32 }
+block = 16

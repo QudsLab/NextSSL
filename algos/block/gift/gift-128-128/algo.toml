@@ -1,0 +1,22 @@
+id        = "gift-128-128"
+kind      = "blockcipher"
+category  = "block"
+family    = "gift"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["GIFT-128/128 (CHES 2017)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/giftcipher/gift", commit = "f43c6b3e214e39c22dc0ae5efcc39297809d9b68", license = "MIT", files = ["implementations/reference/GIFT128-128_cipher.cpp", "LICENSE"] }
+# Wired: the designers' reference C++ (enc128/dec128), verbatim, built with `cc` in C++ mode. GIFT-128-128: block 16 bytes, key exactly 16 bytes (40 rounds); any other key or block length is an error.
+# Byte order is the designers' printed order (most significant byte first), see shim.cpp. The upstream prints to cout on every call; shim.cpp (ours) detaches cout's buffer for the call and the glue serialises calls with a process-wide Mutex.
+# Decryption uses a variable-length array: MSVC targets compile with clang-cl (set NEXTSSL_CLANG_CL), like the ascon crates.
+# Tier unverified: reference program only, not independently reviewed. KAT: three vectors printed by the same program (kat/README.md); not run yet (no cargo in this batch).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 16

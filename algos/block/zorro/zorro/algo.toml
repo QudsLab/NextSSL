@@ -1,0 +1,20 @@
+id        = "zorro"
+kind      = "blockcipher"
+category  = "block"
+family    = "zorro"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://github.com/nablahero/zorro_c/blob/aef2892e41b5f8bcdc4d5506a59823b52ff4c9a4/zorro.c", sha256 = "db4b8d9604074cc1d65e0de554d0c14f9f97502cf857be3ef2f5783b69f34112", license = "MIT", files = ["zorro.c", "LICENSE"] }
+# Zorro (Gerard et al., 2013), nablahero/zorro_c.
+# No published vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 16

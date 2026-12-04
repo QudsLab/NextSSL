@@ -1,0 +1,25 @@
+id        = "block-tea"
+kind      = "blockcipher"
+category  = "block"
+family    = "block-tea"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.cix.co.uk/~klockstone/xtea.pdf", sha256 = "912ad0c4f83bea6a22a0800d97bc263ed94d637c27319552750bc17f3d85244d", license = "NOASSERTION", files = ["TEAB.h", "LICENSE"] }
+# Block TEA as printed in the paper; text extracted with pdftotext -layout. shim.c is ours.
+
+[params.block]
+type     = "u32"
+min      = 8
+max      = 1024
+default  = 16
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = { min = 8, max = 1024 }

@@ -1,0 +1,26 @@
+/* LUCIFER is a cryptographic algorithm developed by IBM in the early
+ *	seventies.  It was a predecessor of the DES, and is much simpler
+ *	than that algorithm.  In particular, it has only two substitution
+ *	boxes.  It does, however, use a 128 bit key and operates on
+ *	sixteen unsigned char data blocks...
+ *
+ *	This implementation of LUCIFER was crafted by Graven Cyphers at the
+ *	University of Toronto, Canada, with programming assistance from
+ *	Richard Outerbridge.  It is based on the FORTRAN routines which
+ *	concluded Arthur Sorkin's article "LUCIFER: A Cryptographic Algorithm",
+ *	CRYPTOLOGIA, Volume 8, Number 1, January 1984, pp22-42.  The interested
+ *	reader should refer to that article rather than this program for more
+ *	details on LUCIFER.
+ *
+ *	These routines bear little resemblance to the actual LUCIFER algorithm,
+ *	which has been severely twisted in the interests of speed.  They do
+ *	perform the same transformations, and are believed to be UNIX portable.
+ *	The package was developed for use on UNIX-like systems lacking crypto
+ *	facilities.  They are not very fast, but the cipher is very strong.
+ *	The routines in this file are suitable for use as a subroutine library
+ *	after the fashion of crypt(3).  When linked together with applications
+ *	routines they can also provide a high-level cryptographic system.
+ *
+ *	-DENHANCE : modify LUCIFER by changing the key schedule and performing
+ *		an "autokeyed" encryption.  These may improve the algorithm.
+ */

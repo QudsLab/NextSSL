@@ -1,0 +1,5 @@
+# ORIGIN: keeloq
+
+- https://github.com/dimchansky/keeloq/tree/32684482a31c85ec2f00c81c4f17d201793f2ca1
+- keeloq.c sha256 1a5258208d95de796a989684fea53beb2872779a5538749af6702728cc611193
+- keeloq.h sha256 e5ba7819ca8c934d0b8908133af76b288ad7c2774e66fd437d8138464d6eb854

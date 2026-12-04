@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: hierocrypt-stdlib-include-typo
+why: The source has a typo in its include line (`<stdlib. h>` with a space): no compiler or platform can find that header,
+why: so the file never compiled as shipped. The patch writes the standard header name.
+file: upstream/hc-l1.c
+count: 1
+find: #include <stdlib. h>
+replace: #include <stdlib.h>

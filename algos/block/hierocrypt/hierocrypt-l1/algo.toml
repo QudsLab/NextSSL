@@ -1,0 +1,19 @@
+id        = "hierocrypt-l1"
+kind      = "blockcipher"
+category  = "block"
+family    = "hierocrypt"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["CRYPTREC (Toshiba Hierocrypt-L1)", "NESSIE submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://embeddedsw.net/zip/HieroCrypt3_Original.zip", sha256 = "4120d7668e0d15741a5043a9ad9d69df6210f39e6ac9a1a84a5731495454092b", license = "NOASSERTION", files = ["hc-l1.c", "LICENSE"] }
+
+# hierocrypt-l1: 8-byte block, 16-byte key; Borland decorations and 32-bit long handled by compat/pre.h. KAT: NESSIE test vectors not in the package, not replayed yet. Not compiled yet.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

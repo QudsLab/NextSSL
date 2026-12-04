@@ -1,0 +1,19 @@
+id        = "red-pike"
+kind      = "blockcipher"
+category  = "block"
+family    = "redpike"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/akielaries/openGPMP", commit = "549446c75bf421898e95f6b623a3b8ae56e6add3", license = "MIT", files = ["include/openGPMP/nt/redpike.hpp", "modules/nt/redpike.cpp", "LICENSE"] }
+# Red Pike as published (alleged GCHQ design), openGPMP C++ implementation verbatim; one portability patch (rotation by 0); shim.cpp is ours.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 8
+block = 8

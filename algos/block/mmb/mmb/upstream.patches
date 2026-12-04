@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: no-asm
+why: the MSVC branch is 32-bit x86 inline assembly; the portable C multiplication is used
+file: upstream/mmb20.c
+count: 1
+find: 	#define ASMV /* modular multiplication coded in assembler */
+replace: 	/* NextSSL: ASMV off */
+patch: word32
+why: word32 must be 32 bits; unsigned long is 64 bits on LP64 targets
+file: upstream/mmb20.c
+count: 1
+find: 	typedef unsigned long  word32;
+replace: 	typedef unsigned int   word32;

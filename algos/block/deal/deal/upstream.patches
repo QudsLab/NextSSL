@@ -1,0 +1,19 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: u32-c
+why: the DES code assumes a 32-bit unsigned long; on LP64 targets it is 64 bits wide, so the 32-bit type is named
+file: upstream/des/des.c
+count: 18
+find: unsigned long
+replace: unsigned int
+patch: u32-h
+why: the DES code assumes a 32-bit unsigned long; on LP64 targets it is 64 bits wide, so the 32-bit type is named
+file: upstream/des/des.h
+count: 4
+find: unsigned long
+replace: unsigned int
+patch: u32-k
+why: the DES code assumes a 32-bit unsigned long; on LP64 targets it is 64 bits wide, so the 32-bit type is named
+file: upstream/des/key.c
+count: 6
+find: unsigned long
+replace: unsigned int

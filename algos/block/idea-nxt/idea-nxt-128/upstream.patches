@@ -1,0 +1,10 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: idea-nxt-pad-extern
+why: nxt_common.h declares the table `const uint8 pad[32];` without extern, so every file that includes it (nxt64.c or nxt128.c and
+why: nxt_common.c) holds a tentative definition. That relies on -fcommon merging them; clang for wasm32 (and GCC 10+ elsewhere) uses
+why: -fno-common, so the link fails with "duplicate symbol pad" (wasm CI). The patch makes the header line a declaration; the one
+why: definition with the initial values stays in nxt_common.c. No code or value changes.
+file: upstream/nxt_common.h
+count: 1
+find: const uint8 pad[32];
+replace: extern const uint8 pad[32];

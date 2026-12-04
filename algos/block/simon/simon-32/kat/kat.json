@@ -1,0 +1,14 @@
+{
+ "algorithm": "simon-32",
+ "source": "inmcm/Simon_Speck_Ciphers C/tests.c lines 59-70 at commit 9eec98160fa27e73a6f3938c1af988caddb158a9 (cfg_64_32 vector; equals the Simon32/64 vector of ePrint 2013/404). SAME-SOURCE: the library's own tests",
+ "independence": "same-source (upstream tests.c; the paper vector it reproduces is not re-fetched)",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "inmcm-tests-c-0",
+   "key_hex": "0001080910111819",
+   "pt_hex": "77686565",
+   "ct_hex": "bbe99bc6"
+  }
+ ]
+}

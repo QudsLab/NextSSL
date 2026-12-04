@@ -1,0 +1,19 @@
+id        = "simon-48"
+kind      = "blockcipher"
+category  = "block"
+family    = "simon"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/inmcm/Simon_Speck_Ciphers", commit = "9eec98160fa27e73a6f3938c1af988caddb158a9", license = "MIT", files = ["C/cipher_constants.h", "C/simon.c", "C/simon.h", "LICENSE"] }
+# SIMON with a 48-bit block, key 9 or 12 bytes (any other length is an error). inmcm C implementation verbatim; shim.c is ours.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 9, max = 12 }
+block = 6

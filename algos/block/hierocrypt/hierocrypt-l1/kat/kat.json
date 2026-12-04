@@ -1,0 +1,5 @@
+{
+ "algorithm": "hierocrypt-l1",
+ "vectors": [],
+ "note": "NESSIE test vectors not in the package"
+}

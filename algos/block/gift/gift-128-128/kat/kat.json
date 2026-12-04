@@ -1,0 +1,26 @@
+{
+ "algorithm": "gift-128-128",
+ "source": "giftcipher/gift@f43c6b3e implementations/test vectors/GIFT128_test_vector_1..3.txt (printed by the designers' own reference program)",
+ "independence": "same package: the vectors were printed by the code under test; not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "designers-tv1",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "00000000000000000000000000000000",
+   "ct_hex": "cd0bd738388ad3f668b15a36ceb6ff92"
+  },
+  {
+   "id": "designers-tv2",
+   "key_hex": "fedcba9876543210fedcba9876543210",
+   "pt_hex": "fedcba9876543210fedcba9876543210",
+   "ct_hex": "8422241a6dbf5a9346af468409ee0152"
+  },
+  {
+   "id": "designers-tv3",
+   "key_hex": "d0f5c59a7700d3e799028fa9f90ad837",
+   "pt_hex": "e39c141fa57dba43f08a85b6a91f86c1",
+   "ct_hex": "13ede67cbdcc3dbf400a62d6977265ea"
+  }
+ ]
+}

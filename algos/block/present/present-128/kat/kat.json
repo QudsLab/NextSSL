@@ -1,0 +1,5 @@
+{
+ "algorithm": "present-128",
+ "vectors": [],
+ "note": "no 128-bit vector in the upstream repository (kurtfu/present tests PRESENT-80 only); none invented."
+}

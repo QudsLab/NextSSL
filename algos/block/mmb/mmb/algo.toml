@@ -1,0 +1,20 @@
+id        = "mmb"
+kind      = "blockcipher"
+category  = "block"
+family    = "mmb"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/mmb/mmb20.c", sha256 = "9113861e3cf27783e7a63c7827b455c1109b12593358a9e2980f066c6128f9c3", license = "LicenseRef-PD", files = ["mmb20.c", "LICENSE"] }
+# MMB 2.0 with the strengthened key schedule (J. Daemen), funet archive.
+# No published vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 16

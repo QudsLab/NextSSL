@@ -1,0 +1,5 @@
+{
+ "algorithm": "hierocrypt-3",
+ "vectors": [],
+ "note": "NESSIE hc3_tv256.txt (in the package)"
+}

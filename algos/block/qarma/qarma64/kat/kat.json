@@ -1,0 +1,38 @@
+{
+ "algorithm": "qarma64",
+ "source": "check_box[] of code/QARMA64.c (sigma2), values of the QARMA paper",
+ "independence": "independent (paper vectors)",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "qarma64-sigma2-r5",
+   "key_hex": "84be85ce9804e94bec2802d4e0a488e9",
+   "pt_hex": "fb623599da6e8127",
+   "ct_hex": "c003b93999b33765",
+   "params": {
+    "tweak_hex": "477d469dec0b8762",
+    "rounds": 5
+   }
+  },
+  {
+   "id": "qarma64-sigma2-r6",
+   "key_hex": "84be85ce9804e94bec2802d4e0a488e9",
+   "pt_hex": "fb623599da6e8127",
+   "ct_hex": "270a787275c48d10",
+   "params": {
+    "tweak_hex": "477d469dec0b8762",
+    "rounds": 6
+   }
+  },
+  {
+   "id": "qarma64-sigma2-r7",
+   "key_hex": "84be85ce9804e94bec2802d4e0a488e9",
+   "pt_hex": "fb623599da6e8127",
+   "ct_hex": "5c06a7501b63b2fd",
+   "params": {
+    "tweak_hex": "477d469dec0b8762",
+    "rounds": 7
+   }
+  }
+ ]
+}

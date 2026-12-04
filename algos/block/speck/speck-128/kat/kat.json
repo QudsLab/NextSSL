@@ -1,0 +1,26 @@
+{
+ "algorithm": "speck-128",
+ "source": "Crypto++ TestVectors/speck.txt entries marked 'Simon and Simon paper, Appendix C (modified)' (SPECK-128/ECB, 128, 192 and 256-bit key; lines 356-363, 415-423, 474-481); sha256 of the file 7c36e85d3819f4ef8dae9ad59e54251a508771abd25bcc0b658d2e5232509d8a, commit 5873a73a231c95771f5bbf3466a484952fb22780",
+ "independence": "independent (the Speck paper's Appendix C test vectors, ePrint 2013/404, byte order as Crypto++ writes them); Crypto++-generated entries of the same file are NOT used",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "paper-appC-128-128",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "pt_hex": "206d616465206974206571756976616c",
+   "ct_hex": "180d575cdffe60786532787951985da6"
+  },
+  {
+   "id": "paper-appC-128-192",
+   "key_hex": "000102030405060708090a0b0c0d0e0f1011121314151617",
+   "pt_hex": "656e7420746f20436869656620486172",
+   "ct_hex": "86183ce05d18bcf9665513133acfe41b"
+  },
+  {
+   "id": "paper-appC-128-256",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "pt_hex": "706f6f6e65722e20496e2074686f7365",
+   "ct_hex": "438f189c8db4ee4e3ef5c00504010941"
+  }
+ ]
+}

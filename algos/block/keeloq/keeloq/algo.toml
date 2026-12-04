@@ -1,0 +1,20 @@
+id        = "keeloq"
+kind      = "blockcipher"
+category  = "block"
+family    = "keeloq"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { url = "https://github.com/dimchansky/keeloq/tree/32684482a31c85ec2f00c81c4f17d201793f2ca1", sha256 = "1a5258208d95de796a989684fea53beb2872779a5538749af6702728cc611193", license = "GPL-3.0-or-later", files = ["keeloq.c", "keeloq.h", "LICENSE"] }
+# KeeLoq, 528 rounds, dimchansky/keeloq 32684482a31c.
+# No published vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 8
+block = 4

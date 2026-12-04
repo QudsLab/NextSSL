@@ -1,0 +1,19 @@
+id        = "misty1"
+kind      = "blockcipher"
+category  = "block"
+family    = "misty1"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/randombit/botan", commit = "935055e839794a076d209c9e9a1e9cd2255aae01", license = "BSD-2-Clause", files = ["botan_all.cpp", "botan_all.h", "LICENSE"] }
+# MISTY1 (RFC 2994), 64-bit block, from Botan 2.19.5. Published vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

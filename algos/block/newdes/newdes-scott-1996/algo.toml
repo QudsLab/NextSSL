@@ -1,0 +1,24 @@
+id        = "newdes-scott-1996"
+kind      = "blockcipher"
+category  = "block"
+family    = "newdes"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["NEWDES revised 3-2-96 (Robert Scott): key bytes XOR 0..3 expansion"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/newdes/newdes.txt", sha256 = "a426ceb3e04cf173250499151f5e3e3bdb8d9349f69536e380384eb6f897daa0", license = "NOASSERTION", files = ["newdes.c"] }
+# Scott's own 1996 revision of NEWDES (fixes the related-key weakness of the original key expansion): code block of his sci.crypt post, verbatim C
+# (upstream/newdes.c extracted from newdes.txt, see upstream/ORIGIN.md). Distinct from `newdes` (original 1985 key expansion, NEWDES2.C).
+# Key exactly 15 bytes, block exactly 8 bytes (anything else is an error). The upstream keeps block and key in file-level globals: one process-wide Mutex
+# around every call, globals wiped after each call. Built with unsigned `char` (-funsigned-char, /J): the code indexes a 256-entry table with char arithmetic.
+# License: header says public domain, no license file: NOASSERTION, owner decides.
+# No test vectors exist in the source: kat.json is empty, never invented.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 15
+block = 8

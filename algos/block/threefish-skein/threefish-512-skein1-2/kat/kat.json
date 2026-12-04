@@ -1,0 +1,28 @@
+{
+ "algorithm": "threefish-512-skein1-2",
+ "source": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round2/documents/Skein_Round2.zip sha256 c983dcf6014c930032780733a193af60b442f486f4c19fdcf936ebd87dd352b3, Skein/KAT_MCT/skein_golden_kat_internals.txt: Threefish-512 sections (ciphertext = state after plaintext feedforward xor input block)",
+ "independence": "official round-package vectors (same authors as the code)",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "golden-0",
+   "encrypt_only": true,
+   "params": {
+    "tweak_hex": "00000000000000000000000000000000"
+   },
+   "key_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "pt_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "ct_hex": "54c48fea2dac72222c0380d1a1a9f7684d47bd90fc491724dc599e1824b6b30ae22db97e841482db209c0e6974c2111ad6c691984919c11f987fc2d132379fb4"
+  },
+  {
+   "id": "golden-1",
+   "encrypt_only": true,
+   "params": {
+    "tweak_hex": "000102030405060708090a0b0c0d0e0f"
+   },
+   "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f",
+   "pt_hex": "fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0",
+   "ct_hex": "950de978fcf76e5dadadfd196621e6f6d5c70c5bc509c019ddf8a4e0981828a0bd7c4757ab6715848d126c0d7cbc3618e81add4ec67703a1f26d207e17f051ae"
+  }
+ ]
+}

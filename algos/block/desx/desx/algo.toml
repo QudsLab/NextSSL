@@ -1,0 +1,19 @@
+id        = "desx"
+kind      = "blockcipher"
+category  = "block"
+family    = "desx"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "a957a4bfc0b9691b20c9036b6ecc110f89f8d15c", license = "Apache-2.0", files = ["crypto/des/xcbc_enc.c", "LICENSE"] }
+# DESX (Rivest key whitening around DES). 56-bit core, 64-bit block: broken tier. No published vector replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 24
+block = 8

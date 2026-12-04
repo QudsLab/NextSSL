@@ -1,0 +1,19 @@
+id        = "tetra-hurdle"
+kind      = "blockcipher"
+category  = "block"
+family    = "tetra"
+aliases   = ["hurdle"]
+tier      = "unverified"
+status    = "active"
+standards = ["ETSI EN 300 392-7 (TETRA, HURDLE used by TAA1/TA61)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/midnightbluelabs/tetra_crypto", commit = "defed030f6155ac70ff5d8bea97b348cb92ee1f6", license = "Apache-2.0", files = ["hurdle.c", "hurdle.h", "common.c", "common.h", "LICENSE"] }
+
+# HURDLE 64-bit block cipher, 128-bit key (reconstructed by Midnight Blue). Not compiled yet; no independent vectors.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

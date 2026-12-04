@@ -1,0 +1,23 @@
+id        = "loki97"
+kind      = "blockcipher"
+category  = "block"
+family    = "loki"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["LOKI97 (AES round-1 candidate, 1998)"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/loki97/cref.zip", sha256 = "b3a46658a3b491188d2a55d57ce9e942b28b3c8722e29a6657f169a45a73ded6", license = "NOASSERTION", files = ["loki97.c", "loki97.h", "LICENSE"] }
+# Wired: cipherInit/makeKey/blockEncrypt/blockDecrypt from loki97.c (Lawrie Brown's AES-candidate reference C), ECB, one 128-bit block per call.
+# Key 16, 24 or 32 bytes (128/192/256 bit, any other length is an error); block 16 bytes. The upstream fills its S-box tables on first use without locking: the glue serialises every call with a process-wide Mutex.
+# Historic C with a 32-bit `long` in ULONG64: compat/pre.h (ours) redefines `long` to `int` for the upstream sources, and the build demotes gcc/clang implicit-int errors to warnings. The upstream files are unchanged.
+# License: Copyright 1998 L. Brown & ITRACE (UNSW), all rights reserved, no grant text in the package: NOASSERTION, owner must review (see upstream/LICENSE, ORIGIN.md).
+# KAT: the designers' own published files (test.zip: ecb_single, ecb_vk, ecb_vt = 961 vectors) produced by their Java implementation (independent of the C code). Not yet run (batch b12, no cargo per brief).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 16, max = 32 }
+block = 16

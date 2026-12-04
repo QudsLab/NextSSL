@@ -1,0 +1,5 @@
+{
+ "algorithm": "rijndael-192-block",
+ "vectors": [],
+ "note": "Rijndael submission (rijndael-vals) vectors for this block size not fetched yet"
+}

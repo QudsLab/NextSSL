@@ -1,0 +1,34 @@
+id        = "qarma64"
+kind      = "blockcipher"
+category  = "block"
+family    = "qarma"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["QARMA-64 (Avanzi, ToSC 2017), sigma2 S-box, 5/6/7 rounds"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/Phantom1003/QARMA64", commit = "d8c700380cae53af30617b0798daf655093570c1", license = "MIT", files = ["QARMA64.c", "LICENSE"] }
+# Wired: qarma64_enc / qarma64_dec of QARMA64.c (a learning-oriented C implementation by Phantom1003, one file with its own main(), renamed by -Dmain). The S-box is the upstream default `sbox_use = 2` (sigma2).
+# Key 16 bytes = w0 || k0 (big endian), block 8 bytes big endian, tweak 8 bytes (param `tweak`, public, default zero), param `rounds` 5..=7 (default 5). Other values are errors.
+# The upstream source also contains console printf calls (UTF-8 marks) in main() only; the library code does not print.
+# KAT: the three check_box ciphertexts in the upstream main() (plaintext fb623599da6e8127, w0 84be85ce9804e94b, k0 ec2802d4e0a488e9, tweak 477d469dec0b8762, sigma2, r = 5, 6, 7). The values are the QARMA paper's vectors (Avanzi 2017, appendix); not run (no cargo in this batch).
+
+[params.tweak]
+type = "bytes"
+min = 8
+max = 8
+
+[params.rounds]
+type = "u32"
+min = 5
+max = 7
+default = 5
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8
+

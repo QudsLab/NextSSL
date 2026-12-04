@@ -1,0 +1,23 @@
+id        = "macguffin"
+kind      = "blockcipher"
+category  = "block"
+family    = "macguffin"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["MacGuffin (Blaze and Schneier, FSE 1994)"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://sources.debian.org/data/main/c/cfs/1.4.1-17/", sha256 = "13ef59d588e1bc2e052e188bc7e971e44300291529978727b1005d03f5f11777", license = "NOASSERTION", files = ["mcg.c", "mcg.h", "mcgsbox.c", "LICENSE"] }
+# Wired: mcg_keyset (mcgsbox.c) and mcg_block_encrypt / mcg_block_decrypt (mcg.c) from Matt Blaze's CFS 1.4.1, ECB, one 64-bit block per call. sha256 above is mcg.c; mcgsbox.c and mcg.h hashes are in upstream/ORIGIN.md.
+# Key exactly 16 bytes, block 8 bytes (any other length is an error). The upstream builds a 64K-entry S-box table lazily inside mcg_keyset without locking: the glue serialises every call with a process-wide Mutex.
+# K&R implicit-int C: the build demotes gcc/clang implicit-int errors to warnings; upstream files are unchanged. build.rs defines SOLARIS2X so the upstream's own bcopy macro (memcpy) is used on every target.
+# License: "Copyright (c) 1994 by AT&T ... permission to use, copy, and modify without fee" notice in the file headers, no SPDX id: NOASSERTION, owner must review (see upstream/LICENSE, ORIGIN.md).
+# KAT: none. The package has no test vectors and the FSE 1994 paper vectors were not obtained; the glue test is a round trip only. Tier unverified.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

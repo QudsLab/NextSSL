@@ -1,0 +1,38 @@
+{
+ "algorithm": "prince",
+ "source": "PRINCE paper vectors as listed in prince-c-ref test/main.cpp rows 1-5",
+ "independence": "independent (paper vectors, published before the C reference)",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "prince-0",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "818665aa0d02dfda"
+  },
+  {
+   "id": "prince-1",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "ffffffffffffffff",
+   "ct_hex": "604ae6ca03c20ada"
+  },
+  {
+   "id": "prince-2",
+   "key_hex": "ffffffffffffffff0000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "9fb51935fc3df524"
+  },
+  {
+   "id": "prince-3",
+   "key_hex": "0000000000000000ffffffffffffffff",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "78a54cbe737bb7ef"
+  },
+  {
+   "id": "prince-4",
+   "key_hex": "0000000000000000fedcba9876543210",
+   "pt_hex": "0123456789abcdef",
+   "ct_hex": "ae25ad3ca8fa9ccf"
+  }
+ ]
+}

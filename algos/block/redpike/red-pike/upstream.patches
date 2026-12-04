@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: rotl
+why: a rotation by 0 shifts a 32-bit value by 32 (undefined); the shift count is taken modulo 32, which keeps the rotation
+file: upstream/modules/nt/redpike.cpp
+count: 1
+find: ((X) >> (32 - ((R)&31)))
+replace: ((X) >> ((32 - ((R)&31)) & 31))
+patch: rotr
+why: a rotation by 0 shifts a 32-bit value by 32 (undefined); the shift count is taken modulo 32, which keeps the rotation
+file: upstream/modules/nt/redpike.cpp
+count: 1
+find: ((X) << (32 - ((R)&31)))
+replace: ((X) << ((32 - ((R)&31)) & 31))

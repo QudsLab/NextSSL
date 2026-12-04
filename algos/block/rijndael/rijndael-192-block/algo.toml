@@ -1,0 +1,19 @@
+id        = "rijndael-192-block"
+kind      = "blockcipher"
+category  = "block"
+family    = "rijndael"
+aliases   = ["rijndael-192", "rijndael-192-192"]
+tier      = "unverified"
+status    = "active"
+standards = ["Daemen-Rijmen, AES proposal: Rijndael (1999), 192-bit block"]
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/winlibs/libmcrypt", commit = "1e93cbe97a463a2c0c62338d607b17fe011eb77e", license = "LGPL-2.1-or-later", files = ["modules/algorithms/rijndael-192.c", "modules/algorithms/rijndael.h", "lib/libdefs.h", "lib/win32_comp.h", "lib/mcrypt_modules.h", "LICENSE"] }
+
+# Rijndael 192-bit block, keys 16/24/32 bytes (libmcrypt 2.5.8, LGPL: copyleft feature). Not compiled yet.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 16, max = 32 }
+block = 24

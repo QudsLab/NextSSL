@@ -1,0 +1,20 @@
+id        = "deal"
+kind      = "blockcipher"
+category  = "block"
+family    = "deal"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/deal/deal.c", sha256 = "b110bd66009eadbd5a72e7ebfcac0be554cc4500b367cd23133f55236dee4a27", license = "NOASSERTION", files = ["deal/deal.c", "des/des.c", "des/des.h", "des/key.c", "LICENSE"] }
+# Brian Gladman's independent implementation (14 Jan 1999); the file header grants free use subject to acknowledgment. The upstream keeps its schedule in static variables: the glue serialises every call.
+# No vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 16, max = 32 }
+block = 16

@@ -1,0 +1,19 @@
+id        = "idea-nxt-128"
+kind      = "blockcipher"
+category  = "block"
+family    = "idea-nxt"
+aliases   = ["fox128"]
+tier      = "unverified"
+status    = "active"
+standards = ["Junod-Vaudenay FOX / IDEA NXT (SAC 2004)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/ogay/idea_nxt", commit = "8c3248f1009224385d23d23388ebb1f19c8859bb", license = "BSD-3-Clause", files = ["nxt128.c", "nxt128.h", "nxt128_tables.h", "nxt_common.c", "nxt_common.h", "LICENSE"] }
+
+# IDEA NXT 128: 16-byte block, keys 8/16/24/32 bytes. Not compiled yet; the repo test_vectors.c is from the same author.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 8, max = 32 }
+block = 16
