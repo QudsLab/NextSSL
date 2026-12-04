@@ -1,0 +1,48 @@
+id        = "argon2d-v10"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "argon2"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["Argon2 version 0x10 (16), phc-winner-argon2 before 1.3 / RFC 9106 draft-12 test vectors"]
+oid       = ""
+fips      = false
+upstream  = { crate = "argon2", version = "=0.6.0", license = "MIT OR Apache-2.0" }
+
+# Argon2 version 0x10 (16): the pre-1.3 round function (no XOR with the previous block on later passes). Same upstream crate and
+# pin as argon2d; Version::V0x10; PHC strings carry v=16 (v=19 strings are rejected). Superseded by version 0x13 (use argon2d); kept for
+# reading old hashes, hence tier legacy (root API only).
+# The salt is a per-call argument of PwHash::hash/derive (sizes.salt below), not an instance
+# param: declaring it here would make callers supply it twice.
+# Argon2d: data-dependent memory access (side-channel exposed); prefer argon2id for passwords.
+[params.m_kib]
+type    = "u32"
+min     = 8
+max     = 4194304
+default = 65536
+
+[params.t]
+type    = "u32"
+min     = 1
+max     = 1024
+default = 3
+
+[params.p]
+type    = "u32"
+min     = 1
+max     = 255
+default = 1
+
+[params.out_len]
+type    = "u32"
+min     = 16
+max     = 1024
+default = 32
+
+[kat]
+files = ["kat/argon2-v10-reference.json"]
+
+[sizes]
+salt = { min = 16, max = 64 }
+out  = { min = 16, max = 1024 }

@@ -1,0 +1,25 @@
+id        = "phpass"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "phpass"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/openwall/phpass", commit = "b05308f306322ccea832b9fc7ca41f1125b4cdb8", license = "LicenseRef-Public-Domain", files = ["c/crypt_private.c", "LICENSE"] }
+# phpass portable hash ($P$, iterated MD5). crypt_private.c verbatim (included by shim.c to reach its static encoder); MD5 from nextssl-ossl-min.
+
+[params.cost]
+type     = "u32"
+min      = 7
+max      = 24
+default  = 13
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = 6
+out = 34

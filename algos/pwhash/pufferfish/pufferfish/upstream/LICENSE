@@ -1,0 +1,5 @@
+NOASSERTION: the Pufferfish submission carries no license file. Notices found in the copied sources:
+
+- common/*, optimized/pufferfish.*, optimized/api: "Authored by Jeremi Gosney, 2014. Placed in the public domain."
+- optimized/sha512.c, sha512.h, hmac-sha512.c: "Copyright 2013, epixoip. Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that redistribution of source retains the above copyright."

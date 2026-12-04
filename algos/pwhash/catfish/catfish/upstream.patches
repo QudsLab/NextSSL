@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: zero-extract
+why: the sponge asks for zero lanes with a null output pointer, which memcpy does not allow (traps in the sanitizer build)
+file: upstream/KeccakF-1600-reference.c
+count: 1
+find: memcpy(data, state, laneCount*8);
+replace: if (laneCount) memcpy(data, state, laneCount*8);
+patch: int-shift
+why: an int is shifted by up to 56 places (undefined, and on x86 the result disagrees with the package test vectors); the byte is widened to 64 bits first, as the Python reference computes it
+file: upstream/catfish.c
+count: 1
+find: res += str[i] << (8 * i);
+replace: res += (uint64_t)str[i] << (8 * i);

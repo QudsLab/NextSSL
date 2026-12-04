@@ -1,0 +1,51 @@
+{
+ "algorithm": "pufferfish",
+ "vectors": [
+  {
+   "id": "jtr-0",
+   "password_hex": "",
+   "salt_hex": "96be1158f1a0a3f3bf10e90e8901fbe6",
+   "t_cost": 5,
+   "m_cost": 4,
+   "out_len": 32,
+   "out_hex": "e9a9f863830bd539b4802c22b7418ae224888a7f8aaf46382b8b68c16bd85151"
+  },
+  {
+   "id": "jtr-1",
+   "password_hex": "61",
+   "salt_hex": "6e75c1608e6085996fbd3f4602b5964f",
+   "t_cost": 5,
+   "m_cost": 4,
+   "out_len": 32,
+   "out_hex": "e6a7986546f089623ec6735c2fbecfbadd8458351253c51bd5953961655b1cf9"
+  },
+  {
+   "id": "jtr-2",
+   "password_hex": "6161",
+   "salt_hex": "cff29003b95916a93728e7d8a18e4fdd",
+   "t_cost": 5,
+   "m_cost": 4,
+   "out_len": 32,
+   "out_hex": "cc18a912042ac36a171724b68f033e94c10d1e1c3032f8a3b7a8eb4b1c58ffd7"
+  },
+  {
+   "id": "jtr-3",
+   "password_hex": "616161",
+   "salt_hex": "54fa52b07fa910cf2cf10dd62f7d2a2f",
+   "t_cost": 5,
+   "m_cost": 4,
+   "out_len": 32,
+   "out_hex": "f557d75a92e646d611f0754bdd5a640104d05adf3840d8c3d920f53b96ac4898"
+  },
+  {
+   "id": "jtr-4",
+   "password_hex": "313233343536",
+   "salt_hex": "7957bebdac6591bcbbd96e5e5ba698d3",
+   "t_cost": 5,
+   "m_cost": 4,
+   "out_len": 32,
+   "out_hex": "66adaec7a68acd693f2f534ce6db7858a3ae7df6bad2924e2492b2353843e9f3"
+  }
+ ],
+ "note": "first 5 in-policy entries of the JtR test table in jtr/pufferfish-optimized.diff ($PF$ settings and hashes decoded with the upstream alphabet); not yet replayed (untested)"
+}

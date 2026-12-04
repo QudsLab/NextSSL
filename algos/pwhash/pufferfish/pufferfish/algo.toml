@@ -1,0 +1,39 @@
+id        = "pufferfish"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "pufferfish"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Password Hashing Competition submission (2014-2015), PHC API PHS()"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/bsdphk/PHC", commit = "94115cce314551f60141568211d3958375a1aef6", license = "NOASSERTION", files = ["common/api.c", "common/api.h", "common/common.h", "common/itoa64.c", "common/itoa64.h", "optimized/hmac-sha512.c", "optimized/pufferfish.c", "optimized/pufferfish.h", "optimized/sha512.c", "optimized/sha512.h", "LICENSE"] }
+# Pufferfish (v1, PHC repo) OPTIMIZED build (-DOPTIMIZED): own single-block SHA-512/HMAC-SHA-512, no OpenSSL. NOASSERTION: public-domain notices and an epixoip redistribution notice only.
+# alloca()/__builtin_bswap64 are declared by a force-included preamble (build.rs PRE). The glue calls pf_gensalt + pufferfish(raw) through shim.c. Pufferfish2 (OpenSSL HMAC) is a different row.
+# KAT: vectors of the package's own JtR test table (jtr/pufferfish-optimized.diff, decoded from the $PF$ strings); not yet replayed (untested, tier unverified).
+
+[params.t_cost]
+type     = "u32"
+min      = 0
+max      = 10
+default  = 2
+
+[params.m_cost]
+type     = "u32"
+min      = 0
+max      = 8
+default  = 4
+
+[params.out_len]
+type     = "u32"
+min      = 16
+max      = 128
+default  = 32
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 1, max = 64 }
+out = { min = 16, max = 128 }

@@ -1,0 +1,5 @@
+{
+ "algorithm": "twocats",
+ "vectors": [],
+ "note": "no vectors replayed. The package test_vectors file targets TwoCats_HashPasswordExtended with its own parameters, not the PHS entry point."
+}

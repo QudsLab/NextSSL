@@ -1,0 +1,14 @@
+{
+ "algorithm": "argon2i-v10",
+ "source": "argon2 crate 0.6.0 tests/kat.rs fn argon2i_v0x10 (copied from ~/.cargo/registry/src/*/argon2-0.6.0/tests/kat.rs; taken there from the Argon2 reference implementation test output, 'Argon2i version number 16')",
+ "password_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+ "salt_hex": "02020202020202020202020202020202",
+ "secret_hex": "0303030303030303",
+ "ad_hex": "040404040404040404040404",
+ "t": 3,
+ "m_kib": 32,
+ "p": 4,
+ "out_len": 32,
+ "tag_hex": "87aeedd6517ab830cd9765cd8231abb2e647a5dee08f7c05e02fcb763335d0fd",
+ "note": "uses secret and associated data, which the nextssl PwHash interface does not expose: run against the upstream crate directly"
+}

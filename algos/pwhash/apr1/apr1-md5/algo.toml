@@ -1,0 +1,19 @@
+id        = "apr1-md5"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "apr1"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/apache/apr-util", commit = "ee6b1492bdcc8b58e1b5613bdd87ee86b34a9597", license = "Apache-2.0", files = ["crypto/apr_md5.c", "include/apr_md5.h", "LICENSE"] }
+# apr-util 1.6.3 apr_md5.c verbatim (Apache $apr1$ MD5-crypt). compat headers and shim.c are ours.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = 8
+out = 37

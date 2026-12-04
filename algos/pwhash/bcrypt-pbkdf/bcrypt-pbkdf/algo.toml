@@ -1,0 +1,33 @@
+id        = "bcrypt-pbkdf"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "bcrypt-pbkdf"
+aliases   = ["openssh-bcrypt-pbkdf"]
+tier      = "unverified"
+status    = "active"
+standards = ["OpenBSD bcrypt_pbkdf(3) (OpenSSH key format, PROTOCOL.key)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/randombit/botan", commit = "ed2948428f5dfcd893e251d0ba44954b135756cf", license = "BSD-2-Clause", files = ["botan_all.cpp", "botan_all.h", "LICENSE"] }
+# Botan 3.14.1 Bcrypt-PBKDF via its amalgamation (upstream configure.py, see upstream/ORIGIN.md).
+# OpenBSD bcrypt_pbkdf: Blowfish-based (bcrypt core) PBKDF2-like construction with SHA-512; `rounds` capped at 1024 (DoS guard).
+# PHC string is NextSSL framing. Not compiled yet; independent vectors not fetched yet.
+
+[params.rounds]
+type     = "u32"
+min      = 1
+max      = 1024
+default  = 16
+
+[params.out_len]
+type     = "u32"
+min      = 1
+max      = 1024
+default  = 32
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 1, max = 64 }
+out = { min = 1, max = 1024 }

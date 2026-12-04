@@ -1,0 +1,25 @@
+id        = "bcrypt-2x"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "bcrypt"
+aliases   = ["bcrypt-2x-sign-extension-bug"]
+tier      = "broken"
+status    = "active"
+standards = ["bcrypt $2x$ (crypt_blowfish sign-extension bug compatibility mode)"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.openwall.com/crypt/crypt_blowfish-1.3.tar.gz", sha256 = "83fa01fca6996fe8d882b7f8e9ba0305a5664936100b01481ea3c6a8ce8d72fd", license = "NOASSERTION", files = ["crypt_blowfish.c", "crypt_blowfish.h", "LICENSE"] }
+# $2x$ reproduces the pre-2011 sign-extension bug (bytes >= 0x80): root only. Public domain per file header.
+
+[params.cost]
+type     = "u32"
+min      = 4
+max      = 16
+default  = 12
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = 16
+out = 23

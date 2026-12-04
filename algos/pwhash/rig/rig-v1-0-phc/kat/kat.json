@@ -1,0 +1,53 @@
+{
+ "algorithm": "rig-v1-0-phc",
+ "source": "RIG/testv_rig.txt (designers' test vectors for Rig v1, PHS(out 64 bytes, password, 16-byte ASCII salt))",
+ "independence": "same-author (the submission's own vectors); not checked against another implementation",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "testv-0",
+   "password_hex": "68656c6c6f",
+   "salt_hex": "30313233343536373839414243444546",
+   "t_cost": 1,
+   "m_cost": 21,
+   "out_len": 64,
+   "out_hex": "e3c6dd17742ba845b70ecd3e77911388d0b11154fc242bec6d061074d540efb132b7e7d7e9c997431e1e291254d861f55485f1bca5c8efb5e0c01ed4281033cd"
+  },
+  {
+   "id": "testv-1",
+   "password_hex": "68656c6c6f",
+   "salt_hex": "30313233343536373839414243444546",
+   "t_cost": 2,
+   "m_cost": 17,
+   "out_len": 64,
+   "out_hex": "9bc61c567feead1427ddf29577397dc552944f97e0c483afe79ffa0877b79d1bfd8bff5eb43bc8c3e7e11d87445eedf05a90d12b00cc5c451202954e351ea762"
+  },
+  {
+   "id": "testv-2",
+   "password_hex": "616263313233",
+   "salt_hex": "30313233343536373839414243444546",
+   "t_cost": 5,
+   "m_cost": 15,
+   "out_len": 64,
+   "out_hex": "f9c36a34317ec353c72f816bbffb542376d3d26962e186042fb199f48708ecd8e6ddc81a06cd871ae20e3258231513da6aab1b16498ecb6b0f64ad79de1dd6f9"
+  },
+  {
+   "id": "testv-3",
+   "password_hex": "5048435f50415353",
+   "salt_hex": "30313233343536373839414243444546",
+   "t_cost": 3,
+   "m_cost": 21,
+   "out_len": 64,
+   "out_hex": "14714d6cfda1016d6d68f33acba7be02405859721b1570a1e75242136d908251396b07a83daa7ce2c04fac5d25ee75c120cf86c1cb9ae568e4a4bd6bd50bca44"
+  },
+  {
+   "id": "testv-4",
+   "password_hex": "5048435f50415353",
+   "salt_hex": "30303030303030303030303030303030",
+   "t_cost": 3,
+   "m_cost": 21,
+   "out_len": 64,
+   "out_hex": "1d6272bda6e8cb92d3168b3e05848120090e902ebbac7a0f5962d2c283cd0bf402b0ccb51b9b1554868ffd2bc127b36b8087301f8d43fe1e7d4f185ff916e6ee"
+  }
+ ]
+}

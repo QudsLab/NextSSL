@@ -1,0 +1,23 @@
+id        = "descrypt"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "crypt"
+aliases   = ["des-crypt", "unix-crypt", "crypt-des"]
+tier      = "broken"
+status    = "active"
+standards = ["Seventh Edition Unix crypt(3) (traditional DES crypt)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "pwhash", version = "=1.0.0", license = "MIT" }
+# Traditional Unix DES crypt is broken (56-bit DES key from 8 characters, 12-bit salt, 25 fixed iterations). Legacy
+# interoperability (verifying existing passwd entries) only: tier broken, root API only.
+# Hard rule 5: the original silently keeps the first 8 characters and drops bit 7 of each; here a password longer
+# than 8 bytes, or one containing NUL or a byte >= 0x80, is an explicit error. Salt exactly 2 chars of ./0-9A-Za-z.
+# `derive` is Unsupported. Crate pwhash::unix_crypt (MIT); KAT: John the Ripper DES_fmt.c test table (see kat/README.md).
+
+[kat]
+files = ["kat/john-tests.json"]
+
+[sizes]
+salt = 2
+out = 8

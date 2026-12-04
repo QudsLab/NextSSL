@@ -1,0 +1,5 @@
+{
+ "algorithm": "pkcs12-kdf",
+ "vectors": [],
+ "note": "independent vectors not fetched yet"
+}

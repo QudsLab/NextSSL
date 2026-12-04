@@ -1,0 +1,141 @@
+{
+ "algorithm": "descrypt",
+ "source": "John the Ripper src/DES_fmt.c test table (bleeding-jumbo 37bebbe4b6), traditional 13-character entries",
+ "vectors": [
+  {
+   "id": "john-0",
+   "hash": "CCNf8Sbh3HDfQ",
+   "password": "U*U*U*U*"
+  },
+  {
+   "id": "john-1",
+   "hash": "CCX.K.MFy4Ois",
+   "password": "U*U***U"
+  },
+  {
+   "id": "john-2",
+   "hash": "CC4rMpbg9AMZ.",
+   "password": "U*U***U*"
+  },
+  {
+   "id": "john-3",
+   "hash": "XXxzOu6maQKqQ",
+   "password": "*U*U*U*U"
+  },
+  {
+   "id": "john-4",
+   "hash": "SDbsugeBiC58A",
+   "password": ""
+  },
+  {
+   "id": "john-5",
+   "hash": "wH6YCxz1hfT9g",
+   "password": "12345678"
+  },
+  {
+   "id": "john-6",
+   "hash": "khYkT6jaCaO7A",
+   "password": "1234567"
+  },
+  {
+   "id": "john-7",
+   "hash": "VTb0BiUKhqhjU",
+   "password": "123456"
+  },
+  {
+   "id": "john-8",
+   "hash": "gLaclh3quwBXs",
+   "password": "12345"
+  },
+  {
+   "id": "john-9",
+   "hash": "oQz1vttf53NAs",
+   "password": "1234"
+  },
+  {
+   "id": "john-10",
+   "hash": "dVWI4r16OAmdE",
+   "password": "123"
+  },
+  {
+   "id": "john-11",
+   "hash": "12wGUVd8lAOJY",
+   "password": "12"
+  },
+  {
+   "id": "john-12",
+   "hash": "6ZPJCnzzwFT46",
+   "password": "1"
+  },
+  {
+   "id": "john-13",
+   "hash": "..X8NBuQ4l6uQ",
+   "password": ""
+  },
+  {
+   "id": "john-14",
+   "hash": "bbc1MMnm9AB52",
+   "password": "########"
+  },
+  {
+   "id": "john-15",
+   "hash": "zzfERZdZxZJeg",
+   "password": "11111111"
+  },
+  {
+   "id": "john-16",
+   "hash": "..4Xmrg11Z3jU",
+   "password": "00000000"
+  },
+  {
+   "id": "john-17",
+   "hash": "////////FevBg",
+   "password": "-/<0S]"
+  },
+  {
+   "id": "john-18",
+   "hash": "///.......Lb2",
+   "password": "i*]cYae"
+  },
+  {
+   "id": "john-19",
+   "hash": "//..////..8/c",
+   "password": "#?Ez|?r"
+  },
+  {
+   "id": "john-20",
+   "hash": "35LSBeq/uVetI",
+   "password": "==*d2{^6"
+  },
+  {
+   "id": "john-21",
+   "hash": "hiH9IOyyrrl4k",
+   "password": "cqjmide"
+  },
+  {
+   "id": "john-22",
+   "hash": "hiH9IOyyrrl4k",
+   "password": "ifpqgio"
+  },
+  {
+   "id": "john-23",
+   "hash": "brokenOz4KxMc",
+   "password": "O!>',%$"
+  },
+  {
+   "id": "john-24",
+   "hash": "brokenOz4KxMc",
+   "password": "5dUD&66"
+  },
+  {
+   "id": "john-25",
+   "hash": "Tycho2izX8zFg",
+   "password": "?SaO9L2"
+  },
+  {
+   "id": "john-26",
+   "hash": "Tycho2izX8zFg",
+   "password": "g[k-gRo"
+  }
+ ]
+}

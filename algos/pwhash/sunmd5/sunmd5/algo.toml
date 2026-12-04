@@ -1,0 +1,28 @@
+id        = "sunmd5"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "sunmd5"
+aliases   = ["sun-md5", "sunmd5crypt"]
+tier      = "unverified"
+status    = "active"
+standards = ["Sun MD5 crypt ($md5), Solaris"]
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/besser82/libxcrypt", commit = "174c24d6e87aeae631bc0a7bb1ba983cf8def4de", license = "LGPL-2.1-or-later", files = ["lib/crypt-sunmd5.c", "lib/alg-md5.c", "lib/alg-md5.h", "LICENSE"] }
+# libxcrypt crypt-sunmd5.c (Zack Weinberg, clean-room from the Passlib description) and alg-md5.c (public domain) verbatim; compat/crypt-port.h (ours) replaces libxcrypt's configuration header.
+# Package license LGPL-2.1-or-later (COPYING.LIB), so copyleft = true; crypt-sunmd5.c itself carries a BSD-style notice. Owner decides license policy.
+# Only parameter: rounds = rounds ADDED to the fixed 4096 (0 = none). String form $md5[,rounds=N]$salt$$22chars; derive is Unsupported (as md5crypt). Tier unverified: Sun MD5 is legacy (fast MD5 loop), root API only.
+# no vectors replayed (untested, tier unverified). libxcrypt's tests carry no known-answer hash for sunmd5 (only setting/badsalt checks).
+
+[params.rounds]
+type     = "u32"
+min      = 0
+max      = 1048576
+default  = 32768
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 0, max = 16 }
+out = { min = 16, max = 16 }

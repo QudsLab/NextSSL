@@ -1,0 +1,40 @@
+id        = "twocats"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "twocats"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Password Hashing Competition submission (2014-2015), PHC API PHS()"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://password-hashing.net/submissions/TwoCats-v0.tar.gz", sha256 = "875342671a95b6c15b297036f9e523821cf9df82a38439ae4a0ca36e34e45df5", license = "CC0-1.0", files = ["twocats/twocats-common.c", "twocats/twocats-ref.c", "twocats/twocats-blake2s.c", "twocats/twocats-blake2b.c", "twocats/twocats-sha256.c", "twocats/twocats-sha512.c", "twocats/twocats.h", "twocats/twocats-internal.h", "blake2-ref/blake2.h", "blake2-ref/blake2-impl.h", "blake2-ref/blake2s-ref.c", "blake2-ref/blake2b-ref.c", "LICENSE"] }
+# TwoCats PHS (twocats-common.c, BLAKE2s) with the unthreaded twocats-ref.c and the portable blake2-ref path (-U__SSE2__ -U__AVX2__). Uses C99 variable-length arrays: clang-cl on MSVC targets.
+# Memory = 2^m_cost KiB, parallelism 2 (PHS constant), t_cost = 2^t inner repetitions. Tier unverified; PHS output is exactly 32 bytes. The upstream frees its table without wiping it.
+# no vectors replayed (untested, tier unverified). The package's twocats/test_vectors use the extended API (own multiplies/lanes/block sizes), not the PHS entry point.
+
+[params.t_cost]
+type     = "u32"
+min      = 0
+max      = 8
+default  = 0
+
+[params.m_cost]
+type     = "u32"
+min      = 0
+max      = 16
+default  = 10
+
+[params.out_len]
+type     = "u32"
+min      = 32
+max      = 32
+default  = 32
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 0, max = 64 }
+out = { min = 32, max = 32 }
+# OpenSSL calls in the reference code (openssl/sha) are served by compat/openssl/*.h (NextSSL glue) over liboqs' plain C SHA-2/SHA-3/AES copied verbatim under upstream/liboqs/ (MIT, commit 7bf154f1; ORIGIN.md there).

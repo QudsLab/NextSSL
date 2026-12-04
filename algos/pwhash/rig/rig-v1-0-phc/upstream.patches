@@ -1,0 +1,50 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md). No algorithm change.
+
+patch: rig-rig-h-1
+why: a Windows path separator in an #include does not resolve on Linux/macOS/wasm (and works the same on Windows).
+file: upstream/rig.h
+count: 1
+find: #include "BLAKE\blake2.h"
+replace: #include "BLAKE/blake2.h"
+
+patch: rig-rig-h-2
+why: `__int32` is an MSVC-only type name; uint32_t (already included) is the same type.
+file: upstream/rig.h
+count: 1
+find: typedef unsigned __int32 u32;
+replace: typedef uint32_t u32;
+
+patch: rig-rig-h-3
+why: `__int64` is an MSVC-only type name; uint64_t (already included) is the same type.
+file: upstream/rig.h
+count: 1
+find: typedef unsigned __int64 u64;
+replace: typedef uint64_t u64;
+
+patch: rig-rig-h-4
+why: `register` is removed in C++17 (an error in current compilers); it only hints at storage.
+file: upstream/rig.h
+count: 1
+find: static u32 BitReverse32(register u32 x)
+replace: static u32 BitReverse32(u32 x)
+
+patch: rig-rig-cpp-5
+why: <malloc.h> does not exist on macOS; malloc/free come from <stdlib.h>.
+file: upstream/rig.cpp
+count: 1
+find: #include <malloc.h>
+replace: #include <stdlib.h>
+
+patch: rig-rig-cpp-6
+why: <memory.h> is a legacy alias of <string.h> (memcpy/memset) that is missing on some platforms.
+file: upstream/rig.cpp
+count: 1
+find: #include <memory.h>
+replace: #include <string.h>
+
+patch: rig-blake2-align
+why: GCC rejects arrays of the over-aligned BLAKE2 state in C++ (size is not a multiple of the alignment); the alignment only serves SIMD speed.
+file: upstream/BLAKE/blake2.h
+count: 1
+find: #define ALIGN(x) __attribute__((aligned(x)))
+replace: #define ALIGN(x)

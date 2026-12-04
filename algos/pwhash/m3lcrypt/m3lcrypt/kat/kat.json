@@ -1,0 +1,51 @@
+{
+ "algorithm": "m3lcrypt",
+ "vectors": [
+  {
+   "id": "set1-v0",
+   "password_hex": "70617373776f7264",
+   "salt_hex": "00000000000000000000000000000000",
+   "t_cost": 16384,
+   "m_cost": 32768,
+   "out_len": 32,
+   "out_hex": "241711c9abc364058dc77238063319e298e5d595ce8b5d4f0f8d60dcb7381b14"
+  },
+  {
+   "id": "set1-v1",
+   "password_hex": "70617373776f7264",
+   "salt_hex": "01000000000000000000000000000000",
+   "t_cost": 16384,
+   "m_cost": 32768,
+   "out_len": 32,
+   "out_hex": "f3286559cc742f380c90602c0eff9f2052528693c0bb083029291cb471d034b0"
+  },
+  {
+   "id": "set1-v2",
+   "password_hex": "70617373776f7264",
+   "salt_hex": "02000000000000000000000000000000",
+   "t_cost": 16384,
+   "m_cost": 32768,
+   "out_len": 32,
+   "out_hex": "d6d5a29a527f5d84098c26a47992f3d59fcc49ac255e2298554ad012145bc1ea"
+  },
+  {
+   "id": "set1-v3",
+   "password_hex": "70617373776f7264",
+   "salt_hex": "03000000000000000000000000000000",
+   "t_cost": 16384,
+   "m_cost": 32768,
+   "out_len": 32,
+   "out_hex": "9f115968588c19258659ce854512ced079afb9e4d987152617d8975a47dad52c"
+  },
+  {
+   "id": "set1-v4",
+   "password_hex": "70617373776f7264",
+   "salt_hex": "04000000000000000000000000000000",
+   "t_cost": 16384,
+   "m_cost": 32768,
+   "out_len": 32,
+   "out_hex": "8b6029b3a27b32fc17170e87bd532c80f6f75b5f44f84c11d82bdfe11bca0527"
+  }
+ ],
+ "note": "first 5 vectors of set 1 (password 'password') from M3lcrypt/code/testvectors/testvectors.txt in the PHC repository; not yet replayed (untested)"
+}

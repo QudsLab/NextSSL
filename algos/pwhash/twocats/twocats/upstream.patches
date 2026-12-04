@@ -1,0 +1,25 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: twocats-blake2-ref-path-internal-h
+why: TwoCats selects its BLAKE2 implementation with `#if defined(__AVX2__) || defined(__SSE2__)`, which is true on every x86-64
+why: target, and then includes ../blake2-sse/, a directory that is not part of the package (only blake2-ref/ is). The patch
+why: takes the `#else` branch, the portable blake2-ref code that the package ships (same BLAKE2 output; SIMD only changes speed).
+file: upstream/twocats/twocats-internal.h
+count: 1
+find: #if defined(__AVX2__) || defined(__SSE2__)
+replace: #if 0 /* nextssl: portable blake2-ref path */
+patch: twocats-blake2-ref-path-blake2b
+why: TwoCats selects its BLAKE2 implementation with `#if defined(__AVX2__) || defined(__SSE2__)`, which is true on every x86-64
+why: target, and then includes ../blake2-sse/, a directory that is not part of the package (only blake2-ref/ is). The patch
+why: takes the `#else` branch, the portable blake2-ref code that the package ships (same BLAKE2 output; SIMD only changes speed).
+file: upstream/twocats/twocats-blake2b.c
+count: 1
+find: #if defined(__AVX2__) || defined(__SSE2__)
+replace: #if 0 /* nextssl: portable blake2-ref path */
+patch: twocats-blake2-ref-path-blake2s
+why: TwoCats selects its BLAKE2 implementation with `#if defined(__AVX2__) || defined(__SSE2__)`, which is true on every x86-64
+why: target, and then includes ../blake2-sse/, a directory that is not part of the package (only blake2-ref/ is). The patch
+why: takes the `#else` branch, the portable blake2-ref code that the package ships (same BLAKE2 output; SIMD only changes speed).
+file: upstream/twocats/twocats-blake2s.c
+count: 1
+find: #if defined(__AVX2__) || defined(__SSE2__)
+replace: #if 0 /* nextssl: portable blake2-ref path */

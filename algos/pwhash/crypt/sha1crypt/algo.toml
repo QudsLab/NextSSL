@@ -1,0 +1,29 @@
+id        = "sha1crypt"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "crypt"
+aliases   = ["sha1-crypt", "netbsd-sha1crypt"]
+tier      = "legacy"
+status    = "active"
+standards = ["NetBSD HMAC-SHA1 crypt ($sha1$)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "pwhash", version = "=1.0.0", license = "MIT" }
+# NetBSD sha1crypt: iterated HMAC-SHA1, no memory hardness. Legacy tier (old but not broken as a construction).
+# Hard rule 5: the crate silently truncates a salt longer than 64 characters; here it is an error. Salt 0..=64 chars of
+# ./0-9A-Za-z. Param rounds 1..=1048575 (default 24680, the NetBSD default; the algorithm allows up to 2^32-1, capped
+# so a hostile hash string cannot demand unbounded work). Password 0..=1024 bytes. `derive` is Unsupported.
+# Crate pwhash::sha1_crypt (MIT); KAT: John the Ripper sha1crypt_common_plug.c test table (see kat/README.md).
+
+[params.rounds]
+type = "u64"
+min = 1
+max = 1048575
+default = 24680
+
+[kat]
+files = ["kat/john-tests.json"]
+
+[sizes]
+salt = { min = 0, max = 64 }
+out = 20

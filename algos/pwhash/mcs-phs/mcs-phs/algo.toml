@@ -1,0 +1,39 @@
+id        = "mcs-phs"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "mcs-phs"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Password Hashing Competition submission (2014-2015), PHC API PHS()"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://password-hashing.net/submissions/MCS_PHS-v2.tar.gz", sha256 = "6ab9731832aa55a8c36a7d1ed5ba3a83fad4b4f067acf409d4084d25fae59c3e", license = "NOASSERTION", files = ["mcs_psw/mcs_psw.cpp", "mcs_psw/mcs_psw.h", "mcssha8/mcssha8.cpp", "mcssha8/mcssha8.h", "mcssha8/mcssha8_macros.h", "LICENSE"] }
+# MCS_PHS: C++ sources compiled verbatim in C++14 mode (-Dregister is not needed). compat/windows.h (ours) supplies DWORD/BYTE/NTE_*/ERROR_* of <windows.h>; compat/memory.h aliases <string.h>.
+# Entry points renamed with -D defines (C++ mangled names carry them). m_cost is a memory size in bytes (upstream default 256 when 0, refused here). The upstream wipes nothing: its heap buffer is freed unwiped (tier unverified).
+# no vectors replayed (untested, tier unverified). The package ships no test vector file (code/test/test.cpp only prints).
+
+[params.t_cost]
+type     = "u32"
+min      = 0
+max      = 1000000
+default  = 1
+
+[params.m_cost]
+type     = "u32"
+min      = 16
+max      = 16777216
+default  = 256
+
+[params.out_len]
+type     = "u32"
+min      = 4
+max      = 64
+default  = 32
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 0, max = 255 }
+out = { min = 4, max = 64 }

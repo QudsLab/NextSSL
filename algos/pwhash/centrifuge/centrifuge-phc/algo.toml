@@ -1,0 +1,39 @@
+id        = "centrifuge-phc"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "centrifuge"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Password Hashing Competition submission (2014-2015), PHC API PHS()"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://password-hashing.net/submissions/Centrifuge-v0.tar.gz", sha256 = "1bf5e04b81e858aa1b1d652f8b7c7bc7105526d1a8e22293be742b7f440c63e2", license = "NOASSERTION", files = ["centrifuge/cfuge.c", "centrifuge/cfuge.h", "LICENSE"] }
+
+# AES_set_encrypt_key/AES_cfb128_encrypt/SHA512 from nextssl-ossl-min. cfuge-main.c (own main) is not compiled. Upstream state is global: the glue serializes calls.
+# Shared dependencies: nextssl-ossl-min (staging crates; DEP_*_INCLUDE comes first on the include path). Tier unverified. No vectors replayed.
+
+[params.t_cost]
+type     = "u32"
+min      = 0
+max      = 10
+default  = 4
+
+[params.m_cost]
+type     = "u32"
+min      = 0
+max      = 16
+default  = 10
+
+[params.out_len]
+type     = "u32"
+min      = 16
+max      = 128
+default  = 32
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 0, max = 64 }
+out = { min = 16, max = 128 }

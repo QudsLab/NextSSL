@@ -1,0 +1,39 @@
+id        = "pkcs12-kdf"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "pkcs12kdf"
+aliases   = ["pkcs12-pbe-kdf"]
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 7292 appendix B.2 (PKCS #12 v1.1 key derivation)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/randombit/botan", commit = "ed2948428f5dfcd893e251d0ba44954b135756cf", license = "BSD-2-Clause", files = ["botan_all.cpp", "botan_all.h", "LICENSE"] }
+# Botan 3.14.1 PKCS12-KDF(SHA-1,1) / PKCS12-KDF(SHA-1,2) / PKCS12-KDF(SHA-1,3) via its amalgamation (upstream configure.py, see upstream/ORIGIN.md).
+# PKCS #12 KDF with SHA-1 (RFC 7292 B.2): `purpose_id` 1 = key, 2 = IV, 3 = MAC key; password is UTF-8, converted by Botan to BMPString with the trailing NUL (B.1). Invalid UTF-8 is an error.
+# PHC string is NextSSL framing. Not compiled yet; independent vectors not fetched yet.
+
+[params.purpose_id]
+type     = "u32"
+min      = 1
+max      = 3
+default  = 1
+
+[params.iterations]
+type     = "u32"
+min      = 1
+max      = 1000000
+default  = 2048
+
+[params.out_len]
+type     = "u32"
+min      = 1
+max      = 64
+default  = 24
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 0, max = 64 }
+out = { min = 1, max = 64 }

@@ -1,0 +1,39 @@
+id        = "openpgp-s2k"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "openpgp-s2k"
+aliases   = ["rfc4880-s2k"]
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 4880 section 3.7.1.3 (iterated and salted S2K)", "RFC 9580 section 3.7.1.3"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/randombit/botan", commit = "ed2948428f5dfcd893e251d0ba44954b135756cf", license = "BSD-2-Clause", files = ["botan_all.cpp", "botan_all.h", "LICENSE"] }
+# Botan 3.14.1 OpenPGP-S2K(SHA-1) / OpenPGP-S2K(SHA-256) / OpenPGP-S2K(SHA-512) via its amalgamation (upstream configure.py, see upstream/ORIGIN.md).
+# OpenPGP iterated+salted S2K: `iterations` = number of bytes hashed (Botan from_iterations); `hash_id` 0 = SHA-1, 1 = SHA-256, 2 = SHA-512. OpenPGP itself uses 8-byte salts and encodable counts only.
+# PHC string is NextSSL framing. Not compiled yet; independent vectors not fetched yet.
+
+[params.hash_id]
+type     = "u32"
+min      = 0
+max      = 2
+default  = 1
+
+[params.iterations]
+type     = "u32"
+min      = 1
+max      = 65011712
+default  = 65536
+
+[params.out_len]
+type     = "u32"
+min      = 1
+max      = 64
+default  = 32
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 1, max = 64 }
+out = { min = 1, max = 64 }

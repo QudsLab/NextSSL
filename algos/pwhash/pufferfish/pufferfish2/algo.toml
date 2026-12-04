@@ -1,0 +1,39 @@
+id        = "pufferfish2"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "pufferfish"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Password Hashing Competition finalist Pufferfish, version 2 (2015)"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://password-hashing.net/submissions/Pufferfish-v2.tar.gz", sha256 = "1ae70635601df9bbaf35855b7aa234a2043ee9c3c6a950328ae83cd8ffeaae31", license = "MIT", files = ["v2/pufferfish.c", "v2/pufferfish.h", "v2/README.md", "LICENSE"] }
+
+# HMAC-SHA-512 from nextssl-ossl-min. shim.c calls pf_hashpass directly (raw digest); pf_mksalt/pf_newhash (which read /dev/urandom) are compiled but never called. pufferfish.h does not include <stdlib.h>: a force-included preamble adds it.
+# Shared dependencies: nextssl-ossl-min (staging crates; DEP_*_INCLUDE comes first on the include path). Tier unverified. No vectors replayed.
+
+[params.t_cost]
+type     = "u32"
+min      = 0
+max      = 10
+default  = 2
+
+[params.m_cost]
+type     = "u32"
+min      = 0
+max      = 12
+default  = 4
+
+[params.out_len]
+type     = "u32"
+min      = 16
+max      = 64
+default  = 32
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 1, max = 64 }
+out = { min = 16, max = 64 }

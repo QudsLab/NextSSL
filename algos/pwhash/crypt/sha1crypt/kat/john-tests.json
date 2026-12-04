@@ -1,0 +1,31 @@
+{
+ "algorithm": "sha1crypt",
+ "source": "John the Ripper src/sha1crypt_common_plug.c test table (bleeding-jumbo 37bebbe4b6)",
+ "vectors": [
+  {
+   "id": "john-0",
+   "hash": "$sha1$20000$75552156$HhYMDdaEHiK3eMIzTldOFPnw.s2Q",
+   "password": "hashcat"
+  },
+  {
+   "id": "john-1",
+   "hash": "$sha1$64000$wnUR8T1U$vt1TFQ50tBMFgkflAFAOer2CwdYZ",
+   "password": "password"
+  },
+  {
+   "id": "john-2",
+   "hash": "$sha1$40000$jtNX3nZ2$hBNaIXkt4wBI2o5rsi8KejSjNqIq",
+   "password": "password"
+  },
+  {
+   "id": "john-3",
+   "hash": "$sha1$64000$wnUR8T1U$wmwnhQ4lpo/5isi5iewkrHN7DjrT",
+   "password": "123456"
+  },
+  {
+   "id": "john-4",
+   "hash": "$sha1$64000$wnUR8T1U$azjCegpOIk0FjE61qzGWhdkpuMRL",
+   "password": "complexlongpassword@123456"
+  }
+ ]
+}

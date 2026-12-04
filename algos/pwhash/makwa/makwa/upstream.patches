@@ -1,0 +1,31 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: makwa-hmac-ctx-heap-a
+why: OpenSSL 3 style HMAC_CTX is opaque (nextssl-ossl-min); makwa_kdf declared it on the stack (OpenSSL 1.0). Heap context instead; every use below follows.
+file: upstream/c/makwa.c
+count: 1
+find: HMAC_CTX hc;
+replace: HMAC_CTX *hc;
+patch: makwa-hmac-ctx-heap-b
+why: (see makwa-hmac-ctx-heap-a) the 1.0 HMAC_CTX_init call is dropped; the context is allocated just before its first use, after the argument checks, so those early returns leak nothing.
+file: upstream/c/makwa.c
+count: 1
+find: HMAC_CTX_init(&hc);
+replace: hc = NULL;
+patch: makwa-hmac-ctx-heap-c
+why: (see makwa-hmac-ctx-heap-a) allocation, failure is an explicit MAKWA_NOMEM.
+file: upstream/c/makwa.c
+count: 1
+find: HMAC_Init_ex(&hc, K, r, mdf, NULL);
+replace: if ((hc = HMAC_CTX_new()) == NULL) { return MAKWA_NOMEM; } HMAC_Init_ex(hc, K, r, mdf, NULL);
+patch: makwa-hmac-ctx-heap-d
+why: (see makwa-hmac-ctx-heap-a) the remaining HMAC_Init_ex/HMAC_Update/HMAC_Final calls take the pointer (18 calls).
+file: upstream/c/makwa.c
+count: 18
+find: (&hc,
+replace: (hc,
+patch: makwa-hmac-ctx-heap-e
+why: (see makwa-hmac-ctx-heap-a) HMAC_CTX_cleanup of the 1.0 API is HMAC_CTX_free of the heap context.
+file: upstream/c/makwa.c
+count: 1
+find: HMAC_CTX_cleanup(&hc);
+replace: HMAC_CTX_free(hc);

@@ -1,0 +1,39 @@
+id       = "catfish"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "catfish"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Password Hashing Competition submission (2014-2015), PHC API PHS()"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/altoplano/PHC", commit = "be01c6a5f060e2d0495dadcc57a5e8069f22bba8", license = "NOASSERTION", files = ["catfish.c", "catfish.h", "pkhash_1024.c", "pkhash_1024.h", "KeccakF-1600-reference.c", "KeccakF-1600-reference.h", "KeccakF-1600-interface.h", "KeccakSponge.c", "KeccakSponge.h", "brg_endian.h", "displayIntermediateValues.c", "displayIntermediateValues.h", "LICENSE"] }
+# Catfish reference C of the PHC repository mirror. Password at most 128 bytes, salt 16 bytes, tag 32 bytes; m_cost is
+# capped at 2048 because the code keeps m_cost * 128 bytes on the stack (VLA: clang-cl on MSVC). Vectors: unit test in
+# glue.rs, entries of Catfish/test-vectors/test_vectors.txt.
+
+[params.t_cost]
+type     = "u32"
+min      = 1
+max      = 8
+default  = 2
+
+[params.m_cost]
+type     = "u32"
+min      = 1
+max      = 2048
+default  = 1024
+
+[params.out_len]
+type     = "u32"
+min      = 32
+max      = 32
+default  = 32
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = 16
+out = 32

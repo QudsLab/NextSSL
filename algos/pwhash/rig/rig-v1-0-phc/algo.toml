@@ -1,0 +1,40 @@
+id       = "rig-v1-0-phc"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "rig"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Password Hashing Competition submission (2014-2015), PHC API PHS()"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/bsdphk/PHC", commit = "94115cce314551f60141568211d3958375a1aef6", license = "NOASSERTION", files = ["RIG/source/rig.cpp", "RIG/source/rig.h", "BLAKE/blake2-impl.h", "BLAKE/blake2.h", "BLAKE/blake2b-ref.c", "RIG/testv_rig.txt", "LICENSE"] }
+# Rig v1.0 (C++ PHC submission, BLAKE2b), verbatim in upstream/ (flat layout: rig.cpp, rig.h, BLAKE/); six portability patches in upstream.patches (Windows include path, __int32/__int64, register, malloc.h, memory.h).
+# Memory 120 bytes * 2^m_cost (upstream m_cost 1..31; capped at 22 = about 500 MB). Salt must be exactly 16 bytes (the upstream copies 16 salt bytes regardless of the length). Output 16..=64 bytes.
+# KAT: 5 vectors of the designers' RIG/testv_rig.txt (same-author). License: none in the package (NOASSERTION). Differs from id rig-phc (Rig v2).
+# PHC string is NextSSL framing ($id$t=,m=$salt$hash).
+
+[params.t_cost]
+type     = "u32"
+min      = 1
+max      = 8
+default  = 1
+
+[params.m_cost]
+type     = "u32"
+min      = 1
+max      = 22
+default  = 10
+
+[params.out_len]
+type     = "u32"
+min      = 16
+max      = 64
+default  = 32
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 16, max = 16 }
+out = { min = 16, max = 64 }

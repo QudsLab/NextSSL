@@ -269,7 +269,7 @@ mod tests {
         let ok_salt = vec![0u8; 16];
         let mut out = vec![0u8; OUT_DEF as usize];
         assert!(matches!(
-            h.derive(b"pw", &vec![0u8; SALT_MAX + 1], &mut out),
+            h.derive(b"pw", &[0u8; SALT_MAX + 1], &mut out),
             Err(Error::InvalidLength { what: "salt", .. })
         ));
         if SALT_MIN > 0 {

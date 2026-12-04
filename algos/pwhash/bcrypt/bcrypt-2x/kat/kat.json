@@ -1,0 +1,71 @@
+{
+ "algorithm": "bcrypt-2x",
+ "source": "https://www.openwall.com/crypt/crypt_blowfish-1.3.tar.gz sha256 83fa01fca6996fe8d882b7f8e9ba0305a5664936100b01481ea3c6a8ce8d72fd, wrapper.c tests[][3], $2x$ entries",
+ "independence": "official upstream test table (same authors as the code)",
+ "vectors": [
+  {
+   "id": "wrapper-2x-0",
+   "password_hex": "a3",
+   "salt_hex": "05030085d5ed4c176b2ac3cbee47291c",
+   "cost": 5,
+   "out_hex": "106ee09c971c43a19d8a25c595df91dff4f09b56543b98",
+   "mcf": "$2x$05$/OK.fbVrR/bpIqNJ5ianF.CE5elHaaO4EbggVDjb8P19RukzXSM3e"
+  },
+  {
+   "id": "wrapper-2x-1",
+   "password_hex": "ffffa3",
+   "salt_hex": "05030085d5ed4c176b2ac3cbee47291c",
+   "cost": 5,
+   "out_hex": "106ee09c971c43a19d8a25c595df91dff4f09b56543b98",
+   "mcf": "$2x$05$/OK.fbVrR/bpIqNJ5ianF.CE5elHaaO4EbggVDjb8P19RukzXSM3e"
+  },
+  {
+   "id": "wrapper-2x-2",
+   "password_hex": "31a3333435",
+   "salt_hex": "05030085d5ed4c176b2ac3cbee47291c",
+   "cost": 5,
+   "out_hex": "a80069e3b657869f2a091716c4980012e9bad5386e6919",
+   "mcf": "$2x$05$/OK.fbVrR/bpIqNJ5ianF.o./n25XVfn6oAPaUvHe.Csk4zRfsYPi"
+  },
+  {
+   "id": "wrapper-2x-3",
+   "password_hex": "ffa3333435",
+   "salt_hex": "05030085d5ed4c176b2ac3cbee47291c",
+   "cost": 5,
+   "out_hex": "a80069e3b657869f2a091716c4980012e9bad5386e6919",
+   "mcf": "$2x$05$/OK.fbVrR/bpIqNJ5ianF.o./n25XVfn6oAPaUvHe.Csk4zRfsYPi"
+  },
+  {
+   "id": "wrapper-2x-4",
+   "password_hex": "ffa33334ffffffa3333435",
+   "salt_hex": "05030085d5ed4c176b2ac3cbee47291c",
+   "cost": 5,
+   "out_hex": "a80069e3b657869f2a091716c4980012e9bad5386e6919",
+   "mcf": "$2x$05$/OK.fbVrR/bpIqNJ5ianF.o./n25XVfn6oAPaUvHe.Csk4zRfsYPi"
+  },
+  {
+   "id": "wrapper-2x-5",
+   "password_hex": "a36162",
+   "salt_hex": "05030085d5ed4c176b2ac3cbee47291c",
+   "cost": 5,
+   "out_hex": "f0a8674a62f4bea4d77b7d3070fbc9864c2c0074e750a5",
+   "mcf": "$2x$05$/OK.fbVrR/bpIqNJ5ianF.6IflQkJytoRVc1yuaNtHfiuq.FRlSIS"
+  },
+  {
+   "id": "wrapper-2x-6",
+   "password_hex": "d191",
+   "salt_hex": "f1d3f2e093526a0b096b40e134ebb105",
+   "cost": 5,
+   "out_hex": "932b15d2820a2351ee0ba8d055881d8608d924faed7825",
+   "mcf": "$2x$05$6bNw2HLQYeqHYyBfLMsv/OiwqTymGIGzFsA4hOTWebfehXHNprcAS"
+  },
+  {
+   "id": "wrapper-2x-7",
+   "password_hex": "d0c1d2cfccd8",
+   "salt_hex": "f1d3f2e093526a0b096b40e134ebb105",
+   "cost": 5,
+   "out_hex": "fcd2888a9f903b5c05a8986a87e09292850885e518ce95",
+   "mcf": "$2x$05$6bNw2HLQYeqHYyBfLMsv/O9LIGgn8OMzuDoHfof8AQimSGfcSWxnS"
+  }
+ ]
+}

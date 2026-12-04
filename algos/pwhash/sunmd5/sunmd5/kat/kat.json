@@ -1,0 +1,5 @@
+{
+ "algorithm": "sunmd5",
+ "vectors": [],
+ "note": "no known-answer hash vector in the package (libxcrypt tests only check settings); not replayed (untested, tier unverified)"
+}
