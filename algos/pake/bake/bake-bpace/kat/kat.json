@@ -1,0 +1,5 @@
+{
+ "algorithm": "bake-bpace",
+ "vectors": [],
+ "note": "vectors are unit tests in glue.rs"
+}

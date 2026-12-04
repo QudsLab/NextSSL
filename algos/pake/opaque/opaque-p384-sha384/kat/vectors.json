@@ -1,0 +1,5 @@
+{
+ "algorithm": "opaque-p384-sha384",
+ "vectors": [],
+ "note": "no replay: see kat/README.md and algo.toml notes"
+}

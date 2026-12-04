@@ -1,0 +1,22 @@
+[package]
+name = "nextssl-algo-opaque-p256-sha256"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+opaque-ke = { version = "=4.0.1", default-features = false, features = ["argon2"] }
+# opaque-ke 4.0.1 uses elliptic-curve 0.13, so the matching p256 is 0.13.2 (the workspace p256 is 0.14).
+p256 = { version = "=0.13.2", default-features = false, features = ["arithmetic", "hash2curve", "voprf"] }
+sha2 = { version = "=0.10.9", default-features = false }
+rand_chacha = { version = "=0.3.1", default-features = false }
+rand_core = { version = "=0.6.4", default-features = false }
+
+[lints]
+workspace = true
