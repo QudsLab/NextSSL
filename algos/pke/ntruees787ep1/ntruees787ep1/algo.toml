@@ -1,0 +1,24 @@
+id        = "ntruees787ep1"
+kind      = "pke"
+category  = "pke"
+family    = "ntruees787ep1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/crypto_config.h", "ref/crypto_error.h", "ref/crypto_hash.c", "ref/crypto_hash.h", "ref/crypto_hash_basics.h", "ref/crypto_msbyte_uint32.c", "ref/crypto_msbyte_uint32.h", "ref/crypto_platform.h", "ref/crypto_sha.h", "ref/crypto_sha1.c", "ref/crypto_sha1.h", "ref/crypto_sha2.c", "ref/crypto_sha2.h", "ref/crypto_sha256.c", "ref/crypto_sha256.h", "ref/ebats.c", "ref/ntru_encrypt.c", "ref/ntru_encrypt.h", "ref/ntru_encrypt_keygen.c", "ref/ntru_encrypt_keygen.h", "ref/ntru_encrypt_param_sets.c", "ref/ntru_encrypt_param_sets.h", "ref/ntru_encrypt_util.c", "ref/ntru_encrypt_util.h", "ref/sizes.h", "ref/useshort.c", "support/core_salsa20/api.h", "support/core_salsa20/core.c", "support/hash_sha256/api.h", "support/hash_sha256/hash.c", "support/hashblocks_sha256/api.h", "support/hashblocks_sha256/blocks.c", "support/stream_salsa20/api.h", "support/stream_salsa20/stream.c", "support/stream_salsa20/xor.c", "LICENSE"] }
+
+# Variant wired: ref (pke). Other variants not wired: none.
+# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# License file kept in upstream/. Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1574
+sk = 1854
+ct = { min = 1, max = 5670 }
+out = { min = 1, max = 4096 }
+ctx = 0

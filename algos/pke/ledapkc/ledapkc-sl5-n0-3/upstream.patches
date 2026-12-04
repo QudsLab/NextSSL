@@ -1,0 +1,23 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: randombytes
+why: the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy source is used instead
+file: upstream/ref/library/rng.c
+count: 1
+find: randombytes(unsigned char *x, unsigned long long xlen)
+replace: ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+patch: no-clock
+why: clock_gettime() does not exist on Windows; the function seeding libc rand() from the clock is never called by the library and now aborts instead
+file: upstream/ref/library/rng.c
+count: 1
+find:       clock_gettime(CLOCK_REALTIME, &seedValue);
+replace:       abort();
+
+patch: ledapkc-decrypt-checks-error-weight
+why: decrypt_Kobara_Imai() feeds the decoded error vector to constant_weight_to_binary_approximate(), which
+why: assert()s that it has exactly NUM_ERRORS_T ones. A tampered ciphertext can decode "successfully" (bf_decoding ok)
+why: to a vector of another weight, so the assert aborts the whole process (remote crash by chosen ciphertext).
+why: The weight is checked first and a wrong one is a normal decryption failure (return 0); valid ciphertexts are unchanged.
+file: upstream/ref/library/mceliece_cca2_decrypt.c
+count: 1
+find:    constant_weight_to_binary_approximate(yBuffer, err);
+replace:    { unsigned nsl_w = 0; for (unsigned nsl_i = 0; nsl_i < N0*P; nsl_i++) nsl_w += (unsigned)gf2x_get_coeff(err + (nsl_i / P) * NUM_DIGITS_GF2X_ELEMENT, nsl_i % P); if (nsl_w != NUM_ERRORS_T) return 0; } constant_weight_to_binary_approximate(yBuffer, err);

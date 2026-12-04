@@ -1,0 +1,22 @@
+id        = "dlies-2048-sha256"
+kind      = "pke"
+category  = "pke"
+family    = "dlies"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["IEEE P1363a / ANSI X9.42 (DLIES, DHAES mode)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/weidai11/cryptopp", commit = "5873a73a231c95771f5bbf3466a484952fb22780", license = "BSL-1.0", files = ["authenc.h", "cbcmac.h", "ccm.h", "channels.h", "cmac.h", "cpu.cpp", "dll.cpp", "dll.h", "gcm.h", "hrtimer.cpp", "osrng.cpp", "primetab.cpp", "rdtables.cpp", "rsa.h", "skipjack.h", "aes.h", "algebra.cpp", "algebra.h", "algparam.h", "allocate.h", "argnames.h", "asn.h", "basecode.h", "config.h", "config_align.h", "config_asm.h", "config_cpu.h", "config_cxx.h", "config_dll.h", "config_int.h", "config_misc.h", "config_ns.h", "config_os.h", "config_ver.h", "cpu.h", "cryptlib.h", "des.h", "dh.h", "drbg.h", "dsa.h", "ec2n.h", "eccrypto.cpp", "eccrypto.h", "ecp.h", "ecpoint.h", "elgamal.h", "emsa2.h", "eprecomp.cpp", "eprecomp.h", "esign.h", "fhmqv.h", "files.h", "filters.h", "fips140.h", "fltrimpl.h", "gf2n.h", "gfpcrypt.h", "hashfwd.h", "hex.h", "hkdf.h", "hmac.h", "hmqv.h", "hrtimer.h", "integer.h", "iterhash.h", "luc.h", "mdc.h", "misc.h", "modarith.h", "modes.h", "modexppc.h", "mqueue.h", "mqv.h", "nbtheory.h", "nr.h", "oaep.h", "oids.h", "osrng.h", "ossig.h", "pch.h", "pkcspad.h", "pssr.h", "pubkey.h", "queue.h", "randpool.h", "rijndael.h", "ripemd.h", "rng.h", "rw.h", "secblock.h", "secblockfwd.h", "seckey.h", "sha.h", "simple.h", "smartptr.h", "stdcpp.h", "strciphr.cpp", "strciphr.h", "trap.h", "whrlpool.h", "words.h", "algebra.cpp", "algparam.cpp", "allocate.cpp", "asn.cpp", "basecode.cpp", "cryptlib.cpp", "des.cpp", "dh.cpp", "dsa.cpp", "ec2n.cpp", "eccrypto.cpp", "ecp.cpp", "elgamal.cpp", "emsa2.cpp", "eprecomp.cpp", "esign.cpp", "files.cpp", "filters.cpp", "fips140.cpp", "gf2n.cpp", "gfpcrypt.cpp", "hex.cpp", "hmac.cpp", "integer.cpp", "iterhash.cpp", "luc.cpp", "misc.cpp", "modes.cpp", "mqueue.cpp", "mqv.cpp", "nbtheory.cpp", "oaep.cpp", "pkcspad.cpp", "pssr.cpp", "pubkey.cpp", "queue.cpp", "randpool.cpp", "rijndael.cpp", "ripemd.cpp", "rng.cpp", "rw.cpp", "sha.cpp", "simple.cpp", "strciphr.cpp", "whrlpool.cpp", "LICENSE"] }
+# Crypto++ DLIES<SHA256>. DLIES (DHAES mode) over a 2048-bit group, SHA-256 KDF/MAC, XOR cipher as in Crypto++.
+# Keys are Crypto++ DER (PKCS#8 / X.509 SPKI). Built as algos/block/3way (namespace renamed, no asm). Not compiled yet; no independent vectors yet.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = { min = 1, max = 16384 }
+sk   = { min = 1, max = 16384 }
+ct   = { min = 1, max = 16777216 }
+out  = { min = 0, max = 16777216 }
+ctx  = 0

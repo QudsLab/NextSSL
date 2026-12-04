@@ -1,0 +1,5 @@
+{
+ "algorithm": "kindi-512-2-2-2-pke-r1",
+ "vectors": [],
+ "note": "no vectors replayed by the build check (untested, tier unverified). No .rsp/.kat file found for this row. Ambiguous: 2 .rsp files match the sizes (KINDI/KAT/Additional_Implementation/encrypt/KINDI-512-2-2-2/PQCencryptKAT_1712.rsp, KINDI/KAT/Reference_Implementation/encrypt/KINDI-512-2-2-2/PQCencryptKAT_1712.rsp); no vectors taken."
+}

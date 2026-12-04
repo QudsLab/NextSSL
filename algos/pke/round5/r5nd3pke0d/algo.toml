@@ -1,0 +1,25 @@
+id        = "r5nd3pke0d"
+kind      = "pke"
+category  = "pke"
+family    = "round5"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/a_fixed.c", "ref/a_fixed.h", "ref/a_random.c", "ref/a_random.h", "ref/api.h", "ref/cca_encrypt.c", "ref/cca_encrypt.h", "ref/cpa_kem.c", "ref/cpa_kem.h", "ref/drbg.c", "ref/drbg.h", "ref/little_endian.c", "ref/little_endian.h", "ref/misc.c", "ref/misc.h", "ref/pack.c", "ref/pack.h", "ref/parameters.c", "ref/parameters.h", "ref/r5_cca_kem.c", "ref/r5_cca_kem.h", "ref/r5_cca_pke.c", "ref/r5_cca_pke.h", "ref/r5_core.c", "ref/r5_core.h", "ref/r5_cpa_kem.c", "ref/r5_cpa_kem.h", "ref/r5_cpa_pke.c", "ref/r5_cpa_pke.h", "ref/r5_dem.c", "ref/r5_dem.h", "ref/r5_hash.c", "ref/r5_hash.h", "ref/r5_memory.c", "ref/r5_memory.h", "ref/r5_parameter_sets.c", "ref/r5_parameter_sets.h", "ref/rng.h", "ref/shake.c", "ref/shake.h", "ref/xef.h", "ref/xef_ref.c", "LICENSE"] }
+
+# Variant wired: ref (pke). Compiled sources: a_fixed.c, a_random.c, cca_encrypt.c, cpa_kem.c, drbg.c, little_endian.c, misc.c, pack.c, parameters.c, r5_cca_kem.c, r5_cca_pke.c, r5_core.c, r5_cpa_kem.c, r5_cpa_pke.c, r5_dem.c, r5_hash.c, r5_memory.c, r5_parameter_sets.c, shake.c, xef_ref.c, KeccakHash.c, KeccakSponge.c, KeccakP-1600-opt64.c, SP800-185.c, shim.c.
+# Shared dependencies: nextssl-ossl-min (staging crates; DEP_*_INCLUDE comes first on the include path). rng.c is not compiled; randombytes is supplied by shim.c.
+# NO license file in the SUPERCOP/NIST tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license (NOASSERTION); owner adds the real text. Not compiled or tested at wiring time (owner rule: one build pass at the end).
+# no vectors replayed (untested, tier unverified).
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 983
+sk = 1031
+ct = { min = 1, max = 5215 }
+out = { min = 1, max = 4096 }
+ctx = 0

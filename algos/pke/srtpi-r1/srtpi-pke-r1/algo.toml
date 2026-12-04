@@ -1,0 +1,24 @@
+id        = "srtpi-pke-r1"
+kind      = "pke"
+category  = "pke"
+family    = "srtpi-r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/SRTPI.zip", sha256 = "ba0d3db26977d090b114dc3eda6af84bbd1d58aa92212d1f012d56c961e5c72f", license = "NOASSERTION", files = ["encrypt/F2.h", "encrypt/TPSetter.h", "encrypt/api.h", "encrypt/encrypt.c", "encrypt/rng.h", "LICENSE"] }
+
+# Variant wired: encrypt (pke). Other variants not wired: none.
+# no vectors replayed by the build check (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 268288
+sk = 2100736
+ct = 512
+out = 24
+ctx = 0

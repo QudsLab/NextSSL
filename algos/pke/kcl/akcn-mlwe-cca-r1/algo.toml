@@ -1,0 +1,22 @@
+id        = "akcn-mlwe-cca-r1"
+kind      = "pke"
+category  = "pke"
+family    = "kcl"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["NIST PQC round 1 submission"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/OKCN_AKCN_CNKE.zip", sha256 = "d945fc436668d6e6b41f764bd5ca6b1fb99fd8d29d3ae296b547da5f57da54ca", license = "NOASSERTION", files = ["akcn.c", "akcn.h", "api.h", "encrypt.c", "io.c", "io.h", "myOpenSSL.c", "myOpenSSL.h", "parameter.h", "polynomial.c", "polynomial.h", "reduce.c", "reduce.h", "rng.c", "rng.h", "vector.c", "vector.h", "LICENSE"] }
+# AKCN-MLWE-CCA encrypt of the reference implementation. Broken: hash input length truncated to 8 bits (myOpenSSL.c). AES, SHA-1 from nextssl-ossl-min.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 992
+sk = 1312
+ct = { min = 1168, max = 66671 }
+out = { min = 0, max = 65503 }
+ctx = 0

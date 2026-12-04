@@ -240,9 +240,7 @@ mod tests {
         let ct = p.encrypt(&pk, &[0x42u8; 16], b"", &mut rng).unwrap();
         assert_eq!(&p.decrypt(&sk, &ct, b"").unwrap()[..], &[0x42u8; 16][..]);
         assert!(p.encrypt(&pk, &[1u8; 16], b"label", &mut rng).is_err());
-        assert!(p
-            .encrypt(&pk, &vec![1u8; PT_MAX + 1], b"", &mut rng)
-            .is_err());
+        assert!(p.encrypt(&pk, &[1u8; PT_MAX + 1], b"", &mut rng).is_err());
         assert!(p.decrypt(&sk, &[0u8; 3], b"").is_err());
         // Keys whose header names another parameter set never reach the C parsers.
         assert_eq!(&pk.as_bytes()[..4], &KEY_HEADER[..]);

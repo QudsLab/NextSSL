@@ -1,0 +1,24 @@
+id        = "kindi-512-2-2-2-pke-r1"
+kind      = "pke"
+category  = "pke"
+family    = "kindi-r1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KINDI.zip", sha256 = "ed51557337dee49deeda4d97c057ef65e98074a49af683eb621660f271b6963c", license = "NOASSERTION", files = ["encrypt/KINDI-512-2-2-2/api.h", "encrypt/KINDI-512-2-2-2/core.c", "encrypt/KINDI-512-2-2-2/core.h", "encrypt/KINDI-512-2-2-2/data_fft/256/inverse_omegas_img.data", "encrypt/KINDI-512-2-2-2/data_fft/256/inverse_omegas_real.data", "encrypt/KINDI-512-2-2-2/data_fft/256/inverse_psi_n_img.data", "encrypt/KINDI-512-2-2-2/data_fft/256/inverse_psi_n_real.data", "encrypt/KINDI-512-2-2-2/data_fft/256/omegas_img.data", "encrypt/KINDI-512-2-2-2/data_fft/256/omegas_real.data", "encrypt/KINDI-512-2-2-2/data_fft/256/psis_img.data", "encrypt/KINDI-512-2-2-2/data_fft/256/psis_real.data", "encrypt/KINDI-512-2-2-2/data_fft/512/inverse_omegas_img.data", "encrypt/KINDI-512-2-2-2/data_fft/512/inverse_omegas_real.data", "encrypt/KINDI-512-2-2-2/data_fft/512/inverse_psi_n_img.data", "encrypt/KINDI-512-2-2-2/data_fft/512/inverse_psi_n_real.data", "encrypt/KINDI-512-2-2-2/data_fft/512/omegas_img.data", "encrypt/KINDI-512-2-2-2/data_fft/512/omegas_real.data", "encrypt/KINDI-512-2-2-2/data_fft/512/psis_img.data", "encrypt/KINDI-512-2-2-2/data_fft/512/psis_real.data", "encrypt/KINDI-512-2-2-2/data_fft/bitrev256.code", "encrypt/KINDI-512-2-2-2/data_fft/bitrev512.code", "encrypt/KINDI-512-2-2-2/encrypt.c", "encrypt/KINDI-512-2-2-2/fft_transform.c", "encrypt/KINDI-512-2-2-2/fips202.c", "encrypt/KINDI-512-2-2-2/fips202.h", "encrypt/KINDI-512-2-2-2/gen_randomness.c", "encrypt/KINDI-512-2-2-2/gen_randomness.h", "encrypt/KINDI-512-2-2-2/params.h", "encrypt/KINDI-512-2-2-2/poly.c", "encrypt/KINDI-512-2-2-2/poly.h", "encrypt/KINDI-512-2-2-2/poly_encode.c", "encrypt/KINDI-512-2-2-2/rng.h", "encrypt/KINDI-512-2-2-2/util.c", "encrypt/KINDI-512-2-2-2/util.h", "LICENSE"] }
+
+# Variant wired: encrypt/KINDI-512-2-2-2 (pke). Other variants not wired: none.
+# no vectors replayed by the build check (untested, tier unverified). No .rsp/.kat file found for this row.
+# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1456
+sk = 1712
+ct = 2496
+out = { min = 0, max = 383 }
+ctx = 0

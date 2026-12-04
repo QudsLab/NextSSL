@@ -1,0 +1,21 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: gf-table-macros
+why: two unused function-like macros named like the tables undo the symbol rename of the tables
+file: upstream/ref/gf.h
+count: 1
+find: #define gf_exp(i) gf_exp[i] /* alpha^i */
+replace: /* nextssl: gf_exp(i) removed, unused */
+patch: gf-table-macros
+why: (see above)
+file: upstream/ref/gf.h
+count: 1
+find: #define gf_log(x) gf_log[x] /* retourne i si x=alpha^i */
+replace: /* nextssl: gf_log(x) removed, unused */
+patch: mceliece-pke-length-check
+why: shortplaintext copies *mlen bytes, a length read from the decrypted block, into a SHORTPLAINTEXT_BYTES buffer;
+why: for a corrupted ciphertext the length is garbage and the copy overflows the stack. A length above
+why: SHORTPLAINTEXT_BYTES (never produced by encrypt) is rejected.
+file: upstream/ref/decrypt.c
+count: 1
+find:   memcpy(m,m1+LENGTH_BYTES,*mlen);
+replace:   if (*mlen > SHORTPLAINTEXT_BYTES) { sk_free(); return -1; } /* nextssl: see upstream.patches */ memcpy(m,m1+LENGTH_BYTES,*mlen);

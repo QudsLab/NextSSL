@@ -1,0 +1,23 @@
+id        = "ntruees593ep1"
+kind      = "pke"
+category  = "pke"
+family    = "ntruees"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "GPL-2.0-or-later", files = ["core/core.c", "ref/api.h", "ref/ebats.c", "ref/ntru_crypto.h", "ref/ntru_crypto_drbg.c", "ref/ntru_crypto_drbg.h", "ref/ntru_crypto_error.h", "ref/ntru_crypto_hash.c", "ref/ntru_crypto_hash.h", "ref/ntru_crypto_hash_basics.h", "ref/ntru_crypto_hmac.c", "ref/ntru_crypto_hmac.h", "ref/ntru_crypto_msbyte_uint32.c", "ref/ntru_crypto_msbyte_uint32.h", "ref/ntru_crypto_ntru_convert.c", "ref/ntru_crypto_ntru_convert.h", "ref/ntru_crypto_ntru_encrypt.c", "ref/ntru_crypto_ntru_encrypt_key.c", "ref/ntru_crypto_ntru_encrypt_key.h", "ref/ntru_crypto_ntru_encrypt_param_sets.c", "ref/ntru_crypto_ntru_encrypt_param_sets.h", "ref/ntru_crypto_ntru_mgf1.c", "ref/ntru_crypto_ntru_mgf1.h", "ref/ntru_crypto_ntru_poly.c", "ref/ntru_crypto_ntru_poly.h", "ref/ntru_crypto_platform.h", "ref/ntru_crypto_sha.h", "ref/ntru_crypto_sha1.c", "ref/ntru_crypto_sha1.h", "ref/ntru_crypto_sha2.c", "ref/ntru_crypto_sha2.h", "ref/ntru_crypto_sha256.c", "ref/ntru_crypto_sha256.h", "ref/sizes.h", "ref/useshort.c", "salsa20/stream.c", "salsa20/xor.c", "sha256/hash.c", "LICENSE"] }
+# NTRUEncrypt IEEE 1363.1 ees593ep1 with a Salsa20/SHA256 hybrid (eBATS package). GPL: copyleft feature.
+# No published vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 821
+sk = 891
+ct = { min = 1, max = 4912 }
+out = { min = 1, max = 4096 }
+ctx = 0

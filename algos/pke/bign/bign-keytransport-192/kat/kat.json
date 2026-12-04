@@ -1,0 +1,5 @@
+{
+ "algorithm": "bign-keytransport-192",
+ "vectors": [],
+ "note": "vectors are unit tests in glue.rs"
+}

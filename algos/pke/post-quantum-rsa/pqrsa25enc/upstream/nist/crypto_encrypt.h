@@ -1,0 +1,14 @@
+#ifndef crypto_encrypt_H
+#define crypto_encrypt_H
+
+#include "crypto_encrypt_pqrsa25.h"
+
+#define crypto_encrypt crypto_encrypt_pqrsa25
+#define crypto_encrypt_open crypto_encrypt_pqrsa25_open
+#define crypto_encrypt_keypair crypto_encrypt_pqrsa25_keypair
+#define crypto_encrypt_BYTES crypto_encrypt_pqrsa25_BYTES
+#define crypto_encrypt_SECRETKEYBYTES crypto_encrypt_pqrsa25_SECRETKEYBYTES
+#define crypto_encrypt_PUBLICKEYBYTES crypto_encrypt_pqrsa25_PUBLICKEYBYTES
+#define crypto_encrypt_PRIMITIVE "pqrsa25"
+
+#endif

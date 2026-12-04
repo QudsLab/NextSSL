@@ -1,0 +1,23 @@
+id        = "4hfe"
+kind      = "pke"
+category  = "pke"
+family    = "hfe"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["sibling/crypto_stream/xor.c", "sibling/crypto_core/core.c", "ref/HFE-test.cpp", "ref/HFE.h", "ref/api.h", "ref/bqas.h", "ref/cantor.h", "ref/conversion.h", "ref/gf.h", "ref/gfv.h", "ref/groebner.h", "ref/polynomial.h", "ref/sizes.h", "ref/tower.h", "ref/transpose8.h", "ref/useshort.cpp", "LICENSE"] }
+# 4hfe (SUPERCOP reference code, C++). The multivariate parameter sets of this age are broken or far below current security: for study only.
+# SHA-256 from nextssl-ossl-min; the code's rand() reads the caller's entropy.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 23040
+sk = 8480
+ct = { min = 68, max = 4164 }
+out = { min = 1, max = 4096 }
+ctx = 0

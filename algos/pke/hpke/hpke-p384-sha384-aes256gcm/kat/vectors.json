@@ -1,0 +1,5 @@
+{
+ "algorithm": "hpke-p384-sha384-aes256gcm",
+ "vectors": [],
+ "note": "no vector for this suite published in RFC 9180; never invented"
+}

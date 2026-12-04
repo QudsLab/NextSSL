@@ -1,0 +1,5 @@
+{
+  "algorithm": "pqrsa25enc",
+  "vectors": [],
+  "note": "no vectors replayed (untested, tier unverified). No .rsp/.kat file wired for this row."
+}

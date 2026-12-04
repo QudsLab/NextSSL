@@ -1,0 +1,24 @@
+id        = "hpke-p384-sha384-aes256gcm"
+kind      = "pke"
+category  = "pke"
+family    = "hpke"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 9180"]
+fips      = false
+copyleft  = false
+feature   = "hpke"
+upstream  = { crate = "hpke", version = "=0.15.1", license = "MIT/Apache-2.0" }
+# rozbb/rust-hpke 0.15.1, base mode, single-shot. DHKEM(P-384, HKDF-SHA384), HKDF-SHA384, AES-256-GCM (suite 0x0011/0x0002/0x0002).
+# KAT empty: no RFC 9180 appendix vector for this exact KEM/KDF/AEAD combination is known; the crate's CFRG test-vectors.json may carry it. UNTESTED (s3 import).
+
+[kat]
+files = ["kat/vectors.json"]
+
+[sizes]
+pk  = 97
+sk  = 48
+ct  = { min = 113, max = 65649 }
+out = { min = 0, max = 65536 }
+ctx = { min = 0, max = 1024 }

@@ -1,0 +1,27 @@
+id        = "pqrsa20enc"
+kind      = "pke"
+category  = "pke"
+family    = "post-quantum-rsa"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["nist/KATNUM", "nist/api.h", "nist/crypto_encrypt.h", "nist/crypto_encrypt_pqrsa20.h", "nist/dec.c", "nist/enc.c", "nist/gmp_export.c", "nist/gmp_export.h", "nist/gmp_import.c", "nist/gmp_import.h", "nist/internal.h", "aead/encrypt.c", "aead/decrypt.c", "aead/api.h", "auxdir/cryptoint/crypto_int16.h", "auxdir/cryptoint/int16_optblocker.c", "auxdir/verify32/verify.c", "LICENSE"] }
+
+# Variant wired: nist (pke). Compiled sources: dec.c, enc.c, gmp_export.c, gmp_import.c, KeccakHash.c, KeccakSponge.c, KeccakP-1600-opt64.c, encrypt.c, decrypt.c, verify.c, int16_optblocker.c, shim.c.
+# Shared dependencies: nextssl-ossl-min, nextssl-bignum (staging crates; DEP_*_INCLUDE comes first on the include path). rng.c is not compiled; randombytes is supplied by shim.c.
+# Very large keys (pk 1048576, sk 3145728 bytes): keygen and the smoke round trip are slow; run them last.
+# NO license file in the SUPERCOP/NIST tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license (NOASSERTION); owner adds the real text. Not compiled or tested at wiring time (owner rule: one build pass at the end).
+# no vectors replayed (untested, tier unverified).
+# The reference code has no key generation: keygen is Unsupported.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1048576
+sk = 3145728
+ct = { min = 1, max = 1052672 }
+out = { min = 1, max = 4096 }
+ctx = 0

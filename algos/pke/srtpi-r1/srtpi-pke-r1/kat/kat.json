@@ -1,0 +1,5 @@
+{
+ "algorithm": "srtpi-pke-r1",
+ "vectors": [],
+ "note": "no vectors replayed by the build check (untested, tier unverified). No .rsp/.kat file found for this row. No .rsp for this parameter set whose sizes match (checked 2 .rsp files in the package)."
+}

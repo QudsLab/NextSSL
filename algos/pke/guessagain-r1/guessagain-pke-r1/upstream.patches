@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: guessagain-missing-library-error
+why: crypto_encrypt reads the precomputed random-walk libraries libraryF.bin and libraryG.bin from the current
+why: directory; no upstream function creates them (createLibrary is never called) and fread on the NULL handle
+why: crashed. A missing file is now an explicit error (-1) instead of a crash; nothing else changes.
+file: upstream/encrypt.c
+count: 1
+find: libG = fopen("libraryG.bin","rb");
+replace: libG = fopen("libraryG.bin","rb"); if (libF == NULL || libG == NULL) { if (libF) fclose(libF); if (libG) fclose(libG); free(libFStart); free(libFEnd); free(libGStart); free(libGEnd); return -1; } /* nextssl: a missing library file is an error */

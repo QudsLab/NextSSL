@@ -1,0 +1,15 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: kindi-decrypt-marker-bound
+why: kindi_cpa_decrypt scans down for the 0x80 end marker with no lower bound; a ciphertext that decodes to a block
+why: without 0x80 drives index below 0 (out-of-bounds read, then memcpy with a negative length). The scan stops at
+why: index 0 and a missing marker reports *mlen = ~0, which the caller rejects as a decryption failure.
+file: upstream/encrypt/KINDI-256-5-2-2/core.c
+count: 1
+find: 	while (message_padded[index] != 0x80)
+replace: 	while (index >= 0 && message_padded[index] != 0x80) /* nextssl: bounded, see upstream.patches */
+patch: kindi-decrypt-missing-marker
+why: (see kindi-decrypt-marker-bound)
+file: upstream/encrypt/KINDI-256-5-2-2/core.c
+count: 1
+find: 	memcpy(message_out, message_padded, index);
+replace: 	if (index < 0) *mlen = ~0ULL; else memcpy(message_out, message_padded, index); /* nextssl: see upstream.patches */

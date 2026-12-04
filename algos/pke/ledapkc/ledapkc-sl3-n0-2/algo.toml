@@ -1,0 +1,23 @@
+id        = "ledapkc-sl3-n0-2"
+kind      = "pke"
+category  = "pke"
+family    = "ledapkc"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDApkc.zip", sha256 = "20d8fee6433b8d33cf956ae18f45ea4b4ee22a144d9a17d1fac7ae2176d2108c", license = "NOASSERTION", files = ["ref/include/H_Q_matrices_generation.h", "ref/include/aes256.h", "ref/include/api.h", "ref/include/bf_decoding.h", "ref/include/constant_weight_codec.h", "ref/include/gf2x_arith.h", "ref/include/gf2x_arith_mod_xPplusOne.h", "ref/include/gf2x_limbs.h", "ref/include/mceliece.h", "ref/include/mceliece_cca2_decrypt.h", "ref/include/mceliece_cca2_encrypt.h", "ref/include/mceliece_keygen.h", "ref/include/qc_ldpc_parameters.h", "ref/include/rng.h", "ref/include/sha3.h", "ref/library/H_Q_matrices_generation.c", "ref/library/aes256.c", "ref/library/bf_decoding.c", "ref/library/constant_weight_codec.c", "ref/library/encrypt.c", "ref/library/gf2x_arith.c", "ref/library/gf2x_arith_mod_xPplusOne.c", "ref/library/mceliece_cca2_decrypt.c", "ref/library/mceliece_cca2_encrypt.c", "ref/library/mceliece_keygen.c", "ref/library/rng.c", "ref/library/sha3.c", "LICENSE"] }
+# ledapkc category 3, n0=2.
+# No published vectors replayed.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 7200
+sk = 32
+ct = 14400
+out = { min = 1, max = 7558 }
+ctx = 0
