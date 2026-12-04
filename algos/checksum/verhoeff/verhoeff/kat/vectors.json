@@ -1,0 +1,21 @@
+{
+ "algorithm": "verhoeff",
+ "source": "collection/web/encoding-checksum/isbn-check/upstream/checkdigit/verhoeff.py doctests (calculate)",
+ "vectors": [
+  {
+   "id": "vec0",
+   "data_hex": "323336",
+   "out_hex": "33"
+  },
+  {
+   "id": "vec1",
+   "data_hex": "313233343536",
+   "out_hex": "38"
+  },
+  {
+   "id": "vec2",
+   "data_hex": "31333337",
+   "out_hex": "35"
+  }
+ ]
+}

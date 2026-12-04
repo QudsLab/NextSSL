@@ -1,0 +1,56 @@
+{
+ "algorithm": "damm",
+ "source": "collection/web/encoding-checksum/damm/upstream/damm_test.go (TestAppend: input and input+check digit)",
+ "vectors": [
+  {
+   "id": "vec0",
+   "data_hex": "3232343536343333323332",
+   "out_hex": "33"
+  },
+  {
+   "id": "vec1",
+   "data_hex": "3534333532353433323334",
+   "out_hex": "36"
+  },
+  {
+   "id": "vec2",
+   "data_hex": "3833353332333233333232",
+   "out_hex": "36"
+  },
+  {
+   "id": "vec3",
+   "data_hex": "3838343938333437343534",
+   "out_hex": "33"
+  },
+  {
+   "id": "vec4",
+   "data_hex": "3139333437333535363832",
+   "out_hex": "31"
+  },
+  {
+   "id": "vec5",
+   "data_hex": "3735393332393538353735",
+   "out_hex": "34"
+  },
+  {
+   "id": "vec6",
+   "data_hex": "3333353834373538343632",
+   "out_hex": "39"
+  },
+  {
+   "id": "vec7",
+   "data_hex": "3038393839343335343033",
+   "out_hex": "35"
+  },
+  {
+   "id": "vec8",
+   "data_hex": "3130343933383339353330",
+   "out_hex": "35"
+  },
+  {
+   "id": "vec9",
+   "data_hex": "3534393934333834393930",
+   "out_hex": "34"
+  }
+ ]
+}

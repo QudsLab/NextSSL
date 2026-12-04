@@ -1,0 +1,18 @@
+id        = "sysv-sum"
+kind      = "checksum"
+category  = "checksum"
+family    = "sum"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["System V sum"]
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/coreutils/coreutils", commit = "a18925134eb170714a5397df643b226813b44281", license = "GPL-3.0-or-later", files = ["src/sum.c", "src/sum.h", "LICENSE"] }
+# GNU coreutils src/sum.c compiled verbatim over a memory stream (compat/). Unit test: values printed by the command itself.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 2

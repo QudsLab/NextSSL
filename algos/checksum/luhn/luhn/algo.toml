@@ -1,0 +1,19 @@
+id        = "luhn"
+kind      = "checksum"
+category  = "checksum"
+family    = "luhn"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["ISO/IEC 7812-1 Annex B (Luhn)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "luhn", version = "=1.0.2", license = "MIT" }
+# Luhn mod-10 check digit (ISO/IEC 7812-1 annex B)
+# version not verified locally (crate source not in ~/.cargo/registry; API read from docs.rs). Wired in s3 import, not compiled or tested.
+
+[kat]
+files = ["kat/vectors.json"]
+
+[sizes]
+out = 1

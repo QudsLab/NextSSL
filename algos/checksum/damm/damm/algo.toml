@@ -1,0 +1,20 @@
+id        = "damm"
+kind      = "checksum"
+category  = "checksum"
+family    = "damm"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Damm algorithm (weakly totally anti-symmetric quasigroup of order 10)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "damm", version = "=0.1.0", license = "Unlicense" }
+# Damm algorithm check digit (H. M. Damm 2004)
+# version not verified locally (crate source not in ~/.cargo/registry; API read from docs.rs). Wired in s3 import, not compiled or tested.
+# Input up to 37 digits: damm::id multiplies by 10 inside u128 (38 digits max in total). Leading zeros do not change a Damm digit (table[0][0] = 0).
+
+[kat]
+files = ["kat/vectors.json"]
+
+[sizes]
+out = 1

@@ -1,0 +1,21 @@
+{
+ "algorithm": "luhn",
+ "source": "collection/web/encoding-checksum/isbn-check/upstream/checkdigit/luhn.py doctests (calculate) and tests/test_luhn.py:39 (79927398713 valid, so check digit of 7992739871 is 3)",
+ "vectors": [
+  {
+   "id": "vec0",
+   "data_hex": "3533323531333039383730323234",
+   "out_hex": "33"
+  },
+  {
+   "id": "vec1",
+   "data_hex": "393530313233343430303030",
+   "out_hex": "38"
+  },
+  {
+   "id": "vec2",
+   "data_hex": "37393932373339383731",
+   "out_hex": "33"
+  }
+ ]
+}

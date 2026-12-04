@@ -1,0 +1,19 @@
+id        = "verhoeff"
+kind      = "checksum"
+category  = "checksum"
+family    = "verhoeff"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["Verhoeff algorithm (dihedral group D5)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "verhoeff", version = "=1.0.0", license = "BlueOak-1.0.0 OR MIT OR Apache-2.0" }
+# Verhoeff dihedral-group check digit (1969)
+# version not verified locally (crate source not in ~/.cargo/registry; API read from docs.rs). Wired in s3 import, not compiled or tested.
+
+[kat]
+files = ["kat/vectors.json"]
+
+[sizes]
+out = 1
