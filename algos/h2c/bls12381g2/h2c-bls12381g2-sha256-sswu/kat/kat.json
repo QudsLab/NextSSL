@@ -1,0 +1,5 @@
+{
+ "algorithm": "h2c-bls12381g2-sha256-sswu",
+ "vectors": [],
+ "note": "no vectors replayed"
+}

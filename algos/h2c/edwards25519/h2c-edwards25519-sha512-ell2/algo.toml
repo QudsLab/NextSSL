@@ -1,0 +1,20 @@
+id        = "h2c-edwards25519-sha512-ell2"
+kind      = "h2c"
+category  = "h2c"
+family    = "edwards25519"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 9380 edwards25519_XMD:SHA-512_ELL2_RO_ / _NU_"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# Root only. Ops: hash (random oracle suite _RO_) and encode (nonuniform suite _NU_). Output: RFC 8032 compressed Edwards point (32 bytes: y little-endian, top bit = parity of x), not SEC1.
+# Source `curve25519-dalek` 5.0.0, dalek-cryptography/curve25519-dalek@511e2fbd2a9bb66ca61a893afd942efc7e91031d. Not compiled or tested at wiring time (s3 import).
+# KAT: RFC 9380 vectors copied from curve25519-dalek-5.0.0/src/edwards.rs (RFC_HASH_TO_CURVE_KAT, RFC_ENCODE_TO_CURVE_KAT; RFC 9380 appendix J.5.1 / J.5.2); x,y converted to the compressed form only.
+
+[kat]
+files = ["kat/h2c-edwards25519-sha512-ell2.json"]
+
+[sizes]
+out = 32

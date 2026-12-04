@@ -1,0 +1,20 @@
+id        = "h2c-edwards448-shake256-ell2"
+kind      = "h2c"
+category  = "h2c"
+family    = "edwards448"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 9380 edwards448_XOF:SHAKE256_ELL2_RO_ / _NU_"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "ed448-goldilocks", version = "=0.14.0-pre.15", license = "Apache-2.0 OR MIT" }
+# Root only. Ops: hash (random oracle suite _RO_) and encode (nonuniform suite _NU_). Output: RFC 8032 compressed Edwards448 point (57 bytes: y little-endian, top bit of the last byte = parity of x), not SEC1.
+# Source `ed448-goldilocks` 0.14.0-pre.15, RustCrypto/elliptic-curves@a6b046ff525892341349053d5fb319836775144b. Not compiled or tested at wiring time (s3 import).
+# KAT: RFC 9380 vectors copied from ed448-goldilocks-0.14.0-pre.15/src/edwards/extended.rs (tests hash_with_test_vectors and encode; RFC 9380 appendix J.4.1 / J.4.2); x,y converted to the compressed form only.
+
+[kat]
+files = ["kat/h2c-edwards448-shake256-ell2.json"]
+
+[sizes]
+out = 57
