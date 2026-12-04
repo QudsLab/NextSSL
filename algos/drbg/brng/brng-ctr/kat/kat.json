@@ -1,0 +1,5 @@
+{
+ "algorithm": "brng-ctr",
+ "vectors": [],
+ "note": "vectors are unit tests in glue.rs"
+}

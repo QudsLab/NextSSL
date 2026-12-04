@@ -1,0 +1,5 @@
+{
+ "algorithm": "hash-drbg-sha256",
+ "vectors": [],
+ "note": "vectors are unit tests in glue.rs"
+}
