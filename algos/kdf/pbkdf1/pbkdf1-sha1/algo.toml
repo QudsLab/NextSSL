@@ -1,0 +1,27 @@
+id        = "pbkdf1-sha1"
+kind      = "kdf"
+category  = "kdf"
+family    = "pbkdf1"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/randombit/botan", commit = "935055e839794a076d209c9e9a1e9cd2255aae01", license = "BSD-2-Clause", files = ["botan_all.cpp", "botan_all.h", "LICENSE"] }
+# PBKDF1-SHA-1. Legacy: output at most 20 bytes.
+
+[params.iterations]
+type     = "u32"
+min      = 1
+max      = 10000000
+default  = 1000
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 65536 }
+salt = { min = 8, max = 65536 }
+info = 0
+out = { min = 1, max = 20 }

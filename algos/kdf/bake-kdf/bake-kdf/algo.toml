@@ -1,0 +1,28 @@
+id        = "bake-kdf"
+kind      = "kdf"
+category  = "kdf"
+family    = "bake-kdf"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["STB 34.101.66-2014 section 6.1.3 (bakeKDF)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/agievich/bee2", commit = "4341f7a5c300f8e6dc292559e671eb899d831433", license = "Apache-2.0", files = ["include/bee2/core/apdu.h", "include/bee2/core/b64.h", "include/bee2/core/blob.h", "include/bee2/core/dec.h", "include/bee2/core/der.h", "include/bee2/core/err.h", "include/bee2/core/file.h", "include/bee2/core/hex.h", "include/bee2/core/json.h", "include/bee2/core/mem.h", "include/bee2/core/mt.h", "include/bee2/core/obj.h", "include/bee2/core/oid.h", "include/bee2/core/prng.h", "include/bee2/core/rng.h", "include/bee2/core/safe.h", "include/bee2/core/stack.h", "include/bee2/core/str.h", "include/bee2/core/tm.h", "include/bee2/core/toml.h", "include/bee2/core/u16.h", "include/bee2/core/u32.h", "include/bee2/core/u64.h", "include/bee2/core/util.h", "include/bee2/core/word.h", "include/bee2/crypto/bake.h", "include/bee2/crypto/bash.h", "include/bee2/crypto/bels.h", "include/bee2/crypto/belt.h", "include/bee2/crypto/bign.h", "include/bee2/crypto/bign128.h", "include/bee2/crypto/bign192.h", "include/bee2/crypto/bign256.h", "include/bee2/crypto/bign96.h", "include/bee2/crypto/botp.h", "include/bee2/crypto/bpki.h", "include/bee2/crypto/brng.h", "include/bee2/crypto/btok.h", "include/bee2/crypto/dstu.h", "include/bee2/crypto/g12s.h", "include/bee2/crypto/pfok.h", "include/bee2/crypto/stb99.h", "include/bee2/defs.h", "include/bee2/info.h", "include/bee2/math/ec.h", "include/bee2/math/ec2.h", "include/bee2/math/ecp.h", "include/bee2/math/gf2.h", "include/bee2/math/gfp.h", "include/bee2/math/pp.h", "include/bee2/math/pri.h", "include/bee2/math/qr.h", "include/bee2/math/ww.h", "include/bee2/math/zm.h", "include/bee2/math/zz.h", "src/core/apdu.c", "src/core/b64.c", "src/core/blob.c", "src/core/dec.c", "src/core/der.c", "src/core/err.c", "src/core/file.c", "src/core/hex.c", "src/core/json.c", "src/core/mem.c", "src/core/mt.c", "src/core/obj.c", "src/core/oid.c", "src/core/prng.c", "src/core/str.c", "src/core/tm.c", "src/core/toml.c", "src/core/u16.c", "src/core/u32.c", "src/core/u64.c", "src/core/util.c", "src/core/word.c", "src/crypto/bake/bake_bmqv.c", "src/crypto/bake/bake_bpace.c", "src/crypto/bake/bake_bsts.c", "src/crypto/bake/bake_lcl.h", "src/crypto/bake/bake_misc.c", "src/crypto/bash/bash_f.c", "src/crypto/bash/bash_f32.c", "src/crypto/bash/bash_f64.c", "src/crypto/bash/bash_favx2.c", "src/crypto/bash/bash_favx512.c", "src/crypto/bash/bash_fneon.c", "src/crypto/bash/bash_fsse2.c", "src/crypto/bash/bash_hash.c", "src/crypto/bash/bash_prg.c", "src/crypto/belt/belt_bde.c", "src/crypto/belt/belt_block.c", "src/crypto/belt/belt_cbc.c", "src/crypto/belt/belt_cfb.c", "src/crypto/belt/belt_che.c", "src/crypto/belt/belt_compr.c", "src/crypto/belt/belt_ctr.c", "src/crypto/belt/belt_dwp.c", "src/crypto/belt/belt_ecb.c", "src/crypto/belt/belt_fmt.c", "src/crypto/belt/belt_hash.c", "src/crypto/belt/belt_hmac.c", "src/crypto/belt/belt_krp.c", "src/crypto/belt/belt_kwp.c", "src/crypto/belt/belt_lcl.c", "src/crypto/belt/belt_lcl.h", "src/crypto/belt/belt_mac.c", "src/crypto/belt/belt_pbkdf.c", "src/crypto/belt/belt_sde.c", "src/crypto/belt/belt_wbl.c", "src/crypto/bign/bign128.c", "src/crypto/bign/bign192.c", "src/crypto/bign/bign256.c", "src/crypto/bign/bign96.c", "src/crypto/bign/bign_ec.c", "src/crypto/bign/bign_ibs.c", "src/crypto/bign/bign_keyt.c", "src/crypto/bign/bign_lcl.h", "src/crypto/bign/bign_misc.c", "src/crypto/bign/bign_params.c", "src/crypto/bign/bign_sign.c", "src/crypto/bign/pre/bign128_pre_od7.c", "src/crypto/bign/pre/bign192_pre_si8.c", "src/crypto/bign/pre/bign256_pre_si8.c", "src/crypto/bign/pre/bign96_pre_od7.c", "src/crypto/brng.c", "src/math/ec.c", "src/math/ec2.c", "src/math/ecp/ecp_a.c", "src/math/ecp/ecp_j.c", "src/math/ecp/ecp_lcl.h", "src/math/ecp/ecp_misc.c", "src/math/ecp/ecp_pre.c", "src/math/gf2.c", "src/math/gfp.c", "src/math/pp/pp_etc.c", "src/math/pp/pp_gcd.c", "src/math/pp/pp_mod.c", "src/math/pp/pp_mul.c", "src/math/pp/pp_red.c", "src/math/pri.c", "src/math/qr.c", "src/math/ww.c", "src/math/zm.c", "src/math/zz/zz_add.c", "src/math/zz/zz_etc.c", "src/math/zz/zz_gcd.c", "src/math/zz/zz_lcl.h", "src/math/zz/zz_mod.c", "src/math/zz/zz_mul.c", "src/math/zz/zz_pow.c", "src/math/zz/zz_red.c", "LICENSE"] }
+# bee2 (reference implementation of the Belarusian STB standards) compiled verbatim; shim.c is ours (calls only).
+# Wired: bakeKDF; ikm = secret, salt = iv, info = key number (8 bytes LE), out = 32 bytes. KAT empty: test B.4 keys not extracted yet.
+# Not compiled yet.
+
+[params.hash]
+type = "enum"
+values = ["belt"]
+default = "belt"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 32
+key = { min = 1, max = 1048576 }
+salt = { min = 0, max = 65536 }
+info = 8

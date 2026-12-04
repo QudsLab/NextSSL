@@ -1,0 +1,21 @@
+id        = "dect-dsaa"
+kind      = "kdf"
+category  = "kdf"
+family    = "dect"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["ETSI EN 300 175-7"]
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/zOrg1331/libdect", commit = "51d598e9e729c09d51ccb7e826e2955bc11de9f7", license = "GPL-2.0-only", files = ["include/dect/auth.h", "src/dsaa.c", "LICENSE"] }
+# libdect src/dsaa.c verbatim; compat headers and shim.c are ours.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+salt = 8
+info = 0
+out = 16

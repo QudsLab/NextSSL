@@ -1,0 +1,5 @@
+{
+ "algorithm": "sm2-kdf",
+ "vectors": [],
+ "note": "independent vectors not fetched yet"
+}

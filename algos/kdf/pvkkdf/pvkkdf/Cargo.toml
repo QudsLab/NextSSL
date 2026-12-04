@@ -1,0 +1,18 @@
+[package]
+name = "nextssl-algo-pvkkdf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+sha1 = { version = "=0.10.6", default-features = false }
+
+
+[lints]
+workspace = true

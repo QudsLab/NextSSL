@@ -1,0 +1,5 @@
+{
+ "algorithm": "kbkdf-feedback",
+ "vectors": [],
+ "note": "independent vectors not fetched yet"
+}

@@ -1,0 +1,5 @@
+{
+ "algorithm": "hkdf-expand-label",
+ "vectors": [],
+ "note": "no vectors replayed by the registry"
+}

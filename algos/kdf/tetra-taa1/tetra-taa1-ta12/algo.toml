@@ -1,0 +1,23 @@
+id        = "tetra-taa1-ta12"
+kind      = "kdf"
+category  = "kdf"
+family    = "tetra-taa1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["ETSI EN 300 392-7 (TETRA authentication, TAA1)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/midnightbluelabs/tetra_crypto", commit = "defed030f6155ac70ff5d8bea97b348cb92ee1f6", license = "Apache-2.0", files = ["taa1.c", "taa1.h", "hurdle.c", "hurdle.h", "common.c", "common.h", "LICENSE"] }
+
+# Wired: ta12_ta22() from taa1.c, TA12/TA22 (response RES and derived cipher key DCK from session key KS and challenge RAND). Algorithm reverse engineered from firmware by Midnight Blue (TETRA:BURST).
+# Kind kdf is the closest fit: ikm = KS (16 bytes), salt = RAND (10 bytes), info = none (non-empty is an error), out = RES (4 bytes) || DCK (10 bytes) = exactly 14 bytes.
+# KAT: the upstream tests.c vectors (same reconstruction, not independent), see kat/kat.json. Not compiled or tested at wiring time.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+salt = 10
+info = 0
+out = 14

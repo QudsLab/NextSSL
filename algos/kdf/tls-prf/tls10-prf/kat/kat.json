@@ -1,0 +1,5 @@
+{
+  "algorithm": "tls10-prf",
+  "vectors": [],
+  "note": "published vectors are checked by the crate tests (glue.rs)"
+}

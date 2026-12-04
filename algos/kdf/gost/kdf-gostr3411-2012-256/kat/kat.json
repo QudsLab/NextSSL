@@ -1,0 +1,5 @@
+{
+ "algorithm": "kdf-gostr3411-2012-256",
+ "vectors": [],
+ "note": "no vectors replayed"
+}

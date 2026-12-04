@@ -1,0 +1,5 @@
+{
+ "algorithm": "tls12-prf",
+ "vectors": [],
+ "note": "independent vectors not fetched yet"
+}

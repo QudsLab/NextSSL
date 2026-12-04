@@ -1,0 +1,5 @@
+{
+  "algorithm": "pbkdf1-sha1",
+  "vectors": [],
+  "note": "published vectors are checked by the crate tests (glue.rs)"
+}

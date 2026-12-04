@@ -1,0 +1,30 @@
+id        = "x963-kdf"
+kind      = "kdf"
+category  = "kdf"
+family    = "x963kdf"
+aliases   = ["ansi-x963-kdf", "x963kdf", "sec1-kdf"]
+tier      = "standard"
+status    = "active"
+standards = ["ANSI X9.63-2001 section 5.6.3", "SEC 1 v2 section 3.6.1"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "ansi-x963-kdf", version = "=0.1.0", license = "MIT OR Apache-2.0" }
+# ANSI X9.63 KDF: K(i) = H(Z || counter_be32 || SharedInfo), counter from 1 (note the order differs from the
+# concatenation KDF, where the counter comes first). Mapping: ikm = Z (1 byte or more), info = SharedInfo, salt is not
+# part of the construction (a non-empty salt is an error). Param `hash` selects H. Output capped at 1 MiB.
+# KAT: NIST ACVP-Server kdf-components-ansix9.63-1.0, 960 AFT vectors over SHA-2 and SHA-3 (see kat/README.md).
+# Also depends on sha2 0.11.1 and sha3 0.11.0 (digest 0.11, as the crate requires). Batch b13.
+
+[params.hash]
+type = "enum"
+values = ["sha224", "sha256", "sha384", "sha512", "sha512-224", "sha512-256", "sha3-224", "sha3-256", "sha3-384", "sha3-512"]
+default = "sha256"
+
+[kat]
+files = ["kat/acvp-x963.json"]
+
+[sizes]
+out = { min = 1, max = 1048576 }
+key = { min = 1, max = 1048576 }
+salt = 0
+info = { min = 0, max = 65536 }

@@ -1,0 +1,21 @@
+id        = "pvkkdf"
+kind      = "kdf"
+category  = "kdf"
+family    = "pvkkdf"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "sha1", version = "=0.10.6", license = "MIT OR Apache-2.0" }
+# SHA-1(salt || passphrase), the construction of OpenSSL providers/implementations/kdfs/pvkkdf.c with its default digest.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 65536 }
+salt = { min = 0, max = 65536 }
+info = 0
+out = 20

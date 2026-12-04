@@ -1,0 +1,8 @@
+{
+ "algorithm": "tetra-taa1-ta12",
+ "source": "none",
+ "independence": "same-author",
+ "replay": "glue",
+ "vectors": [],
+ "note": "tests.c of the upstream has no test for ta12_ta22; never invented"
+}

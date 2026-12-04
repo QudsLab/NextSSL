@@ -1,0 +1,22 @@
+id        = "kbkdf-kmac128"
+kind      = "kdf"
+category  = "kdf"
+family    = "kbkdf"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["NIST SP 800-108r1 section 4.4"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "tiny-keccak", version = "=2.0.2", license = "CC0-1.0" }
+# The KDF is one KMAC128 call: key = ikm, data = info (context), customization = salt (label), L = output length.
+# tiny-keccak keeps its sponge state without zeroize-on-drop (known upstream gap).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = { min = 1, max = 1048576 }
+key = { min = 1, max = 1048576 }
+salt = { min = 0, max = 65536 }
+info = { min = 0, max = 1048576 }

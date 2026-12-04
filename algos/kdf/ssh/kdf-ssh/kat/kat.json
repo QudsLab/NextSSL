@@ -1,0 +1,5 @@
+{
+ "algorithm": "kdf-ssh",
+ "vectors": [],
+ "note": "no vectors replayed by the registry"
+}

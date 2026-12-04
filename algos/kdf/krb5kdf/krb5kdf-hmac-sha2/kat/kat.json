@@ -1,0 +1,5 @@
+{
+ "algorithm": "krb5kdf-hmac-sha2",
+ "vectors": [],
+ "note": "no vectors replayed"
+}

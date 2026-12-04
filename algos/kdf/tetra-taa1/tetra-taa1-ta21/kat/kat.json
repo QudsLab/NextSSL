@@ -1,0 +1,36 @@
+{
+ "algorithm": "tetra-taa1-ta21",
+ "source": "tests.c (test_ta21) in midnightbluelabs/tetra_crypto commit defed030f6155ac70ff5d8bea97b348cb92ee1f6",
+ "independence": "same-author (the repo own table, reconstructed from firmware; not independent)",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "mbl-ta21-0",
+   "key_hex": "77e79fee7fc654dc6544644fdf476815",
+   "salt_hex": "00000000000000000000",
+   "info_hex": "",
+   "out_hex": "9c8451a35695d33c3094371202485453"
+  },
+  {
+   "id": "mbl-ta21-1",
+   "key_hex": "c62e22850340bceb5552222860173d7e",
+   "salt_hex": "565a72d63cceed0b6f30",
+   "info_hex": "",
+   "out_hex": "fcfaf45592dfc65d8a1f5c45dca293da"
+  },
+  {
+   "id": "mbl-ta21-2",
+   "key_hex": "4ebb689d874ad6417905c0edaa3f90ec",
+   "salt_hex": "935e49fcdcbb47581955",
+   "info_hex": "",
+   "out_hex": "5e4c241e21915a4807052942af14accd"
+  },
+  {
+   "id": "mbl-ta21-3",
+   "key_hex": "67fb134dd79c7d77f52a5dcef23de6fd",
+   "salt_hex": "b824ffb137a4ef87e07a",
+   "info_hex": "",
+   "out_hex": "ad310aef61b06b2a6c8330c6145b7fee"
+  }
+ ]
+}

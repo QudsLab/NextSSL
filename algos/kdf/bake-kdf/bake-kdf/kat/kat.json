@@ -1,0 +1,5 @@
+{
+ "algorithm": "bake-kdf",
+ "vectors": [],
+ "note": "STB 34.101.66 test B.4 keys not extracted yet"
+}

@@ -1,0 +1,5 @@
+{
+ "algorithm": "kbkdf-kmac256",
+ "vectors": [],
+ "note": "no vectors replayed"
+}
