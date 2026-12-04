@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1031 distinct, in 639 crates)
+## 1. Patches (1034 distinct, in 643 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -10926,6 +10926,45 @@ File: `upstream/*/sha3/KeccakP-1600-SnP.h` (1 occurrence(s))
 ```diff
 - #define KeccakP1600_12rounds_FastLoop_supported
 + /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### fslwe-aux-include-aux
+
+Crates: fslwe25, fslwe37, fslwe47, fslwe69
+
+File: `upstream/*/fslwe_aux.cpp` (1 occurrence(s))
+
+aux.h is stored as fslwe_aux.h (`aux` is a reserved device name on Windows; git there cannot store it)
+
+```diff
+- #include "aux.h"
++ #include "fslwe_aux.h"
+```
+
+### fslwe-aux-include-sign
+
+Crates: fslwe25, fslwe37, fslwe47, fslwe69
+
+File: `upstream/*/fs_lwe_sign.cpp` (1 occurrence(s))
+
+aux.h is stored as fslwe_aux.h (`aux` is a reserved device name on Windows; git there cannot store it)
+
+```diff
+- #include "aux.h"
++ #include "fslwe_aux.h"
+```
+
+### fslwe-aux-include-header
+
+Crates: fslwe25, fslwe37, fslwe47, fslwe69
+
+File: `upstream/*/fs_lwe_sign.h` (1 occurrence(s))
+
+aux.h is stored as fslwe_aux.h (`aux` is a reserved device name on Windows; git there cannot store it)
+
+```diff
+- #include "aux.h"
++ #include "fslwe_aux.h"
 ```
 
 ### gui-no-dev-random

@@ -57028,8 +57028,8 @@
         "license": "NOASSERTION AND LGPL-2.1-or-later",
         "files": [
           "ref/api.h",
-          "ref/aux.cpp",
-          "ref/aux.h",
+          "ref/fslwe_aux.cpp",
+          "ref/fslwe_aux.h",
           "ref/fs_lwe_sign.cpp",
           "ref/fs_lwe_sign.h",
           "ref/sizes.h",
@@ -57075,8 +57075,8 @@
         "license": "NOASSERTION AND LGPL-2.1-or-later",
         "files": [
           "ref/api.h",
-          "ref/aux.cpp",
-          "ref/aux.h",
+          "ref/fslwe_aux.cpp",
+          "ref/fslwe_aux.h",
           "ref/fs_lwe_sign.cpp",
           "ref/fs_lwe_sign.h",
           "ref/sizes.h",
@@ -57122,8 +57122,8 @@
         "license": "NOASSERTION AND LGPL-2.1-or-later",
         "files": [
           "ref/api.h",
-          "ref/aux.cpp",
-          "ref/aux.h",
+          "ref/fslwe_aux.cpp",
+          "ref/fslwe_aux.h",
           "ref/fs_lwe_sign.cpp",
           "ref/fs_lwe_sign.h",
           "ref/sizes.h",
@@ -57169,8 +57169,8 @@
         "license": "NOASSERTION AND LGPL-2.1-or-later",
         "files": [
           "ref/api.h",
-          "ref/aux.cpp",
-          "ref/aux.h",
+          "ref/fslwe_aux.cpp",
+          "ref/fslwe_aux.h",
           "ref/fs_lwe_sign.cpp",
           "ref/fs_lwe_sign.h",
           "ref/sizes.h",
@@ -146049,9 +146049,9 @@
           "aead/encrypt.c",
           "aead/decrypt.c",
           "aead/api.h",
-          "aux/cryptoint/crypto_int16.h",
-          "aux/cryptoint/int16_optblocker.c",
-          "aux/verify32/verify.c",
+          "auxdir/cryptoint/crypto_int16.h",
+          "auxdir/cryptoint/int16_optblocker.c",
+          "auxdir/verify32/verify.c",
           "LICENSE"
         ]
       },
@@ -146206,9 +146206,9 @@
           "aead/encrypt.c",
           "aead/decrypt.c",
           "aead/api.h",
-          "aux/cryptoint/crypto_int16.h",
-          "aux/cryptoint/int16_optblocker.c",
-          "aux/verify32/verify.c",
+          "auxdir/cryptoint/crypto_int16.h",
+          "auxdir/cryptoint/int16_optblocker.c",
+          "auxdir/verify32/verify.c",
           "LICENSE"
         ]
       },
@@ -146317,9 +146317,9 @@
           "aead/encrypt.c",
           "aead/decrypt.c",
           "aead/api.h",
-          "aux/cryptoint/crypto_int16.h",
-          "aux/cryptoint/int16_optblocker.c",
-          "aux/verify32/verify.c",
+          "auxdir/cryptoint/crypto_int16.h",
+          "auxdir/cryptoint/int16_optblocker.c",
+          "auxdir/verify32/verify.c",
           "LICENSE"
         ]
       },

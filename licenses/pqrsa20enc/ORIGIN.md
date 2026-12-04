@@ -8,3 +8,5 @@
 - XKCP (Keccak) files under upstream/xkcp are CC0, copied verbatim from the closest crate algos/kem/round5/r5n13kem0d.
 - AEAD: SUPERCOP crypto_aead/aes256gcmv1/opensslnew (encrypt.c, decrypt.c, api.h) copied verbatim into upstream/aead; OpenSSL EVP AES-256-GCM, served by nextssl-ossl-min.
 - rng.c of the package is NOT compiled: randombytes comes from shim.c (the caller's EntropySource).
+
+Directory `aux/` of the upstream is stored as `auxdir/` (`aux` is a reserved device name on Windows, git there cannot store it). File contents are unchanged; no source includes the directory name.
