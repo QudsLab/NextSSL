@@ -154,6 +154,9 @@ if [ "${NEXTSSL_WASM:-0}" = "1" ] || [ "${NEXTSSL_WASM_BUILD:-0}" = "1" ]; then
       if [ -f "$KEPT" ] && $LAYER_CACHE check wasm-browser; then
         MODULE="$KEPT"
       else
+        # C++ upstreams link the wasi libc++ (as on wasm32-wasip1); the shared build.rs helper would pick
+        # stdc++ for target os "unknown", which does not exist for wasm.
+        CXXSTDLIB=c++ \
         CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS='--cfg getrandom_backend="wasm_js" -C link-arg=-L/usr/lib/wasm32-wasi -C link-arg=-lc' \
           cargo build -p nextssl-wasm --target wasm32-unknown-unknown --release --locked --keep-going || WASM_FAIL=1
         ls -l "$MODULE" || WASM_FAIL=1

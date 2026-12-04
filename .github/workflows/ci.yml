@@ -3,7 +3,13 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Publishing is manual only (owner decision 2026-12-03): Actions -> ci -> Run workflow -> publish = "yes".
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Type "yes" to publish a GitHub release for the Cargo.toml version (main only). Anything else only builds and tests.'
+        required: false
+        default: 'no'
 
 # A newer push to the same branch cancels the older run instead of queueing behind it.
 concurrency:
@@ -78,21 +84,23 @@ jobs:
           python3 tools/licenses_gen.py --check
           cargo fmt --all --check
           python3 -m py_compile tools/*.py
-      # A push to main publishes Cargo.toml's version once: only while no release v<version> exists.
+      # A release happens only when the owner starts this workflow by hand with publish = "yes" on main, and only
+      # while no release v<version> exists. A push never publishes (owner decision 2026-12-03).
       - name: Release of this version needed
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ github.event.inputs.publish }}
         run: |
           tag=$(python3 tools/release_info.py tag)
-          main=no
-          [ "${{ github.event_name }}" = push ] && [ "${{ github.ref }}" = refs/heads/main ] && main=yes
-          if [ "$main" = yes ] && ! gh release view "$tag" --json tagName > /dev/null 2>&1; then
+          want=no
+          [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ github.ref }}" = refs/heads/main ] && [ "$PUBLISH" = yes ] && want=yes
+          if [ "$want" = yes ] && ! gh release view "$tag" --json tagName > /dev/null 2>&1; then
             echo "release=true" >> "$GITHUB_OUTPUT"
-            echo "$tag is not published yet: this run builds and publishes it." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "$tag was requested by hand: this run builds and publishes it." | tee -a "$GITHUB_STEP_SUMMARY"
           else
             echo "release=false" >> "$GITHUB_OUTPUT"
-            echo "No release in this run ($tag is published already, or not a push to main)." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "No release in this run (not started by hand with publish=yes on main, or $tag exists already)." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
   linux-x64:
