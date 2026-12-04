@@ -1,0 +1,5 @@
+{
+ "algorithm": "pc1-256",
+ "vectors": [],
+ "note": "OUT.BIN (17 bytes) in pc1-256.zip does not decrypt to readable text with the default key 'abcdefghijklmnopqrstuvwxyz012345', its password is unknown and its input (IN.BIN) is not in the package"
+}

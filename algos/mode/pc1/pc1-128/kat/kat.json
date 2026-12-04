@@ -1,0 +1,15 @@
+{
+ "algorithm": "pc1-128",
+ "source": "OUT.BIN in pc1-128.zip decrypted with the default key of pc1cod128.c ('Remsaalps!123456'); the plaintext (readable text, 16 bytes) was derived with a throwaway Python transliteration of the two source files, not with this crate",
+ "independence": "same-author package file; plaintext recovered by a separate transliteration, not yet by the crate",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "pc1-128-package-out-bin",
+   "key_hex": "52656d7361616c707321313233343536",
+   "nonce_hex": "",
+   "pt_hex": "48656c6c6f2020576f726c6420210d0a",
+   "ct_hex": "b1917f2fdcc0579fd88b29ac412191be"
+  }
+ ]
+}

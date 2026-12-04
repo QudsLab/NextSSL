@@ -1,0 +1,22 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: pc1-drop-file-tool-main
+why: pc1cod128.c is a file-encryption program: main() reads a password with gets() (removed from C11), opens in.bin/out.bin and
+why: calls fin(), which exits. Only the cipher functions assemble() and code() are wanted. The patch makes main() a static,
+why: never called function, so no object code and no libc reference (fopen, gets, printf, strcpy) is emitted for it; no code or value changes.
+file: upstream/pc1cod128.c
+count: 1
+find: main()
+replace: static int pc1_file_tool_unused(void)
+patch: pc1-fin-no-exit
+why: fin() erases the cipher variables and then calls exit(0), which would end the host process. The patch drops only the
+why: exit(0) call; the erasing stays, and the shim calls fin() as the wipe step after each message.
+file: upstream/pc1cod128.c
+count: 1
+find: exit(0);
+replace: ;
+patch: pc1-drop-dos-eof-char
+why: pc1cod128.c ends with a DOS end-of-file marker byte (0x1A, Ctrl-Z) after its last line. It is not valid C: GCC reports "stray  in program", clang "expected identifier". The patch deletes only that one byte; no code or value changes.
+file: upstream/pc1cod128.c
+count: 1
+find: 
+replace: 

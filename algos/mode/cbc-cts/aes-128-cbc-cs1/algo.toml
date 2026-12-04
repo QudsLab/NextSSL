@@ -1,0 +1,23 @@
+id        = "aes-128-cbc-cs1"
+kind      = "blockmode"
+category  = "mode"
+family    = "cbc-cts"
+aliases   = ["aes128-cbc-cs1"]
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38A Addendum (CBC-CS1)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "cts", version = "=0.7.0", license = "MIT OR Apache-2.0" }
+# CBC ciphertext stealing, variant CS1 of NIST SP 800-38A Addendum, over AES-128 (RustCrypto cts crate; also
+# depends on aes 0.9.4). No padding: the ciphertext is as long as the plaintext, minimum one block (16 bytes); a
+# shorter message is an error. Confidentiality only (no integrity), like CBC. Row cbc-cts of batch b13 split into
+# three ids. KAT: RFC 3962 appendix B (the CS1 vectors are the published ciphertexts with the last two blocks reordered as the Addendum defines).
+
+[kat]
+files = ["kat/rfc3962-cs1.json"]
+
+[sizes]
+key = 16
+nonce = 16
+block = 16

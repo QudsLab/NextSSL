@@ -1,0 +1,23 @@
+id        = "pc1-128"
+kind      = "blockmode"
+category  = "mode"
+family    = "pc1"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://alexpukall.github.io/pc1/pc1-128.zip", sha256 = "6f6719c5f8cb4fc7ed100cd9a293938e37eb72ac8445ef7118c21912e3b1e9e7", license = "LicenseRef-PC1-Pukall-Free", files = ["pc1cod128.c", "pc1dec128.c", "readme.txt", "LICENSE"] }
+
+# PC1 128-bit stream cipher with retroaction (Alexander Pukall, 1991), archive pc1-128.zip. Wired as blockmode (encrypt and decrypt differ): key exactly 16 bytes, no nonce, block 1.
+# Entry points: assemble() and fin() of pc1cod128.c via shim.c (state is global, so glue.rs holds a mutex); the author's file tool main() is removed from the build by upstream.patches, and its per-byte feedback loop is written out in shim.c.
+# K&R implicit-int / implicit-declaration code is accepted with the repo's usual -Wno-error flags in build.rs. Not compiled or tested at wiring time.
+# License: "free code no restriction to use, please include the name of the Author"; the PC1 cipher is an unreviewed 1991 design, tier unverified.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 0
+block = 1

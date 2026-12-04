@@ -1,0 +1,21 @@
+id        = "sm4-xts"
+kind      = "blockmode"
+category  = "mode"
+family    = "sm4-xts"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "a957a4bfc0b9691b20c9036b6ecc110f89f8d15c", license = "Apache-2.0", files = ["crypto/sm4/sm4.c", "include/crypto/sm4.h", "crypto/modes/xts128.c", "LICENSE"] }
+# SM4-XTS with the IEEE 1619 tweak multiplication. Key = key1 || key2, equal halves refused. Not authenticated.
+# Code from the shared crate nextssl-ossl-min. Vectors: OpenSSL EVP test data when parsed, else none.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 16
+block = 16

@@ -1,0 +1,15 @@
+{
+ "algorithm": "sm4-xts",
+ "source": "OpenSSL a957a4bfc0b9691b20c9036b6ecc110f89f8d15c test/recipes/30-test_evp_data/evpciph_sm4.txt",
+ "independence": "same project as the code",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "evp-0",
+   "key_hex": "2b7e151628aed2a6abf7158809cf4f3c000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+   "pt_hex": "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411e5fbc1191a0a52eff69f2445df4f9b17",
+   "ct_hex": "e9538251c71d7b80bbe4483fef497bd1b3db1a3e60408c575d63ff7db39f83260869f9e2585fec9f0b863bf8fd784b8627d16c0db6d2cfc7"
+  }
+ ]
+}

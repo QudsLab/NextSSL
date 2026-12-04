@@ -1,0 +1,21 @@
+id        = "belt-kwp"
+kind      = "blockmode"
+category  = "mode"
+family    = "belt-kwp"
+aliases   = ["belt-key-wrap", "stb-34.101.34-kwp"]
+tier      = "standard"
+status    = "active"
+standards = ["STB 34.101.34-2020 (belt-KWP)", "STB 34.101.31-2020 (belt block cipher)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "belt-kwp", version = "=0.2.1", license = "MIT OR Apache-2.0" }
+# belt-KWP key wrap (STB 34.101.34-2020) over the belt block cipher, RustCrypto belt-kwp 0.2.1 (also depends on belt-block 0.2.0, already used by the belt block cipher crate). The row of batch b13 named bee2 (C); the RustCrypto crate is a complete verbatim upstream with the same vectors, so it was used instead (smaller, safe Rust).
+# Mapping: key = 32-byte belt key, nonce = the 16-byte wrapping header (the `iv` of belt-KWP), encrypt = wrap (key data of at least 16 bytes, output is 16 bytes longer), decrypt = unwrap (input at least 32 bytes). A failed integrity check (wrong header, tampered data) is `AuthenticationFailed` and no key bytes are released.
+
+[kat]
+files = ["kat/stb-kwp.json"]
+
+[sizes]
+key = 32
+nonce = 16
+block = 16
