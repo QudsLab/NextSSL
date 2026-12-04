@@ -1,0 +1,21 @@
+id        = "oprf-p521-sha512"
+kind      = "oprf"
+category  = "oprf"
+family    = "oprf"
+aliases   = []
+tier      = "unverified"
+status    = "active"
+standards = ["RFC 9497 OPRF mode 0x00, P521-SHA512"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "voprf", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Root only. Base mode only; VOPRF (0x01) and POPRF (0x02) need the crate's Proof encoding, not exposed (see UPSTREAM_ISSUES.md).
+# Curve crate p521 =0.13.3 (RustCrypto, elliptic-curve 0.13 line, the one voprf 0.5.0 links), hash SHA-512. Not compiled or tested at wiring time (s3 import).
+# KAT file empty: RFC 9497 appendix A vectors (also in the voprf crate, src/tests/cfrg_vectors.rs) need an OPRF harness format.
+
+[kat]
+files = ["kat/oprf-p521-sha512.json"]
+
+[sizes]
+pk = 67
+sk = 66
