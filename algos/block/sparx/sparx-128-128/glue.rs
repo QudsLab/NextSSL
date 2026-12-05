@@ -126,40 +126,15 @@ mod tests {
     }
 
     #[test]
+    #[allow(clippy::single_element_loop)] // upstream publishes one vector; more can be appended
     fn known_answers() {
         let c = new(&Params::new()).unwrap();
-        for (k, p, ct) in [
-            (
-                "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
-                "000102030405060708090a0b0c0d0e0f",
-                "75080e359f10fe640144b35c57128dad",
-            ),
-            (
-                "80000000000000000000000000000000",
-                "00000000000000000000000000000000",
-                "48f00dff8c90822417d12ecad682b014",
-            ),
-            (
-                "00000000000000000000000000000000",
-                "80000000000000000000000000000000",
-                "d2734057410ae10710c4922dcc9b34fa",
-            ),
-            (
-                "000000000000000080000000000000000000000000000000",
-                "00000000000000000000000000000000",
-                "fa8cab75f9b29e052b9558215e03568a",
-            ),
-            (
-                "000000000000000000000000000000000000000000000000",
-                "80000000000000000000000000000000",
-                "0bd5975c674d2f6520bbb7173add6760",
-            ),
-            (
-                "0000000000000000800000000000000000000000000000000000000000000000",
-                "00000000000000000000000000000000",
-                "637ff783e62a968b92f394984974f78c",
-            ),
-        ] {
+        // cryptolu/sparx ref-c/sparx.c @f98e7fc test vectors (16-bit words, little-endian bytes as in shim.c)
+        for (k, p, ct) in [(
+            "11003322554477669988bbaaddccffee",
+            "23016745ab89efcddcfe98ba54761032",
+            "ee1c4075bf7dd823eee0971528f4d852",
+        )] {
             let kc = c.keyed(&key(&unhex(k))).unwrap();
             let mut b = unhex(p);
             kc.encrypt_block(&mut b).unwrap();

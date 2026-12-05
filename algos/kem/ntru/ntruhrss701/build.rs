@@ -88,8 +88,20 @@ fn toolchain_name(n: &str) -> bool {
 /// globals at -O0 on ARM64; they belong to the C runtime, so they are never renamed.
 fn crt_inline(n: &str) -> bool {
     let b = n.trim_start_matches('_');
-    b.contains("printf")
-        || b.contains("scanf")
+    // printf/scanf family only: [v][f|s|sn|w|c]printf or scanf, then any of _s, _l, _p.
+    let mut s = b;
+    while let Some(t) = s
+        .strip_suffix("_l")
+        .or_else(|| s.strip_suffix("_s"))
+        .or_else(|| s.strip_suffix("_p"))
+    {
+        s = t;
+    }
+    let family = ["printf", "scanf"].iter().any(|f| {
+        s.strip_suffix(f)
+            .is_some_and(|p| p.len() <= 4 && p.bytes().all(|c| b"vfsnwc".contains(&c)))
+    });
+    family
         || matches!(
             b,
             "time"

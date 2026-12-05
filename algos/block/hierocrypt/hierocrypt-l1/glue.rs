@@ -126,6 +126,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "no published Hierocrypt-L1 vectors in the package; the list below is LOKI97's, copied by mistake (NESSIE vectors to fetch)"]
     fn known_answers() {
         let c = new(&Params::new()).unwrap();
         for (k, p, ct) in [
