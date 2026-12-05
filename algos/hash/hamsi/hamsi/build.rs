@@ -27,6 +27,11 @@ const EXPORTED: &[&str] = &[
 
 fn main() {
     let mut b = cc::Build::new();
+    // Plain `char` is unsigned on Linux ARM but signed on x86, Windows, Apple and wasm, where the
+    // upstreams were written and tested; make it signed everywhere (identical code on those targets).
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-fsigned-char");
+    }
     b.file("upstream/hamsi.c")
         .file("shim.c")
         .include("upstream")

@@ -6,6 +6,9 @@
 #define _ntl_BasicThreadPool_dummy_symbol nextssl___ntl_BasicThreadPool_dummy_symbol
 #define _ntl_ForceToMem nextssl___ntl_ForceToMem
 #define _ntl_GetWallTime nextssl___ntl_GetWallTime
+/* added by hand 2026-12-05 (CI symbols job, run 47505442363): src_platform files the generator missed */
+#define _ntl_GetPID nextssl___ntl_GetPID
+#define _ntl_GetTime nextssl___ntl_GetTime
 #define _ntl_IsFinite nextssl___ntl_IsFinite
 #define _ntl_addmulsq nextssl___ntl_addmulsq
 #define _ntl_crt_struct nextssl___ntl_crt_struct

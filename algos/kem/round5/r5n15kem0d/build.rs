@@ -34,6 +34,13 @@ const PREFIX: &str = "nextssl__r5n15kem0d__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // Windows ARM64: cl.exe predefines neither __LITTLE_ENDIAN__ nor _M_X64, so brg_endian.h finds no byte order
+    // (#error). clang predefines __LITTLE_ENDIAN__ 1 on every little-endian target; do the same here only.
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")
+        && std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("aarch64")
+    {
+        b.define("__LITTLE_ENDIAN__", Some("1"));
+    }
     // Plain `char` is unsigned on Linux ARM but signed on x86, Windows and Apple, where the
     // upstreams were written and tested (Khichidi-1's `char i; i >= 0` loop never ends unsigned).
     if !b.get_compiler().is_like_msvc() {
@@ -114,8 +121,41 @@ fn toolchain_name(n: &str) -> bool {
         "__tls",
         // MSVC auto-vectorizer flag (COMDAT, merged by the linker; emitted only at -O2).
         "__isa_available",
+        // Windows ARM64 UCRT <fenv.h>: selectany constant, emitted where the CRT header is inlined at -O2.
+        "_Fenv1",
     ];
     P.iter().any(|p| n.starts_with(p))
+}
+
+/// Inline functions of the Windows UCRT headers (stdio/time/wchar families). clang-cl emits them as
+/// globals at -O0 on ARM64; they belong to the C runtime, so they are never renamed.
+fn crt_inline(n: &str) -> bool {
+    let b = n.trim_start_matches('_');
+    b.contains("printf")
+        || b.contains("scanf")
+        || matches!(
+            b,
+            "time"
+                | "time32"
+                | "time64"
+                | "ctime"
+                | "ctime_s"
+                | "wctime"
+                | "wctime_s"
+                | "difftime"
+                | "gmtime"
+                | "gmtime_s"
+                | "localtime"
+                | "localtime_s"
+                | "mktime"
+                | "mkgmtime"
+                | "timespec_get"
+                | "fwide"
+                | "mbsinit"
+                | "wmemchr"
+                | "wmemcmp"
+                | "wmemset"
+        )
 }
 
 fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
@@ -147,6 +187,7 @@ fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
                 && !toolchain_name(n)
                 && !n.starts_with("nextssl__")
                 && n != "_fltused"
+                && !crt_inline(n)
                 && n.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
                 && !n.as_bytes()[0].is_ascii_digit();
             if ok {

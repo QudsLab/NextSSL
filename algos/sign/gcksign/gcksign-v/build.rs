@@ -22,6 +22,33 @@ const PREFIX: &str = "nextssl__gcksign_v__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // Plain `char` is unsigned on Linux ARM but signed on x86, Windows, Apple and wasm, where the
+    // upstreams were written and tested; make it signed everywhere (identical code on those targets).
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-fsigned-char");
+    }
+    // LLP64 (Windows: `long` is 32 bits). upstream.patches "llp64-*" route the literals and builtins that must be 64-bit
+    // through these names: the same token as before on every other target, the long long form on Windows.
+    {
+        let llp64 = std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows");
+        for (k, other, win) in [
+            ("NEXTSSL_1UL", "1UL", "1ULL"),
+            ("NEXTSSL_0UL", "0UL", "0ULL"),
+            ("NEXTSSL_1L", "1L", "1LL"),
+            ("NEXTSSL_ULONG", "unsigned long", "unsigned long long"),
+            (
+                "NEXTSSL_popcountl",
+                "__builtin_popcountl",
+                "__builtin_popcountll",
+            ),
+            ("NEXTSSL_ctzl", "__builtin_ctzl", "__builtin_ctzll"),
+            ("NEXTSSL_clzl", "__builtin_clzl", "__builtin_clzll"),
+            ("NEXTSSL_parityl", "__builtin_parityl", "__builtin_parityll"),
+            ("NEXTSSL_ffsl", "__builtin_ffsl", "__builtin_ffsll"),
+        ] {
+            b.define(k, Some(if llp64 { win } else { other }));
+        }
+    }
     // The upstream needs GNU C (variable-length arrays, __int128, asm or GNU extensions), which cl.exe cannot
     // compile. On MSVC targets it is compiled with clang-cl instead: same ABI and object format, linked by link.exe.
     if b.get_compiler().is_like_msvc() {
@@ -55,10 +82,10 @@ fn base() -> cc::Build {
         }
     }
     for i in INCLUDES {
-        b.include(i);
+        b.include(up(i));
     }
     for s in SOURCES {
-        b.file(s);
+        b.file(up(s));
     }
     if std::env::var("NEXTSSL_C_SANITIZE").is_ok_and(|v| v == "1") {
         b.flag("-fsanitize=address,undefined")
@@ -94,8 +121,41 @@ fn toolchain_name(n: &str) -> bool {
         "__tls",
         // MSVC auto-vectorizer flag (COMDAT, merged by the linker; emitted only at -O2).
         "__isa_available",
+        // Windows ARM64 UCRT <fenv.h>: selectany constant, emitted where the CRT header is inlined at -O2.
+        "_Fenv1",
     ];
     P.iter().any(|p| n.starts_with(p))
+}
+
+/// Inline functions of the Windows UCRT headers (stdio/time/wchar families). clang-cl emits them as
+/// globals at -O0 on ARM64; they belong to the C runtime, so they are never renamed.
+fn crt_inline(n: &str) -> bool {
+    let b = n.trim_start_matches('_');
+    b.contains("printf")
+        || b.contains("scanf")
+        || matches!(
+            b,
+            "time"
+                | "time32"
+                | "time64"
+                | "ctime"
+                | "ctime_s"
+                | "wctime"
+                | "wctime_s"
+                | "difftime"
+                | "gmtime"
+                | "gmtime_s"
+                | "localtime"
+                | "localtime_s"
+                | "mktime"
+                | "mkgmtime"
+                | "timespec_get"
+                | "fwide"
+                | "mbsinit"
+                | "wmemchr"
+                | "wmemcmp"
+                | "wmemset"
+        )
 }
 
 fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
@@ -124,6 +184,7 @@ fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
                 && !toolchain_name(n)
                 && !n.starts_with("nextssl__")
                 && n != "_fltused"
+                && !crt_inline(n)
                 && n.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
                 && !n.as_bytes()[0].is_ascii_digit();
             if ok {
@@ -157,6 +218,7 @@ fn main() {
     println!("cargo:rerun-if-env-changed=NEXTSSL_C_SANITIZE");
     println!("cargo:rerun-if-changed=upstream");
     println!("cargo:rerun-if-changed=shim.c");
+    println!("cargo:rerun-if-changed=upstream.patches");
     println!("cargo:rerun-if-changed=build.rs");
 }
 
@@ -229,3 +291,99 @@ fn link_shared(b: &mut cc::Build, lib: &str, cpp: bool) {
     }
 }
 // END SHARED LINK
+
+// BEGIN UPSTREAM PATCHES (upstream.patches, listed in docs/UPSTREAM_CHANGES.md)
+/// A path under `upstream/` mapped into the patched copy of the tree; other paths are unchanged.
+fn up(p: &str) -> PathBuf {
+    match p.strip_prefix("upstream") {
+        Some(rest) if rest.is_empty() || rest.starts_with('/') => {
+            patched_upstream().join(rest.trim_start_matches('/'))
+        }
+        _ => PathBuf::from(p),
+    }
+}
+
+/// Copy of upstream/ in OUT_DIR with the replacements of `upstream.patches` applied; the files on
+/// disk stay verbatim. Each patch names a file, the exact text to find, how many times it occurs
+/// and its replacement; any other count stops the build, so a changed upstream is never patched
+/// blindly. The reason for every patch is in upstream.patches and docs/UPSTREAM_CHANGES.md.
+fn patched_upstream() -> &'static std::path::Path {
+    static DIR: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DIR.get_or_init(|| {
+        let dst = PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("patched-upstream");
+        let _ = std::fs::remove_dir_all(&dst);
+        copy_tree(std::path::Path::new("upstream"), &dst);
+        let spec = std::fs::read_to_string("upstream.patches").expect("read upstream.patches");
+        for p in parse_patches(&spec) {
+            let rel = p
+                .file
+                .strip_prefix("upstream/")
+                .expect("patch file under upstream/");
+            let path = dst.join(rel);
+            let text = std::fs::read_to_string(&path).expect("read patched file");
+            let n = text.matches(p.find.as_str()).count();
+            assert_eq!(
+                n, p.count,
+                "{}: `{}` occurs {n} times, expected {}",
+                p.file, p.find, p.count
+            );
+            std::fs::write(&path, text.replace(p.find.as_str(), p.replace.as_str()))
+                .expect("write patched file");
+        }
+        dst
+    })
+}
+
+struct Patch {
+    file: String,
+    count: usize,
+    find: String,
+    replace: String,
+}
+
+/// `patch:` starts a record; `file:`, `count:`, `find:` and `replace:` follow (the value is the
+/// rest of the line after `key: `). `why:` lines and lines starting with `#` are documentation.
+fn parse_patches(spec: &str) -> Vec<Patch> {
+    let mut out: Vec<Patch> = Vec::new();
+    for line in spec.lines() {
+        let line = line.trim_end_matches('\r');
+        if line.starts_with("patch:") {
+            out.push(Patch {
+                file: String::new(),
+                count: 0,
+                find: String::new(),
+                replace: String::new(),
+            });
+        } else if let Some(p) = out.last_mut() {
+            if let Some(v) = line.strip_prefix("file: ") {
+                p.file = v.to_string();
+            } else if let Some(v) = line.strip_prefix("count: ") {
+                p.count = v.parse().expect("count is a number");
+            } else if let Some(v) = line.strip_prefix("find: ") {
+                p.find = v.to_string();
+            } else if let Some(v) = line.strip_prefix("replace: ") {
+                p.replace = v.to_string();
+            }
+        }
+    }
+    for p in &out {
+        assert!(
+            !p.file.is_empty() && p.count > 0 && !p.find.is_empty(),
+            "upstream.patches: incomplete record"
+        );
+    }
+    out
+}
+
+fn copy_tree(from: &std::path::Path, to: &std::path::Path) {
+    std::fs::create_dir_all(to).expect("create patched tree");
+    for e in std::fs::read_dir(from).expect("read upstream dir") {
+        let e = e.expect("dir entry");
+        let target = to.join(e.file_name());
+        if e.file_type().expect("file type").is_dir() {
+            copy_tree(&e.path(), &target);
+        } else {
+            std::fs::copy(e.path(), &target).expect("copy upstream file");
+        }
+    }
+}

@@ -49,6 +49,28 @@ const PREFIX: &str = "nextssl__bike3_l1_r2__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // LLP64 (Windows: `long` is 32 bits). upstream.patches "llp64-*" route the literals and builtins that must be 64-bit
+    // through these names: the same token as before on every other target, the long long form on Windows.
+    {
+        let llp64 = std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows");
+        for (k, other, win) in [
+            ("NEXTSSL_1UL", "1UL", "1ULL"),
+            ("NEXTSSL_0UL", "0UL", "0ULL"),
+            ("NEXTSSL_1L", "1L", "1LL"),
+            ("NEXTSSL_ULONG", "unsigned long", "unsigned long long"),
+            (
+                "NEXTSSL_popcountl",
+                "__builtin_popcountl",
+                "__builtin_popcountll",
+            ),
+            ("NEXTSSL_ctzl", "__builtin_ctzl", "__builtin_ctzll"),
+            ("NEXTSSL_clzl", "__builtin_clzl", "__builtin_clzll"),
+            ("NEXTSSL_parityl", "__builtin_parityl", "__builtin_parityll"),
+            ("NEXTSSL_ffsl", "__builtin_ffsl", "__builtin_ffsll"),
+        ] {
+            b.define(k, Some(if llp64 { win } else { other }));
+        }
+    }
     // Plain `char` is unsigned on Linux ARM but signed on x86, Windows and Apple, where the
     // upstreams were written and tested (Khichidi-1's `char i; i >= 0` loop never ends unsigned).
     if !b.get_compiler().is_like_msvc() {
@@ -151,8 +173,41 @@ fn toolchain_name(n: &str) -> bool {
         "__tls",
         // MSVC auto-vectorizer flag (COMDAT, merged by the linker; emitted only at -O2).
         "__isa_available",
+        // Windows ARM64 UCRT <fenv.h>: selectany constant, emitted where the CRT header is inlined at -O2.
+        "_Fenv1",
     ];
     P.iter().any(|p| n.starts_with(p))
+}
+
+/// Inline functions of the Windows UCRT headers (stdio/time/wchar families). clang-cl emits them as
+/// globals at -O0 on ARM64; they belong to the C runtime, so they are never renamed.
+fn crt_inline(n: &str) -> bool {
+    let b = n.trim_start_matches('_');
+    b.contains("printf")
+        || b.contains("scanf")
+        || matches!(
+            b,
+            "time"
+                | "time32"
+                | "time64"
+                | "ctime"
+                | "ctime_s"
+                | "wctime"
+                | "wctime_s"
+                | "difftime"
+                | "gmtime"
+                | "gmtime_s"
+                | "localtime"
+                | "localtime_s"
+                | "mktime"
+                | "mkgmtime"
+                | "timespec_get"
+                | "fwide"
+                | "mbsinit"
+                | "wmemchr"
+                | "wmemcmp"
+                | "wmemset"
+        )
 }
 
 fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
@@ -184,6 +239,7 @@ fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
                 && !toolchain_name(n)
                 && !n.starts_with("nextssl__")
                 && n != "_fltused"
+                && !crt_inline(n)
                 && n.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
                 && !n.as_bytes()[0].is_ascii_digit();
             if ok {

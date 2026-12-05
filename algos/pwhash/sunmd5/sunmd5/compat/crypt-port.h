@@ -16,4 +16,8 @@
 /* The crypt(3) base-64 alphabet (libxcrypt: lib/crypt-common.c, _crypt_ascii64). */
 static const unsigned char ascii64[65] = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 #define itoa64 ascii64
+/* Apple's <string.h> has no explicit_bzero; compat/ns_explicit_bzero.c defines it, so declare it there. */
+#if defined(__APPLE__)
+void explicit_bzero(void *p, size_t n);
+#endif
 #endif

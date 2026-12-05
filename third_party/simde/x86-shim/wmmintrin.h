@@ -20,6 +20,11 @@
 #if defined(_MSC_VER) && defined(__clang__) && !defined(__cplusplus) && defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L && !defined(__STDC_NO_ATOMICS__)
 #include <stdatomic.h>
 #endif
+/* MSVC C++ (clang-cl, Windows ARM64): an upstream that already included <math.h> defines HUGE_VAL, so SIMDe assumes
+ * <cmath> and uses std::isnan, which MSVC declares only in <cmath>. */
+#if defined(__cplusplus) && defined(_MSC_VER)
+#include <cmath>
+#endif
 #include "../x86/avx2.h"
 #include "../x86/aes.h"
 #include "../x86/clmul.h"

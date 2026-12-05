@@ -143,8 +143,41 @@ fn toolchain_name(n: &str) -> bool {
         "__tls",
         // MSVC auto-vectorizer flag (COMDAT, merged by the linker; emitted only at -O2).
         "__isa_available",
+        // Windows ARM64 UCRT <fenv.h>: selectany constant, emitted where the CRT header is inlined at -O2.
+        "_Fenv1",
     ];
     P.iter().any(|p| n.starts_with(p))
+}
+
+/// Inline functions of the Windows UCRT headers (stdio/time/wchar families). clang-cl emits them as
+/// globals at -O0 on ARM64; they belong to the C runtime, so they are never renamed.
+fn crt_inline(n: &str) -> bool {
+    let b = n.trim_start_matches('_');
+    b.contains("printf")
+        || b.contains("scanf")
+        || matches!(
+            b,
+            "time"
+                | "time32"
+                | "time64"
+                | "ctime"
+                | "ctime_s"
+                | "wctime"
+                | "wctime_s"
+                | "difftime"
+                | "gmtime"
+                | "gmtime_s"
+                | "localtime"
+                | "localtime_s"
+                | "mktime"
+                | "mkgmtime"
+                | "timespec_get"
+                | "fwide"
+                | "mbsinit"
+                | "wmemchr"
+                | "wmemcmp"
+                | "wmemset"
+        )
 }
 
 fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
@@ -225,6 +258,7 @@ fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
                 && !toolchain_name(n)
                 && !n.starts_with("nextssl__")
                 && n != "_fltused"
+                && !crt_inline(n)
                 && n.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
                 && !n.as_bytes()[0].is_ascii_digit();
             if ok {

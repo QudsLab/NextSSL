@@ -24,6 +24,33 @@ const PREFIX: &str = "nextssl__bigquake3__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // Plain `char` is unsigned on Linux ARM but signed on x86, Windows, Apple and wasm, where the
+    // upstreams were written and tested; make it signed everywhere (identical code on those targets).
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-fsigned-char");
+    }
+    // LLP64 (Windows: `long` is 32 bits). upstream.patches "llp64-*" route the literals and builtins that must be 64-bit
+    // through these names: the same token as before on every other target, the long long form on Windows.
+    {
+        let llp64 = std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows");
+        for (k, other, win) in [
+            ("NEXTSSL_1UL", "1UL", "1ULL"),
+            ("NEXTSSL_0UL", "0UL", "0ULL"),
+            ("NEXTSSL_1L", "1L", "1LL"),
+            ("NEXTSSL_ULONG", "unsigned long", "unsigned long long"),
+            (
+                "NEXTSSL_popcountl",
+                "__builtin_popcountl",
+                "__builtin_popcountll",
+            ),
+            ("NEXTSSL_ctzl", "__builtin_ctzl", "__builtin_ctzll"),
+            ("NEXTSSL_clzl", "__builtin_clzl", "__builtin_clzll"),
+            ("NEXTSSL_parityl", "__builtin_parityl", "__builtin_parityll"),
+            ("NEXTSSL_ffsl", "__builtin_ffsl", "__builtin_ffsll"),
+        ] {
+            b.define(k, Some(if llp64 { win } else { other }));
+        }
+    }
     // The upstream needs GNU C (variable-length arrays, __int128, asm or GNU extensions), which cl.exe cannot
     // compile. On MSVC targets it is compiled with clang-cl instead: same ABI and object format, linked by link.exe.
     if b.get_compiler().is_like_msvc() {
@@ -43,7 +70,8 @@ fn base() -> cc::Build {
     let mut pre = String::from("");
     let msvc = b.get_compiler().is_like_msvc();
     // glibc defines __WORDSIZE (bits/wordsize.h); the upstream uses it for its word-packing arithmetic. MSVC, wasm and musl lack it.
-    pre.push_str("#ifndef __WORDSIZE\n#if defined(_WIN64) || defined(__x86_64__) || defined(__aarch64__) || defined(__LP64__)\n#define __WORDSIZE 64\n#else\n#define __WORDSIZE 32\n#endif\n#endif\n");
+    // It must be the bit width of `unsigned long` (the word type): 32 on Windows (LLP64) even for 64-bit targets.
+    pre.push_str("#ifndef __WORDSIZE\n#if defined(_WIN32)\n#define __WORDSIZE 32\n#elif defined(__x86_64__) || defined(__aarch64__) || defined(__LP64__)\n#define __WORDSIZE 64\n#else\n#define __WORDSIZE 32\n#endif\n#endif\n");
     if msvc && !b.get_compiler().is_like_clang_cl() {
         pre.push_str("#define __attribute__(x)\n");
     }
@@ -96,8 +124,41 @@ fn toolchain_name(n: &str) -> bool {
         "__tls",
         // MSVC auto-vectorizer flag (COMDAT, merged by the linker; emitted only at -O2).
         "__isa_available",
+        // Windows ARM64 UCRT <fenv.h>: selectany constant, emitted where the CRT header is inlined at -O2.
+        "_Fenv1",
     ];
     P.iter().any(|p| n.starts_with(p))
+}
+
+/// Inline functions of the Windows UCRT headers (stdio/time/wchar families). clang-cl emits them as
+/// globals at -O0 on ARM64; they belong to the C runtime, so they are never renamed.
+fn crt_inline(n: &str) -> bool {
+    let b = n.trim_start_matches('_');
+    b.contains("printf")
+        || b.contains("scanf")
+        || matches!(
+            b,
+            "time"
+                | "time32"
+                | "time64"
+                | "ctime"
+                | "ctime_s"
+                | "wctime"
+                | "wctime_s"
+                | "difftime"
+                | "gmtime"
+                | "gmtime_s"
+                | "localtime"
+                | "localtime_s"
+                | "mktime"
+                | "mkgmtime"
+                | "timespec_get"
+                | "fwide"
+                | "mbsinit"
+                | "wmemchr"
+                | "wmemcmp"
+                | "wmemset"
+        )
 }
 
 fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
@@ -126,6 +187,7 @@ fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
                 && !toolchain_name(n)
                 && !n.starts_with("nextssl__")
                 && n != "_fltused"
+                && !crt_inline(n)
                 && n.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
                 && !n.as_bytes()[0].is_ascii_digit();
             if ok {

@@ -47,3 +47,24 @@ file: upstream/ossl/crypto/bn/bn_asm.c
 count: 2
 find: # undef bn_sqr_comba4
 replace: /* NextSSL: # undef bn_sqr_comba4 dropped (the rename macro must stay) */
+patch: llp64-1
+why: Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or
+why: called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token
+why: becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long
+why: form on Windows: identical code elsewhere, 64-bit on Windows.
+file: upstream/bike/common/defs.h
+count: 1
+find: #define BIT(len) (1UL << (len))
+replace: #define BIT(len) (NEXTSSL_1UL << (len))
+patch: llp64-2
+why: (llp64, as above)
+file: upstream/bike/prf/sampling_portable.c
+count: 1
+find: uint64_t mask = (-1UL) + (!secure_cmp32(qw_pos[j], qw));
+replace: uint64_t mask = (-NEXTSSL_1UL) + (!secure_cmp32(qw_pos[j], qw));
+patch: llp64-3
+why: (llp64, as above)
+file: upstream/bike/prf/sampling_portable.c
+count: 1
+find: mask &= (-1UL) + (wlist[j].used + 1U);
+replace: mask &= (-NEXTSSL_1UL) + (wlist[j].used + 1U);

@@ -15,3 +15,24 @@ file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/
 count: 2
 find: get_seed(32, &rng, seed);
 replace: if (randombytes(seed, 32) != 0) memset(seed, 0, 32); get_seed(32, &rng, seed);
+patch: llp64-1
+why: Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or
+why: called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token
+why: becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long
+why: form on Windows: identical code elsewhere, 64-bit on Windows.
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/fixpoint.h
+count: 1
+find: int64_t res = (al * bl + (1L << 31)) >> 32; // rounding
+replace: int64_t res = (al * bl + (NEXTSSL_1L << 31)) >> 32; // rounding
+patch: llp64-2
+why: (llp64, as above)
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/fixpoint.h
+count: 1
+find: xy->limb48[0] += 1UL << 27;
+replace: xy->limb48[0] += NEXTSSL_1UL << 27;
+patch: llp64-3
+why: (llp64, as above)
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/normaldist.c
+count: 1
+find: exp_in += (sqy_plus_2kxy.limb48[0] + (1UL << 28)) >> 29; // rounding
+replace: exp_in += (sqy_plus_2kxy.limb48[0] + (NEXTSSL_1UL << 28)) >> 29; // rounding

@@ -7,3 +7,36 @@ file: upstream/ref/kem.c
 count: 1
 find:     int error[NB_ERRORS], error_bis[NB_ERRORS];
 replace:     int error[NB_ERRORS] = {0}, error_bis[NB_ERRORS] = {0}; /* nextssl: initialised, see upstream.patches */
+patch: llp64-1
+why: Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or
+why: called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token
+why: becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long
+why: form on Windows: identical code elsewhere, 64-bit on Windows.
+file: upstream/ref/decode.c
+count: 1
+find: u &= ((1UL << gf_extd()) - 1);
+replace: u &= ((NEXTSSL_1UL << gf_extd()) - 1);
+patch: llp64-2
+why: (llp64, as above)
+file: upstream/ref/goppa.c
+count: 1
+find: M_bis[i * l + k + 1 ][sigma[j] / __WORDSIZE] ^= (1LU << (sigma[j] % __WORDSIZE)) ;
+replace: M_bis[i * l + k + 1 ][sigma[j] / __WORDSIZE] ^= (NEXTSSL_1UL << (sigma[j] % __WORDSIZE)) ;
+patch: llp64-3
+why: (llp64, as above)
+file: upstream/ref/goppa.c
+count: 1
+find: M_bis[i * l][j / __WORDSIZE] ^= (1LU << (j % __WORDSIZE)) ;
+replace: M_bis[i * l][j / __WORDSIZE] ^= (NEXTSSL_1UL << (j % __WORDSIZE)) ;
+patch: llp64-4
+why: (llp64, as above)
+file: upstream/ref/goppa.c
+count: 1
+find: Bl[k][s / __WORDSIZE] ^= (1LU << (s % __WORDSIZE));
+replace: Bl[k][s / __WORDSIZE] ^= (NEXTSSL_1UL << (s % __WORDSIZE));
+patch: llp64-5
+why: (llp64, as above)
+file: upstream/ref/permutation.c
+count: 1
+find: if (res >= ((1UL << (8 * sizeof (index_t))) - ((1UL << (8 * sizeof (index_t))) % module))) {
+replace: if (res >= ((NEXTSSL_1UL << (8 * sizeof (index_t))) - ((NEXTSSL_1UL << (8 * sizeof (index_t))) % module))) {

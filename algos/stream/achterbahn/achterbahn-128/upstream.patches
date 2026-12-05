@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: ecrypt-arm64-1
+why: ECRYPT's ecrypt-config.h takes any MSVC >= 7.0 as x86 and includes <xmmintrin.h> for __m128; on Windows ARM64
+why: that header is x86-only (#error). The MSVC branch now also requires _M_X64/_M_IX86: x64 and x86 MSVC and every
+why: GNU target compile exactly as before; ARM64 MSVC falls through to the portable largest type.
+file: upstream/src/include/ecrypt-config.h
+count: 1
+find: #if defined(__SSE__) || (defined(_MSC_VER) && (_MSC_VER >= 1300))
+replace: #if defined(__SSE__) || (defined(_MSC_VER) && (_MSC_VER >= 1300) && (defined(_M_X64) || defined(_M_IX86)))

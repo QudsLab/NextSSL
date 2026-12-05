@@ -1,0 +1,16 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: llp64-1
+why: Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or
+why: called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token
+why: becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long
+why: form on Windows: identical code elsewhere, 64-bit on Windows.
+file: upstream/param.h
+count: 1
+find: #define PAR_fpoint_mask ((1UL<<(PARAM_fpoint_size*8u))-1u)
+replace: #define PAR_fpoint_mask ((NEXTSSL_1UL<<(PARAM_fpoint_size*8u))-1u)
+patch: llp64-2
+why: (llp64, as above)
+file: upstream/sdith.c
+count: 3
+find: const uint64_t num_leafs = (1ul << PARAM_D);
+replace: const uint64_t num_leafs = (NEXTSSL_1UL << PARAM_D);

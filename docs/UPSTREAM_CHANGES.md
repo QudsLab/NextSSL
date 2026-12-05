@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1037 distinct, in 643 crates)
+## 1. Patches (1087 distinct, in 679 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -1293,6 +1293,19 @@ File: `upstream/*/encrypt.c` (1 occurrence(s))
 ```diff
 - 			return -1;
 + 			{ free(mpad); free(adpad); return -1; }
+```
+
+### apple-u32-1
+
+Crates: laemsimon128v1, laemsimon192v1, laemsimon256v1
+
+File: `upstream/*/common.h` (1 occurrence(s))
+
+The upstream typedefs `uint32_t` itself as `unsigned long`. Apple's <stdio.h> already declares uint32_t as `unsigned int`, so the redefinition is an error there. build.rs defines NEXTSSL_LAEM_U32 as `unsigned long` on every other target (identical code) and as `unsigned int` (the 32-bit word, as on Windows) on Apple.
+
+```diff
+- typedef unsigned long uint32_t;
++ typedef NEXTSSL_LAEM_U32 uint32_t;
 ```
 
 ### silc-free-context
@@ -3609,6 +3622,71 @@ crypto_kem_dec indexes e[] with error[i], which decrypt_nied fills only when dec
 +     int error[NB_ERRORS] = {0}, error_bis[NB_ERRORS] = {0}; /* nextssl: initialised, see upstream.patches */
 ```
 
+### llp64-1
+
+Crates: bigquake1, bigquake3, bigquake5
+
+File: `upstream/*/decode.c` (1 occurrence(s))
+
+Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long form on Windows: identical code elsewhere, 64-bit on Windows.
+
+```diff
+- u &= ((1UL << gf_extd()) - 1);
++ u &= ((NEXTSSL_1UL << gf_extd()) - 1);
+```
+
+### llp64-2
+
+Crates: bigquake1, bigquake3, bigquake5
+
+File: `upstream/*/goppa.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- M_bis[i * l + k + 1 ][sigma[j] / __WORDSIZE] ^= (1LU << (sigma[j] % __WORDSIZE)) ;
++ M_bis[i * l + k + 1 ][sigma[j] / __WORDSIZE] ^= (NEXTSSL_1UL << (sigma[j] % __WORDSIZE)) ;
+```
+
+### llp64-3
+
+Crates: bigquake1, bigquake3, bigquake5
+
+File: `upstream/*/goppa.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- M_bis[i * l][j / __WORDSIZE] ^= (1LU << (j % __WORDSIZE)) ;
++ M_bis[i * l][j / __WORDSIZE] ^= (NEXTSSL_1UL << (j % __WORDSIZE)) ;
+```
+
+### llp64-4
+
+Crates: bigquake1, bigquake3, bigquake5
+
+File: `upstream/*/goppa.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- Bl[k][s / __WORDSIZE] ^= (1LU << (s % __WORDSIZE));
++ Bl[k][s / __WORDSIZE] ^= (NEXTSSL_1UL << (s % __WORDSIZE));
+```
+
+### llp64-5
+
+Crates: bigquake1, bigquake3, bigquake5
+
+File: `upstream/*/permutation.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- if (res >= ((1UL << (8 * sizeof (index_t))) - ((1UL << (8 * sizeof (index_t))) % module))) {
++ if (res >= ((NEXTSSL_1UL << (8 * sizeof (index_t))) - ((NEXTSSL_1UL << (8 * sizeof (index_t))) % module))) {
+```
+
 ### bike-secure_cmp32-portable
 
 Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2
@@ -3711,6 +3789,45 @@ bn_asm.c undefines the name before defining the function (for the symbol hacks o
 ```diff
 - # undef bn_sqr_comba4
 + /* NextSSL: # undef bn_sqr_comba4 dropped (the rename macro must stay) */
+```
+
+### llp64-1
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2
+
+File: `upstream/*/common/defs.h` (1 occurrence(s))
+
+Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long form on Windows: identical code elsewhere, 64-bit on Windows.
+
+```diff
+- #define BIT(len) (1UL << (len))
++ #define BIT(len) (NEXTSSL_1UL << (len))
+```
+
+### llp64-2
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2
+
+File: `upstream/*/prf/sampling_portable.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- uint64_t mask = (-1UL) + (!secure_cmp32(qw_pos[j], qw));
++ uint64_t mask = (-NEXTSSL_1UL) + (!secure_cmp32(qw_pos[j], qw));
+```
+
+### llp64-3
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2
+
+File: `upstream/*/prf/sampling_portable.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- mask &= (-1UL) + (wlist[j].used + 1U);
++ mask &= (-NEXTSSL_1UL) + (wlist[j].used + 1U);
 ```
 
 ### bike-sampling-bit-word-size
@@ -9342,6 +9459,19 @@ lac_param.h hard-codes the parameter set by its selector line; this crate builds
 + #define LAC256
 ```
 
+### llp64-1
+
+Crates: lake-i-r1, lake-ii-r1, lake-iii-r1
+
+File: `upstream/*/ffi/ffi_elt.cpp` (2 occurrence(s))
+
+Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long form on Windows: identical code elsewhere, 64-bit on Windows.
+
+```diff
+- if(l < NTL_BITS_PER_LONG) res = res & ((1UL << l)-1UL);
++ if(l < NTL_BITS_PER_LONG) res = res & ((NEXTSSL_1UL << l)-NEXTSSL_1UL);
+```
+
 ### randombytes
 
 Crates: ledacrypt-kem-cpa-sl1-n0-2, ledacrypt-kem-cpa-sl1-n0-3, ledacrypt-kem-cpa-sl1-n0-4, ledacrypt-kem-cpa-sl3-n0-2, ledacrypt-kem-cpa-sl3-n0-3, ledacrypt-kem-cpa-sl3-n0-4, ledacrypt-kem-cpa-sl5-n0-2, ledacrypt-kem-cpa-sl5-n0-3, ledacrypt-kem-cpa-sl5-n0-4, ledacrypt-kem-lt-sl1-n0-2, ledacrypt-kem-lt-sl3-n0-2, ledacrypt-kem-lt-sl5-n0-2, ledacrypt-pkc-sl1-n0-2, ledacrypt-pkc-sl3-n0-2, ledacrypt-pkc-sl5-n0-2, ledakem-sl1-n0-2, ledakem-sl1-n0-3, ledakem-sl1-n0-4, ledakem-sl3-n0-2, ledakem-sl3-n0-3, ledakem-sl3-n0-4, ledakem-sl5-n0-2, ledakem-sl5-n0-3, ledakem-sl5-n0-4, ledapkc-sl1-n0-2, ledapkc-sl1-n0-3, ledapkc-sl1-n0-4, ledapkc-sl3-n0-2, ledapkc-sl3-n0-3, ledapkc-sl3-n0-4, ledapkc-sl5-n0-2, ledapkc-sl5-n0-3, ledapkc-sl5-n0-4
@@ -9366,6 +9496,32 @@ clock_gettime() does not exist on Windows; the function seeding libc rand() from
 ```diff
 -       clock_gettime(CLOCK_REALTIME, &seedValue);
 +       abort();
+```
+
+### llp64-1
+
+Crates: ledacrypt-kem-cpa-sl1-n0-2
+
+File: `upstream/*/include/gf2x_arith_mod_xPplusOne.h` (1 occurrence(s))
+
+Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long form on Windows: identical code elsewhere, 64-bit on Windows.
+
+```diff
+- (((unsigned long) N >= (1UL << (D - 1)) && (unsigned long) N < (1UL << D)) ? D : -1)
++ (((unsigned long) N >= (NEXTSSL_1UL << (D - 1)) && (unsigned long) N < (NEXTSSL_1UL << D)) ? D : -1)
+```
+
+### llp64-2
+
+Crates: ledacrypt-kem-cpa-sl1-n0-2
+
+File: `upstream/*/include/gf2x_arith_mod_xPplusOne.h` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- ret += __builtin_popcountl((unsigned long int) (upc[i]));
++ ret += NEXTSSL_popcountl((unsigned long int) (upc[i]));
 ```
 
 ### ntru-r2-rejection-hash-input
@@ -11006,6 +11162,279 @@ aux.h is stored as fslwe_aux.h (`aux` is a reserved device name on Windows; git 
 + #include "fslwe_aux.h"
 ```
 
+### llp64-1
+
+Crates: gcksign-ii, gcksign-iii, gcksign-v
+
+File: `upstream/*/sample.c` (1 occurrence(s))
+
+Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long form on Windows: identical code elsewhere, 64-bit on Windows.
+
+```diff
+- t = t & ((1L << (_log_B + 1)) - 1);
++ t = t & ((NEXTSSL_1L << (_log_B + 1)) - 1);
+```
+
+### llp64-2
+
+Crates: gcksign-ii, gcksign-iii, gcksign-v
+
+File: `upstream/*/sample.c` (3 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- t &= ((1L << _log_P) - 1);
++ t &= ((NEXTSSL_1L << _log_P) - 1);
+```
+
+### llp64-1
+
+Crates: ge-mss, redgemss128, redgemss192, redgemss256
+
+File: `upstream/*/bit.h` (1 occurrence(s))
+
+Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long form on Windows: identical code elsewhere, 64-bit on Windows.
+
+```diff
+- #define mask64(k) ((k)?(1UL<<(k))-1UL:-1UL)
++ #define mask64(k) ((k)?(NEXTSSL_1UL<<(k))-NEXTSSL_1UL:-NEXTSSL_1UL)
+```
+
+### llp64-2
+
+Crates: ge-mss
+
+File: `upstream/*/frobeniusMap_gf2nx.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- copy_gf2n(Xqn+i*NB_WORD_GFqn,table+(((1UL<<HFEDegI)-KP)*HFEDeg+i)*NB_WORD_GFqn);
++ copy_gf2n(Xqn+i*NB_WORD_GFqn,table+(((NEXTSSL_1UL<<HFEDegI)-KP)*HFEDeg+i)*NB_WORD_GFqn);
+```
+
+### llp64-3
+
+Crates: ge-mss
+
+File: `upstream/*/frobeniusMap_gf2nx.h` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- #define POW_II (1UL<<II)
++ #define POW_II (NEXTSSL_1UL<<II)
+```
+
+### llp64-4
+
+Crates: ge-mss
+
+File: `upstream/*/genCanonicalBasis_gf2n.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- alpha_vec[i>>6]=1UL<<(i&63);
++ alpha_vec[i>>6]=NEXTSSL_1UL<<(i&63);
+```
+
+### llp64-5
+
+Crates: ge-mss
+
+File: `upstream/*/genCanonicalBasis_gf2n.c` (4 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- *a_vec=1UL<<j;
++ *a_vec=NEXTSSL_1UL<<j;
+```
+
+### llp64-6
+
+Crates: ge-mss
+
+File: `upstream/*/invMatrixn_gf2.c` (3 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- *(Sinv_cpi+iq)^=(1UL<<ir);
++ *(Sinv_cpi+iq)^=(NEXTSSL_1UL<<ir);
+```
+
+### llp64-7
+
+Crates: ge-mss
+
+File: `upstream/*/invMatrixn_gf2.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- bit_ir=1UL<<(HFEnr-1);
++ bit_ir=NEXTSSL_1UL<<(HFEnr-1);
+```
+
+### llp64-8
+
+Crates: ge-mss
+
+File: `upstream/*/invMatrixnv_gf2.c` (3 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- *(Sinv_cpi+iq)^=(1UL<<ir);
++ *(Sinv_cpi+iq)^=(NEXTSSL_1UL<<ir);
+```
+
+### llp64-9
+
+Crates: ge-mss
+
+File: `upstream/*/invMatrixnv_gf2.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- bit_ir=1UL<<(HFEnvr-1);
++ bit_ir=NEXTSSL_1UL<<(HFEnvr-1);
+```
+
+### llp64-10
+
+Crates: ge-mss
+
+File: `upstream/*/inv_gf2n.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- b[0]=(1UL<<K3)^(1UL<<K2)^(1UL<<K1)^1UL;
++ b[0]=(NEXTSSL_1UL<<K3)^(NEXTSSL_1UL<<K2)^(NEXTSSL_1UL<<K1)^1UL;
+```
+
+### llp64-11
+
+Crates: ge-mss
+
+File: `upstream/*/inv_gf2n.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- b[0]^=(1UL<<K2)^(1UL<<K1);
++ b[0]^=(NEXTSSL_1UL<<K2)^(NEXTSSL_1UL<<K1);
+```
+
+### llp64-12
+
+Crates: ge-mss
+
+File: `upstream/*/inv_gf2n.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- b[K2>>6]^=(1UL<<(K2&63U));
++ b[K2>>6]^=(NEXTSSL_1UL<<(K2&63U));
+```
+
+### llp64-13
+
+Crates: ge-mss
+
+File: `upstream/*/inv_gf2n.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- b[K1>>6]^=(1UL<<(K1&63U));
++ b[K1>>6]^=(NEXTSSL_1UL<<(K1&63U));
+```
+
+### llp64-14
+
+Crates: ge-mss
+
+File: `upstream/*/inv_gf2n.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- b[K3>>6]=(1UL<<(K3&63U));
++ b[K3>>6]=(NEXTSSL_1UL<<(K3&63U));
+```
+
+### llp64-15
+
+Crates: ge-mss
+
+File: `upstream/*/inv_gf2n.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- b[HFEnq]^=(1UL<<HFEnr);
++ b[HFEnq]^=(NEXTSSL_1UL<<HFEnr);
+```
+
+### llp64-16
+
+Crates: ge-mss
+
+File: `upstream/*/inv_gf2n.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- b[HFEnq]=(1UL<<HFEnr);
++ b[HFEnq]=(NEXTSSL_1UL<<HFEnr);
+```
+
+### llp64-17
+
+Crates: ge-mss
+
+File: `upstream/*/inv_gf2n.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- q[x>>6]^=1UL<<rem_x;\
++ q[x>>6]^=NEXTSSL_1UL<<rem_x;\
+```
+
+### llp64-18
+
+Crates: ge-mss
+
+File: `upstream/*/inv_gf2n.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- b[0]=(1UL<<K3)^1UL;
++ b[0]=(NEXTSSL_1UL<<K3)^1UL;
+```
+
+### llp64-19
+
+Crates: ge-mss
+
+File: `upstream/*/randMatrix_gf2.c` (2 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- *L^=1UL<<ir;\
++ *L^=NEXTSSL_1UL<<ir;\
+```
+
 ### gui-no-dev-random
 
 Crates: gui-184, gui-312, gui-448
@@ -11199,6 +11628,45 @@ The submitted code fixes the root seed of key generation and of signing to the b
 ```diff
 - get_seed(32, &rng, seed);
 + if (randombytes(seed, 32) != 0) memset(seed, 0, 32); get_seed(32, &rng, seed);
+```
+
+### llp64-1
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/fixpoint.h` (1 occurrence(s))
+
+Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long form on Windows: identical code elsewhere, 64-bit on Windows.
+
+```diff
+- int64_t res = (al * bl + (1L << 31)) >> 32; // rounding
++ int64_t res = (al * bl + (NEXTSSL_1L << 31)) >> 32; // rounding
+```
+
+### llp64-2
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/fixpoint.h` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- xy->limb48[0] += 1UL << 27;
++ xy->limb48[0] += NEXTSSL_1UL << 27;
+```
+
+### llp64-3
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/normaldist.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- exp_in += (sqy_plus_2kxy.limb48[0] + (1UL << 28)) >> 29; // rounding
++ exp_in += (sqy_plus_2kxy.limb48[0] + (NEXTSSL_1UL << 28)) >> 29; // rounding
 ```
 
 ### kaz-rand-state
@@ -11550,6 +12018,32 @@ lib/transpose.c reads and writes 64-bit rows through unaligned pointers (undefin
 ```diff
 - *(uint64_t*)(dst + 7*dst_stride) = d7;
 + ns_st64(dst + 7*dst_stride, d7);
+```
+
+### llp64-1
+
+Crates: less-3b-r1, less-3s-r1
+
+File: `upstream/*/include/parameters.h` (1 occurrence(s))
+
+Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long form on Windows: identical code elsewhere, 64-bit on Windows.
+
+```diff
+- (((unsigned long) N>=(1UL << (D-1)) && (unsigned long) N<(1UL << D)) ? D : -1)
++ (((unsigned long) N>=(NEXTSSL_1UL << (D-1)) && (unsigned long) N<(NEXTSSL_1UL << D)) ? D : -1)
+```
+
+### llp64-2
+
+Crates: less-3b-r1, less-3s-r1
+
+File: `upstream/*/include/parameters.h` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- #define NUM_LEAVES_OF_SEED_TREE (1UL << BITS_TO_REPRESENT(T) )
++ #define NUM_LEAVES_OF_SEED_TREE (NEXTSSL_1UL << BITS_TO_REPRESENT(T) )
 ```
 
 ### xkcp-no-misaligned-accesses
@@ -12683,6 +13177,19 @@ clang-cl mangles an array parameter as a const pointer (Q) while usehash.cpp dec
 + int verification(<<NL>>    const unsigned char *m,const unsigned long long mlen,<<NL>>    const unsigned char *sm,const unsigned long long smlen,<<NL>>    const unsigned char *pk,const unsigned long long pklen )<<NL>>
 ```
 
+### llp64-2
+
+Crates: redgemss128, redgemss192, redgemss256
+
+File: `upstream/*/genHFEtab.cpp` (2 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- *L_cp^=1UL<<ir;\
++ *L_cp^=NEXTSSL_1UL<<ir;\
+```
+
 ### fips-md-init-nonfips
 
 Crates: ronald1024, ronald1536, ronald2048, ronald3072, ronald4096, ronald512, ronald768
@@ -13060,6 +13567,97 @@ use the memcpy helpers instead of misaligned uint64_t accesses (see sdith-ggm-ka
 +     ns_sdith_xor64(data, limb_pos + 1, value >> (64 - limb_rem));
 ```
 
+### llp64-1
+
+Crates: sdith-r1-hypercube-cat1-gf256, sdith-r1-hypercube-cat3-gf256, sdith-r1-hypercube-cat5-gf256
+
+File: `upstream/gf256.c` (1 occurrence(s))
+
+Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long form on Windows: identical code elsewhere, 64-bit on Windows.
+
+```diff
+- uint8_t* dlog8_table = malloc(sizeof(uint8_t)*(1ul << 8));
++ uint8_t* dlog8_table = malloc(sizeof(uint8_t)*(NEXTSSL_1UL << 8));
+```
+
+### llp64-2
+
+Crates: sdith-r1-hypercube-cat1-gf256, sdith-r1-hypercube-cat3-gf256, sdith-r1-hypercube-cat5-gf256
+
+File: `upstream/gf256.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- uint8_t* dexp8_table = malloc(sizeof(uint8_t)*(1ul << 8));
++ uint8_t* dexp8_table = malloc(sizeof(uint8_t)*(NEXTSSL_1UL << 8));
+```
+
+### llp64-3
+
+Crates: sdith-r1-hypercube-cat1-gf256, sdith-r1-hypercube-cat3-gf256, sdith-r1-hypercube-cat5-gf256
+
+File: `upstream/gf256.c` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- for (uint64_t i = 0; i < (1ul << 8); ++i) {
++ for (uint64_t i = 0; i < (NEXTSSL_1UL << 8); ++i) {
+```
+
+### llp64-4
+
+Crates: sdith-r1-hypercube-cat1-gf256, sdith-r1-hypercube-cat3-gf256, sdith-r1-hypercube-cat5-gf256
+
+File: `upstream/param.h` (1 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- #define PAR_fpoint_mask ((1UL<<(PARAM_fpoint_size*8u))-1u)
++ #define PAR_fpoint_mask ((NEXTSSL_1UL<<(PARAM_fpoint_size*8u))-1u)
+```
+
+### llp64-5
+
+Crates: sdith-r1-hypercube-cat1-gf256, sdith-r1-hypercube-cat3-gf256, sdith-r1-hypercube-cat5-gf256
+
+File: `upstream/sdith.c` (3 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- const uint64_t num_leafs = (1ul << PARAM_D);
++ const uint64_t num_leafs = (NEXTSSL_1UL << PARAM_D);
+```
+
+### llp64-1
+
+Crates: sdith-r1-hypercube-cat1-p251, sdith-r1-hypercube-cat3-p251, sdith-r1-hypercube-cat5-p251
+
+File: `upstream/param.h` (1 occurrence(s))
+
+Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long form on Windows: identical code elsewhere, 64-bit on Windows.
+
+```diff
+- #define PAR_fpoint_mask ((1UL<<(PARAM_fpoint_size*8u))-1u)
++ #define PAR_fpoint_mask ((NEXTSSL_1UL<<(PARAM_fpoint_size*8u))-1u)
+```
+
+### llp64-2
+
+Crates: sdith-r1-hypercube-cat1-p251, sdith-r1-hypercube-cat3-p251, sdith-r1-hypercube-cat5-p251
+
+File: `upstream/sdith.c` (3 occurrence(s))
+
+(llp64, as above)
+
+```diff
+- const uint64_t num_leafs = (1ul << PARAM_D);
++ const uint64_t num_leafs = (NEXTSSL_1UL << PARAM_D);
+```
+
 ### solmae-keygen-no-x86intrin
 
 Crates: solmae-1024, solmae-512
@@ -13112,6 +13710,19 @@ Zf(name) expanded name before pasting, so a renamed plain symbol leaked into the
 + #define Zf(name)             falcon_inner_ ## name
 ```
 
+### ecrypt-arm64-1
+
+Crates: chacha12-djb, chacha8-djb, polar-bear, sphincs256, tpy, tpy6, tpypy
+
+File: `upstream/*/ecrypt-config.h` (1 occurrence(s))
+
+ECRYPT's ecrypt-config.h takes any MSVC >= 7.0 as x86 and includes <xmmintrin.h> for __m128; on Windows ARM64 that header is x86-only (#error). The MSVC branch now also requires _M_X64/_M_IX86: x64 and x86 MSVC and every GNU target compile exactly as before; ARM64 MSVC falls through to the portable largest type.
+
+```diff
+- #if defined(__SSE__) || (defined(_MSC_VER) && (_MSC_VER >= 1300))
++ #if defined(__SSE__) || (defined(_MSC_VER) && (_MSC_VER >= 1300) && (defined(_M_X64) || defined(_M_IX86)))
+```
+
 ### sphincs-r1-haraka-bitmask-size
 
 Crates: sphincs-haraka-128f-r1
@@ -13162,6 +13773,19 @@ thash() lets haraka256() write its 32-byte output into bitmask[inblocks * SPX_N]
 ```diff
 -         haraka256(bitmask, buf_tmp);
 +         haraka256(outbuf, buf_tmp); memcpy(bitmask, outbuf, inblocks * SPX_N);
+```
+
+### msvc-arm64-umul128
+
+Crates: sqisign-lvl1, sqisign-lvl3, sqisign-lvl5
+
+File: `upstream/*/src/mp/ref/generic/mp.c` (1 occurrence(s))
+
+_umul128 is an x64-only MSVC intrinsic; Windows ARM64 has none (undeclared function). The MSVC branch now also requires _M_X64; ARM64 MSVC takes the next branch (unsigned __int128 under clang-cl, else the portable split multiply). x64 MSVC and every GNU target compile exactly as before.
+
+```diff
+- #elif defined(RADIX_64) && defined(_MSC_VER)
++ #elif defined(RADIX_64) && defined(_MSC_VER) && defined(_M_X64)
 ```
 
 ### array-params-signatureofshorthash
@@ -13370,6 +13994,32 @@ vf2_vector_1t0 evaluates 0xFFFF...F >> (wl - t) for every word, also when t <= 0
 ```diff
 -               ((t > 0) & (t < wl)) * (0xFFFFFFFFFFFFFFFF >> (wl - t));
 +               ((t > 0) & (t < wl)) * (0xFFFFFFFFFFFFFFFF >> ((t > 0 && t < wl) ? (wl - t) : 0));
+```
+
+### ecrypt-arm64-1
+
+Crates: achterbahn-128, achterbahn-80
+
+File: `upstream/*/include/ecrypt-config.h` (1 occurrence(s))
+
+ECRYPT's ecrypt-config.h takes any MSVC >= 7.0 as x86 and includes <xmmintrin.h> for __m128; on Windows ARM64 that header is x86-only (#error). The MSVC branch now also requires _M_X64/_M_IX86: x64 and x86 MSVC and every GNU target compile exactly as before; ARM64 MSVC falls through to the portable largest type.
+
+```diff
+- #if defined(__SSE__) || (defined(_MSC_VER) && (_MSC_VER >= 1300))
++ #if defined(__SSE__) || (defined(_MSC_VER) && (_MSC_VER >= 1300) && (defined(_M_X64) || defined(_M_IX86)))
+```
+
+### ecrypt-arm64-1
+
+Crates: cryptmt, dragon, lex, snow-2-0, trivium
+
+File: `upstream/ecrypt-config.h` (1 occurrence(s))
+
+ECRYPT's ecrypt-config.h takes any MSVC >= 7.0 as x86 and includes <xmmintrin.h> for __m128; on Windows ARM64 that header is x86-only (#error). The MSVC branch now also requires _M_X64/_M_IX86: x64 and x86 MSVC and every GNU target compile exactly as before; ARM64 MSVC falls through to the portable largest type.
+
+```diff
+- #if defined(__SSE__) || (defined(_MSC_VER) && (_MSC_VER >= 1300))
++ #if defined(__SSE__) || (defined(_MSC_VER) && (_MSC_VER >= 1300) && (defined(_M_X64) || defined(_M_IX86)))
 ```
 
 ### nls-ecrypt-key-bits-to-bytes
@@ -13606,8 +14256,8 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `alloc.h` | 1 | 1 | ours: Borland <alloc.h> (fealnx.c includes it for malloc) |
 | `api.h` | 9 | 44 | NextSSL compat (not upstream code): NIST names and the sizes of kem_bike.h. |
 | `apple/byteswap.h` | 1 | 3 | NextSSL compat (not upstream), macOS only: glibc <byteswap.h> names for the Darwin byte swaps. |
-| `apple/endian.h` | 1 | 3 | NextSSL compat (not upstream), macOS only: glibc <endian.h> names for the Darwin byte-order macros. |
-| `apple/malloc.h` | 1 | 11 | NextSSL compat (not upstream), macOS only: glibc <malloc.h> is absent there; the upstream |
+| `apple/endian.h` | 2 | 33 | NextSSL compat (not upstream), macOS only: glibc <endian.h> names for the Darwin byte-order macros. |
+| `apple/malloc.h` | 1 | 13 | NextSSL compat (not upstream), macOS only: glibc <malloc.h> is absent there; the upstream |
 | `apr_lib.h` | 1 | 1 | NextSSL compat (not upstream code): nothing of apr_lib.h is used by the compiled code. |
 | `apr_strings.h` | 1 | 1 | NextSSL compat (not upstream code): apr_cpystrn is in apu.h. |
 | `apr_xlate.h` | 1 | 1 | NextSSL compat (not upstream code): no character set translation (APR_HAS_XLATE is 0). |
@@ -13743,7 +14393,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `ns_hash.cpp` | 1 | 21 | NextSSL wrapper (not upstream code): the package builds hash.c with the C++ compiler. |
 | `ns_mpfq.h` | 1 | 11 | NextSSL compat header (NOT upstream code, not crypto), force-included before every source of this crate. |
 | `ns_msvc_bswap.h` | 1 | 6 | NextSSL compat (not upstream code), cl.exe only: the GCC byte-swap builtins. |
-| `ns_msvc_pre.h` | 4 | 35 | NextSSL compat (not upstream), force-included on MSVC targets only. |
+| `ns_msvc_pre.h` | 3 | 35 | NextSSL compat (not upstream), force-included on MSVC targets only. |
 | `ns_msvc_uint.h` | 1 | 1 | NextSSL compat (not upstream code), MSVC only: arch.h declares its own 64-bit UINT; windows.h has a 32-bit one. |
 | `ns_nofs.h` | 1 | 2 | NextSSL compat (not upstream code), wasm32-unknown-unknown only: that target has no file streams (libc++ leaves std::ifstream |
 | `ns_pre.h` | 2 | 108 | NextSSL compat header (not upstream code), force-included into every libecc source. |
@@ -13855,6 +14505,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `#define _ARM64_` | 6 |
 | `#define _ARM_` | 6 |
 | `#define _X86_` | 6 |
+| `#define __WORDSIZE 32` | 6 |
 | `#define __builtin_popcount ns_builtin_popcount` | 6 |
 | `#define aligned_alloc(a, n) malloc(n)` | 6 |
 | `#ifdef _MSC_VER` | 6 |
@@ -13863,9 +14514,9 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `#include <stdio.h>` | 6 |
 | `#define _NO_CRT_STDIO_INLINE` | 5 |
 | `#else` | 4 |
-| `#define __WORDSIZE 32` | 3 |
 | `#define __WORDSIZE 64` | 3 |
-| `#if defined(_WIN64) \|\| defined(__x86_64__) \|\| defined(__aarch64__) \|\| defined(__LP64__)` | 3 |
+| `#elif defined(__x86_64__) \|\| defined(__aarch64__) \|\| defined(__LP64__)` | 3 |
+| `#if defined(_WIN32)` | 3 |
 | `#ifndef __WORDSIZE` | 3 |
 | `#define _USE_MATH_DEFINES` | 2 |
 | `#define APPLY_NAMESPACE nextssl__mqom3cat1gf16fastct__int_` | 1 |

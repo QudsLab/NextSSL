@@ -9,4 +9,9 @@
 #define OQS_USE_PTHREADS 0
 #define OQS_USE_CUPQC 0
 #define OQS_USE_ICICLE 0
+/* macOS has no <malloc.h>; liboqs' own CMake detects posix_memalign there (OQS_HAVE_POSIX_MEMALIGN), which also
+ * keeps common.c from including <malloc.h>. Only Apple targets see this. */
+#if defined(__APPLE__) && !defined(OQS_HAVE_POSIX_MEMALIGN)
+#define OQS_HAVE_POSIX_MEMALIGN
+#endif
 #endif

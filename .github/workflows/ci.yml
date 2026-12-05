@@ -148,7 +148,9 @@ jobs:
       packages: write
     name: ${{ matrix.layer }}${{ matrix.part && format(' {0}/{1}', matrix.part, matrix.parts) || '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # A cold C-library cache (every build.rs changed) needs more than 2 h on shard 1; a timed-out job is
+    # "cancelled" and saves no cache, so the next run would start cold again. 350 min (GitHub max 360).
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:

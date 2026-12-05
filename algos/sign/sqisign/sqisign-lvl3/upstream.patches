@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: msvc-arm64-umul128
+why: _umul128 is an x64-only MSVC intrinsic; Windows ARM64 has none (undeclared function). The MSVC branch now
+why: also requires _M_X64; ARM64 MSVC takes the next branch (unsigned __int128 under clang-cl, else the portable
+why: split multiply). x64 MSVC and every GNU target compile exactly as before.
+file: upstream/Reference_Implementation/src/mp/ref/generic/mp.c
+count: 1
+find: #elif defined(RADIX_64) && defined(_MSC_VER)
+replace: #elif defined(RADIX_64) && defined(_MSC_VER) && defined(_M_X64)

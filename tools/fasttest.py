@@ -183,6 +183,9 @@ def main():
     ap.add_argument('--mode', choices=('local', 'ci'), default='local',
                     help='local (default): fastest on this PC, smoke runs SMOKE_JOBS algorithms at once; '
                          'ci: everything exactly as GitHub CI runs it (smoke one algorithm at a time)')
+    ap.add_argument('--build-only', action='store_true',
+                    help='stage 1 only (a chunk of a gate split to stay inside the 40 min cap; tests run separately '
+                         'with tools/testrun.py, which has a per-test timeout)')
     ap.add_argument('--keep-docker', action='store_true',
                     help='leave Docker Desktop running at the end (default: stop it, which frees its VM memory)')
     ap.add_argument('--jobs-per-gb', type=int, default=JOBS_PER_GB,
@@ -290,6 +293,9 @@ def main():
             print('  ' + r)
         return 1
 
+    if a.build_only:
+        print('STAGE 1 clean on every target. STAGE 2 not run (--build-only).', flush=True)
+        return 0
     stage2 = [t for t in ('linux', 'msvc') if t in targets]
     if not stage2:
         print('STAGE 1 clean. STAGE 2 not run: neither linux nor msvc is among --targets.', flush=True)

@@ -54,6 +54,14 @@ fn main() {
     };
     b.file(rel("upstream").join("src_platform").join(gt));
     b.file(rel("upstream").join("src_platform").join(gp));
+    // The prefix renames (compat/NTL/nextssl_ntl_rename.h) reach most files through NTL/config.h, but the GetTime/GetPID
+    // files include no NTL header: force the rename header in front of every file.
+    let rename = rel("compat").join("NTL").join("nextssl_ntl_rename.h");
+    if b.get_compiler().is_like_msvc() {
+        b.flag(format!("/FI{}", rename.display()));
+    } else {
+        b.flag("-include").flag(rename.to_str().unwrap());
+    }
     // wasm32: no file streams (see compat/ns_nofs.h); the header goes in front of every NTL file
     if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
         b.flag("-include")

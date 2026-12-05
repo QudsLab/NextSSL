@@ -1,0 +1,16 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: llp64-1
+why: Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 32-bit 1UL/-1UL/~0UL or
+why: called the 32-bit long builtin (e.g. GeMSS `1UL<<ir` with ir up to 63 left the matrix singular). The token
+why: becomes a NEXTSSL_* name that build.rs defines as the same token on every other target and as the long long
+why: form on Windows: identical code elsewhere, 64-bit on Windows.
+file: upstream/GCKSign-II/sample.c
+count: 1
+find: t = t & ((1L << (_log_B + 1)) - 1);
+replace: t = t & ((NEXTSSL_1L << (_log_B + 1)) - 1);
+patch: llp64-2
+why: (llp64, as above)
+file: upstream/GCKSign-II/sample.c
+count: 3
+find: t &= ((1L << _log_P) - 1);
+replace: t &= ((NEXTSSL_1L << _log_P) - 1);

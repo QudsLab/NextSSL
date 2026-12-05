@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: apple-u32-1
+why: The upstream typedefs `uint32_t` itself as `unsigned long`. Apple's <stdio.h> already declares uint32_t as
+why: `unsigned int`, so the redefinition is an error there. build.rs defines NEXTSSL_LAEM_U32 as `unsigned long`
+why: on every other target (identical code) and as `unsigned int` (the 32-bit word, as on Windows) on Apple.
+file: upstream/ref/common.h
+count: 1
+find: typedef unsigned long uint32_t;
+replace: typedef NEXTSSL_LAEM_U32 uint32_t;
