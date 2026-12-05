@@ -1,11 +1,26 @@
 name: platform
-# One platform's tests, called by ci.yml once per platform: 3 shards in parallel. In a release run the
-# platform's release archive (artifact release-<platform>) is built here; ci.yml's release job publishes
-# one release with every platform's archive (owner decision 2026-11-27: no per-platform releases).
-# The release libraries are built by test shard 3 right after its tests (shards 2 and 3 finish long
-# before shard 1, which builds every algorithm library), so the release build overlaps shard 1
-# instead of following it, without taking another runner (GitHub runs about 20 jobs at once; in run
-# 45775068475 three jobs waited 13-16 min for a runner).
+# One platform's tests, called by ci.yml: the shards of `shards` in parallel. In a release run the
+# platform's release archive (artifact release-<platform>) is built by shard `release_shard` right after
+# its tests; ci.yml's release job publishes one release with every platform's archive (owner decision
+# 2026-11-27: no per-platform releases).
+#
+# Caches (owner decisions 2026-12-06):
+# * Every shard keeps its own entries (key <kind>-<name>-<shard>-<run id><attempt>) and saves them even
+#   when a test failed or the run was cancelled: a library or object that compiled once is never
+#   compiled again while its inputs are unchanged. A failed compile is never stored (nextssl-cbuild
+#   stores a library only after its build script succeeded; sccache an object only after it compiled).
+# * Entries this run did not use are dropped only when the build ran to its end (testrun.py
+#   --complete-marker); a stopped or cancelled run saves the union of the old and the new entries.
+# * After a save, the older entries of the same shard are deleted (tools/ci_cache_gc.py): one entry per
+#   shard, so the repository stays below GitHub's 10 GB cache limit and nothing it needs is evicted.
+# * Only pushes to main write; pull requests only read.
+# * C library cache (crates/nextssl-cbuild): one entry per algorithm library, reused only when both
+#   digests of every input match. Object cache (sccache, Linux and macOS): one entry per compiled C/C++
+#   file, keyed by its preprocessed source, compiler and flags; a build.rs or Cargo.lock change that
+#   leaves a file's compile command the same reuses its object. Windows has no object cache yet: 1146
+#   build scripts set clang-cl explicitly, which cc-rs cannot wrap.
+# * The test run stops itself `deadline` minutes after it starts (testrun.py --deadline), well before
+#   the job limit, so the caches are saved in every case; what was not done is reported.
 on:
   workflow_call:
     inputs:
@@ -18,6 +33,42 @@ on:
       release:
         required: true
         type: boolean
+      # JSON list of shard numbers, or '["c"]' for the catalog crates only (testrun.py --select catalog).
+      shards:
+        required: false
+        type: string
+        default: '[1, 2, 3]'
+      nshards:
+        required: false
+        type: number
+        default: 3
+      # all | algos | catalog (testrun.py --select)
+      select:
+        required: false
+        type: string
+        default: all
+      release_shard:
+        required: false
+        type: string
+        default: '3'
+      minutes:
+        required: false
+        type: number
+        default: 350
+      # Minutes after which testrun.py stops building and starting tests (must leave time for the saves).
+      deadline:
+        required: false
+        type: number
+        default: 320
+      # A test with a known time gets max(min_timeout, timeout_factor x that time), at most 600 s.
+      timeout_factor:
+        required: false
+        type: string
+        default: '6'
+      min_timeout:
+        required: false
+        type: number
+        default: 120
 
 env:
   CARGO_INCREMENTAL: '0'
@@ -26,15 +77,16 @@ env:
 
 jobs:
   test:
-    name: test ${{ matrix.shard }}/3
+    name: test ${{ matrix.shard }}/${{ inputs.nshards }}
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: ${{ fromJSON(inputs.shards) }}
     runs-on: ${{ inputs.os }}
-    # A cold C-library cache (every build.rs changed) needs more than 2 h on shard 1; a timed-out job is
-    # "cancelled" and saves no cache, so the next run would start cold again. 350 min (GitHub max 360).
-    timeout-minutes: 350
+    timeout-minutes: ${{ inputs.minutes }}
+    env:
+      CKEY: ${{ inputs.name }}-${{ matrix.shard }}
+      RUNKEY: ${{ github.run_id }}${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -57,6 +109,30 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Test-Path 'C:\Program Files\LLVM\bin\clang-cl.exe')) { choco install llvm -y --no-progress }
+      # Object cache: sccache in local-directory mode (not its GitHub backend, which would make one cache
+      # entry per object: about 133,000). cc-rs runs every C/C++ compile through it ("sccache cc").
+      - uses: mozilla-actions/sccache-action@v0.0.9
+        if: runner.os != 'Windows'
+      - name: Object cache directory
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/sccache"
+          {
+            echo "SCCACHE_DIR=$RUNNER_TEMP/sccache"
+            echo "SCCACHE_CACHE_SIZE=2G"
+            echo "SCCACHE_IDLE_TIMEOUT=0"
+            echo "CC=sccache cc"
+            echo "CXX=sccache c++"
+          } >> "$GITHUB_ENV"
+      - uses: actions/cache/restore@v6
+        if: runner.os != 'Windows'
+        with:
+          path: ${{ runner.temp }}/sccache
+          key: sccache-v1-${{ env.CKEY }}-${{ env.RUNKEY }}
+          restore-keys: |
+            sccache-v1-${{ env.CKEY }}-
+            sccache-v1-${{ inputs.name }}-
       - name: C library cache directory
         shell: bash
         run: |
@@ -66,8 +142,10 @@ jobs:
       - uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-${{ github.run_id }}
-          restore-keys: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-
+          key: ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-${{ env.RUNKEY }}
+          restore-keys: |
+            ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-
+            ${{ env.CACHE_VERSION }}-${{ inputs.name }}-
       # Test results (tools/testrun.py --result-cache): a crate whose inputs are bit for bit those of an
       # earlier passing run is not built or tested again.
       - name: Result cache directory
@@ -78,82 +156,115 @@ jobs:
       - uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/results
-          key: results-v1-${{ inputs.name }}-${{ matrix.shard }}-${{ github.run_id }}
-          restore-keys: results-v1-${{ inputs.name }}-${{ matrix.shard }}-
+          key: results-v1-${{ env.CKEY }}-${{ env.RUNKEY }}
+          restore-keys: |
+            results-v1-${{ env.CKEY }}-
+            results-v1-${{ inputs.name }}-
       - name: C toolchain versions
         shell: bash
         run: |
           cc --version 2>/dev/null | head -1 || true
           clang --version 2>/dev/null | head -1 || true
+          sccache --version 2>/dev/null || true
           if [ "$RUNNER_OS" = Windows ]; then "/c/Program Files/LLVM/bin/clang-cl.exe" --version | head -1; fi
       # Every test in its own process with a time limit; nothing stops the run. The registry smoke
       # walks the whole catalog: 4 algorithms (or KAT files) at a time inside it, up to 900 s each,
       # and a 1 h limit for the crate.
-      - name: Build, lint and test (shard ${{ matrix.shard }}/3)
+      - name: Build, lint and test (${{ inputs.select }}, shard ${{ matrix.shard }}/${{ inputs.nshards }})
+        id: test
         shell: bash
         env:
           SMOKE_JOBS: '4'
-        run: >-
-          python tools/testrun.py --out test-report --timings --clippy --shard ${{ matrix.shard }}/3 $RESULT_FLAGS
-          --umbrella-features nextssl-registry/copyleft,nextssl-registry/all-heavy
-          --timeout 600 --crate-timeout nextssl-registry=3600 -- --workspace
+          SHARD: ${{ matrix.shard }}
+        run: |
+          if [ "$SHARD" = c ]; then SEL="--select catalog"; else SEL="--shard $SHARD/${{ inputs.nshards }} --select ${{ inputs.select }}"; fi
+          python tools/testrun.py --out test-report --timings --clippy $SEL $RESULT_FLAGS \
+            --umbrella-features nextssl-registry/copyleft,nextssl-registry/all-heavy \
+            --timeout 600 --timeout-factor ${{ inputs.timeout_factor }} --min-timeout ${{ inputs.min_timeout }} \
+            --crate-timeout nextssl-registry=3600 --deadline $(( ${{ inputs.deadline }} * 60 )) \
+            --complete-marker "$RUNNER_TEMP/build-complete" -- --workspace
+      - name: Object cache statistics
+        if: always() && runner.os != 'Windows'
+        shell: bash
+        run: sccache --show-stats 2>/dev/null || true
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: test-report-${{ inputs.name }}-${{ matrix.shard }}
+          name: test-report-${{ env.CKEY }}
           path: test-report/
           if-no-files-found: warn
-      # Shard 1 builds every library of the platform; keep only the entries this run used.
-      - name: Prune the C library cache
-        if: ${{ !cancelled() && matrix.shard == 1 && github.event_name == 'push' }}
+      # ---- cache saves: pushes to main, whenever the test step ran (also failed or cancelled) ----
+      - name: Prune the C library cache (complete builds only)
+        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         shell: bash
-        run: python tools/ccache_prune.py "$NEXTSSL_C_CACHE" "$RUNNER_TEMP/ccache-stamp"
+        run: |
+          if [ -f "$RUNNER_TEMP/build-complete" ]; then
+            python tools/ccache_prune.py "$NEXTSSL_C_CACHE" "$RUNNER_TEMP/ccache-stamp"
+          else
+            echo "build did not run to its end: no prune, the old and new entries are saved together"
+          fi
       - uses: actions/cache/save@v6
-        if: ${{ !cancelled() && matrix.shard == 1 && github.event_name == 'push' }}
+        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         with:
           path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-${{ github.run_id }}
+          key: ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-${{ env.RUNKEY }}
+      - uses: actions/cache/save@v6
+        if: always() && runner.os != 'Windows' && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
+        with:
+          path: ${{ runner.temp }}/sccache
+          key: sccache-v1-${{ env.CKEY }}-${{ env.RUNKEY }}
       # Passing crates are recorded even when another crate failed; a failing crate's entry is removed.
       - uses: actions/cache/save@v6
-        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         with:
           path: ${{ runner.temp }}/results
-          key: results-v1-${{ inputs.name }}-${{ matrix.shard }}-${{ github.run_id }}
-      # Release libraries (main only), on shard 3 after its tests passed, with their own C library
+          key: results-v1-${{ env.CKEY }}-${{ env.RUNKEY }}
+      - name: Drop this shard's older cache entries
+        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/ci_cache_gc.py --keep "$CACHE_VERSION-$CKEY-$RUNKEY" --prefix "$CACHE_VERSION-$CKEY-"
+          python tools/ci_cache_gc.py --keep "results-v1-$CKEY-$RUNKEY" --prefix "results-v1-$CKEY-"
+          if [ "$RUNNER_OS" != Windows ]; then
+            python tools/ci_cache_gc.py --keep "sccache-v1-$CKEY-$RUNKEY" --prefix "sccache-v1-$CKEY-"
+          fi
+      # Release libraries (main only), on shard `release_shard` after its tests, with their own C library
       # cache (release-<platform>): a library is reused only when every input digest matches. The test
       # build is removed first to keep the runner's disk free.
       - name: Free the test build
-        if: inputs.release && matrix.shard == 3
+        if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         shell: bash
         run: |
           rm -rf target/debug
           mkdir -p "$RUNNER_TEMP/ccache-release"
           touch "$RUNNER_TEMP/ccache-release-stamp"
       - uses: actions/cache/restore@v6
-        if: inputs.release && matrix.shard == 3
+        if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         with:
           path: ${{ runner.temp }}/ccache-release
-          key: ${{ env.CACHE_VERSION }}-release-${{ inputs.name }}-${{ github.run_id }}
+          key: ${{ env.CACHE_VERSION }}-release-${{ inputs.name }}-${{ env.RUNKEY }}
           restore-keys: ${{ env.CACHE_VERSION }}-release-${{ inputs.name }}-
       - name: Release build
-        if: inputs.release && matrix.shard == 3
+        if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         shell: bash
         run: NEXTSSL_C_CACHE="$RUNNER_TEMP/ccache-release" cargo build -p nextssl-ffi --release --locked
       - name: Prune the release C library cache
-        if: inputs.release && matrix.shard == 3
+        if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         shell: bash
         run: python tools/ccache_prune.py "$RUNNER_TEMP/ccache-release" "$RUNNER_TEMP/ccache-release-stamp"
       - uses: actions/cache/save@v6
-        if: inputs.release && matrix.shard == 3
+        if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         with:
           path: ${{ runner.temp }}/ccache-release
-          key: ${{ env.CACHE_VERSION }}-release-${{ inputs.name }}-${{ github.run_id }}
+          key: ${{ env.CACHE_VERSION }}-release-${{ inputs.name }}-${{ env.RUNKEY }}
       - name: Package
-        if: inputs.release && matrix.shard == 3
+        if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         shell: bash
         run: bash tools/release_package.sh "${{ inputs.name }}"
       - uses: actions/upload-artifact@v7
-        if: inputs.release && matrix.shard == 3
+        if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         with:
           name: release-${{ inputs.name }}
           path: dist/

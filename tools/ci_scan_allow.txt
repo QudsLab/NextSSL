@@ -1,0 +1,9 @@
+# tools/ci_scan.py copied-kat: families that share a hex value on purpose, one set per line (any order),
+# with the reason. Checked by hand on 2026-12-06; each shared value is an input, not an expected output.
+aead/belt drbg/brng                                 # STB 34.101.31 test key (belt-che/dwp key, brng seed)
+sign/ecdsa sign/ecfsdsa sign/ecosdsa sign/ecsdsa    # libecc's published private scalar (frp256v1 / brainpool tests)
+sign/ecosdsa sign/ecsdsa                            # libecc's published secp256r1 private scalar
+stream/a5 stream/gea                                # 3GPP KASUMI-based A5/4 and GEA4 test key
+# Real copy, known: hierocrypt-l1 known_answers holds LOKI97's list and is #[ignore = "..."] until the
+# NESSIE Hierocrypt-L1 vectors are fetched (docs/p2/HANDOFF.md). Remove this line with that fix.
+block/hierocrypt block/loki

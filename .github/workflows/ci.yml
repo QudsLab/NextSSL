@@ -10,6 +10,10 @@ on:
         description: 'Type "yes" to publish a GitHub release for the Cargo.toml version (main only). Anything else only builds and tests.'
         required: false
         default: 'no'
+      all_layers:
+        description: 'Type "yes" to run layer 2 (the other platforms) even when layer 1 (linux-x64) failed.'
+        required: false
+        default: 'no'
 
 # A newer push to the same branch cancels the older run instead of queueing behind it.
 concurrency:
@@ -26,15 +30,24 @@ permissions:
 # per-platform releases; owner decision 2026-11-27). Every other run only builds and tests.
 # Pull requests run the same checks without a release.
 #
-# Pipeline (owner decision 2026-11-24: stages one after another, each platform on its own line):
-#   guard  ->  <platform> test 1/3, 2/3, 3/3 (3/3 + release build)   ->  release
-#          ->  wasm 1/2, 2/2 (2/2 + browser module)  ->  wasm package   ->
-#          ->  asan 1/3, 2/3, 3/3, symbols, miri, fuzz-smoke                        ->
-# * guard: the checks that do not depend on the platform (generated files, change paper, rustfmt),
-#   a few minutes; nothing else starts when they fail.
+# Pipeline: three layers (owner decision 2026-12-06), so an error every platform shares stops the run
+# after minutes instead of being found by every platform after hours.
+#   layer 0  guard: generated files, change paper, rustfmt, static scans (tools/ci_scan.py), a few
+#            minutes; nothing else starts when they fail.
+#   layer 1  linux-x64 algorithms: every algorithm crate in 15 shards (build, clippy, tests), no
+#            catalog crate, so no shard waits for the whole catalog; about 15-25 min.
+#   layer 2  only when layer 1 passed (or by hand with all_layers = "yes"): linux-x64 catalog crates
+#            (registry, ffi, root; + release build), linux-arm64, windows-x64, windows-arm64,
+#            macos-arm64 (3 shards each, catalog in shard 1), and the docker layers (wasm, asan,
+#            symbols, miri, fuzz-smoke). They run in parallel: what one platform finds says nothing
+#            about another, so running them one after another would only delay what each finds.
+#            21 jobs; GitHub runs 20 at once (5 macOS) on this plan.
+#   then     wasm package and release (release runs only).
 # * Each platform chain is .github/workflows/platform.yml; a platform's release libraries are built
-#   by its test shard 3 after that shard's tests, alongside shard 1, and published only after all 3
-#   shards passed, without waiting for the other platforms.
+#   by its shard `release_shard` after that shard's tests, and published only after every job passed.
+# * Caches (owner decisions 2026-12-06, details in platform.yml): one entry per shard, saved even when a
+#   test failed or the run was cancelled, older entries deleted after the save (tools/ci_cache_gc.py);
+#   Linux and macOS also keep one object per compiled C file (sccache).
 # * Shards are of about equal expected time (tools/testrun.py --shard, tools/ci_weights.tsv); shard 1
 #   also tests the crates that link the whole catalog (registry, ffi, root), copyleft and heavy on.
 # * clippy runs in the same compile as the tests (testrun.py --clippy), warnings are errors.
@@ -62,6 +75,9 @@ jobs:
   guard:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: write
     outputs:
       release: ${{ steps.release.outputs.release }}
     steps:
@@ -76,6 +92,8 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
           key: cargo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock') }}
+      - name: Static scans (error classes found before by hour-long builds)
+        run: python3 tools/ci_scan.py
       - name: Generated files, change paper, formatting, Python tools
         run: |
           cargo xtask gen --check
@@ -84,6 +102,13 @@ jobs:
           python3 tools/licenses_gen.py --check
           cargo fmt --all --check
           python3 -m py_compile tools/*.py
+      # Entries an earlier run left behind (older schemes, or a job that stopped before its own clean-up):
+      # keep only the newest per branch and job, so the repository stays below the 10 GB cache limit.
+      - name: Drop stale cache entries
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ci_cache_gc.py --dedupe ccache-v1- --dedupe results-v1- --dedupe sccache-v1-
       # A release happens only when the owner starts this workflow by hand with publish = "yes" on main, and only
       # while no release v<version> exists. A push never publishes (owner decision 2026-12-03).
       - name: Release of this version needed
@@ -103,49 +128,83 @@ jobs:
             echo "No release in this run (not started by hand with publish=yes on main, or $tag exists already)." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
+  # ---- layer 1: every algorithm crate on linux-x64, 15 shards, short limits ----
   linux-x64:
     needs: guard
     permissions:
       contents: read
-      actions: read
+      actions: write
     uses: ./.github/workflows/platform.yml
-    with: { name: linux-x64, os: ubuntu-latest, release: "${{ needs.guard.outputs.release == 'true' }}" }
-  linux-arm64:
-    needs: guard
+    with:
+      name: linux-x64
+      os: ubuntu-latest
+      release: false
+      shards: '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]'
+      nshards: 15
+      select: algos
+      minutes: 75
+      deadline: 55
+      timeout_factor: '4'
+      min_timeout: 60
+
+  # ---- layer 2: only after layer 1 passed (or all_layers = "yes"), everything else in parallel ----
+  linux-x64-catalog:
+    needs: [guard, linux-x64]
+    if: ${{ !cancelled() && needs.guard.result == 'success' && (needs.linux-x64.result == 'success' || github.event.inputs.all_layers == 'yes') }}
     permissions:
       contents: read
-      actions: read
+      actions: write
+    uses: ./.github/workflows/platform.yml
+    with:
+      name: linux-x64
+      os: ubuntu-latest
+      release: ${{ needs.guard.outputs.release == 'true' }}
+      shards: '["c"]'
+      nshards: 1
+      select: catalog
+      release_shard: c
+  linux-arm64:
+    needs: [guard, linux-x64]
+    if: ${{ !cancelled() && needs.guard.result == 'success' && (needs.linux-x64.result == 'success' || github.event.inputs.all_layers == 'yes') }}
+    permissions:
+      contents: read
+      actions: write
     uses: ./.github/workflows/platform.yml
     with: { name: linux-arm64, os: ubuntu-24.04-arm, release: "${{ needs.guard.outputs.release == 'true' }}" }
   windows-x64:
-    needs: guard
+    needs: [guard, linux-x64]
+    if: ${{ !cancelled() && needs.guard.result == 'success' && (needs.linux-x64.result == 'success' || github.event.inputs.all_layers == 'yes') }}
     permissions:
       contents: read
-      actions: read
+      actions: write
     uses: ./.github/workflows/platform.yml
     with: { name: windows-x64, os: windows-latest, release: "${{ needs.guard.outputs.release == 'true' }}" }
   windows-arm64:
-    needs: guard
+    needs: [guard, linux-x64]
+    if: ${{ !cancelled() && needs.guard.result == 'success' && (needs.linux-x64.result == 'success' || github.event.inputs.all_layers == 'yes') }}
     permissions:
       contents: read
-      actions: read
+      actions: write
     uses: ./.github/workflows/platform.yml
     with: { name: windows-arm64, os: windows-11-arm, release: "${{ needs.guard.outputs.release == 'true' }}" }
   macos-arm64:
-    needs: guard
+    needs: [guard, linux-x64]
+    if: ${{ !cancelled() && needs.guard.result == 'success' && (needs.linux-x64.result == 'success' || github.event.inputs.all_layers == 'yes') }}
     permissions:
       contents: read
-      actions: read
+      actions: write
     uses: ./.github/workflows/platform.yml
     with: { name: macos-arm64, os: macos-latest, release: "${{ needs.guard.outputs.release == 'true' }}" }
 
   # Docker jobs: wasm (both wasm targets, tests in wasmtime) and the slow layers, in the same image the
   # owner uses locally (docker/Dockerfile.test); docker/test.sh selects the work from the env flags.
   docker:
-    needs: guard
+    needs: [guard, linux-x64]
+    if: ${{ !cancelled() && needs.guard.result == 'success' && (needs.linux-x64.result == 'success' || github.event.inputs.all_layers == 'yes') }}
     permissions:
       contents: read
       packages: write
+      actions: write
     name: ${{ matrix.layer }}${{ matrix.part && format(' {0}/{1}', matrix.part, matrix.parts) || '' }}
     runs-on: ubuntu-latest
     # A cold C-library cache (every build.rs changed) needs more than 2 h on shard 1; a timed-out job is
@@ -218,11 +277,16 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/ccache" test-report wasm-out
           touch "$RUNNER_TEMP/ccache-stamp"
+          # One entry per layer part (see platform.yml): <layer>-<part>, part '' for single jobs.
+          echo "CKEY=${{ matrix.layer }}-${{ matrix.part }}" >> "$GITHUB_ENV"
+          echo "RUNKEY=${{ github.run_id }}${{ github.run_attempt }}" >> "$GITHUB_ENV"
       - uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-${{ github.run_id }}
-          restore-keys: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-
+          key: ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-${{ env.RUNKEY }}
+          restore-keys: |
+            ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-
+            ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-
       # The last wasm shard also builds the browser module (release, wasm32-unknown-unknown), whose C
       # libraries are not in shard 1's cache; it keeps them in a cache of its own (wasm-browser). Without
       # it they were compiled anew in every run: 18 min of wasm 2/2 in run 45828577802, its tests 0 s.
@@ -237,11 +301,12 @@ jobs:
       - uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/results
-          key: results-v1-${{ matrix.layer }}-${{ matrix.part }}-${{ github.run_id }}
-          restore-keys: results-v1-${{ matrix.layer }}-${{ matrix.part }}-
+          key: results-v1-${{ env.CKEY }}-${{ env.RUNKEY }}
+          restore-keys: results-v1-${{ env.CKEY }}-
       # The toolchain fingerprint is part of the result cache key (compilers, wasmtime, wasi-libc
       # headers); the sources are keyed per crate by tools/testrun.py itself.
       - name: Run ${{ matrix.layer }}
+        id: run
         run: |
           SHARD=""
           if [ -n "${{ matrix.part }}" ]; then SHARD="${{ matrix.part }}/${{ matrix.parts }}"; fi
@@ -266,36 +331,44 @@ jobs:
           name: wasm-module
           path: wasm-out/nextssl_wasm.wasm
           if-no-files-found: error
-      # The container wrote the cache as root.
-      - name: Prune the C library cache
-        if: ${{ !cancelled() && (matrix.part == '' || matrix.part == '1') && github.event_name == 'push' }}
+      # ---- cache saves (see platform.yml): whenever the run step ran, also failed or cancelled ----
+      # The container wrote the caches as root. Entries this run did not use are dropped only when the
+      # run step ended by itself (not cancelled); a cancelled run saves the old and new entries together.
+      - name: Prune the C library cache (finished runs only)
+        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         run: |
-          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/ccache"
-          python3 tools/ccache_prune.py "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/ccache-stamp"
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results"
+          if [ "${{ steps.run.outcome }}" != cancelled ]; then
+            python3 tools/ccache_prune.py "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/ccache-stamp"
+          else
+            echo "run was cancelled: no prune, the old and new entries are saved together"
+          fi
       - uses: actions/cache/save@v6
-        if: ${{ !cancelled() && (matrix.part == '' || matrix.part == '1') && github.event_name == 'push' }}
+        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         with:
           path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-${{ github.run_id }}
-      # The browser module's C libraries (see the restore above); pruned to the entries this shard used.
-      - name: Prune the browser module's C library cache
-        if: ${{ !cancelled() && matrix.layer == 'wasm' && matrix.part == matrix.parts && github.event_name == 'push' }}
-        run: |
-          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/ccache"
-          python3 tools/ccache_prune.py "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/ccache-stamp"
+          key: ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-${{ env.RUNKEY }}
+      # The browser module's C libraries (see the restore above), in the same directory.
       - uses: actions/cache/save@v6
-        if: ${{ !cancelled() && matrix.layer == 'wasm' && matrix.part == matrix.parts && github.event_name == 'push' }}
+        if: always() && matrix.layer == 'wasm' && matrix.part == matrix.parts && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         with:
           path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-wasm-browser-${{ github.run_id }}
-      - name: Result cache owner
-        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
-        run: sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/results"
+          key: ${{ env.CACHE_VERSION }}-wasm-browser-${{ env.RUNKEY }}
       - uses: actions/cache/save@v6
-        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         with:
           path: ${{ runner.temp }}/results
-          key: results-v1-${{ matrix.layer }}-${{ matrix.part }}-${{ github.run_id }}
+          key: results-v1-${{ env.CKEY }}-${{ env.RUNKEY }}
+      - name: Drop this job's older cache entries
+        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/ci_cache_gc.py --keep "$CACHE_VERSION-$CKEY-$RUNKEY" --prefix "$CACHE_VERSION-$CKEY-"
+          python3 tools/ci_cache_gc.py --keep "results-v1-$CKEY-$RUNKEY" --prefix "results-v1-$CKEY-"
+          if [ "${{ matrix.layer }}" = wasm ] && [ "${{ matrix.part }}" = "${{ matrix.parts }}" ]; then
+            python3 tools/ci_cache_gc.py --keep "$CACHE_VERSION-wasm-browser-$RUNKEY" --prefix "$CACHE_VERSION-wasm-browser-"
+          fi
 
   release-build-wasm:
     name: wasm / package
@@ -326,7 +399,7 @@ jobs:
   # release.toml says stage = "pre-release" (tools/ci_release.sh).
   release:
     name: release
-    needs: [guard, linux-x64, linux-arm64, windows-x64, windows-arm64, macos-arm64, docker, release-build-wasm]
+    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, windows-x64, windows-arm64, macos-arm64, docker, release-build-wasm]
     if: needs.guard.outputs.release == 'true'
     runs-on: ubuntu-latest
     permissions:

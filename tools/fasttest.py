@@ -194,6 +194,9 @@ def main():
     KEEP_DOCKER = a.keep_docker
     JOBS_PER_GB = max(1, a.jobs_per_gb)
     targets = [t for t in a.targets.split(',') if t]
+    # CI layer 0: the static scans first, in seconds, before any compile (same command as the guard job).
+    if subprocess.run([sys.executable, str(ROOT / 'tools' / 'ci_scan.py')]).returncode:
+        sys.exit('STAGE 0 FAILED: tools/ci_scan.py (static scans); nothing built')
     check_disk()
     ensure_docker()
     if a.mode == 'local':

@@ -92,7 +92,21 @@ def pkg_name(package_id):
 
 # ---------------------------------------------------------------------------------------------- build
 
-def build(cargo, args, log, timings, extra_env=None):
+def kill_tree(p):
+    """Kill a process and every process it started (cargo -> rustc, build scripts, C compilers)."""
+    if p.poll() is not None:
+        return
+    if os.name == 'posix':
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except OSError:
+            p.kill()
+    else:
+        subprocess.run(['taskkill', '/T', '/F', '/PID', str(p.pid)], capture_output=True)
+
+
+def build(cargo, args, log, timings, extra_env=None, deadline=None):
+    """Returns (rc, binaries, errors, stopped); stopped = killed at the deadline (time.time() value)."""
     cmd = shlex.split(cargo) + ['build', '--tests', '--keep-going', '--message-format=json-render-diagnostics']
     if timings:
         cmd.append('--timings')
@@ -101,7 +115,20 @@ def build(cargo, args, log, timings, extra_env=None):
     print('[testrun] build:', shown if len(shown) < 600 else shown[:600] + f' … ({len(args)} arguments)', flush=True)
     log.write('### build: ' + shown + '\n')
     env = dict(os.environ, CARGO_TERM_COLOR='never', **(extra_env or {}))
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+    kw = {'start_new_session': True} if os.name == 'posix' else {}
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, **kw)
+    stopped = [False]
+    if deadline is not None:
+        def stop_at_deadline():
+            while p.poll() is None:
+                if time.time() >= deadline:
+                    stopped[0] = True
+                    print('[testrun] deadline reached during the build: stopping cargo so the caches can be '
+                          'saved (every library finished so far is kept)', flush=True)
+                    kill_tree(p)
+                    return
+                time.sleep(5)
+        threading.Thread(target=stop_at_deadline, daemon=True).start()
     binaries = []
     errors = collections.OrderedDict()
     stderr_lines = []
@@ -147,7 +174,7 @@ def build(cargo, args, log, timings, extra_env=None):
         if errors[crate] and errors[crate][0][1].startswith('error: failed to run custom build'):
             extra = [x.strip() for x in stderr_lines if crate in x and ('panicked' in x or 'error' in x)]
             errors[crate] += [('compile', x) for x in extra[:3]]
-    return rc, binaries, errors
+    return rc, binaries, errors, stopped[0]
 
 
 # ---------------------------------------------------------------------------------------------- shards
@@ -398,7 +425,8 @@ def shard_packages(names, k, n, build_w, test_w):
     Every crate that is not an algorithm (registry, ffi, root, ...) links the whole catalog, so they all
     go to shard 1, whose load starts with the build of every algorithm library. The algorithms are then
     placed greedily, heaviest first, on the least loaded shard. A crate missing from the weights gets
-    the median weight, so a new algorithm is always placed. Deterministic for the same inputs."""
+    the median weight, so a new algorithm is always placed. Deterministic for the same inputs.
+    With --select algos `names` holds no catalog crate, and shard 1 starts empty like the others."""
     per_test = collections.Counter()
     for (crate, _), s in test_w.items():
         per_test[crate] += s
@@ -411,7 +439,8 @@ def shard_packages(names, k, n, build_w, test_w):
     loads = [0.0] * n
     bins = [[] for _ in range(n)]
     bins[0] = list(others)
-    loads[0] = sum(weight(c) for c in others) + sum(build_w.get(c, med) for c in algos)
+    if others:
+        loads[0] = sum(weight(c) for c in others) + sum(build_w.get(c, med) for c in algos)
     for c in sorted(algos, key=lambda c: (-weight(c), c)):
         i = min(range(n), key=lambda j: (loads[j], j))
         bins[i].append(c)
@@ -467,11 +496,23 @@ def env_for(b):
 
 
 def list_tests(b, runner, timeout):
-    rc, out, _, timed_out = run_proc(runner + [b['exe'], '--list', '--format', 'terse'], b['dir'], env_for(b), timeout)
-    if rc != 0 or timed_out:
-        return None, out
-    names = [ln[:-len(': test')] for ln in out.splitlines() if ln.endswith(': test')]
-    return names, out
+    """(tests to run, tests marked #[ignore], output); (None, None, output) when listing failed.
+    libtest lists ignored tests too; running one with --exact runs nothing ("0 passed; 1 ignored"),
+    which used to be reported as a failure (run 47539160460). They are listed apart and reported."""
+    def terse(extra):
+        rc, out, _, timed_out = run_proc(runner + [b['exe'], '--list', '--format', 'terse'] + extra, b['dir'],
+                                         env_for(b), timeout)
+        if rc != 0 or timed_out:
+            return None, out
+        return [ln[:-len(': test')] for ln in out.splitlines() if ln.endswith(': test')], out
+    names, out = terse([])
+    if names is None:
+        return None, None, out
+    ignored, out2 = terse(['--ignored'])
+    if ignored is None:
+        return None, None, out + out2
+    skip = set(ignored)
+    return [n for n in names if n not in skip], sorted(skip), out
 
 
 def exit_issue(rc, timed_out, timeout):
@@ -574,6 +615,13 @@ def markdown(r):
         out.append('')
     if r['build_exit_status'] != 0 and not r['crates_not_compiled']:
         out += ['The build failed but no crate was named; read test-full.log.', '']
+    if r.get('build_stopped_at_deadline') or r.get('tests_not_run_deadline'):
+        out += [f"Deadline reached: build stopped = {r.get('build_stopped_at_deadline')}, "
+                f"{r.get('tests_not_run_deadline', 0)} test(s) not run or cut short (kind `deadline` below).", '']
+    if r.get('ignored'):
+        out += [f"{r['tests_ignored']} test(s) marked `#[ignore]` in the source (reason in the source), not run:", '']
+        out += [f"- {i['crate']} :: {i['test']}" for i in r['ignored'][:200]]
+        out.append('')
     for a in r['failures']:
         tests = ', '.join(a['tests'][:5]) + (' …' if len(a['tests']) > 5 else '')
         out.append(f"### {a['crate']}" + (f' ({tests})' if tests else ''))
@@ -614,8 +662,23 @@ def main():
     ap.add_argument('--result-cache', metavar='DIR', help='skip crates whose inputs passed before (see above)')
     ap.add_argument('--result-cache-write-only', action='store_true',
                     help='with --result-cache: run everything, only record the passes')
+    ap.add_argument('--select', choices=('all', 'algos', 'catalog'), default='all',
+                    help='with --workspace: every crate (default), only the algorithm crates, or only the '
+                         'crates that link the whole catalog (registry, ffi, root, ...); see ci.yml layers')
+    ap.add_argument('--timeout-factor', type=float, default=0.0,
+                    help='a test with a known time (weights file) gets max(--min-timeout, factor x that time), '
+                         'at most --timeout; 0 = every test gets --timeout')
+    ap.add_argument('--min-timeout', type=int, default=60)
+    ap.add_argument('--deadline', type=int, default=0, metavar='SECONDS',
+                    help='stop building / starting tests this many seconds after start, so the job can still '
+                         'save its caches before the CI job limit; everything not done is reported')
+    ap.add_argument('--complete-marker', metavar='PATH',
+                    help='write this file when the build ran to its end (not stopped at the deadline): only '
+                         'then may a cache prune drop entries this run did not use')
     ap.add_argument('cargo_args', nargs=argparse.REMAINDER, help='-- arguments for cargo build')
     a = ap.parse_args()
+    t_start = time.time()
+    deadline = t_start + a.deadline if a.deadline else None
     args = a.cargo_args[1:] if a.cargo_args[:1] == ['--'] else a.cargo_args
     if not args:
         args = ['--workspace']
@@ -645,25 +708,42 @@ def main():
             rest.append(x)
     pkgs = None
     meta = None
+
+    def selected(names):
+        if a.select == 'algos':
+            return [c for c in names if c.startswith(ALGO_PREFIX)]
+        if a.select == 'catalog':
+            return [c for c in names if not c.startswith(ALGO_PREFIX)]
+        return names
+
+    if a.select != 'all' and '--workspace' not in args and not a.shard:
+        ap.error('--select needs --workspace or --shard')
     if a.shard:
         m = re.fullmatch(r'(\d+)/(\d+)', a.shard)
         if not m or not 1 <= int(m.group(1)) <= int(m.group(2)):
             ap.error('--shard expects K/N with 1 <= K <= N')
         k, n = int(m.group(1)), int(m.group(2))
         meta = cargo_metadata(a.cargo)
-        names = workspace_members(a.cargo, excluded, meta)
+        names = selected(workspace_members(a.cargo, excluded, meta))
         pkgs, loads = shard_packages(names, k, n, build_w, test_w)
-        print(f'[testrun] shard {k}/{n}: {len(pkgs)} of {len(names)} packages; expected load per shard (s): '
-              + ', '.join(f'{x:.0f}' for x in loads), flush=True)
-        umbrella = k == 1
-    elif a.result_cache and '--workspace' in args and not a.rerun_failed:
+        print(f'[testrun] shard {k}/{n} ({a.select}): {len(pkgs)} of {len(names)} packages; expected load per '
+              f'shard (s): ' + ', '.join(f'{x:.0f}' for x in loads), flush=True)
+        umbrella = k == 1 and a.select != 'algos'
+    elif (a.result_cache or a.select != 'all') and '--workspace' in args and not a.rerun_failed:
         meta = cargo_metadata(a.cargo)
-        pkgs = workspace_members(a.cargo, excluded, meta)
+        pkgs = selected(workspace_members(a.cargo, excluded, meta))
+        umbrella = a.select != 'algos'
+        if a.select != 'all':
+            print(f'[testrun] {a.select}: {len(pkgs)} packages', flush=True)
     keys, cached, algo, done_files = {}, [], {}, {}
     if a.result_cache and pkgs is not None:
         os.makedirs(a.result_cache, exist_ok=True)
         options = {'cargo': a.cargo, 'runner': a.runner, 'timeout': a.timeout, 'limits': limits,
                    'clippy': a.clippy, 'umbrella': a.umbrella_features, 'args': rest}
+        # Weight-based limits change which slow test may pass: keyed only when used, so the keys of
+        # runs without them stay those of earlier runs.
+        if a.timeout_factor:
+            options['timeout_factor'] = [a.timeout_factor, a.min_timeout]
         t_key = time.time()
         keys, algo = result_keys(a.cargo, meta, pkgs, options)
         if not a.result_cache_write_only:
@@ -671,6 +751,20 @@ def main():
             pkgs = [p for p in pkgs if p not in set(cached)]
         print(f'[testrun] result cache: {len(cached)} crate(s) unchanged since a passing run, '
               f'{len(pkgs)} to build and test ({time.time() - t_key:.0f} s to hash the inputs)', flush=True)
+        # A crate skipped here does not run its build script, so its C library cache entry is not
+        # marked used; tools/ccache_prune.py would drop it and a later run that must build the crate
+        # again (new harness, new toolchain) would compile it cold. Mark those entries used.
+        ccache = os.environ.get('NEXTSSL_C_CACHE')
+        if ccache and cached and os.path.isdir(ccache):
+            now = time.time()
+            for target in os.listdir(ccache):
+                for c in cached:
+                    d = os.path.join(ccache, target, c)
+                    if os.path.isdir(d):
+                        for entry in os.listdir(d):
+                            m = os.path.join(d, entry, 'manifest')
+                            if os.path.isfile(m):
+                                os.utime(m, (now, now))
         # A catalog crate that must run skips the algorithms proven before (KAT_DONE_FILE, kat.rs).
         # The file lives below <workspace>/target: not an input of any key, and inside the directory
         # wasmtime preopens in the container (--dir=/src).
@@ -728,13 +822,31 @@ def main():
     log = open(os.path.join(a.out, 'test-full.log'), 'w', encoding='utf-8', newline='\n')
 
     brc, binaries, compile_errs = 0, [], collections.OrderedDict()
+    build_stopped = False
     for argv in arg_sets:
-        rc, bins, errs = build(a.cargo, argv, log, a.timings, extra_env)
+        if deadline is not None and time.time() >= deadline:
+            build_stopped = True
+            break
+        rc, bins, errs, stopped = build(a.cargo, argv, log, a.timings, extra_env, deadline)
+        build_stopped = build_stopped or stopped
         brc = brc or rc
         binaries += bins
         for c, e in errs.items():
             compile_errs.setdefault(c, []).extend(e)
     t_build = time.time() - t0
+    if build_stopped:
+        brc = brc or 1
+        # Every selected crate without a test binary was not reached: reported, never silent.
+        built_now = {b['crate'] for b in binaries}
+        wanted = pkgs if pkgs is not None else [args[i + 1] for i, x in enumerate(args[:-1]) if x == '-p']
+        if not wanted:
+            compile_errs['(build)'] = [('deadline', f'the build was stopped at the {a.deadline} s deadline')]
+        for p in wanted:
+            if p not in built_now and p not in compile_errs:
+                compile_errs[p] = [('deadline', f'not built: the build was stopped at the {a.deadline} s deadline')]
+    elif a.complete_marker:
+        with open(a.complete_marker, 'w', encoding='utf-8') as f:
+            f.write(f'build ended with exit status {brc}\n')
     if a.timings:
         for root, _, files in os.walk(os.environ.get('CARGO_TARGET_DIR', 'target')):
             if 'cargo-timing.html' in files:
@@ -748,13 +860,15 @@ def main():
     jobs = []
     per = collections.OrderedDict((c, list(e)) for c, e in compile_errs.items())
     failed_tests = collections.defaultdict(list)
+    ignored = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as ex:
         listed = list(ex.map(lambda b: (b, list_tests(b, runner, 300)), binaries))
-    for b, (names, out) in listed:
+    for b, (names, ign, out) in listed:
         if names is None:
             per.setdefault(b['crate'], []).append(('crash', f"{b['target']} ({b['kind']}): listing the tests failed"))
             log.write(f"### list {b['crate']} {b['exe']}\n{out}\n")
             continue
+        ignored += [(b['crate'], n) for n in ign]
         for n in names:
             jobs.append((b, n))
     # Longest first (times from the weights file), so a slow signature test does not start last and
@@ -762,8 +876,18 @@ def main():
     known = sorted(test_w.values())
     slow = known[int(len(known) * 0.9)] if known else 0.0
     jobs.sort(key=lambda j: -test_w.get((j[0]['crate'], j[1]), slow))
-    print(f'[testrun] {len(jobs)} tests in {len(binaries)} binaries; running {a.jobs} at a time, '
-          f'limit {a.timeout} s each', flush=True)
+    lim_text = (f'limit max({a.min_timeout}, {a.timeout_factor:g} x known time) up to {a.timeout} s'
+                if a.timeout_factor else f'limit {a.timeout} s each')
+    print(f'[testrun] {len(jobs)} tests in {len(binaries)} binaries; running {a.jobs} at a time, {lim_text}; '
+          f'{len(ignored)} marked #[ignore] in the source, not run', flush=True)
+
+    def limit_of(crate, name):
+        if crate in limits:
+            return limits[crate]
+        w = test_w.get((crate, name))
+        if not a.timeout_factor or w is None:
+            return a.timeout
+        return int(min(a.timeout, max(a.min_timeout, a.timeout_factor * w)))
 
     t1 = time.time()
     times = []
@@ -780,9 +904,28 @@ def main():
             # wasmtime passes no host environment to the module unless told to.
             if run and os.path.basename(run[0]).startswith('wasmtime') and len(run) >= 2:
                 run = run[:2] + ['--env', f'KAT_DONE_FILE={done_path}'] + run[2:]
+        if deadline is not None and time.time() >= deadline:
+            with lock:
+                done[0] += 1
+                counts['not run'] += 1
+                per.setdefault(b['crate'], []).append(
+                    ('deadline', f'not run: the {a.deadline} s deadline was reached before this test started'))
+                failed_tests[b['crate']].append(name)
+            return
         cmd = run + [b['exe'], '--exact', name, '--test-threads', '1', '--nocapture']
-        limit = limits.get(b['crate'], a.timeout)
+        full = limit = limit_of(b['crate'], name)
+        if deadline is not None:
+            limit = max(1, min(limit, int(deadline - time.time())))
         rc, out, secs, timed_out = run_proc(cmd, b['dir'], env, limit)
+        if timed_out and limit < full:
+            # Cut short by the deadline, not a hang of its own.
+            with lock:
+                done[0] += 1
+                counts['not run'] += 1
+                per.setdefault(b['crate'], []).append(
+                    ('deadline', f'stopped after {limit} s at the {a.deadline} s deadline (its own limit is {full} s)'))
+                failed_tests[b['crate']].append(name)
+            return
         lines = out.splitlines()
         ran_one = any(re.match(r'^test result: ok\. 1 passed', ln) for ln in lines)
         # A sanitizer that recovers (the ASan layer) lets the test pass; any report still fails it.
@@ -852,6 +995,10 @@ def main():
         'tests_passed': counts['passed'],
         'tests_failed': counts['failed'],
         'tests_hung': counts['hung'],
+        'tests_not_run_deadline': counts['not run'],
+        'build_stopped_at_deadline': build_stopped,
+        'tests_ignored': len(ignored),
+        'ignored': [{'crate': c, 'test': n} for c, n in sorted(ignored)],
         'crates_not_compiled': len(compile_errs),
         'failing_crates': len(failures),
         'failing_crates_by_kind': dict(kinds.most_common()),
@@ -877,7 +1024,8 @@ def main():
         with open(step, 'a', encoding='utf-8') as f:
             f.write(md if len(md) < 900_000 else md[:900_000] + '\n… truncated; see the test-report artifact\n')
     print(f"[testrun] {r['tests_run']} tests: {r['tests_passed']} passed, {r['tests_failed']} failed, "
-          f"{r['tests_hung']} hung; {r['crates_not_compiled']} crate(s) not compiled; "
+          f"{r['tests_hung']} hung, {r['tests_not_run_deadline']} not run (deadline), {r['tests_ignored']} "
+          f"#[ignore]; {r['crates_not_compiled']} crate(s) not compiled; "
           f"{r['failing_crates']} failing crate(s); build {r['build_seconds']} s, tests {r['test_seconds']} s; "
           f"report in {a.out}", flush=True)
     return 0 if r['ok'] else 1
