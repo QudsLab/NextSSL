@@ -36,7 +36,13 @@ import sys
 import threading
 import time
 
-ANSI = re.compile(r'\x1b\[[0-9;]*[A-Za-z]')
+if os.name == 'nt':
+    # No Windows crash/error dialogs: a crashing test must exit with its code instead of waiting on a
+    # dialog until the timeout (child processes inherit the error mode).
+    import ctypes
+    ctypes.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)  # FAILCRITICALERRORS|NOGPFAULTERRORBOX|NOOPENFILEERRORBOX
+
+ANSI =re.compile(r'\x1b\[[0-9;]*[A-Za-z]')
 PANIC = re.compile(r"^thread '([^']*)'(?: \(\d+\))? panicked at (.+?):(\d+):\d+:$")
 OVERFLOW = re.compile(r"^thread '([^']*)'(?: \(\d+\))? has overflowed its stack")
 SAN_ERR = re.compile(r'^(?:==\d+==)?ERROR: (AddressSanitizer|LeakSanitizer|MemorySanitizer|ThreadSanitizer): (.*)$')

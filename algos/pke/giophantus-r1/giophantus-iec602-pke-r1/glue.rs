@@ -223,9 +223,9 @@ mod tests {
                 .collect::<Vec<u8>>(),
         );
         let (pk, sk) = p.keygen(&mut rng).unwrap();
-        let ct = p.encrypt(&pk, &[0x42u8; 16], b"", &mut rng).unwrap();
-        assert_eq!(&p.decrypt(&sk, &ct, b"").unwrap()[..], &[0x42u8; 16][..]);
-        assert!(p.encrypt(&pk, &[1u8; 16], b"label", &mut rng).is_err());
+        let ct = p.encrypt(&pk, &[0x42u8; PT], b"", &mut rng).unwrap();
+        assert_eq!(&p.decrypt(&sk, &ct, b"").unwrap()[..], &[0x42u8; PT][..]);
+        assert!(p.encrypt(&pk, &[1u8; PT], b"label", &mut rng).is_err());
         // Upstream copies exactly 16 message bytes and reads exactly C_SIZE ciphertext bytes, so any other
         // length must be refused before the C code runs (a short buffer would be over-read).
         assert!(p.encrypt(&pk, &[1u8; PT - 1], b"", &mut rng).is_err());

@@ -77,7 +77,7 @@ mod tests {
     fn all_kat_files() {
         let c = new(&Params::new()).unwrap();
         let mut n = 0;
-        for file in ["sp800-38a.json", "xcheck-wrap.json"] {
+        for file in ["rfc5528-ctr.json"] {
             let doc = load(file);
             assert_eq!(doc["algorithm"], "camellia-256-ctr");
             for v in doc["vectors"].as_array().unwrap() {
@@ -94,7 +94,7 @@ mod tests {
                 n += 1;
             }
         }
-        assert_eq!(n, 4);
+        assert_eq!(n, 3, "RFC 5528 has three Camellia-256-CTR vectors");
     }
 
     #[test]

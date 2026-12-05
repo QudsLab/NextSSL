@@ -189,7 +189,7 @@ mod tests {
     fn roundtrip_and_lengths() {
         let k = new(&Params::new()).unwrap();
         let mut rng = FixedEntropy::new(
-            &(0..1048576u64)
+            &(0..(1u64 << 24))
                 .map(|i| {
                     let x = (i + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15);
                     let x = (x ^ (x >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);

@@ -1,5 +1,14 @@
 {
  "algorithm": "sm4-ccm",
- "vectors": [],
- "note": "not yet fetched: RFC 8998 appendix A.2"
+ "source": "RFC 8998 appendix A.2 (ct_hex = ciphertext || 16-byte tag)",
+ "vectors": [
+  {
+   "id": "rfc8998-a.2",
+   "key_hex": "0123456789abcdeffedcba9876543210",
+   "nonce_hex": "00001234567800000000abcd",
+   "aad_hex": "feedfacedeadbeeffeedfacedeadbeefabaddad2",
+   "pt_hex": "aaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbccccccccccccccccddddddddddddddddeeeeeeeeeeeeeeeeffffffffffffffffeeeeeeeeeeeeeeeeaaaaaaaaaaaaaaaa",
+   "ct_hex": "48af93501fa62adbcd414cce6034d895dda1bf8f132f042098661572e7483094fd12e518ce062c98acee28d95df4416bed31a2f04476c18bb40c84a74b97dc5b16842d4fa186f56ab33256971fa110f4"
+  }
+ ]
 }
