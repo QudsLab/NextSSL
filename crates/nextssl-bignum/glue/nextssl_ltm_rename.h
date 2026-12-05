@@ -10,6 +10,8 @@
 #define X_CUTOFF nextssl_ltm_X_CUTOFF
 #define ltm_rng nextssl_ltm_ltm_rng
 #define ltm_rng_callback nextssl_ltm_ltm_rng_callback
+/* added by hand 2026-12-05 (CI symbols job): the generator missed this const table */
+#define ltm_prime_tab nextssl_ltm_ltm_prime_tab
 #define mp_2expt nextssl_ltm_mp_2expt
 #define mp_abs nextssl_ltm_mp_abs
 #define mp_add nextssl_ltm_mp_add

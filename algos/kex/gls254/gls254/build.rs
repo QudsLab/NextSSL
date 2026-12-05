@@ -18,6 +18,11 @@ fn base() -> cc::Build {
         // cl.exe merges C tentative definitions (common symbols); clang-cl defaults to -fno-common.
         b.flag("/clang:-fcommon");
     }
+    // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
+    // K&R-era upstreams. gnu17 is the dialect these sources were written against.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-std=gnu17");
+    }
     b.warnings(false).opt_level(2);
     // The upstream uses x86 SIMD intrinsics. Off x86 (wasm32, aarch64) the headers come from SIMDe
     // (third_party/simde/x86-shim, portable C).
@@ -27,6 +32,12 @@ fn base() -> cc::Build {
     ) {
         let root = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap()).join("../../../..");
         b.include(root.join("third_party/simde/x86-shim"));
+        // SIMDe v0.8.2 has no _mm_aeskeygenassist_si128. Its only user, gen253() (AESkeyExp), is never called;
+        // it must still compile, so the name traps if it were ever reached.
+        b.define(
+            "_mm_aeskeygenassist_si128(k, r)",
+            Some("((void)(r), __builtin_trap(), (k))"),
+        );
         nextssl_cbuild::directive!(
             "cargo:rerun-if-changed={}",
             root.join("third_party/simde").display()

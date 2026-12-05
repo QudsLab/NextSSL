@@ -26,6 +26,11 @@ const PREFIX: &str = "nextssl__ncc_sign__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
+    // K&R-era upstreams. gnu17 is the dialect these sources were written against.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-std=gnu17");
+    }
     b.warnings(false).opt_level(2);
 
     // Force-included preamble: scheme macros upstream's own build passes on the command line, plus (MSVC only) a no-op
@@ -44,8 +49,11 @@ fn base() -> cc::Build {
             b.flag("-include").flag(h.to_str().unwrap());
         }
     }
-    // wasm32 only: sign.h declares unused extern AVX constants; only the type name is needed.
-    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
+    // Off x86 (wasm32, aarch64): sign.h declares unused extern AVX constants; only the type name is needed.
+    if !matches!(
+        std::env::var("CARGO_CFG_TARGET_ARCH").as_deref(),
+        Ok("x86_64") | Ok("x86")
+    ) {
         b.include("compat-wasm");
     }
     for i in INCLUDES {

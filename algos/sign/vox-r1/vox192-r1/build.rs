@@ -37,6 +37,11 @@ fn base() -> cc::Build {
     if b.get_compiler().is_like_msvc() {
         b.include("compat/msvc");
     }
+    // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
+    // K&R-era upstreams. gnu17 is the dialect these sources were written against.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-std=gnu17");
+    }
     b.warnings(false).opt_level(2);
     b.define("PARAM_SET_VOX192", None);
     // Force-included preamble: scheme macros upstream's own build passes on the command line, plus (MSVC only) a no-op

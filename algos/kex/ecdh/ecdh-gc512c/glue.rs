@@ -1,5 +1,5 @@
 //! Adapter: libecc ECC CDH (NIST SP 800-56A Rev. 3 section 5.7.1.2, `src/ecdh/ecccdh.c`) over `GOST_R3410_2012_512_PARAMSETC`
-//! (verbatim C, symbols renamed `nextssl__libecc_ecdh_gc512c__*`) -> nextssl `Kex`.
+//! (verbatim C, symbols renamed `nextssl__ecdh_gc512c__*`) -> nextssl `Kex`.
 //! Glue only, no crypto logic. Randomness (key generation) comes solely from the caller's EntropySource through a
 //! per-thread callback; libecc's own OS-random source is not compiled.
 //! Key formats: sk = the private scalar (big-endian, exactly 64 bytes; `keypair_from_seed` takes it as the seed and
@@ -24,17 +24,17 @@ mod ffi {
     pub type FillFn = unsafe extern "C" fn(*mut c_void, *mut u8, usize) -> c_int;
 
     extern "C" {
-        #[link_name = "nextssl__libecc_ecdh_gc512c__shim_rng_set"]
+        #[link_name = "nextssl__ecdh_gc512c__shim_rng_set"]
         pub fn rng_set(f: Option<FillFn>, ctx: *mut c_void);
-        #[link_name = "nextssl__libecc_ecdh_gc512c__shim_rng_failed"]
+        #[link_name = "nextssl__ecdh_gc512c__shim_rng_failed"]
         pub fn rng_failed() -> c_int;
-        #[link_name = "nextssl__libecc_ecdh_gc512c__shim_sizes"]
+        #[link_name = "nextssl__ecdh_gc512c__shim_sizes"]
         pub fn sizes(sk: *mut c_uint, pk: *mut c_uint, ss: *mut c_uint) -> c_int;
-        #[link_name = "nextssl__libecc_ecdh_gc512c__shim_keygen"]
+        #[link_name = "nextssl__ecdh_gc512c__shim_keygen"]
         pub fn keygen(sk: *mut u8, pk: *mut u8) -> c_int;
-        #[link_name = "nextssl__libecc_ecdh_gc512c__shim_pk_from_sk"]
+        #[link_name = "nextssl__ecdh_gc512c__shim_pk_from_sk"]
         pub fn pk_from_sk(sk: *const u8, pk: *mut u8) -> c_int;
-        #[link_name = "nextssl__libecc_ecdh_gc512c__shim_agree"]
+        #[link_name = "nextssl__ecdh_gc512c__shim_agree"]
         pub fn agree(sk: *const u8, peer_pk: *const u8, ss: *mut u8) -> c_int;
     }
 

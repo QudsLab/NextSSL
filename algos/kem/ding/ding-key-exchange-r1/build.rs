@@ -68,6 +68,19 @@ fn base(cpp: bool) -> cc::Build {
     ] {
         b.include(std::env::var_os(v).unwrap_or_else(|| panic!("{v} missing")));
     }
+    // nextssl-ossl-min renames every OpenSSL name to nextssl_ossl_*; forced in front so code that declares an
+    // OpenSSL function itself (without its header) uses the renamed name too.
+    {
+        let rename =
+            std::path::PathBuf::from(std::env::var_os("DEP_NEXTSSL_OSSL_MIN_INCLUDE").unwrap())
+                .join("openssl")
+                .join("nextssl_ossl_rename.h");
+        if b.get_compiler().is_like_msvc() {
+            b.flag(format!("/FI{}", rename.display()));
+        } else {
+            b.flag("-include").flag(rename.to_str().unwrap());
+        }
+    }
     for (k, v) in DEFINES {
         b.define(k, if v.is_empty() { None } else { Some(*v) });
     }

@@ -37,6 +37,11 @@ fn base() -> cc::Build {
         // cl.exe merges C tentative definitions (common symbols); clang-cl defaults to -fno-common.
         b.flag("/clang:-fcommon");
     }
+    // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
+    // K&R-era upstreams. gnu17 is the dialect these sources were written against.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-std=gnu17");
+    }
     b.warnings(false).opt_level(2);
     // The upstream relies on wrapping signed arithmetic (its own Makefile passes -fwrapv).
     if b.get_compiler().is_like_clang_cl() {

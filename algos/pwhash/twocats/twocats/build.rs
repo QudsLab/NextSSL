@@ -84,6 +84,8 @@ fn base() -> cc::Build {
     // NS-FIX noinline: the no-op __attribute__ preamble would turn the extern inline functions of glibc headers into globals.
     if !b.get_compiler().is_like_msvc() {
         b.define("__NO_INLINE__", None);
+        // Ubuntu GCC defines _FORTIFY_SOURCE: its stdio wrappers need always_inline, which the preamble removes.
+        b.flag("-U_FORTIFY_SOURCE");
     }
     for i in INCLUDES {
         b.include(up(i));

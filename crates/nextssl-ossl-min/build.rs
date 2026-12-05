@@ -131,11 +131,61 @@ fn main() {
     // The verbatim OpenSSL 4.0 SHA3_squeeze takes a fifth `next` argument; callers written for 1.1/3.x (qruov mgf.c) declare and call the
     // four-argument form. Rename the verbatim one and export the four-argument form from glue/ns_ossl_evp.c (next = 0, the old semantics).
     b.define("SHA3_squeeze", "ossl4_SHA3_squeeze");
-    b.include(&inc); // our public headers first
-    b.include(rel("shadow")); // build-only stand-ins (internal/cryptlib.h, crypto/cryptlib.h)
-    b.include(rel("upstream/include")); // internal/, crypto/, arch/, remaining openssl/ headers
+    b.define("NEXTSSL_OSSL_MIN_BUILD", None);
+    // our public headers first
+    b.include(&inc);
+    // Every external name gets the nextssl_ossl_ prefix (include/openssl/nextssl_ossl_rename.h, also reached through
+    // configuration.h by consumers). Forced in front of every unit so no file can see an unrenamed name.
+    let rename = inc.join("openssl").join("nextssl_ossl_rename.h");
+    if msvc {
+        b.flag(format!("/FI{}", rename.display()));
+    } else {
+        b.flag("-include").flag(rename.to_str().unwrap());
+    }
+    // build-only stand-ins (internal/cryptlib.h, crypto/cryptlib.h)
+    b.include(rel("shadow"));
+    // internal/, crypto/, arch/, remaining openssl/ headers
+    b.include(rel("upstream/include"));
+    // Two verbatim files defeat the rename macros, so they are compiled from a copy in OUT_DIR with only the
+    // name changed (symbol-renaming patch; the code is unchanged):
+    // - cpuid.c `#undef CRYPTO_memcmp` before defining it, which would export the plain name;
+    // - md5_dgst.c `#ifndef md5_block_data_order` (upstream: "no asm alias") skips the C version once the
+    //   name is a rename macro. Without MD5_ASM (never set here) the alias is never defined.
+    let renamed: &[(&str, &str, &str, &[&str])] = &[
+        (
+            "crypto/cpuid.c",
+            "int CRYPTO_memcmp(const void *in_a",
+            "int nextssl_ossl_CRYPTO_memcmp(const void *in_a",
+            &[],
+        ),
+        (
+            "crypto/md5/md5_dgst.c",
+            "#ifndef md5_block_data_order",
+            "#ifndef MD5_ASM /* NextSSL: md5_block_data_order is a rename macro */",
+            &["crypto/md5/md5_local.h"],
+        ),
+    ];
     for f in UPSTREAM_C {
-        b.file(rel(&format!("upstream/{f}")));
+        if let Some((_, from, to, beside)) = renamed.iter().find(|r| r.0 == *f) {
+            let src = std::fs::read_to_string(rel(&format!("upstream/{f}")))
+                .unwrap_or_else(|e| panic!("read {f}: {e}"));
+            assert_eq!(
+                src.matches(from).count(),
+                1,
+                "{f}: rename patch site `{from}` must occur exactly once"
+            );
+            let dst = out.join("renamed").join(f);
+            std::fs::create_dir_all(dst.parent().unwrap()).unwrap();
+            std::fs::write(&dst, src.replacen(from, to, 1))
+                .unwrap_or_else(|e| panic!("write {}: {e}", dst.display()));
+            // headers the file includes by quoted relative path
+            for h in *beside {
+                copy(&rel(&format!("upstream/{h}")), &out.join("renamed").join(h));
+            }
+            b.file(dst);
+        } else {
+            b.file(rel(&format!("upstream/{f}")));
+        }
     }
     for f in GLUE_C {
         b.file(rel(f));

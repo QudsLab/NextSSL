@@ -28410,6 +28410,7 @@
           "include/psa/crypto_types.h",
           "include/psa/crypto_values.h",
           "library/aes.c",
+          "library/aesce.c",
           "library/aesce.h",
           "library/aesni.c",
           "library/aesni.h",

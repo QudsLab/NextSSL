@@ -94,6 +94,11 @@ fn base() -> cc::Build {
             std::env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR")
         ));
     }
+    // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
+    // K&R-era upstreams. gnu17 is the dialect these sources were written against.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-std=gnu17");
+    }
     b.warnings(false).opt_level(2);
     // The reference relies on wrapping signed arithmetic (UBSan: signed integer overflow in dpe.h) and aliased
     // byte/word access; at -O2 that is undefined behaviour and breaks the arithmetic asserts.

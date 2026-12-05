@@ -70,6 +70,19 @@ fn base(cpp: bool) -> cc::Build {
         std::env::var_os("DEP_NEXTSSL_OSSL_MIN_INCLUDE")
             .expect("DEP_NEXTSSL_OSSL_MIN_INCLUDE (nextssl-ossl-min dependency)"),
     );
+    // nextssl-ossl-min renames every OpenSSL name to nextssl_ossl_*; forced in front so code that declares an
+    // OpenSSL function itself (without its header) uses the renamed name too.
+    {
+        let rename =
+            std::path::PathBuf::from(std::env::var_os("DEP_NEXTSSL_OSSL_MIN_INCLUDE").unwrap())
+                .join("openssl")
+                .join("nextssl_ossl_rename.h");
+        if b.get_compiler().is_like_msvc() {
+            b.flag(format!("/FI{}", rename.display()));
+        } else {
+            b.flag("-include").flag(rename.to_str().unwrap());
+        }
+    }
     // The C++ code uses GCC attributes, which cl.exe cannot compile: clang-cl on MSVC targets.
     if b.get_compiler().is_like_msvc() {
         b.compiler(clang_cl());
@@ -279,6 +292,10 @@ fn build_main() {
         writeln!(f, "#define {s} {PREFIX}{s}").unwrap();
     }
     drop(f);
+    // GNU ld scans static archives once, left to right, and the C and C++ sets of this crate call
+    // each other (CI run 47370651978, arm64 lib tests: undefined crypto_hash_sha256 / blake2b /
+    // evalMQnocst). The C objects therefore go into the C++ archive: one library, no link order.
+    let mut c_objs = Vec::new();
     for (cpp, empty, _, lib) in sets {
         if empty {
             continue;
@@ -288,6 +305,19 @@ fn build_main() {
             b.flag(format!("/FI{}", hdr.display()));
         } else {
             b.flag("-include").flag(hdr.to_str().unwrap());
+        }
+        if !cpp {
+            // The flags link_shared would add (see there), then objects only.
+            if !b.get_compiler().is_like_msvc() {
+                b.flag("-fwrapv");
+            } else if b.get_compiler().is_like_clang_cl() {
+                b.flag("/clang:-fwrapv");
+            }
+            c_objs = b.cargo_metadata(false).compile_intermediates();
+            continue;
+        }
+        for o in &c_objs {
+            b.object(o);
         }
         link_shared(&mut b, lib, cpp);
     }

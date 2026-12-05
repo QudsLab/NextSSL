@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1034 distinct, in 643 crates)
+## 1. Patches (1037 distinct, in 643 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -10172,6 +10172,45 @@ x86-64 inline assembly (division by 31) replaced by the C division of compat/nex
 ```diff
 - #define div31_r(x,rr)
 + #define ns_unused_div31_r(x,rr)
+```
+
+### mangle
+
+Crates: 4hfe
+
+File: `upstream/*/useshort.cpp` (1 occurrence(s))
+
+HFE-test.cpp defines shortplaintext/shortciphertext with array parameters, which MSVC (and clang-cl) mangle as const pointers; these declarations use plain pointers, so on Windows the call names another symbol (LNK2019). Array syntax gives the same type and the matching mangled name; no code changes.
+
+```diff
+- extern int shortplaintext(unsigned char *,unsigned long long *,
++ extern int shortplaintext(unsigned char [],unsigned long long *,
+```
+
+### mangle
+
+Crates: 4hfe
+
+File: `upstream/*/useshort.cpp` (1 occurrence(s))
+
+(as above)
+
+```diff
+- extern int shortciphertext(unsigned char *,unsigned long long *,
++ extern int shortciphertext(unsigned char [],unsigned long long *,
+```
+
+### mangle
+
+Crates: 4hfe
+
+File: `upstream/*/useshort.cpp` (2 occurrence(s))
+
+(as above)
+
+```diff
+- const unsigned char *,unsigned long long,const unsigned char *,unsigned long long);
++ const unsigned char [],unsigned long long,const unsigned char [],unsigned long long);
 ```
 
 ### kindi-decrypt-marker-bound

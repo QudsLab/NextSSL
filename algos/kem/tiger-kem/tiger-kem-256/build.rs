@@ -20,6 +20,11 @@ const PREFIX: &str = "nextssl__tiger_kem_256__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
+    // K&R-era upstreams. gnu17 is the dialect these sources were written against.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-std=gnu17");
+    }
     b.warnings(false).opt_level(2);
     // params.h selects the parameter set by TIGER_MODE (1 = TIGER128, 3 = TIGER192, 5 = TIGER256); upstream's Makefile passes it.
     b.define("TIGER_MODE", Some("5"));

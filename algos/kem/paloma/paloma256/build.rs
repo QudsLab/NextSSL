@@ -36,6 +36,11 @@ fn base() -> cc::Build {
         // cl.exe merges C tentative definitions (common symbols); clang-cl defaults to -fno-common.
         b.flag("/clang:-fcommon");
     }
+    // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
+    // K&R-era upstreams. gnu17 is the dialect these sources were written against.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-std=gnu17");
+    }
     b.warnings(false).opt_level(2);
     // api.h/params.h select the parameter set by PALOMA_MODE (1 = PALOMA128, 3 = PALOMA192, 5 = PALOMA256); upstream CMake passes it.
     b.define("PALOMA_MODE", Some("5"));

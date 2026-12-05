@@ -7,6 +7,12 @@
 #include <cstdlib>
 #include <stdlib.h>
 #include <cstring>
+/* Off x86 the intrinsics come from SIMDe, which includes <cmath>. The symbol-prefix header (force-included after this
+ * file) renames the upstream's own sqrt() overloads, which would break <cmath>'s `using ::sqrt`: parse both first. */
+#if !defined(__x86_64__) && !defined(__i386__) && !defined(_M_X64) && !defined(_M_IX86)
+#include <cmath>
+#include <emmintrin.h>
+#endif
 #define nextssl_crand nextssl__3icp__nextssl_crand
 extern "C" int nextssl_crand(void);
 #define rand nextssl_crand

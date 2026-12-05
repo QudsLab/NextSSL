@@ -5,6 +5,8 @@
 #ifndef NS_NTL_CONFIG_WRAP
 #define NS_NTL_CONFIG_WRAP
 #include "../../upstream/include/NTL/config.h"
+/* NTL's global-namespace names get the nextssl__ prefix (symbol rule; generated list) */
+#include "nextssl_ntl_rename.h"
 #undef NTL_GMP_LIP
 #ifdef _MSC_VER
 #undef NTL_TLS_HACK

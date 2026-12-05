@@ -11,6 +11,11 @@ const PREFIX: &str = "nextssl__morus1280256v2__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
+    // K&R-era upstreams. gnu17 is the dialect these sources were written against.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-std=gnu17");
+    }
     b.warnings(false).opt_level(2);
     // The reference code writes C89-style non-static inline functions (void inline f(...)) that C99 rules do not emit as external definitions; GNU89 rules do.
     if !b.get_compiler().is_like_msvc() {

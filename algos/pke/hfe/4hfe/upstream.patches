@@ -23,3 +23,21 @@ file: upstream/ref/conversion.h
 count: 1
 find: #define div31_r(x,rr)
 replace: #define ns_unused_div31_r(x,rr)
+patch: mangle
+why: HFE-test.cpp defines shortplaintext/shortciphertext with array parameters, which MSVC (and clang-cl) mangle as const pointers; these declarations use plain pointers, so on Windows the call names another symbol (LNK2019). Array syntax gives the same type and the matching mangled name; no code changes.
+file: upstream/ref/useshort.cpp
+count: 1
+find: extern int shortplaintext(unsigned char *,unsigned long long *,
+replace: extern int shortplaintext(unsigned char [],unsigned long long *,
+patch: mangle
+why: (as above)
+file: upstream/ref/useshort.cpp
+count: 1
+find: extern int shortciphertext(unsigned char *,unsigned long long *,
+replace: extern int shortciphertext(unsigned char [],unsigned long long *,
+patch: mangle
+why: (as above)
+file: upstream/ref/useshort.cpp
+count: 2
+find: const unsigned char *,unsigned long long,const unsigned char *,unsigned long long);
+replace: const unsigned char [],unsigned long long,const unsigned char [],unsigned long long);

@@ -193,7 +193,7 @@ impl Sign for S {
         if sig.len() < SIG_MIN || sig.len() > SIG_MAX {
             return Err(len_err("sig", sig.len(), SIG_MIN, SIG_MAX));
         }
-        if sig.len() < MSG_AT {
+        if sig.len().checked_sub(MSG_AT).is_none() {
             return Err(len_err("sig", sig.len(), MSG_AT, SIG_MAX));
         }
         let mut sm = Vec::with_capacity(sig.len() + msg.len());

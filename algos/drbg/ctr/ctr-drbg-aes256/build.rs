@@ -9,6 +9,8 @@ use std::path::PathBuf;
 
 const SOURCES: &[&str] = &[
     "upstream/library/aes.c",
+    // aarch64: aes.c calls the Armv8 crypto-extension path (empty translation unit elsewhere).
+    "upstream/library/aesce.c",
     "upstream/library/aesni.c",
     "upstream/library/ctr_drbg.c",
     "upstream/library/platform_util.c",

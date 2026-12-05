@@ -63,8 +63,24 @@ fn base(cpp: bool) -> cc::Build {
         std::env::var_os("DEP_NEXTSSL_OSSL_MIN_INCLUDE")
             .expect("DEP_NEXTSSL_OSSL_MIN_INCLUDE (nextssl-ossl-min dependency)"),
     );
-    // wasm32 only: the upstream includes <x86intrin.h> but uses no intrinsic in the compiled configuration.
-    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
+    // nextssl-ossl-min renames every OpenSSL name to nextssl_ossl_*; forced in front so code that declares an
+    // OpenSSL function itself (without its header) uses the renamed name too.
+    {
+        let rename =
+            std::path::PathBuf::from(std::env::var_os("DEP_NEXTSSL_OSSL_MIN_INCLUDE").unwrap())
+                .join("openssl")
+                .join("nextssl_ossl_rename.h");
+        if b.get_compiler().is_like_msvc() {
+            b.flag(format!("/FI{}", rename.display()));
+        } else {
+            b.flag("-include").flag(rename.to_str().unwrap());
+        }
+    }
+    // Off x86 (wasm32, aarch64): the upstream includes <x86intrin.h> but uses no intrinsic in the compiled configuration.
+    if !matches!(
+        std::env::var("CARGO_CFG_TARGET_ARCH").as_deref(),
+        Ok("x86_64") | Ok("x86")
+    ) {
         b.include("compat-wasm");
     }
     for i in INCLUDES {

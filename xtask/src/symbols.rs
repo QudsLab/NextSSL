@@ -119,6 +119,28 @@ fn is_runtime_symbol(n: &str) -> bool {
         )
 }
 
+/// A C++ name (Itanium-mangled) that names a NextSSL namespace or class in any component
+/// (`_ZTIN12nextssl__NTL..`, `_Z18nextssl__ntl_gadd..`, std::thread state over a `nextssl__NTL` type)
+/// is private to NextSSL: no other program defines an entity inside those names. Shared C++ crates
+/// (nextssl-ntl) are renamed this way instead of with a flat prefix.
+fn cxx_nextssl_component(n: &str) -> bool {
+    if !n.starts_with("_Z") {
+        return false;
+    }
+    let b = n.as_bytes();
+    n.match_indices("nextssl_").any(|(i, _)| {
+        // the component must be length-prefixed: digits right before it, and the length must cover it
+        let mut j = i;
+        while j > 0 && b[j - 1].is_ascii_digit() {
+            j -= 1;
+        }
+        j < i
+            && n[j..i]
+                .parse::<usize>()
+                .is_ok_and(|len| len >= "nextssl_".len() && i + len <= n.len())
+    })
+}
+
 /// Pure rule for the cdylib export table. Returns the offending names.
 pub fn bad_exports(exports: &[Sym]) -> Vec<String> {
     exports
@@ -251,7 +273,7 @@ pub fn bad_staticlib(
         } else if is_rust_member(member) && SYSROOT_CRATES.contains(&krate) {
             true
         } else {
-            is_runtime_symbol(n) || n.starts_with("nextssl_")
+            is_runtime_symbol(n) || n.starts_with("nextssl_") || cxx_nextssl_component(n)
         };
         if !ok {
             bad.push(format!("{n}  (in {member})"));
@@ -564,6 +586,19 @@ mod tests {
             },
             kind,
         }
+    }
+
+    #[test]
+    fn cxx_nextssl_component_names() {
+        assert!(cxx_nextssl_component(
+            "_ZTIN12nextssl__NTL15details_pthread4NodeE"
+        ));
+        assert!(cxx_nextssl_component(
+            "_Z18nextssl__ntl_g2logP17_ntl_gbigint_body"
+        ));
+        assert!(!cxx_nextssl_component("_Z10_ntl_g2logP17_ntl_gbigint_body"));
+        assert!(!cxx_nextssl_component("nextssl_plain"));
+        assert!(!cxx_nextssl_component("_Z3fooPKcnextssl_x"));
     }
 
     #[test]

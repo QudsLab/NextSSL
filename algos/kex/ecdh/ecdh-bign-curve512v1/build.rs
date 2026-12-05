@@ -1,6 +1,6 @@
 //! Generated wiring. Compiles the verbatim upstream sources in two passes: pass 1 finds every
 //! global symbol the code defines (C++ free functions by their plain name), pass 2 force-includes a
-//! header that renames each of them to `nextssl__libecc_ecdh_bign_curve512v1__<name>` (no two upstreams can collide).
+//! header that renames each of them to `nextssl__ecdh_bign_curve512v1__<name>` (no two upstreams can collide).
 //! C and C++ sources are built separately (cc `.cpp(true)` only for the C++ set).
 //! `NEXTSSL_C_SANITIZE=1` adds ASan/UBSan(trap).
 use std::collections::BTreeSet;
@@ -54,7 +54,7 @@ const DEFINES: &[(&str, &str)] = &[
     ("WITH_ECCCDH", ""),
     ("NS_CURVE", "BIGN512V1"),
 ];
-const PREFIX: &str = "nextssl__libecc_ecdh_bign_curve512v1__";
+const PREFIX: &str = "nextssl__ecdh_bign_curve512v1__";
 
 fn base(cpp: bool) -> cc::Build {
     let mut b = cc::Build::new();

@@ -73,8 +73,11 @@ fn base(cpp: bool) -> cc::Build {
     if cpp {
         b.cpp(true);
     }
-    // wasm32 only: the upstream includes <immintrin.h> but uses no intrinsic in the compiled configuration.
-    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
+    // Off x86 (wasm32, aarch64): the upstream includes <immintrin.h> but uses no intrinsic in the compiled configuration.
+    if !matches!(
+        std::env::var("CARGO_CFG_TARGET_ARCH").as_deref(),
+        Ok("x86_64") | Ok("x86")
+    ) {
         b.include("compat-wasm");
     }
     // NS-FIX crt-stdio: UCRT stdio is declared, not defined inline, so it is not renamed with the upstream symbols.

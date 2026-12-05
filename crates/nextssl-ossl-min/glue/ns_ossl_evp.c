@@ -946,6 +946,7 @@ unsigned char *EVP_Q_mac(OSSL_LIB_CTX *libctx, const char *name, const char *pro
 /* verbatim 4.0 function (macro-renamed to ossl4_SHA3_squeeze by build.rs): five arguments */
 void SHA3_squeeze(uint64_t A[5][5], unsigned char *out, size_t len, size_t r, int next);
 #undef SHA3_squeeze
+#define SHA3_squeeze nextssl_ossl_SHA3_squeeze /* NextSSL symbol prefix (include/openssl/nextssl_ossl_rename.h) */
 void SHA3_squeeze(uint64_t A[5][5], unsigned char *out, size_t len, size_t r)
 {
     ossl4_SHA3_squeeze(A, out, len, r, 0);

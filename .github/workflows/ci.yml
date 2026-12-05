@@ -167,6 +167,13 @@ jobs:
           - { layer: miri, env: NEXTSSL_MIRI=1, part: '', parts: '' }
           - { layer: fuzz-smoke, env: NEXTSSL_FUZZ_SECS=30, part: '', parts: '' }
     steps:
+      # The catalog's release builds with sanitizers outgrow the runner's free disk (run 47370651978,
+      # fuzz-smoke: "No space left on device"). Drop preinstalled SDKs no layer uses.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift
+          df -h /
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4
       - name: Layer cache reference

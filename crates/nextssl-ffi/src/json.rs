@@ -242,8 +242,15 @@ mod tests {
 
     #[test]
     fn every_kind_has_ops() {
+        // Kinds without a C ABI entry point yet (Rust root API only); every other kind must list its ops.
+        const ROOT_ONLY: &[Kind] = &[Kind::AeadNsec];
         for k in Kind::ALL {
-            assert!(!ops_for(k).is_empty(), "{}", k.as_str());
+            assert_eq!(
+                ops_for(k).is_empty(),
+                ROOT_ONLY.contains(&k),
+                "{}",
+                k.as_str()
+            );
         }
     }
 }

@@ -276,6 +276,10 @@ fn build_main() {
         writeln!(f, "#define {s} {PREFIX}{s}").unwrap();
     }
     drop(f);
+    // GNU ld scans static archives once, left to right, and the C and C++ sets of this crate call
+    // each other (CI run 47370651978, arm64 lib tests: undefined crypto_hash_sha256 / blake2b /
+    // evalMQnocst). The C objects therefore go into the C++ archive: one library, no link order.
+    let mut c_objs = Vec::new();
     for (cpp, empty, _, lib) in sets {
         if empty {
             continue;
@@ -297,6 +301,19 @@ fn build_main() {
             } else {
                 b.flag("-include").flag(h.to_str().unwrap());
             }
+        }
+        if !cpp {
+            // The flags link_shared would add (see there), then objects only.
+            if !b.get_compiler().is_like_msvc() {
+                b.flag("-fwrapv");
+            } else if b.get_compiler().is_like_clang_cl() {
+                b.flag("/clang:-fwrapv");
+            }
+            c_objs = b.cargo_metadata(false).compile_intermediates();
+            continue;
+        }
+        for o in &c_objs {
+            b.object(o);
         }
         link_shared(&mut b, lib, cpp);
     }

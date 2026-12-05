@@ -53,6 +53,11 @@ fn base() -> cc::Build {
     // Static library: without FAEST_STATIC faest_defines.h marks the API __declspec(dllimport) on
     // Windows and the MSVC link fails.
     b.define("FAEST_STATIC", None);
+    // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
+    // K&R-era upstreams. gnu17 is the dialect these sources were written against.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-std=gnu17");
+    }
     b.warnings(false).opt_level(2);
 
     // Force-included preamble: scheme macros upstream's own build passes on the command line, plus (MSVC only) a no-op

@@ -37,6 +37,11 @@ fn base() -> cc::Build {
     if b.get_compiler().is_like_msvc() {
         b.include("compat/msvc");
     }
+    // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
+    // K&R-era upstreams. gnu17 is the dialect these sources were written against.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-std=gnu17");
+    }
     b.warnings(false).opt_level(2);
 
     // Force-included preamble: scheme macros upstream's own build passes on the command line, plus (MSVC only) a no-op
@@ -59,9 +64,11 @@ fn base() -> cc::Build {
         b.include(up(i));
     }
     for s in SOURCES {
-        // wasm32 only: util.c holds only benchmark helpers (x86 rdtsc asm), which nothing calls.
-        if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32")
-            && s.ends_with("util.c")
+        // Off x86 (wasm32, aarch64): util.c holds only benchmark helpers (x86 rdtsc asm), which nothing calls.
+        if !matches!(
+            std::env::var("CARGO_CFG_TARGET_ARCH").as_deref(),
+            Ok("x86_64") | Ok("x86")
+        ) && s.ends_with("util.c")
         {
             continue;
         }

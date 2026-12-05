@@ -30,9 +30,17 @@ fn base() -> cc::Build {
     if b.get_compiler().is_like_msvc() {
         b.include("compat/msvc");
     }
+    // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
+    // K&R-era upstreams. gnu17 is the dialect these sources were written against.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-std=gnu17");
+    }
     b.warnings(false).opt_level(2);
-    // wasm32 only: the upstream includes <immintrin.h>; its AVX2 code is switched off (FALCON_AVX2).
-    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
+    // Off x86 (wasm32, aarch64): the upstream includes <immintrin.h>; its AVX2 code is switched off (FALCON_AVX2).
+    if !matches!(
+        std::env::var("CARGO_CFG_TARGET_ARCH").as_deref(),
+        Ok("x86_64") | Ok("x86")
+    ) {
         b.include("compat-wasm");
     }
     for i in INCLUDES {

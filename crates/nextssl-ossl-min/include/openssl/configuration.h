@@ -68,4 +68,7 @@ extern "C" {
 }
 #endif
 
+/* NextSSL: every OpenSSL external name of this subset is renamed nextssl_ossl_* (symbol rule; generated list). */
+#include <openssl/nextssl_ossl_rename.h>
+
 #endif /* OPENSSL_CONFIGURATION_H */

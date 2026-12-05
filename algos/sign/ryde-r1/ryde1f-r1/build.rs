@@ -83,8 +83,11 @@ fn base() -> cc::Build {
             b.flag("-include").flag(h.to_str().unwrap());
         }
     }
-    // wasm32 only: the upstream includes <immintrin.h> but uses no intrinsic in the compiled configuration.
-    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
+    // Off x86 (wasm32, aarch64): the upstream includes <immintrin.h> but uses no intrinsic in the compiled configuration.
+    if !matches!(
+        std::env::var("CARGO_CFG_TARGET_ARCH").as_deref(),
+        Ok("x86_64") | Ok("x86")
+    ) {
         b.include("compat-wasm");
     }
     // NS-FIX bsr: highest-set-bit macro of the patched upstream.

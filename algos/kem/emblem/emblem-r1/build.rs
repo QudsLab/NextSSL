@@ -56,6 +56,19 @@ fn base() -> cc::Build {
         std::env::var_os("DEP_NEXTSSL_OSSL_MIN_INCLUDE")
             .expect("DEP_NEXTSSL_OSSL_MIN_INCLUDE (nextssl-ossl-min dependency)"),
     );
+    // nextssl-ossl-min renames every OpenSSL name to nextssl_ossl_*; forced in front so code that declares an
+    // OpenSSL function itself (without its header) uses the renamed name too.
+    {
+        let rename =
+            std::path::PathBuf::from(std::env::var_os("DEP_NEXTSSL_OSSL_MIN_INCLUDE").unwrap())
+                .join("openssl")
+                .join("nextssl_ossl_rename.h");
+        if b.get_compiler().is_like_msvc() {
+            b.flag(format!("/FI{}", rename.display()));
+        } else {
+            b.flag("-include").flag(rename.to_str().unwrap());
+        }
+    }
     // The upstream includes x86 intrinsic headers. Off x86 (wasm32, aarch64) they come from SIMDe
     // (third_party/simde/x86-shim, portable C); x86 targets use the compiler's own headers.
     if !matches!(
