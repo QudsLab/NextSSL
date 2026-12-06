@@ -462,19 +462,23 @@ def clippy_env(cargo):
 MEM_LIMIT = [0]  # bytes of address space per test process (--mem-limit-gb), 0 = none
 
 
-def _limit_memory():
-    import resource
-    resource.setrlimit(resource.RLIMIT_AS, (MEM_LIMIT[0], MEM_LIMIT[0]))
+def _limit_memory(limit):
+    def apply():
+        import resource
+        resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
+    return apply
 
 
-def run_proc(cmd, cwd, env, timeout):
-    """Run one process; returns (rc, output, seconds, timed_out). Kills the whole process group on timeout."""
+def run_proc(cmd, cwd, env, timeout, mem_limit=None):
+    """Run one process; returns (rc, output, seconds, timed_out). Kills the whole process group on timeout.
+    mem_limit: bytes of address space for this process (Linux/macOS), None = MEM_LIMIT."""
     t0 = time.time()
     kw = {}
     if os.name == 'posix':
         kw['start_new_session'] = True
-        if MEM_LIMIT[0]:
-            kw['preexec_fn'] = _limit_memory
+        mem = MEM_LIMIT[0] if mem_limit is None else mem_limit
+        if mem:
+            kw['preexec_fn'] = _limit_memory(mem)
     else:
         kw['creationflags'] = subprocess.CREATE_NEW_PROCESS_GROUP
     try:
@@ -685,6 +689,10 @@ def main():
     ap.add_argument('--mem-limit-gb', type=float, default=0,
                     help='Linux/macOS: address-space limit per test process; a test above it fails alone '
                          'instead of exhausting the runner (CI runners died in run 47570503869). Not with ASan.')
+    ap.add_argument('--crate-mem-limit-gb', action='append', default=[], metavar='CRATE=GB',
+                    help='a different --mem-limit-gb for every test of one crate (an upstream that needs more, '
+                         'e.g. preon192 allocates 6 GiB of dense R1CS); such tests also run in the one-at-a-time '
+                         'heavy lane, so only one of them runs at once; may be repeated')
     ap.add_argument('--heavy-secs', type=float, default=0,
                     help='tests whose known time (weights file) is at least this run one at a time, beside '
                          'the lighter ones; 0 = no such rule')
@@ -716,6 +724,15 @@ def main():
         if not crate or not secs.isdigit():
             ap.error(f'--crate-timeout {item!r}: expected CRATE=SECONDS')
         limits[crate] = int(secs)
+    mem_limits = {}
+    for item in a.crate_mem_limit_gb:
+        crate, _, gb = item.partition('=')
+        try:
+            mem_limits[crate] = int(float(gb) * (1 << 30))
+        except ValueError:
+            ap.error(f'--crate-mem-limit-gb {item!r}: expected CRATE=GB')
+        if not crate or mem_limits[crate] <= 0:
+            ap.error(f'--crate-mem-limit-gb {item!r}: expected CRATE=GB')
     umbrella = '--workspace' in args
     excluded = {args[i + 1] for i, x in enumerate(args[:-1]) if x == '--exclude'}
     rest = []
@@ -937,7 +954,7 @@ def main():
         full = limit = limit_of(b['crate'], name)
         if deadline is not None:
             limit = max(1, min(limit, int(deadline - time.time())))
-        rc, out, secs, timed_out = run_proc(cmd, b['dir'], env, limit)
+        rc, out, secs, timed_out = run_proc(cmd, b['dir'], env, limit, mem_limits.get(b['crate']))
         if timed_out and limit < full:
             # Cut short by the deadline, not a hang of its own.
             with lock:
@@ -971,11 +988,13 @@ def main():
 
     # Heavy tests (known time >= --heavy-secs) run one after another on one worker while the other
     # workers take the light ones: four heavy tests at once exhausted the runner's memory.
-    heavy = [j for j in jobs if a.heavy_secs and test_w.get((j[0]['crate'], j[1]), 0.0) >= a.heavy_secs]
+    heavy = [j for j in jobs if (a.heavy_secs and test_w.get((j[0]['crate'], j[1]), 0.0) >= a.heavy_secs)
+             or j[0]['crate'] in mem_limits]
     hset = {id(j) for j in heavy}
     light = [j for j in jobs if id(j) not in hset]
     if heavy:
-        print(f'[testrun] {len(heavy)} heavy test(s) (known time >= {a.heavy_secs:g} s) run one at a time',
+        print(f'[testrun] {len(heavy)} heavy test(s) (known time >= {a.heavy_secs:g} s or own memory limit) '
+              'run one at a time',
               flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as ex:
         h = ex.submit(lambda: [one(j) for j in heavy]) if heavy and a.jobs > 1 else None

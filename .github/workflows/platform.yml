@@ -180,8 +180,18 @@ jobs:
           if [ "$SHARD" = c ]; then SEL="--select catalog"; else SEL="--shard $SHARD/${{ inputs.nshards }} --select ${{ inputs.select }}"; fi
           # Linux: 4 GB of address space per test (4 tests at once on a 16 GB runner), so a test that
           # runs away fails alone instead of killing the runner (run 47570503869: 3 runners lost).
-          MEM=""; if [ "$RUNNER_OS" = Linux ]; then MEM="--mem-limit-gb 4"; fi
-          python tools/testrun.py --out test-report --timings --clippy $SEL $RESULT_FLAGS $MEM --heavy-secs 60 \
+          # preon192a/b/c: the reference r1cs_init allocates 3 x 8192 x 8192 x 32 bytes = 6 GiB of dense
+          # matrices (7.02 GB peak measured on Windows); 9 GB for them, run one at a time (heavy lane).
+          MEM=""; if [ "$RUNNER_OS" = Linux ]; then MEM="--mem-limit-gb 4"
+            for v in a b c; do MEM="$MEM --crate-mem-limit-gb nextssl-algo-preon192$v=9"; done; fi
+          # Tests that need more than the 600 s limit on a runner (run 47634955177): the XMSS 2^16-leaf
+          # trees (280-590 s per test, at the limit), gui-448 and gravitysphincs l/m (killed at 600 s).
+          SLOW=""
+          for c in xmss-sha2-16-192 xmss-sha2-16-256 xmss-sha2-16-512 xmss-shake-16-256 xmss-shake-16-512 \
+                   xmss-shake256-16-192 xmss-shake256-16-256 gui-448 gravitysphincsl gravitysphincsm; do
+            SLOW="$SLOW --crate-timeout nextssl-algo-$c=1800"
+          done
+          python tools/testrun.py --out test-report --timings --clippy $SEL $RESULT_FLAGS $MEM $SLOW --heavy-secs 60 \
             --umbrella-features nextssl-registry/copyleft,nextssl-registry/all-heavy \
             --timeout 600 --timeout-factor ${{ inputs.timeout_factor }} --min-timeout ${{ inputs.min_timeout }} \
             --crate-timeout nextssl-registry=3600 --deadline $(( ${{ inputs.deadline }} * 60 )) \

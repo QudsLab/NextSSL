@@ -279,6 +279,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "2^20-leaf tree per keygen and per sign (reference xmss_core.c): the 2^16 sets took 280-590 s per test on a CI runner (run 47634955177), 2^20 is 16x that; run with --ignored (hours)"]
     fn roundtrip_state_and_rejects() {
         let a = new(&Params::new()).unwrap();
         let (pk, mut sk) = a.keygen(&mut rng()).unwrap();
@@ -317,6 +318,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "2^20-leaf tree per keygen and per sign (reference xmss_core.c): the 2^16 sets took 280-590 s per test on a CI runner (run 47634955177), 2^20 is 16x that; run with --ignored (hours)"]
     fn exhausted_key_and_seed_keygen() {
         let a = new(&Params::new()).unwrap();
         let seed = Seed::from_bytes(&[7u8; SEED], Len::fixed(SEED)).unwrap();
@@ -325,6 +327,45 @@ mod tests {
         assert_eq!(pk1.as_bytes(), pk2.as_bytes());
         // Craft a key state whose index is the last unusable value: exhausted before persist is called.
         let mut raw = sk1.as_bytes().to_vec();
+        for (i, b) in MAX.to_be_bytes()[8 - IDX_BYTES.min(8)..].iter().enumerate() {
+            raw[IDX_OFF + i] = *b;
+        }
+        let mut dead = StatefulKey::from_bytes(&raw, Len::fixed(SK)).unwrap();
+        assert_eq!(a.remaining(&dead).unwrap(), 0);
+        let mut called = false;
+        let mut p = |_: &[u8]| -> Result<()> {
+            called = true;
+            Ok(())
+        };
+        assert!(matches!(
+            a.sign(&mut dead, b"m", &mut p),
+            Err(Error::KeyExhausted)
+        ));
+        assert!(!called);
+        let bad_seed = Seed::from_bytes(&[7u8; SEED - 1], Len::fixed(SEED - 1)).unwrap();
+        assert!(a.keygen_from_seed(&bad_seed).is_err());
+    }
+
+    /// The checks that need no tree: lengths, foreign or forged keys and signatures, exhausted state,
+    /// bad seed. Runs in CI; the full keygen/sign tests above are ignored (2^20-leaf trees).
+    #[test]
+    fn rejects_without_keygen() {
+        let a = new(&Params::new()).unwrap();
+        let mut pkb = vec![0u8; PK];
+        pkb[..4].copy_from_slice(&oid_prefix());
+        let pk = PublicKey::from_vec(pkb.clone(), Len::fixed(PK)).unwrap();
+        let short = Signature::from_vec(vec![0; SIG - 1], Len::fixed(SIG - 1)).unwrap();
+        assert!(matches!(
+            a.verify(&pk, b"m", &short),
+            Err(Error::InvalidLength { .. })
+        ));
+        let forged = Signature::from_vec(vec![0; SIG], Len::fixed(SIG)).unwrap();
+        assert!(!a.verify(&pk, b"m", &forged).unwrap());
+        pkb[3] ^= 0xFF;
+        let foreign = PublicKey::from_vec(pkb, Len::fixed(PK)).unwrap();
+        assert!(a.verify(&foreign, b"m", &forged).is_err());
+        let mut raw = vec![0u8; SK];
+        raw[..4].copy_from_slice(&oid_prefix());
         for (i, b) in MAX.to_be_bytes()[8 - IDX_BYTES.min(8)..].iter().enumerate() {
             raw[IDX_OFF + i] = *b;
         }

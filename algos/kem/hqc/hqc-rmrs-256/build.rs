@@ -31,6 +31,13 @@ fn base() -> cc::Build {
     if !b.get_compiler().is_like_msvc() {
         b.flag("-fsigned-char");
     }
+    // gf2x.c and vector.c read uint64_t arrays through __m256i pointers (and back); with GCC's
+    // strict-aliasing optimisation at -O2 the decapsulation fails on Linux (CI run 47634955177; a
+    // harness gave dec -1 at -O2 and the right secret with -O2 -fno-strict-aliasing or -O1).
+    // clang-cl already compiles without strict aliasing, so the MSVC objects are unchanged.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-fno-strict-aliasing");
+    }
     // The upstream uses C99 variable-length arrays (and GNU C), which cl.exe cannot compile. On MSVC
     // targets it is compiled with clang-cl instead: same ABI and object format, linked by link.exe.
     if b.get_compiler().is_like_msvc() {

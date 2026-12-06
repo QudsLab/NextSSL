@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1113 distinct, in 704 crates)
+## 1. Patches (1114 distinct, in 707 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -9860,6 +9860,19 @@ matrix_ff2.c has a Windows-only branch (#if defined(_WIN32)) that reads M->rows,
 ```diff
 - if (!(M->v = _aligned_malloc(M->stride * M->rows, ALIGNMENT)))
 + if (!(M->v = _aligned_malloc(M->stride * M->nrows, ALIGNMENT)))
+```
+
+### paloma-perm-seed-overflow
+
+Crates: paloma128, paloma192, paloma256
+
+File: `upstream/*/src/keygen.c` (1 occurrence(s))
+
+GetScrambledCode() fills its permutation seed with randbitgen(r, n): n/64 words (61 for n = 3904, up to 103) into `u64 r[4]`, so 57+ words land past r on the stack (over P and HPmat). The matrix is then corrupt, never reaches full rank and the keygen loop never ends (CI run 47634955177: entropy exhausted or killed at 600 s). The words go to a buffer of MAXN/64 + 1 words and the first four are the seed: the same randomness is drawn in the same order and r gets the same four words as before; only the stack overflow is gone.
+
+```diff
+-         randbitgen(r,n);
++         { u64 r_full[MAXN / 64 + 1] = {0}; randbitgen(r_full, n); for (int k = 0; k < 4; k++) r[k] = r_full[k]; } /* nextssl: see upstream.patches */
 ```
 
 ### xkcp-no-misaligned-accesses
