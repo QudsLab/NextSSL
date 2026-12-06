@@ -123,20 +123,18 @@ mod tests {
     #[test]
     fn roundtrip_and_lengths() {
         let c = new(&Params::new()).unwrap();
-        #[allow(clippy::single_element_loop)]
-        for kl in [16] {
-            let kb: Vec<u8> = (0..kl as u8)
-                .map(|i| i.wrapping_mul(13).wrapping_add(1))
-                .collect();
-            let k = c.keyed(&key(&kb)).unwrap();
-            let orig: Vec<u8> = (0..BLOCK_LEN as u8).collect();
-            let mut b = orig.clone();
-            k.encrypt_block(&mut b).unwrap();
-            assert_ne!(b, orig);
-            k.decrypt_block(&mut b).unwrap();
-            assert_eq!(b, orig);
-            assert!(k.encrypt_block(&mut [0u8; BLOCK_LEN + 1]).is_err());
-        }
+        let kl = 16;
+        let kb: Vec<u8> = (0..kl as u8)
+            .map(|i| i.wrapping_mul(13).wrapping_add(1))
+            .collect();
+        let k = c.keyed(&key(&kb)).unwrap();
+        let orig: Vec<u8> = (0..BLOCK_LEN as u8).collect();
+        let mut b = orig.clone();
+        k.encrypt_block(&mut b).unwrap();
+        assert_ne!(b, orig);
+        k.decrypt_block(&mut b).unwrap();
+        assert_eq!(b, orig);
+        assert!(k.encrypt_block(&mut [0u8; BLOCK_LEN + 1]).is_err());
         assert!(c.keyed(&key(&[1u8; 15])).is_err());
         assert!(c.keyed(&key(&[1u8; 17])).is_err());
     }

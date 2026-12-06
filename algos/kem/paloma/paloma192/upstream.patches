@@ -5,3 +5,12 @@ file: upstream/PALOMA192/src/keygen.c
 count: 1
 find:         randbitgen(r,n);
 replace:         { u64 r_full[MAXN / 64 + 1] = {0}; randbitgen(r_full, n); for (int k = 0; k < 4; k++) r[k] = r_full[k]; } /* nextssl: see upstream.patches */
+patch: paloma-perm-retry-entropy-failure
+why: GetScrambledCode() retries until the scrambled matrix is full rank, drawing a new permutation seed each time.
+why: When the entropy source fails, randombytes() zero-fills (shim) and every retry gets the same seed, so a
+why: failing seed loops forever (keygen with a 1-byte entropy source hung; CI run 47646436901). The loop now ends
+why: once the entropy source has failed; the glue then reports the failure and discards the half-built key.
+file: upstream/PALOMA192/src/keygen.c
+count: 1
+find:         GenRandPermMat(P, n, r);
+replace:         { extern int nextssl__paloma192__rng_failed(void); if (nextssl__paloma192__rng_failed()) return; } GenRandPermMat(P, n, r); /* nextssl: see upstream.patches */

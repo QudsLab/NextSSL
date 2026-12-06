@@ -86,7 +86,7 @@ pub use gfb254_m32::{GFb127, GFb254};
 #[inline(always)]
 pub(crate) fn addcarry_u32(x: u32, y: u32, c: u8) -> (u32, u8) {
     use core::arch::x86::_addcarry_u32;
-    unsafe {
+    {
         let mut d = 0u32;
         let cc = _addcarry_u32(c, x, y, &mut d);
         (d, cc)
@@ -109,7 +109,7 @@ pub(crate) const fn addcarry_u32(x: u32, y: u32, c: u8) -> (u32, u8) {
 #[inline(always)]
 pub(crate) fn subborrow_u32(x: u32, y: u32, c: u8) -> (u32, u8) {
     use core::arch::x86::_subborrow_u32;
-    unsafe {
+    {
         let mut d = 0u32;
         let cc = _subborrow_u32(c, x, y, &mut d);
         (d, cc)

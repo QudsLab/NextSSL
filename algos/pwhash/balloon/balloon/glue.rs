@@ -128,7 +128,6 @@ pub fn new(params: &Params) -> Result<Box<dyn PwHash>> {
 }
 
 #[cfg(test)]
-#[allow(clippy::single_element_loop)]
 mod tests {
     use super::*;
     use serde_json::Value as J;
@@ -174,33 +173,32 @@ mod tests {
     #[test]
     fn known_answers() {
         let (mut ran, mut skipped) = (0usize, 0usize);
-        for file in ["balloon-hash-tests.json"] {
-            let doc = load(file);
-            assert_eq!(doc["algorithm"], "balloon");
-            for v in doc["vectors"].as_array().unwrap() {
-                let id = v["id"].as_str().unwrap();
-                if skip_heavy(v) {
-                    skipped += 1;
-                    continue;
-                }
-                let pw = unhex(v["password_hex"].as_str().unwrap());
-                let salt = unhex(v["salt_hex"].as_str().unwrap());
-                let want = unhex(v["out_hex"].as_str().unwrap());
-                let h = inst(v);
-                let mut got = vec![0u8; want.len()];
-                h.derive(&pw, &salt, &mut got).unwrap();
-                assert_eq!(got, want, "{id}");
-                // PHC round trip through the same parameters.
-                let phc = h.hash(&pw, &salt).unwrap();
-                assert!(h.verify(&pw, &phc).unwrap(), "{id} verify");
-                let mut wrong = pw.clone();
-                wrong.push(b'x');
-                assert!(!h.verify(&wrong, &phc).unwrap(), "{id} wrong password");
-                if let Some(expect) = v["phc"].as_str() {
-                    assert_eq!(phc, expect, "{id} phc");
-                }
-                ran += 1;
+        let file = "balloon-hash-tests.json";
+        let doc = load(file);
+        assert_eq!(doc["algorithm"], "balloon");
+        for v in doc["vectors"].as_array().unwrap() {
+            let id = v["id"].as_str().unwrap();
+            if skip_heavy(v) {
+                skipped += 1;
+                continue;
             }
+            let pw = unhex(v["password_hex"].as_str().unwrap());
+            let salt = unhex(v["salt_hex"].as_str().unwrap());
+            let want = unhex(v["out_hex"].as_str().unwrap());
+            let h = inst(v);
+            let mut got = vec![0u8; want.len()];
+            h.derive(&pw, &salt, &mut got).unwrap();
+            assert_eq!(got, want, "{id}");
+            // PHC round trip through the same parameters.
+            let phc = h.hash(&pw, &salt).unwrap();
+            assert!(h.verify(&pw, &phc).unwrap(), "{id} verify");
+            let mut wrong = pw.clone();
+            wrong.push(b'x');
+            assert!(!h.verify(&wrong, &phc).unwrap(), "{id} wrong password");
+            if let Some(expect) = v["phc"].as_str() {
+                assert_eq!(phc, expect, "{id} phc");
+            }
+            ran += 1;
         }
         assert!(ran >= 5, "too few vectors ran: {ran}");
         eprintln!(
@@ -212,16 +210,15 @@ mod tests {
     fn input_and_param_limits() {
         let h = new(&Params::new()).unwrap();
         let mut out = [0u8; 32];
-        for n in [65] {
-            assert!(
-                matches!(
-                    h.derive(b"pw", &vec![0u8; n], &mut out),
-                    Err(Error::InvalidLength { what: "salt", .. })
-                ),
-                "salt {n}"
-            );
-            assert!(h.hash(b"pw", &vec![0u8; n]).is_err());
-        }
+        let n = 65;
+        assert!(
+            matches!(
+                h.derive(b"pw", &vec![0u8; n], &mut out),
+                Err(Error::InvalidLength { what: "salt", .. })
+            ),
+            "salt {n}"
+        );
+        assert!(h.hash(b"pw", &vec![0u8; n]).is_err());
         for n in [0, 31, 33] {
             assert!(
                 matches!(

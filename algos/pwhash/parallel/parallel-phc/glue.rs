@@ -216,11 +216,6 @@ pub fn new(params: &Params) -> Result<Box<dyn PwHash>> {
 }
 
 #[cfg(test)]
-#[allow(
-    clippy::single_element_loop,
-    clippy::absurd_extreme_comparisons,
-    clippy::useless_vec
-)]
 mod tests {
     use super::*;
     use serde_json::Value as J;
@@ -309,13 +304,13 @@ mod tests {
             h.derive(b"pw", &[0u8; SALT_MAX + 1], &mut out),
             Err(Error::InvalidLength { what: "salt", .. })
         ));
-        if SALT_MIN > 0 {
+        if SALT_MIN != 0 {
             assert!(matches!(
                 h.derive(b"pw", &vec![0u8; SALT_MIN.saturating_sub(1)], &mut out),
                 Err(Error::InvalidLength { what: "salt", .. })
             ));
         }
-        if PW_MIN > 0 {
+        if PW_MIN != 0 {
             assert!(matches!(
                 h.derive(&[], &ok_salt, &mut out),
                 Err(Error::InvalidLength {
@@ -340,7 +335,7 @@ mod tests {
             ));
         }
         let bad = |name: &str, v: u32| new(&good_cost().with(name, Value::U32(v))).err().unwrap();
-        if T_MIN > 0 {
+        if T_MIN != 0 {
             assert!(matches!(
                 bad("t_cost", T_MIN.saturating_sub(1)),
                 Error::ParamOutOfRange(_)
@@ -350,7 +345,7 @@ mod tests {
             bad("t_cost", T_MAX + 1),
             Error::ParamOutOfRange(_)
         ));
-        if M_MIN > 0 {
+        if M_MIN != 0 {
             assert!(matches!(
                 bad("m_cost", M_MIN.saturating_sub(1)),
                 Error::ParamOutOfRange(_)
@@ -401,13 +396,13 @@ mod tests {
             String::new(),
             "$".repeat(5000),
         ];
-        if T_MIN > 0 {
+        if T_MIN != 0 {
             cases.push(format!(
                 "$parallel-phc$t={},m={m}${s}${hs}",
                 T_MIN.saturating_sub(1)
             ));
         }
-        if M_MIN > 0 {
+        if M_MIN != 0 {
             cases.push(format!(
                 "$parallel-phc$t={t},m={}${s}${hs}",
                 M_MIN.saturating_sub(1)

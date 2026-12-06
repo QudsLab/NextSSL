@@ -55,6 +55,12 @@ static __inline void *nextssl_faest_calloc(size_t n, size_t s) {
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // GCC adds a note (-Wpsabi) to every function that passes a 32-byte vector by value without AVX:
+    // the ABI for that changed in GCC 4.6. The library is built and called by one compiler, so the two
+    // ABIs never meet and the note says nothing about this build; clang does not emit it.
+    if b.get_compiler().is_like_gnu() && !b.get_compiler().is_like_clang() {
+        b.flag("-Wno-psabi");
+    }
     // Plain `char` is unsigned on Linux ARM but signed on x86, Windows and Apple, where the
     // upstreams were written and tested (Khichidi-1's `char i; i >= 0` loop never ends unsigned).
     if !b.get_compiler().is_like_msvc() {

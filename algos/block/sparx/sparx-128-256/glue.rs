@@ -126,22 +126,20 @@ mod tests {
     }
 
     #[test]
-    #[allow(clippy::single_element_loop)] // upstream publishes one vector; more can be appended
     fn known_answers() {
         let c = new(&Params::new()).unwrap();
         // cryptolu/sparx ref-c/sparx.c @f98e7fc test vectors (16-bit words, little-endian bytes as in shim.c)
-        for (k, p, ct) in [(
+        let (k, p, ct) = (
             "11003322554477669988bbaaddccffeeeeffccddaabb88996677445522330011",
             "23016745ab89efcddcfe98ba54761032",
             "283337e6c714e66cd132545ab0e420c8",
-        )] {
-            let kc = c.keyed(&key(&unhex(k))).unwrap();
-            let mut b = unhex(p);
-            kc.encrypt_block(&mut b).unwrap();
-            assert_eq!(b, unhex(ct));
-            kc.decrypt_block(&mut b).unwrap();
-            assert_eq!(b, unhex(p));
-        }
+        );
+        let kc = c.keyed(&key(&unhex(k))).unwrap();
+        let mut b = unhex(p);
+        kc.encrypt_block(&mut b).unwrap();
+        assert_eq!(b, unhex(ct));
+        kc.decrypt_block(&mut b).unwrap();
+        assert_eq!(b, unhex(p));
     }
 
     #[test]

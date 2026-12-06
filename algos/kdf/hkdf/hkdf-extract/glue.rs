@@ -6,8 +6,6 @@
 //! `info = 0`): a non-empty `info` is an error, never ignored. An empty salt means HashLen zero
 //! bytes. IKM 1..=2^28 bytes. `extract` is the same operation returning a key; `expand` is
 //! `Unsupported` (use `hkdf` or `hkdf-expand`).
-#![allow(dead_code)]
-
 use hkdf::Hkdf;
 use nextssl_core::{
     Error, Kdf, Len, ParamSpec, ParamType, Params, Result, Sizes, SymmetricKey, Zeroize,
@@ -80,11 +78,6 @@ impl H {
             H::Sha512 | H::Sha3_512 => 64,
         }
     }
-
-    /// Largest HKDF output: 255 * HashLen.
-    fn max_out(self) -> usize {
-        255 * self.len()
-    }
 }
 
 /// Runs `$body` with the digest type bound to `$t`.
@@ -149,22 +142,6 @@ fn extract_prk(h: H, ikm: &SymmetricKey, salt: &[u8]) -> Result<SymmetricKey> {
         let key = SymmetricKey::from_bytes(prk.as_slice(), Len::fixed(h.len()));
         prk.as_mut_slice().zeroize();
         key
-    })
-}
-
-/// RFC 5869 section 2.3. `prk` must be at least HashLen bytes; `out` 1..=255*HashLen.
-fn expand_okm(h: H, prk: &SymmetricKey, info: &[u8], out: &mut [u8]) -> Result<()> {
-    Len::range(h.len(), IKM_MAX).check("prk", prk.len())?;
-    Len::range(1, h.max_out()).check("out", out.len())?;
-    with_hash!(h, D => {
-        let hk = Hkdf::<D>::from_prk(prk.as_bytes())
-            .map_err(|_| Error::Backend("hkdf prk setup"))?;
-        hk.expand(info, out).map_err(|_| Error::InvalidLength {
-            what: "out",
-            got: out.len(),
-            min: 1,
-            max: h.max_out(),
-        })
     })
 }
 

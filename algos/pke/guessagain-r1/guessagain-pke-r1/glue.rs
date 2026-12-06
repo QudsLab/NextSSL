@@ -1,9 +1,14 @@
 //! Adapter: NIST `guessagain GuessAgain round 1 (.)` (verbatim C, symbols renamed `nextssl__guessagain_pke_r1__*`) -> nextssl `Pke`.
-//! Generated wiring, no crypto logic. UNTESTED (not yet run). Randomness comes only from the caller's
-//! EntropySource. NIST crypto_encrypt contract: clen <= mlen + CRYPTO_BYTES (the NIST KAT generator sizes
-//! its buffer that way); plaintexts are capped at PT_MAX (the generator's maximum message length) and the
+//! Generated wiring, no crypto logic. Randomness comes only from the caller's EntropySource. The
+//! ciphertext is exactly CT_PER_BYTE bytes per plaintext byte; plaintexts are 1..=PT_MAX bytes (PT_MAX is
+//! the NIST KAT generator's maximum message length), ciphertexts whole CT_PER_BYTE blocks, and the
 //! label must be empty (the scheme has no label input), a non-empty label is an error, never ignored.
 //! Every decryption failure is the one `AuthenticationFailed`.
+//!
+//! Each encryption first builds the sender's private library of random walks in memory (see
+//! upstream.patches): 2 x 524288 walks of 120000 and 2000 steps, about 8.0e9 bytes from the entropy
+//! source, so one encryption takes minutes. The library lives in upstream globals, so encryptions run
+//! one at a time.
 
 use nextssl_core::{
     EntropySource, Error, Len, Params, Pke, PrivateKey, PublicKey, Result, Sizes, Zeroizing,
@@ -11,8 +16,14 @@ use nextssl_core::{
 
 const PK: usize = 4000;
 const SK: usize = 2000;
-const OVER: usize = 9216000;
+/// Ciphertext bytes per plaintext byte: 8 bits x ITERATIONS (2000) x one 2-byte (point, label) pair.
+/// encrypt.c writes exactly mlen * CT_PER_BYTE bytes; api.h's CRYPTO_BYTES (9216000) is not a bound
+/// on that (a 289-byte plaintext already needs more than mlen + CRYPTO_BYTES).
+const CT_PER_BYTE: usize = 8 * 2000 * 2;
 const PT_MAX: usize = 3300;
+
+/// crypto_encrypt allocates, fills and frees the library through upstream globals: one call at a time.
+static ENCRYPT_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 mod ffi {
     #![allow(unsafe_code)]
@@ -102,8 +113,8 @@ impl Pke for P {
         Sizes {
             pk: Some(Len::fixed(PK)),
             sk: Some(Len::fixed(SK)),
-            ct: Some(Len::range(1, PT_MAX + OVER)),
-            out: Some(Len::range(0, PT_MAX)),
+            ct: Some(Len::range(CT_PER_BYTE, PT_MAX * CT_PER_BYTE)),
+            out: Some(Len::range(1, PT_MAX)),
             ctx: Some(Len::fixed(0)),
             ..Sizes::NONE
         }
@@ -139,12 +150,14 @@ impl Pke for P {
         if pk.len() != PK {
             return Err(len_err("pk", pk.len(), PK, PK));
         }
-        if pt.len() > PT_MAX {
-            return Err(len_err("plaintext", pt.len(), 0, PT_MAX));
+        // An empty plaintext would give an empty ciphertext, which decrypt cannot tell from no input.
+        if pt.is_empty() || pt.len() > PT_MAX {
+            return Err(len_err("plaintext", pt.len(), 1, PT_MAX));
         }
-        let mut ct = vec![0u8; pt.len() + OVER];
+        let mut ct = vec![0u8; pt.len() * CT_PER_BYTE];
         let mut clen: core::ffi::c_ulonglong = 0;
-        // SAFETY: ct has room for plaintext + CRYPTO_BYTES (the NIST bound on what the callee writes);
+        let _guard = ENCRYPT_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        // SAFETY: ct has room for pt.len() * CT_PER_BYTE bytes, exactly what crypto_encrypt writes;
         // pt/pk are valid for their lengths (pk length checked above).
         #[allow(unsafe_code)]
         let rc = with_rng(rng, || unsafe {
@@ -157,7 +170,7 @@ impl Pke for P {
             )
         })?;
         let clen = clen as usize;
-        if rc != 0 || clen == 0 || clen > ct.len() {
+        if rc != 0 || clen != ct.len() {
             return Err(Error::Backend("encryption failed"));
         }
         ct.truncate(clen);
@@ -171,8 +184,14 @@ impl Pke for P {
         if sk.len() != SK {
             return Err(len_err("sk", sk.len(), SK, SK));
         }
-        if ct.is_empty() || ct.len() > PT_MAX + OVER {
-            return Err(len_err("ciphertext", ct.len(), 1, PT_MAX + OVER));
+        // crypto_encrypt_open reads whole CT_PER_BYTE blocks: any other length would read past ct.
+        if ct.is_empty() || ct.len() > PT_MAX * CT_PER_BYTE || ct.len() % CT_PER_BYTE != 0 {
+            return Err(len_err(
+                "ciphertext",
+                ct.len(),
+                CT_PER_BYTE,
+                PT_MAX * CT_PER_BYTE,
+            ));
         }
         // The plaintext is never longer than the ciphertext in the NIST layout.
         let mut m = Zeroizing::new(vec![0u8; ct.len()]);
@@ -211,12 +230,16 @@ mod tests {
     #[test]
     fn roundtrip_and_lengths() {
         let p = new(&Params::new()).unwrap();
-        let mut rng = StreamEntropy::new(1 << 28);
+        // One encryption draws about 8.0e9 bytes (the in-memory random-walk library).
+        let mut rng = StreamEntropy::new(usize::MAX);
         let (pk, sk) = p.keygen(&mut rng).unwrap();
         let ct = p.encrypt(&pk, &[0x42u8; 16], b"", &mut rng).unwrap();
         assert_eq!(&p.decrypt(&sk, &ct, b"").unwrap()[..], &[0x42u8; 16][..]);
         assert!(p.encrypt(&pk, &[1u8; 16], b"label", &mut rng).is_err());
         assert!(p.encrypt(&pk, &[1u8; PT_MAX + 1], b"", &mut rng).is_err());
+        assert_eq!(ct.len(), 16 * CT_PER_BYTE);
+        assert!(p.encrypt(&pk, &[], b"", &mut rng).is_err());
         assert!(p.decrypt(&sk, &[0u8; 3], b"").is_err());
+        assert!(p.decrypt(&sk, &ct[..CT_PER_BYTE + 1], b"").is_err());
     }
 }

@@ -2292,7 +2292,7 @@ dependencies = [
  "aead 0.4.3",
  "cfg-if",
  "cipher 0.3.0",
- "cpufeatures 0.2.17",
+ "cpufeatures 0.3.1",
  "subtle",
 ]
 
@@ -38741,7 +38741,6 @@ name = "nextssl-core"
 version = "0.0.1"
 dependencies = [
  "base64ct",
- "cc",
  "subtle",
  "zeroize",
 ]

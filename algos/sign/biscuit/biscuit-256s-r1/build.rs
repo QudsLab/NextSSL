@@ -26,6 +26,12 @@ const PREFIX: &str = "nextssl__biscuit_256s_r1__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // GCC adds a note (-Wpsabi) to every function that passes a 32-byte vector by value without AVX:
+    // the ABI for that changed in GCC 4.6. The library is built and called by one compiler, so the two
+    // ABIs never meet and the note says nothing about this build; clang does not emit it.
+    if b.get_compiler().is_like_gnu() && !b.get_compiler().is_like_clang() {
+        b.flag("-Wno-psabi");
+    }
     // Windows ARM64: cl.exe predefines neither __LITTLE_ENDIAN__ nor _M_X64, so brg_endian.h finds no byte order
     // (#error). clang predefines __LITTLE_ENDIAN__ 1 on every little-endian target; do the same here only.
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")

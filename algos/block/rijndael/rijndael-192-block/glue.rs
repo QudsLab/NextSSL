@@ -126,22 +126,20 @@ mod tests {
     }
 
     #[test]
-    #[allow(clippy::single_element_loop)] // upstream publishes one vector; more can be appended
     fn known_answers() {
         let c = new(&Params::new()).unwrap();
         // libmcrypt 2.5.8 rijndael-192.c _mcrypt_self_test (key byte j = 2j+10, plaintext byte j = j)
-        for (k, p, ct) in [(
+        let (k, p, ct) = (
             "0a0c0e10121416181a1c1e20222426282a2c2e30323436383a3c3e4042444648",
             "000102030405060708090a0b0c0d0e0f1011121314151617",
             "380ee49a5de1dbd4b9cc11af60b8c8ff669e367af8948a8a",
-        )] {
-            let kc = c.keyed(&key(&unhex(k))).unwrap();
-            let mut b = unhex(p);
-            kc.encrypt_block(&mut b).unwrap();
-            assert_eq!(b, unhex(ct));
-            kc.decrypt_block(&mut b).unwrap();
-            assert_eq!(b, unhex(p));
-        }
+        );
+        let kc = c.keyed(&key(&unhex(k))).unwrap();
+        let mut b = unhex(p);
+        kc.encrypt_block(&mut b).unwrap();
+        assert_eq!(b, unhex(ct));
+        kc.decrypt_block(&mut b).unwrap();
+        assert_eq!(b, unhex(p));
     }
 
     #[test]

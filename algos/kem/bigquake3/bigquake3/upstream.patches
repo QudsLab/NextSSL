@@ -40,3 +40,33 @@ file: upstream/ref/permutation.c
 count: 1
 find: if (res >= ((1UL << (8 * sizeof (index_t))) - ((1UL << (8 * sizeof (index_t))) % module))) {
 replace: if (res >= ((NEXTSSL_1UL << (8 * sizeof (index_t))) - ((NEXTSSL_1UL << (8 * sizeof (index_t))) % module))) {
+patch: bigquake-irred-entropy-failure-decl
+why: poly_randgen_irred() draws random polynomials until one is irreducible. When the entropy source fails,
+why: randombytes() zero-fills (shim), every draw is x^t and the loop never ends (keygen with a 1-byte entropy
+why: source hung, CI run 47646436901). This record declares the shim's failure flag for the next one.
+file: upstream/ref/poly.c
+count: 1
+find: poly_t poly_randgen_irred(int t) {
+replace: int nextssl__bigquake3__rng_failed(void); poly_t poly_randgen_irred(int t) { /* nextssl: see upstream.patches */
+patch: bigquake-irred-entropy-failure
+why: The draw loop ends once the entropy source has failed and the function returns NULL, as poly_alloc failure would.
+file: upstream/ref/poly.c
+count: 1
+find:   } while (poly_degppf(g) < t);
+replace:   } while (poly_degppf(g) < t && !nextssl__bigquake3__rng_failed()); if (nextssl__bigquake3__rng_failed()) { poly_free(g); return NULL; } /* nextssl: see upstream.patches */
+patch: bigquake-goppa-irred-null
+why: goppa_keygen_rand() (l != 1) composes the drawn polynomial with x^l in a loop; a NULL draw (entropy failure)
+why: now leaves the loop with g = NULL, which takes the function's existing `g == NULL` error path. The second
+why: occurrence is inside upstream's commented-out older version of the block and stays a comment.
+file: upstream/ref/goppa.c
+count: 2
+find: poly_t aux_poly = poly_randgen_irred(t/l);
+replace: poly_t aux_poly = poly_randgen_irred(t/l); if (aux_poly == NULL) { g = NULL; break; }
+patch: bigquake-keypair-null-key
+why: crypto_kem_keypair() dereferenced the result of goppa_keygen_rand() without a check; it is NULL on entropy
+why: failure and when the drawn code's parity-check matrix is not of full rank. Either is now the error -1
+why: instead of a NULL dereference.
+file: upstream/ref/kem.c
+count: 1
+find:     gamma = goppa_keygen_rand(LENGTH, ORDER, EXT_DEGREE, NB_ERRORS, &pk);
+replace:     gamma = goppa_keygen_rand(LENGTH, ORDER, EXT_DEGREE, NB_ERRORS, &pk); if (gamma == NULL) return -1; /* nextssl: see upstream.patches */

@@ -19,7 +19,7 @@ nextssl-bignum = { path = "../../../../crates/nextssl-bignum" }
 nextssl-core = { workspace = true, features = ["testing"] }
 
 [build-dependencies]
-cc = "1"
+cc = { version = "1", features = ["parallel"] }
 object = { version = "0.36", default-features = false, features = ["read_core", "std", "coff", "elf", "macho", "wasm"] }
 
 # Per-algo C wrapper: the only place besides nextssl-ffi allowed to use unsafe.

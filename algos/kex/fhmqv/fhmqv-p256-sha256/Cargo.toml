@@ -16,7 +16,7 @@ zeroize.workspace = true
 
 [build-dependencies]
 nextssl-cbuild.workspace = true
-cc = "1"
+cc = { version = "1", features = ["parallel"] }
 
 [dev-dependencies]
 nextssl-core = { workspace = true, features = ["testing"] }

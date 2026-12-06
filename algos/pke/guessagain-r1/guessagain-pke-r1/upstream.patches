@@ -1,9 +1,57 @@
 # Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
-patch: guessagain-missing-library-error
-why: crypto_encrypt reads the precomputed random-walk libraries libraryF.bin and libraryG.bin from the current
-why: directory; no upstream function creates them (createLibrary is never called) and fread on the NULL handle
-why: crashed. A missing file is now an explicit error (-1) instead of a crash; nothing else changes.
+# crypto_encrypt reads Alice's private library of random walks (libSize entries of start point a and
+# end point A, for f(n) = F_n and g(n) = G_n steps) from libraryF.bin and libraryG.bin in the current
+# directory. The package has no code or file that produces them: createLibrary() writes them but is
+# never called, so every encryption read from a NULL FILE* (crash, or "encryption failed" with the
+# earlier missing-file patch). The patches below build the same library in memory at the start of
+# crypto_encrypt, with createLibrary()'s own procedure and order (all F entries, then all G entries;
+# per entry one randombytes() byte for a, a % (INTERVAL + 1), then random_walk(a, n) for A), drawing
+# from the caller's entropy source. Nothing else in the scheme changes.
+patch: guessagain-library-in-memory-f-open
+why: no file is opened; the F library is built in memory below (see the header of this file).
+file: upstream/encrypt.c
+count: 1
+find: libF = fopen("libraryF.bin","rb");
+replace: libF = NULL; /* nextssl: library built in memory, see upstream.patches */
+patch: guessagain-library-in-memory-g-open
+why: no file is opened; the G library is built in memory below.
 file: upstream/encrypt.c
 count: 1
 find: libG = fopen("libraryG.bin","rb");
-replace: libG = fopen("libraryG.bin","rb"); if (libF == NULL || libG == NULL) { if (libF) fclose(libF); if (libG) fclose(libG); free(libFStart); free(libFEnd); free(libGStart); free(libGEnd); return -1; } /* nextssl: a missing library file is an error */
+replace: libG = NULL; /* nextssl: library built in memory, see upstream.patches */
+patch: guessagain-library-in-memory-f-start
+why: start point a of F entry i, as createLibrary(): one random byte, a = byte % (INTERVAL + 1); a failed draw is an error.
+file: upstream/encrypt.c
+count: 1
+find: fread(libFStart+i, 1, 1, libF);
+replace: if (randombytes(libFStart+i, 1) != 0) { free(libFStart); free(libFEnd); free(libGStart); free(libGEnd); return -1; } libFStart[i] = libFStart[i]%(INTERVAL+1); /* nextssl: see upstream.patches */
+patch: guessagain-library-in-memory-f-end
+why: end point A of F entry i, as createLibrary(): random_walk(a, F_n).
+file: upstream/encrypt.c
+count: 1
+find: fread(libFEnd+i, 2, 1, libF);
+replace: libFEnd[i] = random_walk(libFStart[i], F_n); /* nextssl: see upstream.patches */
+patch: guessagain-library-in-memory-g-start
+why: start point a of G entry i, as createLibrary(): one random byte, a = byte % (INTERVAL + 1); a failed draw is an error.
+file: upstream/encrypt.c
+count: 1
+find: fread(libGStart+i, 1, 1, libG);
+replace: if (randombytes(libGStart+i, 1) != 0) { free(libFStart); free(libFEnd); free(libGStart); free(libGEnd); return -1; } libGStart[i] = libGStart[i]%(INTERVAL+1); /* nextssl: see upstream.patches */
+patch: guessagain-library-in-memory-g-end
+why: end point A of G entry i, as createLibrary(): random_walk(a, G_n).
+file: upstream/encrypt.c
+count: 1
+find: fread(libGEnd+i, 2, 1, libG);
+replace: libGEnd[i] = random_walk(libGStart[i], G_n); /* nextssl: see upstream.patches */
+patch: guessagain-library-in-memory-f-close
+why: there is no F file to close.
+file: upstream/encrypt.c
+count: 1
+find: fclose(libF);
+replace: (void)libF; /* nextssl: no file, see upstream.patches */
+patch: guessagain-library-in-memory-g-close
+why: there is no G file to close.
+file: upstream/encrypt.c
+count: 1
+find: fclose(libG);
+replace: (void)libG; /* nextssl: no file, see upstream.patches */

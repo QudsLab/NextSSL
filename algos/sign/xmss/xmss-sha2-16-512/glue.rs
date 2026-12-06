@@ -288,24 +288,15 @@ mod tests {
             persisted.push(s.to_vec());
             Ok(())
         };
+        // keygen and every signature compute the whole 2^16-leaf tree (reference xmss_core.c): one
+        // signature here, the failed persist in its own test, so each test stays at two trees.
         let s1 = a.sign(&mut sk, b"message one", &mut keep).unwrap();
-        let s2 = a.sign(&mut sk, b"message two", &mut keep).unwrap();
-        assert_eq!(persisted.len(), 2);
-        assert_eq!(persisted[1], sk.as_bytes());
-        assert_eq!(a.remaining(&sk).unwrap(), a.max_signatures() - 2);
+        assert_eq!(persisted.len(), 1);
+        assert_eq!(persisted[0], sk.as_bytes());
+        assert_eq!(a.remaining(&sk).unwrap(), a.max_signatures() - 1);
         assert!(a.verify(&pk, b"message one", &s1).unwrap());
-        assert!(a.verify(&pk, b"message two", &s2).unwrap());
         assert!(!a.verify(&pk, b"message two", &s1).unwrap());
         assert!(!a.verify(&pk, b"message onE", &s1).unwrap());
-        assert_ne!(s1.as_bytes(), s2.as_bytes());
-        // A failed persist returns no signature and keeps the old state.
-        let before = sk.as_bytes().to_vec();
-        let mut fail = |_: &[u8]| -> Result<()> { Err(Error::PersistFailed) };
-        assert!(matches!(
-            a.sign(&mut sk, b"x", &mut fail),
-            Err(Error::PersistFailed)
-        ));
-        assert_eq!(sk.as_bytes(), &before[..]);
         // Wrong lengths are errors, not silent truncation.
         let short = Signature::from_vec(vec![0; SIG - 1], Len::fixed(SIG - 1)).unwrap();
         assert!(matches!(
@@ -314,6 +305,21 @@ mod tests {
         ));
         let mut dry = FixedEntropy::new(&[0u8; 1]);
         assert!(a.keygen(&mut dry).is_err());
+    }
+
+    #[test]
+    fn failed_persist_keeps_state() {
+        let a = new(&Params::new()).unwrap();
+        let (_pk, mut sk) = a.keygen(&mut rng()).unwrap();
+        // A failed persist returns no signature and keeps the old state.
+        let before = sk.as_bytes().to_vec();
+        let mut fail = |_: &[u8]| -> Result<()> { Err(Error::PersistFailed) };
+        assert!(matches!(
+            a.sign(&mut sk, b"x", &mut fail),
+            Err(Error::PersistFailed)
+        ));
+        assert_eq!(sk.as_bytes(), &before[..]);
+        assert_eq!(a.remaining(&sk).unwrap(), a.max_signatures());
     }
 
     #[test]

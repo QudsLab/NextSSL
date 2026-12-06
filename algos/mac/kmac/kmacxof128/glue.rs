@@ -49,7 +49,6 @@ pub fn new(params: &Params) -> Result<Box<dyn Mac>> {
 }
 
 #[cfg(test)]
-#[allow(clippy::single_element_loop)]
 mod tests {
     use super::*;
     use nextssl_core::Error;
@@ -74,7 +73,6 @@ mod tests {
         SymmetricKey::from_bytes(bytes, Len::range(0, usize::MAX)).unwrap()
     }
 
-    #[allow(unused_variables)]
     fn make(v: &J) -> Box<dyn Mac> {
         let custom = v["custom_hex"].as_str().map(unhex).unwrap_or_default();
         let mut p = Params::new();
@@ -98,34 +96,33 @@ mod tests {
     #[test]
     fn known_answers() {
         let mut total = 0;
-        for file in ["nist-sp800-185-samples.json"] {
-            let doc = load(file);
-            assert_eq!(doc["algorithm"], "kmacxof128");
-            for v in doc["vectors"].as_array().unwrap() {
-                let id = v["id"].as_str().unwrap();
-                let m = make(v);
-                let k = key(&unhex(v["key_hex"].as_str().unwrap()));
-                let data = unhex(v["data_hex"].as_str().unwrap());
-                let want = unhex(v["tag_hex"].as_str().unwrap());
-                let mut got = vec![0u8; want.len()];
-                m.tag(&k, &data, &mut got).unwrap();
-                assert_eq!(got, want, "{id}");
-                assert!(m.verify(&k, &data, &want).unwrap(), "{id}");
-                for pos in 0..want.len() {
-                    let mut bad = want.clone();
-                    bad[pos] ^= 0x80;
-                    assert!(!m.verify(&k, &data, &bad).unwrap(), "{id} bitflip {pos}");
-                }
-                // Different data is rejected (unless the key is degenerate and the tag is data-independent).
-                let mut other = data.clone();
-                other.push(0);
-                let mut alt = vec![0u8; want.len()];
-                m.tag(&k, &other, &mut alt).unwrap();
-                if alt != want {
-                    assert!(!m.verify(&k, &other, &want).unwrap(), "{id}");
-                }
-                total += 1;
+        let file = "nist-sp800-185-samples.json";
+        let doc = load(file);
+        assert_eq!(doc["algorithm"], "kmacxof128");
+        for v in doc["vectors"].as_array().unwrap() {
+            let id = v["id"].as_str().unwrap();
+            let m = make(v);
+            let k = key(&unhex(v["key_hex"].as_str().unwrap()));
+            let data = unhex(v["data_hex"].as_str().unwrap());
+            let want = unhex(v["tag_hex"].as_str().unwrap());
+            let mut got = vec![0u8; want.len()];
+            m.tag(&k, &data, &mut got).unwrap();
+            assert_eq!(got, want, "{id}");
+            assert!(m.verify(&k, &data, &want).unwrap(), "{id}");
+            for pos in 0..want.len() {
+                let mut bad = want.clone();
+                bad[pos] ^= 0x80;
+                assert!(!m.verify(&k, &data, &bad).unwrap(), "{id} bitflip {pos}");
             }
+            // Different data is rejected (unless the key is degenerate and the tag is data-independent).
+            let mut other = data.clone();
+            other.push(0);
+            let mut alt = vec![0u8; want.len()];
+            m.tag(&k, &other, &mut alt).unwrap();
+            if alt != want {
+                assert!(!m.verify(&k, &other, &want).unwrap(), "{id}");
+            }
+            total += 1;
         }
         assert!(total >= 3, "too few vectors ran: {total}");
     }
@@ -149,14 +146,13 @@ mod tests {
                 "verify tag {bad}"
             );
         }
-        for bad in [0] {
-            assert!(
-                matches!(
-                    m.tag(&key(&vec![1u8; bad]), b"x", &mut [0u8; 16]),
-                    Err(Error::InvalidLength { .. })
-                ),
-                "key {bad}"
-            );
-        }
+        let bad = 0;
+        assert!(
+            matches!(
+                m.tag(&key(&vec![1u8; bad]), b"x", &mut [0u8; 16]),
+                Err(Error::InvalidLength { .. })
+            ),
+            "key {bad}"
+        );
     }
 }

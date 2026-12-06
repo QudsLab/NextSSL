@@ -175,7 +175,6 @@ pub fn new(params: &Params) -> Result<Box<dyn PwHash>> {
 }
 
 #[cfg(test)]
-#[allow(clippy::single_element_loop)]
 mod tests {
     use super::*;
     use serde_json::Value as J;
@@ -219,33 +218,32 @@ mod tests {
     #[test]
     fn known_answers() {
         let (mut ran, mut skipped) = (0usize, 0usize);
-        for file in ["drepper.json"] {
-            let doc = load(file);
-            assert_eq!(doc["algorithm"], "sha256crypt");
-            for v in doc["vectors"].as_array().unwrap() {
-                let id = v["id"].as_str().unwrap();
-                if skip_heavy(v) {
-                    skipped += 1;
-                    continue;
-                }
-                let pw = unhex(v["password_hex"].as_str().unwrap());
-                let salt = unhex(v["salt_hex"].as_str().unwrap());
-                let want = unhex(v["out_hex"].as_str().unwrap());
-                let h = inst(v);
-                let mut got = vec![0u8; want.len()];
-                h.derive(&pw, &salt, &mut got).unwrap();
-                assert_eq!(got, want, "{id}");
-                // PHC round trip through the same parameters.
-                let phc = h.hash(&pw, &salt).unwrap();
-                assert!(h.verify(&pw, &phc).unwrap(), "{id} verify");
-                let mut wrong = pw.clone();
-                wrong.push(b'x');
-                assert!(!h.verify(&wrong, &phc).unwrap(), "{id} wrong password");
-                if let Some(expect) = v["phc"].as_str() {
-                    assert_eq!(phc, expect, "{id} phc");
-                }
-                ran += 1;
+        let file = "drepper.json";
+        let doc = load(file);
+        assert_eq!(doc["algorithm"], "sha256crypt");
+        for v in doc["vectors"].as_array().unwrap() {
+            let id = v["id"].as_str().unwrap();
+            if skip_heavy(v) {
+                skipped += 1;
+                continue;
             }
+            let pw = unhex(v["password_hex"].as_str().unwrap());
+            let salt = unhex(v["salt_hex"].as_str().unwrap());
+            let want = unhex(v["out_hex"].as_str().unwrap());
+            let h = inst(v);
+            let mut got = vec![0u8; want.len()];
+            h.derive(&pw, &salt, &mut got).unwrap();
+            assert_eq!(got, want, "{id}");
+            // PHC round trip through the same parameters.
+            let phc = h.hash(&pw, &salt).unwrap();
+            assert!(h.verify(&pw, &phc).unwrap(), "{id} verify");
+            let mut wrong = pw.clone();
+            wrong.push(b'x');
+            assert!(!h.verify(&wrong, &phc).unwrap(), "{id} wrong password");
+            if let Some(expect) = v["phc"].as_str() {
+                assert_eq!(phc, expect, "{id} phc");
+            }
+            ran += 1;
         }
         assert!(ran >= 7, "too few vectors ran: {ran}");
         eprintln!("sha256crypt: {ran} vectors ran, {skipped} heavy vectors skipped (set NEXTSSL_HEAVY_KAT=1)");

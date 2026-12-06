@@ -31,7 +31,6 @@ pub fn new(_params: &Params) -> Result<Box<dyn Encoding>> {
 }
 
 #[cfg(test)]
-#[allow(clippy::single_element_loop)]
 mod tests {
     use super::*;
     use serde_json::Value as J;

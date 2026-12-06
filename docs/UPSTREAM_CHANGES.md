@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1114 distinct, in 707 crates)
+## 1. Patches (1132 distinct, in 707 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -3685,6 +3685,110 @@ File: `upstream/*/permutation.c` (1 occurrence(s))
 ```diff
 - if (res >= ((1UL << (8 * sizeof (index_t))) - ((1UL << (8 * sizeof (index_t))) % module))) {
 + if (res >= ((NEXTSSL_1UL << (8 * sizeof (index_t))) - ((NEXTSSL_1UL << (8 * sizeof (index_t))) % module))) {
+```
+
+### bigquake-irred-entropy-failure-decl
+
+Crates: bigquake1
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+poly_randgen_irred() draws random polynomials until one is irreducible. When the entropy source fails, randombytes() zero-fills (shim), every draw is x^t and the loop never ends (keygen with a 1-byte entropy source hung, CI run 47646436901). This record declares the shim's failure flag for the next one.
+
+```diff
+- poly_t poly_randgen_irred(int t) {
++ int nextssl__bigquake1__rng_failed(void); poly_t poly_randgen_irred(int t) { /* nextssl: see upstream.patches */
+```
+
+### bigquake-irred-entropy-failure
+
+Crates: bigquake1
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+The draw loop ends once the entropy source has failed and the function returns NULL, as poly_alloc failure would.
+
+```diff
+-   } while (poly_degppf(g) < t);
++   } while (poly_degppf(g) < t && !nextssl__bigquake1__rng_failed()); if (nextssl__bigquake1__rng_failed()) { poly_free(g); return NULL; } /* nextssl: see upstream.patches */
+```
+
+### bigquake-goppa-irred-null
+
+Crates: bigquake1, bigquake3, bigquake5
+
+File: `upstream/*/goppa.c` (2 occurrence(s))
+
+goppa_keygen_rand() (l != 1) composes the drawn polynomial with x^l in a loop; a NULL draw (entropy failure) now leaves the loop with g = NULL, which takes the function's existing `g == NULL` error path. The second occurrence is inside upstream's commented-out older version of the block and stays a comment.
+
+```diff
+- poly_t aux_poly = poly_randgen_irred(t/l);
++ poly_t aux_poly = poly_randgen_irred(t/l); if (aux_poly == NULL) { g = NULL; break; }
+```
+
+### bigquake-keypair-null-key
+
+Crates: bigquake1, bigquake3, bigquake5
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+crypto_kem_keypair() dereferenced the result of goppa_keygen_rand() without a check; it is NULL on entropy failure and when the drawn code's parity-check matrix is not of full rank. Either is now the error -1 instead of a NULL dereference.
+
+```diff
+-     gamma = goppa_keygen_rand(LENGTH, ORDER, EXT_DEGREE, NB_ERRORS, &pk);
++     gamma = goppa_keygen_rand(LENGTH, ORDER, EXT_DEGREE, NB_ERRORS, &pk); if (gamma == NULL) return -1; /* nextssl: see upstream.patches */
+```
+
+### bigquake-irred-entropy-failure-decl
+
+Crates: bigquake3
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+poly_randgen_irred() draws random polynomials until one is irreducible. When the entropy source fails, randombytes() zero-fills (shim), every draw is x^t and the loop never ends (keygen with a 1-byte entropy source hung, CI run 47646436901). This record declares the shim's failure flag for the next one.
+
+```diff
+- poly_t poly_randgen_irred(int t) {
++ int nextssl__bigquake3__rng_failed(void); poly_t poly_randgen_irred(int t) { /* nextssl: see upstream.patches */
+```
+
+### bigquake-irred-entropy-failure
+
+Crates: bigquake3
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+The draw loop ends once the entropy source has failed and the function returns NULL, as poly_alloc failure would.
+
+```diff
+-   } while (poly_degppf(g) < t);
++   } while (poly_degppf(g) < t && !nextssl__bigquake3__rng_failed()); if (nextssl__bigquake3__rng_failed()) { poly_free(g); return NULL; } /* nextssl: see upstream.patches */
+```
+
+### bigquake-irred-entropy-failure-decl
+
+Crates: bigquake5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+poly_randgen_irred() draws random polynomials until one is irreducible. When the entropy source fails, randombytes() zero-fills (shim), every draw is x^t and the loop never ends (keygen with a 1-byte entropy source hung, CI run 47646436901). This record declares the shim's failure flag for the next one.
+
+```diff
+- poly_t poly_randgen_irred(int t) {
++ int nextssl__bigquake5__rng_failed(void); poly_t poly_randgen_irred(int t) { /* nextssl: see upstream.patches */
+```
+
+### bigquake-irred-entropy-failure
+
+Crates: bigquake5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+The draw loop ends once the entropy source has failed and the function returns NULL, as poly_alloc failure would.
+
+```diff
+-   } while (poly_degppf(g) < t);
++   } while (poly_degppf(g) < t && !nextssl__bigquake5__rng_failed()); if (nextssl__bigquake5__rng_failed()) { poly_free(g); return NULL; } /* nextssl: see upstream.patches */
 ```
 
 ### bike-secure_cmp32-portable
@@ -9875,6 +9979,45 @@ GetScrambledCode() fills its permutation seed with randbitgen(r, n): n/64 words 
 +         { u64 r_full[MAXN / 64 + 1] = {0}; randbitgen(r_full, n); for (int k = 0; k < 4; k++) r[k] = r_full[k]; } /* nextssl: see upstream.patches */
 ```
 
+### paloma-perm-retry-entropy-failure
+
+Crates: paloma128
+
+File: `upstream/*/src/keygen.c` (1 occurrence(s))
+
+GetScrambledCode() retries until the scrambled matrix is full rank, drawing a new permutation seed each time. When the entropy source fails, randombytes() zero-fills (shim) and every retry gets the same seed, so a failing seed loops forever (keygen with a 1-byte entropy source hung; CI run 47646436901). The loop now ends once the entropy source has failed; the glue then reports the failure and discards the half-built key.
+
+```diff
+-         GenRandPermMat(P, n, r);
++         { extern int nextssl__paloma128__rng_failed(void); if (nextssl__paloma128__rng_failed()) return; } GenRandPermMat(P, n, r); /* nextssl: see upstream.patches */
+```
+
+### paloma-perm-retry-entropy-failure
+
+Crates: paloma192
+
+File: `upstream/*/src/keygen.c` (1 occurrence(s))
+
+GetScrambledCode() retries until the scrambled matrix is full rank, drawing a new permutation seed each time. When the entropy source fails, randombytes() zero-fills (shim) and every retry gets the same seed, so a failing seed loops forever (keygen with a 1-byte entropy source hung; CI run 47646436901). The loop now ends once the entropy source has failed; the glue then reports the failure and discards the half-built key.
+
+```diff
+-         GenRandPermMat(P, n, r);
++         { extern int nextssl__paloma192__rng_failed(void); if (nextssl__paloma192__rng_failed()) return; } GenRandPermMat(P, n, r); /* nextssl: see upstream.patches */
+```
+
+### paloma-perm-retry-entropy-failure
+
+Crates: paloma256
+
+File: `upstream/*/src/keygen.c` (1 occurrence(s))
+
+GetScrambledCode() retries until the scrambled matrix is full rank, drawing a new permutation seed each time. When the entropy source fails, randombytes() zero-fills (shim) and every retry gets the same seed, so a failing seed loops forever (keygen with a 1-byte entropy source hung; CI run 47646436901). The loop now ends once the entropy source has failed; the glue then reports the failure and discards the half-built key.
+
+```diff
+-         GenRandPermMat(P, n, r);
++         { extern int nextssl__paloma256__rng_failed(void); if (nextssl__paloma256__rng_failed()) return; } GenRandPermMat(P, n, r); /* nextssl: see upstream.patches */
+```
+
 ### xkcp-no-misaligned-accesses
 
 Crates: luov4849242, luov6468330, luov8086399, luov863256, luov890351, pqrsa15enc, pqrsa15kem, pqrsa15sign, pqrsa20enc, pqrsa20kem, pqrsa25enc, pqrsa25kem, r5n11pke0d, r5n13kem0d, r5n13pke0d, r5n13pke0smallct, r5n15kem0d, r5n15pke0d, r5nd0kem2iot, r5nd1kem4longkey, r5nd1kem5d, r5nd1pke5d, r5nd3kem5d, r5nd3pke0d, r5nd3pke5d, r5nd5kem5d, r5nd5pke0d, r5nd5pke5d, round5-r5n1-1kem-0d, round5-r5nd-1kem-0d, round5-r5nd-1pke-0d, round5-r5nd-3kem-0d, round5-r5nd-5kem-0d, threebears1248r2ccax, threebears624r2ccax, threebears936r2ccax, titaniumccahi, titaniumccalite, titaniumccamed, titaniumccastd, titaniumccasuper, titaniumccatoy
@@ -10525,17 +10668,108 @@ crypto_encrypt_open freed the parsed struct SK without clearing its mpz fields (
 + 	{ int cj, ci; mpz_clear(sk->wPos); mpz_clear(sk->wNeg); mpz_clear(sk->p); mpz_clear(sk->q); mpz_clear(sk->r); mpz_clear(sk->t); mpz_clear(sk->bv); mpz_clear(sk->ckInv); for(cj=0; cj<F; cj++){ mpz_clear(sk->kInv[cj]); mpz_clear(sk->k[cj]); mpz_clear(sk->ck[cj]); for(ci=0; ci<sk->n; ci++) mpz_clear(sk->s[cj][ci]); } } free(sk);
 ```
 
-### guessagain-missing-library-error
+### guessagain-library-in-memory-f-open
 
 Crates: guessagain-pke-r1
 
 File: `upstream/encrypt.c` (1 occurrence(s))
 
-crypto_encrypt reads the precomputed random-walk libraries libraryF.bin and libraryG.bin from the current directory; no upstream function creates them (createLibrary is never called) and fread on the NULL handle crashed. A missing file is now an explicit error (-1) instead of a crash; nothing else changes.
+no file is opened; the F library is built in memory below (see the header of this file).
+
+```diff
+- libF = fopen("libraryF.bin","rb");
++ libF = NULL; /* nextssl: library built in memory, see upstream.patches */
+```
+
+### guessagain-library-in-memory-g-open
+
+Crates: guessagain-pke-r1
+
+File: `upstream/encrypt.c` (1 occurrence(s))
+
+no file is opened; the G library is built in memory below.
 
 ```diff
 - libG = fopen("libraryG.bin","rb");
-+ libG = fopen("libraryG.bin","rb"); if (libF == NULL || libG == NULL) { if (libF) fclose(libF); if (libG) fclose(libG); free(libFStart); free(libFEnd); free(libGStart); free(libGEnd); return -1; } /* nextssl: a missing library file is an error */
++ libG = NULL; /* nextssl: library built in memory, see upstream.patches */
+```
+
+### guessagain-library-in-memory-f-start
+
+Crates: guessagain-pke-r1
+
+File: `upstream/encrypt.c` (1 occurrence(s))
+
+start point a of F entry i, as createLibrary(): one random byte, a = byte % (INTERVAL + 1); a failed draw is an error.
+
+```diff
+- fread(libFStart+i, 1, 1, libF);
++ if (randombytes(libFStart+i, 1) != 0) { free(libFStart); free(libFEnd); free(libGStart); free(libGEnd); return -1; } libFStart[i] = libFStart[i]%(INTERVAL+1); /* nextssl: see upstream.patches */
+```
+
+### guessagain-library-in-memory-f-end
+
+Crates: guessagain-pke-r1
+
+File: `upstream/encrypt.c` (1 occurrence(s))
+
+end point A of F entry i, as createLibrary(): random_walk(a, F_n).
+
+```diff
+- fread(libFEnd+i, 2, 1, libF);
++ libFEnd[i] = random_walk(libFStart[i], F_n); /* nextssl: see upstream.patches */
+```
+
+### guessagain-library-in-memory-g-start
+
+Crates: guessagain-pke-r1
+
+File: `upstream/encrypt.c` (1 occurrence(s))
+
+start point a of G entry i, as createLibrary(): one random byte, a = byte % (INTERVAL + 1); a failed draw is an error.
+
+```diff
+- fread(libGStart+i, 1, 1, libG);
++ if (randombytes(libGStart+i, 1) != 0) { free(libFStart); free(libFEnd); free(libGStart); free(libGEnd); return -1; } libGStart[i] = libGStart[i]%(INTERVAL+1); /* nextssl: see upstream.patches */
+```
+
+### guessagain-library-in-memory-g-end
+
+Crates: guessagain-pke-r1
+
+File: `upstream/encrypt.c` (1 occurrence(s))
+
+end point A of G entry i, as createLibrary(): random_walk(a, G_n).
+
+```diff
+- fread(libGEnd+i, 2, 1, libG);
++ libGEnd[i] = random_walk(libGStart[i], G_n); /* nextssl: see upstream.patches */
+```
+
+### guessagain-library-in-memory-f-close
+
+Crates: guessagain-pke-r1
+
+File: `upstream/encrypt.c` (1 occurrence(s))
+
+there is no F file to close.
+
+```diff
+- fclose(libF);
++ (void)libF; /* nextssl: no file, see upstream.patches */
+```
+
+### guessagain-library-in-memory-g-close
+
+Crates: guessagain-pke-r1
+
+File: `upstream/encrypt.c` (1 occurrence(s))
+
+there is no G file to close.
+
+```diff
+- fclose(libG);
++ (void)libG; /* nextssl: no file, see upstream.patches */
 ```
 
 ### cast

@@ -5,12 +5,8 @@
 //! computes OKM = HKDF-Expand(PRK, info, out.len()). Expand has no salt: `salt` must be EMPTY
 //! (declared `salt = 0`) and a non-empty one is an error, never ignored. Output
 //! 1..=255*HashLen bytes. `expand` is the same operation; `extract` is `Unsupported`.
-#![allow(dead_code)]
-
 use hkdf::Hkdf;
-use nextssl_core::{
-    Error, Kdf, Len, ParamSpec, ParamType, Params, Result, Sizes, SymmetricKey, Zeroize,
-};
+use nextssl_core::{Error, Kdf, Len, ParamSpec, ParamType, Params, Result, Sizes, SymmetricKey};
 use sha2::{Sha224, Sha256, Sha384, Sha512, Sha512_224, Sha512_256};
 use sha3::{Sha3_224, Sha3_256, Sha3_384, Sha3_512};
 
@@ -138,17 +134,6 @@ fn parse_hash(params: &Params) -> Result<H> {
     let v = params.validate(&SPECS)?;
     let name = v.get_str("hash").ok_or(Error::ParamMissing("hash"))?;
     H::parse(name).ok_or(Error::ParamOutOfRange("hash"))
-}
-
-/// RFC 5869 section 2.2. Returns the PRK (HashLen bytes) as a key.
-fn extract_prk(h: H, ikm: &SymmetricKey, salt: &[u8]) -> Result<SymmetricKey> {
-    Len::range(1, IKM_MAX).check("ikm", ikm.len())?;
-    with_hash!(h, D => {
-        let (mut prk, _hk) = Hkdf::<D>::extract(Some(salt), ikm.as_bytes());
-        let key = SymmetricKey::from_bytes(prk.as_slice(), Len::fixed(h.len()));
-        prk.as_mut_slice().zeroize();
-        key
-    })
 }
 
 /// RFC 5869 section 2.3. `prk` must be at least HashLen bytes; `out` 1..=255*HashLen.

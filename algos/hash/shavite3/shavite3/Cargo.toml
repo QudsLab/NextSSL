@@ -15,7 +15,7 @@ nextssl-core.workspace = true
 zeroize.workspace = true
 
 [build-dependencies]
-cc = "1"
+cc = { version = "1", features = ["parallel"] }
 
 [dev-dependencies]
 serde_json.workspace = true

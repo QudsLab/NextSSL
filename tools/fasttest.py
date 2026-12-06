@@ -130,7 +130,17 @@ LOW_JOBS = 2
 EXTRA_ENV = {}  # extra -e VAR=value for every container (e.g. SMOKE_JOBS in local mode)
 # Debug info is most of a debug target dir (1924 crates x 2 Docker targets reached 208 GB and filled D:).
 # The gate compiles and links the same code without it; set for every container and the msvc host build.
-NO_DEBUGINFO = {'CARGO_PROFILE_DEV_DEBUG': '0', 'CARGO_PROFILE_TEST_DEBUG': '0'}
+NO_DEBUGINFO = {'CARGO_PROFILE_DEV_DEBUG': '0', 'CARGO_PROFILE_TEST_DEBUG': '0',
+                # as CI (platform.yml): no incremental data (15 GB in target/debug/incremental on this host)
+                'CARGO_INCREMENTAL': '0'}
+# C library cache (crates/nextssl-cbuild, as in CI): a library whose inputs match bit for bit is reused
+# instead of recompiled when a build script reruns (Cargo.toml edits, flag changes, a deleted target dir).
+# It lives on D: outside Docker's disk image, one folder per platform (owner decision 2026-12-06), so the
+# target volumes can be deleted at any time and the cache size is visible from Windows. Only this cache
+# is bind-mounted: a cargo target dir (millions of small files) on a Windows mount is far too slow.
+C_CACHE_ROOT = pathlib.Path(os.environ.get('NEXTSSL_CACHE_ROOT', 'D:/Dev/nextssl-cache'))
+C_CACHE_DIR = {'linux': 'linux', 'smoke': 'linux', 'wasm': 'wasm', 'macos': 'macos', 'msvc': 'msvc'}
+C_CACHE_HOST = str(C_CACHE_ROOT / 'msvc')
 MIN_FREE_GB = 40  # refuse to start when D: (Docker disk and target/) has less free space than this
 
 
@@ -155,7 +165,9 @@ def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE):
                           '-e', f'CARGO_BUILD_JOBS={jobs or jobs_of(t)}',
                           *[x for k, v in {**NO_DEBUGINFO, **EXTRA_ENV}.items() for x in ('-e', f'{k}={v}')],
                           '-v', 'nsl-cargo:/usr/local/cargo/registry',
-                          '-v', f'{vol}:/tmp/target', '-e', 'CARGO_TARGET_DIR=/tmp/target', image, 'sh', '-c', full],
+                          '-v', f'{vol}:/tmp/target', '-e', 'CARGO_TARGET_DIR=/tmp/target',
+                          '-v', f'{C_CACHE_ROOT / C_CACHE_DIR.get(t, t)}:/ccache', '-e', 'NEXTSSL_C_CACHE=/ccache',
+                          image, 'sh', '-c', full],
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     stream_tar(p.stdin, files)
     out = p.stdout.read().decode(errors='replace')
@@ -167,8 +179,25 @@ def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE):
     return out
 
 
-def on_host(args):
-    env = dict(os.environ, CARGO_BUILD_JOBS=str(jobs_of('msvc')), **NO_DEBUGINFO, **EXTRA_ENV)
+# clippy -D warnings inside the normal compile, exactly as tools/testrun.py --clippy (CI) runs it.
+CLIPPY_ARGS = '-D__CLIPPY_HACKERY__warnings__CLIPPY_HACKERY__'
+
+
+def clippy_env():
+    driver = subprocess.run(['rustup', 'which', 'clippy-driver'], capture_output=True, text=True,
+                            check=True).stdout.strip()
+    return {'RUSTC_WORKSPACE_WRAPPER': driver, 'CLIPPY_ARGS': CLIPPY_ARGS}
+
+
+# The same for a command in the CI image. Every cargo command of one target dir must use it (stage 2
+# too): a command without the wrapper rebuilds every workspace crate and reruns every build script.
+CLIPPY_WRAP = f'export RUSTC_WORKSPACE_WRAPPER="$(rustup which clippy-driver)" CLIPPY_ARGS={CLIPPY_ARGS}; '
+
+
+def on_host(args, extra=None):
+    os.makedirs(C_CACHE_HOST, exist_ok=True)
+    env = dict(os.environ, CARGO_BUILD_JOBS=str(jobs_of('msvc')), NEXTSSL_C_CACHE=C_CACHE_HOST, **NO_DEBUGINFO,
+               **EXTRA_ENV, **(extra or {}))
     p = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, errors='replace', env=env)
     return p.stdout + p.stderr
 
@@ -204,7 +233,8 @@ def main():
         EXTRA_ENV['SMOKE_JOBS'] = str(min(os.cpu_count() or 4, 12))
     print(f'mode {a.mode}' + (f', SMOKE_JOBS={EXTRA_ENV["SMOKE_JOBS"]}' if EXTRA_ENV else ''), flush=True)
     # linux runs clippy + test builds of the biggest graph, so it gets the largest share
-    weight = {'linux': 4, 'wasm': 5, 'msvc': 2, 'macos': 3}
+    # msvc had 2 (1 GB / 2 jobs): a cold Windows build ran only 247 build scripts in 40 min (2026-12-06)
+    weight = {'linux': 4, 'wasm': 5, 'msvc': 4, 'macos': 3}
     total = sum(weight.get(t, 3) for t in targets)
     for t in targets:
         BUDGET[t] = max(1, a.mem_gb * weight.get(t, 3) // total)
@@ -243,11 +273,10 @@ def main():
         # Every command's exit status is printed as `__EXIT__ <n>`; a non-zero status fails the target even
         # when no crate can be named (e.g. a bad cargo flag), so nothing hides behind an earlier "Finished".
         if t == 'linux':
-            # the same commands as CI's build job: clippy, then the test binaries' codegen
-            log = in_docker(f'cargo clippy --keep-going --all-targets {sel} -- -D warnings 2>&1; echo "__EXIT__ $?"; '
-                            # link every test binary with --keep-going first: `cargo test --no-run` stops scheduling
-                            # after the first failed crate, so it alone shows one link error per run
-                            f'cargo build --tests --keep-going {sel} 2>&1; echo "__EXIT__ $?"; '
+            # CI's build (tools/testrun.py --clippy): one `cargo build --tests` with clippy-driver as the
+            # workspace wrapper, so lints and codegen come from one compile and the target dir is the one
+            # testrun uses (a separate `cargo clippy` pass or another wrapper setting rebuilt every crate).
+            log = in_docker(CLIPPY_WRAP + f'cargo build --tests --keep-going {sel} 2>&1; echo "__EXIT__ $?"; '
                             f'cargo test --no-run --no-fail-fast {sel} 2>&1; echo "__EXIT__ $?"', 'nsl-target', files, 'linux')
         elif t == 'wasm':
             if sel == '--workspace':
@@ -268,14 +297,11 @@ def main():
             log = in_docker('cargo-zigbuild build --target aarch64-apple-darwin --tests --keep-going '
                             f'{sel} 2>&1; echo "__EXIT__ $?"', 'nsl-macos-target', files, 'macos', image=IMAGE_MAC)
         elif t == 'msvc':
-            log = on_host(['cargo', 'clippy', '--keep-going', '--all-targets'] + sel.split() + ['--', '-D', 'warnings'])
+            # as linux: CI's testrun build (clippy-driver wrapper), then CI's exact `cargo test --no-run`
+            wrap = clippy_env()
+            log = on_host(['cargo', 'build', '--tests', '--keep-going'] + sel.split(), wrap)
             log += f'\n__EXIT__ {0 if "could not compile" not in log and "error:" not in log else 1}\n'
-            # then the test binaries, as CI's build (windows) job does (links nextssl-ffi with every algorithm)
-            # every test binary linked with --keep-going first (`cargo test --no-run` stops after the first
-            # failed crate, so alone it shows one link error per run), then CI's exact command
-            tlog = on_host(['cargo', 'build', '--tests', '--keep-going'] + sel.split())
-            tlog += f'\n__EXIT__ {0 if "could not compile" not in tlog and "error:" not in tlog else 1}\n'
-            tlog += on_host(['cargo', 'test', '--no-run', '--no-fail-fast'] + sel.split())
+            tlog = on_host(['cargo', 'test', '--no-run', '--no-fail-fast'] + sel.split(), wrap)
             log += tlog + f'\n__EXIT__ {0 if "could not compile" not in tlog and "error:" not in tlog else 1}\n'
         else:
             raise SystemExit(f'unknown target {t}')
@@ -315,13 +341,13 @@ def main():
         if ids:
             # Selected algorithms: their own crate tests (round trip, lengths, KATs in glue); the registry would
             # pull in every algorithm. A SMOKE FAIL-style line is synthesised per failing crate.
-            slog = in_docker(f'cargo test --no-fail-fast {sel} 2>&1 | tee /tmp/t.log; '
+            slog = in_docker(CLIPPY_WRAP + f'cargo test --no-fail-fast {sel} 2>&1 | tee /tmp/t.log; '
                              r"grep -oE '^error: test failed, to rerun pass `-p [a-z0-9-]+' /tmp/t.log "
                              r"| sed -E 's/.*-p (.*)/SMOKE FAIL \1: crate tests failed/'", 'nsl-target', files,
                              'smoke')
             slog += '\ntest result: (per-crate run)\n'
         else:
-            slog = in_docker(f'cargo test -p nextssl-registry --test kat --no-fail-fast '
+            slog = in_docker(CLIPPY_WRAP + f'cargo test -p nextssl-registry --test kat --no-fail-fast '
                              f'every_algorithm_instantiates_with_metadata_sizes_and_behaves -- --nocapture '
                              f'--test-threads {EXTRA_ENV.get("SMOKE_JOBS", "4")} 2>&1',
                              'nsl-target', files, 'smoke')
@@ -332,7 +358,7 @@ def main():
 
     def msvc_test():
         t0 = time.time()
-        tlog = on_host(['cargo', 'test', '--no-fail-fast'] + sel.split())
+        tlog = on_host(['cargo', 'test', '--no-fail-fast'] + sel.split(), clippy_env())
         (out / 'fasttest-msvc-test.log').write_text(tlog, errors='replace')
         rows = sorted(set(re.findall(r'error: test failed, to rerun pass `-p ([\w-]+)', tlog)))
         rows = [f'test msvc {c}: tests failed (target/fasttest-msvc-test.log)' for c in rows]

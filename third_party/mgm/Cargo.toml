@@ -44,4 +44,4 @@ heapless = ["aead/heapless"]
 std = ["aead/std", "alloc"]
 stream = ["aead/stream"]
 [target."cfg(any(target_arch = \"x86_64\", target_arch = \"x86\"))".dependencies.cpufeatures]
-version = "0.2"
+version = "0.3"

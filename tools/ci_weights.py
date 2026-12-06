@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
-"""Write tools/ci_weights.tsv from one CI test report: build seconds per crate and seconds per test.
+"""Write tools/ci_weights.tsv from CI test reports: build seconds per crate and seconds per test.
 
-    python3 tools/ci_weights.py <test-report dir with cargo-timing.html and test-times.tsv>
+    python3 tools/ci_weights.py <test-report dir with cargo-timing.html and test-times.tsv> [more dirs]
+
+Several dirs (e.g. the 15 shards of one run) are merged; entries of the existing file that none of
+them measured are kept, and a crate keeps the longer of its old and new build time (a warm-cache run
+measures far shorter builds than the cold build the shards must balance).
+Cost: new weights move crates to other shards, and the CI compile caches are kept per shard, so the
+next run compiles most C code again (run 47646436901: 12% sccache hits instead of 94%). Regenerate
+only when the shards are badly unbalanced, not after every run.
 
 tools/testrun.py uses the file to split the workspace into shards of equal expected time
 (--shard K/N) and to start the longest tests first. Weights are relative: one platform's report

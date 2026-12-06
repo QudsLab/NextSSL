@@ -70,6 +70,11 @@ env:
   CARGO_INCREMENTAL: '0'
   CARGO_PROFILE_DEV_DEBUG: '0'
   CACHE_VERSION: ccache-v1
+  # actions/checkout runs `git init`, and git without init.defaultBranch prints a ten-line hint in every
+  # job; checkout swaps HOME for its own global config, so the setting is passed through the environment.
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
 
 jobs:
   guard:

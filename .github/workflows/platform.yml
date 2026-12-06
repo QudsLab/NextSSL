@@ -74,6 +74,11 @@ env:
   CARGO_INCREMENTAL: '0'
   CARGO_PROFILE_DEV_DEBUG: '0'
   CACHE_VERSION: ccache-v1
+  # actions/checkout runs `git init`, and git without init.defaultBranch prints a ten-line hint in every
+  # job; checkout swaps HOME for its own global config, so the setting is passed through the environment.
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
 
 jobs:
   test:
@@ -111,7 +116,7 @@ jobs:
           if (-not (Test-Path 'C:\Program Files\LLVM\bin\clang-cl.exe')) { choco install llvm -y --no-progress }
       # Object cache: sccache in local-directory mode (not its GitHub backend, which would make one cache
       # entry per object: about 133,000). cc-rs runs every C/C++ compile through it ("sccache cc").
-      - uses: mozilla-actions/sccache-action@v0.0.9
+      - uses: mozilla-actions/sccache-action@v0.0.11
         if: runner.os != 'Windows'
       - name: Object cache directory
         if: runner.os != 'Windows'
@@ -185,10 +190,12 @@ jobs:
           MEM=""; if [ "$RUNNER_OS" = Linux ]; then MEM="--mem-limit-gb 4"
             for v in a b c; do MEM="$MEM --crate-mem-limit-gb nextssl-algo-preon192$v=9"; done; fi
           # Tests that need more than the 600 s limit on a runner (run 47634955177): the XMSS 2^16-leaf
-          # trees (280-590 s per test, at the limit), gui-448 and gravitysphincs l/m (killed at 600 s).
+          # trees (280-590 s per test, at the limit), gui-448 and gravitysphincs l/m (killed at 600 s),
+          # preon192a/b/c (97 s on Windows; their weight is from a crashed run, 4 x 19 s = 77 s killed it).
           SLOW=""
           for c in xmss-sha2-16-192 xmss-sha2-16-256 xmss-sha2-16-512 xmss-shake-16-256 xmss-shake-16-512 \
-                   xmss-shake256-16-192 xmss-shake256-16-256 gui-448 gravitysphincsl gravitysphincsm; do
+                   xmss-shake256-16-192 xmss-shake256-16-256 gui-448 gravitysphincsl gravitysphincsm \
+                   preon192a preon192b preon192c; do
             SLOW="$SLOW --crate-timeout nextssl-algo-$c=1800"
           done
           python tools/testrun.py --out test-report --timings --clippy $SEL $RESULT_FLAGS $MEM $SLOW --heavy-secs 60 \

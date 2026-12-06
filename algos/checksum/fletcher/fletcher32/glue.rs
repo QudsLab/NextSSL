@@ -41,7 +41,6 @@ pub fn new(_params: &Params) -> Result<Box<dyn Checksum>> {
 }
 
 #[cfg(test)]
-#[allow(clippy::single_element_loop)]
 mod tests {
     use super::*;
     use nextssl_core::Error;

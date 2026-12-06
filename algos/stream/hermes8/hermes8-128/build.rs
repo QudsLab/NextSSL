@@ -15,6 +15,16 @@ const PREFIX: &str = "nextssl__hermes8_128__";
 
 fn base(cpp: bool) -> cc::Build {
     let mut b = cc::Build::new();
+    // cl.exe 14.44 (x64) stops with an internal compiler error (C1001) on upstream hermes.c (its
+    // statistics routine, line 2143) at /O1 and /O2. On x86_64 MSVC the C code is compiled with
+    // clang-cl instead: same ABI and object format, linked by link.exe. Other targets are unchanged.
+    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("x86_64")
+        && std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc")
+    {
+        b.compiler(clang_cl());
+        // cl.exe merges C tentative definitions (common symbols); clang-cl defaults to -fno-common.
+        b.flag("/clang:-fcommon");
+    }
     // Windows on ARM64 (cl.exe): ecrypt-config.h takes <xmmintrin.h> for every MSVC (only for the __m128 alignment type); on ARM64
     // MSVC provides that header only with USE_SOFT_INTRINSICS (Microsoft's portable implementation).
     // Other targets compile unchanged.
@@ -536,4 +546,24 @@ fn copy_tree(from: &std::path::Path, to: &std::path::Path) {
             std::fs::copy(e.path(), &target).expect("copy upstream file");
         }
     }
+}
+
+fn clang_cl() -> PathBuf {
+    nextssl_cbuild::directive!("cargo:rerun-if-env-changed=NEXTSSL_CLANG_CL");
+    if let Some(p) = std::env::var_os("NEXTSSL_CLANG_CL") {
+        return PathBuf::from(p);
+    }
+    let mut dirs: Vec<PathBuf> = std::env::var_os("PATH")
+        .map(|p| std::env::split_paths(&p).collect())
+        .unwrap_or_default();
+    dirs.push(PathBuf::from(r"C:\Program Files\LLVM\bin"));
+    for d in dirs {
+        let c = d.join("clang-cl.exe");
+        if c.is_file() {
+            return c;
+        }
+    }
+    panic!(
+        "hermes8 needs clang-cl on x86_64 MSVC (cl.exe 14.44 crashes on hermes.c): install LLVM or set NEXTSSL_CLANG_CL to clang-cl.exe"
+    );
 }

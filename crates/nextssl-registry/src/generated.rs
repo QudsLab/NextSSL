@@ -24693,7 +24693,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         fips: false,
         cose_alg: None,
         oid: "",
-        sizes: Sizes { out: Some(Len::range(0, 3300)), pk: Some(Len::fixed(4000)), sk: Some(Len::fixed(2000)), ct: Some(Len::range(1, 9219300)), ctx: Some(Len::fixed(0)), ..Sizes::NONE },
+        sizes: Sizes { out: Some(Len::range(1, 3300)), pk: Some(Len::fixed(4000)), sk: Some(Len::fixed(2000)), ct: Some(Len::range(32000, 105600000)), ctx: Some(Len::fixed(0)), ..Sizes::NONE },
         params: &[],
         test_params: &[],
         dir: "pke/guessagain-r1/guessagain-pke-r1",
