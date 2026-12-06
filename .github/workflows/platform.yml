@@ -178,7 +178,10 @@ jobs:
           SHARD: ${{ matrix.shard }}
         run: |
           if [ "$SHARD" = c ]; then SEL="--select catalog"; else SEL="--shard $SHARD/${{ inputs.nshards }} --select ${{ inputs.select }}"; fi
-          python tools/testrun.py --out test-report --timings --clippy $SEL $RESULT_FLAGS \
+          # Linux: 4 GB of address space per test (4 tests at once on a 16 GB runner), so a test that
+          # runs away fails alone instead of killing the runner (run 47570503869: 3 runners lost).
+          MEM=""; if [ "$RUNNER_OS" = Linux ]; then MEM="--mem-limit-gb 4"; fi
+          python tools/testrun.py --out test-report --timings --clippy $SEL $RESULT_FLAGS $MEM --heavy-secs 60 \
             --umbrella-features nextssl-registry/copyleft,nextssl-registry/all-heavy \
             --timeout 600 --timeout-factor ${{ inputs.timeout_factor }} --min-timeout ${{ inputs.min_timeout }} \
             --crate-timeout nextssl-registry=3600 --deadline $(( ${{ inputs.deadline }} * 60 )) \

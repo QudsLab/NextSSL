@@ -162,7 +162,9 @@ static inline int ns_c_update(EVP_CIPHER_CTX *x, unsigned char *out, int *outl, 
         else if (x->c->keylen == 24) OQS_AES192_ECB_enc(in, (size_t)inl, x->key, out);
         else OQS_AES256_ECB_enc(in, (size_t)inl, x->key, out);
     } else {
-        size_t need = (size_t)x->pos + (size_t)inl, i;
+        /* Start at the block holding byte pos instead of regenerating the keystream from byte 0 (same output, linear cost). */
+        size_t off = (size_t)(x->pos % 16), need = off + (size_t)inl, i;
+        unsigned long long blk = x->pos / 16;
         unsigned char *ks;
         if (x->c->keylen == 24) {
             /* AES-192-CTR: keystream block j = AES192_ECB(key, iv + j), the sum a big-endian 128-bit counter. */
@@ -172,7 +174,7 @@ static inline int ns_c_update(EVP_CIPHER_CTX *x, unsigned char *out, int *outl, 
             ks = (unsigned char *)malloc(nb ? nb * 16 : 16);
             if (ks == NULL) abort();
             for (j = 0; j < nb; j++) {
-                unsigned long long carry = (unsigned long long)j;
+                unsigned long long carry = blk + (unsigned long long)j;
                 int k;
                 for (k = 15; k >= 0; k--) {
                     carry += x->iv[k];
@@ -181,7 +183,7 @@ static inline int ns_c_update(EVP_CIPHER_CTX *x, unsigned char *out, int *outl, 
                 }
             }
             OQS_AES192_ECB_enc(ctr, nb * 16, x->key, ks);
-            for (i = 0; i < (size_t)inl; i++) out[i] = in[i] ^ ks[x->pos + i];
+            for (i = 0; i < (size_t)inl; i++) out[i] = in[i] ^ ks[off + i];
             memset(ks, 0, nb * 16); free(ks);
             memset(ctr, 0, nb * 16); free(ctr);
             x->pos += (unsigned long long)inl;
@@ -189,11 +191,21 @@ static inline int ns_c_update(EVP_CIPHER_CTX *x, unsigned char *out, int *outl, 
             return 1;
         }
         if (x->sch == NULL) return 0;
-        ks = (unsigned char *)malloc(need ? need : 1);
-        if (ks == NULL) abort();
-        if (x->c->keylen == 16) OQS_AES128_CTR_inc_stream_iv(x->iv, 16, x->sch, ks, need);
-        else OQS_AES256_CTR_inc_stream_iv(x->iv, 16, x->sch, ks, need);
-        for (i = 0; i < (size_t)inl; i++) out[i] = in[i] ^ ks[x->pos + i];
+        {
+            /* liboqs counts in the IV's last 32 bits (big-endian, mod 2^32): add pos/16 there. */
+            unsigned char civ[16];
+            unsigned int c32;
+            memcpy(civ, x->iv, 16);
+            c32 = ((unsigned int)civ[12] << 24 | (unsigned int)civ[13] << 16 | (unsigned int)civ[14] << 8 | civ[15]) +
+                  (unsigned int)blk;
+            civ[12] = (unsigned char)(c32 >> 24); civ[13] = (unsigned char)(c32 >> 16);
+            civ[14] = (unsigned char)(c32 >> 8); civ[15] = (unsigned char)c32;
+            ks = (unsigned char *)malloc(need ? need : 1);
+            if (ks == NULL) abort();
+            if (x->c->keylen == 16) OQS_AES128_CTR_inc_stream_iv(civ, 16, x->sch, ks, need);
+            else OQS_AES256_CTR_inc_stream_iv(civ, 16, x->sch, ks, need);
+        }
+        for (i = 0; i < (size_t)inl; i++) out[i] = in[i] ^ ks[off + i];
         memset(ks, 0, need); free(ks);
         x->pos += (unsigned long long)inl;
     }

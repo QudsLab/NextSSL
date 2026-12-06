@@ -30022,7 +30022,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         fips: false,
         cose_alg: None,
         oid: "",
-        sizes: Sizes { pk: Some(Len::fixed(59)), sk: Some(Len::fixed(77)), sig: Some(Len::range(1, 32)), seed: Some(Len::fixed(0)), ctx: Some(Len::fixed(0)), ..Sizes::NONE },
+        sizes: Sizes { pk: Some(Len::fixed(59)), sk: Some(Len::fixed(77)), sig: Some(Len::range(81, 81)), seed: Some(Len::fixed(0)), ctx: Some(Len::fixed(0)), ..Sizes::NONE },
         params: &[],
         test_params: &[],
         dir: "sign/kaz-sign/kaz-sign",

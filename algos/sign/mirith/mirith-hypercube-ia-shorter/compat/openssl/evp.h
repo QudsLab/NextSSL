@@ -160,14 +160,23 @@ static inline int ns_c_update(EVP_CIPHER_CTX *x, unsigned char *out, int *outl, 
         else if (x->c->keylen == 24) OQS_AES192_ECB_enc(in, (size_t)inl, x->key, out);
         else OQS_AES256_ECB_enc(in, (size_t)inl, x->key, out);
     } else {
-        size_t need = (size_t)x->pos + (size_t)inl, i;
-        unsigned char *ks;
+        /* Start at the block holding byte pos: liboqs counts in the IV's last 32 bits (big-endian, mod 2^32), so
+         * adding pos/16 there gives the same keystream as generating from byte 0, without the quadratic cost. */
+        size_t off = (size_t)(x->pos % 16), need = off + (size_t)inl, i;
+        unsigned long long blk = x->pos / 16;
+        unsigned char civ[16], *ks;
+        unsigned int ctr;
         if (x->sch == NULL) return 0;
+        memcpy(civ, x->iv, 16);
+        ctr = ((unsigned int)civ[12] << 24 | (unsigned int)civ[13] << 16 | (unsigned int)civ[14] << 8 | civ[15]) +
+              (unsigned int)blk;
+        civ[12] = (unsigned char)(ctr >> 24); civ[13] = (unsigned char)(ctr >> 16);
+        civ[14] = (unsigned char)(ctr >> 8); civ[15] = (unsigned char)ctr;
         ks = (unsigned char *)malloc(need ? need : 1);
         if (ks == NULL) abort();
-        if (x->c->keylen == 16) OQS_AES128_CTR_inc_stream_iv(x->iv, 16, x->sch, ks, need);
-        else OQS_AES256_CTR_inc_stream_iv(x->iv, 16, x->sch, ks, need);
-        for (i = 0; i < (size_t)inl; i++) out[i] = in[i] ^ ks[x->pos + i];
+        if (x->c->keylen == 16) OQS_AES128_CTR_inc_stream_iv(civ, 16, x->sch, ks, need);
+        else OQS_AES256_CTR_inc_stream_iv(civ, 16, x->sch, ks, need);
+        for (i = 0; i < (size_t)inl; i++) out[i] = in[i] ^ ks[off + i];
         memset(ks, 0, need); free(ks);
         x->pos += (unsigned long long)inl;
     }

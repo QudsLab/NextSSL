@@ -105,7 +105,12 @@ pub fn new(params: &Params) -> Result<Box<dyn BlockCipher>> {
         None => [0u8; TWEAK_LEN],
         Some(t) => <[u8; TWEAK_LEN]>::try_from(t).map_err(|_| Error::ParamOutOfRange("tweak"))?,
     };
-    let rounds = params.get_u32("rounds").unwrap_or(5);
+    // A `rounds` value of any other type is an error, never silently replaced by the default.
+    let rounds = match params.get("rounds") {
+        None => 5,
+        Some(nextssl_core::Value::U32(r)) => *r,
+        Some(_) => return Err(Error::ParamType("rounds")),
+    };
     if !(5..=7).contains(&rounds) {
         return Err(Error::ParamOutOfRange("rounds"));
     }
@@ -129,7 +134,7 @@ mod tests {
 
     fn params(rounds: u32, tweak: &str) -> Params {
         let mut p = Params::new();
-        p.set("rounds", Value::U64(u64::from(rounds)));
+        p.set("rounds", Value::U32(rounds));
         p.set("tweak", Value::Bytes(unhex(tweak)));
         p
     }
@@ -192,5 +197,8 @@ mod tests {
         let mut p = Params::new();
         p.set("tweak", Value::Bytes(vec![0u8; 7]));
         assert!(new(&p).is_err());
+        let mut p = Params::new();
+        p.set("rounds", Value::U64(6));
+        assert!(matches!(new(&p), Err(Error::ParamType("rounds"))));
     }
 }

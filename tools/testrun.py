@@ -459,12 +459,22 @@ def clippy_env(cargo):
 
 # ---------------------------------------------------------------------------------------------- run
 
+MEM_LIMIT = [0]  # bytes of address space per test process (--mem-limit-gb), 0 = none
+
+
+def _limit_memory():
+    import resource
+    resource.setrlimit(resource.RLIMIT_AS, (MEM_LIMIT[0], MEM_LIMIT[0]))
+
+
 def run_proc(cmd, cwd, env, timeout):
     """Run one process; returns (rc, output, seconds, timed_out). Kills the whole process group on timeout."""
     t0 = time.time()
     kw = {}
     if os.name == 'posix':
         kw['start_new_session'] = True
+        if MEM_LIMIT[0]:
+            kw['preexec_fn'] = _limit_memory
     else:
         kw['creationflags'] = subprocess.CREATE_NEW_PROCESS_GROUP
     try:
@@ -540,6 +550,9 @@ def exit_issue(rc, timed_out, timeout):
 def issues_of(lines, rc, timed_out, timeout, ran_one):
     out = []
     for i, line in enumerate(lines):
+        if line.startswith('memory allocation of ') and line.rstrip().endswith('failed'):
+            out.append(('memory', f'{line.strip()} (per-test limit --mem-limit-gb, or a runaway allocation)'))
+            continue
         m = PANIC.match(line)
         if m:
             msg = lines[i + 1].strip() if i + 1 < len(lines) else ''
@@ -669,6 +682,12 @@ def main():
                     help='a test with a known time (weights file) gets max(--min-timeout, factor x that time), '
                          'at most --timeout; 0 = every test gets --timeout')
     ap.add_argument('--min-timeout', type=int, default=60)
+    ap.add_argument('--mem-limit-gb', type=float, default=0,
+                    help='Linux/macOS: address-space limit per test process; a test above it fails alone '
+                         'instead of exhausting the runner (CI runners died in run 47570503869). Not with ASan.')
+    ap.add_argument('--heavy-secs', type=float, default=0,
+                    help='tests whose known time (weights file) is at least this run one at a time, beside '
+                         'the lighter ones; 0 = no such rule')
     ap.add_argument('--deadline', type=int, default=0, metavar='SECONDS',
                     help='stop building / starting tests this many seconds after start, so the job can still '
                          'save its caches before the CI job limit; everything not done is reported')
@@ -679,6 +698,8 @@ def main():
     a = ap.parse_args()
     t_start = time.time()
     deadline = t_start + a.deadline if a.deadline else None
+    if a.mem_limit_gb and os.name == 'posix':
+        MEM_LIMIT[0] = int(a.mem_limit_gb * (1 << 30))
     args = a.cargo_args[1:] if a.cargo_args[:1] == ['--'] else a.cargo_args
     if not args:
         args = ['--workspace']
@@ -948,8 +969,21 @@ def main():
                 print(f"[testrun] {done[0]}/{len(jobs)} done ({counts['passed']} passed) "
                       f"{time.time() - t1:.0f} s", flush=True)
 
+    # Heavy tests (known time >= --heavy-secs) run one after another on one worker while the other
+    # workers take the light ones: four heavy tests at once exhausted the runner's memory.
+    heavy = [j for j in jobs if a.heavy_secs and test_w.get((j[0]['crate'], j[1]), 0.0) >= a.heavy_secs]
+    hset = {id(j) for j in heavy}
+    light = [j for j in jobs if id(j) not in hset]
+    if heavy:
+        print(f'[testrun] {len(heavy)} heavy test(s) (known time >= {a.heavy_secs:g} s) run one at a time',
+              flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as ex:
-        list(ex.map(one, jobs))
+        h = ex.submit(lambda: [one(j) for j in heavy]) if heavy and a.jobs > 1 else None
+        if heavy and a.jobs == 1:
+            light = heavy + light
+        list(ex.map(one, light))
+        if h is not None:
+            h.result()
     t_test = time.time() - t1
 
     failures = []

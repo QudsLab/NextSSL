@@ -230,6 +230,7 @@ fn main() {
     link_shared(&mut b, "nextssl_hqc_192_r3", false);
     println!("cargo:rerun-if-env-changed=NEXTSSL_C_SANITIZE");
     println!("cargo:rerun-if-changed=upstream");
+    println!("cargo:rerun-if-changed=compat");
     println!("cargo:rerun-if-changed=shim.c");
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=upstream.patches");

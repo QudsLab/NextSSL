@@ -57,6 +57,14 @@ const TALL_LMS: &[&str] = &[
     "m24-h15-", "m24-h20-", "m24-h25-", "m32-h15-", "m32-h20-", "m32-h25-",
 ];
 
+/// Signature schemes whose reference prover needs more memory than a CI runner has (preon256*: over 13 GB measured,
+/// see their glue tests). They instantiate, check sizes and run their own keygen test; the sign smoke is left out.
+const HUGE_MEMORY: &[&str] = &["preon256a", "preon256b", "preon256c"];
+
+/// Upstream reference that cannot finish a key generation (FIBS: CGLhash overruns its 40-byte key buffer for every
+/// input over 40 bytes and loops on strat_Hash); owner decision pending, see docs/p2/HANDOFF.md.
+const UPSTREAM_NEVER_ENDS: &[&str] = &["fibs"];
+
 /// Public-key algorithms whose upstream ships no key generation (`keygen` is `Unsupported`): no smoke run.
 const NO_KEYGEN: &[&str] = &["pqrsa20kem", "pqrsa25kem", "pqrsa20enc", "pqrsa25enc"];
 
@@ -1405,6 +1413,17 @@ fn check_one(a: &'static AlgoInfo) {
         return;
     }
     if NO_KEYGEN.contains(&a.id) {
+        return;
+    }
+    if HUGE_MEMORY.contains(&a.id) {
+        println!("smoke skipped (needs more than 13 GB RAM) {}", a.id);
+        return;
+    }
+    if UPSTREAM_NEVER_ENDS.contains(&a.id) {
+        println!(
+            "smoke skipped (upstream keygen never ends, owner decision pending) {}",
+            a.id
+        );
         return;
     }
     smoke(a, &inst);

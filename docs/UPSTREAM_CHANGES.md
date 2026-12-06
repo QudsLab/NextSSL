@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1087 distinct, in 679 crates)
+## 1. Patches (1107 distinct, in 698 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -9316,6 +9316,214 @@ File: `upstream/*/gf2x.c` (1 occurrence(s))
 + _mm256_storeu_si256(&U2_256[i], _mm256_loadu_si256(&U2_256[i]) ^ W3[i]); /* nextssl: unaligned, see upstream.patches */
 ```
 
+### hqc-rmrs-reduce-spare-vector
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+reduce() stores one __m256i past tmp_reduce for n = 20533 and n = 59957 (its last store has index ceil(n/256), the array holds ceil(n/256) vectors). The store overwrote the next global (the o256 pointer): access violation on Windows, wrong decapsulation on Linux (ASan: global-buffer-overflow, write of 32 bytes). One spare vector holds that store; only the first VEC_N_SIZE_BYTES are copied out, so no value changes.
+
+```diff
+- _Alignas(32) uint64_t tmp_reduce[VEC_N_ARRAY_SIZE_VEC << 2];
++ _Alignas(32) uint64_t tmp_reduce[(VEC_N_ARRAY_SIZE_VEC + 1) << 2];
+```
+
+### hqc-rmrs-toom-spare-vector
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+TOOM3Mult reads W0[] and W2[] through uint64_t pointers offset by one word: the last 256-bit load reads 8 bytes past each array (ASan: global-buffer-overflow, read). One spare zero vector per array keeps the load inside the object; the lane it fills is overwritten afterwards, so no value changes.
+
+```diff
+- static __m256i W0[2 * (T_TM3_3W_256)], W1[2 * (T_TM3_3W_256)], W2[2 * (T_TM3_3W_256)], W3[2 * (T_TM3_3W_256)], W4[2 * (T_TM3_3W_256)];
++ static __m256i W0[2 * (T_TM3_3W_256) + 1], W1[2 * (T_TM3_3W_256) + 1], W2[2 * (T_TM3_3W_256) + 1], W3[2 * (T_TM3_3W_256) + 1], W4[2 * (T_TM3_3W_256) + 1];
+```
+
+### hqc-rmrs-llp64-bitmask
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/parameters.h` (1 occurrence(s))
+
+BITMASK shifts `1UL` by n mod 64 (53, 11 and 53 bits for the three sizes). `unsigned long` is 32 bits on Windows (LLP64), so the mask of the last vector word was wrong there (undefined shift): random vectors kept bits past n and decapsulation failed. `1ULL` is 64 bits on every target; LP64 values are unchanged.
+
+```diff
+- #define BITMASK(a, size) ((1UL << (a % size)) - 1)
++ #define BITMASK(a, size) ((1ULL << (a % size)) - 1)
+```
+
+### hqc-rmrs-epi64x-literals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+The upstream builds __m256i values with GNU vector literals `(__m256i){a, b, c, d}`, which assume four 64-bit lanes (GCC/clang native AVX). The build maps the intrinsics to SIMDe, whose portable __m256i is a vector of int_fast32_t: 64-bit lanes on Linux x86-64 and aarch64, but 32-bit lanes (eight of them) on Windows, macOS and wasm32, where the literal truncated every value and filled the wrong lanes (decapsulation failed). _mm256_set_epi64x / _mm256_set1_epi64x build the same four 64-bit lanes on every target.
+
+```diff
+- U0[i]= (__m256i){A[i4],A[i41],0x0ul,0x0ul};
++ U0[i]= _mm256_set_epi64x(0, 0, A[i41], A[i4]);
+```
+
+### hqc-rmrs-epi64x-literals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+The upstream builds __m256i values with GNU vector literals `(__m256i){a, b, c, d}`, which assume four 64-bit lanes (GCC/clang native AVX). The build maps the intrinsics to SIMDe, whose portable __m256i is a vector of int_fast32_t: 64-bit lanes on Linux x86-64 and aarch64, but 32-bit lanes (eight of them) on Windows, macOS and wasm32, where the literal truncated every value and filled the wrong lanes (decapsulation failed). _mm256_set_epi64x / _mm256_set1_epi64x build the same four 64-bit lanes on every target.
+
+```diff
+- V0[i]= (__m256i){B[i4],B[i41],0x0ul,0x0ul};
++ V0[i]= _mm256_set_epi64x(0, 0, B[i41], B[i4]);
+```
+
+### hqc-rmrs-epi64x-literals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+The upstream builds __m256i values with GNU vector literals `(__m256i){a, b, c, d}`, which assume four 64-bit lanes (GCC/clang native AVX). The build maps the intrinsics to SIMDe, whose portable __m256i is a vector of int_fast32_t: 64-bit lanes on Linux x86-64 and aarch64, but 32-bit lanes (eight of them) on Windows, macOS and wasm32, where the literal truncated every value and filled the wrong lanes (decapsulation failed). _mm256_set_epi64x / _mm256_set1_epi64x build the same four 64-bit lanes on every target.
+
+```diff
+- U1[i]= (__m256i){A[i4 + T_TM3_3W_64 - 2],A[i41 + T_TM3_3W_64 - 2],0x0ul,0x0ul};
++ U1[i]= _mm256_set_epi64x(0, 0, A[i41 + T_TM3_3W_64 - 2], A[i4 + T_TM3_3W_64 - 2]);
+```
+
+### hqc-rmrs-epi64x-literals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+The upstream builds __m256i values with GNU vector literals `(__m256i){a, b, c, d}`, which assume four 64-bit lanes (GCC/clang native AVX). The build maps the intrinsics to SIMDe, whose portable __m256i is a vector of int_fast32_t: 64-bit lanes on Linux x86-64 and aarch64, but 32-bit lanes (eight of them) on Windows, macOS and wasm32, where the literal truncated every value and filled the wrong lanes (decapsulation failed). _mm256_set_epi64x / _mm256_set1_epi64x build the same four 64-bit lanes on every target.
+
+```diff
+- V1[i]= (__m256i){B[i4 + T_TM3_3W_64 - 2],B[i41 + T_TM3_3W_64 - 2],0x0ul,0x0ul};
++ V1[i]= _mm256_set_epi64x(0, 0, B[i41 + T_TM3_3W_64 - 2], B[i4 + T_TM3_3W_64 - 2]);
+```
+
+### hqc-rmrs-epi64x-literals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+The upstream builds __m256i values with GNU vector literals `(__m256i){a, b, c, d}`, which assume four 64-bit lanes (GCC/clang native AVX). The build maps the intrinsics to SIMDe, whose portable __m256i is a vector of int_fast32_t: 64-bit lanes on Linux x86-64 and aarch64, but 32-bit lanes (eight of them) on Windows, macOS and wasm32, where the literal truncated every value and filled the wrong lanes (decapsulation failed). _mm256_set_epi64x / _mm256_set1_epi64x build the same four 64-bit lanes on every target.
+
+```diff
+- U2[i]= (__m256i){A[i4 - 4 + T2],A[i4 - 3 + T2],0x0ul,0x0ul};
++ U2[i]= _mm256_set_epi64x(0, 0, A[i4 - 3 + T2], A[i4 - 4 + T2]);
+```
+
+### hqc-rmrs-epi64x-literals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+The upstream builds __m256i values with GNU vector literals `(__m256i){a, b, c, d}`, which assume four 64-bit lanes (GCC/clang native AVX). The build maps the intrinsics to SIMDe, whose portable __m256i is a vector of int_fast32_t: 64-bit lanes on Linux x86-64 and aarch64, but 32-bit lanes (eight of them) on Windows, macOS and wasm32, where the literal truncated every value and filled the wrong lanes (decapsulation failed). _mm256_set_epi64x / _mm256_set1_epi64x build the same four 64-bit lanes on every target.
+
+```diff
+- V2[i]= (__m256i){B[i4 - 4 + T2],B[i4 - 3 + T2],0x0ul,0x0ul};
++ V2[i]= _mm256_set_epi64x(0, 0, B[i4 - 3 + T2], B[i4 - 4 + T2]);
+```
+
+### hqc-rmrs-epi64x-literals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+The upstream builds __m256i values with GNU vector literals `(__m256i){a, b, c, d}`, which assume four 64-bit lanes (GCC/clang native AVX). The build maps the intrinsics to SIMDe, whose portable __m256i is a vector of int_fast32_t: 64-bit lanes on Linux x86-64 and aarch64, but 32-bit lanes (eight of them) on Windows, macOS and wasm32, where the literal truncated every value and filled the wrong lanes (decapsulation failed). _mm256_set_epi64x / _mm256_set1_epi64x build the same four 64-bit lanes on every target.
+
+```diff
+- W0[0] = (__m256i){0ul,U1_64[0],U1_64[1] ^ U2_64[0],U1_64[2] ^ U2_64[1]};
++ W0[0] = _mm256_set_epi64x(U1_64[2] ^ U2_64[1], U1_64[1] ^ U2_64[0], U1_64[0], 0);
+```
+
+### hqc-rmrs-epi64x-literals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+The upstream builds __m256i values with GNU vector literals `(__m256i){a, b, c, d}`, which assume four 64-bit lanes (GCC/clang native AVX). The build maps the intrinsics to SIMDe, whose portable __m256i is a vector of int_fast32_t: 64-bit lanes on Linux x86-64 and aarch64, but 32-bit lanes (eight of them) on Windows, macOS and wasm32, where the literal truncated every value and filled the wrong lanes (decapsulation failed). _mm256_set_epi64x / _mm256_set1_epi64x build the same four 64-bit lanes on every target.
+
+```diff
+- W4[0] = (__m256i){0ul,V1_64[0],V1_64[1] ^ V2_64[0],V1_64[2] ^ V2_64[1]};
++ W4[0] = _mm256_set_epi64x(V1_64[2] ^ V2_64[1], V1_64[1] ^ V2_64[0], V1_64[0], 0);
+```
+
+### hqc-rmrs-epi64x-literals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/gf2x.c` (1 occurrence(s))
+
+The upstream builds __m256i values with GNU vector literals `(__m256i){a, b, c, d}`, which assume four 64-bit lanes (GCC/clang native AVX). The build maps the intrinsics to SIMDe, whose portable __m256i is a vector of int_fast32_t: 64-bit lanes on Linux x86-64 and aarch64, but 32-bit lanes (eight of them) on Windows, macOS and wasm32, where the literal truncated every value and filled the wrong lanes (decapsulation failed). _mm256_set_epi64x / _mm256_set1_epi64x build the same four 64-bit lanes on every target.
+
+```diff
+- tmp[0] = W2[0]^W3[0]^W4[0]^(__m256i){0x0ul,0x0ul,0x0ul,U1_64[0]};
++ tmp[0] = W2[0]^W3[0]^W4[0]^_mm256_set_epi64x(U1_64[0], 0, 0, 0);
+```
+
+### hqc-rmrs-epi64x-literals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/reed_muller.c` (1 occurrence(s))
+
+The upstream builds __m256i values with GNU vector literals `(__m256i){a, b, c, d}`, which assume four 64-bit lanes (GCC/clang native AVX). The build maps the intrinsics to SIMDe, whose portable __m256i is a vector of int_fast32_t: 64-bit lanes on Linux x86-64 and aarch64, but 32-bit lanes (eight of them) on Windows, macOS and wasm32, where the literal truncated every value and filled the wrong lanes (decapsulation failed). _mm256_set_epi64x / _mm256_set1_epi64x build the same four 64-bit lanes on every target.
+
+```diff
+- __m256i vect_mask = (__m256i) {mask3, mask3, mask3, mask3};
++ __m256i vect_mask = _mm256_set1_epi64x(mask3);
+```
+
+### hqc-rmrs-epi64x-literals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/reed_muller.c` (1 occurrence(s))
+
+The upstream builds __m256i values with GNU vector literals `(__m256i){a, b, c, d}`, which assume four 64-bit lanes (GCC/clang native AVX). The build maps the intrinsics to SIMDe, whose portable __m256i is a vector of int_fast32_t: 64-bit lanes on Linux x86-64 and aarch64, but 32-bit lanes (eight of them) on Windows, macOS and wasm32, where the literal truncated every value and filled the wrong lanes (decapsulation failed). _mm256_set_epi64x / _mm256_set1_epi64x build the same four 64-bit lanes on every target.
+
+```diff
+- __m256i vect_mask = (__m256i) {message_mask, message_mask, message_mask, message_mask};
++ __m256i vect_mask = _mm256_set1_epi64x(message_mask);
+```
+
+### hqc-rmrs-epi64x-literals
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/vector.c` (1 occurrence(s))
+
+The upstream builds __m256i values with GNU vector literals `(__m256i){a, b, c, d}`, which assume four 64-bit lanes (GCC/clang native AVX). The build maps the intrinsics to SIMDe, whose portable __m256i is a vector of int_fast32_t: 64-bit lanes on Linux x86-64 and aarch64, but 32-bit lanes (eight of them) on Windows, macOS and wasm32, where the literal truncated every value and filled the wrong lanes (decapsulation failed). _mm256_set_epi64x / _mm256_set1_epi64x build the same four 64-bit lanes on every target.
+
+```diff
+- static __m256i posCmp256 = (__m256i){0UL,1UL,2UL,3UL};
++ const __m256i posCmp256 = _mm256_set_epi64x(3, 2, 1, 0);
+```
+
+### hqc-rmrs-unaligned-fixed-weight
+
+Crates: hqc-rmrs-128, hqc-rmrs-192, hqc-rmrs-256
+
+File: `upstream/*/vector.c` (1 occurrence(s))
+
+vect_set_random_fixed_weight() reads its uint64_t output vector through a __m256i pointer (`tmp256[i]`), but the callers pass uint64_t stack arrays that are only 8-byte aligned; SIMDe's __m256i is 32-byte aligned, so the compiler emits an aligned load (UBSan: misaligned load, SIGSEGV at -O2). The read uses the unaligned load intrinsic; the store already was unaligned. No value changes.
+
+```diff
+- _mm256_storeu_si256(&tmp256[i], _mm256_xor_si256(tmp256[i],aux));
++ _mm256_storeu_si256(&tmp256[i], _mm256_xor_si256(_mm256_loadu_si256(&tmp256[i]),aux));
+```
+
 ### hqc-r1-shift-by-32
 
 Crates: hqc1281, hqc1921, hqc2561, hqc2562, hqc2563
@@ -9587,6 +9795,32 @@ poly_S3_tobytes / poly_S3_frombytes pack NTRU_PACK_DEG = 700 trits five per byte
 ```diff
 -   i = NTRU_PACK_DEG/5;
 +   i = NTRU_PACK_DEG/5 - (NTRU_PACK_DEG % 5 == 0);
+```
+
+### ntrukem-shred-nonce-length
+
+Crates: ntrukem443, ntrukem743
+
+File: `upstream/*/fastrandombytes.c` (1 occurrence(s))
+
+rng_cleanup() shreds the 8-byte salsa20 nonce with the 32-byte key length, writing 24 bytes past the array (undefined behaviour); the nonce is shredded with its own length.
+
+```diff
+- shred(nonce, crypto_stream_salsa20_KEYBYTES);
++ shred(nonce, crypto_stream_salsa20_NONCEBYTES);
+```
+
+### ntrukem-shred-whole-pool
+
+Crates: ntrukem443, ntrukem743
+
+File: `upstream/*/fastrandombytes.c` (1 occurrence(s))
+
+rng_cleanup() wiped only the first 32 bytes of the 4096-byte random pool, leaving key-derived bytes in static memory after the call; the whole pool is wiped and its position reset, so the next rng_init() refills it.
+
+```diff
+- shred(randpool, crypto_stream_salsa20_KEYBYTES);
++ shred(randpool, RAND_LEN_BYTES); randpos = RAND_LEN_BYTES;
 ```
 
 ### nts-kem-win32-aligned-malloc-nrows
@@ -13123,6 +13357,32 @@ UBSan 'shift exponent 64 is too large for 64-bit type int64_t' (CI run 456102440
 ```diff
 - rbits <<= (64-bitsremained);
 + if (bitsremained != 0) rbits <<= (64-bitsremained);
+```
+
+### raccoon-llp64-shift
+
+Crates: raccoon-128-16-r1, raccoon-128-2-r1, raccoon-128-32-r1, raccoon-128-4-r1, raccoon-128-8-r1, raccoon-192-1-r1, raccoon-192-16-r1, raccoon-192-2-r1, raccoon-192-32-r1, raccoon-192-4-r1, raccoon-192-8-r1, raccoon-256-1-r1, raccoon-256-16-r1, raccoon-256-2-r1, raccoon-256-32-r1, raccoon-256-4-r1, raccoon-256-8-r1
+
+File: `upstream/*/racc_core.c` (1 occurrence(s))
+
+`1l << (RACC_NUW - 1)` shifts a `long` by 43 bits. `long` is 32 bits on Windows (LLP64), so the shift is undefined there: clang-cl miscompiles the sign loop (stack-buffer-overflow in polyr_ntt_cmul under ASan, access violation in the test). `1ll` is 64 bits on every target; on LP64 targets the value is unchanged.
+
+```diff
+- (RACC_BOO + (1l << (RACC_NUW - 1)))
++ (RACC_BOO + (1ll << (RACC_NUW - 1)))
+```
+
+### raccoon-llp64-shift
+
+Crates: raccoon-128-16-r1, raccoon-128-2-r1, raccoon-128-32-r1, raccoon-128-4-r1, raccoon-128-8-r1, raccoon-192-1-r1, raccoon-192-16-r1, raccoon-192-2-r1, raccoon-192-32-r1, raccoon-192-4-r1, raccoon-192-8-r1, raccoon-256-1-r1, raccoon-256-16-r1, raccoon-256-2-r1, raccoon-256-32-r1, raccoon-256-4-r1, raccoon-256-8-r1
+
+File: `upstream/*/racc_param.h` (1 occurrence(s))
+
+`1l << (RACC_NUW - 1)` shifts a `long` by 43 bits. `long` is 32 bits on Windows (LLP64), so the shift is undefined there: clang-cl miscompiles the sign loop (stack-buffer-overflow in polyr_ntt_cmul under ASan, access violation in the test). `1ll` is 64 bits on every target; on LP64 targets the value is unchanged.
+
+```diff
+- (RACC_BOO + (1l << (RACC_NUW - 1)))
++ (RACC_BOO + (1ll << (RACC_NUW - 1)))
 ```
 
 ### array-params-signatureofshorthash

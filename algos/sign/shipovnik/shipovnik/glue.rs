@@ -181,8 +181,10 @@ impl Sign for S {
         if exact == 0 {
             return Ok(false);
         }
+        // The length is in the declared range but does not match what this message implies: the signature
+        // is invalid for this message (a wrong message changes the challenge), never an error.
         if exact != sig.len() {
-            return Err(len_err("sig", sig.len(), exact, exact));
+            return Ok(false);
         }
         let mut buf = vec![0u8; SIG_MAX];
         buf[..sig.len()].copy_from_slice(sig.as_bytes());

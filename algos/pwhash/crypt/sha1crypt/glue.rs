@@ -40,6 +40,21 @@ fn run(rounds: u32, password: &[u8], salt: &[u8]) -> Result<String> {
     pwhash::sha1_crypt::hash_with(setup, password).map_err(|_| Error::Backend("sha1-crypt"))
 }
 
+/// Digest bits of the last 4-character group (crypt base64, low 6 bits first): bytes 18 and 19, without the
+/// undefined third byte.
+fn last_group_digest_bits(g: &str) -> Result<u32> {
+    const A: &[u8; 64] = b"./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    let mut w: u32 = 0;
+    for (i, c) in g.bytes().enumerate() {
+        let v = A
+            .iter()
+            .position(|&a| a == c)
+            .ok_or(Error::InvalidInput("malformed sha1-crypt string"))?;
+        w |= (v as u32) << (6 * i);
+    }
+    Ok(w & 0x00ff_ff00)
+}
+
 struct Impl {
     rounds: u32,
 }
@@ -85,7 +100,17 @@ impl PwHash for Impl {
             return Err(BAD);
         }
         let mine = run(rounds as u32, password, salt.as_bytes())?;
-        Ok(ct_eq(mine.as_bytes(), phc.as_bytes()))
+        // The last character group encodes digest bytes 18 and 19 plus one byte NetBSD reads past the end of its
+        // 20-byte buffer (hmac_buf[20]), so real hashes carry 0 or byte 0 there (john-tests.json has both). The
+        // digest itself is compared in full; only those 8 undefined bits are left out.
+        let n = phc.len();
+        if mine.len() != n {
+            return Ok(false);
+        }
+        let head = ct_eq(&mine.as_bytes()[..n - 4], &phc.as_bytes()[..n - 4]);
+        let tail =
+            last_group_digest_bits(&mine[n - 4..])? == last_group_digest_bits(&phc[n - 4..])?;
+        Ok(head & tail)
     }
 
     fn derive(&self, _password: &[u8], _salt: &[u8], _out: &mut [u8]) -> Result<()> {
@@ -138,7 +163,16 @@ mod tests {
                 let salt = parts.next().unwrap().as_bytes();
                 let hh =
                     new(&Params::new().with("rounds", nextssl_core::Value::U64(rounds))).unwrap();
-                assert_eq!(hh.hash(pw, salt).unwrap(), hash, "hash {file}/{id}");
+                // Same string except the undefined byte of the last group (see `verify`).
+                let mine = hh.hash(pw, salt).unwrap();
+                let n4 = hash.len() - 4;
+                assert_eq!(mine.len(), hash.len(), "hash {file}/{id}");
+                assert_eq!(&mine[..n4], &hash[..n4], "hash {file}/{id}");
+                assert_eq!(
+                    last_group_digest_bits(&mine[n4..]).unwrap(),
+                    last_group_digest_bits(&hash[n4..]).unwrap(),
+                    "hash {file}/{id}"
+                );
                 n += 1;
             }
         }

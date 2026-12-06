@@ -22,3 +22,9 @@ file: upstream/xkcp/KeccakP-1600-SnP.h
 count: 1
 find: #define KeccakP1600_12rounds_FastLoop_supported
 replace: /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+patch: titanium-pk-pad-off-by-one
+why: keypair zero-pads each b_i row from D+K with K_pad-K+1 words, one word past the DIM_1 = D+K_pad row: for the last row that is a stack write past b[T][DIM_1] (glibc stack protector aborts, ASan: stack-buffer-overflow 136 bytes at encrypt.c:61); for the other rows the extra word is b[i+1][0], which mp() overwrites next, so padding exactly K_pad-K words gives the same output.
+file: upstream/ref/encrypt.c
+count: 1
+find: memset(b[i] + (D + K), 0, sizeof(uint32_t) * (K_pad - K + 1));
+replace: memset(b[i] + (D + K), 0, sizeof(uint32_t) * (K_pad - K));

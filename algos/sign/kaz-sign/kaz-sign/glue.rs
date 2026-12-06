@@ -11,8 +11,14 @@ use nextssl_core::{
 
 const PK: usize = 59;
 const SK: usize = 77;
-const SIG_MAX: usize = 32;
-const SIG_MIN: usize = 1;
+/// The signature is S1 (19 bytes) || S2 (58 bytes) || SALT (4 bytes), numbers left-padded with 0x20 (kaz_api.h
+/// KAZ_DS_S1BYTES, KAZ_DS_S2BYTES, KAZ_DS_SALTBYTES). api.h's CRYPTO_BYTES (32) is the hash size, not a signature bound.
+const S12: usize = 19 + 58;
+const SALT: usize = 4;
+const SIG_MAX: usize = S12 + SALT;
+const SIG_MIN: usize = SIG_MAX;
+/// Signing retries when the upstream encoding cannot represent the signature (see `sign`).
+const SIGN_TRIES: usize = 16;
 
 mod ffi {
     #![allow(unsafe_code)]
@@ -97,6 +103,48 @@ fn len_err(what: &'static str, got: usize, min: usize, max: usize) -> Error {
 
 struct S;
 
+/// The secret key is ALPHA (18 bytes) || V (59 bytes) and the public key is V (KAZ_DS_KeyGen), both 0x20-padded.
+fn public_from_secret(sk: &PrivateKey) -> Result<PublicKey> {
+    PublicKey::from_vec(sk.as_bytes()[SK - PK..].to_vec(), Len::fixed(PK))
+}
+
+impl S {
+    /// One upstream signing call. Returns S1 || S2 || SALT taken out of the signed message S1 || S2 || msg || SALT.
+    fn sign_once(
+        &self,
+        sk: &PrivateKey,
+        msg: &[u8],
+        rng: &mut dyn EntropySource,
+    ) -> Result<Signature> {
+        let mut sm = vec![0u8; msg.len() + SIG_MAX];
+        let mut smlen: core::ffi::c_ulonglong = 0;
+        // SAFETY: sm has room for msg + S1 + S2 + SALT, everything the upstream writes; msg/sk valid for their lengths.
+        #[allow(unsafe_code)]
+        let rc = with_rng(rng, || unsafe {
+            ffi::sign(
+                sm.as_mut_ptr(),
+                &mut smlen,
+                msg.as_ptr(),
+                msg.len() as core::ffi::c_ulonglong,
+                sk.as_bytes().as_ptr(),
+            )
+        })?;
+        if rc != 0 || smlen as usize != sm.len() {
+            return Err(Error::Backend("signing failed"));
+        }
+        // Layout is fixed (S1 || S2 || message || SALT). Anything else is an error, never guessed.
+        if sm[S12..S12 + msg.len()] != *msg {
+            return Err(Error::Backend(
+                "signed message is not S1||S2||message||SALT",
+            ));
+        }
+        let mut sig = Vec::with_capacity(SIG_MAX);
+        sig.extend_from_slice(&sm[..S12]);
+        sig.extend_from_slice(&sm[S12 + msg.len()..]);
+        Signature::from_vec(sig, Len::fixed(SIG_MAX))
+    }
+}
+
 impl Sign for S {
     fn sizes(&self) -> Sizes {
         Sizes {
@@ -143,35 +191,26 @@ impl Sign for S {
         if sk.len() != SK {
             return Err(len_err("sk", sk.len(), SK, SK));
         }
-        let mut sm = vec![0u8; msg.len() + SIG_MAX];
-        let mut smlen: core::ffi::c_ulonglong = 0;
-        // SAFETY: sm has room for msg + SIG_MAX bytes (the NIST bound); msg/sk valid for their lengths.
-        #[allow(unsafe_code)]
-        let rc = with_rng(rng, || unsafe {
-            ffi::sign(
-                sm.as_mut_ptr(),
-                &mut smlen,
-                msg.as_ptr(),
-                msg.len() as core::ffi::c_ulonglong,
-                sk.as_bytes().as_ptr(),
-            )
-        })?;
-        let smlen = smlen as usize;
-        if rc != 0 || smlen < msg.len() || smlen > sm.len() {
-            return Err(Error::Backend("signing failed"));
-        }
-        let siglen = smlen - msg.len();
-        if !(SIG_MIN..=SIG_MAX).contains(&siglen) {
-            return Err(Error::Backend(
-                "signing failed: unexpected signature length",
+        // The verifier strips leading 0x20 bytes from the message (it takes them for number padding), so such a
+        // message can never verify: refuse it instead of returning a signature that is always rejected.
+        if msg.first() == Some(&0x20) {
+            return Err(Error::InvalidInput(
+                "KAZ-SIGN cannot sign a message that starts with byte 0x20",
             ));
         }
-        // NIST layout: signed message = signature || message. Anything else is an error, never guessed.
-        if sm[siglen..smlen] != *msg {
-            return Err(Error::Backend("signed message is not signature||message"));
+        let pk = public_from_secret(sk)?;
+        // The 0x20 padding is ambiguous when S1, S2 or (for an empty message) SALT starts with the byte 0x20: such a
+        // signature is valid but the upstream verifier misparses it. Each try draws fresh randomness; a signature is
+        // returned only after it verifies, so the caller never gets one that is always rejected.
+        for _ in 0..SIGN_TRIES {
+            let sig = self.sign_once(sk, msg, rng)?;
+            if self.verify(&pk, msg, b"", &sig)? {
+                return Ok(sig);
+            }
         }
-        sm.truncate(siglen);
-        Signature::from_vec(sm, Len::range(SIG_MIN, SIG_MAX))
+        Err(Error::Backend(
+            "signing failed: no representable signature after retries",
+        ))
     }
 
     fn verify(&self, pk: &PublicKey, msg: &[u8], ctx: &[u8], sig: &Signature) -> Result<bool> {
@@ -184,9 +223,11 @@ impl Sign for S {
         if sig.len() < SIG_MIN || sig.len() > SIG_MAX {
             return Err(len_err("sig", sig.len(), SIG_MIN, SIG_MAX));
         }
+        // Signed-message layout of the upstream: S1 || S2 || message || SALT.
         let mut sm = Vec::with_capacity(sig.len() + msg.len());
-        sm.extend_from_slice(sig.as_bytes());
+        sm.extend_from_slice(&sig.as_bytes()[..S12]);
         sm.extend_from_slice(msg);
+        sm.extend_from_slice(&sig.as_bytes()[S12..]);
         let mut m = vec![0u8; sm.len()];
         let mut mlen: core::ffi::c_ulonglong = 0;
         // SAFETY: m and sm are valid for sm.len() bytes; pk length checked above.
@@ -233,6 +274,13 @@ mod tests {
         assert!(g.verify(&pk, b"message", b"", &sig).unwrap());
         assert!(!g.verify(&pk, b"messagE", b"", &sig).unwrap());
         assert!(g.sign(&sk, b"m", b"ctx", &mut rng).is_err());
+        assert!(matches!(
+            g.sign(&sk, b" leading space", b"", &mut rng),
+            Err(Error::InvalidInput(_))
+        ));
+        let empty = g.sign(&sk, b"", b"", &mut rng).unwrap();
+        assert_eq!(empty.len(), SIG_MAX);
+        assert!(g.verify(&pk, b"", b"", &empty).unwrap());
         let too_long = Signature::from_vec(vec![0; SIG_MAX + 1], Len::fixed(SIG_MAX + 1)).unwrap();
         assert!(matches!(
             g.verify(&pk, b"m", b"", &too_long),

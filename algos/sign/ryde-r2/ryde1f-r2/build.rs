@@ -309,6 +309,7 @@ fn build_main() {
         nextssl_cbuild::directive!("cargo:rerun-if-changed=shim.c");
     }
     nextssl_cbuild::directive!("cargo:rerun-if-changed=upstream.patches");
+    nextssl_cbuild::directive!("cargo:rerun-if-changed=compat");
     nextssl_cbuild::directive!("cargo:rerun-if-changed=build.rs");
 }
 

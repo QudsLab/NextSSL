@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: raccoon-llp64-shift
+why: `1l << (RACC_NUW - 1)` shifts a `long` by 43 bits. `long` is 32 bits on Windows (LLP64), so the shift is undefined there: clang-cl miscompiles the sign loop (stack-buffer-overflow in polyr_ntt_cmul under ASan, access violation in the test). `1ll` is 64 bits on every target; on LP64 targets the value is unchanged.
+file: upstream/Raccoon-256-8/racc_core.c
+count: 1
+find: (RACC_BOO + (1l << (RACC_NUW - 1)))
+replace: (RACC_BOO + (1ll << (RACC_NUW - 1)))
+patch: raccoon-llp64-shift
+why: `1l << (RACC_NUW - 1)` shifts a `long` by 43 bits. `long` is 32 bits on Windows (LLP64), so the shift is undefined there: clang-cl miscompiles the sign loop (stack-buffer-overflow in polyr_ntt_cmul under ASan, access violation in the test). `1ll` is 64 bits on every target; on LP64 targets the value is unchanged.
+file: upstream/Raccoon-256-8/racc_param.h
+count: 1
+find: (RACC_BOO + (1l << (RACC_NUW - 1)))
+replace: (RACC_BOO + (1ll << (RACC_NUW - 1)))

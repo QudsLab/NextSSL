@@ -51,6 +51,8 @@ mod ffi {
         pub fn rng_set(f: Option<FillFn>, ctx: *mut c_void);
         #[link_name = "nextssl__sdith_r1_hypercube_cat3_p251__rng_failed"]
         pub fn rng_failed() -> c_int;
+        #[link_name = "nextssl__sdith_r1_hypercube_cat3_p251__field_init"]
+        pub fn field_init();
     }
 
     pub fn pk() -> usize {
@@ -215,7 +217,16 @@ impl Sign for S {
 }
 
 /// Registry constructor. No parameters.
+/// The upstream sets its GF(256) / GF(2^32) multiplication function pointers in field_init(), which only
+/// crypto_sign_keypair calls: signing or verifying in a process that never generated a key called a null pointer
+/// (verify of the official KAT crashed). Every operation goes through `new`, which runs field_init once.
+static FIELD_INIT: std::sync::Once = std::sync::Once::new();
+
 pub fn new(_params: &Params) -> Result<Box<dyn Sign>> {
+    // SAFETY: field_init only stores the addresses of the upstream's own multiplication routines in its globals;
+    // Once runs it exactly once, before any other call into the upstream through this constructor's result.
+    #[allow(unsafe_code)]
+    FIELD_INIT.call_once(|| unsafe { ffi::field_init() });
     Ok(Box::new(S))
 }
 

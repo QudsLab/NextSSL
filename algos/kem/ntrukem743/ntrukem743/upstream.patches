@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: ntrukem-shred-nonce-length
+why: rng_cleanup() shreds the 8-byte salsa20 nonce with the 32-byte key length, writing 24 bytes past the array (undefined behaviour); the nonce is shredded with its own length.
+file: upstream/ref/fastrandombytes.c
+count: 1
+find: shred(nonce, crypto_stream_salsa20_KEYBYTES);
+replace: shred(nonce, crypto_stream_salsa20_NONCEBYTES);
+patch: ntrukem-shred-whole-pool
+why: rng_cleanup() wiped only the first 32 bytes of the 4096-byte random pool, leaving key-derived bytes in static memory after the call; the whole pool is wiped and its position reset, so the next rng_init() refills it.
+file: upstream/ref/fastrandombytes.c
+count: 1
+find: shred(randpool, crypto_stream_salsa20_KEYBYTES);
+replace: shred(randpool, RAND_LEN_BYTES); randpos = RAND_LEN_BYTES;

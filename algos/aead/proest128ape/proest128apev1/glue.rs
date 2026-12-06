@@ -7,6 +7,14 @@ use nextssl_core::{Aead, Error, Len, Params, Result, Sizes, SymmetricKey, Zeroiz
 const KEY: usize = 16;
 const NONCE: usize = 32;
 const TAG: usize = 32;
+/// APE rate (encrypt.c APE_RBYTES) and capacity tag (APE_CBYTES = key size).
+const RATE: usize = 16;
+const CAP: usize = 16;
+
+/// Ciphertext length for `n` message bytes: full blocks, the always-present padded block, the capacity tag.
+fn ct_len(n: usize) -> usize {
+    (n / RATE + 1) * RATE + CAP
+}
 
 mod ffi {
     #![allow(unsafe_code)]
@@ -60,7 +68,7 @@ impl Aead for A {
 
     fn seal(&self, key: &SymmetricKey, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
         self.check(key, nonce)?;
-        let mut out = vec![0u8; pt.len() + TAG];
+        let mut out = vec![0u8; ct_len(pt.len())];
         let mut clen: core::ffi::c_ulonglong = 0;
         // SAFETY: out has room for plaintext + tag (all the callee writes); every other pointer comes
         // from a live slice whose length is passed alongside; key/nonce lengths were checked above.
@@ -92,10 +100,13 @@ impl Aead for A {
         ct: &[u8],
     ) -> Result<Zeroizing<Vec<u8>>> {
         self.check(key, nonce)?;
-        Len::range(TAG, usize::MAX).check("ciphertext", ct.len())?;
+        Len::range(RATE + CAP, usize::MAX).check("ciphertext", ct.len())?;
+        if (ct.len() - CAP) % RATE != 0 {
+            return Err(Error::AuthenticationFailed);
+        }
         let mut out = Zeroizing::new(vec![0u8; ct.len()]);
         let mut mlen: core::ffi::c_ulonglong = 0;
-        // SAFETY: out holds ct.len() bytes, more than the callee writes (ct.len() - TAG); the other
+        // SAFETY: out holds ct.len() bytes, at least what the callee writes (ct.len() - CAP); the other
         // pointers come from live slices with their lengths; key/nonce lengths were checked above.
         #[allow(unsafe_code)]
         let rc = unsafe {
@@ -111,7 +122,7 @@ impl Aead for A {
                 key.as_bytes().as_ptr(),
             )
         };
-        if rc != 0 || mlen as usize != ct.len() - TAG {
+        if rc != 0 || ct_len(mlen as usize) != ct.len() {
             out.fill(0);
             return Err(Error::AuthenticationFailed);
         }
@@ -139,7 +150,8 @@ mod tests {
         let k = key(KEY);
         let n = vec![3u8; NONCE];
         let ct = a.seal(&k, &n, b"aad", b"hello world").unwrap();
-        assert_eq!(ct.len(), 11 + TAG);
+        assert_eq!(ct.len(), ct_len(11));
+        assert_eq!(ct_len(11), 32);
         assert_eq!(&a.open(&k, &n, b"aad", &ct).unwrap()[..], b"hello world");
         let mut bad = ct.clone();
         bad[0] ^= 1;

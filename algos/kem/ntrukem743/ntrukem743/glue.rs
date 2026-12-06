@@ -31,6 +31,8 @@ mod ffi {
         pub fn rng_set(f: Option<FillFn>, ctx: *mut c_void);
         #[link_name = "nextssl__ntrukem743__rng_failed"]
         pub fn rng_failed() -> c_int;
+        #[link_name = "nextssl__ntrukem743__rng_cleanup"]
+        pub fn rng_cleanup();
     }
 
     /// Trampoline called by the C `randombytes`; fills `out[..n]` from the active EntropySource.
@@ -50,6 +52,9 @@ mod ffi {
     }
 }
 
+/// Serialises every C call that touches the upstream's static PRG state.
+static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 /// Runs `f` (a C call) with `rng` installed as the source of the upstream's `randombytes`.
 /// A failed or exhausted entropy source is an error, never a zero fill.
 #[allow(unsafe_code)]
@@ -63,10 +68,18 @@ fn with_rng<T>(rng: &mut dyn EntropySource, f: impl FnOnce() -> T) -> Result<T> 
     }
     let mut r: &mut dyn EntropySource = rng;
     let ctx = (&mut r as *mut &mut dyn EntropySource).cast::<core::ffi::c_void>();
+    // The upstream PRG (fastrandombytes.c) is process-global state seeded once from randombytes(): without a
+    // reset every later call would reuse the first caller's seed and never draw from `rng`. Under the lock,
+    // rng_cleanup() wipes key, nonce and pool before the call (so the call reseeds from `rng`) and after it.
+    let _guard = LOCK.lock().unwrap_or_else(|e| e.into_inner());
     // SAFETY: `ctx` outlives the scope; the callback matches FillFn.
     unsafe { ffi::rng_set(Some(ffi::fill_cb), ctx) };
     let _scope = Scope;
+    // SAFETY: rng_cleanup only wipes the upstream's static PRG state; the lock serialises every access to it.
+    unsafe { ffi::rng_cleanup() };
     let v = f();
+    // SAFETY: as above.
+    unsafe { ffi::rng_cleanup() };
     // SAFETY: reads the thread-local failure flag set by the shim.
     if unsafe { ffi::rng_failed() } != 0 {
         return Err(Error::EntropyFailure("entropy source failed during C call"));

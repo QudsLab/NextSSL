@@ -180,21 +180,12 @@ pub fn new(_params: &Params) -> Result<Box<dyn Kem>> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use nextssl_core::testing::FixedEntropy;
+    use nextssl_core::testing::{FixedEntropy, StreamEntropy};
 
     #[test]
     fn roundtrip_and_lengths() {
         let k = new(&Params::new()).unwrap();
-        let mut rng = FixedEntropy::new(
-            &(0..(1u64 << 21))
-                .map(|i| {
-                    let x = (i + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15);
-                    let x = (x ^ (x >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
-                    let x = (x ^ (x >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
-                    (x ^ (x >> 31)) as u8
-                })
-                .collect::<Vec<u8>>(),
-        );
+        let mut rng = StreamEntropy::new(1 << 28);
         let (pk, sk) = k.keygen(&mut rng).unwrap();
         let (ct, ss) = k.encaps(&pk, &mut rng).unwrap();
         assert_eq!(k.decaps(&sk, &ct).unwrap(), ss);
