@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1107 distinct, in 698 crates)
+## 1. Patches (1113 distinct, in 704 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -10174,6 +10174,19 @@ KEM_dec passes sk_CPA to Decryption() without ever filling it (uninitialised sta
 + memcpy(sk_CPA, sk, LWE_N); /* nextssl: missing upstream, as in TIGER128 */ memcpy(u, sk+LWE_N, MESSAGE_LEN);
 ```
 
+### titanium-pk-pad-off-by-one
+
+Crates: titaniumccalite
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+keypair zero-pads each b_i row from D+K with K_pad-K+1 words, one word past the DIM_1 = D+K_pad row: for the last row that is a stack write past b[T][DIM_1] (glibc stack protector aborts, ASan: stack-buffer-overflow 136 bytes at encrypt.c:61); for the other rows the extra word is b[i+1][0], which mp() overwrites next, so padding exactly K_pad-K words gives the same output.
+
+```diff
+- memset(b[i] + (D + K), 0, sizeof(uint32_t) * (K_pad - K + 1));
++ memset(b[i] + (D + K), 0, sizeof(uint32_t) * (K_pad - K));
+```
+
 ### qbatch-vla
 
 Crates: ctidh-1024, ctidh-2048, ctidh-511, ctidh-512
@@ -12020,6 +12033,19 @@ the upstream keys its expander once per process, so later calls ignore the calle
 +   if(init >= 0)
 ```
 
+### frb-reseed-per-call
+
+Crates: lattisigns512, pass769, pass863
+
+File: `upstream/*/fastrandombytes.c` (1 occurrence(s))
+
+fastrandombytes() seeds its static salsa20 key from randombytes() once per process, so every later call would reuse the first caller's seed and never draw from the caller's entropy source; rng_cleanup() (added, not upstream code: it only wipes the static key and nonce and clears the seeded flag) lets the glue reseed each call.
+
+```diff
+- static unsigned char nonce[crypto_stream_salsa20_NONCEBYTES] = {0};
++ static unsigned char nonce[crypto_stream_salsa20_NONCEBYTES] = {0}; void rng_cleanup(void) { volatile unsigned char *k = key, *n = nonce; unsigned int i; for (i = 0; i < sizeof key; i++) k[i] = 0; for (i = 0; i < sizeof nonce; i++) n[i] = 0; init = 0; }
+```
+
 ### randombytes
 
 Crates: less-1b-r1, less-1i-r1, less-1s-r1, less-252-192-r2, less-252-45-r2, less-252-68-r2, less-3b-r1, less-3s-r1, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2, less-5b-r1, less-5s-r1
@@ -12748,6 +12774,32 @@ mqs_blas.h ends with `#define circmat_eval circmat_eval`, a self-referential no-
 + /* nextssl: no-op self-referential macro removed, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### frb-shred-nonce-length
+
+Crates: ntrumls401x, ntrumls439x, ntrumls593x, ntrumls743x
+
+File: `upstream/*/fastrandombytes.c` (1 occurrence(s))
+
+rng_cleanup() shreds the 8-byte salsa20 nonce with the 32-byte key length, writing 24 bytes past the array (undefined behaviour); the nonce is shredded with its own length.
+
+```diff
+- shred(nonce, crypto_stream_salsa20_KEYBYTES);
++ shred(nonce, crypto_stream_salsa20_NONCEBYTES);
+```
+
+### frb-shred-whole-pool
+
+Crates: ntrumls401x, ntrumls439x, ntrumls593x, ntrumls743x
+
+File: `upstream/*/fastrandombytes.c` (1 occurrence(s))
+
+rng_cleanup() wiped only the first 32 bytes of the 4096-byte random pool, leaving key-derived bytes in static memory after the call; the whole pool is wiped and its position reset, so the next rng_init() refills it.
+
+```diff
+- shred(randpool, crypto_stream_salsa20_KEYBYTES);
++ shred(randpool, RAND_LEN_BYTES); randpos = RAND_LEN_BYTES;
+```
+
 ### peregrine-rng-no-unistd
 
 Crates: peregrine-1024, peregrine-512
@@ -12876,6 +12928,32 @@ extendedEuclid returns the address of its local array (undefined behaviour; GCC 
 ```diff
 -     int64_t array[3];
 +     static int64_t array[3]; /* nextssl: was a returned stack array, see upstream.patches */
+```
+
+### frb-shred-nonce-length
+
+Crates: pqntrusign-gaussian-1024, pqntrusign-uniform-1024
+
+File: `upstream/*/Reference_Implementation/common/fastrandombytes.c` (1 occurrence(s))
+
+rng_cleanup() shreds the 8-byte salsa20 nonce with the 32-byte key length, writing 24 bytes past the array (undefined behaviour); the nonce is shredded with its own length.
+
+```diff
+- shred(nonce, crypto_stream_salsa20_KEYBYTES);
++ shred(nonce, crypto_stream_salsa20_NONCEBYTES);
+```
+
+### frb-shred-whole-pool
+
+Crates: pqntrusign-gaussian-1024, pqntrusign-uniform-1024
+
+File: `upstream/*/Reference_Implementation/common/fastrandombytes.c` (1 occurrence(s))
+
+rng_cleanup() wiped only the first 32 bytes of the 4096-byte random pool, leaving key-derived bytes in static memory after the call; the whole pool is wiped and its position reset, so the next rng_init() refills it.
+
+```diff
+- shred(randpool, crypto_stream_salsa20_KEYBYTES);
++ shred(randpool, RAND_LEN_BYTES); randpos = RAND_LEN_BYTES;
 ```
 
 ### preon-no-libc-seed
