@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: cwc-aes-no-aesni-dispatch
+why: aesopt.h turns on its AES-NI path (USE_INTEL_AES_IF_PRESENT) for every Windows x64 MSVC compiler. That path renames the C key schedule and block functions to *_i and expects aes_ni.c (the AES-NI dispatcher) to provide aes_encrypt_key128.. and aes_encrypt; aes_ni.c is not part of the vendored files, so MSVC links failed with unresolved aes_* symbols. The upstream on/off switch for that option (`#if 1`) is set to 0: every target compiles the same portable C AES, as Linux/GCC without -maes already did.
+file: upstream/aes/aesopt.h
+count: 1
+find: #  if 1 && !defined( USE_INTEL_AES_IF_PRESENT )
+replace: #  if 0 && !defined( USE_INTEL_AES_IF_PRESENT ) /* nextssl: see upstream.patches */

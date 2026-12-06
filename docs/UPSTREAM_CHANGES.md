@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1132 distinct, in 707 crates)
+## 1. Patches (1133 distinct, in 708 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -526,6 +526,19 @@ crypto_aead_decrypt allocates cbc_buffer, x and scratch and frees them only on s
 ```diff
 - 	return -1;
 + 	{ free(scratch); free(x); free(cbc_buffer); return -1; }
+```
+
+### cwc-aes-no-aesni-dispatch
+
+Crates: cwc-aes
+
+File: `upstream/*/aesopt.h` (1 occurrence(s))
+
+aesopt.h turns on its AES-NI path (USE_INTEL_AES_IF_PRESENT) for every Windows x64 MSVC compiler. That path renames the C key schedule and block functions to *_i and expects aes_ni.c (the AES-NI dispatcher) to provide aes_encrypt_key128.. and aes_encrypt; aes_ni.c is not part of the vendored files, so MSVC links failed with unresolved aes_* symbols. The upstream on/off switch for that option (`#if 1`) is set to 0: every target compiles the same portable C AES, as Linux/GCC without -maes already did.
+
+```diff
+- #  if 1 && !defined( USE_INTEL_AES_IF_PRESENT )
++ #  if 0 && !defined( USE_INTEL_AES_IF_PRESENT ) /* nextssl: see upstream.patches */
 ```
 
 ### enchilada256-aes-ctx-layout
