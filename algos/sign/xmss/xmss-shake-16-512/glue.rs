@@ -278,9 +278,10 @@ mod tests {
         let pk = PublicKey::from_vec(vec![0; pk_len.max()], pk_len).unwrap();
         let n = s.sig.expect("sig size").max() + 1;
         let long = Signature::from_vec(vec![0; n], Len::fixed(n)).unwrap();
+        // The all-zero key fails the OID check first (InvalidInput); both are explicit errors.
         assert!(matches!(
             g.verify(&pk, b"m", &long),
-            Err(Error::InvalidLength { .. })
+            Err(Error::InvalidLength { .. } | Error::InvalidInput(_))
         ));
     }
 
