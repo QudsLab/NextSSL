@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1133 distinct, in 708 crates)
+## 1. Patches (1140 distinct, in 709 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -3089,6 +3089,32 @@ end of the left-out region
 + throw runtime_error("Atelopus::HashFile(), file read error: " + string(ex.what()));<<NL>>    }<<NL>>}<<NL>>#endif
 ```
 
+### bblake512-compress-static-inline
+
+Crates: bblake512
+
+File: `upstream/*/hash.c` (1 occurrence(s))
+
+C99 plain inline emits no external definition; Apple clang does not inline it and the macOS link fails (_blake512_compress undefined)
+
+```diff
+- inline int blake512_compress( state * state, const u8 * datablock )
++ static inline int blake512_compress( state * state, const u8 * datablock ) /* nextssl: see upstream.patches */
+```
+
+### bblake512-compress2-static-inline
+
+Crates: bblake512
+
+File: `upstream/*/hash.c` (1 occurrence(s))
+
+same as bblake512-compress-static-inline
+
+```diff
+- inline int blake512_compress2( state * statet, const u8 * datablock, state * etats, const u8 * kcolbatad ) {
++ static inline int blake512_compress2( state * statet, const u8 * datablock, state * etats, const u8 * kcolbatad ) { /* nextssl: see upstream.patches */
+```
+
 ### dsha-rotr64-count-mask
 
 Crates: dynamicsha-384-sha3r1, dynamicsha-512-sha3r1
@@ -4036,6 +4062,71 @@ same rename at the definition
 ```diff
 - int TurboSHAKE(unsigned int capacity
 + int TurboSHAKE_OneShot(unsigned int capacity
+```
+
+### gf-tables-extern-gf-log-sf
+
+Crates: dags3, dags5
+
+File: `upstream/*/gf.h` (1 occurrence(s))
+
+gf.h defines the four field tables in every file that includes it (tentative definitions, merged only by -fcommon); wasm has no common symbols, so the tables stayed undefined there. Declared extern here, defined once in gf.c (next patch)
+
+```diff
+- gf_t *gf_log_sf;
++ extern gf_t *gf_log_sf;
+```
+
+### gf-tables-extern-gf-antilog-sf
+
+Crates: dags3, dags5
+
+File: `upstream/*/gf.h` (1 occurrence(s))
+
+gf.h defines the four field tables in every file that includes it (tentative definitions, merged only by -fcommon); wasm has no common symbols, so the tables stayed undefined there. Declared extern here, defined once in gf.c (next patch)
+
+```diff
+- gf_t *gf_antilog_sf;
++ extern gf_t *gf_antilog_sf;
+```
+
+### gf-tables-extern-gf-log
+
+Crates: dags3, dags5
+
+File: `upstream/*/gf.h` (1 occurrence(s))
+
+gf.h defines the four field tables in every file that includes it (tentative definitions, merged only by -fcommon); wasm has no common symbols, so the tables stayed undefined there. Declared extern here, defined once in gf.c (next patch)
+
+```diff
+- gf *gf_log;
++ extern gf *gf_log;
+```
+
+### gf-tables-extern-gf-antilog
+
+Crates: dags3, dags5
+
+File: `upstream/*/gf.h` (1 occurrence(s))
+
+gf.h defines the four field tables in every file that includes it (tentative definitions, merged only by -fcommon); wasm has no common symbols, so the tables stayed undefined there. Declared extern here, defined once in gf.c (next patch)
+
+```diff
+- gf *gf_antilog;
++ extern gf *gf_antilog;
+```
+
+### gf-tables-define
+
+Crates: dags3, dags5
+
+File: `upstream/*/gf.c` (1 occurrence(s))
+
+the one definition of the four field tables that gf.h now declares extern
+
+```diff
+- static void gf_init_antilog_sf()
++ gf_t *gf_log_sf = 0; gf_t *gf_antilog_sf = 0; gf *gf_log = 0; gf *gf_antilog = 0; /* nextssl: see upstream.patches (initialised: a real definition even under -fcommon) */ static void gf_init_antilog_sf()
 ```
 
 ### mpfq-h-1

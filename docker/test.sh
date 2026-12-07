@@ -21,6 +21,9 @@ REPORT_DIR="${NEXTSSL_REPORT_DIR:-/tmp/test-report}"
 # their KATs run too.
 TESTRUN_OPTS="--umbrella-features nextssl-registry/copyleft,nextssl-registry/all-heavy"
 if [ -n "${NEXTSSL_SHARD:-}" ]; then TESTRUN_OPTS="$TESTRUN_OPTS --shard $NEXTSSL_SHARD"; fi
+# TESTRUN_DEADLINE=SECONDS: testrun stops building and starting tests after this time, so a CI job saves
+# its caches before the job limit (not NEXTSSL_*: it does not change a result, so it is not keyed).
+if [ -n "${TESTRUN_DEADLINE:-}" ]; then TESTRUN_OPTS="$TESTRUN_OPTS --deadline $TESTRUN_DEADLINE"; fi
 # NEXTSSL_RESULT_CACHE=DIR: crates whose inputs passed before are not built or run again (see
 # tools/testrun.py); NEXTSSL_RESULT_CACHE_WRITE_ONLY=1 runs everything and only records the passes.
 if [ -n "${NEXTSSL_RESULT_CACHE:-}" ]; then

@@ -41,7 +41,7 @@ SKIP_DIRS = {os.path.join('fuzz', d) for d in ('corpus', 'artifacts', 'target')}
 CI_ONLY = {'tools/' + f for f in ('ci_release.sh', 'release_info.py', 'release_package.sh', 'ci_weights.py',
                                   'ci_weights.tsv', 'ci_test_report.py', 'ccache_prune.py', 'licenses_gen.py',
                                   'upstream_changes.py', 'fasttest.py', 'wintests.py', 'ci_cache_gc.py',
-                                  'ci_scan.py', 'ci_scan_allow.txt')}
+                                  'ci_scan.py', 'ci_scan_allow.txt', 'ci_cache_merge.py')}
 # Same selection as tools/testrun.py KEY_ENV / KEY_ENV_SKIP, minus the per-job paths and the shard.
 KEY_ENV = re.compile(r'^(CC|CXX|AR|CFLAGS|CXXFLAGS|RUSTFLAGS|RUSTDOCFLAGS|CARGO_|RUST|NEXTSSL_|TARGET_|HOST_|'
                      r'SMOKE_|ASAN_|UBSAN_|LSAN_|MSAN_|MIRI|WASMTIME|ImageOS$|RUNNER_OS$|'

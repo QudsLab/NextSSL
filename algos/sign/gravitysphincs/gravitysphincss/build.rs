@@ -249,7 +249,9 @@ fn build_main() {
     }
     nextssl_cbuild::directive!("cargo:rerun-if-changed=compat");
     nextssl_cbuild::directive!("cargo:rerun-if-changed=build.rs");
-    nextssl_cbuild::directive!("cargo:rerun-if-changed=upstream.patches");
+    if std::path::Path::new("upstream.patches").exists() {
+        nextssl_cbuild::directive!("cargo:rerun-if-changed=upstream.patches");
+    }
 }
 
 /// clang-cl for MSVC targets: `NEXTSSL_CLANG_CL`, then PATH, then the LLVM installer's default

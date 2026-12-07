@@ -21,7 +21,7 @@ Speed: the source tree is streamed into the container as a tar (no bind mount: r
 from the Windows drive was the bottleneck). Target caches: Docker volumes nsl-target / nsl-wasm-target.
 Output: target/fasttest-summary.txt (one line per failure) and target/fasttest-<target>.log.
 """
-import argparse, io, os, pathlib, re, subprocess, sys, tarfile, time
+import argparse, io, json, os, pathlib, re, subprocess, sys, tarfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IMAGE = 'nextssl-test:ci'
@@ -36,8 +36,16 @@ def source_files():
 
 
 def stream_tar(proc_stdin, files):
+    # Directories go in first with their own mtime: otherwise tar -x creates them with the current time,
+    # and every build script with `rerun-if-changed=<dir>` (upstream/, compat/) reran on every run, so
+    # every crate recompiled although nothing had changed.
+    dirs = sorted({str(pathlib.PurePosixPath(f).parent) for f in files} - {'.'})
+    dirs = sorted({p for d in dirs for p in [d] + [str(x) for x in pathlib.PurePosixPath(d).parents if str(x) != '.']})
+    # Each directory directly followed by everything inside it: GNU tar sets a directory's mtime when the
+    # next member lies outside it, so a later file inside would bump the mtime again.
+    entries = sorted(set(dirs) | set(files), key=lambda p: pathlib.PurePosixPath(p).parts)
     with tarfile.open(fileobj=proc_stdin, mode='w|') as t:
-        for f in files:
+        for f in entries:
             t.add(str(ROOT / f), arcname=f, recursive=False)
     proc_stdin.close()
 
@@ -139,7 +147,7 @@ NO_DEBUGINFO = {'CARGO_PROFILE_DEV_DEBUG': '0', 'CARGO_PROFILE_TEST_DEBUG': '0',
 # target volumes can be deleted at any time and the cache size is visible from Windows. Only this cache
 # is bind-mounted: a cargo target dir (millions of small files) on a Windows mount is far too slow.
 C_CACHE_ROOT = pathlib.Path(os.environ.get('NEXTSSL_CACHE_ROOT', 'D:/Dev/nextssl-cache'))
-C_CACHE_DIR = {'linux': 'linux', 'smoke': 'linux', 'wasm': 'wasm', 'macos': 'macos', 'msvc': 'msvc'}
+C_CACHE_DIR = {'linux': 'linux', 'smoke': 'linux', 'wasm': 'wasm', 'macos': 'macos', 'msvc': 'msvc', 'asan': 'asan'}
 C_CACHE_HOST = str(C_CACHE_ROOT / 'msvc')
 MIN_FREE_GB = 40  # refuse to start when D: (Docker disk and target/) has less free space than this
 
@@ -152,7 +160,7 @@ def check_disk():
     print(f'disk: {free:.0f} GB free on {ROOT.anchor}', flush=True)
 
 
-def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE):
+def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE, extra=()):
     """Run `cmd` in /work inside the CI image, with the source tree streamed in as a tar.
 
     Several workspace-wide links (nextssl-ffi, the api/kat tests: every algorithm in one binary) can run at
@@ -167,7 +175,7 @@ def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE):
                           '-v', 'nsl-cargo:/usr/local/cargo/registry',
                           '-v', f'{vol}:/tmp/target', '-e', 'CARGO_TARGET_DIR=/tmp/target',
                           '-v', f'{C_CACHE_ROOT / C_CACHE_DIR.get(t, t)}:/ccache', '-e', 'NEXTSSL_C_CACHE=/ccache',
-                          image, 'sh', '-c', full],
+                          *extra, image, 'sh', '-c', full],
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     stream_tar(p.stdin, files)
     out = p.stdout.read().decode(errors='replace')
@@ -175,7 +183,7 @@ def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE):
     if jobs is None and OOM in out:
         print(f'  {t}: a linker hit the {gb} GB cap ({OOM}); re-running with {LOW_JOBS} jobs', flush=True)
         return (f'[fasttest] first run: a linker hit the {gb} GB memory cap; re-run with {LOW_JOBS} jobs\n'
-                + in_docker(cmd, vol, files, t, LOW_JOBS, image))
+                + in_docker(cmd, vol, files, t, LOW_JOBS, image, extra))
     return out
 
 
@@ -202,11 +210,57 @@ def on_host(args, extra=None):
     return p.stdout + p.stderr
 
 
+# Full docker/test.sh layers, run locally exactly as CI runs them and with the same preserved state
+# (owner rule 2026-12-07): the C library cache, a target volume per layer, and the testrun result cache
+# (a crate whose inputs passed before is not built or run again). Layers whose target dir is not on a
+# volume yet need the owner's approval for that volume first (CLAUDE.md rule 4).
+FULL_LAYERS = {
+    'base': ({}, 'nsl-target', None),
+    'wasm': ({'NEXTSSL_SKIP_BASE': '1', 'NEXTSSL_WASM': '1'}, 'nsl-wasm-target', None),
+    'asan': ({'NEXTSSL_SKIP_BASE': '1', 'NEXTSSL_ASAN': '1'}, 'nsl-target', ('nsl-asan-target', '/tmp/target-asan')),
+    'miri': ({'NEXTSSL_SKIP_BASE': '1', 'NEXTSSL_MIRI': '1'}, 'nsl-target', ('nsl-miri-target', '/tmp/target-miri')),
+    'symbols': ({'NEXTSSL_SKIP_BASE': '1', 'NEXTSSL_SYMBOLS': '1'}, 'nsl-target', None),
+}
+
+
+def run_full(layer, files):
+    env, vol, own = FULL_LAYERS[layer]
+    extra = []
+    if own:
+        if subprocess.run(['docker', 'volume', 'inspect', own[0]], capture_output=True).returncode:
+            sys.exit(f'--full {layer} needs the Docker volume {own[0]} for {own[1]}, which does not exist; '
+                     'creating a large volume needs the owner approval first (CLAUDE.md rule 4)')
+        extra += ['-v', f'{own[0]}:{own[1]}']
+    res = C_CACHE_ROOT / 'results' / layer
+    res.mkdir(parents=True, exist_ok=True)
+    rep = C_CACHE_ROOT / 'reports' / layer
+    rep.mkdir(parents=True, exist_ok=True)
+    extra += ['-v', f'{res}:/results', '-e', 'NEXTSSL_RESULT_CACHE=/results', '-v', f'{rep}:/report',
+              '-e', 'NEXTSSL_REPORT_DIR=/report']
+    envs = ' '.join(f'{k}={v}' for k, v in env.items())
+    t0 = time.time()
+    log = in_docker(f'{envs} sh docker/test.sh 2>&1; echo "__EXIT__ $?"', vol, files,
+                    'wasm' if layer == 'wasm' else ('asan' if layer == 'asan' else 'linux'), extra=extra)
+    out = ROOT / 'target'
+    out.mkdir(exist_ok=True)
+    (out / f'fasttest-full-{layer}.log').write_text(log, errors='replace')
+    tail = [ln for ln in log.splitlines() if ln.startswith('[testrun] ') and (' tests: ' in ln or 'result cache' in ln)]
+    for ln in tail:
+        print('  ' + ln, flush=True)
+    rc = 0 if '__EXIT__ 0' in log else 1
+    print(f'FULL {layer}: {"clean" if rc == 0 else "FAILED"} in {int(time.time() - t0)} s '
+          f'(log target/fasttest-full-{layer}.log, results cache {res})', flush=True)
+    return rc
+
+
 def main():
     global KEEP_DOCKER, JOBS_PER_GB
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--targets', default='linux,wasm,msvc', help='comma list of linux,wasm,msvc,macos (macos: build check via Zig, local only)')
     ap.add_argument('-p', action='append', default=[], metavar='ID', help='algorithm id (repeatable)')
+    ap.add_argument('--full', metavar='LAYER', choices=sorted(FULL_LAYERS),
+                    help='run one full docker/test.sh layer with the preserved caches (C cache, target volume, '
+                         'result cache under NEXTSSL_CACHE_ROOT/results/LAYER): passed crates are not run again')
     ap.add_argument('--build-image', action='store_true', help=f'(re)build {IMAGE} from git HEAD first')
     ap.add_argument('--mem-gb', type=int, default=10, help='RAM budget for the whole run in GB (default 10)')
     ap.add_argument('--mode', choices=('local', 'ci'), default='local',
@@ -262,6 +316,11 @@ def main():
     else:
         sel, ids, what = '--workspace', '', 'ALL algorithms'
     files = source_files()
+    if a.full:
+        # one container gets the whole RAM budget
+        for t in ('linux', 'wasm', 'asan'):
+            BUDGET[t] = a.mem_gb
+        return run_full(a.full, files)
     out = ROOT / 'target'
     out.mkdir(exist_ok=True)
     summary = []
@@ -357,17 +416,33 @@ def main():
         return rows
 
     def msvc_test():
+        # CI's Windows test step (tools/testrun.py, same options as platform.yml) with the local result
+        # cache (owner rule 2026-12-07): a crate whose inputs passed before is neither built nor run again.
         t0 = time.time()
-        tlog = on_host(['cargo', 'test', '--no-fail-fast'] + sel.split(), clippy_env())
+        res = C_CACHE_ROOT / "results" / "msvc"
+        res.mkdir(parents=True, exist_ok=True)
+        rep = out / 'fasttest-msvc-report'
+        slow = []
+        for c in ('xmss-sha2-16-192', 'xmss-sha2-16-256', 'xmss-sha2-16-512', 'xmss-shake-16-256',
+                  'xmss-shake-16-512', 'xmss-shake256-16-192', 'xmss-shake256-16-256', 'gui-448',
+                  'gravitysphincsl', 'gravitysphincsm', 'preon192a', 'preon192b', 'preon192c'):
+            slow += ['--crate-timeout', f'nextssl-algo-{c}=1800']
+        tlog = on_host([sys.executable, 'tools/testrun.py', '--out', str(rep), '--clippy', '--result-cache',
+                        str(res), '--jobs', str(jobs_of('msvc')), '--heavy-secs', '60',
+                        '--umbrella-features', 'nextssl-registry/copyleft,nextssl-registry/all-heavy',
+                        '--timeout', '600', '--crate-timeout', 'nextssl-registry=3600'] + slow
+                       + ['--'] + sel.split())
         (out / 'fasttest-msvc-test.log').write_text(tlog, errors='replace')
-        rows = sorted(set(re.findall(r'error: test failed, to rerun pass `-p ([\w-]+)', tlog)))
-        rows = [f'test msvc {c}: tests failed (target/fasttest-msvc-test.log)' for c in rows]
-        if 'could not compile' in tlog:
-            rows += [f'test msvc {c}: does not compile' for c in
-                     sorted(set(re.findall(r'could not compile `([\w-]+)`', tlog)))]
-        if not rows and not re.search(r'^test result: ok', tlog, re.M):
-            rows = ['test msvc: no passing test result found (target/fasttest-msvc-test.log)']
-        print(f'  test msvc (cargo test): {len(rows)} failure(s) in {int(time.time() - t0)} s', flush=True)
+        rows = []
+        fj = rep / 'test-failures.json'
+        if fj.exists():
+            rows = sorted({x['crate'] for x in json.loads(fj.read_text(encoding='utf-8')).get('failures', [])})
+            rows = [f'test msvc {c}: failed ({rep.name}/test-summary.md)' for c in rows]
+        else:
+            rows = ['test msvc: testrun wrote no report (target/fasttest-msvc-test.log)']
+        cached = [ln for ln in tlog.splitlines() if 'result cache' in ln]
+        print(f'  test msvc (testrun): {len(rows)} failure(s) in {int(time.time() - t0)} s'
+              + (f'; {cached[-1].strip()}' if cached else ''), flush=True)
         return rows
 
     jobs = {'linux': linux_smoke, 'msvc': msvc_test}

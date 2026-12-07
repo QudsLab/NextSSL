@@ -11,3 +11,33 @@ file: upstream/xkcp/lib/high/TurboSHAKE/TurboSHAKE.c
 count: 1
 find: int TurboSHAKE(unsigned int capacity
 replace: int TurboSHAKE_OneShot(unsigned int capacity
+patch: gf-tables-extern-gf-log-sf
+why: gf.h defines the four field tables in every file that includes it (tentative definitions, merged only by -fcommon); wasm has no common symbols, so the tables stayed undefined there. Declared extern here, defined once in gf.c (next patch)
+file: upstream/dags/gf.h
+count: 1
+find: gf_t *gf_log_sf;
+replace: extern gf_t *gf_log_sf;
+patch: gf-tables-extern-gf-antilog-sf
+why: gf.h defines the four field tables in every file that includes it (tentative definitions, merged only by -fcommon); wasm has no common symbols, so the tables stayed undefined there. Declared extern here, defined once in gf.c (next patch)
+file: upstream/dags/gf.h
+count: 1
+find: gf_t *gf_antilog_sf;
+replace: extern gf_t *gf_antilog_sf;
+patch: gf-tables-extern-gf-log
+why: gf.h defines the four field tables in every file that includes it (tentative definitions, merged only by -fcommon); wasm has no common symbols, so the tables stayed undefined there. Declared extern here, defined once in gf.c (next patch)
+file: upstream/dags/gf.h
+count: 1
+find: gf *gf_log;
+replace: extern gf *gf_log;
+patch: gf-tables-extern-gf-antilog
+why: gf.h defines the four field tables in every file that includes it (tentative definitions, merged only by -fcommon); wasm has no common symbols, so the tables stayed undefined there. Declared extern here, defined once in gf.c (next patch)
+file: upstream/dags/gf.h
+count: 1
+find: gf *gf_antilog;
+replace: extern gf *gf_antilog;
+patch: gf-tables-define
+why: the one definition of the four field tables that gf.h now declares extern
+file: upstream/dags/gf.c
+count: 1
+find: static void gf_init_antilog_sf()
+replace: gf_t *gf_log_sf = 0; gf_t *gf_antilog_sf = 0; gf *gf_log = 0; gf *gf_antilog = 0; /* nextssl: see upstream.patches (initialised: a real definition even under -fcommon) */ static void gf_init_antilog_sf()

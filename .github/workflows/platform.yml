@@ -4,16 +4,18 @@ name: platform
 # its tests; ci.yml's release job publishes one release with every platform's archive (owner decision
 # 2026-11-27: no per-platform releases).
 #
-# Caches (owner decisions 2026-12-06):
-# * Every shard keeps its own entries (key <kind>-<name>-<shard>-<run id><attempt>) and saves them even
-#   when a test failed or the run was cancelled: a library or object that compiled once is never
-#   compiled again while its inputs are unchanged. A failed compile is never stored (nextssl-cbuild
-#   stores a library only after its build script succeeded; sccache an object only after it compiled).
-# * Entries this run did not use are dropped only when the build ran to its end (testrun.py
-#   --complete-marker); a stopped or cancelled run saves the union of the old and the new entries.
-# * After a save, the older entries of the same shard are deleted (tools/ci_cache_gc.py): one entry per
-#   shard, so the repository stays below GitHub's 10 GB cache limit and nothing it needs is evicted.
-# * Only pushes to main write; pull requests only read.
+# Caches (owner decisions 2026-12-06 and 2026-12-07, CONTRIBUTING.md "always use the caches"):
+# * One merged entry per platform and kind (<kind>-<name>-base-<run id><attempt>), whatever the shard
+#   count: every shard restores it, so a crate finds its compiled library, its objects and its passed
+#   tests in any shard (a new shard count or new weights cost nothing). Each shard uploads only what it
+#   added (tools/ci_cache_merge.py delta, artifact cachedelta-<name>-<shard>), also when a test failed or
+#   the run was cancelled; the cache-merge job below folds every delta into the next merged entry and
+#   deletes the older entries of the platform (tools/ci_cache_gc.py), so the repository stays below
+#   GitHub's 10 GB cache limit. A failed compile is never stored (nextssl-cbuild stores a library only
+#   after its build script succeeded; sccache an object only after it compiled).
+# * First run after the change: a shard restores its old per-shard entry (restore-keys fallback) and
+#   uploads its whole directory, so nothing the old entries held is lost.
+# * Only pushes to main (and manual runs) write; pull requests only read.
 # * C library cache (crates/nextssl-cbuild): one entry per algorithm library, reused only when both
 #   digests of every input match. Object cache (sccache, Linux and macOS): one entry per compiled C/C++
 #   file, keyed by its preprocessed source, compiler and flags; a build.rs or Cargo.lock change that
@@ -114,6 +116,11 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Test-Path 'C:\Program Files\LLVM\bin\clang-cl.exe')) { choco install llvm -y --no-progress }
+          # The windows-latest image moved to Visual Studio 18 (MSVC STL 14.52), whose yvals_core.h stops every
+          # clang-cl C++ compile unless clang is 22 or newer (STL1000); the image ships LLVM 20.1.8 (run
+          # 47675660587: 101 C++ crates did not build). The macro lifts only that version check. cl.exe and
+          # clang-cl both read CL; not keyed by the caches (a define that only removes a version check).
+          "CL=/D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       # Object cache: sccache in local-directory mode (not its GitHub backend, which would make one cache
       # entry per object: about 133,000). cc-rs runs every C/C++ compile through it ("sccache cc").
       - uses: mozilla-actions/sccache-action@v0.0.11
@@ -122,6 +129,7 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: |
+          touch "$RUNNER_TEMP/cache-stamp"
           mkdir -p "$RUNNER_TEMP/sccache"
           {
             echo "SCCACHE_DIR=$RUNNER_TEMP/sccache"
@@ -131,26 +139,28 @@ jobs:
             echo "CXX=sccache c++"
           } >> "$GITHUB_ENV"
       - uses: actions/cache/restore@v6
+        id: restore-sccache
         if: runner.os != 'Windows'
         with:
           path: ${{ runner.temp }}/sccache
-          key: sccache-v1-${{ env.CKEY }}-${{ env.RUNKEY }}
+          key: sccache-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
           restore-keys: |
+            sccache-v1-${{ inputs.name }}-base-
             sccache-v1-${{ env.CKEY }}-
-            sccache-v1-${{ inputs.name }}-
       - name: C library cache directory
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/ccache"
-          touch "$RUNNER_TEMP/ccache-stamp"
+          [ -f "$RUNNER_TEMP/cache-stamp" ] || touch "$RUNNER_TEMP/cache-stamp"
           echo "NEXTSSL_C_CACHE=$RUNNER_TEMP/ccache" >> "$GITHUB_ENV"
       - uses: actions/cache/restore@v6
+        id: restore-ccache
         with:
           path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-${{ env.RUNKEY }}
+          key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-${{ env.RUNKEY }}
           restore-keys: |
+            ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-
             ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-
-            ${{ env.CACHE_VERSION }}-${{ inputs.name }}-
       # Test results (tools/testrun.py --result-cache): a crate whose inputs are bit for bit those of an
       # earlier passing run is not built or tested again.
       - name: Result cache directory
@@ -159,12 +169,16 @@ jobs:
           mkdir -p "$RUNNER_TEMP/results"
           echo "RESULT_FLAGS=--result-cache $RUNNER_TEMP/results" >> "$GITHUB_ENV"
       - uses: actions/cache/restore@v6
+        id: restore-results
         with:
           path: ${{ runner.temp }}/results
-          key: results-v1-${{ env.CKEY }}-${{ env.RUNKEY }}
+          key: results-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
           restore-keys: |
+            results-v1-${{ inputs.name }}-base-
             results-v1-${{ env.CKEY }}-
-            results-v1-${{ inputs.name }}-
+      - name: Result cache snapshot
+        shell: bash
+        run: python tools/ci_cache_merge.py snapshot "$RUNNER_TEMP/results" "$RUNNER_TEMP/results-restored.txt"
       - name: C toolchain versions
         shell: bash
         run: |
@@ -213,43 +227,36 @@ jobs:
           name: test-report-${{ env.CKEY }}
           path: test-report/
           if-no-files-found: warn
-      # ---- cache saves: pushes to main, whenever the test step ran (also failed or cancelled) ----
-      - name: Prune the C library cache (complete builds only)
-        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
-        shell: bash
-        run: |
-          if [ -f "$RUNNER_TEMP/build-complete" ]; then
-            python tools/ccache_prune.py "$NEXTSSL_C_CACHE" "$RUNNER_TEMP/ccache-stamp"
-          else
-            echo "build did not run to its end: no prune, the old and new entries are saved together"
-          fi
-      - uses: actions/cache/save@v6
-        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
-        with:
-          path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-${{ env.RUNKEY }}
-      - uses: actions/cache/save@v6
-        if: always() && runner.os != 'Windows' && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
-        with:
-          path: ${{ runner.temp }}/sccache
-          key: sccache-v1-${{ env.CKEY }}-${{ env.RUNKEY }}
-      # Passing crates are recorded even when another crate failed; a failing crate's entry is removed.
-      - uses: actions/cache/save@v6
+      # ---- cache deltas: pushes to main and manual runs, whenever the test step ran (also failed or
+      # cancelled); the cache-merge job folds them into the platform's merged entries ----
+      - name: Cache delta
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
-        with:
-          path: ${{ runner.temp }}/results
-          key: results-v1-${{ env.CKEY }}-${{ env.RUNKEY }}
-      - name: Drop this shard's older cache entries
-        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          M_CCACHE: ${{ steps.restore-ccache.outputs.cache-matched-key }}
+          M_SCCACHE: ${{ steps.restore-sccache.outputs.cache-matched-key }}
+          M_RESULTS: ${{ steps.restore-results.outputs.cache-matched-key }}
         run: |
-          python tools/ci_cache_gc.py --keep "$CACHE_VERSION-$CKEY-$RUNKEY" --prefix "$CACHE_VERSION-$CKEY-"
-          python tools/ci_cache_gc.py --keep "results-v1-$CKEY-$RUNKEY" --prefix "results-v1-$CKEY-"
-          if [ "$RUNNER_OS" != Windows ]; then
-            python tools/ci_cache_gc.py --keep "sccache-v1-$CKEY-$RUNKEY" --prefix "sccache-v1-$CKEY-"
+          full() { case "$1" in *-base-*) ;; *) echo --full ;; esac; }
+          D="$RUNNER_TEMP/cachedelta"
+          rm -rf "$D"; mkdir -p "$D"
+          ST="$RUNNER_TEMP/cache-stamp"
+          if [ "${{ github.event_name }}" = push ]; then
+            python tools/ci_cache_merge.py delta ccache "$RUNNER_TEMP/ccache" "$ST" "$D/ccache" $(full "$M_CCACHE")
+            if [ "$RUNNER_OS" != Windows ]; then
+              python tools/ci_cache_merge.py delta sccache "$RUNNER_TEMP/sccache" "$ST" "$D/sccache" $(full "$M_SCCACHE")
+            fi
           fi
+          python tools/ci_cache_merge.py delta results "$RUNNER_TEMP/results" "$ST" "$D/results" \
+            --restored "$RUNNER_TEMP/results-restored.txt" $(full "$M_RESULTS")
+      - uses: actions/upload-artifact@v7
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
+        with:
+          name: cachedelta-${{ env.CKEY }}
+          path: ${{ runner.temp }}/cachedelta/
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: warn
       # Release libraries (main only), on shard `release_shard` after its tests, with their own C library
       # cache (release-<platform>): a library is reused only when every input digest matches. The test
       # build is removed first to keep the runner's disk free.
@@ -289,3 +296,85 @@ jobs:
           name: release-${{ inputs.name }}
           path: dist/
           if-no-files-found: error
+
+  # Folds every shard's delta into the platform's merged entries (see the header). Runs on the same OS
+  # as the shards: a cache entry is bound to its path and OS.
+  cache-merge:
+    name: cache merge
+    needs: test
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 30
+    env:
+      RUNKEY: ${{ github.run_id }}${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools
+      - name: Directories
+        shell: bash
+        run: mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/deltas"
+      - uses: actions/cache/restore@v6
+        if: github.event_name == 'push'
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-${{ env.RUNKEY }}
+          restore-keys: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-
+      - uses: actions/cache/restore@v6
+        if: github.event_name == 'push' && runner.os != 'Windows'
+        with:
+          path: ${{ runner.temp }}/sccache
+          key: sccache-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
+          restore-keys: sccache-v1-${{ inputs.name }}-base-
+      - uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/results
+          key: results-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
+          restore-keys: results-v1-${{ inputs.name }}-base-
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: cachedelta-${{ inputs.name }}-*
+          path: ${{ runner.temp }}/deltas
+      - name: Merge
+        id: merge
+        shell: bash
+        run: |
+          D="$RUNNER_TEMP/deltas"
+          ls "$D"
+          ds() { for x in "$D"/cachedelta-${{ inputs.name }}-*; do [ -d "$x/$1" ] && echo "$x/$1"; done; }
+          if [ "${{ github.event_name }}" = push ]; then
+            python tools/ci_cache_merge.py merge ccache "$RUNNER_TEMP/ccache" $(ds ccache) --max-mb 2500
+            if [ "$RUNNER_OS" != Windows ]; then
+              python tools/ci_cache_merge.py merge sccache "$RUNNER_TEMP/sccache" $(ds sccache) --max-mb 1800
+            fi
+          fi
+          python tools/ci_cache_merge.py merge results "$RUNNER_TEMP/results" $(ds results)
+      - uses: actions/cache/save@v6
+        if: github.event_name == 'push'
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-${{ env.RUNKEY }}
+      - uses: actions/cache/save@v6
+        if: github.event_name == 'push' && runner.os != 'Windows'
+        with:
+          path: ${{ runner.temp }}/sccache
+          key: sccache-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
+      - uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/results
+          key: results-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
+      # Older merged entries and the old per-shard entries of this platform. A prefix ends in "-" after
+      # the shard, so "linux-x64-1-" never matches "linux-x64-10-" or "linux-x64-catalog-".
+      - name: Drop the platform's older cache entries
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          N="${{ inputs.name }}"
+          for k in "$CACHE_VERSION" sccache-v1 results-v1; do
+            python tools/ci_cache_gc.py --keep "$k-$N-base-$RUNKEY" --prefix "$k-$N-base-"
+            for sh in $(python -c "import json,os; print(' '.join(str(x) for x in json.loads(os.environ['SHARDS'])))"); do
+              python tools/ci_cache_gc.py --if-exists "$k-$N-base-$RUNKEY" --drop-prefix "$k-$N-$sh-"
+            done
+          done

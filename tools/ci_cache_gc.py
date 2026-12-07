@@ -3,6 +3,8 @@
 
     python3 tools/ci_cache_gc.py --keep KEY --prefix PREFIX     delete every entry of PREFIX except KEY
     python3 tools/ci_cache_gc.py --drop-prefix PREFIX ...       delete every entry of PREFIX (old schemes)
+    python3 tools/ci_cache_gc.py --if-exists KEY --drop-prefix P  the same, only when entry KEY exists (the
+                                                                merged entry that replaces the old ones)
     python3 tools/ci_cache_gc.py --dedupe PREFIX ...            per branch and key without its trailing
                                                                 -<run id>, keep only the newest entry
 
@@ -54,6 +56,7 @@ def main():
     ap.add_argument('--keep', help='the entry this job just saved')
     ap.add_argument('--prefix', help='with --keep: the prefix whose other entries are deleted')
     ap.add_argument('--drop-prefix', action='append', default=[], help='delete every entry of this prefix')
+    ap.add_argument('--if-exists', help='with --drop-prefix: delete only when this entry exists')
     ap.add_argument('--dedupe', action='append', default=[],
                     help='keep only the newest entry per (branch, key without -<run id>) of this prefix')
     a = ap.parse_args()
@@ -73,6 +76,11 @@ def main():
                 for e in es:
                     if e['key'] != a.keep:
                         delete(repo, e)
+        if a.if_exists and a.drop_prefix:
+            k = a.if_exists
+            if not any(e['key'] == k for e in entries(repo, k)):
+                print(f'[cache-gc] {k} not found: entries of {", ".join(a.drop_prefix)} kept')
+                a.drop_prefix = []
         for p in a.drop_prefix:
             for e in entries(repo, p):
                 delete(repo, e)

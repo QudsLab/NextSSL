@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: bblake512-compress-static-inline
+why: C99 plain inline emits no external definition; Apple clang does not inline it and the macOS link fails (_blake512_compress undefined)
+file: upstream/xop/hash.c
+count: 1
+find: inline int blake512_compress( state * state, const u8 * datablock )
+replace: static inline int blake512_compress( state * state, const u8 * datablock ) /* nextssl: see upstream.patches */
+patch: bblake512-compress2-static-inline
+why: same as bblake512-compress-static-inline
+file: upstream/xop/hash.c
+count: 1
+find: inline int blake512_compress2( state * statet, const u8 * datablock, state * etats, const u8 * kcolbatad ) {
+replace: static inline int blake512_compress2( state * statet, const u8 * datablock, state * etats, const u8 * kcolbatad ) { /* nextssl: see upstream.patches */

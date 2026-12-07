@@ -200,7 +200,9 @@ fn build_main() {
     check_prefixed(&out);
     nextssl_cbuild::directive!("cargo:rerun-if-env-changed=NEXTSSL_C_SANITIZE");
     nextssl_cbuild::directive!("cargo:rerun-if-changed=upstream");
-    nextssl_cbuild::directive!("cargo:rerun-if-changed=compat");
+    if std::path::Path::new("compat").exists() {
+        nextssl_cbuild::directive!("cargo:rerun-if-changed=compat");
+    }
     nextssl_cbuild::directive!("cargo:rerun-if-changed=build.rs");
 }
 

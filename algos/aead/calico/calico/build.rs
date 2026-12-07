@@ -129,6 +129,31 @@ fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
         let f = object::File::parse(&*data).expect("parse object");
         let strip = f.format() == BinaryFormat::MachO
             || (f.format() == BinaryFormat::Coff && f.architecture() == Architecture::I386);
+        if f.format() == BinaryFormat::Wasm {
+            // object 0.36 reports no global symbol of a wasm relocatable object (0.37 does, but moving
+            // this crate to it changes Cargo.lock and with it every result key); the wasm toolchain's
+            // llvm-nm lists them.
+            let nm = std::process::Command::new("llvm-nm")
+                .args(["--defined-only", "--extern-only", "--format=just-symbols"])
+                .arg(o)
+                .output()
+                .expect("llvm-nm (needed to read wasm objects)");
+            assert!(nm.status.success(), "llvm-nm failed on {}", o.display());
+            for n in String::from_utf8_lossy(&nm.stdout).lines() {
+                let n = n.trim();
+                let ok = !n.is_empty()
+                    && !toolchain_name(n)
+                    && !n.starts_with("nextssl__")
+                    && n != "_fltused"
+                    && !crt_inline(n)
+                    && n.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
+                    && !n.as_bytes()[0].is_ascii_digit();
+                if ok {
+                    out.insert(n.to_string());
+                }
+            }
+            continue;
+        }
         for s in f.symbols() {
             // A Mach-O common symbol (tentative definition, -fcommon) is N_UNDF with its size as the
             // value: object reports it undefined, so it counts as defined when its address is not 0

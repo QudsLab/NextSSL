@@ -244,7 +244,9 @@ fn main() {
     println!("cargo:rerun-if-changed=upstream");
     println!("cargo:rerun-if-changed=compat");
     println!("cargo:rerun-if-changed=shim.c");
-    println!("cargo:rerun-if-changed=shim.cpp");
+    if std::path::Path::new("shim.cpp").exists() {
+        println!("cargo:rerun-if-changed=shim.cpp");
+    }
     println!("cargo:rerun-if-changed=upstream.patches");
     println!("cargo:rerun-if-changed=build.rs");
 }

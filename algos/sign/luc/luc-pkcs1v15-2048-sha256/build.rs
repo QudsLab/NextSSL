@@ -66,6 +66,9 @@ fn build_main() {
     if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
         b.define("CRYPTOPP_FILES_H", None);
         b.define("_WASI_EMULATED_SIGNAL", None);
+        // hrtimer.cpp calls clock(): wasi-libc has it only in its process-clocks emulation library.
+        b.define("_WASI_EMULATED_PROCESS_CLOCKS", None);
+        nextssl_cbuild::directive!("cargo:rustc-link-lib=wasi-emulated-process-clocks");
     }
     b.define(
         "CryptoPP",
@@ -75,6 +78,11 @@ fn build_main() {
     b.define(
         "LibraryVersion",
         Some("nextssl__luc_pkcs1v15_2048_sha256__LibraryVersion"),
+    );
+    // cpu.cpp defines a global getauxval stub where <sys/auxv.h> is absent (Windows, macOS); rename it ("nextssl_getauxval").
+    b.define(
+        "getauxval",
+        Some("nextssl__luc_pkcs1v15_2048_sha256__getauxval"),
     );
     b.define("CRYPTOPP_DISABLE_ASM", None);
     b.define("CRYPTOPP_DISABLE_SSE2", None);

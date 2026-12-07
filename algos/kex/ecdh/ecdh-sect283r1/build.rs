@@ -64,6 +64,9 @@ fn build_main() {
     if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
         b.define("CRYPTOPP_FILES_H", None);
         b.define("_WASI_EMULATED_SIGNAL", None);
+        // hrtimer.cpp calls clock(): wasi-libc has it only in its process-clocks emulation library.
+        b.define("_WASI_EMULATED_PROCESS_CLOCKS", None);
+        nextssl_cbuild::directive!("cargo:rustc-link-lib=wasi-emulated-process-clocks");
     }
     b.define("CryptoPP", Some("nextssl_ecdh_sect283r1_CryptoPP"));
     // cryptlib.cpp defines one extern "C" global (LibraryVersion); rename it too.

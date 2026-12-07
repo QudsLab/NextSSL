@@ -232,7 +232,9 @@ fn build_main() {
     if std::path::Path::new("shim.c").exists() {
         nextssl_cbuild::directive!("cargo:rerun-if-changed=shim.c");
     }
-    nextssl_cbuild::directive!("cargo:rerun-if-changed=compat");
+    if std::path::Path::new("compat").exists() {
+        nextssl_cbuild::directive!("cargo:rerun-if-changed=compat");
+    }
     nextssl_cbuild::directive!("cargo:rerun-if-changed=build.rs");
     nextssl_cbuild::directive!("cargo:rerun-if-changed=upstream.patches");
 }

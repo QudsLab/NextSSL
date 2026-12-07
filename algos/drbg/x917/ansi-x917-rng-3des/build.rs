@@ -66,6 +66,9 @@ fn build_main() {
     if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
         b.define("CRYPTOPP_FILES_H", None);
         b.define("_WASI_EMULATED_SIGNAL", None);
+        // hrtimer.cpp calls clock(): wasi-libc has it only in its process-clocks emulation library.
+        b.define("_WASI_EMULATED_PROCESS_CLOCKS", None);
+        nextssl_cbuild::directive!("cargo:rustc-link-lib=wasi-emulated-process-clocks");
         // WASI has no clock(): compat/ns_wasm_clock.h.
         b.flag("-include").flag("compat/ns_wasm_clock.h");
     }

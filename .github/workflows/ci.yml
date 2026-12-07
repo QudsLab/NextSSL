@@ -281,17 +281,19 @@ jobs:
       - name: C library cache directory
         run: |
           mkdir -p "$RUNNER_TEMP/ccache" test-report wasm-out
-          touch "$RUNNER_TEMP/ccache-stamp"
-          # One entry per layer part (see platform.yml): <layer>-<part>, part '' for single jobs.
+          touch "$RUNNER_TEMP/cache-stamp"
+          # Merged entries per layer (see platform.yml); the old per-part entries (<layer>-<part>, part ''
+          # for single jobs) are the fallback of the first run after the change.
           echo "CKEY=${{ matrix.layer }}-${{ matrix.part }}" >> "$GITHUB_ENV"
           echo "RUNKEY=${{ github.run_id }}${{ github.run_attempt }}" >> "$GITHUB_ENV"
       - uses: actions/cache/restore@v6
+        id: restore-ccache
         with:
           path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-${{ env.RUNKEY }}
+          key: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-base-${{ env.RUNKEY }}
           restore-keys: |
+            ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-base-
             ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-
-            ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-
       # The last wasm shard also builds the browser module (release, wasm32-unknown-unknown), whose C
       # libraries are not in shard 1's cache; it keeps them in a cache of its own (wasm-browser). Without
       # it they were compiled anew in every run: 18 min of wasm 2/2 in run 45828577802, its tests 0 s.
@@ -304,10 +306,15 @@ jobs:
       - name: Result cache directory
         run: mkdir -p "$RUNNER_TEMP/results"
       - uses: actions/cache/restore@v6
+        id: restore-results
         with:
           path: ${{ runner.temp }}/results
-          key: results-v1-${{ env.CKEY }}-${{ env.RUNKEY }}
-          restore-keys: results-v1-${{ env.CKEY }}-
+          key: results-v1-${{ matrix.layer }}-base-${{ env.RUNKEY }}
+          restore-keys: |
+            results-v1-${{ matrix.layer }}-base-
+            results-v1-${{ env.CKEY }}-
+      - name: Result cache snapshot
+        run: python3 tools/ci_cache_merge.py snapshot "$RUNNER_TEMP/results" "$RUNNER_TEMP/results-restored.txt"
       # The toolchain fingerprint is part of the result cache key (compilers, wasmtime, wasi-libc
       # headers); the sources are keyed per crate by tools/testrun.py itself.
       - name: Run ${{ matrix.layer }}
@@ -320,6 +327,7 @@ jobs:
             -v "$RUNNER_TEMP/ccache:/ccache" -e NEXTSSL_C_CACHE=/ccache             -v "$RUNNER_TEMP/results:/results" -e NEXTSSL_RESULT_CACHE=/results \
             -e NEXTSSL_IMAGE_ID="$TOOLCHAIN_FP" \
             -e NEXTSSL_SHARD="$SHARD" -e CARGO_INCREMENTAL -e CARGO_PROFILE_DEV_DEBUG \
+            -e TESTRUN_DEADLINE=$(( 315 * 60 )) \
             -v "$PWD/wasm-out:/wasm-out" -e NEXTSSL_WASM_OUT=/wasm-out \
             -e NEXTSSL_SKIP_BASE=1 -e ${{ matrix.env }} nextssl-test
       - uses: actions/upload-artifact@v7
@@ -336,44 +344,114 @@ jobs:
           name: wasm-module
           path: wasm-out/nextssl_wasm.wasm
           if-no-files-found: error
-      # ---- cache saves (see platform.yml): whenever the run step ran, also failed or cancelled ----
-      # The container wrote the caches as root. Entries this run did not use are dropped only when the
-      # run step ended by itself (not cancelled); a cancelled run saves the old and new entries together.
-      - name: Prune the C library cache (finished runs only)
-        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+      # ---- cache deltas (see platform.yml): whenever the run step ran, also failed or cancelled ----
+      # The container wrote the caches as root.
+      - name: Cache delta
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        env:
+          M_CCACHE: ${{ steps.restore-ccache.outputs.cache-matched-key }}
+          M_RESULTS: ${{ steps.restore-results.outputs.cache-matched-key }}
         run: |
           sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results"
-          if [ "${{ steps.run.outcome }}" != cancelled ]; then
-            python3 tools/ccache_prune.py "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/ccache-stamp"
-          else
-            echo "run was cancelled: no prune, the old and new entries are saved together"
+          full() { case "$1" in *-base-*) ;; *) echo --full ;; esac; }
+          D="$RUNNER_TEMP/cachedelta"
+          rm -rf "$D"; mkdir -p "$D"
+          ST="$RUNNER_TEMP/cache-stamp"
+          if [ "${{ github.event_name }}" = push ]; then
+            python3 tools/ci_cache_merge.py delta ccache "$RUNNER_TEMP/ccache" "$ST" "$D/ccache" $(full "$M_CCACHE")
           fi
-      - uses: actions/cache/save@v6
-        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+          python3 tools/ci_cache_merge.py delta results "$RUNNER_TEMP/results" "$ST" "$D/results" \
+            --restored "$RUNNER_TEMP/results-restored.txt" $(full "$M_RESULTS")
+      - uses: actions/upload-artifact@v7
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         with:
-          path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-${{ env.RUNKEY }}
+          name: cachedelta-${{ env.CKEY }}
+          path: ${{ runner.temp }}/cachedelta/
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: warn
       # The browser module's C libraries (see the restore above), in the same directory.
       - uses: actions/cache/save@v6
         if: always() && matrix.layer == 'wasm' && matrix.part == matrix.parts && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         with:
           path: ${{ runner.temp }}/ccache
           key: ${{ env.CACHE_VERSION }}-wasm-browser-${{ env.RUNKEY }}
-      - uses: actions/cache/save@v6
-        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+      - name: Drop the older browser-module cache entries
+        if: always() && matrix.layer == 'wasm' && matrix.part == matrix.parts && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ci_cache_gc.py --keep "$CACHE_VERSION-wasm-browser-$RUNKEY" --prefix "$CACHE_VERSION-wasm-browser-"
+
+  # Folds the parts' deltas into one merged entry per docker layer (see platform.yml cache-merge).
+  docker-cache-merge:
+    name: cache merge ${{ matrix.layer }}
+    needs: [guard, docker]
+    if: always() && github.event_name != 'pull_request' && needs.docker.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { layer: wasm, parts: '1 2' }
+          - { layer: asan, parts: '1 2 3' }
+          - { layer: symbols, parts: '' }
+          - { layer: miri, parts: '' }
+          - { layer: fuzz-smoke, parts: '' }
+    env:
+      RUNKEY: ${{ github.run_id }}${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools
+      - run: mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/deltas"
+      - uses: actions/cache/restore@v6
+        if: github.event_name == 'push'
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-base-${{ env.RUNKEY }}
+          restore-keys: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-base-
+      - uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/results
-          key: results-v1-${{ env.CKEY }}-${{ env.RUNKEY }}
-      - name: Drop this job's older cache entries
-        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+          key: results-v1-${{ matrix.layer }}-base-${{ env.RUNKEY }}
+          restore-keys: results-v1-${{ matrix.layer }}-base-
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: cachedelta-${{ matrix.layer }}-*
+          path: ${{ runner.temp }}/deltas
+      - name: Merge
+        run: |
+          D="$RUNNER_TEMP/deltas"
+          ls "$D" || true
+          ds() { for x in "$D"/cachedelta-${{ matrix.layer }}-*; do [ -d "$x/$1" ] && echo "$x/$1"; done; }
+          if [ "${{ github.event_name }}" = push ]; then
+            python3 tools/ci_cache_merge.py merge ccache "$RUNNER_TEMP/ccache" $(ds ccache) --max-mb 2500
+          fi
+          python3 tools/ci_cache_merge.py merge results "$RUNNER_TEMP/results" $(ds results)
+      - uses: actions/cache/save@v6
+        if: github.event_name == 'push'
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-base-${{ env.RUNKEY }}
+      - uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/results
+          key: results-v1-${{ matrix.layer }}-base-${{ env.RUNKEY }}
+      - name: Drop the layer's older cache entries
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 tools/ci_cache_gc.py --keep "$CACHE_VERSION-$CKEY-$RUNKEY" --prefix "$CACHE_VERSION-$CKEY-"
-          python3 tools/ci_cache_gc.py --keep "results-v1-$CKEY-$RUNKEY" --prefix "results-v1-$CKEY-"
-          if [ "${{ matrix.layer }}" = wasm ] && [ "${{ matrix.part }}" = "${{ matrix.parts }}" ]; then
-            python3 tools/ci_cache_gc.py --keep "$CACHE_VERSION-wasm-browser-$RUNKEY" --prefix "$CACHE_VERSION-wasm-browser-"
-          fi
+          L="${{ matrix.layer }}"
+          for k in "$CACHE_VERSION" results-v1; do
+            python3 tools/ci_cache_gc.py --keep "$k-$L-base-$RUNKEY" --prefix "$k-$L-base-"
+            for p in ${{ matrix.parts }}; do
+              python3 tools/ci_cache_gc.py --if-exists "$k-$L-base-$RUNKEY" --drop-prefix "$k-$L-$p-"
+            done
+            if [ -z "${{ matrix.parts }}" ]; then
+              python3 tools/ci_cache_gc.py --if-exists "$k-$L-base-$RUNKEY" --drop-prefix "$k-$L--"
+            fi
+          done
 
   release-build-wasm:
     name: wasm / package

@@ -230,6 +230,29 @@ def workspace_members(cargo, excluded, meta=None):
 
 GLOBAL_INPUTS = ['third_party', 'docker', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', '.cargo',
                  'tools/testrun.py']
+# Frozen key inputs (owner rule 2026-12-07: a passed test is never run again while its code is the
+# same). The harness (tools/testrun.py) and docker/ change how tests are scheduled and run, not what a
+# test computes: every input that can change a result (compiler versions, flags, sanitizer options,
+# environment, test options) is keyed on its own above and below. So these two enter the key as a
+# fixed value: the digest they had at commit 5bcce9ff2/c4285d448, when every cached result of CI run
+# 47675660587 was recorded ('crlf' = the Windows checkout, which converts *.py to CRLF).
+# Bump RESULT_KEY_EPOCH (and so every key) only for a change that can make a passing test fail.
+RESULT_KEY_EPOCH = 0
+FROZEN_DIGESTS = {
+    'tools/testrun.py': {'lf': 'bd819c0b9edccc50d17ba4b8d7c1d3767b390c5df04ee112ecdb151766f2c54b',
+                         'crlf': 'c11a1ec89a5624f7fd4e074212a9f9244e2fd759b992fd3f76c79d2f349be0f2'},
+    'docker': {'lf': '8ef49aace982667cf72c39d43d7baaf82cbee878df082fd2a19d15b5586441c8'},
+}
+
+
+def frozen_digest(root, g):
+    """The fixed key value of a FROZEN_DIGESTS input, matched to this checkout's line endings."""
+    v = FROZEN_DIGESTS[g]
+    if 'crlf' in v:
+        with open(os.path.join(root, 'tools', 'testrun.py'), 'rb') as f:
+            if b'\r\n' in f.read():
+                return v['crlf']
+    return v['lf']
 # docker/ is read only by runs inside the test container (docker/test.sh); a platform runner never
 # reads it, so a change there must not rerun every platform crate (run 45775068475: a docker/test.sh
 # edit sent linux-x64 test 2/3 from 1-5 min to 17 min).
@@ -298,7 +321,10 @@ def result_keys(cargo, meta, names, options):
             continue
         p = os.path.join(root, g)
         if os.path.exists(p):
-            common.update(f'{g}={tree_digest(p, memo)}\n'.encode())
+            d = frozen_digest(root, g) if g in FROZEN_DIGESTS else tree_digest(p, memo)
+            common.update(f'{g}={d}\n'.encode())
+    if RESULT_KEY_EPOCH:
+        common.update(f'epoch={RESULT_KEY_EPOCH}\n'.encode())
     common.update(tool_version(['rustc'] + toolchain + ['-vV']).encode())
     for c in ('cc', 'c++', 'clang', 'clang-cl'):
         common.update(tool_version([c, '--version']).encode())
@@ -933,7 +959,42 @@ def main():
     lock = threading.Lock()
     done = [0]
 
+    # Record each crate's pass as soon as its last test passed (owner rule 2026-12-07): a run that is
+    # cancelled, killed or stopped by the job limit keeps every crate it finished (run 47675660587 lost
+    # all of asan 3/3 and linux-arm64 1/3 because passes were written only at the very end).
+    left = collections.Counter(b['crate'] for b, _ in jobs)
+    early = set()
+
+    def record_pass(p):
+        run_id = os.environ.get('GITHUB_RUN_ID', 'local')
+        tmp = cache_file(a.result_cache, p) + '.tmp'
+        with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(f'{keys[p]}\nrun {run_id} {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}\n')
+        os.replace(tmp, cache_file(a.result_cache, p))
+        # The crate passed: every algorithm either ran and passed now or was proven before with the
+        # same key, so all current algorithm keys are recorded.
+        if p in algo:
+            tmp = algo_cache_file(a.result_cache, p) + '.tmp'
+            with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+                json.dump(algo[p], f, sort_keys=True, indent=0)
+            os.replace(tmp, algo_cache_file(a.result_cache, p))
+
+    def crate_done(crate):
+        """Called under `lock` after each test; records the crate once all its tests passed."""
+        left[crate] -= 1
+        if left[crate] == 0 and keys and crate in keys and crate not in per and (brc == 0 or compile_errs):
+            record_pass(crate)
+            early.add(crate)
+
     def one(job):
+        b, name = job
+        try:
+            one_test(job)
+        finally:
+            with lock:
+                crate_done(b['crate'])
+
+    def one_test(job):
         b, name = job
         env, run = env_for(b), runner
         done_path = done_files.get(b['crate'])
@@ -994,14 +1055,33 @@ def main():
     light = [j for j in jobs if id(j) not in hset]
     if heavy:
         print(f'[testrun] {len(heavy)} heavy test(s) (known time >= {a.heavy_secs:g} s or own memory limit) '
-              'run one at a time',
+              'in up to 2 lanes (tests with their own memory limit one at a time)',
               flush=True)
+    # Two heavy lanes (run 47675660587: one lane ran 2500 s of slow but small signature tests one after
+    # another while the light tests had finished after 2 minutes). Memory is the reason for the lane, so
+    # tests with their own memory limit still run one at a time (mem_lock), longest first.
+    heavy_q = collections.deque(heavy)
+    mem_lock = threading.Lock()
+
+    def heavy_lane():
+        while True:
+            with lock:
+                if not heavy_q:
+                    return
+                j = heavy_q.popleft()
+            if j[0]['crate'] in mem_limits:
+                with mem_lock:
+                    one(j)
+            else:
+                one(j)
+
+    lanes = min(2, a.jobs - 1, len(heavy)) if heavy and a.jobs > 1 else 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as ex:
-        h = ex.submit(lambda: [one(j) for j in heavy]) if heavy and a.jobs > 1 else None
+        hs = [ex.submit(heavy_lane) for _ in range(lanes)]
         if heavy and a.jobs == 1:
             light = heavy + light
         list(ex.map(one, light))
-        if h is not None:
+        for h in hs:
             h.result()
     t_test = time.time() - t1
 
@@ -1021,17 +1101,11 @@ def main():
     if keys and (brc == 0 or compile_errs):
         built = {b['crate'] for b in binaries}
         bad = {f['crate'] for f in failures}
-        run_id = os.environ.get('GITHUB_RUN_ID', 'local')
         for p in pkgs:
             if p in built and p not in bad:
-                with open(cache_file(a.result_cache, p), 'w', encoding='utf-8', newline='\n') as f:
-                    f.write(f'{keys[p]}\nrun {run_id} {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}\n')
+                if p not in early:
+                    record_pass(p)
                 recorded += 1
-                # The crate passed: every algorithm either ran and passed now or was proven before with
-                # the same key, so all current algorithm keys are recorded.
-                if p in algo:
-                    with open(algo_cache_file(a.result_cache, p), 'w', encoding='utf-8', newline='\n') as f:
-                        json.dump(algo[p], f, sort_keys=True, indent=0)
             elif os.path.exists(cache_file(a.result_cache, p)):
                 os.remove(cache_file(a.result_cache, p))
         print(f'[testrun] result cache: recorded {recorded} passing crate(s)', flush=True)
