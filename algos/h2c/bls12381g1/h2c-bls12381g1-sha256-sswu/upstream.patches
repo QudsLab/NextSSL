@@ -65,3 +65,9 @@ file: upstream/src/no_asm.h
 count: 1
 find: #define sqr_mont_384x sqr_mont_384x
 replace: #ifndef sqr_mont_384x<<NL>>#define sqr_mont_384x sqr_mont_384x<<NL>>#endif
+patch: assume-n-odd
+why: quot_rem_64 calls quot_rem_n with n = NLIMBS(64) = 1 on 64-bit limbs, so __builtin_assume(n%2 == 0) is false; clang turns the broken assumption into a trap (0x80000003 on windows-arm64/x64, SIGTRAP on macOS, CI run 47835345055; UBSan 'assumption is violated' no_asm.h:1106). The hints only steer optimisation, so all nine keep n != 0 and drop the parity claim; results are unchanged
+file: upstream/src/no_asm.h
+count: 9
+find: __builtin_assume(n != 0 && n%2 == 0);
+replace: __builtin_assume(n != 0);

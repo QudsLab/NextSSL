@@ -5,3 +5,27 @@ file: upstream/ref/encrypt.c
 count: 1
 find: int randombytesfn(unsigned char *x, unsigned long long xlen)
 replace: uint32_t randombytesfn(uint8_t *x, uint32_t xlen)
+patch: unaligned-load-0
+why: _mm_lddqu_si128 is an unaligned load, but the argument was cast to __m128i * (16-byte aligned type) and Tp = (uint16_t *) T + N is odd-aligned; with SIMDe in portable C clang-cl turned the copy into an aligned load (access violation on windows-x64, CI run 47835345055). memcpy from an integer-cast pointer keeps the same 16 bytes without any alignment assumption
+file: upstream/ref/ntru_crypto_ntru_mult_indices_simd.c
+count: 1
+find: _mm_lddqu_si128((__m128i *) a)
+replace: ({ __m128i ns_v; memcpy(&ns_v, (const void *)(uintptr_t)(a), sizeof ns_v); ns_v; })
+patch: unaligned-load-1
+why: _mm_lddqu_si128 is an unaligned load, but the argument was cast to __m128i * (16-byte aligned type) and Tp = (uint16_t *) T + N is odd-aligned; with SIMDe in portable C clang-cl turned the copy into an aligned load (access violation on windows-x64, CI run 47835345055). memcpy from an integer-cast pointer keeps the same 16 bytes without any alignment assumption
+file: upstream/ref/ntru_crypto_ntru_mult_indices_simd.c
+count: 1
+find: _mm_lddqu_si128((__m128i *) (a+N-8))
+replace: ({ __m128i ns_v; memcpy(&ns_v, (const void *)(uintptr_t)(a+N-8), sizeof ns_v); ns_v; })
+patch: unaligned-load-2
+why: _mm_lddqu_si128 is an unaligned load, but the argument was cast to __m128i * (16-byte aligned type) and Tp = (uint16_t *) T + N is odd-aligned; with SIMDe in portable C clang-cl turned the copy into an aligned load (access violation on windows-x64, CI run 47835345055). memcpy from an integer-cast pointer keeps the same 16 bytes without any alignment assumption
+file: upstream/ref/ntru_crypto_ntru_mult_indices_simd.c
+count: 2
+find: _mm_lddqu_si128((__m128i *) &a[j])
+replace: ({ __m128i ns_v; memcpy(&ns_v, (const void *)(uintptr_t)(&a[j]), sizeof ns_v); ns_v; })
+patch: unaligned-load-3
+why: _mm_lddqu_si128 is an unaligned load, but the argument was cast to __m128i * (16-byte aligned type) and Tp = (uint16_t *) T + N is odd-aligned; with SIMDe in portable C clang-cl turned the copy into an aligned load (access violation on windows-x64, CI run 47835345055). memcpy from an integer-cast pointer keeps the same 16 bytes without any alignment assumption
+file: upstream/ref/ntru_crypto_ntru_mult_indices_simd.c
+count: 1
+find: _mm_lddqu_si128(Tp)
+replace: ({ __m128i ns_v; memcpy(&ns_v, (const void *)(uintptr_t)(Tp), sizeof ns_v); ns_v; })

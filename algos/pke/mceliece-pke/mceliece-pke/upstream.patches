@@ -67,3 +67,9 @@ file: upstream/ref/keypair.c
 count: 1
 find: (u8rnd()<<24)
 replace: ((unsigned int)u8rnd()<<24)
+patch: one-ull
+why: 1UL is 32 bits on Windows (LLP64) while the matrix words are now unsigned long long, so bits 32..63 of each row word were never set (shift exponent 32 too large, UBSan on windows-x64; wrong key, then an out-of-bounds index in decrypt). 1ULL is the 64-bit constant the LP64 build already used
+file: upstream/ref/matrix.h
+count: 2
+find: (1UL << ((j) % BITS_PER_LONG))
+replace: (1ULL << ((j) % BITS_PER_LONG))

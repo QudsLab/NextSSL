@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1180 distinct, in 720 crates)
+## 1. Patches (1192 distinct, in 720 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -3074,6 +3074,19 @@ no_asm.h ends with `#define name name` to unlock the polyfill in vect.c; the ren
 ```diff
 - #define sqr_mont_384x sqr_mont_384x
 + #ifndef sqr_mont_384x<<NL>>#define sqr_mont_384x sqr_mont_384x<<NL>>#endif
+```
+
+### assume-n-odd
+
+Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
+
+File: `upstream/*/no_asm.h` (9 occurrence(s))
+
+quot_rem_64 calls quot_rem_n with n = NLIMBS(64) = 1 on 64-bit limbs, so __builtin_assume(n%2 == 0) is false; clang turns the broken assumption into a trap (0x80000003 on windows-arm64/x64, SIGTRAP on macOS, CI run 47835345055; UBSan 'assumption is violated' no_asm.h:1106). The hints only steer optimisation, so all nine keep n != 0 and drop the parity claim; results are unchanged
+
+```diff
+- __builtin_assume(n != 0 && n%2 == 0);
++ __builtin_assume(n != 0);
 ```
 
 ### no-filestreams-open
@@ -10187,6 +10200,32 @@ matrix_ff2.c has a Windows-only branch (#if defined(_WIN32)) that reads M->rows,
 + if (!(M->v = _aligned_malloc(M->stride * M->nrows, ALIGNMENT)))
 ```
 
+### win64-bits
+
+Crates: nts-kem-12-64
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_12_64/bits.h` (1 occurrence(s))
+
+ULONG_MAX is 32 bits on 64-bit Windows (LLP64), so BITS_PER_LONG = 32 picked LOG2 5 / uint32 packed_t while nts_kem.c reads the error vector as uint64_t words N >> LOG2 times, twice past e[] (stack-buffer-overflow under Windows ASan, failed decapsulation on windows-x64/arm64, CI run 47835345055). Win64 takes the 64-bit choice the LP64 build makes; nothing else in the code uses long
+
+```diff
+- #if ULONG_MAX == 0xffffffffUL
++ #if ULONG_MAX == 0xffffffffUL && !defined(_WIN64)
+```
+
+### win64-bits-2
+
+Crates: nts-kem-12-64
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_12_64/bits.h` (1 occurrence(s))
+
+same as win64-bits
+
+```diff
+- #elif ULONG_MAX == 0xffffffffffffffffUL
++ #elif ULONG_MAX == 0xffffffffffffffffUL || defined(_WIN64)
+```
+
 ### nts-kem-win32-aligned-malloc-nrows
 
 Crates: nts-kem-13-136
@@ -10200,6 +10239,32 @@ matrix_ff2.c has a Windows-only branch (#if defined(_WIN32)) that reads M->rows,
 + if (!(M->v = _aligned_malloc(M->stride * M->nrows, ALIGNMENT)))
 ```
 
+### win64-bits
+
+Crates: nts-kem-13-136
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_136/bits.h` (1 occurrence(s))
+
+ULONG_MAX is 32 bits on 64-bit Windows (LLP64), so BITS_PER_LONG = 32 picked LOG2 5 / uint32 packed_t while nts_kem.c reads the error vector as uint64_t words N >> LOG2 times, twice past e[] (stack-buffer-overflow under Windows ASan, failed decapsulation on windows-x64/arm64, CI run 47835345055). Win64 takes the 64-bit choice the LP64 build makes; nothing else in the code uses long
+
+```diff
+- #if ULONG_MAX == 0xffffffffUL
++ #if ULONG_MAX == 0xffffffffUL && !defined(_WIN64)
+```
+
+### win64-bits-2
+
+Crates: nts-kem-13-136
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_136/bits.h` (1 occurrence(s))
+
+same as win64-bits
+
+```diff
+- #elif ULONG_MAX == 0xffffffffffffffffUL
++ #elif ULONG_MAX == 0xffffffffffffffffUL || defined(_WIN64)
+```
+
 ### nts-kem-win32-aligned-malloc-nrows
 
 Crates: nts-kem-13-80
@@ -10211,6 +10276,32 @@ matrix_ff2.c has a Windows-only branch (#if defined(_WIN32)) that reads M->rows,
 ```diff
 - if (!(M->v = _aligned_malloc(M->stride * M->rows, ALIGNMENT)))
 + if (!(M->v = _aligned_malloc(M->stride * M->nrows, ALIGNMENT)))
+```
+
+### win64-bits
+
+Crates: nts-kem-13-80
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_80/bits.h` (1 occurrence(s))
+
+ULONG_MAX is 32 bits on 64-bit Windows (LLP64), so BITS_PER_LONG = 32 picked LOG2 5 / uint32 packed_t while nts_kem.c reads the error vector as uint64_t words N >> LOG2 times, twice past e[] (stack-buffer-overflow under Windows ASan, failed decapsulation on windows-x64/arm64, CI run 47835345055). Win64 takes the 64-bit choice the LP64 build makes; nothing else in the code uses long
+
+```diff
+- #if ULONG_MAX == 0xffffffffUL
++ #if ULONG_MAX == 0xffffffffUL && !defined(_WIN64)
+```
+
+### win64-bits-2
+
+Crates: nts-kem-13-80
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_80/bits.h` (1 occurrence(s))
+
+same as win64-bits
+
+```diff
+- #elif ULONG_MAX == 0xffffffffffffffffUL
++ #elif ULONG_MAX == 0xffffffffffffffffUL || defined(_WIN64)
 ```
 
 ### paloma-perm-seed-overflow
@@ -11578,6 +11669,19 @@ u8rnd()<<24 shifts an int into the sign bit (undefined, UBSan keypair.c:22); the
 + ((unsigned int)u8rnd()<<24)
 ```
 
+### one-ull
+
+Crates: mceliece-pke
+
+File: `upstream/*/matrix.h` (2 occurrence(s))
+
+1UL is 32 bits on Windows (LLP64) while the matrix words are now unsigned long long, so bits 32..63 of each row word were never set (shift exponent 32 too large, UBSan on windows-x64; wrong key, then an out-of-bounds index in decrypt). 1ULL is the 64-bit constant the LP64 build already used
+
+```diff
+- (1UL << ((j) % BITS_PER_LONG))
++ (1ULL << ((j) % BITS_PER_LONG))
+```
+
 ### rng-fn-type
 
 Crates: ntruees1087ep1, ntruees1499ep1
@@ -11589,6 +11693,58 @@ randombytesfn is called through RANDOM_BYTES_FN, uint32_t (*)(uint8_t *, uint32_
 ```diff
 - int randombytesfn(unsigned char *x, unsigned long long xlen)
 + uint32_t randombytesfn(uint8_t *x, uint32_t xlen)
+```
+
+### unaligned-load-0
+
+Crates: ntruees1087ep1, ntruees1499ep1
+
+File: `upstream/*/ntru_crypto_ntru_mult_indices_simd.c` (1 occurrence(s))
+
+_mm_lddqu_si128 is an unaligned load, but the argument was cast to __m128i * (16-byte aligned type) and Tp = (uint16_t *) T + N is odd-aligned; with SIMDe in portable C clang-cl turned the copy into an aligned load (access violation on windows-x64, CI run 47835345055). memcpy from an integer-cast pointer keeps the same 16 bytes without any alignment assumption
+
+```diff
+- _mm_lddqu_si128((__m128i *) a)
++ ({ __m128i ns_v; memcpy(&ns_v, (const void *)(uintptr_t)(a), sizeof ns_v); ns_v; })
+```
+
+### unaligned-load-1
+
+Crates: ntruees1087ep1, ntruees1499ep1
+
+File: `upstream/*/ntru_crypto_ntru_mult_indices_simd.c` (1 occurrence(s))
+
+_mm_lddqu_si128 is an unaligned load, but the argument was cast to __m128i * (16-byte aligned type) and Tp = (uint16_t *) T + N is odd-aligned; with SIMDe in portable C clang-cl turned the copy into an aligned load (access violation on windows-x64, CI run 47835345055). memcpy from an integer-cast pointer keeps the same 16 bytes without any alignment assumption
+
+```diff
+- _mm_lddqu_si128((__m128i *) (a+N-8))
++ ({ __m128i ns_v; memcpy(&ns_v, (const void *)(uintptr_t)(a+N-8), sizeof ns_v); ns_v; })
+```
+
+### unaligned-load-2
+
+Crates: ntruees1087ep1, ntruees1499ep1
+
+File: `upstream/*/ntru_crypto_ntru_mult_indices_simd.c` (2 occurrence(s))
+
+_mm_lddqu_si128 is an unaligned load, but the argument was cast to __m128i * (16-byte aligned type) and Tp = (uint16_t *) T + N is odd-aligned; with SIMDe in portable C clang-cl turned the copy into an aligned load (access violation on windows-x64, CI run 47835345055). memcpy from an integer-cast pointer keeps the same 16 bytes without any alignment assumption
+
+```diff
+- _mm_lddqu_si128((__m128i *) &a[j])
++ ({ __m128i ns_v; memcpy(&ns_v, (const void *)(uintptr_t)(&a[j]), sizeof ns_v); ns_v; })
+```
+
+### unaligned-load-3
+
+Crates: ntruees1087ep1, ntruees1499ep1
+
+File: `upstream/*/ntru_crypto_ntru_mult_indices_simd.c` (1 occurrence(s))
+
+_mm_lddqu_si128 is an unaligned load, but the argument was cast to __m128i * (16-byte aligned type) and Tp = (uint16_t *) T + N is odd-aligned; with SIMDe in portable C clang-cl turned the copy into an aligned load (access violation on windows-x64, CI run 47835345055). memcpy from an integer-cast pointer keeps the same 16 bytes without any alignment assumption
+
+```diff
+- _mm_lddqu_si128(Tp)
++ ({ __m128i ns_v; memcpy(&ns_v, (const void *)(uintptr_t)(Tp), sizeof ns_v); ns_v; })
 ```
 
 ### zero-extract

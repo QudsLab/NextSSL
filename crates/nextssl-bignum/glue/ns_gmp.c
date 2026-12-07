@@ -426,6 +426,52 @@ void nextssl_gmp_mpz_nextprime(mpz_ptr r, mpz_srcptr a)
     mp_clear(&t);
 }
 
+/* Baillie-PSW on a >= 2, composed of libtommath calls in the order mp_prime_is_prime uses them. */
+static mp_err ns_bpsw_(const mp_int *a, mp_bool *result)
+{
+    mp_int b;
+    mp_bool res;
+    mp_err err;
+    int ix;
+    *result = MP_NO;
+    if (a->used == 1 && a->dp[0] == 2u) {
+        *result = MP_YES;
+        return MP_OKAY;
+    }
+    if (MP_IS_EVEN(a)) {
+        return MP_OKAY;
+    }
+    if ((err = mp_is_square(a, &res)) != MP_OKAY || res != MP_NO) {
+        return err;
+    }
+    for (ix = 0; ix < PRIVATE_MP_PRIME_TAB_SIZE; ix++) {
+        if (mp_cmp_d(a, s_mp_prime_tab[ix]) == MP_EQ) {
+            *result = MP_YES;
+            return MP_OKAY;
+        }
+    }
+    if ((err = s_mp_prime_is_divisible(a, &res)) != MP_OKAY || res == MP_YES) {
+        return err;
+    }
+    if ((err = mp_init_set(&b, 2uL)) != MP_OKAY) {
+        return err;
+    }
+    if ((err = mp_prime_miller_rabin(a, &b, &res)) != MP_OKAY || res == MP_NO) {
+        goto out;
+    }
+    b.dp[0]++;
+    if ((err = mp_prime_miller_rabin(a, &b, &res)) != MP_OKAY || res == MP_NO) {
+        goto out;
+    }
+    if ((err = mp_prime_strong_lucas_selfridge(a, &res)) != MP_OKAY || res == MP_NO) {
+        goto out;
+    }
+    *result = MP_YES;
+out:
+    mp_clear(&b);
+    return err;
+}
+
 int nextssl_gmp_mpz_probab_prime_p(mpz_srcptr a, int reps)
 {
     mp_int t;
@@ -437,7 +483,16 @@ int nextssl_gmp_mpz_probab_prime_p(mpz_srcptr a, int reps)
         mp_clear(&t);
         return 0;
     }
-    CK(mp_prime_is_prime(&t, reps < 0 ? 0 : reps, &res)); /* uses mp_rand_source for its random bases */
+    if (reps <= 24) {
+        /* GMP (6.2+) runs only Baillie-PSW for reps <= 24, with no random bases, so callers such as
+         * decapsulation reach it without any entropy source. Same steps as the head of libtommath's
+         * mp_prime_is_prime (shortcuts, trial division, Miller-Rabin bases 2 and 3, strong
+         * Lucas-Selfridge), all libtommath functions; only its random-base rounds are left out. */
+        CK(ns_bpsw_(&t, &res));
+    } else {
+        /* reps - 24 extra Miller-Rabin rounds with random bases, as GMP; draws from mp_rand_source */
+        CK(mp_prime_is_prime(&t, reps - 24, &res));
+    }
     ret = res ? 1 : 0;
     mp_clear(&t);
     return ret;

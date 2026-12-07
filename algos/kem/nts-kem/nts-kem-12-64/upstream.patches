@@ -7,3 +7,15 @@ file: upstream/submission/Reference_Implementation/kem/nts_kem_12_64/matrix_ff2.
 count: 1
 find: if (!(M->v = _aligned_malloc(M->stride * M->rows, ALIGNMENT)))
 replace: if (!(M->v = _aligned_malloc(M->stride * M->nrows, ALIGNMENT)))
+patch: win64-bits
+why: ULONG_MAX is 32 bits on 64-bit Windows (LLP64), so BITS_PER_LONG = 32 picked LOG2 5 / uint32 packed_t while nts_kem.c reads the error vector as uint64_t words N >> LOG2 times, twice past e[] (stack-buffer-overflow under Windows ASan, failed decapsulation on windows-x64/arm64, CI run 47835345055). Win64 takes the 64-bit choice the LP64 build makes; nothing else in the code uses long
+file: upstream/submission/Reference_Implementation/kem/nts_kem_12_64/bits.h
+count: 1
+find: #if ULONG_MAX == 0xffffffffUL
+replace: #if ULONG_MAX == 0xffffffffUL && !defined(_WIN64)
+patch: win64-bits-2
+why: same as win64-bits
+file: upstream/submission/Reference_Implementation/kem/nts_kem_12_64/bits.h
+count: 1
+find: #elif ULONG_MAX == 0xffffffffffffffffUL
+replace: #elif ULONG_MAX == 0xffffffffffffffffUL || defined(_WIN64)

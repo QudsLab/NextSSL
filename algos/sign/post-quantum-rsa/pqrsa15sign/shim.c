@@ -28,7 +28,12 @@ static void ns_spent(void *out, size_t n) {
     }
 }
 
-void nextssl__pqrsa15sign__rng_set(ns_fill_fn f, void *ctx) { ns_fill = f; ns_ctx = ctx; ns_fail = 0; }
+extern void nextssl_bignum_rand_set(int (*fn)(unsigned char *, size_t)); /* nextssl-bignum: mpz_probab_prime_p, mpz_nextprime, mpz_urandomb, ... */
+static int ns_bn_rand(unsigned char *b, size_t n) { if (ns_fill != NULL && ns_fill(ns_ctx, b, n) == 0) return 1; ns_fail = 1; return 0; }
+void nextssl__pqrsa15sign__rng_set(ns_fill_fn f, void *ctx) {
+    ns_fill = f; ns_ctx = ctx; ns_fail = 0;
+    nextssl_bignum_rand_set(f != NULL ? ns_bn_rand : NULL);
+}
 int nextssl__pqrsa15sign__rng_failed(void) { return ns_fail; }
 
 int randombytes(unsigned char *output, unsigned long long n) {
