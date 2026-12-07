@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1142 distinct, in 709 crates)
+## 1. Patches (1143 distinct, in 710 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -3269,6 +3269,19 @@ store the correctly typed wrapper instead of a cast function pointer (see enrupt
 ```diff
 - (irf*)&EnRUPTf64_512;
 + ns_EnRUPTf64_512;
+```
+
+### zero-state
+
+Crates: floppsy
+
+File: `upstream/*/api.cpp` (1 occurrence(s))
+
+crypto_hash adds to the 16-byte state buffer without initialising it (the hash then depends on stack contents; macOS arm64 gave NaN and one output for every input, CI run 47835345055); start it at zero, the value setup() expects
+
+```diff
+-   uint8_t buf [16];
++   uint8_t buf [16] = {0};
 ```
 
 ### sphlib-no-unaligned-access

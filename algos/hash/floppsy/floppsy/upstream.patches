@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: zero-state
+why: crypto_hash adds to the 16-byte state buffer without initialising it (the hash then depends on stack contents; macOS arm64 gave NaN and one output for every input, CI run 47835345055); start it at zero, the value setup() expects
+file: upstream/ref/api.cpp
+count: 1
+find:   uint8_t buf [16];
+replace:   uint8_t buf [16] = {0};

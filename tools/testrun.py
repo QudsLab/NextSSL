@@ -238,6 +238,11 @@ GLOBAL_INPUTS = ['third_party', 'docker', 'Cargo.toml', 'Cargo.lock', 'rust-tool
 # 47675660587 was recorded ('crlf' = the Windows checkout, which converts *.py to CRLF).
 # Bump RESULT_KEY_EPOCH (and so every key) only for a change that can make a passing test fail.
 RESULT_KEY_EPOCH = 0
+# --crate-timeout values added after the cached results were recorded. A longer limit cannot turn a
+# recorded pass into a failure, but every limit enters the common key, so adding one dropped every
+# cached result on every platform (CI run 47847376961: 0 of 226 crates cached per linux-x64 shard).
+# A new crate limit goes here, so the keys stay those of the results already recorded.
+LIMITS_NOT_KEYED = {'nextssl-algo-faest256sv3', 'nextssl-algo-faestem256sv3', 'nextssl-algo-edonk192k48n144nu4l4'}
 FROZEN_DIGESTS = {
     'tools/testrun.py': {'lf': 'bd819c0b9edccc50d17ba4b8d7c1d3767b390c5df04ee112ecdb151766f2c54b',
                          'crlf': 'c11a1ec89a5624f7fd4e074212a9f9244e2fd759b992fd3f76c79d2f349be0f2'},
@@ -297,6 +302,18 @@ def tool_version(cmd):
         return subprocess.run(cmd, capture_output=True, text=True, timeout=60).stdout.strip()
     except (OSError, subprocess.SubprocessError):
         return ''
+
+
+def key_options(a, limits, rest):
+    """The testrun options that enter every result key (see result_keys)."""
+    key_limits = {c: v for c, v in limits.items() if c not in LIMITS_NOT_KEYED}
+    options = {'cargo': a.cargo, 'runner': a.runner, 'timeout': a.timeout, 'limits': key_limits,
+               'clippy': a.clippy, 'umbrella': a.umbrella_features, 'args': rest}
+    # Weight-based limits change which slow test may pass: keyed only when used, so the keys of
+    # runs without them stay those of earlier runs.
+    if a.timeout_factor:
+        options['timeout_factor'] = [a.timeout_factor, a.min_timeout]
+    return options
 
 
 def result_keys(cargo, meta, names, options):
@@ -839,12 +856,7 @@ def main():
     keys, cached, algo, done_files, smoke_files = {}, [], {}, {}, {}
     if a.result_cache and pkgs is not None:
         os.makedirs(a.result_cache, exist_ok=True)
-        options = {'cargo': a.cargo, 'runner': a.runner, 'timeout': a.timeout, 'limits': limits,
-                   'clippy': a.clippy, 'umbrella': a.umbrella_features, 'args': rest}
-        # Weight-based limits change which slow test may pass: keyed only when used, so the keys of
-        # runs without them stay those of earlier runs.
-        if a.timeout_factor:
-            options['timeout_factor'] = [a.timeout_factor, a.min_timeout]
+        options = key_options(a, limits, rest)
         t_key = time.time()
         keys, algo = result_keys(a.cargo, meta, pkgs, options)
         if not a.result_cache_write_only:
