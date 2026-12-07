@@ -426,6 +426,13 @@ jobs:
       - name: Free disk space
         if: runner.os == 'Linux'
         run: nohup sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift > /dev/null 2>&1 &
+      # Defender scanned every file of the sccache restore: windows-x64 merge spent 30 min in that pull
+      # (run 47835345055) and held the next run in the concurrency queue.
+      - name: Scan exclusions (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        continue-on-error: true
+        run: Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE, $env:RUNNER_TEMP
       - name: Directories
         shell: bash
         run: mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/deltas"
@@ -447,8 +454,10 @@ jobs:
         if: github.event_name == 'push'
         shell: bash
         run: |
-          python tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
-          python tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
+          # 10 min each at most; a pull that runs out of time sets "timeout" and that cache is not pushed
+          # (the registry keeps its copy instead of a merge without the base).
+          python tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 600
+          python tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 600
       - uses: actions/cache/restore@v6
         if: github.event_name == 'push' && steps.ghcr.outputs.ccache != 'true'
         with:
@@ -489,8 +498,12 @@ jobs:
         if: github.event_name == 'push'
         shell: bash
         run: |
-          python tools/ci_ghcr_cache.py push "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
-          python tools/ci_ghcr_cache.py push "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
+          if [ "${{ steps.ghcr.outputs.ccache }}" != timeout ]; then
+            python tools/ci_ghcr_cache.py push "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
+          fi
+          if [ "${{ steps.ghcr.outputs.sccache }}" != timeout ]; then
+            python tools/ci_ghcr_cache.py push "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
+          fi
       - uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/results

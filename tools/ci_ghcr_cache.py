@@ -399,18 +399,18 @@ def cmd_pull(a):
         direct = next(it, None) is None
     dest = a.dir if direct else stage
 
-    def miss(why):
+    def miss(why, value='false'):
         if direct:
             for e in os.listdir(a.dir):
                 p = os.path.join(a.dir, e)
                 shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else os.remove(p)
         log(f'miss: {a.ref} ({why})')
-        set_output(a.output, 'false')
+        set_output(a.output, value)
         return 0
     try:
         err = fetch_parts(a.ref, work)
         if err:
-            return miss(err)
+            return miss(err, 'timeout' if 'time limit' in err else 'false')
         parts = sorted(os.path.join(work, f) for f in os.listdir(work) if f.startswith('part'))
         if not parts:
             return miss('no parts')
@@ -444,7 +444,7 @@ def cmd_pull(a):
         set_output(a.output, 'true')
         return 0
     except TimeoutError as e:
-        return miss(f'{e} ({a.max_seconds} s)')
+        return miss(f'{e} ({a.max_seconds} s)', 'timeout')
     except (OSError, tarfile.TarError, EOFError) as e:
         return miss(f'could not be restored: {e}')
     finally:
