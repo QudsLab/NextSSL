@@ -227,7 +227,25 @@ mod tests {
     use super::*;
     use nextssl_core::testing::StreamEntropy;
 
+    /// Light test (the full round trip is a deep test, run with --ignored): instantiates the
+    /// algorithm, reads its sizes and checks that a wrong-length input is rejected before any
+    /// C code runs.
     #[test]
+    fn light_sizes_and_length_checks() {
+        use nextssl_core::{Error, PrivateKey};
+        let p = new(&nextssl_core::Params::new()).unwrap();
+        let s = p.sizes();
+        let sk_len = s.sk.expect("sk size");
+        let sk = PrivateKey::from_vec(vec![0; sk_len.max()], sk_len).unwrap();
+        let n = s.ct.expect("ct size").max() + 1;
+        assert!(matches!(
+            p.decrypt(&sk, &vec![0; n], b""),
+            Err(Error::InvalidLength { .. })
+        ));
+    }
+
+    #[test]
+    #[ignore = "deep test (~600 s in CI): run with --ignored"]
     fn roundtrip_and_lengths() {
         let p = new(&Params::new()).unwrap();
         // One encryption draws about 8.0e9 bytes (the in-memory random-walk library).

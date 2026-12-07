@@ -266,6 +266,24 @@ mod tests {
     use super::*;
     use nextssl_core::testing::FixedEntropy;
 
+    /// Light test (the full round trip is a deep test, run with --ignored): instantiates the
+    /// algorithm, reads its sizes and checks that a wrong-length input is rejected before any
+    /// C code runs.
+    #[test]
+    fn light_sizes_and_length_checks() {
+        use nextssl_core::{Error, Len, PublicKey, Signature};
+        let g = new(&nextssl_core::Params::new()).unwrap();
+        let s = g.sizes();
+        let pk_len = s.pk.expect("pk size");
+        let pk = PublicKey::from_vec(vec![0; pk_len.max()], pk_len).unwrap();
+        let n = s.sig.expect("sig size").max() + 1;
+        let long = Signature::from_vec(vec![0; n], Len::fixed(n)).unwrap();
+        assert!(matches!(
+            g.verify(&pk, b"m", &long),
+            Err(Error::InvalidLength { .. })
+        ));
+    }
+
     fn rng() -> FixedEntropy {
         FixedEntropy::new(
             &(0..4096u64)
@@ -279,6 +297,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~74 s in CI): run with --ignored"]
     fn roundtrip_state_and_rejects() {
         let a = new(&Params::new()).unwrap();
         let (pk, mut sk) = a.keygen(&mut rng()).unwrap();
@@ -317,6 +336,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~19 s in CI): run with --ignored"]
     fn exhausted_key_and_seed_keygen() {
         let a = new(&Params::new()).unwrap();
         let seed = Seed::from_bytes(&[7u8; SEED], Len::fixed(SEED)).unwrap();

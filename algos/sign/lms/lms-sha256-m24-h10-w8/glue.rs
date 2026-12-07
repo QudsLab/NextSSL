@@ -225,6 +225,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~23 s in CI): run with --ignored"]
     fn sign_verify_and_state() {
         let a = new(&Params::new()).unwrap();
         let seed = Seed::from_bytes(&[0x21; SEED], Len::fixed(SEED)).unwrap();

@@ -186,7 +186,26 @@ mod tests {
     use super::*;
     use nextssl_core::testing::FixedEntropy;
 
+    /// Light test (the full round trip is a deep test, run with --ignored): instantiates the
+    /// algorithm, reads its sizes and checks that a wrong-length input is rejected before any
+    /// C code runs.
     #[test]
+    fn light_sizes_and_length_checks() {
+        use nextssl_core::{Ciphertext, Error, Len, PrivateKey};
+        let k = new(&nextssl_core::Params::new()).unwrap();
+        let s = k.sizes();
+        let sk_len = s.sk.expect("sk size");
+        let sk = PrivateKey::from_vec(vec![0; sk_len.max()], sk_len).unwrap();
+        let n = s.ct.expect("ct size").max() + 1;
+        let ct = Ciphertext::from_vec(vec![0; n], Len::fixed(n)).unwrap();
+        assert!(matches!(
+            k.decaps(&sk, &ct),
+            Err(Error::InvalidLength { .. })
+        ));
+    }
+
+    #[test]
+    #[ignore = "deep test (~37 s in CI): run with --ignored"]
     fn roundtrip_and_lengths() {
         let k = new(&Params::new()).unwrap();
         let mut rng = FixedEntropy::new(

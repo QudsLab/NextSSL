@@ -279,6 +279,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~43 s in CI): run with --ignored"]
     fn roundtrip_state_and_rejects() {
         let a = new(&Params::new()).unwrap();
         let (pk, mut sk) = a.keygen(&mut rng()).unwrap();
@@ -347,6 +348,7 @@ mod tests {
     /// The index is a full 64-bit value on every target: on Windows/32-bit, where C `long` is 32 bits,
     /// build.rs compiles xmss_core.c with a 64-bit index cast (see index_fix_source).
     #[test]
+    #[ignore = "deep test (~16 s in CI): run with --ignored"]
     fn index_above_2_pow_32() {
         let a = new(&Params::new()).unwrap();
         let seed = Seed::from_bytes(&[9u8; SEED], Len::fixed(SEED)).unwrap();

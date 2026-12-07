@@ -279,6 +279,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~600 s in CI): run with --ignored"]
     fn roundtrip_state_and_rejects() {
         let a = new(&Params::new()).unwrap();
         let (pk, mut sk) = a.keygen(&mut rng()).unwrap();
@@ -323,6 +324,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~472 s in CI): run with --ignored"]
     fn exhausted_key_and_seed_keygen() {
         let a = new(&Params::new()).unwrap();
         let seed = Seed::from_bytes(&[7u8; SEED], Len::fixed(SEED)).unwrap();

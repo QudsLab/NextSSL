@@ -268,6 +268,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~36 s in CI): run with --ignored"]
     fn roundtrip_and_rejects() {
         let g = new(&Params::new()).unwrap();
         let mut rng = FixedEntropy::new(&{

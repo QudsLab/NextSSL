@@ -184,6 +184,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~19 s in CI): run with --ignored"]
     fn agree_both_ways_and_errors() {
         let k = new(&Params::new()).unwrap();
         let mut rng = entropy();

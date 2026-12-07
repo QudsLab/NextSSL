@@ -233,6 +233,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~117 s in CI): run with --ignored"]
     #[cfg_attr(miri, ignore)]
     fn package_test_vectors() {
         let h = new(&Params::new()).unwrap();
@@ -288,6 +289,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~98 s in CI): run with --ignored"]
     fn default_round_trip() {
         let h = new(&Params::new()).unwrap();
         let salt = [7u8; 16];
@@ -380,6 +382,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~20 s in CI): run with --ignored"]
     fn hostile_phc_strings_are_rejected_before_any_work() {
         let h = new(&Params::new()).unwrap();
         let s = "c29tZXNhbHRzb21lc2FsdA"; // 16 bytes

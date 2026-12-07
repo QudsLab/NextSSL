@@ -197,6 +197,24 @@ mod tests {
     use super::*;
     use nextssl_core::testing::StreamEntropy;
 
+    /// Light test (the full round trip is a deep test, run with --ignored): instantiates the
+    /// algorithm, reads its sizes and checks that a wrong-length input is rejected before any
+    /// C code runs.
+    #[test]
+    fn light_sizes_and_length_checks() {
+        use nextssl_core::{Error, Len, PublicKey, Signature};
+        let g = new(&nextssl_core::Params::new()).unwrap();
+        let s = g.sizes();
+        let pk_len = s.pk.expect("pk size");
+        let pk = PublicKey::from_vec(vec![0; pk_len.max()], pk_len).unwrap();
+        let n = s.sig.expect("sig size").max() + 1;
+        let long = Signature::from_vec(vec![0; n], Len::fixed(n)).unwrap();
+        assert!(matches!(
+            g.verify(&pk, b"m", b"", &long),
+            Err(Error::InvalidLength { .. })
+        ));
+    }
+
     #[test]
     #[ignore = "upstream CGLhash copies its whole input (54..582 bytes for 2+ blocks) into a 40-byte key buffer and indexes strat_Hash below 0, so keygen never ends; owner decision pending (docs/p2/HANDOFF.md)"]
     fn keygen_and_rejects() {

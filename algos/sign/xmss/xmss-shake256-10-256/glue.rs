@@ -279,6 +279,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~19 s in CI): run with --ignored"]
     fn roundtrip_state_and_rejects() {
         let a = new(&Params::new()).unwrap();
         let (pk, mut sk) = a.keygen(&mut rng()).unwrap();

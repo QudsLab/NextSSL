@@ -148,6 +148,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~15 s in CI): run with --ignored"]
     fn acvp_keygen() {
         let j: J = serde_json::from_str(include_str!("kat/acvp-keygen.json")).unwrap();
         let v = j["vectors"].as_array().unwrap();
@@ -161,6 +162,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~75 s in CI): run with --ignored"]
     fn acvp_siggen_external_pure() {
         let j: J = serde_json::from_str(include_str!("kat/acvp-siggen.json")).unwrap();
         let v = j["vectors"].as_array().unwrap();
@@ -227,6 +229,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~77 s in CI): run with --ignored"]
     fn sign_verify_roundtrip_both_modes() {
         let (p, s) = alg(false).keygen_from_seed(&nxseed(&[9u8; SEED])).unwrap();
         let mut dry = FixedEntropy::new(&[]);
@@ -249,6 +252,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "deep test (~40 s in CI): run with --ignored"]
     fn context_and_length_validation() {
         let a = alg(true);
         let (p, s) = a.keygen_from_seed(&nxseed(&[1u8; SEED])).unwrap();

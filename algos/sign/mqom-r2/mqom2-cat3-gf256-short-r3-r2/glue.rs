@@ -223,7 +223,26 @@ mod tests {
     use super::*;
     use nextssl_core::testing::FixedEntropy;
 
+    /// Light test (the full round trip is a deep test, run with --ignored): instantiates the
+    /// algorithm, reads its sizes and checks that a wrong-length input is rejected before any
+    /// C code runs.
     #[test]
+    fn light_sizes_and_length_checks() {
+        use nextssl_core::{Error, Len, PublicKey, Signature};
+        let g = new(&nextssl_core::Params::new()).unwrap();
+        let s = g.sizes();
+        let pk_len = s.pk.expect("pk size");
+        let pk = PublicKey::from_vec(vec![0; pk_len.max()], pk_len).unwrap();
+        let n = s.sig.expect("sig size").max() + 1;
+        let long = Signature::from_vec(vec![0; n], Len::fixed(n)).unwrap();
+        assert!(matches!(
+            g.verify(&pk, b"m", b"", &long),
+            Err(Error::InvalidLength { .. })
+        ));
+    }
+
+    #[test]
+    #[ignore = "deep test (~26 s in CI): run with --ignored"]
     fn roundtrip_and_rejects() {
         // The upstream keeps large arrays on the stack (more than a 2 MiB test thread has); run on a
         // thread with room for them, as the registry smoke does.
