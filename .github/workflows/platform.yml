@@ -289,11 +289,23 @@ jobs:
                    preon192a preon192b preon192c; do
             SLOW="$SLOW --crate-timeout nextssl-algo-$c=1800"
           done
+          # .git out of the way while cargo runs: cargo lists each path package's files through the git index
+          # (133k entries) for all 3400 packages, which took 5-6 min on Windows and macOS before the first
+          # crate compiled (run 47829822239; 14 s on linux-arm64). Without it cargo walks the package
+          # directories, as in the docker layers (.git is an empty tmpfs there). Result keys hash the files,
+          # not git. Put back on every exit of this step.
+          mv .git "$RUNNER_TEMP/dotgit"
+          trap 'mv "$RUNNER_TEMP/dotgit" .git' EXIT
           python tools/testrun.py --out test-report --timings --clippy $SEL $RESULT_FLAGS $MEM $SLOW --heavy-secs 60 \
             --umbrella-features nextssl-registry/copyleft,nextssl-registry/all-heavy \
             --timeout 600 --timeout-factor ${{ inputs.timeout_factor }} --min-timeout ${{ inputs.min_timeout }} \
             --crate-timeout nextssl-registry=3600 --deadline $(( ${{ inputs.deadline }} * 60 )) \
             --complete-marker "$RUNNER_TEMP/build-complete" -- --workspace
+      # .git back if the test step was killed before its own trap ran (release_package.sh reads HEAD).
+      - name: Restore .git
+        if: always()
+        shell: bash
+        run: if [ ! -d .git ] && [ -d "$RUNNER_TEMP/dotgit" ]; then mv "$RUNNER_TEMP/dotgit" .git; fi
       - name: Object cache statistics
         if: always()
         shell: bash
