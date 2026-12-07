@@ -252,6 +252,11 @@ jobs:
           restore-keys: |
             results-v1-${{ inputs.name }}-base-
             results-v1-${{ env.CKEY }}-
+      # Failsafe: the results this job recorded in its last run, stored by the job itself (also when that run
+      # failed, was cancelled or timed out, so its merge job never ran). Every recorded pass is kept.
+      - name: Result cache of this job (ghcr)
+        shell: bash
+        run: python tools/ci_ghcr_cache.py pull "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP" --max-seconds 120
       - name: Result cache snapshot
         shell: bash
         run: python tools/ci_cache_merge.py snapshot "$RUNNER_TEMP/results" "$RUNNER_TEMP/results-restored.txt"
@@ -278,6 +283,9 @@ jobs:
       # and a 1 h limit for the crate.
       - name: Build, lint and test (${{ inputs.select }}, shard ${{ matrix.shard }}/${{ inputs.nshards }})
         id: test
+        # Failsafe: a hung step is stopped with time left in the job for the store steps below (target/,
+        # results, deltas), so a stuck run still feeds the next one.
+        timeout-minutes: ${{ inputs.deadline > 60 && 320 || 18 }}
         shell: bash
         env:
           SMOKE_JOBS: '4'
@@ -331,6 +339,12 @@ jobs:
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         shell: bash
         run: python tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" target --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
+      # Failsafe: this job's results go to the registry at once, so a cancelled or stuck run (whose merge job
+      # never ran) still keeps every pass it recorded.
+      - name: Store the result cache (ghcr)
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
+        shell: bash
+        run: python tools/ci_ghcr_cache.py push "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

@@ -365,6 +365,10 @@ jobs:
           restore-keys: |
             results-v1-${{ matrix.layer }}-base-
             results-v1-${{ env.CKEY }}-
+      # Failsafe: the results this job recorded in its last run, stored by the job itself (also when that run
+      # failed, was cancelled or timed out, so its merge job never ran). Every recorded pass is kept.
+      - name: Result cache of this job (ghcr)
+        run: python3 tools/ci_ghcr_cache.py pull "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP" --max-seconds 120
       - name: Result cache snapshot
         run: python3 tools/ci_cache_merge.py snapshot "$RUNNER_TEMP/results" "$RUNNER_TEMP/results-restored.txt"
       # This job's build directories (target/ in the container: /tmp/target, /tmp/target-asan,
@@ -422,8 +426,13 @@ jobs:
       - name: Store the build directory (ghcr)
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         run: |
-          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/target" "$RUNNER_TEMP/sccache"
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/target" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results"
           python3 tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" "$RUNNER_TEMP/target" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
+      # Failsafe: this job's results go to the registry at once, so a cancelled or stuck run (whose merge job
+      # never ran) still keeps every pass it recorded.
+      - name: Store the result cache (ghcr)
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        run: python3 tools/ci_ghcr_cache.py push "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
