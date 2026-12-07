@@ -223,6 +223,25 @@ FULL_LAYERS = {
 }
 
 
+# CI's merged caches in ghcr.io (tools/ci_ghcr_cache.py): the docker layers run in the same image as
+# --full here, so their C libraries (and, with the same toolchain image, their passed results) are reused
+# instead of compiled and tested again on this PC. CI layer -> local C cache folder.
+CI_LAYER_CCACHE = {'wasm': 'wasm', 'asan': 'asan', 'symbols': 'linux', 'miri': 'linux'}
+GHCR_CACHE = 'ghcr.io/qudslab/nextssl-cache'
+
+
+def pull_ci(layers):
+    work = C_CACHE_ROOT / 'tmp'  # never the system temp on C: (CLAUDE.md rule 3)
+    work.mkdir(parents=True, exist_ok=True)
+    tool = str(ROOT / 'tools' / 'ci_ghcr_cache.py')
+    for layer in layers:
+        if layer not in CI_LAYER_CCACHE:
+            sys.exit(f'--pull-ci: unknown layer {layer} (one of {", ".join(sorted(CI_LAYER_CCACHE))})')
+        for ref, dst in ((f'{GHCR_CACHE}:ccache-{layer}', C_CACHE_ROOT / CI_LAYER_CCACHE[layer]),
+                         (f'{GHCR_CACHE}:results-{layer}', C_CACHE_ROOT / 'results' / layer)):
+            subprocess.run([sys.executable, tool, 'pull', ref, str(dst), '--work', str(work)])
+
+
 def run_full(layer, files):
     env, vol, own = FULL_LAYERS[layer]
     extra = []
@@ -262,6 +281,9 @@ def main():
                     help='run one full docker/test.sh layer with the preserved caches (C cache, target volume, '
                          'result cache under NEXTSSL_CACHE_ROOT/results/LAYER): passed crates are not run again')
     ap.add_argument('--build-image', action='store_true', help=f'(re)build {IMAGE} from git HEAD first')
+    ap.add_argument('--pull-ci', metavar='LAYERS', default='',
+                    help='comma list of CI docker layers (wasm,asan,symbols,miri): first add their merged C library '
+                         'and result caches from ghcr.io to the local caches (needs `gh auth token` with read:packages)')
     ap.add_argument('--mem-gb', type=int, default=10, help='RAM budget for the whole run in GB (default 10)')
     ap.add_argument('--mode', choices=('local', 'ci'), default='local',
                     help='local (default): fastest on this PC, smoke runs SMOKE_JOBS algorithms at once; '
@@ -277,6 +299,8 @@ def main():
     KEEP_DOCKER = a.keep_docker
     JOBS_PER_GB = max(1, a.jobs_per_gb)
     targets = [t for t in a.targets.split(',') if t]
+    if a.pull_ci:
+        pull_ci([x for x in a.pull_ci.split(',') if x])
     # CI layer 0: the static scans first, in seconds, before any compile (same command as the guard job).
     if subprocess.run([sys.executable, str(ROOT / 'tools' / 'ci_scan.py')]).returncode:
         sys.exit('STAGE 0 FAILED: tools/ci_scan.py (static scans); nothing built')

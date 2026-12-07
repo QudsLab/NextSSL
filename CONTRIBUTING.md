@@ -20,10 +20,10 @@ What exists:
 
 | Cache | Where | Keyed by | Lost when |
 |---|---|---|---|
-| C library cache (nextssl-cbuild) | CI: one merged entry per platform, `ccache-v1-<platform>-base-<run>`; local: `D:/Dev/nextssl-cache/{linux,wasm,msvc,asan}` | every input digest of the library | its inputs change |
-| C object cache (sccache, Linux and macOS CI) | CI: `sccache-v1-<platform>-base-<run>` | preprocessed source, compiler, flags | the file or its flags change |
-| Cargo target dirs | local Docker volumes `nsl-target`, `nsl-wasm-target` | cargo | volume deleted, toolchain change |
-| Test result cache (`tools/testrun.py`) | CI: `results-v1-<platform>-base-<run>`; local: `D:/Dev/nextssl-cache/results/<layer>` | the crate's family files and path dependencies, every `Cargo.toml`, `Cargo.lock`, `third_party/`, `rust-toolchain.toml`, `.cargo/`, compiler versions, keyed environment, test options; `tools/testrun.py` and `docker/` enter as a frozen value (`RESULT_KEY_EPOCH`) | any keyed input changes |
+| C library cache (nextssl-cbuild) | CI: one merged copy per platform or docker layer, `ghcr.io/<owner>/nextssl-cache:ccache-<platform>`; local: `D:/Dev/nextssl-cache/{linux,wasm,msvc,asan}` (`fasttest.py --pull-ci LAYERS` adds CI's) | every input digest of the library | its inputs change |
+| Object cache (sccache): C objects (Linux, macOS) and Rust library crates (every OS, `RUSTC_WRAPPER`; docker layers except miri) | CI: `ghcr.io/<owner>/nextssl-cache:sccache-<platform>` | preprocessed source or crate sources, compiler, flags | the file or its flags change |
+| Cargo target dirs (test binaries, build scripts, clippy, links) | CI: one per job, `ghcr.io/<owner>/nextssl-cache:target-<platform>-<shard>`, with the build-time mtime of every tracked file (`tools/ci_ghcr_cache.py mtimes-*`); local: Docker volumes `nsl-target`, `nsl-wasm-target` | cargo (file times, flags, toolchain) | toolchain change |
+| Test result cache (`tools/testrun.py`) | CI: `results-v1-<platform>-base-<run>` (Actions cache; docker layers also `ghcr.io/<owner>/nextssl-cache:results-<layer>`); local: `D:/Dev/nextssl-cache/results/<layer>` | the crate's family files and path dependencies, every `Cargo.toml`, `Cargo.lock`, `third_party/`, `rust-toolchain.toml`, `.cargo/`, compiler versions, keyed environment, test options; `tools/testrun.py` and `docker/` enter as a frozen value (`RESULT_KEY_EPOCH`) | any keyed input changes |
 
 How the CI keeps them shard-independent: every shard restores the platform's merged entry, uploads
 only what it added (`tools/ci_cache_merge.py delta`, artifact `cachedelta-<platform>-<shard>`, also
@@ -31,6 +31,15 @@ for failed and cancelled shards), and the `cache merge` job folds all deltas int
 entry and deletes the older ones. testrun records a crate's pass the moment its last test passed, so
 a cancelled or killed shard keeps what it finished, and every layer stops itself with `--deadline`
 before the job limit so the deltas are uploaded.
+
+The large caches live in the GitHub container registry (`tools/ci_ghcr_cache.py`, oras), not in the
+10 GB Actions cache, which could never hold compiled Rust. Every job stores its own target directory
+also when a test failed or the run was cancelled, so the next run continues the build where the last
+one stopped (run 1 compiles, run 2 fails with nothing changed, run 3 compiles nothing). Every batch
+must finish in under 10 minutes (owner, 2026-12-07): build and tests stop at 8 minutes (`--deadline`,
+`TESTRUN_DEADLINE`) and what was cut is continued by the next run; a manual run with `warm = yes`
+(or `publish = yes`) gives 300 minutes for one cold fill. Replaced registry versions are deleted by
+the guard job two hours later.
 
 Binding rules:
 

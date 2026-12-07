@@ -1,0 +1,484 @@
+#!/usr/bin/env python3
+"""Large CI caches in the GitHub container registry (owner rule 2026-12-07, CI and local).
+
+    python3 tools/ci_ghcr_cache.py pull REF DIR [--output NAME]
+    python3 tools/ci_ghcr_cache.py push REF DIR [--if-changed STAMP] [--part-mb N]
+    python3 tools/ci_ghcr_cache.py mtimes-restore TARGET_DIR [--root DIR]
+    python3 tools/ci_ghcr_cache.py mtimes-save TARGET_DIR [--root DIR]
+    python3 tools/ci_ghcr_cache.py prune PACKAGE [--hours H]
+
+Why: the Actions cache holds 10 GB for the whole repository, so compiled Rust output (target/) and the
+Rust objects of sccache never fitted, and every run compiled the workspace again. The repository is
+public, so packages in ghcr.io cost nothing and have no total limit. A cache is one OCI artifact per
+REF (ghcr.io/<owner>/nextssl-cache:<kind>-<job>), overwritten by each push; its layers are the parts
+of one tar stream (zstd when the runner has it), at most --part-mb each (default 1024).
+
+pull  restores REF into DIR (DIR is created; existing files are overwritten). A missing REF is a
+      cache miss, not an error: exit 0, and with --output NAME the step output NAME=true/false is
+      written to $GITHUB_OUTPUT. A registry or network error is also reported as a miss (exit 0), so
+      a cache outage costs time, never a wrong result.
+push  stores DIR as REF. --if-changed STAMP: push only when a file below DIR is not older than STAMP
+      (nothing built = nothing to store; saves minutes in a run where every crate was cached).
+      --output NAME: NAME=true when the registry holds DIR afterwards (pushed, or unchanged).
+
+mtimes-restore / mtimes-save make a restored target/ directory usable by cargo, which decides from
+file times whether a path crate must be rebuilt. A fresh checkout gives every file the checkout time,
+newer than any restored output, so cargo would rebuild everything. mtimes-save writes
+TARGET_DIR/.nextssl-mtimes: the git blob id and mtime of every tracked file as the build saw it.
+mtimes-restore sets each tracked file whose blob id is unchanged back to that mtime; a changed or new
+file keeps its checkout time, which is newer than every output built from the old content, so cargo
+rebuilds exactly what depends on it. Blob ids come from `git ls-files -s` (no file is hashed here).
+
+prune deletes the package's untagged versions older than H hours (every push moves its tag to a new
+      version; GH_TOKEN with packages: write).
+
+Transport: the oras CLI (oras-project/setup-oras), logged in to ghcr.io before. Without oras (the owner's
+PC), pull reads the registry API directly with GHCR_TOKEN or `gh auth token`, and unpacks with Python's
+own zstd (3.14+). Standard library only.
+"""
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+
+MEDIA = 'application/vnd.nextssl.cache.part'
+MANIFEST = '.nextssl-mtimes'
+
+
+def log(msg):
+    print(f'[ghcr-cache] {msg}', flush=True)
+
+
+def set_output(name, value):
+    out = os.environ.get('GITHUB_OUTPUT')
+    if name and out:
+        with open(out, 'a', encoding='utf-8') as f:
+            f.write(f'{name}={value}\n')
+
+
+def have(tool):
+    return shutil.which(tool) is not None
+
+
+class PartWriter:
+    """File-like sink that splits a byte stream into numbered files of at most `limit` bytes."""
+
+    def __init__(self, folder, ext, limit):
+        self.folder, self.ext, self.limit = folder, ext, limit
+        self.paths, self.f, self.n = [], None, 0
+
+    def _next(self):
+        if self.f:
+            self.f.close()
+        p = os.path.join(self.folder, f'part{len(self.paths):04d}{self.ext}')
+        self.paths.append(p)
+        self.f, self.n = open(p, 'wb'), 0
+
+    def write(self, data):
+        mv = memoryview(data)
+        while mv:
+            if self.f is None or self.n >= self.limit:
+                self._next()
+            k = min(len(mv), self.limit - self.n)
+            self.f.write(mv[:k])
+            self.n += k
+            mv = mv[k:]
+        return len(data)
+
+    def close(self):
+        if self.f:
+            self.f.close()
+            self.f = None
+
+
+# Written by every cargo or test run whether or not anything was compiled: never stored, never a reason
+# to push (cargo-timings: --timings reports; tmp: CARGO_TARGET_TMPDIR of the tests; .cargo-lock).
+SKIP_FILES = {'.cargo-lock', MANIFEST + '.tmp'}
+SKIP_DIRS = {'cargo-timings'}
+SKIP_TOP_DIRS = {'tmp'}
+
+
+def walk_cache(root):
+    for dirpath, dirnames, names in os.walk(root):
+        rel = os.path.relpath(dirpath, root)
+        depth = 0 if rel == '.' else rel.count(os.sep) + 1
+        # tmp directly below the target directory, or below one of its subdirectories (the docker jobs
+        # store /tmp/target, /tmp/target-asan and /tmp/target-miri as t/, asan/, miri/).
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS
+                             and not (depth <= 1 and d in SKIP_TOP_DIRS))
+        yield dirpath, sorted(n for n in names if n not in SKIP_FILES)
+
+
+def newest_mtime_at_least(root, stamp):
+    for dirpath, names in walk_cache(root):
+        for n in names:
+            if n == MANIFEST:
+                continue
+            try:
+                if os.path.getmtime(os.path.join(dirpath, n)) >= stamp:
+                    return True
+            except OSError:
+                pass
+    return False
+
+
+def cmd_push(a):
+    set_output(a.output, 'false')
+    if not os.path.isdir(a.dir):
+        log(f'{a.dir} does not exist: nothing to push')
+        return 0
+    if a.if_changed:
+        if not os.path.exists(a.if_changed):
+            log(f'stamp {a.if_changed} missing: pushing')
+        elif not newest_mtime_at_least(a.dir, os.path.getmtime(a.if_changed)):
+            log(f'nothing below {a.dir} changed since the restore: {a.ref} kept as it is')
+            set_output(a.output, 'true')
+            return 0
+    t0 = time.time()
+    work = tempfile.mkdtemp(prefix='ghcr-push-', dir=a.work)
+    try:
+        zstd = have('zstd')
+        sink = PartWriter(work, '.tar.zst' if zstd else '.tar', a.part_mb << 20)
+        proc = None
+        if zstd:
+            proc = subprocess.Popen(['zstd', '-q', '-T0', '-3', '-c'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            import threading
+
+            def pump():
+                for chunk in iter(lambda: proc.stdout.read(1 << 20), b''):
+                    sink.write(chunk)
+            th = threading.Thread(target=pump)
+            th.start()
+            tar_out = proc.stdin
+        else:
+            tar_out = sink
+        size = 0
+        with tarfile.open(fileobj=tar_out, mode='w|', format=tarfile.PAX_FORMAT) as tar:
+            for dirpath, names in walk_cache(a.dir):
+                for n in names:
+                    p = os.path.join(dirpath, n)
+                    if os.path.islink(p) or not os.path.isfile(p):
+                        continue
+                    rel = os.path.relpath(p, a.dir).replace(os.sep, '/')
+                    try:
+                        tar.add(p, arcname=rel, recursive=False)
+                        size += os.path.getsize(p)
+                    except OSError as e:
+                        log(f'skipped {rel}: {e}')
+        if proc:
+            proc.stdin.close()
+            th.join()
+            if proc.wait() != 0:
+                log('zstd failed: not pushed')
+                return 0
+        sink.close()
+        packed = sum(os.path.getsize(p) for p in sink.paths)
+        log(f'packed {size >> 20} MB into {len(sink.paths)} part(s), {packed >> 20} MB, {time.time() - t0:.0f} s')
+        files = [f'{os.path.basename(p)}:{MEDIA}' for p in sink.paths]
+        # The source annotation links a new package to this repository (its workflows may then read, write
+        # and prune it with GITHUB_TOKEN).
+        ann = []
+        if os.environ.get('GITHUB_REPOSITORY'):
+            src = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ['GITHUB_REPOSITORY']}"
+            ann = ['--annotation', f'org.opencontainers.image.source={src}']
+        r = subprocess.run(['oras', 'push', '--concurrency', '8', '--artifact-type', 'application/vnd.nextssl.cache']
+                           + ann + [a.ref] + files, cwd=work)
+        if r.returncode != 0:
+            # A failed push loses this run's additions only; the previous cache stays in the registry.
+            log(f'oras push failed (exit {r.returncode}): {a.ref} not updated')
+            return 0
+        log(f'pushed {a.ref} in {time.time() - t0:.0f} s')
+        set_output(a.output, 'true')
+        return 0
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def registry_get(url, token, accept=None):
+    """GET from ghcr.io; a redirect (blob storage) is followed without the registry token."""
+    import urllib.error
+    import urllib.request
+
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):
+            return None
+    req = urllib.request.Request(url, headers={'Authorization': f'Bearer {token}'})
+    if accept:
+        req.add_header('Accept', accept)
+    try:
+        return urllib.request.build_opener(NoRedirect).open(req, timeout=120)
+    except urllib.error.HTTPError as e:
+        if e.code in (301, 302, 303, 307, 308) and e.headers.get('Location'):
+            return urllib.request.urlopen(e.headers['Location'], timeout=120)
+        raise
+
+
+def http_fetch(ref, work):
+    """Download REF's parts over the registry API (no oras: the owner's PC). Token: GHCR_TOKEN or `gh auth
+    token` (needs read:packages). Every blob is checked against its sha256 digest."""
+    import base64
+    import hashlib
+    import json
+    import urllib.request
+    host, rest = ref.split('/', 1)
+    name, tag = rest.rsplit(':', 1)
+    tok = os.environ.get('GHCR_TOKEN') or subprocess.run(['gh', 'auth', 'token'], capture_output=True,
+                                                         text=True).stdout.strip()
+    basic = base64.b64encode(f'token:{tok}'.encode()).decode()
+    req = urllib.request.Request(f'https://{host}/token?scope=repository:{name}:pull',
+                                 headers={'Authorization': f'Basic {basic}'})
+    bearer = json.load(urllib.request.urlopen(req, timeout=60))['token']
+    man = json.load(registry_get(f'https://{host}/v2/{name}/manifests/{tag}', bearer,
+                                 'application/vnd.oci.image.manifest.v1+json'))
+    for layer in man.get('layers', []):
+        title = layer.get('annotations', {}).get('org.opencontainers.image.title', '')
+        if not title.startswith('part') or '/' in title or '\\' in title:
+            continue
+        h = hashlib.sha256()
+        with registry_get(f'https://{host}/v2/{name}/blobs/{layer["digest"]}', bearer) as r, \
+                open(os.path.join(work, title), 'wb') as f:
+            for chunk in iter(lambda: r.read(1 << 20), b''):
+                h.update(chunk)
+                f.write(chunk)
+        if 'sha256:' + h.hexdigest() != layer['digest']:
+            raise OSError(f'{title}: digest mismatch')
+
+
+def fetch_parts(ref, work):
+    """Parts of REF in `work`; returns an error text, or None when they are there."""
+    if have('oras'):
+        r = subprocess.run(['oras', 'pull', '--concurrency', '8', '-o', work, ref], capture_output=True, text=True)
+        if r.returncode != 0:
+            msg = (r.stderr or r.stdout).strip().splitlines()
+            return msg[-1] if msg else f'oras exit {r.returncode}'
+        return None
+    try:
+        http_fetch(ref, work)
+        return None
+    except Exception as e:  # noqa: BLE001 - any registry/network failure is a cache miss
+        return f'{type(e).__name__}: {e}'
+
+
+def zstd_reader(paths):
+    """Decompressed stream of the concatenated parts: the zstd tool, or Python's own (3.14+)."""
+    if have('zstd'):
+        import threading
+        proc = subprocess.Popen(['zstd', '-q', '-d', '-c'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+        def feed():
+            try:
+                for p in paths:
+                    with open(p, 'rb') as f:
+                        shutil.copyfileobj(f, proc.stdin, 1 << 20)
+                    os.remove(p)
+            finally:
+                proc.stdin.close()
+        th = threading.Thread(target=feed, daemon=True)
+        th.start()
+        return proc.stdout, lambda: (th.join(), proc.wait() == 0)[1]
+    try:
+        from compression import zstd
+    except ImportError:
+        return None, None
+    return zstd.ZstdFile(ConcatReader(paths), 'rb'), lambda: True
+
+
+def cmd_pull(a):
+    t0 = time.time()
+    os.makedirs(a.dir, exist_ok=True)
+    work = tempfile.mkdtemp(prefix='ghcr-pull-', dir=a.work)
+    # Unpacked next to DIR first and moved in only when complete: a broken download never leaves half an
+    # entry in DIR (a C library manifest without its library, a target/ without its mtimes).
+    stage = os.path.normpath(a.dir) + '.ghcr-stage'
+    shutil.rmtree(stage, ignore_errors=True)
+
+    def miss(why):
+        log(f'miss: {a.ref} ({why})')
+        set_output(a.output, 'false')
+        return 0
+    try:
+        err = fetch_parts(a.ref, work)
+        if err:
+            return miss(err)
+        parts = sorted(os.path.join(work, f) for f in os.listdir(work) if f.startswith('part'))
+        if not parts:
+            return miss('no parts')
+        done = lambda: True  # noqa: E731
+        if parts[0].endswith('.zst'):
+            src, done = zstd_reader(parts)
+            if src is None:
+                return miss('zstd-compressed, and neither the zstd tool nor Python 3.14 zstd is here')
+        else:
+            src = ConcatReader(parts)
+        n = 0
+        with tarfile.open(fileobj=src, mode='r|') as tar:
+            for m in tar:
+                if not m.isfile() or m.name.startswith('/') or '..' in m.name.split('/'):
+                    continue
+                tar.extract(m, stage, set_attrs=True, filter='fully_trusted')
+                n += 1
+        if not done():
+            return miss('zstd failed while unpacking')
+        for dirpath, _, names in os.walk(stage):
+            rel = os.path.relpath(dirpath, stage)
+            dst = os.path.normpath(os.path.join(a.dir, rel))
+            os.makedirs(dst, exist_ok=True)
+            for f in names:
+                os.replace(os.path.join(dirpath, f), os.path.join(dst, f))
+        log(f'hit: {a.ref}, {n} files in {time.time() - t0:.0f} s')
+        set_output(a.output, 'true')
+        return 0
+    except (OSError, tarfile.TarError, EOFError) as e:
+        return miss(f'could not be restored: {e}')
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+        shutil.rmtree(stage, ignore_errors=True)
+
+
+def cmd_prune(a):
+    """Delete package versions without a tag (each push moves its tag to a new version) that are older than
+    --hours, so a pull that resolved the tag a moment ago still finds its blobs."""
+    import datetime
+    import json
+    owner = os.environ.get('GITHUB_REPOSITORY_OWNER', '')
+    cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=a.hours)
+    for base in (f'orgs/{owner}', f'users/{owner}'):
+        r = subprocess.run(['gh', 'api', '--paginate', f'{base}/packages/container/{a.package}/versions?per_page=100'],
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            break
+    else:
+        log(f'prune: package {a.package} not listed ({r.stderr.strip()[:200]}): nothing deleted')
+        return 0
+    versions = json.loads(r.stdout.replace('][', ','))
+    gone = kept = 0
+    for v in versions:
+        tags = v.get('metadata', {}).get('container', {}).get('tags', [])
+        upd = datetime.datetime.fromisoformat(v['updated_at'].replace('Z', '+00:00'))
+        if tags or upd > cutoff:
+            kept += 1
+            continue
+        d = subprocess.run(['gh', 'api', '-X', 'DELETE', f'{base}/packages/container/{a.package}/versions/{v["id"]}'],
+                           capture_output=True, text=True)
+        if d.returncode == 0:
+            gone += 1
+        else:
+            log(f'prune: could not delete version {v["id"]}: {d.stderr.strip()[:200]}')
+            break
+    log(f'prune {a.package}: {gone} untagged versions deleted, {kept} kept (sum {gone + kept} of {len(versions)})')
+    return 0
+
+
+class ConcatReader:
+    def __init__(self, paths):
+        self.paths, self.f = list(paths), None
+
+    def read(self, n=-1):
+        while True:
+            if self.f is None:
+                if not self.paths:
+                    return b''
+                self.f = open(self.paths.pop(0), 'rb')
+            data = self.f.read(n)
+            if data:
+                return data
+            self.f.close()
+            self.f = None
+
+
+def tracked(root):
+    """{path relative to root: blob id} of every tracked file (git index)."""
+    out = subprocess.run(['git', '-C', root, 'ls-files', '-s', '-z'], capture_output=True, check=True).stdout
+    res = {}
+    for rec in out.split(b'\0'):
+        if not rec:
+            continue
+        meta, path = rec.split(b'\t', 1)
+        mode, blob, _ = meta.split(b' ')
+        if mode.startswith(b'160'):  # submodule entry
+            continue
+        res[path.decode('utf-8', 'surrogateescape')] = blob.decode()
+    return res
+
+
+def cmd_mtimes_save(a):
+    files = tracked(a.root)
+    os.makedirs(a.target, exist_ok=True)
+    tmp = os.path.join(a.target, MANIFEST + '.tmp')
+    n = 0
+    with open(tmp, 'w', encoding='utf-8', errors='surrogateescape') as f:
+        for path, blob in sorted(files.items()):
+            try:
+                ns = os.stat(os.path.join(a.root, path)).st_mtime_ns
+            except OSError:
+                continue
+            f.write(f'{blob} {ns} {path}\n')
+            n += 1
+    os.replace(tmp, os.path.join(a.target, MANIFEST))
+    log(f'mtimes of {n} tracked files saved in {a.target}')
+    return 0
+
+
+def cmd_mtimes_restore(a):
+    man = os.path.join(a.target, MANIFEST)
+    if not os.path.exists(man):
+        log(f'no {MANIFEST} in {a.target}: every file keeps its checkout time')
+        return 0
+    files = tracked(a.root)
+    same = changed = 0
+    with open(man, encoding='utf-8', errors='surrogateescape') as f:
+        for line in f:
+            blob, ns, path = line.rstrip('\n').split(' ', 2)
+            if files.get(path) != blob:
+                changed += 1
+                continue
+            p = os.path.join(a.root, path)
+            try:
+                st = os.stat(p)
+                os.utime(p, ns=(st.st_atime_ns, int(ns)))
+                same += 1
+            except OSError:
+                changed += 1
+    new = len(files) - same - changed
+    log(f'{same} unchanged files got their build-time mtime back; {changed} changed or gone, '
+        f'{max(new, 0)} new keep the checkout time (sum {same + changed + max(new, 0)})')
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    p = sub.add_parser('pull')
+    p.add_argument('ref')
+    p.add_argument('dir')
+    p.add_argument('--output')
+    p.add_argument('--work', default=None, help='scratch directory (default: system temp)')
+    p = sub.add_parser('push')
+    p.add_argument('ref')
+    p.add_argument('dir')
+    p.add_argument('--if-changed')
+    p.add_argument('--output', help='step output NAME=true when the registry holds DIR after this call')
+    p.add_argument('--part-mb', type=int, default=1024)
+    p.add_argument('--work', default=None)
+    p = sub.add_parser('prune')
+    p.add_argument('package')
+    p.add_argument('--hours', type=float, default=2)
+    for name in ('mtimes-save', 'mtimes-restore'):
+        p = sub.add_parser(name)
+        p.add_argument('target')
+        p.add_argument('--root', default='.')
+    a = ap.parse_args()
+    if a.cmd == 'push' and not have('oras'):
+        log('oras not found: cache not stored')
+        set_output(a.output, 'false')
+        return 0
+    return {'pull': cmd_pull, 'push': cmd_push, 'prune': cmd_prune, 'mtimes-save': cmd_mtimes_save,
+            'mtimes-restore': cmd_mtimes_restore}[a.cmd](a)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

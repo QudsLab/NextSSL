@@ -23,6 +23,15 @@ name: platform
 #   build scripts set clang-cl explicitly, which cc-rs cannot wrap.
 # * The test run stops itself `deadline` minutes after it starts (testrun.py --deadline), well before
 #   the job limit, so the caches are saved in every case; what was not done is reported.
+# * GitHub container registry (owner rule 2026-12-07: every batch under 10 minutes; the 10 GB Actions
+#   cache could not hold compiled Rust): tools/ci_ghcr_cache.py stores the merged C library and object
+#   caches as ghcr.io/<owner>/nextssl-cache:{ccache,sccache}-<name>, and each job's own Rust build
+#   directory (target/) as :target-<name>-<shard>, with the mtimes cargo needs to trust it (a file whose
+#   content is unchanged gets its build-time mtime back; a changed file stays newer than every output
+#   built from it). sccache is also the Rust compiler wrapper (RUSTC_WRAPPER, every OS), so a library
+#   crate compiled in any shard of the platform is not compiled again in another. The build directory is
+#   stored also when a test failed or the run was cancelled, so the next run continues where this one
+#   stopped. The Actions cache keeps the small result cache and is the fallback of the first run.
 on:
   workflow_call:
     inputs:
@@ -53,15 +62,18 @@ on:
         required: false
         type: string
         default: '3'
+      # Job limit: the deadline plus restoring and storing the caches.
       minutes:
         required: false
         type: number
-        default: 350
+        default: 30
       # Minutes after which testrun.py stops building and starting tests (must leave time for the saves).
+      # Owner rule 2026-12-07: every batch under 10 minutes; work cut by the deadline is stored and the
+      # next run continues it.
       deadline:
         required: false
         type: number
-        default: 320
+        default: 8
       # A test with a known time gets max(min_timeout, timeout_factor x that time), at most 600 s.
       timeout_factor:
         required: false
@@ -94,6 +106,8 @@ jobs:
     env:
       CKEY: ${{ inputs.name }}-${{ matrix.shard }}
       RUNKEY: ${{ github.run_id }}${{ github.run_attempt }}
+      # Pulls read the registry API with it when oras is not installed (tools/ci_ghcr_cache.py).
+      GHCR_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
       # Shard 1 and the catalog shard build the registry test binary, which links every algorithm: a cold
@@ -101,15 +115,18 @@ jobs:
       # down mid-build). Drop preinstalled SDKs no step uses, as the Docker layers do (ci.yml).
       # Shard 1 links the registry test with every algorithm. linux-arm64 1/3 lost its runner mid-build in
       # three runs in a row ("received a shutdown signal", 104 GB disk free, so memory): add swap.
+      # Every Linux shard now also unpacks its build directory and the object caches from ghcr.io.
       - name: Free disk space, add swap
-        if: runner.os == 'Linux' && (matrix.shard == 1 || matrix.shard == 'c')
+        if: runner.os == 'Linux'
         run: |
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift
           df -h /
-          free -m
-          sudo fallocate -l 16G /swapfile-ci && sudo chmod 600 /swapfile-ci && sudo mkswap /swapfile-ci && sudo swapon /swapfile-ci
-          free -m
+          if [ "${{ matrix.shard }}" = 1 ] || [ "${{ matrix.shard }}" = c ]; then
+            free -m
+            sudo fallocate -l 16G /swapfile-ci && sudo chmod 600 /swapfile-ci && sudo mkswap /swapfile-ci && sudo swapon /swapfile-ci
+            free -m
+          fi
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
@@ -139,26 +156,53 @@ jobs:
           # took it as a second source file (run 47733652654: "cannot specify -Fo when compiling multiple
           # source files", 839 crates did not build).
           "CL=-D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      # Large caches in ghcr.io (see the header). A failed login or pull is a cache miss, never an error.
+      - uses: oras-project/setup-oras@v1
+        continue-on-error: true
+      - name: Registry login
+        shell: bash
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "GHCR=ghcr.io/$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/nextssl-cache" >> "$GITHUB_ENV"
+          echo "$GH_TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
       # Object cache: sccache in local-directory mode (not its GitHub backend, which would make one cache
-      # entry per object: about 133,000). cc-rs runs every C/C++ compile through it ("sccache cc").
+      # entry per object: about 133,000). cc-rs runs every C/C++ compile through it ("sccache cc", not on
+      # Windows: 1146 build scripts set clang-cl explicitly), and cargo every rustc call (RUSTC_WRAPPER,
+      # every OS; library crates are cached, binaries and test harnesses are kept in target/ below).
+      # RUSTC_WRAPPER and SCCACHE_* are not part of any result key (tools/testrun.py KEY_ENV_SKIP).
       - uses: mozilla-actions/sccache-action@v0.0.11
-        if: runner.os != 'Windows'
+        continue-on-error: true
+      # The wrapper is set only when sccache is installed (a missing wrapper would stop every compile).
       - name: Object cache directory
-        if: runner.os != 'Windows'
         shell: bash
         run: |
           touch "$RUNNER_TEMP/cache-stamp"
           mkdir -p "$RUNNER_TEMP/sccache"
-          {
-            echo "SCCACHE_DIR=$RUNNER_TEMP/sccache"
-            echo "SCCACHE_CACHE_SIZE=2G"
-            echo "SCCACHE_IDLE_TIMEOUT=0"
-            echo "CC=sccache cc"
-            echo "CXX=sccache c++"
-          } >> "$GITHUB_ENV"
+          # macOS runners have the smallest disk.
+          SIZE=12G; [ "$RUNNER_OS" = macOS ] && SIZE=6G
+          if command -v sccache > /dev/null; then
+            {
+              echo "SCCACHE_DIR=$RUNNER_TEMP/sccache"
+              echo "SCCACHE_CACHE_SIZE=$SIZE"
+              echo "SCCACHE_IDLE_TIMEOUT=0"
+              echo "RUSTC_WRAPPER=sccache"
+              if [ "$RUNNER_OS" != Windows ]; then
+                echo "CC=sccache cc"
+                echo "CXX=sccache c++"
+              fi
+            } >> "$GITHUB_ENV"
+          else
+            echo "::warning::sccache is not installed: no object cache in this job"
+          fi
+      - name: Object cache (ghcr)
+        id: ghcr-sccache
+        shell: bash
+        run: python tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output hit --work "$RUNNER_TEMP"
       - uses: actions/cache/restore@v6
         id: restore-sccache
-        if: runner.os != 'Windows'
+        if: runner.os != 'Windows' && steps.ghcr-sccache.outputs.hit != 'true'
         with:
           path: ${{ runner.temp }}/sccache
           key: sccache-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
@@ -171,8 +215,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ccache"
           [ -f "$RUNNER_TEMP/cache-stamp" ] || touch "$RUNNER_TEMP/cache-stamp"
           echo "NEXTSSL_C_CACHE=$RUNNER_TEMP/ccache" >> "$GITHUB_ENV"
+      - name: C library cache (ghcr)
+        id: ghcr-ccache
+        shell: bash
+        run: python tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output hit --work "$RUNNER_TEMP"
       - uses: actions/cache/restore@v6
         id: restore-ccache
+        if: steps.ghcr-ccache.outputs.hit != 'true'
         with:
           path: ${{ runner.temp }}/ccache
           key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-${{ env.RUNKEY }}
@@ -197,6 +246,17 @@ jobs:
       - name: Result cache snapshot
         shell: bash
         run: python tools/ci_cache_merge.py snapshot "$RUNNER_TEMP/results" "$RUNNER_TEMP/results-restored.txt"
+      # This job's compiled Rust output (target/: test binaries, build scripts, clippy results, links),
+      # stored by the last run of the same job (also a failed or cancelled one). Unchanged files get the
+      # mtime they had in that build, so cargo rebuilds only what a changed file reaches. The mtimes the
+      # build sees are saved into target/ and travel with it.
+      - name: Build directory (ghcr)
+        shell: bash
+        run: |
+          python tools/ci_ghcr_cache.py pull "$GHCR:target-$CKEY" target --work "$RUNNER_TEMP"
+          python tools/ci_ghcr_cache.py mtimes-restore target
+          python tools/ci_ghcr_cache.py mtimes-save target
+          touch "$RUNNER_TEMP/target-stamp"
       - name: C toolchain versions
         shell: bash
         run: |
@@ -236,9 +296,15 @@ jobs:
             --crate-timeout nextssl-registry=3600 --deadline $(( ${{ inputs.deadline }} * 60 )) \
             --complete-marker "$RUNNER_TEMP/build-complete" -- --workspace
       - name: Object cache statistics
-        if: always() && runner.os != 'Windows'
+        if: always()
         shell: bash
         run: sccache --show-stats 2>/dev/null || true
+      # Pushes to main and manual runs, whenever the test step ran (also failed or cancelled). Skipped when
+      # nothing below target/ changed since the restore.
+      - name: Store the build directory (ghcr)
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
+        shell: bash
+        run: python tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" target --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -251,8 +317,9 @@ jobs:
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         shell: bash
         env:
-          M_CCACHE: ${{ steps.restore-ccache.outputs.cache-matched-key }}
-          M_SCCACHE: ${{ steps.restore-sccache.outputs.cache-matched-key }}
+          # A ghcr.io hit is the merged entry itself.
+          M_CCACHE: ${{ steps.ghcr-ccache.outputs.hit == 'true' && 'ghcr-base-' || steps.restore-ccache.outputs.cache-matched-key }}
+          M_SCCACHE: ${{ steps.ghcr-sccache.outputs.hit == 'true' && 'ghcr-base-' || steps.restore-sccache.outputs.cache-matched-key }}
           M_RESULTS: ${{ steps.restore-results.outputs.cache-matched-key }}
         run: |
           full() { case "$1" in *-base-*) ;; *) echo --full ;; esac; }
@@ -261,9 +328,7 @@ jobs:
           ST="$RUNNER_TEMP/cache-stamp"
           if [ "${{ github.event_name }}" = push ]; then
             python tools/ci_cache_merge.py delta ccache "$RUNNER_TEMP/ccache" "$ST" "$D/ccache" $(full "$M_CCACHE")
-            if [ "$RUNNER_OS" != Windows ]; then
-              python tools/ci_cache_merge.py delta sccache "$RUNNER_TEMP/sccache" "$ST" "$D/sccache" $(full "$M_SCCACHE")
-            fi
+            python tools/ci_cache_merge.py delta sccache "$RUNNER_TEMP/sccache" "$ST" "$D/sccache" $(full "$M_SCCACHE")
           fi
           python tools/ci_cache_merge.py delta results "$RUNNER_TEMP/results" "$ST" "$D/results" \
             --restored "$RUNNER_TEMP/results-restored.txt" $(full "$M_RESULTS")
@@ -274,6 +339,8 @@ jobs:
           path: ${{ runner.temp }}/cachedelta/
           include-hidden-files: true
           retention-days: 1
+          # sccache objects and static libraries are compressed already; zipping them only costs minutes.
+          compression-level: 0
           if-no-files-found: warn
       # Release libraries (main only), on shard `release_shard` after its tests, with their own C library
       # cache (release-<platform>): a library is reused only when every input digest matches. The test
@@ -325,21 +392,43 @@ jobs:
     timeout-minutes: 30
     env:
       RUNKEY: ${{ github.run_id }}${{ github.run_attempt }}
+      GHCR_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
         with:
           sparse-checkout: tools
+      - name: Free disk space
+        if: runner.os == 'Linux'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift
       - name: Directories
         shell: bash
         run: mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/deltas"
-      - uses: actions/cache/restore@v6
+      - uses: oras-project/setup-oras@v1
+        continue-on-error: true
+      - name: Registry login
+        shell: bash
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "GHCR=ghcr.io/$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/nextssl-cache" >> "$GITHUB_ENV"
+          echo "$GH_TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+      # The same base the shards restored: ghcr.io first, the last Actions cache entry on a miss.
+      - name: Merged caches (ghcr)
+        id: ghcr
         if: github.event_name == 'push'
+        shell: bash
+        run: |
+          python tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
+          python tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
+      - uses: actions/cache/restore@v6
+        if: github.event_name == 'push' && steps.ghcr.outputs.ccache != 'true'
         with:
           path: ${{ runner.temp }}/ccache
           key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-${{ env.RUNKEY }}
           restore-keys: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-
       - uses: actions/cache/restore@v6
-        if: github.event_name == 'push' && runner.os != 'Windows'
+        if: github.event_name == 'push' && runner.os != 'Windows' && steps.ghcr.outputs.sccache != 'true'
         with:
           path: ${{ runner.temp }}/sccache
           key: sccache-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
@@ -361,22 +450,19 @@ jobs:
           ls "$D"
           ds() { for x in "$D"/cachedelta-${{ inputs.name }}-*; do [ -d "$x/$1" ] && echo "$x/$1"; done; }
           if [ "${{ github.event_name }}" = push ]; then
-            python tools/ci_cache_merge.py merge ccache "$RUNNER_TEMP/ccache" $(ds ccache) --max-mb 2500
-            if [ "$RUNNER_OS" != Windows ]; then
-              python tools/ci_cache_merge.py merge sccache "$RUNNER_TEMP/sccache" $(ds sccache) --max-mb 1800
-            fi
+            # No 10 GB repository limit in ghcr.io; the caps keep restore and merge inside the disk of a runner.
+            CM=8000; SM=12000; [ "$RUNNER_OS" = macOS ] && CM=4000 && SM=6000
+            python tools/ci_cache_merge.py merge ccache "$RUNNER_TEMP/ccache" $(ds ccache) --max-mb $CM
+            python tools/ci_cache_merge.py merge sccache "$RUNNER_TEMP/sccache" $(ds sccache) --max-mb $SM
           fi
           python tools/ci_cache_merge.py merge results "$RUNNER_TEMP/results" $(ds results)
-      - uses: actions/cache/save@v6
+      - name: Store the merged caches (ghcr)
+        id: push
         if: github.event_name == 'push'
-        with:
-          path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-${{ env.RUNKEY }}
-      - uses: actions/cache/save@v6
-        if: github.event_name == 'push' && runner.os != 'Windows'
-        with:
-          path: ${{ runner.temp }}/sccache
-          key: sccache-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
+        shell: bash
+        run: |
+          python tools/ci_ghcr_cache.py push "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
+          python tools/ci_ghcr_cache.py push "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
       - uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/results
@@ -390,9 +476,13 @@ jobs:
           SHARDS: ${{ inputs.shards }}
         run: |
           N="${{ inputs.name }}"
-          for k in "$CACHE_VERSION" sccache-v1 results-v1; do
-            python tools/ci_cache_gc.py --keep "$k-$N-base-$RUNKEY" --prefix "$k-$N-base-"
-            for sh in $(python -c "import json,os; print(' '.join(str(x) for x in json.loads(os.environ['SHARDS'])))"); do
-              python tools/ci_cache_gc.py --if-exists "$k-$N-base-$RUNKEY" --drop-prefix "$k-$N-$sh-"
-            done
+          SH=$(python -c "import json,os; print(' '.join(str(x) for x in json.loads(os.environ['SHARDS'])))")
+          python tools/ci_cache_gc.py --keep "results-v1-$N-base-$RUNKEY" --prefix "results-v1-$N-base-"
+          for sh in $SH; do
+            python tools/ci_cache_gc.py --if-exists "results-v1-$N-base-$RUNKEY" --drop-prefix "results-v1-$N-$sh-"
           done
+          # C library and object caches now live in ghcr.io: their Actions entries go once ghcr.io holds
+          # the merged copy (a failed push keeps them as the fallback).
+          [ "${{ steps.push.outputs.ccache }}" = true ] && python tools/ci_cache_gc.py --drop-prefix "$CACHE_VERSION-$N-base-" $(for sh in $SH; do echo --drop-prefix "$CACHE_VERSION-$N-$sh-"; done)
+          [ "${{ steps.push.outputs.sccache }}" = true ] && python tools/ci_cache_gc.py --drop-prefix "sccache-v1-$N-base-" $(for sh in $SH; do echo --drop-prefix "sccache-v1-$N-$sh-"; done)
+          true

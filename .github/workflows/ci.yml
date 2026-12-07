@@ -14,6 +14,10 @@ on:
         description: 'Type "yes" to run layer 2 (the other platforms) even when layer 1 (linux-x64) failed.'
         required: false
         default: 'no'
+      warm:
+        description: 'Type "yes" to give every job 300 minutes instead of 8 (one cold fill of the caches after a toolchain change). publish = "yes" does the same.'
+        required: false
+        default: 'no'
 
 # A newer push to the same branch cancels the older run instead of queueing behind it.
 concurrency:
@@ -83,6 +87,7 @@ jobs:
     permissions:
       contents: read
       actions: write
+      packages: write
     outputs:
       release: ${{ steps.release.outputs.release }}
     steps:
@@ -114,6 +119,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/ci_cache_gc.py --dedupe ccache-v1- --dedupe results-v1- --dedupe sccache-v1-
+      # Every cache push moves its tag to a new package version; the old ones (untagged) are deleted here,
+      # two hours after they were replaced, so a job still pulling one is not cut off.
+      - name: Drop replaced registry cache versions
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ci_ghcr_cache.py prune nextssl-cache --hours 2
       # A release happens only when the owner starts this workflow by hand with publish = "yes" on main, and only
       # while no release v<version> exists. A push never publishes (owner decision 2026-12-03).
       - name: Release of this version needed
@@ -138,6 +151,7 @@ jobs:
     needs: guard
     permissions:
       contents: read
+      packages: write
       actions: write
     uses: ./.github/workflows/platform.yml
     with:
@@ -147,8 +161,8 @@ jobs:
       shards: '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]'
       nshards: 15
       select: algos
-      minutes: 75
-      deadline: 55
+      minutes: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 350 || 30 }}
+      deadline: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 300 || 8 }}
       timeout_factor: '4'
       min_timeout: 60
 
@@ -158,6 +172,7 @@ jobs:
     if: ${{ !cancelled() && needs.guard.result == 'success' && (needs.linux-x64.result == 'success' || github.event.inputs.all_layers == 'yes') }}
     permissions:
       contents: read
+      packages: write
       actions: write
     uses: ./.github/workflows/platform.yml
     with:
@@ -168,38 +183,64 @@ jobs:
       nshards: 1
       select: catalog
       release_shard: c
+      minutes: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 350 || 30 }}
+      deadline: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 300 || 8 }}
   linux-arm64:
     needs: [guard, linux-x64]
     if: ${{ !cancelled() && needs.guard.result == 'success' && (needs.linux-x64.result == 'success' || github.event.inputs.all_layers == 'yes') }}
     permissions:
       contents: read
+      packages: write
       actions: write
     uses: ./.github/workflows/platform.yml
-    with: { name: linux-arm64, os: ubuntu-24.04-arm, release: "${{ needs.guard.outputs.release == 'true' }}" }
+    with:
+      name: linux-arm64
+      os: ubuntu-24.04-arm
+      release: ${{ needs.guard.outputs.release == 'true' }}
+      minutes: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 350 || 30 }}
+      deadline: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 300 || 8 }}
   windows-x64:
     needs: [guard, linux-x64]
     if: ${{ !cancelled() && needs.guard.result == 'success' && (needs.linux-x64.result == 'success' || github.event.inputs.all_layers == 'yes') }}
     permissions:
       contents: read
+      packages: write
       actions: write
     uses: ./.github/workflows/platform.yml
-    with: { name: windows-x64, os: windows-latest, release: "${{ needs.guard.outputs.release == 'true' }}" }
+    with:
+      name: windows-x64
+      os: windows-latest
+      release: ${{ needs.guard.outputs.release == 'true' }}
+      minutes: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 350 || 30 }}
+      deadline: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 300 || 8 }}
   windows-arm64:
     needs: [guard, linux-x64]
     if: ${{ !cancelled() && needs.guard.result == 'success' && (needs.linux-x64.result == 'success' || github.event.inputs.all_layers == 'yes') }}
     permissions:
       contents: read
+      packages: write
       actions: write
     uses: ./.github/workflows/platform.yml
-    with: { name: windows-arm64, os: windows-11-arm, release: "${{ needs.guard.outputs.release == 'true' }}" }
+    with:
+      name: windows-arm64
+      os: windows-11-arm
+      release: ${{ needs.guard.outputs.release == 'true' }}
+      minutes: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 350 || 30 }}
+      deadline: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 300 || 8 }}
   macos-arm64:
     needs: [guard, linux-x64]
     if: ${{ !cancelled() && needs.guard.result == 'success' && (needs.linux-x64.result == 'success' || github.event.inputs.all_layers == 'yes') }}
     permissions:
       contents: read
+      packages: write
       actions: write
     uses: ./.github/workflows/platform.yml
-    with: { name: macos-arm64, os: macos-latest, release: "${{ needs.guard.outputs.release == 'true' }}" }
+    with:
+      name: macos-arm64
+      os: macos-latest
+      release: ${{ needs.guard.outputs.release == 'true' }}
+      minutes: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 350 || 30 }}
+      deadline: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 300 || 8 }}
 
   # Docker jobs: wasm (both wasm targets, tests in wasmtime) and the slow layers, in the same image the
   # owner uses locally (docker/Dockerfile.test); docker/test.sh selects the work from the env flags.
@@ -212,9 +253,10 @@ jobs:
       actions: write
     name: ${{ matrix.layer }}${{ matrix.part && format(' {0}/{1}', matrix.part, matrix.parts) || '' }}
     runs-on: ubuntu-latest
-    # A cold C-library cache (every build.rs changed) needs more than 2 h on shard 1; a timed-out job is
-    # "cancelled" and saves no cache, so the next run would start cold again. 350 min (GitHub max 360).
-    timeout-minutes: 350
+    # Owner rule 2026-12-07: every batch under 10 minutes. testrun stops at TESTRUN_DEADLINE (8 min) and
+    # every cache is stored, also on failure or cancel, so the next run continues; the limit leaves time for
+    # restoring and storing them. A manual run with warm = yes gives 300 minutes (one cold fill).
+    timeout-minutes: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 350 || 30 }}
     strategy:
       fail-fast: false
       matrix:
@@ -250,6 +292,21 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      # Large caches in ghcr.io (tools/ci_ghcr_cache.py, see platform.yml): the layer's merged C library
+      # and Rust object caches, and this job's own build directories with their mtimes.
+      - uses: oras-project/setup-oras@v1
+        continue-on-error: true
+      - name: Registry login (caches)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "GHCR=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-cache" >> "$GITHUB_ENV"
+          echo "$GH_TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+      # sccache, the static musl build, is mounted into the container as the Rust compiler wrapper (the
+      # image stays as it is, so the toolchain fingerprint and every result key stay the same).
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        continue-on-error: true
       - name: Build test image
         uses: docker/build-push-action@v7
         with:
@@ -285,8 +342,15 @@ jobs:
           # for single jobs) are the fallback of the first run after the change.
           echo "CKEY=${{ matrix.layer }}-${{ matrix.part }}" >> "$GITHUB_ENV"
           echo "RUNKEY=${{ github.run_id }}${{ github.run_attempt }}" >> "$GITHUB_ENV"
+      - name: C library and object caches (ghcr)
+        id: ghcr
+        run: |
+          mkdir -p "$RUNNER_TEMP/sccache"
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
       - uses: actions/cache/restore@v6
         id: restore-ccache
+        if: steps.ghcr.outputs.ccache != 'true'
         with:
           path: ${{ runner.temp }}/ccache
           key: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-base-${{ env.RUNKEY }}
@@ -314,6 +378,19 @@ jobs:
             results-v1-${{ env.CKEY }}-
       - name: Result cache snapshot
         run: python3 tools/ci_cache_merge.py snapshot "$RUNNER_TEMP/results" "$RUNNER_TEMP/results-restored.txt"
+      # This job's build directories (target/ in the container: /tmp/target, /tmp/target-asan,
+      # /tmp/target-miri), stored by the last run of the same job, with the mtimes of the build (see
+      # platform.yml). The container works on this checkout (mounted as /src), not on the image's copy:
+      # the image's COPY layer can come from the registry cache of an older commit with the same content
+      # but older file times, which would make cargo trust outputs built from other content.
+      - name: Build directory (ghcr)
+        run: |
+          T="$RUNNER_TEMP/target"
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:target-$CKEY" "$T" --work "$RUNNER_TEMP"
+          mkdir -p "$T/t" "$T/asan" "$T/miri"
+          python3 tools/ci_ghcr_cache.py mtimes-restore "$T"
+          python3 tools/ci_ghcr_cache.py mtimes-save "$T"
+          touch "$RUNNER_TEMP/target-stamp"
       # The toolchain fingerprint is part of the result cache key (compilers, wasmtime, wasi-libc
       # headers); the sources are keyed per crate by tools/testrun.py itself.
       - name: Run ${{ matrix.layer }}
@@ -321,14 +398,32 @@ jobs:
         run: |
           SHARD=""
           if [ -n "${{ matrix.part }}" ]; then SHARD="${{ matrix.part }}/${{ matrix.parts }}"; fi
+          # Miri runs its own rustc wrapper (cargo-miri), so it gets no sccache.
+          WRAP=""
+          if [ "${{ matrix.layer }}" != miri ] && command -v sccache > /dev/null; then
+            WRAP="-v $(command -v sccache):/usr/local/bin/sccache:ro -e RUSTC_WRAPPER=/usr/local/bin/sccache"
+            WRAP="$WRAP -v $RUNNER_TEMP/sccache:/sccache -e SCCACHE_DIR=/sccache -e SCCACHE_CACHE_SIZE=12G -e SCCACHE_IDLE_TIMEOUT=0"
+          fi
+          T="$RUNNER_TEMP/target"
+          # The image's /src minus what .dockerignore leaves out of it (empty in-memory directories over
+          # them), so the layer keys (tools/layer_cache.py) see the same files as before.
+          SRC="-v $PWD:/src --tmpfs /src/algos_parked --tmpfs /src/algos_untrusted --tmpfs /src/.git"
           python3 tools/ci_test_report.py --out test-report -- \
-            docker run --rm -v "$PWD/test-report:/report" -e NEXTSSL_REPORT_DIR=/report \
-            -v "$RUNNER_TEMP/ccache:/ccache" -e NEXTSSL_C_CACHE=/ccache             -v "$RUNNER_TEMP/results:/results" -e NEXTSSL_RESULT_CACHE=/results \
+            docker run --rm $SRC -v "$PWD/test-report:/report" -e NEXTSSL_REPORT_DIR=/report \
+            -v "$RUNNER_TEMP/ccache:/ccache" -e NEXTSSL_C_CACHE=/ccache \
+            -v "$RUNNER_TEMP/results:/results" -e NEXTSSL_RESULT_CACHE=/results \
+            -v "$T/t:/tmp/target" -v "$T/asan:/tmp/target-asan" -v "$T/miri:/tmp/target-miri" $WRAP \
             -e NEXTSSL_IMAGE_ID="$TOOLCHAIN_FP" \
             -e NEXTSSL_SHARD="$SHARD" -e CARGO_INCREMENTAL -e CARGO_PROFILE_DEV_DEBUG \
-            -e TESTRUN_DEADLINE=$(( 315 * 60 )) \
+            -e TESTRUN_DEADLINE=$(( ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 300 || 8 }} * 60 )) \
             -v "$PWD/wasm-out:/wasm-out" -e NEXTSSL_WASM_OUT=/wasm-out \
             -e NEXTSSL_SKIP_BASE=1 -e ${{ matrix.env }} nextssl-test
+      # Whenever the run step ran (also failed or cancelled), pushes to main and manual runs.
+      - name: Store the build directory (ghcr)
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/target" "$RUNNER_TEMP/sccache"
+          python3 tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" "$RUNNER_TEMP/target" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -348,16 +443,19 @@ jobs:
       - name: Cache delta
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         env:
-          M_CCACHE: ${{ steps.restore-ccache.outputs.cache-matched-key }}
+          # A ghcr.io hit is the merged entry itself; the object cache has no Actions fallback.
+          M_CCACHE: ${{ steps.ghcr.outputs.ccache == 'true' && 'ghcr-base-' || steps.restore-ccache.outputs.cache-matched-key }}
+          M_SCCACHE: ${{ steps.ghcr.outputs.sccache == 'true' && 'ghcr-base-' || '' }}
           M_RESULTS: ${{ steps.restore-results.outputs.cache-matched-key }}
         run: |
-          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results"
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/sccache"
           full() { case "$1" in *-base-*) ;; *) echo --full ;; esac; }
           D="$RUNNER_TEMP/cachedelta"
           rm -rf "$D"; mkdir -p "$D"
           ST="$RUNNER_TEMP/cache-stamp"
           if [ "${{ github.event_name }}" = push ]; then
             python3 tools/ci_cache_merge.py delta ccache "$RUNNER_TEMP/ccache" "$ST" "$D/ccache" $(full "$M_CCACHE")
+            python3 tools/ci_cache_merge.py delta sccache "$RUNNER_TEMP/sccache" "$ST" "$D/sccache" $(full "$M_SCCACHE")
           fi
           python3 tools/ci_cache_merge.py delta results "$RUNNER_TEMP/results" "$ST" "$D/results" \
             --restored "$RUNNER_TEMP/results-restored.txt" $(full "$M_RESULTS")
@@ -368,6 +466,7 @@ jobs:
           path: ${{ runner.temp }}/cachedelta/
           include-hidden-files: true
           retention-days: 1
+          compression-level: 0
           if-no-files-found: warn
       # The browser module's C libraries (see the restore above), in the same directory.
       - uses: actions/cache/save@v6
@@ -390,7 +489,7 @@ jobs:
     if: ${{ !cancelled() && needs.guard.result == 'success' }}
     permissions:
       contents: read
-      packages: read
+      packages: write
       actions: write
     name: fuzz-smoke
     runs-on: ubuntu-latest
@@ -431,8 +530,22 @@ jobs:
           echo "TOOLCHAIN_FP=$fp" >> "$GITHUB_ENV"
       - name: Cache directories
         run: |
-          mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results" test-report
+          mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/sccache" test-report
           touch "$RUNNER_TEMP/ccache-stamp"
+      # Rust objects (sccache as the compiler wrapper, mounted into the container) in ghcr.io; one job, so
+      # it stores the cache itself.
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        continue-on-error: true
+      - uses: oras-project/setup-oras@v1
+        continue-on-error: true
+      - name: Object cache (ghcr)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "GHCR=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-cache" >> "$GITHUB_ENV"
+          echo "$GH_TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+          python3 tools/ci_ghcr_cache.py pull "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-cache:sccache-fuzz" "$RUNNER_TEMP/sccache" --work "$RUNNER_TEMP"
       - uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/ccache
@@ -446,7 +559,17 @@ jobs:
       - name: Run fuzz-smoke
         id: run
         run: |
-          python3 tools/ci_test_report.py --out test-report --             docker run --rm -v "$PWD/test-report:/report" -e NEXTSSL_REPORT_DIR=/report             -v "$RUNNER_TEMP/ccache:/ccache" -e NEXTSSL_C_CACHE=/ccache             -v "$RUNNER_TEMP/results:/results" -e NEXTSSL_RESULT_CACHE=/results             -e NEXTSSL_IMAGE_ID="$TOOLCHAIN_FP"             -e NEXTSSL_SKIP_BASE=1 -e NEXTSSL_FUZZ_SECS=30 nextssl-test
+          W=""
+          if command -v sccache > /dev/null; then
+            W="-v $(command -v sccache):/usr/local/bin/sccache:ro -e RUSTC_WRAPPER=/usr/local/bin/sccache"
+            W="$W -v $RUNNER_TEMP/sccache:/sccache -e SCCACHE_DIR=/sccache -e SCCACHE_CACHE_SIZE=4G -e SCCACHE_IDLE_TIMEOUT=0"
+          fi
+          python3 tools/ci_test_report.py --out test-report -- \
+            docker run --rm -v "$PWD/test-report:/report" -e NEXTSSL_REPORT_DIR=/report $W \
+            -v "$RUNNER_TEMP/ccache:/ccache" -e NEXTSSL_C_CACHE=/ccache \
+            -v "$RUNNER_TEMP/results:/results" -e NEXTSSL_RESULT_CACHE=/results \
+            -e NEXTSSL_IMAGE_ID="$TOOLCHAIN_FP" \
+            -e NEXTSSL_SKIP_BASE=1 -e NEXTSSL_FUZZ_SECS=30 nextssl-test
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -456,8 +579,11 @@ jobs:
       - name: Prune the C library cache
         if: always() && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         run: |
-          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results"
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/sccache"
           python3 tools/ccache_prune.py "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/ccache-stamp"
+      - name: Store the object cache (ghcr)
+        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        run: python3 tools/ci_ghcr_cache.py push "$GHCR:sccache-fuzz" "$RUNNER_TEMP/sccache" --if-changed "$RUNNER_TEMP/ccache-stamp" --work "$RUNNER_TEMP"
       - uses: actions/cache/save@v6
         if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         with:
@@ -483,6 +609,10 @@ jobs:
     name: cache merge ${{ matrix.layer }}
     needs: [guard, docker]
     if: always() && github.event_name != 'pull_request' && needs.docker.result != 'skipped'
+    permissions:
+      contents: read
+      packages: write
+      actions: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -499,9 +629,27 @@ jobs:
       - uses: actions/checkout@v7
         with:
           sparse-checkout: tools
-      - run: mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/deltas"
-      - uses: actions/cache/restore@v6
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift
+      - run: mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/deltas"
+      - uses: oras-project/setup-oras@v1
+        continue-on-error: true
+      - name: Registry login
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "GHCR=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-cache" >> "$GITHUB_ENV"
+          echo "$GH_TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+      # The same base the parts restored: ghcr.io first, the last Actions entry on a miss.
+      - name: Merged caches (ghcr)
+        id: ghcr
         if: github.event_name == 'push'
+        run: |
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
+      - uses: actions/cache/restore@v6
+        if: github.event_name == 'push' && steps.ghcr.outputs.ccache != 'true'
         with:
           path: ${{ runner.temp }}/ccache
           key: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-base-${{ env.RUNKEY }}
@@ -521,14 +669,18 @@ jobs:
           ls "$D" || true
           ds() { for x in "$D"/cachedelta-${{ matrix.layer }}-*; do [ -d "$x/$1" ] && echo "$x/$1"; done; }
           if [ "${{ github.event_name }}" = push ]; then
-            python3 tools/ci_cache_merge.py merge ccache "$RUNNER_TEMP/ccache" $(ds ccache) --max-mb 2500
+            python3 tools/ci_cache_merge.py merge ccache "$RUNNER_TEMP/ccache" $(ds ccache) --max-mb 8000
+            python3 tools/ci_cache_merge.py merge sccache "$RUNNER_TEMP/sccache" $(ds sccache) --max-mb 12000
           fi
           python3 tools/ci_cache_merge.py merge results "$RUNNER_TEMP/results" $(ds results)
-      - uses: actions/cache/save@v6
+      - name: Store the merged caches (ghcr)
+        id: push
         if: github.event_name == 'push'
-        with:
-          path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-base-${{ env.RUNKEY }}
+        run: |
+          python3 tools/ci_ghcr_cache.py push "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
+          python3 tools/ci_ghcr_cache.py push "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
+          # A copy of the result cache for the owner's PC (tools/fasttest.py --pull-ci); CI reads the Actions entry.
+          python3 tools/ci_ghcr_cache.py push "$GHCR:results-${{ matrix.layer }}" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP"
       - uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/results
@@ -538,15 +690,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           L="${{ matrix.layer }}"
-          for k in "$CACHE_VERSION" results-v1; do
-            python3 tools/ci_cache_gc.py --keep "$k-$L-base-$RUNKEY" --prefix "$k-$L-base-"
-            for p in ${{ matrix.parts }}; do
-              python3 tools/ci_cache_gc.py --if-exists "$k-$L-base-$RUNKEY" --drop-prefix "$k-$L-$p-"
-            done
-            if [ -z "${{ matrix.parts }}" ]; then
-              python3 tools/ci_cache_gc.py --if-exists "$k-$L-base-$RUNKEY" --drop-prefix "$k-$L--"
-            fi
+          k=results-v1
+          python3 tools/ci_cache_gc.py --keep "$k-$L-base-$RUNKEY" --prefix "$k-$L-base-"
+          for p in ${{ matrix.parts }}; do
+            python3 tools/ci_cache_gc.py --if-exists "$k-$L-base-$RUNKEY" --drop-prefix "$k-$L-$p-"
           done
+          if [ -z "${{ matrix.parts }}" ]; then
+            python3 tools/ci_cache_gc.py --if-exists "$k-$L-base-$RUNKEY" --drop-prefix "$k-$L--"
+          fi
+          # The C library cache now lives in ghcr.io: its Actions entries go once ghcr.io holds the merged copy.
+          if [ "${{ steps.push.outputs.ccache }}" = true ]; then
+            python3 tools/ci_cache_gc.py --drop-prefix "$CACHE_VERSION-$L-base-" --drop-prefix "$CACHE_VERSION-$L--" \
+              $(for p in ${{ matrix.parts }}; do echo --drop-prefix "$CACHE_VERSION-$L-$p-"; done)
+          fi
 
   release-build-wasm:
     name: wasm / package

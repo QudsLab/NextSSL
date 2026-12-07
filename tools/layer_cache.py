@@ -41,14 +41,17 @@ SKIP_DIRS = {os.path.join('fuzz', d) for d in ('corpus', 'artifacts', 'target')}
 CI_ONLY = {'tools/' + f for f in ('ci_release.sh', 'release_info.py', 'release_package.sh', 'ci_weights.py',
                                   'ci_weights.tsv', 'ci_test_report.py', 'ccache_prune.py', 'licenses_gen.py',
                                   'upstream_changes.py', 'fasttest.py', 'wintests.py', 'ci_cache_gc.py',
-                                  'ci_scan.py', 'ci_scan_allow.txt', 'ci_cache_merge.py')}
+                                  'ci_scan.py', 'ci_scan_allow.txt', 'ci_cache_merge.py',
+                                  # the key logic itself and the cache transport: neither changes what a layer runs
+                                  'layer_cache.py', 'ci_ghcr_cache.py')}
 # Same selection as tools/testrun.py KEY_ENV / KEY_ENV_SKIP, minus the per-job paths and the shard.
 KEY_ENV = re.compile(r'^(CC|CXX|AR|CFLAGS|CXXFLAGS|RUSTFLAGS|RUSTDOCFLAGS|CARGO_|RUST|NEXTSSL_|TARGET_|HOST_|'
                      r'SMOKE_|ASAN_|UBSAN_|LSAN_|MSAN_|MIRI|WASMTIME|ImageOS$|RUNNER_OS$|'
                      r'RUNNER_ARCH$|MACOSX_|SDKROOT$)')
 KEY_ENV_SKIP = {'CARGO_HOME', 'CARGO_TARGET_DIR', 'RUSTUP_HOME', 'NEXTSSL_C_CACHE', 'NEXTSSL_REPORT_DIR',
                 'NEXTSSL_RESULT_CACHE', 'NEXTSSL_RESULT_CACHE_WRITE_ONLY', 'NEXTSSL_SHARD', 'CARGO_TERM_COLOR',
-                'NEXTSSL_WASM_OUT'}
+                'NEXTSSL_WASM_OUT', 'RUSTC_WRAPPER', 'RUSTC_WORKSPACE_WRAPPER',
+                'CARGO_BUILD_RUSTC_WRAPPER'}
 
 
 def key(layer, extra):

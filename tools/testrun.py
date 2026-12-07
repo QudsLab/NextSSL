@@ -265,7 +265,9 @@ KEY_ENV = re.compile(r'^(CC|CXX|AR|CFLAGS|CXXFLAGS|RUSTFLAGS|RUSTDOCFLAGS|CARGO_
 # cache is off while one is set (a subset pass would record every algorithm).
 KAT_SUBSET_ENV = ('KAT_ONLY', 'KAT_SKIP', 'KAT_DONE_FILE', 'KAT_SMOKE_DONE_FILE')
 KEY_ENV_SKIP = {'CARGO_HOME', 'CARGO_TARGET_DIR', 'RUSTUP_HOME', 'NEXTSSL_C_CACHE', 'NEXTSSL_REPORT_DIR',
-                'NEXTSSL_RESULT_CACHE', 'NEXTSSL_RESULT_CACHE_WRITE_ONLY', 'NEXTSSL_SHARD', 'CARGO_TERM_COLOR'}
+                'NEXTSSL_RESULT_CACHE', 'NEXTSSL_RESULT_CACHE_WRITE_ONLY', 'NEXTSSL_SHARD', 'CARGO_TERM_COLOR',
+                # compile caching only: sccache returns the output rustc would write.
+                'RUSTC_WRAPPER', 'RUSTC_WORKSPACE_WRAPPER', 'CARGO_BUILD_RUSTC_WRAPPER'}
 
 
 def tree_digest(path, memo):
