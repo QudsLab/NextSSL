@@ -18,12 +18,12 @@ static NS_TLS int ns_fail;
 void nextssl__sphincs_a_sha2_192f__rng_set(ns_fill_fn f, void *ctx) { ns_fill = f; ns_ctx = ctx; ns_fail = 0; }
 int nextssl__sphincs_a_sha2_192f__rng_failed(void) { return ns_fail; }
 
-int randombytes(unsigned char *output, unsigned long long n) {
-    if (n == 0) return 0;
+/* Same type as the upstream declaration its callers see (void, unsigned long long length): a different
+ * signature is a trapping call on wasm32 (rust-lld "function signature mismatch"). */
+void randombytes(unsigned char *output, unsigned long long n) {
+    if (n == 0) return;
     if (ns_fill == NULL || ns_fill(ns_ctx, output, n) != 0) {
         memset(output, 0, n);
         ns_fail = 1;
-        return -1;
     }
-    return 0;
 }

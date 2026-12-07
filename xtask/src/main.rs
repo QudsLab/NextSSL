@@ -1,4 +1,4 @@
-//! `cargo xtask gen [--check]`: algos/**/algo.toml -> registry tables, docs/algo.generated.json
+//! `cargo xtask gen [--check | --only FILE]`: algos/**/algo.toml -> registry tables, docs/algo.generated.json
 //! and the C header. Output is deterministic (algorithms sorted by id).
 //! `cargo xtask check-symbols`: symbol-prefix rules (see symbols.rs).
 //! `cargo xtask build-link [--check]`: one shared native link dir for all C build.rs (buildlink.rs).
@@ -978,6 +978,63 @@ fn gen_header() -> Res<String> {
     Ok(s.replace("\r\n", "\n"))
 }
 
+/// `gen --only FILE`: rewrites the registry, root and ffi tables for the listed ids alone (one per
+/// line, `#` comments). Used by the fuzz-smoke container on its own copy of the sources, so the fuzz
+/// binaries link only the algorithms the fuzz targets reach; never run it on a checkout to commit.
+fn run_gen_only(list: &str) -> Res<()> {
+    let text = std::fs::read_to_string(list).map_err(|e| format!("{list}: {e}"))?;
+    let want: BTreeSet<&str> = text
+        .lines()
+        .map(|l| l.split('#').next().unwrap_or("").trim())
+        .filter(|l| !l.is_empty())
+        .collect();
+    let all = load()?;
+    let known: BTreeSet<String> = all.iter().map(|a| a.id.clone()).collect();
+    let unknown: Vec<&&str> = want.iter().filter(|id| !known.contains(**id)).collect();
+    if !unknown.is_empty() {
+        return Err(format!("{list}: ids not registered: {unknown:?}"));
+    }
+    let algos: Vec<Algo> = all
+        .into_iter()
+        .filter(|a| want.contains(a.id.as_str()))
+        .collect();
+    let r = root();
+    let root_lib = std::fs::read_to_string(r.join("crates/nextssl-root/src/lib.rs"))
+        .map_err(|e| format!("nextssl-root lib.rs: {e}"))?
+        .replace("\r\n", "\n");
+    let outputs: Vec<(PathBuf, String)> = vec![
+        (
+            r.join("crates/nextssl-registry/src/generated.rs"),
+            rustfmt(gen_registry(&algos))?,
+        ),
+        (
+            r.join("crates/nextssl-registry/Cargo.toml"),
+            gen_registry_cargo(&algos)?,
+        ),
+        (
+            r.join("crates/nextssl-root/Cargo.toml"),
+            gen_root_cargo(&algos)?,
+        ),
+        (
+            r.join("crates/nextssl-ffi/Cargo.toml"),
+            gen_ffi_cargo(&algos)?,
+        ),
+        (
+            r.join("crates/nextssl-root/src/generated.rs"),
+            rustfmt(rootgen::gen_root(&algos, &root_lib)?)?,
+        ),
+    ];
+    for (p, content) in &outputs {
+        std::fs::write(p, content).map_err(|e| format!("{}: {e}", p.display()))?;
+    }
+    println!(
+        "{} of {} algorithms kept ({list})",
+        algos.len(),
+        known.len()
+    );
+    Ok(())
+}
+
 fn run_gen(check: bool) -> Res<()> {
     let algos = load()?;
     let r = root();
@@ -1049,12 +1106,18 @@ fn run_gen(check: bool) -> Res<()> {
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let res = match args.first().map(String::as_str) {
-        Some("gen") => run_gen(args.iter().any(|a| a == "--check")),
+        Some("gen") => match args.iter().position(|a| a == "--only") {
+            Some(i) => match args.get(i + 1) {
+                Some(list) => run_gen_only(list),
+                None => Err("gen --only needs a file of algorithm ids".into()),
+            },
+            None => run_gen(args.iter().any(|a| a == "--check")),
+        },
         Some("check-symbols") => symbols::run(),
         Some("build-link") => buildlink::run(args.iter().any(|a| a == "--check")),
         Some("new") => scaffold::run(&args[1..]),
         _ => Err(
-            "usage: cargo xtask gen [--check] | check-symbols | build-link [--check] | new <category>/<family>/<id> ..."
+            "usage: cargo xtask gen [--check | --only FILE] | check-symbols | build-link [--check] | new <category>/<family>/<id> ..."
                 .to_string(),
         ),
     };

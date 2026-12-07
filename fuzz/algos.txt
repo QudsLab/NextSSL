@@ -1,0 +1,28 @@
+# Algorithms the fuzz build links (tools: `cargo xtask gen --only fuzz/algos.txt`, run by docker/test.sh
+# for fuzz-smoke inside its container only; the committed generated files keep the whole catalog).
+# The fuzz targets reach no other algorithm: every id they or the safe API name, plus ff70, which
+# nextssl-root uses directly. An id named here that is not registered fails the generator.
+aes-128-gcm
+aes-256-gcm
+argon2id
+base64
+blake2b-512
+blake3
+blake3-mac
+chacha20-poly1305
+crc32
+ed25519
+ff70
+hkdf-sha256
+hmac
+hmac-drbg-sha256
+md5
+ml-dsa-65
+ml-kem-768
+os-entropy
+poly1305
+sha256
+sha3-256
+spake2-ed25519
+x25519
+xchacha20-poly1305

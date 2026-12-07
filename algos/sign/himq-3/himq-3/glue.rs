@@ -43,7 +43,9 @@ mod ffi {
             sm: *const u8,
             smlen: core::ffi::c_ulonglong,
             pk: *const u8,
-        );
+            // sign.h declares int; the definition returns nothing, so the value is never read. The
+            // declared type still has to match: a different signature traps on wasm32.
+        ) -> c_int;
         #[link_name = "nextssl__himq_3__rng_set"]
         pub fn rng_set(f: Option<FillFn>, ctx: *mut c_void);
         #[link_name = "nextssl__himq_3__rng_failed"]
@@ -189,7 +191,7 @@ impl Sign for S {
         // SAFETY: m is valid for MSG bytes, sig for N = 75 bytes (checked above), pk for PK bytes (checked above).
         #[allow(unsafe_code)]
         unsafe {
-            ffi::open(
+            let _ = ffi::open(
                 m.as_mut_ptr(),
                 &mut mlen,
                 sig.as_bytes().as_ptr(),

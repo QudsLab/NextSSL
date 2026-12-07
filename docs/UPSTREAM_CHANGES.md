@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1140 distinct, in 709 crates)
+## 1. Patches (1142 distinct, in 709 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -9823,6 +9823,19 @@ the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy 
 + ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
 ```
 
+### poly-add-then-truncate-prototype
+
+Crates: kcl-akcn-sec
+
+File: `upstream/*/Reference_Implementation/kem/AKCN-SEC/ref/polynomial.h` (1 occurrence(s))
+
+kem.c calls Poly_add_then_truncate() with no prototype in scope (implicit int, the definition is void); a mismatched call traps on wasm32
+
+```diff
+- void Poly_add(Polynomial * sum, const Polynomial * t);
++ void Poly_add(Polynomial * sum, const Polynomial * t); void Poly_add_then_truncate(Polynomial * sum, const Polynomial * p, unsigned int b);
+```
+
 ### okcn-rng-randombytes
 
 Crates: okcn-mlwe
@@ -9847,6 +9860,19 @@ the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy 
 ```diff
 - randombytes(unsigned char *x, unsigned long long xlen)
 + ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### poly-add-then-truncate-prototype
+
+Crates: okcn-sec
+
+File: `upstream/*/Reference_Implementation/kem/OKCN-SEC/ref/polynomial.h` (1 occurrence(s))
+
+kem.c calls Poly_add_then_truncate() with no prototype in scope (implicit int, the definition is void); a mismatched call traps on wasm32
+
+```diff
+- void Poly_add(Polynomial * sum, const Polynomial * t);
++ void Poly_add(Polynomial * sum, const Polynomial * t); void Poly_add_then_truncate(Polynomial * sum, const Polynomial * p, unsigned int b);
 ```
 
 ### lac-select-192

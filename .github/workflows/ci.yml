@@ -231,7 +231,6 @@ jobs:
           - { layer: asan, env: NEXTSSL_ASAN=1, part: '3', parts: '3' }
           - { layer: symbols, env: NEXTSSL_SYMBOLS=1, part: '', parts: '' }
           - { layer: miri, env: NEXTSSL_MIRI=1, part: '', parts: '' }
-          - { layer: fuzz-smoke, env: NEXTSSL_FUZZ_SECS=30, part: '', parts: '' }
     steps:
       # The catalog's release builds with sanitizers outgrow the runner's free disk (run 47370651978,
       # fuzz-smoke: "No space left on device"). Drop preinstalled SDKs no layer uses.
@@ -382,6 +381,103 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/ci_cache_gc.py --keep "$CACHE_VERSION-wasm-browser-$RUNKEY" --prefix "$CACHE_VERSION-wasm-browser-"
 
+  # fuzz-smoke in a job of its own, started right after guard (the docker layers wait for linux-x64).
+  # docker/test.sh builds the fuzz targets with only the algorithms they reach (fuzz/algos.txt); with
+  # the whole catalog the build alone took 2-5 h (run 47733652654: cancelled at 350 min). One job, so
+  # it saves its caches itself (no delta merge).
+  fuzz:
+    needs: guard
+    if: ${{ !cancelled() && needs.guard.result == 'success' }}
+    permissions:
+      contents: read
+      packages: read
+      actions: write
+    name: fuzz-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RUNKEY: ${{ github.run_id }}${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Layer cache reference
+        run: echo "BUILDCACHE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-buildcache:test" >> "$GITHUB_ENV"
+      - uses: docker/login-action@v4
+        continue-on-error: true
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build test image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile.test
+          tags: nextssl-test
+          load: true
+          cache-from: type=registry,ref=${{ env.BUILDCACHE }}
+      - name: Toolchain stage
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile.test
+          target: toolchain
+          tags: nextssl-toolchain
+          load: true
+          cache-from: type=registry,ref=${{ env.BUILDCACHE }}
+      - name: Toolchain fingerprint
+        run: |
+          fp=$(docker image inspect nextssl-toolchain --format '{{json .RootFS.Layers}}' | sha256sum | cut -c1-64)
+          echo "TOOLCHAIN_FP=$fp" >> "$GITHUB_ENV"
+      - name: Cache directories
+        run: |
+          mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results" test-report
+          touch "$RUNNER_TEMP/ccache-stamp"
+      - uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ${{ env.CACHE_VERSION }}-fuzz-min-${{ env.RUNKEY }}
+          restore-keys: ${{ env.CACHE_VERSION }}-fuzz-min-
+      - uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/results
+          key: results-v1-fuzz-min-${{ env.RUNKEY }}
+          restore-keys: results-v1-fuzz-min-
+      - name: Run fuzz-smoke
+        id: run
+        run: |
+          python3 tools/ci_test_report.py --out test-report --             docker run --rm -v "$PWD/test-report:/report" -e NEXTSSL_REPORT_DIR=/report             -v "$RUNNER_TEMP/ccache:/ccache" -e NEXTSSL_C_CACHE=/ccache             -v "$RUNNER_TEMP/results:/results" -e NEXTSSL_RESULT_CACHE=/results             -e NEXTSSL_IMAGE_ID="$TOOLCHAIN_FP"             -e NEXTSSL_SKIP_BASE=1 -e NEXTSSL_FUZZ_SECS=30 nextssl-test
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test-report-fuzz-smoke
+          path: test-report/
+          if-no-files-found: warn
+      - name: Prune the C library cache
+        if: always() && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results"
+          python3 tools/ccache_prune.py "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/ccache-stamp"
+      - uses: actions/cache/save@v6
+        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ${{ env.CACHE_VERSION }}-fuzz-min-${{ env.RUNKEY }}
+      - uses: actions/cache/save@v6
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        with:
+          path: ${{ runner.temp }}/results
+          key: results-v1-fuzz-min-${{ env.RUNKEY }}
+      - name: Drop the older fuzz cache entries
+        if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for k in "$CACHE_VERSION" results-v1; do
+            python3 tools/ci_cache_gc.py --keep "$k-fuzz-min-$RUNKEY" --prefix "$k-fuzz-min-"
+            python3 tools/ci_cache_gc.py --if-exists "$k-fuzz-min-$RUNKEY" --drop-prefix "$k-fuzz-smoke-"
+          done
+
   # Folds the parts' deltas into one merged entry per docker layer (see platform.yml cache-merge).
   docker-cache-merge:
     name: cache merge ${{ matrix.layer }}
@@ -397,7 +493,6 @@ jobs:
           - { layer: asan, parts: '1 2 3' }
           - { layer: symbols, parts: '' }
           - { layer: miri, parts: '' }
-          - { layer: fuzz-smoke, parts: '' }
     env:
       RUNKEY: ${{ github.run_id }}${{ github.run_attempt }}
     steps:
@@ -482,7 +577,7 @@ jobs:
   # release.toml says stage = "pre-release" (tools/ci_release.sh).
   release:
     name: release
-    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, windows-x64, windows-arm64, macos-arm64, docker, release-build-wasm]
+    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, windows-x64, windows-arm64, macos-arm64, docker, fuzz, release-build-wasm]
     if: needs.guard.outputs.release == 'true'
     runs-on: ubuntu-latest
     permissions:

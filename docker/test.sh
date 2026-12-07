@@ -101,7 +101,14 @@ if { [ "${NEXTSSL_FUZZ_BUILD:-0}" = "1" ] || [ -n "${NEXTSSL_FUZZ_SECS:-}" ]; } 
 fi
 if [ "${NEXTSSL_FUZZ_BUILD:-0}" = "1" ] || [ -n "${NEXTSSL_FUZZ_SECS:-}" ]; then
   FUZZ_RAN=1
-  (cd fuzz && cargo +nightly fuzz build)
+  # The fuzz targets reach about 20 algorithms (fuzz/algos.txt); linking the whole catalog in
+  # release made the build 2-5 h (run 47733652654: cancelled at 350 min). The generated tables are
+  # cut to that list for the build only and written back in full afterwards, also on failure.
+  cargo xtask gen --only fuzz/algos.txt
+  FUZZ_RC=0
+  (cd fuzz && cargo +nightly fuzz build) || FUZZ_RC=$?
+  cargo xtask gen > /dev/null
+  [ "$FUZZ_RC" = 0 ] || exit "$FUZZ_RC"
 fi
 if [ -n "${NEXTSSL_FUZZ_SECS:-}" ]; then
   mkdir -p /tmp/fuzzlogs

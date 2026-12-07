@@ -5,3 +5,10 @@ file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/rng.c
 count: 1
 find: randombytes(unsigned char *x, unsigned long long xlen)
 replace: ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+
+patch: poly-add-then-truncate-prototype
+why: kem.c calls Poly_add_then_truncate() with no prototype in scope (implicit int, the definition is void); a mismatched call traps on wasm32
+file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-SEC/ref/polynomial.h
+count: 1
+find: void Poly_add(Polynomial * sum, const Polynomial * t);
+replace: void Poly_add(Polynomial * sum, const Polynomial * t); void Poly_add_then_truncate(Polynomial * sum, const Polynomial * p, unsigned int b);

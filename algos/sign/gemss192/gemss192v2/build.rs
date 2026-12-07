@@ -58,6 +58,12 @@ const PREFIX: &str = "nextssl__gemss192v2__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // cl.exe builds a signer whose signatures do not verify (CI windows-x64 and windows-arm64, every
+    // gemss/bluegemss/redgemss v2 crate); clang-cl compiles the same sources as GCC and clang do on the
+    // other targets (same ABI and object format, linked by link.exe).
+    if b.get_compiler().is_like_msvc() {
+        b.compiler(clang_cl());
+    }
     // Plain `char` is unsigned on Linux ARM but signed on x86, Windows, Apple and wasm, where the
     // upstreams were written and tested; make it signed everywhere (identical code on those targets).
     if !b.get_compiler().is_like_msvc() {
@@ -81,7 +87,8 @@ fn base() -> cc::Build {
     // `__attribute__` (GNU annotations carry no semantics for the portable C; cl.exe cannot take a function-like macro with /D).
     let mut pre = String::from("");
     let msvc = b.get_compiler().is_like_msvc();
-    if msvc {
+    // cl.exe only: clang-cl understands GNU attributes (its own headers need them).
+    if msvc && !b.get_compiler().is_like_clang_cl() {
         pre.push_str("#define __attribute__(x)\n");
     }
     if !pre.is_empty() {
@@ -248,6 +255,29 @@ fn main() {
         println!("cargo:rerun-if-changed=shim.c");
     }
     println!("cargo:rerun-if-changed=build.rs");
+}
+
+/// clang-cl for MSVC targets: `NEXTSSL_CLANG_CL`, then PATH, then the LLVM installer's default
+/// directory. There is no fallback to cl.exe (its build of this upstream signs wrongly).
+fn clang_cl() -> PathBuf {
+    println!("cargo:rerun-if-env-changed=NEXTSSL_CLANG_CL");
+    if let Some(p) = std::env::var_os("NEXTSSL_CLANG_CL") {
+        return PathBuf::from(p);
+    }
+    let mut dirs: Vec<PathBuf> = std::env::var_os("PATH")
+        .map(|p| std::env::split_paths(&p).collect())
+        .unwrap_or_default();
+    dirs.push(PathBuf::from(r"C:\Program Files\LLVM\bin"));
+    for d in dirs {
+        let c = d.join("clang-cl.exe");
+        if c.is_file() {
+            return c;
+        }
+    }
+    panic!(
+        "this algorithm's C upstream needs clang-cl on MSVC targets (cl.exe builds a wrong signer): \
+         install LLVM or set NEXTSSL_CLANG_CL to clang-cl.exe"
+    );
 }
 
 // BEGIN SHARED LINK (cargo xtask build-link)

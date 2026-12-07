@@ -25,17 +25,17 @@ mod ffi {
         #[link_name = "nextssl__mqom3cat3gf16fastot__crypto_sign_signature"]
         pub fn sign(
             sig: *mut u8,
-            siglen: *mut usize,
+            siglen: *mut core::ffi::c_ulonglong,
             m: *const u8,
-            mlen: usize,
+            mlen: core::ffi::c_ulonglong,
             sk: *const u8,
         ) -> c_int;
         #[link_name = "nextssl__mqom3cat3gf16fastot__crypto_sign_verify"]
         pub fn verify(
             sig: *const u8,
-            siglen: usize,
+            siglen: core::ffi::c_ulonglong,
             m: *const u8,
-            mlen: usize,
+            mlen: core::ffi::c_ulonglong,
             pk: *const u8,
         ) -> c_int;
         #[link_name = "nextssl__mqom3cat3gf16fastot__rng_set"]
@@ -143,7 +143,8 @@ impl Sign for S {
             return Err(len_err("sk", sk.len(), SK, SK));
         }
         let mut sig = vec![0u8; SIG_MAX];
-        let mut siglen: usize = 0;
+        // api.h: unsigned long long lengths (not size_t: 4 bytes on wasm32).
+        let mut siglen: core::ffi::c_ulonglong = 0;
         // SAFETY: sig is valid for SIG_MAX bytes (the upstream maximum), msg/sk for their lengths.
         #[allow(unsafe_code)]
         let rc = with_rng(rng, || unsafe {
@@ -151,10 +152,11 @@ impl Sign for S {
                 sig.as_mut_ptr(),
                 &mut siglen,
                 msg.as_ptr(),
-                msg.len(),
+                msg.len() as core::ffi::c_ulonglong,
                 sk.as_bytes().as_ptr(),
             )
         })?;
+        let siglen = usize::try_from(siglen).unwrap_or(usize::MAX);
         if rc != 0 || !(SIG_MIN..=SIG_MAX).contains(&siglen) {
             return Err(Error::Backend("signing failed"));
         }
@@ -177,9 +179,9 @@ impl Sign for S {
         let rc = unsafe {
             ffi::verify(
                 sig.as_bytes().as_ptr(),
-                sig.len(),
+                sig.len() as core::ffi::c_ulonglong,
                 msg.as_ptr(),
-                msg.len(),
+                msg.len() as core::ffi::c_ulonglong,
                 pk.as_bytes().as_ptr(),
             )
         };
