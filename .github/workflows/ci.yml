@@ -332,11 +332,15 @@ jobs:
           echo "CKEY=${{ matrix.layer }}-${{ matrix.part }}" >> "$GITHUB_ENV"
           echo "RUNKEY=${{ github.run_id }}${{ github.run_attempt }}" >> "$GITHUB_ENV"
       - name: C library and object caches (ghcr)
+        # Hard limit on top of --max-seconds (a pull Python cannot stop ends here and counts as a miss;
+        # windows-x64 sat 35+ min in a pull, CI run 47935183812).
+        timeout-minutes: 12
+        continue-on-error: true
         id: ghcr
         run: |
           mkdir -p "$RUNNER_TEMP/sccache"
-          python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
-          python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 300
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 300
       - uses: actions/cache/restore@v6
         id: restore-ccache
         if: steps.ghcr.outputs.ccache != 'true'
@@ -368,6 +372,10 @@ jobs:
       # Failsafe: the results this job recorded in its last run, stored by the job itself (also when that run
       # failed, was cancelled or timed out, so its merge job never ran). Every recorded pass is kept.
       - name: Result cache of this job (ghcr)
+        # Hard limit on top of --max-seconds (a pull Python cannot stop ends here and counts as a miss;
+        # windows-x64 sat 35+ min in a pull, CI run 47935183812).
+        timeout-minutes: 4
+        continue-on-error: true
         run: python3 tools/ci_ghcr_cache.py pull "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP" --max-seconds 120
       - name: Result cache snapshot
         run: python3 tools/ci_cache_merge.py snapshot "$RUNNER_TEMP/results" "$RUNNER_TEMP/results-restored.txt"
@@ -377,9 +385,17 @@ jobs:
       # the image's COPY layer can come from the registry cache of an older commit with the same content
       # but older file times, which would make cargo trust outputs built from other content.
       - name: Build directory (ghcr)
+        # Hard limit on top of --max-seconds (a pull Python cannot stop ends here and counts as a miss;
+        # windows-x64 sat 35+ min in a pull, CI run 47935183812).
+        id: ghcr-target
+        timeout-minutes: 8
+        continue-on-error: true
+        run: python3 tools/ci_ghcr_cache.py pull "$GHCR:target-$CKEY" "$RUNNER_TEMP/target" --work "$RUNNER_TEMP" --max-seconds 360
+      - name: Build directory mtimes
         run: |
           T="$RUNNER_TEMP/target"
-          python3 tools/ci_ghcr_cache.py pull "$GHCR:target-$CKEY" "$T" --work "$RUNNER_TEMP"
+          # a pull stopped by the step limit may have left a half-unpacked directory: moved aside
+          if [ "${{ steps.ghcr-target.outcome }}" = failure ] && [ -d "$T" ]; then mv "$T" "$T.stopped.$$"; fi
           mkdir -p "$T/t" "$T/asan" "$T/miri"
           python3 tools/ci_ghcr_cache.py mtimes-restore "$T"
           python3 tools/ci_ghcr_cache.py mtimes-save "$T"
@@ -547,7 +563,7 @@ jobs:
         run: |
           echo "GHCR=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-cache" >> "$GITHUB_ENV"
           echo "$GH_TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
-          python3 tools/ci_ghcr_cache.py pull "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-cache:sccache-fuzz" "$RUNNER_TEMP/sccache" --work "$RUNNER_TEMP"
+          python3 tools/ci_ghcr_cache.py pull "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-cache:sccache-fuzz" "$RUNNER_TEMP/sccache" --work "$RUNNER_TEMP" --max-seconds 300
       - uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/ccache
@@ -650,8 +666,8 @@ jobs:
         id: ghcr
         if: github.event_name == 'push'
         run: |
-          python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
-          python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 300
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 300
       - uses: actions/cache/restore@v6
         if: github.event_name == 'push' && steps.ghcr.outputs.ccache != 'true'
         with:

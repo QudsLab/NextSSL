@@ -207,8 +207,17 @@ jobs:
           fi
       - name: Object cache (ghcr)
         id: ghcr-sccache
+        # Hard limit on top of --max-seconds: a pull stuck where Python cannot stop it (windows-x64 sat 35+ min
+        # in the object cache pull, CI run 47935183812) ends here and counts as a miss; the next step moves a
+        # half-unpacked directory aside.
+        timeout-minutes: 7
+        continue-on-error: true
         shell: bash
         run: python tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output hit --work "$RUNNER_TEMP" --max-seconds 300
+      - name: Object cache (discard a stopped pull)
+        if: steps.ghcr-sccache.outcome == 'failure'
+        shell: bash
+        run: if [ -d "$RUNNER_TEMP/sccache" ]; then mv "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/sccache.stopped.$$"; fi; mkdir -p "$RUNNER_TEMP/sccache"
       - uses: actions/cache/restore@v6
         id: restore-sccache
         if: runner.os != 'Windows' && steps.ghcr-sccache.outputs.hit != 'true'
@@ -226,8 +235,17 @@ jobs:
           echo "NEXTSSL_C_CACHE=$RUNNER_TEMP/ccache" >> "$GITHUB_ENV"
       - name: C library cache (ghcr)
         id: ghcr-ccache
+        # Hard limit on top of --max-seconds: a pull stuck where Python cannot stop it (windows-x64 sat 35+ min
+        # in the object cache pull, CI run 47935183812) ends here and counts as a miss; the next step moves a
+        # half-unpacked directory aside.
+        timeout-minutes: 7
+        continue-on-error: true
         shell: bash
         run: python tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output hit --work "$RUNNER_TEMP" --max-seconds 300
+      - name: C library cache (discard a stopped pull)
+        if: steps.ghcr-ccache.outcome == 'failure'
+        shell: bash
+        run: if [ -d "$RUNNER_TEMP/ccache" ]; then mv "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/ccache.stopped.$$"; fi; mkdir -p "$RUNNER_TEMP/ccache"
       - uses: actions/cache/restore@v6
         id: restore-ccache
         if: steps.ghcr-ccache.outputs.hit != 'true'
@@ -255,8 +273,20 @@ jobs:
       # Failsafe: the results this job recorded in its last run, stored by the job itself (also when that run
       # failed, was cancelled or timed out, so its merge job never ran). Every recorded pass is kept.
       - name: Result cache of this job (ghcr)
+        id: ghcr-results
+        # Hard limit on top of --max-seconds: a pull stuck where Python cannot stop it (windows-x64 sat 35+ min
+        # in the object cache pull, CI run 47935183812) ends here and counts as a miss; the next step moves a
+        # half-unpacked directory aside.
+        timeout-minutes: 4
+        continue-on-error: true
         shell: bash
         run: python tools/ci_ghcr_cache.py pull "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP" --max-seconds 120
+      # The result directory already holds the Actions cache restore, so this pull unpacks next to it and
+      # moves in only when complete: a stopped pull leaves just its stage directory, removed here.
+      - name: Result cache (discard a stopped pull)
+        if: steps.ghcr-results.outcome == 'failure'
+        shell: bash
+        run: if [ -d "$RUNNER_TEMP/results.ghcr-stage" ]; then mv "$RUNNER_TEMP/results.ghcr-stage" "$RUNNER_TEMP/results.stopped.$$"; fi
       - name: Result cache snapshot
         shell: bash
         run: python tools/ci_cache_merge.py snapshot "$RUNNER_TEMP/results" "$RUNNER_TEMP/results-restored.txt"
@@ -265,9 +295,21 @@ jobs:
       # mtime they had in that build, so cargo rebuilds only what a changed file reaches. The mtimes the
       # build sees are saved into target/ and travel with it.
       - name: Build directory (ghcr)
+        id: ghcr-target
+        # Hard limit on top of --max-seconds: a pull stuck where Python cannot stop it (windows-x64 sat 35+ min
+        # in the object cache pull, CI run 47935183812) ends here and counts as a miss; the next step moves a
+        # half-unpacked directory aside.
+        timeout-minutes: 8
+        continue-on-error: true
+        shell: bash
+        run: python tools/ci_ghcr_cache.py pull "$GHCR:target-$CKEY" target --work "$RUNNER_TEMP" --max-seconds 360
+      - name: Build directory (discard a stopped pull)
+        if: steps.ghcr-target.outcome == 'failure'
+        shell: bash
+        run: if [ -d "target" ]; then mv "target" "target.stopped.$$"; fi; mkdir -p "target"
+      - name: Build directory mtimes
         shell: bash
         run: |
-          python tools/ci_ghcr_cache.py pull "$GHCR:target-$CKEY" target --work "$RUNNER_TEMP" --max-seconds 360
           python tools/ci_ghcr_cache.py mtimes-restore target
           python tools/ci_ghcr_cache.py mtimes-save target
           touch "$RUNNER_TEMP/target-stamp"

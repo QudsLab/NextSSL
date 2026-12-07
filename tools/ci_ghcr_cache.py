@@ -212,6 +212,19 @@ def registry_get(url, token, accept=None):
 # Time limit of one pull (--max-seconds): past it the pull is a miss, so a slow runner (windows-arm64 took
 # 14+ min on a target/ restore in run 47835345055) builds instead of waiting.
 PULL_DEADLINE = [float('inf')]
+CHILDREN = []  # zstd processes of this pull: killed when it ends, also on a time limit
+
+
+def kill_tree(proc):
+    """Kills PROC and its children without waiting on their pipes (taskkill /T on Windows)."""
+    try:
+        if os.name == 'nt':
+            subprocess.run(['taskkill', '/T', '/F', '/PID', str(proc.pid)], stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL, timeout=30)
+        else:
+            proc.kill()
+    except (OSError, subprocess.SubprocessError):
+        pass
 
 
 def over_deadline():
@@ -249,14 +262,23 @@ def fetch_parts(ref, work):
     """Parts of REF in `work`; returns an error text, or None when they are there."""
     if have('oras'):
         left = PULL_DEADLINE[0] - time.time()
-        try:
-            r = subprocess.run(['oras', 'pull', '--concurrency', '8', '-o', work, ref], capture_output=True, text=True,
-                               timeout=None if left == float('inf') else max(left, 1))
-        except subprocess.TimeoutExpired:
-            return 'time limit of the pull reached while downloading'
-        if r.returncode != 0:
-            msg = (r.stderr or r.stdout).strip().splitlines()
-            return msg[-1] if msg else f'oras exit {r.returncode}'
+        # Output goes to a file, not a pipe: on Windows subprocess.run(timeout=) kills oras but then waits
+        # for the pipes to close, which a stuck transfer can hold open (windows-x64 sat 35+ min in this
+        # step, CI run 47935183812). On the deadline the whole process tree is killed and not waited on.
+        log_path = os.path.join(work, 'oras.log')
+        with open(log_path, 'w+', encoding='utf-8', errors='replace') as out:
+            proc = subprocess.Popen(['oras', 'pull', '--concurrency', '8', '-o', work, ref],
+                                    stdout=out, stderr=subprocess.STDOUT)
+            try:
+                rc = proc.wait(timeout=None if left == float('inf') else max(left, 1))
+            except subprocess.TimeoutExpired:
+                kill_tree(proc)
+                return 'time limit of the pull reached while downloading'
+            out.seek(0)
+            msg = out.read().strip().splitlines()
+        os.remove(log_path)
+        if rc != 0:
+            return msg[-1] if msg else f'oras exit {rc}'
         return None
     try:
         http_fetch(ref, work)
@@ -270,6 +292,7 @@ def zstd_reader(paths):
     if have('zstd'):
         import threading
         proc = subprocess.Popen(['zstd', '-q', '-d', '-c'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        CHILDREN.append(proc)
 
         def feed():
             try:
@@ -400,10 +423,19 @@ def cmd_pull(a):
     dest = a.dir if direct else stage
 
     def miss(why, value='false'):
+        for c in CHILDREN:
+            kill_tree(c)
         if direct:
-            for e in os.listdir(a.dir):
-                p = os.path.join(a.dir, e)
-                shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else os.remove(p)
+            # A rename is one call; deleting a half-unpacked 100k-file tree file by file took minutes on
+            # Windows runners. The renamed copy is left to the runner's cleanup.
+            aside = f'{os.path.normpath(a.dir)}.miss-{os.getpid()}'
+            try:
+                os.rename(a.dir, aside)
+                os.makedirs(a.dir, exist_ok=True)
+            except OSError:
+                for e in os.listdir(a.dir):
+                    p = os.path.join(a.dir, e)
+                    shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else os.remove(p)
         log(f'miss: {a.ref} ({why})')
         set_output(a.output, value)
         return 0
