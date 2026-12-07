@@ -508,6 +508,10 @@ jobs:
       - name: Merged caches (ghcr)
         id: ghcr
         if: github.event_name == 'push'
+        # Hard limit on top of --max-seconds (windows-x64 merge hung here past it, CI run 47935183812):
+        # stopped here, both caches count as a timeout and are not pushed.
+        timeout-minutes: 22
+        continue-on-error: true
         shell: bash
         run: |
           # 10 min each at most; a pull that runs out of time sets "timeout" and that cache is not pushed
@@ -554,10 +558,11 @@ jobs:
         if: github.event_name == 'push'
         shell: bash
         run: |
-          if [ "${{ steps.ghcr.outputs.ccache }}" != timeout ]; then
+          # a pull stopped by the step limit (outcome failure) leaves no base: the registry keeps its copy
+          if [ "${{ steps.ghcr.outcome }}" != failure ] && [ "${{ steps.ghcr.outputs.ccache }}" != timeout ]; then
             python tools/ci_ghcr_cache.py push "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
           fi
-          if [ "${{ steps.ghcr.outputs.sccache }}" != timeout ]; then
+          if [ "${{ steps.ghcr.outcome }}" != failure ] && [ "${{ steps.ghcr.outputs.sccache }}" != timeout ]; then
             python tools/ci_ghcr_cache.py push "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
           fi
       - uses: actions/cache/save@v6

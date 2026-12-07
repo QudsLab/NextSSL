@@ -665,6 +665,9 @@ jobs:
       - name: Merged caches (ghcr)
         id: ghcr
         if: github.event_name == 'push'
+        # Hard limit on top of --max-seconds; stopped here, nothing is pushed (see the store step).
+        timeout-minutes: 12
+        continue-on-error: true
         run: |
           python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 300
           python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 300
@@ -697,8 +700,15 @@ jobs:
         id: push
         if: github.event_name == 'push'
         run: |
-          python3 tools/ci_ghcr_cache.py push "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
-          python3 tools/ci_ghcr_cache.py push "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
+          # A pull that ran out of time ("timeout", or the step limit) restored no base: pushing would replace
+          # the registry's full cache with this run's delta alone, so the registry keeps its copy (the docker
+          # layers' caches never grew past one run's build for this reason).
+          if [ "${{ steps.ghcr.outcome }}" != failure ] && [ "${{ steps.ghcr.outputs.ccache }}" != timeout ]; then
+            python3 tools/ci_ghcr_cache.py push "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
+          fi
+          if [ "${{ steps.ghcr.outcome }}" != failure ] && [ "${{ steps.ghcr.outputs.sccache }}" != timeout ]; then
+            python3 tools/ci_ghcr_cache.py push "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
+          fi
           # A copy of the result cache for the owner's PC (tools/fasttest.py --pull-ci); CI reads the Actions entry.
           python3 tools/ci_ghcr_cache.py push "$GHCR:results-${{ matrix.layer }}" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP"
       - uses: actions/cache/save@v6
