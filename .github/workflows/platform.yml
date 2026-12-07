@@ -126,6 +126,14 @@ jobs:
             sudo fallocate -l 16G /swapfile-ci && sudo chmod 600 /swapfile-ci && sudo mkswap /swapfile-ci && sudo swapon /swapfile-ci
             free -m
           fi
+      # Windows: no virus scan of the checkout, the caches and cargo's directories (every unpacked cache
+      # file and every compiler output was scanned: run 47835345055 spent 10+ min restoring the object
+      # cache on windows-x64). Ephemeral runner; only these paths are excluded.
+      - name: Scan exclusions (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        continue-on-error: true
+        run: Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE, $env:RUNNER_TEMP, "$env:USERPROFILE\.cargo", "$env:USERPROFILE\.rustup"
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy

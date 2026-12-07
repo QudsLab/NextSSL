@@ -374,8 +374,18 @@ def cmd_pull(a):
     # entry in DIR (a C library manifest without its library, a target/ without its mtimes).
     stage = os.path.normpath(a.dir) + '.ghcr-stage'
     shutil.rmtree(stage, ignore_errors=True)
+    # An empty DIR (every CI restore) is unpacked into directly: one write per file instead of two
+    # (Windows runners: about 3 ms per file, so the move doubled a 100k-file restore). A failure empties
+    # it again, so half an entry is never left behind either way.
+    with os.scandir(a.dir) as it:
+        direct = next(it, None) is None
+    dest = a.dir if direct else stage
 
     def miss(why):
+        if direct:
+            for e in os.listdir(a.dir):
+                p = os.path.join(a.dir, e)
+                shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else os.remove(p)
         log(f'miss: {a.ref} ({why})')
         set_output(a.output, 'false')
         return 0
@@ -398,11 +408,11 @@ def cmd_pull(a):
             for m in tar:
                 if not m.isfile() or m.name.startswith('/') or '..' in m.name.split('/'):
                     continue
-                tar.extract(m, stage, set_attrs=True, filter='fully_trusted')
+                tar.extract(m, dest, set_attrs=True, filter='fully_trusted')
                 n += 1
         if not done():
             return miss('zstd failed while unpacking')
-        for dirpath, _, names in os.walk(stage):
+        for dirpath, _, names in (() if direct else os.walk(stage)):
             rel = os.path.relpath(dirpath, stage)
             dst = os.path.normpath(os.path.join(a.dir, rel))
             os.makedirs(dst, exist_ok=True)
