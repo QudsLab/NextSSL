@@ -946,8 +946,7 @@
       "params": {},
       "kat": {
         "files": [
-          "kat/kat.json",
-          "kat/verified.test-vectors"
+          "kat/kat.json"
         ]
       },
       "dir": "stream/achterbahn/achterbahn-128",
@@ -993,8 +992,7 @@
       "params": {},
       "kat": {
         "files": [
-          "kat/kat.json",
-          "kat/verified.test-vectors"
+          "kat/kat.json"
         ]
       },
       "dir": "stream/achterbahn/achterbahn-80",
@@ -45544,8 +45542,7 @@
       "params": {},
       "kat": {
         "files": [
-          "kat/kat.json",
-          "kat/Edon80TestVectors.txt"
+          "kat/kat.json"
         ]
       },
       "dir": "stream/edon80/edon80",
@@ -45590,8 +45587,7 @@
       "params": {},
       "kat": {
         "files": [
-          "kat/kat.json",
-          "kat/Edon80TestVectors.txt"
+          "kat/kat.json"
         ]
       },
       "dir": "stream/edon80/edon80-p3source",
@@ -117934,8 +117930,7 @@
       "params": {},
       "kat": {
         "files": [
-          "kat/kat.json",
-          "kat/MICKEY128_2 test vectors.txt"
+          "kat/kat.json"
         ]
       },
       "dir": "stream/mickey/mickey-128-v2",
@@ -117977,8 +117972,7 @@
       "params": {},
       "kat": {
         "files": [
-          "kat/kat.json",
-          "kat/MICKEY2 test vectors.txt"
+          "kat/kat.json"
         ]
       },
       "dir": "stream/mickey/mickey-v2-80",

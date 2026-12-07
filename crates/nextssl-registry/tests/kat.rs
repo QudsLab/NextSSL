@@ -57,6 +57,27 @@ const TALL_LMS: &[&str] = &[
     "m24-h15-", "m24-h20-", "m24-h25-", "m32-h15-", "m32-h20-", "m32-h25-",
 ];
 
+/// Key generation alone outlasts the 900 s per-algorithm limit on every CI runner (CI run 47733652654,
+/// linux-x64 and macOS: reported as hangs in every run, so they cost 900 s of a worker each time and
+/// never pass). LMS/HSS: the whole tree (2^20 or 2^25 leaves, or two 2^15 trees of w=8 chains) is
+/// hashed at key generation. gui-448, gravitysphincsl, less-5*: their own crate tests run the same
+/// keygen/sign/verify round trip with a 1800 s limit (ci.yml SLOW list). These instantiate, check
+/// sizes and replay published vectors here; the behaviour smoke is left out.
+const SMOKE_TOO_SLOW: &[&str] = &[
+    "lms-sha256-h20-w2",
+    "lms-sha256-h20-w4",
+    "lms-sha256-h20-w8",
+    "lms-sha256-h25-w1",
+    "lms-sha256-h25-w2",
+    "lms-sha256-h25-w4",
+    "lms-sha256-h25-w8",
+    "hss-sha256-h15-h15-w8",
+    "gui-448",
+    "gravitysphincsl",
+    "less-5s-r1",
+    "less-5b-r1",
+];
+
 /// Signature schemes whose reference prover needs more memory than a CI runner has (preon256*: over 13 GB measured,
 /// see their glue tests). They instantiate, check sizes and run their own keygen test; the sign smoke is left out.
 const HUGE_MEMORY: &[&str] = &["preon256a", "preon256b", "preon256c"];
@@ -117,6 +138,26 @@ fn done() -> &'static BTreeSet<String> {
     DONE.get_or_init(|| match std::env::var("KAT_DONE_FILE") {
         Ok(p) if !p.is_empty() => std::fs::read_to_string(&p)
             .unwrap_or_else(|e| panic!("KAT_DONE_FILE {p}: {e}"))
+            .lines()
+            .map(str::trim)
+            .filter(|l| !l.is_empty())
+            .map(str::to_string)
+            .collect(),
+        _ => BTreeSet::new(),
+    })
+}
+
+/// Algorithms whose smoke run (the `..._partN` tests) passed before with bit for bit the same inputs
+/// (tools/testrun.py, per-algorithm smoke cache): testrun writes their ids, one per line, to the file
+/// named by KAT_SMOKE_DONE_FILE. They are left out of the smoke parts only; the KAT replay and every
+/// other test still run them. Each smoke pass prints `[smoke-ok] <id>`, so testrun records it even when
+/// another algorithm of the same part fails, hangs or crashes the process. Unset = none; a named file
+/// that cannot be read is an error.
+fn smoke_done() -> &'static BTreeSet<String> {
+    static DONE: std::sync::OnceLock<BTreeSet<String>> = std::sync::OnceLock::new();
+    DONE.get_or_init(|| match std::env::var("KAT_SMOKE_DONE_FILE") {
+        Ok(p) if !p.is_empty() => std::fs::read_to_string(&p)
+            .unwrap_or_else(|e| panic!("KAT_SMOKE_DONE_FILE {p}: {e}"))
             .lines()
             .map(str::trim)
             .filter(|l| !l.is_empty())
@@ -416,6 +457,13 @@ fn cpa_kem(id: &str) -> bool {
             // CFPKM: rounding-based KEM, crypto_kem_dec only decodes (no re-encryption)
             "cfpkm128-r1",
             "cfpkm182-r1",
+            // Ouroboros-R: crypto_kem_dec recovers the error support and hashes it (no re-encryption);
+            // the rank decoder can absorb a flipped bit (CI run 47733652654: same secret came out)
+            "ouroboros-r-128-r1",
+            "ouroboros-r-192-r1",
+            "ouroboros-r-256-r1",
+            // Ding key exchange: reconciliation (signal) decapsulation only, no re-encryption
+            "ding-key-exchange-r1",
         ]
         .contains(&id)
 }
@@ -1415,6 +1463,13 @@ fn check_one(a: &'static AlgoInfo) {
     if NO_KEYGEN.contains(&a.id) {
         return;
     }
+    if SMOKE_TOO_SLOW.contains(&a.id) {
+        println!(
+            "smoke skipped (key generation outlasts the CI limit) {}",
+            a.id
+        );
+        return;
+    }
     if HUGE_MEMORY.contains(&a.id) {
         println!("smoke skipped (needs more than 13 GB RAM) {}", a.id);
         return;
@@ -1532,7 +1587,9 @@ fn smoke_part(part: usize) {
         .enumerate()
         .filter(|(i, _)| i % SMOKE_PARTS == part)
         .map(|(_, a)| a)
-        .filter(|a| !skip.split(',').any(|s| s == a.id) && selected(a.id))
+        .filter(|a| {
+            !skip.split(',').any(|s| s == a.id) && selected(a.id) && !smoke_done().contains(a.id)
+        })
         .collect();
     // One algorithm per worker, each with its own timeout; part_jobs() at once.
     let run = |a: &'static AlgoInfo| -> Result<(), String> {
@@ -1552,6 +1609,8 @@ fn smoke_part(part: usize) {
         let r = match wait_reporting(&rx, a.id) {
             Some(Ok(())) => {
                 join_worker(h);
+                // Read by tools/testrun.py (per-algorithm smoke cache, see `smoke_done`).
+                println!("[smoke-ok] {}", a.id);
                 Ok(())
             }
             Some(Err(m)) => {

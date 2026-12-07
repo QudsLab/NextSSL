@@ -12,7 +12,7 @@ upstream  = { url = "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.or
 # Edon80 phase-3 fixed package; ECRYPT_init is declared but not defined by the package, so shim.c omits that call. Package p3ciphers_edon80_edon80_p3Fixed_source.zip, directory p3ciphers_edon80_edon80_p3Fixed_source, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
 # Key 80 bits, IV 64 bits. 12 vectors from Edon80TestVectors.txt (designers' own file).
 [kat]
-files = ["kat/kat.json", "kat/Edon80TestVectors.txt"]
+files = ["kat/kat.json"]  # kat/Edon80TestVectors.txt: the raw eSTREAM vectors kat.json was taken from (its "source"), not JSON
 
 [sizes]
 key = 10

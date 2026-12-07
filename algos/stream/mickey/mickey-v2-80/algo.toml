@@ -12,7 +12,7 @@ upstream  = { url = "https://www.ecrypt.eu.org/stream/p3ciphers/mickey/mickey_p3
 # MICKEY 2.0 (80-bit key), 'faster' implementation; the package's bit-by-bit implementation is the same algorithm. Package p3ciphers_mickey_mickey_p3source.zip, directory p3ciphers_mickey_mickey_p3source/C code MICKEY 2 faster, verbatim C; entry ECRYPT_keysetup/ECRYPT_ivsetup/ECRYPT_encrypt_bytes via shim_apply.
 # Key 80 bits, IV 80 bits. 1 vectors from MICKEY2 test vectors.txt (designers' own file).
 [kat]
-files = ["kat/kat.json", "kat/MICKEY2 test vectors.txt"]
+files = ["kat/kat.json"]  # kat/MICKEY2 test vectors.txt: the raw eSTREAM vectors kat.json was taken from (its "source"), not JSON
 
 [sizes]
 key = 10

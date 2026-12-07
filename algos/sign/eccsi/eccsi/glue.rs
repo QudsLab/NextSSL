@@ -58,6 +58,8 @@ impl Sign for Impl {
             sk: Some(Len::fixed(SK)),
             sig: Some(Len::fixed(SIG)),
             ctx: Some(Len::range(0, ID_MAX)),
+            // no seed-defined key generation (algo.toml `seed = 0`, as keygen_from_seed below)
+            seed: Some(Len::fixed(0)),
             ..Sizes::NONE
         }
     }

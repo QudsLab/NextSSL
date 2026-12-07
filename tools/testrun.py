@@ -259,11 +259,11 @@ def frozen_digest(root, g):
 IN_CONTAINER = os.path.exists('/.dockerenv')
 KEY_ENV = re.compile(r'^(CC|CXX|AR|CFLAGS|CXXFLAGS|RUSTFLAGS|RUSTDOCFLAGS|CARGO_|RUST|NEXTSSL_|TARGET_|HOST_|'
                      r'SMOKE_|ASAN_|UBSAN_|LSAN_|MSAN_|MIRI|WASMTIME|ImageOS$|RUNNER_OS$|'
-                     r'RUNNER_ARCH$|MACOSX_|SDKROOT$|KAT_ONLY$|KAT_SKIP$|KAT_DONE_FILE$)')
+                     r'RUNNER_ARCH$|MACOSX_|SDKROOT$|KAT_ONLY$|KAT_SKIP$|KAT_DONE_FILE$|KAT_SMOKE_DONE_FILE$)')
 # KAT_ONLY / KAT_SKIP / KAT_DONE_FILE (crates/nextssl-registry/tests/kat.rs) leave algorithms out of the
 # catalog tests: a pass under them proves only a subset, so they are keyed, and the per-algorithm
 # cache is off while one is set (a subset pass would record every algorithm).
-KAT_SUBSET_ENV = ('KAT_ONLY', 'KAT_SKIP', 'KAT_DONE_FILE')
+KAT_SUBSET_ENV = ('KAT_ONLY', 'KAT_SKIP', 'KAT_DONE_FILE', 'KAT_SMOKE_DONE_FILE')
 KEY_ENV_SKIP = {'CARGO_HOME', 'CARGO_TARGET_DIR', 'RUSTUP_HOME', 'NEXTSSL_C_CACHE', 'NEXTSSL_REPORT_DIR',
                 'NEXTSSL_RESULT_CACHE', 'NEXTSSL_RESULT_CACHE_WRITE_ONLY', 'NEXTSSL_SHARD', 'CARGO_TERM_COLOR'}
 
@@ -431,6 +431,41 @@ def algo_done(cache_dir, crate, per):
     except (OSError, ValueError):
         return []
     return sorted(i for i, k in per.items() if rec.get(i) == k)
+
+
+# Per-algorithm smoke cache (owner rule 2026-12-07, CI run 47733652654): the catalog crate's whole-crate
+# record above is written only when every test of the crate passed, so while any algorithm fails all
+# 3395 were smoked again in every run (85-110 min of shard 1 on every platform). The smoke parts print
+# `[smoke-ok] <id>` for each algorithm that passed; those ids are recorded with their per-algorithm key
+# at once, whatever happens to the rest of the test, and left out of the smoke parts of later runs
+# (KAT_SMOKE_DONE_FILE, kat.rs). The KAT replay and the other catalog tests still run every algorithm.
+def smoke_cache_file(cache_dir, crate):
+    return os.path.join(cache_dir, crate + '.smoke.json')
+
+
+def smoke_record(cache_dir, crate):
+    try:
+        with open(smoke_cache_file(cache_dir, crate), encoding='utf-8') as f:
+            rec = json.load(f)
+        return rec if isinstance(rec, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def smoke_done(cache_dir, crate, per):
+    """Algorithm ids whose smoke run passed with the current per-algorithm key."""
+    rec = smoke_record(cache_dir, crate)
+    return sorted(i for i, k in per.items() if rec.get(i) == k)
+
+
+def write_smoke(cache_dir, crate, ids, per):
+    """Add `ids` (passed now) with their current keys to the crate's smoke record."""
+    rec = smoke_record(cache_dir, crate)
+    rec.update({i: per[i] for i in ids if i in per})
+    tmp = smoke_cache_file(cache_dir, crate) + '.tmp'
+    with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(rec, f, sort_keys=True, indent=0)
+    os.replace(tmp, smoke_cache_file(cache_dir, crate))
 
 
 def cache_file(cache_dir, crate):
@@ -799,7 +834,7 @@ def main():
         umbrella = a.select != 'algos'
         if a.select != 'all':
             print(f'[testrun] {a.select}: {len(pkgs)} packages', flush=True)
-    keys, cached, algo, done_files = {}, [], {}, {}
+    keys, cached, algo, done_files, smoke_files = {}, [], {}, {}, {}
     if a.result_cache and pkgs is not None:
         os.makedirs(a.result_cache, exist_ok=True)
         options = {'cargo': a.cargo, 'runner': a.runner, 'timeout': a.timeout, 'limits': limits,
@@ -849,6 +884,16 @@ def main():
                 with open(path, 'w', encoding='utf-8', newline='\n') as f:
                     f.write('\n'.join(ids) + '\n')
                 done_files[c] = path
+            # Smoke-only proofs (see smoke_cache_file); the whole-crate ones above prove the smoke too.
+            sm = [] if a.result_cache_write_only else sorted(set(smoke_done(a.result_cache, c, algo[c])) | set(ids))
+            print(f'[testrun] {c}: {len(sm)} of {len(algo[c])} algorithms already smoked with the same inputs, '
+                  f'{len(algo[c]) - len(sm)} to smoke', flush=True)
+            if sm:
+                path = os.path.join(meta['workspace_root'], 'target', f'kat-smoke-done-{c}-{keys[c][:16]}.txt')
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, 'w', encoding='utf-8', newline='\n') as f:
+                    f.write('\n'.join(sm) + '\n')
+                smoke_files[c] = path
     if pkgs is not None:
         chunks = [pkgs] if pkgs else []
         # Windows limits a command line to 32767 characters: split very long package lists.
@@ -978,6 +1023,7 @@ def main():
             with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
                 json.dump(algo[p], f, sort_keys=True, indent=0)
             os.replace(tmp, algo_cache_file(a.result_cache, p))
+            write_smoke(a.result_cache, p, list(algo[p]), algo[p])
 
     def crate_done(crate):
         """Called under `lock` after each test; records the crate once all its tests passed."""
@@ -997,12 +1043,13 @@ def main():
     def one_test(job):
         b, name = job
         env, run = env_for(b), runner
-        done_path = done_files.get(b['crate'])
-        if done_path:
-            env = dict(env, KAT_DONE_FILE=done_path)
-            # wasmtime passes no host environment to the module unless told to.
-            if run and os.path.basename(run[0]).startswith('wasmtime') and len(run) >= 2:
-                run = run[:2] + ['--env', f'KAT_DONE_FILE={done_path}'] + run[2:]
+        for var, path in (('KAT_DONE_FILE', done_files.get(b['crate'])),
+                          ('KAT_SMOKE_DONE_FILE', smoke_files.get(b['crate']))):
+            if path:
+                env = dict(env, **{var: path})
+                # wasmtime passes no host environment to the module unless told to.
+                if run and os.path.basename(run[0]).startswith('wasmtime') and len(run) >= 2:
+                    run = run[:2] + ['--env', f'{var}={path}'] + run[2:]
         if deadline is not None and time.time() >= deadline:
             with lock:
                 done[0] += 1
@@ -1030,7 +1077,13 @@ def main():
         # A sanitizer that recovers (the ASan layer) lets the test pass; any report still fails it.
         reported = 'runtime error:' in out or 'Sanitizer:' in out
         iss = [] if (rc == 0 and not timed_out and ran_one and not reported) else issues_of(lines, rc, timed_out, limit, ran_one)
+        # Per-algorithm smoke passes, kept even when the test failed (see smoke_cache_file). A sanitizer
+        # report does not name its algorithm, so a test with one records nothing.
+        ok_ids = [] if (reported or b['crate'] not in algo or not keys) else \
+            re.findall(r'^\[smoke-ok\] (\S+)$', out, re.M)
         with lock:
+            if ok_ids:
+                write_smoke(a.result_cache, b['crate'], ok_ids, algo[b['crate']])
             done[0] += 1
             times.append((secs, b['crate'], name))
             if iss:
