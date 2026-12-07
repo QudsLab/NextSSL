@@ -164,7 +164,9 @@ jobs:
           # source files", 839 crates did not build).
           "CL=-D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       # Large caches in ghcr.io (see the header). A failed login or pull is a cache miss, never an error.
+      # No oras release for windows-arm64: ci_ghcr_cache.py uses the registry HTTP API there.
       - uses: oras-project/setup-oras@v1
+        if: runner.os != 'Windows' || runner.arch != 'ARM64'
         continue-on-error: true
       - name: Registry login
         shell: bash
@@ -206,7 +208,7 @@ jobs:
       - name: Object cache (ghcr)
         id: ghcr-sccache
         shell: bash
-        run: python tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output hit --work "$RUNNER_TEMP"
+        run: python tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output hit --work "$RUNNER_TEMP" --max-seconds 300
       - uses: actions/cache/restore@v6
         id: restore-sccache
         if: runner.os != 'Windows' && steps.ghcr-sccache.outputs.hit != 'true'
@@ -225,7 +227,7 @@ jobs:
       - name: C library cache (ghcr)
         id: ghcr-ccache
         shell: bash
-        run: python tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output hit --work "$RUNNER_TEMP"
+        run: python tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output hit --work "$RUNNER_TEMP" --max-seconds 300
       - uses: actions/cache/restore@v6
         id: restore-ccache
         if: steps.ghcr-ccache.outputs.hit != 'true'
@@ -260,7 +262,7 @@ jobs:
       - name: Build directory (ghcr)
         shell: bash
         run: |
-          python tools/ci_ghcr_cache.py pull "$GHCR:target-$CKEY" target --work "$RUNNER_TEMP"
+          python tools/ci_ghcr_cache.py pull "$GHCR:target-$CKEY" target --work "$RUNNER_TEMP" --max-seconds 360
           python tools/ci_ghcr_cache.py mtimes-restore target
           python tools/ci_ghcr_cache.py mtimes-save target
           touch "$RUNNER_TEMP/target-stamp"
@@ -296,6 +298,11 @@ jobs:
                    xmss-shake256-16-192 xmss-shake256-16-256 gui-448 gravitysphincsl gravitysphincsm \
                    preon192a preon192b preon192c; do
             SLOW="$SLOW --crate-timeout nextssl-algo-$c=1800"
+          done
+          # arm64 has no AES-NI/PCLMUL: faest256sv3/faestem256sv3 (5.0/1.7 s on x86) and edonk192k48n144nu4l4
+          # passed the 120 s floor on linux-arm64, macos-arm64 and windows-arm64 (run 47835345055); 600 s for them.
+          for c in faest256sv3 faestem256sv3 edonk192k48n144nu4l4; do
+            SLOW="$SLOW --crate-timeout nextssl-algo-$c=600"
           done
           # .git out of the way while cargo runs: cargo lists each path package's files through the git index
           # (133k entries) for all 3400 packages, which took 5-6 min on Windows and macOS before the first
@@ -422,7 +429,9 @@ jobs:
       - name: Directories
         shell: bash
         run: mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/deltas"
+      # No oras release for windows-arm64: ci_ghcr_cache.py uses the registry HTTP API there.
       - uses: oras-project/setup-oras@v1
+        if: runner.os != 'Windows' || runner.arch != 'ARM64'
         continue-on-error: true
       - name: Registry login
         shell: bash

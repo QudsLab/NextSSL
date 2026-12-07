@@ -342,18 +342,55 @@ fn build_main() {
         std::fs::create_dir_all(out.join(dir)).unwrap();
         objs.extend(probe.compile_intermediates());
     }
-    let syms = defined_symbols(&objs);
+    let mut syms = defined_symbols(&objs);
     let hdr = out.join("nextssl_prefix.h");
-    let mut f = std::fs::File::create(&hdr).unwrap();
-    for s in &syms {
+    // ASan builds of this C++ code emit a `monomial<N>` member the probe does not (CI run 47835345055,
+    // asan 3/3): any global the final pass defines that the probe missed is added to the prefix
+    // header and the final pass runs again, so every global ends up renamed.
+    for _ in 0..3 {
+        write_prefix(&hdr, &syms);
+        final_pass(&hdr);
+        let missed = missed_globals(&out);
+        if missed.is_empty() {
+            break;
+        }
+        syms.extend(missed);
+    }
+    // The final objects must define no global the -O0 probe missed (see check_prefixed).
+    check_prefixed(&out);
+    nextssl_cbuild::directive!("cargo:rerun-if-env-changed=NEXTSSL_C_SANITIZE");
+
+    if std::path::Path::new("upstream").exists() {
+        nextssl_cbuild::directive!("cargo:rerun-if-changed=upstream");
+    }
+    if std::path::Path::new("shim.c").exists() {
+        nextssl_cbuild::directive!("cargo:rerun-if-changed=shim.c");
+    }
+    if std::path::Path::new("shim.cpp").exists() {
+        nextssl_cbuild::directive!("cargo:rerun-if-changed=shim.cpp");
+    }
+    nextssl_cbuild::directive!("cargo:rerun-if-changed=compat");
+    nextssl_cbuild::directive!("cargo:rerun-if-changed=build.rs");
+}
+
+fn write_prefix(hdr: &std::path::Path, syms: &BTreeSet<String>) {
+    let mut f = std::fs::File::create(hdr).unwrap();
+    for s in syms {
         writeln!(f, "#define {s} {PREFIX}{s}").unwrap();
     }
     drop(f);
+}
+
+fn final_pass(hdr: &std::path::Path) {
+    let sets = [
+        (false, SOURCES.is_empty(), "nextssl_4hfe"),
+        (true, CPP_SOURCES.is_empty(), "nextssl_4hfe_cpp"),
+    ];
     // GNU ld scans static archives once, left to right, and the C and C++ sets of this crate call
     // each other (CI run 47370651978, arm64 lib tests: undefined crypto_hash_sha256 / blake2b /
     // evalMQnocst). The C objects therefore go into the C++ archive: one library, no link order.
     let mut c_objs = Vec::new();
-    for (cpp, empty, _, lib) in sets {
+    for (cpp, empty, lib) in sets {
         if empty {
             continue;
         }
@@ -378,20 +415,6 @@ fn build_main() {
         }
         link_shared(&mut b, lib, cpp);
     }
-    // The final objects must define no global the -O0 probe missed (see check_prefixed).
-    check_prefixed(&out);
-    nextssl_cbuild::directive!("cargo:rerun-if-env-changed=NEXTSSL_C_SANITIZE");
-    if std::path::Path::new("upstream").exists() {
-        nextssl_cbuild::directive!("cargo:rerun-if-changed=upstream");
-    }
-    if std::path::Path::new("shim.c").exists() {
-        nextssl_cbuild::directive!("cargo:rerun-if-changed=shim.c");
-    }
-    if std::path::Path::new("shim.cpp").exists() {
-        nextssl_cbuild::directive!("cargo:rerun-if-changed=shim.cpp");
-    }
-    nextssl_cbuild::directive!("cargo:rerun-if-changed=compat");
-    nextssl_cbuild::directive!("cargo:rerun-if-changed=build.rs");
 }
 
 // BEGIN SHARED LINK (cargo xtask build-link)
@@ -462,6 +485,15 @@ fn link_shared(b: &mut cc::Build, lib: &str, cpp: bool) {
 /// and stops the build if any of them defines a global that was not renamed, so a symbol the probe
 /// missed can never reach the link (where it could collide with another upstream).
 fn check_prefixed(out: &std::path::Path) {
+    let missed = missed_globals(out);
+    assert!(
+        missed.is_empty(),
+        "globals defined by the optimised build but not renamed (the -O0 probe missed them): {missed:?}"
+    );
+}
+
+/// The globals the final objects define that are not renamed.
+fn missed_globals(out: &std::path::Path) -> BTreeSet<String> {
     fn walk(dir: &std::path::Path, acc: &mut Vec<PathBuf>) {
         for e in std::fs::read_dir(dir).expect("read OUT_DIR").flatten() {
             let p = e.path();
@@ -484,11 +516,7 @@ fn check_prefixed(out: &std::path::Path) {
         "no object files found under {}",
         out.display()
     );
-    let missed = defined_symbols(&objs);
-    assert!(
-        missed.is_empty(),
-        "globals defined by the optimised build but not renamed (the -O0 probe missed them): {missed:?}"
-    );
+    defined_symbols(&objs)
 }
 
 // BEGIN UPSTREAM PATCHES (upstream.patches, listed in docs/UPSTREAM_CHANGES.md)

@@ -45,6 +45,9 @@ const PREFIX: &str = "nextssl__sdith_r1_threshold_cat3_p251__";
 
 fn base(cpp: bool) -> cc::Build {
     let mut b = cc::Build::new();
+    // XKCP (KeccakP-1600-opt64.c): XOR byte-wise when a pointer is not 8-byte aligned, the upstream's own
+    // option; the 64-bit path on unaligned data is undefined behaviour (UBSan, CI run 47835345055).
+    b.define("NO_MISALIGNED_ACCESSES", None);
     // GNU C (attributes, variable-length arrays): cl.exe cannot compile this upstream, so MSVC targets use clang-cl.
     if b.get_compiler().is_like_msvc() {
         b.compiler(clang_cl());

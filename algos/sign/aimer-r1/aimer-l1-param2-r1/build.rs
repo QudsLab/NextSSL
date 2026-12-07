@@ -33,6 +33,9 @@ const PREFIX: &str = "nextssl__aimer_l1_param2_r1__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // XKCP (KeccakP-1600-opt64.c): XOR byte-wise when a pointer is not 8-byte aligned, the upstream's own
+    // option; the 64-bit path on unaligned data is undefined behaviour (UBSan, CI run 47835345055).
+    b.define("NO_MISALIGNED_ACCESSES", None);
     // Package Makefile builds this set with -D_AIMER_L=1 (aimer.h defaults to level 1).
     b.define("_AIMER_L", Some("1"));
     // Plain `char` is unsigned on Linux ARM but signed on x86, Windows and Apple, where the

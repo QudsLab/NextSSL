@@ -34,6 +34,9 @@ const PREFIX: &str = "nextssl__faest_128f_r1__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // XKCP (KeccakP-1600-opt64.c): XOR byte-wise when a pointer is not 8-byte aligned, the upstream's own
+    // option; the 64-bit path on unaligned data is undefined behaviour (UBSan, CI run 47835345055).
+    b.define("NO_MISALIGNED_ACCESSES", None);
     // Plain `char` is unsigned on Linux ARM but signed on x86, Windows and Apple, where the
     // upstreams were written and tested (Khichidi-1's `char i; i >= 0` loop never ends unsigned).
     if !b.get_compiler().is_like_msvc() {

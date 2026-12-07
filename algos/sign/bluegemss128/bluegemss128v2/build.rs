@@ -58,6 +58,9 @@ const PREFIX: &str = "nextssl__bluegemss128v2__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // XKCP (KeccakP-1600-opt64.c): XOR byte-wise when a pointer is not 8-byte aligned, the upstream's own
+    // option; the 64-bit path on unaligned data is undefined behaviour (UBSan, CI run 47835345055).
+    b.define("NO_MISALIGNED_ACCESSES", None);
     // cl.exe builds a signer whose signatures do not verify (CI windows-x64 and windows-arm64, every
     // gemss/bluegemss/redgemss v2 crate); clang-cl compiles the same sources as GCC and clang do on the
     // other targets (same ABI and object format, linked by link.exe).

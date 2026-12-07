@@ -34,6 +34,9 @@ const PREFIX: &str = "nextssl__r5n13kem0d__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // XKCP (KeccakP-1600-opt64.c): XOR byte-wise when a pointer is not 8-byte aligned, the upstream's own
+    // option; the 64-bit path on unaligned data is undefined behaviour (UBSan, CI run 47835345055).
+    b.define("NO_MISALIGNED_ACCESSES", None);
     // Windows ARM64: cl.exe predefines neither __LITTLE_ENDIAN__ nor _M_X64, so brg_endian.h finds no byte order
     // (#error). clang predefines __LITTLE_ENDIAN__ 1 on every little-endian target; do the same here only.
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")

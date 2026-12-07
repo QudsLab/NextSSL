@@ -209,6 +209,16 @@ def registry_get(url, token, accept=None):
         raise
 
 
+# Time limit of one pull (--max-seconds): past it the pull is a miss, so a slow runner (windows-arm64 took
+# 14+ min on a target/ restore in run 47835345055) builds instead of waiting.
+PULL_DEADLINE = [float('inf')]
+
+
+def over_deadline():
+    if time.time() > PULL_DEADLINE[0]:
+        raise TimeoutError('time limit of the pull reached')
+
+
 def http_fetch(ref, work):
     """Download REF's parts over the registry API (no oras: the owner's PC). Token: GHCR_TOKEN or `gh auth
     token` (needs read:packages). Every blob is checked against its sha256 digest."""
@@ -230,6 +240,7 @@ def http_fetch(ref, work):
             for chunk in iter(lambda: r.read(1 << 20), b''):
                 h.update(chunk)
                 f.write(chunk)
+                over_deadline()
         if 'sha256:' + h.hexdigest() != layer['digest']:
             raise OSError(f'{title}: digest mismatch')
 
@@ -237,7 +248,12 @@ def http_fetch(ref, work):
 def fetch_parts(ref, work):
     """Parts of REF in `work`; returns an error text, or None when they are there."""
     if have('oras'):
-        r = subprocess.run(['oras', 'pull', '--concurrency', '8', '-o', work, ref], capture_output=True, text=True)
+        left = PULL_DEADLINE[0] - time.time()
+        try:
+            r = subprocess.run(['oras', 'pull', '--concurrency', '8', '-o', work, ref], capture_output=True, text=True,
+                               timeout=None if left == float('inf') else max(left, 1))
+        except subprocess.TimeoutExpired:
+            return 'time limit of the pull reached while downloading'
         if r.returncode != 0:
             msg = (r.stderr or r.stdout).strip().splitlines()
             return msg[-1] if msg else f'oras exit {r.returncode}'
@@ -368,6 +384,8 @@ def push_parts(ref, work, paths):
 
 def cmd_pull(a):
     t0 = time.time()
+    if a.max_seconds:
+        PULL_DEADLINE[0] = t0 + a.max_seconds
     os.makedirs(a.dir, exist_ok=True)
     work = tempfile.mkdtemp(prefix='ghcr-pull-', dir=a.work)
     # Unpacked next to DIR first and moved in only when complete: a broken download never leaves half an
@@ -396,6 +414,8 @@ def cmd_pull(a):
         parts = sorted(os.path.join(work, f) for f in os.listdir(work) if f.startswith('part'))
         if not parts:
             return miss('no parts')
+        mb = sum(os.path.getsize(x) for x in parts) >> 20
+        log(f'downloaded {mb} MB in {time.time() - t0:.0f} s')
         done = lambda: True  # noqa: E731
         if parts[0].endswith('.zst'):
             src, done = zstd_reader(parts)
@@ -410,6 +430,8 @@ def cmd_pull(a):
                     continue
                 tar.extract(m, dest, set_attrs=True, filter='fully_trusted')
                 n += 1
+                if n % 512 == 0:
+                    over_deadline()
         if not done():
             return miss('zstd failed while unpacking')
         for dirpath, _, names in (() if direct else os.walk(stage)):
@@ -421,6 +443,8 @@ def cmd_pull(a):
         log(f'hit: {a.ref}, {n} files in {time.time() - t0:.0f} s')
         set_output(a.output, 'true')
         return 0
+    except TimeoutError as e:
+        return miss(f'{e} ({a.max_seconds} s)')
     except (OSError, tarfile.TarError, EOFError) as e:
         return miss(f'could not be restored: {e}')
     finally:
@@ -546,6 +570,7 @@ def main():
     p.add_argument('dir')
     p.add_argument('--output')
     p.add_argument('--work', default=None, help='scratch directory (default: system temp)')
+    p.add_argument('--max-seconds', type=int, default=0, help='a pull that takes longer is a miss (0: no limit)')
     p = sub.add_parser('push')
     p.add_argument('ref')
     p.add_argument('dir')

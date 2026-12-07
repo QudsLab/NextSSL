@@ -35,6 +35,9 @@ const PREFIX: &str = "nextssl__faestem192sv3__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // XKCP (KeccakP-1600-opt64.c): XOR byte-wise when a pointer is not 8-byte aligned, the upstream's own
+    // option; the 64-bit path on unaligned data is undefined behaviour (UBSan, CI run 47835345055).
+    b.define("NO_MISALIGNED_ACCESSES", None);
     // GCC adds a note (-Wpsabi) to every function that passes a 32-byte vector by value without AVX:
     // the ABI for that changed in GCC 4.6. The library is built and called by one compiler, so the two
     // ABIs never meet and the note says nothing about this build; clang does not emit it.
