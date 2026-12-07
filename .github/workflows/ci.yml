@@ -276,11 +276,9 @@ jobs:
     steps:
       # The catalog's release builds with sanitizers outgrow the runner's free disk (run 47370651978,
       # fuzz-smoke: "No space left on device"). Drop preinstalled SDKs no layer uses.
+      # In the background (60-90 s in the foreground): the caches are restored meanwhile.
       - name: Free disk space
-        run: |
-          df -h /
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift
-          df -h /
+        run: nohup sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift > /dev/null 2>&1 &
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4
       - name: Layer cache reference
@@ -307,19 +305,9 @@ jobs:
       # image stays as it is, so the toolchain fingerprint and every result key stay the same).
       - uses: mozilla-actions/sccache-action@v0.0.11
         continue-on-error: true
-      - name: Build test image
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: docker/Dockerfile.test
-          tags: nextssl-test
-          load: true
-          cache-from: type=registry,ref=${{ env.BUILDCACHE }}
-          cache-to: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.layer == 'symbols') && format('type=registry,ref={0},mode=max', env.BUILDCACHE) || '' }}
-      # The toolchain stage alone (already built above, so this only loads it): its layer digests key
-      # the result cache. The full image's id changes with every commit (COPY . .), which made every
-      # docker shard rerun all of its crates: run 45679985523, asan 2/2 and wasm 2/2 ran 988 of 988
-      # test binaries while linux-x64 test 2/3 of the same commit ran 59.
+      # Only the toolchain stage: the container works on this checkout (mounted as /src), so the full
+      # image (COPY . ., about 200 s per job) is not built. Its layer digests key the result cache (the
+      # full image's id changed with every commit: run 45679985523 reran 988 of 988 test binaries).
       - name: Toolchain stage
         uses: docker/build-push-action@v7
         with:
@@ -329,6 +317,7 @@ jobs:
           tags: nextssl-toolchain
           load: true
           cache-from: type=registry,ref=${{ env.BUILDCACHE }}
+          cache-to: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.layer == 'symbols') && format('type=registry,ref={0},mode=max', env.BUILDCACHE) || '' }}
       - name: Toolchain fingerprint
         run: |
           fp=$(docker image inspect nextssl-toolchain --format '{{json .RootFS.Layers}}' | sha256sum | cut -c1-64)
@@ -393,8 +382,13 @@ jobs:
           touch "$RUNNER_TEMP/target-stamp"
       # The toolchain fingerprint is part of the result cache key (compilers, wasmtime, wasi-libc
       # headers); the sources are keyed per crate by tools/testrun.py itself.
+      # Hard cap: miri, symbols and the browser module build do not run under testrun's deadline, so the
+      # container is stopped DL + 2 minutes after it starts (run 47820589792: those three ran into the
+      # 30-minute job limit). What finished is in the mounted build directory and is stored below.
       - name: Run ${{ matrix.layer }}
         id: run
+        env:
+          DL: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 300 || 8 }}
         run: |
           SHARD=""
           if [ -n "${{ matrix.part }}" ]; then SHARD="${{ matrix.part }}/${{ matrix.parts }}"; fi
@@ -408,16 +402,22 @@ jobs:
           # The image's /src minus what .dockerignore leaves out of it (empty in-memory directories over
           # them), so the layer keys (tools/layer_cache.py) see the same files as before.
           SRC="-v $PWD:/src --tmpfs /src/algos_parked --tmpfs /src/algos_untrusted --tmpfs /src/.git"
+          ( sleep $(( (DL + 2) * 60 )); echo "::warning::container stopped at $(( DL + 2 )) min"; docker stop -t 10 nsl-run > /dev/null 2>&1 ) &
+          STOPPER=$!
+          RC=0
           python3 tools/ci_test_report.py --out test-report -- \
-            docker run --rm $SRC -v "$PWD/test-report:/report" -e NEXTSSL_REPORT_DIR=/report \
+            docker run --rm --name nsl-run -w /src -e CARGO_TARGET_DIR=/tmp/target $SRC \
+            -v "$PWD/test-report:/report" -e NEXTSSL_REPORT_DIR=/report \
             -v "$RUNNER_TEMP/ccache:/ccache" -e NEXTSSL_C_CACHE=/ccache \
             -v "$RUNNER_TEMP/results:/results" -e NEXTSSL_RESULT_CACHE=/results \
             -v "$T/t:/tmp/target" -v "$T/asan:/tmp/target-asan" -v "$T/miri:/tmp/target-miri" $WRAP \
             -e NEXTSSL_IMAGE_ID="$TOOLCHAIN_FP" \
             -e NEXTSSL_SHARD="$SHARD" -e CARGO_INCREMENTAL -e CARGO_PROFILE_DEV_DEBUG \
-            -e TESTRUN_DEADLINE=$(( ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 300 || 8 }} * 60 )) \
+            -e TESTRUN_DEADLINE=$(( DL * 60 )) \
             -v "$PWD/wasm-out:/wasm-out" -e NEXTSSL_WASM_OUT=/wasm-out \
-            -e NEXTSSL_SKIP_BASE=1 -e ${{ matrix.env }} nextssl-test
+            -e NEXTSSL_SKIP_BASE=1 -e ${{ matrix.env }} nextssl-toolchain bash docker/test.sh || RC=$?
+          kill "$STOPPER" 2> /dev/null || true
+          exit "$RC"
       # Whenever the run step ran (also failed or cancelled), pushes to main and manual runs.
       - name: Store the build directory (ghcr)
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
@@ -507,14 +507,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build test image
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: docker/Dockerfile.test
-          tags: nextssl-test
-          load: true
-          cache-from: type=registry,ref=${{ env.BUILDCACHE }}
+      # Only the toolchain stage; the container works on this checkout (as the docker jobs above).
       - name: Toolchain stage
         uses: docker/build-push-action@v7
         with:
@@ -564,12 +557,14 @@ jobs:
             W="-v $(command -v sccache):/usr/local/bin/sccache:ro -e RUSTC_WRAPPER=/usr/local/bin/sccache"
             W="$W -v $RUNNER_TEMP/sccache:/sccache -e SCCACHE_DIR=/sccache -e SCCACHE_CACHE_SIZE=4G -e SCCACHE_IDLE_TIMEOUT=0"
           fi
+          SRC="-v $PWD:/src --tmpfs /src/algos_parked --tmpfs /src/algos_untrusted --tmpfs /src/.git"
           python3 tools/ci_test_report.py --out test-report -- \
-            docker run --rm -v "$PWD/test-report:/report" -e NEXTSSL_REPORT_DIR=/report $W \
+            docker run --rm -w /src -e CARGO_TARGET_DIR=/tmp/target $SRC \
+            -v "$PWD/test-report:/report" -e NEXTSSL_REPORT_DIR=/report $W \
             -v "$RUNNER_TEMP/ccache:/ccache" -e NEXTSSL_C_CACHE=/ccache \
             -v "$RUNNER_TEMP/results:/results" -e NEXTSSL_RESULT_CACHE=/results \
             -e NEXTSSL_IMAGE_ID="$TOOLCHAIN_FP" \
-            -e NEXTSSL_SKIP_BASE=1 -e NEXTSSL_FUZZ_SECS=30 nextssl-test
+            -e NEXTSSL_SKIP_BASE=1 -e NEXTSSL_FUZZ_SECS=30 nextssl-toolchain bash docker/test.sh
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -630,7 +625,7 @@ jobs:
         with:
           sparse-checkout: tools
       - name: Free disk space
-        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift
+        run: nohup sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift > /dev/null 2>&1 &
       - run: mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/deltas"
       - uses: oras-project/setup-oras@v1
         continue-on-error: true

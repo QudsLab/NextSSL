@@ -33,7 +33,7 @@ prune deletes the package's untagged versions older than H hours (every push mov
       version; GH_TOKEN with packages: write).
 
 Transport: the oras CLI (oras-project/setup-oras), logged in to ghcr.io before. Without oras (the owner's
-PC), pull reads the registry API directly with GHCR_TOKEN or `gh auth token`, and unpacks with Python's
+PC, windows-arm64: setup-oras has no build for it), push and pull use the registry API directly with GHCR_TOKEN or `gh auth token`, and unpacks with Python's
 own zstd (3.14+). Standard library only.
 """
 import argparse
@@ -178,18 +178,10 @@ def cmd_push(a):
         sink.close()
         packed = sum(os.path.getsize(p) for p in sink.paths)
         log(f'packed {size >> 20} MB into {len(sink.paths)} part(s), {packed >> 20} MB, {time.time() - t0:.0f} s')
-        files = [f'{os.path.basename(p)}:{MEDIA}' for p in sink.paths]
-        # The source annotation links a new package to this repository (its workflows may then read, write
-        # and prune it with GITHUB_TOKEN).
-        ann = []
-        if os.environ.get('GITHUB_REPOSITORY'):
-            src = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ['GITHUB_REPOSITORY']}"
-            ann = ['--annotation', f'org.opencontainers.image.source={src}']
-        r = subprocess.run(['oras', 'push', '--concurrency', '8', '--artifact-type', 'application/vnd.nextssl.cache']
-                           + ann + [a.ref] + files, cwd=work)
-        if r.returncode != 0:
+        err = push_parts(a.ref, work, sink.paths)
+        if err:
             # A failed push loses this run's additions only; the previous cache stays in the registry.
-            log(f'oras push failed (exit {r.returncode}): {a.ref} not updated')
+            log(f'push failed ({err}): {a.ref} not updated')
             return 0
         log(f'pushed {a.ref} in {time.time() - t0:.0f} s')
         set_output(a.output, 'true')
@@ -220,18 +212,12 @@ def registry_get(url, token, accept=None):
 def http_fetch(ref, work):
     """Download REF's parts over the registry API (no oras: the owner's PC). Token: GHCR_TOKEN or `gh auth
     token` (needs read:packages). Every blob is checked against its sha256 digest."""
-    import base64
     import hashlib
     import json
     import urllib.request
     host, rest = ref.split('/', 1)
     name, tag = rest.rsplit(':', 1)
-    tok = os.environ.get('GHCR_TOKEN') or subprocess.run(['gh', 'auth', 'token'], capture_output=True,
-                                                         text=True).stdout.strip()
-    basic = base64.b64encode(f'token:{tok}'.encode()).decode()
-    req = urllib.request.Request(f'https://{host}/token?scope=repository:{name}:pull',
-                                 headers={'Authorization': f'Basic {basic}'})
-    bearer = json.load(urllib.request.urlopen(req, timeout=60))['token']
+    bearer = registry_token(host, name, 'pull')
     man = json.load(registry_get(f'https://{host}/v2/{name}/manifests/{tag}', bearer,
                                  'application/vnd.oci.image.manifest.v1+json'))
     for layer in man.get('layers', []):
@@ -285,6 +271,99 @@ def zstd_reader(paths):
     except ImportError:
         return None, None
     return zstd.ZstdFile(ConcatReader(paths), 'rb'), lambda: True
+
+
+def source_annotation():
+    """Links a new package to this repository (its workflows may then read, write and prune it)."""
+    if not os.environ.get('GITHUB_REPOSITORY'):
+        return {}
+    return {'org.opencontainers.image.source':
+            f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ['GITHUB_REPOSITORY']}"}
+
+
+def registry_token(host, name, scope):
+    import base64
+    import json
+    import urllib.request
+    tok = os.environ.get('GHCR_TOKEN') or subprocess.run(['gh', 'auth', 'token'], capture_output=True,
+                                                         text=True).stdout.strip()
+    basic = base64.b64encode(f'token:{tok}'.encode()).decode()
+    req = urllib.request.Request(f'https://{host}/token?scope=repository:{name}:{scope}',
+                                 headers={'Authorization': f'Basic {basic}'})
+    return json.load(urllib.request.urlopen(req, timeout=60))['token']
+
+
+def http_push(ref, paths):
+    """OCI distribution API push (no oras: windows-arm64 has no oras build): one blob per part, an empty
+    config, then the manifest under the tag."""
+    import hashlib
+    import json
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+    host, rest = ref.split('/', 1)
+    name, tag = rest.rsplit(':', 1)
+    bearer = registry_token(host, name, 'pull,push')
+    auth = {'Authorization': f'Bearer {bearer}'}
+
+    def blob(data_path=None, data=None):
+        if data_path:
+            h = hashlib.sha256()
+            with open(data_path, 'rb') as f:
+                for chunk in iter(lambda: f.read(1 << 20), b''):
+                    h.update(chunk)
+            size = os.path.getsize(data_path)
+        else:
+            h, size = hashlib.sha256(data), len(data)
+        digest = 'sha256:' + h.hexdigest()
+        try:
+            urllib.request.urlopen(urllib.request.Request(f'https://{host}/v2/{name}/blobs/{digest}', headers=auth,
+                                                          method='HEAD'), timeout=60)
+            return digest, size  # already in the registry
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+        r = urllib.request.urlopen(urllib.request.Request(f'https://{host}/v2/{name}/blobs/uploads/', data=b'',
+                                                          headers=auth, method='POST'), timeout=60)
+        loc = urllib.parse.urljoin(f'https://{host}/', r.headers['Location'])
+        loc += ('&' if '?' in loc else '?') + 'digest=' + urllib.parse.quote(digest)
+        hdr = dict(auth, **{'Content-Type': 'application/octet-stream', 'Content-Length': str(size)})
+        if data_path:
+            with open(data_path, 'rb') as f:
+                urllib.request.urlopen(urllib.request.Request(loc, data=f, headers=hdr, method='PUT'), timeout=3600)
+        else:
+            urllib.request.urlopen(urllib.request.Request(loc, data=data, headers=hdr, method='PUT'), timeout=60)
+        return digest, size
+
+    cfg_digest, cfg_size = blob(data=b'{}')
+    layers = []
+    for p in paths:
+        d, n = blob(data_path=p)
+        layers.append({'mediaType': MEDIA, 'digest': d, 'size': n,
+                       'annotations': {'org.opencontainers.image.title': os.path.basename(p)}})
+    man = {'schemaVersion': 2, 'mediaType': 'application/vnd.oci.image.manifest.v1+json',
+           'artifactType': 'application/vnd.nextssl.cache',
+           'config': {'mediaType': 'application/vnd.oci.empty.v1+json', 'digest': cfg_digest, 'size': cfg_size},
+           'layers': layers, 'annotations': source_annotation()}
+    body = json.dumps(man).encode()
+    urllib.request.urlopen(urllib.request.Request(
+        f'https://{host}/v2/{name}/manifests/{tag}', data=body, method='PUT',
+        headers=dict(auth, **{'Content-Type': 'application/vnd.oci.image.manifest.v1+json'})), timeout=120)
+
+
+def push_parts(ref, work, paths):
+    """Pushes the parts as REF; returns an error text, or None."""
+    if have('oras'):
+        ann = [x for k, v in source_annotation().items() for x in ('--annotation', f'{k}={v}')]
+        files = [f'{os.path.basename(p)}:{MEDIA}' for p in paths]
+        r = subprocess.run(['oras', 'push', '--concurrency', '8', '--artifact-type', 'application/vnd.nextssl.cache']
+                           + ann + [ref] + files, cwd=work)
+        return None if r.returncode == 0 else f'oras exit {r.returncode}'
+    try:
+        http_push(ref, paths)
+        return None
+    except Exception as e:  # noqa: BLE001 - any registry/network failure only loses this push
+        return f'{type(e).__name__}: {e}'
 
 
 def cmd_pull(a):
@@ -472,10 +551,6 @@ def main():
         p.add_argument('target')
         p.add_argument('--root', default='.')
     a = ap.parse_args()
-    if a.cmd == 'push' and not have('oras'):
-        log('oras not found: cache not stored')
-        set_output(a.output, 'false')
-        return 0
     return {'pull': cmd_pull, 'push': cmd_push, 'prune': cmd_prune, 'mtimes-save': cmd_mtimes_save,
             'mtimes-restore': cmd_mtimes_restore}[a.cmd](a)
 
