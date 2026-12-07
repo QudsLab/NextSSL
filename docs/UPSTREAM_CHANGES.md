@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1143 distinct, in 710 crates)
+## 1. Patches (1180 distinct, in 720 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -2166,6 +2166,19 @@ crypto_aead_decrypt allocates `state` and `tag` with malloc and frees them on su
 +                                 { free(state); free(tag); return -1; } // authentication failure should result in return code -1.
 ```
 
+### length-shift-mod64
+
+Crates: tiaoxin
+
+File: `upstream/*/tiaoxin-reference.c` (4 occurrence(s))
+
+the 128-bit length block shifts a 64-bit length by up to 120 bits (undefined behaviour); x86 takes the count modulo 64, which the published KATs encode, while clang on Apple arm64 gave another value and the tag check failed (CI run 47820589792); the count is taken modulo 64 explicitly, the x86 result on every target
+
+```diff
+- >>(120 - 8*i))
++ >>((120 - 8*i) & 63))
+```
+
 ### unaligned-tiaoxin-tablebased-c-line-22
 
 Crates: tiaoxinv2
@@ -4036,6 +4049,84 @@ The NIST DRBG state is a global: two threads in crypto_kem_enc / crypto_kem_dec 
 ```diff
 - AES256_CTR_DRBG_struct  DRBG_ctx;
 + _Thread_local AES256_CTR_DRBG_struct  DRBG_ctx; /* nextssl: per thread, see docs/UPSTREAM_CHANGES.md */
+```
+
+### long64-keep
+
+Crates: cfpkm128-r1
+
+File: `upstream/*/include/KEMheader.h` (11 occurrence(s))
+
+protects the existing long long from the next record
+
+```diff
+- long long
++ NS_LL_KEEP
+```
+
+### long64
+
+Crates: cfpkm128-r1
+
+File: `upstream/*/include/KEMheader.h` (3 occurrence(s))
+
+long is 32 bits on Windows (LLP64): the coefficient products overflowed and the pointer-derived coefficient was cut (roundtrip failed on windows-arm64, CI run 47835345055); long long is 64 bits everywhere, the same code on LP64
+
+```diff
+- long
++ long long
+```
+
+### long64-restore
+
+Crates: cfpkm128-r1
+
+File: `upstream/*/include/KEMheader.h` (11 occurrence(s))
+
+puts back the protected long long
+
+```diff
+- NS_LL_KEEP
++ long long
+```
+
+### long64-keep
+
+Crates: cfpkm128-r1
+
+File: `upstream/*/src/kem.c` (32 occurrence(s))
+
+protects the existing long long from the next record
+
+```diff
+- long long
++ NS_LL_KEEP
+```
+
+### long64
+
+Crates: cfpkm128-r1
+
+File: `upstream/*/src/kem.c` (9 occurrence(s))
+
+long is 32 bits on Windows (LLP64): the coefficient products overflowed and the pointer-derived coefficient was cut (roundtrip failed on windows-arm64, CI run 47835345055); long long is 64 bits everywhere, the same code on LP64
+
+```diff
+- long
++ long long
+```
+
+### long64-restore
+
+Crates: cfpkm128-r1
+
+File: `upstream/*/src/kem.c` (32 occurrence(s))
+
+puts back the protected long long
+
+```diff
+- NS_LL_KEEP
++ long long
 ```
 
 ### stray-percent
@@ -9862,6 +9953,19 @@ rng.c (NIST AES-CTR-DRBG helper) defines seedexpander, which the scheme needs, a
 + nextssl_unused_upstream_randombytes(unsigned char *x, unsigned long long xlen)
 ```
 
+### enc-seed-room
+
+Crates: okcn-mlwe
+
+File: `upstream/*/Reference_Implementation/kem/OKCN-MLWE/ref/kem.c` (1 occurrence(s))
+
+crypto_kem_enc_KAT runs seedexpander(&aes_state, noise_seed, MLWE_N/8) into the caller's seed, 32 bytes into a NOISE_SEED_BYTES (31) array (ASan stack-buffer-overflow, macOS SIGABRT, CI run 47835345055). The written bytes are never read again; give the array the 32 bytes it receives, randombytes still fills the same 31
+
+```diff
+- 	unsigned char seed[NOISE_SEED_BYTES];
++ 	unsigned char seed[MLWE_N/8 > NOISE_SEED_BYTES ? MLWE_N/8 : NOISE_SEED_BYTES];
+```
+
 ### nist-randombytes
 
 Crates: okcn-sec
@@ -10239,6 +10343,149 @@ File: `upstream/*/ramstake.c` (1 occurrence(s))
 + memcmp(rec.h, c.h, RAMSTAKE_SEED_LENGTH) == 0 /* nextssl: binary compare */
 ```
 
+### ulong64
+
+Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/sha.c` (14 occurrence(s))
+
+unsigned long is 32 bits on Windows (LLP64), so the SHA-512 words, DRBG hashes and counters lost their upper half (keypair failed on windows-arm64, CI run 47835345055); unsigned long long is the 64-bit type these were written for, the same code on LP64
+
+```diff
+- unsigned long
++ unsigned long long
+```
+
+### ulong64-keep
+
+Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/drbg.c` (22 occurrence(s))
+
+protects the existing unsigned long long from the next record
+
+```diff
+- unsigned long long
++ NS_ULL_KEEP
+```
+
+### ulong64
+
+Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/drbg.c` (10 occurrence(s))
+
+unsigned long is 32 bits on Windows (LLP64), so the SHA-512 words, DRBG hashes and counters lost their upper half (keypair failed on windows-arm64, CI run 47835345055); unsigned long long is the 64-bit type these were written for, the same code on LP64
+
+```diff
+- unsigned long
++ unsigned long long
+```
+
+### ulong64-restore
+
+Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/drbg.c` (22 occurrence(s))
+
+puts back the protected unsigned long long
+
+```diff
+- NS_ULL_KEEP
++ unsigned long long
+```
+
+### ulong64
+
+Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/fieldMatrix.c` (2 occurrence(s))
+
+unsigned long is 32 bits on Windows (LLP64), so the SHA-512 words, DRBG hashes and counters lost their upper half (keypair failed on windows-arm64, CI run 47835345055); unsigned long long is the 64-bit type these were written for, the same code on LP64
+
+```diff
+- unsigned long
++ unsigned long long
+```
+
+### ulong64-keep
+
+Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/rlce.h` (6 occurrence(s))
+
+protects the existing unsigned long long from the next record
+
+```diff
+- unsigned long long
++ NS_ULL_KEEP
+```
+
+### ulong64
+
+Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/rlce.h` (10 occurrence(s))
+
+unsigned long is 32 bits on Windows (LLP64), so the SHA-512 words, DRBG hashes and counters lost their upper half (keypair failed on windows-arm64, CI run 47835345055); unsigned long long is the 64-bit type these were written for, the same code on LP64
+
+```diff
+- unsigned long
++ unsigned long long
+```
+
+### ulong64-restore
+
+Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/rlce.h` (6 occurrence(s))
+
+puts back the protected unsigned long long
+
+```diff
+- NS_ULL_KEEP
++ unsigned long long
+```
+
+### ulong64-keep
+
+Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/rng.h` (1 occurrence(s))
+
+protects the existing unsigned long long from the next record
+
+```diff
+- unsigned long long
++ NS_ULL_KEEP
+```
+
+### ulong64
+
+Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/rng.h` (3 occurrence(s))
+
+unsigned long is 32 bits on Windows (LLP64), so the SHA-512 words, DRBG hashes and counters lost their upper half (keypair failed on windows-arm64, CI run 47835345055); unsigned long long is the 64-bit type these were written for, the same code on LP64
+
+```diff
+- unsigned long
++ unsigned long long
+```
+
+### ulong64-restore
+
+Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/rng.h` (1 occurrence(s))
+
+puts back the protected unsigned long long
+
+```diff
+- NS_ULL_KEEP
++ unsigned long long
+```
+
 ### bsr
 
 Crates: rollo-i-128, rollo-i-192, rollo-i-256, rollo-ii-128, rollo-ii-192, rollo-ii-256, rqc-128, rqc-192, rqc-256
@@ -10276,6 +10523,19 @@ ffi_field.cpp defines a global `int init` as a once-flag; the symbol-rename macr
 ```diff
 - int init = 0;
 + static int init = 0;
+```
+
+### support-room
+
+Crates: rollo-iii-192, rollo-iii-256
+
+File: `upstream/*/kem.cpp` (2 occurrence(s))
+
+ffi_vec_to_string zeroes size*FIELD_M/8 + 1 bytes whenever FIELD_M is not a multiple of 8, one more than FFI_VEC_R_BYTES when size*FIELD_M is (8 x 107, 8 x 131), so the memset ran one byte past support[] (ASan stack-buffer-overflow, macOS SIGABRT, CI run 47835345055). One byte of room; the hash still reads FFI_VEC_R_BYTES and that byte is never set
+
+```diff
+- unsigned char support[FFI_VEC_R_BYTES];
++ unsigned char support[FFI_VEC_R_BYTES + 1];
 ```
 
 ### r5-memory-inline-static
@@ -11149,6 +11409,32 @@ decrypt_Kobara_Imai() feeds the decoded error vector to constant_weight_to_binar
 +    { unsigned nsl_w = 0; for (unsigned nsl_i = 0; nsl_i < N0*P; nsl_i++) nsl_w += (unsigned)gf2x_get_coeff(err + (nsl_i / P) * NUM_DIGITS_GF2X_ELEMENT, nsl_i % P); if (nsl_w != NUM_ERRORS_T) return 0; } constant_weight_to_binary_approximate(yBuffer, err);
 ```
 
+### sigma-cleanse-size
+
+Crates: lotus128-pke, lotus192-pke, lotus256-pke
+
+File: `upstream/*/encrypt.c` (2 occurrence(s))
+
+sigma is _LOTUS_LWE_PT_BYTES + 1 bytes here (the KEM's sigma is twice that), but both cleanses zeroed _LOTUS_LWE_PT_BYTES * 2 + 1 bytes, writing past it on the stack (ASan stack-buffer-overflow; stack-protector SIGABRT on macOS, CI run 47835345055). Zero exactly the buffer
+
+```diff
+- OPENSSL_cleanse(sigma, _LOTUS_LWE_PT_BYTES * 2 + 1);
++ OPENSSL_cleanse(sigma, _LOTUS_LWE_PT_BYTES + 1);
+```
+
+### pool-load-unaligned
+
+Crates: lotus128-pke, lotus192-pke, lotus256-pke
+
+File: `upstream/*/sampler.c` (1 occurrence(s))
+
+the 32-bit pool read went through a misaligned U32 pointer (undefined, UBSan sampler.c:40); memcpy reads the same four bytes in the same order
+
+```diff
+- ret = *((U32*)(randomness + (*idx >> 3)));
++ memcpy(&ret, randomness + (*idx >> 3), sizeof ret);
+```
+
 ### gf-table-macros
 
 Crates: mceliece-pke
@@ -11186,6 +11472,123 @@ shortplaintext copies *mlen bytes, a length read from the decrypted block, into 
 ```diff
 -   memcpy(m,m1+LENGTH_BYTES,*mlen);
 +   if (*mlen > SHORTPLAINTEXT_BYTES) { sk_free(); return -1; } /* nextssl: see upstream.patches */ memcpy(m,m1+LENGTH_BYTES,*mlen);
+```
+
+### long64-keep
+
+Crates: mceliece-pke
+
+File: `upstream/*/encrypt.c` (3 occurrence(s))
+
+protects the existing long long from the next record
+
+```diff
+- long long
++ NS_LL_KEEP
+```
+
+### long64
+
+Crates: mceliece-pke
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+long is 32 bits on Windows (LLP64): the matrix words, and with them the public-key size (sizeof(long)), shrank and the fixed-size buffers overflowed (access violation on windows-arm64, CI run 47835345055); long long is 64 bits everywhere, the same code on LP64
+
+```diff
+- long
++ long long
+```
+
+### long64-restore
+
+Crates: mceliece-pke
+
+File: `upstream/*/encrypt.c` (3 occurrence(s))
+
+puts back the protected long long
+
+```diff
+- NS_LL_KEEP
++ long long
+```
+
+### long64
+
+Crates: mceliece-pke
+
+File: `upstream/*/mat.c` (7 occurrence(s))
+
+long is 32 bits on Windows (LLP64): the matrix words, and with them the public-key size (sizeof(long)), shrank and the fixed-size buffers overflowed (access violation on windows-arm64, CI run 47835345055); long long is 64 bits everywhere, the same code on LP64
+
+```diff
+- long
++ long long
+```
+
+### long64
+
+Crates: mceliece-pke
+
+File: `upstream/*/matrix.h` (3 occurrence(s))
+
+long is 32 bits on Windows (LLP64): the matrix words, and with them the public-key size (sizeof(long)), shrank and the fixed-size buffers overflowed (access violation on windows-arm64, CI run 47835345055); long long is 64 bits everywhere, the same code on LP64
+
+```diff
+- long
++ long long
+```
+
+### long64
+
+Crates: mceliece-pke
+
+File: `upstream/*/sizes.h` (4 occurrence(s))
+
+long is 32 bits on Windows (LLP64): the matrix words, and with them the public-key size (sizeof(long)), shrank and the fixed-size buffers overflowed (access violation on windows-arm64, CI run 47835345055); long long is 64 bits everywhere, the same code on LP64
+
+```diff
+- long
++ long long
+```
+
+### sqmod-room
+
+Crates: mceliece-pke
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+poly_sqmod_init writes d+2 coefficients into each sq[i] (memcpy at +2 of d words) and poly_rem reads up to degree t+1, but sq_aux[i] held only t; heap-buffer-overflow under ASan, heap corruption on Windows (CI run 47835345055). Two more words of room; the result is the same because poly_rem clears every coefficient above degree t-1
+
+```diff
+-     sq_aux[i] = poly_alloc(t - 1);
++     sq_aux[i] = poly_alloc(t + 1);
+```
+
+### u8rnd-shift
+
+Crates: mceliece-pke
+
+File: `upstream/*/keypair.c` (1 occurrence(s))
+
+u8rnd()<<24 shifts an int into the sign bit (undefined, UBSan keypair.c:22); the unsigned shift gives the same bits
+
+```diff
+- (u8rnd()<<24)
++ ((unsigned int)u8rnd()<<24)
+```
+
+### rng-fn-type
+
+Crates: ntruees1087ep1, ntruees1499ep1
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+randombytesfn is called through RANDOM_BYTES_FN, uint32_t (*)(uint8_t *, uint32_t), but was defined with an unsigned long long length; the callee read 64 bits of a 32-bit argument, whose upper half the Windows x64 caller leaves unset (access violation on windows-x64, CI run 47835345055; UBSan function-type error). Define it with the type it is called through
+
+```diff
+- int randombytesfn(unsigned char *x, unsigned long long xlen)
++ uint32_t randombytesfn(uint8_t *x, uint32_t xlen)
 ```
 
 ### zero-extract
@@ -13190,6 +13593,32 @@ rng_cleanup() wiped only the first 32 bytes of the 4096-byte random pool, leavin
 + shred(randpool, RAND_LEN_BYTES); randpos = RAND_LEN_BYTES;
 ```
 
+### keep-rc
+
+Crates: ntrumls401x, ntrumls439x, ntrumls593x, ntrumls743x
+
+File: `upstream/*/sign.c` (2 occurrence(s))
+
+rc is tested after each pq_gen_key call but was never assigned (read of an uninitialized variable); clang treats that branch as undefined and emitted a trap after the call (SIGTRAP on macOS arm64, CI run 47835345055; int3 found with gdb). Assign the return value the test was written for; pq_gen_key returns PQNTRU_OK on these calls, so the result is the same
+
+```diff
+-   pq_gen_key(P, &sk_blob_len, NULL, &pk_blob_len, NULL);
++   rc = pq_gen_key(P, &sk_blob_len, NULL, &pk_blob_len, NULL);
+```
+
+### keep-rc-2
+
+Crates: ntrumls401x, ntrumls439x, ntrumls593x, ntrumls743x
+
+File: `upstream/*/sign.c` (1 occurrence(s))
+
+same as keep-rc for the second pq_gen_key call
+
+```diff
+-   pq_gen_key(P, &sk_blob_len, sk, &pk_blob_len, pk);
++   rc = pq_gen_key(P, &sk_blob_len, sk, &pk_blob_len, pk);
+```
+
 ### peregrine-rng-no-unistd
 
 Crates: peregrine-1024, peregrine-512
@@ -13851,6 +14280,58 @@ File: `upstream/*/racc_param.h` (1 occurrence(s))
 ```diff
 - (RACC_BOO + (1l << (RACC_NUW - 1)))
 + (RACC_BOO + (1ll << (RACC_NUW - 1)))
+```
+
+### redc-low64
+
+Crates: raccoon-128-16-r1, raccoon-128-2-r1, raccoon-128-32-r1, raccoon-128-4-r1, raccoon-128-8-r1, raccoon-192-1-r1, raccoon-192-16-r1, raccoon-192-2-r1, raccoon-192-32-r1, raccoon-192-4-r1, raccoon-192-8-r1, raccoon-256-1-r1, raccoon-256-16-r1, raccoon-256-2-r1, raccoon-256-32-r1, raccoon-256-4-r1, raccoon-256-8-r1
+
+File: `upstream/*/mont64.h` (1 occurrence(s))
+
+x * MONT_QI overflowed the signed __int128 (undefined, UBSan mont64.h:89); only the low 64 bits are kept, which the unsigned product gives exactly
+
+```diff
+-     r = x * MONT_QI;
++     r = (int64_t)((unsigned __int128)x * (unsigned __int128)MONT_QI);
+```
+
+### redc-low64
+
+Crates: raccoon
+
+File: `upstream/*/Reference_Implementation/Raccoon-128-1/mont64.h` (1 occurrence(s))
+
+x * MONT_QI overflowed the signed __int128 (undefined, UBSan mont64.h:89); only the low 64 bits are kept, which the unsigned product gives exactly
+
+```diff
+-     r = x * MONT_QI;
++     r = (int64_t)((unsigned __int128)x * (unsigned __int128)MONT_QI);
+```
+
+### boo-h-64
+
+Crates: raccoon
+
+File: `upstream/*/Reference_Implementation/Raccoon-128-1/racc_core.c` (1 occurrence(s))
+
+1l is a 32-bit long on Windows (LLP64), so 1l << (RACC_NUW - 1) = 1l << 43 is undefined there and the hint bound RACC_BOO_H was wrong (raccoon failed on windows-x64/arm64, CI run 47835345055); 1ll is the 64-bit constant the LP64 build already uses
+
+```diff
+- (1l << (RACC_NUW - 1))
++ (1ll << (RACC_NUW - 1))
+```
+
+### boo-h-64
+
+Crates: raccoon
+
+File: `upstream/*/Reference_Implementation/Raccoon-128-1/racc_param.h` (1 occurrence(s))
+
+1l is a 32-bit long on Windows (LLP64), so 1l << (RACC_NUW - 1) = 1l << 43 is undefined there and the hint bound RACC_BOO_H was wrong (raccoon failed on windows-x64/arm64, CI run 47835345055); 1ll is the 64-bit constant the LP64 build already uses
+
+```diff
+- (1l << (RACC_NUW - 1))
++ (1ll << (RACC_NUW - 1))
 ```
 
 ### array-params-signatureofshorthash

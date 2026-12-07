@@ -11,3 +11,9 @@ file: upstream/Raccoon-192-16/racc_param.h
 count: 1
 find: (RACC_BOO + (1l << (RACC_NUW - 1)))
 replace: (RACC_BOO + (1ll << (RACC_NUW - 1)))
+patch: redc-low64
+why: x * MONT_QI overflowed the signed __int128 (undefined, UBSan mont64.h:89); only the low 64 bits are kept, which the unsigned product gives exactly
+file: upstream/Raccoon-192-16/mont64.h
+count: 1
+find:     r = x * MONT_QI;
+replace:     r = (int64_t)((unsigned __int128)x * (unsigned __int128)MONT_QI);

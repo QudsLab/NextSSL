@@ -1,0 +1,13 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: sigma-cleanse-size
+why: sigma is _LOTUS_LWE_PT_BYTES + 1 bytes here (the KEM's sigma is twice that), but both cleanses zeroed _LOTUS_LWE_PT_BYTES * 2 + 1 bytes, writing past it on the stack (ASan stack-buffer-overflow; stack-protector SIGABRT on macOS, CI run 47835345055). Zero exactly the buffer
+file: upstream/ref/encrypt.c
+count: 2
+find: OPENSSL_cleanse(sigma, _LOTUS_LWE_PT_BYTES * 2 + 1);
+replace: OPENSSL_cleanse(sigma, _LOTUS_LWE_PT_BYTES + 1);
+patch: pool-load-unaligned
+why: the 32-bit pool read went through a misaligned U32 pointer (undefined, UBSan sampler.c:40); memcpy reads the same four bytes in the same order
+file: upstream/ref/sampler.c
+count: 1
+find: ret = *((U32*)(randomness + (*idx >> 3)));
+replace: memcpy(&ret, randomness + (*idx >> 3), sizeof ret);

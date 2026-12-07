@@ -285,7 +285,7 @@ jobs:
         id: test
         # Failsafe: a hung step is stopped with time left in the job for the store steps below (target/,
         # results, deltas), so a stuck run still feeds the next one.
-        timeout-minutes: ${{ inputs.deadline > 60 && 320 || 18 }}
+        timeout-minutes: ${{ inputs.deadline > 60 && 320 || 25 }}
         shell: bash
         env:
           SMOKE_JOBS: '4'
@@ -322,7 +322,7 @@ jobs:
           python tools/testrun.py --out test-report --timings --clippy $SEL $RESULT_FLAGS $MEM $SLOW --heavy-secs 60 \
             --umbrella-features nextssl-registry/copyleft,nextssl-registry/all-heavy \
             --timeout 600 --timeout-factor ${{ inputs.timeout_factor }} --min-timeout ${{ inputs.min_timeout }} \
-            --crate-timeout nextssl-registry=3600 --deadline $(( ${{ inputs.deadline }} * 60 )) \
+            --crate-timeout nextssl-registry=3600 --deadline $(( ${{ inputs.deadline }} * 60 )) --deadline-grace 600 \
             --complete-marker "$RUNNER_TEMP/build-complete" -- --workspace
       # .git back if the test step was killed before its own trap ran (release_package.sh reads HEAD).
       - name: Restore .git

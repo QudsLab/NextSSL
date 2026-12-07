@@ -5,3 +5,9 @@ file: upstream/src/ffi/ffi_field.cpp
 count: 1
 find: int init = 0;
 replace: static int init = 0;
+patch: support-room
+why: ffi_vec_to_string zeroes size*FIELD_M/8 + 1 bytes whenever FIELD_M is not a multiple of 8, one more than FFI_VEC_R_BYTES when size*FIELD_M is (8 x 107, 8 x 131), so the memset ran one byte past support[] (ASan stack-buffer-overflow, macOS SIGABRT, CI run 47835345055). One byte of room; the hash still reads FFI_VEC_R_BYTES and that byte is never set
+file: upstream/src/kem.cpp
+count: 2
+find: unsigned char support[FFI_VEC_R_BYTES];
+replace: unsigned char support[FFI_VEC_R_BYTES + 1];

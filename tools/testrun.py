@@ -779,6 +779,10 @@ def main():
     ap.add_argument('--deadline', type=int, default=0, metavar='SECONDS',
                     help='stop building / starting tests this many seconds after start, so the job can still '
                          'save its caches before the CI job limit; everything not done is reported')
+    ap.add_argument('--deadline-grace', type=int, default=0, metavar='SECONDS',
+                    help='a test started before the deadline may run this much past it (up to its own limit): '
+                         'a test that needs longer than the deadline (XMSS 2^16 trees, gui-448: 5-10 min) can '
+                         'then pass once and be cached, instead of being cut at the deadline in every run')
     ap.add_argument('--complete-marker', metavar='PATH',
                     help='write this file when the build ran to its end (not stopped at the deadline): only '
                          'then may a cache prune drop entries this run did not use')
@@ -1075,7 +1079,7 @@ def main():
         cmd = run + [b['exe'], '--exact', name, '--test-threads', '1', '--nocapture']
         full = limit = limit_of(b['crate'], name)
         if deadline is not None:
-            limit = max(1, min(limit, int(deadline - time.time())))
+            limit = max(1, min(limit, int(deadline + a.deadline_grace - time.time())))
         rc, out, secs, timed_out = run_proc(cmd, b['dir'], env, limit, mem_limits.get(b['crate']))
         if timed_out and limit < full:
             # Cut short by the deadline, not a hang of its own.

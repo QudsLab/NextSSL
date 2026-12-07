@@ -19,3 +19,51 @@ file: upstream/ref/decrypt.c
 count: 1
 find:   memcpy(m,m1+LENGTH_BYTES,*mlen);
 replace:   if (*mlen > SHORTPLAINTEXT_BYTES) { sk_free(); return -1; } /* nextssl: see upstream.patches */ memcpy(m,m1+LENGTH_BYTES,*mlen);
+patch: long64-keep
+why: protects the existing long long from the next record
+file: upstream/ref/encrypt.c
+count: 3
+find: long long
+replace: NS_LL_KEEP
+patch: long64
+why: long is 32 bits on Windows (LLP64): the matrix words, and with them the public-key size (sizeof(long)), shrank and the fixed-size buffers overflowed (access violation on windows-arm64, CI run 47835345055); long long is 64 bits everywhere, the same code on LP64
+file: upstream/ref/encrypt.c
+count: 1
+find: long
+replace: long long
+patch: long64-restore
+why: puts back the protected long long
+file: upstream/ref/encrypt.c
+count: 3
+find: NS_LL_KEEP
+replace: long long
+patch: long64
+why: long is 32 bits on Windows (LLP64): the matrix words, and with them the public-key size (sizeof(long)), shrank and the fixed-size buffers overflowed (access violation on windows-arm64, CI run 47835345055); long long is 64 bits everywhere, the same code on LP64
+file: upstream/ref/mat.c
+count: 7
+find: long
+replace: long long
+patch: long64
+why: long is 32 bits on Windows (LLP64): the matrix words, and with them the public-key size (sizeof(long)), shrank and the fixed-size buffers overflowed (access violation on windows-arm64, CI run 47835345055); long long is 64 bits everywhere, the same code on LP64
+file: upstream/ref/matrix.h
+count: 3
+find: long
+replace: long long
+patch: long64
+why: long is 32 bits on Windows (LLP64): the matrix words, and with them the public-key size (sizeof(long)), shrank and the fixed-size buffers overflowed (access violation on windows-arm64, CI run 47835345055); long long is 64 bits everywhere, the same code on LP64
+file: upstream/ref/sizes.h
+count: 4
+find: long
+replace: long long
+patch: sqmod-room
+why: poly_sqmod_init writes d+2 coefficients into each sq[i] (memcpy at +2 of d words) and poly_rem reads up to degree t+1, but sq_aux[i] held only t; heap-buffer-overflow under ASan, heap corruption on Windows (CI run 47835345055). Two more words of room; the result is the same because poly_rem clears every coefficient above degree t-1
+file: upstream/ref/poly.c
+count: 1
+find:     sq_aux[i] = poly_alloc(t - 1);
+replace:     sq_aux[i] = poly_alloc(t + 1);
+patch: u8rnd-shift
+why: u8rnd()<<24 shifts an int into the sign bit (undefined, UBSan keypair.c:22); the unsigned shift gives the same bits
+file: upstream/ref/keypair.c
+count: 1
+find: (u8rnd()<<24)
+replace: ((unsigned int)u8rnd()<<24)

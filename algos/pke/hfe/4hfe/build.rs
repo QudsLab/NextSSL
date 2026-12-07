@@ -362,6 +362,7 @@ fn build_main() {
 
     if std::path::Path::new("upstream").exists() {
         nextssl_cbuild::directive!("cargo:rerun-if-changed=upstream");
+        nextssl_cbuild::directive!("cargo:rerun-if-changed=upstream.patches");
     }
     if std::path::Path::new("shim.c").exists() {
         nextssl_cbuild::directive!("cargo:rerun-if-changed=shim.c");

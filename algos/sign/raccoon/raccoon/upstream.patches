@@ -1,0 +1,19 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: redc-low64
+why: x * MONT_QI overflowed the signed __int128 (undefined, UBSan mont64.h:89); only the low 64 bits are kept, which the unsigned product gives exactly
+file: upstream/Raccoon/Reference_Implementation/Raccoon-128-1/mont64.h
+count: 1
+find:     r = x * MONT_QI;
+replace:     r = (int64_t)((unsigned __int128)x * (unsigned __int128)MONT_QI);
+patch: boo-h-64
+why: 1l is a 32-bit long on Windows (LLP64), so 1l << (RACC_NUW - 1) = 1l << 43 is undefined there and the hint bound RACC_BOO_H was wrong (raccoon failed on windows-x64/arm64, CI run 47835345055); 1ll is the 64-bit constant the LP64 build already uses
+file: upstream/Raccoon/Reference_Implementation/Raccoon-128-1/racc_core.c
+count: 1
+find: (1l << (RACC_NUW - 1))
+replace: (1ll << (RACC_NUW - 1))
+patch: boo-h-64
+why: 1l is a 32-bit long on Windows (LLP64), so 1l << (RACC_NUW - 1) = 1l << 43 is undefined there and the hint bound RACC_BOO_H was wrong (raccoon failed on windows-x64/arm64, CI run 47835345055); 1ll is the 64-bit constant the LP64 build already uses
+file: upstream/Raccoon/Reference_Implementation/Raccoon-128-1/racc_param.h
+count: 1
+find: (1l << (RACC_NUW - 1))
+replace: (1ll << (RACC_NUW - 1))

@@ -386,6 +386,8 @@ fn variable_ct(id: &str) -> bool {
             "colm0v1",
             "julius",
             "proest128copav1",
+            // APE pads every message to whole 16-byte blocks (glue ct_len): 5 bytes -> 16 + 16-byte tag
+            "proest128apev1",
             "proest256apev1",
             "shellaes128v2d5n64",
             // probe stage_1204: overhead varies with the message length (padding)

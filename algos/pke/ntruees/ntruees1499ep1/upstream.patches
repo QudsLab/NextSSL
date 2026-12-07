@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: rng-fn-type
+why: randombytesfn is called through RANDOM_BYTES_FN, uint32_t (*)(uint8_t *, uint32_t), but was defined with an unsigned long long length; the callee read 64 bits of a 32-bit argument, whose upper half the Windows x64 caller leaves unset (access violation on windows-x64, CI run 47835345055; UBSan function-type error). Define it with the type it is called through
+file: upstream/ref/encrypt.c
+count: 1
+find: int randombytesfn(unsigned char *x, unsigned long long xlen)
+replace: uint32_t randombytesfn(uint8_t *x, uint32_t xlen)

@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: length-shift-mod64
+why: the 128-bit length block shifts a 64-bit length by up to 120 bits (undefined behaviour); x86 takes the count modulo 64, which the published KATs encode, while clang on Apple arm64 gave another value and the tag check failed (CI run 47820589792); the count is taken modulo 64 explicitly, the x86 result on every target
+file: upstream/tiaoxinv1/tiaoxin-reference.c
+count: 4
+find: >>(120 - 8*i))
+replace: >>((120 - 8*i) & 63))

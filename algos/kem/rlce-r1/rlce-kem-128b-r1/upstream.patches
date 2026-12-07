@@ -1,0 +1,67 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: ulong64
+why: unsigned long is 32 bits on Windows (LLP64), so the SHA-512 words, DRBG hashes and counters lost their upper half (keypair failed on windows-arm64, CI run 47835345055); unsigned long long is the 64-bit type these were written for, the same code on LP64
+file: upstream/RLCE_KEM_128B/sha.c
+count: 14
+find: unsigned long
+replace: unsigned long long
+patch: ulong64-keep
+why: protects the existing unsigned long long from the next record
+file: upstream/RLCE_KEM_128B/drbg.c
+count: 22
+find: unsigned long long
+replace: NS_ULL_KEEP
+patch: ulong64
+why: unsigned long is 32 bits on Windows (LLP64), so the SHA-512 words, DRBG hashes and counters lost their upper half (keypair failed on windows-arm64, CI run 47835345055); unsigned long long is the 64-bit type these were written for, the same code on LP64
+file: upstream/RLCE_KEM_128B/drbg.c
+count: 10
+find: unsigned long
+replace: unsigned long long
+patch: ulong64-restore
+why: puts back the protected unsigned long long
+file: upstream/RLCE_KEM_128B/drbg.c
+count: 22
+find: NS_ULL_KEEP
+replace: unsigned long long
+patch: ulong64
+why: unsigned long is 32 bits on Windows (LLP64), so the SHA-512 words, DRBG hashes and counters lost their upper half (keypair failed on windows-arm64, CI run 47835345055); unsigned long long is the 64-bit type these were written for, the same code on LP64
+file: upstream/RLCE_KEM_128B/fieldMatrix.c
+count: 2
+find: unsigned long
+replace: unsigned long long
+patch: ulong64-keep
+why: protects the existing unsigned long long from the next record
+file: upstream/RLCE_KEM_128B/rlce.h
+count: 6
+find: unsigned long long
+replace: NS_ULL_KEEP
+patch: ulong64
+why: unsigned long is 32 bits on Windows (LLP64), so the SHA-512 words, DRBG hashes and counters lost their upper half (keypair failed on windows-arm64, CI run 47835345055); unsigned long long is the 64-bit type these were written for, the same code on LP64
+file: upstream/RLCE_KEM_128B/rlce.h
+count: 10
+find: unsigned long
+replace: unsigned long long
+patch: ulong64-restore
+why: puts back the protected unsigned long long
+file: upstream/RLCE_KEM_128B/rlce.h
+count: 6
+find: NS_ULL_KEEP
+replace: unsigned long long
+patch: ulong64-keep
+why: protects the existing unsigned long long from the next record
+file: upstream/RLCE_KEM_128B/rng.h
+count: 1
+find: unsigned long long
+replace: NS_ULL_KEEP
+patch: ulong64
+why: unsigned long is 32 bits on Windows (LLP64), so the SHA-512 words, DRBG hashes and counters lost their upper half (keypair failed on windows-arm64, CI run 47835345055); unsigned long long is the 64-bit type these were written for, the same code on LP64
+file: upstream/RLCE_KEM_128B/rng.h
+count: 3
+find: unsigned long
+replace: unsigned long long
+patch: ulong64-restore
+why: puts back the protected unsigned long long
+file: upstream/RLCE_KEM_128B/rng.h
+count: 1
+find: NS_ULL_KEEP
+replace: unsigned long long

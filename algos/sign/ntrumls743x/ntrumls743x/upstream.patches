@@ -11,3 +11,15 @@ file: upstream/ref/fastrandombytes.c
 count: 1
 find: shred(randpool, crypto_stream_salsa20_KEYBYTES);
 replace: shred(randpool, RAND_LEN_BYTES); randpos = RAND_LEN_BYTES;
+patch: keep-rc
+why: rc is tested after each pq_gen_key call but was never assigned (read of an uninitialized variable); clang treats that branch as undefined and emitted a trap after the call (SIGTRAP on macOS arm64, CI run 47835345055; int3 found with gdb). Assign the return value the test was written for; pq_gen_key returns PQNTRU_OK on these calls, so the result is the same
+file: upstream/ref/sign.c
+count: 2
+find:   pq_gen_key(P, &sk_blob_len, NULL, &pk_blob_len, NULL);
+replace:   rc = pq_gen_key(P, &sk_blob_len, NULL, &pk_blob_len, NULL);
+patch: keep-rc-2
+why: same as keep-rc for the second pq_gen_key call
+file: upstream/ref/sign.c
+count: 1
+find:   pq_gen_key(P, &sk_blob_len, sk, &pk_blob_len, pk);
+replace:   rc = pq_gen_key(P, &sk_blob_len, sk, &pk_blob_len, pk);

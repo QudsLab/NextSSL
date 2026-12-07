@@ -7,3 +7,9 @@ file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/OKCN-MLWE/ref/rng.c
 count: 1
 find: randombytes(unsigned char *x, unsigned long long xlen)
 replace: nextssl_unused_upstream_randombytes(unsigned char *x, unsigned long long xlen)
+patch: enc-seed-room
+why: crypto_kem_enc_KAT runs seedexpander(&aes_state, noise_seed, MLWE_N/8) into the caller's seed, 32 bytes into a NOISE_SEED_BYTES (31) array (ASan stack-buffer-overflow, macOS SIGABRT, CI run 47835345055). The written bytes are never read again; give the array the 32 bytes it receives, randombytes still fills the same 31
+file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/OKCN-MLWE/ref/kem.c
+count: 1
+find: 	unsigned char seed[NOISE_SEED_BYTES];
+replace: 	unsigned char seed[MLWE_N/8 > NOISE_SEED_BYTES ? MLWE_N/8 : NOISE_SEED_BYTES];

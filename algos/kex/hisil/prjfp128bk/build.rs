@@ -233,6 +233,7 @@ fn main() {
     println!("cargo:rerun-if-env-changed=NEXTSSL_C_SANITIZE");
     if std::path::Path::new("upstream").exists() {
         println!("cargo:rerun-if-changed=upstream");
+        println!("cargo:rerun-if-changed=upstream.patches");
     }
     if std::path::Path::new("shim.c").exists() {
         println!("cargo:rerun-if-changed=shim.c");

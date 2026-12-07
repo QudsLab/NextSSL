@@ -65,6 +65,22 @@ mod tests {
 
     #[test]
     fn deterministic_and_length_checked() {
+        // The upstream keeps its point arithmetic on the stack, more than a 2 MiB test thread has on
+        // windows-arm64 (stack overflow, CI run 47835345055); run on a thread with room, as the registry
+        // smoke does. wasm has no threads; its stack is already 64 MiB (link argument in docker/test.sh).
+        if cfg!(target_family = "wasm") {
+            deterministic_and_length_checked_body();
+        } else {
+            std::thread::Builder::new()
+                .stack_size(64 << 20)
+                .spawn(deterministic_and_length_checked_body)
+                .unwrap()
+                .join()
+                .unwrap();
+        }
+    }
+
+    fn deterministic_and_length_checked_body() {
         let h = new(&Params::new()).unwrap();
         let mut a = vec![0u8; OUT_LEN];
         let mut b = vec![0u8; OUT_LEN];
