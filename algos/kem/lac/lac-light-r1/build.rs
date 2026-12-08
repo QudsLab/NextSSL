@@ -43,7 +43,9 @@ fn base() -> cc::Build {
     // `__attribute__` (GNU annotations carry no semantics for the portable C; cl.exe cannot take a function-like macro with /D).
     let mut pre = String::from("#include <string.h>\n");
     // htobe32 is declared by glibc's <endian.h> only (bch.c has that include commented out): other C libraries get the portable form.
-    pre.push_str("#include <stdint.h>\n#if !defined(__GLIBC__) && !defined(htobe32)\n#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__\n#define htobe32(x) ((uint32_t)(x))\n#else\n#define htobe32(x) ((((uint32_t)(x) & 0xffu) << 24) | (((uint32_t)(x) & 0xff00u) << 8) | (((uint32_t)(x) >> 8) & 0xff00u) | ((uint32_t)(x) >> 24))\n#endif\n#endif\n");
+    // It must evaluate its argument once, like glibc's: bch.c calls cpu_to_be32(*pdata++), and a macro that names `x`
+    // four times advanced the pointer four times per word (wrong BCH parity, so decapsulation failed on wasm32: CI run 48090105951).
+    pre.push_str("#include <stdint.h>\n#if !defined(__GLIBC__) && !defined(htobe32)\nstatic __inline uint32_t nextssl_htobe32(uint32_t x) {\n#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__\n    return x;\n#else\n    return ((x & 0xffu) << 24) | ((x & 0xff00u) << 8) | ((x >> 8) & 0xff00u) | (x >> 24);\n#endif\n}\n#define htobe32(x) nextssl_htobe32(x)\n#endif\n");
     let msvc = b.get_compiler().is_like_msvc();
     // cl.exe only: clang-cl understands GNU attributes (its own headers need them).
     if msvc && !b.get_compiler().is_like_clang_cl() {

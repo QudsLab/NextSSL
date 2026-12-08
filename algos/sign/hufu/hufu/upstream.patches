@@ -36,3 +36,24 @@ file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/
 count: 1
 find: exp_in += (sqy_plus_2kxy.limb48[0] + (1UL << 28)) >> 29; // rounding
 replace: exp_in += (sqy_plus_2kxy.limb48[0] + (NEXTSSL_1UL << 28)) >> 29; // rounding
+patch: hufu-norm-square-exact
+why: norm_square() summed v[i] * v[i] in int32. Verification squares signature0 entries of up to q - 1
+why: (q = 2^17), so the product overflowed (undefined behaviour): x86-64 wrapped to a negative sum, which
+why: passes `> PARAM_BOUND_SQUARE` for almost any input, while wasm32 produced a large positive sum and
+why: rejected valid signatures (CI run 48090105951). The square is now taken in double, which is exact
+why: for |v| < 2^26 (signature0 after centering is below 2^16); a larger decoded entry can only round
+why: within 2^-52 of its square, which stays far above the bound.
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/util.c
+count: 1
+find: norm_square += v[i] * v[i];
+replace: norm_square += (double)v[i] * (double)v[i];
+patch: hufu-verify-centered-s0
+why: The HuFu specification checks the norm of signature0 = u - [A | B] * s mod q with the centered
+why: representative. The reference only applied C `%`, which leaves values in (-q, q), so a small error
+why: e came out as e - q or e + q and the norm was far over the bound (hidden on x86-64 only by the
+why: overflow fixed in hufu-norm-square-exact). The value is now centered into [-q/2, q/2]. The signer is
+why: unchanged: its signature0 = p0 + R1 z + e is already small.
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/sign.c
+count: 1
+find: for(int i = 0; i < PARAM_M; i++) signature0[i] %= PARAM_Q;
+replace: for(int i = 0; i < PARAM_M; i++) { signature0[i] %= PARAM_Q; if (signature0[i] > PARAM_Q / 2) signature0[i] -= PARAM_Q; else if (signature0[i] < -(PARAM_Q / 2)) signature0[i] += PARAM_Q; }

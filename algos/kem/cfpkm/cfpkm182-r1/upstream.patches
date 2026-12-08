@@ -20,3 +20,45 @@ file: upstream/ref/src/rng.c
 count: 1
 find: AES256_CTR_DRBG_struct  DRBG_ctx;
 replace: _Thread_local AES256_CTR_DRBG_struct  DRBG_ctx; /* nextssl: per thread, see docs/UPSTREAM_CHANGES.md */
+
+patch: long64-keep
+why: protects the existing long long from the next record
+file: upstream/ref/include/KEMheader.h
+count: 11
+find: long long
+replace: NS_LL_KEEP
+
+patch: long64
+why: long is 32 bits on Windows (LLP64): the coefficient products overflowed and the pointer-derived coefficient was cut (roundtrip failed on windows-arm64, CI run 47835345055); long long is 64 bits everywhere, the same code on LP64
+file: upstream/ref/include/KEMheader.h
+count: 3
+find: long
+replace: long long
+
+patch: long64-restore
+why: puts back the protected long long
+file: upstream/ref/include/KEMheader.h
+count: 11
+find: NS_LL_KEEP
+replace: long long
+
+patch: long64-keep
+why: protects the existing long long from the next record
+file: upstream/ref/src/kem.c
+count: 32
+find: long long
+replace: NS_LL_KEEP
+
+patch: long64
+why: long is 32 bits on Windows (LLP64): the coefficient products overflowed and the pointer-derived coefficient was cut (roundtrip failed on windows-arm64, CI run 47835345055); long long is 64 bits everywhere, the same code on LP64
+file: upstream/ref/src/kem.c
+count: 9
+find: long
+replace: long long
+
+patch: long64-restore
+why: puts back the protected long long
+file: upstream/ref/src/kem.c
+count: 32
+find: NS_LL_KEEP
+replace: long long

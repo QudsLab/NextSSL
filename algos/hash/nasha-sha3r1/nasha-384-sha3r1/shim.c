@@ -8,6 +8,8 @@
 #include <string.h>
 #include "Nasha.h"
 
+static const unsigned char ns_empty[1];
+
 int ns_hash(int bits, const unsigned char *data, unsigned long long len_bits, unsigned char *out) {
     /* Some upstreams write more than bits/8 bytes into hashval (e.g. a full internal state); hash into a scratch buffer
      * and copy exactly bits/8 so the caller's buffer is never overrun. */
@@ -15,6 +17,9 @@ int ns_hash(int bits, const unsigned char *data, unsigned long long len_bits, un
     HashReturn rc;
     if (bits <= 0 || bits > 2048 || bits % 8 != 0) return 1;
     memset(tmp, 0, sizeof tmp);
+    /* The upstream reads its input even for a zero-length message; an empty Rust slice has a dangling
+     * (non-null, unmapped) pointer, so hand it one real byte instead (its value is never used). */
+    if (len_bits == 0) data = ns_empty;
     rc = Hash(bits, (const BitSequence *)data, (DataLength)len_bits, tmp);
     if (rc != SUCCESS) return (int)rc + 1;
     memcpy(out, tmp, (size_t)bits / 8);

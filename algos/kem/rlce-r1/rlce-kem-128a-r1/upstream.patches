@@ -1,0 +1,85 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+
+patch: lp64-1
+why: the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+file: upstream/RLCE_KEM_128A/drbg.c
+count: 22
+find: unsigned long long
+replace: NS_ULL_KEEP
+
+patch: lp64-2
+why: the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+file: upstream/RLCE_KEM_128A/drbg.c
+count: 10
+find: unsigned long
+replace: unsigned long long
+
+patch: lp64-3
+why: the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+file: upstream/RLCE_KEM_128A/drbg.c
+count: 22
+find: NS_ULL_KEEP
+replace: unsigned long long
+
+patch: lp64-4
+why: the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+file: upstream/RLCE_KEM_128A/fieldMatrix.c
+count: 2
+find: unsigned long
+replace: unsigned long long
+
+patch: lp64-5
+why: the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+file: upstream/RLCE_KEM_128A/rlce.h
+count: 6
+find: unsigned long long
+replace: NS_ULL_KEEP
+
+patch: lp64-6
+why: the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+file: upstream/RLCE_KEM_128A/rlce.h
+count: 10
+find: unsigned long
+replace: unsigned long long
+
+patch: lp64-7
+why: the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+file: upstream/RLCE_KEM_128A/rlce.h
+count: 6
+find: NS_ULL_KEEP
+replace: unsigned long long
+
+patch: lp64-8
+why: the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+file: upstream/RLCE_KEM_128A/rng.h
+count: 1
+find: unsigned long long
+replace: NS_ULL_KEEP
+
+patch: lp64-9
+why: the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+file: upstream/RLCE_KEM_128A/rng.h
+count: 3
+find: unsigned long
+replace: unsigned long long
+
+patch: lp64-10
+why: the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+file: upstream/RLCE_KEM_128A/rng.h
+count: 1
+find: NS_ULL_KEEP
+replace: unsigned long long
+
+patch: lp64-11
+why: the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+file: upstream/RLCE_KEM_128A/sha.c
+count: 14
+find: unsigned long
+replace: unsigned long long
+
+patch: rlce-reseed-interval
+why: drbg.c sets reseed_interval = (1ul << 48); where `long` is 32 bits (wasm32 ILP32, Windows LLP64) the shift is past the width of the type (undefined behaviour), clang folds it to 0, so the first generate call returned DRBGRESEEDREQUIRED (-9) and keygen failed on wasm (CI run 48090105951). A 64-bit literal gives the value 2^48 the code means on every target, the same value LP64 targets already had
+file: upstream/RLCE_KEM_128A/drbg.c
+count: 2
+find: (1ul << 48)
+replace: (1ull << 48)

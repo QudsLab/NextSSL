@@ -1,0 +1,15 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+
+patch: lp64-words
+why: the field words are `long` / `unsigned long`, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits, so every 64-bit limb and every (ui64*) cast of the 32-byte keys was wrong (keypair trapped on Windows x64/arm64, aborted on wasm, CI run 48090105951). Fixed-width 64-bit types, identical on LP64.
+file: upstream/ref/gls254.h
+count: 1
+find: typedef long i64;
+replace: typedef long long i64;
+
+patch: lp64-uwords
+why: see lp64-words: `unsigned long` is the 64-bit limb type; `unsigned long long` is 64 bits on every target.
+file: upstream/ref/gls254.h
+count: 1
+find: typedef unsigned long ui64;
+replace: typedef unsigned long long ui64;

@@ -134,6 +134,38 @@ def jobs_of(t):
 OOM = 'signal: 9 (SIGKILL)'
 LOW_JOBS = 2
 
+# Owner rule: no run longer than 40 minutes. The deadline is enforced here (a watchdog stops this run's
+# containers, the run reports it and cleans up) and inside every container (`timeout`), never by an outside
+# `timeout` that kills this process without cleanup.
+DEADLINE_MIN = 38
+DEADLINE = time.time() + DEADLINE_MIN * 60
+DEADLINE_HIT = []
+RUN_LABEL = f'nextssl-fasttest={os.getpid()}'
+_SEQ = __import__('itertools').count()
+
+
+def shq(s):
+    return "'" + s.replace("'", "'\\''") + "'"
+
+
+def stop_own_containers():
+    ids = subprocess.run(['docker', 'ps', '-aq', '--filter', f'label={RUN_LABEL}'], capture_output=True,
+                         text=True).stdout.split()
+    if ids:
+        subprocess.run(['docker', 'rm', '-f'] + ids, capture_output=True)
+    return len(ids)
+
+
+def start_watchdog():
+    import threading
+
+    def run():
+        while time.time() < DEADLINE:
+            time.sleep(5)
+        print(f'DEADLINE: {DEADLINE_MIN} min reached, stopping this run\'s containers', flush=True)
+        stop_own_containers()
+    threading.Thread(target=run, daemon=True).start()
+
 
 EXTRA_ENV = {}  # extra -e VAR=value for every container (e.g. SMOKE_JOBS in local mode)
 # Debug info is most of a debug target dir (1924 crates x 2 Docker targets reached 208 GB and filled D:).
@@ -167,9 +199,14 @@ def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE, extra=()):
     once and together exceed the memory cap; the kernel then kills a linker (SIGKILL). The same command is
     then run once more with LOW_JOBS jobs: everything already built is cached, so only the remaining links
     run, and the second run's log replaces the first (a real error shows up again there)."""
-    full = f'mkdir -p /work && tar -xf - -C /work && cd /work && {cmd}'
+    # The container ends itself at the run deadline even if this process is killed hard (on Windows a
+    # `timeout` from Git Bash terminates python without running `finally`: 2026-12-09 a container was left).
+    left = max(60, int(DEADLINE - time.time()))
+    full = f'mkdir -p /work && tar -xf - -C /work && cd /work && timeout -s KILL {left} sh -c {shq(cmd)}'
     gb = share(t)
-    p = subprocess.Popen(['docker', 'run', '--rm', '-i', f'--memory={gb}g', f'--memory-swap={gb}g',
+    name = f'nsl-gate-{t}-{os.getpid()}-{next(_SEQ)}'
+    p = subprocess.Popen(['docker', 'run', '--rm', '-i', '--name', name, '--label', RUN_LABEL,
+                          f'--memory={gb}g', f'--memory-swap={gb}g',
                           '-e', f'CARGO_BUILD_JOBS={jobs or jobs_of(t)}',
                           *[x for k, v in {**NO_DEBUGINFO, **EXTRA_ENV}.items() for x in ('-e', f'{k}={v}')],
                           '-v', 'nsl-cargo:/usr/local/cargo/registry',
@@ -178,8 +215,27 @@ def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE, extra=()):
                           *extra, image, 'sh', '-c', full],
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     stream_tar(p.stdin, files)
-    out = p.stdout.read().decode(errors='replace')
+    # Read line by line into target/fasttest-<t>.live.log (progress is visible while it runs). An OOM-killed
+    # link stops this container at once (the retry starts now, not after every other job has finished).
+    live = ROOT / 'target' / f'fasttest-{t}.live.log'
+    live.parent.mkdir(exist_ok=True)
+    lines, oom = [], False
+    with open(live, 'a', encoding='utf-8') as lf:
+        lf.write(f'--- {time.strftime("%H:%M:%S")} {name} jobs={jobs or jobs_of(t)}\n')
+        for raw in p.stdout:
+            line = raw.decode(errors='replace')
+            lines.append(line)
+            lf.write(line)
+            lf.flush()
+            if jobs is None and not oom and OOM in line:
+                oom = True
+                print(f'  {t}: a linker hit the {gb} GB cap ({OOM}); stopping {name} now', flush=True)
+                subprocess.run(['docker', 'stop', '-t', '2', name], capture_output=True)
     p.wait()
+    out = ''.join(lines)
+    if time.time() >= DEADLINE:
+        DEADLINE_HIT.append(t)
+        return out + f'\n[fasttest] {t}: run deadline reached ({DEADLINE_MIN} min); container stopped\n__EXIT__ 124\n'
     if jobs is None and OOM in out:
         print(f'  {t}: a linker hit the {gb} GB cap ({OOM}); re-running with {LOW_JOBS} jobs', flush=True)
         return (f'[fasttest] first run: a linker hit the {gb} GB memory cap; re-run with {LOW_JOBS} jobs\n'
@@ -273,7 +329,7 @@ def run_full(layer, files):
 
 
 def main():
-    global KEEP_DOCKER, JOBS_PER_GB
+    global KEEP_DOCKER, JOBS_PER_GB, DEADLINE, DEADLINE_MIN
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--targets', default='linux,wasm,msvc', help='comma list of linux,wasm,msvc,macos (macos: build check via Zig, local only)')
     ap.add_argument('-p', action='append', default=[], metavar='ID', help='algorithm id (repeatable)')
@@ -295,8 +351,13 @@ def main():
                     help='leave Docker Desktop running at the end (default: stop it, which frees its VM memory)')
     ap.add_argument('--jobs-per-gb', type=int, default=JOBS_PER_GB,
                     help=f'cargo jobs per GB of a target\'s RAM share (default {JOBS_PER_GB})')
+    ap.add_argument('--deadline-min', type=int, default=DEADLINE_MIN,
+                    help=f'stop the run (containers included) after this many minutes (default {DEADLINE_MIN}; owner cap 40)')
     a = ap.parse_args()
     KEEP_DOCKER = a.keep_docker
+    DEADLINE_MIN = min(a.deadline_min, 40)
+    DEADLINE = time.time() + DEADLINE_MIN * 60
+    start_watchdog()
     JOBS_PER_GB = max(1, a.jobs_per_gb)
     targets = [t for t in a.targets.split(',') if t]
     if a.pull_ci:
@@ -511,10 +572,15 @@ def cleanup():
     gives the VM's memory (up to the 10 GB .wslconfig cap) back to Windows."""
     if not docker_up():
         return
+    n = stop_own_containers()
     ids = subprocess.run(['docker', 'ps', '-q', '--filter', f'ancestor={IMAGE}'], capture_output=True,
                          text=True).stdout.split()
     if ids:
         subprocess.run(['docker', 'stop'] + ids, capture_output=True)
+    left = subprocess.run(['docker', 'ps', '-aq', '--filter', f'ancestor={IMAGE}'], capture_output=True,
+                          text=True).stdout.split()
+    print(f'cleanup: {n + len(ids)} container(s) of this run stopped; {len(left)} {IMAGE} container(s) left '
+          f'(running or stopped){" - check docker ps -a" if left else ""}', flush=True)
     subprocess.run(['docker', 'run', '--rm', '--privileged', '--pid=host', IMAGE, 'sh', '-c',
                     'sync; echo 3 > /proc/sys/vm/drop_caches'], capture_output=True)
     msg = 'cleanup: containers stopped, Docker VM page cache dropped'
@@ -531,6 +597,9 @@ def cleanup():
 if __name__ == '__main__':
     try:
         rc = main()
+        if DEADLINE_HIT:
+            print(f'FAILED: deadline ({DEADLINE_MIN} min) reached on {", ".join(sorted(set(DEADLINE_HIT)))}', flush=True)
+            rc = 1
     finally:
         cleanup()
     sys.exit(rc)

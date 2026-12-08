@@ -104,6 +104,32 @@ int32_t nextssl_aead_seal(const char *alg,
                           const struct nextssl_in *pt,
                           struct nextssl_out *out);
 
+// The exact secret message number length of an `aeadnsec` algorithm (safe/standard), in `*len`.
+int32_t nextssl_aeadnsec_nsec_len(const char *alg, const char *params, size_t *len);
+
+// `aeadnsec` open (safe/standard): writes the plaintext to `pt` and the secret message number to
+// `nsec`. A failed tag is `AUTHENTICATION_FAILED` and releases neither.
+int32_t nextssl_aeadnsec_open(const char *alg,
+                              const char *params,
+                              const struct nextssl_in *key,
+                              const struct nextssl_in *npub,
+                              const struct nextssl_in *aad,
+                              const struct nextssl_in *ct,
+                              struct nextssl_out *pt,
+                              struct nextssl_out *nsec);
+
+// AEAD with a secret message number (CAESAR `nsec`, kind `aeadnsec`), safe/standard tiers.
+// `npub` is the public nonce; `nsec` must be exactly the length `nextssl_aeadnsec_nsec_len` reports.
+// The ciphertext carries the encrypted `nsec` and the tag.
+int32_t nextssl_aeadnsec_seal(const char *alg,
+                              const char *params,
+                              const struct nextssl_in *key,
+                              const struct nextssl_in *npub,
+                              const struct nextssl_in *nsec,
+                              const struct nextssl_in *aad,
+                              const struct nextssl_in *pt,
+                              struct nextssl_out *out);
+
 // One algorithm (by id or alias) as a JSON object (same fields as `nextssl_algorithms_json`).
 int32_t nextssl_algorithm_info_json(const char *alg, struct nextssl_out *out);
 
@@ -420,6 +446,29 @@ int32_t nextssl_root_aead_seal(const char *alg,
                                const struct nextssl_in *aad,
                                const struct nextssl_in *pt,
                                struct nextssl_out *out);
+
+// The exact secret message number length of an `aeadnsec` algorithm, any tier.
+int32_t nextssl_root_aeadnsec_nsec_len(const char *alg, const char *params, size_t *len);
+
+// `aeadnsec` open, any tier.
+int32_t nextssl_root_aeadnsec_open(const char *alg,
+                                   const char *params,
+                                   const struct nextssl_in *key,
+                                   const struct nextssl_in *npub,
+                                   const struct nextssl_in *aad,
+                                   const struct nextssl_in *ct,
+                                   struct nextssl_out *pt,
+                                   struct nextssl_out *nsec);
+
+// `aeadnsec` seal, any tier.
+int32_t nextssl_root_aeadnsec_seal(const char *alg,
+                                   const char *params,
+                                   const struct nextssl_in *key,
+                                   const struct nextssl_in *npub,
+                                   const struct nextssl_in *nsec,
+                                   const struct nextssl_in *aad,
+                                   const struct nextssl_in *pt,
+                                   struct nextssl_out *out);
 
 // Decrypt one block, any tier.
 int32_t nextssl_root_blockcipher_decrypt(const char *alg,

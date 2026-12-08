@@ -141,6 +141,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(not(target_family = "wasm"))]
     fn parallel_use_is_serialised() {
         let c = std::sync::Arc::new(new(&Params::new()).unwrap());
         let handles: Vec<_> = (0..4u8)

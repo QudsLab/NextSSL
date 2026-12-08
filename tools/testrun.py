@@ -913,11 +913,16 @@ def main():
                     f.write('\n'.join(sm) + '\n')
                 smoke_files[c] = path
     if pkgs is not None:
-        chunks = [pkgs] if pkgs else []
-        # Windows limits a command line to 32767 characters: split very long package lists.
-        while chunks and sum(len(p) + 4 for p in chunks[-1]) > 28000:
-            last = chunks.pop()
-            chunks += [last[:len(last) // 2], last[len(last) // 2:]]
+        # Windows limits a command line to 32767 characters: split very long package lists. Every chunk is
+        # checked (the old loop only split the last one, so the first half of a 3407-crate list stayed too long:
+        # WinError 206 on 2026-12-09 when no crate had a cached result).
+        chunks, todo = [], ([pkgs] if pkgs else [])
+        while todo:
+            c = todo.pop(0)
+            if len(c) > 1 and sum(len(p) + 4 for p in c) > 28000:
+                todo[:0] = [c[:len(c) // 2], c[len(c) // 2:]]
+            else:
+                chunks.append(c)
         arg_sets = [rest + [y for p in c for y in ('-p', p)] for c in chunks]
     else:
         arg_sets = [args]

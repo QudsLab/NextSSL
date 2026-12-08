@@ -45,7 +45,10 @@ fn base() -> cc::Build {
     // LLP64 (Windows: `long` is 32 bits). upstream.patches "llp64-*" route the literals and builtins that must be 64-bit
     // through these names: the same token as before on every other target, the long long form on Windows.
     {
-        let llp64 = std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows");
+        // `long` is 32 bits on Windows (LLP64) and on every 32-bit target (wasm32 is ILP32: CI run 48090105951,
+        // the same 1UL shifts failed there); LP64 targets keep the upstream token.
+        let llp64 = std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")
+            || std::env::var("CARGO_CFG_TARGET_POINTER_WIDTH").as_deref() == Ok("32");
         for (k, other, win) in [
             ("NEXTSSL_1UL", "1UL", "1ULL"),
             ("NEXTSSL_0UL", "0UL", "0ULL"),

@@ -65,3 +65,10 @@ file: upstream/RLCE_KEM_128B/rng.h
 count: 1
 find: NS_ULL_KEEP
 replace: unsigned long long
+
+patch: rlce-reseed-interval
+why: drbg.c sets reseed_interval = (1ul << 48); where `long` is 32 bits (wasm32 ILP32, Windows LLP64) the shift is past the width of the type (undefined behaviour), clang folds it to 0, so the first generate call returned DRBGRESEEDREQUIRED (-9) and keygen failed on wasm (CI run 48090105951). A 64-bit literal gives the value 2^48 the code means on every target, the same value LP64 targets already had
+file: upstream/RLCE_KEM_128B/drbg.c
+count: 2
+find: (1ul << 48)
+replace: (1ull << 48)

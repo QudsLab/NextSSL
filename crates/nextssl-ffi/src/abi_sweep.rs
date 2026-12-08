@@ -199,6 +199,24 @@ fn sweep_every_algorithm_through_the_root_abi() {
                     chk(rc)?;
                     assert_eq!(pt, data, "{}", a.id);
                 }
+                Kind::AeadNsec => {
+                    let mut nl = 0usize;
+                    chk(unsafe { nextssl_root_aeadnsec_nsec_len(nm, pp, &mut nl) })?;
+                    let nsec: Vec<u8> = (0..nl).map(|i| 0x77u8 ^ i as u8).collect();
+                    let ns = inp(&nsec);
+                    let (rc, ct) = grow(|o| unsafe {
+                        nextssl_root_aeadnsec_seal(nm, pp, &k, &n, &ns, &empty, &d, o)
+                    });
+                    chk(rc)?;
+                    let ci = inp(&ct);
+                    let (mut pt, mut ns2) = (vec![0u8; ct.len()], vec![0u8; nl.max(1)]);
+                    let (mut po, mut no) = (outp(&mut pt), outp(&mut ns2));
+                    chk(unsafe {
+                        nextssl_root_aeadnsec_open(nm, pp, &k, &n, &empty, &ci, &mut po, &mut no)
+                    })?;
+                    assert_eq!(pt[..po.len], data[..], "{}", a.id);
+                    assert_eq!(ns2[..no.len], nsec[..], "{}", a.id);
+                }
                 Kind::BlockCipher => {
                     let block = vec![0x11u8; s.block.unwrap().min()];
                     let bi = inp(&block);
@@ -354,7 +372,6 @@ fn sweep_every_algorithm_through_the_root_abi() {
                 | Kind::HashToCurve
                 | Kind::Oprf
                 | Kind::He
-                | Kind::AeadNsec
                 | Kind::Mode => {
                     // Interactive, heavy-setup or cipher-dependent kinds: pake has its own test;
                     // the rest are listed as not swept.

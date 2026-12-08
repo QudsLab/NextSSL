@@ -443,7 +443,17 @@ jobs:
       - name: Release build
         if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         shell: bash
-        run: NEXTSSL_C_CACHE="$RUNNER_TEMP/ccache-release" cargo build -p nextssl-ffi --release --locked
+        # all-heavy: every non-copyleft algorithm is in the release library, the slow ones too (owner decision
+        # 2026-12-08). Copyleft algorithms are not linked into it (docs/LICENSING.md).
+        run: NEXTSSL_C_CACHE="$RUNNER_TEMP/ccache-release" cargo build -p nextssl-ffi --release --locked --features all-heavy
+      - name: Release count check
+        if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
+        shell: bash
+        run: |
+          libs=$(ls target/release/libnextssl_ffi.so target/release/libnextssl_ffi.dylib target/release/nextssl_ffi.dll 2> /dev/null || true)
+          if [ -z "$libs" ]; then echo "release count check: no shared nextssl_ffi library" >&2; exit 1; fi
+          py=python3; command -v python3 > /dev/null || py=python
+          "$py" tools/release_count.py --features all-heavy $libs
       - name: Prune the release C library cache
         if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         shell: bash

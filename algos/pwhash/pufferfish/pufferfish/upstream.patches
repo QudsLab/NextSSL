@@ -1,0 +1,11 @@
+# Security patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: pufferfish-sha512-w-array
+why: pf_sha512() declares `uint64_t *w[14]` and then stores `w[14] = &w14`, one element past the array
+why: (out-of-bounds stack write). x86-64 happened to keep the value harmless; on wasm32 the frame lives
+why: in linear memory and the store overwrote another local, so every hash differed from the native
+why: result and from the published vectors (CI run 48090105951). The array gets the 15 elements the
+why: code uses; the computation is unchanged.
+file: upstream/optimized/sha512.c
+count: 1
+find: uint64_t *w[14];
+replace: uint64_t *w[15];

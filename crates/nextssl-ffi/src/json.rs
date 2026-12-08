@@ -14,8 +14,7 @@ pub fn ops_for(kind: Kind) -> &'static [&'static str] {
         Kind::Kdf => &["kdf"],
         Kind::PwHash => &["pwhash", "pwhash_salted", "pwhash_verify", "pwhash_derive"],
         Kind::Aead => &["aead_seal", "aead_open"],
-        // no C ABI entry point yet: reachable from the Rust root API only
-        Kind::AeadNsec => &[],
+        Kind::AeadNsec => &["aeadnsec_seal", "aeadnsec_open", "aeadnsec_nsec_len"],
         Kind::BlockCipher => &["blockcipher_encrypt", "blockcipher_decrypt"],
         Kind::StreamCipher => &["stream_apply"],
         Kind::Mode => &["mode_encrypt", "mode_decrypt"],
@@ -242,15 +241,9 @@ mod tests {
 
     #[test]
     fn every_kind_has_ops() {
-        // Kinds without a C ABI entry point yet (Rust root API only); every other kind must list its ops.
-        const ROOT_ONLY: &[Kind] = &[Kind::AeadNsec];
+        // Every kind has a C ABI entry point (all 3395 registry entries are callable from C).
         for k in Kind::ALL {
-            assert_eq!(
-                ops_for(k).is_empty(),
-                ROOT_ONLY.contains(&k),
-                "{}",
-                k.as_str()
-            );
+            assert!(!ops_for(k).is_empty(), "{}", k.as_str());
         }
     }
 }

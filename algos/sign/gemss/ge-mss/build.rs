@@ -91,7 +91,10 @@ fn base() -> cc::Build {
     // LLP64 (Windows: `long` is 32 bits). upstream.patches "llp64-*" route the literals and builtins that must be 64-bit
     // through these names: the same token as before on every other target, the long long form on Windows.
     {
-        let llp64 = std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows");
+        // `long` is 32 bits on Windows (LLP64) and on every 32-bit target (wasm32 is ILP32: CI run 48090105951,
+        // the same 1UL shifts failed there); LP64 targets keep the upstream token.
+        let llp64 = std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")
+            || std::env::var("CARGO_CFG_TARGET_POINTER_WIDTH").as_deref() == Ok("32");
         for (k, other, win) in [
             ("NEXTSSL_1UL", "1UL", "1ULL"),
             ("NEXTSSL_0UL", "0UL", "0ULL"),
@@ -133,8 +136,12 @@ fn base() -> cc::Build {
         );
     }
     // Force-included preamble: tell the upstream the SSE2 and PCLMULQDQ intrinsics exist (SIMDe provides them).
+    // MSVC targets: SIMDe's portable _mm_loadu_si128 reads through a packed struct, but clang-cl lays records out the
+    // MSVC way, where packing does not lower the 16-byte alignment of the vector member, so the "unaligned" load
+    // became movdqa and faulted on 8-byte-aligned words (STATUS_ACCESS_VIOLATION in keygen, CI 48090105951
+    // windows-x64). On MSVC targets the load goes through memcpy instead, which is what loadu means.
     let mut pre = String::from(
-        "#define SIMDE_NO_NATIVE 1\n#ifndef __SSE__\n#define __SSE__ 1\n#endif\n#ifndef __SSE2__\n#define __SSE2__ 1\n#endif\n#ifdef _MSC_VER\n#include <emmintrin.h>\n#define _mm_cvtsi128_si64x _mm_cvtsi128_si64\n#endif\n#ifndef __PCLMUL__\n#define __PCLMUL__ 1\n#endif\n",
+        "#define SIMDE_NO_NATIVE 1\n#ifndef __SSE__\n#define __SSE__ 1\n#endif\n#ifndef __SSE2__\n#define __SSE2__ 1\n#endif\n#ifdef _MSC_VER\n#include <string.h>\n#include <emmintrin.h>\n#define _mm_cvtsi128_si64x _mm_cvtsi128_si64\n#undef _mm_loadu_si128\n#define _mm_loadu_si128(p) nextssl_loadu_si128(p)\nstatic __inline __m128i nextssl_loadu_si128(const void *p) { __m128i r; memcpy(&r, p, sizeof r); return r; }\n#endif\n#ifndef __PCLMUL__\n#define __PCLMUL__ 1\n#endif\n",
     );
     {
         let h = std::path::PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("nextssl_pre.h");

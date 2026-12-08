@@ -69,7 +69,10 @@ fn base(cpp: bool) -> cc::Build {
     // LLP64 (Windows: `long` is 32 bits). upstream.patches "llp64-*" route the literals and builtins that must be 64-bit
     // through these names: the same token as before on every other target, the long long form on Windows.
     {
-        let llp64 = std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows");
+        // `long` is 32 bits on Windows (LLP64) and on every 32-bit target (wasm32 is ILP32: CI run 48090105951,
+        // the same 1UL shifts failed there); LP64 targets keep the upstream token.
+        let llp64 = std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")
+            || std::env::var("CARGO_CFG_TARGET_POINTER_WIDTH").as_deref() == Ok("32");
         for (k, other, win) in [
             ("NEXTSSL_1UL", "1UL", "1ULL"),
             ("NEXTSSL_0UL", "0UL", "0ULL"),
@@ -503,8 +506,18 @@ fn check_prefixed(out: &std::path::Path) {
 /// Outermost identifier of an MSVC-mangled name: the last scope component (`?f@C@ns@@..` gives `ns`), the name itself for a
 /// free function or variable, the class for a constructor, destructor or vtable. `None` for names without a plain identifier.
 fn msvc_outermost(n: &str) -> Option<&str> {
-    // namespace std (library templates and inline functions) is never renamed
-    if n.contains("@std@@") || n.contains("@NTL@@") || n.contains("nextssl__NTL@@") {
+    // namespace std and NTL (library templates and inline functions) are never renamed. Only the name's own
+    // scope chain (before the first `@@`, outermost scope last) decides: argument types may name std or NTL
+    // classes (`?ffi_vec_add@@YAXAEAVGF2EX@nextssl__NTL@@...`), and such functions are the upstream's own and
+    // must be renamed (2026-12-09: unrenamed free functions collided across the NTL crates, LNK2005).
+    // Special names (`??`) and names in a template scope (`?$`) keep the whole-name check: their template
+    // argument lists contain `@@` before the scope.
+    let own = n.split("@@").next().unwrap_or(n);
+    if n.starts_with("??") || own.contains("?$") {
+        if n.contains("@std@@") || n.contains("@NTL@@") || n.contains("nextssl__NTL@@") {
+            return None;
+        }
+    } else if own.ends_with("@std") || own.ends_with("@NTL") || own.ends_with("@nextssl__NTL") {
         return None;
     }
     let mut s = n.strip_prefix('?')?;

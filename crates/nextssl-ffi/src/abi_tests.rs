@@ -242,6 +242,62 @@ fn mac_verify_and_key_lengths() {
 }
 
 #[test]
+fn aeadnsec_round_trip_tamper_and_tier() {
+    let a = cs("icepole128v1");
+    let info = nextssl_registry::all()
+        .iter()
+        .find(|x| x.id == "icepole128v1")
+        .unwrap();
+    let mut nl = 0usize;
+    // SAFETY: all pointers refer to live locals.
+    assert_eq!(
+        unsafe { nextssl_root_aeadnsec_nsec_len(a.as_ptr(), null(), &mut nl) },
+        NEXTSSL_OK
+    );
+    let key = vec![3u8; info.sizes.key.unwrap().min()];
+    let npub = vec![4u8; info.sizes.nonce.unwrap().min()];
+    let nsec: Vec<u8> = (0..nl as u8).collect();
+    let (k, n, s, ad, p) = (
+        inp(&key),
+        inp(&npub),
+        inp(&nsec),
+        inp(b"aad"),
+        inp(b"secret"),
+    );
+    // The safe API refuses an unverified-tier algorithm; root reaches it.
+    let (rc, _) = grow(|o| {
+        // SAFETY: as above.
+        unsafe { nextssl_aeadnsec_seal(a.as_ptr(), null(), &k, &n, &s, &ad, &p, o) }
+    });
+    assert_eq!(rc, NEXTSSL_ERR_TIER_NOT_ALLOWED);
+    let (rc, ct) = grow(|o| {
+        // SAFETY: as above.
+        unsafe { nextssl_root_aeadnsec_seal(a.as_ptr(), null(), &k, &n, &s, &ad, &p, o) }
+    });
+    assert_eq!(rc, NEXTSSL_OK);
+    let open = |ct: &[u8]| {
+        let c = inp(ct);
+        let (mut pt, mut ns) = (vec![0u8; ct.len()], vec![0u8; nl.max(1)]);
+        let (mut po, mut no) = (outp(&mut pt), outp(&mut ns));
+        // SAFETY: as above.
+        let rc = unsafe {
+            nextssl_root_aeadnsec_open(a.as_ptr(), null(), &k, &n, &ad, &c, &mut po, &mut no)
+        };
+        (rc, pt[..po.len].to_vec(), ns[..no.len].to_vec())
+    };
+    assert_eq!(open(&ct), (NEXTSSL_OK, b"secret".to_vec(), nsec.clone()));
+    let mut bad = ct.clone();
+    bad[0] ^= 1;
+    assert_eq!(open(&bad).0, NEXTSSL_ERR_AUTHENTICATION_FAILED);
+    let wrong_nsec = inp(&[0u8; 200]);
+    let (rc, _) = grow(|o| {
+        // SAFETY: as above.
+        unsafe { nextssl_root_aeadnsec_seal(a.as_ptr(), null(), &k, &n, &wrong_nsec, &ad, &p, o) }
+    });
+    assert_ne!(rc, NEXTSSL_OK, "nsec length is never ignored");
+}
+
+#[test]
 fn aead_round_trip_and_tamper() {
     let a = cs("aes-256-gcm");
     let (key, nonce, aad, pt) = (

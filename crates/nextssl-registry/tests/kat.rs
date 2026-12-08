@@ -30,6 +30,19 @@ fn unhex(s: &str) -> Vec<u8> {
         .collect()
 }
 
+/// JSON numbers arrive as `Value::U64`; a parameter declared `u32` in algo.toml takes `Value::U32`.
+fn typed_params(a: &AlgoInfo, mut p: Params) -> Params {
+    for spec in a.params {
+        if matches!(spec.ty, nextssl_core::ParamType::U32) {
+            if let Some(Value::U64(n)) = p.get(spec.name) {
+                let n = u32::try_from(*n).expect("u32 parameter out of range in a KAT file");
+                p.set(spec.name, Value::U32(n));
+            }
+        }
+    }
+    p
+}
+
 fn params_of(v: &J) -> Params {
     let mut p = Params::new();
     if let Some(o) = v.get("params").and_then(J::as_object) {
@@ -64,6 +77,8 @@ const TALL_LMS: &[&str] = &[
 /// keygen/sign/verify round trip with a 1800 s limit (ci.yml SLOW list). These instantiate, check
 /// sizes and replay published vectors here; the behaviour smoke is left out.
 const SMOKE_TOO_SLOW: &[&str] = &[
+    // 2^20 leaves: keygen ran past the 900 s smoke limit on CI linux (run 48090105951).
+    "lms-sha256-h20-w1",
     "lms-sha256-h20-w2",
     "lms-sha256-h20-w4",
     "lms-sha256-h20-w8",
@@ -2009,6 +2024,30 @@ fn replay_registry_vector(inst: &Instance, v: &J) -> Result<(), String> {
                 Err(e) => Err(format!("verify error: {e}")),
             }
         }
+        Instance::BlockMode(m) => {
+            let (key, nonce, pt, ct) = (
+                skey(&hex("key_hex")?)?,
+                hex("nonce_hex")?,
+                hex("pt_hex")?,
+                hex("ct_hex")?,
+            );
+            let got = m
+                .encrypt(&key, &nonce, &pt)
+                .map_err(|e| format!("encrypt: {e}"))?;
+            if got != ct {
+                return Err(format!(
+                    "encrypt mismatch: got {}",
+                    got.iter().map(|b| format!("{b:02x}")).collect::<String>()
+                ));
+            }
+            let back = m
+                .decrypt(&key, &nonce, &ct)
+                .map_err(|e| format!("decrypt: {e}"))?;
+            if back[..] != pt[..] {
+                return Err("decrypt did not return the plaintext".into());
+            }
+            Ok(())
+        }
         _ => Err("kind not replayable by the registry harness".into()),
     }
 }
@@ -2020,7 +2059,11 @@ fn published_kats_replay_through_the_registry() {
     let mut failures: Vec<String> = Vec::new();
     // Every registry-replayed file, then one file per worker (SMOKE_JOBS at once, see jobs()).
     let mut todo: Vec<(&'static AlgoInfo, &'static str)> = Vec::new();
-    for a in all().iter().filter(|a| selected(a.id)) {
+    // Hash and encoding files are replayed by hash_and_encoding_kats_replay_through_the_registry.
+    for a in all()
+        .iter()
+        .filter(|a| selected(a.id) && !is_hash_or_encoding(a))
+    {
         #[cfg(miri)]
         if a.c_backed {
             continue;
@@ -2046,7 +2089,7 @@ fn published_kats_replay_through_the_registry() {
             for v in &vectors {
                 let name = v["id"].as_str().unwrap_or("?").to_string();
                 let params = if v.get("params").is_some() {
-                    params_of(v)
+                    typed_params(a, params_of(v))
                 } else {
                     a.smoke_params()
                 };

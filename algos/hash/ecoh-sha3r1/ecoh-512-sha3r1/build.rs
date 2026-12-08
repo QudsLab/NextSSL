@@ -15,6 +15,14 @@ const PREFIX: &str = "nextssl__ecoh_512_sha3r1__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // Windows ARM64: the cl.exe build overflowed the stack within a second, even on a 64 MiB thread (CI run
+    // 48090105951), while cl.exe and clang-cl on x64 and GCC/clang on linux-arm64 hash the same input correctly.
+    // clang-cl gives Windows ARM64 the clang code generation already tested on linux-arm64; x64 keeps cl.exe.
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")
+        && std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("aarch64")
+    {
+        b.compiler(clang_cl());
+    }
     // Plain `char` is unsigned on Linux ARM but signed on x86, Windows and Apple, where the
     // upstreams were written and tested (Khichidi-1's `char i; i >= 0` loop never ends unsigned).
     if !b.get_compiler().is_like_msvc() {
@@ -314,4 +322,23 @@ fn check_prefixed(out: &std::path::Path) {
         missed.is_empty(),
         "globals defined by the optimised build but not renamed (the -O0 probe missed them): {missed:?}"
     );
+}
+
+/// clang-cl for the Windows ARM64 build (see base()). NEXTSSL_CLANG_CL wins, then PATH, then the LLVM default path.
+fn clang_cl() -> PathBuf {
+    println!("cargo:rerun-if-env-changed=NEXTSSL_CLANG_CL");
+    if let Some(p) = std::env::var_os("NEXTSSL_CLANG_CL") {
+        return PathBuf::from(p);
+    }
+    let mut dirs: Vec<PathBuf> = std::env::var_os("PATH")
+        .map(|p| std::env::split_paths(&p).collect())
+        .unwrap_or_default();
+    dirs.push(PathBuf::from(r"C:\Program Files\LLVM\bin"));
+    for d in dirs {
+        let c = d.join("clang-cl.exe");
+        if c.is_file() {
+            return c;
+        }
+    }
+    panic!("ECOH needs clang-cl on Windows ARM64: install LLVM or set NEXTSSL_CLANG_CL to clang-cl.exe");
 }

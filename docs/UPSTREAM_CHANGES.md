@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1197 distinct, in 720 crates)
+## 1. Patches (1216 distinct, in 725 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -4066,7 +4066,7 @@ The NIST DRBG state is a global: two threads in crypto_kem_enc / crypto_kem_dec 
 
 ### long64-keep
 
-Crates: cfpkm128-r1
+Crates: cfpkm128-r1, cfpkm182-r1
 
 File: `upstream/*/include/KEMheader.h` (11 occurrence(s))
 
@@ -4079,7 +4079,7 @@ protects the existing long long from the next record
 
 ### long64
 
-Crates: cfpkm128-r1
+Crates: cfpkm128-r1, cfpkm182-r1
 
 File: `upstream/*/include/KEMheader.h` (3 occurrence(s))
 
@@ -4092,7 +4092,7 @@ long is 32 bits on Windows (LLP64): the coefficient products overflowed and the 
 
 ### long64-restore
 
-Crates: cfpkm128-r1
+Crates: cfpkm128-r1, cfpkm182-r1
 
 File: `upstream/*/include/KEMheader.h` (11 occurrence(s))
 
@@ -4105,7 +4105,7 @@ puts back the protected long long
 
 ### long64-keep
 
-Crates: cfpkm128-r1
+Crates: cfpkm128-r1, cfpkm182-r1
 
 File: `upstream/*/src/kem.c` (32 occurrence(s))
 
@@ -4118,7 +4118,7 @@ protects the existing long long from the next record
 
 ### long64
 
-Crates: cfpkm128-r1
+Crates: cfpkm128-r1, cfpkm182-r1
 
 File: `upstream/*/src/kem.c` (9 occurrence(s))
 
@@ -4131,7 +4131,7 @@ long is 32 bits on Windows (LLP64): the coefficient products overflowed and the 
 
 ### long64-restore
 
-Crates: cfpkm128-r1
+Crates: cfpkm128-r1, cfpkm182-r1
 
 File: `upstream/*/src/kem.c` (32 occurrence(s))
 
@@ -6454,6 +6454,19 @@ File: `upstream/*/dec.c` (1 occurrence(s))
 ```diff
 -                 Kset(allcandidates[*NumberOfAllCandidates], NewCandidate);
 +                 if (*NumberOfAllCandidates >= ((1<<(ErrorBasisDimension+1))+2)) { Kclear(NewCandidate); return 1; } Kset(allcandidates[*NumberOfAllCandidates], NewCandidate);
+```
+
+### edonk-occupied-bound
+
+Crates: edonk128k32n96nu4l4, edonk192k32n128nu4l6, edonk192k48n144nu4l4
+
+File: `upstream/*/dec.c` (1 occurrence(s))
+
+keygen scans occupied[1<<BinarySpan] with ii < filledRows, and NrRows > 1<<BinarySpan here, so it read past the array into whatever the compiler put next on the stack (undefined behaviour): with clang (macOS, clang-cl on Windows, aarch64) the loop never finished (filledRows stuck at 43 of 48, CI run 48090105951 killed it after 600 s). The scan now stops at the array end, so it reads only what occupied[] holds, exactly as in the variants where NrRows <= 1<<BinarySpan
+
+```diff
+- for(ii=0; ii<filledRows; ii++) {
++ for(ii=0; ii<filledRows && ii<(1<<BinarySpan); ii++) {
 ```
 
 ### mpfq_2_192-c-8
@@ -10434,6 +10447,162 @@ File: `upstream/*/ramstake.c` (1 occurrence(s))
 + memcmp(rec.h, c.h, RAMSTAKE_SEED_LENGTH) == 0 /* nextssl: binary compare */
 ```
 
+### lp64-1
+
+Crates: rlce-kem-128a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1
+
+File: `upstream/*/drbg.c` (22 occurrence(s))
+
+the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+
+```diff
+- unsigned long long
++ NS_ULL_KEEP
+```
+
+### lp64-2
+
+Crates: rlce-kem-128a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1
+
+File: `upstream/*/drbg.c` (10 occurrence(s))
+
+the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+
+```diff
+- unsigned long
++ unsigned long long
+```
+
+### lp64-3
+
+Crates: rlce-kem-128a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1
+
+File: `upstream/*/drbg.c` (22 occurrence(s))
+
+the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+
+```diff
+- NS_ULL_KEEP
++ unsigned long long
+```
+
+### lp64-4
+
+Crates: rlce-kem-128a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1
+
+File: `upstream/*/fieldMatrix.c` (2 occurrence(s))
+
+the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+
+```diff
+- unsigned long
++ unsigned long long
+```
+
+### lp64-5
+
+Crates: rlce-kem-128a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1
+
+File: `upstream/*/rlce.h` (6 occurrence(s))
+
+the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+
+```diff
+- unsigned long long
++ NS_ULL_KEEP
+```
+
+### lp64-6
+
+Crates: rlce-kem-128a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1
+
+File: `upstream/*/rlce.h` (10 occurrence(s))
+
+the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+
+```diff
+- unsigned long
++ unsigned long long
+```
+
+### lp64-7
+
+Crates: rlce-kem-128a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1
+
+File: `upstream/*/rlce.h` (6 occurrence(s))
+
+the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+
+```diff
+- NS_ULL_KEEP
++ unsigned long long
+```
+
+### lp64-8
+
+Crates: rlce-kem-128a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1
+
+File: `upstream/*/rng.h` (1 occurrence(s))
+
+the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+
+```diff
+- unsigned long long
++ NS_ULL_KEEP
+```
+
+### lp64-9
+
+Crates: rlce-kem-128a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1
+
+File: `upstream/*/rng.h` (3 occurrence(s))
+
+the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+
+```diff
+- unsigned long
++ unsigned long long
+```
+
+### lp64-10
+
+Crates: rlce-kem-128a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1
+
+File: `upstream/*/rng.h` (1 occurrence(s))
+
+the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+
+```diff
+- NS_ULL_KEEP
++ unsigned long long
+```
+
+### lp64-11
+
+Crates: rlce-kem-128a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1
+
+File: `upstream/*/sha.c` (14 occurrence(s))
+
+the SHA-512 words, DRBG counters and lengths are unsigned long, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits and keypair failed (CI run 48090105951). unsigned long long is 64 bits everywhere and the same type on LP64.
+
+```diff
+- unsigned long
++ unsigned long long
+```
+
+### rlce-reseed-interval
+
+Crates: rlce-kem-128a-r1, rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/drbg.c` (2 occurrence(s))
+
+drbg.c sets reseed_interval = (1ul << 48); where `long` is 32 bits (wasm32 ILP32, Windows LLP64) the shift is past the width of the type (undefined behaviour), clang folds it to 0, so the first generate call returned DRBGRESEEDREQUIRED (-9) and keygen failed on wasm (CI run 48090105951). A 64-bit literal gives the value 2^48 the code means on every target, the same value LP64 targets already had
+
+```diff
+- (1ul << 48)
++ (1ull << 48)
+```
+
 ### ulong64
 
 Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
@@ -10861,6 +11030,32 @@ zero-length variable length array when Plen is 0 (undefined behaviour, found by 
 ```diff
 -     fp Psum[Plen], Pdif[Plen];
 +     fp Psum[Plen > 0 ? Plen : 1], Pdif[Plen > 0 ? Plen : 1];
+```
+
+### lp64-words
+
+Crates: gls254
+
+File: `upstream/*/gls254.h` (1 occurrence(s))
+
+the field words are `long` / `unsigned long`, 64 bits only on LP64; on Windows (LLP64) and wasm32 (ILP32) they are 32 bits, so every 64-bit limb and every (ui64*) cast of the 32-byte keys was wrong (keypair trapped on Windows x64/arm64, aborted on wasm, CI run 48090105951). Fixed-width 64-bit types, identical on LP64.
+
+```diff
+- typedef long i64;
++ typedef long long i64;
+```
+
+### lp64-uwords
+
+Crates: gls254
+
+File: `upstream/*/gls254.h` (1 occurrence(s))
+
+see lp64-words: `unsigned long` is the 64-bit limb type; `unsigned long long` is 64 bits on every target.
+
+```diff
+- typedef unsigned long ui64;
++ typedef unsigned long long ui64;
 ```
 
 ### smu-x86-name
@@ -11851,6 +12046,19 @@ File: `upstream/*/makwa.c` (1 occurrence(s))
 + HMAC_CTX_free(hc);
 ```
 
+### pufferfish-sha512-w-array
+
+Crates: pufferfish
+
+File: `upstream/*/sha512.c` (1 occurrence(s))
+
+pf_sha512() declares `uint64_t *w[14]` and then stores `w[14] = &w14`, one element past the array (out-of-bounds stack write). x86-64 happened to keep the value harmless; on wasm32 the frame lives in linear memory and the store overwrote another local, so every hash differed from the native result and from the published vectors (CI run 48090105951). The array gets the 15 elements the code uses; the computation is unchanged.
+
+```diff
+- uint64_t *w[14];
++ uint64_t *w[15];
+```
+
 ### rig-rig-h-1
 
 Crates: rig-v1-0-phc
@@ -12083,6 +12291,19 @@ the AES-CTR DRBG version of randombytes of this file is not used.
 ```diff
 - randombytes(uint8_t *x, size_t xlen)
 + ns_unused_randombytes(uint8_t *x, size_t xlen)
+```
+
+### drs-unirandsgn-refill
+
+Crates: drs-r1
+
+File: `upstream/*/custom_rand.h` (1 occurrence(s))
+
+UniRandSgn() takes one bit per call from four 64-bit words. After the last bit of word 3 its "change part" branch moved to word index 4 and read and shifted _UniRandStore_.I[4], one word past the array (out-of-bounds read and write of whatever global the linker placed next). The result depends on the data layout: x86-64 happened to work, wasm32 corrupted key generation or signing state and the signature failed verification (CI run 48090105951). When word 3 is used up the store is now refilled from the seed expander and word 0 is used, as the function's own refill branch does.
+
+```diff
+- // we used all 64 bits and need to change part
++ if (_UniPosNb64_ + 1 == _UniNb64_) { seedexpander(_UniRand_, (_UniRandStore_.C), _Unixlen_); _UniPosNb64_ = -1; } // we used all 64 bits and need to change part
 ```
 
 ### eht-rng-init-rename
@@ -12876,6 +13097,32 @@ File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldis
 ```diff
 - exp_in += (sqy_plus_2kxy.limb48[0] + (1UL << 28)) >> 29; // rounding
 + exp_in += (sqy_plus_2kxy.limb48[0] + (NEXTSSL_1UL << 28)) >> 29; // rounding
+```
+
+### hufu-norm-square-exact
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/util.c` (1 occurrence(s))
+
+norm_square() summed v[i] * v[i] in int32. Verification squares signature0 entries of up to q - 1 (q = 2^17), so the product overflowed (undefined behaviour): x86-64 wrapped to a negative sum, which passes `> PARAM_BOUND_SQUARE` for almost any input, while wasm32 produced a large positive sum and rejected valid signatures (CI run 48090105951). The square is now taken in double, which is exact for |v| < 2^26 (signature0 after centering is below 2^16); a larger decoded entry can only round within 2^-52 of its square, which stays far above the bound.
+
+```diff
+- norm_square += v[i] * v[i];
++ norm_square += (double)v[i] * (double)v[i];
+```
+
+### hufu-verify-centered-s0
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/sign.c` (1 occurrence(s))
+
+The HuFu specification checks the norm of signature0 = u - [A | B] * s mod q with the centered representative. The reference only applied C `%`, which leaves values in (-q, q), so a small error e came out as e - q or e + q and the norm was far over the bound (hidden on x86-64 only by the overflow fixed in hufu-norm-square-exact). The value is now centered into [-q/2, q/2]. The signer is unchanged: its signature0 = p0 + R1 z + e is already small.
+
+```diff
+- for(int i = 0; i < PARAM_M; i++) signature0[i] %= PARAM_Q;
++ for(int i = 0; i < PARAM_M; i++) { signature0[i] %= PARAM_Q; if (signature0[i] > PARAM_Q / 2) signature0[i] -= PARAM_Q; else if (signature0[i] < -(PARAM_Q / 2)) signature0[i] += PARAM_Q; }
 ```
 
 ### kaz-rand-state
@@ -16006,8 +16253,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `#define _mm_aeskeygenassist_si128(a, rcon) (__builtin_trap(), (a))` | 1 |
 | `#define free(p) nextssl__aceae128v1__mem_free(p)` | 1 |
 | `#define free(p) nextssl__aceae128v1_lwc1__mem_free(p)` | 1 |
-| `#define htobe32(x) ((((uint32_t)(x) & 0xffu) << 24) \| (((uint32_t)(x) & 0xff00u) << 8) \| (((uint32_t)(x) >> 8) & 0xff00u) \| ((uint32_t)(x) >> 24))` | 1 |
-| `#define htobe32(x) ((uint32_t)(x))` | 1 |
+| `#define htobe32(x) nextssl_htobe32(x)` | 1 |
 | `#define malloc(n) nextssl__aceae128v1__mem_alloc(n)` | 1 |
 | `#define malloc(n) nextssl__aceae128v1_lwc1__mem_alloc(n)` | 1 |
 | `#if !defined(__GLIBC__) && !defined(htobe32)` | 1 |
@@ -16017,10 +16263,14 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `#include <string.h>` | 1 |
 | `#include <time.h>` | 1 |
 | `#undef _MT` | 1 |
+| `return ((x & 0xffu) << 24) \| ((x & 0xff00u) << 8) \| ((x >> 8) & 0xff00u) \| (x >> 24);` | 1 |
+| `return x;` | 1 |
+| `static __inline uint32_t nextssl_htobe32(uint32_t x) {` | 1 |
 | `void *nextssl__aceae128v1__mem_alloc(size_t n);` | 1 |
 | `void *nextssl__aceae128v1_lwc1__mem_alloc(size_t n);` | 1 |
 | `void nextssl__aceae128v1__mem_free(void *p);` | 1 |
 | `void nextssl__aceae128v1_lwc1__mem_free(void *p);` | 1 |
+| `}` | 1 |
 
 ### Command-line defines
 

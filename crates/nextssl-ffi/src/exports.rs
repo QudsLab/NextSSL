@@ -234,6 +234,59 @@ mod imp {
         unsafe { run(&[out], || ops::aead_open(pol, a, p, k, nc, ad, c)) }
     }
 
+    #[allow(clippy::too_many_arguments)]
+    pub unsafe fn aeadnsec_seal(
+        pol: Policy,
+        alg: *const c_char,
+        params: *const c_char,
+        key: *const NextsslIn,
+        npub: *const NextsslIn,
+        nsec: *const NextsslIn,
+        aad: *const NextsslIn,
+        pt: *const NextsslIn,
+        out: *mut NextsslOut,
+    ) -> i32 {
+        let (a, p, k, nc, ns) = (n!(alg), t!(params), i!(key), i!(npub), i!(nsec));
+        let (ad, m) = (i!(aad), i!(pt));
+        // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+        unsafe { run(&[out], || ops::aeadnsec_seal(pol, a, p, k, nc, ns, ad, m)) }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub unsafe fn aeadnsec_open(
+        pol: Policy,
+        alg: *const c_char,
+        params: *const c_char,
+        key: *const NextsslIn,
+        npub: *const NextsslIn,
+        aad: *const NextsslIn,
+        ct: *const NextsslIn,
+        pt: *mut NextsslOut,
+        nsec: *mut NextsslOut,
+    ) -> i32 {
+        let (a, p, k, nc, ad, c) = (n!(alg), t!(params), i!(key), i!(npub), i!(aad), i!(ct));
+        // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+        unsafe { run(&[pt, nsec], || ops::aeadnsec_open(pol, a, p, k, nc, ad, c)) }
+    }
+
+    pub unsafe fn aeadnsec_nsec_len(
+        pol: Policy,
+        alg: *const c_char,
+        params: *const c_char,
+        len: *mut usize,
+    ) -> i32 {
+        if len.is_null() {
+            return NEXTSSL_ERR_NULL_POINTER;
+        }
+        let (a, p) = (n!(alg), t!(params));
+        run_unit(|| {
+            let l = ops::aeadnsec_nsec_len(pol, a, p)?;
+            // SAFETY: `len` was checked non-null and is writable per the contract.
+            unsafe { put(len, l) };
+            Ok(())
+        })
+    }
+
     pub unsafe fn blockcipher(
         pol: Policy,
         alg: *const c_char,
@@ -745,6 +798,99 @@ pub unsafe extern "C" fn nextssl_root_aead_open(
 ) -> i32 {
     // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
     unsafe { imp::aead_open(Policy::Any, alg, params, key, nonce, aad, ct, out) }
+}
+
+/// AEAD with a secret message number (CAESAR `nsec`, kind `aeadnsec`), safe/standard tiers.
+/// `npub` is the public nonce; `nsec` must be exactly the length `nextssl_aeadnsec_nsec_len` reports.
+/// The ciphertext carries the encrypted `nsec` and the tag.
+#[no_mangle]
+#[allow(clippy::too_many_arguments)]
+pub unsafe extern "C" fn nextssl_aeadnsec_seal(
+    alg: *const c_char,
+    params: *const c_char,
+    key: *const NextsslIn,
+    npub: *const NextsslIn,
+    nsec: *const NextsslIn,
+    aad: *const NextsslIn,
+    pt: *const NextsslIn,
+    out: *mut NextsslOut,
+) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::aeadnsec_seal(Policy::Safe, alg, params, key, npub, nsec, aad, pt, out) }
+}
+
+/// `aeadnsec` seal, any tier.
+#[no_mangle]
+#[allow(clippy::too_many_arguments)]
+pub unsafe extern "C" fn nextssl_root_aeadnsec_seal(
+    alg: *const c_char,
+    params: *const c_char,
+    key: *const NextsslIn,
+    npub: *const NextsslIn,
+    nsec: *const NextsslIn,
+    aad: *const NextsslIn,
+    pt: *const NextsslIn,
+    out: *mut NextsslOut,
+) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::aeadnsec_seal(Policy::Any, alg, params, key, npub, nsec, aad, pt, out) }
+}
+
+/// `aeadnsec` open (safe/standard): writes the plaintext to `pt` and the secret message number to
+/// `nsec`. A failed tag is `AUTHENTICATION_FAILED` and releases neither.
+#[no_mangle]
+#[allow(clippy::too_many_arguments)]
+pub unsafe extern "C" fn nextssl_aeadnsec_open(
+    alg: *const c_char,
+    params: *const c_char,
+    key: *const NextsslIn,
+    npub: *const NextsslIn,
+    aad: *const NextsslIn,
+    ct: *const NextsslIn,
+    pt: *mut NextsslOut,
+    nsec: *mut NextsslOut,
+) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::aeadnsec_open(Policy::Safe, alg, params, key, npub, aad, ct, pt, nsec) }
+}
+
+/// `aeadnsec` open, any tier.
+#[no_mangle]
+#[allow(clippy::too_many_arguments)]
+pub unsafe extern "C" fn nextssl_root_aeadnsec_open(
+    alg: *const c_char,
+    params: *const c_char,
+    key: *const NextsslIn,
+    npub: *const NextsslIn,
+    aad: *const NextsslIn,
+    ct: *const NextsslIn,
+    pt: *mut NextsslOut,
+    nsec: *mut NextsslOut,
+) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::aeadnsec_open(Policy::Any, alg, params, key, npub, aad, ct, pt, nsec) }
+}
+
+/// The exact secret message number length of an `aeadnsec` algorithm (safe/standard), in `*len`.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_aeadnsec_nsec_len(
+    alg: *const c_char,
+    params: *const c_char,
+    len: *mut usize,
+) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::aeadnsec_nsec_len(Policy::Safe, alg, params, len) }
+}
+
+/// The exact secret message number length of an `aeadnsec` algorithm, any tier.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_root_aeadnsec_nsec_len(
+    alg: *const c_char,
+    params: *const c_char,
+    len: *mut usize,
+) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::aeadnsec_nsec_len(Policy::Any, alg, params, len) }
 }
 
 /// Encrypt one block (safe/standard). `block` must be exactly the cipher's block size.

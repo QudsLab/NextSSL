@@ -121,6 +121,7 @@ outputs...`. All other `nextssl_` / `nextssl_root_` pairs have identical signatu
 | kdf | `kdf(alg, params, ikm, salt, info, want, out)` |
 | pwhash | `pwhash(alg, params, password, out)` (PHC string, fresh 16-byte salt from OS entropy), `pwhash_salted(..., salt, out)`, `pwhash_verify(alg, params, password, phc)`, `pwhash_derive(..., salt, want, out)` |
 | aead | `aead_seal(alg, params, key, nonce, aad, pt, out)` writes `ct || tag`; `aead_open(..., ct, out)` |
+| aeadnsec | `aeadnsec_nsec_len(alg, params, &len)`; `aeadnsec_seal(alg, params, key, npub, nsec, aad, pt, out)` (`nsec` exactly `len` bytes); `aeadnsec_open(alg, params, key, npub, aad, ct, pt, nsec)` writes the plaintext and the secret message number |
 | blockcipher | `blockcipher_encrypt`, `blockcipher_decrypt(alg, params, key, block, out)` (exactly one block) |
 | streamcipher | `stream_apply(alg, params, key, nonce, data, out)` (same call encrypts and decrypts) |
 | blockmode | `blockmode_encrypt`, `blockmode_decrypt(alg, params, key, nonce, data, out)` |
@@ -181,7 +182,7 @@ repeated. A truncated or oversized record is `NEXTSSL_ERR_INVALID_INPUT`.
 min/max or enum `values`) and `ops` (the C functions for the kind, without prefix). The `fips` flag from the registry
 is deliberately not exported.
 
-Kind names: `hash xof mac kdf pwhash aead blockcipher streamcipher mode blockmode kem kex sign rng drbg encoding
+Kind names: `hash xof mac kdf pwhash aead aeadnsec blockcipher streamcipher mode blockmode kem kex sign rng drbg encoding
 checksum pow zk threshold vdf pke pake statefulsign he`.
 
 ## What the ABI does not do

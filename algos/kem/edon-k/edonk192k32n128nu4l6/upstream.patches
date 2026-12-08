@@ -1649,3 +1649,10 @@ file: upstream/ref/dec.c
 count: 1
 find:                 Kset(allcandidates[*NumberOfAllCandidates], NewCandidate);
 replace:                 if (*NumberOfAllCandidates >= ((1<<(ErrorBasisDimension+1))+2)) { Kclear(NewCandidate); return 1; } Kset(allcandidates[*NumberOfAllCandidates], NewCandidate);
+
+patch: edonk-occupied-bound
+why: keygen scans occupied[1<<BinarySpan] with ii < filledRows, and NrRows > 1<<BinarySpan here, so it read past the array into whatever the compiler put next on the stack (undefined behaviour): with clang (macOS, clang-cl on Windows, aarch64) the loop never finished (filledRows stuck at 43 of 48, CI run 48090105951 killed it after 600 s). The scan now stops at the array end, so it reads only what occupied[] holds, exactly as in the variants where NrRows <= 1<<BinarySpan
+file: upstream/ref/dec.c
+count: 1
+find: for(ii=0; ii<filledRows; ii++) {
+replace: for(ii=0; ii<filledRows && ii<(1<<BinarySpan); ii++) {

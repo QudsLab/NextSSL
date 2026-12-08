@@ -370,6 +370,49 @@ pub fn aead_open(
     Ok(vec![a.open(&skey(key)?, nonce, aad, ct)?])
 }
 
+/// AEAD with a secret message number (CAESAR `nsec`): returns the ciphertext, which carries the
+/// encrypted `nsec` and the tag.
+#[allow(clippy::too_many_arguments)]
+pub fn aeadnsec_seal(
+    policy: Policy,
+    alg: &str,
+    params: Option<&str>,
+    key: &[u8],
+    npub: &[u8],
+    nsec: &[u8],
+    aad: &[u8],
+    pt: &[u8],
+) -> R {
+    chk(pt)?;
+    chk(aad)?;
+    chk(nsec)?;
+    let a = make!(new_aeadnsec_in, Kind::AeadNsec, policy, alg, params);
+    one(a.seal(&skey(key)?, npub, nsec, aad, pt)?)
+}
+
+/// Opens an `aeadnsec` ciphertext: outputs `(plaintext, nsec)`. A failed tag releases neither.
+pub fn aeadnsec_open(
+    policy: Policy,
+    alg: &str,
+    params: Option<&str>,
+    key: &[u8],
+    npub: &[u8],
+    aad: &[u8],
+    ct: &[u8],
+) -> R {
+    chk(ct)?;
+    chk(aad)?;
+    let a = make!(new_aeadnsec_in, Kind::AeadNsec, policy, alg, params);
+    let (pt, nsec) = a.open(&skey(key)?, npub, aad, ct)?;
+    Ok(vec![pt, nsec])
+}
+
+/// The exact secret message number length an `aeadnsec` algorithm takes.
+pub fn aeadnsec_nsec_len(policy: Policy, alg: &str, params: Option<&str>) -> E<usize> {
+    let a = make!(new_aeadnsec_in, Kind::AeadNsec, policy, alg, params);
+    Ok(a.nsec_len())
+}
+
 pub fn blockcipher(
     policy: Policy,
     alg: &str,

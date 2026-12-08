@@ -5,3 +5,14 @@ file: upstream/ref/rng.c
 count: 1
 find: randombytes(unsigned char *x, unsigned long long xlen)
 replace: ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+patch: drs-unirandsgn-refill
+why: UniRandSgn() takes one bit per call from four 64-bit words. After the last bit of word 3 its
+why: "change part" branch moved to word index 4 and read and shifted _UniRandStore_.I[4], one word past
+why: the array (out-of-bounds read and write of whatever global the linker placed next). The result
+why: depends on the data layout: x86-64 happened to work, wasm32 corrupted key generation or signing
+why: state and the signature failed verification (CI run 48090105951). When word 3 is used up the store
+why: is now refilled from the seed expander and word 0 is used, as the function's own refill branch does.
+file: upstream/ref/custom_rand.h
+count: 1
+find: // we used all 64 bits and need to change part
+replace: if (_UniPosNb64_ + 1 == _UniNb64_) { seedexpander(_UniRand_, (_UniRandStore_.C), _Unixlen_); _UniPosNb64_ = -1; } // we used all 64 bits and need to change part
