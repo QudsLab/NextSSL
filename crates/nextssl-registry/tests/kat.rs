@@ -393,8 +393,24 @@ fn done_kat_docs(keep: impl Fn(&AlgoInfo) -> bool) -> Vec<J> {
     docs
 }
 
+/// Runs on a WORKER_STACK thread like the smoke parts: some C hash upstreams keep large buffers on
+/// the stack, past the 2 MiB libtest thread (CI run 47945595622: SIGSEGV here, while the same
+/// algorithms passed inside the 64 MiB smoke workers). A panic is passed on unchanged.
 #[test]
 fn hash_and_encoding_kats_replay_through_the_registry() {
+    #[cfg(not(target_family = "wasm"))]
+    std::thread::Builder::new()
+        .name("hash-encoding-replay".into())
+        .stack_size(WORKER_STACK)
+        .spawn(hash_and_encoding_replay)
+        .expect("spawn")
+        .join()
+        .unwrap_or_else(|e| std::panic::resume_unwind(e));
+    #[cfg(target_family = "wasm")]
+    hash_and_encoding_replay();
+}
+
+fn hash_and_encoding_replay() {
     let root = algos_dir();
     let mut total = 0;
     // Triage aid: KAT_SKIP=id1,id2 leaves those algorithms out; KAT_TRACE=1 prints each id.
@@ -655,6 +671,11 @@ fn cpa_kem(id: &str) -> bool {
             "ouroboros-r-128-r1",
             "ouroboros-r-192-r1",
             "ouroboros-r-256-r1",
+            // ROLLO-III is the same construction (its kem.cpp is Ouroboros-R's decapsulation: rank
+            // support recovery, then a hash, no re-encryption; CI run 47945595622: same secret came out)
+            "rollo-iii-128",
+            "rollo-iii-192",
+            "rollo-iii-256",
             // Ding key exchange: reconciliation (signal) decapsulation only, no re-encryption
             "ding-key-exchange-r1",
         ]

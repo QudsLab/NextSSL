@@ -70,12 +70,6 @@ fn base(cpp: bool) -> cc::Build {
             "cargo:rerun-if-changed={}",
             root.join("third_party/simde").display()
         );
-        // aarch64: SIMDe's NEON mapping of these SSE intrinsics gave signatures that do not verify
-        // (macos-arm64, CI run 47935183812); the portable C path is the one the MSVC targets already
-        // build and pass with. Only aarch64 changes.
-        if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("aarch64") {
-            b.define("SIMDE_NO_NATIVE", None);
-        }
     }
     // Shared minimal OpenSSL (crates/nextssl-ossl-min): its <openssl/...> headers come FIRST on the include path.
     b.include(

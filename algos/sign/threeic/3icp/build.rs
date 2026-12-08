@@ -73,12 +73,6 @@ fn base(cpp: bool) -> cc::Build {
             "cargo:rerun-if-changed={}",
             root.join("third_party/simde").display()
         );
-        // aarch64: SIMDe's NEON mapping of these SSE2 intrinsics gave signatures that do not verify
-        // (linux-arm64, CI run 47935183812); the portable C path is the one the MSVC targets already
-        // build and pass with. Only aarch64 changes.
-        if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("aarch64") {
-            b.define("SIMDE_NO_NATIVE", None);
-        }
     }
     // Shared minimal OpenSSL (crates/nextssl-ossl-min): its <openssl/...> headers come FIRST on the include path.
     b.include(
@@ -109,6 +103,15 @@ fn base(cpp: bool) -> cc::Build {
         }
     }
     b.warnings(false).opt_level(2);
+    // aarch64: upstream reads its vectors through other pointer types (strict-aliasing UB); GCC's -O2
+    // on aarch64 then produced signatures that do not verify (CI linux-arm64 run 47945595622, gcc 13;
+    // reproduced with gcc 14 under QEMU, passes with -O0 or -fno-strict-aliasing, clang passes). Only
+    // aarch64 changes.
+    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("aarch64")
+        && !b.get_compiler().is_like_msvc()
+    {
+        b.flag("-fno-strict-aliasing");
+    }
     // SSSE3 byte shuffles: GCC and Clang need the feature enabled on x86 (cl.exe always has the intrinsics).
     if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() != Ok("wasm32")
         && !b.get_compiler().is_like_msvc()

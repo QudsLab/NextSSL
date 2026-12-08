@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1192 distinct, in 720 crates)
+## 1. Patches (1197 distinct, in 720 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -12631,6 +12631,19 @@ File: `upstream/*/randMatrix_gf2.c` (2 occurrence(s))
 + *L^=NEXTSSL_1UL<<ir;\
 ```
 
+### simde-slli-count-1
+
+Crates: ge-mss
+
+File: `upstream/*/simd_intel.h` (1 occurrence(s))
+
+SIMDe v0.8.2 (the x86 intrinsics off x86: aarch64, wasm32) expands _mm_slli_si128(a, imm8) into a macro that uses imm8 unparenthesized ((16 - imm8) & 31), so a count written as a subtraction shifted the wrong bytes there (rainbowbinary16242020: dot products differed from SSE2 and no signature verified on aarch64, nor on x86 built through SIMDe); the same count in parentheses, identical for the real intrinsic
+
+```diff
+- _mm_slli_si128(A2,16-NB_BYTES)
++ _mm_slli_si128(A2,(16-NB_BYTES))
+```
+
 ### gui-no-dev-random
 
 Crates: gui-184, gui-312, gui-448
@@ -13684,6 +13697,32 @@ With lookup tables on, keygen writes the signing table into lookup_table_private
 + #define PRIVATE_KEY_LOOKUP_TABLES 0 /* nextssl: was 1, see upstream.patches */
 ```
 
+### simde-slli-count-1
+
+Crates: mqqsig160, mqqsig192, mqqsig224, mqqsig256
+
+File: `upstream/*/mqq-sign.c` (1 occurrence(s))
+
+SIMDe v0.8.2 (the x86 intrinsics off x86: aarch64, wasm32) expands _mm_slli_si128(a, imm8) into a macro that uses imm8 unparenthesized ((16 - imm8) & 31), so a count written as a subtraction shifted the wrong bytes there (rainbowbinary16242020: dot products differed from SSE2 and no signature verified on aarch64, nor on x86 built through SIMDe); the same count in parentheses, identical for the real intrinsic
+
+```diff
+- _mm_slli_si128(result_bytes16_31, 32 - N/8)
++ _mm_slli_si128(result_bytes16_31, (32 - N/8))
+```
+
+### simde-slli-count-2
+
+Crates: mqqsig160, mqqsig192, mqqsig224, mqqsig256
+
+File: `upstream/*/mqq-sign.c` (1 occurrence(s))
+
+SIMDe v0.8.2 (the x86 intrinsics off x86: aarch64, wasm32) expands _mm_slli_si128(a, imm8) into a macro that uses imm8 unparenthesized ((16 - imm8) & 31), so a count written as a subtraction shifted the wrong bytes there (rainbowbinary16242020: dot products differed from SSE2 and no signature verified on aarch64, nor on x86 built through SIMDe); the same count in parentheses, identical for the real intrinsic
+
+```diff
+- _mm_slli_si128(rpK_16_31, 32 - N/8)
++ _mm_slli_si128(rpK_16_31, (32 - N/8))
+```
+
 ### mqqsig-no-libc-seed
 
 Crates: mqqsig192, mqqsig224, mqqsig256
@@ -14540,6 +14579,32 @@ clang-cl mangles an array parameter as a const pointer (Q) while usehash.cpp dec
 ```diff
 - int verification(<<NL>>    const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>    const unsigned char sm[SIGNATURE_BYTES],const unsigned long long smlen,<<NL>>    const unsigned char pk[PUBLICKEY_BYTES],const unsigned long long pklen )<<NL>>
 + int verification(<<NL>>    const unsigned char *m,const unsigned long long mlen,<<NL>>    const unsigned char *sm,const unsigned long long smlen,<<NL>>    const unsigned char *pk,const unsigned long long pklen )<<NL>>
+```
+
+### simde-slli-count-1
+
+Crates: rainbowbinary16242020, rainbowbinary256181212
+
+File: `upstream/*/gf.h` (1 occurrence(s))
+
+SIMDe v0.8.2 (the x86 intrinsics off x86: aarch64, wasm32) expands _mm_slli_si128(a, imm8) into a macro that uses imm8 unparenthesized ((16 - imm8) & 31), so a count written as a subtraction shifted the wrong bytes there (rainbowbinary16242020: dot products differed from SSE2 and no signature verified on aarch64, nor on x86 built through SIMDe); the same count in parentheses, identical for the real intrinsic
+
+```diff
+- _mm_slli_si128(c[M-1].v,16-(n&15))
++ _mm_slli_si128(c[M-1].v,(16-(n&15)))
+```
+
+### simde-slli-count-2
+
+Crates: rainbowbinary16242020, rainbowbinary256181212
+
+File: `upstream/*/gf.h` (1 occurrence(s))
+
+SIMDe v0.8.2 (the x86 intrinsics off x86: aarch64, wasm32) expands _mm_slli_si128(a, imm8) into a macro that uses imm8 unparenthesized ((16 - imm8) & 31), so a count written as a subtraction shifted the wrong bytes there (rainbowbinary16242020: dot products differed from SSE2 and no signature verified on aarch64, nor on x86 built through SIMDe); the same count in parentheses, identical for the real intrinsic
+
+```diff
+- _mm_slli_si128(rv.c[M-1].v,16-(n&15))
++ _mm_slli_si128(rv.c[M-1].v,(16-(n&15)))
 ```
 
 ### llp64-2

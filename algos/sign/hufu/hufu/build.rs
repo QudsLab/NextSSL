@@ -66,13 +66,21 @@ fn base() -> cc::Build {
     // aarch64 has FMA in the base ISA, so the compiler fuses a*b+c into one rounding; the floating-point
     // Gaussian sampler then differs from x86 and signatures do not verify (macos-arm64, CI run
     // 47935183812). No contraction keeps the IEEE results of every other target. Only aarch64 changes.
+    // clang needs more than that: with -ffp-contract=off its aarch64 build still signed wrongly (CI run
+    // 47945595622, macos-arm64; reproduced with clang 19 for aarch64-linux under QEMU, where -O0 and
+    // -ffp-model=strict pass and -fno-vectorize does not), so clang gets the strict floating-point model.
     if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("aarch64") {
-        if !b.get_compiler().is_like_msvc() {
-            b.flag("-ffp-contract=off");
-        } else if b.get_compiler().is_like_clang() {
-            b.flag("/clang:-ffp-contract=off");
+        let c = b.get_compiler();
+        if c.is_like_msvc() {
+            if c.is_like_clang_cl() {
+                b.flag("/clang:-ffp-model=strict");
+            } else {
+                b.flag("/fp:precise");
+            }
+        } else if c.is_like_clang() {
+            b.flag("-ffp-model=strict");
         } else {
-            b.flag("/fp:precise");
+            b.flag("-ffp-contract=off");
         }
     }
     // Off x86 (wasm32, aarch64): the upstream includes <immintrin.h>; its AVX2 code is switched off (FALCON_AVX2).

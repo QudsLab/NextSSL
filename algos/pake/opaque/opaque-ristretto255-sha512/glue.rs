@@ -188,3 +188,50 @@ impl Pake for Alg {
 pub fn new(_params: &Params) -> Result<Box<dyn Pake>> {
     Ok(Box::new(Alg))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Deterministic test entropy (an LCG over bytes); the protocol only needs distinct seeds.
+    struct Lcg(u8);
+    impl EntropySource for Lcg {
+        fn fill(&mut self, out: &mut [u8]) -> Result<()> {
+            for x in out.iter_mut() {
+                self.0 = self.0.wrapping_mul(13).wrapping_add(7);
+                *x = self.0;
+            }
+            Ok(())
+        }
+    }
+
+    /// One login: KE1 -> KE2 -> KE3; both sides derive the same session key of the declared size, a
+    /// wrong password is refused.
+    #[test]
+    fn login_round_trip() {
+        let a = new(&Params::new()).unwrap();
+        let run = |pw_c: &[u8]| -> (Result<PakeStep>, Box<dyn PakeState>) {
+            let (c, ke1) = a
+                .start(PakeRole::Initiator, pw_c, b"ctx", &mut Lcg(1))
+                .unwrap();
+            let (s, first) = a
+                .start(PakeRole::Responder, b"password", b"ctx", &mut Lcg(2))
+                .unwrap();
+            assert!(first.is_empty());
+            let PakeStep::Send(s, ke2) = s.step(&ke1).unwrap() else {
+                panic!("server finished before KE3")
+            };
+            (c.step(&ke2), s)
+        };
+        let (c, s) = run(b"password");
+        let PakeStep::Done(ss_c, Some(ke3)) = c.unwrap() else {
+            panic!("client did not finish with KE3")
+        };
+        let PakeStep::Done(ss_s, None) = s.step(&ke3).unwrap() else {
+            panic!("server did not finish")
+        };
+        assert_eq!(ss_c, ss_s);
+        assert_eq!(ss_c.len(), SS);
+        assert!(run(b"passwore").0.is_err());
+    }
+}

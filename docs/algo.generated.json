@@ -136767,7 +136767,7 @@
           "min": 1,
           "max": 256
         },
-        "ss": 32
+        "ss": 48
       },
       "upstream": {
         "crate": "opaque-ke",
@@ -136805,7 +136805,7 @@
           "min": 1,
           "max": 256
         },
-        "ss": 32
+        "ss": 64
       },
       "upstream": {
         "crate": "opaque-ke",

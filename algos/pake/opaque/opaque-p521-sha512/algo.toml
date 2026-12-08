@@ -10,7 +10,7 @@ fips      = false
 copyleft  = false
 feature   = "opaque-ke"
 upstream  = { crate = "opaque-ke", version = "=4.0.1", license = "Apache-2.0 OR MIT" }
-# facebook/opaque-ke 4.0.1, OPAQUE-3DH with the RFC 9807 P256-SHA256 suite (OPRF and 3DH over P-521, SHA-512, HKDF/HMAC-SHA-512) and Argon2 as the KSF (default parameters of the argon2 crate). Same adapter as opaque-ristretto255-sha512; the responder registers the password it is given at start (a stored record), the exchange is the login flow.
+# facebook/opaque-ke 4.0.1, OPAQUE-3DH with the RFC 9807 P521-SHA512 suite (OPRF and 3DH over P-521, SHA-512, HKDF/HMAC-SHA-512) and Argon2 as the KSF (default parameters of the argon2 crate). Same adapter as opaque-ristretto255-sha512; the responder registers the password it is given at start (a stored record), the exchange is the login flow.
 # Needs p256 0.13.2 (elliptic-curve 0.13, the one opaque-ke uses) with its voprf feature; the workspace p256 0.14 is not usable here. Batch b13.
 # UNTESTED beyond the generic registry round trip. The RFC 9807 P256-SHA256 vectors (appendix C.1.5, C.1.6) are stored in kat/ but not replayed: they use the Identity KSF and fixed random draws (see kat/README.md). Tier unverified until they are.
 
@@ -19,4 +19,4 @@ files = ["kat/vectors.json"]
 
 [sizes]
 key = { min = 1, max = 256 }
-ss  = 32
+ss  = 64

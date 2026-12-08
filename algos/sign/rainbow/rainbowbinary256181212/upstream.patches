@@ -11,3 +11,15 @@ file: upstream/ref/rainbow-test.cpp
 count: 1
 find: int verification(<<NL>>    const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>    const unsigned char sm[SIGNATURE_BYTES],const unsigned long long smlen,<<NL>>    const unsigned char pk[PUBLICKEY_BYTES],const unsigned long long pklen )<<NL>>
 replace: int verification(<<NL>>    const unsigned char *m,const unsigned long long mlen,<<NL>>    const unsigned char *sm,const unsigned long long smlen,<<NL>>    const unsigned char *pk,const unsigned long long pklen )<<NL>>
+patch: simde-slli-count-1
+why: SIMDe v0.8.2 (the x86 intrinsics off x86: aarch64, wasm32) expands _mm_slli_si128(a, imm8) into a macro that uses imm8 unparenthesized ((16 - imm8) & 31), so a count written as a subtraction shifted the wrong bytes there (rainbowbinary16242020: dot products differed from SSE2 and no signature verified on aarch64, nor on x86 built through SIMDe); the same count in parentheses, identical for the real intrinsic
+file: upstream/ref/gf.h
+count: 1
+find: _mm_slli_si128(c[M-1].v,16-(n&15))
+replace: _mm_slli_si128(c[M-1].v,(16-(n&15)))
+patch: simde-slli-count-2
+why: SIMDe v0.8.2 (the x86 intrinsics off x86: aarch64, wasm32) expands _mm_slli_si128(a, imm8) into a macro that uses imm8 unparenthesized ((16 - imm8) & 31), so a count written as a subtraction shifted the wrong bytes there (rainbowbinary16242020: dot products differed from SSE2 and no signature verified on aarch64, nor on x86 built through SIMDe); the same count in parentheses, identical for the real intrinsic
+file: upstream/ref/gf.h
+count: 1
+find: _mm_slli_si128(rv.c[M-1].v,16-(n&15))
+replace: _mm_slli_si128(rv.c[M-1].v,(16-(n&15)))
