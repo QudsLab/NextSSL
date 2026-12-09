@@ -1,0 +1,62 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: xkcp-opt64-unaligned-absorb-1
+why: XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any
+why: offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`,
+why: CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount
+why: lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are
+why: unchanged, and the input pointer advances by the same laneCount*8 bytes.
+file: upstream/xkcp/KeccakP-1600-opt64.c
+count: 2
+find: uint64_t *inDataAsLanes = (uint64_t*)data;
+replace: const unsigned char *inDataAsLanes = (const unsigned char *)data;
+patch: xkcp-opt64-unaligned-absorb-2
+why: part 2 of xkcp-opt64-unaligned-absorb, see above
+file: upstream/xkcp/KeccakP-1600-opt64.c
+count: 2
+find: addInput(A, inDataAsLanes, laneCount)
+replace: { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+patch: xkcp-opt64-unaligned-absorb-3
+why: part 3 of xkcp-opt64-unaligned-absorb, see above
+file: upstream/xkcp/KeccakP-1600-opt64.c
+count: 2
+find: inDataAsLanes += laneCount;
+replace: inDataAsLanes += (size_t)laneCount * 8;
+patch: gemss-mixequations-unaligned-pk-1
+why: mixEquationsMQS8_gf2_right casts the byte pointer pk to UINT* and lets vecMatProductm_gf2 store through it, and
+why: stores `*((UINT*)pk)` for the tail: pk advances by NB_BYTES_GFqm, so the address is misaligned (UBSan `store to
+why: misaligned address ... for type 'UINT'` in vecMatProductm_64, CI run 48361139648, bluegemss128v2).
+why: The patch computes into an aligned local array and memcpy's the same NB_WORD_GF2m words to pk (the product
+why: starts with set0 so the old contents of the destination never mattered); the tail store becomes a memcpy of
+why: the same 8 bytes. The bytes written are identical.
+file: upstream/ref/mixEquationsMQS_gf2.c
+count: 1
+find: vecMatProductm_gf2((UINT*)pk,MQS,T);
+replace: { UINT mix_[NB_WORD_GF2m]; vecMatProductm_gf2(mix_,MQS,T); memcpy(pk,mix_,sizeof(mix_)); }
+patch: gemss-mixequations-unaligned-pk-2
+why: part 2 of gemss-mixequations-unaligned-pk, see above
+file: upstream/ref/mixEquationsMQS_gf2.c
+count: 1
+find: *((UINT*)pk)=pk_last[i];
+replace: { UINT t_ = pk_last[i]; memcpy(pk, &t_, sizeof(t_)); }
+patch: gemss-convmq-unaligned-pk64-1
+why: convMQ_last_uncompressL_gf2 and convMQ_uncompressL_gf2 read the public key through `(uint64_t*)pk` with pk64[k] and
+why: pk64[k+1]; the key is a byte buffer whose rows are not 8-byte aligned, so the loads are misaligned (UBSan `load of
+why: misaligned address ... for type 'const uint64_t'`, convMQ_gf2.c:157 and :402, redgemss256v2/bluegemss128v2).
+why: Every pk64[k] / pk64[k+1] load becomes a memcpy of the same 8 bytes into a local (nsl_t / nsl_u: two locals so
+why: the two loads of one expression do not share an object). Same bytes, same values; memcpy comes with arch.h.
+file: upstream/ref/convMQ_gf2.c
+count: 2
+find: const uint64_t *pk64;
+replace: const uint64_t *pk64; uint64_t nsl_t, nsl_u;
+patch: gemss-convmq-unaligned-pk64-2
+why: part 2 of gemss-convmq-unaligned-pk64, see above
+file: upstream/ref/convMQ_gf2.c
+count: 15
+find: pk64[k+1]
+replace: (memcpy(&nsl_u,pk64+k+1,8),nsl_u)
+patch: gemss-convmq-unaligned-pk64-3
+why: part 3 of gemss-convmq-unaligned-pk64, see above
+file: upstream/ref/convMQ_gf2.c
+count: 27
+find: pk64[k]
+replace: (memcpy(&nsl_t,pk64+k,8),nsl_t)

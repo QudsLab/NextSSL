@@ -1,0 +1,39 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: aes-te4-td4-shift-u32-1
+why: UBSan: Td4/Te4 are u8 tables, so `byte << 24` promotes to int and a byte >= 0x80 overflows signed int (left shift of 143 by 24 places).
+why: CI run 48361139648 asan layer, aes128poetv1aes128 aes.c:1243 and aes128poetv1aes4 aes.c:1264.
+why: Casting the byte to u32 first gives the same 32-bit value the int shift produced on two's complement targets, so outputs and KATs are unchanged.
+file: upstream/ref/aes.c
+count: 1
+find: (Td4[(t0 >> 24)       ] << 24)
+replace: ((u32)Td4[(t0 >> 24)       ] << 24)
+patch: aes-te4-td4-shift-u32-2
+why: part 2 of aes-te4-td4-shift-u32, see above
+file: upstream/ref/aes.c
+count: 1
+find: (Td4[(t1 >> 24)       ] << 24)
+replace: ((u32)Td4[(t1 >> 24)       ] << 24)
+patch: aes-te4-td4-shift-u32-3
+why: part 3 of aes-te4-td4-shift-u32, see above
+file: upstream/ref/aes.c
+count: 1
+find: (Td4[(t2 >> 24)       ] << 24)
+replace: ((u32)Td4[(t2 >> 24)       ] << 24)
+patch: aes-te4-td4-shift-u32-4
+why: part 4 of aes-te4-td4-shift-u32, see above
+file: upstream/ref/aes.c
+count: 1
+find: (Td4[(t3 >> 24)       ] << 24)
+replace: ((u32)Td4[(t3 >> 24)       ] << 24)
+patch: aes-te4-td4-shift-u32-5
+why: part 5 of aes-te4-td4-shift-u32, see above
+file: upstream/ref/aes.c
+count: 3
+find: (Te4[(temp >> 16) & 0xff] << 24)
+replace: ((u32)Te4[(temp >> 16) & 0xff] << 24)
+patch: aes-te4-td4-shift-u32-6
+why: part 6 of aes-te4-td4-shift-u32, see above
+file: upstream/ref/aes.c
+count: 1
+find: (Te4[(temp >> 24)       ] << 24)
+replace: ((u32)Te4[(temp >> 24)       ] << 24)

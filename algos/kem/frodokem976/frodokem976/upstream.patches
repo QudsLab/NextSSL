@@ -1,0 +1,10 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: frodo-mul-add-sb-unsigned-product
+why: frodo_mul_add_sb_plus_e multiplies two uint16_t matrix entries; both promote to int, and a product such
+why: as 65535 * 62353 overflows int: undefined behaviour in C (UBSan `signed integer overflow`, CI run
+why: 48361139648, frodokem976). The patch multiplies as uint32_t; the sum is stored in a uint16_t and reduced
+why: mod q afterwards, so only the low 16 bits matter and they are unchanged.
+file: upstream/reference/frodo_macrify_reference.inc
+count: 1
+find: += s[k*PARAMS_N + j] * b[j*PARAMS_NBAR + i];
+replace: += (uint32_t)s[k*PARAMS_N + j] * b[j*PARAMS_NBAR + i];

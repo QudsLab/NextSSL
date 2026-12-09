@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: joltik-xls-tag-offset-parens
+why: joltik_aead_decrypt copies the tag to XLSin+c_len-8-8*(i-1); C evaluates XLSin+c_len first, which is already past the 16-byte array
+why: for c_len > 16, even though the final offset c_len-8-8*(i-1) = s is 1..7 (UBSan: index 19 out of bounds for type 'uint8_t[16]').
+why: The patch parenthesises the offset (the same XLSin+s that the encrypt side uses); the address written is identical.
+file: upstream/joltikeq6464v1/joltik.c
+count: 1
+find: memcpy(XLSin+c_len-8-8*(i-1), ciphertext+c_len-8, 8);
+replace: memcpy(XLSin+(c_len-8-8*(i-1)), ciphertext+c_len-8, 8);

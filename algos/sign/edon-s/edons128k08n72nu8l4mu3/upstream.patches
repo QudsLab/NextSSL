@@ -1177,3 +1177,11 @@ file: upstream/ref/mpfq_2_128.h
 count: 1
 find: mpn_cmp(a, b, 2)
 replace: (a[1] != b[1] ? (a[1] > b[1] ? 1 : -1) : (a[0] != b[0] ? (a[0] > b[0] ? 1 : -1) : 0))
+patch: edons-sign-open-free-tempmsg
+why: LeakSanitizer: crypto_sign_open mallocs tempmsg (y || m) and returns VerificationFailureError on a hash mismatch without freeing it, so every rejected signature leaks the buffer.
+why: CI run 48361139648 asan layer, edons128ref crypto_sign_open (edons128k08n72nu8l4mu3 carries the same file).
+why: tempmsg is freed before that early return and is not used after it; the following `return` is kept verbatim (guarded by if (0)), so the result of every call is unchanged.
+file: upstream/ref/sign.c
+count: 1
+find: if( memcmp(&Signature.M, SHA2temp, crypto_hash_sha256_BYTES) )
+replace: if( memcmp(&Signature.M, SHA2temp, crypto_hash_sha256_BYTES) ) { free(tempmsg); return VerificationFailureError; } if (0)

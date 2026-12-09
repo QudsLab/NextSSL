@@ -12,3 +12,10 @@ file: upstream/ref/pack.c
 count: 1
 find: val = packed[++packed_idx];
 replace: if (++packed_idx < unpacked_len) val = packed[packed_idx]; /* nextssl: no read past the end */
+patch: uround2-encrypt-free-rho
+why: encrypt() allocates rho with checked_malloc and never frees it (LeakSanitizer: direct leak from checked_malloc in encrypt).
+why: The patch wipes rho (it is secret) and frees it after encrypt_rho; the ciphertext is unchanged.
+file: upstream/ref/pst_encrypt.c
+count: 1
+find: encrypt_rho(c, m, rho, pk, params);
+replace: encrypt_rho(c, m, rho, pk, params); memset(rho, 0, params->ss_size); free(rho);

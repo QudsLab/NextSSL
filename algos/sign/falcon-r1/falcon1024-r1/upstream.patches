@@ -1,0 +1,10 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: falcon-r2-prng-unaligned-read
+why: With FALCON_LE_U (little-endian with unaligned access) falcon_prng_get_u64 reads
+why: `*(uint64_t *)(p->buf.d + u)` at any byte offset u: a misaligned load, undefined behaviour in C (UBSan
+why: `load of misaligned address`, CI run 48361139648, falcon512-r2/falcon768-r2). The patch reads the same 8 bytes
+why: with memcpy, which gives the identical little-endian value on the platforms that take this branch.
+file: upstream/falcon1024/internal.h
+count: 1
+find: return *(uint64_t *)(p->buf.d + u);
+replace: { uint64_t nslV; memcpy(&nslV, p->buf.d + u, sizeof nslV); return nslV; }

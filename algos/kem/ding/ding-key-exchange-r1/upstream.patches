@@ -13,3 +13,17 @@ file: upstream/src/kem.c
 count: 1
 find: unsigned char p[l_q+1];
 replace: unsigned char p[l_q+2];
+patch: uchar2zzp-nul-room-1
+why: uchar2ZZp fills temp[0..l) with hex characters and hands it to CharToZZp, which calls strlen() on it; temp has no terminating NUL
+why: so strlen and HexToZZ read past the end (AddressSanitizer dynamic-stack-buffer-overflow, CI ASan run).
+why: The patch makes temp l + 1 bytes and clears all of them; the first l bytes are written exactly as before, so every output is unchanged.
+file: upstream/src/kem.c
+count: 1
+find: unsigned char temp[l];
+replace: unsigned char temp[l + 1];
+patch: uchar2zzp-nul-room-2
+why: part 2 of uchar2zzp-nul-room, see above
+file: upstream/src/kem.c
+count: 1
+find: memset(temp, 0, l);
+replace: memset(temp, 0, l + 1);

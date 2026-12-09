@@ -1,0 +1,40 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: xkcp-opt64-unaligned-absorb-1
+why: XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any
+why: offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`,
+why: CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount
+why: lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are
+why: unchanged, and the input pointer advances by the same laneCount*8 bytes.
+file: upstream/xkcp/KeccakP-1600-opt64.c
+count: 2
+find: uint64_t *inDataAsLanes = (uint64_t*)data;
+replace: const unsigned char *inDataAsLanes = (const unsigned char *)data;
+patch: xkcp-opt64-unaligned-absorb-2
+why: part 2 of xkcp-opt64-unaligned-absorb, see above
+file: upstream/xkcp/KeccakP-1600-opt64.c
+count: 2
+find: addInput(A, inDataAsLanes, laneCount)
+replace: { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+patch: xkcp-opt64-unaligned-absorb-3
+why: part 3 of xkcp-opt64-unaligned-absorb, see above
+file: upstream/xkcp/KeccakP-1600-opt64.c
+count: 2
+find: inDataAsLanes += laneCount;
+replace: inDataAsLanes += (size_t)laneCount * 8;
+patch: picnic2-serialize-challenge-unaligned-1
+why: serializeSignature2 copies the challenges into the byte buffer sigBytes, then casts that pointer to uint16_t*
+why: and stores the little-endian converted entries through it; sigBytes + 2*k is not 2-byte aligned (UBSan `store
+why: to misaligned address ... for type 'uint16_t'`, CI run 48361139648, picnic2l3fs). The patch stores the same
+why: converted 16-bit value with memcpy at the same byte offset 2*i; the bytes written are identical. (The loads
+why: and stores of sig->challengeC/challengeP in deserializeSignature2 go through malloc'ed uint16_t arrays and
+why: are aligned, so they are not changed.)
+file: upstream/ref/picnic2_impl.c
+count: 1
+find:  challengeC[i] = fromLittleEndian(sig->challengeC[i]);
+replace:  { uint16_t v_ = fromLittleEndian(sig->challengeC[i]); memcpy((uint8_t*)challengeC + 2 * i, &v_, sizeof(v_)); }
+patch: picnic2-serialize-challenge-unaligned-2
+why: part 2 of picnic2-serialize-challenge-unaligned, see above
+file: upstream/ref/picnic2_impl.c
+count: 1
+find:  challengeP[i] = fromLittleEndian(sig->challengeP[i]);
+replace:  { uint16_t v_ = fromLittleEndian(sig->challengeP[i]); memcpy((uint8_t*)challengeP + 2 * i, &v_, sizeof(v_)); }

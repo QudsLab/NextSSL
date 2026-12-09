@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: cilipadi-free-on-auth-failure
+why: LeakSanitizer: crypto_aead_decrypt allocates cx and adx (malloc) and returns -1 on tag mismatch without freeing them, so every failed authentication leaks both.
+why: CI run 48361139648 asan layer, cilipadi128v1extrahot/medium/mild (and hot, same file).
+why: Both buffers are freed before the early return; they are not used after it and the return value and outputs are unchanged.
+file: upstream/ref/encrypt.c
+count: 1
+find: return -1;
+replace: free(cx); free(adx); return -1;

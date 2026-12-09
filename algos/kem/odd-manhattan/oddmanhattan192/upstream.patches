@@ -1,1 +1,8 @@
 # Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: oddmanhattan-clear-sum-of-key
+why: LeakSanitizer: om_kem_enc initialises sum_of_key with mpz_init_set_ui (heap limbs via libtommath mp_grow) and never mpz_clear's it, so every encapsulation (and every decapsulation, which re-encrypts) leaks it.
+why: It is cleared next to random_vector, where all the other enc temporaries are cleared; no other change.
+file: upstream/ref/kem.c
+count: 1
+find: mpz_clear(random_vector);
+replace: mpz_clear(random_vector); mpz_clear(sum_of_key);

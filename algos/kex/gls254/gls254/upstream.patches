@@ -13,3 +13,24 @@ file: upstream/ref/gls254.h
 count: 1
 find: typedef unsigned long ui64;
 replace: typedef unsigned long long ui64;
+patch: scmul-wnaf-buffer-room-1
+why: scmul_4wnafend writes one digit per consumed scalar bit (an odd digit writes four entries at once), so for a 127/128-bit scalar
+why: idx reaches past 128 and the stores land beyond k2wnaf[128] (AddressSanitizer stack-buffer-overflow in scmul_4wnafend, CI ASan run).
+why: The patch gives both digit arrays 136 bytes and clears all of them. Only entries 0..127 are ever read (the main loop and the
+why: [127] checks), so results are unchanged; the stray stores no longer overwrite neighbouring stack objects.
+file: upstream/ref/scmul.incl
+count: 1
+find: unsigned char k1wnaf[128], k2wnaf[128], idx;
+replace: unsigned char k1wnaf[136], k2wnaf[136], idx;
+patch: scmul-wnaf-buffer-room-2
+why: part 2 of scmul-wnaf-buffer-room, see above
+file: upstream/ref/scmul.incl
+count: 1
+find: memset(k1wnaf, 0, sizeof(unsigned char)*(128));
+replace: memset(k1wnaf, 0, sizeof(unsigned char)*(136));
+patch: scmul-wnaf-buffer-room-3
+why: part 3 of scmul-wnaf-buffer-room, see above
+file: upstream/ref/scmul.incl
+count: 1
+find: memset(k2wnaf, 0, sizeof(unsigned char)*(128));
+replace: memset(k2wnaf, 0, sizeof(unsigned char)*(136));

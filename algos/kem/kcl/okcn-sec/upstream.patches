@@ -12,3 +12,17 @@ file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/OKCN-SEC/ref/polynomi
 count: 1
 find: void Poly_add(Polynomial * sum, const Polynomial * t);
 replace: void Poly_add(Polynomial * sum, const Polynomial * t); void Poly_add_then_truncate(Polynomial * sum, const Polynomial * p, unsigned int b);
+patch: okcn-sec-ss-pack-room-1
+why: pack_key() packs (SEC_SIGNIFICANT_BITS + SEC_PADDING_OF_SIGNIFICANT_BITS)/8 = 96 bytes (the 3 padding bits fill the last one), but the shared secret ss is
+why: CRYPTO_BYTES = SEC_SIGNIFICANT_BITS/8 = 95 bytes, so the 96th byte is written one past the caller's buffer (AddressSanitizer heap-buffer-overflow in compress, CI ASan run).
+why: The patch packs into a 96-byte local buffer and copies the 95 bytes that belong to ss; those bytes are identical to before, the padding byte is dropped and the local copy is wiped.
+file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/OKCN-SEC/ref/kem.c
+count: 1
+find: pack_key(ss, Key2);
+replace: { unsigned char ss_pk[(SEC_SIGNIFICANT_BITS + SEC_PADDING_OF_SIGNIFICANT_BITS)/8 * UNIT_BYTES_IN_KEY]; unsigned int ss_i; pack_key(ss_pk, Key2); for (ss_i = 0; ss_i < SEC_SIGNIFICANT_BITS/8; ss_i++) ss[ss_i] = ss_pk[ss_i]; for (ss_i = 0; ss_i < sizeof ss_pk; ss_i++) ss_pk[ss_i] = 0; }
+patch: okcn-sec-ss-pack-room-2
+why: part 2 of okcn-sec-ss-pack-room, see above
+file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/OKCN-SEC/ref/kem.c
+count: 1
+find: pack_key(ss, Key1);
+replace: { unsigned char ss_pk[(SEC_SIGNIFICANT_BITS + SEC_PADDING_OF_SIGNIFICANT_BITS)/8 * UNIT_BYTES_IN_KEY]; unsigned int ss_i; pack_key(ss_pk, Key1); for (ss_i = 0; ss_i < SEC_SIGNIFICANT_BITS/8; ss_i++) ss[ss_i] = ss_pk[ss_i]; for (ss_i = 0; ss_i < sizeof ss_pk; ss_i++) ss_pk[ss_i] = 0; }

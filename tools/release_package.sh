@@ -3,7 +3,7 @@
 # Contents: the nextssl-ffi libraries (or nextssl_wasm.wasm), the C header, USAGE.md (the C ABI,
 # docs/bindings/c-abi.md), BUILD_INFO.txt (version, commit, CI run), the NextSSL LICENSE, and licenses/
 # (every algorithm's upstream license files, origin note and the SPDX table in README.md).
-# Usage: bash tools/release_package.sh <platform>   (wasm: expects wasm-out/nextssl_wasm.wasm)
+# Usage: bash tools/release_package.sh <platform>   (wasm: expects wasm-out/nextssl_wasm.wasm and wasm-out/algos/)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -14,7 +14,8 @@ py=python3
 ver=$("$py" tools/release_info.py version)
 name="nextssl-${ver}-${platform}"
 stage="dist-stage/${name}"
-rm -rf dist-stage dist
+# dist/ keeps earlier packages of the same job (the copyleft library is packaged after the main one).
+rm -rf dist-stage
 mkdir -p "${stage}/lib" "${stage}/include" "${stage}/licenses" dist
 
 if [ "$platform" = wasm ]; then
@@ -45,4 +46,21 @@ built by ${GITHUB_SERVER_URL:-local}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHU
 EOF
 
 tar -C dist-stage -czf "dist/${name}.tar.gz" "${name}"
+
+# wasm: the per-algorithm modules as a second archive (one module per registered algorithm, wasm-index.json,
+# the JS loader nextssl.js), with the same licenses. tools/wasm_algos.py check already refused a set that
+# misses any algorithm; the count is checked again here against the registry.
+if [ "$platform" = wasm ]; then
+  aname="nextssl-${ver}-wasm-algos"
+  astage="dist-stage/${aname}"
+  mkdir -p "${astage}"
+  cp -R wasm-out/algos/. "${astage}/"
+  cp LICENSE "${astage}/LICENSE"
+  cp -R licenses "${astage}/licenses"
+  cp "${stage}/BUILD_INFO.txt" "${astage}/BUILD_INFO.txt"
+  # the C ABI every module exports; nextssl.js (its header shows the JS use) wraps it
+  cp docs/bindings/c-abi.md "${astage}/USAGE.md"
+  "$py" tools/wasm_algos.py count "${astage}/wasm-index.json"
+  tar -C dist-stage -czf "dist/${aname}.tar.gz" "${aname}"
+fi
 ls -l dist

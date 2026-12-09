@@ -1,7 +1,7 @@
 //! Discovery: the registry as JSON. Written by hand (no serde) so the ABI crate stays small.
 
+use crate::reg;
 use nextssl_core::{Error, Kind, Len, ParamType, Sizes};
-use nextssl_registry as reg;
 use reg::{AlgoInfo, Policy};
 use std::fmt::Write;
 

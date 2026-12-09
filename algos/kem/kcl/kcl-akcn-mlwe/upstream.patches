@@ -5,3 +5,11 @@ file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/rng.c
 count: 1
 find: randombytes(unsigned char *x, unsigned long long xlen)
 replace: ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+patch: akcn-mlwe-seedexpander-key-32
+why: ASan: seedexpander_init() always copies a 32-byte key, but crypto_kem_enc_KAT passes noise_seed, which is NOISE_SEED_BYTES = 31 bytes long, so one byte past the buffer is read (stack-buffer-overflow).
+why: CI run 48361139648 asan layer, kcl-akcn-mlwe seedexpander_init.
+why: The 32nd key byte was an indeterminate stack byte before; it is now a defined zero in a 32-byte copy of the 31-byte seed. The 31 real seed bytes, the diversifier and the output stream are unchanged.
+file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/kem.c
+count: 1
+find: seedexpander_init(&aesState, noise_seed, &diversifier, NOISE_SEED_BYTES*2);
+replace: { unsigned char ns_key32[32]; memcpy(ns_key32, noise_seed, NOISE_SEED_BYTES); ns_key32[NOISE_SEED_BYTES] = 0; seedexpander_init(&aesState, ns_key32, &diversifier, NOISE_SEED_BYTES*2); memset(ns_key32, 0, sizeof ns_key32); }

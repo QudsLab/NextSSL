@@ -5,3 +5,12 @@ file: upstream/HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-256/li
 count: 1
 find: randombytes(unsigned char *x, unsigned long long xlen)
 replace: ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+patch: hqc-r3-gf2x-unaligned-store
+why: The sparse-dense multiplication walks `uint16_t *res_16` over the output in steps of 16 bits and stores a
+why: 64-bit word through `(uint64_t *) res_16`: the address is only 2-byte aligned (UBSan `store to misaligned
+why: address ... for type 'uint64_t'`, CI run 48361139648, hqc-192-r3). The patch stores the same 8 bytes with
+why: memcpy from the local value tmp; the bytes written are identical (little-endian host, as before).
+file: upstream/HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-256/src/gf2x.c
+count: 1
+find: res_64[0] = tmp;
+replace: memcpy(res_64, &tmp, sizeof(tmp));

@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: dh-keypair-signed-char-shl
+why: crypto_dh_keypair: `sh<<=4` on a signed char holding a negative value is a left shift of a negative value (UBSan).
+why: The patch shifts as unsigned char and converts back; the stored value is the same.
+file: upstream/ref/dh.c
+count: 1
+find: sh=sk[i]; sh<<=4; sh>>=4; sk[i]=sh;
+replace: sh=sk[i]; sh=(signed char)(unsigned char)((unsigned char)sh<<4); sh>>=4; sk[i]=sh;

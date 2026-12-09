@@ -6,12 +6,12 @@
 //! algorithm to `algo.toml` makes it reachable by name without any change in this crate.
 
 use crate::handles::{self, Obj};
+use crate::reg;
 use nextssl_core::{
     check_len, Ciphertext, Error, Kind, Len, Params, PrivateKey, PublicKey, Share, Signature,
     StatefulKey, SymmetricKey, Value, Zeroizing, MAX_INPUT_LEN,
 };
 use nextssl_core::{HeOp, PakeRole, ParamType, ThresholdOp, ThresholdSession};
-use nextssl_registry as reg;
 use reg::{AlgoInfo, Policy};
 
 /// One output buffer. Every output is treated as potentially secret and wiped on drop.

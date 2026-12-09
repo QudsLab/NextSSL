@@ -27,8 +27,12 @@ code that NextSSL builds or patches for portability: the `upstream.patches` chan
 | Group (registry, 3395 entries) | Count | Where it ships |
 |---|---:|---|
 | Permissive, public domain or NOASSERTION | 3324 | main release library (`nextssl-ffi`, `--features all-heavy`) |
-| Copyleft (GPL, LGPL, AGPL; cargo feature `copyleft`) | 71 | not in the main library (see below) |
+| Copyleft (GPL, LGPL, AGPL; cargo feature `copyleft`) | 71 | not in the main library; separate archive `nextssl-<version>-<platform>-copyleft` (library built with `--features everything`, under the copyleft terms of what it holds) and their own per-algorithm wasm modules (see below) |
 | **Sum** | **3395** | |
+
+Every release also carries `nextssl-<version>-wasm-algos`: one WebAssembly module per registered algorithm (all
+3395, copyleft ones included, each module holding only its own algorithm; `wasm-index.json` lists each module's
+license). `tools/wasm_algos.py count` refuses a release that misses any algorithm.
 
 `tools/release_count.py` checks on every release that each of the 3324 ids is present in the release library, and
 that the rows add up to the registry total. The 47 heavy algorithms (bulletproofs, hbs-lms, hpke, opaque-ke and rsa

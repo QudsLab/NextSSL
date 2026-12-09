@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1237 distinct, in 740 crates)
+## 1. Patches (1452 distinct, in 906 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -32,6 +32,84 @@ cloc.c/silc.c call pstate2() (a debug print, empty unless _PRINT) with no protot
 ```diff
 - void pstate(const unsigned char* st, int len);
 + void pstate(const unsigned char* st, int len); void pstate2(const unsigned char *str, const byte* state);
+```
+
+### aes-te4-td4-shift-u32-1
+
+Crates: aes128poetv1aes128, aes128poetv1aes4
+
+File: `upstream/*/aes.c` (1 occurrence(s))
+
+UBSan: Td4/Te4 are u8 tables, so `byte << 24` promotes to int and a byte >= 0x80 overflows signed int (left shift of 143 by 24 places). CI run 48361139648 asan layer, aes128poetv1aes128 aes.c:1243 and aes128poetv1aes4 aes.c:1264. Casting the byte to u32 first gives the same 32-bit value the int shift produced on two's complement targets, so outputs and KATs are unchanged.
+
+```diff
+- (Td4[(t0 >> 24)       ] << 24)
++ ((u32)Td4[(t0 >> 24)       ] << 24)
+```
+
+### aes-te4-td4-shift-u32-2
+
+Crates: aes128poetv1aes128, aes128poetv1aes4
+
+File: `upstream/*/aes.c` (1 occurrence(s))
+
+part 2 of aes-te4-td4-shift-u32, see above
+
+```diff
+- (Td4[(t1 >> 24)       ] << 24)
++ ((u32)Td4[(t1 >> 24)       ] << 24)
+```
+
+### aes-te4-td4-shift-u32-3
+
+Crates: aes128poetv1aes128, aes128poetv1aes4
+
+File: `upstream/*/aes.c` (1 occurrence(s))
+
+part 3 of aes-te4-td4-shift-u32, see above
+
+```diff
+- (Td4[(t2 >> 24)       ] << 24)
++ ((u32)Td4[(t2 >> 24)       ] << 24)
+```
+
+### aes-te4-td4-shift-u32-4
+
+Crates: aes128poetv1aes128, aes128poetv1aes4
+
+File: `upstream/*/aes.c` (1 occurrence(s))
+
+part 4 of aes-te4-td4-shift-u32, see above
+
+```diff
+- (Td4[(t3 >> 24)       ] << 24)
++ ((u32)Td4[(t3 >> 24)       ] << 24)
+```
+
+### aes-te4-td4-shift-u32-5
+
+Crates: aes128poetv1aes128, aes128poetv1aes4
+
+File: `upstream/*/aes.c` (3 occurrence(s))
+
+part 5 of aes-te4-td4-shift-u32, see above
+
+```diff
+- (Te4[(temp >> 16) & 0xff] << 24)
++ ((u32)Te4[(temp >> 16) & 0xff] << 24)
+```
+
+### aes-te4-td4-shift-u32-6
+
+Crates: aes128poetv1aes128, aes128poetv1aes4
+
+File: `upstream/*/aes.c` (1 occurrence(s))
+
+part 6 of aes-te4-td4-shift-u32, see above
+
+```diff
+- (Te4[(temp >> 24)       ] << 24)
++ ((u32)Te4[(temp >> 24)       ] << 24)
 ```
 
 ### unaligned-aes-c-line-358
@@ -320,6 +398,19 @@ Static helper functions for the memcpy-based word accesses of the other unaligne
 + static __inline unsigned int jb_ld32(const void *p, size_t i) { unsigned int v; memcpy(&v, (const unsigned char *)p + 4 * i, 4); return v; } static __inline void jb_st32(void *p, size_t i, unsigned int v) { memcpy((unsigned char *)p + 4 * i, &v, 4); } static inline void jambu_initialization(
 ```
 
+### artemia-free-padded-message
+
+Crates: artemia128v1, artemia128v12, artemia256v1, artemia256v12
+
+File: `upstream/*/jhae_encryption.c` (1 occurrence(s))
+
+LeakSanitizer: jhae_encrypt allocates the padded last block with padding_message() (calloc) and never frees it, so every call leaks. CI run 48361139648 asan layer, artemia128v1/128v12/256v1/256v12 padding_message. The buffer is freed after the final step, right where the local pointers m and mnext that point into it are cleared; it is not used afterwards, so tag and ciphertext are unchanged. (The AD padding buffer in the same file is a separate allocation, left untouched.)
+
+```diff
+- m = mnext = 0x0;
++ free(padded); m = mnext = 0x0;
+```
+
 ### avalanche-no-unistd
 
 Crates: aes128avalanchev1, aes192avalanchev1, aes256avalanchev1
@@ -489,6 +580,19 @@ Same zero-length array in decryption.
 + unsigned char temp_l[(l_bytes) + 1];
 ```
 
+### cilipadi-free-on-auth-failure
+
+Crates: cilipadi128v1extrahot, cilipadi128v1hot, cilipadi128v1medium, cilipadi128v1mild
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+LeakSanitizer: crypto_aead_decrypt allocates cx and adx (malloc) and returns -1 on tag mismatch without freeing them, so every failed authentication leaks both. CI run 48361139648 asan layer, cilipadi128v1extrahot/medium/mild (and hot, same file). Both buffers are freed before the early return; they are not used after it and the return value and outputs are unchanged.
+
+```diff
+- return -1;
++ free(cx); free(adx); return -1;
+```
+
 ### cmcc-decrypt-free-on-reject-1
 
 Crates: cmcc22v1, cmcc24v1, cmcc42v1, cmcc44v1, cmcc84v1
@@ -630,6 +734,279 @@ key is a local unsigned char[32]; ((uint64_t *)key)[i] ^= h[i] is a typed access
 ```diff
 - for (i=0; i<sizeof(h)/8;i++) ((uint64_t *)key)[i] ^= h[i];
 + for (i=0; i<sizeof(h)/8;i++) { uint64_t kw; memcpy(&kw, key + 8 * i, 8); kw ^= h[i]; memcpy(key + 8 * i, &kw, 8); }
+```
+
+### jambu-unaligned-word-access-1
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+jambu's encrypt.c reads and writes 32-bit words through `(unsigned int *)` casts of byte pointers (iv, adblock, plaintext/ciphertext blocks, c+msglen, 8-byte tag/pad arrays): the addresses are only byte-aligned, UBSan `store to misaligned address ... for type 'unsigned int'` (CI run 48361139648, jambu). The patch routes every such access through two one-line helpers jl_/js_ (memcpy of 4 bytes) defined before first use, with the same byte offsets as the old [0]/[1] indexes (+0 / +4). Host byte order is unchanged, so every value is identical.
+
+```diff
+- static inline void jambu_initialization(
++ static inline unsigned int jl_(const void *p) { unsigned int v; memcpy(&v, p, sizeof(v)); return v; } static inline void js_(void *p, unsigned int v) { memcpy(p, &v, sizeof(v)); } static inline void jambu_initialization(
+```
+
+### jambu-unaligned-word-access-2
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 2 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)iv)[0]
++ jl_(iv)
+```
+
+### jambu-unaligned-word-access-3
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 3 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)iv)[1]
++ jl_(iv + 4)
+```
+
+### jambu-unaligned-word-access-4
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 4 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)(c+msglen))[0] = stateS[0] ^ stateS[2] ^ stateR[0];
++ js_(c+msglen, stateS[0] ^ stateS[2] ^ stateR[0]);
+```
+
+### jambu-unaligned-word-access-5
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 5 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)t)[0] = stateS[0] ^ stateS[2] ^ stateR[0];
++ js_(t, stateS[0] ^ stateS[2] ^ stateR[0]);
+```
+
+### jambu-unaligned-word-access-6
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 6 of jambu-unaligned-word-access, see above
+
+```diff
+- stateS[2] ^= ((unsigned int *)adblock)[0];
++ stateS[2] ^= jl_(adblock);
+```
+
+### jambu-unaligned-word-access-7
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (3 occurrence(s))
+
+part 7 of jambu-unaligned-word-access, see above
+
+```diff
+- stateS[2] ^= ((unsigned int *)p)[0];
++ stateS[2] ^= jl_(p);
+```
+
+### jambu-unaligned-word-access-8
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (2 occurrence(s))
+
+part 8 of jambu-unaligned-word-access, see above
+
+```diff
+- stateS[2] ^= ((unsigned int *)plaintextblk)[0];
++ stateS[2] ^= jl_(plaintextblk);
+```
+
+### jambu-unaligned-word-access-9
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 9 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)ciphertextblk)[0] = stateS[0] ^ ((unsigned int *)plaintextblk)[0];
++ js_(ciphertextblk, stateS[0] ^ jl_(plaintextblk));
+```
+
+### jambu-unaligned-word-access-10
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 10 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)ciphertextblk)[0] = stateS[0] ^ ((unsigned int *)p)[0];
++ js_(ciphertextblk, stateS[0] ^ jl_(p));
+```
+
+### jambu-unaligned-word-access-11
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 11 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)plaintextblk)[0] = stateS[0] ^ ((unsigned int *)ciphertextblk)[0];
++ js_(plaintextblk, stateS[0] ^ jl_(ciphertextblk));
+```
+
+### jambu-unaligned-word-access-12
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 12 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)p)[0] = stateS[0] ^ ((unsigned int *)ciphertextblk)[0];
++ js_(p, stateS[0] ^ jl_(ciphertextblk));
+```
+
+### jambu-unaligned-word-access-13
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 13 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)(c+msglen))[1] = stateS[1] ^ stateS[3] ^ stateR[1];
++ js_(c+msglen + 4, stateS[1] ^ stateS[3] ^ stateR[1]);
+```
+
+### jambu-unaligned-word-access-14
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 14 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)t)[1] = stateS[1] ^ stateS[3] ^ stateR[1];
++ js_(t + 4, stateS[1] ^ stateS[3] ^ stateR[1]);
+```
+
+### jambu-unaligned-word-access-15
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 15 of jambu-unaligned-word-access, see above
+
+```diff
+- stateS[3] ^= ((unsigned int *)adblock)[1];
++ stateS[3] ^= jl_(adblock + 4);
+```
+
+### jambu-unaligned-word-access-16
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (3 occurrence(s))
+
+part 16 of jambu-unaligned-word-access, see above
+
+```diff
+- stateS[3] ^= ((unsigned int *)p)[1];
++ stateS[3] ^= jl_(p + 4);
+```
+
+### jambu-unaligned-word-access-17
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (2 occurrence(s))
+
+part 17 of jambu-unaligned-word-access, see above
+
+```diff
+- stateS[3] ^= ((unsigned int *)plaintextblk)[1];
++ stateS[3] ^= jl_(plaintextblk + 4);
+```
+
+### jambu-unaligned-word-access-18
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 18 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)ciphertextblk)[1] = stateS[1] ^ ((unsigned int *)plaintextblk)[1];
++ js_(ciphertextblk + 4, stateS[1] ^ jl_(plaintextblk + 4));
+```
+
+### jambu-unaligned-word-access-19
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 19 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)ciphertextblk)[1] = stateS[1] ^ ((unsigned int *)p)[1];
++ js_(ciphertextblk + 4, stateS[1] ^ jl_(p + 4));
+```
+
+### jambu-unaligned-word-access-20
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 20 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)plaintextblk)[1] = stateS[1] ^ ((unsigned int *)ciphertextblk)[1];
++ js_(plaintextblk + 4, stateS[1] ^ jl_(ciphertextblk + 4));
+```
+
+### jambu-unaligned-word-access-21
+
+Crates: jambu
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 21 of jambu-unaligned-word-access, see above
+
+```diff
+- ((unsigned int *)p)[1] = stateS[1] ^ ((unsigned int *)ciphertextblk)[1];
++ js_(p + 4, stateS[1] ^ jl_(ciphertextblk + 4));
 ```
 
 ### unaligned-simon-c-line-25
@@ -1150,6 +1527,19 @@ Static helper functions for the memcpy-based word accesses of the other unaligne
 ```diff
 - static inline void jambu_initialization(
 + static __inline uint64_t jb_ld48(const void *p, size_t i) { uint64_t v; v = 0; memcpy(&v, (const unsigned char *)p + 8 * i, 6); return v; } static __inline void jb_st48(void *p, size_t i, uint64_t v) { memcpy((unsigned char *)p + 8 * i, &v, 6); } static inline void jambu_initialization(
+```
+
+### joltik-xls-tag-offset-parens
+
+Crates: joltik
+
+File: `upstream/*/joltik.c` (1 occurrence(s))
+
+joltik_aead_decrypt copies the tag to XLSin+c_len-8-8*(i-1); C evaluates XLSin+c_len first, which is already past the 16-byte array for c_len > 16, even though the final offset c_len-8-8*(i-1) = s is 1..7 (UBSan: index 19 out of bounds for type 'uint8_t[16]'). The patch parenthesises the offset (the same XLSin+s that the encrypt side uses); the address written is identical.
+
+```diff
+- memcpy(XLSin+c_len-8-8*(i-1), ciphertext+c_len-8, 8);
++ memcpy(XLSin+(c_len-8-8*(i-1)), ciphertext+c_len-8, 8);
 ```
 
 ### joltik-eq-xls-tag-offset
@@ -2803,6 +3193,110 @@ UBSan: memset(m, 0, mlen_) in crypto_aead_decrypt (encrypt.c, empty plaintext wi
 +         if (mlen_ != 0) memset(m, 0, (size_t)mlen_);
 ```
 
+### crypton1-byte-shl24-unsigned-1
+
+Crates: crypton-v1
+
+File: `upstream/crypton1.c` (1 occurrence(s))
+
+crypton1.c key setup shifts byte(x,n) (promoted to int) left by 24; a byte >= 0x80 overflows int (UBSan). The patch casts the byte to u4byte first; the resulting 32-bit word is identical.
+
+```diff
+- (byte(in_key[7],2) << 24);
++ ((u4byte)byte(in_key[7],2) << 24);
+```
+
+### crypton1-byte-shl24-unsigned-2
+
+Crates: crypton-v1
+
+File: `upstream/crypton1.c` (1 occurrence(s))
+
+part 2 of crypton1-byte-shl24-unsigned, see above
+
+```diff
+- (byte(in_key[7],3) << 24);
++ ((u4byte)byte(in_key[7],3) << 24);
+```
+
+### crypton1-byte-shl24-unsigned-3
+
+Crates: crypton-v1
+
+File: `upstream/crypton1.c` (1 occurrence(s))
+
+part 3 of crypton1-byte-shl24-unsigned, see above
+
+```diff
+- (byte(in_key[5],2) << 24);
++ ((u4byte)byte(in_key[5],2) << 24);
+```
+
+### crypton1-byte-shl24-unsigned-4
+
+Crates: crypton-v1
+
+File: `upstream/crypton1.c` (1 occurrence(s))
+
+part 4 of crypton1-byte-shl24-unsigned, see above
+
+```diff
+- (byte(in_key[5],3) << 24);
++ ((u4byte)byte(in_key[5],3) << 24);
+```
+
+### crypton1-byte-shl24-unsigned-5
+
+Crates: crypton-v1
+
+File: `upstream/crypton1.c` (1 occurrence(s))
+
+part 5 of crypton1-byte-shl24-unsigned, see above
+
+```diff
+- (byte(in_key[1],2) << 24);
++ ((u4byte)byte(in_key[1],2) << 24);
+```
+
+### crypton1-byte-shl24-unsigned-6
+
+Crates: crypton-v1
+
+File: `upstream/crypton1.c` (1 occurrence(s))
+
+part 6 of crypton1-byte-shl24-unsigned, see above
+
+```diff
+- (byte(in_key[1],3) << 24);
++ ((u4byte)byte(in_key[1],3) << 24);
+```
+
+### crypton1-byte-shl24-unsigned-7
+
+Crates: crypton-v1
+
+File: `upstream/crypton1.c` (1 occurrence(s))
+
+part 7 of crypton1-byte-shl24-unsigned, see above
+
+```diff
+- (byte(in_key[3],2) << 24);
++ ((u4byte)byte(in_key[3],2) << 24);
+```
+
+### crypton1-byte-shl24-unsigned-8
+
+Crates: crypton-v1
+
+File: `upstream/crypton1.c` (1 occurrence(s))
+
+part 8 of crypton1-byte-shl24-unsigned, see above
+
+```diff
+- (byte(in_key[3],3) << 24);
++ ((u4byte)byte(in_key[3],3) << 24);
+```
+
 ### u32-c
 
 Crates: deal
@@ -3947,6 +4441,32 @@ The draw loop ends once the entropy source has failed and the function returns N
 +   } while (poly_degppf(g) < t && !nextssl__bigquake5__rng_failed()); if (nextssl__bigquake5__rng_failed()) { poly_free(g); return NULL; } /* nextssl: see upstream.patches */
 ```
 
+### bike-rand-pos-unaligned-1
+
+Crates: bike1-l1-fo-r2, bike1-l3-fo-r2
+
+File: `upstream/*/sampling.c` (1 occurrence(s))
+
+get_rand_mod_len loads and stores through `uint32_t *rand_pos`, which callers point into a byte buffer at an odd address: UBSan `store to misaligned address ... for type 'uint32_t'` (CI run 48361139648, bike1/2/3-l1-r2). The patch does the mask and the compare on a local copy moved with memcpy; the bytes written and the value compared are the same as before (low 32 bits of the masked value).
+
+```diff
+- (*rand_pos) &= mask;
++ uint32_t rp_; memcpy(&rp_, rand_pos, sizeof(rp_)); rp_ &= mask; memcpy(rand_pos, &rp_, sizeof(rp_));
+```
+
+### bike-rand-pos-unaligned-2
+
+Crates: bike1-l1-fo-r2, bike1-l3-fo-r2
+
+File: `upstream/*/sampling.c` (1 occurrence(s))
+
+part 2 of bike-rand-pos-unaligned, see above
+
+```diff
+- if ((*rand_pos) < len)
++ if (rp_ < len)
+```
+
 ### bike-secure_cmp32-portable
 
 Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2
@@ -4090,6 +4610,32 @@ File: `upstream/*/prf/sampling_portable.c` (1 occurrence(s))
 + mask &= (-NEXTSSL_1UL) + (wlist[j].used + 1U);
 ```
 
+### bike-rand-pos-unaligned-1
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2
+
+File: `upstream/*/prf/sampling.c` (1 occurrence(s))
+
+get_rand_mod_len loads and stores through `uint32_t *rand_pos`, which callers point into a byte buffer at an odd address: UBSan `store to misaligned address ... for type 'uint32_t'` (CI run 48361139648, bike1/2/3-l1-r2). The patch does the mask and the compare on a local copy moved with memcpy; the bytes written and the value compared are the same as before (low 32 bits of the masked value).
+
+```diff
+- (*rand_pos) &= mask;
++ uint32_t rp_; memcpy(&rp_, rand_pos, sizeof(rp_)); rp_ &= mask; memcpy(rand_pos, &rp_, sizeof(rp_));
+```
+
+### bike-rand-pos-unaligned-2
+
+Crates: bike1-l1-r2, bike2-l1-r2, bike3-l1-r2
+
+File: `upstream/*/prf/sampling.c` (1 occurrence(s))
+
+part 2 of bike-rand-pos-unaligned, see above
+
+```diff
+- if ((*rand_pos) < len)
++ if (rp_ < len)
+```
+
 ### bike-sampling-bit-word-size
 
 Crates: bike-l1, bike-l3, bike-l5
@@ -4220,6 +4766,45 @@ puts back the protected long long
 + long long
 ```
 
+### cfpkm-free-kem-buffers-1
+
+Crates: cfpkm128-r1, cfpkm182-r1
+
+File: `upstream/*/src/kem.c` (1 occurrence(s))
+
+LeakSanitizer: crypto_kem_keypair, crypto_kem_enc and crypto_kem_dec malloc their working buffers (seed, the polynomial system with its QD/L arrays, secret and error vectors, evaluation results) and return without freeing any of them, so every call leaks. CI run 48361139648 asan layer, cfpkm128-r1 crypto_kem_keypair malloc (cfpkm182-r1 carries the same file). Each buffer is freed after its last use (the outputs pk, sk, ct, ss are written into caller memory before); the polynomial system is released with the file's own freealloc(). Nothing returned or used later is freed, so outputs and KATs are unchanged.
+
+```diff
+- pack_pk(pk,b1,seed);
++ pack_pk(pk,b1,seed); freealloc(f1,M); free(f1); free(seed); free(sa); free(e1); free(b1);
+```
+
+### cfpkm-free-kem-buffers-2
+
+Crates: cfpkm128-r1, cfpkm182-r1
+
+File: `upstream/*/src/kem.c` (1 occurrence(s))
+
+part 2 of cfpkm-free-kem-buffers, see above
+
+```diff
+- pack_ct(ct, b2, c);
++ pack_ct(ct, b2, c); freealloc(f2,M); free(f2); free(b1); free(seed); free(seed1); free(sb); free(e2); free(e3); free(b2); free(b3); free(c);
+```
+
+### cfpkm-free-kem-buffers-3
+
+Crates: cfpkm128-r1, cfpkm182-r1
+
+File: `upstream/*/src/kem.c` (1 occurrence(s))
+
+part 3 of cfpkm-free-kem-buffers, see above
+
+```diff
+- kem_rec(ss, w, c);
++ kem_rec(ss, w, c); freealloc(f,M); free(f); free(sa); free(seed); free(b2); free(c); free(w);
+```
+
 ### stray-percent
 
 Crates: dags3
@@ -4348,6 +4933,32 @@ Same as zztohex-nul-room-pk for save2uchar: ZZpToChar is called with ll = l_q + 
 ```diff
 - unsigned char p[l_q+1];
 + unsigned char p[l_q+2];
+```
+
+### uchar2zzp-nul-room-1
+
+Crates: ding-key-exchange-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+uchar2ZZp fills temp[0..l) with hex characters and hands it to CharToZZp, which calls strlen() on it; temp has no terminating NUL so strlen and HexToZZ read past the end (AddressSanitizer dynamic-stack-buffer-overflow, CI ASan run). The patch makes temp l + 1 bytes and clears all of them; the first l bytes are written exactly as before, so every output is unchanged.
+
+```diff
+- unsigned char temp[l];
++ unsigned char temp[l + 1];
+```
+
+### uchar2zzp-nul-room-2
+
+Crates: ding-key-exchange-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+part 2 of uchar2zzp-nul-room, see above
+
+```diff
+- memset(temp, 0, l);
++ memset(temp, 0, l + 1);
 ```
 
 ### mpfq-h-1
@@ -9589,6 +10200,84 @@ File: `upstream/*/kem.c` (1 occurrence(s))
 + free(C_tmp); free(r); free(K_tmp); free(pPubKey); free(pPriKey); free(C); return ret; /* nextssl: was return 0 */
 ```
 
+### frodo-mul-add-sb-unsigned-product
+
+Crates: frodokem1344aes, frodokem1344shake, frodokem640aes, frodokem640shake, frodokem976aes, frodokem976shake
+
+File: `upstream/*/frodo_macrify.inc` (1 occurrence(s))
+
+frodo_mul_add_sb_plus_e multiplies two uint16_t matrix entries; both promote to int, and a product such as 65535 * 62353 overflows int: undefined behaviour in C (UBSan `signed integer overflow`, CI run 48361139648, frodokem976). The patch multiplies as uint32_t; the sum is stored in a uint16_t and reduced mod q afterwards, so only the low 16 bits matter and they are unchanged.
+
+```diff
+- += s[k*PARAMS_N + j] * b[j*PARAMS_NBAR + i];
++ += (uint32_t)s[k*PARAMS_N + j] * b[j*PARAMS_NBAR + i];
+```
+
+### frodo-mul-add-sb-unsigned-product
+
+Crates: frodokem640, frodokem976
+
+File: `upstream/*/frodo_macrify_reference.inc` (1 occurrence(s))
+
+frodo_mul_add_sb_plus_e multiplies two uint16_t matrix entries; both promote to int, and a product such as 65535 * 62353 overflows int: undefined behaviour in C (UBSan `signed integer overflow`, CI run 48361139648, frodokem976). The patch multiplies as uint32_t; the sum is stored in a uint16_t and reduced mod q afterwards, so only the low 16 bits matter and they are unchanged.
+
+```diff
+- += s[k*PARAMS_N + j] * b[j*PARAMS_NBAR + i];
++ += (uint32_t)s[k*PARAMS_N + j] * b[j*PARAMS_NBAR + i];
+```
+
+### hk17-free-private-key-polynomials-1
+
+Crates: hk17-implementation-16bit
+
+File: `upstream/*/Reference_Implementation/implementation-16bit/HK17_api.c` (1 occurrence(s))
+
+LeakSanitizer: crypto_kem_keypair builds two private keys with buildPrivateKey(), whose polynomial is malloc'ed in obtainPolynomial(). The keypair frees only the HK17PrivateKey struct of aliceKey, never aliceKey->polynomial, and never bobKey or bobKey->polynomial. CI run 48361139648 asan layer, hk17-implementation-8bit/16bit obtainPolynomial. Both polynomials are copied into the public/secret key with memcpy before the frees, and aliceKey/bobKey are not used afterwards, so the produced keys are unchanged.
+
+```diff
+- free(aliceKey);
++ free(aliceKey->polynomial); free(aliceKey);
+```
+
+### hk17-free-private-key-polynomials-2
+
+Crates: hk17-implementation-16bit
+
+File: `upstream/*/Reference_Implementation/implementation-16bit/HK17_api.c` (1 occurrence(s))
+
+part 2 of hk17-free-private-key-polynomials, see above
+
+```diff
+- //rsk->h = bobKey->polynomial;
++ free(bobKey->polynomial); free(bobKey);
+```
+
+### hk17-free-private-key-polynomials-1
+
+Crates: hk17-implementation-8bit
+
+File: `upstream/*/Reference_Implementation/implementation-8bit/HK17_api.c` (1 occurrence(s))
+
+LeakSanitizer: crypto_kem_keypair builds two private keys with buildPrivateKey(), whose polynomial is malloc'ed in obtainPolynomial(). The keypair frees only the HK17PrivateKey struct of aliceKey, never aliceKey->polynomial, and never bobKey or bobKey->polynomial. CI run 48361139648 asan layer, hk17-implementation-8bit/16bit obtainPolynomial. Both polynomials are copied into the public/secret key with memcpy before the frees, and aliceKey/bobKey are not used afterwards, so the produced keys are unchanged.
+
+```diff
+- free(aliceKey);
++ free(aliceKey->polynomial); free(aliceKey);
+```
+
+### hk17-free-private-key-polynomials-2
+
+Crates: hk17-implementation-8bit
+
+File: `upstream/*/Reference_Implementation/implementation-8bit/HK17_api.c` (1 occurrence(s))
+
+part 2 of hk17-free-private-key-polynomials, see above
+
+```diff
+- //rsk->h = bobKey->polynomial;
++ free(bobKey->polynomial); free(bobKey);
+```
+
 ### nist-randombytes
 
 Crates: hqc-128-r3
@@ -9600,6 +10289,19 @@ the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy 
 ```diff
 - randombytes(unsigned char *x, unsigned long long xlen)
 + ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### hqc-r3-gf2x-unaligned-store
+
+Crates: hqc-128-r3
+
+File: `upstream/*/hqc-submission_2020-10-14/Reference_Implementation/hqc-128/src/gf2x.c` (1 occurrence(s))
+
+The sparse-dense multiplication walks `uint16_t *res_16` over the output in steps of 16 bits and stores a 64-bit word through `(uint64_t *) res_16`: the address is only 2-byte aligned (UBSan `store to misaligned address ... for type 'uint64_t'`, CI run 48361139648, hqc-192-r3). The patch stores the same 8 bytes with memcpy from the local value tmp; the bytes written are identical (little-endian host, as before).
+
+```diff
+- res_64[0] = tmp;
++ memcpy(res_64, &tmp, sizeof(tmp));
 ```
 
 ### hqc-v5-no-immintrin-hqc
@@ -9667,6 +10369,19 @@ the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy 
 + ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
 ```
 
+### hqc-r3-gf2x-unaligned-store
+
+Crates: hqc-192-r3
+
+File: `upstream/*/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/gf2x.c` (1 occurrence(s))
+
+The sparse-dense multiplication walks `uint16_t *res_16` over the output in steps of 16 bits and stores a 64-bit word through `(uint64_t *) res_16`: the address is only 2-byte aligned (UBSan `store to misaligned address ... for type 'uint64_t'`, CI run 48361139648, hqc-192-r3). The patch stores the same 8 bytes with memcpy from the local value tmp; the bytes written are identical (little-endian host, as before).
+
+```diff
+- res_64[0] = tmp;
++ memcpy(res_64, &tmp, sizeof(tmp));
+```
+
 ### nist-randombytes
 
 Crates: hqc-256-r3
@@ -9678,6 +10393,19 @@ the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy 
 ```diff
 - randombytes(unsigned char *x, unsigned long long xlen)
 + ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+```
+
+### hqc-r3-gf2x-unaligned-store
+
+Crates: hqc-256-r3
+
+File: `upstream/*/hqc-submission_2020-10-14/Reference_Implementation/hqc-256/src/gf2x.c` (1 occurrence(s))
+
+The sparse-dense multiplication walks `uint16_t *res_16` over the output in steps of 16 bits and stores a 64-bit word through `(uint64_t *) res_16`: the address is only 2-byte aligned (UBSan `store to misaligned address ... for type 'uint64_t'`, CI run 48361139648, hqc-192-r3). The patch stores the same 8 bytes with memcpy from the local value tmp; the bytes written are identical (little-endian host, as before).
+
+```diff
+- res_64[0] = tmp;
++ memcpy(res_64, &tmp, sizeof(tmp));
 ```
 
 ### hqc-rmrs-align-globals
@@ -10044,6 +10772,19 @@ the NIST rng.c randombytes() draws from its own test DRBG; the caller's entropy 
 + ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
 ```
 
+### akcn-mlwe-seedexpander-key-32
+
+Crates: kcl-akcn-mlwe
+
+File: `upstream/*/Reference_Implementation/kem/AKCN-MLWE/ref/kem.c` (1 occurrence(s))
+
+ASan: seedexpander_init() always copies a 32-byte key, but crypto_kem_enc_KAT passes noise_seed, which is NOISE_SEED_BYTES = 31 bytes long, so one byte past the buffer is read (stack-buffer-overflow). CI run 48361139648 asan layer, kcl-akcn-mlwe seedexpander_init. The 32nd key byte was an indeterminate stack byte before; it is now a defined zero in a 32-byte copy of the 31-byte seed. The 31 real seed bytes, the diversifier and the output stream are unchanged.
+
+```diff
+- seedexpander_init(&aesState, noise_seed, &diversifier, NOISE_SEED_BYTES*2);
++ { unsigned char ns_key32[32]; memcpy(ns_key32, noise_seed, NOISE_SEED_BYTES); ns_key32[NOISE_SEED_BYTES] = 0; seedexpander_init(&aesState, ns_key32, &diversifier, NOISE_SEED_BYTES*2); memset(ns_key32, 0, sizeof ns_key32); }
+```
+
 ### nist-randombytes
 
 Crates: kcl-akcn-sec
@@ -10068,6 +10809,32 @@ kem.c calls Poly_add_then_truncate() with no prototype in scope (implicit int, t
 ```diff
 - void Poly_add(Polynomial * sum, const Polynomial * t);
 + void Poly_add(Polynomial * sum, const Polynomial * t); void Poly_add_then_truncate(Polynomial * sum, const Polynomial * p, unsigned int b);
+```
+
+### kcl-akcn-sec-ss-pack-room-1
+
+Crates: kcl-akcn-sec
+
+File: `upstream/*/Reference_Implementation/kem/AKCN-SEC/ref/kem.c` (1 occurrence(s))
+
+pack_key() packs (SEC_SIGNIFICANT_BITS + SEC_PADDING_OF_SIGNIFICANT_BITS)/8 = 96 bytes (the 3 padding bits fill the last one), but the shared secret ss is CRYPTO_BYTES = SEC_SIGNIFICANT_BITS/8 = 95 bytes, so the 96th byte is written one past the caller's buffer (AddressSanitizer heap-buffer-overflow in compress, CI ASan run). The patch packs into a 96-byte local buffer and copies the 95 bytes that belong to ss; those bytes are identical to before, the padding byte is dropped and the local copy is wiped.
+
+```diff
+- pack_key(ss, significant_key2);
++ { unsigned char ss_pk[(SEC_SIGNIFICANT_BITS + SEC_PADDING_OF_SIGNIFICANT_BITS)/8 * UNIT_BYTES_IN_KEY]; unsigned int ss_i; pack_key(ss_pk, significant_key2); for (ss_i = 0; ss_i < SEC_SIGNIFICANT_BITS/8; ss_i++) ss[ss_i] = ss_pk[ss_i]; for (ss_i = 0; ss_i < sizeof ss_pk; ss_i++) ss_pk[ss_i] = 0; }
+```
+
+### kcl-akcn-sec-ss-pack-room-2
+
+Crates: kcl-akcn-sec
+
+File: `upstream/*/Reference_Implementation/kem/AKCN-SEC/ref/kem.c` (1 occurrence(s))
+
+part 2 of kcl-akcn-sec-ss-pack-room, see above
+
+```diff
+- pack_key(ss, significant_key1);
++ { unsigned char ss_pk[(SEC_SIGNIFICANT_BITS + SEC_PADDING_OF_SIGNIFICANT_BITS)/8 * UNIT_BYTES_IN_KEY]; unsigned int ss_i; pack_key(ss_pk, significant_key1); for (ss_i = 0; ss_i < SEC_SIGNIFICANT_BITS/8; ss_i++) ss[ss_i] = ss_pk[ss_i]; for (ss_i = 0; ss_i < sizeof ss_pk; ss_i++) ss_pk[ss_i] = 0; }
 ```
 
 ### okcn-rng-randombytes
@@ -10120,6 +10887,32 @@ kem.c calls Poly_add_then_truncate() with no prototype in scope (implicit int, t
 ```diff
 - void Poly_add(Polynomial * sum, const Polynomial * t);
 + void Poly_add(Polynomial * sum, const Polynomial * t); void Poly_add_then_truncate(Polynomial * sum, const Polynomial * p, unsigned int b);
+```
+
+### okcn-sec-ss-pack-room-1
+
+Crates: okcn-sec
+
+File: `upstream/*/Reference_Implementation/kem/OKCN-SEC/ref/kem.c` (1 occurrence(s))
+
+pack_key() packs (SEC_SIGNIFICANT_BITS + SEC_PADDING_OF_SIGNIFICANT_BITS)/8 = 96 bytes (the 3 padding bits fill the last one), but the shared secret ss is CRYPTO_BYTES = SEC_SIGNIFICANT_BITS/8 = 95 bytes, so the 96th byte is written one past the caller's buffer (AddressSanitizer heap-buffer-overflow in compress, CI ASan run). The patch packs into a 96-byte local buffer and copies the 95 bytes that belong to ss; those bytes are identical to before, the padding byte is dropped and the local copy is wiped.
+
+```diff
+- pack_key(ss, Key2);
++ { unsigned char ss_pk[(SEC_SIGNIFICANT_BITS + SEC_PADDING_OF_SIGNIFICANT_BITS)/8 * UNIT_BYTES_IN_KEY]; unsigned int ss_i; pack_key(ss_pk, Key2); for (ss_i = 0; ss_i < SEC_SIGNIFICANT_BITS/8; ss_i++) ss[ss_i] = ss_pk[ss_i]; for (ss_i = 0; ss_i < sizeof ss_pk; ss_i++) ss_pk[ss_i] = 0; }
+```
+
+### okcn-sec-ss-pack-room-2
+
+Crates: okcn-sec
+
+File: `upstream/*/Reference_Implementation/kem/OKCN-SEC/ref/kem.c` (1 occurrence(s))
+
+part 2 of okcn-sec-ss-pack-room, see above
+
+```diff
+- pack_key(ss, Key1);
++ { unsigned char ss_pk[(SEC_SIGNIFICANT_BITS + SEC_PADDING_OF_SIGNIFICANT_BITS)/8 * UNIT_BYTES_IN_KEY]; unsigned int ss_i; pack_key(ss_pk, Key1); for (ss_i = 0; ss_i < SEC_SIGNIFICANT_BITS/8; ss_i++) ss[ss_i] = ss_pk[ss_i]; for (ss_i = 0; ss_i < sizeof ss_pk; ss_i++) ss_pk[ss_i] = 0; }
 ```
 
 ### lac-select-192
@@ -10213,6 +11006,45 @@ File: `upstream/*/include/gf2x_arith_mod_xPplusOne.h` (1 occurrence(s))
 + ret += NEXTSSL_popcountl((unsigned long int) (upc[i]));
 ```
 
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: bluegemss128v2, bluegemss192v2, bluegemss256v2, faest128fv3, faest128sv3, faest192fv3, faest192sv3, faest256fv3, faest256sv3, faestem128fv3, faestem128sv3, faestem192fv3, faestem192sv3, faestem256fv3, faestem256sv3, ge-mss, gemss128v2, gemss192v2, gemss256v2, ledacrypt-kem-cpa-sl1-n0-2, ledacrypt-kem-cpa-sl1-n0-3, ledacrypt-kem-cpa-sl1-n0-4, ledacrypt-kem-cpa-sl3-n0-2, ledacrypt-kem-cpa-sl3-n0-3, ledacrypt-kem-cpa-sl3-n0-4, ledacrypt-kem-cpa-sl5-n0-2, ledacrypt-kem-cpa-sl5-n0-3, ledacrypt-kem-cpa-sl5-n0-4, ledacrypt-kem-lt-sl1-n0-2, ledacrypt-kem-lt-sl3-n0-2, ledacrypt-kem-lt-sl5-n0-2, ledacrypt-pkc-sl1-n0-2, ledacrypt-pkc-sl3-n0-2, ledacrypt-pkc-sl5-n0-2, lima-encapcca, lima-encapcpa, lima2p1024cca, lima2p2048cca, limasp1018cca, limasp1306cca, limasp1822cca, limasp2062cca, luov4849242, luov6468330, luov8086399, luov8117404, luov863256, luov890351, mqom2cat1gf16fastr3, mqom2cat1gf16fastr5, mqom2cat1gf16shortr3, mqom2cat1gf16shortr5, mqom2cat3gf16fastr3, mqom2cat3gf16fastr5, mqom2cat3gf16shortr3, mqom2cat3gf16shortr5, mqom2cat5gf16fastr3, mqom2cat5gf16fastr5, mqom2cat5gf16shortr3, mqom2cat5gf16shortr5, mqom3cat1gf16fastct, mqom3cat1gf16fastot, mqom3cat1gf16shortct, mqom3cat1gf16shortot, mqom3cat1gf2shorterct, mqom3cat1gf2shorterot, mqom3cat3gf16fastct, mqom3cat3gf16fastot, mqom3cat3gf16shortct, mqom3cat3gf16shortot, mqom3cat3gf2shorterct, mqom3cat3gf2shorterot, mqom3cat5gf16fastct, mqom3cat5gf16fastot, mqom3cat5gf16shortct, mqom3cat5gf16shortot, mqom3cat5gf2shorterct, mqom3cat5gf2shorterot, picnic2l1fs, picnic2l3fs, picnic2l5fs, picnic3l1, picnic3l3, picnic3l5, picnicl1fs, picnicl1full, picnicl1ur, picnicl3fs, picnicl3full, picnicl3ur, picnicl5fs, picnicl5full, picnicl5ur, pqrsa15enc, pqrsa15kem, pqrsa15sign, pqrsa20enc, pqrsa20kem, pqrsa25enc, pqrsa25kem, qc-mdpc-mdpc, r5n11pke0d, r5n13kem0d, r5n13pke0d, r5n13pke0smallct, r5n15kem0d, r5n15pke0d, r5nd0kem2iot, r5nd1kem4longkey, r5nd1kem5d, r5nd1pke5d, r5nd3kem5d, r5nd3pke0d, r5nd3pke5d, r5nd5kem5d, r5nd5pke0d, r5nd5pke5d, ramstakers216091, ramstakers756839, redgemss128v2, redgemss192v2, redgemss256v2, round5-r5n1-1kem-0d, round5-r5nd-1kem-0d, round5-r5nd-1pke-0d, round5-r5nd-3kem-0d, round5-r5nd-5kem-0d, threebears1248r2ccax, threebears1248r2cpax, threebears624r2ccax, threebears624r2cpax, threebears936r2ccax, threebears936r2cpax, titaniumccahi, titaniumccalite, titaniumccamed, titaniumccastd, titaniumccasuper, titaniumccatoy
+
+File: `upstream/*/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: bluegemss128v2, bluegemss192v2, bluegemss256v2, faest128fv3, faest128sv3, faest192fv3, faest192sv3, faest256fv3, faest256sv3, faestem128fv3, faestem128sv3, faestem192fv3, faestem192sv3, faestem256fv3, faestem256sv3, ge-mss, gemss128v2, gemss192v2, gemss256v2, ledacrypt-kem-cpa-sl1-n0-2, ledacrypt-kem-cpa-sl1-n0-3, ledacrypt-kem-cpa-sl1-n0-4, ledacrypt-kem-cpa-sl3-n0-2, ledacrypt-kem-cpa-sl3-n0-3, ledacrypt-kem-cpa-sl3-n0-4, ledacrypt-kem-cpa-sl5-n0-2, ledacrypt-kem-cpa-sl5-n0-3, ledacrypt-kem-cpa-sl5-n0-4, ledacrypt-kem-lt-sl1-n0-2, ledacrypt-kem-lt-sl3-n0-2, ledacrypt-kem-lt-sl5-n0-2, ledacrypt-pkc-sl1-n0-2, ledacrypt-pkc-sl3-n0-2, ledacrypt-pkc-sl5-n0-2, lima-encapcca, lima-encapcpa, lima2p1024cca, lima2p2048cca, limasp1018cca, limasp1306cca, limasp1822cca, limasp2062cca, luov4849242, luov6468330, luov8086399, luov8117404, luov863256, luov890351, mqom2cat1gf16fastr3, mqom2cat1gf16fastr5, mqom2cat1gf16shortr3, mqom2cat1gf16shortr5, mqom2cat3gf16fastr3, mqom2cat3gf16fastr5, mqom2cat3gf16shortr3, mqom2cat3gf16shortr5, mqom2cat5gf16fastr3, mqom2cat5gf16fastr5, mqom2cat5gf16shortr3, mqom2cat5gf16shortr5, mqom3cat1gf16fastct, mqom3cat1gf16fastot, mqom3cat1gf16shortct, mqom3cat1gf16shortot, mqom3cat1gf2shorterct, mqom3cat1gf2shorterot, mqom3cat3gf16fastct, mqom3cat3gf16fastot, mqom3cat3gf16shortct, mqom3cat3gf16shortot, mqom3cat3gf2shorterct, mqom3cat3gf2shorterot, mqom3cat5gf16fastct, mqom3cat5gf16fastot, mqom3cat5gf16shortct, mqom3cat5gf16shortot, mqom3cat5gf2shorterct, mqom3cat5gf2shorterot, picnic2l1fs, picnic2l3fs, picnic2l5fs, picnic3l1, picnic3l3, picnic3l5, picnicl1fs, picnicl1full, picnicl1ur, picnicl3fs, picnicl3full, picnicl3ur, picnicl5fs, picnicl5full, picnicl5ur, pqrsa15enc, pqrsa15kem, pqrsa15sign, pqrsa20enc, pqrsa20kem, pqrsa25enc, pqrsa25kem, qc-mdpc-mdpc, r5n11pke0d, r5n13kem0d, r5n13pke0d, r5n13pke0smallct, r5n15kem0d, r5n15pke0d, r5nd0kem2iot, r5nd1kem4longkey, r5nd1kem5d, r5nd1pke5d, r5nd3kem5d, r5nd3pke0d, r5nd3pke5d, r5nd5kem5d, r5nd5pke0d, r5nd5pke5d, ramstakers216091, ramstakers756839, redgemss128v2, redgemss192v2, redgemss256v2, round5-r5n1-1kem-0d, round5-r5nd-1kem-0d, round5-r5nd-1pke-0d, round5-r5nd-3kem-0d, round5-r5nd-5kem-0d, threebears1248r2ccax, threebears1248r2cpax, threebears624r2ccax, threebears624r2cpax, threebears936r2ccax, threebears936r2cpax, titaniumccahi, titaniumccalite, titaniumccamed, titaniumccastd, titaniumccasuper, titaniumccatoy
+
+File: `upstream/*/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: bluegemss128v2, bluegemss192v2, bluegemss256v2, faest128fv3, faest128sv3, faest192fv3, faest192sv3, faest256fv3, faest256sv3, faestem128fv3, faestem128sv3, faestem192fv3, faestem192sv3, faestem256fv3, faestem256sv3, ge-mss, gemss128v2, gemss192v2, gemss256v2, ledacrypt-kem-cpa-sl1-n0-2, ledacrypt-kem-cpa-sl1-n0-3, ledacrypt-kem-cpa-sl1-n0-4, ledacrypt-kem-cpa-sl3-n0-2, ledacrypt-kem-cpa-sl3-n0-3, ledacrypt-kem-cpa-sl3-n0-4, ledacrypt-kem-cpa-sl5-n0-2, ledacrypt-kem-cpa-sl5-n0-3, ledacrypt-kem-cpa-sl5-n0-4, ledacrypt-kem-lt-sl1-n0-2, ledacrypt-kem-lt-sl3-n0-2, ledacrypt-kem-lt-sl5-n0-2, ledacrypt-pkc-sl1-n0-2, ledacrypt-pkc-sl3-n0-2, ledacrypt-pkc-sl5-n0-2, lima-encapcca, lima-encapcpa, lima2p1024cca, lima2p2048cca, limasp1018cca, limasp1306cca, limasp1822cca, limasp2062cca, luov4849242, luov6468330, luov8086399, luov8117404, luov863256, luov890351, mqom2cat1gf16fastr3, mqom2cat1gf16fastr5, mqom2cat1gf16shortr3, mqom2cat1gf16shortr5, mqom2cat3gf16fastr3, mqom2cat3gf16fastr5, mqom2cat3gf16shortr3, mqom2cat3gf16shortr5, mqom2cat5gf16fastr3, mqom2cat5gf16fastr5, mqom2cat5gf16shortr3, mqom2cat5gf16shortr5, mqom3cat1gf16fastct, mqom3cat1gf16fastot, mqom3cat1gf16shortct, mqom3cat1gf16shortot, mqom3cat1gf2shorterct, mqom3cat1gf2shorterot, mqom3cat3gf16fastct, mqom3cat3gf16fastot, mqom3cat3gf16shortct, mqom3cat3gf16shortot, mqom3cat3gf2shorterct, mqom3cat3gf2shorterot, mqom3cat5gf16fastct, mqom3cat5gf16fastot, mqom3cat5gf16shortct, mqom3cat5gf16shortot, mqom3cat5gf2shorterct, mqom3cat5gf2shorterot, picnic2l1fs, picnic2l3fs, picnic2l5fs, picnic3l1, picnic3l3, picnic3l5, picnicl1fs, picnicl1full, picnicl1ur, picnicl3fs, picnicl3full, picnicl3ur, picnicl5fs, picnicl5full, picnicl5ur, pqrsa15enc, pqrsa15kem, pqrsa15sign, pqrsa20enc, pqrsa20kem, pqrsa25enc, pqrsa25kem, qc-mdpc-mdpc, r5n11pke0d, r5n13kem0d, r5n13pke0d, r5n13pke0smallct, r5n15kem0d, r5n15pke0d, r5nd0kem2iot, r5nd1kem4longkey, r5nd1kem5d, r5nd1pke5d, r5nd3kem5d, r5nd3pke0d, r5nd3pke5d, r5nd5kem5d, r5nd5pke0d, r5nd5pke5d, ramstakers216091, ramstakers756839, redgemss128v2, redgemss192v2, redgemss256v2, round5-r5n1-1kem-0d, round5-r5nd-1kem-0d, round5-r5nd-1pke-0d, round5-r5nd-3kem-0d, round5-r5nd-5kem-0d, threebears1248r2ccax, threebears1248r2cpax, threebears624r2ccax, threebears624r2cpax, threebears936r2ccax, threebears936r2cpax, titaniumccahi, titaniumccalite, titaniumccamed, titaniumccastd, titaniumccasuper, titaniumccatoy
+
+File: `upstream/*/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
 ### dfr-gt-bound
 
 Crates: ledacrypt-kem-lt-sl1-n0-2, ledacrypt-kem-lt-sl3-n0-2, ledacrypt-kem-lt-sl5-n0-2
@@ -10237,6 +11069,71 @@ same out-of-bounds read as dfr-gt-bound, in the second comparison (secondidx may
 ```diff
 - if( LSparse_loc[i][firstidx] < rotated_column[secondidx] ){
 + if( firstidx < DV*M && secondidx < DV*M && LSparse_loc[i][firstidx] < rotated_column[secondidx] ){ /* nextssl: bound check */
+```
+
+### lotus-sampler-unaligned-u32
+
+Crates: lotus128, lotus192, lotus256
+
+File: `upstream/*/sampler.c` (1 occurrence(s))
+
+csprng_sample_byte reads the randomness pool through a (U32*) cast at a byte offset: misaligned load (UBSan). The patch reads the four bytes with memcpy (string.h is already included); the value is the same.
+
+```diff
+- ret = *((U32*)(randomness + (*idx >> 3)));
++ memcpy(&ret, randomness + (*idx >> 3), sizeof(ret));
+```
+
+### mceliece-controlbits-unsigned-shift-1
+
+Crates: mceliece348864pc, mceliece348864pcf, mceliece460896pc, mceliece460896pcf, mceliece6688128pc, mceliece6688128pcf, mceliece6960119pc, mceliece6960119pcf, mceliece8192128pc, mceliece8192128pcf
+
+File: `upstream/*/controlbits.c` (5 occurrence(s))
+
+controlbits.c packs two 16-bit values into one int32 with `x << 16` on int32 values that already hold a packed pair, so the shift overflows int: undefined behaviour in C (UBSan `left shift of 67763 by 16 places cannot be represented in type 'int32'`, CI run 48361139648). The patch shifts the same bits as uint32_t and converts back to int32 (the two's complement value the code relies on, as on every target we build), so the packed values and the sort order are unchanged.
+
+```diff
+- (A[x]<<16)
++ (int32)((uint32_t)A[x]<<16)
+```
+
+### mceliece-controlbits-unsigned-shift-2
+
+Crates: mceliece348864pc, mceliece348864pcf, mceliece460896pc, mceliece460896pcf, mceliece6688128pc, mceliece6688128pcf, mceliece6960119pc, mceliece6960119pcf, mceliece8192128pc, mceliece8192128pcf
+
+File: `upstream/*/controlbits.c` (1 occurrence(s))
+
+part 2 of mceliece-controlbits-unsigned-shift, see above
+
+```diff
+- (B[x]<<16)
++ (int32)((uint32_t)B[x]<<16)
+```
+
+### mceliece-controlbits-unsigned-shift-3
+
+Crates: mceliece348864pc, mceliece348864pcf, mceliece460896pc, mceliece460896pcf, mceliece6688128pc, mceliece6688128pcf, mceliece6960119pc, mceliece6960119pcf, mceliece8192128pc, mceliece8192128pcf
+
+File: `upstream/*/controlbits.c` (1 occurrence(s))
+
+part 3 of mceliece-controlbits-unsigned-shift, see above
+
+```diff
+- ((B[x]&~0x3ff)<<6)
++ ((int32)((uint32_t)(B[x]&~0x3ff)<<6))
+```
+
+### mceliece-controlbits-unsigned-shift-x1
+
+Crates: mceliece348864pc, mceliece348864pcf, mceliece460896pc, mceliece460896pcf, mceliece6688128pc, mceliece6688128pcf, mceliece6960119pc, mceliece6960119pcf, mceliece8192128pc, mceliece8192128pcf
+
+File: `upstream/*/controlbits.c` (1 occurrence(s))
+
+Second site of mceliece-controlbits-unsigned-shift: `B[x+1] = (A[x+1]<<16)|Fx1;` shifts a packed int32 pair left by 16 and overflows int (UBSan `left shift of 66955 by 16 places cannot be represented in type 'int32'` at controlbits.c:121, local asan layer 2026-12-10). Same fix: shift as uint32_t, convert back.
+
+```diff
+- (A[x+1]<<16)
++ (int32)((uint32_t)A[x+1]<<16)
 ```
 
 ### ntru-r2-rejection-hash-input
@@ -10525,6 +11422,19 @@ Decapsulation counts the weight of the error vector e with popcount over `const 
 + for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> 6; i++) {
 ```
 
+### oddmanhattan-clear-sum-of-key
+
+Crates: oddmanhattan128, oddmanhattan192, oddmanhattan256
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+LeakSanitizer: om_kem_enc initialises sum_of_key with mpz_init_set_ui (heap limbs via libtommath mp_grow) and never mpz_clear's it, so every encapsulation (and every decapsulation, which re-encrypts) leaks it. It is cleared next to random_vector, where all the other enc temporaries are cleared; no other change.
+
+```diff
+- mpz_clear(random_vector);
++ mpz_clear(random_vector); mpz_clear(sum_of_key);
+```
+
 ### paloma-perm-seed-overflow
 
 Crates: paloma128, paloma192, paloma256
@@ -10811,6 +11721,84 @@ drbg.c sets reseed_interval = (1ul << 48); where `long` is 32 bits (wasm32 ILP32
 + (1ull << 48)
 ```
 
+### rlce-free-keys-1
+
+Crates: rlce-kem-128a-r1, rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+LeakSanitizer: kem.c never frees the keys it builds. crypto_kem_keypair leaks RLCEsk and RLCEpk (RLCE_private_key_init, RLCE_public_key_init), crypto_kem_enc leaks the public key made by B2pk, crypto_kem_dec leaks the private key made by B2sk. Each key is released with the upstream RLCE_free_pk / RLCE_free_sk on every exit path of its function (including the early error returns after the key exists); return values and outputs are unchanged.
+
+```diff
+- ret=RLCE_key_setup((unsigned char *)randomness,para[19], nonce, 16, RLCEpk, RLCEsk);
++ ret=RLCE_key_setup((unsigned char *)randomness,para[19], nonce, 16, RLCEpk, RLCEsk); if (ret<0) { RLCE_free_pk(RLCEpk); RLCE_free_sk(RLCEsk); return ret; }
+```
+
+### rlce-free-keys-2
+
+Crates: rlce-kem-128a-r1, rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+part 2 of rlce-free-keys, see above
+
+```diff
+- ret=sk2B(RLCEsk,sk,&sklen);
++ ret=sk2B(RLCEsk,sk,&sklen); RLCE_free_pk(RLCEpk); RLCE_free_sk(RLCEsk);
+```
+
+### rlce-free-keys-3
+
+Crates: rlce-kem-128a-r1, rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+part 3 of rlce-free-keys, see above
+
+```diff
+- free(message);
++ free(message); RLCE_free_pk(RLCEpk);
+```
+
+### rlce-free-keys-4
+
+Crates: rlce-kem-128a-r1, rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+part 4 of rlce-free-keys, see above
+
+```diff
+- ret=RLCE_decrypt((unsigned char *)ct,CRYPTO_CIPHERTEXTBYTES,RLCEsk,message,&mlen);
++ ret=RLCE_decrypt((unsigned char *)ct,CRYPTO_CIPHERTEXTBYTES,RLCEsk,message,&mlen); if (ret<0) { RLCE_free_sk(RLCEsk); return ret; }
+```
+
+### rlce-free-keys-5
+
+Crates: rlce-kem-128a-r1, rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+part 5 of rlce-free-keys, see above
+
+```diff
+- memcpy(ss, message, CRYPTO_BYTES);
++ memcpy(ss, message, CRYPTO_BYTES); RLCE_free_sk(RLCEsk);
+```
+
+### rlce-gf-addvec-unaligned
+
+Crates: rlce-kem-128a-r1, rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/GaloisField.c` (1 occurrence(s))
+
+GF_addvec XORs two field_t (16-bit) vectors 64 bits at a time through `(unsigned long long*)` casts; the vectors are plain uint16 arrays at any 2-byte offset, so the loads/stores are misaligned (UBSan `load of misaligned address ... for type 'unsigned long long'`, GaloisField.c:83, rlce-kem-192a-r1). The loop keeps its shape but reads and writes each 8-byte block with memcpy (rlce.h includes <string.h>). Same bytes, same overlap behaviour (each block is read before it is written).
+
+```diff
+- for (i=0; i<size; i++) longvec3[i]= longvec2[i] ^ longvec1[i];
++ for (i=0; i<size; i++) { unsigned long long a_, b_; memcpy(&a_, longvec2+i, sizeof(a_)); memcpy(&b_, longvec1+i, sizeof(b_)); a_ ^= b_; memcpy(longvec3+i, &a_, sizeof(a_)); }
+```
+
 ### ulong64
 
 Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
@@ -11017,6 +12005,19 @@ unpack() reads packed[++packed_idx] after consuming the final byte, one byte pas
 ```diff
 - val = packed[++packed_idx];
 + if (++packed_idx < unpacked_len) val = packed[packed_idx]; /* nextssl: no read past the end */
+```
+
+### uround2-encrypt-free-rho
+
+Crates: nround2-kem-nd-l1-r1, nround2-kem-nd-l2-r1, nround2-kem-nd-l3-r1, nround2-kem-nd-l4-r1, nround2-kem-nd-l5-r1, uround2-kem-n1-fn0-l1-r1, uround2-kem-n1-fn0-l2-r1, uround2-kem-n1-fn0-l3-r1, uround2-kem-n1-fn0-l4-r1, uround2-kem-n1-fn0-l5-r1, uround2-kem-n1-fn1-l1-r1, uround2-kem-n1-fn1-l2-r1, uround2-kem-n1-fn1-l3-r1, uround2-kem-n1-fn1-l4-r1, uround2-kem-n1-fn1-l5-r1, uround2-kem-n1-fn2-l1-r1, uround2-kem-n1-fn2-l2-r1, uround2-kem-n1-fn2-l3-r1, uround2-kem-n1-fn2-l4-r1, uround2-kem-n1-fn2-l5-r1, uround2-kem-nd-l1-r1, uround2-kem-nd-l2-r1, uround2-kem-nd-l3-r1, uround2-kem-nd-l4-r1, uround2-kem-nd-l5-r1
+
+File: `upstream/*/pst_encrypt.c` (1 occurrence(s))
+
+encrypt() allocates rho with checked_malloc and never frees it (LeakSanitizer: direct leak from checked_malloc in encrypt). The patch wipes rho (it is secret) and frees it after encrypt_rho; the ciphertext is unchanged.
+
+```diff
+- encrypt_rho(c, m, rho, pk, params);
++ encrypt_rho(c, m, rho, pk, params); memset(rho, 0, params->ss_size); free(rho);
 ```
 
 ### r5-memory-inline-static
@@ -11253,6 +12254,19 @@ zero-length variable length array when Plen is 0 (undefined behaviour, found by 
 +     fp Psum[Plen > 0 ? Plen : 1], Pdif[Plen > 0 ? Plen : 1];
 ```
 
+### dh-keypair-signed-char-shl
+
+Crates: ed521gs, nist521gs
+
+File: `upstream/*/dh.c` (1 occurrence(s))
+
+crypto_dh_keypair: `sh<<=4` on a signed char holding a negative value is a left shift of a negative value (UBSan). The patch shifts as unsigned char and converts back; the stored value is the same.
+
+```diff
+- sh=sk[i]; sh<<=4; sh>>=4; sk[i]=sh;
++ sh=sk[i]; sh=(signed char)(unsigned char)((unsigned char)sh<<4); sh>>=4; sk[i]=sh;
+```
+
 ### lp64-words
 
 Crates: gls254
@@ -11279,6 +12293,45 @@ see lp64-words: `unsigned long` is the 64-bit limb type; `unsigned long long` is
 + typedef unsigned long long ui64;
 ```
 
+### scmul-wnaf-buffer-room-1
+
+Crates: gls254
+
+File: `upstream/*/scmul.incl` (1 occurrence(s))
+
+scmul_4wnafend writes one digit per consumed scalar bit (an odd digit writes four entries at once), so for a 127/128-bit scalar idx reaches past 128 and the stores land beyond k2wnaf[128] (AddressSanitizer stack-buffer-overflow in scmul_4wnafend, CI ASan run). The patch gives both digit arrays 136 bytes and clears all of them. Only entries 0..127 are ever read (the main loop and the [127] checks), so results are unchanged; the stray stores no longer overwrite neighbouring stack objects.
+
+```diff
+- unsigned char k1wnaf[128], k2wnaf[128], idx;
++ unsigned char k1wnaf[136], k2wnaf[136], idx;
+```
+
+### scmul-wnaf-buffer-room-2
+
+Crates: gls254
+
+File: `upstream/*/scmul.incl` (1 occurrence(s))
+
+part 2 of scmul-wnaf-buffer-room, see above
+
+```diff
+- memset(k1wnaf, 0, sizeof(unsigned char)*(128));
++ memset(k1wnaf, 0, sizeof(unsigned char)*(136));
+```
+
+### scmul-wnaf-buffer-room-3
+
+Crates: gls254
+
+File: `upstream/*/scmul.incl` (1 occurrence(s))
+
+part 3 of scmul-wnaf-buffer-room, see above
+
+```diff
+- memset(k2wnaf, 0, sizeof(unsigned char)*(128));
++ memset(k2wnaf, 0, sizeof(unsigned char)*(136));
+```
+
 ### smu-x86-name
 
 Crates: k277taa
@@ -11303,6 +12356,19 @@ the x86-64 assembly macro is used only on x86-64; compat/ns_smu.h selects it or 
 ```diff
 - #define smu_sum_128(c0, c1, a0, a1)\
 + #define ns_x86_smu_sum_128(c0, c1, a0, a1)\
+```
+
+### smu-k1-two-limbs
+
+Crates: k298
+
+File: `upstream/*/smu.h` (1 occurrence(s))
+
+The subscalar k1 is declared uint64_t k1[0] (zero length) but is written as k1[0] and k1[1] and passed to smu_3nf, so the two stores go to an object with no space (UBSan: store to address with insufficient space for an object of type 'uint64_t', smu.h:138). The patch declares k1[2], the size the code uses; the values stored and read are the same two limbs.
+
+```diff
+- uint64_t k0[2], k1[0];
++ uint64_t k0[2], k1[2];
 ```
 
 ### pc1-drop-file-tool-main
@@ -11773,6 +12839,19 @@ File: `upstream/*/useshort.cpp` (2 occurrence(s))
 + const unsigned char [],unsigned long long,const unsigned char [],unsigned long long);
 ```
 
+### 3icp-srli2-constant-alignr
+
+Crates: 3icp, 4hfe
+
+File: `upstream/*/tower.h` (1 occurrence(s))
+
+srli2() passes its run-time argument i*2 to _mm_alignr_epi8, whose shift must be a compile-time constant. With optimisation the call is inlined and folded; the ASan build (-O1, clang++) does not fold it and stops with "argument to '__builtin_ia32_palignr128' must be a constant integer" (local asan layer, 2026-12-10). The patch switches over i and calls the intrinsic with each constant; i = 0..8 give the same results as before (alignr by 0 is a0, by 16 is a1).
+
+```diff
+- return _mm_alignr_epi8(a1, a0, i*2);
++ switch (i) { case 0: return _mm_alignr_epi8(a1, a0, 0); case 1: return _mm_alignr_epi8(a1, a0, 2); case 2: return _mm_alignr_epi8(a1, a0, 4); case 3: return _mm_alignr_epi8(a1, a0, 6); case 4: return _mm_alignr_epi8(a1, a0, 8); case 5: return _mm_alignr_epi8(a1, a0, 10); case 6: return _mm_alignr_epi8(a1, a0, 12); case 7: return _mm_alignr_epi8(a1, a0, 14); default: return _mm_alignr_epi8(a1, a0, 16); }
+```
+
 ### kindi-decrypt-marker-bound
 
 Crates: kindi-256-3-4-2-pke-r1
@@ -12176,6 +13255,19 @@ _mm_lddqu_si128 is an unaligned load, but the argument was cast to __m128i * (16
 + ({ __m128i ns_v; memcpy(&ns_v, (const void *)(uintptr_t)(Tp), sizeof ns_v); ns_v; })
 ```
 
+### antcrypt-rotr-zero
+
+Crates: antcrypt-phc
+
+File: `upstream/phc.h` (1 occurrence(s))
+
+ROTR(X,N) shifts left by 32-N; phs_upd_state calls it with N = i % 32, so N = 0 shifts a uint32_t by 32: undefined behaviour in C (UBSan `shift exponent 32 is too large`, CI run 48361139648). The patch masks both shift counts with 31; a rotation by 0 then returns X, the value a rotation by 0 means, and every other count is unchanged.
+
+```diff
+- #define ROTR(X,N)  (((X) >> (N)) | ((X) << (32-(N))))
++ #define ROTR(X,N)  (((X) >> ((N) & 31)) | ((X) << ((32-(N)) & 31)))
+```
+
 ### zero-extract
 
 Crates: catfish
@@ -12501,6 +13593,45 @@ File: `upstream/*/shake/KeccakP-1600-SnP.h` (1 occurrence(s))
 + /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: aimer-l1-param1-r1, aimer-l1-param2-r1, aimer-l1-param3-r1, aimer-l3-param1-r1, aimer-l3-param2-r1, aimer-l3-param3-r1, aimer-l5-param1-r1, aimer-l5-param2-r1, aimer-l5-param3-r1
+
+File: `upstream/*/shake/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: aimer-l1-param1-r1, aimer-l1-param2-r1, aimer-l1-param3-r1, aimer-l3-param1-r1, aimer-l3-param2-r1, aimer-l3-param3-r1, aimer-l5-param1-r1, aimer-l5-param2-r1, aimer-l5-param3-r1
+
+File: `upstream/*/shake/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: aimer-l1-param1-r1, aimer-l1-param2-r1, aimer-l1-param3-r1, aimer-l3-param1-r1, aimer-l3-param2-r1, aimer-l3-param3-r1, aimer-l5-param1-r1, aimer-l5-param2-r1, aimer-l5-param3-r1
+
+File: `upstream/*/shake/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
 ### alteq-rng-decl
 
 Crates: alteq-1fe, alteq-1lp, alteq-3fe, alteq-3lp, alteq-5fe, alteq-5lp
@@ -12553,6 +13684,110 @@ batch_import() fetches src[offset + i] for every output byte, which for a non-by
 + v = (offset + i < ((k1 + n1 + 7) >> 3)) ? src[offset + i] : 0; /* nextssl: no read past the end */
 ```
 
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: biscuit-128f-r1, biscuit-128s-r1, biscuit-192f-r1, biscuit-192s-r1, biscuit-256f-r1, biscuit-256s-r1
+
+File: `upstream/*/sha3/generic64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: biscuit-128f-r1, biscuit-128s-r1, biscuit-192f-r1, biscuit-192s-r1, biscuit-256f-r1, biscuit-256s-r1
+
+File: `upstream/*/sha3/generic64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: biscuit-128f-r1, biscuit-128s-r1, biscuit-192f-r1, biscuit-192s-r1, biscuit-256f-r1, biscuit-256s-r1
+
+File: `upstream/*/sha3/generic64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
+### gemss-mixequations-unaligned-pk-1
+
+Crates: bluegemss128v2, bluegemss192v2, bluegemss256v2, gemss128v2, gemss192v2, gemss256v2, redgemss128v2, redgemss192v2, redgemss256v2
+
+File: `upstream/*/mixEquationsMQS_gf2.c` (1 occurrence(s))
+
+mixEquationsMQS8_gf2_right casts the byte pointer pk to UINT* and lets vecMatProductm_gf2 store through it, and stores `*((UINT*)pk)` for the tail: pk advances by NB_BYTES_GFqm, so the address is misaligned (UBSan `store to misaligned address ... for type 'UINT'` in vecMatProductm_64, CI run 48361139648, bluegemss128v2). The patch computes into an aligned local array and memcpy's the same NB_WORD_GF2m words to pk (the product starts with set0 so the old contents of the destination never mattered); the tail store becomes a memcpy of the same 8 bytes. The bytes written are identical.
+
+```diff
+- vecMatProductm_gf2((UINT*)pk,MQS,T);
++ { UINT mix_[NB_WORD_GF2m]; vecMatProductm_gf2(mix_,MQS,T); memcpy(pk,mix_,sizeof(mix_)); }
+```
+
+### gemss-mixequations-unaligned-pk-2
+
+Crates: bluegemss128v2, bluegemss192v2, bluegemss256v2, gemss128v2, gemss192v2, gemss256v2, redgemss128v2, redgemss192v2, redgemss256v2
+
+File: `upstream/*/mixEquationsMQS_gf2.c` (1 occurrence(s))
+
+part 2 of gemss-mixequations-unaligned-pk, see above
+
+```diff
+- *((UINT*)pk)=pk_last[i];
++ { UINT t_ = pk_last[i]; memcpy(pk, &t_, sizeof(t_)); }
+```
+
+### gemss-convmq-unaligned-pk64-1
+
+Crates: bluegemss128v2, bluegemss192v2, bluegemss256v2, gemss128v2, gemss192v2, gemss256v2, redgemss128v2, redgemss192v2, redgemss256v2
+
+File: `upstream/*/convMQ_gf2.c` (2 occurrence(s))
+
+convMQ_last_uncompressL_gf2 and convMQ_uncompressL_gf2 read the public key through `(uint64_t*)pk` with pk64[k] and pk64[k+1]; the key is a byte buffer whose rows are not 8-byte aligned, so the loads are misaligned (UBSan `load of misaligned address ... for type 'const uint64_t'`, convMQ_gf2.c:157 and :402, redgemss256v2/bluegemss128v2). Every pk64[k] / pk64[k+1] load becomes a memcpy of the same 8 bytes into a local (nsl_t / nsl_u: two locals so the two loads of one expression do not share an object). Same bytes, same values; memcpy comes with arch.h.
+
+```diff
+- const uint64_t *pk64;
++ const uint64_t *pk64; uint64_t nsl_t, nsl_u;
+```
+
+### gemss-convmq-unaligned-pk64-2
+
+Crates: bluegemss128v2, bluegemss192v2, bluegemss256v2, gemss128v2, gemss192v2, gemss256v2, redgemss128v2, redgemss192v2, redgemss256v2
+
+File: `upstream/*/convMQ_gf2.c` (15 occurrence(s))
+
+part 2 of gemss-convmq-unaligned-pk64, see above
+
+```diff
+- pk64[k+1]
++ (memcpy(&nsl_u,pk64+k+1,8),nsl_u)
+```
+
+### gemss-convmq-unaligned-pk64-3
+
+Crates: bluegemss128v2, bluegemss192v2, bluegemss256v2, gemss128v2, gemss192v2, gemss256v2, redgemss128v2, redgemss192v2, redgemss256v2
+
+File: `upstream/*/convMQ_gf2.c` (27 occurrence(s))
+
+part 3 of gemss-convmq-unaligned-pk64, see above
+
+```diff
+- pk64[k]
++ (memcpy(&nsl_t,pk64+k,8),nsl_t)
+```
+
 ### drs-unirandsgn-refill
 
 Crates: drs-r1
@@ -12564,6 +13799,19 @@ UniRandSgn() takes one bit per call from four 64-bit words. After the last bit o
 ```diff
 - // we used all 64 bits and need to change part
 + if (_UniPosNb64_ + 1 == _UniNb64_) { seedexpander(_UniRand_, (_UniRandStore_.C), _Unixlen_); _UniPosNb64_ = -1; } // we used all 64 bits and need to change part
+```
+
+### edons-sign-open-free-tempmsg
+
+Crates: edons128k08n72nu8l4mu3, edons128ref
+
+File: `upstream/*/sign.c` (1 occurrence(s))
+
+LeakSanitizer: crypto_sign_open mallocs tempmsg (y || m) and returns VerificationFailureError on a hash mismatch without freeing it, so every rejected signature leaks the buffer. CI run 48361139648 asan layer, edons128ref crypto_sign_open (edons128k08n72nu8l4mu3 carries the same file). tempmsg is freed before that early return and is not used after it; the following `return` is kept verbatim (guarded by if (0)), so the result of every call is unchanged.
+
+```diff
+- if( memcmp(&Signature.M, SHA2temp, crypto_hash_sha256_BYTES) )
++ if( memcmp(&Signature.M, SHA2temp, crypto_hash_sha256_BYTES) ) { free(tempmsg); return VerificationFailureError; } if (0)
 ```
 
 ### eht-rng-init-rename
@@ -12800,6 +14048,58 @@ File: `upstream/*/sha3/KeccakP-1600-SnP.h` (1 occurrence(s))
 + /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: faest-128f-r1, faest-128f-r2, faest-128s-r1, faest-128s-r2, faest-192f-r1, faest-192f-r2, faest-192s-r1, faest-192s-r2, faest-256f-r1, faest-256f-r2, faest-256s-r1, faest-256s-r2, faest-em-128f-r1, faest-em-128f-r2, faest-em-128s-r1, faest-em-128s-r2, faest-em-192f-r1, faest-em-192f-r2, faest-em-192s-r1, faest-em-192s-r2, faest-em-256f-r1, faest-em-256f-r2, faest-em-256s-r1, faest-em-256s-r2
+
+File: `upstream/*/sha3/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: faest-128f-r1, faest-128f-r2, faest-128s-r1, faest-128s-r2, faest-192f-r1, faest-192f-r2, faest-192s-r1, faest-192s-r2, faest-256f-r1, faest-256f-r2, faest-256s-r1, faest-256s-r2, faest-em-128f-r1, faest-em-128f-r2, faest-em-128s-r1, faest-em-128s-r2, faest-em-192f-r1, faest-em-192f-r2, faest-em-192s-r1, faest-em-192s-r2, faest-em-256f-r1, faest-em-256f-r2, faest-em-256s-r1, faest-em-256s-r2
+
+File: `upstream/*/sha3/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: faest-128f-r1, faest-128f-r2, faest-128s-r1, faest-128s-r2, faest-192f-r1, faest-192f-r2, faest-192s-r1, faest-192s-r2, faest-256f-r1, faest-256f-r2, faest-256s-r1, faest-256s-r2, faest-em-128f-r1, faest-em-128f-r2, faest-em-128s-r1, faest-em-128s-r2, faest-em-192f-r1, faest-em-192f-r2, faest-em-192s-r1, faest-em-192s-r2, faest-em-256f-r1, faest-em-256f-r2, faest-em-256s-r1, faest-em-256s-r2
+
+File: `upstream/*/sha3/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
+### falcon-r2-prng-unaligned-read
+
+Crates: falcon1024-r1, falcon1024-r2, falcon512-r2, falcon768-r2
+
+File: `upstream/*/internal.h` (1 occurrence(s))
+
+With FALCON_LE_U (little-endian with unaligned access) falcon_prng_get_u64 reads `*(uint64_t *)(p->buf.d + u)` at any byte offset u: a misaligned load, undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, falcon512-r2/falcon768-r2). The patch reads the same 8 bytes with memcpy, which gives the identical little-endian value on the platforms that take this branch.
+
+```diff
+- return *(uint64_t *)(p->buf.d + u);
++ { uint64_t nslV; memcpy(&nslV, p->buf.d + u, sizeof nslV); return nslV; }
+```
+
 ### fslwe-aux-include-aux
 
 Crates: fslwe25, fslwe37, fslwe47, fslwe69
@@ -12863,6 +14163,19 @@ File: `upstream/*/sample.c` (3 occurrence(s))
 ```diff
 - t &= ((1L << _log_P) - 1);
 + t &= ((NEXTSSL_1L << _log_P) - 1);
+```
+
+### gcksign-mont-ivt-unsigned-mul
+
+Crates: gcksign-ii, gcksign-iii, gcksign-v
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+UBSan: mont_ivt multiplies two signed __int128 values whose product overflows (signed integer overflow); only the low 64 bits are kept. CI run 48361139648 asan layer, gcksign-ii poly.c:31 and gcksign-v. The multiply is done in unsigned __int128 (identical low 128 bits in two's complement) and the low 64 bits are converted back to int64_t as before, so outputs and KATs are unchanged.
+
+```diff
+- int64_t m = (in * (__int128_t)_MONT_QInvmodbeta);
++ int64_t m = (int64_t)((__uint128_t)in * (__uint128_t)(__int128_t)_MONT_QInvmodbeta);
 ```
 
 ### llp64-1
@@ -13125,6 +14438,19 @@ SIMDe v0.8.2 (the x86 intrinsics off x86: aarch64, wasm32) expands _mm_slli_si12
 + _mm_slli_si128(A2,(16-NB_BYTES))
 ```
 
+### gemss-simd-load64-unaligned
+
+Crates: ge-mss
+
+File: `upstream/*/simd_intel.h` (1 occurrence(s))
+
+LOAD64 reads 8 bytes with _mm_loadl_epi64((__m128i*)(A)); callers pass byte pointers at any offset, and the intrinsic's __m128i const* parameter makes SIMDE's portable path dereference a misaligned 16-byte type (UBSan `load of misaligned address ... for type 'const simde__m128i *'` at third_party/simde x86/avx2.h:19956, ge-mss). _mm_loadu_si64 takes void const*, loads the same 8 bytes into the low half and zeroes the upper half, exactly like loadl_epi64, without the alignment claim.
+
+```diff
+- #define LOAD64(A) _mm_loadl_epi64((__m128i*)(A))
++ #define LOAD64(A) _mm_loadu_si64((const void*)(A))
+```
+
 ### gui-no-dev-random
 
 Crates: gui-184, gui-312, gui-448
@@ -13385,6 +14711,110 @@ The HuFu specification checks the norm of signature0 = u - [A | B] * s mod q wit
 + for(int i = 0; i < PARAM_M; i++) { signature0[i] %= PARAM_Q; if (signature0[i] > PARAM_Q / 2) signature0[i] -= PARAM_Q; else if (signature0[i] < -(PARAM_Q / 2)) signature0[i] += PARAM_Q; }
 ```
 
+### hufu-normaldist-unaligned-load-1
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/normaldist.c` (1 occurrence(s))
+
+sample_gauss_sigma76 reads 8 bytes through `(uint64_t *)rand` and `(uint64_t *)(&rand[2])`; rand is a byte buffer, so the second pointer is only 2-byte aligned (UBSan `load of misaligned address ... for type 'const uint64_t'`, CI run 48361139648, hufu). The patch builds the two words from bytes in little-endian order: the first word's low 16 bits are rand[0..1] and the second word's low 48 bits are rand[2..7], which are the only bits the code uses (both are masked right after). Values are unchanged on the little-endian hosts the code already assumed. No <string.h> is included there, hence no memcpy.
+
+```diff
+- const uint64_t *rand_gauss16_ptr = (uint64_t *)rand,
++ const uint64_t rand_gauss16_w = (uint64_t)rand[0] | ((uint64_t)rand[1] << 8),
+```
+
+### hufu-normaldist-unaligned-load-2
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/normaldist.c` (1 occurrence(s))
+
+part 2 of hufu-normaldist-unaligned-load, see above
+
+```diff
+- *rand_rej_ptr = (uint64_t *)(&rand[2]);
++ rand_rej_w = (uint64_t)rand[2] | ((uint64_t)rand[3] << 8) | ((uint64_t)rand[4] << 16) | ((uint64_t)rand[5] << 24) | ((uint64_t)rand[6] << 32) | ((uint64_t)rand[7] << 40);
+```
+
+### hufu-normaldist-unaligned-load-3
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/normaldist.c` (1 occurrence(s))
+
+part 3 of hufu-normaldist-unaligned-load, see above
+
+```diff
+- (*rand_gauss16_ptr) &
++ rand_gauss16_w &
+```
+
+### hufu-normaldist-unaligned-load-4
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/normaldist.c` (1 occurrence(s))
+
+part 4 of hufu-normaldist-unaligned-load, see above
+
+```diff
+- (*rand_rej_ptr) &
++ rand_rej_w &
+```
+
+### hufu-int32-matrix-wrap-1
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/util.c` (1 occurrence(s))
+
+mat_mul accumulates `C += A*B` in int32_t; the sums exceed the type (UBSan `signed integer overflow: -1973736497 + -234888550 cannot be represented in type 'int32_t'`, util.c:71, hufu). The code relies on two's-complement wrap-around (the results are reduced mod q later). The patch keeps the loop and the store pattern but does each multiply-add in uint32_t and converts back, giving the same bits without signed-overflow UB. The new body ends in `return;` right after the signature line; the original loops below it stay as unreachable code, because the old line is identical in the double-valued real_mat_mul and cannot be patched on its own. mat_add, mat_sub and mat_neg get the same treatment (same wrap-around semantics, -INT32_MIN included).
+
+```diff
+- void mat_mul(int32_t * C, const int32_t * A, const int32_t * B, int l1, int l2, int l3){
++ void mat_mul(int32_t * C, const int32_t * A, const int32_t * B, int l1, int l2, int l3){ for(int i = 0 ; i < l1 ; ++i) for(int j = 0 ; j < l3 ; ++j){ mat_element(C, l3, i, j) = 0; for(int k = 0 ; k < l2 ; ++k) mat_element(C, l3, i, j) = (int32_t)((uint32_t)mat_element(C, l3, i, j) + (uint32_t)mat_element(A, l2, i, k) * (uint32_t)mat_element(B, l3, k, j)); } return;
+```
+
+### hufu-int32-matrix-wrap-2
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/util.c` (1 occurrence(s))
+
+part 2 of hufu-int32-matrix-wrap, see above
+
+```diff
+- void mat_add(int32_t * C, const int32_t * A, const int32_t * B, int row, int col){
++ void mat_add(int32_t * C, const int32_t * A, const int32_t * B, int row, int col){ for(int i = 0 ; i < row ; ++i) for(int j = 0 ; j < col ; ++j) mat_element(C, col, i, j) = (int32_t)((uint32_t)mat_element(A, col, i, j) + (uint32_t)mat_element(B, col, i, j)); return;
+```
+
+### hufu-int32-matrix-wrap-3
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/util.c` (1 occurrence(s))
+
+part 3 of hufu-int32-matrix-wrap, see above
+
+```diff
+- mat_element(C, col, i, j) = mat_element(A, col, i, j) - mat_element(B, col, i, j);
++ mat_element(C, col, i, j) = (int32_t)((uint32_t)mat_element(A, col, i, j) - (uint32_t)mat_element(B, col, i, j));
+```
+
+### hufu-int32-matrix-wrap-4
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/util.c` (1 occurrence(s))
+
+part 4 of hufu-int32-matrix-wrap, see above
+
+```diff
+- mat_element(A, col, i, j) = -mat_element(A, col, i, j);
++ mat_element(A, col, i, j) = (int32_t)(0u - (uint32_t)mat_element(A, col, i, j));
+```
+
 ### kaz-rand-state
 
 Crates: kaz-sign
@@ -13447,7 +14877,7 @@ upstream draws the secret key and nonce from unseeded libc rand() / GMP MT: pred
 
 ```diff
 - mpz_urandomb(out, gmpRandState, ub);
-+ if (ns_rlen > sizeof ns_rbuf || randombytes(ns_rbuf, ns_rlen) != 0) { mpz_set_ui(out, 0); return; } ns_rbuf[0] &= (unsigned char)(0xFF >> ((8 - ub % 8) % 8)); mpz_import(out, ns_rlen, 1, 1, 0, 0, ns_rbuf);
++ if (ns_rlen > sizeof ns_rbuf || randombytes(ns_rbuf, ns_rlen) != 0) { mpz_set_ui(out, 0); mpz_clears(lbound, ubound, NULL); return; } ns_rbuf[0] &= (unsigned char)(0xFF >> ((8 - ub % 8) % 8)); mpz_import(out, ns_rlen, 1, 1, 0, 0, ns_rbuf);
 ```
 
 ### kaz-gmp-include-kaz_api-c
@@ -13487,6 +14917,422 @@ the package ships its own copy of the real GMP header next to the sources; a quo
 ```diff
 - #include "gmp.h"
 + #include <gmp.h>
+```
+
+### kaz-leaks-1
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+kaz_api.c never releases what it allocates: every mpz_inits/mpz_init without clear, the primefactor/q/e arrays (reallocated in loops without free), the candidateX/l/b/binv arrays, and the byte buffers of KeyGen, SIGNATURE and VERIFICATION (LeakSanitizer: leaks via nextssl_ltm_mp_init <- calloc, KAZ_DS_MLOG/CRT/VERIFICATION/SIGNATURE/KeyGen). The patch adds ns_pf_new/ns_pf_del (an mpz array with its length in a header, so every array can be cleared and freed before it is reallocated and on every exit path, including the early returns of VERIFICATION and the "FAIL" returns of KAZ_DS_MLOG), clears each mpz and frees each buffer. The unused mpz `j` of KAZ_DS_MLOG (always shadowed by the loop counter) is dropped and tmp5 moves to function scope so one cleanup covers both branches. KAZ_DS_MLOG also fell off its end without a return value (undefined behaviour when the caller reads it); it now returns NULL, which the callers compare against "FAIL" exactly as the garbage value was compared before. The arithmetic and the order of operations are unchanged.
+
+```diff
+- void KAZ_DS_OrderBase(mpz_t Modular,
++ static mpz_t *ns_pf_new(size_t bytes){ char *h=(char*)malloc(sizeof(mpz_t)+bytes); if(h==NULL) abort(); *(size_t*)h=bytes/sizeof(mpz_t); return (mpz_t*)(h+sizeof(mpz_t)); } static void ns_pf_del(mpz_t *p){ char *h; size_t i,n; if(p==NULL) return; h=(char*)p-sizeof(mpz_t); n=*(size_t*)h; for(i=0;i<n;i++) mpz_clear(p[i]); free(h); } void KAZ_DS_OrderBase(mpz_t Modular,
+```
+
+### kaz-leaks-2
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 2 of kaz-leaks, see above
+
+```diff
+- mpz_t *pFactors=malloc(nFiModular*sizeof(mpz_t));
++ mpz_t *pFactors=ns_pf_new(nFiModular*sizeof(mpz_t));
+```
+
+### kaz-leaks-3
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 3 of kaz-leaks, see above
+
+```diff
+- mpz_divexact(OrderBase, FiModular, G1);
++ mpz_divexact(OrderBase, FiModular, G1); mpz_clears(tmp, G1, NULL); ns_pf_del(pFactors); free(q); free(e); free(esimpan);
+```
+
+### kaz-leaks-4
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 4 of kaz-leaks, see above
+
+```diff
+- mpz_t *b=malloc(nof*sizeof(mpz_t));
++ mpz_t *b=ns_pf_new(nof*sizeof(mpz_t));
+```
+
+### kaz-leaks-5
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 5 of kaz-leaks, see above
+
+```diff
+- mpz_t *binv=malloc(nof*sizeof(mpz_t));
++ mpz_t *binv=ns_pf_new(nof*sizeof(mpz_t));
+```
+
+### kaz-leaks-6
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 6 of kaz-leaks, see above
+
+```diff
+- mpz_set_ui(crt, 0);
++ mpz_set_ui(crt, 0); if(nof<=0){ mpz_clear(tmp); ns_pf_del(b); ns_pf_del(binv); }
+```
+
+### kaz-leaks-7
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 7 of kaz-leaks, see above
+
+```diff
+- mpz_mod(crt, crt, ord);
++ mpz_mod(crt, crt, ord); if(i==nof-1){ mpz_clear(tmp); ns_pf_del(b); ns_pf_del(binv); }
+```
+
+### kaz-leaks-8
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 8 of kaz-leaks, see above
+
+```diff
+- return i;
++ mpz_clears(inp, prod, NULL); return i;
+```
+
+### kaz-leaks-9
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 9 of kaz-leaks, see above
+
+```diff
+- mpz_clear(inp);
++ mpz_clears(inp, prod, NULL);
+```
+
+### kaz-leaks-10
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 10 of kaz-leaks, see above
+
+```diff
+- mpz_t tmp, tmp2, exp, G, H, j, delta, alpha, beta;
++ mpz_t tmp, tmp2, exp, G, H, delta, alpha, beta, tmp5;
+```
+
+### kaz-leaks-11
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 11 of kaz-leaks, see above
+
+```diff
+- mpz_inits(tmp, tmp2, exp, G, H, j, delta, alpha, beta, NULL);
++ mpz_inits(tmp, tmp2, exp, G, H, delta, alpha, beta, tmp5, NULL);
+```
+
+### kaz-leaks-12
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 12 of kaz-leaks, see above
+
+```diff
+- mpz_t tmp5;
++ /* tmp5 is declared with the other temporaries */
+```
+
+### kaz-leaks-13
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 13 of kaz-leaks, see above
+
+```diff
+- mpz_init(tmp5);
++ ;
+```
+
+### kaz-leaks-14
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 14 of kaz-leaks, see above
+
+```diff
+- mpz_t *candidateX=malloc(SAIZ*sizeof(mpz_t));
++ mpz_t *candidateX=ns_pf_new(SAIZ*sizeof(mpz_t));
+```
+
+### kaz-leaks-15
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 15 of kaz-leaks, see above
+
+```diff
+- mpz_t *l=malloc(elist[i]*sizeof(mpz_t));
++ mpz_t *l=ns_pf_new(elist[i]*sizeof(mpz_t));
+```
+
+### kaz-leaks-16
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (2 occurrence(s))
+
+part 16 of kaz-leaks, see above
+
+```diff
+- if(mpz_cmp(tmp3, beta)==0){
++ int ns_eq=(mpz_cmp(tmp3, beta)==0); mpz_clear(tmp3); if(ns_eq){
+```
+
+### kaz-leaks-17
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (2 occurrence(s))
+
+part 17 of kaz-leaks, see above
+
+```diff
+- return "FAIL";
++ { mpz_clears(k, limits, tmp5, tmp, tmp2, exp, G, H, delta, alpha, beta, NULL); ns_pf_del(l); ns_pf_del(candidateX); return "FAIL"; }
+```
+
+### kaz-leaks-18
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 18 of kaz-leaks, see above
+
+```diff
+- mpz_set(candidateX[i], k);
++ mpz_set(candidateX[i], k); mpz_clears(k, limits, NULL);
+```
+
+### kaz-leaks-19
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 19 of kaz-leaks, see above
+
+```diff
+- mpz_set(l[kk], k);
++ mpz_set(l[kk], k); mpz_clears(k, limits, NULL);
+```
+
+### kaz-leaks-20
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 20 of kaz-leaks, see above
+
+```diff
+- mpz_add(candidateX[i], candidateX[i], pwr);
++ mpz_add(candidateX[i], candidateX[i], pwr); mpz_clears(pwr, tmp4, tmp6, NULL);
+```
+
+### kaz-leaks-21
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 21 of kaz-leaks, see above
+
+```diff
+- mpz_mod(candidateX[i], candidateX[i], pfactors[i]);
++ mpz_mod(candidateX[i], candidateX[i], pfactors[i]); ns_pf_del(l);
+```
+
+### kaz-leaks-22
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 22 of kaz-leaks, see above
+
+```diff
+- KAZ_DS_CRT(ord, pfactors, candidateX, k, kaz_crt);
++ KAZ_DS_CRT(ord, pfactors, candidateX, k, kaz_crt); mpz_clears(tmp, tmp2, exp, G, H, delta, alpha, beta, tmp5, NULL); ns_pf_del(candidateX); return NULL;
+```
+
+### kaz-leaks-23
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (3 occurrence(s))
+
+part 23 of kaz-leaks, see above
+
+```diff
+- mpz_t *primefactor=malloc(
++ mpz_t *primefactor=ns_pf_new(
+```
+
+### kaz-leaks-24
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (7 occurrence(s))
+
+part 24 of kaz-leaks, see above
+
+```diff
+-  primefactor=malloc(
++  ns_pf_del(primefactor); free(q); free(e); primefactor=ns_pf_new(
+```
+
+### kaz-leaks-25
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 25 of kaz-leaks, see above
+
+```diff
+- mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, ALPHA, V, v, z2, NULL);
++ ns_pf_del(primefactor); free(q); free(e); memset(ALPHABYTE, 0, ALPHASIZE); free(ALPHABYTE); free(VBYTE); mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, ALPHA, V, v, z2, NULL);
+```
+
+### kaz-leaks-26
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 26 of kaz-leaks, see above
+
+```diff
+- mpz_invert(tmp, S2, PHI2N);//gmp_printf
++ ns_pf_del(primefactor); free(q); free(e); mpz_invert(tmp, S2, PHI2N);//gmp_printf
+```
+
+### kaz-leaks-27
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 27 of kaz-leaks, see above
+
+```diff
+- mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, ALPHA, V, hashValue, r, S0, S1, S2, z2, S2F, NULL);
++ memset(ALPHABYTE, 0, (size_t)(KAZ_DS_ALPHABYTES-ALPHASIZE)); free(ALPHABYTE); free(VBYTE); free(mSALT); free(SALTBYTE); mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, ALPHA, V, hashValue, r, S0, S1, S2, z2, S2F, NULL);
+```
+
+### kaz-leaks-28
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (2 occurrence(s))
+
+part 28 of kaz-leaks, see above
+
+```diff
+- return -4; //REJECT SIGNATURE
++ mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, V, S1, S2, hashValue, S2F, v, GS1, GRGg, aF, NULL); mpz_clears(w0, w1, w2, y1, y2, SALT, NULL); ns_pf_del(primefactor); free(q); free(e); free(VBYTE); free(S1BYTE); free(S2BYTE); free(MBYTE); return -4; //REJECT SIGNATURE
+```
+
+### kaz-leaks-29
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 29 of kaz-leaks, see above
+
+```diff
+- if(mpz_cmp_ui(tmp, 0)==0) return -2;
++ if(mpz_cmp_ui(tmp, 0)==0){ mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, V, S1, S2, hashValue, S2F, v, GS1, GRGg, aF, NULL); mpz_clears(w0, w1, w2, y1, y2, SALT, NULL); ns_pf_del(primefactor); free(q); free(e); free(VBYTE); free(S1BYTE); free(S2BYTE); free(MBYTE); return -2; }
+```
+
+### kaz-leaks-30
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 30 of kaz-leaks, see above
+
+```diff
+- *mlen=len-KAZ_DS_SALTBYTES;
++ *mlen=len-KAZ_DS_SALTBYTES; mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, V, S1, S2, hashValue, S2F, v, GS1, GRGg, aF, NULL); mpz_clears(w0, w1, w2, y1, y2, SALT, NULL); ns_pf_del(primefactor); free(q); free(e); free(VBYTE);
+```
+
+### kaz-leaks-31
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (1 occurrence(s))
+
+part 31 of kaz-leaks, see above
+
+```diff
+- //mpz_clears(y1, y2);
++ mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, V, S1, S2, hashValue, S2F, v, GS1, GRGg, aF, NULL); mpz_clears(w0, w1, w2, y1, y2, SALT, NULL); ns_pf_del(primefactor); free(q); free(e); free(VBYTE); free(S1BYTE); free(S2BYTE); free(MBYTE);
+```
+
+### kaz-leaks-32
+
+Crates: kaz-sign
+
+File: `upstream/*/Reference_Implementation/kaz458/kaz_api.c` (2 occurrence(s))
+
+part 32 of kaz-leaks, see above
+
+```diff
+- }while((mpz_cmp(out, lbound) == -1) || (mpz_cmp(out, ubound) == 1));
++ }while((mpz_cmp(out, lbound) == -1) || (mpz_cmp(out, ubound) == 1)); mpz_clears(lbound, ubound, NULL);
 ```
 
 ### rekey
@@ -13814,6 +15660,45 @@ File: `upstream/*/lib/low/KeccakP-1600/Optimized64/KeccakP-1600-SnP.h` (1 occurr
 + /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### xkcp-opt64-unaligned-absorb-u64-1
+
+Crates: luov47-42-182, luov61-60-261, luov7-110-374, luov7-57-197, luov7-83-283, luov79-76-341
+
+File: `upstream/*/lib/low/KeccakP-1600/Optimized64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- UINT64 *inDataAsLanes = (UINT64*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-u64-2
+
+Crates: luov47-42-182, luov61-60-261, luov7-110-374, luov7-57-197, luov7-83-283, luov79-76-341
+
+File: `upstream/*/lib/low/KeccakP-1600/Optimized64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb-u64, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { UINT64 nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-u64-3
+
+Crates: luov47-42-182, luov61-60-261, luov7-110-374, luov7-57-197, luov7-83-283, luov79-76-341
+
+File: `upstream/*/lib/low/KeccakP-1600/Optimized64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb-u64, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
 ### mayo-shake256-return-type
 
 Crates: mayo, mayo-1-r2, mayo-2-r2, mayo-3-r2, mayo-5-r2, mayo1-r3, mayo2-r3, mayo3-r3, mayo5-r3
@@ -13825,6 +15710,240 @@ fips202.h declares `int shake256(...)` but fips202.c (which does not include it)
 ```diff
 - int shake256(unsigned char *output, size_t outputByteLen, const unsigned char *input, size_t inputByteLen);
 + void shake256(unsigned char *output, size_t outputByteLen, const unsigned char *input, size_t inputByteLen);
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mira-128f
+
+File: `upstream/*/Reference_Implementation/MIRA-128f/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mira-128f
+
+File: `upstream/*/Reference_Implementation/MIRA-128f/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mira-128f
+
+File: `upstream/*/Reference_Implementation/MIRA-128f/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mira-128s
+
+File: `upstream/*/Reference_Implementation/MIRA-128s/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mira-128s
+
+File: `upstream/*/Reference_Implementation/MIRA-128s/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mira-128s
+
+File: `upstream/*/Reference_Implementation/MIRA-128s/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mira-192f
+
+File: `upstream/*/Reference_Implementation/MIRA-192f/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mira-192f
+
+File: `upstream/*/Reference_Implementation/MIRA-192f/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mira-192f
+
+File: `upstream/*/Reference_Implementation/MIRA-192f/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mira-192s
+
+File: `upstream/*/Reference_Implementation/MIRA-192s/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mira-192s
+
+File: `upstream/*/Reference_Implementation/MIRA-192s/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mira-192s
+
+File: `upstream/*/Reference_Implementation/MIRA-192s/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mira-256f
+
+File: `upstream/*/Reference_Implementation/MIRA-256f/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mira-256f
+
+File: `upstream/*/Reference_Implementation/MIRA-256f/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mira-256f
+
+File: `upstream/*/Reference_Implementation/MIRA-256f/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mira-256s
+
+File: `upstream/*/Reference_Implementation/MIRA-256s/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mira-256s
+
+File: `upstream/*/Reference_Implementation/MIRA-256s/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mira-256s
+
+File: `upstream/*/Reference_Implementation/MIRA-256s/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
 ```
 
 ### xkcp-no-misaligned-accesses
@@ -13853,6 +15972,45 @@ File: `upstream/*/mirath_tcith_1a_fast/common/KeccakHash.h` (1 occurrence(s))
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mirath-tcith-1a-fast-r2
+
+File: `upstream/*/mirath_tcith_1a_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mirath-tcith-1a-fast-r2
+
+File: `upstream/*/mirath_tcith_1a_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mirath-tcith-1a-fast-r2
+
+File: `upstream/*/mirath_tcith_1a_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
 ### xkcp-no-misaligned-accesses
 
 Crates: mirath-tcith-1a-short-r2
@@ -13877,6 +16035,45 @@ File: `upstream/*/mirath_tcith_1a_short/common/KeccakHash.h` (1 occurrence(s))
 ```diff
 - #define KeccakF1600_FastLoop_supported
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mirath-tcith-1a-short-r2
+
+File: `upstream/*/mirath_tcith_1a_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mirath-tcith-1a-short-r2
+
+File: `upstream/*/mirath_tcith_1a_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mirath-tcith-1a-short-r2
+
+File: `upstream/*/mirath_tcith_1a_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
 ```
 
 ### xkcp-no-misaligned-accesses
@@ -13905,6 +16102,45 @@ File: `upstream/*/mirath_tcith_1b_fast/common/KeccakHash.h` (1 occurrence(s))
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mirath-tcith-1b-fast-r2
+
+File: `upstream/*/mirath_tcith_1b_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mirath-tcith-1b-fast-r2
+
+File: `upstream/*/mirath_tcith_1b_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mirath-tcith-1b-fast-r2
+
+File: `upstream/*/mirath_tcith_1b_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
 ### xkcp-no-misaligned-accesses
 
 Crates: mirath-tcith-1b-short-r2
@@ -13929,6 +16165,45 @@ File: `upstream/*/mirath_tcith_1b_short/common/KeccakHash.h` (1 occurrence(s))
 ```diff
 - #define KeccakF1600_FastLoop_supported
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mirath-tcith-1b-short-r2
+
+File: `upstream/*/mirath_tcith_1b_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mirath-tcith-1b-short-r2
+
+File: `upstream/*/mirath_tcith_1b_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mirath-tcith-1b-short-r2
+
+File: `upstream/*/mirath_tcith_1b_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
 ```
 
 ### xkcp-no-misaligned-accesses
@@ -13957,6 +16232,45 @@ File: `upstream/*/mirath_tcith_3a_fast/common/KeccakHash.h` (1 occurrence(s))
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mirath-tcith-3a-fast-r2
+
+File: `upstream/*/mirath_tcith_3a_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mirath-tcith-3a-fast-r2
+
+File: `upstream/*/mirath_tcith_3a_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mirath-tcith-3a-fast-r2
+
+File: `upstream/*/mirath_tcith_3a_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
 ### xkcp-no-misaligned-accesses
 
 Crates: mirath-tcith-3a-short-r2
@@ -13981,6 +16295,45 @@ File: `upstream/*/mirath_tcith_3a_short/common/KeccakHash.h` (1 occurrence(s))
 ```diff
 - #define KeccakF1600_FastLoop_supported
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mirath-tcith-3a-short-r2
+
+File: `upstream/*/mirath_tcith_3a_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mirath-tcith-3a-short-r2
+
+File: `upstream/*/mirath_tcith_3a_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mirath-tcith-3a-short-r2
+
+File: `upstream/*/mirath_tcith_3a_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
 ```
 
 ### xkcp-no-misaligned-accesses
@@ -14009,6 +16362,45 @@ File: `upstream/*/mirath_tcith_3b_fast/common/KeccakHash.h` (1 occurrence(s))
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mirath-tcith-3b-fast-r2
+
+File: `upstream/*/mirath_tcith_3b_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mirath-tcith-3b-fast-r2
+
+File: `upstream/*/mirath_tcith_3b_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mirath-tcith-3b-fast-r2
+
+File: `upstream/*/mirath_tcith_3b_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
 ### xkcp-no-misaligned-accesses
 
 Crates: mirath-tcith-3b-short-r2
@@ -14033,6 +16425,45 @@ File: `upstream/*/mirath_tcith_3b_short/common/KeccakHash.h` (1 occurrence(s))
 ```diff
 - #define KeccakF1600_FastLoop_supported
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mirath-tcith-3b-short-r2
+
+File: `upstream/*/mirath_tcith_3b_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mirath-tcith-3b-short-r2
+
+File: `upstream/*/mirath_tcith_3b_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mirath-tcith-3b-short-r2
+
+File: `upstream/*/mirath_tcith_3b_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
 ```
 
 ### xkcp-no-misaligned-accesses
@@ -14061,6 +16492,45 @@ File: `upstream/*/mirath_tcith_5a_fast/common/KeccakHash.h` (1 occurrence(s))
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mirath-tcith-5a-fast-r2
+
+File: `upstream/*/mirath_tcith_5a_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mirath-tcith-5a-fast-r2
+
+File: `upstream/*/mirath_tcith_5a_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mirath-tcith-5a-fast-r2
+
+File: `upstream/*/mirath_tcith_5a_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
 ### xkcp-no-misaligned-accesses
 
 Crates: mirath-tcith-5a-short-r2
@@ -14085,6 +16555,45 @@ File: `upstream/*/mirath_tcith_5a_short/common/KeccakHash.h` (1 occurrence(s))
 ```diff
 - #define KeccakF1600_FastLoop_supported
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mirath-tcith-5a-short-r2
+
+File: `upstream/*/mirath_tcith_5a_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mirath-tcith-5a-short-r2
+
+File: `upstream/*/mirath_tcith_5a_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mirath-tcith-5a-short-r2
+
+File: `upstream/*/mirath_tcith_5a_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
 ```
 
 ### xkcp-no-misaligned-accesses
@@ -14113,6 +16622,45 @@ File: `upstream/*/mirath_tcith_5b_fast/common/KeccakHash.h` (1 occurrence(s))
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mirath-tcith-5b-fast-r2
+
+File: `upstream/*/mirath_tcith_5b_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mirath-tcith-5b-fast-r2
+
+File: `upstream/*/mirath_tcith_5b_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mirath-tcith-5b-fast-r2
+
+File: `upstream/*/mirath_tcith_5b_fast/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
 ### xkcp-no-misaligned-accesses
 
 Crates: mirath-tcith-5b-short-r2
@@ -14137,6 +16685,84 @@ File: `upstream/*/mirath_tcith_5b_short/common/KeccakHash.h` (1 occurrence(s))
 ```diff
 - #define KeccakF1600_FastLoop_supported
 + /* nextssl: KeccakF1600_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mirath-tcith-5b-short-r2
+
+File: `upstream/*/mirath_tcith_5b_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mirath-tcith-5b-short-r2
+
+File: `upstream/*/mirath_tcith_5b_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mirath-tcith-5b-short-r2
+
+File: `upstream/*/mirath_tcith_5b_short/common/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: mqom2-cat1-gf2-fast-r3-r2, mqom2-cat1-gf2-fast-r5-r2, mqom2-cat1-gf2-short-r3-r2, mqom2-cat1-gf2-short-r5-r2, mqom2-cat1-gf256-fast-r3-r2, mqom2-cat1-gf256-fast-r5-r2, mqom2-cat1-gf256-short-r3-r2, mqom2-cat1-gf256-short-r5-r2, mqom2-cat3-gf2-fast-r3-r2, mqom2-cat3-gf2-fast-r5-r2, mqom2-cat3-gf2-short-r3-r2, mqom2-cat3-gf2-short-r5-r2, mqom2-cat3-gf256-fast-r3-r2, mqom2-cat3-gf256-fast-r5-r2, mqom2-cat3-gf256-short-r3-r2, mqom2-cat3-gf256-short-r5-r2, mqom2-cat5-gf2-fast-r3-r2, mqom2-cat5-gf2-fast-r5-r2, mqom2-cat5-gf2-short-r3-r2, mqom2-cat5-gf2-short-r5-r2, mqom2-cat5-gf256-fast-r3-r2, mqom2-cat5-gf256-fast-r5-r2, mqom2-cat5-gf256-short-r3-r2, mqom2-cat5-gf256-short-r5-r2
+
+File: `upstream/*/sha3/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: mqom2-cat1-gf2-fast-r3-r2, mqom2-cat1-gf2-fast-r5-r2, mqom2-cat1-gf2-short-r3-r2, mqom2-cat1-gf2-short-r5-r2, mqom2-cat1-gf256-fast-r3-r2, mqom2-cat1-gf256-fast-r5-r2, mqom2-cat1-gf256-short-r3-r2, mqom2-cat1-gf256-short-r5-r2, mqom2-cat3-gf2-fast-r3-r2, mqom2-cat3-gf2-fast-r5-r2, mqom2-cat3-gf2-short-r3-r2, mqom2-cat3-gf2-short-r5-r2, mqom2-cat3-gf256-fast-r3-r2, mqom2-cat3-gf256-fast-r5-r2, mqom2-cat3-gf256-short-r3-r2, mqom2-cat3-gf256-short-r5-r2, mqom2-cat5-gf2-fast-r3-r2, mqom2-cat5-gf2-fast-r5-r2, mqom2-cat5-gf2-short-r3-r2, mqom2-cat5-gf2-short-r5-r2, mqom2-cat5-gf256-fast-r3-r2, mqom2-cat5-gf256-fast-r5-r2, mqom2-cat5-gf256-short-r3-r2, mqom2-cat5-gf256-short-r5-r2
+
+File: `upstream/*/sha3/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: mqom2-cat1-gf2-fast-r3-r2, mqom2-cat1-gf2-fast-r5-r2, mqom2-cat1-gf2-short-r3-r2, mqom2-cat1-gf2-short-r5-r2, mqom2-cat1-gf256-fast-r3-r2, mqom2-cat1-gf256-fast-r5-r2, mqom2-cat1-gf256-short-r3-r2, mqom2-cat1-gf256-short-r5-r2, mqom2-cat3-gf2-fast-r3-r2, mqom2-cat3-gf2-fast-r5-r2, mqom2-cat3-gf2-short-r3-r2, mqom2-cat3-gf2-short-r5-r2, mqom2-cat3-gf256-fast-r3-r2, mqom2-cat3-gf256-fast-r5-r2, mqom2-cat3-gf256-short-r3-r2, mqom2-cat3-gf256-short-r5-r2, mqom2-cat5-gf2-fast-r3-r2, mqom2-cat5-gf2-fast-r5-r2, mqom2-cat5-gf2-short-r3-r2, mqom2-cat5-gf2-short-r5-r2, mqom2-cat5-gf256-fast-r3-r2, mqom2-cat5-gf256-fast-r5-r2, mqom2-cat5-gf256-short-r3-r2, mqom2-cat5-gf256-short-r5-r2
+
+File: `upstream/*/sha3/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
 ```
 
 ### mqom3-msvc-align-postfix-opt-align
@@ -14425,6 +17051,71 @@ File: `upstream/*/lib/XKCP/KeccakP-1600-SnP.h` (1 occurrence(s))
 + /* nextssl: KeccakP1600_12rounds_FastLoop_supported off, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: perk-128-fast-3-r1, perk-128-fast-3-r2, perk-128-fast-5-r1, perk-128-fast-5-r2, perk-128-short-3-r1, perk-128-short-5-r1, perk-192-fast-3-r1, perk-192-fast-3-r2, perk-192-fast-5-r1, perk-192-fast-5-r2, perk-192-short-3-r1, perk-192-short-5-r1, perk-256-fast-3-r1, perk-256-fast-3-r2, perk-256-fast-5-r1, perk-256-fast-5-r2, perk-256-short-3-r1, perk-256-short-5-r1
+
+File: `upstream/*/lib/XKCP/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: perk-128-fast-3-r1, perk-128-fast-3-r2, perk-128-fast-5-r1, perk-128-fast-5-r2, perk-128-short-3-r1, perk-128-short-5-r1, perk-192-fast-3-r1, perk-192-fast-3-r2, perk-192-fast-5-r1, perk-192-fast-5-r2, perk-192-short-3-r1, perk-192-short-5-r1, perk-256-fast-3-r1, perk-256-fast-3-r2, perk-256-fast-5-r1, perk-256-fast-5-r2, perk-256-short-3-r1, perk-256-short-5-r1
+
+File: `upstream/*/lib/XKCP/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: perk-128-fast-3-r1, perk-128-fast-3-r2, perk-128-fast-5-r1, perk-128-fast-5-r2, perk-128-short-3-r1, perk-128-short-5-r1, perk-192-fast-3-r1, perk-192-fast-3-r2, perk-192-fast-5-r1, perk-192-fast-5-r2, perk-192-short-3-r1, perk-192-short-5-r1, perk-256-fast-3-r1, perk-256-fast-3-r2, perk-256-fast-5-r1, perk-256-fast-5-r2, perk-256-short-3-r1, perk-256-short-5-r1
+
+File: `upstream/*/lib/XKCP/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
+### picnic2-serialize-challenge-unaligned-1
+
+Crates: picnic2l1fs, picnic2l3fs, picnic2l5fs
+
+File: `upstream/*/picnic2_impl.c` (1 occurrence(s))
+
+serializeSignature2 copies the challenges into the byte buffer sigBytes, then casts that pointer to uint16_t* and stores the little-endian converted entries through it; sigBytes + 2*k is not 2-byte aligned (UBSan `store to misaligned address ... for type 'uint16_t'`, CI run 48361139648, picnic2l3fs). The patch stores the same converted 16-bit value with memcpy at the same byte offset 2*i; the bytes written are identical. (The loads and stores of sig->challengeC/challengeP in deserializeSignature2 go through malloc'ed uint16_t arrays and are aligned, so they are not changed.)
+
+```diff
+-  challengeC[i] = fromLittleEndian(sig->challengeC[i]);
++  { uint16_t v_ = fromLittleEndian(sig->challengeC[i]); memcpy((uint8_t*)challengeC + 2 * i, &v_, sizeof(v_)); }
+```
+
+### picnic2-serialize-challenge-unaligned-2
+
+Crates: picnic2l1fs, picnic2l3fs, picnic2l5fs
+
+File: `upstream/*/picnic2_impl.c` (1 occurrence(s))
+
+part 2 of picnic2-serialize-challenge-unaligned, see above
+
+```diff
+-  challengeP[i] = fromLittleEndian(sig->challengeP[i]);
++  { uint16_t v_ = fromLittleEndian(sig->challengeP[i]); memcpy((uint8_t*)challengeP + 2 * i, &v_, sizeof(v_)); }
+```
+
 ### pqntrusign-sign-bit-entropy
 
 Crates: pqntrusign-gaussian-1024, pqntrusign-uniform-1024
@@ -14709,6 +17400,32 @@ File: `upstream/*/Reference_Implementation/Preon256/Preon256C/aurora_inner.c` (1
 ```diff
 - size_t j = rand() % (key_len - i) + i;
 + size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### prov-free-on-verify-failure
+
+Crates: prov1-r1, prov2-r1, prov3-r1
+
+File: `upstream/*/prov.c` (1 occurrence(s))
+
+LeakSanitizer: prov_expanded_verify allocates target and hashed_pkey (malloc) and returns -1 on the first mismatching row without freeing them, so every rejected signature leaks both buffers. Both are freed before the early return; they are not used after it and the return value is unchanged.
+
+```diff
+-             return -1;
++             { PROV_FREE(target); PROV_FREE(hashed_pkey); return -1; }
+```
+
+### qruov-verify-final-msg-ctx
+
+Crates: qruov-r1-qruov1q127l3v156m54aes, qruov-r1-qruov1q31l10v600m70aes, qruov-r1-qruov1q31l3v165m60aes, qruov-r1-qruov1q7l10v740m100aes, qruov-r1-qruov3q127l3v228m78aes, qruov-r1-qruov3q31l10v890m100aes, qruov-r1-qruov3q31l3v246m87aes, qruov-r1-qruov3q7l10v1100m140aes, qruov-r1-qruov5q127l3v306m105aes, qruov-r1-qruov5q31l10v1120m120aes, qruov-r1-qruov5q31l3v324m114aes, qruov-r1-qruov5q7l10v1490m190aes
+
+File: `upstream/*/qruov.c` (1 occurrence(s))
+
+LeakSanitizer: QRUOV_Verify opens msg_ctx with Fql_srandom_init (MGF_init allocates an EVP_MD_CTX via EVP_MD_CTX_new, i.e. nextssl_ossl_CRYPTO_zalloc) and never calls Fq_random_final, so every verification leaks the digest context. QRUOV_Sign already finalises its contexts. msg_ctx is finalised right after the last Fq_random(msg_ctx) draw; it is not used afterwards and the result is unchanged.
+
+```diff
+- for(int i=0; i<m; i++) msg[i] = Fq_random(msg_ctx) ;
++ for(int i=0; i<m; i++) msg[i] = Fq_random(msg_ctx) ; Fq_random_final(msg_ctx) ;
 ```
 
 ### qtesla-poly-unaligned-load-1
@@ -15231,6 +17948,45 @@ rbc_31_elt_ur_mul adds the (SIZE + 1)-word shifted copies of e2 into o[j + offse
 + for(uint8_t j=0 ; j<RBC_31_ELT_SIZE + 1 && j+offset<RBC_31_ELT_UR_SIZE ; j++) {
 ```
 
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: ryde1f-r1, ryde1f-r2, ryde1s-r1, ryde1s-r2, ryde3f-r1, ryde3f-r2, ryde3s-r1, ryde3s-r2, ryde5f-r1, ryde5f-r2, ryde5s-r1, ryde5s-r2
+
+File: `upstream/*/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: ryde1f-r1, ryde1f-r2, ryde1s-r1, ryde1s-r2, ryde3f-r1, ryde3f-r2, ryde3s-r1, ryde3s-r2, ryde5f-r1, ryde5f-r2, ryde5s-r1, ryde5s-r2
+
+File: `upstream/*/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: ryde1f-r1, ryde1f-r2, ryde1s-r1, ryde1s-r2, ryde3f-r1, ryde3f-r2, ryde3s-r1, ryde3s-r2, ryde5f-r1, ryde5f-r2, ryde5s-r1, ryde5s-r2
+
+File: `upstream/*/lib/XKCP/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
+```
+
 ### bsr
 
 Crates: ryde3f-r1, ryde3s-r1
@@ -15580,6 +18336,45 @@ File: `upstream/sdith.c` (3 occurrence(s))
 ```diff
 - const uint64_t num_leafs = (1ul << PARAM_D);
 + const uint64_t num_leafs = (NEXTSSL_1UL << PARAM_D);
+```
+
+### xkcp-opt64-unaligned-absorb-1
+
+Crates: sdith-r1-hypercube-cat1-gf256, sdith-r1-hypercube-cat1-p251, sdith-r1-hypercube-cat3-gf256, sdith-r1-hypercube-cat3-p251, sdith-r1-hypercube-cat5-gf256, sdith-r1-hypercube-cat5-p251, sdith-r1-threshold-cat1-gf256, sdith-r1-threshold-cat1-p251, sdith-r1-threshold-cat3-gf256, sdith-r1-threshold-cat3-p251, sdith-r1-threshold-cat5-gf256, sdith-r1-threshold-cat5-p251
+
+File: `upstream/*/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`, CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are unchanged, and the input pointer advances by the same laneCount*8 bytes.
+
+```diff
+- uint64_t *inDataAsLanes = (uint64_t*)data;
++ const unsigned char *inDataAsLanes = (const unsigned char *)data;
+```
+
+### xkcp-opt64-unaligned-absorb-2
+
+Crates: sdith-r1-hypercube-cat1-gf256, sdith-r1-hypercube-cat1-p251, sdith-r1-hypercube-cat3-gf256, sdith-r1-hypercube-cat3-p251, sdith-r1-hypercube-cat5-gf256, sdith-r1-hypercube-cat5-p251, sdith-r1-threshold-cat1-gf256, sdith-r1-threshold-cat1-p251, sdith-r1-threshold-cat3-gf256, sdith-r1-threshold-cat3-p251, sdith-r1-threshold-cat5-gf256, sdith-r1-threshold-cat5-p251
+
+File: `upstream/*/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 2 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- addInput(A, inDataAsLanes, laneCount)
++ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+```
+
+### xkcp-opt64-unaligned-absorb-3
+
+Crates: sdith-r1-hypercube-cat1-gf256, sdith-r1-hypercube-cat1-p251, sdith-r1-hypercube-cat3-gf256, sdith-r1-hypercube-cat3-p251, sdith-r1-hypercube-cat5-gf256, sdith-r1-hypercube-cat5-p251, sdith-r1-threshold-cat1-gf256, sdith-r1-threshold-cat1-p251, sdith-r1-threshold-cat3-gf256, sdith-r1-threshold-cat3-p251, sdith-r1-threshold-cat5-gf256, sdith-r1-threshold-cat5-p251
+
+File: `upstream/*/opt64/KeccakP-1600-opt64.c` (2 occurrence(s))
+
+part 3 of xkcp-opt64-unaligned-absorb, see above
+
+```diff
+- inDataAsLanes += laneCount;
++ inDataAsLanes += (size_t)laneCount * 8;
 ```
 
 ### llp64-1

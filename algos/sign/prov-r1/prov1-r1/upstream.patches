@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: prov-free-on-verify-failure
+why: LeakSanitizer: prov_expanded_verify allocates target and hashed_pkey (malloc) and returns -1 on the first mismatching row without freeing them, so every rejected signature leaks both buffers.
+why: Both are freed before the early return; they are not used after it and the return value is unchanged.
+file: upstream/prov1/prov.c
+count: 1
+find:             return -1;
+replace:             { PROV_FREE(target); PROV_FREE(hashed_pkey); return -1; }

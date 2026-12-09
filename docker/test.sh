@@ -11,6 +11,9 @@
 #   NEXTSSL_WASM=1        wasm32-unknown-unknown build + wasm32-wasip1 tests under wasmtime
 #   NEXTSSL_WASM_BUILD=1  the same builds (incl. wasip1 test binaries), nothing run (CI build stage)
 #   NEXTSSL_FFI_SWEEP=1   one round trip per registered algorithm through the C ABI (native, about 4 minutes)
+#   NEXTSSL_WASM_ALGOS=1  with NEXTSSL_WASM or NEXTSSL_WASM_BUILD: one wasm32-wasip1 module per registered algorithm
+#                         (tools/wasm_algos.py), each selftested in wasmtime; with NEXTSSL_WASM_OUT they go to
+#                         $NEXTSSL_WASM_OUT/algos with wasm-index.json and the JS loader nextssl.js
 #   NEXTSSL_ALL=1         all of the above (fuzz seconds default 60)
 set -euxo pipefail
 cd "$(dirname "$0")/.."
@@ -202,6 +205,20 @@ if [ "${NEXTSSL_WASM:-0}" = "1" ] || [ "${NEXTSSL_WASM_BUILD:-0}" = "1" ]; then
     # The test modules must also be valid wasm (a C declaration/definition mismatch links natively but not on
     # wasm); the test stage finds that only when it lists the tests under wasmtime (tools/wasm_validate.py).
     python3 tools/wasm_validate.py /tmp/wasm-artifacts.json || WASM_FAIL=1
+  fi
+  # Per-algorithm modules (release runs): built with the same flags and target directory as the wasip1
+  # tests above, so every algorithm library is reused and only the small module crates compile and link.
+  # The modules carry no debug info (llvm-strip), and every one must pass its selftest (wasm_algos.py check).
+  if [ "${NEXTSSL_WASM_ALGOS:-0}" = "1" ]; then
+    ALGOS_WS=/tmp/wasm-algos
+    ALGOS_OUT="${NEXTSSL_WASM_OUT:-/tmp/wasm-out}/algos"
+    python3 tools/wasm_algos.py gen "$ALGOS_WS" || WASM_FAIL=1
+    CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target}"       cargo build --target wasm32-wasip1 --manifest-path "$ALGOS_WS/Cargo.toml" --workspace --keep-going || WASM_FAIL=1
+    ALGOS_BIN="${CARGO_TARGET_DIR:-$PWD/target}/wasm32-wasip1/debug"
+    for f in "$ALGOS_BIN"/nsl_wasm_*.wasm; do
+      if [ -f "$f" ]; then llvm-strip --strip-debug "$f" || WASM_FAIL=1; fi
+    done
+    python3 tools/wasm_algos.py check "$ALGOS_WS" "$ALGOS_BIN" "$ALGOS_OUT" || WASM_FAIL=1
   fi
   if [ "$WASM_FAIL" != "0" ]; then echo "wasm: FAILED"; exit 1; fi
 fi

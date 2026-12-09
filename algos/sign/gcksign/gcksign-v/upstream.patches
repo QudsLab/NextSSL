@@ -14,3 +14,11 @@ file: upstream/GCKSign-V/sample.c
 count: 3
 find: t &= ((1L << _log_P) - 1);
 replace: t &= ((NEXTSSL_1L << _log_P) - 1);
+patch: gcksign-mont-ivt-unsigned-mul
+why: UBSan: mont_ivt multiplies two signed __int128 values whose product overflows (signed integer overflow); only the low 64 bits are kept.
+why: CI run 48361139648 asan layer, gcksign-ii poly.c:31 and gcksign-v.
+why: The multiply is done in unsigned __int128 (identical low 128 bits in two's complement) and the low 64 bits are converted back to int64_t as before, so outputs and KATs are unchanged.
+file: upstream/GCKSign-V/poly.c
+count: 1
+find: int64_t m = (in * (__int128_t)_MONT_QInvmodbeta);
+replace: int64_t m = (int64_t)((__uint128_t)in * (__uint128_t)(__int128_t)_MONT_QInvmodbeta);

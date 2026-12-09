@@ -33,7 +33,7 @@ why: upstream draws the secret key and nonce from unseeded libc rand() / GMP MT:
 file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
 count: 2
 find: mpz_urandomb(out, gmpRandState, ub);
-replace: if (ns_rlen > sizeof ns_rbuf || randombytes(ns_rbuf, ns_rlen) != 0) { mpz_set_ui(out, 0); return; } ns_rbuf[0] &= (unsigned char)(0xFF >> ((8 - ub % 8) % 8)); mpz_import(out, ns_rlen, 1, 1, 0, 0, ns_rbuf);
+replace: if (ns_rlen > sizeof ns_rbuf || randombytes(ns_rbuf, ns_rlen) != 0) { mpz_set_ui(out, 0); mpz_clears(lbound, ubound, NULL); return; } ns_rbuf[0] &= (unsigned char)(0xFF >> ((8 - ub % 8) % 8)); mpz_import(out, ns_rlen, 1, 1, 0, 0, ns_rbuf);
 
 patch: kaz-gmp-include-kaz_api-c
 why: the package ships its own copy of the real GMP header next to the sources; a quoted include finds it before the include path, so the build would link against system GMP. <gmp.h> resolves to the shared nextssl-bignum header (first on the include path); the shipped copy is removed.
@@ -55,3 +55,201 @@ file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/sign.c
 count: 1
 find: #include "gmp.h"
 replace: #include <gmp.h>
+patch: kaz-leaks-1
+why: kaz_api.c never releases what it allocates: every mpz_inits/mpz_init without clear, the primefactor/q/e arrays (reallocated in loops without free),
+why: the candidateX/l/b/binv arrays, and the byte buffers of KeyGen, SIGNATURE and VERIFICATION (LeakSanitizer: leaks via nextssl_ltm_mp_init <- calloc,
+why: KAZ_DS_MLOG/CRT/VERIFICATION/SIGNATURE/KeyGen). The patch adds ns_pf_new/ns_pf_del (an mpz array with its length in a header, so every array can be cleared and freed
+why: before it is reallocated and on every exit path, including the early returns of VERIFICATION and the "FAIL" returns of KAZ_DS_MLOG), clears each mpz and frees each buffer.
+why: The unused mpz `j` of KAZ_DS_MLOG (always shadowed by the loop counter) is dropped and tmp5 moves to function scope so one cleanup covers both branches.
+why: KAZ_DS_MLOG also fell off its end without a return value (undefined behaviour when the caller reads it); it now returns NULL, which the callers compare
+why: against "FAIL" exactly as the garbage value was compared before. The arithmetic and the order of operations are unchanged.
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: void KAZ_DS_OrderBase(mpz_t Modular,
+replace: static mpz_t *ns_pf_new(size_t bytes){ char *h=(char*)malloc(sizeof(mpz_t)+bytes); if(h==NULL) abort(); *(size_t*)h=bytes/sizeof(mpz_t); return (mpz_t*)(h+sizeof(mpz_t)); } static void ns_pf_del(mpz_t *p){ char *h; size_t i,n; if(p==NULL) return; h=(char*)p-sizeof(mpz_t); n=*(size_t*)h; for(i=0;i<n;i++) mpz_clear(p[i]); free(h); } void KAZ_DS_OrderBase(mpz_t Modular,
+patch: kaz-leaks-2
+why: part 2 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_t *pFactors=malloc(nFiModular*sizeof(mpz_t));
+replace: mpz_t *pFactors=ns_pf_new(nFiModular*sizeof(mpz_t));
+patch: kaz-leaks-3
+why: part 3 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_divexact(OrderBase, FiModular, G1);
+replace: mpz_divexact(OrderBase, FiModular, G1); mpz_clears(tmp, G1, NULL); ns_pf_del(pFactors); free(q); free(e); free(esimpan);
+patch: kaz-leaks-4
+why: part 4 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_t *b=malloc(nof*sizeof(mpz_t));
+replace: mpz_t *b=ns_pf_new(nof*sizeof(mpz_t));
+patch: kaz-leaks-5
+why: part 5 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_t *binv=malloc(nof*sizeof(mpz_t));
+replace: mpz_t *binv=ns_pf_new(nof*sizeof(mpz_t));
+patch: kaz-leaks-6
+why: part 6 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_set_ui(crt, 0);
+replace: mpz_set_ui(crt, 0); if(nof<=0){ mpz_clear(tmp); ns_pf_del(b); ns_pf_del(binv); }
+patch: kaz-leaks-7
+why: part 7 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_mod(crt, crt, ord);
+replace: mpz_mod(crt, crt, ord); if(i==nof-1){ mpz_clear(tmp); ns_pf_del(b); ns_pf_del(binv); }
+patch: kaz-leaks-8
+why: part 8 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: return i;
+replace: mpz_clears(inp, prod, NULL); return i;
+patch: kaz-leaks-9
+why: part 9 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_clear(inp);
+replace: mpz_clears(inp, prod, NULL);
+patch: kaz-leaks-10
+why: part 10 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_t tmp, tmp2, exp, G, H, j, delta, alpha, beta;
+replace: mpz_t tmp, tmp2, exp, G, H, delta, alpha, beta, tmp5;
+patch: kaz-leaks-11
+why: part 11 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_inits(tmp, tmp2, exp, G, H, j, delta, alpha, beta, NULL);
+replace: mpz_inits(tmp, tmp2, exp, G, H, delta, alpha, beta, tmp5, NULL);
+patch: kaz-leaks-12
+why: part 12 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_t tmp5;
+replace: /* tmp5 is declared with the other temporaries */
+patch: kaz-leaks-13
+why: part 13 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_init(tmp5);
+replace: ;
+patch: kaz-leaks-14
+why: part 14 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_t *candidateX=malloc(SAIZ*sizeof(mpz_t));
+replace: mpz_t *candidateX=ns_pf_new(SAIZ*sizeof(mpz_t));
+patch: kaz-leaks-15
+why: part 15 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_t *l=malloc(elist[i]*sizeof(mpz_t));
+replace: mpz_t *l=ns_pf_new(elist[i]*sizeof(mpz_t));
+patch: kaz-leaks-16
+why: part 16 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 2
+find: if(mpz_cmp(tmp3, beta)==0){
+replace: int ns_eq=(mpz_cmp(tmp3, beta)==0); mpz_clear(tmp3); if(ns_eq){
+patch: kaz-leaks-17
+why: part 17 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 2
+find: return "FAIL";
+replace: { mpz_clears(k, limits, tmp5, tmp, tmp2, exp, G, H, delta, alpha, beta, NULL); ns_pf_del(l); ns_pf_del(candidateX); return "FAIL"; }
+patch: kaz-leaks-18
+why: part 18 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_set(candidateX[i], k);
+replace: mpz_set(candidateX[i], k); mpz_clears(k, limits, NULL);
+patch: kaz-leaks-19
+why: part 19 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_set(l[kk], k);
+replace: mpz_set(l[kk], k); mpz_clears(k, limits, NULL);
+patch: kaz-leaks-20
+why: part 20 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_add(candidateX[i], candidateX[i], pwr);
+replace: mpz_add(candidateX[i], candidateX[i], pwr); mpz_clears(pwr, tmp4, tmp6, NULL);
+patch: kaz-leaks-21
+why: part 21 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_mod(candidateX[i], candidateX[i], pfactors[i]);
+replace: mpz_mod(candidateX[i], candidateX[i], pfactors[i]); ns_pf_del(l);
+patch: kaz-leaks-22
+why: part 22 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: KAZ_DS_CRT(ord, pfactors, candidateX, k, kaz_crt);
+replace: KAZ_DS_CRT(ord, pfactors, candidateX, k, kaz_crt); mpz_clears(tmp, tmp2, exp, G, H, delta, alpha, beta, tmp5, NULL); ns_pf_del(candidateX); return NULL;
+patch: kaz-leaks-23
+why: part 23 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 3
+find: mpz_t *primefactor=malloc(
+replace: mpz_t *primefactor=ns_pf_new(
+patch: kaz-leaks-24
+why: part 24 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 7
+find:  primefactor=malloc(
+replace:  ns_pf_del(primefactor); free(q); free(e); primefactor=ns_pf_new(
+patch: kaz-leaks-25
+why: part 25 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, ALPHA, V, v, z2, NULL);
+replace: ns_pf_del(primefactor); free(q); free(e); memset(ALPHABYTE, 0, ALPHASIZE); free(ALPHABYTE); free(VBYTE); mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, ALPHA, V, v, z2, NULL);
+patch: kaz-leaks-26
+why: part 26 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_invert(tmp, S2, PHI2N);//gmp_printf
+replace: ns_pf_del(primefactor); free(q); free(e); mpz_invert(tmp, S2, PHI2N);//gmp_printf
+patch: kaz-leaks-27
+why: part 27 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, ALPHA, V, hashValue, r, S0, S1, S2, z2, S2F, NULL);
+replace: memset(ALPHABYTE, 0, (size_t)(KAZ_DS_ALPHABYTES-ALPHASIZE)); free(ALPHABYTE); free(VBYTE); free(mSALT); free(SALTBYTE); mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, ALPHA, V, hashValue, r, S0, S1, S2, z2, S2F, NULL);
+patch: kaz-leaks-28
+why: part 28 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 2
+find: return -4; //REJECT SIGNATURE
+replace: mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, V, S1, S2, hashValue, S2F, v, GS1, GRGg, aF, NULL); mpz_clears(w0, w1, w2, y1, y2, SALT, NULL); ns_pf_del(primefactor); free(q); free(e); free(VBYTE); free(S1BYTE); free(S2BYTE); free(MBYTE); return -4; //REJECT SIGNATURE
+patch: kaz-leaks-29
+why: part 29 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: if(mpz_cmp_ui(tmp, 0)==0) return -2;
+replace: if(mpz_cmp_ui(tmp, 0)==0){ mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, V, S1, S2, hashValue, S2F, v, GS1, GRGg, aF, NULL); mpz_clears(w0, w1, w2, y1, y2, SALT, NULL); ns_pf_del(primefactor); free(q); free(e); free(VBYTE); free(S1BYTE); free(S2BYTE); free(MBYTE); return -2; }
+patch: kaz-leaks-30
+why: part 30 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: *mlen=len-KAZ_DS_SALTBYTES;
+replace: *mlen=len-KAZ_DS_SALTBYTES; mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, V, S1, S2, hashValue, S2F, v, GS1, GRGg, aF, NULL); mpz_clears(w0, w1, w2, y1, y2, SALT, NULL); ns_pf_del(primefactor); free(q); free(e); free(VBYTE);
+patch: kaz-leaks-31
+why: part 31 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 1
+find: //mpz_clears(y1, y2);
+replace: mpz_clears(N, PHIN, PHI2N, g, Gg, PHIGg, R, GR, tmp, V, S1, S2, hashValue, S2F, v, GS1, GRGg, aF, NULL); mpz_clears(w0, w1, w2, y1, y2, SALT, NULL); ns_pf_del(primefactor); free(q); free(e); free(VBYTE); free(S1BYTE); free(S2BYTE); free(MBYTE);
+patch: kaz-leaks-32
+why: part 32 of kaz-leaks, see above
+file: upstream/KAZ-SIGN/Reference_Implementation/kaz458/kaz_api.c
+count: 2
+find: }while((mpz_cmp(out, lbound) == -1) || (mpz_cmp(out, ubound) == 1));
+replace: }while((mpz_cmp(out, lbound) == -1) || (mpz_cmp(out, ubound) == 1)); mpz_clears(lbound, ubound, NULL);

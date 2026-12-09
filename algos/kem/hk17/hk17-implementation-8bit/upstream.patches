@@ -1,0 +1,15 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: hk17-free-private-key-polynomials-1
+why: LeakSanitizer: crypto_kem_keypair builds two private keys with buildPrivateKey(), whose polynomial is malloc'ed in obtainPolynomial(). The keypair frees only the HK17PrivateKey struct of aliceKey, never aliceKey->polynomial, and never bobKey or bobKey->polynomial.
+why: CI run 48361139648 asan layer, hk17-implementation-8bit/16bit obtainPolynomial.
+why: Both polynomials are copied into the public/secret key with memcpy before the frees, and aliceKey/bobKey are not used afterwards, so the produced keys are unchanged.
+file: upstream/HK17/Reference_Implementation/implementation-8bit/HK17_api.c
+count: 1
+find: free(aliceKey);
+replace: free(aliceKey->polynomial); free(aliceKey);
+patch: hk17-free-private-key-polynomials-2
+why: part 2 of hk17-free-private-key-polynomials, see above
+file: upstream/HK17/Reference_Implementation/implementation-8bit/HK17_api.c
+count: 1
+find: //rsk->h = bobKey->polynomial;
+replace: free(bobKey->polynomial); free(bobKey);

@@ -53,7 +53,9 @@ fi
 case "${1:-}" in
   final)
     missing=0
-    for p in linux-x64 linux-arm64 windows-x64 windows-arm64 macos-arm64 wasm; do
+    # Every registered algorithm ships: the main library per platform, the copyleft library per platform and
+    # the per-algorithm wasm modules (wasm-algos) together hold all of them.
+    for p in linux-x64 linux-arm64 windows-x64 windows-arm64 macos-arm64 wasm \n             linux-x64-copyleft linux-arm64-copyleft windows-x64-copyleft windows-arm64-copyleft macos-arm64-copyleft \n             wasm-algos; do
       f="dist/nextssl-${ver}-${p}.tar.gz"
       if [ ! -s "$f" ]; then echo "missing: $f" >&2; missing=1; continue; fi
       # List once, then search the list: `tar | grep -q` fails under pipefail when grep exits at the

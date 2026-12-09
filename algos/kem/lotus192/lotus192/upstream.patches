@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: lotus-sampler-unaligned-u32
+why: csprng_sample_byte reads the randomness pool through a (U32*) cast at a byte offset: misaligned load (UBSan).
+why: The patch reads the four bytes with memcpy (string.h is already included); the value is the same.
+file: upstream/ref/sampler.c
+count: 1
+find: ret = *((U32*)(randomness + (*idx >> 3)));
+replace: memcpy(&ret, randomness + (*idx >> 3), sizeof(ret));

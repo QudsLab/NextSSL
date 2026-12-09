@@ -469,6 +469,26 @@ jobs:
         if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         shell: bash
         run: bash tools/release_package.sh "${{ inputs.name }}"
+      # The 71 copyleft (GPL/LGPL) algorithms are never linked into the main library (docs/LICENSING.md). So
+      # that every registered algorithm ships, a second library with all of them (feature `everything`) is
+      # packaged on its own as nextssl-<version>-<platform>-copyleft, under the copyleft terms of what it holds.
+      # Only the registry, nextssl-ffi and the 71 crates compile again; the rest comes from the build above.
+      - name: Release build (copyleft library)
+        if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
+        shell: bash
+        run: NEXTSSL_C_CACHE="$RUNNER_TEMP/ccache-release" cargo build -p nextssl-ffi --release --locked --features everything
+      - name: Release count check (copyleft library)
+        if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
+        shell: bash
+        run: |
+          libs=$(ls target/release/libnextssl_ffi.so target/release/libnextssl_ffi.dylib target/release/nextssl_ffi.dll 2> /dev/null || true)
+          if [ -z "$libs" ]; then echo "release count check: no shared nextssl_ffi library" >&2; exit 1; fi
+          py=python3; command -v python3 > /dev/null || py=python
+          "$py" tools/release_count.py --features everything $libs
+      - name: Package (copyleft library)
+        if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
+        shell: bash
+        run: bash tools/release_package.sh "${{ inputs.name }}-copyleft"
       - uses: actions/upload-artifact@v7
         if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         with:

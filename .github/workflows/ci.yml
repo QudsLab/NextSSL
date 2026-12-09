@@ -440,6 +440,7 @@ jobs:
             -e NEXTSSL_SHARD="$SHARD" -e CARGO_INCREMENTAL -e CARGO_PROFILE_DEV_DEBUG \
             -e TESTRUN_DEADLINE=$(( DL * 60 )) \
             -v "$PWD/wasm-out:/wasm-out" -e NEXTSSL_WASM_OUT=/wasm-out \
+            -e NEXTSSL_WASM_ALGOS=${{ (needs.guard.outputs.release == 'true' && matrix.layer == 'wasm' && matrix.part == matrix.parts) && '1' || '0' }} \
             -e NEXTSSL_SKIP_BASE=1 -e ${{ matrix.env }} nextssl-toolchain bash docker/test.sh || RC=$?
           kill "$STOPPER" 2> /dev/null || true
           if [ -f "$STOPPED" ] && [ "$RC" = 137 ]; then RC=0; fi
@@ -463,13 +464,16 @@ jobs:
           name: test-report-${{ matrix.layer }}${{ matrix.part && format('-{0}', matrix.part) || '' }}
           path: test-report/
           if-no-files-found: warn
-      # The browser module built by the last wasm shard (docker/test.sh), packaged as is by the
-      # wasm package job below and published by the release job.
+      # The browser module and the per-algorithm modules (algos/: one per registered algorithm, wasm-index.json,
+      # the JS loader) built by the last wasm shard (docker/test.sh), packaged as is by the wasm package job
+      # below and published by the release job.
       - uses: actions/upload-artifact@v7
         if: ${{ matrix.layer == 'wasm' && matrix.part == matrix.parts && needs.guard.outputs.release == 'true' }}
         with:
           name: wasm-module
-          path: wasm-out/nextssl_wasm.wasm
+          path: |
+            wasm-out/nextssl_wasm.wasm
+            wasm-out/algos/
           if-no-files-found: error
       # ---- cache deltas (see platform.yml): whenever the run step ran, also failed or cancelled ----
       # The container wrote the caches as root.

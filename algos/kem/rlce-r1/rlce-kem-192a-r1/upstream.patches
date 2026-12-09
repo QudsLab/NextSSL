@@ -72,3 +72,44 @@ file: upstream/RLCE_KEM_192A/drbg.c
 count: 2
 find: (1ul << 48)
 replace: (1ull << 48)
+patch: rlce-free-keys-1
+why: LeakSanitizer: kem.c never frees the keys it builds. crypto_kem_keypair leaks RLCEsk and RLCEpk (RLCE_private_key_init, RLCE_public_key_init), crypto_kem_enc leaks the public key made by B2pk, crypto_kem_dec leaks the private key made by B2sk.
+why: Each key is released with the upstream RLCE_free_pk / RLCE_free_sk on every exit path of its function (including the early error returns after the key exists); return values and outputs are unchanged.
+file: upstream/RLCE_KEM_192A/kem.c
+count: 1
+find: ret=RLCE_key_setup((unsigned char *)randomness,para[19], nonce, 16, RLCEpk, RLCEsk);
+replace: ret=RLCE_key_setup((unsigned char *)randomness,para[19], nonce, 16, RLCEpk, RLCEsk); if (ret<0) { RLCE_free_pk(RLCEpk); RLCE_free_sk(RLCEsk); return ret; }
+patch: rlce-free-keys-2
+why: part 2 of rlce-free-keys, see above
+file: upstream/RLCE_KEM_192A/kem.c
+count: 1
+find: ret=sk2B(RLCEsk,sk,&sklen);
+replace: ret=sk2B(RLCEsk,sk,&sklen); RLCE_free_pk(RLCEpk); RLCE_free_sk(RLCEsk);
+patch: rlce-free-keys-3
+why: part 3 of rlce-free-keys, see above
+file: upstream/RLCE_KEM_192A/kem.c
+count: 1
+find: free(message);
+replace: free(message); RLCE_free_pk(RLCEpk);
+patch: rlce-free-keys-4
+why: part 4 of rlce-free-keys, see above
+file: upstream/RLCE_KEM_192A/kem.c
+count: 1
+find: ret=RLCE_decrypt((unsigned char *)ct,CRYPTO_CIPHERTEXTBYTES,RLCEsk,message,&mlen);
+replace: ret=RLCE_decrypt((unsigned char *)ct,CRYPTO_CIPHERTEXTBYTES,RLCEsk,message,&mlen); if (ret<0) { RLCE_free_sk(RLCEsk); return ret; }
+patch: rlce-free-keys-5
+why: part 5 of rlce-free-keys, see above
+file: upstream/RLCE_KEM_192A/kem.c
+count: 1
+find: memcpy(ss, message, CRYPTO_BYTES);
+replace: memcpy(ss, message, CRYPTO_BYTES); RLCE_free_sk(RLCEsk);
+patch: rlce-gf-addvec-unaligned
+why: GF_addvec XORs two field_t (16-bit) vectors 64 bits at a time through `(unsigned long long*)` casts; the vectors are
+why: plain uint16 arrays at any 2-byte offset, so the loads/stores are misaligned (UBSan `load of misaligned address ...
+why: for type 'unsigned long long'`, GaloisField.c:83, rlce-kem-192a-r1). The loop keeps its shape but reads and writes
+why: each 8-byte block with memcpy (rlce.h includes <string.h>). Same bytes, same overlap behaviour (each block is
+why: read before it is written).
+file: upstream/RLCE_KEM_192A/GaloisField.c
+count: 1
+find: for (i=0; i<size; i++) longvec3[i]= longvec2[i] ^ longvec1[i];
+replace: for (i=0; i<size; i++) { unsigned long long a_, b_; memcpy(&a_, longvec2+i, sizeof(a_)); memcpy(&b_, longvec1+i, sizeof(b_)); a_ ^= b_; memcpy(longvec3+i, &a_, sizeof(a_)); }

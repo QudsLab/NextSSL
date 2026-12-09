@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: artemia-free-padded-message
+why: LeakSanitizer: jhae_encrypt allocates the padded last block with padding_message() (calloc) and never frees it, so every call leaks.
+why: CI run 48361139648 asan layer, artemia128v1/128v12/256v1/256v12 padding_message.
+why: The buffer is freed after the final step, right where the local pointers m and mnext that point into it are cleared; it is not used afterwards, so tag and ciphertext are unchanged. (The AD padding buffer in the same file is a separate allocation, left untouched.)
+file: upstream/ref/jhae_encryption.c
+count: 1
+find: m = mnext = 0x0;
+replace: free(padded); m = mnext = 0x0;

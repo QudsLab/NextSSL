@@ -1,0 +1,10 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: antcrypt-rotr-zero
+why: ROTR(X,N) shifts left by 32-N; phs_upd_state calls it with N = i % 32, so N = 0 shifts a uint32_t by 32:
+why: undefined behaviour in C (UBSan `shift exponent 32 is too large`, CI run 48361139648). The patch masks both
+why: shift counts with 31; a rotation by 0 then returns X, the value a rotation by 0 means, and every other
+why: count is unchanged.
+file: upstream/phc.h
+count: 1
+find: #define ROTR(X,N)  (((X) >> (N)) | ((X) << (32-(N))))
+replace: #define ROTR(X,N)  (((X) >> ((N) & 31)) | ((X) << ((32-(N)) & 31)))

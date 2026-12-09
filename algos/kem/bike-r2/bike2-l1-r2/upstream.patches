@@ -68,3 +68,18 @@ file: upstream/bike/prf/sampling_portable.c
 count: 1
 find: mask &= (-1UL) + (wlist[j].used + 1U);
 replace: mask &= (-NEXTSSL_1UL) + (wlist[j].used + 1U);
+patch: bike-rand-pos-unaligned-1
+why: get_rand_mod_len loads and stores through `uint32_t *rand_pos`, which callers point into a byte buffer at an
+why: odd address: UBSan `store to misaligned address ... for type 'uint32_t'` (CI run 48361139648, bike1/2/3-l1-r2).
+why: The patch does the mask and the compare on a local copy moved with memcpy; the bytes written and the value
+why: compared are the same as before (low 32 bits of the masked value).
+file: upstream/bike/prf/sampling.c
+count: 1
+find: (*rand_pos) &= mask;
+replace: uint32_t rp_; memcpy(&rp_, rand_pos, sizeof(rp_)); rp_ &= mask; memcpy(rand_pos, &rp_, sizeof(rp_));
+patch: bike-rand-pos-unaligned-2
+why: part 2 of bike-rand-pos-unaligned, see above
+file: upstream/bike/prf/sampling.c
+count: 1
+find: if ((*rand_pos) < len)
+replace: if (rp_ < len)

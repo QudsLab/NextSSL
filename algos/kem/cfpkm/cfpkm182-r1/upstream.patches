@@ -62,3 +62,23 @@ file: upstream/ref/src/kem.c
 count: 32
 find: NS_LL_KEEP
 replace: long long
+patch: cfpkm-free-kem-buffers-1
+why: LeakSanitizer: crypto_kem_keypair, crypto_kem_enc and crypto_kem_dec malloc their working buffers (seed, the polynomial system with its QD/L arrays, secret and error vectors, evaluation results) and return without freeing any of them, so every call leaks.
+why: CI run 48361139648 asan layer, cfpkm128-r1 crypto_kem_keypair malloc (cfpkm182-r1 carries the same file).
+why: Each buffer is freed after its last use (the outputs pk, sk, ct, ss are written into caller memory before); the polynomial system is released with the file's own freealloc(). Nothing returned or used later is freed, so outputs and KATs are unchanged.
+file: upstream/ref/src/kem.c
+count: 1
+find: pack_pk(pk,b1,seed);
+replace: pack_pk(pk,b1,seed); freealloc(f1,M); free(f1); free(seed); free(sa); free(e1); free(b1);
+patch: cfpkm-free-kem-buffers-2
+why: part 2 of cfpkm-free-kem-buffers, see above
+file: upstream/ref/src/kem.c
+count: 1
+find: pack_ct(ct, b2, c);
+replace: pack_ct(ct, b2, c); freealloc(f2,M); free(f2); free(b1); free(seed); free(seed1); free(sb); free(e2); free(e3); free(b2); free(b3); free(c);
+patch: cfpkm-free-kem-buffers-3
+why: part 3 of cfpkm-free-kem-buffers, see above
+file: upstream/ref/src/kem.c
+count: 1
+find: kem_rec(ss, w, c);
+replace: kem_rec(ss, w, c); freealloc(f,M); free(f); free(sa); free(seed); free(b2); free(c); free(w);

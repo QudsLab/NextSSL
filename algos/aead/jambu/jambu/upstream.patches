@@ -1,0 +1,131 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: jambu-unaligned-word-access-1
+why: jambu's encrypt.c reads and writes 32-bit words through `(unsigned int *)` casts of byte pointers (iv, adblock,
+why: plaintext/ciphertext blocks, c+msglen, 8-byte tag/pad arrays): the addresses are only byte-aligned, UBSan
+why: `store to misaligned address ... for type 'unsigned int'` (CI run 48361139648, jambu). The patch routes every
+why: such access through two one-line helpers jl_/js_ (memcpy of 4 bytes) defined before first use, with the same
+why: byte offsets as the old [0]/[1] indexes (+0 / +4). Host byte order is unchanged, so every value is identical.
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: static inline void jambu_initialization(
+replace: static inline unsigned int jl_(const void *p) { unsigned int v; memcpy(&v, p, sizeof(v)); return v; } static inline void js_(void *p, unsigned int v) { memcpy(p, &v, sizeof(v)); } static inline void jambu_initialization(
+patch: jambu-unaligned-word-access-2
+why: part 2 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)iv)[0]
+replace: jl_(iv)
+patch: jambu-unaligned-word-access-3
+why: part 3 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)iv)[1]
+replace: jl_(iv + 4)
+patch: jambu-unaligned-word-access-4
+why: part 4 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)(c+msglen))[0] = stateS[0] ^ stateS[2] ^ stateR[0];
+replace: js_(c+msglen, stateS[0] ^ stateS[2] ^ stateR[0]);
+patch: jambu-unaligned-word-access-5
+why: part 5 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)t)[0] = stateS[0] ^ stateS[2] ^ stateR[0];
+replace: js_(t, stateS[0] ^ stateS[2] ^ stateR[0]);
+patch: jambu-unaligned-word-access-6
+why: part 6 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: stateS[2] ^= ((unsigned int *)adblock)[0];
+replace: stateS[2] ^= jl_(adblock);
+patch: jambu-unaligned-word-access-7
+why: part 7 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 3
+find: stateS[2] ^= ((unsigned int *)p)[0];
+replace: stateS[2] ^= jl_(p);
+patch: jambu-unaligned-word-access-8
+why: part 8 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 2
+find: stateS[2] ^= ((unsigned int *)plaintextblk)[0];
+replace: stateS[2] ^= jl_(plaintextblk);
+patch: jambu-unaligned-word-access-9
+why: part 9 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)ciphertextblk)[0] = stateS[0] ^ ((unsigned int *)plaintextblk)[0];
+replace: js_(ciphertextblk, stateS[0] ^ jl_(plaintextblk));
+patch: jambu-unaligned-word-access-10
+why: part 10 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)ciphertextblk)[0] = stateS[0] ^ ((unsigned int *)p)[0];
+replace: js_(ciphertextblk, stateS[0] ^ jl_(p));
+patch: jambu-unaligned-word-access-11
+why: part 11 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)plaintextblk)[0] = stateS[0] ^ ((unsigned int *)ciphertextblk)[0];
+replace: js_(plaintextblk, stateS[0] ^ jl_(ciphertextblk));
+patch: jambu-unaligned-word-access-12
+why: part 12 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)p)[0] = stateS[0] ^ ((unsigned int *)ciphertextblk)[0];
+replace: js_(p, stateS[0] ^ jl_(ciphertextblk));
+patch: jambu-unaligned-word-access-13
+why: part 13 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)(c+msglen))[1] = stateS[1] ^ stateS[3] ^ stateR[1];
+replace: js_(c+msglen + 4, stateS[1] ^ stateS[3] ^ stateR[1]);
+patch: jambu-unaligned-word-access-14
+why: part 14 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)t)[1] = stateS[1] ^ stateS[3] ^ stateR[1];
+replace: js_(t + 4, stateS[1] ^ stateS[3] ^ stateR[1]);
+patch: jambu-unaligned-word-access-15
+why: part 15 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: stateS[3] ^= ((unsigned int *)adblock)[1];
+replace: stateS[3] ^= jl_(adblock + 4);
+patch: jambu-unaligned-word-access-16
+why: part 16 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 3
+find: stateS[3] ^= ((unsigned int *)p)[1];
+replace: stateS[3] ^= jl_(p + 4);
+patch: jambu-unaligned-word-access-17
+why: part 17 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 2
+find: stateS[3] ^= ((unsigned int *)plaintextblk)[1];
+replace: stateS[3] ^= jl_(plaintextblk + 4);
+patch: jambu-unaligned-word-access-18
+why: part 18 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)ciphertextblk)[1] = stateS[1] ^ ((unsigned int *)plaintextblk)[1];
+replace: js_(ciphertextblk + 4, stateS[1] ^ jl_(plaintextblk + 4));
+patch: jambu-unaligned-word-access-19
+why: part 19 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)ciphertextblk)[1] = stateS[1] ^ ((unsigned int *)p)[1];
+replace: js_(ciphertextblk + 4, stateS[1] ^ jl_(p + 4));
+patch: jambu-unaligned-word-access-20
+why: part 20 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)plaintextblk)[1] = stateS[1] ^ ((unsigned int *)ciphertextblk)[1];
+replace: js_(plaintextblk + 4, stateS[1] ^ jl_(ciphertextblk + 4));
+patch: jambu-unaligned-word-access-21
+why: part 21 of jambu-unaligned-word-access, see above
+file: upstream/jambuaes128v2/encrypt.c
+count: 1
+find: ((unsigned int *)p)[1] = stateS[1] ^ ((unsigned int *)ciphertextblk)[1];
+replace: js_(p + 4, stateS[1] ^ jl_(ciphertextblk + 4));

@@ -57,3 +57,62 @@ file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/
 count: 1
 find: for(int i = 0; i < PARAM_M; i++) signature0[i] %= PARAM_Q;
 replace: for(int i = 0; i < PARAM_M; i++) { signature0[i] %= PARAM_Q; if (signature0[i] > PARAM_Q / 2) signature0[i] -= PARAM_Q; else if (signature0[i] < -(PARAM_Q / 2)) signature0[i] += PARAM_Q; }
+patch: hufu-normaldist-unaligned-load-1
+why: sample_gauss_sigma76 reads 8 bytes through `(uint64_t *)rand` and `(uint64_t *)(&rand[2])`; rand is a byte
+why: buffer, so the second pointer is only 2-byte aligned (UBSan `load of misaligned address ... for type
+why: 'const uint64_t'`, CI run 48361139648, hufu). The patch builds the two words from bytes in little-endian
+why: order: the first word's low 16 bits are rand[0..1] and the second word's low 48 bits are rand[2..7], which
+why: are the only bits the code uses (both are masked right after). Values are unchanged on the little-endian
+why: hosts the code already assumed. No <string.h> is included there, hence no memcpy.
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/normaldist.c
+count: 1
+find: const uint64_t *rand_gauss16_ptr = (uint64_t *)rand,
+replace: const uint64_t rand_gauss16_w = (uint64_t)rand[0] | ((uint64_t)rand[1] << 8),
+patch: hufu-normaldist-unaligned-load-2
+why: part 2 of hufu-normaldist-unaligned-load, see above
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/normaldist.c
+count: 1
+find: *rand_rej_ptr = (uint64_t *)(&rand[2]);
+replace: rand_rej_w = (uint64_t)rand[2] | ((uint64_t)rand[3] << 8) | ((uint64_t)rand[4] << 16) | ((uint64_t)rand[5] << 24) | ((uint64_t)rand[6] << 32) | ((uint64_t)rand[7] << 40);
+patch: hufu-normaldist-unaligned-load-3
+why: part 3 of hufu-normaldist-unaligned-load, see above
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/normaldist.c
+count: 1
+find: (*rand_gauss16_ptr) &
+replace: rand_gauss16_w &
+patch: hufu-normaldist-unaligned-load-4
+why: part 4 of hufu-normaldist-unaligned-load, see above
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/normaldist/normaldist.c
+count: 1
+find: (*rand_rej_ptr) &
+replace: rand_rej_w &
+patch: hufu-int32-matrix-wrap-1
+why: mat_mul accumulates `C += A*B` in int32_t; the sums exceed the type (UBSan `signed integer overflow: -1973736497 +
+why: -234888550 cannot be represented in type 'int32_t'`, util.c:71, hufu). The code relies on two's-complement
+why: wrap-around (the results are reduced mod q later). The patch keeps the loop and the store pattern but does each
+why: multiply-add in uint32_t and converts back, giving the same bits without signed-overflow UB. The new body
+why: ends in `return;` right after the signature line; the original loops below it stay as unreachable code, because
+why: the old line is identical in the double-valued real_mat_mul and cannot be patched on its own.
+why: mat_add, mat_sub and mat_neg get the same treatment (same wrap-around semantics, -INT32_MIN included).
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/util.c
+count: 1
+find: void mat_mul(int32_t * C, const int32_t * A, const int32_t * B, int l1, int l2, int l3){
+replace: void mat_mul(int32_t * C, const int32_t * A, const int32_t * B, int l1, int l2, int l3){ for(int i = 0 ; i < l1 ; ++i) for(int j = 0 ; j < l3 ; ++j){ mat_element(C, l3, i, j) = 0; for(int k = 0 ; k < l2 ; ++k) mat_element(C, l3, i, j) = (int32_t)((uint32_t)mat_element(C, l3, i, j) + (uint32_t)mat_element(A, l2, i, k) * (uint32_t)mat_element(B, l3, k, j)); } return;
+patch: hufu-int32-matrix-wrap-2
+why: part 2 of hufu-int32-matrix-wrap, see above
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/util.c
+count: 1
+find: void mat_add(int32_t * C, const int32_t * A, const int32_t * B, int row, int col){
+replace: void mat_add(int32_t * C, const int32_t * A, const int32_t * B, int row, int col){ for(int i = 0 ; i < row ; ++i) for(int j = 0 ; j < col ; ++j) mat_element(C, col, i, j) = (int32_t)((uint32_t)mat_element(A, col, i, j) + (uint32_t)mat_element(B, col, i, j)); return;
+patch: hufu-int32-matrix-wrap-3
+why: part 3 of hufu-int32-matrix-wrap, see above
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/util.c
+count: 1
+find: mat_element(C, col, i, j) = mat_element(A, col, i, j) - mat_element(B, col, i, j);
+replace: mat_element(C, col, i, j) = (int32_t)((uint32_t)mat_element(A, col, i, j) - (uint32_t)mat_element(B, col, i, j));
+patch: hufu-int32-matrix-wrap-4
+why: part 4 of hufu-int32-matrix-wrap, see above
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/util.c
+count: 1
+find: mat_element(A, col, i, j) = -mat_element(A, col, i, j);
+replace: mat_element(A, col, i, j) = (int32_t)(0u - (uint32_t)mat_element(A, col, i, j));

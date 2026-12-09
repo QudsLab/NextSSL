@@ -1,0 +1,31 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: mceliece-controlbits-unsigned-shift-1
+why: controlbits.c packs two 16-bit values into one int32 with `x << 16` on int32 values that already
+why: hold a packed pair, so the shift overflows int: undefined behaviour in C (UBSan `left shift of 67763 by
+why: 16 places cannot be represented in type 'int32'`, CI run 48361139648). The patch shifts the same bits as
+why: uint32_t and converts back to int32 (the two's complement value the code relies on, as on every target
+why: we build), so the packed values and the sort order are unchanged.
+file: upstream/ref/controlbits.c
+count: 5
+find: (A[x]<<16)
+replace: (int32)((uint32_t)A[x]<<16)
+patch: mceliece-controlbits-unsigned-shift-2
+why: part 2 of mceliece-controlbits-unsigned-shift, see above
+file: upstream/ref/controlbits.c
+count: 1
+find: (B[x]<<16)
+replace: (int32)((uint32_t)B[x]<<16)
+patch: mceliece-controlbits-unsigned-shift-3
+why: part 3 of mceliece-controlbits-unsigned-shift, see above
+file: upstream/ref/controlbits.c
+count: 1
+find: ((B[x]&~0x3ff)<<6)
+replace: ((int32)((uint32_t)(B[x]&~0x3ff)<<6))
+patch: mceliece-controlbits-unsigned-shift-x1
+why: Second site of mceliece-controlbits-unsigned-shift: `B[x+1] = (A[x+1]<<16)|Fx1;` shifts a packed int32
+why: pair left by 16 and overflows int (UBSan `left shift of 66955 by 16 places cannot be represented in type
+why: 'int32'` at controlbits.c:121, local asan layer 2026-12-10). Same fix: shift as uint32_t, convert back.
+file: upstream/ref/controlbits.c
+count: 1
+find: (A[x+1]<<16)
+replace: (int32)((uint32_t)A[x+1]<<16)

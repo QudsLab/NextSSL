@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: qruov-verify-final-msg-ctx
+why: LeakSanitizer: QRUOV_Verify opens msg_ctx with Fql_srandom_init (MGF_init allocates an EVP_MD_CTX via EVP_MD_CTX_new, i.e. nextssl_ossl_CRYPTO_zalloc) and never calls Fq_random_final, so every verification leaks the digest context. QRUOV_Sign already finalises its contexts.
+why: msg_ctx is finalised right after the last Fq_random(msg_ctx) draw; it is not used afterwards and the result is unchanged.
+file: upstream/ref/qruov.c
+count: 1
+find: for(int i=0; i<m; i++) msg[i] = Fq_random(msg_ctx) ;
+replace: for(int i=0; i<m; i++) msg[i] = Fq_random(msg_ctx) ; Fq_random_final(msg_ctx) ;

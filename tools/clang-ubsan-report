@@ -12,6 +12,10 @@ for a in "$@"; do [ "$a" = "-fsanitize-trap=undefined" ] || args+=("$a"); done
 # says where each UB or memory error is (CI 48201718144 frames had only the binary path).
 # tools/clang++-ubsan-report sets NEXTSSL_UBSAN_CXX=1 for C++ upstreams (CXX), which otherwise kept
 # -fsanitize-trap=undefined and died with a bare SIGILL (grindahl-256 in that run).
+# The vptr check needs the C++ UBSan runtime (__ubsan_vptr_type_cache), which the Rust ASan runtime does not
+# carry, so C++ objects compiled in recover mode failed to link (Crypto++ crates: 3way, cham, bcrypt-pbkdf, local
+# asan layer 2026-12-10). With trapping it never needed the runtime; now it is left out for C++ only.
 cc=clang
-[ "${NEXTSSL_UBSAN_CXX:-0}" = 1 ] && cc=clang++
-exec "$cc" "${args[@]}" -fsanitize-recover=address,undefined -gline-tables-only -fno-omit-frame-pointer
+extra=()
+if [ "${NEXTSSL_UBSAN_CXX:-0}" = 1 ]; then cc=clang++; extra=(-fno-sanitize=vptr); fi
+exec "$cc" "${args[@]}" -fsanitize-recover=address,undefined -gline-tables-only -fno-omit-frame-pointer "${extra[@]}"

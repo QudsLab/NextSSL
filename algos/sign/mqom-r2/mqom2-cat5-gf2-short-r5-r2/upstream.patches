@@ -1,0 +1,23 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: xkcp-opt64-unaligned-absorb-1
+why: XKCP's FastLoop_Absorb reads the input through `(uint64_t*)data`; callers pass byte buffers at any
+why: offset, so the 64-bit loads are misaligned: undefined behaviour in C (UBSan `load of misaligned address`,
+why: CI run 48361139648, faest*/mqom2*). The patch keeps a byte pointer and copies each block of laneCount
+why: lanes into an aligned local array with memcpy before addInput; the bytes and so every computed value are
+why: unchanged, and the input pointer advances by the same laneCount*8 bytes.
+file: upstream/mqom2_cat5_gf2_short_r5/sha3/opt64/KeccakP-1600-opt64.c
+count: 2
+find: uint64_t *inDataAsLanes = (uint64_t*)data;
+replace: const unsigned char *inDataAsLanes = (const unsigned char *)data;
+patch: xkcp-opt64-unaligned-absorb-2
+why: part 2 of xkcp-opt64-unaligned-absorb, see above
+file: upstream/mqom2_cat5_gf2_short_r5/sha3/opt64/KeccakP-1600-opt64.c
+count: 2
+find: addInput(A, inDataAsLanes, laneCount)
+replace: { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+patch: xkcp-opt64-unaligned-absorb-3
+why: part 3 of xkcp-opt64-unaligned-absorb, see above
+file: upstream/mqom2_cat5_gf2_short_r5/sha3/opt64/KeccakP-1600-opt64.c
+count: 2
+find: inDataAsLanes += laneCount;
+replace: inDataAsLanes += (size_t)laneCount * 8;
