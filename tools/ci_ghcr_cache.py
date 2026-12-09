@@ -710,22 +710,54 @@ def cmd_mtimes_restore(a):
         return 0
     files = tracked(a.root)
     same = changed = 0
+    restored = {}  # path -> restored mtime (ns)
+    dirty = set()  # paths changed, gone or new: their directories keep the checkout time
     with open(man, encoding='utf-8', errors='surrogateescape') as f:
         for line in f:
             blob, ns, path = line.rstrip('\n').split(' ', 2)
             if files.get(path) != blob:
                 changed += 1
+                dirty.add(path)
                 continue
             p = os.path.join(a.root, path)
             try:
                 st = os.stat(p)
                 os.utime(p, ns=(st.st_atime_ns, int(ns)))
+                restored[path] = int(ns)
                 same += 1
             except OSError:
                 changed += 1
+                dirty.add(path)
+    dirty.update(p for p in files if p not in restored)
     new = len(files) - same - changed
     log(f'{same} unchanged files got their build-time mtime back; {changed} changed or gone, '
         f'{max(new, 0)} new keep the checkout time (sum {same + changed + max(new, 0)})')
+    # Directories: a checkout gives every directory the checkout time, and cargo's rerun-if-changed on a
+    # directory (upstream/, compat/ in 2877 build.rs) takes the newest mtime of every entry below it,
+    # directories included. So every C algorithm was rebuilt in every run (CI 48316432811: wasm, miri and
+    # symbols compiled the same algorithms as the run before, alphabetically, until the deadline). Each
+    # directory gets the newest restored mtime below it; one that holds a changed, gone or new file (at any
+    # depth) keeps the checkout time, so a real change still reruns the build script.
+    def parents(path):
+        d = os.path.dirname(path)
+        while d:
+            yield d
+            d = os.path.dirname(d)
+    keep = {d for p in dirty for d in parents(p)}
+    newest = {}
+    for path, ns in restored.items():
+        for d in parents(path):
+            if d not in keep and newest.get(d, -1) < ns:
+                newest[d] = ns
+    dirs = 0
+    for d, ns in newest.items():
+        try:
+            st = os.stat(os.path.join(a.root, d))
+            os.utime(os.path.join(a.root, d), ns=(st.st_atime_ns, ns))
+            dirs += 1
+        except OSError:
+            pass
+    log(f'{dirs} directories got the newest mtime below them; {len(keep)} with a change keep the checkout time')
     return 0
 
 

@@ -19,3 +19,14 @@ file: upstream/submission/Reference_Implementation/kem/nts_kem_13_136/bits.h
 count: 1
 find: #elif ULONG_MAX == 0xffffffffffffffffUL
 replace: #elif ULONG_MAX == 0xffffffffffffffffUL || defined(_WIN64)
+patch: nts-kem-ff-create-no-argument
+why: ff.c defines `FF2m* ff_create()` with no parameters (it reads the field degree from the compile-time
+why: parameters), and ff.h declares it without a prototype, but nts_kem.c calls `ff_create(priv->m)`. Native
+why: ABIs drop the extra argument; on wasm the call and the definition have different function types and the
+why: linked test module is invalid ("type mismatch: values remaining on stack at end of block" in
+why: nts_kem_init_from_private_key, CI run 48316432811). The patch calls it as it is defined; the argument was
+why: never read, so the code computes exactly the same.
+file: upstream/submission/Reference_Implementation/kem/nts_kem_13_136/nts_kem.c
+count: 2
+find: ff_create(priv->m)
+replace: ff_create()

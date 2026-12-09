@@ -107,6 +107,21 @@ def kill_tree(p):
         subprocess.run(['taskkill', '/T', '/F', '/PID', str(p.pid)], capture_output=True)
 
 
+# Workspace-wide feature unification for every `cargo build -p ...` batch. Without it a dependency gets
+# the features of the packages selected in that batch, so every new batch (the result cache selects a
+# different set each run) builds nextssl-core, RustCrypto and every algorithm on top of them again under
+# new hashes: CI run 48316432811 compiled the same 2359 crates as run 48201718144 and never got warm
+# (wasm 1/2 stopped at the deadline, 0 tests run). With it every selection uses the features of the whole
+# workspace, the same as `cargo build --workspace` (the fast test and the release), so each crate is built
+# once. Stable cargo 1.99 has the setting only behind -Zfeature-unification; the channel override below
+# unlocks it for cargo alone (rustc and build scripts do not read it, so no nightly feature reaches
+# rustc). If a cargo release drops the override, cargo prints "ignoring `resolver.feature-unification`"
+# and build() fails the run (no silent fallback to rebuilds).
+SAME_FEATURES_ENV = {'__CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS': 'nightly',
+                     'CARGO_UNSTABLE_FEATURE_UNIFICATION': 'true',
+                     'CARGO_RESOLVER_FEATURE_UNIFICATION': 'workspace'}
+
+
 def build(cargo, args, log, timings, extra_env=None, deadline=None):
     """Returns (rc, binaries, errors, stopped); stopped = killed at the deadline (time.time() value)."""
     cmd = shlex.split(cargo) + ['build', '--tests', '--keep-going', '--message-format=json-render-diagnostics']
@@ -116,7 +131,7 @@ def build(cargo, args, log, timings, extra_env=None, deadline=None):
     shown = ' '.join(cmd)
     print('[testrun] build:', shown if len(shown) < 600 else shown[:600] + f' … ({len(args)} arguments)', flush=True)
     log.write('### build: ' + shown + '\n')
-    env = dict(os.environ, CARGO_TERM_COLOR='never', **(extra_env or {}))
+    env = dict(os.environ, CARGO_TERM_COLOR='never', **SAME_FEATURES_ENV, **(extra_env or {}))
     kw = {'start_new_session': True} if os.name == 'posix' else {}
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, **kw)
     stopped = [False]
@@ -166,6 +181,9 @@ def build(cargo, args, log, timings, extra_env=None, deadline=None):
             errors.setdefault(pkg_name(msg['package_id']), []).append(('compile', first))
     rc = p.wait()
     t.join()
+    if any('ignoring `resolver.feature-unification`' in x for x in stderr_lines):
+        sys.exit('[testrun] cargo ignored resolver.feature-unification (see SAME_FEATURES_ENV): every batch '
+                 'would rebuild the shared crates under new hashes; fix the cargo setting first')
     for line in stderr_lines:
         log.write(line + '\n')
         m = COULD_NOT.match(line) or BUILD_SCRIPT.match(line)

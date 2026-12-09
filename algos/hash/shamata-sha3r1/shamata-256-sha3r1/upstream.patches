@@ -1,0 +1,12 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: shamata-count-shift-in-range
+why: Final() writes the 128-bit big-endian message block count into RData with
+why: `processedmessageblockcount >> (120 - 8*i)`, but the count is a 64-bit DataLength: for i < 8 the shift is
+why: 64..120 bits, undefined in C. GCC on x86 happened to give the intended 0 (high bytes of a 128-bit count);
+why: clang may fold the poison to anything, and the Linux registry replay got a wrong digest for the empty
+why: message (CI run 48316432811, shamata-224 shortmsg-len0). The patch writes 0 for those 8 bytes, the value
+why: the 128-bit count has there; the low 8 bytes are computed as before.
+file: upstream/SHAMATA/Reference Implementation/ShamataReference.c
+count: 1
+find: RData[i]=(processedmessageblockcount>>(120-8*(i%16)));
+replace: RData[i]=(i%16) < 8 ? 0 : (BitSequence)(processedmessageblockcount>>(120-8*(i%16)));

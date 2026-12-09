@@ -197,7 +197,11 @@ if [ "${NEXTSSL_WASM:-0}" = "1" ] || [ "${NEXTSSL_WASM_BUILD:-0}" = "1" ]; then
       || WASM_FAIL=1
   else
     cargo build --tests --target wasm32-wasip1 --workspace --exclude xtask --exclude nextssl-wasm --keep-going \
+      --message-format=json-render-diagnostics > /tmp/wasm-artifacts.json \
       || WASM_FAIL=1
+    # The test modules must also be valid wasm (a C declaration/definition mismatch links natively but not on
+    # wasm); the test stage finds that only when it lists the tests under wasmtime (tools/wasm_validate.py).
+    python3 tools/wasm_validate.py /tmp/wasm-artifacts.json || WASM_FAIL=1
   fi
   if [ "$WASM_FAIL" != "0" ]; then echo "wasm: FAILED"; exit 1; fi
 fi

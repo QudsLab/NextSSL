@@ -423,7 +423,11 @@ jobs:
           # The image's /src minus what .dockerignore leaves out of it (empty in-memory directories over
           # them), so the layer keys (tools/layer_cache.py) see the same files as before.
           SRC="-v $PWD:/src --tmpfs /src/algos_parked --tmpfs /src/algos_untrusted --tmpfs /src/.git"
-          ( sleep $(( (DL + 2) * 60 )); echo "::warning::container stopped at $(( DL + 2 )) min"; docker stop -t 10 nsl-run > /dev/null 2>&1 ) &
+          # A stop by this limit is the planned end of a batch (like testrun's deadline: the build directory
+          # is stored below and the next run continues), so it is a warning, not a failure. Any other
+          # non-zero exit of the container still fails the job.
+          STOPPED="$RUNNER_TEMP/stopped-at-limit"; rm -f "$STOPPED"
+          ( sleep $(( (DL + 2) * 60 )); touch "$STOPPED"; echo "::warning::container stopped at $(( DL + 2 )) min: what finished is stored, the next run continues"; docker stop -t 10 nsl-run > /dev/null 2>&1 ) &
           STOPPER=$!
           RC=0
           python3 tools/ci_test_report.py --out test-report -- \
@@ -438,6 +442,7 @@ jobs:
             -v "$PWD/wasm-out:/wasm-out" -e NEXTSSL_WASM_OUT=/wasm-out \
             -e NEXTSSL_SKIP_BASE=1 -e ${{ matrix.env }} nextssl-toolchain bash docker/test.sh || RC=$?
           kill "$STOPPER" 2> /dev/null || true
+          if [ -f "$STOPPED" ] && [ "$RC" = 137 ]; then RC=0; fi
           exit "$RC"
       # Whenever the run step ran (also failed or cancelled), pushes to main and manual runs.
       - name: Store the build directory (ghcr)

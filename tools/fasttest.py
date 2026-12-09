@@ -195,7 +195,20 @@ def jobs_of(t):
 
 
 OOM = 'signal: 9 (SIGKILL)'
+# rust-lld prints OOM; gcc's collect2 prints 'ld terminated with signal 9 [Killed]' (linux gate, 2026-12-09)
+# a killed rustc prints 'signal: 9, SIGKILL'; a killed cargo leaves 'Killed' and exit 137 (linux gate, 2026-12-09)
+OOM_MARKS = (OOM, 'terminated with signal 9', 'SIGKILL', '__EXIT__ 137')
+
+
+def oom_in(text):
+    return any(m in text for m in OOM_MARKS)
+
 LOW_JOBS = 2
+# Targets whose LOW_JOBS retry was OOM-killed too: a workspace-wide link (registry, root, compose, nextssl link
+# every algorithm) needs more than the target's share. After the parallel stage they are built again, one at a
+# time, with the whole --mem-gb budget (the total stays within the budget; their compiles are cached, so only
+# the links run). 2026-12-09: the linux and wasm shares failed the gate on exactly these links.
+SOLO = []
 
 # Owner rule: no run longer than 40 minutes. The deadline is enforced here (a watchdog stops this run's
 # containers, the run reports it and cleans up) and inside every container (`timeout`), never by an outside
@@ -358,7 +371,7 @@ def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE, extra=()):
             lines.append(line)
             lf.write(line)
             lf.flush()
-            if jobs is None and not oom and OOM in line:
+            if jobs is None and not oom and oom_in(line):
                 oom = True
                 print(f'  {t}: a linker hit the {gb} GB cap ({OOM}); stopping {name} now', flush=True)
                 subprocess.run(['docker', 'stop', '-t', '2', name], capture_output=True)
@@ -377,10 +390,12 @@ def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE, extra=()):
     if time.time() >= DEADLINE:
         DEADLINE_HIT.append(t)
         return out + f'\n[fasttest] {t}: run deadline reached ({DEADLINE_MIN} min); container stopped\n__EXIT__ 124\n'
-    if jobs is None and OOM in out:
+    if jobs is None and oom_in(out):
         print(f'  {t}: a linker hit the {gb} GB cap ({OOM}); re-running with {LOW_JOBS} jobs', flush=True)
-        return (f'[fasttest] first run: a linker hit the {gb} GB memory cap; re-run with {LOW_JOBS} jobs\n'
-                + in_docker(cmd, vol, files, t, LOW_JOBS, image, extra))
+        retry = in_docker(cmd, vol, files, t, LOW_JOBS, image, extra)
+        if oom_in(retry) and t not in SOLO and t in BUDGET:
+            SOLO.append(t)
+        return f'[fasttest] first run: a linker hit the {gb} GB memory cap; re-run with {LOW_JOBS} jobs\n' + retry
     return out
 
 
@@ -599,8 +614,16 @@ def main():
 
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(len(targets)) as pool:
-        for rows in pool.map(build, targets):
-            summary += rows
+        per = dict(zip(targets, pool.map(build, targets)))
+    for t in list(SOLO):
+        # see SOLO: the parallel stage is over, so this target alone may use the whole budget
+        if time.time() >= DEADLINE:
+            break
+        BUDGET[t] = a.mem_gb
+        print(f'  {t}: links need more than its share; building it again alone with {a.mem_gb} GB', flush=True)
+        per[t] = build(t)
+    for t in targets:
+        summary += per[t]
 
     if summary:
         (out / 'fasttest-summary.txt').write_text('\n'.join(summary) + '\n')

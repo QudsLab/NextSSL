@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1230 distinct, in 735 crates)
+## 1. Patches (1234 distinct, in 740 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -3633,6 +3633,19 @@ compat/pre.h (force-included) redefines `long` as `int` so that the historic 32-
 ```diff
 - unsigned long long MessBitLen = 0;
 + uint64_t MessBitLen = 0;
+```
+
+### shamata-count-shift-in-range
+
+Crates: shamata-224-sha3r1, shamata-256-sha3r1, shamata-384-sha3r1, shamata-512-sha3r1
+
+File: `upstream/*/Reference Implementation/ShamataReference.c` (1 occurrence(s))
+
+Final() writes the 128-bit big-endian message block count into RData with `processedmessageblockcount >> (120 - 8*i)`, but the count is a 64-bit DataLength: for i < 8 the shift is 64..120 bits, undefined in C. GCC on x86 happened to give the intended 0 (high bytes of a 128-bit count); clang may fold the poison to anything, and the Linux registry replay got a wrong digest for the empty message (CI run 48316432811, shamata-224 shortmsg-len0). The patch writes 0 for those 8 bytes, the value the 128-bit count has there; the low 8 bytes are computed as before.
+
+```diff
+- RData[i]=(processedmessageblockcount>>(120-8*(i%16)));
++ RData[i]=(i%16) < 8 ? 0 : (BitSequence)(processedmessageblockcount>>(120-8*(i%16)));
 ```
 
 ### simd-keep-allocations
@@ -10356,6 +10369,19 @@ same as win64-bits
 + #elif ULONG_MAX == 0xffffffffffffffffUL || defined(_WIN64)
 ```
 
+### nts-kem-ff-create-no-argument
+
+Crates: nts-kem-12-64
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_12_64/nts_kem.c` (2 occurrence(s))
+
+ff.c defines `FF2m* ff_create()` with no parameters (it reads the field degree from the compile-time parameters), and ff.h declares it without a prototype, but nts_kem.c calls `ff_create(priv->m)`. Native ABIs drop the extra argument; on wasm the call and the definition have different function types and the linked test module is invalid ("type mismatch: values remaining on stack at end of block" in nts_kem_init_from_private_key, CI run 48316432811). The patch calls it as it is defined; the argument was never read, so the code computes exactly the same.
+
+```diff
+- ff_create(priv->m)
++ ff_create()
+```
+
 ### nts-kem-win32-aligned-malloc-nrows
 
 Crates: nts-kem-13-136
@@ -10395,6 +10421,19 @@ same as win64-bits
 + #elif ULONG_MAX == 0xffffffffffffffffUL || defined(_WIN64)
 ```
 
+### nts-kem-ff-create-no-argument
+
+Crates: nts-kem-13-136
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_136/nts_kem.c` (2 occurrence(s))
+
+ff.c defines `FF2m* ff_create()` with no parameters (it reads the field degree from the compile-time parameters), and ff.h declares it without a prototype, but nts_kem.c calls `ff_create(priv->m)`. Native ABIs drop the extra argument; on wasm the call and the definition have different function types and the linked test module is invalid ("type mismatch: values remaining on stack at end of block" in nts_kem_init_from_private_key, CI run 48316432811). The patch calls it as it is defined; the argument was never read, so the code computes exactly the same.
+
+```diff
+- ff_create(priv->m)
++ ff_create()
+```
+
 ### nts-kem-win32-aligned-malloc-nrows
 
 Crates: nts-kem-13-80
@@ -10432,6 +10471,19 @@ same as win64-bits
 ```diff
 - #elif ULONG_MAX == 0xffffffffffffffffUL
 + #elif ULONG_MAX == 0xffffffffffffffffUL || defined(_WIN64)
+```
+
+### nts-kem-ff-create-no-argument
+
+Crates: nts-kem-13-80
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_80/nts_kem.c` (2 occurrence(s))
+
+ff.c defines `FF2m* ff_create()` with no parameters (it reads the field degree from the compile-time parameters), and ff.h declares it without a prototype, but nts_kem.c calls `ff_create(priv->m)`. Native ABIs drop the extra argument; on wasm the call and the definition have different function types and the linked test module is invalid ("type mismatch: values remaining on stack at end of block" in nts_kem_init_from_private_key, CI run 48316432811). The patch calls it as it is defined; the argument was never read, so the code computes exactly the same.
+
+```diff
+- ff_create(priv->m)
++ ff_create()
 ```
 
 ### paloma-perm-seed-overflow
@@ -13725,7 +13777,7 @@ File: `upstream/*/lib/low/KeccakP-1600/Optimized64/KeccakP-1600-SnP.h` (1 occurr
 
 ### mayo-shake256-return-type
 
-Crates: mayo-1-r2, mayo-2-r2, mayo-3-r2, mayo-5-r2, mayo1-r3, mayo2-r3, mayo3-r3, mayo5-r3
+Crates: mayo, mayo-1-r2, mayo-2-r2, mayo-3-r2, mayo-5-r2, mayo1-r3, mayo2-r3, mayo3-r3, mayo5-r3
 
 File: `upstream/*/common/fips202.h` (1 occurrence(s))
 
