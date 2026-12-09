@@ -295,6 +295,11 @@ const UPSTREAM_NEVER_ENDS: &[&str] = &["fibs"];
 /// Public-key algorithms whose upstream ships no key generation (`keygen` is `Unsupported`): no smoke run.
 const NO_KEYGEN: &[&str] = &["pqrsa20kem", "pqrsa25kem", "pqrsa20enc", "pqrsa25enc"];
 
+/// Upstreams that assume a 64-bit `unsigned long` (LP64): on Windows and wasm32 their build.rs compiles nothing
+/// and every operation answers `Unsupported` (see their glue.rs). Their own crate test checks exactly that; the
+/// smoke run here is skipped and named in the log.
+const LP64_ONLY: &[&str] = &["ding-key-exchange-r1", "rollo-iii-192", "rollo-iii-256"];
+
 /// Block ciphers whose upstream publishes no decryption: `decrypt_block` must answer `Unsupported`
 /// (never emulated). Their registry KAT vectors carry `"encrypt_only": true`.
 const ENCRYPT_ONLY: &[&str] = &[
@@ -1690,6 +1695,13 @@ fn check_one(a: &'static AlgoInfo) {
         return;
     }
     if NO_KEYGEN.contains(&a.id) {
+        return;
+    }
+    if (cfg!(windows) || cfg!(target_pointer_width = "32")) && LP64_ONLY.contains(&a.id) {
+        println!(
+            "smoke skipped (upstream needs a 64-bit unsigned long) {}",
+            a.id
+        );
         return;
     }
     if SMOKE_TOO_SLOW.contains(&a.id) {

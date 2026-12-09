@@ -110,6 +110,7 @@ jobs:
           python3 tools/upstream_changes.py --check
           python3 tools/release_info.py --check
           python3 tools/licenses_gen.py --check
+          python3 tools/algo_index.py --check
           cargo fmt --all --check
           python3 -m py_compile tools/*.py
       # Entries an earlier run left behind (older schemes, or a job that stopped before its own clean-up):
@@ -440,6 +441,7 @@ jobs:
           exit "$RC"
       # Whenever the run step ran (also failed or cancelled), pushes to main and manual runs.
       - name: Store the build directory (ghcr)
+        timeout-minutes: 20
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         run: |
           sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/target" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results"
@@ -447,6 +449,7 @@ jobs:
       # Failsafe: this job's results go to the registry at once, so a cancelled or stuck run (whose merge job
       # never ran) still keeps every pass it recorded.
       - name: Store the result cache (ghcr)
+        timeout-minutes: 20
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         run: python3 tools/ci_ghcr_cache.py push "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v7
@@ -602,6 +605,7 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/sccache"
           python3 tools/ccache_prune.py "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/ccache-stamp"
       - name: Store the object cache (ghcr)
+        timeout-minutes: 20
         if: always() && github.event_name == 'push' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         run: python3 tools/ci_ghcr_cache.py push "$GHCR:sccache-fuzz" "$RUNNER_TEMP/sccache" --if-changed "$RUNNER_TEMP/ccache-stamp" --work "$RUNNER_TEMP"
       - uses: actions/cache/save@v6

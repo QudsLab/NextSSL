@@ -255,6 +255,62 @@ def check_disk():
     print(f'disk: {free:.0f} GB free on {ROOT.anchor}', flush=True)
 
 
+# Docker disk guard (owner, 2026-12-09): docker_data.vhdx had grown to 145.5 GB (volumes 120.5 GB, images
+# 12.0 GB). Cargo never deletes the outputs of an old crate hash, and the vhdx grows but never shrinks on its
+# own. Every run first deletes the files no build has read for STALE_DAYS (atime, relatime: updated at most
+# daily), which are the outputs of old crate hashes. Only if a volume is still over its hard cap does it lose
+# the least recently read files until it is at 90 % of the cap (cargo rebuilds them). The caps are the measured
+# working sets (2026-12-09: nsl-target 29.8 GB, nsl-wasm-target 29.7 GB) plus room: a cap below the working set
+# makes every run a rebuild. Over VHDX_MAX_GB nothing starts.
+DOCKER_VHDX = pathlib.Path(os.environ.get('NEXTSSL_DOCKER_VHDX', 'D:/Dev/Docker/wsl/disk/docker_data.vhdx'))
+VHDX_MAX_GB = 125
+STALE_DAYS = 7
+VOLUME_CAP_GB = {'nsl-target': 36, 'nsl-wasm-target': 36, 'nsl-asan-target': 24, 'nsl-miri-target': 8,
+                 'nsl-cargo': 3, 'nsl-cargo-reg': 3}  # sum 110 GB, + images (~12 GB) < VHDX_MAX_GB
+
+
+def check_vhdx():
+    if DOCKER_VHDX.is_file():
+        gb = DOCKER_VHDX.stat().st_size / 2**30
+        if gb > VHDX_MAX_GB:
+            sys.exit(f'Docker disk image {DOCKER_VHDX} is {gb:.1f} GB (limit {VHDX_MAX_GB}); '
+                     'prune the volumes and compact it first, nothing started')
+        print(f'docker disk: {gb:.1f} GB of {VHDX_MAX_GB} GB', flush=True)
+
+
+def cap_volumes():
+    """Each nsl-* volume to at most its VOLUME_CAP_GB (see above); prints every volume's size and the sum."""
+    have = set(subprocess.run(['docker', 'volume', 'ls', '-q'], capture_output=True, text=True).stdout.split())
+    total = 0
+    for vol, cap in VOLUME_CAP_GB.items():
+        if vol not in have:
+            continue
+        # Size in MB; stale files go first, then over the cap the least recently read until 90 % of the cap.
+        # /v/src is the synced source tree (its state is kept on the host), so it is never pruned.
+        # Target dirs hold no names with spaces or newlines, so one path per line is safe here.
+        script = f'cap=$(({cap} * 1024))\nfind /v -path /v/src -prune -o -type f -atime +{STALE_DAYS} -delete\n' + r'''
+used=$(du -sm /v | cut -f1); echo "before $used"
+if [ "$used" -gt "$cap" ]; then
+  need=$(( (used - cap * 9 / 10) * 1024 ))
+  find /v -path /v/src -prune -o -type f -printf '%A@ %k %p\n' | sort -n |
+    awk -v need="$need" '{ if (sum >= need) exit; sum += $2; sub(/^[^ ]+ [^ ]+ /, ""); print }' |
+    xargs -d '\n' -r rm -f
+  find /v -mindepth 1 -type d -empty -delete
+fi
+echo "after $(du -sm /v | cut -f1)"
+'''
+        r = subprocess.run(['docker', 'run', '--rm', '-v', f'{vol}:/v', IMAGE, 'sh', '-c', script],
+                           capture_output=True, text=True)
+        sizes = dict(ln.split() for ln in r.stdout.splitlines() if ln.startswith(('before', 'after')))
+        before, after = int(sizes.get('before', 0)), int(sizes.get('after', 0))
+        total += after
+        note = f', pruned {(before - after) / 1024:.1f} GB' if before > after else ''
+        print(f'volume {vol}: {after / 1024:.1f} GB of {cap} GB{note}', flush=True)
+        if r.returncode:
+            sys.exit(f'could not measure or prune volume {vol}: {r.stderr.strip()[-300:]}')
+    print(f'volumes: {total / 1024:.1f} GB of {sum(VOLUME_CAP_GB.values())} GB', flush=True)
+
+
 # Errors that mean the build environment itself is broken (stop the container at once).
 ENV_FATAL = re.compile(r'failed to find tool|failed to start: Permission denied|bad interpreter|'
                        r'command not found: (cc|clang|gcc)')
@@ -451,7 +507,9 @@ def main():
     if subprocess.run([sys.executable, str(ROOT / 'tools' / 'ci_scan.py')]).returncode:
         sys.exit('STAGE 0 FAILED: tools/ci_scan.py (static scans); nothing built')
     check_disk()
+    check_vhdx()
     ensure_docker()
+    cap_volumes()
     if a.mode == 'local':
         # same compile and test commands as CI; only the smoke loop runs several algorithms at once
         EXTRA_ENV['SMOKE_JOBS'] = str(min(os.cpu_count() or 4, 12))

@@ -17,7 +17,7 @@ pull  restores REF into DIR (DIR is created; existing files are overwritten). A 
       cache miss, not an error: exit 0, and with --output NAME the step output NAME=true/false is
       written to $GITHUB_OUTPUT. A registry or network error is also reported as a miss (exit 0), so
       a cache outage costs time, never a wrong result.
-push  stores DIR as REF. --if-changed STAMP: push only when a file below DIR is not older than STAMP
+push  stores DIR as REF (metered: a stalled transfer is retried; --max-seconds, default 900, caps it). --if-changed STAMP: push only when a file below DIR is not older than STAMP
       (nothing built = nothing to store; saves minutes in a run where every crate was cached).
       --output NAME: NAME=true when the registry holds DIR afterwards (pushed, or unchanged).
 
@@ -139,6 +139,8 @@ def cmd_push(a):
             set_output(a.output, 'true')
             return 0
     t0 = time.time()
+    if a.max_seconds:
+        PUSH_DEADLINE[0] = t0 + a.max_seconds
     work = tempfile.mkdtemp(prefix='ghcr-push-', dir=a.work)
     try:
         zstd = have('zstd')
@@ -215,6 +217,77 @@ PULL_DEADLINE = [float('inf')]
 CHILDREN = []  # zstd processes of this pull: killed when it ends, also on a time limit
 
 
+# Transfer watchdog (owner, 2026-12-09): a stuck upload held windows-arm64 / test 1/3 for 23+ min in
+# "Store the build directory" (run 48201718144). Every transfer is metered: slower than MIN_RATE over
+# STALL_WINDOW seconds counts as stalled and the transfer is restarted (at most ATTEMPTS times); past the
+# call's --max-seconds it gives up. A blocked socket raises after SOCKET_TIMEOUT, so no wait is unbounded.
+MIN_RATE = 512 << 10
+STALL_WINDOW = 90
+SOCKET_TIMEOUT = 120
+ATTEMPTS = 3
+PUSH_DEADLINE = [float('inf')]
+
+
+class Stalled(OSError):
+    pass
+
+
+class Meter:
+    """Counts the bytes of one transfer; raises Stalled when it is too slow, TimeoutError past `deadline`."""
+
+    def __init__(self, what, deadline):
+        self.what, self.deadline = what, deadline
+        self.total = self.mark_n = 0
+        self.t0 = self.mark_t = time.time()
+
+    def add(self, n):
+        self.total += n
+        now = time.time()
+        if now > self.deadline[0]:
+            raise TimeoutError(f'time limit reached during {self.what}')
+        span = now - self.mark_t
+        if span >= STALL_WINDOW:
+            rate = (self.total - self.mark_n) / span
+            log(f'{self.what}: {self.total >> 20} MB, {rate / (1 << 20):.1f} MB/s over the last {span:.0f} s')
+            if rate < MIN_RATE:
+                raise Stalled(f'{self.what} stalled: {rate / 1024:.0f} KiB/s over {span:.0f} s '
+                              f'(floor {MIN_RATE >> 10} KiB/s)')
+            self.mark_t, self.mark_n = now, self.total
+
+
+class MeteredFile:
+    """Read side of an upload body: every chunk http.client sends passes the meter."""
+
+    def __init__(self, f, meter):
+        self.f, self.meter = f, meter
+
+    def read(self, n=-1):
+        b = self.f.read(n if n and n > 0 else 1 << 20)
+        self.meter.add(len(b))
+        return b
+
+
+def retrying(what, fn, deadline):
+    """Runs fn() up to ATTEMPTS times; a stall, network or registry error is retried while time is left."""
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001 - any transfer failure may be retried
+            if attempt == ATTEMPTS or time.time() + 5 * attempt >= deadline[0]:
+                raise
+            log(f'{what}: attempt {attempt} failed ({type(e).__name__}: {e}); retrying')
+            time.sleep(5 * attempt)
+
+
+def sha256_file(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return 'sha256:' + h.hexdigest()
+
+
 def kill_tree(proc):
     """Kills PROC and its children without waiting on their pipes (taskkill /T on Windows)."""
     try:
@@ -248,11 +321,13 @@ def http_fetch(ref, work):
         if not title.startswith('part') or '/' in title or '\\' in title:
             continue
         h = hashlib.sha256()
+        meter = Meter(f'download {title}', PULL_DEADLINE)
         with registry_get(f'https://{host}/v2/{name}/blobs/{layer["digest"]}', bearer) as r, \
                 open(os.path.join(work, title), 'wb') as f:
             for chunk in iter(lambda: r.read(1 << 20), b''):
                 h.update(chunk)
                 f.write(chunk)
+                meter.add(len(chunk))
                 over_deadline()
         if 'sha256:' + h.hexdigest() != layer['digest']:
             raise OSError(f'{title}: digest mismatch')
@@ -341,9 +416,10 @@ def registry_token(host, name, scope):
     return json.load(urllib.request.urlopen(req, timeout=60))['token']
 
 
-def http_push(ref, paths):
+def http_push(ref, paths, digests):
     """OCI distribution API push (no oras: windows-arm64 has no oras build): one blob per part, an empty
-    config, then the manifest under the tag."""
+    config, then the manifest under the tag. Each blob is metered and retried on its own; a blob the
+    registry already holds (an earlier attempt) is not sent again."""
     import hashlib
     import json
     import urllib.error
@@ -351,64 +427,108 @@ def http_push(ref, paths):
     import urllib.request
     host, rest = ref.split('/', 1)
     name, tag = rest.rsplit(':', 1)
-    bearer = registry_token(host, name, 'pull,push')
-    auth = {'Authorization': f'Bearer {bearer}'}
+    auth = {}
 
-    def blob(data_path=None, data=None):
-        if data_path:
-            h = hashlib.sha256()
-            with open(data_path, 'rb') as f:
-                for chunk in iter(lambda: f.read(1 << 20), b''):
-                    h.update(chunk)
-            size = os.path.getsize(data_path)
-        else:
-            h, size = hashlib.sha256(data), len(data)
-        digest = 'sha256:' + h.hexdigest()
+    def login():
+        auth['Authorization'] = f"Bearer {registry_token(host, name, 'pull,push')}"
+
+    def blob(digest, size, data_path=None, data=None):
         try:
             urllib.request.urlopen(urllib.request.Request(f'https://{host}/v2/{name}/blobs/{digest}', headers=auth,
-                                                          method='HEAD'), timeout=60)
-            return digest, size  # already in the registry
+                                                          method='HEAD'), timeout=SOCKET_TIMEOUT)
+            return  # already in the registry
         except urllib.error.HTTPError as e:
-            if e.code != 404:
+            if e.code == 401:
+                login()
+            if e.code not in (401, 404):
                 raise
         r = urllib.request.urlopen(urllib.request.Request(f'https://{host}/v2/{name}/blobs/uploads/', data=b'',
-                                                          headers=auth, method='POST'), timeout=60)
+                                                          headers=auth, method='POST'), timeout=SOCKET_TIMEOUT)
         loc = urllib.parse.urljoin(f'https://{host}/', r.headers['Location'])
         loc += ('&' if '?' in loc else '?') + 'digest=' + urllib.parse.quote(digest)
         hdr = dict(auth, **{'Content-Type': 'application/octet-stream', 'Content-Length': str(size)})
         if data_path:
             with open(data_path, 'rb') as f:
-                urllib.request.urlopen(urllib.request.Request(loc, data=f, headers=hdr, method='PUT'), timeout=3600)
+                body = MeteredFile(f, Meter(f'upload {os.path.basename(data_path)}', PUSH_DEADLINE))
+                urllib.request.urlopen(urllib.request.Request(loc, data=body, headers=hdr, method='PUT'),
+                                       timeout=SOCKET_TIMEOUT)
         else:
-            urllib.request.urlopen(urllib.request.Request(loc, data=data, headers=hdr, method='PUT'), timeout=60)
-        return digest, size
+            urllib.request.urlopen(urllib.request.Request(loc, data=data, headers=hdr, method='PUT'),
+                                   timeout=SOCKET_TIMEOUT)
 
-    cfg_digest, cfg_size = blob(data=b'{}')
+    retrying('registry login', login, PUSH_DEADLINE)
+    cfg = b'{}'
+    cfg_digest = 'sha256:' + hashlib.sha256(cfg).hexdigest()
+    retrying('upload config', lambda: blob(cfg_digest, len(cfg), data=cfg), PUSH_DEADLINE)
     layers = []
-    for p in paths:
-        d, n = blob(data_path=p)
+    for p, d in zip(paths, digests):
+        n = os.path.getsize(p)
+        retrying(f'upload {os.path.basename(p)}', lambda p=p, d=d, n=n: blob(d, n, data_path=p), PUSH_DEADLINE)
         layers.append({'mediaType': MEDIA, 'digest': d, 'size': n,
                        'annotations': {'org.opencontainers.image.title': os.path.basename(p)}})
     man = {'schemaVersion': 2, 'mediaType': 'application/vnd.oci.image.manifest.v1+json',
            'artifactType': 'application/vnd.nextssl.cache',
-           'config': {'mediaType': 'application/vnd.oci.empty.v1+json', 'digest': cfg_digest, 'size': cfg_size},
+           'config': {'mediaType': 'application/vnd.oci.empty.v1+json', 'digest': cfg_digest, 'size': len(cfg)},
            'layers': layers, 'annotations': source_annotation()}
     body = json.dumps(man).encode()
-    urllib.request.urlopen(urllib.request.Request(
+    retrying('upload manifest', lambda: urllib.request.urlopen(urllib.request.Request(
         f'https://{host}/v2/{name}/manifests/{tag}', data=body, method='PUT',
-        headers=dict(auth, **{'Content-Type': 'application/vnd.oci.image.manifest.v1+json'})), timeout=120)
+        headers=dict(auth, **{'Content-Type': 'application/vnd.oci.image.manifest.v1+json'})),
+        timeout=SOCKET_TIMEOUT), PUSH_DEADLINE)
+
+
+def oras_push(ref, work, paths):
+    """One oras push, killed (whole process tree) at the end of its time budget: the parts' size at
+    MIN_RATE, capped by the call's --max-seconds."""
+    size = sum(os.path.getsize(p) for p in paths)
+    budget = min(PUSH_DEADLINE[0] - time.time(), max(SOCKET_TIMEOUT, size / MIN_RATE))
+    if budget <= 0:
+        raise TimeoutError('time limit reached before the upload')
+    ann = [x for k, v in source_annotation().items() for x in ('--annotation', f'{k}={v}')]
+    files = [f'{os.path.basename(p)}:{MEDIA}' for p in paths]
+    t0 = time.time()
+    proc = subprocess.Popen(['oras', 'push', '--concurrency', '8', '--artifact-type',
+                             'application/vnd.nextssl.cache'] + ann + [ref] + files, cwd=work)
+    try:
+        rc = proc.wait(timeout=budget)
+    except subprocess.TimeoutExpired:
+        kill_tree(proc)
+        raise Stalled(f'oras push of {size >> 20} MB not done in {budget:.0f} s')
+    if rc != 0:
+        raise OSError(f'oras exit {rc}')
+    log(f'oras push: {size >> 20} MB at {size / max(time.time() - t0, 1) / (1 << 20):.1f} MB/s')
+
+
+def remote_layers(ref):
+    """Digests of REF's layers as the registry holds them now."""
+    import json
+    if have('oras'):
+        r = subprocess.run(['oras', 'manifest', 'fetch', ref], capture_output=True, text=True,
+                           timeout=SOCKET_TIMEOUT)
+        if r.returncode != 0:
+            raise OSError(f'oras manifest fetch exit {r.returncode}: {r.stderr.strip()[-200:]}')
+        man = json.loads(r.stdout)
+    else:
+        host, rest = ref.split('/', 1)
+        name, tag = rest.rsplit(':', 1)
+        man = json.load(registry_get(f'https://{host}/v2/{name}/manifests/{tag}', registry_token(host, name, 'pull'),
+                                     'application/vnd.oci.image.manifest.v1+json'))
+    return sorted(layer['digest'] for layer in man.get('layers', []))
 
 
 def push_parts(ref, work, paths):
-    """Pushes the parts as REF; returns an error text, or None."""
-    if have('oras'):
-        ann = [x for k, v in source_annotation().items() for x in ('--annotation', f'{k}={v}')]
-        files = [f'{os.path.basename(p)}:{MEDIA}' for p in paths]
-        r = subprocess.run(['oras', 'push', '--concurrency', '8', '--artifact-type', 'application/vnd.nextssl.cache']
-                           + ann + [ref] + files, cwd=work)
-        return None if r.returncode == 0 else f'oras exit {r.returncode}'
+    """Pushes the parts as REF and checks that the registry's manifest now lists exactly their digests;
+    returns an error text, or None. Only a checked push counts as stored (--output true), so nothing that
+    deletes an older cache runs after a push that did not complete."""
     try:
-        http_push(ref, paths)
+        digests = [sha256_file(p) for p in paths]
+        if have('oras'):
+            retrying('oras push', lambda: oras_push(ref, work, paths), PUSH_DEADLINE)
+        else:
+            http_push(ref, paths, digests)
+        got = retrying('manifest check', lambda: remote_layers(ref), PUSH_DEADLINE)
+        if got != sorted(digests):
+            return f'registry manifest lists {len(got)} layer(s) that do not match the {len(digests)} part(s) sent'
         return None
     except Exception as e:  # noqa: BLE001 - any registry/network failure only loses this push
         return f'{type(e).__name__}: {e}'
@@ -624,6 +744,8 @@ def main():
     p.add_argument('--if-changed')
     p.add_argument('--output', help='step output NAME=true when the registry holds DIR after this call')
     p.add_argument('--part-mb', type=int, default=1024)
+    p.add_argument('--max-seconds', type=int, default=900,
+                   help='packing plus upload; past it the push gives up and the registry keeps its copy (0: no limit)')
     p.add_argument('--work', default=None)
     p = sub.add_parser('prune')
     p.add_argument('package')

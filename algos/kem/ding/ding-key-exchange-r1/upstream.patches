@@ -1,0 +1,15 @@
+# Memory-safety patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: zztohex-nul-room-pk
+why: ZZToHex writes ll hex characters and then a terminating NUL at a[ll], so the caller's buffer needs ll + 1 bytes. round2uchar
+why: declares unsigned char p[l_p] and passes ll = l_p, one byte short (AddressSanitizer dynamic-stack-buffer-overflow in ZZToHex, CI ASan run 48201718144).
+why: The patch makes the buffer l_p + 1 bytes; the bytes read afterwards (p[0..3]) are the same, so every output is unchanged.
+file: upstream/src/kem.c
+count: 1
+find: unsigned char p[l_p];
+replace: unsigned char p[l_p + 1];
+patch: zztohex-nul-room-sk
+why: Same as zztohex-nul-room-pk for save2uchar: ZZpToChar is called with ll = l_q + 1 and p[l_q+1] has no room for the NUL.
+file: upstream/src/kem.c
+count: 1
+find: unsigned char p[l_q+1];
+replace: unsigned char p[l_q+2];

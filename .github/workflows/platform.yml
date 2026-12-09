@@ -378,12 +378,14 @@ jobs:
       # Pushes to main and manual runs, whenever the test step ran (also failed or cancelled). Skipped when
       # nothing below target/ changed since the restore.
       - name: Store the build directory (ghcr)
+        timeout-minutes: 20
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         shell: bash
         run: python tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" target --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
       # Failsafe: this job's results go to the registry at once, so a cancelled or stuck run (whose merge job
       # never ran) still keeps every pass it recorded.
       - name: Store the result cache (ghcr)
+        timeout-minutes: 20
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         shell: bash
         run: python tools/ci_ghcr_cache.py push "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"

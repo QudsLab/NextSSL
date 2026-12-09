@@ -1,0 +1,10 @@
+# Memory-safety patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: ascon-hash-final-write-in-bounds
+why: ascon_hash writes the last output block with U64_TO_BYTES(out, s.x0, 8), always 8 bytes, although outlen need not be a multiple of 8.
+why: hash_message() asks for ASGN_DGST_BYTES = 34 bytes into a 34-byte buffer, so the last call wrote 6 bytes past it
+why: (AddressSanitizer stack-buffer-overflow in ascon_hash, CI ASan run 48201718144; SIGABRT from the stack protector on macOS arm64). The patch writes
+why: min(RATE, remaining) bytes. For every full block the count is RATE = 8 as before, so every output byte is unchanged.
+file: upstream/Ascon_sign_full_7-11/Reference_Implementation/Ascon_Sign_Robust/Ascon-Sign-128f/ascon/ascon.c
+count: 2
+find: U64_TO_BYTES(out, s.x0, 8);
+replace: U64_TO_BYTES(out, s.x0, outlength > RATE ? RATE : outlength);

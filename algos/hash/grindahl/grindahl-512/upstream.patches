@@ -5,3 +5,23 @@ file: upstream/Crypto/Grindahl512.h
 count: 1
 find: #include "../Base/HashCryptoNotBuildIn.h"
 replace: #include "../Base/HashCryptoNotBuildIn.h"<<NL>>#include "../Utils/ArrayUtils.h"
+patch: converters-no-misaligned-load-32
+why: ReadBytesAsUInt32LE reads a UInt32 through a cast of a byte pointer at an arbitrary offset; the Grindahl block and padding code call it
+why: at offsets that are not multiples of 4, a misaligned load (UBSan trap, SIGILL in Grindahl, CI ASan run 48201718144; faults on strict-alignment CPUs).
+why: memcpy into a local gives the same native-order value on every target, so every digest is unchanged.
+file: upstream/Utils/Converters.h
+count: 1
+find: UInt32 result = *(UInt32*)(a_in + a_index);
+replace: UInt32 result; memcpy(&result, a_in + a_index, sizeof(result));
+patch: converters-no-misaligned-load-64
+why: Same as converters-no-misaligned-load-32 for ReadBytesAsUInt64LE.
+file: upstream/Utils/Converters.h
+count: 1
+find: UInt64 result = *(UInt64*)((byte*)a_in + a_index);
+replace: UInt64 result; memcpy(&result, (const byte*)a_in + a_index, sizeof(result));
+patch: converters-include-string
+why: The two patches above use memcpy; declare it before the class.
+file: upstream/Utils/Converters.h
+count: 1
+find: #include <iterator>
+replace: #include <iterator><<NL>>#include <string.h>

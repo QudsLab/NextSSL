@@ -11,3 +11,15 @@ file: upstream/ref/library/rng.c
 count: 1
 find:       clock_gettime(CLOCK_REALTIME, &seedValue);
 replace:       abort();
+patch: dfr-gt-bound
+why: after the matching step firstidx/secondidx may equal DV*M and the next comparison reads LSparse_loc[i][DV*M] / rotated_column[DV*M], one element past the array (UBSan index out of bounds); the loop ends right after, so guarding the read changes no intersection count
+file: upstream/ref/library/dfr_test.c
+count: 1
+find: if( LSparse_loc[i][firstidx] > rotated_column[secondidx] ){
+replace: if( firstidx < DV*M && secondidx < DV*M && LSparse_loc[i][firstidx] > rotated_column[secondidx] ){ /* nextssl: bound check */
+patch: dfr-lt-bound
+why: same out-of-bounds read as dfr-gt-bound, in the second comparison (secondidx may have just been incremented to DV*M)
+file: upstream/ref/library/dfr_test.c
+count: 1
+find: if( LSparse_loc[i][firstidx] < rotated_column[secondidx] ){
+replace: if( firstidx < DV*M && secondidx < DV*M && LSparse_loc[i][firstidx] < rotated_column[secondidx] ){ /* nextssl: bound check */

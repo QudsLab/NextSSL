@@ -38,3 +38,12 @@ file: upstream/ryde128s/src/rbc-31/rbc_31_elt.c
 count: 1
 find: __asm__ volatile("bsr %1,%0;" : "=r"(index) : "r"(e[0]));
 replace: NS_BSR(index, e[0]);
+patch: rbc-ur-mul-in-bounds
+why: rbc_31_elt_ur_mul adds the (SIZE + 1)-word shifted copies of e2 into o[j + offset], but o holds only RBC_31_ELT_UR_SIZE words,
+why: so the last word index is written one past the array (AddressSanitizer stack-buffer-overflow in rbc_31_elt_ur_mul, CI ASan run 48201718144).
+why: That extra word is always zero (the product of two field elements below 2^M with the used shifts fits in the array), so the patch
+why: only stops the loop at the array end; the XOR of a zero word changes nothing and every result is unchanged.
+file: upstream/ryde128s/src/rbc-31/rbc_31_elt.c
+count: 1
+find: for(uint8_t j=0 ; j<RBC_31_ELT_SIZE + 1 ; j++) {
+replace: for(uint8_t j=0 ; j<RBC_31_ELT_SIZE + 1 && j+offset<RBC_31_ELT_UR_SIZE ; j++) {

@@ -5,3 +5,10 @@ file: upstream/ref/rng.c
 count: 1
 find: randombytes(unsigned char *x, unsigned long long xlen)
 replace: ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+
+patch: batch-import-last-byte-overread
+why: batch_import() fetches src[offset + i] for every output byte, which for a non-byte-aligned k reaches one byte past the (k + n)-bit input (ASan heap-buffer-overflow in biscuit sign); that byte only feeds bits that the mask below discards, so it is read as 0 instead and no output changes
+file: upstream/ref/batch_tools.c
+count: 1
+find: v = src[offset + i];
+replace: v = (offset + i < ((k1 + n1 + 7) >> 3)) ? src[offset + i] : 0; /* nextssl: no read past the end */

@@ -1,0 +1,9 @@
+# Memory-safety patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: mcssha3-update-no-overread
+why: Update ends with c->x[5] = (data[i]>>(8-c->x[4]))<<(8-c->x[4]) for whole-byte input (x[4] == 0), where i == len is one past the
+why: input: a one-byte read past the buffer (AddressSanitizer global-buffer-overflow in Update, CI ASan run 48201718144). For x[4] == 0 the shifted value is
+why: always 0 (the byte is promoted to int and shifted right by 8), so the patch yields 0 without reading; every digest is unchanged.
+file: upstream/MCSSHA3/Reference Implementation/mcssha3.c
+count: 1
+find: c->x[5] = (data[i]>>(8-c->x[4]))<<(8-c->x[4]);
+replace: c->x[5] = c->x[4] ? (BitSequence)((data[i]>>(8-c->x[4]))<<(8-c->x[4])) : 0;

@@ -633,6 +633,65 @@ def exit_issue(rc, timed_out, timeout):
     return None
 
 
+def stack_of(lines, start, depth=8):
+    """The report's frames below line START as ' <- fn (dir/file:line)', up to the next report; sanitizer
+    runtime and libc frames are skipped. With the ASan layer's -gline-tables-only each C frame names its
+    source line, so the CI log alone shows the call path of every UB and memory error."""
+    out = []
+    for f in lines[start:start + 80]:
+        if 'runtime error:' in f or SAN_ERR.match(f):
+            break
+        fm = FRAME.match(f)
+        if not fm:
+            if out and not f.strip():
+                break
+            continue
+        fn, loc = fm.group(1), fm.group(2).strip('()')
+        if any(x in loc for x in ('compiler-rt', 'sanitizer_common', 'libc.so', 'libc-', '/rustc/')):
+            continue
+        out.append(f" <- {fn} ({'/'.join(loc.split('/')[-3:])})")
+        if len(out) >= depth:
+            break
+    return ''.join(out)
+
+
+SAN_CHECK = re.compile(r'(load of misaligned|store to misaligned|member access within misaligned|'
+                       r'left shift of negative|left shift of|shift exponent|signed integer overflow|'
+                       r'index -?\d+ out of bounds|call to function|null pointer|negation of|division by zero|'
+                       r'[\w-]+-buffer-overflow|use-after-\w+|detected memory leaks|[\w-]+-param-overlap|'
+                       r'SEGV|SIGILL|double-free|attempting free)')
+
+
+def sanitizer_groups(failures, out_dir):
+    """Groups every sanitizer issue by (check, first source location or function) with its crates, worst
+    first, into sanitizer-groups.txt and the log: one line per root cause instead of one per crate."""
+    groups = collections.OrderedDict()
+    for f in failures:
+        for i in f['issues']:
+            if i['kind'] != 'sanitizer' or i['text'].startswith('SUMMARY'):
+                continue  # a SUMMARY line repeats the report it closes
+            t = i['text']
+            chk = SAN_CHECK.search(t)
+            loc = re.search(r'([\w.+-]+\.(?:c|cc|cpp|cxx|h|hpp|inc|S|s)):(\d+)', t)
+            fn = re.search(r' in (nextssl\w*?__)?(\w+)', t)
+            where = f'{loc.group(1)}:{loc.group(2)}' if loc else (fn.group(2) if fn else '?')
+            g = groups.setdefault((chk.group(1) if chk else '?', where), {'crates': [], 'example': t})
+            c = f['crate'].removeprefix('nextssl-algo-')
+            if c not in g['crates']:
+                g['crates'].append(c)
+    if not groups:
+        return
+    rows = sorted(groups.items(), key=lambda kv: -len(kv[1]['crates']))
+    lines = [f"[{len(g['crates'])}] {chk} @ {where}: {' '.join(g['crates'])}\n    e.g. {masked(g['example'])[:900]}"
+             for (chk, where), g in rows]
+    with open(os.path.join(out_dir, 'sanitizer-groups.txt'), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write('\n'.join(lines) + '\n')
+    print(f'[testrun] sanitizer issues in {len(rows)} group(s) '
+          f"({sum(len(g['crates']) for _, g in rows)} crate entries):", flush=True)
+    for ln in lines:
+        print(f'[testrun]   {ln}', flush=True)
+
+
 def issues_of(lines, rc, timed_out, timeout, ran_one):
     out = []
     for i, line in enumerate(lines):
@@ -656,7 +715,7 @@ def issues_of(lines, rc, timed_out, timeout, ran_one):
                 if fm and ('nextssl' in fm.group(1) or '/algos/' in fm.group(2)):
                     where = f' in {fm.group(1)} {fm.group(2)}'
                     break
-            out.append(('sanitizer', f'{m.group(1)}: {m.group(2)}{where}'))
+            out.append(('sanitizer', f'{m.group(1)}: {m.group(2)}{where}{stack_of(lines, i + 1)}'))
             continue
         m = SAN_SUM.match(line)
         if m:
@@ -666,7 +725,7 @@ def issues_of(lines, rc, timed_out, timeout, ran_one):
             continue
         m = UBSAN.search(line)
         if m:
-            out.append(('sanitizer', f'UBSan at {m.group(1)}: {m.group(2)}'))
+            out.append(('sanitizer', f'UBSan at {m.group(1)}: {m.group(2)}{stack_of(lines, i + 1)}'))
     e = exit_issue(rc, timed_out, timeout)
     if e:
         out.append(e)
@@ -1135,7 +1194,7 @@ def main():
                 failed_tests[b['crate']].append(name)
                 log.write(f"### {b['crate']} :: {name} ({b['target']}) exit {rc}{' TIMEOUT' if timed_out else ''} {secs:.1f} s\n")
                 log.write(out[-200_000:] + '\n')
-                print(f"[testrun] FAIL {b['crate']} :: {name}: {iss[0][0]}: {iss[0][1][:160]}", flush=True)
+                print(f"[testrun] FAIL {b['crate']} :: {name}: {iss[0][0]}: {iss[0][1][:700]}", flush=True)
             else:
                 counts['passed'] += 1
             if done[0] % 200 == 0:
@@ -1189,6 +1248,7 @@ def main():
         failures.append({'crate': crate, 'tests': failed_tests.get(crate, []), 'issues': kept,
                          'distinct_not_shown': dropped, 'raw_issues': total})
     failures.sort(key=lambda f: f['crate'])
+    sanitizer_groups(failures, a.out)
     times.sort(reverse=True)
     # Record the passes: a crate that produced test binaries, has no issue of any kind, and whose build
     # either succeeded or failed only in crates that are named (an unexplained build failure records nothing).

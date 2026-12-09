@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1217 distinct, in 725 crates)
+## 1. Patches (1230 distinct, in 735 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -3336,6 +3336,45 @@ Grindahl256.h calls ArrayUtils::zeroFill without including its header (the libra
 + #include "../Base/HashCryptoNotBuildIn.h"<<NL>>#include "../Utils/ArrayUtils.h"
 ```
 
+### converters-no-misaligned-load-32
+
+Crates: grindahl-256, grindahl-512
+
+File: `upstream/*/Converters.h` (1 occurrence(s))
+
+ReadBytesAsUInt32LE reads a UInt32 through a cast of a byte pointer at an arbitrary offset; the Grindahl block and padding code call it at offsets that are not multiples of 4, a misaligned load (UBSan trap, SIGILL in Grindahl, CI ASan run 48201718144; faults on strict-alignment CPUs). memcpy into a local gives the same native-order value on every target, so every digest is unchanged.
+
+```diff
+- UInt32 result = *(UInt32*)(a_in + a_index);
++ UInt32 result; memcpy(&result, a_in + a_index, sizeof(result));
+```
+
+### converters-no-misaligned-load-64
+
+Crates: grindahl-256, grindahl-512
+
+File: `upstream/*/Converters.h` (1 occurrence(s))
+
+Same as converters-no-misaligned-load-32 for ReadBytesAsUInt64LE.
+
+```diff
+- UInt64 result = *(UInt64*)((byte*)a_in + a_index);
++ UInt64 result; memcpy(&result, (const byte*)a_in + a_index, sizeof(result));
+```
+
+### converters-include-string
+
+Crates: grindahl-256, grindahl-512
+
+File: `upstream/*/Converters.h` (1 occurrence(s))
+
+The two patches above use memcpy; declare it before the class.
+
+```diff
+- #include <iterator>
++ #include <iterator><<NL>>#include <string.h>
+```
+
 ### include-arrayutils
 
 Crates: grindahl-512
@@ -3412,6 +3451,19 @@ Update() ends one path with a bare `return;` in a function returning HashReturn 
 ```diff
 -       return;
 +       return SUCCESS;
+```
+
+### mcssha3-update-no-overread
+
+Crates: mcssha3-224-sha3r1, mcssha3-256-sha3r1, mcssha3-384-sha3r1, mcssha3-512-sha3r1
+
+File: `upstream/*/Reference Implementation/mcssha3.c` (1 occurrence(s))
+
+Update ends with c->x[5] = (data[i]>>(8-c->x[4]))<<(8-c->x[4]) for whole-byte input (x[4] == 0), where i == len is one past the input: a one-byte read past the buffer (AddressSanitizer global-buffer-overflow in Update, CI ASan run 48201718144). For x[4] == 0 the shifted value is always 0 (the byte is promoted to int and shifted right by 8), so the patch yields 0 without reading; every digest is unchanged.
+
+```diff
+- c->x[5] = (data[i]>>(8-c->x[4]))<<(8-c->x[4]);
++ c->x[5] = c->x[4] ? (BitSequence)((data[i]>>(8-c->x[4]))<<(8-c->x[4])) : 0;
 ```
 
 ### mcssha-remainder-in-bounds
@@ -3542,6 +3594,19 @@ ROT(w, b) computes (w >> b) ^ (w << (64 - b)), and meshhash calls it with b = 0 
 ```diff
 - #define ROT(w,b) ((((w) & 0xffffffffffffffffULL) >> (b) ^ (w) << (64 - (b))) & 0xffffffffffffffffULL)
 + #define ROT(w,b) ((((w) & 0xffffffffffffffffULL) >> ((b) & 63) | (w) << ((64 - (b)) & 63)) & 0xffffffffffffffffULL)
+```
+
+### nasha-update-tail-in-bounds
+
+Crates: nasha-224-sha3r1, nasha-256-sha3r1, nasha-384-sha3r1, nasha-512-sha3r1
+
+File: `upstream/*/ReferenceImplementation/Nasha.c` (2 occurrence(s))
+
+Nasha*_Update copies the last partial block with memcpy(..., len/8+1), one byte more than the input holds when the remaining bit length is a multiple of 8, which is every byte-oriented call (AddressSanitizer global-buffer-overflow in Nasha512_Update, CI ASan run 48201718144). Final masks every bit at or after the bit count (or clears the word when it is a multiple of 64), so that byte never reached the digest. (len+7)/8 copies the bytes that hold input bits only; every digest is unchanged (same patch as nasha256/nasha512).
+
+```diff
+- memcpy((unsigned char *)state->M, sp, len/8+1);
++ memcpy((unsigned char *)state->M, sp, (len+7)/8);
 ```
 
 ### nasha-update-tail-in-bounds
@@ -4244,6 +4309,32 @@ the one definition of the four field tables that gf.h now declares extern
 ```diff
 - static void gf_init_antilog_sf()
 + gf_t *gf_log_sf = 0; gf_t *gf_antilog_sf = 0; gf *gf_log = 0; gf *gf_antilog = 0; /* nextssl: see upstream.patches (initialised: a real definition even under -fcommon) */ static void gf_init_antilog_sf()
+```
+
+### zztohex-nul-room-pk
+
+Crates: ding-key-exchange-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+ZZToHex writes ll hex characters and then a terminating NUL at a[ll], so the caller's buffer needs ll + 1 bytes. round2uchar declares unsigned char p[l_p] and passes ll = l_p, one byte short (AddressSanitizer dynamic-stack-buffer-overflow in ZZToHex, CI ASan run 48201718144). The patch makes the buffer l_p + 1 bytes; the bytes read afterwards (p[0..3]) are the same, so every output is unchanged.
+
+```diff
+- unsigned char p[l_p];
++ unsigned char p[l_p + 1];
+```
+
+### zztohex-nul-room-sk
+
+Crates: ding-key-exchange-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+Same as zztohex-nul-room-pk for save2uchar: ZZpToChar is called with ll = l_q + 1 and p[l_q+1] has no room for the NUL.
+
+```diff
+- unsigned char p[l_q+1];
++ unsigned char p[l_q+2];
 ```
 
 ### mpfq-h-1
@@ -10109,6 +10200,32 @@ File: `upstream/*/include/gf2x_arith_mod_xPplusOne.h` (1 occurrence(s))
 + ret += NEXTSSL_popcountl((unsigned long int) (upc[i]));
 ```
 
+### dfr-gt-bound
+
+Crates: ledacrypt-kem-lt-sl1-n0-2, ledacrypt-kem-lt-sl3-n0-2, ledacrypt-kem-lt-sl5-n0-2
+
+File: `upstream/*/library/dfr_test.c` (1 occurrence(s))
+
+after the matching step firstidx/secondidx may equal DV*M and the next comparison reads LSparse_loc[i][DV*M] / rotated_column[DV*M], one element past the array (UBSan index out of bounds); the loop ends right after, so guarding the read changes no intersection count
+
+```diff
+- if( LSparse_loc[i][firstidx] > rotated_column[secondidx] ){
++ if( firstidx < DV*M && secondidx < DV*M && LSparse_loc[i][firstidx] > rotated_column[secondidx] ){ /* nextssl: bound check */
+```
+
+### dfr-lt-bound
+
+Crates: ledacrypt-kem-lt-sl1-n0-2, ledacrypt-kem-lt-sl3-n0-2, ledacrypt-kem-lt-sl5-n0-2
+
+File: `upstream/*/library/dfr_test.c` (1 occurrence(s))
+
+same out-of-bounds read as dfr-gt-bound, in the second comparison (secondidx may have just been incremented to DV*M)
+
+```diff
+- if( LSparse_loc[i][firstidx] < rotated_column[secondidx] ){
++ if( firstidx < DV*M && secondidx < DV*M && LSparse_loc[i][firstidx] < rotated_column[secondidx] ){ /* nextssl: bound check */
+```
+
 ### ntru-r2-rejection-hash-input
 
 Crates: ntru-hps2048509-r2
@@ -10796,6 +10913,19 @@ ffi_vec_to_string zeroes size*FIELD_M/8 + 1 bytes whenever FIELD_M is not a mult
 ```diff
 - unsigned char support[FFI_VEC_R_BYTES];
 + unsigned char support[FFI_VEC_R_BYTES + 1];
+```
+
+### unpack-last-byte-overread
+
+Crates: nround2-kem-nd-l1-r1, nround2-kem-nd-l2-r1, nround2-kem-nd-l3-r1, nround2-kem-nd-l4-r1, nround2-kem-nd-l5-r1, uround2-kem-n1-fn0-l1-r1, uround2-kem-n1-fn0-l2-r1, uround2-kem-n1-fn0-l3-r1, uround2-kem-n1-fn0-l4-r1, uround2-kem-n1-fn0-l5-r1, uround2-kem-n1-fn1-l1-r1, uround2-kem-n1-fn1-l2-r1, uround2-kem-n1-fn1-l3-r1, uround2-kem-n1-fn1-l4-r1, uround2-kem-n1-fn1-l5-r1, uround2-kem-n1-fn2-l1-r1, uround2-kem-n1-fn2-l2-r1, uround2-kem-n1-fn2-l3-r1, uround2-kem-n1-fn2-l4-r1, uround2-kem-n1-fn2-l5-r1, uround2-kem-nd-l1-r1, uround2-kem-nd-l2-r1, uround2-kem-nd-l3-r1, uround2-kem-nd-l4-r1, uround2-kem-nd-l5-r1
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+unpack() reads packed[++packed_idx] after consuming the final byte, one byte past the end of the buffer (ASan heap-buffer-overflow in unpack_pk/unpack_ct); the value is never used, so the fetch is skipped at the end and no output changes
+
+```diff
+- val = packed[++packed_idx];
++ if (++packed_idx < unpacked_len) val = packed[packed_idx]; /* nextssl: no read past the end */
 ```
 
 ### r5-memory-inline-static
@@ -12304,6 +12434,32 @@ the AES-CTR DRBG version of randombytes of this file is not used.
 ```diff
 - randombytes(uint8_t *x, size_t xlen)
 + ns_unused_randombytes(uint8_t *x, size_t xlen)
+```
+
+### ascon-hash-final-write-in-bounds
+
+Crates: ascon-sign
+
+File: `upstream/*/Reference_Implementation/Ascon_Sign_Robust/Ascon-Sign-128f/ascon/ascon.c` (2 occurrence(s))
+
+ascon_hash writes the last output block with U64_TO_BYTES(out, s.x0, 8), always 8 bytes, although outlen need not be a multiple of 8. hash_message() asks for ASGN_DGST_BYTES = 34 bytes into a 34-byte buffer, so the last call wrote 6 bytes past it (AddressSanitizer stack-buffer-overflow in ascon_hash, CI ASan run 48201718144; SIGABRT from the stack protector on macOS arm64). The patch writes min(RATE, remaining) bytes. For every full block the count is RATE = 8 as before, so every output byte is unchanged.
+
+```diff
+- U64_TO_BYTES(out, s.x0, 8);
++ U64_TO_BYTES(out, s.x0, outlength > RATE ? RATE : outlength);
+```
+
+### batch-import-last-byte-overread
+
+Crates: biscuit-128f-r1, biscuit-128s-r1, biscuit-192f-r1, biscuit-192s-r1, biscuit-256f-r1, biscuit-256s-r1
+
+File: `upstream/*/batch_tools.c` (1 occurrence(s))
+
+batch_import() fetches src[offset + i] for every output byte, which for a non-byte-aligned k reaches one byte past the (k + n)-bit input (ASan heap-buffer-overflow in biscuit sign); that byte only feeds bits that the mask below discards, so it is read as 0 instead and no output changes
+
+```diff
+- v = src[offset + i];
++ v = (offset + i < ((k1 + n1 + 7) >> 3)) ? src[offset + i] : 0; /* nextssl: no read past the end */
 ```
 
 ### drs-unirandsgn-refill
@@ -14969,6 +15125,19 @@ x86 `bsr` only on x86-64 (compat/ns_bsr.h); other CPUs count leading zeros in C
 ```diff
 - __asm__ volatile("bsr %1,%0;" : "=r"(index) : "r"(e[0]));
 + NS_BSR(index, e[0]);
+```
+
+### rbc-ur-mul-in-bounds
+
+Crates: ryde1f-r1, ryde1s-r1
+
+File: `upstream/*/src/rbc-31/rbc_31_elt.c` (1 occurrence(s))
+
+rbc_31_elt_ur_mul adds the (SIZE + 1)-word shifted copies of e2 into o[j + offset], but o holds only RBC_31_ELT_UR_SIZE words, so the last word index is written one past the array (AddressSanitizer stack-buffer-overflow in rbc_31_elt_ur_mul, CI ASan run 48201718144). That extra word is always zero (the product of two field elements below 2^M with the used shifts fits in the array), so the patch only stops the loop at the array end; the XOR of a zero word changes nothing and every result is unchanged.
+
+```diff
+- for(uint8_t j=0 ; j<RBC_31_ELT_SIZE + 1 ; j++) {
++ for(uint8_t j=0 ; j<RBC_31_ELT_SIZE + 1 && j+offset<RBC_31_ELT_UR_SIZE ; j++) {
 ```
 
 ### bsr

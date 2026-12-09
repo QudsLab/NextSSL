@@ -1,0 +1,10 @@
+# Memory-safety patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: nasha-update-tail-in-bounds
+why: Nasha*_Update copies the last partial block with memcpy(..., len/8+1), one byte more than the input holds
+why: when the remaining bit length is a multiple of 8, which is every byte-oriented call (AddressSanitizer global-buffer-overflow in
+why: Nasha512_Update, CI ASan run 48201718144). Final masks every bit at or after the bit count (or clears the word when it is a multiple of 64), so that
+why: byte never reached the digest. (len+7)/8 copies the bytes that hold input bits only; every digest is unchanged (same patch as nasha256/nasha512).
+file: upstream/NaSHA/ReferenceImplementation/Nasha.c
+count: 2
+find: memcpy((unsigned char *)state->M, sp, len/8+1);
+replace: memcpy((unsigned char *)state->M, sp, (len+7)/8);

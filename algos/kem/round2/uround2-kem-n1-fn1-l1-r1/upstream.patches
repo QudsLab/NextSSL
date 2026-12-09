@@ -5,3 +5,10 @@ file: upstream/ref/rng.c
 count: 1
 find: randombytes(unsigned char *x, unsigned long long xlen)
 replace: ns_unused_nist_randombytes(unsigned char *x, unsigned long long xlen)
+
+patch: unpack-last-byte-overread
+why: unpack() reads packed[++packed_idx] after consuming the final byte, one byte past the end of the buffer (ASan heap-buffer-overflow in unpack_pk/unpack_ct); the value is never used, so the fetch is skipped at the end and no output changes
+file: upstream/ref/pack.c
+count: 1
+find: val = packed[++packed_idx];
+replace: if (++packed_idx < unpacked_len) val = packed[packed_idx]; /* nextssl: no read past the end */
