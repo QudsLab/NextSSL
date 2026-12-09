@@ -73,3 +73,12 @@ file: upstream/ref/matrix.h
 count: 2
 find: (1UL << ((j) % BITS_PER_LONG))
 replace: (1ULL << ((j) % BITS_PER_LONG))
+patch: mceliece-pke-decode-failure
+why: decode() fills e[] only up to the number of roots it found; on a corrupted ciphertext it fails (or finds fewer
+why: than NB_ERRORS) and shortplaintext then flips bits at the uninitialised e[] entries, an out-of-bounds stack write
+why: (access violation on Windows in the registry smoke test, flipped ciphertext). encrypt always adds exactly
+why: NB_ERRORS errors, so anything else is rejected.
+file: upstream/ref/decrypt.c
+count: 1
+find:   i = decode(c,e);
+replace:   i = decode(c,e); if (i != NB_ERRORS) { sk_free(); return -1; } /* nextssl: see upstream.patches */

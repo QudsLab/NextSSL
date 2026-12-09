@@ -21,6 +21,7 @@ const SOURCES: &[&str] = &[
     "upstream/wolfcrypt/src/sp_c32.c",
     "upstream/wolfcrypt/src/sp_int.c",
     "upstream/wolfcrypt/src/wolfmath.c",
+    "compat/ns_barrier.c",
     "shim.c",
 ];
 const CPP_SOURCES: &[&str] = &[];

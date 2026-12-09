@@ -229,6 +229,13 @@ mod tests {
         let pt = [0x42u8; 16];
         let ct = p.encrypt(&pk, &pt, b"", &mut rng).unwrap();
         assert_eq!(&p.decrypt(&sk, &ct, b"").unwrap()[..], &pt[..]);
+        // a one-bit change (the registry smoke test does the same)
+        let mut bad = ct.clone();
+        let mid = bad.len() / 2;
+        bad[mid] ^= 1;
+        if let Ok(got) = p.decrypt(&sk, &bad, b"") {
+            assert_ne!(&got[..], &pt[..]);
+        }
         assert!(p.encrypt(&pk, &pt, b"label", &mut rng).is_err());
         assert!(p.encrypt(&pk, &[], b"", &mut rng).is_err());
         assert!(p.encrypt(&pk, &[1u8; MAX_PT + 1], b"", &mut rng).is_err());

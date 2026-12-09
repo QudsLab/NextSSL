@@ -35,7 +35,20 @@ def source_files():
     return [f for f in out if f and not f.startswith(SKIP) and (ROOT / f).is_file()]
 
 
-def stream_tar(proc_stdin, files):
+_EXEC = None
+
+
+def exec_files():
+    """Paths git records as executable (mode 100755): a tar made on Windows has no exec bits, so scripts such
+    as tools/clang-ubsan-report (the asan layer's CC) failed with Permission denied (2026-12-09)."""
+    global _EXEC
+    if _EXEC is None:
+        out = subprocess.run(['git', 'ls-files', '-s', '-z'], cwd=ROOT, capture_output=True).stdout.decode()
+        _EXEC = {e.split('\t', 1)[1] for e in out.split('\0') if e.startswith('100755 ')}
+    return _EXEC
+
+
+def stream_tar(proc_stdin, files, gone=()):
     # Directories go in first with their own mtime: otherwise tar -x creates them with the current time,
     # and every build script with `rerun-if-changed=<dir>` (upstream/, compat/) reran on every run, so
     # every crate recompiled although nothing had changed.
@@ -45,9 +58,59 @@ def stream_tar(proc_stdin, files):
     # next member lies outside it, so a later file inside would bump the mtime again.
     entries = sorted(set(dirs) | set(files), key=lambda p: pathlib.PurePosixPath(p).parts)
     with tarfile.open(fileobj=proc_stdin, mode='w|') as t:
+        ex = exec_files()
         for f in entries:
-            t.add(str(ROOT / f), arcname=f, recursive=False)
+            info = t.gettarinfo(str(ROOT / f), arcname=f)
+            if info.isfile():
+                info.mode = 0o755 if f in ex else 0o644
+                if f in ex:
+                    # A Windows checkout may give a script CRLF endings: `#!/bin/bash<CR>` then fails with
+                    # "No such file or directory" (tools/clang-ubsan-report, 2026-12-09). Scripts go in as LF.
+                    data = (ROOT / f).read_bytes().replace(b'\r\n', b'\n')
+                    info.size = len(data)
+                    t.addfile(info, io.BytesIO(data))
+                    continue
+                with open(ROOT / f, 'rb') as fh:
+                    t.addfile(info, fh)
+            else:
+                info.mode = 0o755
+                t.addfile(info)
+        if gone:
+            data = ''.join(g + '\n' for g in gone).encode()
+            info = tarfile.TarInfo('.nsl-delete')
+            info.size = len(data)
+            t.addfile(info, io.BytesIO(data))
     proc_stdin.close()
+
+
+def src_sync(vol, files, image):
+    """Incremental source sync (2026-12-09: streaming all 133k files into each container took 5 min per run).
+    The tree is kept in the target volume's `src/` folder, mounted at /work (same path, so no rebuild). The
+    host remembers what it sent (target/fasttest-src-<vol>.json) and a token the container writes after a
+    good extract; when both match only changed files (mtime/size) go in the tar, plus a delete list.
+    Returns (files to send, deleted paths, new token, manifest to save, full)."""
+    state, ex = {}, exec_files()
+    for f in files:
+        st = os.stat(ROOT / f)
+        state[f] = [st.st_mtime_ns, st.st_size, f in ex]
+    man = ROOT / 'target' / f'fasttest-src-{vol}.json'
+    have = subprocess.run(['docker', 'run', '--rm', '-v', f'{vol}:/t', image, 'sh', '-c',
+                           'mkdir -p /t/src && cat /t/src/.nsl-src-token 2>/dev/null'],
+                          capture_output=True, text=True).stdout.strip()
+    prev = {}
+    try:
+        old = json.loads(man.read_text())
+        if have and old.get('token') == have:
+            # entries written before the exec bit was recorded count as not executable
+            prev = {k: (v if len(v) == 3 else v + [False]) for k, v in old['files'].items()}
+    except (OSError, ValueError, KeyError):
+        pass
+    token = f'{os.getpid()}-{time.time_ns()}'
+    if not prev:
+        return files, [], token, {'token': token, 'files': state}, True
+    send = [f for f in files if prev.get(f) != state[f]]
+    gone = sorted(set(prev) - set(state))
+    return send, gone, token, {'token': token, 'files': state}, False
 
 
 def crate_of(d):
@@ -192,6 +255,11 @@ def check_disk():
     print(f'disk: {free:.0f} GB free on {ROOT.anchor}', flush=True)
 
 
+# Errors that mean the build environment itself is broken (stop the container at once).
+ENV_FATAL = re.compile(r'failed to find tool|failed to start: Permission denied|bad interpreter|'
+                       r'command not found: (cc|clang|gcc)')
+
+
 def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE, extra=()):
     """Run `cmd` in /work inside the CI image, with the source tree streamed in as a tar.
 
@@ -202,7 +270,12 @@ def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE, extra=()):
     # The container ends itself at the run deadline even if this process is killed hard (on Windows a
     # `timeout` from Git Bash terminates python without running `finally`: 2026-12-09 a container was left).
     left = max(60, int(DEADLINE - time.time()))
-    full = f'mkdir -p /work && tar -xf - -C /work && cd /work && timeout -s KILL {left} sh -c {shq(cmd)}'
+    send, gone, token, manifest, wipe = src_sync(vol, files, image)
+    print(f'  [{t}] source sync: {"full, " if wipe else ""}{len(send)} file(s) sent, {len(gone)} deleted', flush=True)
+    full = ((f'find /work -mindepth 1 -delete && ' if wipe else '') +
+            'tar -xf - -C /work && cd /work && '
+            'if [ -f .nsl-delete ]; then tr "\\n" "\\0" < .nsl-delete | xargs -0 rm -f; rm -f .nsl-delete; fi && '
+            f'printf %s {token} > .nsl-src-token && timeout -s KILL {left} sh -c {shq(cmd)}')
     gb = share(t)
     name = f'nsl-gate-{t}-{os.getpid()}-{next(_SEQ)}'
     p = subprocess.Popen(['docker', 'run', '--rm', '-i', '--name', name, '--label', RUN_LABEL,
@@ -211,15 +284,17 @@ def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE, extra=()):
                           *[x for k, v in {**NO_DEBUGINFO, **EXTRA_ENV}.items() for x in ('-e', f'{k}={v}')],
                           '-v', 'nsl-cargo:/usr/local/cargo/registry',
                           '-v', f'{vol}:/tmp/target', '-e', 'CARGO_TARGET_DIR=/tmp/target',
+                          '--mount', f'type=volume,src={vol},dst=/work,volume-subpath=src',
                           '-v', f'{C_CACHE_ROOT / C_CACHE_DIR.get(t, t)}:/ccache', '-e', 'NEXTSSL_C_CACHE=/ccache',
                           *extra, image, 'sh', '-c', full],
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    stream_tar(p.stdin, files)
+    stream_tar(p.stdin, send, gone)
+    (ROOT / 'target' / f'fasttest-src-{vol}.json').write_text(json.dumps(manifest))
     # Read line by line into target/fasttest-<t>.live.log (progress is visible while it runs). An OOM-killed
     # link stops this container at once (the retry starts now, not after every other job has finished).
     live = ROOT / 'target' / f'fasttest-{t}.live.log'
     live.parent.mkdir(exist_ok=True)
-    lines, oom = [], False
+    lines, oom, env_err = [], False, ''
     with open(live, 'a', encoding='utf-8') as lf:
         lf.write(f'--- {time.strftime("%H:%M:%S")} {name} jobs={jobs or jobs_of(t)}\n')
         for raw in p.stdout:
@@ -231,8 +306,18 @@ def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE, extra=()):
                 oom = True
                 print(f'  {t}: a linker hit the {gb} GB cap ({OOM}); stopping {name} now', flush=True)
                 subprocess.run(['docker', 'stop', '-t', '2', name], capture_output=True)
+            # Not on `warning: <crate>: ...` lines: cargo replays a cached build script's warnings on every
+            # run, so an old warning would stop every later run (2026-12-09).
+            if not env_err and not line.lstrip().startswith('warning:') and ENV_FATAL.search(line):
+                # The toolchain itself cannot run (missing or non-executable compiler wrapper): every crate
+                # would fail the same way, so stop now instead of building on for many minutes (2026-12-09).
+                env_err = line.strip()
+                print(f'  {t}: environment error, stopping {name} now: {env_err[:300]}', flush=True)
+                subprocess.run(['docker', 'stop', '-t', '2', name], capture_output=True)
     p.wait()
     out = ''.join(lines)
+    if env_err:
+        return out + f'\n[fasttest] {t}: stopped on an environment error: {env_err[:300]}\n__EXIT__ 125\n'
     if time.time() >= DEADLINE:
         DEADLINE_HIT.append(t)
         return out + f'\n[fasttest] {t}: run deadline reached ({DEADLINE_MIN} min); container stopped\n__EXIT__ 124\n'

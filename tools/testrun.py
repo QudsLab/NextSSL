@@ -42,6 +42,8 @@ if os.name == 'nt':
     import ctypes
     ctypes.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)  # FAILCRITICALERRORS|NOGPFAULTERRORBOX|NOOPENFILEERRORBOX
 
+# With --deadline the build runs in batches of this many crates (see main()).
+BATCH = 100
 ANSI =re.compile(r'\x1b\[[0-9;]*[A-Za-z]')
 PANIC = re.compile(r"^thread '([^']*)'(?: \(\d+\))? panicked at (.+?):(\d+):\d+:$")
 OVERFLOW = re.compile(r"^thread '([^']*)'(?: \(\d+\))? has overflowed its stack")
@@ -923,6 +925,12 @@ def main():
                 todo[:0] = [c[:len(c) // 2], c[len(c) // 2:]]
             else:
                 chunks.append(c)
+        if deadline is not None:
+            # Batches of at most BATCH crates, algorithm crates first (the umbrella crates link every
+            # algorithm, so they come last): a batch is started only when the time left fits it (below),
+            # so cargo is not killed half-way and every finished batch is tested and cached.
+            order = sorted((p for c in chunks for p in c), key=lambda p: not p.startswith('nextssl-algo-'))
+            chunks = [order[i:i + BATCH] for i in range(0, len(order), BATCH)]
         arg_sets = [rest + [y for p in c for y in ('-p', p)] for c in chunks]
     else:
         arg_sets = [args]
@@ -955,11 +963,22 @@ def main():
 
     brc, binaries, compile_errs = 0, [], collections.OrderedDict()
     build_stopped = False
-    for argv in arg_sets:
-        if deadline is not None and time.time() >= deadline:
-            build_stopped = True
-            break
+    last = 0.0
+    for n, argv in enumerate(arg_sets):
+        if deadline is not None:
+            # Start the next batch only if the time left holds as long as the last batch took (at least
+            # 60 s) plus a test reserve (a fifth of the deadline); otherwise stop here: the crates not
+            # reached are pending (named in the report), not failures, and the next run continues.
+            left = deadline - time.time()
+            need = max(60.0, last) + (a.deadline / 5 if n else 0)
+            if left <= 0 or (n and left < need):
+                print(f'[testrun] {len(arg_sets) - n} batch(es) left, {left:.0f} s left < {need:.0f} s needed: '
+                      f'stopping the build here (the next run continues from the caches)', flush=True)
+                build_stopped = True
+                break
+        tb = time.time()
         rc, bins, errs, stopped = build(a.cargo, argv, log, a.timings, extra_env, deadline)
+        last = time.time() - tb
         build_stopped = build_stopped or stopped
         brc = brc or rc
         binaries += bins
@@ -1211,7 +1230,22 @@ def main():
         'failures': failures,
         'slowest': [{'seconds': round(s, 1), 'crate': c, 'test': n} for s, c, n in times[:30]],
     }
-    r['ok'] = brc == 0 and not failures and r['tests_passed'] == r['tests_run']
+    # Pending = crates whose only issue is the deadline (not built or not run in this batch): named in the
+    # report and as a warning, not a failure; the caches carry the progress and the next run continues.
+    # Any other issue (compile error, failed/hung/crashed test, unexplained cargo failure) fails the run.
+    pending = [f['crate'] for f in failures if f['issues'] and all(i['kind'] == 'deadline' for i in f['issues'])]
+    real = [f for f in failures if f['crate'] not in pending]
+    unexplained = brc != 0 and not build_stopped and not compile_errs
+    r['pending_crates'] = pending
+    r['failing_crates'] = len(real)
+    r['ok'] = (not unexplained and not real and counts['failed'] == 0 and counts['hung'] == 0
+               and r['tests_passed'] + counts['not run'] == r['tests_run'])
+    if pending:
+        msg = (f'{len(pending)} crate(s) pending: not built or not run before the {a.deadline} s deadline; '
+               f'the next run continues from the caches')
+        print(f'[testrun] {msg}', flush=True)
+        if os.environ.get('GITHUB_ACTIONS'):
+            print(f'::warning title=testrun incomplete::{msg}', flush=True)
     log.close()
     md = markdown(r)
     with open(os.path.join(a.out, 'test-summary.md'), 'w', encoding='utf-8', newline='\n') as f:
@@ -1229,7 +1263,7 @@ def main():
     print(f"[testrun] {r['tests_run']} tests: {r['tests_passed']} passed, {r['tests_failed']} failed, "
           f"{r['tests_hung']} hung, {r['tests_not_run_deadline']} not run (deadline), {r['tests_ignored']} "
           f"#[ignore]; {r['crates_not_compiled']} crate(s) not compiled; "
-          f"{r['failing_crates']} failing crate(s); build {r['build_seconds']} s, tests {r['test_seconds']} s; "
+          f"{r['failing_crates']} failing crate(s), {len(r['pending_crates'])} pending; build {r['build_seconds']} s, tests {r['test_seconds']} s; "
           f"report in {a.out}", flush=True)
     return 0 if r['ok'] else 1
 

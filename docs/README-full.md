@@ -1,4 +1,4 @@
-<div align="center"><img src="assets/orange_ribbon_logo.svg" width="70%" alt="NextSSL" /></div>
+<div align="center"><img src="../assets/nextssl_logo.svg" width="140" alt="NextSSL logo" /></div>
 
 # NextSSL
 

@@ -304,7 +304,16 @@ def zstd_reader(paths):
                 proc.stdin.close()
         th = threading.Thread(target=feed, daemon=True)
         th.start()
-        return proc.stdout, lambda: (th.join(), proc.wait() == 0)[1]
+        def done():
+            # Bounded by the pull's own deadline: a stuck zstd is a timeout, never a wait for ever.
+            th.join(max(1.0, min(PULL_DEADLINE[0] - time.time(), 3600)))
+            if th.is_alive():
+                raise TimeoutError('time limit of the pull reached while unpacking')
+            try:
+                return proc.wait(timeout=max(1.0, min(PULL_DEADLINE[0] - time.time(), 3600))) == 0
+            except subprocess.TimeoutExpired:
+                raise TimeoutError('time limit of the pull reached while unpacking') from None
+        return proc.stdout, done
     try:
         from compression import zstd
     except ImportError:
@@ -464,6 +473,12 @@ def cmd_pull(a):
                 n += 1
                 if n % 512 == 0:
                     over_deadline()
+        # tarfile stops at the end-of-archive blocks and leaves the record padding (up to 10 KB) unread.
+        # With the zstd tool that rest sits in its stdout pipe, which on Windows holds only 4 KB: zstd then
+        # blocks, the feeding thread blocks on zstd's stdin, and done() waited for ever (windows-x64 sat
+        # 21 min after "downloaded 35 MB in 1 s" until the step's limit). Read the stream to its end first.
+        while src.read(1 << 16):
+            over_deadline()
         if not done():
             return miss('zstd failed while unpacking')
         for dirpath, _, names in (() if direct else os.walk(stage)):

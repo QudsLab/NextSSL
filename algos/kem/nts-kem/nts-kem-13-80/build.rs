@@ -166,6 +166,22 @@ fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
             if strip {
                 n = n.strip_prefix('_').unwrap_or(n);
             }
+            // MSVC-mangled free function or global `?name@@...`: the same plain identifier (without this, the
+            // C++ names stayed unprefixed on Windows and another crate's same-named function was linked into
+            // the all-algorithm binaries: paeq's `Init`/`mul`, 2026-12-09).
+            if let Some(r) = n.strip_prefix('?') {
+                let id = r.split('@').next().unwrap_or("");
+                if !id.is_empty()
+                    && r[id.len()..].starts_with("@@")
+                    && !toolchain_name(id)
+                    && !id.starts_with("nextssl__")
+                    && !id.as_bytes()[0].is_ascii_digit()
+                    && id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
+                {
+                    out.insert(id.to_string());
+                }
+                continue;
+            }
             // Itanium-mangled free function `_Z<len><name>...`: rename the plain identifier.
             if let Some(r) = n
                 .strip_prefix("_Z")

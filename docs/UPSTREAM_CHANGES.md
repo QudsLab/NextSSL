@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1216 distinct, in 725 crates)
+## 1. Patches (1217 distinct, in 725 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -11877,6 +11877,19 @@ File: `upstream/*/matrix.h` (2 occurrence(s))
 + (1ULL << ((j) % BITS_PER_LONG))
 ```
 
+### mceliece-pke-decode-failure
+
+Crates: mceliece-pke
+
+File: `upstream/*/decrypt.c` (1 occurrence(s))
+
+decode() fills e[] only up to the number of roots it found; on a corrupted ciphertext it fails (or finds fewer than NB_ERRORS) and shortplaintext then flips bits at the uninitialised e[] entries, an out-of-bounds stack write (access violation on Windows in the registry smoke test, flipped ciphertext). encrypt always adds exactly NB_ERRORS errors, so anything else is rejected.
+
+```diff
+-   i = decode(c,e);
++   i = decode(c,e); if (i != NB_ERRORS) { sk_free(); return -1; } /* nextssl: see upstream.patches */
+```
+
 ### rng-fn-type
 
 Crates: ntruees1087ep1, ntruees1499ep1
@@ -16058,7 +16071,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `nist.c` | 1 | 1 | NextSSL compat (not upstream code): BLS signatures of draft-irtf-cfrg-bls-signature (minimal public key size, basic scheme) as calls of blst; no arithmetic here |
 | `noglibc/printf.h` | 1 | 12 | NextSSL compat (not upstream): glibc-only <printf.h> is included but unused; empty stand-in for other C libraries |
 | `nox86/immintrin.h` | 1 | 6 | NextSSL compat (not upstream), non-x86 targets only. ref/sign.h and ref/poly.h include |
-| `ns_barrier.c` | 1 | 1 | NextSSL compat (not upstream code): wolfCrypt's cl.exe optimisation barrier (wc_port.c is not compiled here). |
+| `ns_barrier.c` | 1 | 4 | NextSSL compat (not upstream code): wolfCrypt's cl.exe optimisation barrier (wc_port.c is not compiled here). |
 | `ns_bsr.h` | 1 | 6 | NextSSL compat (not upstream code): index of the highest set bit; x86-64 keeps the upstream instruction. The caller |
 | `ns_c_linkage.h` | 1 | 3 | NextSSL compat header (not upstream code): the upstream mixes C and C++ files that call each other (sign.c / sign_openHFE.c call |
 | `ns_crand.c` | 1 | 7 | NextSSL compat (not upstream code): rand() of the reference code, from the caller's entropy through randombytes(). |

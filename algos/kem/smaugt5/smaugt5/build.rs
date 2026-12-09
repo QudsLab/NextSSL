@@ -41,6 +41,11 @@ fn base() -> cc::Build {
     // K&R-era upstreams. gnu17 is the dialect these sources were written against.
     if !b.get_compiler().is_like_msvc() {
         b.flag("-std=gnu17");
+        // poly.c defines poly_add/poly_sub as plain C99 `inline` with no external declaration: without
+        // inlining (the ASan build, -O1) the calls need an external definition that C99 never emits
+        // (CI 48173813678 asan: undefined symbol poly_add). GNU89 inline semantics emit it; the file has
+        // no `extern inline`, so nothing else changes.
+        b.flag("-fgnu89-inline");
     }
     b.warnings(false).opt_level(2);
 
