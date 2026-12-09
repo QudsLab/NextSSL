@@ -30,3 +30,14 @@ file: upstream/submission/Reference_Implementation/kem/nts_kem_13_136/nts_kem.c
 count: 2
 find: ff_create(priv->m)
 replace: ff_create()
+patch: nts-kem-error-weight-64-bit-words
+why: Decapsulation counts the weight of the error vector e with popcount over `const uint64_t *` words, but
+why: the loop bound is NTS_KEM_PARAM_N >> LOG2, LOG2 being log2 of the bits in a `long` (packed_t). Where
+why: long is 32-bit (wasm32; Windows before the _WIN64 patch above) the loop reads N/32 64-bit words, twice
+why: the size of e: an out-of-bounds read that adds unrelated memory to the weight, and decapsulation fails
+why: (wasm, CI run 48361139648: "decapsulation failed" for 13-80 and 13-136). The patch counts N/64 words,
+why: exactly e; with a 64-bit long LOG2 is 6, so the code is unchanged there.
+file: upstream/submission/Reference_Implementation/kem/nts_kem_13_136/nts_kem.c
+count: 1
+find: for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> LOG2; i++) {
+replace: for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> 6; i++) {

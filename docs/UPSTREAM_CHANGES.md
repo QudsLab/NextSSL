@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1234 distinct, in 740 crates)
+## 1. Patches (1237 distinct, in 740 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -10382,6 +10382,19 @@ ff.c defines `FF2m* ff_create()` with no parameters (it reads the field degree f
 + ff_create()
 ```
 
+### nts-kem-error-weight-64-bit-words
+
+Crates: nts-kem-12-64
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_12_64/nts_kem.c` (1 occurrence(s))
+
+Decapsulation counts the weight of the error vector e with popcount over `const uint64_t *` words, but the loop bound is NTS_KEM_PARAM_N >> LOG2, LOG2 being log2 of the bits in a `long` (packed_t). Where long is 32-bit (wasm32; Windows before the _WIN64 patch above) the loop reads N/32 64-bit words, twice the size of e: an out-of-bounds read that adds unrelated memory to the weight, and decapsulation fails (wasm, CI run 48361139648: "decapsulation failed" for 13-80 and 13-136). The patch counts N/64 words, exactly e; with a 64-bit long LOG2 is 6, so the code is unchanged there.
+
+```diff
+- for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> LOG2; i++) {
++ for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> 6; i++) {
+```
+
 ### nts-kem-win32-aligned-malloc-nrows
 
 Crates: nts-kem-13-136
@@ -10434,6 +10447,19 @@ ff.c defines `FF2m* ff_create()` with no parameters (it reads the field degree f
 + ff_create()
 ```
 
+### nts-kem-error-weight-64-bit-words
+
+Crates: nts-kem-13-136
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_136/nts_kem.c` (1 occurrence(s))
+
+Decapsulation counts the weight of the error vector e with popcount over `const uint64_t *` words, but the loop bound is NTS_KEM_PARAM_N >> LOG2, LOG2 being log2 of the bits in a `long` (packed_t). Where long is 32-bit (wasm32; Windows before the _WIN64 patch above) the loop reads N/32 64-bit words, twice the size of e: an out-of-bounds read that adds unrelated memory to the weight, and decapsulation fails (wasm, CI run 48361139648: "decapsulation failed" for 13-80 and 13-136). The patch counts N/64 words, exactly e; with a 64-bit long LOG2 is 6, so the code is unchanged there.
+
+```diff
+- for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> LOG2; i++) {
++ for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> 6; i++) {
+```
+
 ### nts-kem-win32-aligned-malloc-nrows
 
 Crates: nts-kem-13-80
@@ -10484,6 +10510,19 @@ ff.c defines `FF2m* ff_create()` with no parameters (it reads the field degree f
 ```diff
 - ff_create(priv->m)
 + ff_create()
+```
+
+### nts-kem-error-weight-64-bit-words
+
+Crates: nts-kem-13-80
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_80/nts_kem.c` (1 occurrence(s))
+
+Decapsulation counts the weight of the error vector e with popcount over `const uint64_t *` words, but the loop bound is NTS_KEM_PARAM_N >> LOG2, LOG2 being log2 of the bits in a `long` (packed_t). Where long is 32-bit (wasm32; Windows before the _WIN64 patch above) the loop reads N/32 64-bit words, twice the size of e: an out-of-bounds read that adds unrelated memory to the weight, and decapsulation fails (wasm, CI run 48361139648: "decapsulation failed" for 13-80 and 13-136). The patch counts N/64 words, exactly e; with a 64-bit long LOG2 is 6, so the code is unchanged there.
+
+```diff
+- for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> LOG2; i++) {
++ for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> 6; i++) {
 ```
 
 ### paloma-perm-seed-overflow
