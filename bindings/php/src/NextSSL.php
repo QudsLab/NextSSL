@@ -149,13 +149,42 @@ final class NextSSL
         return $dest . DIRECTORY_SEPARATOR . $lib;
     }
 
-    public static function ffi(bool $copyleft = false): FFI
+    /** @var array<string,array{0:string,1:array<string,string>}> parsed nextssl.h: typedefs, name => declaration */
+    private static ?array $decls = null;
+
+    /** @return array{0:string,1:array<string,string>} */
+    private static function decls(): array
     {
-        $k = $copyleft ? 'copyleft' : 'main';
+        if (self::$decls === null) {
+            $h = preg_replace('~^//.*$~m', '', (string) file_get_contents(__DIR__ . '/nextssl.h'));
+            $parts = array_filter(array_map('trim', explode(';', (string) $h)), fn ($p) => $p !== '');
+            $types = '';
+            $fns = [];
+            foreach ($parts as $p) {
+                if (preg_match('/\bnextssl_(\w+)\s*\(/', $p, $m) && !str_starts_with($p, 'typedef')) {
+                    $fns[$m[1]] = $p . ';';
+                } else {
+                    $types .= $p . ";\n";
+                }
+            }
+            self::$decls = [$types, $fns];
+        }
+        return self::$decls;
+    }
+
+    /**
+     * One FFI instance per C function (and library): a library that lacks a function then fails only when that
+     * function is called, and every CData passed to a function is created by the same instance.
+     */
+    private static function fn(string $name, bool $copyleft): FFI
+    {
+        $k = ($copyleft ? 'c:' : 'm:') . $name;
         if (!isset(self::$ffi[$k])) {
-            $cdef = (string) file_get_contents(__DIR__ . '/nextssl.h');
-            $cdef = preg_replace('~^//.*$~m', '', $cdef);
-            self::$ffi[$k] = FFI::cdef($cdef, self::libraryPath($copyleft));
+            [$types, $fns] = self::decls();
+            if (!isset($fns[$name])) {
+                throw new \InvalidArgumentException("nextssl: unknown function nextssl_$name");
+            }
+            self::$ffi[$k] = FFI::cdef($types . $fns[$name], self::libraryPath($copyleft));
         }
         return self::$ffi[$k];
     }
@@ -167,23 +196,24 @@ final class NextSSL
      */
     public static function call(string $name, mixed ...$args): array
     {
-        return self::callOn(self::ffi(false), $name, ...$args);
+        return self::callOn(false, $name, ...$args);
     }
 
     /** @return list<string|int> */
     public static function callCopyleft(string $name, mixed ...$args): array
     {
-        return self::callOn(self::ffi(true), $name, ...$args);
+        return self::callOn(true, $name, ...$args);
     }
 
     /** @return list<string|int> */
-    private static function callOn(FFI $ffi, string $name, mixed ...$args): array
+    private static function callOn(bool $copyleft, string $name, mixed ...$args): array
     {
         $sigs = self::abi()['signatures'];
         if (!isset($sigs[$name])) {
             throw new \InvalidArgumentException("nextssl: unknown function nextssl_$name");
         }
         $codes = $sigs[$name];
+        $ffi = self::fn($name, $copyleft);
         $caps = null;
         for ($attempt = 0; $attempt < 2; $attempt++) {
             $argv = [];
@@ -263,7 +293,7 @@ final class NextSSL
             }
             if ($rc !== 0) {
                 self::free($keep);
-                throw new NextSSLException((int) $rc, (string) $ffi->nextssl_error_message($rc));
+                throw new NextSSLException((int) $rc, (string) self::fn('error_message', $copyleft)->nextssl_error_message($rc));
             }
             $res = [];
             foreach ($outs as [$k, $o, $buf]) {

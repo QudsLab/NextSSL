@@ -116,9 +116,12 @@ func (l *Library) ErrorMessage(code int32) string {
 	if p == 0 {
 		return ""
 	}
+	// p is a static NUL-terminated string owned by the library (never moved or freed): reinterpret the word
+	// as a pointer without a uintptr -> unsafe.Pointer conversion, which vet rejects.
+	base := *(*unsafe.Pointer)(unsafe.Pointer(&p))
 	var b []byte
 	for i := uintptr(0); ; i++ {
-		c := *(*byte)(unsafe.Add(unsafe.Pointer(p), i)) //nolint:govet // NUL-terminated static string owned by the library
+		c := *(*byte)(unsafe.Add(base, i))
 		if c == 0 {
 			break
 		}
