@@ -56,14 +56,15 @@ jobs:
       - uses: actions/setup-go@v6
         if: ${{ !cancelled() && env.SKIP != '1' }}
         with:
-          go-version: '1.23'
+          # macOS 15+ refuses binaries without LC_UUID, which Go's internal linker writes only from 1.24 on
+          # (a cgo-free build on macOS needs Go 1.24+; the module itself says go 1.22).
+          go-version: 'stable'
           cache: false
       - name: Go
         if: ${{ !cancelled() && env.SKIP != '1' }}
         working-directory: bindings/go
         run: |
-          go get github.com/ebitengine/purego@v0.8.4 && go mod tidy
-          cat go.mod go.sum
+          go mod verify
           go vet ./... && go test -count=1 -v ./...
       - uses: shivammathur/setup-php@v2
         if: ${{ !cancelled() && env.SKIP != '1' }}

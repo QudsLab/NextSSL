@@ -860,6 +860,100 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
+      - name: Smoke test (Node)
+        working-directory: jsr-out
+        run: |
+          ver=$(python3 ../tools/release_info.py version)
+          tar -xzf "../dist/nextssl-$ver-wasm-algos.tar.gz" --wildcards '*/sha3-256.wasm' --strip-components=1
+          node --input-type=module -e "
+            import { load, moduleInfo, index } from './mod.js';
+            import { readFileSync } from 'node:fs';
+            import { createHash } from 'node:crypto';
+            const m = moduleInfo('sha3-256'); const b = readFileSync('sha3-256.wasm');
+            if (createHash('sha256').update(b).digest('hex') !== m.sha256) throw new Error('index sha256 mismatch');
+            const k = await load(b);
+            const [d] = k.call('root_hash_with', 'sha3-256', null, new TextEncoder().encode('abc'));
+            if (Buffer.from(d).toString('hex') !== '3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532') throw new Error('sha3-256');
+            console.log('js ok', index.modules.length, 'modules');"
+          rm -f sha3-256.wasm
       - name: Publish
         working-directory: jsr-out
         run: npx --yes jsr publish --allow-dirty
+
+  # npm `nextssl`: the same files as the JSR package. npm trusted publishing (OIDC) can only be set on a package
+  # that exists, so the first version was published by hand (docs/REGISTRY_SETUP.md); until then this job only
+  # reports that and passes.
+  publish-npm:
+    name: publish / npm
+    needs: [guard, release]
+    if: needs.guard.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-wasm
+          path: dist
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Publish
+        run: |
+          python3 tools/jsr_pkg.py dist npm-out
+          ver=$(python3 tools/release_info.py version)
+          if ! npm view nextssl version > /dev/null 2>&1; then
+            echo "::notice::npm nextssl does not exist yet: the first version is published by hand, then OIDC takes over"; exit 0
+          fi
+          if npm view "nextssl@$ver" version > /dev/null 2>&1; then echo "nextssl@$ver is on npm already"; exit 0; fi
+          cd npm-out && npm publish --provenance --access public
+
+  # Go module github.com/QudsLab/NextSSL/bindings/go: a module in a subdirectory is versioned by the tag
+  # bindings/go/v<version>; the proxy is asked once so `go get` finds it at once.
+  publish-go:
+    name: publish / Go
+    needs: [guard, release]
+    if: needs.guard.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag
+        run: |
+          ver=$(python3 tools/release_info.py version)
+          tag="bindings/go/v$ver"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then echo "$tag exists"; exit 0; fi
+          git tag "$tag" "$GITHUB_SHA"
+          git push origin "refs/tags/$tag"
+          curl -fsS "https://proxy.golang.org/github.com/!quds!lab/!next!s!s!l/bindings/go/@v/v$ver.info" || true
+
+  # NuGet `NextSSL`: trusted publishing (NuGet/login exchanges the OIDC token for a one-hour key). Runs once the
+  # repository variable NUGET_USER names the nuget.org account that holds the trusted-publishing policy.
+  publish-nuget:
+    name: publish / NuGet
+    needs: [guard, release]
+    if: needs.guard.outputs.release == 'true' && vars.NUGET_USER != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet pack -c Release bindings/dotnet/NextSSL/NextSSL.csproj -o nupkg -p:Version=$(python3 tools/release_info.py version)
+      - uses: NuGet/login@v1
+        id: nuget
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - run: dotnet nuget push "nupkg/*.nupkg" --api-key "${{ steps.nuget.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
