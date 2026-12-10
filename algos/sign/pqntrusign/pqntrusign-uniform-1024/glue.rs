@@ -263,7 +263,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "upstream verify rejects its own signatures, even unpatched at -O0 (UPSTREAM_NO_VERIFY in crates/nextssl-registry/tests/kat.rs)"]
     fn roundtrip() {
         let g = new(&Params::new()).unwrap();
         let mut rng = FixedEntropy::new(

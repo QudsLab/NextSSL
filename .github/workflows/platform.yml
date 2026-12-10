@@ -192,11 +192,15 @@ jobs:
           # macOS runners have the smallest disk.
           SIZE=12G; [ "$RUNNER_OS" = macOS ] && SIZE=6G
           if command -v sccache > /dev/null; then
+            W="$RUNNER_TEMP/rustc_wrapper"; [ "$RUNNER_OS" = Windows ] && W="$W.exe"
+            rustc -O --edition 2021 tools/rustc_wrapper.rs -o "$W"
             {
               echo "SCCACHE_DIR=$RUNNER_TEMP/sccache"
               echo "SCCACHE_CACHE_SIZE=$SIZE"
               echo "SCCACHE_IDLE_TIMEOUT=0"
-              echo "RUSTC_WRAPPER=sccache"
+              # sccache, except for the few crates that link every algorithm: their argument list is too long
+              # for sccache to pass on (macOS E2BIG, Windows argfile; tools/rustc_wrapper.rs, CI run 48613292059).
+              echo "RUSTC_WRAPPER=$W"
               if [ "$RUNNER_OS" != Windows ]; then
                 echo "CC=sccache cc"
                 echo "CXX=sccache c++"

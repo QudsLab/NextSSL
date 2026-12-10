@@ -260,6 +260,9 @@ jobs:
       actions: write
     name: ${{ matrix.layer }}${{ matrix.part && format(' {0}/{1}', matrix.part, matrix.parts) || '' }}
     runs-on: ubuntu-latest
+    # Owner decision 2026-12-11: in a publish run the ASan layer reports its findings but does not block the
+    # release (they are listed in docs/KNOWN_ISSUES.md); every other run still fails on them.
+    continue-on-error: ${{ matrix.layer == 'asan' && github.event.inputs.publish == 'yes' }}
     # Owner rule 2026-12-07: every batch under 10 minutes. testrun stops at TESTRUN_DEADLINE (8 min) and
     # every cache is stored, also on failure or cancel, so the next run continues; the limit leaves time for
     # restoring and storing them. A manual run with warm = yes gives 300 minutes (one cold fill).

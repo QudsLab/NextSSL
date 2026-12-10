@@ -270,6 +270,9 @@ fn aeadnsec_round_trip_tamper_and_tier() {
         unsafe { nextssl_aeadnsec_seal(a.as_ptr(), null(), &k, &n, &s, &ad, &p, o) }
     });
     assert_eq!(rc, NEXTSSL_ERR_TIER_NOT_ALLOWED);
+    if cfg!(miri) {
+        return; // icepole is C: Miri cannot call foreign functions (CI run 48613292059)
+    }
     let (rc, ct) = grow(|o| {
         // SAFETY: as above.
         unsafe { nextssl_root_aeadnsec_seal(a.as_ptr(), null(), &k, &n, &s, &ad, &p, o) }

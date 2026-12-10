@@ -595,10 +595,10 @@ const DATASET_OPTIONAL: &[&str] = &["guessagain-pke-r1"];
 /// open must fail with an explicit error.
 const UPSTREAM_NO_DECRYPT: &[&str] = &["julius", "juliusv1draft"];
 
-/// Signers whose upstream verification rejects the upstream's own signatures (pqNTRUSign round 1: "congruent
-/// condition failed" for every signature, also unpatched at -O0). Kept as published (tier unverified); signing is
-/// checked, verification must not accept.
-const UPSTREAM_NO_VERIFY: &[&str] = &["pqntrusign-gaussian-1024", "pqntrusign-uniform-1024"];
+/// Signers whose upstream verification rejects the upstream's own signatures; signing is checked, verification must
+/// not accept. Empty: pqNTRUSign round 1 was here until the sanitizer patches (challenge hash over msg_len bytes,
+/// 16-bit packing) made its verification accept its own signatures (CI run 48613292059).
+const UPSTREAM_NO_VERIFY: &[&str] = &[];
 
 /// AEAD-shaped constructions without associated data.
 /// Ciphers whose ciphertext length is not `len + tag`: they pad, and `tag` is the maximum overhead.

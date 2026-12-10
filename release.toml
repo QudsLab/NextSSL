@@ -12,4 +12,4 @@
 #   label                  shown in the release title, e.g. "beta".
 stage = "release"
 label = "beta"
-note = "Early remake of NextSSL: tested in CI on every platform, not yet for production use."
+note = "Early remake of NextSSL: tested in CI on every platform, not yet for production use. Known sanitizer findings in some root-tier upstream code: docs/KNOWN_ISSUES.md."
