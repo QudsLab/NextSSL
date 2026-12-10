@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: keccakf-extract-lanes-zero
+why: KeccakF1600_StateExtractLanes calls memcpy(data, state, 0) with data NULL when no lane is extracted (UBSan
+why: `null pointer passed as argument 1`, KeccakF-1600-reference.c:296, CI run 48441428490, lakekeyakv1). The patch skips
+why: the copy when laneCount is 0; nothing was copied before either.
+file: upstream/ref/KeccakF-1600-reference.c
+count: 1
+find:     memcpy(data, state, laneCount*8);
+replace:     if (laneCount) memcpy(data, state, laneCount*8);

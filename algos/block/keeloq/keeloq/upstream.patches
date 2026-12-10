@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: keeloq-xor-bit-unsigned
+why: `xor << 31` shifts the int-promoted bit into the sign bit (UBSan keeloq.c:18, CI run 48441428490, keeloq). The patch
+why: shifts it as uint32_t; the ciphertext word is uint32_t, so the value is unchanged.
+file: upstream/keeloq.c
+count: 1
+find: (xor << 31)
+replace: ((uint32_t)xor << 31)

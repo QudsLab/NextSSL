@@ -112,4 +112,4 @@ why: read before it is written).
 file: upstream/RLCE_KEM_192A/GaloisField.c
 count: 1
 find: for (i=0; i<size; i++) longvec3[i]= longvec2[i] ^ longvec1[i];
-replace: for (i=0; i<size; i++) { unsigned long long a_, b_; memcpy(&a_, longvec2+i, sizeof(a_)); memcpy(&b_, longvec1+i, sizeof(b_)); a_ ^= b_; memcpy(longvec3+i, &a_, sizeof(a_)); }
+replace: for (i=0; i<size; i++) { unsigned long long a_, b_; memcpy(&a_, (const unsigned char *)(size_t)(longvec2+i), sizeof(a_)); memcpy(&b_, (const unsigned char *)(size_t)(longvec1+i), sizeof(b_)); a_ ^= b_; memcpy((unsigned char *)(size_t)(longvec3+i), &a_, sizeof(a_)); }

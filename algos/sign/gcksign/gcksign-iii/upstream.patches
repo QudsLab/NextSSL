@@ -49,3 +49,19 @@ file: upstream/GCKSign-III/pack.c
 count: 1
 find: out[i][4*j + 3] = ((((int64_t)tmpin[j]) << 62) >> 62);
 replace: out[i][4*j + 3] = (((int64_t)((uint64_t)tmpin[j] << 62)) >> 62);
+patch: gcksign-pack-z-unsigned-shift
+why: pack_z shifts int64_t coefficients that can be negative left (UBSan `left shift of negative value -8651`,
+why: pack.c:175, CI run 48441428490, gcksign-ii). Every result is stored into a uint8_t; the patch shifts as uint64_t, so the
+why: low bits, and the packed bytes, are unchanged.
+file: upstream/GCKSign-III/pack.c
+count: 22
+find: (in[i][8*j + 
+replace: ((uint64_t)in[i][8*j + 
+patch: gcksign-unpack-z-unsigned-shift
+why: unpack_z sign-extends a 16-bit field with (x << 48) >> 48 on int64_t; x >= 2^15 overflows the left shift
+why: (UBSan `left shift of 57096 by 48 places`, CI run 48441428490, gcksign-iii/v). The patch shifts left as uint64_t and
+why: converts back before the arithmetic right shift: the same bits, so the coefficients are unchanged.
+file: upstream/GCKSign-III/pack.c
+count: 2
+find: out[i][j]  = ((((int64_t) tmpin[2*j] << 8) | tmpin[2*j+1]) << 48) >> 48;
+replace: out[i][j]  = ((int64_t)((((uint64_t) tmpin[2*j] << 8) | tmpin[2*j+1]) << 48)) >> 48;

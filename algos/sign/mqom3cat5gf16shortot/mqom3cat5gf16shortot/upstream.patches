@@ -50,10 +50,19 @@ why: part 2 of xkcp-opt64-unaligned-absorb, see above
 file: upstream/xkcp/KeccakP-1600-opt64.c
 count: 2
 find: addInput(A, inDataAsLanes, laneCount)
-replace: { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+replace: { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 patch: xkcp-opt64-unaligned-absorb-3
 why: part 3 of xkcp-opt64-unaligned-absorb, see above
 file: upstream/xkcp/KeccakP-1600-opt64.c
 count: 2
 find: inDataAsLanes += laneCount;
 replace: inDataAsLanes += (size_t)laneCount * 8;
+patch: mqom-bearssl-no-unaligned-le
+why: The BearSSL-style helpers in rijndael_ct64_enc.h read and write uint32_t through a union at any address
+why: when BR_LE_UNALIGNED is set (x86): UBSan `member access within misaligned address`, CI run 48441428490,
+why: mqom2cat5gf16shortr3. The patch leaves BR_LE_UNALIGNED off, so the byte-wise little-endian path the header
+why: already has for other CPUs is used; the bytes read and written are the same.
+file: upstream/opt/rijndael_ct64_enc.h
+count: 2
+find: #define BR_LE_UNALIGNED   1
+replace: #define BR_LE_UNALIGNED   0 /* nextssl: byte path, see upstream.patches */

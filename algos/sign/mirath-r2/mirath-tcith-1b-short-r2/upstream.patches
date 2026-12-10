@@ -31,7 +31,7 @@ why: part 2 of xkcp-opt64-unaligned-absorb, see above
 file: upstream/mirath_tcith/mirath_tcith_1b_short/common/KeccakP-1600-opt64.c
 count: 2
 find: addInput(A, inDataAsLanes, laneCount)
-replace: { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
+replace: { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 patch: xkcp-opt64-unaligned-absorb-3
 why: part 3 of xkcp-opt64-unaligned-absorb, see above
 file: upstream/mirath_tcith/mirath_tcith_1b_short/common/KeccakP-1600-opt64.c

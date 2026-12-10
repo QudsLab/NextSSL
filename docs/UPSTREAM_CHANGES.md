@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1500 distinct, in 939 crates)
+## 1. Patches (1518 distinct, in 947 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -1711,6 +1711,19 @@ KeccakF-interface.h maps KeccakF_StatePermute to KeccakP1600_12_StatePermute but
 + void KeccakP1600_12_StatePermute(void *state); void KeccakF_ParallelInitialize( void )
 ```
 
+### keccakf-extract-lanes-zero
+
+Crates: keyak
+
+File: `upstream/KeccakF-1600-reference.c` (1 occurrence(s))
+
+KeccakF1600_StateExtractLanes calls memcpy(data, state, 0) with data NULL when no lane is extracted (UBSan `null pointer passed as argument 1`, KeccakF-1600-reference.c:296, CI run 48441428490, lakekeyakv1). The patch skips the copy when laneCount is 0; nothing was copied before either.
+
+```diff
+-     memcpy(data, state, laneCount*8);
++     if (laneCount) memcpy(data, state, laneCount*8);
+```
+
 ### knot-permute-typed-wrappers
 
 Crates: knot-aead-128-256, knot-aead-128-384, knot-aead-192-384, knot-aead-256-512
@@ -1813,6 +1826,19 @@ The upstream typedefs `uint32_t` itself as `unsigned long`. Apple's <stdio.h> al
 ```diff
 - typedef unsigned long uint32_t;
 + typedef NEXTSSL_LAEM_U32 uint32_t;
+```
+
+### keccakf-extract-lanes-zero
+
+Crates: lakekeyakv1, oceankeyakv1, seakeyakv1
+
+File: `upstream/*/KeccakF-1600-reference.c` (1 occurrence(s))
+
+KeccakF1600_StateExtractLanes calls memcpy(data, state, 0) with data NULL when no lane is extracted (UBSan `null pointer passed as argument 1`, KeccakF-1600-reference.c:296, CI run 48441428490, lakekeyakv1). The patch skips the copy when laneCount is 0; nothing was copied before either.
+
+```diff
+-     memcpy(data, state, laneCount*8);
++     if (laneCount) memcpy(data, state, laneCount*8);
 ```
 
 ### silc-free-context
@@ -3479,6 +3505,19 @@ nxt_common.h declares the table `const uint8 pad[32];` without extern, so every 
 + extern const uint8 pad[32];
 ```
 
+### keeloq-xor-bit-unsigned
+
+Crates: keeloq
+
+File: `upstream/keeloq.c` (1 occurrence(s))
+
+`xor << 31` shifts the int-promoted bit into the sign bit (UBSan keeloq.c:18, CI run 48441428490, keeloq). The patch shifts it as uint32_t; the ciphertext word is uint32_t, so the value is unchanged.
+
+```diff
+- (xor << 31)
++ ((uint32_t)xor << 31)
+```
+
 ### no-asm
 
 Crates: mmb
@@ -3984,6 +4023,19 @@ Grindahl512.h calls ArrayUtils::zeroFill without including its header (the libra
 ```diff
 - #include "../Base/HashCryptoNotBuildIn.h"
 + #include "../Base/HashCryptoNotBuildIn.h"<<NL>>#include "../Utils/ArrayUtils.h"
+```
+
+### keccakf-extract-lanes-zero
+
+Crates: keccak-224-sha3r3, keccak-256-sha3r3, keccak-384-sha3r3, keccak-512-sha3r3
+
+File: `upstream/*/Reference_Implementation/KeccakF-1600-reference.c` (1 occurrence(s))
+
+KeccakF1600_StateExtractLanes calls memcpy(data, state, 0) with data NULL when no lane is extracted (UBSan `null pointer passed as argument 1`, KeccakF-1600-reference.c:296, CI run 48441428490, lakekeyakv1). The patch skips the copy when laneCount is 0; nothing was copied before either.
+
+```diff
+-     memcpy(data, state, laneCount*8);
++     if (laneCount) memcpy(data, state, laneCount*8);
 ```
 
 ### luffa-tweak-rotate-count-mask
@@ -10408,6 +10460,19 @@ frodo_mul_add_sb_plus_e multiplies two uint16_t matrix entries; both promote to 
 + += (uint32_t)s[k*PARAMS_N + j] * b[j*PARAMS_NBAR + i];
 ```
 
+### frodo-mul-bs-unsigned-product
+
+Crates: frodokem640, frodokem976
+
+File: `upstream/*/frodo_macrify_reference.inc` (1 occurrence(s))
+
+frodo_mul_bs multiplies uint16_t b by int16_t s in int, which overflows (UBSan `62436 * 65535`, CI run 48441428490, frodokem976). out is uint16_t, so only the product mod 2^16 is used; the patch multiplies as uint32_t, whose low 16 bits are the same, so the result is unchanged.
+
+```diff
+- out[i*PARAMS_NBAR + j] += b[i*PARAMS_N + k] * s[j*PARAMS_N + k];
++ out[i*PARAMS_NBAR + j] += (uint32_t)b[i*PARAMS_N + k] * (uint32_t)s[j*PARAMS_N + k];
+```
+
 ### hk17-free-private-key-polynomials-1
 
 Crates: hk17-implementation-16bit
@@ -10434,6 +10499,32 @@ part 2 of hk17-free-private-key-polynomials, see above
 + free(bobKey->polynomial); free(bobKey);
 ```
 
+### hk17-free-enc-dec-key-1
+
+Crates: hk17-implementation-16bit
+
+File: `upstream/*/Reference_Implementation/implementation-16bit/HK17_api.c` (1 occurrence(s))
+
+crypto_kem_enc and crypto_kem_dec malloc an HK17PrivateKey (its polynomial points into pk / sk) and never free it (LeakSanitizer in crypto_kem_dec, CI run 48441428490, hk17-implementation-8bit/16bit). The patch wipes and frees the struct after its last use; the token and the shared secret are unchanged.
+
+```diff
+- 	octonion SK = calculateToken(rpk->OA, rpk->RB, aliceKey);
++ 	octonion SK = calculateToken(rpk->OA, rpk->RB, aliceKey); memset(aliceKey, 0, sizeof *aliceKey); free(aliceKey);
+```
+
+### hk17-free-enc-dec-key-2
+
+Crates: hk17-implementation-16bit
+
+File: `upstream/*/Reference_Implementation/implementation-16bit/HK17_api.c` (1 occurrence(s))
+
+part 2 of hk17-free-enc-dec-key, see above
+
+```diff
+- 	octonion SK = calculateToken(rsk->OA, RA, bobKey);
++ 	octonion SK = calculateToken(rsk->OA, RA, bobKey); memset(bobKey, 0, sizeof *bobKey); free(bobKey);
+```
+
 ### hk17-free-private-key-polynomials-1
 
 Crates: hk17-implementation-8bit
@@ -10458,6 +10549,32 @@ part 2 of hk17-free-private-key-polynomials, see above
 ```diff
 - //rsk->h = bobKey->polynomial;
 + free(bobKey->polynomial); free(bobKey);
+```
+
+### hk17-free-enc-dec-key-1
+
+Crates: hk17-implementation-8bit
+
+File: `upstream/*/Reference_Implementation/implementation-8bit/HK17_api.c` (1 occurrence(s))
+
+crypto_kem_enc and crypto_kem_dec malloc an HK17PrivateKey (its polynomial points into pk / sk) and never free it (LeakSanitizer in crypto_kem_dec, CI run 48441428490, hk17-implementation-8bit/16bit). The patch wipes and frees the struct after its last use; the token and the shared secret are unchanged.
+
+```diff
+- 	octonion SK = calculateToken(rpk->OA, rpk->RB, aliceKey);
++ 	octonion SK = calculateToken(rpk->OA, rpk->RB, aliceKey); memset(aliceKey, 0, sizeof *aliceKey); free(aliceKey);
+```
+
+### hk17-free-enc-dec-key-2
+
+Crates: hk17-implementation-8bit
+
+File: `upstream/*/Reference_Implementation/implementation-8bit/HK17_api.c` (1 occurrence(s))
+
+part 2 of hk17-free-enc-dec-key, see above
+
+```diff
+- 	octonion SK = calculateToken(rsk->OA, RA, bobKey);
++ 	octonion SK = calculateToken(rsk->OA, RA, bobKey); memset(bobKey, 0, sizeof *bobKey); free(bobKey);
 ```
 
 ### nist-randombytes
@@ -11045,6 +11162,32 @@ ASan: seedexpander_init() always copies a 32-byte key, but crypto_kem_enc_KAT pa
 + { unsigned char ns_key32[32]; memcpy(ns_key32, noise_seed, NOISE_SEED_BYTES); ns_key32[NOISE_SEED_BYTES] = 0; seedexpander_init(&aesState, ns_key32, &diversifier, NOISE_SEED_BYTES*2); memset(ns_key32, 0, sizeof ns_key32); }
 ```
 
+### akcn-mlwe-key2-own-buffer-1
+
+Crates: kcl-akcn-mlwe
+
+File: `upstream/*/Reference_Implementation/kem/AKCN-MLWE/ref/kem.c` (1 occurrence(s))
+
+crypto_kem_enc_KAT expands the key bits into the caller's 31-byte noise_seed and then reads MLWE_N/8 = 32 bytes of it (AddressSanitizer stack-buffer-overflow, CI run 48441428490, kcl-akcn-mlwe); it also writes through the const seed pointer. The patch expands the 32 bytes into a local buffer and reads Key2 from it: the first 31 bytes are the same AES-CTR output as before, the 32nd is now expanded instead of read past the seed.
+
+```diff
+- 		seedexpander(&aesState, noise_seed, NOISE_SEED_BYTES);
++ 		unsigned char ns_k2[MLWE_N/8]; seedexpander(&aesState, ns_k2, MLWE_N/8); /* nextssl: own buffer, see upstream.patches */
+```
+
+### akcn-mlwe-key2-own-buffer-2
+
+Crates: kcl-akcn-mlwe
+
+File: `upstream/*/Reference_Implementation/kem/AKCN-MLWE/ref/kem.c` (1 occurrence(s))
+
+part 2 of akcn-mlwe-key2-own-buffer, see above
+
+```diff
+- 			temp = noise_seed[i];
++ 			temp = ns_k2[i];
+```
+
 ### nist-randombytes
 
 Crates: kcl-akcn-sec
@@ -11354,7 +11497,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -12160,7 +12303,7 @@ GF_addvec XORs two field_t (16-bit) vectors 64 bits at a time through `(unsigned
 
 ```diff
 - for (i=0; i<size; i++) longvec3[i]= longvec2[i] ^ longvec1[i];
-+ for (i=0; i<size; i++) { unsigned long long a_, b_; memcpy(&a_, longvec2+i, sizeof(a_)); memcpy(&b_, longvec1+i, sizeof(b_)); a_ ^= b_; memcpy(longvec3+i, &a_, sizeof(a_)); }
++ for (i=0; i<size; i++) { unsigned long long a_, b_; memcpy(&a_, (const unsigned char *)(size_t)(longvec2+i), sizeof(a_)); memcpy(&b_, (const unsigned char *)(size_t)(longvec1+i), sizeof(b_)); a_ ^= b_; memcpy((unsigned char *)(size_t)(longvec3+i), &a_, sizeof(a_)); }
 ```
 
 ### ulong64
@@ -14162,7 +14305,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -14253,7 +14396,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -14318,7 +14461,7 @@ part 2 of gemss-convmq-unaligned-pk64, see above
 
 ```diff
 - pk64[k+1]
-+ (memcpy(&nsl_u,pk64+k+1,8),nsl_u)
++ (memcpy(&nsl_u,(const unsigned char *)(size_t)(pk64+k+1),8),nsl_u)
 ```
 
 ### gemss-convmq-unaligned-pk64-3
@@ -14331,7 +14474,7 @@ part 3 of gemss-convmq-unaligned-pk64, see above
 
 ```diff
 - pk64[k]
-+ (memcpy(&nsl_t,pk64+k,8),nsl_t)
++ (memcpy(&nsl_t,(const unsigned char *)(size_t)(pk64+k),8),nsl_t)
 ```
 
 ### drs-unirandsgn-refill
@@ -14617,7 +14760,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -14774,6 +14917,32 @@ part 4 of gcksign-unpack-s-unsigned-shift, see above
 ```diff
 - out[i][4*j + 3] = ((((int64_t)tmpin[j]) << 62) >> 62);
 + out[i][4*j + 3] = (((int64_t)((uint64_t)tmpin[j] << 62)) >> 62);
+```
+
+### gcksign-pack-z-unsigned-shift
+
+Crates: gcksign-ii, gcksign-iii, gcksign-v
+
+File: `upstream/*/pack.c` (22 occurrence(s))
+
+pack_z shifts int64_t coefficients that can be negative left (UBSan `left shift of negative value -8651`, pack.c:175, CI run 48441428490, gcksign-ii). Every result is stored into a uint8_t; the patch shifts as uint64_t, so the low bits, and the packed bytes, are unchanged.
+
+```diff
+- (in[i][8*j + 
++ ((uint64_t)in[i][8*j + 
+```
+
+### gcksign-unpack-z-unsigned-shift
+
+Crates: gcksign-ii, gcksign-iii, gcksign-v
+
+File: `upstream/*/pack.c` (2 occurrence(s))
+
+unpack_z sign-extends a 16-bit field with (x << 48) >> 48 on int64_t; x >= 2^15 overflows the left shift (UBSan `left shift of 57096 by 48 places`, CI run 48441428490, gcksign-iii/v). The patch shifts left as uint64_t and converts back before the arithmetic right shift: the same bits, so the coefficients are unchanged.
+
+```diff
+- out[i][j]  = ((((int64_t) tmpin[2*j] << 8) | tmpin[2*j+1]) << 48) >> 48;
++ out[i][j]  = ((int64_t)((((uint64_t) tmpin[2*j] << 8) | tmpin[2*j+1]) << 48)) >> 48;
 ```
 
 ### llp64-1
@@ -15985,6 +16154,58 @@ fastrandombytes() seeds its static salsa20 key from randombytes() once per proce
 + static unsigned char nonce[crypto_stream_salsa20_NONCEBYTES] = {0}; void rng_cleanup(void) { volatile unsigned char *k = key, *n = nonce; unsigned int i; for (i = 0; i < sizeof key; i++) k[i] = 0; for (i = 0; i < sizeof nonce; i++) n[i] = 0; init = 0; }
 ```
 
+### lattisigns-high-bits-via-int-1
+
+Crates: lattisigns512
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+poly_extract_high_bits converts doubles up to 255 straight to char; 128 and above are out of range, undefined behaviour (UBSan poly.c:587, CI run 48441428490, lattisigns512). The patch converts through int, then to char (two's complement wrap): the bytes stored are the same as x86's conversion gave.
+
+```diff
+- hibits[i+0] = (char)m[0];
++ hibits[i+0] = (char)(int)m[0];
+```
+
+### lattisigns-high-bits-via-int-2
+
+Crates: lattisigns512
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 2 of lattisigns-high-bits-via-int, see above
+
+```diff
+- hibits[i+1] = (char)m[1];
++ hibits[i+1] = (char)(int)m[1];
+```
+
+### lattisigns-high-bits-via-int-3
+
+Crates: lattisigns512
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 3 of lattisigns-high-bits-via-int, see above
+
+```diff
+- hibits[i+2] = (char)m[2];
++ hibits[i+2] = (char)(int)m[2];
+```
+
+### lattisigns-high-bits-via-int-4
+
+Crates: lattisigns512
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 4 of lattisigns-high-bits-via-int, see above
+
+```diff
+- hibits[i+3] = (char)m[3];
++ hibits[i+3] = (char)(int)m[3];
+```
+
 ### randombytes
 
 Crates: less-1b-r1, less-1i-r1, less-1s-r1, less-252-192-r2, less-252-45-r2, less-252-68-r2, less-3b-r1, less-3s-r1, less-400-102-r2, less-400-220-r2, less-548-137-r2, less-548-345-r2, less-5b-r1, less-5s-r1
@@ -16307,7 +16528,7 @@ part 2 of xkcp-opt64-unaligned-absorb-u64, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { UINT64 nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { UINT64 nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-u64-3
@@ -16359,7 +16580,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -16398,7 +16619,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -16437,7 +16658,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -16476,7 +16697,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -16515,7 +16736,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -16554,7 +16775,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -16619,7 +16840,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -16684,7 +16905,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -16749,7 +16970,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -16814,7 +17035,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -16879,7 +17100,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -16944,7 +17165,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -17009,7 +17230,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -17074,7 +17295,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -17139,7 +17360,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -17204,7 +17425,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -17269,7 +17490,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -17334,7 +17555,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -17373,7 +17594,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -17387,6 +17608,19 @@ part 3 of xkcp-opt64-unaligned-absorb, see above
 ```diff
 - inDataAsLanes += laneCount;
 + inDataAsLanes += (size_t)laneCount * 8;
+```
+
+### mqom-bearssl-no-unaligned-le
+
+Crates: mqom2cat1gf16fastr3, mqom2cat1gf16fastr5, mqom2cat1gf16shortr3, mqom2cat1gf16shortr5, mqom2cat3gf16fastr3, mqom2cat3gf16fastr5, mqom2cat3gf16shortr3, mqom2cat3gf16shortr5, mqom2cat5gf16fastr3, mqom2cat5gf16fastr5, mqom2cat5gf16shortr3, mqom2cat5gf16shortr5, mqom3cat1gf16fastct, mqom3cat1gf16fastot, mqom3cat1gf16shortct, mqom3cat1gf16shortot, mqom3cat1gf2shorterct, mqom3cat1gf2shorterot, mqom3cat3gf16fastct, mqom3cat3gf16fastot, mqom3cat3gf16shortct, mqom3cat3gf16shortot, mqom3cat3gf2shorterct, mqom3cat3gf2shorterot, mqom3cat5gf16fastct, mqom3cat5gf16fastot, mqom3cat5gf16shortct, mqom3cat5gf16shortot, mqom3cat5gf2shorterct, mqom3cat5gf2shorterot
+
+File: `upstream/*/rijndael_ct64_enc.h` (2 occurrence(s))
+
+The BearSSL-style helpers in rijndael_ct64_enc.h read and write uint32_t through a union at any address when BR_LE_UNALIGNED is set (x86): UBSan `member access within misaligned address`, CI run 48441428490, mqom2cat5gf16shortr3. The patch leaves BR_LE_UNALIGNED off, so the byte-wise little-endian path the header already has for other CPUs is used; the bytes read and written are the same.
+
+```diff
+- #define BR_LE_UNALIGNED   1
++ #define BR_LE_UNALIGNED   0 /* nextssl: byte path, see upstream.patches */
 ```
 
 ### mqom3-msvc-align-postfix-opt-align
@@ -17698,7 +17932,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -18595,7 +18829,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3
@@ -18985,7 +19219,7 @@ part 2 of xkcp-opt64-unaligned-absorb, see above
 
 ```diff
 - addInput(A, inDataAsLanes, laneCount)
-+ { uint64_t nslLanes[25]; memcpy(nslLanes, inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
++ { uint64_t nslLanes[25]; memcpy(nslLanes, (const unsigned char *)(uintptr_t)inDataAsLanes, (size_t)laneCount * 8); addInput(A, nslLanes, laneCount) }
 ```
 
 ### xkcp-opt64-unaligned-absorb-3

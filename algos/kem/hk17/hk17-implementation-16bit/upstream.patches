@@ -13,3 +13,17 @@ file: upstream/HK17/Reference_Implementation/implementation-16bit/HK17_api.c
 count: 1
 find: //rsk->h = bobKey->polynomial;
 replace: free(bobKey->polynomial); free(bobKey);
+patch: hk17-free-enc-dec-key-1
+why: crypto_kem_enc and crypto_kem_dec malloc an HK17PrivateKey (its polynomial points into pk / sk) and never
+why: free it (LeakSanitizer in crypto_kem_dec, CI run 48441428490, hk17-implementation-8bit/16bit). The patch wipes and frees
+why: the struct after its last use; the token and the shared secret are unchanged.
+file: upstream/HK17/Reference_Implementation/implementation-16bit/HK17_api.c
+count: 1
+find: 	octonion SK = calculateToken(rpk->OA, rpk->RB, aliceKey);
+replace: 	octonion SK = calculateToken(rpk->OA, rpk->RB, aliceKey); memset(aliceKey, 0, sizeof *aliceKey); free(aliceKey);
+patch: hk17-free-enc-dec-key-2
+why: part 2 of hk17-free-enc-dec-key, see above
+file: upstream/HK17/Reference_Implementation/implementation-16bit/HK17_api.c
+count: 1
+find: 	octonion SK = calculateToken(rsk->OA, RA, bobKey);
+replace: 	octonion SK = calculateToken(rsk->OA, RA, bobKey); memset(bobKey, 0, sizeof *bobKey); free(bobKey);

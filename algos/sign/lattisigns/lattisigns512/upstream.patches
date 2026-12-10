@@ -11,3 +11,29 @@ file: upstream/ref/fastrandombytes.c
 count: 1
 find: static unsigned char nonce[crypto_stream_salsa20_NONCEBYTES] = {0};
 replace: static unsigned char nonce[crypto_stream_salsa20_NONCEBYTES] = {0}; void rng_cleanup(void) { volatile unsigned char *k = key, *n = nonce; unsigned int i; for (i = 0; i < sizeof key; i++) k[i] = 0; for (i = 0; i < sizeof nonce; i++) n[i] = 0; init = 0; }
+patch: lattisigns-high-bits-via-int-1
+why: poly_extract_high_bits converts doubles up to 255 straight to char; 128 and above are out of range,
+why: undefined behaviour (UBSan poly.c:587, CI run 48441428490, lattisigns512). The patch converts through int, then to
+why: char (two's complement wrap): the bytes stored are the same as x86's conversion gave.
+file: upstream/ref/poly.c
+count: 1
+find: hibits[i+0] = (char)m[0];
+replace: hibits[i+0] = (char)(int)m[0];
+patch: lattisigns-high-bits-via-int-2
+why: part 2 of lattisigns-high-bits-via-int, see above
+file: upstream/ref/poly.c
+count: 1
+find: hibits[i+1] = (char)m[1];
+replace: hibits[i+1] = (char)(int)m[1];
+patch: lattisigns-high-bits-via-int-3
+why: part 3 of lattisigns-high-bits-via-int, see above
+file: upstream/ref/poly.c
+count: 1
+find: hibits[i+2] = (char)m[2];
+replace: hibits[i+2] = (char)(int)m[2];
+patch: lattisigns-high-bits-via-int-4
+why: part 4 of lattisigns-high-bits-via-int, see above
+file: upstream/ref/poly.c
+count: 1
+find: hibits[i+3] = (char)m[3];
+replace: hibits[i+3] = (char)(int)m[3];

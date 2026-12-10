@@ -13,3 +13,18 @@ file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/kem.c
 count: 1
 find: seedexpander_init(&aesState, noise_seed, &diversifier, NOISE_SEED_BYTES*2);
 replace: { unsigned char ns_key32[32]; memcpy(ns_key32, noise_seed, NOISE_SEED_BYTES); ns_key32[NOISE_SEED_BYTES] = 0; seedexpander_init(&aesState, ns_key32, &diversifier, NOISE_SEED_BYTES*2); memset(ns_key32, 0, sizeof ns_key32); }
+patch: akcn-mlwe-key2-own-buffer-1
+why: crypto_kem_enc_KAT expands the key bits into the caller's 31-byte noise_seed and then reads MLWE_N/8 = 32
+why: bytes of it (AddressSanitizer stack-buffer-overflow, CI run 48441428490, kcl-akcn-mlwe); it also writes through the
+why: const seed pointer. The patch expands the 32 bytes into a local buffer and reads Key2 from it: the first
+why: 31 bytes are the same AES-CTR output as before, the 32nd is now expanded instead of read past the seed.
+file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/kem.c
+count: 1
+find: 		seedexpander(&aesState, noise_seed, NOISE_SEED_BYTES);
+replace: 		unsigned char ns_k2[MLWE_N/8]; seedexpander(&aesState, ns_k2, MLWE_N/8); /* nextssl: own buffer, see upstream.patches */
+patch: akcn-mlwe-key2-own-buffer-2
+why: part 2 of akcn-mlwe-key2-own-buffer, see above
+file: upstream/OKCN_AKCN_CNKE/Reference_Implementation/kem/AKCN-MLWE/ref/kem.c
+count: 1
+find: 			temp = noise_seed[i];
+replace: 			temp = ns_k2[i];

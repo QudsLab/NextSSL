@@ -8,3 +8,11 @@ file: upstream/reference/frodo_macrify_reference.inc
 count: 1
 find: += s[k*PARAMS_N + j] * b[j*PARAMS_NBAR + i];
 replace: += (uint32_t)s[k*PARAMS_N + j] * b[j*PARAMS_NBAR + i];
+patch: frodo-mul-bs-unsigned-product
+why: frodo_mul_bs multiplies uint16_t b by int16_t s in int, which overflows (UBSan `62436 * 65535`, CI run 48441428490,
+why: frodokem976). out is uint16_t, so only the product mod 2^16 is used; the patch multiplies as uint32_t, whose
+why: low 16 bits are the same, so the result is unchanged.
+file: upstream/reference/frodo_macrify_reference.inc
+count: 1
+find: out[i*PARAMS_NBAR + j] += b[i*PARAMS_N + k] * s[j*PARAMS_N + k];
+replace: out[i*PARAMS_NBAR + j] += (uint32_t)b[i*PARAMS_N + k] * (uint32_t)s[j*PARAMS_N + k];
