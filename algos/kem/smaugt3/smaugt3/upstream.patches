@@ -26,3 +26,31 @@ file: upstream/ref/dg.c
 count: 4
 find: op->coeffs[i + k] = (((-sign) ^ op->coeffs[i + k]) + sign)
 replace: op->coeffs[i + k] = (uint16_t)(((-sign) ^ op->coeffs[i + k]) + sign)
+patch: smaug-pack-buf-shift-unsigned-f5
+why: bytes_to_Rq shifts int16_t values that may be negative left (UBSan pack.c:158, CI run 48558737804, smaugt3, smaugt5).
+why: The patch shifts them as uint16_t; the result is stored back into int16_t, so the low 16 bits, and the
+why: coefficients, are the same.
+file: upstream/ref/pack.c
+count: 1
+find: = buf[b_idx + j] << 1;
+replace: = (uint16_t)buf[b_idx + j] << 1;
+patch: smaug-poly-coeff-shift-unsigned-f4-1
+why: matrix_vec_mult_add/sub shift int16_t coefficients that may be negative left (UBSan poly.c, CI run 48558737804,
+why: smaug, smaugt3v5, smaugt5v5, timer). The patch shifts them as uint16_t and converts back: the same low
+why: 16 bits, so the coefficients are unchanged.
+file: upstream/ref/poly.c
+count: 1
+find: res.coeffs[j] <<= mod;
+replace: res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << mod);
+patch: smaug-poly-coeff-shift-unsigned-f4-2
+why: part 2 of smaug-poly-coeff-shift-unsigned-f4, see above
+file: upstream/ref/poly.c
+count: 1
+find: r->vec[i].coeffs[j] <<= _16_LOG_Q;
+replace: r->vec[i].coeffs[j] = (int16_t)((uint16_t)r->vec[i].coeffs[j] << _16_LOG_Q);
+patch: smaug-poly-coeff-shift-unsigned-f4-3
+why: part 3 of smaug-poly-coeff-shift-unsigned-f4, see above
+file: upstream/ref/poly.c
+count: 1
+find: res.coeffs[j] <<= _16_LOG_Q;
+replace: res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << _16_LOG_Q);

@@ -1,0 +1,124 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: simon-bword-byte-access-1
+why: Simon 48/96 read and write 24/48-bit words through bitfield structs cast onto byte buffers; the struct is 4/8
+why: bytes, so each store writes 1/2 bytes past the 3/6-byte word (ASan heap-buffer-overflow in Simon_Encrypt_48 and
+why: UBSan misaligned bword_48, CI run 48558737804). The patch reads and writes the 3/6 bytes little-endian, which is what the
+why: bitfield gave on the little-endian targets this builds for, so every block is unchanged.
+file: upstream/simon.c
+count: 1
+find: void Simon_Encrypt_32(const uint8_t round_limit
+replace: static uint32_t ns_ld24(const uint8_t *p) { return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16); } static uint64_t ns_ld48(const uint8_t *p) { return (uint64_t)p[0] | ((uint64_t)p[1] << 8) | ((uint64_t)p[2] << 16) | ((uint64_t)p[3] << 24) | ((uint64_t)p[4] << 32) | ((uint64_t)p[5] << 40); } static void ns_stn(uint8_t *p, uint64_t v, int n) { int k; for (k = 0; k < n; k++) p[k] = (uint8_t)(v >> (8 * k)); } void Simon_Encrypt_32(const uint8_t round_limit
+patch: simon-bword-byte-access-2
+why: part 2 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: bword_24 intrd = *(bword_24 *)plaintext;
+replace: bword_24 intrd; intrd.data = ns_ld24(plaintext);
+patch: simon-bword-byte-access-3
+why: part 3 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: intrd = *((bword_24 *)(plaintext+3));
+replace: intrd.data = ns_ld24(plaintext+3);
+patch: simon-bword-byte-access-4
+why: part 4 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: bword_24 * intrd_ptr = (bword_24 *)plaintext;
+replace: uint8_t * intrd_ptr = plaintext;
+patch: simon-bword-byte-access-5
+why: part 5 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: intrd_ptr = (bword_24 *)(plaintext + 3);
+replace: intrd_ptr = plaintext + 3;
+patch: simon-bword-byte-access-6
+why: part 6 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: bword_24 intrd = *(bword_24 *)ciphertext;
+replace: bword_24 intrd; intrd.data = ns_ld24(ciphertext);
+patch: simon-bword-byte-access-7
+why: part 7 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: intrd = *((bword_24 *)(ciphertext+3));
+replace: intrd.data = ns_ld24(ciphertext+3);
+patch: simon-bword-byte-access-8
+why: part 8 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: bword_24 * intrd_ptr = (bword_24 *)ciphertext;
+replace: uint8_t * intrd_ptr = ciphertext;
+patch: simon-bword-byte-access-9
+why: part 9 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: intrd_ptr = (bword_24 *)(ciphertext + 3);
+replace: intrd_ptr = ciphertext + 3;
+patch: simon-bword-byte-access-10
+why: part 10 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 2
+find: (*((bword_24 *)(key_schedule + (i*3)))).data
+replace: ns_ld24(key_schedule + (i*3))
+patch: simon-bword-byte-access-11
+why: part 11 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: bword_48 intrd = *(bword_48 *)plaintext;
+replace: bword_48 intrd; intrd.data = ns_ld48(plaintext);
+patch: simon-bword-byte-access-12
+why: part 12 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: intrd = *((bword_48 *)(plaintext+6));
+replace: intrd.data = ns_ld48(plaintext+6);
+patch: simon-bword-byte-access-13
+why: part 13 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: bword_48 * intrd_ptr = (bword_48 *)plaintext;
+replace: uint8_t * intrd_ptr = plaintext;
+patch: simon-bword-byte-access-14
+why: part 14 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: intrd_ptr = (bword_48 *)(plaintext + 6);
+replace: intrd_ptr = plaintext + 6;
+patch: simon-bword-byte-access-15
+why: part 15 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: bword_48 intrd = *(bword_48 *)ciphertext;
+replace: bword_48 intrd; intrd.data = ns_ld48(ciphertext);
+patch: simon-bword-byte-access-16
+why: part 16 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: intrd = *((bword_48 *)(ciphertext+6));
+replace: intrd.data = ns_ld48(ciphertext+6);
+patch: simon-bword-byte-access-17
+why: part 17 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: bword_48 * intrd_ptr = (bword_48 *)ciphertext;
+replace: uint8_t * intrd_ptr = ciphertext;
+patch: simon-bword-byte-access-18
+why: part 18 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 1
+find: intrd_ptr = (bword_48 *)(ciphertext + 6);
+replace: intrd_ptr = ciphertext + 6;
+patch: simon-bword-byte-access-19
+why: part 19 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 2
+find: (*((bword_48 *)(key_schedule + (i*6)))).data
+replace: ns_ld48(key_schedule + (i*6))
+patch: simon-bword-byte-access-20
+why: part 20 of simon-bword-byte-access, see above
+file: upstream/simon.c
+count: 8
+find: *intrd_ptr = intrd;
+replace: ns_stn(intrd_ptr, intrd.data, sizeof intrd == 4 ? 3 : 6);

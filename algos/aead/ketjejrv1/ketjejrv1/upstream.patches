@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: keccak-reference-round-constant-shift
+why: the reference round-constant setup computes (tKeccakLane)(1<<bitPosition), 1 << 31 in int for Keccak-f[800]
+why: (UBSan KeccakF-800-reference.c:56, CI run 48558737804, riverkeyakv1). The patch shifts a tKeccakLane 1; the constants
+why: are the same.
+file: upstream/ref/KeccakF-200-reference.c
+count: 1
+find: (tKeccakLane)(1<<bitPosition)
+replace: ((tKeccakLane)1<<bitPosition)

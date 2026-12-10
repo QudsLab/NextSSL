@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1620 distinct, in 983 crates)
+## 1. Patches (1694 distinct, in 992 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -1672,6 +1672,19 @@ joltik_aead_decrypt computed Pad+c_len-8*i with Pad a uint8_t[8]: left to right 
 +         memset(Pad+(c_len-8*i), 0, 8-(c_len-8*i));
 ```
 
+### keccak-reference-round-constant-shift
+
+Crates: ketje, ketjejrv1
+
+File: `upstream/*/KeccakF-200-reference.c` (1 occurrence(s))
+
+the reference round-constant setup computes (tKeccakLane)(1<<bitPosition), 1 << 31 in int for Keccak-f[800] (UBSan KeccakF-800-reference.c:56, CI run 48558737804, riverkeyakv1). The patch shifts a tKeccakLane 1; the constants are the same.
+
+```diff
+- (tKeccakLane)(1<<bitPosition)
++ ((tKeccakLane)1<<bitPosition)
+```
+
 ### ketje-tag-mismatch-without-exceptions
 
 Crates: ketjemajor, ketjeminor, ketjesr
@@ -1696,6 +1709,19 @@ The decrypt side of ketje-tag-mismatch-without-exceptions (always false off wasm
 ```diff
 - plaintext = instance.unwrap(AD, ciphertext, tag);
 + plaintext = instance.unwrap(AD, ciphertext, tag); if (NEXTSSL_KETJE_TAG_FAILED()) return -1;
+```
+
+### keccak-reference-round-constant-shift
+
+Crates: ketjesrv1
+
+File: `upstream/*/KeccakF-400-reference.c` (1 occurrence(s))
+
+the reference round-constant setup computes (tKeccakLane)(1<<bitPosition), 1 << 31 in int for Keccak-f[800] (UBSan KeccakF-800-reference.c:56, CI run 48558737804, riverkeyakv1). The patch shifts a tKeccakLane 1; the constants are the same.
+
+```diff
+- (tKeccakLane)(1<<bitPosition)
++ ((tKeccakLane)1<<bitPosition)
 ```
 
 ### keyak-keccakp-prototype
@@ -2177,6 +2203,19 @@ ROLLANE(x, d) shifts right by 32 - (d & 31), i.e. by 32 for d = 0 (UBSan proest2
 ```diff
 - (x >> (8*PROEST_LANEBYTES-(d&0x1f)))
 + (x >> ((8*PROEST_LANEBYTES-(d&0x1f))&0x1f))
+```
+
+### keccak-reference-round-constant-shift
+
+Crates: riverkeyakv1
+
+File: `upstream/*/KeccakF-800-reference.c` (1 occurrence(s))
+
+the reference round-constant setup computes (tKeccakLane)(1<<bitPosition), 1 << 31 in int for Keccak-f[800] (UBSan KeccakF-800-reference.c:56, CI run 48558737804, riverkeyakv1). The patch shifts a tKeccakLane 1; the constants are the same.
+
+```diff
+- (tKeccakLane)(1<<bitPosition)
++ ((tKeccakLane)1<<bitPosition)
 ```
 
 ### silc-free-context
@@ -3620,6 +3659,526 @@ a rotation by 0 shifts a 32-bit value by 32 (undefined); the shift count is take
 ```diff
 - ((X) << (32 - ((R)&31)))
 + ((X) << ((32 - ((R)&31)) & 31))
+```
+
+### simon-bword-byte-access-1
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+Simon 48/96 read and write 24/48-bit words through bitfield structs cast onto byte buffers; the struct is 4/8 bytes, so each store writes 1/2 bytes past the 3/6-byte word (ASan heap-buffer-overflow in Simon_Encrypt_48 and UBSan misaligned bword_48, CI run 48558737804). The patch reads and writes the 3/6 bytes little-endian, which is what the bitfield gave on the little-endian targets this builds for, so every block is unchanged.
+
+```diff
+- void Simon_Encrypt_32(const uint8_t round_limit
++ static uint32_t ns_ld24(const uint8_t *p) { return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16); } static uint64_t ns_ld48(const uint8_t *p) { return (uint64_t)p[0] | ((uint64_t)p[1] << 8) | ((uint64_t)p[2] << 16) | ((uint64_t)p[3] << 24) | ((uint64_t)p[4] << 32) | ((uint64_t)p[5] << 40); } static void ns_stn(uint8_t *p, uint64_t v, int n) { int k; for (k = 0; k < n; k++) p[k] = (uint8_t)(v >> (8 * k)); } void Simon_Encrypt_32(const uint8_t round_limit
+```
+
+### simon-bword-byte-access-2
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 2 of simon-bword-byte-access, see above
+
+```diff
+- bword_24 intrd = *(bword_24 *)plaintext;
++ bword_24 intrd; intrd.data = ns_ld24(plaintext);
+```
+
+### simon-bword-byte-access-3
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 3 of simon-bword-byte-access, see above
+
+```diff
+- intrd = *((bword_24 *)(plaintext+3));
++ intrd.data = ns_ld24(plaintext+3);
+```
+
+### simon-bword-byte-access-4
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 4 of simon-bword-byte-access, see above
+
+```diff
+- bword_24 * intrd_ptr = (bword_24 *)plaintext;
++ uint8_t * intrd_ptr = plaintext;
+```
+
+### simon-bword-byte-access-5
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 5 of simon-bword-byte-access, see above
+
+```diff
+- intrd_ptr = (bword_24 *)(plaintext + 3);
++ intrd_ptr = plaintext + 3;
+```
+
+### simon-bword-byte-access-6
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 6 of simon-bword-byte-access, see above
+
+```diff
+- bword_24 intrd = *(bword_24 *)ciphertext;
++ bword_24 intrd; intrd.data = ns_ld24(ciphertext);
+```
+
+### simon-bword-byte-access-7
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 7 of simon-bword-byte-access, see above
+
+```diff
+- intrd = *((bword_24 *)(ciphertext+3));
++ intrd.data = ns_ld24(ciphertext+3);
+```
+
+### simon-bword-byte-access-8
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 8 of simon-bword-byte-access, see above
+
+```diff
+- bword_24 * intrd_ptr = (bword_24 *)ciphertext;
++ uint8_t * intrd_ptr = ciphertext;
+```
+
+### simon-bword-byte-access-9
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 9 of simon-bword-byte-access, see above
+
+```diff
+- intrd_ptr = (bword_24 *)(ciphertext + 3);
++ intrd_ptr = ciphertext + 3;
+```
+
+### simon-bword-byte-access-10
+
+Crates: simon-32
+
+File: `upstream/simon.c` (2 occurrence(s))
+
+part 10 of simon-bword-byte-access, see above
+
+```diff
+- (*((bword_24 *)(key_schedule + (i*3)))).data
++ ns_ld24(key_schedule + (i*3))
+```
+
+### simon-bword-byte-access-11
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 11 of simon-bword-byte-access, see above
+
+```diff
+- bword_48 intrd = *(bword_48 *)plaintext;
++ bword_48 intrd; intrd.data = ns_ld48(plaintext);
+```
+
+### simon-bword-byte-access-12
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 12 of simon-bword-byte-access, see above
+
+```diff
+- intrd = *((bword_48 *)(plaintext+6));
++ intrd.data = ns_ld48(plaintext+6);
+```
+
+### simon-bword-byte-access-13
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 13 of simon-bword-byte-access, see above
+
+```diff
+- bword_48 * intrd_ptr = (bword_48 *)plaintext;
++ uint8_t * intrd_ptr = plaintext;
+```
+
+### simon-bword-byte-access-14
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 14 of simon-bword-byte-access, see above
+
+```diff
+- intrd_ptr = (bword_48 *)(plaintext + 6);
++ intrd_ptr = plaintext + 6;
+```
+
+### simon-bword-byte-access-15
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 15 of simon-bword-byte-access, see above
+
+```diff
+- bword_48 intrd = *(bword_48 *)ciphertext;
++ bword_48 intrd; intrd.data = ns_ld48(ciphertext);
+```
+
+### simon-bword-byte-access-16
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 16 of simon-bword-byte-access, see above
+
+```diff
+- intrd = *((bword_48 *)(ciphertext+6));
++ intrd.data = ns_ld48(ciphertext+6);
+```
+
+### simon-bword-byte-access-17
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 17 of simon-bword-byte-access, see above
+
+```diff
+- bword_48 * intrd_ptr = (bword_48 *)ciphertext;
++ uint8_t * intrd_ptr = ciphertext;
+```
+
+### simon-bword-byte-access-18
+
+Crates: simon-32
+
+File: `upstream/simon.c` (1 occurrence(s))
+
+part 18 of simon-bword-byte-access, see above
+
+```diff
+- intrd_ptr = (bword_48 *)(ciphertext + 6);
++ intrd_ptr = ciphertext + 6;
+```
+
+### simon-bword-byte-access-19
+
+Crates: simon-32
+
+File: `upstream/simon.c` (2 occurrence(s))
+
+part 19 of simon-bword-byte-access, see above
+
+```diff
+- (*((bword_48 *)(key_schedule + (i*6)))).data
++ ns_ld48(key_schedule + (i*6))
+```
+
+### simon-bword-byte-access-20
+
+Crates: simon-32
+
+File: `upstream/simon.c` (8 occurrence(s))
+
+part 20 of simon-bword-byte-access, see above
+
+```diff
+- *intrd_ptr = intrd;
++ ns_stn(intrd_ptr, intrd.data, sizeof intrd == 4 ? 3 : 6);
+```
+
+### simon-bword-byte-access-1
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+Simon 48/96 read and write 24/48-bit words through bitfield structs cast onto byte buffers; the struct is 4/8 bytes, so each store writes 1/2 bytes past the 3/6-byte word (ASan heap-buffer-overflow in Simon_Encrypt_48 and UBSan misaligned bword_48, CI run 48558737804). The patch reads and writes the 3/6 bytes little-endian, which is what the bitfield gave on the little-endian targets this builds for, so every block is unchanged.
+
+```diff
+- void Simon_Encrypt_32(const uint8_t round_limit
++ static uint32_t ns_ld24(const uint8_t *p) { return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16); } static uint64_t ns_ld48(const uint8_t *p) { return (uint64_t)p[0] | ((uint64_t)p[1] << 8) | ((uint64_t)p[2] << 16) | ((uint64_t)p[3] << 24) | ((uint64_t)p[4] << 32) | ((uint64_t)p[5] << 40); } static void ns_stn(uint8_t *p, uint64_t v, int n) { int k; for (k = 0; k < n; k++) p[k] = (uint8_t)(v >> (8 * k)); } void Simon_Encrypt_32(const uint8_t round_limit
+```
+
+### simon-bword-byte-access-2
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 2 of simon-bword-byte-access, see above
+
+```diff
+- bword_24 intrd = *(bword_24 *)plaintext;
++ bword_24 intrd; intrd.data = ns_ld24(plaintext);
+```
+
+### simon-bword-byte-access-3
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 3 of simon-bword-byte-access, see above
+
+```diff
+- intrd = *((bword_24 *)(plaintext+3));
++ intrd.data = ns_ld24(plaintext+3);
+```
+
+### simon-bword-byte-access-4
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 4 of simon-bword-byte-access, see above
+
+```diff
+- bword_24 * intrd_ptr = (bword_24 *)plaintext;
++ uint8_t * intrd_ptr = plaintext;
+```
+
+### simon-bword-byte-access-5
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 5 of simon-bword-byte-access, see above
+
+```diff
+- intrd_ptr = (bword_24 *)(plaintext + 3);
++ intrd_ptr = plaintext + 3;
+```
+
+### simon-bword-byte-access-6
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 6 of simon-bword-byte-access, see above
+
+```diff
+- bword_24 intrd = *(bword_24 *)ciphertext;
++ bword_24 intrd; intrd.data = ns_ld24(ciphertext);
+```
+
+### simon-bword-byte-access-7
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 7 of simon-bword-byte-access, see above
+
+```diff
+- intrd = *((bword_24 *)(ciphertext+3));
++ intrd.data = ns_ld24(ciphertext+3);
+```
+
+### simon-bword-byte-access-8
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 8 of simon-bword-byte-access, see above
+
+```diff
+- bword_24 * intrd_ptr = (bword_24 *)ciphertext;
++ uint8_t * intrd_ptr = ciphertext;
+```
+
+### simon-bword-byte-access-9
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 9 of simon-bword-byte-access, see above
+
+```diff
+- intrd_ptr = (bword_24 *)(ciphertext + 3);
++ intrd_ptr = ciphertext + 3;
+```
+
+### simon-bword-byte-access-10
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (2 occurrence(s))
+
+part 10 of simon-bword-byte-access, see above
+
+```diff
+- (*((bword_24 *)(key_schedule + (i*3)))).data
++ ns_ld24(key_schedule + (i*3))
+```
+
+### simon-bword-byte-access-11
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 11 of simon-bword-byte-access, see above
+
+```diff
+- bword_48 intrd = *(bword_48 *)plaintext;
++ bword_48 intrd; intrd.data = ns_ld48(plaintext);
+```
+
+### simon-bword-byte-access-12
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 12 of simon-bword-byte-access, see above
+
+```diff
+- intrd = *((bword_48 *)(plaintext+6));
++ intrd.data = ns_ld48(plaintext+6);
+```
+
+### simon-bword-byte-access-13
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 13 of simon-bword-byte-access, see above
+
+```diff
+- bword_48 * intrd_ptr = (bword_48 *)plaintext;
++ uint8_t * intrd_ptr = plaintext;
+```
+
+### simon-bword-byte-access-14
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 14 of simon-bword-byte-access, see above
+
+```diff
+- intrd_ptr = (bword_48 *)(plaintext + 6);
++ intrd_ptr = plaintext + 6;
+```
+
+### simon-bword-byte-access-15
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 15 of simon-bword-byte-access, see above
+
+```diff
+- bword_48 intrd = *(bword_48 *)ciphertext;
++ bword_48 intrd; intrd.data = ns_ld48(ciphertext);
+```
+
+### simon-bword-byte-access-16
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 16 of simon-bword-byte-access, see above
+
+```diff
+- intrd = *((bword_48 *)(ciphertext+6));
++ intrd.data = ns_ld48(ciphertext+6);
+```
+
+### simon-bword-byte-access-17
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 17 of simon-bword-byte-access, see above
+
+```diff
+- bword_48 * intrd_ptr = (bword_48 *)ciphertext;
++ uint8_t * intrd_ptr = ciphertext;
+```
+
+### simon-bword-byte-access-18
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (1 occurrence(s))
+
+part 18 of simon-bword-byte-access, see above
+
+```diff
+- intrd_ptr = (bword_48 *)(ciphertext + 6);
++ intrd_ptr = ciphertext + 6;
+```
+
+### simon-bword-byte-access-19
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (2 occurrence(s))
+
+part 19 of simon-bword-byte-access, see above
+
+```diff
+- (*((bword_48 *)(key_schedule + (i*6)))).data
++ ns_ld48(key_schedule + (i*6))
+```
+
+### simon-bword-byte-access-20
+
+Crates: simon-48, simon-96
+
+File: `upstream/*/simon.c` (8 occurrence(s))
+
+part 20 of simon-bword-byte-access, see above
+
+```diff
+- *intrd_ptr = intrd;
++ ns_stn(intrd_ptr, intrd.data, sizeof intrd == 4 ? 3 : 6);
 ```
 
 ### speck-bitword-byte-loads-1
@@ -13151,6 +13710,58 @@ the discrete Gaussian sampler shifts ((-sign) ^ c) + sign, -1 for a negative sam
 + op->coeffs[i + k] = (uint16_t)(((-sign) ^ op->coeffs[i + k]) + sign)
 ```
 
+### smaug-pack-buf-shift-unsigned-f2
+
+Crates: smaug
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+bytes_to_Rq shifts int16_t values that may be negative left (UBSan pack.c:158, CI run 48558737804, smaugt3, smaugt5). The patch shifts them as uint16_t; the result is stored back into int16_t, so the low 16 bits, and the coefficients, are the same.
+
+```diff
+- = buf[b_idx + j] << 1;
++ = (uint16_t)buf[b_idx + j] << 1;
+```
+
+### smaug-poly-coeff-shift-unsigned-f1-1
+
+Crates: smaug
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+matrix_vec_mult_add/sub shift int16_t coefficients that may be negative left (UBSan poly.c, CI run 48558737804, smaug, smaugt3v5, smaugt5v5, timer). The patch shifts them as uint16_t and converts back: the same low 16 bits, so the coefficients are unchanged.
+
+```diff
+- res.coeffs[j] <<= mod;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << mod);
+```
+
+### smaug-poly-coeff-shift-unsigned-f1-2
+
+Crates: smaug
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 2 of smaug-poly-coeff-shift-unsigned-f1, see above
+
+```diff
+- r->vec[i].coeffs[j] <<= _16_LOG_Q;
++ r->vec[i].coeffs[j] = (int16_t)((uint16_t)r->vec[i].coeffs[j] << _16_LOG_Q);
+```
+
+### smaug-poly-coeff-shift-unsigned-f1-3
+
+Crates: smaug
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 3 of smaug-poly-coeff-shift-unsigned-f1, see above
+
+```diff
+- res.coeffs[j] <<= _16_LOG_Q;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << _16_LOG_Q);
+```
+
 ### smaugt-dg-unsigned-shift
 
 Crates: smaugt1v5, smaugt3v5, smaugt5v5, timer, timerv5
@@ -13162,6 +13773,253 @@ the discrete Gaussian sampler shifts ((-sign) ^ c) + sign, -1 for a negative sam
 ```diff
 - op->coeffs[i + k] = (((-sign) ^ op->coeffs[i + k]) + sign)
 + op->coeffs[i + k] = (uint16_t)(((-sign) ^ op->coeffs[i + k]) + sign)
+```
+
+### smaug-poly-coeff-shift-unsigned-f3-1
+
+Crates: smaugt1v5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+matrix_vec_mult_add/sub shift int16_t coefficients that may be negative left (UBSan poly.c, CI run 48558737804, smaug, smaugt3v5, smaugt5v5, timer). The patch shifts them as uint16_t and converts back: the same low 16 bits, so the coefficients are unchanged.
+
+```diff
+- res.coeffs[j] <<= mod;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << mod);
+```
+
+### smaug-poly-coeff-shift-unsigned-f3-2
+
+Crates: smaugt1v5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 2 of smaug-poly-coeff-shift-unsigned-f3, see above
+
+```diff
+- r->vec[i].coeffs[j] <<= SMAUGT_MODULUS_16_LOG_Q;
++ r->vec[i].coeffs[j] = (int16_t)((uint16_t)r->vec[i].coeffs[j] << SMAUGT_MODULUS_16_LOG_Q);
+```
+
+### smaug-poly-coeff-shift-unsigned-f3-3
+
+Crates: smaugt1v5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 3 of smaug-poly-coeff-shift-unsigned-f3, see above
+
+```diff
+- res.coeffs[j] <<= SMAUGT_MODULUS_16_LOG_Q;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << SMAUGT_MODULUS_16_LOG_Q);
+```
+
+### smaug-pack-buf-shift-unsigned-f5
+
+Crates: smaugt3
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+bytes_to_Rq shifts int16_t values that may be negative left (UBSan pack.c:158, CI run 48558737804, smaugt3, smaugt5). The patch shifts them as uint16_t; the result is stored back into int16_t, so the low 16 bits, and the coefficients, are the same.
+
+```diff
+- = buf[b_idx + j] << 1;
++ = (uint16_t)buf[b_idx + j] << 1;
+```
+
+### smaug-poly-coeff-shift-unsigned-f4-1
+
+Crates: smaugt3
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+matrix_vec_mult_add/sub shift int16_t coefficients that may be negative left (UBSan poly.c, CI run 48558737804, smaug, smaugt3v5, smaugt5v5, timer). The patch shifts them as uint16_t and converts back: the same low 16 bits, so the coefficients are unchanged.
+
+```diff
+- res.coeffs[j] <<= mod;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << mod);
+```
+
+### smaug-poly-coeff-shift-unsigned-f4-2
+
+Crates: smaugt3
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 2 of smaug-poly-coeff-shift-unsigned-f4, see above
+
+```diff
+- r->vec[i].coeffs[j] <<= _16_LOG_Q;
++ r->vec[i].coeffs[j] = (int16_t)((uint16_t)r->vec[i].coeffs[j] << _16_LOG_Q);
+```
+
+### smaug-poly-coeff-shift-unsigned-f4-3
+
+Crates: smaugt3
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 3 of smaug-poly-coeff-shift-unsigned-f4, see above
+
+```diff
+- res.coeffs[j] <<= _16_LOG_Q;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << _16_LOG_Q);
+```
+
+### smaug-poly-coeff-shift-unsigned-f6-1
+
+Crates: smaugt3v5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+matrix_vec_mult_add/sub shift int16_t coefficients that may be negative left (UBSan poly.c, CI run 48558737804, smaug, smaugt3v5, smaugt5v5, timer). The patch shifts them as uint16_t and converts back: the same low 16 bits, so the coefficients are unchanged.
+
+```diff
+- res.coeffs[j] <<= mod;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << mod);
+```
+
+### smaug-poly-coeff-shift-unsigned-f6-2
+
+Crates: smaugt3v5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 2 of smaug-poly-coeff-shift-unsigned-f6, see above
+
+```diff
+- r->vec[i].coeffs[j] <<= SMAUGT_MODULUS_16_LOG_Q;
++ r->vec[i].coeffs[j] = (int16_t)((uint16_t)r->vec[i].coeffs[j] << SMAUGT_MODULUS_16_LOG_Q);
+```
+
+### smaug-poly-coeff-shift-unsigned-f6-3
+
+Crates: smaugt3v5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 3 of smaug-poly-coeff-shift-unsigned-f6, see above
+
+```diff
+- res.coeffs[j] <<= SMAUGT_MODULUS_16_LOG_Q;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << SMAUGT_MODULUS_16_LOG_Q);
+```
+
+### smaug-pack-buf-shift-unsigned-f8
+
+Crates: smaugt5
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+bytes_to_Rq shifts int16_t values that may be negative left (UBSan pack.c:158, CI run 48558737804, smaugt3, smaugt5). The patch shifts them as uint16_t; the result is stored back into int16_t, so the low 16 bits, and the coefficients, are the same.
+
+```diff
+- = buf[b_idx + j] << 1;
++ = (uint16_t)buf[b_idx + j] << 1;
+```
+
+### smaug-poly-coeff-shift-unsigned-f7-1
+
+Crates: smaugt5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+matrix_vec_mult_add/sub shift int16_t coefficients that may be negative left (UBSan poly.c, CI run 48558737804, smaug, smaugt3v5, smaugt5v5, timer). The patch shifts them as uint16_t and converts back: the same low 16 bits, so the coefficients are unchanged.
+
+```diff
+- res.coeffs[j] <<= mod;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << mod);
+```
+
+### smaug-poly-coeff-shift-unsigned-f7-2
+
+Crates: smaugt5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 2 of smaug-poly-coeff-shift-unsigned-f7, see above
+
+```diff
+- r->vec[i].coeffs[j] <<= _16_LOG_Q;
++ r->vec[i].coeffs[j] = (int16_t)((uint16_t)r->vec[i].coeffs[j] << _16_LOG_Q);
+```
+
+### smaug-poly-coeff-shift-unsigned-f7-3
+
+Crates: smaugt5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 3 of smaug-poly-coeff-shift-unsigned-f7, see above
+
+```diff
+- res.coeffs[j] <<= _16_LOG_Q;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << _16_LOG_Q);
+```
+
+### smaug-poly-coeff-shift-unsigned-f9-1
+
+Crates: smaugt5v5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+matrix_vec_mult_add/sub shift int16_t coefficients that may be negative left (UBSan poly.c, CI run 48558737804, smaug, smaugt3v5, smaugt5v5, timer). The patch shifts them as uint16_t and converts back: the same low 16 bits, so the coefficients are unchanged.
+
+```diff
+- res.coeffs[j] <<= mod;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << mod);
+```
+
+### smaug-poly-coeff-shift-unsigned-f9-2
+
+Crates: smaugt5v5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 2 of smaug-poly-coeff-shift-unsigned-f9, see above
+
+```diff
+- r->vec[i].coeffs[j] <<= SMAUGT_MODULUS_16_LOG_Q;
++ r->vec[i].coeffs[j] = (int16_t)((uint16_t)r->vec[i].coeffs[j] << SMAUGT_MODULUS_16_LOG_Q);
+```
+
+### smaug-poly-coeff-shift-unsigned-f9-3
+
+Crates: smaugt5v5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 3 of smaug-poly-coeff-shift-unsigned-f9, see above
+
+```diff
+- res.coeffs[j] <<= SMAUGT_MODULUS_16_LOG_Q;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << SMAUGT_MODULUS_16_LOG_Q);
+```
+
+### sntrup-random32-unsigned-1
+
+Crates: sntrup4591761
+
+File: `upstream/*/random32.c` (1 occurrence(s))
+
+small_random32 shifts a byte left by 24 in int, into the sign bit (UBSan random32.c:24, CI run 48558737804, sntrup4591761). The patch shifts it as uint32_t; the sum is converted to the same 32-bit result.
+
+```diff
+- (x[pos - 1] << 24)
++ ((uint32_t)x[pos - 1] << 24)
+```
+
+### sntrup-random32-unsigned-2
+
+Crates: sntrup4591761
+
+File: `upstream/*/random32.c` (1 occurrence(s))
+
+part 2 of sntrup-random32-unsigned, see above
+
+```diff
+- (x[3] << 24)
++ ((uint32_t)x[3] << 24)
 ```
 
 ### threebears-no-weak-symbols
@@ -13255,6 +14113,19 @@ the noise expansion adds psi(c[i]) << s with a negative psi value (UBSan threebe
 + buffer += (slimb_t)((limb_t)psi(c[i])<<s);
 ```
 
+### tiger-e2-unsigned-shift
+
+Crates: tiger-kem-128, tiger-kem-192, tiger-kem-256
+
+File: `upstream/*/TIGER_CPAPKE.c` (1 occurrence(s))
+
+Encryption shifts ((t & 2) - 1), -1 or 1, left (UBSan TIGER_CPAPKE.c:150, CI run 48558737804, tiger-kem). The patch shifts it as unsigned and stores the low byte, which is what the unsigned char c2 received before.
+
+```diff
+- c2[e2_random_idx] = ((tmp_e2[count++] & 0x02) - 1)<<(LOG_Q-LOG_P);
++ c2[e2_random_idx] = (unsigned char)((unsigned)((tmp_e2[count++] & 0x02) - 1)<<(LOG_Q-LOG_P));
+```
+
 ### tiger192-kem-dec-missing-decryption
 
 Crates: tiger-kem-192
@@ -13292,6 +14163,84 @@ part 2 of smaug-bytes-to-rq-unsigned-shift, see above
 ```diff
 - = buf[b_idx + j] << 4;
 + = (uint16_t)buf[b_idx + j] << 4;
+```
+
+### smaug-poly-coeff-shift-unsigned-f10-1
+
+Crates: timer
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+matrix_vec_mult_add/sub shift int16_t coefficients that may be negative left (UBSan poly.c, CI run 48558737804, smaug, smaugt3v5, smaugt5v5, timer). The patch shifts them as uint16_t and converts back: the same low 16 bits, so the coefficients are unchanged.
+
+```diff
+- res.coeffs[j] <<= mod;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << mod);
+```
+
+### smaug-poly-coeff-shift-unsigned-f10-2
+
+Crates: timer
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 2 of smaug-poly-coeff-shift-unsigned-f10, see above
+
+```diff
+- r->vec[i].coeffs[j] <<= _16_LOG_Q;
++ r->vec[i].coeffs[j] = (int16_t)((uint16_t)r->vec[i].coeffs[j] << _16_LOG_Q);
+```
+
+### smaug-poly-coeff-shift-unsigned-f10-3
+
+Crates: timer
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 3 of smaug-poly-coeff-shift-unsigned-f10, see above
+
+```diff
+- res.coeffs[j] <<= _16_LOG_Q;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << _16_LOG_Q);
+```
+
+### smaug-poly-coeff-shift-unsigned-f11-1
+
+Crates: timerv5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+matrix_vec_mult_add/sub shift int16_t coefficients that may be negative left (UBSan poly.c, CI run 48558737804, smaug, smaugt3v5, smaugt5v5, timer). The patch shifts them as uint16_t and converts back: the same low 16 bits, so the coefficients are unchanged.
+
+```diff
+- res.coeffs[j] <<= mod;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << mod);
+```
+
+### smaug-poly-coeff-shift-unsigned-f11-2
+
+Crates: timerv5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 2 of smaug-poly-coeff-shift-unsigned-f11, see above
+
+```diff
+- r->vec[i].coeffs[j] <<= SMAUGT_MODULUS_16_LOG_Q;
++ r->vec[i].coeffs[j] = (int16_t)((uint16_t)r->vec[i].coeffs[j] << SMAUGT_MODULUS_16_LOG_Q);
+```
+
+### smaug-poly-coeff-shift-unsigned-f11-3
+
+Crates: timerv5
+
+File: `upstream/*/poly.c` (1 occurrence(s))
+
+part 3 of smaug-poly-coeff-shift-unsigned-f11, see above
+
+```diff
+- res.coeffs[j] <<= SMAUGT_MODULUS_16_LOG_Q;
++ res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << SMAUGT_MODULUS_16_LOG_Q);
 ```
 
 ### titanium-pk-pad-off-by-one
@@ -19896,6 +20845,19 @@ crypto_sign_open never frees the buffer b it hashes (LeakSanitizer, CI run 48537
 ```diff
 - 	wrhf( c2, b, blen, w, RACOSS_N );
 + 	wrhf( c2, b, blen, w, RACOSS_N ); free( b );
+```
+
+### racoss-wrhf-free-index-set
+
+Crates: racoss-r1
+
+File: `upstream/sign.c` (1 occurrence(s))
+
+wrhf allocates the index set I and never frees it (LeakSanitizer in wrhf, CI run 48558737804, racoss-r1). The patch frees it when its last loop ends (the loop condition calls free once, then stops); the output c is unchanged.
+
+```diff
+- 	for( i=0 ; i<Isize ; i++ )
++ 	for( i=0 ; i<Isize || (free( I ), 0) ; i++ )
 ```
 
 ### array-params-signatureofshorthash

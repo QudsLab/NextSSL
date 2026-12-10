@@ -1,0 +1,14 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: sntrup-random32-unsigned-1
+why: small_random32 shifts a byte left by 24 in int, into the sign bit (UBSan random32.c:24, CI run 48558737804, sntrup4591761).
+why: The patch shifts it as uint32_t; the sum is converted to the same 32-bit result.
+file: upstream/ref/random32.c
+count: 1
+find: (x[pos - 1] << 24)
+replace: ((uint32_t)x[pos - 1] << 24)
+patch: sntrup-random32-unsigned-2
+why: part 2 of sntrup-random32-unsigned, see above
+file: upstream/ref/random32.c
+count: 1
+find: (x[3] << 24)
+replace: ((uint32_t)x[3] << 24)

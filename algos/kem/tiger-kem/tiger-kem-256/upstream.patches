@@ -7,3 +7,10 @@ file: upstream/TIGER256/TIGER_CCAKEM.c
 count: 1
 find: memcpy(u, sk+LWE_N, MESSAGE_LEN);
 replace: memcpy(sk_CPA, sk, LWE_N); /* nextssl: missing upstream, as in TIGER128 */ memcpy(u, sk+LWE_N, MESSAGE_LEN);
+patch: tiger-e2-unsigned-shift
+why: Encryption shifts ((t & 2) - 1), -1 or 1, left (UBSan TIGER_CPAPKE.c:150, CI run 48558737804, tiger-kem). The patch shifts
+why: it as unsigned and stores the low byte, which is what the unsigned char c2 received before.
+file: upstream/TIGER256/TIGER_CPAPKE.c
+count: 1
+find: c2[e2_random_idx] = ((tmp_e2[count++] & 0x02) - 1)<<(LOG_Q-LOG_P);
+replace: c2[e2_random_idx] = (unsigned char)((unsigned)((tmp_e2[count++] & 0x02) - 1)<<(LOG_Q-LOG_P));
