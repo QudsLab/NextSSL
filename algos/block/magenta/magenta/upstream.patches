@@ -1,0 +1,15 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: magenta-byte-shift-unsigned-1
+why: Bytes (u1byte, promoted to int) are shifted left by 24 into the sign bit when the words are assembled
+why: (UBSan `left shift of 136 by 24 places`, magenta.c:152, CI run 48445536410, magenta). The patch casts each
+why: byte to u4byte before the shift; the words assembled have the same bits.
+file: upstream/magenta.c
+count: 36
+find: (byte(u[
+replace: ((u4byte)byte(u[
+patch: magenta-byte-shift-unsigned-2
+why: part 2 of magenta-byte-shift-unsigned, see above
+file: upstream/magenta.c
+count: 12
+find: (f_tab[
+replace: ((u4byte)f_tab[

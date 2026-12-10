@@ -60,3 +60,33 @@ file: upstream/ref/convMQ_gf2.c
 count: 27
 find: pk64[k]
 replace: (memcpy(&nsl_t,(const unsigned char *)(size_t)(pk64+k),8),nsl_t)
+patch: gemss-evalmqs-unaligned-pk-1-1
+why: The MQS evaluation reads the public key through (const UINT*)pk while pk advances by NB_BYTES_EQ, which is
+why: not a multiple of 8 (UBSan `load of misaligned address for type 'const UINT'`, evalMQSnocst8_quo_gf2.c:189,
+why: CI run 48445536410, bluegemss128v2). The patch copies the equation's words into a local array with memcpy first; the
+why: words, and the evaluated value, are the same.
+file: upstream/ref/evalMQSnocst8_gf2.c
+count: 5
+find: XOR_ELEM(c,(const UINT*)pk);
+replace: { UINT ns_e_[NB_WORD_EQ]; memcpy(ns_e_, (const unsigned char *)(size_t)pk, sizeof ns_e_); XOR_ELEM(c,ns_e_); }
+patch: gemss-evalmqs-unaligned-pk-1-2
+why: part 2 of gemss-evalmqs-unaligned-pk, see above
+file: upstream/ref/evalMQSnocst8_gf2.c
+count: 1
+find: COPY_64bits_variables(c,(const UINT*)pk);
+replace: { UINT ns_e_[NB_WORD_EQ]; memcpy(ns_e_, (const unsigned char *)(size_t)pk, sizeof ns_e_); COPY_64bits_variables(c,ns_e_); }
+patch: gemss-evalmqs-unaligned-pk-2-1
+why: The MQS evaluation reads the public key through (const UINT*)pk while pk advances by NB_BYTES_EQ, which is
+why: not a multiple of 8 (UBSan `load of misaligned address for type 'const UINT'`, evalMQSnocst8_quo_gf2.c:189,
+why: CI run 48445536410, bluegemss128v2). The patch copies the equation's words into a local array with memcpy first; the
+why: words, and the evaluated value, are the same.
+file: upstream/ref/evalMQSnocst8_quo_gf2.c
+count: 5
+find: XOR_ELEM(c,(const UINT*)pk);
+replace: { UINT ns_e_[NB_WORD_EQ]; memcpy(ns_e_, (const unsigned char *)(size_t)pk, sizeof ns_e_); XOR_ELEM(c,ns_e_); }
+patch: gemss-evalmqs-unaligned-pk-2-2
+why: part 2 of gemss-evalmqs-unaligned-pk, see above
+file: upstream/ref/evalMQSnocst8_quo_gf2.c
+count: 1
+find: COPY_64bits_variables(c,(const UINT*)pk);
+replace: { UINT ns_e_[NB_WORD_EQ]; memcpy(ns_e_, (const unsigned char *)(size_t)pk, sizeof ns_e_); COPY_64bits_variables(c,ns_e_); }

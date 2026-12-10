@@ -1,0 +1,18 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: ntru-ees-randombytes-fn-type-1
+why: ebats.c passes its int-returning randombytesfn through a cast to RANDOM_BYTES_FN (returns uint32_t), and the
+why: DRBG calls it through that type: a call through an incompatible function pointer (UBSan -fsanitize=function,
+why: ntru_crypto_drbg.c:938, CI run 48445536410, ntruees). The patch adds a wrapper with the exact type and registers it; the
+why: bytes drawn and the status returned are the same.
+file: upstream/ref/ebats.c
+count: 1
+find: randombytesfn(unsigned char*x, unsigned long long xlen)
+
+replace: randombytesfn(unsigned char*x, unsigned long long xlen); static uint32_t ns_rbfn32(unsigned char *x, unsigned long long xlen) { return (uint32_t)randombytesfn(x, xlen); } int randombytesfn(unsigned char*x, unsigned long long xlen)
+
+patch: ntru-ees-randombytes-fn-type-2
+why: part 2 of ntru-ees-randombytes-fn-type, see above
+file: upstream/ref/ebats.c
+count: 2
+find: (RANDOM_BYTES_FN) &randombytesfn
+replace: &ns_rbfn32

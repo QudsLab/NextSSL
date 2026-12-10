@@ -6,3 +6,10 @@ file: upstream/ref/bin_vec.c
 count: 1
 find: 	flag = 1 << 31;
 replace: 	flag = (uint32_t)1 << 31;
+patch: mcnie-bin-vec-flag-n-unsigned
+why: `flag = 1 << n` with n = cur & 31 shifts into the sign bit of int for n = 31 (UBSan bin_vec.c:153/170, CI run 48445536410,
+why: mcnie). The patch shifts a uint32_t 1; flag is uint32_t, so the value is the same.
+file: upstream/ref/bin_vec.c
+count: 2
+find: 	flag = 1 << n;
+replace: 	flag = (uint32_t)1 << n;

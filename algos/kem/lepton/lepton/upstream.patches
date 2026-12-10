@@ -6,3 +6,10 @@ file: upstream/Lepton/Reference_Implementation/poly.h
 count: 1
 find: #define LEFT_ONE(n)   (RIGHT_ONE(n)<<(32-n))
 replace: #define LEFT_ONE(n)   ((uint32_t)RIGHT_ONE(n)<<(32-n))
+patch: lepton-right-one-unsigned
+why: RIGHT_ONE(n) computes (1<<n)-1 in int, which overflows for n = 31 (UBSan poly.c:80, CI run 48445536410, lepton; LEFT_ONE
+why: uses it). The patch shifts a uint32_t 1; the mask is used on uint32_t words, so its value is the same.
+file: upstream/Lepton/Reference_Implementation/poly.h
+count: 1
+find: #define RIGHT_ONE(n)  ((1<<n)-1)
+replace: #define RIGHT_ONE(n)  (((uint32_t)1<<n)-1)

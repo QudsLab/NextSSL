@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1518 distinct, in 947 crates)
+## 1. Patches (1546 distinct, in 953 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -3516,6 +3516,45 @@ File: `upstream/keeloq.c` (1 occurrence(s))
 ```diff
 - (xor << 31)
 + ((uint32_t)xor << 31)
+```
+
+### keeloq-decrypt-key-bit-index
+
+Crates: keeloq
+
+File: `upstream/keeloq.c` (1 occurrence(s))
+
+keeloq_decrypt indexes the key bit with (15 - i) % 64, negative for i > 15: a negative shift count (UBSan keeloq.c:31, CI run 48445536410). The key schedule means (15 - i) mod 64; & 63 gives that (and is what x86 did with the negative count), so the decryption is unchanged.
+
+```diff
+- ((*key >> ((15 - i) % 64)) & 0x1)
++ ((*key >> ((15 - i) & 63)) & 0x1)
+```
+
+### magenta-byte-shift-unsigned-1
+
+Crates: magenta
+
+File: `upstream/magenta.c` (36 occurrence(s))
+
+Bytes (u1byte, promoted to int) are shifted left by 24 into the sign bit when the words are assembled (UBSan `left shift of 136 by 24 places`, magenta.c:152, CI run 48445536410, magenta). The patch casts each byte to u4byte before the shift; the words assembled have the same bits.
+
+```diff
+- (byte(u[
++ ((u4byte)byte(u[
+```
+
+### magenta-byte-shift-unsigned-2
+
+Crates: magenta
+
+File: `upstream/magenta.c` (12 occurrence(s))
+
+part 2 of magenta-byte-shift-unsigned, see above
+
+```diff
+- (f_tab[
++ ((u4byte)f_tab[
 ```
 
 ### no-asm
@@ -11370,6 +11409,32 @@ cpu_to_be32 shifts the int32_t x left by 24 and 8: undefined for negative x (UBS
 + 	return (int32_t)((((uint32_t)x)<<24)|((((uint32_t)x)<<8)&0xff0000)|((((uint32_t)x)>>8)&0xff00)|((((uint32_t)x)>>24)&0xff));
 ```
 
+### lac-load-be32-unsigned
+
+Crates: lac-lac
+
+File: `upstream/*/LAC/Reference_Implementation/bch.c` (1 occurrence(s))
+
+src[0] << 24 shifts an int-promoted byte into the sign bit (UBSan bch.c:109, CI run 48445536410, lac-lac). The patch shifts the bytes as uint32_t; the word assembled has the same bits.
+
+```diff
+- dst[i] = (src[0] << 24)|(src[1] << 16)|(src[2] << 8)|src[3];
++ dst[i] = ((uint32_t)src[0] << 24)|((uint32_t)src[1] << 16)|((uint32_t)src[2] << 8)|src[3];
+```
+
+### lac-load-be32-unsigned
+
+Crates: lac-light-r1, lac128, lac192, lac256
+
+File: `upstream/*/bch.c` (1 occurrence(s))
+
+src[0] << 24 shifts an int-promoted byte into the sign bit (UBSan bch.c:109, CI run 48445536410, lac-lac). The patch shifts the bytes as uint32_t; the word assembled has the same bits.
+
+```diff
+- dst[i] = (src[0] << 24)|(src[1] << 16)|(src[2] << 8)|src[3];
++ dst[i] = ((uint32_t)src[0] << 24)|((uint32_t)src[1] << 16)|((uint32_t)src[2] << 8)|src[3];
+```
+
 ### lac-cpu-to-be32-unsigned
 
 Crates: lac128, lac192, lac256
@@ -11550,6 +11615,19 @@ LEFT_ONE(n) shifts the int mask (1<<n)-1 left by 32-n into the sign bit (UBSan p
 ```diff
 - #define LEFT_ONE(n)   (RIGHT_ONE(n)<<(32-n))
 + #define LEFT_ONE(n)   ((uint32_t)RIGHT_ONE(n)<<(32-n))
+```
+
+### lepton-right-one-unsigned
+
+Crates: lepton
+
+File: `upstream/*/Reference_Implementation/poly.h` (1 occurrence(s))
+
+RIGHT_ONE(n) computes (1<<n)-1 in int, which overflows for n = 31 (UBSan poly.c:80, CI run 48445536410, lepton; LEFT_ONE uses it). The patch shifts a uint32_t 1; the mask is used on uint32_t words, so its value is the same.
+
+```diff
+- #define RIGHT_ONE(n)  ((1<<n)-1)
++ #define RIGHT_ONE(n)  (((uint32_t)1<<n)-1)
 ```
 
 ### lotus-sampler-unaligned-u32
@@ -13853,6 +13931,19 @@ File: `upstream/*/bin_vec.c` (1 occurrence(s))
 + 	flag = (uint32_t)1 << 31;
 ```
 
+### mcnie-bin-vec-flag-n-unsigned
+
+Crates: mcnie3q1281, mcnie3q1282, mcnie3q1921, mcnie3q1922, mcnie3q2561, mcnie3q2562, mcnie4q1281, mcnie4q1282, mcnie4q1921, mcnie4q1922, mcnie4q2561, mcnie4q2562
+
+File: `upstream/*/bin_vec.c` (2 occurrence(s))
+
+`flag = 1 << n` with n = cur & 31 shifts into the sign bit of int for n = 31 (UBSan bin_vec.c:153/170, CI run 48445536410, mcnie). The patch shifts a uint32_t 1; flag is uint32_t, so the value is the same.
+
+```diff
+- 	flag = 1 << n;
++ 	flag = (uint32_t)1 << n;
+```
+
 ### rng-fn-type
 
 Crates: ntruees1087ep1, ntruees1499ep1
@@ -13916,6 +14007,32 @@ _mm_lddqu_si128 is an unaligned load, but the argument was cast to __m128i * (16
 ```diff
 - _mm_lddqu_si128(Tp)
 + ({ __m128i ns_v; memcpy(&ns_v, (const void *)(uintptr_t)(Tp), sizeof ns_v); ns_v; })
+```
+
+### ntru-ees-randombytes-fn-type-1
+
+Crates: ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ebats.c` (1 occurrence(s))
+
+ebats.c passes its int-returning randombytesfn through a cast to RANDOM_BYTES_FN (returns uint32_t), and the DRBG calls it through that type: a call through an incompatible function pointer (UBSan -fsanitize=function, ntru_crypto_drbg.c:938, CI run 48445536410, ntruees). The patch adds a wrapper with the exact type and registers it; the bytes drawn and the status returned are the same.
+
+```diff
+- randombytesfn(unsigned char*x, unsigned long long xlen)
++ randombytesfn(unsigned char*x, unsigned long long xlen); static uint32_t ns_rbfn32(unsigned char *x, unsigned long long xlen) { return (uint32_t)randombytesfn(x, xlen); } int randombytesfn(unsigned char*x, unsigned long long xlen)
+```
+
+### ntru-ees-randombytes-fn-type-2
+
+Crates: ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ebats.c` (2 occurrence(s))
+
+part 2 of ntru-ees-randombytes-fn-type, see above
+
+```diff
+- (RANDOM_BYTES_FN) &randombytesfn
++ &ns_rbfn32
 ```
 
 ### antcrypt-rotr-zero
@@ -14477,6 +14594,58 @@ part 3 of gemss-convmq-unaligned-pk64, see above
 + (memcpy(&nsl_t,(const unsigned char *)(size_t)(pk64+k),8),nsl_t)
 ```
 
+### gemss-evalmqs-unaligned-pk-1-1
+
+Crates: bluegemss128v2, bluegemss192v2, bluegemss256v2, gemss128v2, gemss192v2, gemss256v2, redgemss128v2, redgemss192v2, redgemss256v2
+
+File: `upstream/*/evalMQSnocst8_gf2.c` (5 occurrence(s))
+
+The MQS evaluation reads the public key through (const UINT*)pk while pk advances by NB_BYTES_EQ, which is not a multiple of 8 (UBSan `load of misaligned address for type 'const UINT'`, evalMQSnocst8_quo_gf2.c:189, CI run 48445536410, bluegemss128v2). The patch copies the equation's words into a local array with memcpy first; the words, and the evaluated value, are the same.
+
+```diff
+- XOR_ELEM(c,(const UINT*)pk);
++ { UINT ns_e_[NB_WORD_EQ]; memcpy(ns_e_, (const unsigned char *)(size_t)pk, sizeof ns_e_); XOR_ELEM(c,ns_e_); }
+```
+
+### gemss-evalmqs-unaligned-pk-1-2
+
+Crates: bluegemss128v2, bluegemss192v2, bluegemss256v2, gemss128v2, gemss192v2, gemss256v2, redgemss128v2, redgemss192v2, redgemss256v2
+
+File: `upstream/*/evalMQSnocst8_gf2.c` (1 occurrence(s))
+
+part 2 of gemss-evalmqs-unaligned-pk, see above
+
+```diff
+- COPY_64bits_variables(c,(const UINT*)pk);
++ { UINT ns_e_[NB_WORD_EQ]; memcpy(ns_e_, (const unsigned char *)(size_t)pk, sizeof ns_e_); COPY_64bits_variables(c,ns_e_); }
+```
+
+### gemss-evalmqs-unaligned-pk-2-1
+
+Crates: bluegemss128v2, bluegemss192v2, bluegemss256v2, gemss128v2, gemss192v2, gemss256v2, redgemss128v2, redgemss192v2, redgemss256v2
+
+File: `upstream/*/evalMQSnocst8_quo_gf2.c` (5 occurrence(s))
+
+The MQS evaluation reads the public key through (const UINT*)pk while pk advances by NB_BYTES_EQ, which is not a multiple of 8 (UBSan `load of misaligned address for type 'const UINT'`, evalMQSnocst8_quo_gf2.c:189, CI run 48445536410, bluegemss128v2). The patch copies the equation's words into a local array with memcpy first; the words, and the evaluated value, are the same.
+
+```diff
+- XOR_ELEM(c,(const UINT*)pk);
++ { UINT ns_e_[NB_WORD_EQ]; memcpy(ns_e_, (const unsigned char *)(size_t)pk, sizeof ns_e_); XOR_ELEM(c,ns_e_); }
+```
+
+### gemss-evalmqs-unaligned-pk-2-2
+
+Crates: bluegemss128v2, bluegemss192v2, bluegemss256v2, gemss128v2, gemss192v2, gemss256v2, redgemss128v2, redgemss192v2, redgemss256v2
+
+File: `upstream/*/evalMQSnocst8_quo_gf2.c` (1 occurrence(s))
+
+part 2 of gemss-evalmqs-unaligned-pk, see above
+
+```diff
+- COPY_64bits_variables(c,(const UINT*)pk);
++ { UINT ns_e_[NB_WORD_EQ]; memcpy(ns_e_, (const unsigned char *)(size_t)pk, sizeof ns_e_); COPY_64bits_variables(c,ns_e_); }
+```
+
 ### drs-unirandsgn-refill
 
 Crates: drs-r1
@@ -14943,6 +15112,19 @@ unpack_z sign-extends a 16-bit field with (x << 48) >> 48 on int64_t; x >= 2^15 
 ```diff
 - out[i][j]  = ((((int64_t) tmpin[2*j] << 8) | tmpin[2*j+1]) << 48) >> 48;
 + out[i][j]  = ((int64_t)((((uint64_t) tmpin[2*j] << 8) | tmpin[2*j+1]) << 48)) >> 48;
+```
+
+### gcksign-unpack-sign-extend-49
+
+Crates: gcksign-ii, gcksign-iii, gcksign-v
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+(out << 49) >> 49 on int64_t overflows the left shift for values above 2^14 (UBSan pack.c:365, CI run 48445536410, gcksign-ii). The patch shifts left as uint64_t and converts back before the arithmetic right shift: the same bits, so the coefficients are unchanged.
+
+```diff
+- out[i][j] = (out[i][j] << 49) >> 49;
++ out[i][j] = ((int64_t)((uint64_t)out[i][j] << 49)) >> 49;
 ```
 
 ### llp64-1
@@ -18026,6 +18208,71 @@ rng_cleanup() wiped only the first 32 bytes of the 4096-byte random pool, leavin
 + shred(randpool, RAND_LEN_BYTES); randpos = RAND_LEN_BYTES;
 ```
 
+### pqntrusign-rndpoly-unaligned-1
+
+Crates: pqntrusign-gaussian-1024, pqntrusign-uniform-1024
+
+File: `upstream/*/Reference_Implementation/common/packing.c` (1 occurrence(s))
+
+rndpoly_to_string / string_to_rndpoly treat the byte string as uint16_t / int16_t arrays at any address (UBSan `store to misaligned address ... 'uint16_t'`, packing.c:35, CI run 48445536410, pqntrusign-uniform/gaussian-1024). The patch moves each 16-bit value with memcpy; the bytes written and the values read are the same.
+
+```diff
+-         tmp[i] = (uint16_t) (poly[i] & 0xFFFF);
++         { uint16_t ns_v_ = (uint16_t) (poly[i] & 0xFFFF); memcpy((unsigned char *)(size_t)(tmp+i), &ns_v_, 2); }
+```
+
+### pqntrusign-rndpoly-unaligned-2
+
+Crates: pqntrusign-gaussian-1024, pqntrusign-uniform-1024
+
+File: `upstream/*/Reference_Implementation/common/packing.c` (1 occurrence(s))
+
+part 2 of pqntrusign-rndpoly-unaligned, see above
+
+```diff
+-     memcpy(tmp+in_len, overflow, sizeof(uint16_t)*8);
++     memcpy((unsigned char *)(size_t)(tmp+in_len), overflow, sizeof(uint16_t)*8);
+```
+
+### pqntrusign-rndpoly-unaligned-3
+
+Crates: pqntrusign-gaussian-1024, pqntrusign-uniform-1024
+
+File: `upstream/*/Reference_Implementation/common/packing.c` (1 occurrence(s))
+
+part 3 of pqntrusign-rndpoly-unaligned, see above
+
+```diff
+-         poly[i] = (int64_t) tmp[i];
++         { int16_t ns_v_; memcpy(&ns_v_, (const unsigned char *)(size_t)(tmp+i), 2); poly[i] = (int64_t) ns_v_; }
+```
+
+### pqntrusign-rndpoly-unaligned-4
+
+Crates: pqntrusign-gaussian-1024, pqntrusign-uniform-1024
+
+File: `upstream/*/Reference_Implementation/common/packing.c` (1 occurrence(s))
+
+part 4 of pqntrusign-rndpoly-unaligned, see above
+
+```diff
+-         if (tmp[i]<in_len)
++         int16_t ns_w_; memcpy(&ns_w_, (const unsigned char *)(size_t)(tmp+i), 2); if (ns_w_<in_len)
+```
+
+### pqntrusign-rndpoly-unaligned-5
+
+Crates: pqntrusign-gaussian-1024, pqntrusign-uniform-1024
+
+File: `upstream/*/Reference_Implementation/common/packing.c` (1 occurrence(s))
+
+part 5 of pqntrusign-rndpoly-unaligned, see above
+
+```diff
+-             poly[tmp[i]] = 32768;
++             poly[ns_w_] = 32768;
+```
+
 ### preon-no-libc-seed
 
 Crates: preon128a
@@ -18050,6 +18297,19 @@ File: `upstream/*/Reference_Implementation/Preon128/Preon128A/aurora_inner.c` (1
 ```diff
 - size_t j = rand() % (key_len - i) + i;
 + size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-keygen-free-first-ctx
+
+Crates: preon128a
+
+File: `upstream/*/Reference_Implementation/Preon128/Preon128A/preon.c` (1 occurrence(s))
+
+keygen assigns test_ctx = AES(sk, ct) a second time without freeing the first context (LeakSanitizer in AES, CI run 48445536410, preon256c). The patch frees it first; the context is not read in between, so pk is unchanged.
+
+```diff
+-         test_ctx = AES(sk, ct);
++         free_AES_ctx(test_ctx); test_ctx = AES(sk, ct);
 ```
 
 ### preon-no-libc-seed
@@ -18078,6 +18338,19 @@ File: `upstream/*/Reference_Implementation/Preon128/Preon128B/aurora_inner.c` (1
 + size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
 ```
 
+### preon-keygen-free-first-ctx
+
+Crates: preon128b
+
+File: `upstream/*/Reference_Implementation/Preon128/Preon128B/preon.c` (1 occurrence(s))
+
+keygen assigns test_ctx = AES(sk, ct) a second time without freeing the first context (LeakSanitizer in AES, CI run 48445536410, preon256c). The patch frees it first; the context is not read in between, so pk is unchanged.
+
+```diff
+-         test_ctx = AES(sk, ct);
++         free_AES_ctx(test_ctx); test_ctx = AES(sk, ct);
+```
+
 ### preon-no-libc-seed
 
 Crates: preon128c
@@ -18102,6 +18375,19 @@ File: `upstream/*/Reference_Implementation/Preon128/Preon128C/aurora_inner.c` (1
 ```diff
 - size_t j = rand() % (key_len - i) + i;
 + size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-keygen-free-first-ctx
+
+Crates: preon128c
+
+File: `upstream/*/Reference_Implementation/Preon128/Preon128C/preon.c` (1 occurrence(s))
+
+keygen assigns test_ctx = AES(sk, ct) a second time without freeing the first context (LeakSanitizer in AES, CI run 48445536410, preon256c). The patch frees it first; the context is not read in between, so pk is unchanged.
+
+```diff
+-         test_ctx = AES(sk, ct);
++         free_AES_ctx(test_ctx); test_ctx = AES(sk, ct);
 ```
 
 ### preon-no-libc-seed
@@ -18130,6 +18416,19 @@ File: `upstream/*/Reference_Implementation/Preon192/Preon192A/aurora_inner.c` (1
 + size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
 ```
 
+### preon-keygen-free-first-ctx
+
+Crates: preon192a
+
+File: `upstream/*/Reference_Implementation/Preon192/Preon192A/preon.c` (1 occurrence(s))
+
+keygen assigns test_ctx = AES(sk, ct) a second time without freeing the first context (LeakSanitizer in AES, CI run 48445536410, preon256c). The patch frees it first; the context is not read in between, so pk is unchanged.
+
+```diff
+-         test_ctx = AES(sk, ct);
++         free_AES_ctx(test_ctx); test_ctx = AES(sk, ct);
+```
+
 ### preon-no-libc-seed
 
 Crates: preon192b
@@ -18154,6 +18453,19 @@ File: `upstream/*/Reference_Implementation/Preon192/Preon192B/aurora_inner.c` (1
 ```diff
 - size_t j = rand() % (key_len - i) + i;
 + size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-keygen-free-first-ctx
+
+Crates: preon192b
+
+File: `upstream/*/Reference_Implementation/Preon192/Preon192B/preon.c` (1 occurrence(s))
+
+keygen assigns test_ctx = AES(sk, ct) a second time without freeing the first context (LeakSanitizer in AES, CI run 48445536410, preon256c). The patch frees it first; the context is not read in between, so pk is unchanged.
+
+```diff
+-         test_ctx = AES(sk, ct);
++         free_AES_ctx(test_ctx); test_ctx = AES(sk, ct);
 ```
 
 ### preon-no-libc-seed
@@ -18182,6 +18494,19 @@ File: `upstream/*/Reference_Implementation/Preon192/Preon192C/aurora_inner.c` (1
 + size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
 ```
 
+### preon-keygen-free-first-ctx
+
+Crates: preon192c
+
+File: `upstream/*/Reference_Implementation/Preon192/Preon192C/preon.c` (1 occurrence(s))
+
+keygen assigns test_ctx = AES(sk, ct) a second time without freeing the first context (LeakSanitizer in AES, CI run 48445536410, preon256c). The patch frees it first; the context is not read in between, so pk is unchanged.
+
+```diff
+-         test_ctx = AES(sk, ct);
++         free_AES_ctx(test_ctx); test_ctx = AES(sk, ct);
+```
+
 ### preon-no-libc-seed
 
 Crates: preon256a
@@ -18206,6 +18531,19 @@ File: `upstream/*/Reference_Implementation/Preon256/Preon256A/aurora_inner.c` (1
 ```diff
 - size_t j = rand() % (key_len - i) + i;
 + size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-keygen-free-first-ctx
+
+Crates: preon256a
+
+File: `upstream/*/Reference_Implementation/Preon256/Preon256A/preon.c` (1 occurrence(s))
+
+keygen assigns test_ctx = AES(sk, ct) a second time without freeing the first context (LeakSanitizer in AES, CI run 48445536410, preon256c). The patch frees it first; the context is not read in between, so pk is unchanged.
+
+```diff
+-         test_ctx = AES(sk, ct);
++         free_AES_ctx(test_ctx); test_ctx = AES(sk, ct);
 ```
 
 ### preon-no-libc-seed
@@ -18234,6 +18572,19 @@ File: `upstream/*/Reference_Implementation/Preon256/Preon256B/aurora_inner.c` (1
 + size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
 ```
 
+### preon-keygen-free-first-ctx
+
+Crates: preon256b
+
+File: `upstream/*/Reference_Implementation/Preon256/Preon256B/preon.c` (1 occurrence(s))
+
+keygen assigns test_ctx = AES(sk, ct) a second time without freeing the first context (LeakSanitizer in AES, CI run 48445536410, preon256c). The patch frees it first; the context is not read in between, so pk is unchanged.
+
+```diff
+-         test_ctx = AES(sk, ct);
++         free_AES_ctx(test_ctx); test_ctx = AES(sk, ct);
+```
+
 ### preon-no-libc-seed
 
 Crates: preon256c
@@ -18258,6 +18609,19 @@ File: `upstream/*/Reference_Implementation/Preon256/Preon256C/aurora_inner.c` (1
 ```diff
 - size_t j = rand() % (key_len - i) + i;
 + size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+```
+
+### preon-keygen-free-first-ctx
+
+Crates: preon256c
+
+File: `upstream/*/Reference_Implementation/Preon256/Preon256C/preon.c` (1 occurrence(s))
+
+keygen assigns test_ctx = AES(sk, ct) a second time without freeing the first context (LeakSanitizer in AES, CI run 48445536410, preon256c). The patch frees it first; the context is not read in between, so pk is unchanged.
+
+```diff
+-         test_ctx = AES(sk, ct);
++         free_AES_ctx(test_ctx); test_ctx = AES(sk, ct);
 ```
 
 ### prov-free-on-verify-failure

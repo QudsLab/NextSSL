@@ -6,3 +6,11 @@ file: upstream/keeloq.c
 count: 1
 find: (xor << 31)
 replace: ((uint32_t)xor << 31)
+patch: keeloq-decrypt-key-bit-index
+why: keeloq_decrypt indexes the key bit with (15 - i) % 64, negative for i > 15: a negative shift count (UBSan
+why: keeloq.c:31, CI run 48445536410). The key schedule means (15 - i) mod 64; & 63 gives that (and is what x86 did with
+why: the negative count), so the decryption is unchanged.
+file: upstream/keeloq.c
+count: 1
+find: ((*key >> ((15 - i) % 64)) & 0x1)
+replace: ((*key >> ((15 - i) & 63)) & 0x1)

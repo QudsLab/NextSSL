@@ -7,3 +7,10 @@ file: upstream/LAC/LAC/Reference_Implementation/bch.c
 count: 1
 find: 	return (x<<24)|((x<<8)&0xff0000)|((x>>8)&0xff00)|((x>>24)&0xff);
 replace: 	return (int32_t)((((uint32_t)x)<<24)|((((uint32_t)x)<<8)&0xff0000)|((((uint32_t)x)>>8)&0xff00)|((((uint32_t)x)>>24)&0xff));
+patch: lac-load-be32-unsigned
+why: src[0] << 24 shifts an int-promoted byte into the sign bit (UBSan bch.c:109, CI run 48445536410, lac-lac). The patch
+why: shifts the bytes as uint32_t; the word assembled has the same bits.
+file: upstream/LAC/LAC/Reference_Implementation/bch.c
+count: 1
+find: dst[i] = (src[0] << 24)|(src[1] << 16)|(src[2] << 8)|src[3];
+replace: dst[i] = ((uint32_t)src[0] << 24)|((uint32_t)src[1] << 16)|((uint32_t)src[2] << 8)|src[3];

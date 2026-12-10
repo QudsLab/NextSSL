@@ -14,3 +14,10 @@ file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128C/auro
 count: 1
 find: size_t j = rand() % (key_len - i) + i;
 replace: size_t j = (size_t)(((unsigned long long)i * 0x9E3779B97F4A7C15ULL) >> 33) % (key_len - i) + i;
+patch: preon-keygen-free-first-ctx
+why: keygen assigns test_ctx = AES(sk, ct) a second time without freeing the first context (LeakSanitizer in AES,
+why: CI run 48445536410, preon256c). The patch frees it first; the context is not read in between, so pk is unchanged.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128C/preon.c
+count: 1
+find:         test_ctx = AES(sk, ct);
+replace:         free_AES_ctx(test_ctx); test_ctx = AES(sk, ct);

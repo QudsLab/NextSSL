@@ -65,3 +65,11 @@ file: upstream/GCKSign-V/pack.c
 count: 2
 find: out[i][j]  = ((((int64_t) tmpin[2*j] << 8) | tmpin[2*j+1]) << 48) >> 48;
 replace: out[i][j]  = ((int64_t)((((uint64_t) tmpin[2*j] << 8) | tmpin[2*j+1]) << 48)) >> 48;
+patch: gcksign-unpack-sign-extend-49
+why: (out << 49) >> 49 on int64_t overflows the left shift for values above 2^14 (UBSan pack.c:365, CI run 48445536410,
+why: gcksign-ii). The patch shifts left as uint64_t and converts back before the arithmetic right shift: the
+why: same bits, so the coefficients are unchanged.
+file: upstream/GCKSign-V/pack.c
+count: 1
+find: out[i][j] = (out[i][j] << 49) >> 49;
+replace: out[i][j] = ((int64_t)((uint64_t)out[i][j] << 49)) >> 49;
