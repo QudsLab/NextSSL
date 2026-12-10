@@ -4,7 +4,7 @@
 // ship in the GitHub release archive nextssl-<version>-wasm-algos.tar.gz. Host them next to your app (or read
 // them from disk) and load the ones you need.
 import { load, NextsslError } from './nextssl.js';
-import index from './wasm-index.json' with { type: 'json' };
+import index from './wasm-index.js';
 
 export { load, NextsslError, index };
 

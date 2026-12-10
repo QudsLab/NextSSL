@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>QudsLab.NextSSL</RootNamespace>
+    <PackageId>NextSSL</PackageId>
+    <Authors>QudsLab</Authors>
+    <Description>NextSSL (Next Superset Security Library): open archive of cryptographic algorithms, post-quantum first. Loads the native library of the same release from the GitHub release (SHA-256 checked) and calls its C ABI.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/QudsLab/NextSSL</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/QudsLab/NextSSL</RepositoryUrl>
+    <PackageTags>cryptography;post-quantum;pqc;kem;signature;hash</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="abi.json" LogicalName="abi.json" />
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

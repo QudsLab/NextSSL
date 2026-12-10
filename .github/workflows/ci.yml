@@ -115,6 +115,7 @@ jobs:
           python3 tools/release_info.py --check
           python3 tools/licenses_gen.py --check
           python3 tools/algo_index.py --check
+          python3 tools/bindings_abi.py --check
           cargo fmt --all --check
           python3 -m py_compile tools/*.py
       # Entries an earlier run left behind (older schemes, or a job that stopped before its own clean-up):

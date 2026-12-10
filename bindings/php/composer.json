@@ -1,0 +1,12 @@
+{
+    "name": "qudslab/nextssl",
+    "description": "NextSSL (Next Superset Security Library): open archive of cryptographic algorithms, post-quantum first",
+    "type": "library",
+    "license": "Apache-2.0",
+    "keywords": ["cryptography", "post-quantum", "pqc", "kem", "signature", "hash", "ffi"],
+    "homepage": "https://github.com/QudsLab/NextSSL",
+    "authors": [{"name": "QudsLab"}],
+    "support": {"issues": "https://github.com/QudsLab/NextSSL/issues", "source": "https://github.com/QudsLab/NextSSL"},
+    "require": {"php": ">=8.1", "ext-ffi": "*"},
+    "autoload": {"psr-4": {"QudsLab\\NextSSL\\": "src/"}}
+}

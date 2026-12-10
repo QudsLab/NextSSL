@@ -1,0 +1,105 @@
+# Language bindings (bindings/*, packaging/pypi/nextssl): each one downloads the native library of a NextSSL
+# release from the GitHub release, checks its SHA-256 and runs a round trip (SHA3-256, ML-KEM-768, an unknown
+# algorithm, the algorithm list) on Linux, Windows and macOS. The publish jobs in ci.yml run after the release
+# exists; this workflow checks the binding code itself against an earlier release while it is being changed.
+name: bindings
+
+on:
+  push:
+    branches: [main]
+    paths: ['bindings/**', 'packaging/**', 'tools/bindings_abi.py', 'tools/pypi_pkg.py', '.github/workflows/bindings.yml']
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release version to test against (default: the version in bindings/go/abi.json)'
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    defaults:
+      run:
+        shell: bash
+    env:
+      NEXTSSL_CACHE: ${{ github.workspace }}/.nextssl-cache
+    steps:
+      - uses: actions/checkout@v7
+      - name: Release to test against
+        run: |
+          python3 tools/bindings_abi.py --check || python tools/bindings_abi.py --check
+          want="${{ github.event.inputs.release }}"
+          have=$(python3 -c "import json;print(json.load(open('bindings/go/abi.json'))['version'])" 2> /dev/null || python -c "import json;print(json.load(open('bindings/go/abi.json'))['version'])")
+          if [ -z "$want" ]; then want="$have"; fi
+          if ! gh release view "v$want" > /dev/null 2>&1; then
+            echo "::notice::release v$want does not exist yet; nothing to test"; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0
+          fi
+          for f in bindings/go/abi.json bindings/php/src/abi.json bindings/dotnet/NextSSL/abi.json; do
+            sed -i.bak "s/$have/$want/g" "$f"; rm -f "$f.bak"
+          done
+          echo "WANT=$want" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/setup-go@v6
+        if: env.SKIP != '1'
+        with:
+          go-version: '1.23'
+          cache: false
+      - name: Go
+        if: env.SKIP != '1'
+        working-directory: bindings/go
+        run: |
+          go get github.com/ebitengine/purego@latest && go mod tidy
+          cat go.mod go.sum
+          go vet ./... && go test -count=1 -v ./...
+      - uses: shivammathur/setup-php@v2
+        if: env.SKIP != '1'
+        with:
+          php-version: '8.3'
+          extensions: ffi
+          ini-values: ffi.enable=1
+      - name: PHP
+        if: env.SKIP != '1'
+        working-directory: bindings/php
+        run: php -d ffi.enable=1 test.php
+      - uses: actions/setup-dotnet@v5
+        if: env.SKIP != '1'
+        with:
+          dotnet-version: '8.0.x'
+      - name: .NET
+        if: env.SKIP != '1'
+        working-directory: bindings/dotnet
+        run: |
+          dotnet build -c Release NextSSL/NextSSL.csproj -warnaserror
+          dotnet run -c Release --project Tests
+          dotnet pack -c Release NextSSL/NextSSL.csproj -o "$RUNNER_TEMP/nupkg"
+      - uses: actions/setup-python@v7
+        if: env.SKIP != '1'
+        with:
+          python-version: '3.12'
+      - name: Python
+        if: env.SKIP != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/dist"
+          gh release download "v$WANT" -p 'nextssl-*-x64*.tar.gz' -p 'nextssl-*-arm64*.tar.gz' -D "$RUNNER_TEMP/dist" || true
+          ls "$RUNNER_TEMP/dist"
+          if [ "$(ls "$RUNNER_TEMP/dist" | wc -l)" -lt 10 ]; then echo "::notice::v$WANT has no copyleft archives; Python test skipped"; exit 0; fi
+          sed -i.bak "s/^version = \".*\"/version = \"$WANT\"/" Cargo.toml && rm -f Cargo.toml.bak
+          python tools/pypi_pkg.py "$RUNNER_TEMP/dist"
+          python -m pip install ./packaging/pypi/nextssl
+          cd "$RUNNER_TEMP" && python -c "import nextssl,sys; assert nextssl.hash('sha3-256', b'abc').hex().startswith('3a985da7'); pk,sk=nextssl.call('kem_keygen','ml-kem-768',None); ct,ss=nextssl.call('kem_encaps','ml-kem-768',None,pk); assert nextssl.call('kem_decaps','ml-kem-768',None,sk,ct)[0]==ss; print('python ok', nextssl.__version__, len(nextssl.algorithms()))"
