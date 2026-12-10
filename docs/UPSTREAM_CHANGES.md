@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1585 distinct, in 959 crates)
+## 1. Patches (1620 distinct, in 983 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -3620,6 +3620,266 @@ a rotation by 0 shifts a 32-bit value by 32 (undefined); the shift count is take
 ```diff
 - ((X) << (32 - ((R)&31)))
 + ((X) << ((32 - ((R)&31)) & 31))
+```
+
+### speck-bitword-byte-loads-1
+
+Crates: speck-32
+
+File: `upstream/speck.c` (1 occurrence(s))
+
+Speck 48/96 read 24/48-bit words through bitfield structs cast onto byte buffers: a misaligned access that also reads past the 3/6 bytes (UBSan member access within misaligned address, speck.c:177, CI run 48537152737, speck-96). The patch reads the 3/6 bytes little-endian, which is what the bitfield read gave on the little-endian targets this builds for, so every block is unchanged.
+
+```diff
+- void Speck_Encrypt_32(const uint8_t round_limit
++ static uint32_t ns_ld24(const uint8_t *p) { return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16); } static uint64_t ns_ld48(const uint8_t *p) { return (uint64_t)p[0] | ((uint64_t)p[1] << 8) | ((uint64_t)p[2] << 16) | ((uint64_t)p[3] << 24) | ((uint64_t)p[4] << 32) | ((uint64_t)p[5] << 40); } void Speck_Encrypt_32(const uint8_t round_limit
+```
+
+### speck-bitword-byte-loads-2
+
+Crates: speck-32
+
+File: `upstream/speck.c` (2 occurrence(s))
+
+part 2 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword24_t *)threeBytePtr).data
++ ns_ld24((const uint8_t *)(threeBytePtr))
+```
+
+### speck-bitword-byte-loads-3
+
+Crates: speck-32
+
+File: `upstream/speck.c` (2 occurrence(s))
+
+part 3 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword24_t *)(threeBytePtr + 1)).data
++ ns_ld24((const uint8_t *)(threeBytePtr + 1))
+```
+
+### speck-bitword-byte-loads-4
+
+Crates: speck-32
+
+File: `upstream/speck.c` (2 occurrence(s))
+
+part 4 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword24_t *)(threeBytePtr + i)).data
++ ns_ld24((const uint8_t *)(threeBytePtr + i))
+```
+
+### speck-bitword-byte-loads-5
+
+Crates: speck-32
+
+File: `upstream/speck.c` (1 occurrence(s))
+
+part 5 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword48_t *)threeBytePtr).data
++ ns_ld48((const uint8_t *)(threeBytePtr))
+```
+
+### speck-bitword-byte-loads-6
+
+Crates: speck-32
+
+File: `upstream/speck.c` (1 occurrence(s))
+
+part 6 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword48_t *)(threeBytePtr + 1)).data
++ ns_ld48((const uint8_t *)(threeBytePtr + 1))
+```
+
+### speck-bitword-byte-loads-7
+
+Crates: speck-32
+
+File: `upstream/speck.c` (1 occurrence(s))
+
+part 7 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword48_t *)(threeBytePtr + i)).data
++ ns_ld48((const uint8_t *)(threeBytePtr + i))
+```
+
+### speck-bitword-byte-loads-8
+
+Crates: speck-32
+
+File: `upstream/speck.c` (1 occurrence(s))
+
+part 8 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword48_t *)sixBytePtr).data
++ ns_ld48((const uint8_t *)(sixBytePtr))
+```
+
+### speck-bitword-byte-loads-9
+
+Crates: speck-32
+
+File: `upstream/speck.c` (1 occurrence(s))
+
+part 9 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword48_t *)(sixBytePtr + 1)).data
++ ns_ld48((const uint8_t *)(sixBytePtr + 1))
+```
+
+### speck-bitword-byte-loads-10
+
+Crates: speck-32
+
+File: `upstream/speck.c` (1 occurrence(s))
+
+part 10 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword48_t *)(sixBytePtr + i)).data
++ ns_ld48((const uint8_t *)(sixBytePtr + i))
+```
+
+### speck-bitword-byte-loads-1
+
+Crates: speck-48, speck-96
+
+File: `upstream/*/speck.c` (1 occurrence(s))
+
+Speck 48/96 read 24/48-bit words through bitfield structs cast onto byte buffers: a misaligned access that also reads past the 3/6 bytes (UBSan member access within misaligned address, speck.c:177, CI run 48537152737, speck-96). The patch reads the 3/6 bytes little-endian, which is what the bitfield read gave on the little-endian targets this builds for, so every block is unchanged.
+
+```diff
+- void Speck_Encrypt_32(const uint8_t round_limit
++ static uint32_t ns_ld24(const uint8_t *p) { return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16); } static uint64_t ns_ld48(const uint8_t *p) { return (uint64_t)p[0] | ((uint64_t)p[1] << 8) | ((uint64_t)p[2] << 16) | ((uint64_t)p[3] << 24) | ((uint64_t)p[4] << 32) | ((uint64_t)p[5] << 40); } void Speck_Encrypt_32(const uint8_t round_limit
+```
+
+### speck-bitword-byte-loads-2
+
+Crates: speck-48, speck-96
+
+File: `upstream/*/speck.c` (2 occurrence(s))
+
+part 2 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword24_t *)threeBytePtr).data
++ ns_ld24((const uint8_t *)(threeBytePtr))
+```
+
+### speck-bitword-byte-loads-3
+
+Crates: speck-48, speck-96
+
+File: `upstream/*/speck.c` (2 occurrence(s))
+
+part 3 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword24_t *)(threeBytePtr + 1)).data
++ ns_ld24((const uint8_t *)(threeBytePtr + 1))
+```
+
+### speck-bitword-byte-loads-4
+
+Crates: speck-48, speck-96
+
+File: `upstream/*/speck.c` (2 occurrence(s))
+
+part 4 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword24_t *)(threeBytePtr + i)).data
++ ns_ld24((const uint8_t *)(threeBytePtr + i))
+```
+
+### speck-bitword-byte-loads-5
+
+Crates: speck-48, speck-96
+
+File: `upstream/*/speck.c` (1 occurrence(s))
+
+part 5 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword48_t *)threeBytePtr).data
++ ns_ld48((const uint8_t *)(threeBytePtr))
+```
+
+### speck-bitword-byte-loads-6
+
+Crates: speck-48, speck-96
+
+File: `upstream/*/speck.c` (1 occurrence(s))
+
+part 6 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword48_t *)(threeBytePtr + 1)).data
++ ns_ld48((const uint8_t *)(threeBytePtr + 1))
+```
+
+### speck-bitword-byte-loads-7
+
+Crates: speck-48, speck-96
+
+File: `upstream/*/speck.c` (1 occurrence(s))
+
+part 7 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword48_t *)(threeBytePtr + i)).data
++ ns_ld48((const uint8_t *)(threeBytePtr + i))
+```
+
+### speck-bitword-byte-loads-8
+
+Crates: speck-48, speck-96
+
+File: `upstream/*/speck.c` (1 occurrence(s))
+
+part 8 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword48_t *)sixBytePtr).data
++ ns_ld48((const uint8_t *)(sixBytePtr))
+```
+
+### speck-bitword-byte-loads-9
+
+Crates: speck-48, speck-96
+
+File: `upstream/*/speck.c` (1 occurrence(s))
+
+part 9 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword48_t *)(sixBytePtr + 1)).data
++ ns_ld48((const uint8_t *)(sixBytePtr + 1))
+```
+
+### speck-bitword-byte-loads-10
+
+Crates: speck-48, speck-96
+
+File: `upstream/*/speck.c` (1 occurrence(s))
+
+part 10 of speck-bitword-byte-loads, see above
+
+```diff
+- (*(bitword48_t *)(sixBytePtr + i)).data
++ ns_ld48((const uint8_t *)(sixBytePtr + i))
 ```
 
 ### polyfill-off-lshift_mod_384
@@ -11955,6 +12215,19 @@ Decapsulation counts the weight of the error vector e with popcount over `const 
 + for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> 6; i++) {
 ```
 
+### nts-kem-syndrome-padded-ciphertext
+
+Crates: nts-kem-12-64
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_12_64/nts_kem.c` (1 occurrence(s))
+
+compute_syndrome reads the ciphertext as packed_t words (bit_value), so the last bits read a whole word past the end of the ciphertext buffer (ASan heap-buffer-overflow in compute_syndrome, CI run 48537152737, nts-kem-13-80/13-136). The patch copies the NTS_KEM_CIPHERTEXT_SIZE bytes into a zero-padded, word-aligned local buffer and reads that; the bits read are the same, so the syndromes are unchanged.
+
+```diff
+- const packed_t *c_ptr = (const packed_t *)c_ast;
++ packed_t ns_cbuf[(NTS_KEM_CIPHERTEXT_SIZE + sizeof(packed_t) - 1) / sizeof(packed_t)] = {0}; const packed_t *c_ptr = (memcpy(ns_cbuf, c_ast, NTS_KEM_CIPHERTEXT_SIZE), ns_cbuf);
+```
+
 ### nts-kem-win32-aligned-malloc-nrows
 
 Crates: nts-kem-13-136
@@ -12033,6 +12306,19 @@ unpack_buffer shifts an int-promoted byte left by 24 into the sign bit (UBSan nt
 + value = ((uint32_t)*(src_ptr+3) << 24) |
 ```
 
+### nts-kem-syndrome-padded-ciphertext
+
+Crates: nts-kem-13-136
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_136/nts_kem.c` (1 occurrence(s))
+
+compute_syndrome reads the ciphertext as packed_t words (bit_value), so the last bits read a whole word past the end of the ciphertext buffer (ASan heap-buffer-overflow in compute_syndrome, CI run 48537152737, nts-kem-13-80/13-136). The patch copies the NTS_KEM_CIPHERTEXT_SIZE bytes into a zero-padded, word-aligned local buffer and reads that; the bits read are the same, so the syndromes are unchanged.
+
+```diff
+- const packed_t *c_ptr = (const packed_t *)c_ast;
++ packed_t ns_cbuf[(NTS_KEM_CIPHERTEXT_SIZE + sizeof(packed_t) - 1) / sizeof(packed_t)] = {0}; const packed_t *c_ptr = (memcpy(ns_cbuf, c_ast, NTS_KEM_CIPHERTEXT_SIZE), ns_cbuf);
+```
+
 ### nts-kem-win32-aligned-malloc-nrows
 
 Crates: nts-kem-13-80
@@ -12109,6 +12395,19 @@ unpack_buffer shifts an int-promoted byte left by 24 into the sign bit (UBSan nt
 ```diff
 - value = (*(src_ptr+3) << 24) |
 + value = ((uint32_t)*(src_ptr+3) << 24) |
+```
+
+### nts-kem-syndrome-padded-ciphertext
+
+Crates: nts-kem-13-80
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_80/nts_kem.c` (1 occurrence(s))
+
+compute_syndrome reads the ciphertext as packed_t words (bit_value), so the last bits read a whole word past the end of the ciphertext buffer (ASan heap-buffer-overflow in compute_syndrome, CI run 48537152737, nts-kem-13-80/13-136). The patch copies the NTS_KEM_CIPHERTEXT_SIZE bytes into a zero-padded, word-aligned local buffer and reads that; the bits read are the same, so the syndromes are unchanged.
+
+```diff
+- const packed_t *c_ptr = (const packed_t *)c_ast;
++ packed_t ns_cbuf[(NTS_KEM_CIPHERTEXT_SIZE + sizeof(packed_t) - 1) / sizeof(packed_t)] = {0}; const packed_t *c_ptr = (memcpy(ns_cbuf, c_ast, NTS_KEM_CIPHERTEXT_SIZE), ns_cbuf);
 ```
 
 ### oddmanhattan-clear-sum-of-key
@@ -12800,6 +13099,71 @@ The Round 3 reference code selects the security level by editing one line of SAB
 + #define SABER_L 2 /* LightSaber */
 ```
 
+### smaug-bytes-to-rq-unsigned-shift-1
+
+Crates: smaug, smaugt3, smaugt5, timer
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+bytes_to_Rq shifts int16_t values that may be negative left (UBSan pack.c, CI run 48537152737, smaug, timer). The patch shifts them as uint16_t; the result is stored back into int16_t, so the low 16 bits, and the coefficients, are the same.
+
+```diff
+- = buf[b_idx + j] << 2;
++ = (uint16_t)buf[b_idx + j] << 2;
+```
+
+### smaug-bytes-to-rq-unsigned-shift-2
+
+Crates: smaug, smaugt3, smaugt5
+
+File: `upstream/*/pack.c` (2 occurrence(s))
+
+part 2 of smaug-bytes-to-rq-unsigned-shift, see above
+
+```diff
+- = buf[b_idx + j] << 4;
++ = (uint16_t)buf[b_idx + j] << 4;
+```
+
+### smaug-bytes-to-rq-unsigned-shift-3
+
+Crates: smaug, smaugt3, smaugt5, timer
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+part 3 of smaug-bytes-to-rq-unsigned-shift, see above
+
+```diff
+- = buf[b_idx + j] << 6;
++ = (uint16_t)buf[b_idx + j] << 6;
+```
+
+### smaugt-dg-unsigned-shift
+
+Crates: smaug, smaugt3, smaugt5
+
+File: `upstream/*/dg.c` (4 occurrence(s))
+
+the discrete Gaussian sampler shifts ((-sign) ^ c) + sign, -1 for a negative sample, left (UBSan dg.c:85, CI run 48537152737, smaugt5v5). The patch converts it to uint16_t before the shift; coeffs is uint16_t, so the value is the same.
+
+```diff
+- op->coeffs[i + k] = (((-sign) ^ op->coeffs[i + k]) + sign)
++ op->coeffs[i + k] = (uint16_t)(((-sign) ^ op->coeffs[i + k]) + sign)
+```
+
+### smaugt-dg-unsigned-shift
+
+Crates: smaugt1v5, smaugt3v5, smaugt5v5, timer, timerv5
+
+File: `upstream/*/dg.c` (1 occurrence(s))
+
+the discrete Gaussian sampler shifts ((-sign) ^ c) + sign, -1 for a negative sample, left (UBSan dg.c:85, CI run 48537152737, smaugt5v5). The patch converts it to uint16_t before the shift; coeffs is uint16_t, so the value is the same.
+
+```diff
+- op->coeffs[i + k] = (((-sign) ^ op->coeffs[i + k]) + sign)
++ op->coeffs[i + k] = (uint16_t)(((-sign) ^ op->coeffs[i + k]) + sign)
+```
+
 ### threebears-no-weak-symbols
 
 Crates: threebears-babybear-r1, threebears-babybear-r2
@@ -12878,6 +13242,19 @@ ThreeBears marks ring.c (contract, expand, mac, canon) and secure_bzero as WEAK 
 + #define WEAK INTERNAL /* nextssl: strong symbols, see upstream.patches */
 ```
 
+### threebears-expand-unsigned-shift
+
+Crates: threebears1248r2ccax, threebears1248r2cpax, threebears624r2ccax, threebears624r2cpax, threebears936r2ccax, threebears936r2cpax
+
+File: `upstream/*/threebears.c` (1 occurrence(s))
+
+the noise expansion adds psi(c[i]) << s with a negative psi value (UBSan threebears.c:90, CI run 48537152737, threebears*r2cpax). The patch shifts it as limb_t and converts back to slimb_t: the same two's complement bits, so the limbs are unchanged.
+
+```diff
+- buffer += psi(c[i])<<s;
++ buffer += (slimb_t)((limb_t)psi(c[i])<<s);
+```
+
 ### tiger192-kem-dec-missing-decryption
 
 Crates: tiger-kem-192
@@ -12902,6 +13279,19 @@ KEM_dec passes sk_CPA to Decryption() without ever filling it (uninitialised sta
 ```diff
 - memcpy(u, sk+LWE_N, MESSAGE_LEN);
 + memcpy(sk_CPA, sk, LWE_N); /* nextssl: missing upstream, as in TIGER128 */ memcpy(u, sk+LWE_N, MESSAGE_LEN);
+```
+
+### smaug-bytes-to-rq-unsigned-shift-2
+
+Crates: timer
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+part 2 of smaug-bytes-to-rq-unsigned-shift, see above
+
+```diff
+- = buf[b_idx + j] << 4;
++ = (uint16_t)buf[b_idx + j] << 4;
 ```
 
 ### titanium-pk-pad-off-by-one
@@ -18624,6 +19014,19 @@ part 3 of xkcp-opt64-unaligned-absorb, see above
 + inDataAsLanes += (size_t)laneCount * 8;
 ```
 
+### picnic-xor-three-unaligned
+
+Crates: picnic3l1, picnic3l1-r3, picnic3l3, picnic3l3-r3, picnic3l5, picnic3l5-r3, picnicl1fs, picnicl1fs-r3, picnicl1full, picnicl1full-r3, picnicl1ur, picnicl1ur-r3, picnicl3fs, picnicl3fs-r3, picnicl3full, picnicl3full-r3, picnicl3ur, picnicl3ur-r3, picnicl5fs, picnicl5fs-r3, picnicl5full, picnicl5full-r3, picnicl5ur, picnicl5ur-r3
+
+File: `upstream/*/picnic_impl.c` (1 occurrence(s))
+
+xor_three stores and loads uint32_t words at byte addresses (UBSan store to misaligned address, picnic_impl.c, CI run 48537152737, picnicl1full). The patch moves each word with memcpy through the byte pointers the function already has; the bytes written are the same.
+
+```diff
+-         output[i] = in1[i] ^ in2[i] ^ in3[i];
++         { uint32_t ns_a_, ns_b_, ns_c_; memcpy(&ns_a_, i1 + 4*i, 4); memcpy(&ns_b_, i2 + 4*i, 4); memcpy(&ns_c_, i3 + 4*i, 4); ns_a_ ^= ns_b_ ^ ns_c_; memcpy(out + 4*i, &ns_a_, 4); }
+```
+
 ### picnic2-serialize-challenge-unaligned-1
 
 Crates: picnic2l1fs, picnic2l3fs, picnic2l5fs
@@ -19482,6 +19885,19 @@ File: `upstream/*/Reference_Implementation/Raccoon-128-1/racc_param.h` (1 occurr
 + (1ll << (RACC_NUW - 1))
 ```
 
+### racoss-open-free-buffer
+
+Crates: racoss-r1
+
+File: `upstream/sign.c` (1 occurrence(s))
+
+crypto_sign_open never frees the buffer b it hashes (LeakSanitizer, CI run 48537152737, racoss-r1; crypto_sign frees its copy). The patch frees it after wrhf, its last use; the result is unchanged.
+
+```diff
+- 	wrhf( c2, b, blen, w, RACOSS_N );
++ 	wrhf( c2, b, blen, w, RACOSS_N ); free( b );
+```
+
 ### array-params-signatureofshorthash
 
 Crates: rainbow5640, rainbow6440
@@ -20130,6 +20546,45 @@ File: `upstream/sdith.c` (3 occurrence(s))
 ```diff
 - const uint64_t num_leafs = (1ul << PARAM_D);
 + const uint64_t num_leafs = (NEXTSSL_1UL << PARAM_D);
+```
+
+### shipovnik-dot-product-unaligned-1
+
+Crates: shipovnik
+
+File: `upstream/*/syndrome.c` (1 occurrence(s))
+
+dot_product reads the byte rows as uint64_t words at any address (UBSan load of misaligned address, syndrome.c:44, CI run 48537152737, shipovnik). The patch loads each word with memcpy; the words, and the parity, are the same.
+
+```diff
+-   const uint64_t *ll = (const uint64_t *)l;
++   /* words read with memcpy below */
+```
+
+### shipovnik-dot-product-unaligned-2
+
+Crates: shipovnik
+
+File: `upstream/*/syndrome.c` (1 occurrence(s))
+
+part 2 of shipovnik-dot-product-unaligned, see above
+
+```diff
+-   const uint64_t *lr = (const uint64_t *)r;
++ 
+```
+
+### shipovnik-dot-product-unaligned-3
+
+Crates: shipovnik
+
+File: `upstream/*/syndrome.c` (1 occurrence(s))
+
+part 3 of shipovnik-dot-product-unaligned, see above
+
+```diff
+-     w ^= ll[i] & lr[i];
++     { uint64_t ns_x_, ns_y_; memcpy(&ns_x_, (const unsigned char *)(size_t)(l + 8*i), 8); memcpy(&ns_y_, (const unsigned char *)(size_t)(r + 8*i), 8); w ^= ns_x_ & ns_y_; }
 ```
 
 ### solmae-keygen-no-x86intrin

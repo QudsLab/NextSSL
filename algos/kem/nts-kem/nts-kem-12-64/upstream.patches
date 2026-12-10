@@ -41,3 +41,12 @@ file: upstream/submission/Reference_Implementation/kem/nts_kem_12_64/nts_kem.c
 count: 1
 find: for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> LOG2; i++) {
 replace: for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> 6; i++) {
+patch: nts-kem-syndrome-padded-ciphertext
+why: compute_syndrome reads the ciphertext as packed_t words (bit_value), so the last bits read a whole word past
+why: the end of the ciphertext buffer (ASan heap-buffer-overflow in compute_syndrome, CI run 48537152737, nts-kem-13-80/13-136).
+why: The patch copies the NTS_KEM_CIPHERTEXT_SIZE bytes into a zero-padded, word-aligned local buffer and reads
+why: that; the bits read are the same, so the syndromes are unchanged.
+file: upstream/submission/Reference_Implementation/kem/nts_kem_12_64/nts_kem.c
+count: 1
+find: const packed_t *c_ptr = (const packed_t *)c_ast;
+replace: packed_t ns_cbuf[(NTS_KEM_CIPHERTEXT_SIZE + sizeof(packed_t) - 1) / sizeof(packed_t)] = {0}; const packed_t *c_ptr = (memcpy(ns_cbuf, c_ast, NTS_KEM_CIPHERTEXT_SIZE), ns_cbuf);

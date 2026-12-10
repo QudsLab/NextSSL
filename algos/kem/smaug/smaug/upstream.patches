@@ -1,0 +1,28 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: smaug-bytes-to-rq-unsigned-shift-1
+why: bytes_to_Rq shifts int16_t values that may be negative left (UBSan pack.c, CI run 48537152737, smaug, timer). The patch
+why: shifts them as uint16_t; the result is stored back into int16_t, so the low 16 bits, and the coefficients,
+why: are the same.
+file: upstream/smaugt1/pack.c
+count: 1
+find: = buf[b_idx + j] << 2;
+replace: = (uint16_t)buf[b_idx + j] << 2;
+patch: smaug-bytes-to-rq-unsigned-shift-2
+why: part 2 of smaug-bytes-to-rq-unsigned-shift, see above
+file: upstream/smaugt1/pack.c
+count: 2
+find: = buf[b_idx + j] << 4;
+replace: = (uint16_t)buf[b_idx + j] << 4;
+patch: smaug-bytes-to-rq-unsigned-shift-3
+why: part 3 of smaug-bytes-to-rq-unsigned-shift, see above
+file: upstream/smaugt1/pack.c
+count: 1
+find: = buf[b_idx + j] << 6;
+replace: = (uint16_t)buf[b_idx + j] << 6;
+patch: smaugt-dg-unsigned-shift
+why: the discrete Gaussian sampler shifts ((-sign) ^ c) + sign, -1 for a negative sample, left (UBSan dg.c:85, CI run 48537152737,
+why: smaugt5v5). The patch converts it to uint16_t before the shift; coeffs is uint16_t, so the value is the same.
+file: upstream/smaugt1/dg.c
+count: 4
+find: op->coeffs[i + k] = (((-sign) ^ op->coeffs[i + k]) + sign)
+replace: op->coeffs[i + k] = (uint16_t)(((-sign) ^ op->coeffs[i + k]) + sign)

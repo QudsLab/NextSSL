@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: picnic-xor-three-unaligned
+why: xor_three stores and loads uint32_t words at byte addresses (UBSan store to misaligned address, picnic_impl.c,
+why: CI run 48537152737, picnicl1full). The patch moves each word with memcpy through the byte pointers the function
+why: already has; the bytes written are the same.
+file: upstream/picnicl1fs/picnic_impl.c
+count: 1
+find:         output[i] = in1[i] ^ in2[i] ^ in3[i];
+replace:         { uint32_t ns_a_, ns_b_, ns_c_; memcpy(&ns_a_, i1 + 4*i, 4); memcpy(&ns_b_, i2 + 4*i, 4); memcpy(&ns_c_, i3 + 4*i, 4); ns_a_ ^= ns_b_ ^ ns_c_; memcpy(out + 4*i, &ns_a_, 4); }

@@ -1,1 +1,20 @@
 # Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: shipovnik-dot-product-unaligned-1
+why: dot_product reads the byte rows as uint64_t words at any address (UBSan load of misaligned address, syndrome.c:44,
+why: CI run 48537152737, shipovnik). The patch loads each word with memcpy; the words, and the parity, are the same.
+file: upstream/src/syndrome.c
+count: 1
+find:   const uint64_t *ll = (const uint64_t *)l;
+replace:   /* words read with memcpy below */
+patch: shipovnik-dot-product-unaligned-2
+why: part 2 of shipovnik-dot-product-unaligned, see above
+file: upstream/src/syndrome.c
+count: 1
+find:   const uint64_t *lr = (const uint64_t *)r;
+replace: 
+patch: shipovnik-dot-product-unaligned-3
+why: part 3 of shipovnik-dot-product-unaligned, see above
+file: upstream/src/syndrome.c
+count: 1
+find:     w ^= ll[i] & lr[i];
+replace:     { uint64_t ns_x_, ns_y_; memcpy(&ns_x_, (const unsigned char *)(size_t)(l + 8*i), 8); memcpy(&ns_y_, (const unsigned char *)(size_t)(r + 8*i), 8); w ^= ns_x_ & ns_y_; }

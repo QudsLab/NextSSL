@@ -21,3 +21,11 @@ file: upstream/xkcp/KeccakP-1600-opt64.c
 count: 2
 find: inDataAsLanes += laneCount;
 replace: inDataAsLanes += (size_t)laneCount * 8;
+patch: threebears-expand-unsigned-shift
+why: the noise expansion adds psi(c[i]) << s with a negative psi value (UBSan threebears.c:90, CI run 48537152737,
+why: threebears*r2cpax). The patch shifts it as limb_t and converts back to slimb_t: the same two's complement
+why: bits, so the limbs are unchanged.
+file: upstream/vec/threebears.c
+count: 1
+find: buffer += psi(c[i])<<s;
+replace: buffer += (slimb_t)((limb_t)psi(c[i])<<s);

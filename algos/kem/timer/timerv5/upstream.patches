@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: smaugt-dg-unsigned-shift
+why: the discrete Gaussian sampler shifts ((-sign) ^ c) + sign, -1 for a negative sample, left (UBSan dg.c:85, CI run 48537152737,
+why: smaugt5v5). The patch converts it to uint16_t before the shift; coeffs is uint16_t, so the value is the same.
+file: upstream/ref/dg.c
+count: 1
+find: op->coeffs[i + k] = (((-sign) ^ op->coeffs[i + k]) + sign)
+replace: op->coeffs[i + k] = (uint16_t)(((-sign) ^ op->coeffs[i + k]) + sign)

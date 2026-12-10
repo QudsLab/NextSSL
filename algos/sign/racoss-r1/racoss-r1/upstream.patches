@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: racoss-open-free-buffer
+why: crypto_sign_open never frees the buffer b it hashes (LeakSanitizer, CI run 48537152737, racoss-r1; crypto_sign frees its
+why: copy). The patch frees it after wrhf, its last use; the result is unchanged.
+file: upstream/sign.c
+count: 1
+find: 	wrhf( c2, b, blen, w, RACOSS_N );
+replace: 	wrhf( c2, b, blen, w, RACOSS_N ); free( b );

@@ -1,0 +1,64 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: speck-bitword-byte-loads-1
+why: Speck 48/96 read 24/48-bit words through bitfield structs cast onto byte buffers: a misaligned access that also
+why: reads past the 3/6 bytes (UBSan member access within misaligned address, speck.c:177, CI run 48537152737, speck-96). The
+why: patch reads the 3/6 bytes little-endian, which is what the bitfield read gave on the little-endian targets
+why: this builds for, so every block is unchanged.
+file: upstream/C/speck.c
+count: 1
+find: void Speck_Encrypt_32(const uint8_t round_limit
+replace: static uint32_t ns_ld24(const uint8_t *p) { return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16); } static uint64_t ns_ld48(const uint8_t *p) { return (uint64_t)p[0] | ((uint64_t)p[1] << 8) | ((uint64_t)p[2] << 16) | ((uint64_t)p[3] << 24) | ((uint64_t)p[4] << 32) | ((uint64_t)p[5] << 40); } void Speck_Encrypt_32(const uint8_t round_limit
+patch: speck-bitword-byte-loads-2
+why: part 2 of speck-bitword-byte-loads, see above
+file: upstream/C/speck.c
+count: 2
+find: (*(bitword24_t *)threeBytePtr).data
+replace: ns_ld24((const uint8_t *)(threeBytePtr))
+patch: speck-bitword-byte-loads-3
+why: part 3 of speck-bitword-byte-loads, see above
+file: upstream/C/speck.c
+count: 2
+find: (*(bitword24_t *)(threeBytePtr + 1)).data
+replace: ns_ld24((const uint8_t *)(threeBytePtr + 1))
+patch: speck-bitword-byte-loads-4
+why: part 4 of speck-bitword-byte-loads, see above
+file: upstream/C/speck.c
+count: 2
+find: (*(bitword24_t *)(threeBytePtr + i)).data
+replace: ns_ld24((const uint8_t *)(threeBytePtr + i))
+patch: speck-bitword-byte-loads-5
+why: part 5 of speck-bitword-byte-loads, see above
+file: upstream/C/speck.c
+count: 1
+find: (*(bitword48_t *)threeBytePtr).data
+replace: ns_ld48((const uint8_t *)(threeBytePtr))
+patch: speck-bitword-byte-loads-6
+why: part 6 of speck-bitword-byte-loads, see above
+file: upstream/C/speck.c
+count: 1
+find: (*(bitword48_t *)(threeBytePtr + 1)).data
+replace: ns_ld48((const uint8_t *)(threeBytePtr + 1))
+patch: speck-bitword-byte-loads-7
+why: part 7 of speck-bitword-byte-loads, see above
+file: upstream/C/speck.c
+count: 1
+find: (*(bitword48_t *)(threeBytePtr + i)).data
+replace: ns_ld48((const uint8_t *)(threeBytePtr + i))
+patch: speck-bitword-byte-loads-8
+why: part 8 of speck-bitword-byte-loads, see above
+file: upstream/C/speck.c
+count: 1
+find: (*(bitword48_t *)sixBytePtr).data
+replace: ns_ld48((const uint8_t *)(sixBytePtr))
+patch: speck-bitword-byte-loads-9
+why: part 9 of speck-bitword-byte-loads, see above
+file: upstream/C/speck.c
+count: 1
+find: (*(bitword48_t *)(sixBytePtr + 1)).data
+replace: ns_ld48((const uint8_t *)(sixBytePtr + 1))
+patch: speck-bitword-byte-loads-10
+why: part 10 of speck-bitword-byte-loads, see above
+file: upstream/C/speck.c
+count: 1
+find: (*(bitword48_t *)(sixBytePtr + i)).data
+replace: ns_ld48((const uint8_t *)(sixBytePtr + i))
