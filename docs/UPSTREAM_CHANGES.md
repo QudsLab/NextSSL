@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1546 distinct, in 953 crates)
+## 1. Patches (1585 distinct, in 959 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -2164,6 +2164,19 @@ File: `upstream/*/encrypt.c` (1 occurrence(s))
 ```diff
 - = InternalState8[i1] = InternalState8[i1++] ^ m[b+i];
 + = InternalState8[i1] = InternalState8[i1] ^ m[b+i]; i1++; /* nextssl: sequenced, see docs/UPSTREAM_CHANGES.md */
+```
+
+### proest256-rollane-zero
+
+Crates: proest256apev1, proest256copav1, proest256otrv1
+
+File: `upstream/*/proest256.c` (1 occurrence(s))
+
+ROLLANE(x, d) shifts right by 32 - (d & 31), i.e. by 32 for d = 0 (UBSan proest256.c:188, CI run 48449689387, proest256otrv1). The patch masks that count with & 31 too: a rotation by 0 then gives x, as intended.
+
+```diff
+- (x >> (8*PROEST_LANEBYTES-(d&0x1f)))
++ (x >> ((8*PROEST_LANEBYTES-(d&0x1f))&0x1f))
 ```
 
 ### silc-free-context
@@ -11630,6 +11643,19 @@ RIGHT_ONE(n) computes (1<<n)-1 in int, which overflows for n = 31 (UBSan poly.c:
 + #define RIGHT_ONE(n)  (((uint32_t)1<<n)-1)
 ```
 
+### lepton-addnoise-unsigned
+
+Crates: lepton
+
+File: `upstream/*/Reference_Implementation/poly.c` (1 occurrence(s))
+
+poly_addnoise sets bit 31 - p2 with 1 << (31 - p2), into the sign bit of int for p2 = 0 (UBSan poly.c:177, CI run 48449689387, lepton). The patch shifts a uint32_t 1; r is uint32_t, so the bit set is the same.
+
+```diff
+- r[p1]^=(1<<(31-p2));
++ r[p1]^=((uint32_t)1<<(31-p2));
+```
+
 ### lotus-sampler-unaligned-u32
 
 Crates: lotus128, lotus192, lotus256
@@ -11721,6 +11747,32 @@ controlbits.c shifts the int32 A[x] left by 20 (A = (p^{-1}<<20)+(p<<10)+c): val
 + A[x] = (int32)(((uint32_t)A[x]<<20)|(uint32_t)B[x]);
 ```
 
+### ntru-plus-baseinv-signed-double-1
+
+Crates: ntru-plus
+
+File: `upstream/ntt.c` (1 occurrence(s))
+
+baseinv doubles signed products with << 1, a left shift of a negative value (UBSan ntt.c:226, CI run 48449689387, ntru-plus). The patch multiplies by 2 instead: the same value for every int operand.
+
+```diff
+- (a[1]*a[3] << 1)
++ (a[1]*a[3] * 2)
+```
+
+### ntru-plus-baseinv-signed-double-2
+
+Crates: ntru-plus
+
+File: `upstream/ntt.c` (1 occurrence(s))
+
+part 2 of ntru-plus-baseinv-signed-double, see above
+
+```diff
+- ((a[0]*a[2]) << 1)
++ ((a[0]*a[2]) * 2)
+```
+
 ### ntru-r2-rejection-hash-input
 
 Crates: ntru-hps2048509-r2
@@ -11810,6 +11862,32 @@ rng_cleanup() wiped only the first 32 bytes of the 4096-byte random pool, leavin
 ```diff
 - shred(randpool, crypto_stream_salsa20_KEYBYTES);
 + shred(randpool, RAND_LEN_BYTES); randpos = RAND_LEN_BYTES;
+```
+
+### ntru-plus-baseinv-signed-double-1
+
+Crates: ntruplus576
+
+File: `upstream/*/ntt.c` (1 occurrence(s))
+
+baseinv doubles signed products with << 1, a left shift of a negative value (UBSan ntt.c:226, CI run 48449689387, ntru-plus). The patch multiplies by 2 instead: the same value for every int operand.
+
+```diff
+- (a[1]*a[3] << 1)
++ (a[1]*a[3] * 2)
+```
+
+### ntru-plus-baseinv-signed-double-2
+
+Crates: ntruplus576
+
+File: `upstream/*/ntt.c` (1 occurrence(s))
+
+part 2 of ntru-plus-baseinv-signed-double, see above
+
+```diff
+- ((a[0]*a[2]) << 1)
++ ((a[0]*a[2]) * 2)
 ```
 
 ### nts-kem-win32-aligned-malloc-nrows
@@ -11942,6 +12020,19 @@ Decapsulation counts the weight of the error vector e with popcount over `const 
 + for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> 6; i++) {
 ```
 
+### nts-kem-unpack-be-unsigned
+
+Crates: nts-kem-13-136
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_136/nts_kem.c` (1 occurrence(s))
+
+unpack_buffer shifts an int-promoted byte left by 24 into the sign bit (UBSan nts_kem.c:996, CI run 48449689387, nts-kem-13-136). The patch shifts it as uint32_t; value is uint32_t, so the word is the same.
+
+```diff
+- value = (*(src_ptr+3) << 24) |
++ value = ((uint32_t)*(src_ptr+3) << 24) |
+```
+
 ### nts-kem-win32-aligned-malloc-nrows
 
 Crates: nts-kem-13-80
@@ -12005,6 +12096,19 @@ Decapsulation counts the weight of the error vector e with popcount over `const 
 ```diff
 - for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> LOG2; i++) {
 + for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> 6; i++) {
+```
+
+### nts-kem-unpack-be-unsigned
+
+Crates: nts-kem-13-80
+
+File: `upstream/*/Reference_Implementation/kem/nts_kem_13_80/nts_kem.c` (1 occurrence(s))
+
+unpack_buffer shifts an int-promoted byte left by 24 into the sign bit (UBSan nts_kem.c:996, CI run 48449689387, nts-kem-13-136). The patch shifts it as uint32_t; value is uint32_t, so the word is the same.
+
+```diff
+- value = (*(src_ptr+3) << 24) |
++ value = ((uint32_t)*(src_ptr+3) << 24) |
 ```
 
 ### oddmanhattan-clear-sum-of-key
@@ -13944,6 +14048,58 @@ File: `upstream/*/bin_vec.c` (2 occurrence(s))
 + 	flag = (uint32_t)1 << n;
 ```
 
+### mcnie-chk-zero-flag-unsigned
+
+Crates: mcnie3q1281, mcnie3q1282, mcnie3q1921, mcnie3q1922, mcnie3q2561, mcnie3q2562, mcnie4q1281, mcnie4q1282, mcnie4q1921, mcnie4q1922, mcnie4q2561, mcnie4q2562
+
+File: `upstream/*/bin_vec.c` (1 occurrence(s))
+
+chk_zero computes (1 << res) - 1 in int; res = 31 shifts into the sign bit (UBSan bin_vec.c:94, CI run 48449689387, mcnie4q1922). The patch shifts a uint32_t 1; flag is uint32_t, so the mask is the same.
+
+```diff
+- else          flag = (1 << res) - 1;
++ else          flag = ((uint32_t)1 << res) - 1;
+```
+
+### mcnie-decrypt-free-matrices-1
+
+Crates: mcnie3q1281, mcnie3q1282, mcnie3q1921, mcnie3q1922, mcnie3q2561, mcnie3q2562, mcnie4q1281, mcnie4q1282, mcnie4q1921, mcnie4q1922, mcnie4q2561, mcnie4q2562
+
+File: `upstream/*/crypt.c` (2 occurrence(s))
+
+decrypt_one_block(_return_error) allocates H.M with gen_matrix twice and never frees Sinv (LeakSanitizer in gen_matrix, CI run 48449689387, mcnie4q1281/1282). The first H.M is never read before the second allocation, so the patch frees it there, and frees Sinv at the common exit; the plaintext is unchanged.
+
+```diff
+- 	H.basis = (gf *)malloc(d * sizeof(*H.basis));
++ 	free_matrix(&H.M); H.basis = (gf *)malloc(d * sizeof(*H.basis));
+```
+
+### mcnie-decrypt-free-matrices-2
+
+Crates: mcnie3q1281, mcnie3q1282, mcnie3q1921, mcnie3q1922, mcnie3q2561, mcnie3q2562, mcnie4q1281, mcnie4q1282, mcnie4q1921, mcnie4q1922, mcnie4q2561, mcnie4q2562
+
+File: `upstream/*/crypt.c` (2 occurrence(s))
+
+part 2 of mcnie-decrypt-free-matrices, see above
+
+```diff
+- 	free(syn); free(c3); free(gf_dat); 
++ 	free(syn); free(c3); free(gf_dat); free_matrix(&Sinv); 
+```
+
+### mcnie-open-free-message-buffer
+
+Crates: mcnie3q1281, mcnie3q1282, mcnie3q1921, mcnie3q1922, mcnie3q2561, mcnie3q2562, mcnie4q1281, mcnie4q1282, mcnie4q1921, mcnie4q1922, mcnie4q2561, mcnie4q2562
+
+File: `upstream/*/crypt.c` (1 occurrence(s))
+
+crypto_encrypt_open frees tmp_msg on its error paths but not on success (LeakSanitizer, CI run 48449689387, mcnie3q/4q). The patch frees it after the message is copied out; the output is unchanged.
+
+```diff
+- memcpy(m,tmp_msg+4,(size_t)*mlen);  /* original message data */
++ memcpy(m,tmp_msg+4,(size_t)*mlen); free(tmp_msg); /* original message data */
+```
+
 ### rng-fn-type
 
 Crates: ntruees1087ep1, ntruees1499ep1
@@ -14009,6 +14165,123 @@ _mm_lddqu_si128 is an unaligned load, but the argument was cast to __m128i * (16
 + ({ __m128i ns_v; memcpy(&ns_v, (const void *)(uintptr_t)(Tp), sizeof ns_v); ns_v; })
 ```
 
+### ntru-ees-hash-fn-type-1
+
+Crates: ntruees1087ep1, ntruees1499ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+The hash table stores ntru_crypto_sha*_init/update/final/digest (typed SHA1_CTX*/uint8_t* parameters) cast to function pointers taking void*, and calls them through that type: a call through an incompatible function pointer (UBSan -fsanitize=function, ntru_crypto_hash.c:331, CI run 48449689387, ntruees). The patch puts static wrappers with the exact pointer type in the table; each forwards its arguments to the same function, so the hashes are unchanged.
+
+```diff
+- static NTRU_CRYPTO_HASH_ALG_PARAMS const algs_params[] = {
++ static uint32_t ns_h_SHA_1_init(void *c) { return (SHA_1_INIT_FN)(c); } static uint32_t ns_h_SHA_1_update(void *c, void const *d, uint32_t l) { return (SHA_1_UPDATE_FN)(c, d, l); } static uint32_t ns_h_SHA_1_final(void *c, void *md) { return (SHA_1_FINAL_FN)(c, md); } static uint32_t ns_h_SHA_1_digest(void const *d, uint32_t l, void *md) { return (SHA_1_DIGEST_FN)(d, l, md); } static uint32_t ns_h_SHA_256_init(void *c) { return (SHA_256_INIT_FN)(c); } static uint32_t ns_h_SHA_256_update(void *c, void const *d, uint32_t l) { return (SHA_256_UPDATE_FN)(c, d, l); } static uint32_t ns_h_SHA_256_final(void *c, void *md) { return (SHA_256_FINAL_FN)(c, md); } static uint32_t ns_h_SHA_256_digest(void const *d, uint32_t l, void *md) { return (SHA_256_DIGEST_FN)(d, l, md); } static NTRU_CRYPTO_HASH_ALG_PARAMS const algs_params[] = {
+```
+
+### ntru-ees-hash-fn-type-2
+
+Crates: ntruees1087ep1, ntruees1499ep1, ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 2 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_INIT_FN) SHA_1_INIT_FN
++ ns_h_SHA_1_init
+```
+
+### ntru-ees-hash-fn-type-3
+
+Crates: ntruees1087ep1, ntruees1499ep1, ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 3 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_UPDATE_FN) SHA_1_UPDATE_FN
++ ns_h_SHA_1_update
+```
+
+### ntru-ees-hash-fn-type-4
+
+Crates: ntruees1087ep1, ntruees1499ep1, ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 4 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_FINAL_FN) SHA_1_FINAL_FN
++ ns_h_SHA_1_final
+```
+
+### ntru-ees-hash-fn-type-5
+
+Crates: ntruees1087ep1, ntruees1499ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 5 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_DIGEST_FN) SHA_1_DIGEST_FN
++ ns_h_SHA_1_digest
+```
+
+### ntru-ees-hash-fn-type-6
+
+Crates: ntruees1087ep1, ntruees1499ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 6 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_INIT_FN) SHA_256_INIT_FN
++ ns_h_SHA_256_init
+```
+
+### ntru-ees-hash-fn-type-7
+
+Crates: ntruees1087ep1, ntruees1499ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 7 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_UPDATE_FN) SHA_256_UPDATE_FN
++ ns_h_SHA_256_update
+```
+
+### ntru-ees-hash-fn-type-8
+
+Crates: ntruees1087ep1, ntruees1499ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 8 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_FINAL_FN) SHA_256_FINAL_FN
++ ns_h_SHA_256_final
+```
+
+### ntru-ees-hash-fn-type-9
+
+Crates: ntruees1087ep1, ntruees1499ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 9 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_DIGEST_FN) SHA_256_DIGEST_FN
++ ns_h_SHA_256_digest
+```
+
 ### ntru-ees-randombytes-fn-type-1
 
 Crates: ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
@@ -14033,6 +14306,227 @@ part 2 of ntru-ees-randombytes-fn-type, see above
 ```diff
 - (RANDOM_BYTES_FN) &randombytesfn
 + &ns_rbfn32
+```
+
+### ntru-ees-hash-fn-type-1
+
+Crates: ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+The hash table stores ntru_crypto_sha*_init/update/final/digest (typed SHA1_CTX*/uint8_t* parameters) cast to function pointers taking void*, and calls them through that type: a call through an incompatible function pointer (UBSan -fsanitize=function, ntru_crypto_hash.c:331/367, CI run 48449689387, ntruees). The patch puts static wrappers with the exact pointer type in the table; each forwards its arguments to the same function, so the hashes are unchanged.
+
+```diff
+- static NTRU_CRYPTO_HASH_ALG_PARAMS const algs_params[] = {
++ static uint32_t ns_h_SHA_1_init(void *c) { return (SHA_1_INIT_FN)(c); } static uint32_t ns_h_SHA_1_update(void *c, void const *d, uint32_t l) { return (SHA_1_UPDATE_FN)(c, d, l); } static uint32_t ns_h_SHA_1_final(void *c, void *md) { return (SHA_1_FINAL_FN)(c, md); } static uint32_t ns_h_SHA_1_final_zp(void *c, void *md) { return (SHA_1_FINAL_ZERO_PAD_FN)(c, md); } static uint32_t ns_h_SHA_1_digest(void const *d, uint32_t l, void *md) { return (SHA_1_DIGEST_FN)(d, l, md); } static uint32_t ns_h_SHA_256_init(void *c) { return (SHA_256_INIT_FN)(c); } static uint32_t ns_h_SHA_256_update(void *c, void const *d, uint32_t l) { return (SHA_256_UPDATE_FN)(c, d, l); } static uint32_t ns_h_SHA_256_final(void *c, void *md) { return (SHA_256_FINAL_FN)(c, md); } static uint32_t ns_h_SHA_256_final_zp(void *c, void *md) { return (SHA_256_FINAL_ZERO_PAD_FN)(c, md); } static uint32_t ns_h_SHA_256_digest(void const *d, uint32_t l, void *md) { return (SHA_256_DIGEST_FN)(d, l, md); } static NTRU_CRYPTO_HASH_ALG_PARAMS const algs_params[] = {
+```
+
+### ntru-ees-hash-fn-type-5
+
+Crates: ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 5 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_FINAL_FN) SHA_1_FINAL_ZERO_PAD_FN
++ ns_h_SHA_1_final_zp
+```
+
+### ntru-ees-hash-fn-type-6
+
+Crates: ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 6 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_DIGEST_FN) SHA_1_DIGEST_FN
++ ns_h_SHA_1_digest
+```
+
+### ntru-ees-hash-fn-type-7
+
+Crates: ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 7 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_INIT_FN) SHA_256_INIT_FN
++ ns_h_SHA_256_init
+```
+
+### ntru-ees-hash-fn-type-8
+
+Crates: ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 8 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_UPDATE_FN) SHA_256_UPDATE_FN
++ ns_h_SHA_256_update
+```
+
+### ntru-ees-hash-fn-type-9
+
+Crates: ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 9 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_FINAL_FN) SHA_256_FINAL_FN
++ ns_h_SHA_256_final
+```
+
+### ntru-ees-hash-fn-type-10
+
+Crates: ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 10 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_FINAL_FN) SHA_256_FINAL_ZERO_PAD_FN
++ ns_h_SHA_256_final_zp
+```
+
+### ntru-ees-hash-fn-type-11
+
+Crates: ntruees401ep2, ntruees439ep1, ntruees593ep1, ntruees743ep1
+
+File: `upstream/*/ntru_crypto_hash.c` (1 occurrence(s))
+
+part 11 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (NTRU_CRYPTO_HASH_DIGEST_FN) SHA_256_DIGEST_FN
++ ns_h_SHA_256_digest
+```
+
+### ntru-ees-hash-fn-type-1
+
+Crates: ntruees787ep1
+
+File: `upstream/*/crypto_hash.c` (1 occurrence(s))
+
+The hash table stores ntru_crypto_sha*_init/update/final/digest (typed SHA1_CTX*/uint8_t* parameters) cast to function pointers taking void*, and calls them through that type: a call through an incompatible function pointer (UBSan -fsanitize=function, crypto_hash.c:201, CI run 48449689387, ntruees). The patch puts static wrappers with the exact pointer type in the table; each forwards its arguments to the same function, so the hashes are unchanged.
+
+```diff
+- static CRYPTO_HASH_ALG_PARAMS const algs_params[] = {
++ static uint32_t ns_h_SHA_1_init(void *c) { return (SHA_1_INIT_FN)(c); } static uint32_t ns_h_SHA_1_update(void *c, void const *d, uint32_t l) { return (SHA_1_UPDATE_FN)(c, d, l); } static uint32_t ns_h_SHA_1_final(void *c, void *md) { return (SHA_1_FINAL_FN)(c, md); } static uint32_t ns_h_SHA_1_final_zp(void *c, void *md) { return (SHA_1_FINAL_ZERO_PAD_FN)(c, md); } static uint32_t ns_h_SHA_256_init(void *c) { return (SHA_256_INIT_FN)(c); } static uint32_t ns_h_SHA_256_update(void *c, void const *d, uint32_t l) { return (SHA_256_UPDATE_FN)(c, d, l); } static uint32_t ns_h_SHA_256_final(void *c, void *md) { return (SHA_256_FINAL_FN)(c, md); } static uint32_t ns_h_SHA_256_final_zp(void *c, void *md) { return (SHA_256_FINAL_ZERO_PAD_FN)(c, md); } static CRYPTO_HASH_ALG_PARAMS const algs_params[] = {
+```
+
+### ntru-ees-hash-fn-type-2
+
+Crates: ntruees787ep1
+
+File: `upstream/*/crypto_hash.c` (1 occurrence(s))
+
+part 2 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (CRYPTO_HASH_INIT_FN) SHA_1_INIT_FN
++ ns_h_SHA_1_init
+```
+
+### ntru-ees-hash-fn-type-3
+
+Crates: ntruees787ep1
+
+File: `upstream/*/crypto_hash.c` (1 occurrence(s))
+
+part 3 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (CRYPTO_HASH_UPDATE_FN) SHA_1_UPDATE_FN
++ ns_h_SHA_1_update
+```
+
+### ntru-ees-hash-fn-type-4
+
+Crates: ntruees787ep1
+
+File: `upstream/*/crypto_hash.c` (1 occurrence(s))
+
+part 4 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (CRYPTO_HASH_FINAL_FN) SHA_1_FINAL_FN
++ ns_h_SHA_1_final
+```
+
+### ntru-ees-hash-fn-type-5
+
+Crates: ntruees787ep1
+
+File: `upstream/*/crypto_hash.c` (1 occurrence(s))
+
+part 5 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (CRYPTO_HASH_FINAL_FN) SHA_1_FINAL_ZERO_PAD_FN
++ ns_h_SHA_1_final_zp
+```
+
+### ntru-ees-hash-fn-type-6
+
+Crates: ntruees787ep1
+
+File: `upstream/*/crypto_hash.c` (1 occurrence(s))
+
+part 6 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (CRYPTO_HASH_INIT_FN) SHA_256_INIT_FN
++ ns_h_SHA_256_init
+```
+
+### ntru-ees-hash-fn-type-7
+
+Crates: ntruees787ep1
+
+File: `upstream/*/crypto_hash.c` (1 occurrence(s))
+
+part 7 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (CRYPTO_HASH_UPDATE_FN) SHA_256_UPDATE_FN
++ ns_h_SHA_256_update
+```
+
+### ntru-ees-hash-fn-type-8
+
+Crates: ntruees787ep1
+
+File: `upstream/*/crypto_hash.c` (1 occurrence(s))
+
+part 8 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (CRYPTO_HASH_FINAL_FN) SHA_256_FINAL_FN
++ ns_h_SHA_256_final
+```
+
+### ntru-ees-hash-fn-type-9
+
+Crates: ntruees787ep1
+
+File: `upstream/*/crypto_hash.c` (1 occurrence(s))
+
+part 9 of ntru-ees-hash-fn-type, see above
+
+```diff
+- (CRYPTO_HASH_FINAL_FN) SHA_256_FINAL_ZERO_PAD_FN
++ ns_h_SHA_256_final_zp
 ```
 
 ### antcrypt-rotr-zero
@@ -18271,6 +18765,19 @@ part 5 of pqntrusign-rndpoly-unaligned, see above
 ```diff
 -             poly[tmp[i]] = 32768;
 +             poly[ns_w_] = 32768;
+```
+
+### pqntrusign-challenge-message-length
+
+Crates: pqntrusign-gaussian-1024, pqntrusign-uniform-1024
+
+File: `upstream/*/Reference_Implementation/common/pqNTRUSign.c` (2 occurrence(s))
+
+sign and verify hash the message with challenge(sptp, h, msg, 32, param): a fixed 32 bytes whatever its length, so shorter messages are read out of bounds (ASan global-buffer-overflow, CI run 48449689387) and bytes past 32 are not covered by the signature (silent truncation). The patch passes msg_len. This variant has no published vectors (kat.json is empty), so no known answer changes.
+
+```diff
+- challenge (sptp, h, msg, 32, param);
++ challenge (sptp, h, msg, msg_len, param);
 ```
 
 ### preon-no-libc-seed

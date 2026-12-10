@@ -43,7 +43,7 @@ static int ns_get(unsigned char *output, size_t n) {
  * jump back to the wrapper below, which reports it (ns_fail stays set). */
 int randombytes(unsigned char *x, unsigned long long xlen) {
     if (ns_get(x, (size_t)xlen) == 0) return 0;
-#if defined(__wasm__)
+#if 1 /* every target (ASan: a longjmp out of nts_kem_create leaked its allocations) */
     /* Entropy failed: ns_fail stays set, so the Rust glue returns an error and discards every output. The upstream
      * ignores the error and retries its rejection sampling forever, so hand it distinct filler bytes to let it end. */
     { static NS_TLS uint64_t ns_filler; unsigned long long i;

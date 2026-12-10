@@ -13,3 +13,31 @@ file: upstream/ref/bin_vec.c
 count: 2
 find: 	flag = 1 << n;
 replace: 	flag = (uint32_t)1 << n;
+patch: mcnie-chk-zero-flag-unsigned
+why: chk_zero computes (1 << res) - 1 in int; res = 31 shifts into the sign bit (UBSan bin_vec.c:94, CI run 48449689387,
+why: mcnie4q1922). The patch shifts a uint32_t 1; flag is uint32_t, so the mask is the same.
+file: upstream/ref/bin_vec.c
+count: 1
+find: else          flag = (1 << res) - 1;
+replace: else          flag = ((uint32_t)1 << res) - 1;
+patch: mcnie-decrypt-free-matrices-1
+why: decrypt_one_block(_return_error) allocates H.M with gen_matrix twice and never frees Sinv (LeakSanitizer in
+why: gen_matrix, CI run 48449689387, mcnie4q1281/1282). The first H.M is never read before the second allocation, so the
+why: patch frees it there, and frees Sinv at the common exit; the plaintext is unchanged.
+file: upstream/ref/crypt.c
+count: 2
+find: 	H.basis = (gf *)malloc(d * sizeof(*H.basis));
+replace: 	free_matrix(&H.M); H.basis = (gf *)malloc(d * sizeof(*H.basis));
+patch: mcnie-decrypt-free-matrices-2
+why: part 2 of mcnie-decrypt-free-matrices, see above
+file: upstream/ref/crypt.c
+count: 2
+find: 	free(syn); free(c3); free(gf_dat); 
+replace: 	free(syn); free(c3); free(gf_dat); free_matrix(&Sinv); 
+patch: mcnie-open-free-message-buffer
+why: crypto_encrypt_open frees tmp_msg on its error paths but not on success (LeakSanitizer, CI run 48449689387, mcnie3q/4q).
+why: The patch frees it after the message is copied out; the output is unchanged.
+file: upstream/ref/crypt.c
+count: 1
+find: memcpy(m,tmp_msg+4,(size_t)*mlen);  /* original message data */
+replace: memcpy(m,tmp_msg+4,(size_t)*mlen); free(tmp_msg); /* original message data */

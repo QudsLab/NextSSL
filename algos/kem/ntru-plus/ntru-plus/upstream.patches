@@ -1,0 +1,14 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: ntru-plus-baseinv-signed-double-1
+why: baseinv doubles signed products with << 1, a left shift of a negative value (UBSan ntt.c:226, CI run 48449689387,
+why: ntru-plus). The patch multiplies by 2 instead: the same value for every int operand.
+file: upstream/ntt.c
+count: 1
+find: (a[1]*a[3] << 1)
+replace: (a[1]*a[3] * 2)
+patch: ntru-plus-baseinv-signed-double-2
+why: part 2 of ntru-plus-baseinv-signed-double, see above
+file: upstream/ntt.c
+count: 1
+find: ((a[0]*a[2]) << 1)
+replace: ((a[0]*a[2]) * 2)

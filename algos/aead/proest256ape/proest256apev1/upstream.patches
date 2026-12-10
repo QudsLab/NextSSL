@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: proest256-rollane-zero
+why: ROLLANE(x, d) shifts right by 32 - (d & 31), i.e. by 32 for d = 0 (UBSan proest256.c:188, CI run 48449689387,
+why: proest256otrv1). The patch masks that count with & 31 too: a rotation by 0 then gives x, as intended.
+file: upstream/ref/proest256.c
+count: 1
+find: (x >> (8*PROEST_LANEBYTES-(d&0x1f)))
+replace: (x >> ((8*PROEST_LANEBYTES-(d&0x1f))&0x1f))

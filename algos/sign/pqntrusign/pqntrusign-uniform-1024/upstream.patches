@@ -59,3 +59,12 @@ file: upstream/pqNTRUsign/Reference_Implementation/common/packing.c
 count: 1
 find:             poly[tmp[i]] = 32768;
 replace:             poly[ns_w_] = 32768;
+patch: pqntrusign-challenge-message-length
+why: sign and verify hash the message with challenge(sptp, h, msg, 32, param): a fixed 32 bytes whatever its
+why: length, so shorter messages are read out of bounds (ASan global-buffer-overflow, CI run 48449689387) and bytes past 32
+why: are not covered by the signature (silent truncation). The patch passes msg_len. This variant has no
+why: published vectors (kat.json is empty), so no known answer changes.
+file: upstream/pqNTRUsign/Reference_Implementation/common/pqNTRUSign.c
+count: 2
+find: challenge (sptp, h, msg, 32, param);
+replace: challenge (sptp, h, msg, msg_len, param);

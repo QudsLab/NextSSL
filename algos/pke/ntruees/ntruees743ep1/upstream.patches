@@ -16,3 +16,72 @@ file: upstream/ref/ebats.c
 count: 2
 find: (RANDOM_BYTES_FN) &randombytesfn
 replace: &ns_rbfn32
+patch: ntru-ees-hash-fn-type-1
+why: The hash table stores ntru_crypto_sha*_init/update/final/digest (typed SHA1_CTX*/uint8_t* parameters) cast to
+why: function pointers taking void*, and calls them through that type: a call through an incompatible function
+why: pointer (UBSan -fsanitize=function, ntru_crypto_hash.c:331/367, CI run 48449689387, ntruees). The patch puts static wrappers with the exact
+why: pointer type in the table; each forwards its arguments to the same function, so the hashes are unchanged.
+file: upstream/ref/ntru_crypto_hash.c
+count: 1
+find: static NTRU_CRYPTO_HASH_ALG_PARAMS const algs_params[] = {
+replace: static uint32_t ns_h_SHA_1_init(void *c) { return (SHA_1_INIT_FN)(c); } static uint32_t ns_h_SHA_1_update(void *c, void const *d, uint32_t l) { return (SHA_1_UPDATE_FN)(c, d, l); } static uint32_t ns_h_SHA_1_final(void *c, void *md) { return (SHA_1_FINAL_FN)(c, md); } static uint32_t ns_h_SHA_1_final_zp(void *c, void *md) { return (SHA_1_FINAL_ZERO_PAD_FN)(c, md); } static uint32_t ns_h_SHA_1_digest(void const *d, uint32_t l, void *md) { return (SHA_1_DIGEST_FN)(d, l, md); } static uint32_t ns_h_SHA_256_init(void *c) { return (SHA_256_INIT_FN)(c); } static uint32_t ns_h_SHA_256_update(void *c, void const *d, uint32_t l) { return (SHA_256_UPDATE_FN)(c, d, l); } static uint32_t ns_h_SHA_256_final(void *c, void *md) { return (SHA_256_FINAL_FN)(c, md); } static uint32_t ns_h_SHA_256_final_zp(void *c, void *md) { return (SHA_256_FINAL_ZERO_PAD_FN)(c, md); } static uint32_t ns_h_SHA_256_digest(void const *d, uint32_t l, void *md) { return (SHA_256_DIGEST_FN)(d, l, md); } static NTRU_CRYPTO_HASH_ALG_PARAMS const algs_params[] = {
+patch: ntru-ees-hash-fn-type-2
+why: part 2 of ntru-ees-hash-fn-type, see above
+file: upstream/ref/ntru_crypto_hash.c
+count: 1
+find: (NTRU_CRYPTO_HASH_INIT_FN) SHA_1_INIT_FN
+replace: ns_h_SHA_1_init
+patch: ntru-ees-hash-fn-type-3
+why: part 3 of ntru-ees-hash-fn-type, see above
+file: upstream/ref/ntru_crypto_hash.c
+count: 1
+find: (NTRU_CRYPTO_HASH_UPDATE_FN) SHA_1_UPDATE_FN
+replace: ns_h_SHA_1_update
+patch: ntru-ees-hash-fn-type-4
+why: part 4 of ntru-ees-hash-fn-type, see above
+file: upstream/ref/ntru_crypto_hash.c
+count: 1
+find: (NTRU_CRYPTO_HASH_FINAL_FN) SHA_1_FINAL_FN
+replace: ns_h_SHA_1_final
+patch: ntru-ees-hash-fn-type-5
+why: part 5 of ntru-ees-hash-fn-type, see above
+file: upstream/ref/ntru_crypto_hash.c
+count: 1
+find: (NTRU_CRYPTO_HASH_FINAL_FN) SHA_1_FINAL_ZERO_PAD_FN
+replace: ns_h_SHA_1_final_zp
+patch: ntru-ees-hash-fn-type-6
+why: part 6 of ntru-ees-hash-fn-type, see above
+file: upstream/ref/ntru_crypto_hash.c
+count: 1
+find: (NTRU_CRYPTO_HASH_DIGEST_FN) SHA_1_DIGEST_FN
+replace: ns_h_SHA_1_digest
+patch: ntru-ees-hash-fn-type-7
+why: part 7 of ntru-ees-hash-fn-type, see above
+file: upstream/ref/ntru_crypto_hash.c
+count: 1
+find: (NTRU_CRYPTO_HASH_INIT_FN) SHA_256_INIT_FN
+replace: ns_h_SHA_256_init
+patch: ntru-ees-hash-fn-type-8
+why: part 8 of ntru-ees-hash-fn-type, see above
+file: upstream/ref/ntru_crypto_hash.c
+count: 1
+find: (NTRU_CRYPTO_HASH_UPDATE_FN) SHA_256_UPDATE_FN
+replace: ns_h_SHA_256_update
+patch: ntru-ees-hash-fn-type-9
+why: part 9 of ntru-ees-hash-fn-type, see above
+file: upstream/ref/ntru_crypto_hash.c
+count: 1
+find: (NTRU_CRYPTO_HASH_FINAL_FN) SHA_256_FINAL_FN
+replace: ns_h_SHA_256_final
+patch: ntru-ees-hash-fn-type-10
+why: part 10 of ntru-ees-hash-fn-type, see above
+file: upstream/ref/ntru_crypto_hash.c
+count: 1
+find: (NTRU_CRYPTO_HASH_FINAL_FN) SHA_256_FINAL_ZERO_PAD_FN
+replace: ns_h_SHA_256_final_zp
+patch: ntru-ees-hash-fn-type-11
+why: part 11 of ntru-ees-hash-fn-type, see above
+file: upstream/ref/ntru_crypto_hash.c
+count: 1
+find: (NTRU_CRYPTO_HASH_DIGEST_FN) SHA_256_DIGEST_FN
+replace: ns_h_SHA_256_digest

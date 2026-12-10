@@ -41,3 +41,10 @@ file: upstream/submission/Reference_Implementation/kem/nts_kem_13_80/nts_kem.c
 count: 1
 find: for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> LOG2; i++) {
 replace: for (error_weight=0,i=0; i<NTS_KEM_PARAM_N >> 6; i++) {
+patch: nts-kem-unpack-be-unsigned
+why: unpack_buffer shifts an int-promoted byte left by 24 into the sign bit (UBSan nts_kem.c:996, CI run 48449689387,
+why: nts-kem-13-136). The patch shifts it as uint32_t; value is uint32_t, so the word is the same.
+file: upstream/submission/Reference_Implementation/kem/nts_kem_13_80/nts_kem.c
+count: 1
+find: value = (*(src_ptr+3) << 24) |
+replace: value = ((uint32_t)*(src_ptr+3) << 24) |
