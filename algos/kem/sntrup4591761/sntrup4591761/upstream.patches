@@ -12,3 +12,19 @@ file: upstream/ref/random32.c
 count: 1
 find: (x[3] << 24)
 replace: ((uint32_t)x[3] << 24)
+patch: ntru-prime-encode-unsigned
+why: rq_encode / rq_encoderounded pack the shifted coefficients (each in [0, q-1]) into crypto_int32, and f0 + f1 << 9 exceeds
+why: 2^31 (UBSan rq_rounded.c:23 left shift not representable in int32_t, CI run 48563671692, sntrup4591761). The values are
+why: never negative, so the patch declares them crypto_uint32: the sums are exact and the low bytes written are the same.
+file: upstream/ref/rq_rounded.c
+count: 1
+find: crypto_int32 f0, f1, f2;
+replace: crypto_uint32 f0, f1, f2;
+patch: ntru-prime-rq-encode-unsigned
+why: rq_encode packs the shifted coefficients (each in [0, q-1]) into crypto_int32 with left shifts of up to 11 bits (same
+why: class as rq_rounded.c:23, CI run 48563671692, sntrup4591761). The values are never negative, so the patch declares them
+why: crypto_uint32: the sums are exact and the bytes written are the same.
+file: upstream/ref/rq.c
+count: 1
+find: crypto_int32 f0, f1, f2, f3, f4;
+replace: crypto_uint32 f0, f1, f2, f3, f4;

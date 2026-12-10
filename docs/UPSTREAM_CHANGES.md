@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1694 distinct, in 992 crates)
+## 1. Patches (1696 distinct, in 993 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -12683,6 +12683,19 @@ rng_cleanup() wiped only the first 32 bytes of the 4096-byte random pool, leavin
 + shred(randpool, RAND_LEN_BYTES); randpos = RAND_LEN_BYTES;
 ```
 
+### ntru-prime-encode-unsigned
+
+Crates: ntrulpr4591761, sntrup4591761
+
+File: `upstream/*/rq_rounded.c` (1 occurrence(s))
+
+rq_encode / rq_encoderounded pack the shifted coefficients (each in [0, q-1]) into crypto_int32, and f0 + f1 << 9 exceeds 2^31 (UBSan rq_rounded.c:23 left shift not representable in int32_t, CI run 48563671692, sntrup4591761). The values are never negative, so the patch declares them crypto_uint32: the sums are exact and the low bytes written are the same.
+
+```diff
+- crypto_int32 f0, f1, f2;
++ crypto_uint32 f0, f1, f2;
+```
+
 ### ntru-plus-baseinv-signed-double-1
 
 Crates: ntruplus576
@@ -14020,6 +14033,19 @@ part 2 of sntrup-random32-unsigned, see above
 ```diff
 - (x[3] << 24)
 + ((uint32_t)x[3] << 24)
+```
+
+### ntru-prime-rq-encode-unsigned
+
+Crates: sntrup4591761
+
+File: `upstream/*/rq.c` (1 occurrence(s))
+
+rq_encode packs the shifted coefficients (each in [0, q-1]) into crypto_int32 with left shifts of up to 11 bits (same class as rq_rounded.c:23, CI run 48563671692, sntrup4591761). The values are never negative, so the patch declares them crypto_uint32: the sums are exact and the bytes written are the same.
+
+```diff
+- crypto_int32 f0, f1, f2, f3, f4;
++ crypto_uint32 f0, f1, f2, f3, f4;
 ```
 
 ### threebears-no-weak-symbols

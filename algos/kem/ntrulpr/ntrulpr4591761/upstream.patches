@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: ntru-prime-encode-unsigned
+why: rq_encode / rq_encoderounded pack the shifted coefficients (each in [0, q-1]) into crypto_int32, and f0 + f1 << 9 exceeds
+why: 2^31 (UBSan rq_rounded.c:23 left shift not representable in int32_t, CI run 48563671692, sntrup4591761). The values are
+why: never negative, so the patch declares them crypto_uint32: the sums are exact and the low bytes written are the same.
+file: upstream/ref/rq_rounded.c
+count: 1
+find: crypto_int32 f0, f1, f2;
+replace: crypto_uint32 f0, f1, f2;
