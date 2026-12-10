@@ -1,0 +1,11 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: ffi-vec-to-string-bound
+why: ffi_vec_to_string ignores its size argument and writes deg(v)+1 field elements (deg(-1) of a zero vector becomes
+why: UINT_MAX), so a decapsulation whose recovered vector has a larger degree than the buffer overflows it (ASan
+why: stack-buffer-overflow in NTL BytesFromGF2X from ffi_vec_to_string in crypto_kem_dec, CI run 48613292059, locker-i/v/vi/vii/ix-r1).
+why: The patch writes at most size elements and none for the zero vector; for every vector that fits the buffer
+why: (all honest runs and the KATs) the bytes written are the same.
+file: upstream/src/ffi/ffi_vec.cpp
+count: 1
+find:   size = deg(v);
+replace:   { long nsl_d = deg(v); if (nsl_d >= (long)size) nsl_d = (long)size - 1; if (nsl_d < 0) return; size = (unsigned int)nsl_d; } /* nextssl: bound */

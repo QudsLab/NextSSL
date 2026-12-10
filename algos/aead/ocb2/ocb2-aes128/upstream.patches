@@ -1,0 +1,16 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: ocb2-evp-final-byte-offset-1
+why: AESencrypt_ctx / AESdecrypt_ctx pass EVP_*Final_ex the pointer (dst) + outlen, where dst is a keyblock (two 64-bit
+why: words) and outlen is 16: pointer arithmetic 16 elements past the array (UBSan CryptStateOCB2.cpp:301/349/376/394
+why: index 16 out of bounds for type 'keyblock', CI run 48613292059, ocb2-aes128). The intended byte offset is
+why: (unsigned char *)dst + outlen. Padding is off, so Final writes nothing either way; output is unchanged.
+file: upstream/src/crypto/CryptStateOCB2.cpp
+count: 1
+find: EVP_EncryptFinal_ex(enc_ctx, reinterpret_cast< unsigned char * >((dst) + outlen), &outlen);
+replace: EVP_EncryptFinal_ex(enc_ctx, reinterpret_cast< unsigned char * >(dst) + outlen, &outlen);
+patch: ocb2-evp-final-byte-offset-2
+why: part 2 of ocb2-evp-final-byte-offset, see above
+file: upstream/src/crypto/CryptStateOCB2.cpp
+count: 1
+find: EVP_DecryptFinal_ex(dec_ctx, reinterpret_cast< unsigned char * >((dst) + outlen), &outlen);
+replace: EVP_DecryptFinal_ex(dec_ctx, reinterpret_cast< unsigned char * >(dst) + outlen, &outlen);

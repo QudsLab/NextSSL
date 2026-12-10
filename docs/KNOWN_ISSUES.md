@@ -18,5 +18,10 @@ safe API (root tiers) unless noted.
 | dags3 | memory leak | `decoding_H` |
 | (an algorithm using libtommath) | memory leak | `mp_init_size` |
 
-In a release (publish) run the ASan layer reports these but does not block the release; on every other run it
-still fails the build. Fixes go through `upstream.patches` as for all earlier sanitizer findings.
+Status: all of them have patches since commit after 936b44e05 (upstream.patches records ffi-vec-to-string-bound,
+julius-aes-unsigned-shift, ocb2-evp-final-byte-offset, sph-simd-unsigned-shift, decim-v1-process-bytes-bound,
+dags-decoding-free-on-failure, edonk-dec-clear-on-failure; the julius compat file now includes the patched aes.c).
+The 0.0.2 release run's ASan report is their first sanitizer check; anything it still reports is listed here.
+
+In a release (publish) run the ASan layer reports findings but does not block the release; on every other run it
+still fails the build.

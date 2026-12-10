@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1725 distinct, in 1002 crates)
+## 1. Patches (1763 distinct, in 1017 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -1674,7 +1674,7 @@ joltik_aead_decrypt computed Pad+c_len-8*i with Pad a uint8_t[8]: left to right 
 
 ### julius-aes-unsigned-shift-1
 
-Crates: julius
+Crates: julius, juliusv1draft
 
 File: `upstream/*/aes.c` (1 occurrence(s))
 
@@ -1687,7 +1687,7 @@ SubWord and KeyExpansion shift an sbox byte / key byte (promoted to int) left by
 
 ### julius-aes-unsigned-shift-2
 
-Crates: julius
+Crates: julius, juliusv1draft
 
 File: `upstream/*/aes.c` (1 occurrence(s))
 
@@ -2294,6 +2294,32 @@ ocb.c keeps its 16-byte blocks in `block` locals and reads and writes them as `u
 ```diff
 - typedef unsigned char block[16];
 + typedef unsigned char block[16] __attribute__((aligned(16)));
+```
+
+### ocb2-evp-final-byte-offset-1
+
+Crates: ocb2-aes128
+
+File: `upstream/*/crypto/CryptStateOCB2.cpp` (1 occurrence(s))
+
+AESencrypt_ctx / AESdecrypt_ctx pass EVP_*Final_ex the pointer (dst) + outlen, where dst is a keyblock (two 64-bit words) and outlen is 16: pointer arithmetic 16 elements past the array (UBSan CryptStateOCB2.cpp:301/349/376/394 index 16 out of bounds for type 'keyblock', CI run 48613292059, ocb2-aes128). The intended byte offset is (unsigned char *)dst + outlen. Padding is off, so Final writes nothing either way; output is unchanged.
+
+```diff
+- EVP_EncryptFinal_ex(enc_ctx, reinterpret_cast< unsigned char * >((dst) + outlen), &outlen);
++ EVP_EncryptFinal_ex(enc_ctx, reinterpret_cast< unsigned char * >(dst) + outlen, &outlen);
+```
+
+### ocb2-evp-final-byte-offset-2
+
+Crates: ocb2-aes128
+
+File: `upstream/*/crypto/CryptStateOCB2.cpp` (1 occurrence(s))
+
+part 2 of ocb2-evp-final-byte-offset, see above
+
+```diff
+- EVP_DecryptFinal_ex(dec_ctx, reinterpret_cast< unsigned char * >((dst) + outlen), &outlen);
++ EVP_DecryptFinal_ex(dec_ctx, reinterpret_cast< unsigned char * >(dst) + outlen, &outlen);
 ```
 
 ### pi-v1-unsequenced-ad
@@ -5442,6 +5468,331 @@ File: `upstream/*/Reference_Implementation/nist.c` (1 occurrence(s))
 +   r = Final(&s, hashval); free(s.nextssl_buffer_mem); free(s.nextssl_A_mem);
 ```
 
+### sph-simd-unsigned-shift-1
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+The SIMD FFT macros shift signed s32 intermediate values left (x << k), which is undefined for negative values (UBSan simd.c:1006 left shift of negative value -596 in compress_small, CI run 48613292059, simd). The patch shifts the 32-bit pattern as sph_u32 and converts it back to s32: the same two's-complement result every supported compiler produced, so the digest is unchanged. Shifts of non-negative indices and constants are left as they are.
+
+```diff
+- s32 a1 = x0 + (x2 << 4); \
++ s32 a1 = x0 + ((s32)((sph_u32)(x2) << 4)); \
+```
+
+### sph-simd-unsigned-shift-2
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 2 of sph-simd-unsigned-shift, see above
+
+```diff
+- s32 a3 = x0 - (x2 << 4); \
++ s32 a3 = x0 - ((s32)((sph_u32)(x2) << 4)); \
+```
+
+### sph-simd-unsigned-shift-3
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 3 of sph-simd-unsigned-shift, see above
+
+```diff
+- s32 b1 = REDS1((x1 << 2) + (x3 << 6)); \
++ s32 b1 = REDS1(((s32)((sph_u32)(x1) << 2)) + ((s32)((sph_u32)(x3) << 6))); \
+```
+
+### sph-simd-unsigned-shift-4
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 4 of sph-simd-unsigned-shift, see above
+
+```diff
+- s32 b2 = (x1 << 4) - (x3 << 4); \
++ s32 b2 = ((s32)((sph_u32)(x1) << 4)) - ((s32)((sph_u32)(x3) << 4)); \
+```
+
+### sph-simd-unsigned-shift-5
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 5 of sph-simd-unsigned-shift, see above
+
+```diff
+- s32 b3 = REDS1((x1 << 6) + (x3 << 2)); \
++ s32 b3 = REDS1(((s32)((sph_u32)(x1) << 6)) + ((s32)((sph_u32)(x3) << 2))); \
+```
+
+### sph-simd-unsigned-shift-6
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 6 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) +  1] = d1_1 + (d2_1 << 1); \
++ q[(rb) +  1] = d1_1 + ((s32)((sph_u32)(d2_1) << 1)); \
+```
+
+### sph-simd-unsigned-shift-7
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 7 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) +  2] = d1_2 + (d2_2 << 2); \
++ q[(rb) +  2] = d1_2 + ((s32)((sph_u32)(d2_2) << 2)); \
+```
+
+### sph-simd-unsigned-shift-8
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 8 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) +  3] = d1_3 + (d2_3 << 3); \
++ q[(rb) +  3] = d1_3 + ((s32)((sph_u32)(d2_3) << 3)); \
+```
+
+### sph-simd-unsigned-shift-9
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 9 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) +  4] = d1_4 + (d2_4 << 4); \
++ q[(rb) +  4] = d1_4 + ((s32)((sph_u32)(d2_4) << 4)); \
+```
+
+### sph-simd-unsigned-shift-10
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 10 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) +  5] = d1_5 + (d2_5 << 5); \
++ q[(rb) +  5] = d1_5 + ((s32)((sph_u32)(d2_5) << 5)); \
+```
+
+### sph-simd-unsigned-shift-11
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 11 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) +  6] = d1_6 + (d2_6 << 6); \
++ q[(rb) +  6] = d1_6 + ((s32)((sph_u32)(d2_6) << 6)); \
+```
+
+### sph-simd-unsigned-shift-12
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 12 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) +  7] = d1_7 + (d2_7 << 7); \
++ q[(rb) +  7] = d1_7 + ((s32)((sph_u32)(d2_7) << 7)); \
+```
+
+### sph-simd-unsigned-shift-13
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 13 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) +  9] = d1_1 - (d2_1 << 1); \
++ q[(rb) +  9] = d1_1 - ((s32)((sph_u32)(d2_1) << 1)); \
+```
+
+### sph-simd-unsigned-shift-14
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 14 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) + 10] = d1_2 - (d2_2 << 2); \
++ q[(rb) + 10] = d1_2 - ((s32)((sph_u32)(d2_2) << 2)); \
+```
+
+### sph-simd-unsigned-shift-15
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 15 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) + 11] = d1_3 - (d2_3 << 3); \
++ q[(rb) + 11] = d1_3 - ((s32)((sph_u32)(d2_3) << 3)); \
+```
+
+### sph-simd-unsigned-shift-16
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 16 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) + 12] = d1_4 - (d2_4 << 4); \
++ q[(rb) + 12] = d1_4 - ((s32)((sph_u32)(d2_4) << 4)); \
+```
+
+### sph-simd-unsigned-shift-17
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 17 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) + 13] = d1_5 - (d2_5 << 5); \
++ q[(rb) + 13] = d1_5 - ((s32)((sph_u32)(d2_5) << 5)); \
+```
+
+### sph-simd-unsigned-shift-18
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 18 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) + 14] = d1_6 - (d2_6 << 6); \
++ q[(rb) + 14] = d1_6 - ((s32)((sph_u32)(d2_6) << 6)); \
+```
+
+### sph-simd-unsigned-shift-19
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 19 of sph-simd-unsigned-shift, see above
+
+```diff
+- q[(rb) + 15] = d1_7 - (d2_7 << 7); \
++ q[(rb) + 15] = d1_7 - ((s32)((sph_u32)(d2_7) << 7)); \
+```
+
+### sph-simd-unsigned-shift-20
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 20 of sph-simd-unsigned-shift, see above
+
+```diff
+- low = T32(low << 9);
++ low = T32((s32)((sph_u32)(low) << 9));
+```
+
+### sph-simd-unsigned-shift-21
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 21 of sph-simd-unsigned-shift, see above
+
+```diff
+- high = T32(high << 9) + (low >> 23);
++ high = T32((s32)((sph_u32)(high) << 9)) + (low >> 23);
+```
+
+### sph-simd-unsigned-shift-22
+
+Crates: simd
+
+File: `upstream/simd.c` (2 occurrence(s))
+
+part 22 of sph-simd-unsigned-shift, see above
+
+```diff
+- low += (ptr << 3) + n;
++ low += ((s32)((sph_u32)(ptr) << 3)) + n;
+```
+
+### sph-simd-unsigned-shift-23
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 23 of sph-simd-unsigned-shift, see above
+
+```diff
+- low = T32(low << 10);
++ low = T32((s32)((sph_u32)(low) << 10));
+```
+
+### sph-simd-unsigned-shift-24
+
+Crates: simd
+
+File: `upstream/simd.c` (1 occurrence(s))
+
+part 24 of sph-simd-unsigned-shift, see above
+
+```diff
+- high = T32(high << 10) + (low >> 22);
++ high = T32((s32)((sph_u32)(high) << 10)) + (low >> 22);
+```
+
+### sph-simd-unsigned-shift-25
+
+Crates: simd
+
+File: `upstream/simd.c` (2 occurrence(s))
+
+part 25 of sph-simd-unsigned-shift, see above
+
+```diff
+- sph_enc32le(d + (u << 2), sc->state[u]);
++ sph_enc32le(d + ((s32)((sph_u32)(u) << 2)), sc->state[u]);
+```
+
 ### simd-keep-allocations
 
 Crates: simd256, simd512
@@ -6168,6 +6519,32 @@ the one definition of the four field tables that gf.h now declares extern
 ```diff
 - static void gf_init_antilog_sf()
 + gf_t *gf_log_sf = 0; gf_t *gf_antilog_sf = 0; gf *gf_log = 0; gf *gf_antilog = 0; /* nextssl: see upstream.patches (initialised: a real definition even under -fcommon) */ static void gf_init_antilog_sf()
+```
+
+### dags-decoding-free-on-failure-1
+
+Crates: dags3, dags5
+
+File: `upstream/*/decoding.c` (1 occurrence(s))
+
+decoding_H returns -1 on a decoding failure without freeing what it allocated: the syndrome when it is zero, and ver, omega and pos when no error position is found (LeakSanitizer in decoding_H, CI run 48613292059, dags3, on decapsulation of a modified ciphertext). The patch frees them on those two exits (inside the if condition, so the return value and every other path are unchanged).
+
+```diff
+-     if (Syndrome->deg == -1)
++     if (Syndrome->deg == -1 && (poly_free(Syndrome), 1)) /* nextssl: free on failure */
+```
+
+### dags-decoding-free-on-failure-2
+
+Crates: dags3, dags5
+
+File: `upstream/*/decoding.c` (1 occurrence(s))
+
+part 2 of dags-decoding-free-on-failure, see above
+
+```diff
+-     if (pos->deg == -1)
++     if (pos->deg == -1 && (free(ver), poly_free(omega), poly_free(pos), 1)) /* nextssl: free on failure */
 ```
 
 ### zztohex-nul-room-pk
@@ -8456,6 +8833,32 @@ File: `upstream/*/dec.c` (1 occurrence(s))
 ```diff
 -                 Kset(allcandidates[*NumberOfAllCandidates], NewCandidate);
 +                 if (*NumberOfAllCandidates >= ((1<<(ErrorBasisDimension+1))+2)) { Kclear(NewCandidate); return 1; } Kset(allcandidates[*NumberOfAllCandidates], NewCandidate);
+```
+
+### edonk-dec-clear-on-failure-1
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/dec.c` (1 occurrence(s))
+
+crypto_kem_dec clears its GMP and field variables only before the successful return; the CorruptedCiphertextError and DecodingFailureError exits leak them (LeakSanitizer mp_init_size <- mpz_init2 <- randomOrthogonalBinMatrix <- crypto_kem_dec, CI run 48613292059, edonk128k16n80nu4l6, on decapsulation of a modified ciphertext). The patch runs the same clearing statements as the success path before both error returns; return values are unchanged.
+
+```diff
+-             return CorruptedCiphertextError;
++             { for(i=0; i<ProjectionDim; i++) Kclear(candidates[i]); for(i=0; i<(1<<(ErrorBasisDimension+1))+2; i++) Kclear(allcandidates[i]); Kclear(a); Kclear(b); Kclear(aasum); Kclear(bbsum); Kclear(aabbinv); for(i=0; i<ProjectionDim; i++) mpz_clear(HBottom[i]); for(i=0; i<ProjectionDim; i++) mpz_clear(ShortenedPermutation[i]); for(i = 0; i < ProjectionDim; i++) mpz_clear(HBottomTransposed[i]); for(i=0; i<ProjectionDim; i++) mpz_clear(HTop[i]); mpz_clear(temp); for(i=0; i<ProjectionDim; i++) mpz_clear(H[i]); for(i = 0; i<NrColumns; i++) mpz_clear(P[i]); return CorruptedCiphertextError; } /* nextssl: clear on failure */
+```
+
+### edonk-dec-clear-on-failure-2
+
+Crates: edonk128k08n72nu8l8, edonk128k16n80nu4l6, edonk128k16n80nu8l6, edonk128k32n96nu4l4, edonk128ref, edonk192k16n112nu4l8, edonk192k32n128nu4l6, edonk192k48n144nu4l4, edonk192ref
+
+File: `upstream/*/dec.c` (1 occurrence(s))
+
+part 2 of edonk-dec-clear-on-failure, see above
+
+```diff
+-     return DecodingFailureError;
++     { for(i=0; i<ProjectionDim; i++) Kclear(candidates[i]); for(i=0; i<(1<<(ErrorBasisDimension+1))+2; i++) Kclear(allcandidates[i]); Kclear(a); Kclear(b); Kclear(aasum); Kclear(bbsum); Kclear(aabbinv); for(i=0; i<ProjectionDim; i++) mpz_clear(HBottom[i]); for(i=0; i<ProjectionDim; i++) mpz_clear(ShortenedPermutation[i]); for(i = 0; i < ProjectionDim; i++) mpz_clear(HBottomTransposed[i]); for(i=0; i<ProjectionDim; i++) mpz_clear(HTop[i]); mpz_clear(temp); for(i=0; i<ProjectionDim; i++) mpz_clear(H[i]); for(i = 0; i<NrColumns; i++) mpz_clear(P[i]); return DecodingFailureError; } /* nextssl: clear on failure */
 ```
 
 ### edonk-occupied-bound
@@ -12525,6 +12928,19 @@ Windows is LLP64: `long` is 32 bits, so this 64-bit word code shifted/masked a 3
 ```diff
 - if(l < NTL_BITS_PER_LONG) res = res & ((1UL << l)-1UL);
 + if(l < NTL_BITS_PER_LONG) res = res & ((NEXTSSL_1UL << l)-NEXTSSL_1UL);
+```
+
+### ffi-vec-to-string-bound
+
+Crates: lake-i-r1, lake-ii-r1, lake-iii-r1, locker-i-r1, locker-ii-r1, locker-iii-r1, locker-iv-r1, locker-ix-r1, locker-v-r1, locker-vi-r1, locker-vii-r1, locker-viii-r1, ouroboros-r-128-r1, ouroboros-r-192-r1, ouroboros-r-256-r1, rqc-128-r2-2019, rqc-192-r2-2019, rqc-256-r2-2019
+
+File: `upstream/*/ffi/ffi_vec.cpp` (1 occurrence(s))
+
+ffi_vec_to_string ignores its size argument and writes deg(v)+1 field elements (deg(-1) of a zero vector becomes UINT_MAX), so a decapsulation whose recovered vector has a larger degree than the buffer overflows it (ASan stack-buffer-overflow in NTL BytesFromGF2X from ffi_vec_to_string in crypto_kem_dec, CI run 48613292059, locker-i/v/vi/vii/ix-r1). The patch writes at most size elements and none for the zero vector; for every vector that fits the buffer (all honest runs and the KATs) the bytes written are the same.
+
+```diff
+-   size = deg(v);
++   { long nsl_d = deg(v); if (nsl_d >= (long)size) nsl_d = (long)size - 1; if (nsl_d < 0) return; size = (unsigned int)nsl_d; } /* nextssl: bound */
 ```
 
 ### randombytes
@@ -22301,6 +22717,84 @@ decim_lfsr_clock shifts the LFSR left by one byte with memcpy(state, state+1, 16
 ```diff
 - memcpy(ctx->lfsr_state
 + memmove(ctx->lfsr_state
+```
+
+### decim-v1-process-bytes-bound-1
+
+Crates: decim-v1
+
+File: `upstream/*/decim.c` (1 occurrence(s))
+
+ECRYPT_process_bytes and ECRYPT_keystream_bytes loop while bytes_processed <= msglen (<= length), so they write one byte past the end of the output, and the buffer-refill path can write further (ASan heap-buffer-overflow in ECRYPT_process_bytes, CI run 48613292059, decim-v1). DECIM-128 and DECIM v2 use < here. The patch stops at the requested length and guards the refill writes; bytes 0..len-1 of the output are the same.
+
+```diff
+-   while(bytes_processed <= msglen)
++   while(bytes_processed < msglen)
+```
+
+### decim-v1-process-bytes-bound-2
+
+Crates: decim-v1
+
+File: `upstream/*/decim.c` (1 occurrence(s))
+
+part 2 of decim-v1-process-bytes-bound, see above
+
+```diff
+-     if((ctx->buffer_end==0) && (bytes_processed <= msglen)){
++     if((ctx->buffer_end==0) && (bytes_processed < msglen)){
+```
+
+### decim-v1-process-bytes-bound-3
+
+Crates: decim-v1
+
+File: `upstream/*/decim.c` (1 occurrence(s))
+
+part 3 of decim-v1-process-bytes-bound, see above
+
+```diff
+-           output[bytes_processed] = input[bytes_processed] ^ stream_byte;
++           if (bytes_processed < msglen) output[bytes_processed] = input[bytes_processed] ^ stream_byte; /* nextssl: bound */
+```
+
+### decim-v1-process-bytes-bound-4
+
+Crates: decim-v1
+
+File: `upstream/*/decim.c` (1 occurrence(s))
+
+part 4 of decim-v1-process-bytes-bound, see above
+
+```diff
+-   while(bytes_outputed <= length)
++   while(bytes_outputed < length)
+```
+
+### decim-v1-process-bytes-bound-5
+
+Crates: decim-v1
+
+File: `upstream/*/decim.c` (1 occurrence(s))
+
+part 5 of decim-v1-process-bytes-bound, see above
+
+```diff
+-     if((ctx->buffer_end==0) && (bytes_outputed <= length)){
++     if((ctx->buffer_end==0) && (bytes_outputed < length)){
+```
+
+### decim-v1-process-bytes-bound-6
+
+Crates: decim-v1
+
+File: `upstream/*/decim.c` (1 occurrence(s))
+
+part 6 of decim-v1-process-bytes-bound, see above
+
+```diff
+-           keystream[bytes_outputed] = stream_byte;
++           if (bytes_outputed < length) keystream[bytes_outputed] = stream_byte; /* nextssl: bound */
 ```
 
 ### decim-lfsr-shift-memmove

@@ -1649,3 +1649,18 @@ file: upstream/ref/dec.c
 count: 1
 find:                 Kset(allcandidates[*NumberOfAllCandidates], NewCandidate);
 replace:                 if (*NumberOfAllCandidates >= ((1<<(ErrorBasisDimension+1))+2)) { Kclear(NewCandidate); return 1; } Kset(allcandidates[*NumberOfAllCandidates], NewCandidate);
+patch: edonk-dec-clear-on-failure-1
+why: crypto_kem_dec clears its GMP and field variables only before the successful return; the CorruptedCiphertextError
+why: and DecodingFailureError exits leak them (LeakSanitizer mp_init_size <- mpz_init2 <- randomOrthogonalBinMatrix <-
+why: crypto_kem_dec, CI run 48613292059, edonk128k16n80nu4l6, on decapsulation of a modified ciphertext). The patch runs the
+why: same clearing statements as the success path before both error returns; return values are unchanged.
+file: upstream/ref/dec.c
+count: 1
+find:             return CorruptedCiphertextError;
+replace:             { for(i=0; i<ProjectionDim; i++) Kclear(candidates[i]); for(i=0; i<(1<<(ErrorBasisDimension+1))+2; i++) Kclear(allcandidates[i]); Kclear(a); Kclear(b); Kclear(aasum); Kclear(bbsum); Kclear(aabbinv); for(i=0; i<ProjectionDim; i++) mpz_clear(HBottom[i]); for(i=0; i<ProjectionDim; i++) mpz_clear(ShortenedPermutation[i]); for(i = 0; i < ProjectionDim; i++) mpz_clear(HBottomTransposed[i]); for(i=0; i<ProjectionDim; i++) mpz_clear(HTop[i]); mpz_clear(temp); for(i=0; i<ProjectionDim; i++) mpz_clear(H[i]); for(i = 0; i<NrColumns; i++) mpz_clear(P[i]); return CorruptedCiphertextError; } /* nextssl: clear on failure */
+patch: edonk-dec-clear-on-failure-2
+why: part 2 of edonk-dec-clear-on-failure, see above
+file: upstream/ref/dec.c
+count: 1
+find:     return DecodingFailureError;
+replace:     { for(i=0; i<ProjectionDim; i++) Kclear(candidates[i]); for(i=0; i<(1<<(ErrorBasisDimension+1))+2; i++) Kclear(allcandidates[i]); Kclear(a); Kclear(b); Kclear(aasum); Kclear(bbsum); Kclear(aabbinv); for(i=0; i<ProjectionDim; i++) mpz_clear(HBottom[i]); for(i=0; i<ProjectionDim; i++) mpz_clear(ShortenedPermutation[i]); for(i = 0; i < ProjectionDim; i++) mpz_clear(HBottomTransposed[i]); for(i=0; i<ProjectionDim; i++) mpz_clear(HTop[i]); mpz_clear(temp); for(i=0; i<ProjectionDim; i++) mpz_clear(H[i]); for(i = 0; i<NrColumns; i++) mpz_clear(P[i]); return DecodingFailureError; } /* nextssl: clear on failure */

@@ -7,3 +7,42 @@ file: upstream/src/decim.c
 count: 12
 find: memcpy(ctx->lfsr_state
 replace: memmove(ctx->lfsr_state
+patch: decim-v1-process-bytes-bound-1
+why: ECRYPT_process_bytes and ECRYPT_keystream_bytes loop while bytes_processed <= msglen (<= length), so they write one
+why: byte past the end of the output, and the buffer-refill path can write further (ASan heap-buffer-overflow in
+why: ECRYPT_process_bytes, CI run 48613292059, decim-v1). DECIM-128 and DECIM v2 use < here. The patch stops at the
+why: requested length and guards the refill writes; bytes 0..len-1 of the output are the same.
+file: upstream/src/decim.c
+count: 1
+find:   while(bytes_processed <= msglen)
+replace:   while(bytes_processed < msglen)
+patch: decim-v1-process-bytes-bound-2
+why: part 2 of decim-v1-process-bytes-bound, see above
+file: upstream/src/decim.c
+count: 1
+find:     if((ctx->buffer_end==0) && (bytes_processed <= msglen)){
+replace:     if((ctx->buffer_end==0) && (bytes_processed < msglen)){
+patch: decim-v1-process-bytes-bound-3
+why: part 3 of decim-v1-process-bytes-bound, see above
+file: upstream/src/decim.c
+count: 1
+find:           output[bytes_processed] = input[bytes_processed] ^ stream_byte;
+replace:           if (bytes_processed < msglen) output[bytes_processed] = input[bytes_processed] ^ stream_byte; /* nextssl: bound */
+patch: decim-v1-process-bytes-bound-4
+why: part 4 of decim-v1-process-bytes-bound, see above
+file: upstream/src/decim.c
+count: 1
+find:   while(bytes_outputed <= length)
+replace:   while(bytes_outputed < length)
+patch: decim-v1-process-bytes-bound-5
+why: part 5 of decim-v1-process-bytes-bound, see above
+file: upstream/src/decim.c
+count: 1
+find:     if((ctx->buffer_end==0) && (bytes_outputed <= length)){
+replace:     if((ctx->buffer_end==0) && (bytes_outputed < length)){
+patch: decim-v1-process-bytes-bound-6
+why: part 6 of decim-v1-process-bytes-bound, see above
+file: upstream/src/decim.c
+count: 1
+find:           keystream[bytes_outputed] = stream_byte;
+replace:           if (bytes_outputed < length) keystream[bytes_outputed] = stream_byte; /* nextssl: bound */

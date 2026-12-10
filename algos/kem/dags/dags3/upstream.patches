@@ -47,3 +47,18 @@ file: upstream/dags/gf.c
 count: 1
 find: static void gf_init_antilog_sf()
 replace: gf_t *gf_log_sf = 0; gf_t *gf_antilog_sf = 0; gf *gf_log = 0; gf *gf_antilog = 0; /* nextssl: see upstream.patches (initialised: a real definition even under -fcommon) */ static void gf_init_antilog_sf()
+patch: dags-decoding-free-on-failure-1
+why: decoding_H returns -1 on a decoding failure without freeing what it allocated: the syndrome when it is zero, and
+why: ver, omega and pos when no error position is found (LeakSanitizer in decoding_H, CI run 48613292059, dags3, on
+why: decapsulation of a modified ciphertext). The patch frees them on those two exits (inside the if condition, so the
+why: return value and every other path are unchanged).
+file: upstream/dags/decoding.c
+count: 1
+find:     if (Syndrome->deg == -1)
+replace:     if (Syndrome->deg == -1 && (poly_free(Syndrome), 1)) /* nextssl: free on failure */
+patch: dags-decoding-free-on-failure-2
+why: part 2 of dags-decoding-free-on-failure, see above
+file: upstream/dags/decoding.c
+count: 1
+find:     if (pos->deg == -1)
+replace:     if (pos->deg == -1 && (free(ver), poly_free(omega), poly_free(pos), 1)) /* nextssl: free on failure */

@@ -1,0 +1,154 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: sph-simd-unsigned-shift-1
+why: The SIMD FFT macros shift signed s32 intermediate values left (x << k), which is undefined for negative values
+why: (UBSan simd.c:1006 left shift of negative value -596 in compress_small, CI run 48613292059, simd). The patch shifts the
+why: 32-bit pattern as sph_u32 and converts it back to s32: the same two's-complement result every supported compiler
+why: produced, so the digest is unchanged. Shifts of non-negative indices and constants are left as they are.
+file: upstream/simd.c
+count: 1
+find: s32 a1 = x0 + (x2 << 4); \
+replace: s32 a1 = x0 + ((s32)((sph_u32)(x2) << 4)); \
+patch: sph-simd-unsigned-shift-2
+why: part 2 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: s32 a3 = x0 - (x2 << 4); \
+replace: s32 a3 = x0 - ((s32)((sph_u32)(x2) << 4)); \
+patch: sph-simd-unsigned-shift-3
+why: part 3 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: s32 b1 = REDS1((x1 << 2) + (x3 << 6)); \
+replace: s32 b1 = REDS1(((s32)((sph_u32)(x1) << 2)) + ((s32)((sph_u32)(x3) << 6))); \
+patch: sph-simd-unsigned-shift-4
+why: part 4 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: s32 b2 = (x1 << 4) - (x3 << 4); \
+replace: s32 b2 = ((s32)((sph_u32)(x1) << 4)) - ((s32)((sph_u32)(x3) << 4)); \
+patch: sph-simd-unsigned-shift-5
+why: part 5 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: s32 b3 = REDS1((x1 << 6) + (x3 << 2)); \
+replace: s32 b3 = REDS1(((s32)((sph_u32)(x1) << 6)) + ((s32)((sph_u32)(x3) << 2))); \
+patch: sph-simd-unsigned-shift-6
+why: part 6 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) +  1] = d1_1 + (d2_1 << 1); \
+replace: q[(rb) +  1] = d1_1 + ((s32)((sph_u32)(d2_1) << 1)); \
+patch: sph-simd-unsigned-shift-7
+why: part 7 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) +  2] = d1_2 + (d2_2 << 2); \
+replace: q[(rb) +  2] = d1_2 + ((s32)((sph_u32)(d2_2) << 2)); \
+patch: sph-simd-unsigned-shift-8
+why: part 8 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) +  3] = d1_3 + (d2_3 << 3); \
+replace: q[(rb) +  3] = d1_3 + ((s32)((sph_u32)(d2_3) << 3)); \
+patch: sph-simd-unsigned-shift-9
+why: part 9 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) +  4] = d1_4 + (d2_4 << 4); \
+replace: q[(rb) +  4] = d1_4 + ((s32)((sph_u32)(d2_4) << 4)); \
+patch: sph-simd-unsigned-shift-10
+why: part 10 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) +  5] = d1_5 + (d2_5 << 5); \
+replace: q[(rb) +  5] = d1_5 + ((s32)((sph_u32)(d2_5) << 5)); \
+patch: sph-simd-unsigned-shift-11
+why: part 11 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) +  6] = d1_6 + (d2_6 << 6); \
+replace: q[(rb) +  6] = d1_6 + ((s32)((sph_u32)(d2_6) << 6)); \
+patch: sph-simd-unsigned-shift-12
+why: part 12 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) +  7] = d1_7 + (d2_7 << 7); \
+replace: q[(rb) +  7] = d1_7 + ((s32)((sph_u32)(d2_7) << 7)); \
+patch: sph-simd-unsigned-shift-13
+why: part 13 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) +  9] = d1_1 - (d2_1 << 1); \
+replace: q[(rb) +  9] = d1_1 - ((s32)((sph_u32)(d2_1) << 1)); \
+patch: sph-simd-unsigned-shift-14
+why: part 14 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) + 10] = d1_2 - (d2_2 << 2); \
+replace: q[(rb) + 10] = d1_2 - ((s32)((sph_u32)(d2_2) << 2)); \
+patch: sph-simd-unsigned-shift-15
+why: part 15 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) + 11] = d1_3 - (d2_3 << 3); \
+replace: q[(rb) + 11] = d1_3 - ((s32)((sph_u32)(d2_3) << 3)); \
+patch: sph-simd-unsigned-shift-16
+why: part 16 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) + 12] = d1_4 - (d2_4 << 4); \
+replace: q[(rb) + 12] = d1_4 - ((s32)((sph_u32)(d2_4) << 4)); \
+patch: sph-simd-unsigned-shift-17
+why: part 17 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) + 13] = d1_5 - (d2_5 << 5); \
+replace: q[(rb) + 13] = d1_5 - ((s32)((sph_u32)(d2_5) << 5)); \
+patch: sph-simd-unsigned-shift-18
+why: part 18 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) + 14] = d1_6 - (d2_6 << 6); \
+replace: q[(rb) + 14] = d1_6 - ((s32)((sph_u32)(d2_6) << 6)); \
+patch: sph-simd-unsigned-shift-19
+why: part 19 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: q[(rb) + 15] = d1_7 - (d2_7 << 7); \
+replace: q[(rb) + 15] = d1_7 - ((s32)((sph_u32)(d2_7) << 7)); \
+patch: sph-simd-unsigned-shift-20
+why: part 20 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: low = T32(low << 9);
+replace: low = T32((s32)((sph_u32)(low) << 9));
+patch: sph-simd-unsigned-shift-21
+why: part 21 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: high = T32(high << 9) + (low >> 23);
+replace: high = T32((s32)((sph_u32)(high) << 9)) + (low >> 23);
+patch: sph-simd-unsigned-shift-22
+why: part 22 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 2
+find: low += (ptr << 3) + n;
+replace: low += ((s32)((sph_u32)(ptr) << 3)) + n;
+patch: sph-simd-unsigned-shift-23
+why: part 23 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: low = T32(low << 10);
+replace: low = T32((s32)((sph_u32)(low) << 10));
+patch: sph-simd-unsigned-shift-24
+why: part 24 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 1
+find: high = T32(high << 10) + (low >> 22);
+replace: high = T32((s32)((sph_u32)(high) << 10)) + (low >> 22);
+patch: sph-simd-unsigned-shift-25
+why: part 25 of sph-simd-unsigned-shift, see above
+file: upstream/simd.c
+count: 2
+find: sph_enc32le(d + (u << 2), sc->state[u]);
+replace: sph_enc32le(d + ((s32)((sph_u32)(u) << 2)), sc->state[u]);
