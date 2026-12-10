@@ -5,6 +5,8 @@ members = ["crates/*", "xtask", "algos/*/*/*"]
 exclude = ["fuzz", "third_party/mgm", "legacy", "algos/sign/eddsa/ed448ph/upstream", "algos/sign/fn-dsa/fn-dsa-512/upstream", "algos/stream/zuc/zuc-256/upstream", "algos/xof/turboshake/turboshake128/upstream"]
 
 [workspace.package]
+# Internal crate version, fixed: never bump it for a release (it is in every crate's build hash, so a bump
+# recompiles all 3400 crates). The release version is in crates/nextssl-ffi and crates/nextssl-wasm.
 version = "0.0.2"
 edition = "2021"
 license = "Apache-2.0"

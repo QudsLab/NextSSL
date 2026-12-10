@@ -1,7 +1,9 @@
 [package]
 name = "nextssl-ffi"
 description = "NextSSL C ABI (the only crate allowed unsafe)"
-version.workspace = true
+# Release version (tools/release_info.py). Only the shipped crates carry it, so a release bumps these and
+# nothing else recompiles; the other crates keep the fixed [workspace.package] version.
+version = "0.0.2"
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true

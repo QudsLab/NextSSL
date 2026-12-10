@@ -3,7 +3,7 @@
 
     python3 tools/release_info.py --check   exit 1 when release.toml or the Cargo.toml version is invalid (guard)
     python3 tools/release_info.py <key>     print one value:
-        version   Cargo.toml [workspace.package] version, e.g. 0.0.1
+        version   crates/nextssl-ffi/Cargo.toml [package] version (also in nextssl-wasm), e.g. 0.0.2
         tag       v<version>
         stage     pre-release | release
         label     text for the release title (may be empty)
@@ -26,11 +26,17 @@ def load():
     for k in ('label', 'note'):
         if not isinstance(cfg.get(k, ''), str):
             sys.exit(f'release.toml: {k} must be a string')
-    with open(os.path.join(ROOT, 'Cargo.toml'), 'rb') as f:
-        ws = tomllib.load(f).get('workspace', {}).get('package', {})
-    version = ws.get('version')
+    # The release version lives only in the shipped crates; [workspace.package] is a fixed internal version so a
+    # release does not recompile every crate (see Cargo.toml).
+    versions = {}
+    for crate in ('nextssl-ffi', 'nextssl-wasm'):
+        with open(os.path.join(ROOT, 'crates', crate, 'Cargo.toml'), 'rb') as f:
+            versions[crate] = tomllib.load(f).get('package', {}).get('version')
+    version = versions['nextssl-ffi']
     if not isinstance(version, str) or not re.fullmatch(r'\d+\.\d+\.\d+', version):
-        sys.exit(f'Cargo.toml [workspace.package] version must be X.Y.Z, got {version!r}')
+        sys.exit(f'crates/nextssl-ffi/Cargo.toml version must be X.Y.Z, got {version!r}')
+    if versions['nextssl-wasm'] != version:
+        sys.exit(f'crates/nextssl-wasm/Cargo.toml version {versions["nextssl-wasm"]!r} must equal nextssl-ffi {version!r}')
     return version, cfg
 
 

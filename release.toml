@@ -1,9 +1,9 @@
 # NextSSL release channel (owner decision 2026-11-27). tools/release_info.py reads it.
 #
-# The version is Cargo.toml's [workspace.package] version, set by hand and nowhere else; the tag is
+# The version is crates/nextssl-ffi/Cargo.toml's version (nextssl-wasm the same), set by hand; the tag is
 # v<version> (the commit is named in the release notes and BUILD_INFO.txt, not in the tag).
 # Publishing is manual (owner decision 2026-12-03, docs/RELEASING.md): a push only builds and tests. To publish, raise the
-# version in Cargo.toml, push, then run workflow `ci` by hand on main with publish = "yes"; it builds every platform and, after
+# version in crates/nextssl-ffi + nextssl-wasm, push, then run workflow `ci` by hand on main with publish = "yes"; it builds every platform and, after
 # every job passed, publishes one release v<version>.
 # Releases are public (no drafts).
 #

@@ -13,7 +13,9 @@ This file is hand-written (not generated).
 
 ## GitHub release (all platforms, one release `v<version>`)
 
-1. Set the version by hand in `Cargo.toml` (`[workspace.package] version`). It is the only place.
+1. Set the version by hand in `crates/nextssl-ffi/Cargo.toml` and `crates/nextssl-wasm/Cargo.toml` (`version`, the same in
+   both; the guard checks it). Never bump `[workspace.package] version` in the root `Cargo.toml`: it is a fixed internal
+   version in every crate's build hash, and a bump recompiles all crates on every platform.
    Channel, label and note live in `release.toml` (`stage = "release"` or `"pre-release"`).
 2. Push to `main`. Wait until `ci` is green on every job.
 3. GitHub -> Actions -> `ci` -> **Run workflow** -> branch `main` -> field `publish` = `yes` -> Run.

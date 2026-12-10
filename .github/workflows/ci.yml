@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: 'Type "yes" to publish a GitHub release for the Cargo.toml version (main only). Anything else only builds and tests.'
+        description: 'Type "yes" to publish a GitHub release for the nextssl-ffi Cargo.toml version (main only). Anything else only builds and tests.'
         required: false
         default: 'no'
       all_layers:
@@ -33,7 +33,7 @@ permissions:
 
 # Every push to main (owner decision 2026-11-24) builds, lints and tests every algorithm on every
 # platform. A version is published once (owner decision 2026-11-27, release.toml): when guard finds no
-# release v<version> for Cargo.toml's version, the run also builds every platform's release archive and,
+# release v<version> for nextssl-ffi's version, the run also builds every platform's release archive and,
 # when every job is green, publishes one release v<version> with all of them (no drafts, no
 # per-platform releases; owner decision 2026-11-27). Every other run only builds and tests.
 # Pull requests run the same checks without a release.
