@@ -54,44 +54,44 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/setup-go@v6
-        if: env.SKIP != '1'
+        if: ${{ !cancelled() && env.SKIP != '1' }}
         with:
           go-version: '1.23'
           cache: false
       - name: Go
-        if: env.SKIP != '1'
+        if: ${{ !cancelled() && env.SKIP != '1' }}
         working-directory: bindings/go
         run: |
-          go get github.com/ebitengine/purego@latest && go mod tidy
+          go get github.com/ebitengine/purego@v0.8.4 && go mod tidy
           cat go.mod go.sum
           go vet ./... && go test -count=1 -v ./...
       - uses: shivammathur/setup-php@v2
-        if: env.SKIP != '1'
+        if: ${{ !cancelled() && env.SKIP != '1' }}
         with:
           php-version: '8.3'
           extensions: ffi
           ini-values: ffi.enable=1
       - name: PHP
-        if: env.SKIP != '1'
+        if: ${{ !cancelled() && env.SKIP != '1' }}
         working-directory: bindings/php
         run: php -d ffi.enable=1 test.php
       - uses: actions/setup-dotnet@v5
-        if: env.SKIP != '1'
+        if: ${{ !cancelled() && env.SKIP != '1' }}
         with:
           dotnet-version: '8.0.x'
       - name: .NET
-        if: env.SKIP != '1'
+        if: ${{ !cancelled() && env.SKIP != '1' }}
         working-directory: bindings/dotnet
         run: |
           dotnet build -c Release NextSSL/NextSSL.csproj -warnaserror
           dotnet run -c Release --project Tests
           dotnet pack -c Release NextSSL/NextSSL.csproj -o "$RUNNER_TEMP/nupkg"
       - uses: actions/setup-python@v7
-        if: env.SKIP != '1'
+        if: ${{ !cancelled() && env.SKIP != '1' }}
         with:
           python-version: '3.12'
       - name: Python
-        if: env.SKIP != '1'
+        if: ${{ !cancelled() && env.SKIP != '1' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
