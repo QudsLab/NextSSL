@@ -7,3 +7,45 @@ file: upstream/ref/jhae_encryption.c
 count: 1
 find: m = mnext = 0x0;
 replace: free(padded); m = mnext = 0x0;
+patch: artemia-free-ad-padding-decryption-1
+why: jhae_decryption: the padded last associated-data block from padding_associated_data() (calloc) is never freed
+why: (LeakSanitizer, CI run 48429900381, artemia128v1/256v12). m still points into it for the first message
+why: block, so it is kept in a file-local pointer and freed where m and mnext are cleared at the end; outputs
+why: are unchanged.
+file: upstream/ref/jhae_decryption.c
+count: 1
+find:         padded = padding_associated_data(mnext, adlen % BLOCK_BYTE_SIZE, &k);
+replace:         padded = padding_associated_data(mnext, adlen % BLOCK_BYTE_SIZE, &k); nsl_ad_pad = padded;
+patch: artemia-free-ad-padding-decryption-2
+why: part 2 of artemia-free-ad-padding-decryption, see above
+file: upstream/ref/jhae_decryption.c
+count: 1
+find: #include <stdlib.h>
+replace: #include <stdlib.h><<NL>>static _Thread_local unsigned char *nsl_ad_pad; /* nextssl: AD padding block, freed at the end */
+patch: artemia-free-ad-padding-decryption-3
+why: part 3 of artemia-free-ad-padding-decryption, see above
+file: upstream/ref/jhae_decryption.c
+count: 1
+find:     free(tprim);
+replace:     free(tprim); free(nsl_ad_pad); nsl_ad_pad = 0;
+patch: artemia-free-ad-padding-encryption-1
+why: jhae_encryption: the padded last associated-data block from padding_associated_data() (calloc) is never freed
+why: (LeakSanitizer, CI run 48429900381, artemia128v1/256v12). m still points into it for the first message
+why: block, so it is kept in a file-local pointer and freed where m and mnext are cleared at the end; outputs
+why: are unchanged.
+file: upstream/ref/jhae_encryption.c
+count: 1
+find:         padded = padding_associated_data(mnext, adlen % BLOCK_BYTE_SIZE, &k);
+replace:         padded = padding_associated_data(mnext, adlen % BLOCK_BYTE_SIZE, &k); nsl_ad_pad = padded;
+patch: artemia-free-ad-padding-encryption-2
+why: part 2 of artemia-free-ad-padding-encryption, see above
+file: upstream/ref/jhae_encryption.c
+count: 1
+find: #include <stdlib.h>
+replace: #include <stdlib.h><<NL>>static _Thread_local unsigned char *nsl_ad_pad; /* nextssl: AD padding block, freed at the end */
+patch: artemia-free-ad-padding-encryption-3
+why: part 3 of artemia-free-ad-padding-encryption, see above
+file: upstream/ref/jhae_encryption.c
+count: 1
+find:     m = mnext = 0x0;
+replace:     free(nsl_ad_pad); nsl_ad_pad = 0; m = mnext = 0x0;

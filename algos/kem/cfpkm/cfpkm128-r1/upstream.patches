@@ -76,3 +76,13 @@ file: upstream/ref/src/kem.c
 count: 1
 find: kem_rec(ss, w, c);
 replace: kem_rec(ss, w, c); freealloc(f,M); free(f); free(sa); free(seed); free(b2); free(c); free(w);
+patch: cfpkm-polgen-out-not-malloced
+why: polgen() mallocs `long *out` and then uses the pointer variable itself as the random buffer
+why: (randombytes((unsigned char*)(&out), 4)), so the block is never used and leaks (LeakSanitizer in polgen,
+why: CI run 48429900381, cfpkm182-r1). The patch starts out at 0 instead of a heap address. Only the low 4 bytes
+why: of out are drawn; COFSIZE (4096 / 16384) divides 2^32, so cofval = out % COFSIZE depends only on those
+why: bytes and every coefficient is the same as before.
+file: upstream/ref/src/kem.c
+count: 1
+find: long *out=malloc(sizeof( long));
+replace: long *out=0; /* nextssl: was malloc(sizeof(long)), never used (the pointer itself holds the random bytes) and leaked */

@@ -1,0 +1,7 @@
+#!/bin/bash
+# C++ twin of tools/clang-ubsan-report (CXX of the ASan layer): same flag handling, compiled by clang++, without
+# the vptr check (see clang-ubsan-report). Renamed from clang++-ubsan-report so the CXX value changes: cargo
+# reruns a build script only when CXX changes, and the C library cache keys the compiler by path, size and
+# --version, so editing only clang-ubsan-report left every C++ crate on its cached vptr objects
+# (__ubsan_vptr_type_cache link errors in 16 crates, CI run 48429900381).
+NEXTSSL_UBSAN_CXX=1 exec "$(dirname "$0")/clang-ubsan-report" "$@"

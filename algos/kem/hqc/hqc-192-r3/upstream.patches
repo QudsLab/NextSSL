@@ -13,4 +13,4 @@ why: memcpy from the local value tmp; the bytes written are identical (little-en
 file: upstream/HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/gf2x.c
 count: 1
 find: res_64[0] = tmp;
-replace: memcpy(res_64, &tmp, sizeof(tmp));
+replace: memcpy((unsigned char *)(uintptr_t)res_64, &tmp, sizeof(tmp));

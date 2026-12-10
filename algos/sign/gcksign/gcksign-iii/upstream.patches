@@ -22,3 +22,30 @@ file: upstream/GCKSign-III/poly.c
 count: 1
 find: int64_t m = (in * (__int128_t)_MONT_QInvmodbeta);
 replace: int64_t m = (int64_t)((__uint128_t)in * (__uint128_t)(__int128_t)_MONT_QInvmodbeta);
+patch: gcksign-unpack-s-unsigned-shift-1
+why: unpack_s sign-extends 2-bit fields with ((int64_t)x << 56) >> 62; the left shift of a byte >= 128 by 56
+why: overflows int64_t, undefined behaviour (UBSan `left shift of 208 by 56 places`, pack.c:334, CI run
+why: 48429900381, gcksign-iii). The patch shifts left as uint64_t and converts back before the arithmetic right
+why: shift: the same bits on every two's-complement target, so the unpacked values are unchanged.
+file: upstream/GCKSign-III/pack.c
+count: 1
+find: out[i][4*j + 0] = ((((int64_t)tmpin[j]) << 56) >> 62);
+replace: out[i][4*j + 0] = (((int64_t)((uint64_t)tmpin[j] << 56)) >> 62);
+patch: gcksign-unpack-s-unsigned-shift-2
+why: part 2 of gcksign-unpack-s-unsigned-shift, see above
+file: upstream/GCKSign-III/pack.c
+count: 1
+find: out[i][4*j + 1] = ((((int64_t)tmpin[j]) << 58) >> 62);
+replace: out[i][4*j + 1] = (((int64_t)((uint64_t)tmpin[j] << 58)) >> 62);
+patch: gcksign-unpack-s-unsigned-shift-3
+why: part 3 of gcksign-unpack-s-unsigned-shift, see above
+file: upstream/GCKSign-III/pack.c
+count: 1
+find: out[i][4*j + 2] = ((((int64_t)tmpin[j]) << 60) >> 62);
+replace: out[i][4*j + 2] = (((int64_t)((uint64_t)tmpin[j] << 60)) >> 62);
+patch: gcksign-unpack-s-unsigned-shift-4
+why: part 4 of gcksign-unpack-s-unsigned-shift, see above
+file: upstream/GCKSign-III/pack.c
+count: 1
+find: out[i][4*j + 3] = ((((int64_t)tmpin[j]) << 62) >> 62);
+replace: out[i][4*j + 3] = (((int64_t)((uint64_t)tmpin[j] << 62)) >> 62);

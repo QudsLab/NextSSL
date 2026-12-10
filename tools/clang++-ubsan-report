@@ -1,3 +1,0 @@
-#!/bin/bash
-# C++ twin of tools/clang-ubsan-report (CXX of the ASan layer): same flag handling, compiled by clang++.
-NEXTSSL_UBSAN_CXX=1 exec "$(dirname "$0")/clang-ubsan-report" "$@"

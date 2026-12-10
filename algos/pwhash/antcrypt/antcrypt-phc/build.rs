@@ -405,9 +405,9 @@ fn parse_patches(spec: &str) -> Vec<Patch> {
             } else if let Some(v) = line.strip_prefix("count: ") {
                 p.count = v.parse().expect("count is a number");
             } else if let Some(v) = line.strip_prefix("find: ") {
-                p.find = v.to_string();
+                p.find = v.replace("<<NL>>", "\n");
             } else if let Some(v) = line.strip_prefix("replace: ") {
-                p.replace = v.to_string();
+                p.replace = v.replace("<<NL>>", "\n");
             }
         }
     }

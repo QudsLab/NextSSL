@@ -27,3 +27,17 @@ file: upstream/src/kem.c
 count: 1
 find: memset(temp, 0, l);
 replace: memset(temp, 0, l + 1);
+patch: ding-r1-delete-signal-1
+why: crypto_kem_enc and crypto_kem_dec allocate `signal` with new[] and never delete it (LeakSanitizer,
+why: CI run 48429900381, ding-key-exchange-r1). The patch deletes it next to sk_j / sk_i, after its last use;
+why: outputs are unchanged.
+file: upstream/src/kem.c
+count: 1
+find: 	delete [] sk_j;
+replace: 	delete [] sk_j; delete [] signal;
+patch: ding-r1-delete-signal-2
+why: part 2 of ding-r1-delete-signal, see above
+file: upstream/src/kem.c
+count: 1
+find: 	delete [] sk_i;
+replace: 	delete [] sk_i; delete [] signal;

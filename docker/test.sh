@@ -84,7 +84,7 @@ if [ "${NEXTSSL_ASAN:-0}" = "1" ]; then
   # Each test runs in its own process (tools/testrun.py), so a sanitizer abort fails only that test.
   NEXTSSL_C_SANITIZE=1 \
   CC="$PWD/tools/clang-ubsan-report" \
-  CXX="$PWD/tools/clang++-ubsan-report" \
+  CXX="$PWD/tools/clang++-ubsan-novptr" \
   RUSTFLAGS="-Zsanitizer=address" \
   ASAN_OPTIONS="detect_leaks=1:abort_on_error=0:halt_on_error=0:handle_sigill=1:symbolize=1" \
   UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=0" \

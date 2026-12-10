@@ -7,7 +7,7 @@ why: compared are the same as before (low 32 bits of the masked value).
 file: upstream/additional/sampling.c
 count: 1
 find: (*rand_pos) &= mask;
-replace: uint32_t rp_; memcpy(&rp_, rand_pos, sizeof(rp_)); rp_ &= mask; memcpy(rand_pos, &rp_, sizeof(rp_));
+replace: uint32_t rp_; memcpy(&rp_, (const unsigned char *)(uintptr_t)rand_pos, sizeof(rp_)); rp_ &= mask; memcpy((unsigned char *)(uintptr_t)rand_pos, &rp_, sizeof(rp_));
 patch: bike-rand-pos-unaligned-2
 why: part 2 of bike-rand-pos-unaligned, see above
 file: upstream/additional/sampling.c

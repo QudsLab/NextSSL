@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1452 distinct, in 906 crates)
+## 1. Patches (1467 distinct, in 906 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -409,6 +409,84 @@ LeakSanitizer: jhae_encrypt allocates the padded last block with padding_message
 ```diff
 - m = mnext = 0x0;
 + free(padded); m = mnext = 0x0;
+```
+
+### artemia-free-ad-padding-decryption-1
+
+Crates: artemia128v1, artemia128v12, artemia256v1, artemia256v12
+
+File: `upstream/*/jhae_decryption.c` (1 occurrence(s))
+
+jhae_decryption: the padded last associated-data block from padding_associated_data() (calloc) is never freed (LeakSanitizer, CI run 48429900381, artemia128v1/256v12). m still points into it for the first message block, so it is kept in a file-local pointer and freed where m and mnext are cleared at the end; outputs are unchanged.
+
+```diff
+-         padded = padding_associated_data(mnext, adlen % BLOCK_BYTE_SIZE, &k);
++         padded = padding_associated_data(mnext, adlen % BLOCK_BYTE_SIZE, &k); nsl_ad_pad = padded;
+```
+
+### artemia-free-ad-padding-decryption-2
+
+Crates: artemia128v1, artemia128v12, artemia256v1, artemia256v12
+
+File: `upstream/*/jhae_decryption.c` (1 occurrence(s))
+
+part 2 of artemia-free-ad-padding-decryption, see above
+
+```diff
+- #include <stdlib.h>
++ #include <stdlib.h><<NL>>static _Thread_local unsigned char *nsl_ad_pad; /* nextssl: AD padding block, freed at the end */
+```
+
+### artemia-free-ad-padding-decryption-3
+
+Crates: artemia128v1, artemia128v12, artemia256v1, artemia256v12
+
+File: `upstream/*/jhae_decryption.c` (1 occurrence(s))
+
+part 3 of artemia-free-ad-padding-decryption, see above
+
+```diff
+-     free(tprim);
++     free(tprim); free(nsl_ad_pad); nsl_ad_pad = 0;
+```
+
+### artemia-free-ad-padding-encryption-1
+
+Crates: artemia128v1, artemia128v12, artemia256v1, artemia256v12
+
+File: `upstream/*/jhae_encryption.c` (1 occurrence(s))
+
+jhae_encryption: the padded last associated-data block from padding_associated_data() (calloc) is never freed (LeakSanitizer, CI run 48429900381, artemia128v1/256v12). m still points into it for the first message block, so it is kept in a file-local pointer and freed where m and mnext are cleared at the end; outputs are unchanged.
+
+```diff
+-         padded = padding_associated_data(mnext, adlen % BLOCK_BYTE_SIZE, &k);
++         padded = padding_associated_data(mnext, adlen % BLOCK_BYTE_SIZE, &k); nsl_ad_pad = padded;
+```
+
+### artemia-free-ad-padding-encryption-2
+
+Crates: artemia128v1, artemia128v12, artemia256v1, artemia256v12
+
+File: `upstream/*/jhae_encryption.c` (1 occurrence(s))
+
+part 2 of artemia-free-ad-padding-encryption, see above
+
+```diff
+- #include <stdlib.h>
++ #include <stdlib.h><<NL>>static _Thread_local unsigned char *nsl_ad_pad; /* nextssl: AD padding block, freed at the end */
+```
+
+### artemia-free-ad-padding-encryption-3
+
+Crates: artemia128v1, artemia128v12, artemia256v1, artemia256v12
+
+File: `upstream/*/jhae_encryption.c` (1 occurrence(s))
+
+part 3 of artemia-free-ad-padding-encryption, see above
+
+```diff
+-     m = mnext = 0x0;
++     free(nsl_ad_pad); nsl_ad_pad = 0; m = mnext = 0x0;
 ```
 
 ### avalanche-no-unistd
@@ -4451,7 +4529,7 @@ get_rand_mod_len loads and stores through `uint32_t *rand_pos`, which callers po
 
 ```diff
 - (*rand_pos) &= mask;
-+ uint32_t rp_; memcpy(&rp_, rand_pos, sizeof(rp_)); rp_ &= mask; memcpy(rand_pos, &rp_, sizeof(rp_));
++ uint32_t rp_; memcpy(&rp_, (const unsigned char *)(uintptr_t)rand_pos, sizeof(rp_)); rp_ &= mask; memcpy((unsigned char *)(uintptr_t)rand_pos, &rp_, sizeof(rp_));
 ```
 
 ### bike-rand-pos-unaligned-2
@@ -4620,7 +4698,7 @@ get_rand_mod_len loads and stores through `uint32_t *rand_pos`, which callers po
 
 ```diff
 - (*rand_pos) &= mask;
-+ uint32_t rp_; memcpy(&rp_, rand_pos, sizeof(rp_)); rp_ &= mask; memcpy(rand_pos, &rp_, sizeof(rp_));
++ uint32_t rp_; memcpy(&rp_, (const unsigned char *)(uintptr_t)rand_pos, sizeof(rp_)); rp_ &= mask; memcpy((unsigned char *)(uintptr_t)rand_pos, &rp_, sizeof(rp_));
 ```
 
 ### bike-rand-pos-unaligned-2
@@ -4805,6 +4883,19 @@ part 3 of cfpkm-free-kem-buffers, see above
 + kem_rec(ss, w, c); freealloc(f,M); free(f); free(sa); free(seed); free(b2); free(c); free(w);
 ```
 
+### cfpkm-polgen-out-not-malloced
+
+Crates: cfpkm128-r1, cfpkm182-r1
+
+File: `upstream/*/src/kem.c` (1 occurrence(s))
+
+polgen() mallocs `long *out` and then uses the pointer variable itself as the random buffer (randombytes((unsigned char*)(&out), 4)), so the block is never used and leaks (LeakSanitizer in polgen, CI run 48429900381, cfpkm182-r1). The patch starts out at 0 instead of a heap address. Only the low 4 bytes of out are drawn; COFSIZE (4096 / 16384) divides 2^32, so cofval = out % COFSIZE depends only on those bytes and every coefficient is the same as before.
+
+```diff
+- long *out=malloc(sizeof( long));
++ long *out=0; /* nextssl: was malloc(sizeof(long)), never used (the pointer itself holds the random bytes) and leaked */
+```
+
 ### stray-percent
 
 Crates: dags3
@@ -4959,6 +5050,32 @@ part 2 of uchar2zzp-nul-room, see above
 ```diff
 - memset(temp, 0, l);
 + memset(temp, 0, l + 1);
+```
+
+### ding-r1-delete-signal-1
+
+Crates: ding-key-exchange-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+crypto_kem_enc and crypto_kem_dec allocate `signal` with new[] and never delete it (LeakSanitizer, CI run 48429900381, ding-key-exchange-r1). The patch deletes it next to sk_j / sk_i, after its last use; outputs are unchanged.
+
+```diff
+- 	delete [] sk_j;
++ 	delete [] sk_j; delete [] signal;
+```
+
+### ding-r1-delete-signal-2
+
+Crates: ding-key-exchange-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+part 2 of ding-r1-delete-signal, see above
+
+```diff
+- 	delete [] sk_i;
++ 	delete [] sk_i; delete [] signal;
 ```
 
 ### mpfq-h-1
@@ -10301,7 +10418,7 @@ The sparse-dense multiplication walks `uint16_t *res_16` over the output in step
 
 ```diff
 - res_64[0] = tmp;
-+ memcpy(res_64, &tmp, sizeof(tmp));
++ memcpy((unsigned char *)(uintptr_t)res_64, &tmp, sizeof(tmp));
 ```
 
 ### hqc-v5-no-immintrin-hqc
@@ -10379,7 +10496,7 @@ The sparse-dense multiplication walks `uint16_t *res_16` over the output in step
 
 ```diff
 - res_64[0] = tmp;
-+ memcpy(res_64, &tmp, sizeof(tmp));
++ memcpy((unsigned char *)(uintptr_t)res_64, &tmp, sizeof(tmp));
 ```
 
 ### nist-randombytes
@@ -10405,7 +10522,7 @@ The sparse-dense multiplication walks `uint16_t *res_16` over the output in step
 
 ```diff
 - res_64[0] = tmp;
-+ memcpy(res_64, &tmp, sizeof(tmp));
++ memcpy((unsigned char *)(uintptr_t)res_64, &tmp, sizeof(tmp));
 ```
 
 ### hqc-rmrs-align-globals
@@ -13268,6 +13385,32 @@ ROTR(X,N) shifts left by 32-N; phs_upd_state calls it with N = i % 32, so N = 0 
 + #define ROTR(X,N)  (((X) >> ((N) & 31)) | ((X) << ((32-(N)) & 31)))
 ```
 
+### antcrypt-float-to-u32-defined-1
+
+Crates: antcrypt-phc
+
+File: `upstream/phc.h` (1 occurrence(s))
+
+F07..F15 convert a double that can be negative or above 2^32 straight to uint32_t: undefined behaviour (UBSan `-1.84315e+09 is outside the range of representable values of type 'unsigned int'`, phc.c:36, CI run 48429900381). nsl_d2u32 converts through int64_t, which is what x86-64 compilers emit for this cast (cvttsd2si into a 64-bit register, low 32 bits kept), so results on x86-64 are unchanged; values outside the int64_t range (or NaN) give 0, the low 32 bits of x86's 0x8000000000000000 result.
+
+```diff
+- 	/* floating point operations */
++ 	/* floating point operations */<<NL>>	static inline uint32_t nsl_d2u32(double v) { return (v > -9223372036854775808.0 && v < 9223372036854775808.0) ? (uint32_t)(int64_t)v : 0u; }
+```
+
+### antcrypt-float-to-u32-defined-2
+
+Crates: antcrypt-phc
+
+File: `upstream/phc.h` (9 occurrence(s))
+
+part 2 of antcrypt-float-to-u32-defined, see above
+
+```diff
+- ( (uint32_t) (
++ ( nsl_d2u32 (
+```
+
 ### zero-extract
 
 Crates: catfish
@@ -14176,6 +14319,58 @@ UBSan: mont_ivt multiplies two signed __int128 values whose product overflows (s
 ```diff
 - int64_t m = (in * (__int128_t)_MONT_QInvmodbeta);
 + int64_t m = (int64_t)((__uint128_t)in * (__uint128_t)(__int128_t)_MONT_QInvmodbeta);
+```
+
+### gcksign-unpack-s-unsigned-shift-1
+
+Crates: gcksign-ii, gcksign-iii, gcksign-v
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+unpack_s sign-extends 2-bit fields with ((int64_t)x << 56) >> 62; the left shift of a byte >= 128 by 56 overflows int64_t, undefined behaviour (UBSan `left shift of 208 by 56 places`, pack.c:334, CI run 48429900381, gcksign-iii). The patch shifts left as uint64_t and converts back before the arithmetic right shift: the same bits on every two's-complement target, so the unpacked values are unchanged.
+
+```diff
+- out[i][4*j + 0] = ((((int64_t)tmpin[j]) << 56) >> 62);
++ out[i][4*j + 0] = (((int64_t)((uint64_t)tmpin[j] << 56)) >> 62);
+```
+
+### gcksign-unpack-s-unsigned-shift-2
+
+Crates: gcksign-ii, gcksign-iii, gcksign-v
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+part 2 of gcksign-unpack-s-unsigned-shift, see above
+
+```diff
+- out[i][4*j + 1] = ((((int64_t)tmpin[j]) << 58) >> 62);
++ out[i][4*j + 1] = (((int64_t)((uint64_t)tmpin[j] << 58)) >> 62);
+```
+
+### gcksign-unpack-s-unsigned-shift-3
+
+Crates: gcksign-ii, gcksign-iii, gcksign-v
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+part 3 of gcksign-unpack-s-unsigned-shift, see above
+
+```diff
+- out[i][4*j + 2] = ((((int64_t)tmpin[j]) << 60) >> 62);
++ out[i][4*j + 2] = (((int64_t)((uint64_t)tmpin[j] << 60)) >> 62);
+```
+
+### gcksign-unpack-s-unsigned-shift-4
+
+Crates: gcksign-ii, gcksign-iii, gcksign-v
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+part 4 of gcksign-unpack-s-unsigned-shift, see above
+
+```diff
+- out[i][4*j + 3] = ((((int64_t)tmpin[j]) << 62) >> 62);
++ out[i][4*j + 3] = (((int64_t)((uint64_t)tmpin[j] << 62)) >> 62);
 ```
 
 ### llp64-1

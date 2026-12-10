@@ -8,3 +8,19 @@ file: upstream/phc.h
 count: 1
 find: #define ROTR(X,N)  (((X) >> (N)) | ((X) << (32-(N))))
 replace: #define ROTR(X,N)  (((X) >> ((N) & 31)) | ((X) << ((32-(N)) & 31)))
+patch: antcrypt-float-to-u32-defined-1
+why: F07..F15 convert a double that can be negative or above 2^32 straight to uint32_t: undefined behaviour
+why: (UBSan `-1.84315e+09 is outside the range of representable values of type 'unsigned int'`, phc.c:36,
+why: CI run 48429900381). nsl_d2u32 converts through int64_t, which is what x86-64 compilers emit for this
+why: cast (cvttsd2si into a 64-bit register, low 32 bits kept), so results on x86-64 are unchanged; values
+why: outside the int64_t range (or NaN) give 0, the low 32 bits of x86's 0x8000000000000000 result.
+file: upstream/phc.h
+count: 1
+find: 	/* floating point operations */
+replace: 	/* floating point operations */<<NL>>	static inline uint32_t nsl_d2u32(double v) { return (v > -9223372036854775808.0 && v < 9223372036854775808.0) ? (uint32_t)(int64_t)v : 0u; }
+patch: antcrypt-float-to-u32-defined-2
+why: part 2 of antcrypt-float-to-u32-defined, see above
+file: upstream/phc.h
+count: 9
+find: ( (uint32_t) (
+replace: ( nsl_d2u32 (
