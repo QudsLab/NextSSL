@@ -1,6 +1,7 @@
 <div align="center">
   <img src="assets/nextssl_logo.svg" width="140" alt="NextSSL logo" />
   <h1>NextSSL</h1>
+  <p><i>Next Superset Security Library</i></p>
   <p><b>An open, programmable archive of cryptographic algorithms, post-quantum first.</b></p>
   <p>
     <a href="https://github.com/QudsLab/NextSSL/actions/workflows/ci.yml"><img src="https://github.com/QudsLab/NextSSL/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>

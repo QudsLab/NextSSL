@@ -5,7 +5,7 @@ members = ["crates/*", "xtask", "algos/*/*/*"]
 exclude = ["fuzz", "third_party/mgm", "legacy", "algos/sign/eddsa/ed448ph/upstream", "algos/sign/fn-dsa/fn-dsa-512/upstream", "algos/stream/zuc/zuc-256/upstream", "algos/xof/turboshake/turboshake128/upstream"]
 
 [workspace.package]
-version = "0.0.1"
+version = "0.0.2"
 edition = "2021"
 license = "Apache-2.0"
 rust-version = "1.81"

@@ -800,3 +800,65 @@ jobs:
           # The platform jobs' checksum files are not part of the release; ci_release.sh writes one SHA256SUMS.
           rm -f dist/SHA256SUMS*
           bash tools/ci_release.sh final
+
+  # Language packages of the same release, after the GitHub release exists. Both publish with OIDC trusted
+  # publishing (no token in the repo): PyPI project settings and the JSR package settings name this workflow
+  # (ci.yml) and environment `release` (docs/REGISTRY_SETUP.md). A version already on the registry is skipped.
+  publish-pypi:
+    name: publish / PyPI
+    needs: [guard, release]
+    if: needs.guard.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: release-*
+          path: dist
+          merge-multiple: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Build and check
+        run: |
+          python tools/pypi_pkg.py dist
+          python -m pip install --upgrade build twine
+          python -m build --outdir pypi-dist packaging/pypi/nextssl
+          python -m twine check --strict pypi-dist/*
+          python -m pip install pypi-dist/*.whl
+          # the wheel downloads this release's linux-x64 library from the GitHub release and checks its SHA-256
+          cd "$RUNNER_TEMP" && python -c "import nextssl; print(nextssl.__version__, nextssl.hash('sha3-256', b'abc').hex(), len(nextssl.algorithms()))"
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: pypi-dist
+          skip-existing: true
+
+  publish-jsr:
+    name: publish / JSR
+    needs: [guard, release]
+    if: needs.guard.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-wasm
+          path: dist
+      - name: Assemble
+        run: python3 tools/jsr_pkg.py dist jsr-out
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Publish
+        working-directory: jsr-out
+        run: npx --yes jsr publish --allow-dirty
