@@ -11,3 +11,12 @@ file: upstream/ref/sampler.c
 count: 1
 find: ret = *((U32*)(randomness + (*idx >> 3)));
 replace: memcpy(&ret, randomness + (*idx >> 3), sizeof ret);
+patch: lotus-unpack-sign-extend-unsigned
+why: The sign extension in the unpack routines computes (0 - (x >> 5)) << 6 in int, a left shift of -1:
+why: undefined behaviour (UBSan `left shift of negative value -1`, pack.c:130, CI run 48437355847, lotus192). With 0u the
+why: subtraction and shift are unsigned; the result is masked with & 0x1fff (or the field width) as before, so
+why: the same low bits are kept and the unpacked values are unchanged.
+file: upstream/ref/pack.c
+count: 8
+find: (((0 - (
+replace: (((0u - (

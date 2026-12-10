@@ -17,3 +17,11 @@ file: upstream/Maraca/reference.c
 count: 1
 find:       return;
 replace:       return SUCCESS;
+patch: maraca-rotate-by-zero
+why: The output rotation shifts a 64-bit word right by 64 - shift[i], which is 64 when shift[i] is 0 (UBSan
+why: reference.c:140, CI run 48437355847, maraca-224/1024-sha3r1). The patch masks both counts with 63: a rotation by 0
+why: returns the word, and every other count is unchanged.
+file: upstream/Maraca/reference.c
+count: 1
+find: y[i] = (y[i] << shift[i]) | (y[i] >> (64-shift[i]));
+replace: y[i] = (y[i] << (shift[i] & 63)) | (y[i] >> ((64-shift[i]) & 63));

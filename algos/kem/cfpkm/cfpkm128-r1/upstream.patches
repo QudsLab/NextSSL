@@ -84,5 +84,5 @@ why: of out are drawn; COFSIZE (4096 / 16384) divides 2^32, so cofval = out % CO
 why: bytes and every coefficient is the same as before.
 file: upstream/ref/src/kem.c
 count: 1
-find: long *out=malloc(sizeof( long));
-replace: long *out=0; /* nextssl: was malloc(sizeof(long)), never used (the pointer itself holds the random bytes) and leaked */
+find: long long *out=malloc(sizeof( long long));
+replace: long long *out=0; /* nextssl: was malloc(sizeof(long long)), never used (the pointer itself holds the random bytes) and leaked */

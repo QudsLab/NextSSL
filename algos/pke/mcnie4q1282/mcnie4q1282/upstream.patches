@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: mcnie-bin-vec-flag-unsigned
+why: `flag = 1 << 31` shifts into the sign bit of int (UBSan bin_vec.c:204, CI run 48437355847, mcnie3q1281/1921/2562).
+why: The constant is made uint32_t; flag is uint32_t, so the value stored is the same 0x80000000.
+file: upstream/ref/bin_vec.c
+count: 1
+find: 	flag = 1 << 31;
+replace: 	flag = (uint32_t)1 << 31;

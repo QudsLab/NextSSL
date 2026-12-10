@@ -1,0 +1,15 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: hs1siv-read-le-unaligned-1
+why: read32le / read64le dereference uint32_t / uint64_t pointers into byte buffers at any offset (UBSan encrypt.c:120
+why: `load of misaligned address`, CI run 48437355847, hs1-siv). The patch loads the same bytes with memcpy through a byte
+why: pointer; the value read is unchanged.
+file: upstream/hs1sivv1/encrypt.c
+count: 1
+find: static uint32_t read32le(uint32_t *p) { return (le()?*p:swap32(*p)); }
+replace: static uint32_t read32le(uint32_t *p) { uint32_t v_; memcpy(&v_, (const unsigned char *)(uintptr_t)p, sizeof v_); return (le()?v_:swap32(v_)); }
+patch: hs1siv-read-le-unaligned-2
+why: part 2 of hs1siv-read-le-unaligned, see above
+file: upstream/hs1sivv1/encrypt.c
+count: 1
+find: static uint64_t read64le(uint64_t *p) { return (le()?*p:swap64(*p)); }
+replace: static uint64_t read64le(uint64_t *p) { uint64_t v_; memcpy(&v_, (const unsigned char *)(uintptr_t)p, sizeof v_); return (le()?v_:swap64(v_)); }

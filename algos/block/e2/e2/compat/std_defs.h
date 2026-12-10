@@ -13,8 +13,8 @@ typedef int8_t   s1byte;
 typedef int16_t  s2byte;
 typedef int32_t  s4byte;
 
-#define rotr(x, n) (((x) >> ((int)(n))) | ((x) << (32 - (int)(n))))
-#define rotl(x, n) (((x) << ((int)(n))) | ((x) >> (32 - (int)(n))))
+#define rotr(x, n) (((u4byte)(x) >> ((int)(n))) | ((u4byte)(x) << (32 - (int)(n)))) /* u4byte: an int argument (e2 v_0) overflowed */
+#define rotl(x, n) (((u4byte)(x) << ((int)(n))) | ((u4byte)(x) >> (32 - (int)(n))))
 #define byte(x, n) ((u1byte)((x) >> (8 * (n))))
 #define bswap(x)   ((rotl((x), 8) & 0x00ff00ff) | (rotr((x), 8) & 0xff00ff00))
 

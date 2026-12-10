@@ -82,3 +82,11 @@ file: upstream/ref/decrypt.c
 count: 1
 find:   i = decode(c,e);
 replace:   i = decode(c,e); if (i != NB_ERRORS) { sk_free(); return -1; } /* nextssl: see upstream.patches */
+patch: mceliece-pke-decode-free-u
+why: decode() overwrites u (from poly_eeaux) with poly_mul(sigma, R) without freeing it (LeakSanitizer in
+why: poly_alloc <- poly_eeaux <- decode, CI run 48437355847, mceliece-pke). The patch frees the old u first; u is not read
+why: between, so the decoded error positions are unchanged.
+file: upstream/ref/decrypt.c
+count: 1
+find:   u = poly_mul(sigma,R);
+replace:   poly_free(u); u = poly_mul(sigma,R);

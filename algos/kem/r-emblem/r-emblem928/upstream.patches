@@ -5,3 +5,16 @@ file: upstream/ref/kem.c
 count: 1
 find: #include <immintrin.h>
 replace: /* nextssl: unused x86 include removed */
+patch: emblem-sha256-free-tmp-1
+why: SHA256_INT and SHA256_OS calloc the byte copy M_tmp and never free it (LeakSanitizer in crypto_kem_dec,
+why: CI run 48437355847, emblem-r1). The patch frees it after the hash; the digests are unchanged.
+file: upstream/ref/kem.c
+count: 1
+find: 	_OS_to_BINT (Digest, D_tmp, 8);
+replace: 	_OS_to_BINT (Digest, D_tmp, 8); free(M_tmp);
+patch: emblem-sha256-free-tmp-2
+why: part 2 of emblem-sha256-free-tmp, see above
+file: upstream/ref/kem.c
+count: 1
+find: 	SHA256(M_tmp, MLen, Digest);
+replace: 	SHA256(M_tmp, MLen, Digest); free(M_tmp);

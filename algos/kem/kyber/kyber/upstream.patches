@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: kyber-r1-montgomery-qinv-unsigned
+why: montgomery_reduce computes u = a*QINV in int, which overflows (UBSan reduce.c:21, `-574041 * 62209`, CI run 48437355847,
+why: kyber). Only the low 16 bits are kept (u is int16_t); the patch multiplies as uint32_t, whose low 16 bits
+why: are the same, so u and the reduction result are unchanged.
+file: upstream/kyber512/reduce.c
+count: 1
+find:   u = a*QINV;
+replace:   u = (int16_t)((uint32_t)a*(uint32_t)QINV);

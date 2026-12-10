@@ -5,3 +5,11 @@ file: upstream/ref/lac_param.h
 count: 1
 find: #define LAC128
 replace: #define LAC192
+patch: lac-cpu-to-be32-unsigned
+why: cpu_to_be32 shifts the int32_t x left by 24 and 8: undefined for negative x (UBSan bch.c:75, CI run 48437355847, lac-lac).
+why: The patch byte-swaps through uint32_t; the right shifts were masked to one byte each, so every byte of
+why: the result is the same as before.
+file: upstream/ref/bch.c
+count: 1
+find: 	return (x<<24)|((x<<8)&0xff0000)|((x>>8)&0xff00)|((x>>24)&0xff);
+replace: 	return (int32_t)((((uint32_t)x)<<24)|((((uint32_t)x)<<8)&0xff0000)|((((uint32_t)x)>>8)&0xff00)|((((uint32_t)x)>>24)&0xff));

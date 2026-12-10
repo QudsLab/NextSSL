@@ -116,3 +116,17 @@ file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/
 count: 1
 find: mat_element(A, col, i, j) = -mat_element(A, col, i, j);
 replace: mat_element(A, col, i, j) = (int32_t)(0u - (uint32_t)mat_element(A, col, i, j));
+patch: hufu-open-free-on-reject-1
+why: crypto_sign_open returns 1 / -1 on a rejected signature without freeing A_hat_u8, B, u, signature0 and
+why: signature (LeakSanitizer, CI run 48437355847, hufu). The patch frees them on both reject paths; the return values are
+why: unchanged.
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/sign.c
+count: 1
+find: 			return 1; 
+replace: 			{ free(B); free(u); free(signature0); free(signature); free(A_hat_u8); return 1; }
+patch: hufu-open-free-on-reject-2
+why: part 2 of hufu-open-free-on-reject, see above
+file: upstream/HuFu-noKATs/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/sign.c
+count: 1
+find: 		return -1; 
+replace: 		{ free(B); free(u); free(signature0); free(signature); free(A_hat_u8); return -1; }

@@ -29,3 +29,12 @@ file: upstream/ref/controlbits.c
 count: 1
 find: (A[x+1]<<16)
 replace: (int32)((uint32_t)A[x+1]<<16)
+patch: mceliece-controlbits-unsigned-shift-20
+why: controlbits.c shifts the int32 A[x] left by 20 (A = (p^{-1}<<20)+(p<<10)+c): values above 2^11 overflow
+why: int32, undefined behaviour (UBSan `left shift of 65609 by 20 places`, controlbits.c:68, CI run 48437355847,
+why: mceliece348864pc/pcf, 460896pc/pcf). The patch shifts as uint32_t and converts back: the same bits, so
+why: the sort input and the control bits are unchanged (same as the earlier mceliece-controlbits records).
+file: upstream/ref/controlbits.c
+count: 1
+find: A[x] = (A[x]<<20)|B[x];
+replace: A[x] = (int32)(((uint32_t)A[x]<<20)|(uint32_t)B[x]);

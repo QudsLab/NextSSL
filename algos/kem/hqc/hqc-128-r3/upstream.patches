@@ -14,3 +14,12 @@ file: upstream/HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-128/sr
 count: 1
 find: res_64[0] = tmp;
 replace: memcpy((unsigned char *)(uintptr_t)res_64, &tmp, sizeof(tmp));
+patch: hqc-r3-gf-inverse-zero
+why: gf_inverse(0) reads exp[PARAM_GF_MUL_ORDER - log[0]] = exp[-1], out of bounds (UBSan gf.c:97, CI run 48437355847,
+why: hqc-256-r3; the Reed-Solomon decoder calls it with zero). 0 has no inverse; later HQC versions compute the
+why: inverse as a power, which gives 0 for 0. The patch returns 0 for 0 without a branch (the index is masked to
+why: a valid one and the result masked to 0); every nonzero input gives the same value as before.
+file: upstream/HQC/hqc-submission_2020-10-14/Reference_Implementation/hqc-128/src/gf.c
+count: 1
+find: 	return exp[PARAM_GF_MUL_ORDER - log[a]];
+replace: 	uint16_t nz_ = (uint16_t)-(uint16_t)(a != 0); return exp[(uint16_t)(PARAM_GF_MUL_ORDER - log[a]) & nz_] & nz_;

@@ -47,5 +47,5 @@ patch: artemia-free-ad-padding-encryption-3
 why: part 3 of artemia-free-ad-padding-encryption, see above
 file: upstream/ref/jhae_encryption.c
 count: 1
-find:     m = mnext = 0x0;
-replace:     free(nsl_ad_pad); nsl_ad_pad = 0; m = mnext = 0x0;
+find: free(padded); m = mnext = 0x0;
+replace: free(padded); free(nsl_ad_pad); nsl_ad_pad = 0; m = mnext = 0x0;

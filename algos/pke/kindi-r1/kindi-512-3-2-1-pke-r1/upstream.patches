@@ -13,3 +13,17 @@ file: upstream/encrypt/KINDI-512-3-2-1/core.c
 count: 1
 find: 	memcpy(message_out, message_padded, index);
 replace: 	if (index < 0) *mlen = ~0ULL; else memcpy(message_out, message_padded, index); /* nextssl: see upstream.patches */
+patch: kindi-poly-encode-unsigned-shift-1
+why: poly_tobytes_bitlen shifts int64_t coefficients that can be negative (UBSan poly_encode.c:40 `left shift of
+why: negative value -8189`, CI run 48437355847, kindi-256-5-2-2-pke-r1). The patch shifts them as uint64_t; the result is
+why: stored into an unsigned char, so the low 8 bits, and the encoding, are unchanged.
+file: upstream/encrypt/KINDI-512-3-2-1/poly_encode.c
+count: 1
+find: b[i] = p[4 * i + 0] | (p[4 * i + 1] << 2) | (p[4 * i + 2] << 4)  | (p[4 * i + 3] << 6);
+replace: b[i] = (uint64_t)p[4 * i + 0] | ((uint64_t)p[4 * i + 1] << 2) | ((uint64_t)p[4 * i + 2] << 4)  | ((uint64_t)p[4 * i + 3] << 6);
+patch: kindi-poly-encode-unsigned-shift-2
+why: part 2 of kindi-poly-encode-unsigned-shift, see above
+file: upstream/encrypt/KINDI-512-3-2-1/poly_encode.c
+count: 1
+find: b[i] = p[2 * i + 0] | (p[2 * i + 1] << 4);
+replace: b[i] = (uint64_t)p[2 * i + 0] | ((uint64_t)p[2 * i + 1] << 4);

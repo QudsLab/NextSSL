@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1467 distinct, in 906 crates)
+## 1. Patches (1500 distinct, in 939 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -485,8 +485,8 @@ File: `upstream/*/jhae_encryption.c` (1 occurrence(s))
 part 3 of artemia-free-ad-padding-encryption, see above
 
 ```diff
--     m = mnext = 0x0;
-+     free(nsl_ad_pad); nsl_ad_pad = 0; m = mnext = 0x0;
+- free(padded); m = mnext = 0x0;
++ free(padded); free(nsl_ad_pad); nsl_ad_pad = 0; m = mnext = 0x0;
 ```
 
 ### avalanche-no-unistd
@@ -747,6 +747,32 @@ aes_enc_blk returns aes_bad without encrypting unless bit 0 of n_blk is set (Gla
 ```diff
 - 	rd_context.n_blk = RD_RKEYS * RD_BYTES ;
 + 	rd_context.n_blk = RD_BYTES | 1 ;
+```
+
+### hs1siv-read-le-unaligned-1
+
+Crates: hs1-siv, hs1sivhiv2, hs1sivlov1, hs1sivlov2, hs1sivv2
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+read32le / read64le dereference uint32_t / uint64_t pointers into byte buffers at any offset (UBSan encrypt.c:120 `load of misaligned address`, CI run 48437355847, hs1-siv). The patch loads the same bytes with memcpy through a byte pointer; the value read is unchanged.
+
+```diff
+- static uint32_t read32le(uint32_t *p) { return (le()?*p:swap32(*p)); }
++ static uint32_t read32le(uint32_t *p) { uint32_t v_; memcpy(&v_, (const unsigned char *)(uintptr_t)p, sizeof v_); return (le()?v_:swap32(v_)); }
+```
+
+### hs1siv-read-le-unaligned-2
+
+Crates: hs1-siv, hs1sivhiv2, hs1sivlov1, hs1sivlov2, hs1sivv2
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 2 of hs1siv-read-le-unaligned, see above
+
+```diff
+- static uint64_t read64le(uint64_t *p) { return (le()?*p:swap64(*p)); }
++ static uint64_t read64le(uint64_t *p) { uint64_t v_; memcpy(&v_, (const unsigned char *)(uintptr_t)p, sizeof v_); return (le()?v_:swap64(v_)); }
 ```
 
 ### hs1-siv-hi-read32le
@@ -4025,6 +4051,19 @@ Update() ends one path with a bare `return;` in a function returning HashReturn 
 +       return SUCCESS;
 ```
 
+### maraca-rotate-by-zero
+
+Crates: maraca-1024-sha3r1, maraca-224-sha3r1, maraca-256-sha3r1, maraca-384-sha3r1, maraca-512-sha3r1
+
+File: `upstream/*/reference.c` (1 occurrence(s))
+
+The output rotation shifts a 64-bit word right by 64 - shift[i], which is 64 when shift[i] is 0 (UBSan reference.c:140, CI run 48437355847, maraca-224/1024-sha3r1). The patch masks both counts with 63: a rotation by 0 returns the word, and every other count is unchanged.
+
+```diff
+- y[i] = (y[i] << shift[i]) | (y[i] >> (64-shift[i]));
++ y[i] = (y[i] << (shift[i] & 63)) | (y[i] >> ((64-shift[i]) & 63));
+```
+
 ### mcssha3-update-no-overread
 
 Crates: mcssha3-224-sha3r1, mcssha3-256-sha3r1, mcssha3-384-sha3r1, mcssha3-512-sha3r1
@@ -4892,8 +4931,8 @@ File: `upstream/*/src/kem.c` (1 occurrence(s))
 polgen() mallocs `long *out` and then uses the pointer variable itself as the random buffer (randombytes((unsigned char*)(&out), 4)), so the block is never used and leaks (LeakSanitizer in polgen, CI run 48429900381, cfpkm182-r1). The patch starts out at 0 instead of a heap address. Only the low 4 bytes of out are drawn; COFSIZE (4096 / 16384) divides 2^32, so cofval = out % COFSIZE depends only on those bytes and every coefficient is the same as before.
 
 ```diff
-- long *out=malloc(sizeof( long));
-+ long *out=0; /* nextssl: was malloc(sizeof(long)), never used (the pointer itself holds the random bytes) and leaked */
+- long long *out=malloc(sizeof( long long));
++ long long *out=0; /* nextssl: was malloc(sizeof(long long)), never used (the pointer itself holds the random bytes) and leaked */
 ```
 
 ### stray-percent
@@ -10291,6 +10330,32 @@ The NIST DRBG state is a global: two threads in crypto_kem_enc / crypto_kem_dec 
 + _Thread_local AES256_CTR_DRBG_struct  DRBG_ctx; /* nextssl: per thread, see docs/UPSTREAM_CHANGES.md */
 ```
 
+### emblem-sha256-free-tmp-1
+
+Crates: emblem-r1, r-emblem-r1, r-emblem1056, r-emblem928
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+SHA256_INT and SHA256_OS calloc the byte copy M_tmp and never free it (LeakSanitizer in crypto_kem_dec, CI run 48437355847, emblem-r1). The patch frees it after the hash; the digests are unchanged.
+
+```diff
+- 	_OS_to_BINT (Digest, D_tmp, 8);
++ 	_OS_to_BINT (Digest, D_tmp, 8); free(M_tmp);
+```
+
+### emblem-sha256-free-tmp-2
+
+Crates: emblem-r1, r-emblem-r1, r-emblem1056, r-emblem928
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+part 2 of emblem-sha256-free-tmp, see above
+
+```diff
+- 	SHA256(M_tmp, MLen, Digest);
++ 	SHA256(M_tmp, MLen, Digest); free(M_tmp);
+```
+
 ### r-emblem-dec-return-ret-init
 
 Crates: r-emblem-r1
@@ -10421,6 +10486,19 @@ The sparse-dense multiplication walks `uint16_t *res_16` over the output in step
 + memcpy((unsigned char *)(uintptr_t)res_64, &tmp, sizeof(tmp));
 ```
 
+### hqc-r3-gf-inverse-zero
+
+Crates: hqc-128-r3
+
+File: `upstream/*/hqc-submission_2020-10-14/Reference_Implementation/hqc-128/src/gf.c` (1 occurrence(s))
+
+gf_inverse(0) reads exp[PARAM_GF_MUL_ORDER - log[0]] = exp[-1], out of bounds (UBSan gf.c:97, CI run 48437355847, hqc-256-r3; the Reed-Solomon decoder calls it with zero). 0 has no inverse; later HQC versions compute the inverse as a power, which gives 0 for 0. The patch returns 0 for 0 without a branch (the index is masked to a valid one and the result masked to 0); every nonzero input gives the same value as before.
+
+```diff
+- 	return exp[PARAM_GF_MUL_ORDER - log[a]];
++ 	uint16_t nz_ = (uint16_t)-(uint16_t)(a != 0); return exp[(uint16_t)(PARAM_GF_MUL_ORDER - log[a]) & nz_] & nz_;
+```
+
 ### hqc-v5-no-immintrin-hqc
 
 Crates: hqc-128-v5, hqc-192-v5, hqc-256-v5
@@ -10499,6 +10577,19 @@ The sparse-dense multiplication walks `uint16_t *res_16` over the output in step
 + memcpy((unsigned char *)(uintptr_t)res_64, &tmp, sizeof(tmp));
 ```
 
+### hqc-r3-gf-inverse-zero
+
+Crates: hqc-192-r3
+
+File: `upstream/*/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/gf.c` (1 occurrence(s))
+
+gf_inverse(0) reads exp[PARAM_GF_MUL_ORDER - log[0]] = exp[-1], out of bounds (UBSan gf.c:97, CI run 48437355847, hqc-256-r3; the Reed-Solomon decoder calls it with zero). 0 has no inverse; later HQC versions compute the inverse as a power, which gives 0 for 0. The patch returns 0 for 0 without a branch (the index is masked to a valid one and the result masked to 0); every nonzero input gives the same value as before.
+
+```diff
+- 	return exp[PARAM_GF_MUL_ORDER - log[a]];
++ 	uint16_t nz_ = (uint16_t)-(uint16_t)(a != 0); return exp[(uint16_t)(PARAM_GF_MUL_ORDER - log[a]) & nz_] & nz_;
+```
+
 ### nist-randombytes
 
 Crates: hqc-256-r3
@@ -10523,6 +10614,19 @@ The sparse-dense multiplication walks `uint16_t *res_16` over the output in step
 ```diff
 - res_64[0] = tmp;
 + memcpy((unsigned char *)(uintptr_t)res_64, &tmp, sizeof(tmp));
+```
+
+### hqc-r3-gf-inverse-zero
+
+Crates: hqc-256-r3
+
+File: `upstream/*/hqc-submission_2020-10-14/Reference_Implementation/hqc-256/src/gf.c` (1 occurrence(s))
+
+gf_inverse(0) reads exp[PARAM_GF_MUL_ORDER - log[0]] = exp[-1], out of bounds (UBSan gf.c:97, CI run 48437355847, hqc-256-r3; the Reed-Solomon decoder calls it with zero). 0 has no inverse; later HQC versions compute the inverse as a power, which gives 0 for 0. The patch returns 0 for 0 without a branch (the index is masked to a valid one and the result masked to 0); every nonzero input gives the same value as before.
+
+```diff
+- 	return exp[PARAM_GF_MUL_ORDER - log[a]];
++ 	uint16_t nz_ = (uint16_t)-(uint16_t)(a != 0); return exp[(uint16_t)(PARAM_GF_MUL_ORDER - log[a]) & nz_] & nz_;
 ```
 
 ### hqc-rmrs-align-globals
@@ -10876,6 +10980,45 @@ A uint8_t promoted to int and shifted left by 31 overflows (undefined). The uint
 + (uint32_t)v[j + i * 32] << (31 - j);
 ```
 
+### hqc-r1-rotate-shift-count-2
+
+Crates: hqc1281, hqc1921, hqc2561, hqc2562, hqc2563
+
+File: `upstream/*/vector.c` (1 occurrence(s))
+
+vector.c shifts a uint32_t by PARAM_N - i, past 31 for most i (UB; the earlier record of this crate fixed the other count). x86, where the KATs were made, uses the count mod 32; the patch writes that (& 31), so x86 results are unchanged (CI run 48437355847, hqc1922).
+
+```diff
+- o[i] += v[0] >> (PARAM_N - i);
++ o[i] += v[0] >> ((PARAM_N - i) & 31);
+```
+
+### hqc-r1-rotate-shift-count-1
+
+Crates: hqc1922
+
+File: `upstream/*/vector.c` (1 occurrence(s))
+
+The rotation in vector.c shifts a uint32_t by 32 - i + (PARAM_N % 32) and by PARAM_N - i, which go negative or past 31 for most i (UBSan vector.c:193 `shift exponent -46657 is negative`, CI run 48437355847, hqc1922). x86, the platform the KATs were made on, uses the count mod 32; the patch writes that (& 31), so x86 results are unchanged and every target now computes the same value.
+
+```diff
+- o[i] += v[0] >> (32 - i + (PARAM_N % 32));
++ o[i] += v[0] >> ((32 - i + (PARAM_N % 32)) & 31);
+```
+
+### hqc-r1-rotate-shift-count-2
+
+Crates: hqc1922
+
+File: `upstream/*/vector.c` (1 occurrence(s))
+
+part 2 of hqc-r1-rotate-shift-count, see above
+
+```diff
+- o[i] += v[0] >> (PARAM_N - i);
++ o[i] += v[0] >> ((PARAM_N - i) & 31);
+```
+
 ### nist-randombytes
 
 Crates: kcl-akcn-mlwe
@@ -11030,6 +11173,71 @@ part 2 of okcn-sec-ss-pack-room, see above
 ```diff
 - pack_key(ss, Key1);
 + { unsigned char ss_pk[(SEC_SIGNIFICANT_BITS + SEC_PADDING_OF_SIGNIFICANT_BITS)/8 * UNIT_BYTES_IN_KEY]; unsigned int ss_i; pack_key(ss_pk, Key1); for (ss_i = 0; ss_i < SEC_SIGNIFICANT_BITS/8; ss_i++) ss[ss_i] = ss_pk[ss_i]; for (ss_i = 0; ss_i < sizeof ss_pk; ss_i++) ss_pk[ss_i] = 0; }
+```
+
+### kindi-poly-encode-unsigned-shift-1
+
+Crates: kindi256342, kindi256522, kindi512222, kindi512241, kindi512321
+
+File: `upstream/*/poly_encode.c` (1 occurrence(s))
+
+poly_tobytes_bitlen shifts int64_t coefficients that can be negative (UBSan poly_encode.c:40 `left shift of negative value -8189`, CI run 48437355847, kindi-256-5-2-2-pke-r1). The patch shifts them as uint64_t; the result is stored into an unsigned char, so the low 8 bits, and the encoding, are unchanged.
+
+```diff
+- b[i] = p[4 * i + 0] | (p[4 * i + 1] << 2) | (p[4 * i + 2] << 4)  | (p[4 * i + 3] << 6);
++ b[i] = (uint64_t)p[4 * i + 0] | ((uint64_t)p[4 * i + 1] << 2) | ((uint64_t)p[4 * i + 2] << 4)  | ((uint64_t)p[4 * i + 3] << 6);
+```
+
+### kindi-poly-encode-unsigned-shift-2
+
+Crates: kindi256342, kindi256522, kindi512222, kindi512241, kindi512321
+
+File: `upstream/*/poly_encode.c` (1 occurrence(s))
+
+part 2 of kindi-poly-encode-unsigned-shift, see above
+
+```diff
+- b[i] = p[2 * i + 0] | (p[2 * i + 1] << 4);
++ b[i] = (uint64_t)p[2 * i + 0] | ((uint64_t)p[2 * i + 1] << 4);
+```
+
+### kyber-r1-montgomery-qinv-unsigned
+
+Crates: kyber, kyber1024, kyber512, kyber768, kyber90s1024, kyber90s512, kyber90s768
+
+File: `upstream/*/reduce.c` (1 occurrence(s))
+
+montgomery_reduce computes u = a*QINV in int, which overflows (UBSan reduce.c:21, `-574041 * 62209`, CI run 48437355847, kyber). Only the low 16 bits are kept (u is int16_t); the patch multiplies as uint32_t, whose low 16 bits are the same, so u and the reduction result are unchanged.
+
+```diff
+-   u = a*QINV;
++   u = (int16_t)((uint32_t)a*(uint32_t)QINV);
+```
+
+### lac-cpu-to-be32-unsigned
+
+Crates: lac-lac
+
+File: `upstream/*/LAC/Reference_Implementation/bch.c` (1 occurrence(s))
+
+cpu_to_be32 shifts the int32_t x left by 24 and 8: undefined for negative x (UBSan bch.c:75, CI run 48437355847, lac-lac). The patch byte-swaps through uint32_t; the right shifts were masked to one byte each, so every byte of the result is the same as before.
+
+```diff
+- 	return (x<<24)|((x<<8)&0xff0000)|((x>>8)&0xff00)|((x>>24)&0xff);
++ 	return (int32_t)((((uint32_t)x)<<24)|((((uint32_t)x)<<8)&0xff0000)|((((uint32_t)x)>>8)&0xff00)|((((uint32_t)x)>>24)&0xff));
+```
+
+### lac-cpu-to-be32-unsigned
+
+Crates: lac128, lac192, lac256
+
+File: `upstream/*/bch.c` (1 occurrence(s))
+
+cpu_to_be32 shifts the int32_t x left by 24 and 8: undefined for negative x (UBSan bch.c:75, CI run 48437355847, lac-lac). The patch byte-swaps through uint32_t; the right shifts were masked to one byte each, so every byte of the result is the same as before.
+
+```diff
+- 	return (x<<24)|((x<<8)&0xff0000)|((x>>8)&0xff00)|((x>>24)&0xff);
++ 	return (int32_t)((((uint32_t)x)<<24)|((((uint32_t)x)<<8)&0xff0000)|((((uint32_t)x)>>8)&0xff00)|((((uint32_t)x)>>24)&0xff));
 ```
 
 ### lac-select-192
@@ -11188,6 +11396,19 @@ same out-of-bounds read as dfr-gt-bound, in the second comparison (secondidx may
 + if( firstidx < DV*M && secondidx < DV*M && LSparse_loc[i][firstidx] < rotated_column[secondidx] ){ /* nextssl: bound check */
 ```
 
+### lepton-left-one-unsigned
+
+Crates: lepton
+
+File: `upstream/*/Reference_Implementation/poly.h` (1 occurrence(s))
+
+LEFT_ONE(n) shifts the int mask (1<<n)-1 left by 32-n into the sign bit (UBSan poly.c:80, CI run 48437355847, lepton). The patch shifts it as uint32_t; the mask is ANDed into uint32_t words, so the value is the same.
+
+```diff
+- #define LEFT_ONE(n)   (RIGHT_ONE(n)<<(32-n))
++ #define LEFT_ONE(n)   ((uint32_t)RIGHT_ONE(n)<<(32-n))
+```
+
 ### lotus-sampler-unaligned-u32
 
 Crates: lotus128, lotus192, lotus256
@@ -11199,6 +11420,19 @@ csprng_sample_byte reads the randomness pool through a (U32*) cast at a byte off
 ```diff
 - ret = *((U32*)(randomness + (*idx >> 3)));
 + memcpy(&ret, randomness + (*idx >> 3), sizeof(ret));
+```
+
+### lotus-unpack-sign-extend-unsigned
+
+Crates: lotus128, lotus128-pke, lotus192, lotus192-pke, lotus256, lotus256-pke
+
+File: `upstream/*/pack.c` (8 occurrence(s))
+
+The sign extension in the unpack routines computes (0 - (x >> 5)) << 6 in int, a left shift of -1: undefined behaviour (UBSan `left shift of negative value -1`, pack.c:130, CI run 48437355847, lotus192). With 0u the subtraction and shift are unsigned; the result is masked with & 0x1fff (or the field width) as before, so the same low bits are kept and the unpacked values are unchanged.
+
+```diff
+- (((0 - (
++ (((0u - (
 ```
 
 ### mceliece-controlbits-unsigned-shift-1
@@ -11251,6 +11485,19 @@ Second site of mceliece-controlbits-unsigned-shift: `B[x+1] = (A[x+1]<<16)|Fx1;`
 ```diff
 - (A[x+1]<<16)
 + (int32)((uint32_t)A[x+1]<<16)
+```
+
+### mceliece-controlbits-unsigned-shift-20
+
+Crates: mceliece348864pc, mceliece348864pcf, mceliece460896pc, mceliece460896pcf, mceliece6688128pc, mceliece6688128pcf, mceliece6960119pc, mceliece6960119pcf, mceliece8192128pc, mceliece8192128pcf
+
+File: `upstream/*/controlbits.c` (1 occurrence(s))
+
+controlbits.c shifts the int32 A[x] left by 20 (A = (p^{-1}<<20)+(p<<10)+c): values above 2^11 overflow int32, undefined behaviour (UBSan `left shift of 65609 by 20 places`, controlbits.c:68, CI run 48437355847, mceliece348864pc/pcf, 460896pc/pcf). The patch shifts as uint32_t and converts back: the same bits, so the sort input and the control bits are unchanged (same as the earlier mceliece-controlbits records).
+
+```diff
+- A[x] = (A[x]<<20)|B[x];
++ A[x] = (int32)(((uint32_t)A[x]<<20)|(uint32_t)B[x]);
 ```
 
 ### ntru-r2-rejection-hash-input
@@ -12995,6 +13242,32 @@ File: `upstream/*/KINDI-256-3-4-2/core.c` (1 occurrence(s))
 + 	if (index < 0) *mlen = ~0ULL; else memcpy(message_out, message_padded, index); /* nextssl: see upstream.patches */
 ```
 
+### kindi-poly-encode-unsigned-shift-1
+
+Crates: kindi-256-3-4-2-pke-r1
+
+File: `upstream/*/KINDI-256-3-4-2/poly_encode.c` (1 occurrence(s))
+
+poly_tobytes_bitlen shifts int64_t coefficients that can be negative (UBSan poly_encode.c:40 `left shift of negative value -8189`, CI run 48437355847, kindi-256-5-2-2-pke-r1). The patch shifts them as uint64_t; the result is stored into an unsigned char, so the low 8 bits, and the encoding, are unchanged.
+
+```diff
+- b[i] = p[4 * i + 0] | (p[4 * i + 1] << 2) | (p[4 * i + 2] << 4)  | (p[4 * i + 3] << 6);
++ b[i] = (uint64_t)p[4 * i + 0] | ((uint64_t)p[4 * i + 1] << 2) | ((uint64_t)p[4 * i + 2] << 4)  | ((uint64_t)p[4 * i + 3] << 6);
+```
+
+### kindi-poly-encode-unsigned-shift-2
+
+Crates: kindi-256-3-4-2-pke-r1
+
+File: `upstream/*/KINDI-256-3-4-2/poly_encode.c` (1 occurrence(s))
+
+part 2 of kindi-poly-encode-unsigned-shift, see above
+
+```diff
+- b[i] = p[2 * i + 0] | (p[2 * i + 1] << 4);
++ b[i] = (uint64_t)p[2 * i + 0] | ((uint64_t)p[2 * i + 1] << 4);
+```
+
 ### kindi-decrypt-marker-bound
 
 Crates: kindi-256-5-2-2-pke-r1
@@ -13019,6 +13292,32 @@ File: `upstream/*/KINDI-256-5-2-2/core.c` (1 occurrence(s))
 ```diff
 - 	memcpy(message_out, message_padded, index);
 + 	if (index < 0) *mlen = ~0ULL; else memcpy(message_out, message_padded, index); /* nextssl: see upstream.patches */
+```
+
+### kindi-poly-encode-unsigned-shift-1
+
+Crates: kindi-256-5-2-2-pke-r1
+
+File: `upstream/*/KINDI-256-5-2-2/poly_encode.c` (1 occurrence(s))
+
+poly_tobytes_bitlen shifts int64_t coefficients that can be negative (UBSan poly_encode.c:40 `left shift of negative value -8189`, CI run 48437355847, kindi-256-5-2-2-pke-r1). The patch shifts them as uint64_t; the result is stored into an unsigned char, so the low 8 bits, and the encoding, are unchanged.
+
+```diff
+- b[i] = p[4 * i + 0] | (p[4 * i + 1] << 2) | (p[4 * i + 2] << 4)  | (p[4 * i + 3] << 6);
++ b[i] = (uint64_t)p[4 * i + 0] | ((uint64_t)p[4 * i + 1] << 2) | ((uint64_t)p[4 * i + 2] << 4)  | ((uint64_t)p[4 * i + 3] << 6);
+```
+
+### kindi-poly-encode-unsigned-shift-2
+
+Crates: kindi-256-5-2-2-pke-r1
+
+File: `upstream/*/KINDI-256-5-2-2/poly_encode.c` (1 occurrence(s))
+
+part 2 of kindi-poly-encode-unsigned-shift, see above
+
+```diff
+- b[i] = p[2 * i + 0] | (p[2 * i + 1] << 4);
++ b[i] = (uint64_t)p[2 * i + 0] | ((uint64_t)p[2 * i + 1] << 4);
 ```
 
 ### kindi-decrypt-marker-bound
@@ -13047,6 +13346,32 @@ File: `upstream/*/KINDI-512-2-2-2/core.c` (1 occurrence(s))
 + 	if (index < 0) *mlen = ~0ULL; else memcpy(message_out, message_padded, index); /* nextssl: see upstream.patches */
 ```
 
+### kindi-poly-encode-unsigned-shift-1
+
+Crates: kindi-512-2-2-2-pke-r1
+
+File: `upstream/*/KINDI-512-2-2-2/poly_encode.c` (1 occurrence(s))
+
+poly_tobytes_bitlen shifts int64_t coefficients that can be negative (UBSan poly_encode.c:40 `left shift of negative value -8189`, CI run 48437355847, kindi-256-5-2-2-pke-r1). The patch shifts them as uint64_t; the result is stored into an unsigned char, so the low 8 bits, and the encoding, are unchanged.
+
+```diff
+- b[i] = p[4 * i + 0] | (p[4 * i + 1] << 2) | (p[4 * i + 2] << 4)  | (p[4 * i + 3] << 6);
++ b[i] = (uint64_t)p[4 * i + 0] | ((uint64_t)p[4 * i + 1] << 2) | ((uint64_t)p[4 * i + 2] << 4)  | ((uint64_t)p[4 * i + 3] << 6);
+```
+
+### kindi-poly-encode-unsigned-shift-2
+
+Crates: kindi-512-2-2-2-pke-r1
+
+File: `upstream/*/KINDI-512-2-2-2/poly_encode.c` (1 occurrence(s))
+
+part 2 of kindi-poly-encode-unsigned-shift, see above
+
+```diff
+- b[i] = p[2 * i + 0] | (p[2 * i + 1] << 4);
++ b[i] = (uint64_t)p[2 * i + 0] | ((uint64_t)p[2 * i + 1] << 4);
+```
+
 ### kindi-decrypt-marker-bound
 
 Crates: kindi-512-2-4-1-pke-r1
@@ -13073,6 +13398,32 @@ File: `upstream/*/KINDI-512-2-4-1/core.c` (1 occurrence(s))
 + 	if (index < 0) *mlen = ~0ULL; else memcpy(message_out, message_padded, index); /* nextssl: see upstream.patches */
 ```
 
+### kindi-poly-encode-unsigned-shift-1
+
+Crates: kindi-512-2-4-1-pke-r1
+
+File: `upstream/*/KINDI-512-2-4-1/poly_encode.c` (1 occurrence(s))
+
+poly_tobytes_bitlen shifts int64_t coefficients that can be negative (UBSan poly_encode.c:40 `left shift of negative value -8189`, CI run 48437355847, kindi-256-5-2-2-pke-r1). The patch shifts them as uint64_t; the result is stored into an unsigned char, so the low 8 bits, and the encoding, are unchanged.
+
+```diff
+- b[i] = p[4 * i + 0] | (p[4 * i + 1] << 2) | (p[4 * i + 2] << 4)  | (p[4 * i + 3] << 6);
++ b[i] = (uint64_t)p[4 * i + 0] | ((uint64_t)p[4 * i + 1] << 2) | ((uint64_t)p[4 * i + 2] << 4)  | ((uint64_t)p[4 * i + 3] << 6);
+```
+
+### kindi-poly-encode-unsigned-shift-2
+
+Crates: kindi-512-2-4-1-pke-r1
+
+File: `upstream/*/KINDI-512-2-4-1/poly_encode.c` (1 occurrence(s))
+
+part 2 of kindi-poly-encode-unsigned-shift, see above
+
+```diff
+- b[i] = p[2 * i + 0] | (p[2 * i + 1] << 4);
++ b[i] = (uint64_t)p[2 * i + 0] | ((uint64_t)p[2 * i + 1] << 4);
+```
+
 ### kindi-decrypt-marker-bound
 
 Crates: kindi-512-3-2-1-pke-r1
@@ -13097,6 +13448,32 @@ File: `upstream/*/KINDI-512-3-2-1/core.c` (1 occurrence(s))
 ```diff
 - 	memcpy(message_out, message_padded, index);
 + 	if (index < 0) *mlen = ~0ULL; else memcpy(message_out, message_padded, index); /* nextssl: see upstream.patches */
+```
+
+### kindi-poly-encode-unsigned-shift-1
+
+Crates: kindi-512-3-2-1-pke-r1
+
+File: `upstream/*/KINDI-512-3-2-1/poly_encode.c` (1 occurrence(s))
+
+poly_tobytes_bitlen shifts int64_t coefficients that can be negative (UBSan poly_encode.c:40 `left shift of negative value -8189`, CI run 48437355847, kindi-256-5-2-2-pke-r1). The patch shifts them as uint64_t; the result is stored into an unsigned char, so the low 8 bits, and the encoding, are unchanged.
+
+```diff
+- b[i] = p[4 * i + 0] | (p[4 * i + 1] << 2) | (p[4 * i + 2] << 4)  | (p[4 * i + 3] << 6);
++ b[i] = (uint64_t)p[4 * i + 0] | ((uint64_t)p[4 * i + 1] << 2) | ((uint64_t)p[4 * i + 2] << 4)  | ((uint64_t)p[4 * i + 3] << 6);
+```
+
+### kindi-poly-encode-unsigned-shift-2
+
+Crates: kindi-512-3-2-1-pke-r1
+
+File: `upstream/*/KINDI-512-3-2-1/poly_encode.c` (1 occurrence(s))
+
+part 2 of kindi-poly-encode-unsigned-shift, see above
+
+```diff
+- b[i] = p[2 * i + 0] | (p[2 * i + 1] << 4);
++ b[i] = (uint64_t)p[2 * i + 0] | ((uint64_t)p[2 * i + 1] << 4);
 ```
 
 ### ledapkc-decrypt-checks-error-weight
@@ -13305,6 +13682,32 @@ decode() fills e[] only up to the number of roots it found; on a corrupted ciphe
 ```diff
 -   i = decode(c,e);
 +   i = decode(c,e); if (i != NB_ERRORS) { sk_free(); return -1; } /* nextssl: see upstream.patches */
+```
+
+### mceliece-pke-decode-free-u
+
+Crates: mceliece-pke
+
+File: `upstream/*/decrypt.c` (1 occurrence(s))
+
+decode() overwrites u (from poly_eeaux) with poly_mul(sigma, R) without freeing it (LeakSanitizer in poly_alloc <- poly_eeaux <- decode, CI run 48437355847, mceliece-pke). The patch frees the old u first; u is not read between, so the decoded error positions are unchanged.
+
+```diff
+-   u = poly_mul(sigma,R);
++   poly_free(u); u = poly_mul(sigma,R);
+```
+
+### mcnie-bin-vec-flag-unsigned
+
+Crates: mcnie3q1281, mcnie3q1282, mcnie3q1921, mcnie3q1922, mcnie3q2561, mcnie3q2562, mcnie4q1281, mcnie4q1282, mcnie4q1921, mcnie4q1922, mcnie4q2561, mcnie4q2562
+
+File: `upstream/*/bin_vec.c` (1 occurrence(s))
+
+`flag = 1 << 31` shifts into the sign bit of int (UBSan bin_vec.c:204, CI run 48437355847, mcnie3q1281/1921/2562). The constant is made uint32_t; flag is uint32_t, so the value stored is the same 0x80000000.
+
+```diff
+- 	flag = 1 << 31;
++ 	flag = (uint32_t)1 << 31;
 ```
 
 ### rng-fn-type
@@ -15008,6 +15411,32 @@ part 4 of hufu-int32-matrix-wrap, see above
 ```diff
 - mat_element(A, col, i, j) = -mat_element(A, col, i, j);
 + mat_element(A, col, i, j) = (int32_t)(0u - (uint32_t)mat_element(A, col, i, j));
+```
+
+### hufu-open-free-on-reject-1
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/sign.c` (1 occurrence(s))
+
+crypto_sign_open returns 1 / -1 on a rejected signature without freeing A_hat_u8, B, u, signature0 and signature (LeakSanitizer, CI run 48437355847, hufu). The patch frees them on both reject paths; the return values are unchanged.
+
+```diff
+- 			return 1; 
++ 			{ free(B); free(u); free(signature0); free(signature); free(A_hat_u8); return 1; }
+```
+
+### hufu-open-free-on-reject-2
+
+Crates: hufu
+
+File: `upstream/*/HuFu/Reference_Implementation/crypto_sign/HuFu_NIST3/sign.c` (1 occurrence(s))
+
+part 2 of hufu-open-free-on-reject, see above
+
+```diff
+- 		return -1; 
++ 		{ free(B); free(u); free(signature0); free(signature); free(A_hat_u8); return -1; }
 ```
 
 ### kaz-rand-state
@@ -19176,7 +19605,7 @@ Crates: xmss-sha2-10-192, xmss-sha2-10-256, xmss-sha2-10-512, xmss-sha2-16-192, 
 
 Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c reads the signing index with `idx = (unsigned long)bytes_to_ull(...)` into an `unsigned long long`. With a 32-bit `long` the cast drops the high bits, so an index >= 2^32 (total height 40/60) would sign with a reused one-time key, and an exhausted key (index set to all ones) would sign again. The compiled copy (OUT_DIR) casts to `unsigned long long`, the value the code means on LP64; LP64 targets compile the verbatim file.
 
-## 3. Compatibility files (528 distinct files, 248 names)
+## 3. Compatibility files (529 distinct files, 248 names)
 
 | file | variants | crates | purpose (first comment) |
 |---|---|---|---|
@@ -19403,7 +19832,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `sibling_sha3512.c` | 1 | 3 | NextSSL wrapper (not upstream code): builds SUPERCOP crypto_hash/sha3512/openssl/hash.c as crypto_hash_sha3512. |
 | `sibling_sha512.c` | 2 | 8 | NextSSL wrapper (not upstream code): builds SUPERCOP crypto_hash/sha512/openssl/hash.c as crypto_hash_sha512. |
 | `sizes.c` | 3 | 3 | NextSSL compat (not upstream code): compile-time check of the sizes the adapter states. |
-| `std_defs.h` | 2 | 8 | ours, NOT upstream: a reconstruction of the std_defs.h that Brian Gladman's 1999 AES-candidate sources include as |
+| `std_defs.h` | 3 | 8 | ours, NOT upstream: a reconstruction of the std_defs.h that Brian Gladman's 1999 AES-candidate sources include as |
 | `stream/crypto_stream.h` | 4 | 7 | NextSSL compat for the sibling eSTREAM wrapper: the SUPERCOP names of this primitive. |
 | `strings.h` | 2 | 37 | NextSSL compat header (not upstream code): <strings.h> does not exist on MSVC; twocats-common.c includes it but uses nothing from it. |
 | `sys/endian.h` | 1 | 1 | NextSSL compat header (not upstream code): <sys/endian.h> (BSD) as used by Gladman's Sha2.c: BYTE_ORDER, LITTLE_ENDIAN, BIG_ENDIAN |

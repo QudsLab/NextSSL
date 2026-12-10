@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: lepton-left-one-unsigned
+why: LEFT_ONE(n) shifts the int mask (1<<n)-1 left by 32-n into the sign bit (UBSan poly.c:80, CI run 48437355847, lepton).
+why: The patch shifts it as uint32_t; the mask is ANDed into uint32_t words, so the value is the same.
+file: upstream/Lepton/Reference_Implementation/poly.h
+count: 1
+find: #define LEFT_ONE(n)   (RIGHT_ONE(n)<<(32-n))
+replace: #define LEFT_ONE(n)   ((uint32_t)RIGHT_ONE(n)<<(32-n))

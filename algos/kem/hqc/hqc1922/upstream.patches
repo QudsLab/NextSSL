@@ -1,0 +1,16 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: hqc-r1-rotate-shift-count-1
+why: The rotation in vector.c shifts a uint32_t by 32 - i + (PARAM_N % 32) and by PARAM_N - i, which go negative
+why: or past 31 for most i (UBSan vector.c:193 `shift exponent -46657 is negative`, CI run 48437355847, hqc1922). x86, the
+why: platform the KATs were made on, uses the count mod 32; the patch writes that (& 31), so x86 results are
+why: unchanged and every target now computes the same value.
+file: upstream/src/vector.c
+count: 1
+find: o[i] += v[0] >> (32 - i + (PARAM_N % 32));
+replace: o[i] += v[0] >> ((32 - i + (PARAM_N % 32)) & 31);
+patch: hqc-r1-rotate-shift-count-2
+why: part 2 of hqc-r1-rotate-shift-count, see above
+file: upstream/src/vector.c
+count: 1
+find: o[i] += v[0] >> (PARAM_N - i);
+replace: o[i] += v[0] >> ((PARAM_N - i) & 31);
