@@ -14,7 +14,16 @@ int shim_apply(const unsigned char *key, int keylen, const unsigned char *iv, in
     ctx = (ECRYPT_ctx *)p;
     ECRYPT_init();
     ECRYPT_keysetup(ctx, key, (u32)keylen * 8, (u32)ivlen * 8);
-    ECRYPT_ivsetup(ctx, iv);
+    {
+        /* Some ivsetup functions read ECRYPT_MAXIVSIZE bits whatever the IV size (ASan: dicing read 32 bytes of a
+         * 16-byte IV); the eSTREAM test harness passes a zero-filled buffer of that size, and so does this. */
+        unsigned char ivbuf[ECRYPT_MAXIVSIZE / 8 + 64];
+        memset(ivbuf, 0, sizeof ivbuf);
+        if (ivlen < 0 || (size_t)ivlen > sizeof ivbuf) { free(raw); return -1; }
+        if (ivlen > 0) memcpy(ivbuf, iv, (size_t)ivlen);
+        ECRYPT_ivsetup(ctx, ivbuf);
+        for (i = 0; i < sizeof ivbuf; i++) ((volatile unsigned char *)ivbuf)[i] = 0;
+    }
     /* Separate output buffer: some upstreams write the keystream to output before reading input
        (dragon: keystream_bytes(output) then output ^= input), so in-place calls are not supported. */
     if (len > 0) {

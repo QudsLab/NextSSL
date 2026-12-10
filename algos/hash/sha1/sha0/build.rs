@@ -35,6 +35,16 @@ fn build_main() {
     for sym in EXPORTED {
         b.define(sym, Some(format!("nextssl__sha0__{sym}").as_str()));
     }
+
+    // sph_types.h turns on unaligned sph_u32/sph_u64 loads and stores on x86 (SPH_DETECT_UNALIGNED): UBSan
+
+    // "store to misaligned address" (CI run 48571485397). SPH_UNALIGNED=0 selects sphlib's own aligned-or-bytewise
+
+    // path, which writes the same bytes (a build define, no source edit; upstream.patches does the same for the
+
+    // crates that carry the patched-tree build).
+
+    b.define("SPH_UNALIGNED", Some("0"));
     if std::env::var("NEXTSSL_C_SANITIZE").is_ok_and(|v| v == "1") {
         b.flag("-fsanitize=address,undefined")
             .flag("-fsanitize-trap=undefined")

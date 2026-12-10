@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: decim-lfsr-shift-memmove
+why: decim_lfsr_clock shifts the LFSR left by one byte with memcpy(state, state+1, 16), whose ranges overlap (ASan
+why: memcpy-param-overlap, CI run 48571485397 (asan 1/3), decim-v1, decim-128). memmove is the defined form of the same byte-by-byte shift the code
+why: relies on, so the keystream is unchanged.
+file: upstream/src/decim-128.c
+count: 18
+find: memcpy(ctx->lfsr_state
+replace: memmove(ctx->lfsr_state

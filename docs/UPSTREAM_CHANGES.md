@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1696 distinct, in 993 crates)
+## 1. Patches (1725 distinct, in 1002 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -1672,6 +1672,32 @@ joltik_aead_decrypt computed Pad+c_len-8*i with Pad a uint8_t[8]: left to right 
 +         memset(Pad+(c_len-8*i), 0, 8-(c_len-8*i));
 ```
 
+### julius-aes-unsigned-shift-1
+
+Crates: julius
+
+File: `upstream/*/aes.c` (1 occurrence(s))
+
+SubWord and KeyExpansion shift an sbox byte / key byte (promoted to int) left by 24: UBSan aes.c:556 left shift of 202 by 24 not representable in int (CI run 48571485397 (asan 1/3), julius). The patch shifts unsigned values; the 32-bit words are the same.
+
+```diff
+- result += (int)aes_sbox[(word >> 28) & 0x0000000F][(word >> 24) & 0x0000000F] << 24;
++ result += (unsigned int)aes_sbox[(word >> 28) & 0x0000000F][(word >> 24) & 0x0000000F] << 24;
+```
+
+### julius-aes-unsigned-shift-2
+
+Crates: julius
+
+File: `upstream/*/aes.c` (1 occurrence(s))
+
+part 2 of julius-aes-unsigned-shift, see above
+
+```diff
+- w[idx] = ((key[4 * idx]) << 24) | ((key[4 * idx + 1]) << 16) |
++ w[idx] = ((uint)(key[4 * idx]) << 24) | ((key[4 * idx + 1]) << 16) |
+```
+
 ### keccak-reference-round-constant-shift
 
 Crates: ketje, ketjejrv1
@@ -1683,6 +1709,58 @@ the reference round-constant setup computes (tKeccakLane)(1<<bitPosition), 1 << 
 ```diff
 - (tKeccakLane)(1<<bitPosition)
 + ((tKeccakLane)1<<bitPosition)
+```
+
+### keccak-reference-empty-copy-1
+
+Crates: ketje, ketjejrv1
+
+File: `upstream/*/KeccakF-200-reference.c` (1 occurrence(s))
+
+The KeccakF reference state functions call memcpy with a null data pointer when the length is 0 (UBSan KeccakF-800-reference.c:297 null pointer passed as argument 1, CI run 48571485397 (asan 1/3), riverkeyakv1). The patch skips the copy when there is nothing to copy; no byte changes.
+
+```diff
+-     memcpy((unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, data, length);
++     if (length) memcpy((unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, data, length);
+```
+
+### keccak-reference-empty-copy-2
+
+Crates: ketje, ketjejrv1
+
+File: `upstream/*/KeccakF-200-reference.c` (1 occurrence(s))
+
+part 2 of keccak-reference-empty-copy, see above
+
+```diff
+-     memcpy(state, data, laneCount*sizeof(tKeccakLane));
++     if (laneCount) memcpy(state, data, laneCount*sizeof(tKeccakLane));
+```
+
+### keccak-reference-empty-copy-3
+
+Crates: ketje, ketjejrv1
+
+File: `upstream/*/KeccakF-200-reference.c` (1 occurrence(s))
+
+part 3 of keccak-reference-empty-copy, see above
+
+```diff
+-     memcpy(data, (unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, length);
++     if (length) memcpy(data, (unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, length);
+```
+
+### keccak-reference-empty-copy-4
+
+Crates: ketje, ketjejrv1
+
+File: `upstream/*/KeccakF-200-reference.c` (1 occurrence(s))
+
+part 4 of keccak-reference-empty-copy, see above
+
+```diff
+-     memcpy(data, state, laneCount*sizeof(tKeccakLane));
++     if (laneCount) memcpy(data, state, laneCount*sizeof(tKeccakLane));
 ```
 
 ### ketje-tag-mismatch-without-exceptions
@@ -1722,6 +1800,58 @@ the reference round-constant setup computes (tKeccakLane)(1<<bitPosition), 1 << 
 ```diff
 - (tKeccakLane)(1<<bitPosition)
 + ((tKeccakLane)1<<bitPosition)
+```
+
+### keccak-reference-empty-copy-1
+
+Crates: ketjesrv1
+
+File: `upstream/*/KeccakF-400-reference.c` (1 occurrence(s))
+
+The KeccakF reference state functions call memcpy with a null data pointer when the length is 0 (UBSan KeccakF-800-reference.c:297 null pointer passed as argument 1, CI run 48571485397 (asan 1/3), riverkeyakv1). The patch skips the copy when there is nothing to copy; no byte changes.
+
+```diff
+-     memcpy((unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, data, length);
++     if (length) memcpy((unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, data, length);
+```
+
+### keccak-reference-empty-copy-2
+
+Crates: ketjesrv1
+
+File: `upstream/*/KeccakF-400-reference.c` (1 occurrence(s))
+
+part 2 of keccak-reference-empty-copy, see above
+
+```diff
+-     memcpy(state, data, laneCount*sizeof(tKeccakLane));
++     if (laneCount) memcpy(state, data, laneCount*sizeof(tKeccakLane));
+```
+
+### keccak-reference-empty-copy-3
+
+Crates: ketjesrv1
+
+File: `upstream/*/KeccakF-400-reference.c` (1 occurrence(s))
+
+part 3 of keccak-reference-empty-copy, see above
+
+```diff
+-     memcpy(data, (unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, length);
++     if (length) memcpy(data, (unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, length);
+```
+
+### keccak-reference-empty-copy-4
+
+Crates: ketjesrv1
+
+File: `upstream/*/KeccakF-400-reference.c` (1 occurrence(s))
+
+part 4 of keccak-reference-empty-copy, see above
+
+```diff
+-     memcpy(data, state, laneCount*sizeof(tKeccakLane));
++     if (laneCount) memcpy(data, state, laneCount*sizeof(tKeccakLane));
 ```
 
 ### keyak-keccakp-prototype
@@ -2216,6 +2346,58 @@ the reference round-constant setup computes (tKeccakLane)(1<<bitPosition), 1 << 
 ```diff
 - (tKeccakLane)(1<<bitPosition)
 + ((tKeccakLane)1<<bitPosition)
+```
+
+### keccak-reference-empty-copy-1
+
+Crates: riverkeyakv1
+
+File: `upstream/*/KeccakF-800-reference.c` (1 occurrence(s))
+
+The KeccakF reference state functions call memcpy with a null data pointer when the length is 0 (UBSan KeccakF-800-reference.c:297 null pointer passed as argument 1, CI run 48571485397 (asan 1/3), riverkeyakv1). The patch skips the copy when there is nothing to copy; no byte changes.
+
+```diff
+-     memcpy((unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, data, length);
++     if (length) memcpy((unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, data, length);
+```
+
+### keccak-reference-empty-copy-2
+
+Crates: riverkeyakv1
+
+File: `upstream/*/KeccakF-800-reference.c` (1 occurrence(s))
+
+part 2 of keccak-reference-empty-copy, see above
+
+```diff
+-     memcpy(state, data, laneCount*sizeof(tKeccakLane));
++     if (laneCount) memcpy(state, data, laneCount*sizeof(tKeccakLane));
+```
+
+### keccak-reference-empty-copy-3
+
+Crates: riverkeyakv1
+
+File: `upstream/*/KeccakF-800-reference.c` (1 occurrence(s))
+
+part 3 of keccak-reference-empty-copy, see above
+
+```diff
+-     memcpy(data, (unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, length);
++     if (length) memcpy(data, (unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, length);
+```
+
+### keccak-reference-empty-copy-4
+
+Crates: riverkeyakv1
+
+File: `upstream/*/KeccakF-800-reference.c` (1 occurrence(s))
+
+part 4 of keccak-reference-empty-copy, see above
+
+```diff
+-     memcpy(data, state, laneCount*sizeof(tKeccakLane));
++     if (laneCount) memcpy(data, state, laneCount*sizeof(tKeccakLane));
 ```
 
 ### silc-free-context
@@ -4699,6 +4881,32 @@ UBSan: ROTR64 / ROTR32 compute (x << (W - n)); when the rotate count n is 0 (dat
 ```diff
 - #define ROTR32(x,n)   (((x) >> (n)) | ((x) << (32 - (n))))
 + #define ROTR32(x,n)   (((x) >> (n)) | ((x) << ((32 - (n)) & 31)))
+```
+
+### sphlib-no-unaligned-access
+
+Crates: echo-224-sha3r2, echo-384-sha3r2, whirlpool-0, whirlpool-t
+
+File: `upstream/sph_types.h` (2 occurrence(s))
+
+sph_types.h defines SPH_DETECT_UNALIGNED=1 on x86/x86-64, so sph_enc64be/sph_dec* store and load sph_u64/sph_u32 through casted pointers at any address: UBSan "store to misaligned address for type sph_u64" (sph_types.h:1661, fugue2_close, CI run 48571485397 (asan 1/3)). With SPH_UNALIGNED=0, sphlib's own documented path is used (cast only when the pointer is aligned, otherwise byte-by-byte); both write the same bytes, so output is unchanged. Applied to every crate that carries sph_types.h.
+
+```diff
+- #define SPH_DETECT_UNALIGNED         1
++ #define SPH_DETECT_UNALIGNED         0
+```
+
+### sphlib-no-unaligned-access
+
+Crates: echo256, echo512, shabal256
+
+File: `upstream/*/sph_types.h` (2 occurrence(s))
+
+sph_types.h defines SPH_DETECT_UNALIGNED=1 on x86/x86-64, so sph_enc64be/sph_dec* store and load sph_u64/sph_u32 through casted pointers at any address: UBSan "store to misaligned address for type sph_u64" (sph_types.h:1661, fugue2_close, CI run 48571485397 (asan 1/3)). With SPH_UNALIGNED=0, sphlib's own documented path is used (cast only when the pointer is aligned, otherwise byte-by-byte); both write the same bytes, so output is unchanged. Applied to every crate that carries sph_types.h.
+
+```diff
+- #define SPH_DETECT_UNALIGNED         1
++ #define SPH_DETECT_UNALIGNED         0
 ```
 
 ### enrupt-typed-update-final-wrappers
@@ -13775,6 +13983,110 @@ part 3 of smaug-poly-coeff-shift-unsigned-f1, see above
 + res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << _16_LOG_Q);
 ```
 
+### smaug-bytes-to-rp-unsigned-shift-1
+
+Crates: smaug, smaugt3, smaugt5
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+bytes_to_Rp spreads each int16_t word of the packed high bits with buf[i] << k: UBSan pack.c:373 left shift of negative value (CI run 48571485397 (asan 1/3), smaugt3, smaugt5). The patch shifts the 16-bit pattern as uint16_t and narrows it back; only bit 8 of each result is used (& 0x00100), and it is the same.
+
+```diff
+- tmp[DATA_OFFSET * 8 + i] = buf[i] << 1;
++ tmp[DATA_OFFSET * 8 + i] = (int16_t)((uint16_t)buf[i] << 1);
+```
+
+### smaug-bytes-to-rp-unsigned-shift-2
+
+Crates: smaug, smaugt3, smaugt5
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+part 2 of smaug-bytes-to-rp-unsigned-shift, see above
+
+```diff
+- tmp[DATA_OFFSET * 9 + i] = buf[i] << 2;
++ tmp[DATA_OFFSET * 9 + i] = (int16_t)((uint16_t)buf[i] << 2);
+```
+
+### smaug-bytes-to-rp-unsigned-shift-3
+
+Crates: smaug, smaugt3, smaugt5
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+part 3 of smaug-bytes-to-rp-unsigned-shift, see above
+
+```diff
+- tmp[DATA_OFFSET * 10 + i] = buf[i] << 3;
++ tmp[DATA_OFFSET * 10 + i] = (int16_t)((uint16_t)buf[i] << 3);
+```
+
+### smaug-bytes-to-rp-unsigned-shift-4
+
+Crates: smaug, smaugt3, smaugt5
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+part 4 of smaug-bytes-to-rp-unsigned-shift, see above
+
+```diff
+- tmp[DATA_OFFSET * 11 + i] = buf[i] << 4;
++ tmp[DATA_OFFSET * 11 + i] = (int16_t)((uint16_t)buf[i] << 4);
+```
+
+### smaug-bytes-to-rp-unsigned-shift-5
+
+Crates: smaug, smaugt3, smaugt5
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+part 5 of smaug-bytes-to-rp-unsigned-shift, see above
+
+```diff
+- tmp[DATA_OFFSET * 12 + i] = buf[i] << 5;
++ tmp[DATA_OFFSET * 12 + i] = (int16_t)((uint16_t)buf[i] << 5);
+```
+
+### smaug-bytes-to-rp-unsigned-shift-6
+
+Crates: smaug, smaugt3, smaugt5
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+part 6 of smaug-bytes-to-rp-unsigned-shift, see above
+
+```diff
+- tmp[DATA_OFFSET * 13 + i] = buf[i] << 6;
++ tmp[DATA_OFFSET * 13 + i] = (int16_t)((uint16_t)buf[i] << 6);
+```
+
+### smaug-bytes-to-rp-unsigned-shift-7
+
+Crates: smaug, smaugt3, smaugt5
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+part 7 of smaug-bytes-to-rp-unsigned-shift, see above
+
+```diff
+- tmp[DATA_OFFSET * 14 + i] = buf[i] << 7;
++ tmp[DATA_OFFSET * 14 + i] = (int16_t)((uint16_t)buf[i] << 7);
+```
+
+### smaug-bytes-to-rp-unsigned-shift-8
+
+Crates: smaug, smaugt3, smaugt5
+
+File: `upstream/*/pack.c` (1 occurrence(s))
+
+part 8 of smaug-bytes-to-rp-unsigned-shift, see above
+
+```diff
+- tmp[DATA_OFFSET * 15 + i] = buf[i] << 8;
++ tmp[DATA_OFFSET * 15 + i] = (int16_t)((uint16_t)buf[i] << 8);
+```
+
 ### smaugt-dg-unsigned-shift
 
 Crates: smaugt1v5, smaugt3v5, smaugt5v5, timer, timerv5
@@ -15164,6 +15476,32 @@ part 2 of kindi-poly-encode-unsigned-shift, see above
 ```diff
 - b[i] = p[2 * i + 0] | (p[2 * i + 1] << 4);
 + b[i] = (uint64_t)p[2 * i + 0] | ((uint64_t)p[2 * i + 1] << 4);
+```
+
+### ledacrypt-dfr-test-merge-bounds-1
+
+Crates: ledacrypt-pkc-sl1-n0-2, ledacrypt-pkc-sl3-n0-2, ledacrypt-pkc-sl5-n0-2
+
+File: `upstream/*/library/dfr_test.c` (1 occurrence(s))
+
+DFR_test's sorted-merge loop compares LSparse_loc[i][firstidx] again after firstidx was advanced to DV*M in the same iteration (UBSan dfr_test.c:50 index 81 out of bounds for uint32_t[81], CI run 48571485397 (asan 1/3), ledacrypt-pkc-sl1-n0-2). The patch makes the three comparisons an if/else-if chain: each step is then checked by the loop condition first. The merge visits the same pairs in the same order, so the intersection counts (and the DFR decision) are unchanged.
+
+```diff
+-                    if( LSparse_loc[i][firstidx] > rotated_column[secondidx] ){
++                    else if( LSparse_loc[i][firstidx] > rotated_column[secondidx] ){
+```
+
+### ledacrypt-dfr-test-merge-bounds-2
+
+Crates: ledacrypt-pkc-sl1-n0-2, ledacrypt-pkc-sl3-n0-2, ledacrypt-pkc-sl5-n0-2
+
+File: `upstream/*/library/dfr_test.c` (1 occurrence(s))
+
+part 2 of ledacrypt-dfr-test-merge-bounds, see above
+
+```diff
+-                    if( LSparse_loc[i][firstidx] < rotated_column[secondidx] ){
++                    else if( LSparse_loc[i][firstidx] < rotated_column[secondidx] ){
 ```
 
 ### ledapkc-decrypt-checks-error-weight
@@ -21937,6 +22275,45 @@ ECRYPT's ecrypt-config.h takes any MSVC >= 7.0 as x86 and includes <xmmintrin.h>
 ```diff
 - #if defined(__SSE__) || (defined(_MSC_VER) && (_MSC_VER >= 1300))
 + #if defined(__SSE__) || (defined(_MSC_VER) && (_MSC_VER >= 1300) && (defined(_M_X64) || defined(_M_IX86)))
+```
+
+### decim-lfsr-shift-memmove
+
+Crates: decim-128
+
+File: `upstream/*/decim-128.c` (18 occurrence(s))
+
+decim_lfsr_clock shifts the LFSR left by one byte with memcpy(state, state+1, 16), whose ranges overlap (ASan memcpy-param-overlap, CI run 48571485397 (asan 1/3), decim-v1, decim-128). memmove is the defined form of the same byte-by-byte shift the code relies on, so the keystream is unchanged.
+
+```diff
+- memcpy(ctx->lfsr_state
++ memmove(ctx->lfsr_state
+```
+
+### decim-lfsr-shift-memmove
+
+Crates: decim-v1
+
+File: `upstream/*/decim.c` (12 occurrence(s))
+
+decim_lfsr_clock shifts the LFSR left by one byte with memcpy(state, state+1, 16), whose ranges overlap (ASan memcpy-param-overlap, CI run 48571485397 (asan 1/3), decim-v1, decim-128). memmove is the defined form of the same byte-by-byte shift the code relies on, so the keystream is unchanged.
+
+```diff
+- memcpy(ctx->lfsr_state
++ memmove(ctx->lfsr_state
+```
+
+### decim-lfsr-shift-memmove
+
+Crates: decim-v2
+
+File: `upstream/*/decimv2.c` (12 occurrence(s))
+
+decim_lfsr_clock shifts the LFSR left by one byte with memcpy(state, state+1, 16), whose ranges overlap (ASan memcpy-param-overlap, CI run 48571485397 (asan 1/3), decim-v1, decim-128). memmove is the defined form of the same byte-by-byte shift the code relies on, so the keystream is unchanged.
+
+```diff
+- memcpy(ctx->lfsr_state
++ memmove(ctx->lfsr_state
 ```
 
 ### nls-ecrypt-key-bits-to-bytes

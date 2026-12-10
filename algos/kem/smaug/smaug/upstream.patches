@@ -54,3 +54,53 @@ file: upstream/smaugt1/poly.c
 count: 1
 find: res.coeffs[j] <<= _16_LOG_Q;
 replace: res.coeffs[j] = (int16_t)((uint16_t)res.coeffs[j] << _16_LOG_Q);
+patch: smaug-bytes-to-rp-unsigned-shift-1
+why: bytes_to_Rp spreads each int16_t word of the packed high bits with buf[i] << k: UBSan pack.c:373 left shift of negative
+why: value (CI run 48571485397 (asan 1/3), smaugt3, smaugt5). The patch shifts the 16-bit pattern as uint16_t and narrows it back; only bit 8 of each
+why: result is used (& 0x00100), and it is the same.
+file: upstream/smaugt1/pack.c
+count: 1
+find: tmp[DATA_OFFSET * 8 + i] = buf[i] << 1;
+replace: tmp[DATA_OFFSET * 8 + i] = (int16_t)((uint16_t)buf[i] << 1);
+patch: smaug-bytes-to-rp-unsigned-shift-2
+why: part 2 of smaug-bytes-to-rp-unsigned-shift, see above
+file: upstream/smaugt1/pack.c
+count: 1
+find: tmp[DATA_OFFSET * 9 + i] = buf[i] << 2;
+replace: tmp[DATA_OFFSET * 9 + i] = (int16_t)((uint16_t)buf[i] << 2);
+patch: smaug-bytes-to-rp-unsigned-shift-3
+why: part 3 of smaug-bytes-to-rp-unsigned-shift, see above
+file: upstream/smaugt1/pack.c
+count: 1
+find: tmp[DATA_OFFSET * 10 + i] = buf[i] << 3;
+replace: tmp[DATA_OFFSET * 10 + i] = (int16_t)((uint16_t)buf[i] << 3);
+patch: smaug-bytes-to-rp-unsigned-shift-4
+why: part 4 of smaug-bytes-to-rp-unsigned-shift, see above
+file: upstream/smaugt1/pack.c
+count: 1
+find: tmp[DATA_OFFSET * 11 + i] = buf[i] << 4;
+replace: tmp[DATA_OFFSET * 11 + i] = (int16_t)((uint16_t)buf[i] << 4);
+patch: smaug-bytes-to-rp-unsigned-shift-5
+why: part 5 of smaug-bytes-to-rp-unsigned-shift, see above
+file: upstream/smaugt1/pack.c
+count: 1
+find: tmp[DATA_OFFSET * 12 + i] = buf[i] << 5;
+replace: tmp[DATA_OFFSET * 12 + i] = (int16_t)((uint16_t)buf[i] << 5);
+patch: smaug-bytes-to-rp-unsigned-shift-6
+why: part 6 of smaug-bytes-to-rp-unsigned-shift, see above
+file: upstream/smaugt1/pack.c
+count: 1
+find: tmp[DATA_OFFSET * 13 + i] = buf[i] << 6;
+replace: tmp[DATA_OFFSET * 13 + i] = (int16_t)((uint16_t)buf[i] << 6);
+patch: smaug-bytes-to-rp-unsigned-shift-7
+why: part 7 of smaug-bytes-to-rp-unsigned-shift, see above
+file: upstream/smaugt1/pack.c
+count: 1
+find: tmp[DATA_OFFSET * 14 + i] = buf[i] << 7;
+replace: tmp[DATA_OFFSET * 14 + i] = (int16_t)((uint16_t)buf[i] << 7);
+patch: smaug-bytes-to-rp-unsigned-shift-8
+why: part 8 of smaug-bytes-to-rp-unsigned-shift, see above
+file: upstream/smaugt1/pack.c
+count: 1
+find: tmp[DATA_OFFSET * 15 + i] = buf[i] << 8;
+replace: tmp[DATA_OFFSET * 15 + i] = (int16_t)((uint16_t)buf[i] << 8);

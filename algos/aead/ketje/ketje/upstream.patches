@@ -7,3 +7,29 @@ file: upstream/ketjejrv1/KeccakF-200-reference.c
 count: 1
 find: (tKeccakLane)(1<<bitPosition)
 replace: ((tKeccakLane)1<<bitPosition)
+patch: keccak-reference-empty-copy-1
+why: The KeccakF reference state functions call memcpy with a null data pointer when the length is 0 (UBSan
+why: KeccakF-800-reference.c:297 null pointer passed as argument 1, CI run 48571485397 (asan 1/3), riverkeyakv1). The patch skips the copy when there is
+why: nothing to copy; no byte changes.
+file: upstream/ketjejrv1/KeccakF-200-reference.c
+count: 1
+find:     memcpy((unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, data, length);
+replace:     if (length) memcpy((unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, data, length);
+patch: keccak-reference-empty-copy-2
+why: part 2 of keccak-reference-empty-copy, see above
+file: upstream/ketjejrv1/KeccakF-200-reference.c
+count: 1
+find:     memcpy(state, data, laneCount*sizeof(tKeccakLane));
+replace:     if (laneCount) memcpy(state, data, laneCount*sizeof(tKeccakLane));
+patch: keccak-reference-empty-copy-3
+why: part 3 of keccak-reference-empty-copy, see above
+file: upstream/ketjejrv1/KeccakF-200-reference.c
+count: 1
+find:     memcpy(data, (unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, length);
+replace:     if (length) memcpy(data, (unsigned char*)state+lanePosition*sizeof(tKeccakLane)+offset, length);
+patch: keccak-reference-empty-copy-4
+why: part 4 of keccak-reference-empty-copy, see above
+file: upstream/ketjejrv1/KeccakF-200-reference.c
+count: 1
+find:     memcpy(data, state, laneCount*sizeof(tKeccakLane));
+replace:     if (laneCount) memcpy(data, state, laneCount*sizeof(tKeccakLane));
