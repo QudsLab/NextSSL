@@ -45,7 +45,9 @@ CI_ONLY = {'tools/' + f for f in ('ci_release.sh', 'release_info.py', 'release_p
                                   # the key logic itself and the cache transport: neither changes what a layer runs
                                   'layer_cache.py', 'ci_ghcr_cache.py',
                                   # rustc wrapper of the platform jobs: how rustc is started, not what it builds
-                                  'rustc_wrapper.rs')}
+                                  'rustc_wrapper.rs',
+                                  # release-only per-algorithm wasm modules (CI job wasm-algos); no test layer runs them
+                                  'wasm_algos.py', 'wasm_algos_build.sh')}
 # Same selection as tools/testrun.py KEY_ENV / KEY_ENV_SKIP, minus the per-job paths and the shard.
 KEY_ENV = re.compile(r'^(CC|CXX|AR|CFLAGS|CXXFLAGS|RUSTFLAGS|RUSTDOCFLAGS|CARGO_|RUST|NEXTSSL_|TARGET_|HOST_|'
                      r'SMOKE_|ASAN_|UBSAN_|LSAN_|MSAN_|MIRI|WASMTIME|ImageOS$|RUNNER_OS$|'

@@ -11,6 +11,13 @@ has the same exports, so one JS loader (bindings/wasm/nextssl.js) drives all of 
                                                         and write DEST/wasm-index.json; exit 1 unless every one of
                                                         the registered algorithms has a working module
     python3 tools/wasm_algos.py count INDEX             exit 1 unless INDEX lists one module per algorithm
+    python3 tools/wasm_algos.py merge DEST PART_DIR...  join the per-shard outputs of `check` into DEST (one
+                                                        wasm-index.json, the loader); exit 1 unless every
+                                                        registered algorithm has a module
+
+gen and check take `--part K/N` (CI shards the release build over N jobs): only the algorithms whose position
+in the registry table is K-1 modulo N. Each link reads every algorithm library the generic ABI depends on, so
+3395 modules in one 4-core job took over 4 hours (CI runs 48665598743, 48749647228); N jobs share that.
 
 The workspace is generated, never committed: its source of truth is the registry table
 (crates/nextssl-registry/src/generated.rs, itself generated from algo.toml by `cargo xtask gen`) and the registry's
@@ -62,11 +69,22 @@ def field(lit, name):
     return m.group(1) if m else ''
 
 
-def gen(out):
+def part_filter(es, part):
+    """The entries of shard K/N (`part` 'K/N', None for all): position in the registry table = K-1 mod N."""
+    if not part:
+        return es
+    k, n = (int(x) for x in part.split('/'))
+    if not 1 <= k <= n:
+        sys.exit(f'wasm_algos: bad part {part}')
+    return [e for i, e in enumerate(es) if i % n == k - 1]
+
+
+def gen(out, part=None):
     out = pathlib.Path(out)
-    es = entries()
+    all_es = entries()
+    es = part_filter(all_es, part)
     paths = crate_paths()
-    by_id = {e[0]: e for e in es}
+    by_id = {e[0]: e for e in all_es}
     if ENTROPY not in by_id:
         sys.exit('wasm_algos: the registry has no os-entropy entry')
     crates = ROOT / 'crates'
@@ -284,8 +302,8 @@ def selftest(wasm):
         return None, f'no result: {r.stdout.strip()[:200]}'
 
 
-def check(out, wasm_dir, dest):
-    es = entries()
+def check(out, wasm_dir, dest, part=None):
+    es = part_filter(entries(), part)
     wasm_dir, dest = pathlib.Path(wasm_dir), pathlib.Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     index = json.loads((ROOT / 'docs/algo-index.json').read_text(encoding='utf-8'))
@@ -325,6 +343,8 @@ def check(out, wasm_dir, dest):
         encoding='utf-8', newline='\n')
     total = len(es)
     nsig = write_loader(dest)
+    if part:
+        print(f'[wasm-algos] part {part}')
     print(f'[wasm-algos] loader nextssl.js: {nsig} ABI functions')
     print(f'[wasm-algos] {total} registered algorithms: {len(rows)} modules ok '
           f'({len(rows) - len(not_swept)} round trip, {len(not_swept)} loaded only: kinds the generic round trip '
@@ -348,14 +368,46 @@ def count(index_file):
     return 0 if have == want and len(mods) == len(want) else 1
 
 
+def merge(dest, part_dirs):
+    """Joins the shard outputs of `check` (module files and wasm-index.json each) into DEST."""
+    dest = pathlib.Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for d in part_dirs:
+        d = pathlib.Path(d)
+        part_rows = json.loads((d / 'wasm-index.json').read_text(encoding='utf-8'))['modules']
+        for r in part_rows:
+            data = (d / r['file']).read_bytes()
+            if hashlib.sha256(data).hexdigest() != r['sha256']:
+                print(f'error: {d / r["file"]}: sha256 does not match its index')
+                return 1
+            (dest / r['file']).write_bytes(data)
+        rows += part_rows
+    rows.sort(key=lambda r: (r['n'] is None, r['n'] or 0, r['id']))
+    (dest / 'wasm-index.json').write_text(
+        '{"modules": [\n' + ',\n'.join(json.dumps(r, separators=(',', ':')) for r in rows) + '\n]}\n',
+        encoding='utf-8', newline='\n')
+    write_loader(dest)
+    print(f'[wasm-algos] merged {len(part_dirs)} parts: {len(rows)} modules')
+    return count(dest / 'wasm-index.json')
+
+
 def main():
-    if len(sys.argv) >= 3 and sys.argv[1] == 'count':
-        return count(sys.argv[2])
-    if len(sys.argv) >= 3 and sys.argv[1] == 'gen':
-        gen(sys.argv[2])
+    args = sys.argv[1:]
+    part = None
+    if '--part' in args:
+        i = args.index('--part')
+        part = args[i + 1]
+        del args[i:i + 2]
+    if len(args) >= 2 and args[0] == 'count':
+        return count(args[1])
+    if len(args) >= 2 and args[0] == 'gen':
+        gen(args[1], part)
         return 0
-    if len(sys.argv) >= 5 and sys.argv[1] == 'check':
-        return check(sys.argv[2], sys.argv[3], sys.argv[4])
+    if len(args) >= 4 and args[0] == 'check':
+        return check(args[1], args[2], args[3], part)
+    if len(args) >= 3 and args[0] == 'merge':
+        return merge(args[1], args[2:])
     sys.exit(__doc__)
 
 
