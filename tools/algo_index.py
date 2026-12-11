@@ -10,11 +10,13 @@ The full metadata stays in algo.toml / docs/algo.generated.json; this file is th
 Numbers come from the existing file, so it is both the output and the record of the assignment.
 Usage: python tools/algo_index.py [--check]"""
 import json
+import tomllib
 import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GEN = os.path.join(ROOT, "docs", "algo.generated.json")
+PLANNED = os.path.join(ROOT, "registry", "planned.toml")
 OUT = os.path.join(ROOT, "docs", "algo-index.json")
 
 
@@ -34,6 +36,7 @@ def build():
     num = {a["id"]: a["n"] for a in old["algorithms"]}
     retired = dict(old.get("retired", {}))
     num.update({k: v for k, v in retired.items()})
+    num.update(old.get("planned", {}))
     used = set(num.values())
     nxt = max(used, default=0) + 1
     ids = {a["id"] for a in algos}
@@ -41,7 +44,18 @@ def build():
         if a["id"] not in num:
             num[a["id"]] = nxt
             nxt += 1
-    retired = {k: v for k, v in num.items() if k not in ids}
+    # Planned algorithms (registry/planned.toml) get their permanent number now; an imported one keeps it.
+    with open(PLANNED, "rb") as f:
+        planned_rows = tomllib.load(f)
+    clash = sorted(i for i in planned_rows if i in ids)
+    if clash:
+        sys.exit("error: in the library and in registry/planned.toml: %s (remove the planned row)" % ", ".join(clash))
+    for i in sorted(planned_rows, key=lambda i: (planned_rows[i].get("category", ""), i)):
+        if i not in num:
+            num[i] = nxt
+            nxt += 1
+    planned = {i: num[i] for i in planned_rows}
+    retired = {k: v for k, v in num.items() if k not in ids and k not in planned_rows}
     rows = []
     for a in sorted(algos, key=lambda a: num[a["id"]]):
         up = a.get("upstream") or {}
@@ -49,7 +63,8 @@ def build():
                      "tier": a.get("tier", ""), "license": up.get("license", ""), "source": source(up)})
     lines = ['{', '  "generated_by": "tools/algo_index.py (do not edit by hand; numbers are fixed once given)",',
              '  "count": %d,' % len(rows), '  "next": %d,' % nxt,
-             '  "retired": %s,' % json.dumps(dict(sorted(retired.items(), key=lambda x: x[1]))), '  "algorithms": [']
+             '  "retired": %s,' % json.dumps(dict(sorted(retired.items(), key=lambda x: x[1]))),
+             '  "planned": %s,' % json.dumps(dict(sorted(planned.items(), key=lambda x: x[1]))), '  "algorithms": [']
     lines += ["    " + json.dumps(r, ensure_ascii=False) + ("," if i < len(rows) - 1 else "") for i, r in enumerate(rows)]
     lines += ["  ]", "}"]
     return "\n".join(lines) + "\n", len(rows), len(retired)

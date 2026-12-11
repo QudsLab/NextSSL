@@ -7,7 +7,8 @@
                               HASH    first 16 hex digits of SHA-256 over the id's UTF-8 bytes: a fixed
                                       fingerprint of the name, the same on every machine and in every version
                               ID      the registry id
-                              A retired algorithm keeps its line, with the word `retired` after the id.
+                              A retired algorithm keeps its line, with the word `retired` after the id; a planned one
+                              (registry/planned.toml, not in the library yet) has the word `planned`.
                               No commas, one space between fields, sorted by number.
   registry/aliases.txt        one line per algorithm that has other names: ID ALIAS ALIAS ...
   registry/sources.toml       upstream source -> [ids]: every repository, archive or crate the code was taken
@@ -63,6 +64,8 @@ def build():
         raise SystemExit("error: no number in docs/algo-index.json for %s (run tools/algo_index.py)" % ", ".join(missing))
 
     lines = [(n, "%06x %s %s" % (n, fingerprint(i), i)) for i, n in number.items()]
+    for i, n in (index.get("planned") or {}).items():
+        lines.append((n, "%06x %s %s planned" % (n, fingerprint(i), i)))
     for i, r in retired.items():
         n = r["n"] if isinstance(r, dict) else int(r)
         lines.append((n, "%06x %s %s retired" % (n, fingerprint(i), i)))
@@ -111,8 +114,11 @@ def main():
     if check and stale:
         print("registry/ is out of date: %s (run python tools/registry_files.py)" % ", ".join(stale))
         return 1
-    print("registry/ %s: %d algorithms" % ("is current" if check else "written",
-                                          files["algo.txt"].count("\n") - 2))
+    body = [l for l in files["algo.txt"].splitlines() if not l.startswith("#")]
+    planned = sum(1 for l in body if l.endswith(" planned"))
+    print("registry/ %s: %d numbers (%d library, %d planned, %d retired)" % (
+        "is current" if check else "written", len(body), len(body) - planned - sum(1 for l in body if l.endswith(" retired")),
+        planned, sum(1 for l in body if l.endswith(" retired"))))
     return 0
 
 
