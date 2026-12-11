@@ -1090,11 +1090,14 @@ def main():
     failed_tests = collections.defaultdict(list)
     ignored = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as ex:
-        listed = list(ex.map(lambda b: (b, list_tests(b, runner, 300)), binaries))
+        # Listing starts the module, so wasmtime compiles it first: the registry kat.wasm (~140 MB) takes minutes,
+        # and when only the large binaries are left (the rest passed from the result cache) four of them compile at
+        # once; 300 s timed them all out with no output (run 48837957422 wasm 1/2). Same limit as a test.
+        listed = list(ex.map(lambda b: (b, list_tests(b, runner, max(300, a.timeout))), binaries))
     for b, (names, ign, out) in listed:
         if names is None:
             per.setdefault(b['crate'], []).append(('crash', f"{b['target']} ({b['kind']}): listing the tests failed"))
-            log.write(f"### list {b['crate']} {b['exe']}\n{out}\n")
+            log.write(f"### list {b['crate']} {b['exe']}\n{out or '(no output: killed by the time limit or a crash)'}\n")
             continue
         ignored += [(b['crate'], n) for n in ign]
         for n in names:

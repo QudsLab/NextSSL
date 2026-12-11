@@ -41,7 +41,7 @@ SKIP_DIRS = {os.path.join('fuzz', d) for d in ('corpus', 'artifacts', 'target')}
 CI_ONLY = {'tools/' + f for f in ('ci_release.sh', 'release_info.py', 'release_package.sh', 'ci_weights.py',
                                   'ci_weights.tsv', 'ci_test_report.py', 'ccache_prune.py', 'licenses_gen.py',
                                   'upstream_changes.py', 'fasttest.py', 'wintests.py', 'ci_cache_gc.py',
-                                  'ci_scan.py', 'ci_scan_allow.txt', 'ci_cache_merge.py',
+                                  'ci_scan.py', 'ci_scan_allow.txt', 'ci_cache_merge.py', 'registry_files.py',
                                   # the key logic itself and the cache transport: neither changes what a layer runs
                                   'layer_cache.py', 'ci_ghcr_cache.py',
                                   # rustc wrapper of the platform jobs: how rustc is started, not what it builds

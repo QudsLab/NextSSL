@@ -320,18 +320,33 @@ def loads(wasm, reason):
     return -2, reason
 
 
+# The same rule as the native ABI sweep (crates/nextssl-ffi/src/abi_sweep.rs): these codes mean the module or the
+# ABI is broken and fail the release; any other code means the sweep's generic demo input does not fit the
+# algorithm's own rules (a fixed key or block length, a parameter set). The module is kept and the index says so;
+# the algorithm's KATs and smoke test in wasm (test layer wasm) are the proof that it works.
+HARD_CODES = {1: 'unknown algorithm', 2: 'wrong kind', 3: 'tier not allowed', 100: 'null pointer', 101: 'panic',
+              102: 'bad handle'}
+SOFT = -3   # generic input rejected (soft code), module kept
+SLOW = -4   # round trip still running at the time limit, module kept (it instantiated and ran)
+
+
 def selftest(wasm):
     try:
         r = subprocess.run(['wasmtime', 'run', '--dir=/tmp', '--invoke', 'nextssl_selftest', str(wasm)],
                            capture_output=True, text=True, timeout=SELFTEST_SECONDS)
     except subprocess.TimeoutExpired:
-        return None, f'selftest still running after {SELFTEST_SECONDS} s'
+        return SLOW, f'round trip still running after {SELFTEST_SECONDS} s'
     if r.returncode != 0:
         return None, (r.stderr.strip().splitlines() or ['wasmtime failed'])[-1][:300]
     try:
-        return int(r.stdout.strip().splitlines()[-1]), ''
+        rc = int(r.stdout.strip().splitlines()[-1])
     except (ValueError, IndexError):
         return None, f'no result: {r.stdout.strip()[:200]}'
+    if rc in HARD_CODES:
+        return None, f'ABI error {rc} ({HARD_CODES[rc]})'
+    if rc not in (0, -1):
+        return SOFT, f'generic input rejected with code {rc}'
+    return rc, ''
 
 
 def check(out, wasm_dir, dest, part=None):
@@ -354,24 +369,27 @@ def check(out, wasm_dir, dest, part=None):
             jobs.append((aid, lit, f))
         else:
             missing.append(aid)
-    rows, failed, not_swept = [], [], []
+    rows, failed, not_swept, soft = [], [], [], []
     skip = not_run()
     skipped = [(aid, skip[aid]) for aid, _, _ in jobs if aid in skip]
     run = lambda j: loads(j[2], skip[j[0]]) if j[0] in skip else selftest(j[2])
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 4)) as ex:
         for (aid, lit, f), (rc, err) in zip(jobs, ex.map(run, jobs)):
-            if rc is None or rc not in (0, -1, -2):
+            if rc is None:
                 failed.append(f'{aid}: {err or f"ABI error {rc}"}')
                 continue
             if rc in (-1, -2):
                 not_swept.append(aid)
+            if rc in (SOFT, SLOW):
+                soft.append(f'{aid}: {err}')
             data = f.read_bytes()
             name = f'{aid}.wasm'
             (dest / name).write_bytes(data)
             rows.append({'n': number.get(aid), 'id': aid, 'kind': field(lit, 'kind').replace('Kind::', ''),
                          'tier': field(lit, 'tier').replace('Tier::', '').lower(), 'license': field(lit, 'license').strip('"'),
                          'copyleft': field(lit, 'copyleft') == 'true', 'file': name, 'bytes': len(data),
-                         'sha256': hashlib.sha256(data).hexdigest(), 'selftest': 'round-trip' if rc == 0 else f'not run: {err}' if rc == -2 else 'loaded'})
+                         'sha256': hashlib.sha256(data).hexdigest(), 'selftest': 'round-trip' if rc == 0 else f'not run: {err}' if rc == -2 else
+                         err if rc in (SOFT, SLOW) else 'loaded'})
     rows.sort(key=lambda r: (r['n'] is None, r['n'] or 0, r['id']))
     (dest / 'wasm-index.json').write_text(
         '{"modules": [\n' + ',\n'.join(json.dumps(r, separators=(',', ':')) for r in rows) + '\n]}\n',
@@ -383,11 +401,14 @@ def check(out, wasm_dir, dest, part=None):
     print(f'[wasm-algos] loader nextssl.js: {nsig} ABI functions')
     held = sum(1 for r in rows if r['selftest'].startswith('not run'))
     print(f'[wasm-algos] {total} registered algorithms: {len(rows)} modules ok '
-          f'({len(rows) - len(not_swept)} round trip, {len(not_swept) - held} loaded only: kinds the generic round trip '
+          f'({len(rows) - len(not_swept) - len(soft)} round trip, {len(soft)} generic round trip not passed '
+          f'(input does not fit or over the time limit; listed below), {len(not_swept) - held} loaded only: kinds the generic round trip '
           f'does not drive, {held} loaded with the round trip not run: smoke lists of kat.rs), '
           f'{len(failed)} failed, {len(missing)} not built; sum {len(rows) + len(failed) + len(missing)}')
     for aid, name in skipped:
         print(f'[wasm-algos] selftest not run: {aid} ({name} in crates/nextssl-registry/tests/kat.rs)')
+    for s in soft:
+        print(f'[wasm-algos] module kept, generic round trip not passed: {s}')
     for m in missing:
         print(f'error: wasm module not built: {m}')
     for f in failed:
