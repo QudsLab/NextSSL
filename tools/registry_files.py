@@ -7,8 +7,9 @@
                               HASH    first 16 hex digits of SHA-256 over the id's UTF-8 bytes: a fixed
                                       fingerprint of the name, the same on every machine and in every version
                               ID      the registry id
-                              A retired algorithm keeps its line, with the word `retired` after the id; a planned one
-                              (registry/planned.toml, not in the library yet) has the word `planned`.
+                              A retired algorithm keeps its line, with the word `retired` after the id.
+  registry/planned.txt        the same for the planned algorithms (registry/planned.toml): their numbers are reserved
+                              now and kept when they are imported.
                               No commas, one space between fields, sorted by number.
   registry/aliases.txt        one line per algorithm that has other names: ID ALIAS ALIAS ...
   registry/sources.toml       upstream source -> [ids]: every repository, archive or crate the code was taken
@@ -64,8 +65,6 @@ def build():
         raise SystemExit("error: no number in docs/algo-index.json for %s (run tools/algo_index.py)" % ", ".join(missing))
 
     lines = [(n, "%06x %s %s" % (n, fingerprint(i), i)) for i, n in number.items()]
-    for i, n in (index.get("planned") or {}).items():
-        lines.append((n, "%06x %s %s planned" % (n, fingerprint(i), i)))
     for i, r in retired.items():
         n = r["n"] if isinstance(r, dict) else int(r)
         lines.append((n, "%06x %s %s retired" % (n, fingerprint(i), i)))
@@ -74,6 +73,9 @@ def build():
         raise SystemExit("error: a number is used twice in docs/algo-index.json")
     algo_txt = (HEAD + "# NUMBER HASH ID: number = permanent 6-hex id, hash = sha256(id)[:16]\n"
                 + "".join(l + "\n" for _, l in sorted(lines)))
+    planned = sorted((n, "%06x %s %s" % (n, fingerprint(i), i)) for i, n in (index.get("planned") or {}).items())
+    planned_txt = (HEAD + "# NUMBER HASH ID of the planned algorithms (registry/planned.toml): numbers reserved, not in the "
+                   "library yet\n" + "".join(l + "\n" for _, l in planned))
 
     alias_lines = ["%s %s" % (a["id"], " ".join(a["aliases"])) for a in sorted(gen, key=lambda a: number[a["id"]])
                    if a.get("aliases")]
@@ -94,7 +96,7 @@ def build():
         rel.append("%s = [%s]\n" % (q(a["id"]), ", ".join(q(u) for u in urls)))
     algo_sources = HEAD + "# algorithm -> every external link recorded for it\n" + "".join(rel)
 
-    return {"algo.txt": algo_txt, "aliases.txt": aliases_txt, "sources.toml": sources,
+    return {"algo.txt": algo_txt, "planned.txt": planned_txt, "aliases.txt": aliases_txt, "sources.toml": sources,
             "algo-sources.toml": algo_sources}
 
 
@@ -115,10 +117,10 @@ def main():
         print("registry/ is out of date: %s (run python tools/registry_files.py)" % ", ".join(stale))
         return 1
     body = [l for l in files["algo.txt"].splitlines() if not l.startswith("#")]
-    planned = sum(1 for l in body if l.endswith(" planned"))
-    print("registry/ %s: %d numbers (%d library, %d planned, %d retired)" % (
-        "is current" if check else "written", len(body), len(body) - planned - sum(1 for l in body if l.endswith(" retired")),
-        planned, sum(1 for l in body if l.endswith(" retired"))))
+    planned = [l for l in files["planned.txt"].splitlines() if not l.startswith("#")]
+    retired = sum(1 for l in body if l.endswith(" retired"))
+    print("registry/ %s: algo.txt %d (%d library, %d retired), planned.txt %d" % (
+        "is current" if check else "written", len(body), len(body) - retired, retired, len(planned)))
     return 0
 
 
