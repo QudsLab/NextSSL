@@ -45,6 +45,10 @@ extern "C" int nextssl__dh_ffdhe4096__agree(const unsigned char *sk, size_t skle
     try {
         B::DL_Group group = B::DL_Group::from_name(GROUP);
         if (group.p_bytes() != sklen || group.p_bytes() != peerlen || group.p_bytes() != sslen) return -1;
+        // Botan's raw_agree throws Invalid_Argument for a peer value outside (1, p-1); reject it here first,
+        // because a wasm32 build has no exception support and a throw there aborts the process.
+        B::BigInt y(peer, peerlen);
+        if (y <= 1 || y >= group.get_p() - 1) return -1;
         B::BigInt x(sk, sklen);
         if (x <= 1 || x >= group.get_q()) return -1;
         B::DH_PrivateKey key(group, x);

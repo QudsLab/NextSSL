@@ -79,6 +79,14 @@ impl Kdf for Impl {
         Len::range(0, SALT_MAX).check("salt", salt.len())?;
         Len::fixed(32).check("out", out.len())?;
         Len::fixed(8).check("info", info.len())?;
+        // bee2 takes `num` as a size_t: on a 32-bit target (wasm32) a value above u32::MAX cannot be passed on.
+        let mut num = [0u8; 8];
+        num.copy_from_slice(info);
+        if usize::try_from(u64::from_le_bytes(num)).is_err() {
+            return Err(Error::InvalidInput(
+                "bake-kdf: info (num) exceeds this platform's size_t",
+            ));
+        }
         if ffi::run(self.spec, ikm.as_bytes(), salt, info, out) {
             Ok(())
         } else {

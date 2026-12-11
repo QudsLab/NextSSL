@@ -883,7 +883,11 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
                     .unwrap();
             let out_len = pick(sz.out, 42);
             let salt = vec![b's'; pick(sz.salt, 4)];
-            let info = vec![b'i'; pick(sz.info, 4)];
+            let mut info = vec![b'i'; pick(sz.info, 4)];
+            if ctx == "bake-kdf" {
+                // info is a little-endian size_t counter (bee2 bakeKDF num): keep it below 2^32 for wasm32.
+                info[4..].fill(0);
+            }
             let (mut o1, mut o2) = (vec![0u8; out_len], vec![0u8; out_len]);
             k.derive(&ikm, &salt, &info, &mut o1).unwrap();
             k.derive(&ikm, &salt, &info, &mut o2).unwrap();
@@ -891,7 +895,15 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             #[allow(clippy::unnecessary_map_or)] // is_none_or needs Rust 1.82, MSRV is 1.81
             let takes_info = sz.info.map_or(true, |l| l.max() > 0);
             if takes_info {
-                k.derive(&ikm, &salt, &flip(info.clone()), &mut o2).unwrap();
+                // bake-kdf reads info as a size_t counter: change its low byte so it still fits a 32-bit size_t.
+                let other = if ctx == "bake-kdf" {
+                    let mut v = info.clone();
+                    v[0] ^= 1;
+                    v
+                } else {
+                    flip(info.clone())
+                };
+                k.derive(&ikm, &salt, &other, &mut o2).unwrap();
                 assert_ne!(o1, o2, "{ctx}: info must matter");
             } else {
                 assert!(

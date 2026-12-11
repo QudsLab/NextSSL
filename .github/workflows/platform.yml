@@ -137,6 +137,16 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+      # Windows stays on Rust 1.99.1 (the local gate's toolchain). Cargo 1.100 builds with the per-crate build-dir
+      # layout, and the crates that depend on all 3395 algorithms then fail on Windows with E0463 "can't find
+      # crate for `nextssl_core`" (CI run 48665598743); the same build on 1.99.1 passes. RUSTUP_TOOLCHAIN
+      # overrides rust-toolchain.toml.
+      - name: Rust 1.99.1 (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component clippy
+          echo "RUSTUP_TOOLCHAIN=1.99.1" >> "$GITHUB_ENV"
       # Registry and git checkouts only (rust-cache cannot hold the 1924-member workspace state).
       - uses: actions/cache@v6
         with:
