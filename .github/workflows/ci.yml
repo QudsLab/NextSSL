@@ -763,7 +763,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    name: wasm-algos ${{ matrix.part }}/8
+    name: wasm-algos ${{ matrix.part }}/16
     runs-on: ubuntu-latest
     # A cold build compiles every algorithm of its part (run 48797154921: 77-101 min, then the selftests). The
     # caches below are per compilation (sccache for Rust, nextssl-cbuild for C), merged over all parts by
@@ -772,7 +772,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     steps:
       - name: Free disk space
         run: nohup sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift > /dev/null 2>&1 &
@@ -825,7 +825,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/target" wasm-out
           touch "$RUNNER_TEMP/cache-stamp"
-      - name: Modules ${{ matrix.part }}/8
+      - name: Modules ${{ matrix.part }}/16
         id: run
         run: |
           WRAP=""
@@ -839,7 +839,7 @@ jobs:
             -v "$RUNNER_TEMP/target:/tmp/target" $WRAP \
             -e CARGO_INCREMENTAL -e CARGO_PROFILE_DEV_DEBUG \
             -v "$PWD/wasm-out:/wasm-out" -e NEXTSSL_WASM_OUT=/wasm-out \
-            nextssl-toolchain bash tools/wasm_algos_build.sh ${{ matrix.part }}/8
+            nextssl-toolchain bash tools/wasm_algos_build.sh ${{ matrix.part }}/16
       # What this part added to the caches (also when its selftests failed or the job was cancelled);
       # wasm-algos-cache folds every part's delta into the merged entries.
       - name: Cache delta
