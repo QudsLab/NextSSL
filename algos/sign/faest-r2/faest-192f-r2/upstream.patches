@@ -44,3 +44,12 @@ file: upstream/faest_192f/sha3/KeccakP-1600-opt64.c
 count: 2
 find: inDataAsLanes += laneCount;
 replace: inDataAsLanes += (size_t)laneCount * 8;
+patch: faest-aligned-free
+why: faest_aes.c frees z_tilde_key (allocated with faest_aligned_alloc) with plain free() in the 192- and
+why: 256-bit verifier paths. On Windows faest_aligned_alloc is _aligned_malloc, so free() corrupts the heap
+why: (exit 0xC0000374 in the KAT replay of faest-256s-r2, CI run 48797154921). The patch calls
+why: faest_aligned_free, as the 128-bit path of the same file does; on other targets it is the same free().
+file: upstream/faest_192f/faest_aes.c
+count: 2
+find:     free(z_tilde_key);
+replace:     faest_aligned_free(z_tilde_key);

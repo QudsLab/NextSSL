@@ -9,6 +9,40 @@
 #include "secblock.h"
 
 using namespace CryptoPP;
+
+// NextSSL (not upstream): BER decoding throws on malformed input, and a wasm32 build has no exception support (a
+// throw aborts the module). A key must be one DER SEQUENCE spanning the whole buffer, with well-formed definite
+// lengths in every constructed element, before Crypto++ decodes it.
+static bool der_walk(const unsigned char *p, size_t n, int depth) {
+    if (depth > 16) return false;
+    while (n > 0) {
+        if (n < 2 || (p[0] & 0x1f) == 0x1f) return false;
+        size_t len = p[1], hdr = 2;
+        if (len & 0x80) {
+            const size_t k = len & 0x7f;
+            if (k == 0 || k > 4 || n < 2 + k) return false;
+            len = 0;
+            for (size_t i = 0; i < k; i++) len = (len << 8) | p[2 + i];
+            hdr += k;
+        }
+        if (len > n - hdr) return false;
+        if ((p[0] & 0x20) && !der_walk(p + hdr, len, depth + 1)) return false;
+        p += hdr + len;
+        n -= hdr + len;
+    }
+    return true;
+}
+static bool der_ok(const unsigned char *p, size_t n) {
+    if (n < 2 || p[0] != 0x30 || !der_walk(p, n, 0)) return false;
+    size_t len = p[1], hdr = 2;
+    if (len & 0x80) {
+        const size_t k = len & 0x7f;
+        len = 0;
+        for (size_t i = 0; i < k; i++) len = (len << 8) | p[2 + i];
+        hdr += k;
+    }
+    return hdr + len == n;
+}
 typedef LUC_HMP<SHA256> S;
 
 static int put_out(ByteQueue &q, unsigned char *out, size_t cap, size_t *len) {
@@ -43,6 +77,7 @@ extern "C" int nextssl__luc_hmp_1024_sha256__sign(const unsigned char *sk, size_
     try {
         HMAC_DRBG<SHA256, 128 / 8, 440 / 8> drbg(ent, entlen);
         S::PrivateKey priv;
+        if (!der_ok(sk, sklen)) return -1;
         ArraySource src(sk, sklen, true);
         priv.Load(src);
         if (!priv.Validate(drbg, 2)) return -1;
@@ -59,6 +94,7 @@ extern "C" int nextssl__luc_hmp_1024_sha256__verify(const unsigned char *pk, siz
                                      const unsigned char *sig, size_t siglen) {
     try {
         S::PublicKey pub;
+        if (!der_ok(pk, pklen)) return -1;
         ArraySource src(pk, pklen, true);
         pub.Load(src);
         HMAC_DRBG<SHA256, 128 / 8, 440 / 8> drbg(pk, pklen < 32 ? 32 : pklen);

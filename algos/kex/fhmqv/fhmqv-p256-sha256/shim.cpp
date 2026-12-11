@@ -49,6 +49,13 @@ extern "C" int nextssl__fhmqv_p256_sha256__agree(int role, const unsigned char *
         if (d.StaticPrivateKeyLength() + d.EphemeralPrivateKeyLength() != sklen ||
             d.StaticPublicKeyLength() + d.EphemeralPublicKeyLength() != peerlen || d.AgreedValueLength() != sslen)
             return -1;
+        // Decode and check both peer points without exceptions first: the decode inside Agree throws on an invalid
+        // encoding, and a wasm32 build has no exception support (a throw aborts the module).
+        const DL_GroupParameters_EC<ECP> &gp = d.GetGroupParameters();
+        ECP::Point q;
+        const size_t n = d.StaticPublicKeyLength();
+        if (!gp.GetCurve().DecodePoint(q, peer, n) || !gp.ValidateElement(3, q, NULLPTR)) return -1;
+        if (!gp.GetCurve().DecodePoint(q, peer + n, peerlen - n) || !gp.ValidateElement(3, q, NULLPTR)) return -1;
         if (!d.Agree(ss, sk, sk + d.StaticPrivateKeyLength(), peer, peer + d.StaticPublicKeyLength(), true)) return -1;
         return 0;
     } catch (...) {

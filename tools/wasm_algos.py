@@ -291,9 +291,41 @@ def write_loader(dest):
     return len(sigs)
 
 
+# The registry smoke (crates/nextssl-registry/tests/kat.rs) does not run these algorithms' round trip in a default
+# pass: too slow, too much memory, or an upstream that never ends. Their modules are built, indexed and shipped;
+# the selftest is not run and the index names the list ("not run: LIST").
+NOT_RUN_LISTS = ('TALL_LMS', 'SMOKE_TOO_SLOW', 'DEEP', 'HUGE_MEMORY', 'UPSTREAM_NEVER_ENDS')
+SELFTEST_SECONDS = 600
+
+
+def not_run():
+    """id -> name of the kat.rs list that keeps its round trip out of a default smoke pass."""
+    src = (ROOT / 'crates/nextssl-registry/tests/kat.rs').read_text(encoding='utf-8')
+    out = {}
+    for name in NOT_RUN_LISTS:
+        m = re.search(r'^const ' + name + r': &\[&str\] = &\[(.*?)\];', src, re.M | re.S)
+        if not m:
+            raise SystemExit(f'error: kat.rs has no list {name}')
+        for aid in re.findall(r'"([^"]+)"', re.sub(r'//[^\n]*', '', m.group(1))):
+            out.setdefault(aid, name)
+    return out
+
+
+def loads(wasm, reason):
+    """A module whose round trip is not run must still instantiate: call its cheapest export."""
+    r = subprocess.run(['wasmtime', 'run', '--dir=/tmp', '--invoke', 'nextssl_version', str(wasm)],
+                       capture_output=True, text=True, timeout=SELFTEST_SECONDS)
+    if r.returncode != 0:
+        return None, (r.stderr.strip().splitlines() or ['wasmtime failed'])[-1][:300]
+    return -2, reason
+
+
 def selftest(wasm):
-    r = subprocess.run(['wasmtime', 'run', '--dir=/tmp', '--invoke', 'nextssl_selftest', str(wasm)],
-                       capture_output=True, text=True, timeout=600)
+    try:
+        r = subprocess.run(['wasmtime', 'run', '--dir=/tmp', '--invoke', 'nextssl_selftest', str(wasm)],
+                           capture_output=True, text=True, timeout=SELFTEST_SECONDS)
+    except subprocess.TimeoutExpired:
+        return None, f'selftest still running after {SELFTEST_SECONDS} s'
     if r.returncode != 0:
         return None, (r.stderr.strip().splitlines() or ['wasmtime failed'])[-1][:300]
     try:
@@ -323,12 +355,15 @@ def check(out, wasm_dir, dest, part=None):
         else:
             missing.append(aid)
     rows, failed, not_swept = [], [], []
+    skip = not_run()
+    skipped = [(aid, skip[aid]) for aid, _, _ in jobs if aid in skip]
+    run = lambda j: loads(j[2], skip[j[0]]) if j[0] in skip else selftest(j[2])
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 4)) as ex:
-        for (aid, lit, f), (rc, err) in zip(jobs, ex.map(lambda j: selftest(j[2]), jobs)):
-            if rc is None or rc not in (0, -1):
+        for (aid, lit, f), (rc, err) in zip(jobs, ex.map(run, jobs)):
+            if rc is None or rc not in (0, -1, -2):
                 failed.append(f'{aid}: {err or f"ABI error {rc}"}')
                 continue
-            if rc == -1:
+            if rc in (-1, -2):
                 not_swept.append(aid)
             data = f.read_bytes()
             name = f'{aid}.wasm'
@@ -336,7 +371,7 @@ def check(out, wasm_dir, dest, part=None):
             rows.append({'n': number.get(aid), 'id': aid, 'kind': field(lit, 'kind').replace('Kind::', ''),
                          'tier': field(lit, 'tier').replace('Tier::', '').lower(), 'license': field(lit, 'license').strip('"'),
                          'copyleft': field(lit, 'copyleft') == 'true', 'file': name, 'bytes': len(data),
-                         'sha256': hashlib.sha256(data).hexdigest(), 'selftest': 'round-trip' if rc == 0 else 'loaded'})
+                         'sha256': hashlib.sha256(data).hexdigest(), 'selftest': 'round-trip' if rc == 0 else f'not run: {err}' if rc == -2 else 'loaded'})
     rows.sort(key=lambda r: (r['n'] is None, r['n'] or 0, r['id']))
     (dest / 'wasm-index.json').write_text(
         '{"modules": [\n' + ',\n'.join(json.dumps(r, separators=(',', ':')) for r in rows) + '\n]}\n',
@@ -346,9 +381,13 @@ def check(out, wasm_dir, dest, part=None):
     if part:
         print(f'[wasm-algos] part {part}')
     print(f'[wasm-algos] loader nextssl.js: {nsig} ABI functions')
+    held = sum(1 for r in rows if r['selftest'].startswith('not run'))
     print(f'[wasm-algos] {total} registered algorithms: {len(rows)} modules ok '
-          f'({len(rows) - len(not_swept)} round trip, {len(not_swept)} loaded only: kinds the generic round trip '
-          f'does not drive), {len(failed)} failed, {len(missing)} not built; sum {len(rows) + len(failed) + len(missing)}')
+          f'({len(rows) - len(not_swept)} round trip, {len(not_swept) - held} loaded only: kinds the generic round trip '
+          f'does not drive, {held} loaded with the round trip not run: smoke lists of kat.rs), '
+          f'{len(failed)} failed, {len(missing)} not built; sum {len(rows) + len(failed) + len(missing)}')
+    for aid, name in skipped:
+        print(f'[wasm-algos] selftest not run: {aid} ({name} in crates/nextssl-registry/tests/kat.rs)')
     for m in missing:
         print(f'error: wasm module not built: {m}')
     for f in failed:

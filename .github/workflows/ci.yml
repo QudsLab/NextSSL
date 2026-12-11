@@ -761,10 +761,12 @@ jobs:
     if: ${{ !cancelled() && needs.guard.outputs.release == 'true' && needs.linux-x64.result == 'success' }}
     permissions:
       contents: read
-      packages: read
+      packages: write
     name: wasm-algos ${{ matrix.part }}/8
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # A cold build compiles the whole catalog (run 48797154921: 77-101 min, then the selftests); with the stored
+    # build directory below only changed crates and this part's modules compile.
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -802,8 +804,9 @@ jobs:
           tags: nextssl-toolchain
           load: true
           cache-from: type=registry,ref=${{ env.BUILDCACHE }}
-      # Read only: the wasm layer's C library and object caches and wasm 1/2's build directory (all
-      # algorithm libraries for wasm32-wasip1). Nothing is stored back.
+      # The wasm layer's C object cache (read only), and this job's own build directory (target-wasm-algos,
+      # stored by part 1). wasm 1/2's build directory cannot be reused: the test build turns on
+      # nextssl-core's `testing` feature (dev-dependencies), which changes every algorithm crate's hash.
       - name: Caches and build directory (ghcr)
         timeout-minutes: 20
         continue-on-error: true
@@ -811,15 +814,17 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache" wasm-out
           python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-wasm" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 300
-          python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-wasm" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 300
-          python3 tools/ci_ghcr_cache.py pull "$GHCR:target-wasm-1" "$RUNNER_TEMP/target" --work "$RUNNER_TEMP" --max-seconds 600
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:target-wasm-algos" "$RUNNER_TEMP/target" --work "$RUNNER_TEMP" --max-seconds 600
       - name: Build directory mtimes
         run: |
           T="$RUNNER_TEMP/target"
           if [ "${{ steps.ghcr-target.outcome }}" = failure ] && [ -d "$T" ]; then mv "$T" "$T.stopped.$$"; fi
           mkdir -p "$T/t"
           python3 tools/ci_ghcr_cache.py mtimes-restore "$T"
+          python3 tools/ci_ghcr_cache.py mtimes-save "$T"
+          touch "$RUNNER_TEMP/target-stamp"
       - name: Modules ${{ matrix.part }}/8
+        id: run
         run: |
           WRAP=""
           if command -v sccache > /dev/null; then
@@ -833,6 +838,14 @@ jobs:
             -e CARGO_INCREMENTAL -e CARGO_PROFILE_DEV_DEBUG \
             -v "$PWD/wasm-out:/wasm-out" -e NEXTSSL_WASM_OUT=/wasm-out \
             nextssl-toolchain bash tools/wasm_algos_build.sh ${{ matrix.part }}/8
+      # Part 1 stores the build directory (every algorithm library, built without the test features) for
+      # the next release run, also when its selftests failed or the job was cancelled.
+      - name: Store the build directory (ghcr)
+        timeout-minutes: 20
+        if: always() && matrix.part == 1 && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/target"
+          python3 tools/ci_ghcr_cache.py push "$GHCR:target-wasm-algos" "$RUNNER_TEMP/target" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v7
         with:
           name: wasm-algos-${{ matrix.part }}

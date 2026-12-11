@@ -32,6 +32,11 @@ extern "C" int nextssl__ecdh_sect283r1__agree(const unsigned char *sk, size_t sk
     try {
         ECDH<EC2N>::Domain dh = domain();
         if (dh.PrivateKeyLength() != sklen || dh.PublicKeyLength() != peerlen || dh.AgreedValueLength() != sslen) return -1;
+        // Decode and check the peer point without exceptions first: the decode inside Agree throws on an invalid
+        // encoding, and a wasm32 build has no exception support (a throw aborts the module).
+        const DL_GroupParameters_EC<EC2N> &gp = dh.GetGroupParameters();
+        EC2N::Point q;
+        if (!gp.GetCurve().DecodePoint(q, peer, peerlen) || !gp.ValidateElement(3, q, NULLPTR)) return -1;
         if (!dh.Agree(ss, sk, peer, true)) return -1;
         unsigned char acc = 0;
         for (size_t i = 0; i < sslen; i++) acc |= ss[i];

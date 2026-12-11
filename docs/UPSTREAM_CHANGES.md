@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1763 distinct, in 1017 crates)
+## 1. Patches (1764 distinct, in 1017 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -17556,6 +17556,19 @@ part 3 of xkcp-opt64-unaligned-absorb, see above
 ```diff
 - inDataAsLanes += laneCount;
 + inDataAsLanes += (size_t)laneCount * 8;
+```
+
+### faest-aligned-free
+
+Crates: faest-128f-r2, faest-128s-r2, faest-192f-r2, faest-192s-r2, faest-256f-r2, faest-256s-r2, faest-em-128f-r2, faest-em-128s-r2, faest-em-192f-r2, faest-em-192s-r2, faest-em-256f-r2, faest-em-256s-r2
+
+File: `upstream/*/faest_aes.c` (2 occurrence(s))
+
+faest_aes.c frees z_tilde_key (allocated with faest_aligned_alloc) with plain free() in the 192- and 256-bit verifier paths. On Windows faest_aligned_alloc is _aligned_malloc, so free() corrupts the heap (exit 0xC0000374 in the KAT replay of faest-256s-r2, CI run 48797154921). The patch calls faest_aligned_free, as the 128-bit path of the same file does; on other targets it is the same free().
+
+```diff
+-     free(z_tilde_key);
++     faest_aligned_free(z_tilde_key);
 ```
 
 ### falcon-r2-prng-unaligned-read
