@@ -53,6 +53,8 @@ const SOURCES: &[&str] = &[
     "upstream/src/libsodium/crypto_pwhash/argon2/argon2-fill-block-ssse3.c",
     "upstream/src/libsodium/crypto_pwhash/argon2/argon2-fill-block-neon.c",
     "upstream/src/libsodium/crypto_stream/salsa20/xmm6int/salsa20_xmm6int-avx512.c",
+    "upstream/src/libsodium/crypto_stream/chacha20/dolbeau/chacha20_dolbeau-neon.c",
+    "upstream/src/libsodium/crypto_stream/salsa20/xmm6int/salsa20_xmm6int-neon.c",
     "upstream/src/libsodium/crypto_verify/verify.c",
     "upstream/src/libsodium/sodium/core.c",
     "upstream/src/libsodium/sodium/runtime.c",
