@@ -19,7 +19,7 @@ on:
         required: false
         default: 'no'
       only:
-        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. Empty runs everything. Not with publish.'
+        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "npm" runs only job npm-check (a test version on npm, nothing is built). Empty runs everything. Not with publish.'
         required: false
         default: ''
 
@@ -85,6 +85,8 @@ env:
 
 jobs:
   guard:
+    # only = "npm" runs npm-check alone: without guard every other job is skipped, and no cache is touched.
+    if: ${{ github.event.inputs.only != 'npm' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -911,8 +913,8 @@ jobs:
         run: npx --yes jsr publish --allow-dirty
 
   # npm `nextssl`: the same files as the JSR package. npm trusted publishing (OIDC) can only be set on a package
-  # that exists, so the first version was published by hand (docs/REGISTRY_SETUP.md); until then this job only
-  # reports that and passes.
+  # that exists, so the first version was published by hand (docs/REGISTRY_SETUP.md); until then this job
+  # fails, so a green job always means the version is on npm.
   publish-npm:
     name: publish / npm
     needs: [guard, release]
@@ -938,10 +940,37 @@ jobs:
           python3 tools/jsr_pkg.py dist npm-out
           ver=$(python3 tools/release_info.py version)
           if ! npm view nextssl version > /dev/null 2>&1; then
-            echo "::notice::npm nextssl does not exist yet: the first version is published by hand, then OIDC takes over"; exit 0
+            echo "::error::nextssl $ver was NOT published on npm: the package does not exist yet, its first version needs the owner's login (docs/REGISTRY_SETUP.md)"; exit 1
           fi
           if npm view "nextssl@$ver" version > /dev/null 2>&1; then echo "nextssl@$ver is on npm already"; exit 0; fi
           cd npm-out && npm publish --provenance --access public
+
+  # Proves npm trusted publishing without a release (started by hand on main with only = "npm"): the files of the
+  # newest npm version are published again as <version>-ci.<n> under the tag `next`, so `npm install nextssl` does
+  # not change. npm asks for such a publish within two days after the trusted publisher is saved.
+  npm-check:
+    name: publish / npm check
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.only == 'npm' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Publish a test version under the tag next
+        run: |
+          base=$(npm view nextssl dist-tags.latest)
+          n=$(npm view nextssl versions --json | jq --arg p "$base-ci." '[.[] | select(startswith($p))] | length + 1')
+          npm pack "nextssl@$base" --silent
+          tar -xzf "nextssl-$base.tgz"
+          cd package
+          npm pkg set "version=$base-ci.$n"
+          npm publish --provenance --access public --tag next
 
   # Go module github.com/QudsLab/NextSSL/bindings/go: a module in a subdirectory is versioned by the tag
   # bindings/go/v<version>; the proxy is asked once so `go get` finds it at once.

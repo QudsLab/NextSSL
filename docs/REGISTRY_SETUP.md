@@ -13,9 +13,9 @@ TinySSL = Tiny Super Secure Layer (owner decision 2026-12-10).
 |---|---|---|---|---|
 | JSR | GitHub login (Ahmad Yousuf) | scope `@qudslab`: `nextssl`, `commonssl`, `tinyssl` created, descriptions set | OIDC, linked to QudsLab/NextSSL | ready, no secret needed |
 | Maven Central | 0xahmadyousuf (Sonatype) | namespace `io.github.qudslab` **verified** | user token (secret) | needs token secret |
-| npm | user `qudslab` | `nextssl` (unscoped, free) | first version by hand (web login), then OIDC (job publish-npm) | first publish after the 0.0.2 release |
+| npm | user `qudslab` | `nextssl` (unscoped, free) | first version by hand (web login), then OIDC (job publish-npm) | 0.0.2 published by hand 2026-12-12; trusted publisher (QudsLab/NextSSL, ci.yml, env `release`) saved 2026-12-12, pending validation: npm wants one publish from CI before 2026-12-14 12:22 UTC |
 | PyPI | QudsLab | `nextssl`, `commonssl`, `tinyssl` (0.0.0.dev1, ours) | OIDC: QudsLab/NextSSL, ci.yml, env `release` | ready, no secret needed |
-| Packagist | 0xAhmadYousuf | `qudslab/nextssl` (free) | from the mirror repo QudsLab/nextssl-php (bindings/php), tag per release | submitted with 0.0.2 |
+| Packagist | 0xAhmadYousuf | `qudslab/nextssl` (free) | from the mirror repo QudsLab/nextssl-php (bindings/php), tag per release (pushed by hand; no CI job and no Packagist hook yet) | 0.0.2 submitted 2026-12-12 |
 | Go | none needed | `github.com/QudsLab/NextSSL/bindings/go` | tag `bindings/go/v<version>` (job publish-go) | automatic |
 | RubyGems | logged in | `nextssl` (free) | OIDC pending publisher | owner must confirm password once |
 | Hex | qudslab@proton.me | `nextssl` (free) | API key (secret) | later (Elixir binding) |
