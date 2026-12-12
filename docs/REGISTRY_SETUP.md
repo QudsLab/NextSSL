@@ -12,17 +12,17 @@ TinySSL = Tiny Super Secure Layer (owner decision 2026-12-10).
 | Registry | Account | Namespace / packages | Publishing | State |
 |---|---|---|---|---|
 | JSR | GitHub login (Ahmad Yousuf) | scope `@qudslab`: `nextssl`, `commonssl`, `tinyssl` created, descriptions set | OIDC, linked to QudsLab/NextSSL | ready, no secret needed |
-| Maven Central | 0xahmadyousuf (Sonatype) | namespace `io.github.qudslab` **verified** | user token + signing key (secrets), job publish-maven | package tested; waits for the secrets |
+| Maven Central | 0xahmadyousuf (Sonatype) | namespace `io.github.qudslab` **verified** | user token + signing key (secrets), job publish-maven | 0.0.2 published 2026-12-12 through the website (signed bundle, key 973F258C53F757BFC3095D3222616042A8DF61AD, private part not kept); later releases from CI need the secrets |
 | npm | user `qudslab` | `nextssl` (unscoped, free) | first version by hand (web login), then OIDC (job publish-npm) | 0.0.2 published by hand 2026-12-12; trusted publisher (QudsLab/NextSSL, ci.yml, env `release`) works: 0.0.2-ci.1 (tag `next`) published from CI 2026-12-12 (run 48973858190) |
 | PyPI | QudsLab | `nextssl`, `commonssl`, `tinyssl` (0.0.0.dev1, ours) | OIDC: QudsLab/NextSSL, ci.yml, env `release` | ready, no secret needed |
 | Packagist | 0xAhmadYousuf | `qudslab/nextssl` (free) | from the mirror repo QudsLab/nextssl-php (bindings/php), tag per release; workflow `sync` of the mirror copies the newest release once a day (no Packagist hook yet: without one Packagist crawls only now and then) | 0.0.2 submitted 2026-12-12 |
 | Go | none needed | `github.com/QudsLab/NextSSL/bindings/go` | tag `bindings/go/v<version>` (job publish-go) | automatic |
 | RubyGems | logged in | `nextssl` (free) | OIDC pending publisher, job publish-rubygems | package tested; waits for the pending publisher |
-| Hex | qudslab@proton.me | `nextssl` (free) | API key (secret), job publish-hex | package tested; waits for the secret |
-| LuaRocks | 0xAhmadYousuf | `nextssl` (free) | API key (secret), job publish-luarocks | package tested; waits for the secret |
+| Hex | qudslab@proton.me | `nextssl` (free) | API key (secret), job publish-hex; OIDC possible after the first release | package tested; the account needs two-factor authentication, then a key, and Hex holds the release until the owner approves it under Staged releases |
+| LuaRocks | 0xAhmadYousuf | `nextssl` (free) | API key (secret), job publish-luarocks | 0.0.2 published 2026-12-12 through the website; later releases from CI need the secret |
 | crates.io | 0xAhmadYousuf | `nextssl` (free) | token for the first publish, then OIDC, job publish-crates | package tested (loads the prebuilt library; not the source crates); waits for the token |
 | NuGet | **not opened** (Claude may not register it): the signed-in Microsoft account has no NuGet account | `NextSSL` (free) | OIDC (job publish-nuget, runs once repo variable `NUGET_USER` is set) | owner: register, add a trusted-publishing policy for QudsLab/NextSSL ci.yml env `release`, set `NUGET_USER` |
-| pub.dev | Google account | `nextssl` (free) | first publish by hand, then OIDC from a tag (publish-dart.yml) | package tested; waits for the first publish |
+| pub.dev | Google account | `nextssl` (free) | first publish by hand, then OIDC from a tag (publish-dart.yml) | 0.0.2 published by hand 2026-12-12; next: enable automated publishing on the package admin page (see publish-dart.yml) |
 
 A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace; it can be deleted
 (`gh auth refresh -s delete_repo`, then `gh repo delete QudsLab/62elm6nfxu`).
@@ -54,5 +54,6 @@ A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace;
   into the C ABI; each downloads the native library of its release and checks it against SHA256SUMS. Tested by
   `.github/workflows/bindings.yml` on Linux, Windows and macOS.
 - Ruby, Java, Rust, Dart, Elixir (Linux, macOS) and Lua: written and tested against 0.0.2 (bindings.yml run
-  48978147395, every language on every system), not published yet. Once its credential is there, a registry gets the
+  48978147395, every language on every system). Java, Dart and Lua 0.0.2 are published and were installed from their registries in
+  CI (runs 48983216973 and the one after it); Ruby, Rust and Elixir are not published yet. Once its credential is there, a registry gets the
   released version without a new release: run ci.yml on main with `only` = `packages`.

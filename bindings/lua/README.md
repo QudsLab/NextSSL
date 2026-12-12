@@ -8,6 +8,8 @@ luarocks install nextssl
 ```
 
 Needs LuaJIT (its FFI), or another Lua with the `cffi-lua` rock, and `curl` and `tar` for the first use.
+Run `luarocks` itself with a standard Lua (`luarocks --lua-version=5.1 install nextssl`): under LuaJIT it cannot read the
+index of luarocks.org, which is too large for LuaJIT, whatever the package.
 
 ```lua
 local nextssl = require "nextssl"
