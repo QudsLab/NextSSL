@@ -1,6 +1,6 @@
 # Release channels (package registries)
 
-State: 2026-12-10. "Name" = whether `nextssl` is free on the registry (HTTP check of the registry API).
+State of this plan: 2026-12-10; what is published and how: REGISTRY_SETUP.md. "Name" = whether `nextssl` is free on the registry (HTTP check of the registry API).
 Every channel is fed from the GitHub Actions release (no local publish). Registries marked "OIDC" support
 trusted publishing from GitHub Actions, so no password or token is stored in the repo.
 

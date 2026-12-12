@@ -1,6 +1,6 @@
 # Registry setup (NextSSL, CommonSSL, TinySSL)
 
-State: 2026-12-10. Every package is published from GitHub Actions (jobs `publish-*` of `.github/workflows/ci.yml`, environment
+State: 2026-12-12. Every package is published from GitHub Actions (jobs `publish-*` of `.github/workflows/ci.yml`, environment
 `release`), never from a PC. Where the registry supports OIDC trusted publishing, no secret is stored at all; where
 it does not, the token lives only in the GitHub `release` environment secrets of QudsLab/NextSSL.
 
@@ -12,25 +12,28 @@ TinySSL = Tiny Super Secure Layer (owner decision 2026-12-10).
 | Registry | Account | Namespace / packages | Publishing | State |
 |---|---|---|---|---|
 | JSR | GitHub login (Ahmad Yousuf) | scope `@qudslab`: `nextssl`, `commonssl`, `tinyssl` created, descriptions set | OIDC, linked to QudsLab/NextSSL | ready, no secret needed |
-| Maven Central | 0xahmadyousuf (Sonatype) | namespace `io.github.qudslab` **verified** | user token (secret) | needs token secret |
+| Maven Central | 0xahmadyousuf (Sonatype) | namespace `io.github.qudslab` **verified** | user token + signing key (secrets), job publish-maven | package tested; waits for the secrets |
 | npm | user `qudslab` | `nextssl` (unscoped, free) | first version by hand (web login), then OIDC (job publish-npm) | 0.0.2 published by hand 2026-12-12; trusted publisher (QudsLab/NextSSL, ci.yml, env `release`) works: 0.0.2-ci.1 (tag `next`) published from CI 2026-12-12 (run 48973858190) |
 | PyPI | QudsLab | `nextssl`, `commonssl`, `tinyssl` (0.0.0.dev1, ours) | OIDC: QudsLab/NextSSL, ci.yml, env `release` | ready, no secret needed |
-| Packagist | 0xAhmadYousuf | `qudslab/nextssl` (free) | from the mirror repo QudsLab/nextssl-php (bindings/php), tag per release (pushed by hand; no CI job and no Packagist hook yet) | 0.0.2 submitted 2026-12-12 |
+| Packagist | 0xAhmadYousuf | `qudslab/nextssl` (free) | from the mirror repo QudsLab/nextssl-php (bindings/php), tag per release; workflow `sync` of the mirror copies the newest release once a day (no Packagist hook yet: without one Packagist crawls only now and then) | 0.0.2 submitted 2026-12-12 |
 | Go | none needed | `github.com/QudsLab/NextSSL/bindings/go` | tag `bindings/go/v<version>` (job publish-go) | automatic |
-| RubyGems | logged in | `nextssl` (free) | OIDC pending publisher | owner must confirm password once |
-| Hex | qudslab@proton.me | `nextssl` (free) | API key (secret) | later (Elixir binding) |
-| LuaRocks | 0xAhmadYousuf | `nextssl` (free) | API key (secret) | later (Lua binding) |
-| crates.io | 0xAhmadYousuf | `nextssl` (free) | token for the first publish, then OIDC | later (crate split, size limits) |
+| RubyGems | logged in | `nextssl` (free) | OIDC pending publisher, job publish-rubygems | package tested; waits for the pending publisher |
+| Hex | qudslab@proton.me | `nextssl` (free) | API key (secret), job publish-hex | package tested; waits for the secret |
+| LuaRocks | 0xAhmadYousuf | `nextssl` (free) | API key (secret), job publish-luarocks | package tested; waits for the secret |
+| crates.io | 0xAhmadYousuf | `nextssl` (free) | token for the first publish, then OIDC, job publish-crates | package tested (loads the prebuilt library; not the source crates); waits for the token |
 | NuGet | **not opened** (Claude may not register it): the signed-in Microsoft account has no NuGet account | `NextSSL` (free) | OIDC (job publish-nuget, runs once repo variable `NUGET_USER` is set) | owner: register, add a trusted-publishing policy for QudsLab/NextSSL ci.yml env `release`, set `NUGET_USER` |
-| pub.dev | Google account | `nextssl` (free) | first publish by hand, then OIDC | later (Dart binding) |
+| pub.dev | Google account | `nextssl` (free) | first publish by hand, then OIDC from a tag (publish-dart.yml) | package tested; waits for the first publish |
 
 A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace; it can be deleted
 (`gh auth refresh -s delete_repo`, then `gh repo delete QudsLab/62elm6nfxu`).
 
 ## What only the owner can do (passwords and tokens are never typed by Claude)
 
-1. Maven Central: https://central.sonatype.com/account > Generate User Token; secrets `MAVEN_USERNAME`,
-   `MAVEN_PASSWORD` in the `release` environment.
+1. crates.io, Hex, LuaRocks, Maven Central: create a token on each site, then run
+   `powershell -ExecutionPolicy Bypass -File bindings\publish-setup.ps1`. It asks for each token, stores it as a secret
+   of the `release` environment, creates the Maven signing key, and adds the registry to the repository variable
+   `PUBLISH_TO` (names: rubygems maven crates hex luarocks pub.dev). A registry that is not in `PUBLISH_TO` is skipped;
+   one that is there and publishes nothing fails the job.
 2. RubyGems: https://rubygems.org/profile/oidc/pending_trusted_publishers/new (confirm password), gem `nextssl`,
    repository `QudsLab/NextSSL`, workflow `ci.yml`, environment `release`.
 3. NuGet: register at https://www.nuget.org (Microsoft account), then Account > Trusted Publishing: repository owner
@@ -50,4 +53,6 @@ A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace;
 - Go `github.com/QudsLab/NextSSL/bindings/go` (no cgo), PHP `qudslab/nextssl` (FFI), .NET `NextSSL`: generic call
   into the C ABI; each downloads the native library of its release and checks it against SHA256SUMS. Tested by
   `.github/workflows/bindings.yml` on Linux, Windows and macOS.
-- Maven Central, RubyGems: after the owner steps above (Java and Ruby bindings not written yet).
+- Ruby, Java, Rust, Dart, Elixir (Linux, macOS) and Lua: written and tested against 0.0.2 (bindings.yml run
+  48978147395, every language on every system), not published yet. Once its credential is there, a registry gets the
+  released version without a new release: run ci.yml on main with `only` = `packages`.
