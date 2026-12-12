@@ -36,6 +36,6 @@ public final class Smoke {
             }
         }
         System.out.println("java ok: " + NextSSL.version() + " " + ((byte[]) keys.get(0)).length + " "
-                + n.algorithmsJson(null).split("\"id\"").length + " algorithms");
+                + (n.algorithmsJson(null).split("\"id\"").length - 1) + " algorithms");
     }
 }

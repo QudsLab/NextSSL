@@ -19,7 +19,7 @@ on:
         required: false
         default: 'no'
       only:
-        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "npm" runs only job npm-check (a test version on npm, nothing is built). Empty runs everything. Not with publish.'
+        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "npm" runs only job npm-check (a test version on npm, nothing is built); "packages" publishes the language packages of the released version that are still missing on their registry. Empty runs everything. Not with publish.'
         required: false
         default: ''
 
@@ -85,8 +85,9 @@ env:
 
 jobs:
   guard:
-    # only = "npm" runs npm-check alone: without guard every other job is skipped, and no cache is touched.
-    if: ${{ github.event.inputs.only != 'npm' }}
+    # only = "npm" or "packages" runs publish jobs alone: without guard every build job is skipped, and no cache is
+    # touched.
+    if: ${{ github.event.inputs.only != 'npm' && github.event.inputs.only != 'packages' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -993,12 +994,188 @@ jobs:
           git push origin "refs/tags/$tag"
           curl -fsS "https://proxy.golang.org/github.com/!quds!lab/!next!s!s!l/bindings/go/@v/v$ver.info" || true
 
+  # The other registries. A job runs after a release, or by hand on main with only = "packages" (for the version that
+  # is released already), once the repository variable PUBLISH_TO names its registry: until the owner has set up the
+  # registry's credential the job is skipped, never green (docs/REGISTRY_SETUP.md). A version that is on the registry
+  # already is left alone.
+  publish-rubygems:
+    name: publish / RubyGems
+    needs: [guard, release]
+    if: ${{ !cancelled() && contains(vars.PUBLISH_TO, 'rubygems') && (needs.release.result == 'success' || (github.event.inputs.only == 'packages' && github.ref == 'refs/heads/main')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: bindings/ruby
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Build
+        id: build
+        run: |
+          ver=$(python3 ../../tools/release_info.py version)
+          gem build --strict nextssl.gemspec -o "nextssl-$ver.gem"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://rubygems.org/api/v2/rubygems/nextssl/versions/$ver.json")
+          echo "gem=nextssl-$ver.gem" >> "$GITHUB_OUTPUT"
+          if [ "$code" = 200 ]; then echo "nextssl $ver is on RubyGems already"; else echo "publish=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: rubygems/configure-rubygems-credentials@v1.0.0
+        if: steps.build.outputs.publish == 'yes'
+      - if: steps.build.outputs.publish == 'yes'
+        run: gem push "${{ steps.build.outputs.gem }}"
+
+  # Maven Central: user token and signing key are secrets of the environment `release`.
+  publish-maven:
+    name: publish / Maven Central
+    needs: [guard, release]
+    if: ${{ !cancelled() && contains(vars.PUBLISH_TO, 'maven') && (needs.release.result == 'success' || (github.event.inputs.only == 'packages' && github.ref == 'refs/heads/main')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          server-id: central
+          server-username: MAVEN_USERNAME
+          server-password: MAVEN_PASSWORD
+      - name: Sign and publish
+        working-directory: bindings/java
+        env:
+          MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
+          MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
+          MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
+        run: |
+          ver=$(python3 ../../tools/release_info.py version)
+          if curl -fsSo /dev/null "https://repo1.maven.org/maven2/io/github/qudslab/nextssl/$ver/nextssl-$ver.pom"; then echo "nextssl $ver is on Maven Central already"; exit 0; fi
+          for v in MAVEN_USERNAME MAVEN_PASSWORD MAVEN_GPG_KEY; do [ -n "${!v}" ] || { echo "::error::secret $v is not set in the environment release"; exit 1; }; done
+          mvn -B -Pcentral deploy
+
+  # crates.io: the first version with a token (secret CARGO_REGISTRY_TOKEN), later ones with OIDC, once the trusted
+  # publisher is set on the crate and the secret is deleted.
+  publish-crates:
+    name: publish / crates.io
+    needs: [guard, release]
+    if: ${{ !cancelled() && contains(vars.PUBLISH_TO, 'crates') && (needs.release.result == 'success' || (github.event.inputs.only == 'packages' && github.ref == 'refs/heads/main')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - id: check
+        run: |
+          ver=$(python3 tools/release_info.py version)
+          code=$(curl -s -o /dev/null -w '%{http_code}' -A nextssl-ci "https://crates.io/api/v1/crates/nextssl/$ver")
+          if [ "$code" = 200 ]; then echo "nextssl $ver is on crates.io already"; exit 0; fi
+          echo "publish=yes" >> "$GITHUB_OUTPUT"
+          [ -n "$TOKEN" ] || echo "oidc=yes" >> "$GITHUB_OUTPUT"
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+        if: steps.check.outputs.oidc == 'yes'
+      - if: steps.check.outputs.publish == 'yes'
+        working-directory: bindings/rust
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token || secrets.CARGO_REGISTRY_TOKEN }}
+        run: cargo publish
+
+  publish-hex:
+    name: publish / Hex
+    needs: [guard, release]
+    if: ${{ !cancelled() && contains(vars.PUBLISH_TO, 'hex') && (needs.release.result == 'success' || (github.event.inputs.only == 'packages' && github.ref == 'refs/heads/main')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: '27'
+          elixir-version: '1.17'
+      - working-directory: bindings/elixir
+        env:
+          HEX_API_KEY: ${{ secrets.HEX_API_KEY }}
+        run: |
+          ver=$(python3 ../../tools/release_info.py version)
+          if curl -fsSo /dev/null "https://hex.pm/api/packages/nextssl/releases/$ver"; then echo "nextssl $ver is on Hex already"; exit 0; fi
+          [ -n "$HEX_API_KEY" ] || { echo "::error::secret HEX_API_KEY is not set in the environment release"; exit 1; }
+          mix local.hex --force && mix local.rebar --force
+          mix deps.get
+          mix hex.publish --yes
+
+  # LuaRocks installs from a source archive, which is added to the GitHub release.
+  publish-luarocks:
+    name: publish / LuaRocks
+    needs: [guard, release]
+    if: ${{ !cancelled() && contains(vars.PUBLISH_TO, 'luarocks') && (needs.release.result == 'success' || (github.event.inputs.only == 'packages' && github.ref == 'refs/heads/main')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leafo/gh-actions-lua@v11
+        with:
+          luaVersion: luajit-openresty
+      - uses: leafo/gh-actions-luarocks@v5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
+        run: |
+          ver=$(python3 tools/release_info.py version)
+          if curl -fsSo /dev/null "https://luarocks.org/nextssl-$ver-1.rockspec"; then echo "nextssl $ver is on LuaRocks already"; exit 0; fi
+          [ -n "$LUAROCKS_API_KEY" ] || { echo "::error::secret LUAROCKS_API_KEY is not set in the environment release"; exit 1; }
+          git archive --prefix="nextssl-lua-$ver/" -o "nextssl-lua-$ver.tar.gz" HEAD:bindings/lua
+          gh release view "v$ver" --json assets --jq '.assets[].name' | grep -qx "nextssl-lua-$ver.tar.gz" || gh release upload "v$ver" "nextssl-lua-$ver.tar.gz"
+          cp bindings/lua/nextssl.rockspec "nextssl-$ver-1.rockspec"
+          luarocks install dkjson
+          luarocks upload "nextssl-$ver-1.rockspec" --api-key="$LUAROCKS_API_KEY"
+
+  # pub.dev accepts OIDC only from a run on a tag, so this job tags the version and starts publish-dart.yml there. The
+  # first version is published by hand.
+  publish-dart:
+    name: publish / pub.dev
+    needs: [guard, release]
+    if: ${{ !cancelled() && contains(vars.PUBLISH_TO, 'pub.dev') && (needs.release.result == 'success' || (github.event.inputs.only == 'packages' && github.ref == 'refs/heads/main')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(python3 tools/release_info.py version)
+          if curl -fsSo /dev/null "https://pub.dev/api/packages/nextssl/versions/$ver"; then echo "nextssl $ver is on pub.dev already"; exit 0; fi
+          tag="bindings/dart/v$ver"
+          if ! git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then git tag "$tag" && git push origin "refs/tags/$tag"; fi
+          gh workflow run publish-dart.yml --ref "$tag"
+
   # NuGet `NextSSL`: trusted publishing (NuGet/login exchanges the OIDC token for a one-hour key). Runs once the
   # repository variable NUGET_USER names the nuget.org account that holds the trusted-publishing policy.
   publish-nuget:
     name: publish / NuGet
     needs: [guard, release]
-    if: needs.guard.outputs.release == 'true' && vars.NUGET_USER != ''
+    if: ${{ !cancelled() && vars.NUGET_USER != '' && (needs.release.result == 'success' || (github.event.inputs.only == 'packages' && github.ref == 'refs/heads/main')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: release
