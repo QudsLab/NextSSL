@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.qudslab</groupId>
   <artifactId>nextssl</artifactId>
-  <version>0.0.2</version>
+  <version>0.0.3</version>
   <packaging>jar</packaging>
   <name>NextSSL</name>
   <description>NextSSL (Next Superset Security Library): open archive of cryptographic algorithms, post-quantum first</description>

@@ -1,6 +1,6 @@
 {
  "_generated": "tools/bindings_abi.py; do not edit",
- "release_url": "https://github.com/QudsLab/NextSSL/releases/download/v0.0.2",
+ "release_url": "https://github.com/QudsLab/NextSSL/releases/download/v0.0.3",
  "signatures": {
   "abi_version": [],
   "aead_open": [
@@ -795,5 +795,5 @@
    "O"
   ]
  },
- "version": "0.0.2"
+ "version": "0.0.3"
 }

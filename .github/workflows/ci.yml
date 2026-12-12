@@ -428,7 +428,7 @@ jobs:
 
   # Folds the parts' deltas into one merged entry per docker layer (see platform.yml cache-merge).
   docker-cache-merge:
-    name: combine / docker ${{ matrix.layer }}
+    name: combine / docker
     needs: [guard, asan, miri, symbols, wasm-test, linux-x64-catalog, linux-arm64, fuzz, wasm-modules, windows-x64, windows-arm64, macos-arm64]
     if: always() && github.event_name != 'pull_request' && needs.guard.result == 'success'
     permissions:
@@ -553,7 +553,8 @@ jobs:
     permissions:
       contents: read
       packages: write
-    name: wasm-modules ${{ matrix.part }}/8
+    # No `matrix` in the name: GitHub shows the raw expression when the job is skipped. It adds the part itself.
+    name: wasm-modules
     runs-on: ubuntu-latest
     # A cold build compiles every algorithm of its part (run 48797154921: 77-101 min, then the selftests). The
     # caches below are per compilation (sccache for Rust, nextssl-cbuild for C), merged over all parts by

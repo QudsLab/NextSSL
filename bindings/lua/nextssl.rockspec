@@ -1,4 +1,4 @@
-local release = "0.0.2"
+local release = "0.0.3"
 rockspec_format = "3.0"
 package = "nextssl"
 version = release .. "-1"

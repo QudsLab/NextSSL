@@ -1,6 +1,6 @@
 [package]
 name = "nextssl"
-version = "0.0.2"
+version = "0.0.3"
 edition = "2021"
 rust-version = "1.85"
 description = "NextSSL (Next Superset Security Library): open archive of cryptographic algorithms, post-quantum first. Loads the prebuilt library of the release."

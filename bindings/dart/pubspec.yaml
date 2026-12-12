@@ -1,6 +1,6 @@
 name: nextssl
 description: "NextSSL (Next Superset Security Library): open archive of cryptographic algorithms, post-quantum first, through dart:ffi."
-version: 0.0.2
+version: 0.0.3
 homepage: https://github.com/QudsLab/NextSSL
 repository: https://github.com/QudsLab/NextSSL
 issue_tracker: https://github.com/QudsLab/NextSSL/issues

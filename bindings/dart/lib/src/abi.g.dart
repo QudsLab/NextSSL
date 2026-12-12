@@ -2,8 +2,8 @@
 // ignore_for_file: type=lint
 import 'dart:ffi';
 
-const String abiVersion = '0.0.2';
-const String abiReleaseUrl = 'https://github.com/QudsLab/NextSSL/releases/download/v0.0.2';
+const String abiVersion = '0.0.3';
+const String abiReleaseUrl = 'https://github.com/QudsLab/NextSSL/releases/download/v0.0.3';
 
 const Map<String, List<String>> abiSignatures = {
   'abi_version': [],

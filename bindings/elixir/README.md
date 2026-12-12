@@ -4,7 +4,7 @@
 post-quantum first, by QudsLab. https://github.com/QudsLab/NextSSL
 
 ```
-{:nextssl, "~> 0.0.2"}
+{:nextssl, "~> 0.0.3"}
 ```
 
 Needs Elixir 1.16+, OTP 25+ and a C compiler (a small NIF loads the library). Windows is not supported.

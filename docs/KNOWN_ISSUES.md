@@ -3,7 +3,8 @@
 ## Fixed after 0.0.2 (in 0.0.3)
 
 Every sanitizer finding listed for 0.0.2 below is fixed. CI run 49026242161 ran the changed algorithms (smoke test and
-published vectors) with ASan, UBSan and LeakSanitizer: no finding. Each change is a record in the crate's
+published vectors) with ASan, UBSan and LeakSanitizer: no finding. CI run 49028805317 repeated it for all 3395: no finding.
+Each change is a record in the crate's
 `upstream.patches`, with its reason, and is listed in `docs/UPSTREAM_CHANGES.md`. Results are unchanged for valid input.
 
 | Algorithm(s) | Was | Patch |
