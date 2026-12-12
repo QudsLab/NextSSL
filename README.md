@@ -33,10 +33,11 @@ and listed by name below: 4346 together.
 | PHP | `composer require qudslab/nextssl` | [![Packagist](https://img.shields.io/packagist/v/qudslab/nextssl?label=Packagist)](https://packagist.org/packages/qudslab/nextssl) |
 | Java, Kotlin (JVM 22+) | `io.github.qudslab:nextssl` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.qudslab/nextssl?label=Maven%20Central)](https://central.sonatype.com/artifact/io.github.qudslab/nextssl) |
 | Dart | `dart pub add nextssl` | [![pub.dev](https://img.shields.io/pub/v/nextssl?label=pub.dev)](https://pub.dev/packages/nextssl) |
+| Ruby | `gem install nextssl` | [![RubyGems](https://img.shields.io/gem/v/nextssl?label=RubyGems)](https://rubygems.org/gems/nextssl) |
 | Lua | `luarocks install nextssl` | [![LuaRocks](https://img.shields.io/luarocks/v/0xahmadyousuf/nextssl?label=LuaRocks)](https://luarocks.org/modules/0xahmadyousuf/nextssl) |
 | C, C++, anything else | archives with the library and `nextssl.h` | [GitHub releases](https://github.com/QudsLab/NextSSL/releases/latest) |
 
-Written and tested, but not on their registry yet: [Ruby](bindings/ruby), [Rust](bindings/rust),
+Written and tested, but not on their registry yet: [Rust](bindings/rust),
 [Elixir](bindings/elixir), [.NET](bindings/dotnet).
 
 Most packages are small: on first use they download the library of the same release for your platform from GitHub and
