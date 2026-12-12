@@ -2501,7 +2501,7 @@ spec = "https://www.ietf.org/archive/id/draft-ietf-lwig-curve-representations-23
 
 ["ed3363"]
 name = "ed3363"
-category = "curves"
+category = "curve"
 family = "curves"
 kind = "code-exists"
 reason = "needs a shared dependency, port or trait"

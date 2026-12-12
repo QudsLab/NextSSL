@@ -2,9 +2,9 @@
 
 # NextSSL
 
-**An open, programmable archive of cryptographic algorithms, post-quantum first.** The goal is to become the largest such collection that exists: every algorithm that can be sourced from a trustworthy upstream, reachable by name from Rust, C and any language that can call a C ABI. Today it registers **1028 algorithms** across 24 kinds.
+**An open, programmable archive of cryptographic algorithms, post-quantum first.** The goal is to become the largest such collection that exists: every algorithm that can be sourced from a trustworthy upstream, reachable by name from Rust, C and any language that can call a C ABI. The counts on this page are a snapshot taken at 1028 algorithms (2026-11); the current ones, with the planned algorithms, are in the [README](../README.md).
 
-> **Status: early development. Do not use this in production.** There has been no external security audit, nothing here is FIPS validated, the API may change, and no release exists yet. Read [Status](#status-read-this-first) before relying on any algorithm.
+> **Status: early development. Do not use this in production.** There has been no external security audit, nothing here is FIPS validated, and the API may change. Read [Status](#status-read-this-first) before relying on any algorithm.
 
 ## What it is
 

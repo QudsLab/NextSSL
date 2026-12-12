@@ -48,6 +48,8 @@ CI_ONLY = {'tools/' + f for f in ('ci_release.sh', 'release_info.py', 'release_p
                                   'testrun.py',
                                   # generated files of the language bindings; their tests are in bindings.yml
                                   'bindings_langs.py',
+                                  # writes README.md and docs/PLANNED.md
+                                  'readme_build.py',
                                   # keeps the runner's Rust version; the containers have their own
                                   'ci_rust_pin.sh',
                                   # rustc wrapper of the platform jobs: how rustc is started, not what it builds
