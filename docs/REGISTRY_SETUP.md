@@ -18,10 +18,10 @@ TinySSL = Tiny Super Secure Layer (owner decision 2026-12-10).
 | Packagist | 0xAhmadYousuf | `qudslab/nextssl` (free) | from the mirror repo QudsLab/nextssl-php (bindings/php), tag per release; workflow `sync` of the mirror copies the newest release once a day (no Packagist hook yet: without one Packagist crawls only now and then) | 0.0.2 submitted 2026-12-12 |
 | Go | none needed | `github.com/QudsLab/NextSSL/bindings/go` | tag `bindings/go/v<version>` (job publish-go) | automatic |
 | RubyGems | QudsLab (account id 258022) | `nextssl` | OIDC trusted publisher, job publish-rubygems | 0.0.2 published 2026-12-12 from CI (run 48992890696); later releases are automatic |
-| Hex | qudslab@proton.me | `nextssl` (free) | API key (secret), job publish-hex; OIDC possible after the first release | package tested; the account needs two-factor authentication, then a key, and Hex holds the release until the owner approves it under Staged releases |
+| Hex | qudslab | `nextssl` | API key (repo secret `HEX_API_KEY`, no expiry), job publish-hex | 0.0.2 published 2026-12-12 from CI (run 49011646904). Every release is staged: the job is green, but the version is public only after the owner approves it under https://hex.pm/dashboard/staged-releases within 7 days |
 | LuaRocks | 0xAhmadYousuf | `nextssl` (free) | API key (secret), job publish-luarocks | 0.0.2 published 2026-12-12 through the website; later releases from CI need the secret |
 | crates.io | 0xAhmadYousuf | `nextssl` | OIDC trusted publisher (`QudsLab/NextSSL`, `ci.yml`, environment `release`), job publish-crates | 0.0.2 published 2026-12-12 from CI (run 48994206300, with a token that is deleted since; the package loads the prebuilt library, not the source crates). The login without a token was tested (run 49006649294); later releases are automatic |
-| NuGet | **not opened** (Claude may not register it): the signed-in Microsoft account has no NuGet account | `NextSSL` (free) | OIDC (job publish-nuget, runs once repo variable `NUGET_USER` is set) | owner: register, add a trusted-publishing policy for QudsLab/NextSSL ci.yml env `release`, set `NUGET_USER` |
+| NuGet | QudsLab | `NextSSL` | OIDC trusted-publishing policy for NextSSL*, CommonSSL*, TinySSL* (`ci.yml`, environment `release`), repo variable `NUGET_USER`, job publish-nuget | 0.0.2 published 2026-12-12 from CI (run 49013871562); later releases are automatic |
 | pub.dev | Google account | `nextssl` (free) | first publish by hand, then OIDC from a tag (publish-dart.yml) | 0.0.2 published by hand 2026-12-12; next: enable automated publishing on the package admin page (see publish-dart.yml) |
 
 A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace; it can be deleted
@@ -29,15 +29,15 @@ A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace;
 
 ## What only the owner can do (passwords and tokens are never typed by Claude)
 
-1. Hex, LuaRocks, Maven Central: create a token on each site, then run
+1. LuaRocks, Maven Central (for the next release; Hex has its key): create a token on each site, then run
    `powershell -ExecutionPolicy Bypass -File bindings\publish-setup.ps1`. It asks for each token, stores it as a secret
    of the `release` environment, creates the Maven signing key, and adds the registry to the repository variable
    `PUBLISH_TO` (names: rubygems maven crates hex luarocks pub.dev). A registry that is not in `PUBLISH_TO` is skipped;
    one that is there and publishes nothing fails the job.
 2. RubyGems and crates.io: done (trusted publisher for `QudsLab/NextSSL`, workflow `ci.yml`, environment `release`).
-3. NuGet: register at https://www.nuget.org (Microsoft account), then Account > Trusted Publishing: repository owner
-   `QudsLab`, repository `NextSSL`, workflow `ci.yml`, environment `release`; then set the repository variable
-   `NUGET_USER` to the nuget.org user name.
+3. NuGet: done (policy above). Hex: done; only the approval of each staged release stays by hand.
+4. Repo secret `RUST_KEY` (crates.io: commonssl*, tinyssl*, nextssl*; no expiry) is for the first publish of CommonSSL and
+   TinySSL; NextSSL itself does not use it.
 
 ## Release 0.0.2 scope
 
@@ -53,6 +53,6 @@ A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace;
   into the C ABI; each downloads the native library of its release and checks it against SHA256SUMS. Tested by
   `.github/workflows/bindings.yml` on Linux, Windows and macOS.
 - Ruby, Java, Rust, Dart, Elixir (Linux, macOS) and Lua: written and tested against 0.0.2 (bindings.yml run
-  48978147395, every language on every system). Java, Dart, Lua, Ruby and Rust 0.0.2 are published and were installed from their registries in
-  CI (runs 48983216973, 48983725084, 48993009736 and 48994308294); Elixir is not published yet. Once its credential is there, a registry gets the
+  48978147395, every language on every system). All of them and .NET are published and were installed from their registries in
+  CI (runs 48983216973, 48983725084, 48993009736, 48994308294, 49013733997 and 49014583284). A registry that is switched on later gets the
   released version without a new release: run ci.yml on main with `only` = `packages`.

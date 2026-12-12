@@ -35,11 +35,10 @@ and listed by name below: 4346 together.
 | Dart | `dart pub add nextssl` | [![pub.dev](https://img.shields.io/pub/v/nextssl?label=pub.dev)](https://pub.dev/packages/nextssl) |
 | Rust | `cargo add nextssl` | [![crates.io](https://img.shields.io/crates/v/nextssl?label=crates.io)](https://crates.io/crates/nextssl) |
 | Ruby | `gem install nextssl` | [![RubyGems](https://img.shields.io/gem/v/nextssl?label=RubyGems)](https://rubygems.org/gems/nextssl) |
+| C#, .NET 8+ | `dotnet add package NextSSL` | [![NuGet](https://img.shields.io/nuget/v/NextSSL?label=NuGet)](https://www.nuget.org/packages/NextSSL) |
+| Elixir (Linux, macOS) | `{:nextssl, "~> 0.0.2"}` in `mix.exs` | [![Hex](https://img.shields.io/hexpm/v/nextssl?label=Hex)](https://hex.pm/packages/nextssl) |
 | Lua | `luarocks install nextssl` | [![LuaRocks](https://img.shields.io/luarocks/v/0xahmadyousuf/nextssl?label=LuaRocks)](https://luarocks.org/modules/0xahmadyousuf/nextssl) |
 | C, C++, anything else | archives with the library and `nextssl.h` | [GitHub releases](https://github.com/QudsLab/NextSSL/releases/latest) |
-
-Written and tested, but not on their registry yet:
-[Elixir](bindings/elixir), [.NET](bindings/dotnet).
 
 Most packages are small: on first use they download the library of the same release for your platform from GitHub and
 check it against the release's SHA-256 list.
