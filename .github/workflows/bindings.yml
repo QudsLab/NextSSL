@@ -104,3 +104,104 @@ jobs:
           python tools/pypi_pkg.py "$RUNNER_TEMP/dist"
           python -m pip install ./packaging/pypi/nextssl
           cd "$RUNNER_TEMP" && python -c "import nextssl,sys; assert nextssl.hash('sha3-256', b'abc').hex().startswith('3a985da7'); pk,sk=nextssl.call('kem_keygen','ml-kem-768',None); ct,ss=nextssl.call('kem_encaps','ml-kem-768',None,pk); assert nextssl.call('kem_decaps','ml-kem-768',None,sk,ct)[0]==ss; print('python ok', nextssl.__version__, len(nextssl.algorithms()))"
+
+  # Ruby, Java, Rust, Dart, Elixir and Lua: one job per language and system; each downloads and checks the library
+  # itself, runs the round trip and builds the package that the publish job in ci.yml uploads.
+  packages:
+    name: ${{ matrix.lang }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        lang: [ruby, java, rust, dart, elixir, lua]
+        exclude:
+          - os: windows-latest # the NIF is built for Linux and macOS
+            lang: elixir
+    defaults:
+      run:
+        shell: bash
+        working-directory: bindings/${{ matrix.lang }}
+    env:
+      NEXTSSL_CACHE: ${{ github.workspace }}/.nextssl-cache
+      WANT: ${{ github.event.inputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Release to test against
+        working-directory: .
+        run: |
+          py=$(command -v python3 || command -v python)
+          have=$("$py" -c "import json;print(json.load(open('bindings/go/abi.json'))['version'])")
+          if [ -n "$WANT" ] && [ "$WANT" != "$have" ]; then
+            grep -rlF "$have" "bindings/${{ matrix.lang }}" | while read -r f; do sed -i.bak "s/$have/$WANT/g" "$f"; rm -f "$f.bak"; done
+          fi
+
+      - uses: ruby/setup-ruby@v1
+        if: matrix.lang == 'ruby'
+        with:
+          ruby-version: '3.3'
+      - name: Ruby
+        if: matrix.lang == 'ruby'
+        run: |
+          ruby -w -Ilib test.rb
+          gem build --strict nextssl.gemspec
+
+      - uses: actions/setup-java@v5
+        if: matrix.lang == 'java'
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Java
+        if: matrix.lang == 'java'
+        run: |
+          mvn -B -q verify
+          java --enable-native-access=ALL-UNNAMED -cp target/classes test/Smoke.java
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: matrix.lang == 'rust'
+        with:
+          components: rustfmt, clippy
+      - name: Rust
+        if: matrix.lang == 'rust'
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
+          cargo test --doc
+          cargo run --release --example smoke
+          cargo package --allow-dirty
+
+      - uses: dart-lang/setup-dart@v1
+        if: matrix.lang == 'dart'
+      - name: Dart
+        if: matrix.lang == 'dart'
+        run: |
+          dart pub get
+          dart analyze --fatal-infos
+          dart run example/example.dart
+          dart pub publish --dry-run
+
+      - uses: erlef/setup-beam@v1
+        if: matrix.lang == 'elixir' && runner.os == 'Linux'
+        with:
+          otp-version: '27'
+          elixir-version: '1.17'
+      - if: matrix.lang == 'elixir' && runner.os == 'macOS'
+        run: brew install elixir
+      - name: Elixir
+        if: matrix.lang == 'elixir'
+        run: |
+          mix local.hex --force && mix local.rebar --force
+          mix deps.get
+          MIX_ENV=test mix compile --warnings-as-errors
+          mix test
+          mix hex.build
+
+      - uses: leafo/gh-actions-lua@v11
+        if: matrix.lang == 'lua'
+        with:
+          luaVersion: luajit-openresty
+      - name: Lua
+        if: matrix.lang == 'lua'
+        run: $(command -v luajit || command -v lua) test.lua
