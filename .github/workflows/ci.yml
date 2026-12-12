@@ -1065,8 +1065,7 @@ jobs:
           for v in MAVEN_USERNAME MAVEN_PASSWORD MAVEN_GPG_KEY; do [ -n "${!v}" ] || { echo "::error::secret $v is not set in the environment release"; exit 1; }; done
           mvn -B -Pcentral deploy
 
-  # crates.io: the first version with a token (secret RUST_TOKEN), later ones with OIDC, once the trusted
-  # publisher is set on the crate and the secret is deleted.
+  # crates.io: OIDC, the trusted publisher of the crate is this repository, ci.yml, environment `release`.
   publish-crates:
     name: publish / crates.io
     needs: [guard, release]
@@ -1077,8 +1076,6 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    env:
-      TOKEN: ${{ secrets.RUST_TOKEN }}
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -1088,14 +1085,13 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' -A nextssl-ci "https://crates.io/api/v1/crates/nextssl/$ver")
           if [ "$code" = 200 ]; then echo "nextssl $ver is on crates.io already"; exit 0; fi
           echo "publish=yes" >> "$GITHUB_OUTPUT"
-          [ -n "$TOKEN" ] || echo "oidc=yes" >> "$GITHUB_OUTPUT"
       - uses: rust-lang/crates-io-auth-action@v1
         id: auth
-        if: steps.check.outputs.oidc == 'yes'
+        if: steps.check.outputs.publish == 'yes'
       - if: steps.check.outputs.publish == 'yes'
         working-directory: bindings/rust
         env:
-          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token || secrets.RUST_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: cargo publish
 
   publish-hex:

@@ -20,7 +20,7 @@ TinySSL = Tiny Super Secure Layer (owner decision 2026-12-10).
 | RubyGems | QudsLab (account id 258022) | `nextssl` | OIDC trusted publisher, job publish-rubygems | 0.0.2 published 2026-12-12 from CI (run 48992890696); later releases are automatic |
 | Hex | qudslab@proton.me | `nextssl` (free) | API key (secret), job publish-hex; OIDC possible after the first release | package tested; the account needs two-factor authentication, then a key, and Hex holds the release until the owner approves it under Staged releases |
 | LuaRocks | 0xAhmadYousuf | `nextssl` (free) | API key (secret), job publish-luarocks | 0.0.2 published 2026-12-12 through the website; later releases from CI need the secret |
-| crates.io | 0xAhmadYousuf | `nextssl` | secret `RUST_TOKEN` (scope publish-new only, no expiry) for the first publish, then OIDC, job publish-crates | 0.0.2 published 2026-12-12 from CI (run 48994206300; loads the prebuilt library, not the source crates). Open before the next release: set the trusted publisher on the crate and delete `RUST_TOKEN`, otherwise the job uses that token, which may not publish new versions, and fails |
+| crates.io | 0xAhmadYousuf | `nextssl` | OIDC trusted publisher (`QudsLab/NextSSL`, `ci.yml`, environment `release`), job publish-crates | 0.0.2 published 2026-12-12 from CI (run 48994206300, with a token that is deleted since; the package loads the prebuilt library, not the source crates). The login without a token was tested (run 49006649294); later releases are automatic |
 | NuGet | **not opened** (Claude may not register it): the signed-in Microsoft account has no NuGet account | `NextSSL` (free) | OIDC (job publish-nuget, runs once repo variable `NUGET_USER` is set) | owner: register, add a trusted-publishing policy for QudsLab/NextSSL ci.yml env `release`, set `NUGET_USER` |
 | pub.dev | Google account | `nextssl` (free) | first publish by hand, then OIDC from a tag (publish-dart.yml) | 0.0.2 published by hand 2026-12-12; next: enable automated publishing on the package admin page (see publish-dart.yml) |
 
@@ -29,12 +29,12 @@ A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace;
 
 ## What only the owner can do (passwords and tokens are never typed by Claude)
 
-1. crates.io, Hex, LuaRocks, Maven Central: create a token on each site, then run
+1. Hex, LuaRocks, Maven Central: create a token on each site, then run
    `powershell -ExecutionPolicy Bypass -File bindings\publish-setup.ps1`. It asks for each token, stores it as a secret
    of the `release` environment, creates the Maven signing key, and adds the registry to the repository variable
    `PUBLISH_TO` (names: rubygems maven crates hex luarocks pub.dev). A registry that is not in `PUBLISH_TO` is skipped;
    one that is there and publishes nothing fails the job.
-2. RubyGems: done (trusted publisher for `QudsLab/NextSSL`, workflow `ci.yml`, environment `release`).
+2. RubyGems and crates.io: done (trusted publisher for `QudsLab/NextSSL`, workflow `ci.yml`, environment `release`).
 3. NuGet: register at https://www.nuget.org (Microsoft account), then Account > Trusted Publishing: repository owner
    `QudsLab`, repository `NextSSL`, workflow `ci.yml`, environment `release`; then set the repository variable
    `NUGET_USER` to the nuget.org user name.
