@@ -13,11 +13,12 @@ public, so packages in ghcr.io cost nothing and have no total limit. A cache is 
 REF (ghcr.io/<owner>/nextssl-cache:<kind>-<job>), overwritten by each push; its layers are the parts
 of one tar stream (zstd when the runner has it), at most --part-mb each (default 1024).
 
-pull  restores REF into DIR (DIR is created; existing files are overwritten). A missing REF is a
+pull  restores REF into DIR (DIR is created; a file already there is replaced only by one that is not
+      older, so a job's own older copy never hides a newer merged entry). A missing REF is a
       cache miss, not an error: exit 0, and with --output NAME the step output NAME=true/false is
       written to $GITHUB_OUTPUT. A registry or network error is also reported as a miss (exit 0), so
       a cache outage costs time, never a wrong result.
-push  stores DIR as REF (metered: a stalled transfer is retried; --max-seconds, default 900, caps it). --if-changed STAMP: push only when a file below DIR is not older than STAMP
+push  stores DIR as REF (metered: a stalled transfer is retried; --max-seconds, default 1500, caps it). --if-changed STAMP: push only when a file below DIR is not older than STAMP
       (nothing built = nothing to store; saves minutes in a run where every crate was cached).
       --output NAME: NAME=true when the registry holds DIR afterwards (pushed, or unchanged).
 
@@ -144,7 +145,8 @@ def cmd_push(a):
     work = tempfile.mkdtemp(prefix='ghcr-push-', dir=a.work)
     try:
         zstd = have('zstd')
-        sink = PartWriter(work, '.tar.zst' if zstd else '.tar', a.part_mb << 20)
+        part_mb = a.part_mb if have('oras') else min(a.part_mb, HTTP_PART_MB)
+        sink = PartWriter(work, '.tar.zst' if zstd else '.tar', part_mb << 20)
         proc = None
         if zstd:
             proc = subprocess.Popen(['zstd', '-q', '-T0', '-3', '-c'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
@@ -226,6 +228,8 @@ STALL_WINDOW = 90
 SOCKET_TIMEOUT = 120
 ATTEMPTS = 3
 PUSH_DEADLINE = [float('inf')]
+HTTP_UPLOADS = 8        # parts sent at once without oras
+HTTP_PART_MB = 256      # and their size (with oras: --part-mb)
 
 
 class Stalled(OSError):
@@ -235,8 +239,8 @@ class Stalled(OSError):
 class Meter:
     """Counts the bytes of one transfer; raises Stalled when it is too slow, TimeoutError past `deadline`."""
 
-    def __init__(self, what, deadline):
-        self.what, self.deadline = what, deadline
+    def __init__(self, what, deadline, floor=MIN_RATE):
+        self.what, self.deadline, self.floor = what, deadline, floor
         self.total = self.mark_n = 0
         self.t0 = self.mark_t = time.time()
 
@@ -249,9 +253,9 @@ class Meter:
         if span >= STALL_WINDOW:
             rate = (self.total - self.mark_n) / span
             log(f'{self.what}: {self.total >> 20} MB, {rate / (1 << 20):.1f} MB/s over the last {span:.0f} s')
-            if rate < MIN_RATE:
+            if rate < self.floor:
                 raise Stalled(f'{self.what} stalled: {rate / 1024:.0f} KiB/s over {span:.0f} s '
-                              f'(floor {MIN_RATE >> 10} KiB/s)')
+                              f'(floor {self.floor >> 10} KiB/s)')
             self.mark_t, self.mark_n = now, self.total
 
 
@@ -449,7 +453,8 @@ def http_push(ref, paths, digests):
         hdr = dict(auth, **{'Content-Type': 'application/octet-stream', 'Content-Length': str(size)})
         if data_path:
             with open(data_path, 'rb') as f:
-                body = MeteredFile(f, Meter(f'upload {os.path.basename(data_path)}', PUSH_DEADLINE))
+                body = MeteredFile(f, Meter(f'upload {os.path.basename(data_path)}', PUSH_DEADLINE,
+                                         MIN_RATE // HTTP_UPLOADS))
                 urllib.request.urlopen(urllib.request.Request(loc, data=body, headers=hdr, method='PUT'),
                                        timeout=SOCKET_TIMEOUT)
         else:
@@ -460,12 +465,18 @@ def http_push(ref, paths, digests):
     cfg = b'{}'
     cfg_digest = 'sha256:' + hashlib.sha256(cfg).hexdigest()
     retrying('upload config', lambda: blob(cfg_digest, len(cfg), data=cfg), PUSH_DEADLINE)
-    layers = []
-    for p, d in zip(paths, digests):
-        n = os.path.getsize(p)
-        retrying(f'upload {os.path.basename(p)}', lambda p=p, d=d, n=n: blob(d, n, data_path=p), PUSH_DEADLINE)
-        layers.append({'mediaType': MEDIA, 'digest': d, 'size': n,
-                       'annotations': {'org.opencontainers.image.title': os.path.basename(p)}})
+    # Several parts at once: one connection from windows-arm64 carried 1.9 MB/s, so a 4.6 GB build directory hit
+    # the time limit and was lost (CI run 48797154921), and the next run compiled it again.
+    import concurrent.futures
+
+    def one(pd):
+        p, d = pd
+        retrying(f'upload {os.path.basename(p)}', lambda: blob(d, os.path.getsize(p), data_path=p), PUSH_DEADLINE)
+    with concurrent.futures.ThreadPoolExecutor(HTTP_UPLOADS) as ex:
+        list(ex.map(one, zip(paths, digests)))
+    layers = [{'mediaType': MEDIA, 'digest': d, 'size': os.path.getsize(p),
+               'annotations': {'org.opencontainers.image.title': os.path.basename(p)}}
+              for p, d in zip(paths, digests)]
     man = {'schemaVersion': 2, 'mediaType': 'application/vnd.oci.image.manifest.v1+json',
            'artifactType': 'application/vnd.nextssl.cache',
            'config': {'mediaType': 'application/vnd.oci.empty.v1+json', 'digest': cfg_digest, 'size': len(cfg)},
@@ -601,12 +612,20 @@ def cmd_pull(a):
             over_deadline()
         if not done():
             return miss('zstd failed while unpacking')
+        older = 0
         for dirpath, _, names in (() if direct else os.walk(stage)):
             rel = os.path.relpath(dirpath, stage)
             dst = os.path.normpath(os.path.join(a.dir, rel))
             os.makedirs(dst, exist_ok=True)
             for f in names:
-                os.replace(os.path.join(dirpath, f), os.path.join(dst, f))
+                s, d = os.path.join(dirpath, f), os.path.join(dst, f)
+                # whole seconds: the Actions cache and zip artifacts do not keep the fraction
+                if os.path.exists(d) and int(os.path.getmtime(d)) > int(os.path.getmtime(s)):
+                    older += 1
+                    continue
+                os.replace(s, d)
+        if older:
+            log(f'{older} file(s) kept: the copy already in {a.dir} is newer')
         log(f'hit: {a.ref}, {n} files in {time.time() - t0:.0f} s')
         set_output(a.output, 'true')
         return 0
@@ -776,7 +795,7 @@ def main():
     p.add_argument('--if-changed')
     p.add_argument('--output', help='step output NAME=true when the registry holds DIR after this call')
     p.add_argument('--part-mb', type=int, default=1024)
-    p.add_argument('--max-seconds', type=int, default=900,
+    p.add_argument('--max-seconds', type=int, default=1500,
                    help='packing plus upload; past it the push gives up and the registry keeps its copy (0: no limit)')
     p.add_argument('--work', default=None)
     p = sub.add_parser('prune')

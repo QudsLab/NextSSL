@@ -37,6 +37,17 @@ The release does not wait for `asan`: its findings are listed in `docs/KNOWN_ISS
 release, so only `combine / docker *` runs after it. Job limits for a docker layer go into a mounted cargo config
 file, never into `CARGO_BUILD_JOBS`: every `CARGO_*` variable is part of the result keys.
 
+**The catalog crates are one fixed group.** `nextssl`, `-compose`, `-ffi`, `-registry`, `-root` and `-wasm` link every
+algorithm, and cargo picks the features of shared dependencies (serde, syn, zerocopy) from the list of packages in the
+call. A list that lacks one of them compiles about 3,600 libraries again although nothing changed (114 minutes on
+windows-x64, 2026-12-11). `tools/testrun.py` therefore always builds the whole group in one call and tests only the
+crates that need it; never take a catalog crate out of that list. `catalog_extra: xtask` in ci.yml belongs to the
+stored windows-x64 build and may only change together with a full rebuild there.
+
+**Pinned on purpose:** the base image digest in `docker/Dockerfile.test` and the Rust version in `platform.yml`
+(`tools/ci_rust_pin.sh`). Both are part of every key, so raising one is a full re-test: do it alone, in a run started
+with `warm = yes`.
+
 Stage order (`.github/workflows/ci.yml`): guard; layer 1 = `linux-x64` 1..15; layer 2 (after layer 1) =
 `linux-x64-catalog`, `linux-arm64`, `fuzz`, `wasm-test`, `wasm-modules` 1..8, plus the slow `asan`,
 `miri`, `symbols`; layer 3 (after the linux and wasm jobs of layer 2) = `macos-arm64`, `windows-x64`,

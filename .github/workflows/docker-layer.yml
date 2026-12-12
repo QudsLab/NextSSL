@@ -113,13 +113,21 @@ jobs:
       - name: C library and object caches (ghcr)
         # Hard limit on top of --max-seconds (a pull Python cannot stop ends here and counts as a miss;
         # windows-x64 sat 35+ min in a pull, CI run 47935183812).
-        timeout-minutes: 12
+        timeout-minutes: 22
         continue-on-error: true
         id: ghcr
         run: |
           mkdir -p "$RUNNER_TEMP/sccache"
-          python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 300
-          python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 300
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 600
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 600
+      # a pull stopped by the step limit may have left half-unpacked directories
+      - name: Compile caches (discard a stopped pull)
+        if: steps.ghcr.outcome == 'failure'
+        run: |
+          for d in ccache sccache; do
+            if [ -d "$RUNNER_TEMP/$d" ]; then mv "$RUNNER_TEMP/$d" "$RUNNER_TEMP/$d.stopped.$$"; fi
+            mkdir -p "$RUNNER_TEMP/$d"
+          done
       - uses: actions/cache/restore@v6
         id: restore-ccache
         if: steps.ghcr.outputs.ccache != 'true'
@@ -148,6 +156,12 @@ jobs:
           restore-keys: |
             results-v1-${{ matrix.layer }}-base-
             results-v1-${{ env.CKEY }}-
+      # The layer's merged results from ghcr.io when the Actions cache lost its entry (10 GB limit, 7 days).
+      - name: Result cache of the layer (ghcr)
+        if: steps.restore-results.outputs.cache-matched-key == ''
+        timeout-minutes: 4
+        continue-on-error: true
+        run: python3 tools/ci_ghcr_cache.py pull "$GHCR:results-${{ matrix.layer }}" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP" --max-seconds 120
       # Failsafe: the results this job recorded in its last run, stored by the job itself (also when that run
       # failed, was cancelled or timed out, so its merge job never ran). Every recorded pass is kept.
       - name: Result cache of this job (ghcr)
@@ -167,9 +181,11 @@ jobs:
         # Hard limit on top of --max-seconds (a pull Python cannot stop ends here and counts as a miss;
         # windows-x64 sat 35+ min in a pull, CI run 47935183812).
         id: ghcr-target
-        timeout-minutes: 8
+        # asan 1/3 and 3/3 (10-11 GB) took 342 and 298 s of the former 360 s limit, wasm 2/2 missed it (run
+        # 48797154921): a miss costs a full rebuild, so the limit is well above the normal time.
+        timeout-minutes: 17
         continue-on-error: true
-        run: python3 tools/ci_ghcr_cache.py pull "$GHCR:target-$CKEY" "$RUNNER_TEMP/target" --work "$RUNNER_TEMP" --max-seconds 360
+        run: python3 tools/ci_ghcr_cache.py pull "$GHCR:target-$CKEY" "$RUNNER_TEMP/target" --work "$RUNNER_TEMP" --max-seconds 900
       - name: Build directory mtimes
         run: |
           T="$RUNNER_TEMP/target"
@@ -236,7 +252,7 @@ jobs:
           exit "$RC"
       # Whenever the run step ran (also failed or cancelled), pushes to main and manual runs.
       - name: Store the build directory (ghcr)
-        timeout-minutes: 20
+        timeout-minutes: 30
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         run: |
           sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/target" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results"
@@ -254,7 +270,7 @@ jobs:
           path: test-report/
           if-no-files-found: warn
       # The browser module built by the last wasm shard (docker/test.sh), packaged as is by the wasm package job
-      # below and published by the release job. The per-algorithm modules come from the wasm-algos jobs.
+      # in ci.yml and published by the release job. The per-algorithm modules come from the wasm-modules jobs.
       - uses: actions/upload-artifact@v7
         if: ${{ matrix.layer == 'wasm' && matrix.part == matrix.parts && inputs.release }}
         with:
@@ -302,8 +318,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/ci_cache_gc.py --keep "$CACHE_VERSION-wasm-browser-$RUNKEY" --prefix "$CACHE_VERSION-wasm-browser-"
-
-  # fuzz-smoke in a job of its own, started right after guard (the docker layers wait for linux-x64).
-  # docker/test.sh builds the fuzz targets with only the algorithms they reach (fuzz/algos.txt); with
-  # the whole catalog the build alone took 2-5 h (run 47733652654: cancelled at 350 min). One job, so
-  # it saves its caches itself (no delta merge).

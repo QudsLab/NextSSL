@@ -1,6 +1,8 @@
 # Stage toolchain: compilers, wasm runtime and Rust toolchains, no sources. CI keys its result cache
 # on this stage's layers (ci.yml), so a commit does not invalidate every cached test result.
-FROM rust:1 AS toolchain
+# The base image is named by its digest: the tag moves whenever Debian or Rust updates, and a new base rebuilds
+# every layer below it, changes the toolchain fingerprint and drops every cached docker result at once.
+FROM rust:1@sha256:df62ac7989cb1de3fe91497ed50fdb5148534baafcb75bdabef0a5f7b965f7a2 AS toolchain
 ARG WASMTIME_VERSION=50.0.1
 ARG WASMTIME_SHA256=685466455dd42a14774a86c36c8f2e45cbb9bd6d92a850139315df60a75498a5
 RUN apt-get update \

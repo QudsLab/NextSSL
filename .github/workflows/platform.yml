@@ -83,6 +83,12 @@ on:
         required: false
         type: number
         default: 120
+      # testrun.py --catalog-extra: a crate that belongs to the fixed catalog group on this platform. The group
+      # must stay the one the stored build directory was made with, or ~3600 libraries compile again.
+      catalog_extra:
+        required: false
+        type: string
+        default: ''
 
 env:
   CARGO_INCREMENTAL: '0'
@@ -147,6 +153,14 @@ jobs:
         run: |
           rustup toolchain install 1.99.1 --profile minimal --component clippy --component rustfmt
           echo "RUSTUP_TOOLCHAIN=1.99.1" >> "$GITHUB_ENV"
+      # Linux and macOS stay on the version named below, the one every stored result and build directory was made with: the
+      # compiler version is in every key, so the day `stable` moves on, everything would be built and tested
+      # again in whatever run comes next. Kept under the name `stable` (the toolchain's path is in cargo's
+      # fingerprints). Raise it on purpose, in a run started with warm = yes. Nothing to do while equal.
+      - name: Rust version (Linux, macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: bash tools/ci_rust_pin.sh 1.100.1
       # Registry and git checkouts only (rust-cache cannot hold the 1924-member workspace state).
       - uses: actions/cache@v6
         with:
@@ -236,6 +250,13 @@ jobs:
             results-v1-${{ env.CKEY }}-
       # Failsafe: the results this job recorded in its last run, stored by the job itself (also when that run
       # failed, was cancelled or timed out, so its merge job never ran). Every recorded pass is kept.
+      # The platform's merged results from ghcr.io when the Actions cache lost its entry (10 GB limit, 7 days).
+      - name: Result cache of the platform (ghcr)
+        if: steps.restore-results.outputs.cache-matched-key == ''
+        timeout-minutes: 4
+        continue-on-error: true
+        shell: bash
+        run: python tools/ci_ghcr_cache.py pull "$GHCR:results-${{ inputs.name }}" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP" --max-seconds 120
       - name: Result cache of this job (ghcr)
         id: ghcr-results
         # Hard limit on top of --max-seconds: a pull stuck where Python cannot stop it (windows-x64 sat 35+ min
@@ -284,11 +305,15 @@ jobs:
           ARGS="--out test-report --timings --clippy $SEL $RESULT_FLAGS $MEM $SLOW --heavy-secs 60"
           ARGS="$ARGS --umbrella-features nextssl-registry/copyleft,nextssl-registry/all-heavy"
           ARGS="$ARGS --timeout 600 --timeout-factor ${{ inputs.timeout_factor }} --min-timeout ${{ inputs.min_timeout }}"
+          if [ -n "${{ inputs.catalog_extra }}" ]; then ARGS="$ARGS --catalog-extra ${{ inputs.catalog_extra }}"; fi
           ARGS="$ARGS --crate-timeout nextssl-registry=3600 --deadline $(( ${{ inputs.deadline }} * 60 )) --deadline-grace 600"
           echo "TESTRUN_ARGS=$ARGS" >> "$GITHUB_ENV"
       # Which crates must be built: every crate whose inputs passed before comes from the result cache. When none
       # must be built (nothing this shard tests changed), the compile caches and the build directory below are not
-      # restored at all: the shard ends in seconds. The release shard always restores them (release build).
+      # restored at all: the shard ends in seconds. The release shard always restores the compile caches (release
+      # build). The build directory (5-8 GB, 4-5 min to restore and up to 14 min to store on Windows) is used only
+      # when the catalog crates or more than 40 algorithms must be built: a few algorithms alone compile faster
+      # from the two compile caches.
       - name: Plan
         id: plan
         # a failed plan only means the caches are restored as before
@@ -301,9 +326,14 @@ jobs:
           trap 'mv "$RUNNER_TEMP/dotgit" .git' EXIT
           python tools/testrun.py $TESTRUN_ARGS --plan-out "$GITHUB_OUTPUT" -- --workspace
           NEED=$(grep '^build=' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2)
-          if [ "$NEED" = 0 ] && ! { ${{ inputs.release }} && [ "${{ matrix.shard }}" = "${{ inputs.release_shard }}" ]; }; then
-            echo "restore=false" >> "$GITHUB_OUTPUT"; echo "nothing to build: compile caches not restored"
-          else echo "restore=true" >> "$GITHUB_OUTPUT"; fi
+          CATALOG=$(grep '^catalog=' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2)
+          R=true; T=true
+          if [ "$NEED" = 0 ]; then
+            T=false
+            if ! { ${{ inputs.release }} && [ "${{ matrix.shard }}" = "${{ inputs.release_shard }}" ]; }; then R=false; fi
+          elif [ "$CATALOG" = no ] && [ "$NEED" -le 40 ]; then T=false; fi
+          echo "restore=$R" >> "$GITHUB_OUTPUT"; echo "target=$T" >> "$GITHUB_OUTPUT"
+          echo "to build: $NEED crates (catalog: $CATALOG); compile caches: $R, build directory: $T"
       - name: Object cache (ghcr)
         id: ghcr-sccache
         if: steps.plan.outputs.restore != 'false'
@@ -362,7 +392,7 @@ jobs:
       # build sees are saved into target/ and travel with it.
       - name: Build directory (ghcr)
         id: ghcr-target
-        if: steps.plan.outputs.restore != 'false'
+        if: steps.plan.outputs.restore != 'false' && steps.plan.outputs.target != 'false'
         # Hard limit on top of --max-seconds: a pull stuck where Python cannot stop it (windows-x64 sat 35+ min
         # in the object cache pull, CI run 47935183812) ends here and counts as a miss; the next step moves a
         # half-unpacked directory aside.
@@ -419,9 +449,9 @@ jobs:
       # Pushes to main and manual runs, whenever the test step ran (also failed or cancelled). Skipped when
       # nothing below target/ changed since the restore.
       - name: Store the build directory (ghcr)
-        timeout-minutes: 20
-        # not when the plan skipped the restore: target/ is then empty and would replace the stored one
-        if: always() && steps.plan.outputs.restore != 'false' && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
+        timeout-minutes: 30
+        # not when the plan skipped the restore: target/ then holds little and would replace the stored one
+        if: always() && steps.plan.outputs.restore != 'false' && steps.plan.outputs.target != 'false' && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         shell: bash
         run: python tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" target --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
       # Failsafe: this job's results go to the registry at once, so a cancelled or stuck run (whose merge job
@@ -554,7 +584,7 @@ jobs:
       # Also when a release step failed, so the next run keeps what compiled.
       - name: Store the release build directory (ghcr)
         if: always() && inputs.release && format('{0}', matrix.shard) == inputs.release_shard && steps.test.outcome == 'success'
-        timeout-minutes: 25
+        timeout-minutes: 30
         continue-on-error: true
         shell: bash
         run: python tools/ci_ghcr_cache.py push "$GHCR:target-release-${{ inputs.name }}" target --if-changed "$RUNNER_TEMP/release-target-stamp" --work "$RUNNER_TEMP"

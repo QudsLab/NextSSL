@@ -44,6 +44,10 @@ CI_ONLY = {'tools/' + f for f in ('ci_release.sh', 'release_info.py', 'release_p
                                   'ci_scan.py', 'ci_scan_allow.txt', 'ci_cache_merge.py', 'registry_files.py',
                                   # the key logic itself and the cache transport: neither changes what a layer runs
                                   'layer_cache.py', 'ci_ghcr_cache.py',
+                                  # runs the per-crate layers (base, asan, wasm tests); no layer keyed here calls it
+                                  'testrun.py',
+                                  # keeps the runner's Rust version; the containers have their own
+                                  'ci_rust_pin.sh',
                                   # rustc wrapper of the platform jobs: how rustc is started, not what it builds
                                   'rustc_wrapper.rs',
                                   # release-only per-algorithm wasm modules (CI job wasm-algos); no test layer runs them

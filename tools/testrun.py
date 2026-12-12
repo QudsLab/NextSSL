@@ -548,6 +548,41 @@ def shard_packages(names, k, n, build_w, test_w):
     return sorted(bins[k - 1]), loads
 
 
+# The catalog crates (registry, ffi, root, ...) link every algorithm. Cargo compiles a shared dependency with
+# the union of the features the selected packages ask for, so the package list decides the features of serde,
+# syn and zerocopy, on which every algorithm library is built: a list that lacked one catalog crate (because
+# its pass was cached) compiled ~3600 libraries and reran every build script although nothing had changed
+# (CI runs 48797154921 and 48864137168, windows-x64 1/3: 114 and 75+ min for 7 crates; asan 1/3 and wasm 1/2
+# the same way). So the catalog crates are always built as one fixed group, in one cargo call, when any of
+# them must be built; only the ones that need it are tested. The support crates below the algorithms change
+# the features too and are built in a call of their own, as is xtask unless --catalog-extra names it.
+CATALOG_SUPPORT = {'nextssl-bignum', 'nextssl-cbuild', 'nextssl-core', 'nextssl-ntl', 'nextssl-ossl-min', 'xtask'}
+
+
+def catalog_group(names, extra=()):
+    """The catalog crates of this shard's full selection `names` (cached or not), always built together."""
+    return sorted(c for c in names if c in extra or not (c.startswith(ALGO_PREFIX) or c in CATALOG_SUPPORT))
+
+
+def build_sets(pkgs, group, batch):
+    """Package lists, one per cargo call, for the crates `pkgs` that must be built: algorithms in lists of at
+    most `batch`, then the support crates, then the whole catalog `group` when one of it is needed (with the
+    last algorithms when they fit: algorithms do not change the group's features). batch 0: no limit."""
+    g = set(group)
+    algos = sorted(p for p in pkgs if p.startswith(ALGO_PREFIX))
+    support = sorted(p for p in pkgs if not p.startswith(ALGO_PREFIX) and p not in g)
+    size = batch or max(1, len(algos) + len(group))
+    sets = [algos[i:i + size] for i in range(0, len(algos), size)]
+    if support:
+        sets.insert(0, support)
+    if g & set(pkgs):
+        if sets and sets[-1] is not support and len(sets[-1]) + len(group) <= size:
+            sets[-1] = sets[-1] + list(group)
+        else:
+            sets.append(list(group))
+    return sets
+
+
 def clippy_env(cargo):
     """RUSTC_WORKSPACE_WRAPPER=clippy-driver: the same compile that builds the tests also runs clippy
     on every workspace crate, with warnings as errors (as `cargo clippy -- -D warnings`)."""
@@ -865,6 +900,9 @@ def main():
     ap.add_argument('--plan-out', metavar='PATH',
                     help='only compute which crates must be built (result cache), write "build=N" to PATH and exit; '
                          'CI skips restoring the compile caches when N is 0')
+    ap.add_argument('--catalog-extra', action='append', default=[], metavar='CRATE',
+                    help='a support crate that belongs to the fixed catalog group (see CATALOG_SUPPORT); may be '
+                         'repeated. Not keyed: it only decides which crates one cargo call builds together')
     ap.add_argument('--complete-marker', metavar='PATH',
                     help='write this file when the build ran to its end (not stopped at the deadline): only '
                          'then may a cache prune drop entries this run did not use')
@@ -939,6 +977,7 @@ def main():
         umbrella = a.select != 'algos'
         if a.select != 'all':
             print(f'[testrun] {a.select}: {len(pkgs)} packages', flush=True)
+    group = catalog_group(pkgs, a.catalog_extra) if pkgs is not None else []
     keys, cached, algo, done_files, smoke_files = {}, [], {}, {}, {}
     if a.plan_out and not (a.result_cache and pkgs is not None):
         with open(a.plan_out, 'a', encoding='utf-8') as f:
@@ -956,7 +995,7 @@ def main():
               f'{len(pkgs)} to build and test ({time.time() - t_key:.0f} s to hash the inputs)', flush=True)
         if a.plan_out:
             with open(a.plan_out, 'a', encoding='utf-8') as f:
-                f.write(f'build={len(pkgs)}\n')
+                f.write(f'build={len(pkgs)}\ncatalog={"yes" if set(group) & set(pkgs) else "no"}\n')
             return 0
         # A crate skipped here does not run its build script, so its C library cache entry is not
         # marked used; tools/ccache_prune.py would drop it and a later run that must build the crate
@@ -1006,19 +1045,19 @@ def main():
         # Windows limits a command line to 32767 characters: split very long package lists. Every chunk is
         # checked (the old loop only split the last one, so the first half of a 3407-crate list stayed too long:
         # WinError 206 on 2026-12-09 when no crate had a cached result).
-        chunks, todo = [], ([pkgs] if pkgs else [])
+        # With a deadline: batches of at most BATCH crates, the catalog group last (it links every algorithm):
+        # a batch is started only when the time left fits it (below), so cargo is not killed half-way and
+        # every finished batch is tested and cached.
+        chunks, todo = [], build_sets(pkgs, group, BATCH if deadline is not None else 0)
         while todo:
             c = todo.pop(0)
             if len(c) > 1 and sum(len(p) + 4 for p in c) > 28000:
-                todo[:0] = [c[:len(c) // 2], c[len(c) // 2:]]
-            else:
-                chunks.append(c)
-        if deadline is not None:
-            # Batches of at most BATCH crates, algorithm crates first (the umbrella crates link every
-            # algorithm, so they come last): a batch is started only when the time left fits it (below),
-            # so cargo is not killed half-way and every finished batch is tested and cached.
-            order = sorted((p for c in chunks for p in c), key=lambda p: not p.startswith('nextssl-algo-'))
-            chunks = [order[i:i + BATCH] for i in range(0, len(order), BATCH)]
+                # never through the catalog group: it stays whole, at the end of the second half
+                cut = min(len(c) // 2, len(c) - len(group)) if set(group) & set(c) else len(c) // 2
+                if cut:
+                    todo[:0] = [c[:cut], c[cut:]]
+                    continue
+            chunks.append(c)
         arg_sets = [rest + [y for p in c for y in ('-p', p)] for c in chunks]
     else:
         arg_sets = [args]
@@ -1073,6 +1112,9 @@ def main():
         for c, e in errs.items():
             compile_errs.setdefault(c, []).extend(e)
     t_build = time.time() - t0
+    if pkgs is not None:
+        # Catalog crates built only to keep the group whole passed before with the same key: not tested again.
+        binaries = [b for b in binaries if b['crate'] not in cached]
     if build_stopped:
         brc = brc or 1
         # Every selected crate without a test binary was not reached: reported, never silent.

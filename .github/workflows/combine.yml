@@ -97,10 +97,17 @@ jobs:
           key: sccache-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
           restore-keys: sccache-v1-${{ inputs.name }}-base-
       - uses: actions/cache/restore@v6
+        id: restore-results
         with:
           path: ${{ runner.temp }}/results
           key: results-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
           restore-keys: results-v1-${{ inputs.name }}-base-
+      - name: Merged results (ghcr, when the Actions cache lost its entry)
+        if: steps.restore-results.outputs.cache-matched-key == ''
+        timeout-minutes: 4
+        continue-on-error: true
+        shell: bash
+        run: python tools/ci_ghcr_cache.py pull "$GHCR:results-${{ inputs.name }}" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP" --max-seconds 120
       - uses: actions/download-artifact@v7
         with:
           pattern: cachedelta-${{ inputs.name }}-*
@@ -131,6 +138,8 @@ jobs:
           if [ "${{ steps.ghcr.outcome }}" != failure ] && [ "${{ steps.ghcr.outputs.sccache }}" != timeout ]; then
             python tools/ci_ghcr_cache.py push "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
           fi
+          # The second copy of the merged results (the first is the Actions entry below).
+          python tools/ci_ghcr_cache.py push "$GHCR:results-${{ inputs.name }}" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP"
       - uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/results
