@@ -1026,8 +1026,11 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' "https://rubygems.org/api/v2/rubygems/nextssl/versions/$ver.json")
           echo "gem=nextssl-$ver.gem" >> "$GITHUB_OUTPUT"
           if [ "$code" = 200 ]; then echo "nextssl $ver is on RubyGems already"; else echo "publish=yes" >> "$GITHUB_OUTPUT"; fi
-      - uses: rubygems/configure-rubygems-credentials@v1.0.0
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
         if: steps.build.outputs.publish == 'yes'
+        with:
+          # The RubyGems account QudsLab (a public id): a first push through a pending trusted publisher must name it.
+          owner: '258022'
       - if: steps.build.outputs.publish == 'yes'
         run: gem push "${{ steps.build.outputs.gem }}"
 
