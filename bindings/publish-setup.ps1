@@ -62,7 +62,7 @@ $on = @((gh variable list --repo $repo --json name,value | ConvertFrom-Json) | W
         ForEach-Object { $_.value -split '\s+' } | Where-Object { $_ })
 
 foreach ($r in @(
-        @('crates', 'CARGO_REGISTRY_TOKEN', 'crates.io token (https://crates.io/settings/tokens)'),
+        @('crates', 'RUST_TOKEN', 'crates.io token (https://crates.io/settings/tokens)'),
         @('hex', 'HEX_API_KEY', 'Hex API key (https://hex.pm/dashboard/keys)'),
         @('luarocks', 'LUAROCKS_API_KEY', 'LuaRocks API key (https://luarocks.org/settings/api-keys)'))) {
     $t = Read-Token "$($r[2]), Enter = skip"

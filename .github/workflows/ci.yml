@@ -1065,7 +1065,7 @@ jobs:
           for v in MAVEN_USERNAME MAVEN_PASSWORD MAVEN_GPG_KEY; do [ -n "${!v}" ] || { echo "::error::secret $v is not set in the environment release"; exit 1; }; done
           mvn -B -Pcentral deploy
 
-  # crates.io: the first version with a token (secret CARGO_REGISTRY_TOKEN), later ones with OIDC, once the trusted
+  # crates.io: the first version with a token (secret RUST_TOKEN), later ones with OIDC, once the trusted
   # publisher is set on the crate and the secret is deleted.
   publish-crates:
     name: publish / crates.io
@@ -1078,7 +1078,7 @@ jobs:
       contents: read
       id-token: write
     env:
-      TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+      TOKEN: ${{ secrets.RUST_TOKEN }}
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -1095,7 +1095,7 @@ jobs:
       - if: steps.check.outputs.publish == 'yes'
         working-directory: bindings/rust
         env:
-          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token || secrets.CARGO_REGISTRY_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token || secrets.RUST_TOKEN }}
         run: cargo publish
 
   publish-hex:
