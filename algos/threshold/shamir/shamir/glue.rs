@@ -1,12 +1,14 @@
-//! Adapter: `sharks` 0.5.0 (Shamir secret sharing over GF(256), byte by byte) -> nextssl `Threshold`.
+//! Adapter: `blahaj` 0.6.0 (Shamir secret sharing over GF(256), byte by byte) -> nextssl `Threshold`. `blahaj` is the
+//! maintained fork of `sharks`, whose polynomial coefficients were never 0 (GHSA-jp37-5qhw-mffw); shares made with
+//! either crate recombine the same way.
 //! A share is `t (1 byte) || x (1 byte) || y (secret length bytes)`: the crate does not store the threshold, so the adapter
 //! records it and `combine` refuses fewer than `t` distinct shares or mixed thresholds (the crate would otherwise interpolate
 //! a wrong secret silently). 1 <= t <= n <= 255, secret 1..=1024 bytes. Plain Shamir has no share authentication: a corrupted
 //! share gives a wrong secret, not an error.
 
+use blahaj::{Share as UpShare, Sharks};
 use nextssl_core::{EntropySource, Error, Len, Params, Result, Share, Threshold, Zeroizing};
 use rand_core::{CryptoRng, RngCore};
-use sharks::{Share as UpShare, Sharks};
 
 /// Bridges nextssl's `EntropySource` to rand_core 0.6. The upstream traits are infallible, so a failing
 /// source aborts the operation with a panic that `with_rng` turns into `Error::EntropyFailure`; zeros are never used.
@@ -79,7 +81,7 @@ impl Threshold for Alg {
             with_rng(rng, |r| dealer.dealer_rng(secret, r).take(n).collect())?;
         if shares.len() != n {
             return Err(Error::Backend(
-                "sharks produced fewer shares than requested",
+                "blahaj produced fewer shares than requested",
             ));
         }
         shares
@@ -122,4 +124,41 @@ impl Threshold for Alg {
 /// Registry constructor. No parameters.
 pub fn new(_params: &Params) -> Result<Box<dyn Threshold>> {
     Ok(Box::new(Alg))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// splitmix64: deterministic test entropy, so the statistic below always gives the same result.
+    struct TestRng(u64);
+    impl EntropySource for TestRng {
+        fn fill(&mut self, dst: &mut [u8]) -> Result<()> {
+            for b in dst {
+                self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
+                let x = (self.0 ^ (self.0 >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+                let x = (x ^ (x >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+                *b = (x ^ (x >> 31)) as u8;
+            }
+            Ok(())
+        }
+    }
+
+    /// GHSA-jp37-5qhw-mffw: with a threshold of 2 the share at x = 1 is `secret ^ coefficient`. A coefficient
+    /// that is never 0 means that this share byte never equals the secret, which rules out one value per split.
+    #[test]
+    fn coefficients_cover_every_value() {
+        let mut rng = TestRng(1);
+        let mut seen = [false; 256];
+        for _ in 0..40 {
+            for s in Alg.split(&[0x5A; 256], 2, 2, &mut rng).unwrap() {
+                let b = s.as_bytes();
+                if b[1] == 1 {
+                    b[2..].iter().for_each(|y| seen[(y ^ 0x5A) as usize] = true);
+                }
+            }
+        }
+        assert!(seen[0], "coefficient 0 never drawn");
+        assert!(seen.iter().all(|&v| v));
+    }
 }

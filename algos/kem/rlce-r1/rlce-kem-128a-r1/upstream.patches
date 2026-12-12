@@ -124,3 +124,22 @@ file: upstream/RLCE_KEM_128A/GaloisField.c
 count: 1
 find: for (i=0; i<size; i++) longvec3[i]= longvec2[i] ^ longvec1[i];
 replace: for (i=0; i<size; i++) { unsigned long long a_, b_; memcpy(&a_, (const unsigned char *)(size_t)(longvec2+i), sizeof(a_)); memcpy(&b_, (const unsigned char *)(size_t)(longvec1+i), sizeof(b_)); a_ ^= b_; memcpy((unsigned char *)(size_t)(longvec3+i), &a_, sizeof(a_)); }
+patch: rlce-decrypt-free-on-error-1
+why: RLCE_decrypt returns on an error (wrong padding, wrong size) without freeing its vectors, so every rejected ciphertext
+why: leaks them (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch frees the live ones before each return.
+file: upstream/RLCE_KEM_128A/rlce.c
+count: 1
+find: if (ret<0) return CIPHERSIZEWRONG;
+replace: if (ret<0) { vector_free(cipherFE); return CIPHERSIZEWRONG; }
+patch: rlce-decrypt-free-on-error-2
+why: part 2 of rlce-decrypt-free-on-error, see above
+file: upstream/RLCE_KEM_128A/rlce.c
+count: 1
+find: ret=FE2B11(FE_vec, paddedMSG,paddedLen);
+replace: ret=FE2B11(FE_vec, paddedMSG,paddedLen); if (ret<0) { vector_free(FE_vec); vector_free(errValue); }
+patch: rlce-decrypt-free-on-error-3
+why: part 3 of rlce-decrypt-free-on-error, see above
+file: upstream/RLCE_KEM_128A/rlce.c
+count: 1
+find: ret=RLCEpadDecode(paddedMSG,paddedLen, msg, mlen, sk, e0, 2*t);
+replace: ret=RLCEpadDecode(paddedMSG,paddedLen, msg, mlen, sk, e0, 2*t); if (ret<0) vector_free(errValue);

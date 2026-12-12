@@ -175349,9 +175349,9 @@
       "fips": false,
       "copyleft": false,
       "upstream": {
-        "crate": "sharks",
-        "version": "=0.5.0",
-        "license": "MIT/Apache-2.0"
+        "crate": "blahaj",
+        "version": "=0.6.0",
+        "license": "MIT"
       },
       "params": {},
       "kat": {

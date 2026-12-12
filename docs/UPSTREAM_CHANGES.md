@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1766 distinct, in 1017 crates)
+## 1. Patches (1801 distinct, in 1023 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -1711,6 +1711,19 @@ part 2 of julius-aes-unsigned-shift, see above
 + w[idx] = ((uint)(key[4 * idx]) << 24) | ((key[4 * idx + 1]) << 16) |
 ```
 
+### julius-free-on-reject
+
+Crates: julius, juliusv1draft
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+crypto_aead_decrypt returns on a failed authentication without freeing the buffer that holds the decrypted blocks, so every rejected ciphertext leaks it (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch clears and frees it first.
+
+```diff
+- if(pad[cur] != 0){
++ if(pad[cur] != 0){ memset(pad, 0, padlen); free(pad);
+```
+
 ### keccak-reference-round-constant-shift
 
 Crates: ketje, ketjejrv1
@@ -1995,6 +2008,45 @@ The upstream typedefs `uint32_t` itself as `unsigned long`. Apple's <stdio.h> al
 ```diff
 - typedef unsigned long uint32_t;
 + typedef NEXTSSL_LAEM_U32 uint32_t;
+```
+
+### laem-short-free-on-reject-1
+
+Crates: laemsimon128v1, laemsimon192v1, laemsimon256v1
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+decrypt_short_byte returns in its three failure exits without freeing its temporary buffers, so every rejected short ciphertext leaks them (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch frees exactly those that are live at each exit.
+
+```diff
+- if (msg_byte[i] != 0) {
++ if (msg_byte[i] != 0) { free(cipher_byte); free(msg_byte);
+```
+
+### laem-short-free-on-reject-2
+
+Crates: laemsimon128v1, laemsimon192v1, laemsimon256v1
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 2 of laem-short-free-on-reject, see above
+
+```diff
+- if (msg_b1[1] != 1) {
++ if (msg_b1[1] != 1) { free(cipher_byte); free(msg_byte);
+```
+
+### laem-short-free-on-reject-3
+
+Crates: laemsimon128v1, laemsimon192v1, laemsimon256v1
+
+File: `upstream/*/encrypt.c` (1 occurrence(s))
+
+part 3 of laem-short-free-on-reject, see above
+
+```diff
+- if (msgs[i] != 0) {
++ if (msgs[i] != 0) { free(cipher_byte); free(msg_byte); free(msgs);
 ```
 
 ### keccakf-extract-lanes-zero
@@ -2333,6 +2385,175 @@ part 2 of ocb2-evp-final-byte-offset, see above
 ```diff
 - EVP_DecryptFinal_ex(dec_ctx, reinterpret_cast< unsigned char * >((dst) + outlen), &outlen);
 + EVP_DecryptFinal_ex(dec_ctx, reinterpret_cast< unsigned char * >(dst) + outlen, &outlen);
+```
+
+### phelix-byte-buffers-1
+
+Crates: phelix
+
+File: `upstream/phelix.c` (1 occurrence(s))
+
+The reference code casts the caller's byte buffers to 32-bit word pointers. A final partial word is read and written as a whole word, up to 3 bytes past the end of the data, and every access assumes 4-byte alignment (ASan/UBSan layer of CI run 48938371588: heap-buffer-overflow and misaligned accesses). The patch loads and stores words with memcpy and touches exactly msgLen % 4 (aadLen % 4) bytes of the partial word. The masked-off bytes were never used, so ciphertext, plaintext and MAC are the same.
+
+```diff
+- typedef const u32b    * c32p;
++ typedef const u32b    * c32p; static u32b nsl_ld32(const void *p) { u32b v; memcpy(&v, p, 4); return v; } static void nsl_st32(void *p, u32b v) { memcpy(p, &v, 4); } /* nextssl: unaligned-safe */
+```
+
+### phelix-byte-buffers-2
+
+Crates: phelix
+
+File: `upstream/phelix.c` (1 occurrence(s))
+
+part 2 of phelix-byte-buffers, see above
+
+```diff
+- BSWAP(((c32p)keyPtr)[i])
++ BSWAP(nsl_ld32((c32p)keyPtr + i))
+```
+
+### phelix-byte-buffers-3
+
+Crates: phelix
+
+File: `upstream/phelix.c` (2 occurrence(s))
+
+part 3 of phelix-byte-buffers, see above
+
+```diff
+- BSWAP(nonce[i])
++ BSWAP(nsl_ld32(nonce + i))
+```
+
+### phelix-byte-buffers-4
+
+Crates: phelix
+
+File: `upstream/phelix.c` (5 occurrence(s))
+
+part 4 of phelix-byte-buffers, see above
+
+```diff
+- BSWAP(*srcPtr)
++ BSWAP(nsl_ld32(srcPtr))
+```
+
+### phelix-byte-buffers-5
+
+Crates: phelix
+
+File: `upstream/phelix.c` (2 occurrence(s))
+
+part 5 of phelix-byte-buffers, see above
+
+```diff
+- *dstPtr     = BSWAP(cipherText);
++ nsl_st32(dstPtr, BSWAP(cipherText));
+```
+
+### phelix-byte-buffers-6
+
+Crates: phelix
+
+File: `upstream/phelix.c` (2 occurrence(s))
+
+part 6 of phelix-byte-buffers, see above
+
+```diff
+- *dstPtr     = BSWAP(plainText);
++ nsl_st32(dstPtr, BSWAP(plainText));
+```
+
+### phelix-byte-buffers-7
+
+Crates: phelix
+
+File: `upstream/phelix.c` (2 occurrence(s))
+
+part 7 of phelix-byte-buffers, see above
+
+```diff
+- w[0]    = srcPtr[0] & BSWAP(MASK_TAB[msgLen%4]);
++ w[0]    = 0; memcpy(w, (const void *)srcPtr, msgLen%4);
+```
+
+### phelix-byte-buffers-8
+
+Crates: phelix
+
+File: `upstream/phelix.c` (2 occurrence(s))
+
+part 8 of phelix-byte-buffers, see above
+
+```diff
+- p[0] ^= (p[0] ^ w[0]) & BSWAP(MASK_TAB[pc.cs.msgLen%4]);
++ memcpy((void *)p, w, pc.cs.msgLen%4);
+```
+
+### phelix-byte-buffers-9
+
+Crates: phelix
+
+File: `upstream/phelix.c` (1 occurrence(s))
+
+part 9 of phelix-byte-buffers, see above
+
+```diff
+- w       = srcPtr[0] & BSWAP(MASK_TAB[aadLen % 4]);
++ w       = 0; memcpy(&w, (const void *)srcPtr, aadLen % 4);
+```
+
+### phelix-byte-buffers-10
+
+Crates: phelix
+
+File: `upstream/phelix.c` (1 occurrence(s))
+
+part 10 of phelix-byte-buffers, see above
+
+```diff
+- tmp[0]  = aadPtr[0] & BSWAP(MASK_TAB[aadLeft % 4]);
++ tmp[0]  = 0; memcpy(tmp, (const void *)aadPtr, aadLeft % 4);
+```
+
+### phelix-byte-buffers-11
+
+Crates: phelix
+
+File: `upstream/phelix.c` (1 occurrence(s))
+
+part 11 of phelix-byte-buffers, see above
+
+```diff
+- tmp[0]  = srcPtr[0] & BSWAP(MASK_TAB[msgLen % 4]);
++ tmp[0]  = 0; memcpy(tmp, (const void *)srcPtr, msgLen % 4);
+```
+
+### phelix-byte-buffers-12
+
+Crates: phelix
+
+File: `upstream/phelix.c` (1 occurrence(s))
+
+part 12 of phelix-byte-buffers, see above
+
+```diff
+- dstPtr[msgLen/4] ^= (tmp[0] ^ dstPtr[msgLen/4]) & BSWAP(MASK_TAB[k]);
++ memcpy((void *)(dstPtr + msgLen/4), tmp, k);
+```
+
+### phelix-byte-buffers-13
+
+Crates: phelix
+
+File: `upstream/phelix.c` (1 occurrence(s))
+
+part 13 of phelix-byte-buffers, see above
+
+```diff
+- #define PM32(dst,src,n) ((u32p)(dst))[n] = ((u32p)(src))[n]
++ #define PM32(dst,src,n) nsl_st32((u32p)(dst) + (n), ((u32p)(src))[n])
 ```
 
 ### pi-v1-unsequenced-ad
@@ -4662,6 +4883,19 @@ part 10 of speck-bitword-byte-loads, see above
 + ns_ld48((const uint8_t *)(sixBytePtr + i))
 ```
 
+### xxtea-decode-first-read
+
+Crates: xxtea
+
+File: `upstream/BTEA.h` (1 occurrence(s))
+
+btea() is called with a negative n to decode, but its declarations read v[n-1] before n is made positive: a read before the buffer (ASan/UBSan layer of CI run 48938371588: stack-buffer-underflow). The decoder overwrites z before using it, so reading v[|n|-1] instead gives the same result. Encoding (n > 0) is unchanged.
+
+```diff
+- unsigned long z=v[n-1], y=v[0], sum=0,e,
++ unsigned long z=v[(n<0?-n:n)-1], y=v[0], sum=0,e,
+```
+
 ### polyfill-off-lshift_mod_384
 
 Crates: bls12381-sig, h2c-bls12381g1-sha256-sswu, h2c-bls12381g2-sha256-sswu
@@ -6558,6 +6792,58 @@ part 2 of dags-decoding-free-on-failure, see above
 ```diff
 -     if (pos->deg == -1)
 +     if (pos->deg == -1 && (free(ver), poly_free(omega), poly_free(pos), 1)) /* nextssl: free on failure */
+```
+
+### dags-decapsulation-free-on-reject-1
+
+Crates: dags3
+
+File: `upstream/*/decapsulation.c` (1 occurrence(s))
+
+decapsulation() returns in its four failure exits without freeing the buffers allocated so far, so every rejected ciphertext leaks them (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch frees exactly those that are live at each exit.
+
+```diff
+- if (decode_value == -1 || weight(e_prime, code_length) != n0_w)
++ if ((decode_value == -1 || weight(e_prime, code_length) != n0_w) && (free(e_prime), free(mot), 1))
+```
+
+### dags-decapsulation-free-on-reject-2
+
+Crates: dags3
+
+File: `upstream/*/decapsulation.c` (1 occurrence(s))
+
+part 2 of dags-decapsulation-free-on-reject, see above
+
+```diff
+- if (memcmp(ct + code_length, d1, k_prime) != 0)
++ if (memcmp(ct + code_length, d1, k_prime) != 0 && (free(e_prime), free(m1), free(rho1), free(r1), free(d1), 1))
+```
+
+### dags-decapsulation-free-on-reject-3
+
+Crates: dags3
+
+File: `upstream/*/decapsulation.c` (1 occurrence(s))
+
+part 3 of dags-decapsulation-free-on-reject, see above
+
+```diff
+- if (memcmp(rho1, rho2, k_sec) != 0)
++ if (memcmp(rho1, rho2, k_sec) != 0 && (free(e_prime), free(m1), free(rho1), free(r1), free(rho2), free(sigma), 1))
+```
+
+### dags-decapsulation-free-on-reject-4
+
+Crates: dags3
+
+File: `upstream/*/decapsulation.c` (1 occurrence(s))
+
+part 4 of dags-decapsulation-free-on-reject, see above
+
+```diff
+- if (memcmp(e_prime, e2, code_length) != 0)
++ if (memcmp(e_prime, e2, code_length) != 0 && (free(e_prime), free(m1), free(e2), 1))
 ```
 
 ### zztohex-nul-room-pk
@@ -12605,6 +12891,19 @@ vector.c shifts a uint32_t by PARAM_N - i, past 31 for most i (UB; the earlier r
 + o[i] += v[0] >> ((PARAM_N - i) & 31);
 ```
 
+### hqc-r1-free-on-reject
+
+Crates: hqc1281, hqc1921, hqc1922, hqc2561, hqc2562, hqc2563
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+crypto_kem_dec returns on a rejected ciphertext without freeing its five vectors and the seed expander, so every rejected ciphertext leaks them (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch frees them as the success path does.
+
+```diff
+- memset(ss, 0, SHARED_SECRET_BYTES);
++ memset(ss, 0, SHARED_SECRET_BYTES); vector_u32_clear(u); vector_u32_clear(u2); vector_u32_clear(v); vector_u32_clear(v2); vector_u32_clear(m); free(G_seedexpander);
+```
+
 ### hqc-r1-rotate-shift-count-1
 
 Crates: hqc1922
@@ -13110,6 +13409,58 @@ poly_addnoise sets bit 31 - p2 with 1 << (31 - p2), into the sign bit of int for
 ```diff
 - r[p1]^=(1<<(31-p2));
 + r[p1]^=((uint32_t)1<<(31-p2));
+```
+
+### locker-free-on-reject-1
+
+Crates: locker-i-r1, locker-ii-r1, locker-iii-r1, locker-iv-r1, locker-ix-r1, locker-v-r1, locker-vi-r1, locker-vii-r1, locker-viii-r1
+
+File: `upstream/*/kem.cpp` (1 occurrence(s))
+
+crypto_kem_dec returns on a rejected ciphertext without freeing its two seed expanders, so every rejected ciphertext leaks them (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch frees both before each return.
+
+```diff
+- if(memcmp(c.d, c2.d, SHA512_BYTES)) return 1;
++ if(memcmp(c.d, c2.d, SHA512_BYTES)) { free(G_seedexpander); free(encSeedexpander); return 1; }
+```
+
+### locker-free-on-reject-2
+
+Crates: locker-i-r1, locker-ii-r1, locker-iii-r1, locker-iv-r1, locker-ix-r1, locker-v-r1, locker-vi-r1, locker-vii-r1, locker-viii-r1
+
+File: `upstream/*/kem.cpp` (1 occurrence(s))
+
+part 2 of locker-free-on-reject, see above
+
+```diff
+- if(memcmp(c.v, c2.v, SHA512_BYTES)) return 1;
++ if(memcmp(c.v, c2.v, SHA512_BYTES)) { free(G_seedexpander); free(encSeedexpander); return 1; }
+```
+
+### locker-free-on-reject-3
+
+Crates: locker-i-r1, locker-ii-r1, locker-iii-r1, locker-iv-r1, locker-ix-r1, locker-v-r1, locker-vi-r1, locker-vii-r1, locker-viii-r1
+
+File: `upstream/*/kem.cpp` (1 occurrence(s))
+
+part 3 of locker-free-on-reject, see above
+
+```diff
+- if(!ffi_vec_cmp(c.u, c2.u)) return 1;
++ if(!ffi_vec_cmp(c.u, c2.u)) { free(G_seedexpander); free(encSeedexpander); return 1; }
+```
+
+### locker-zero-whole-hash
+
+Crates: locker-i-r1, locker-ii-r1, locker-iii-r1, locker-iv-r1, locker-ix-r1, locker-v-r1, locker-vi-r1, locker-vii-r1, locker-viii-r1
+
+File: `upstream/*/kem.cpp` (1 occurrence(s))
+
+When no support is recovered, crypto_kem_dec clears sizeof(SHARED_SECRET_BYTES) = sizeof(int) = 4 of the 64 bytes of decryptedE and then uses all of them (uninitialised stack). The patch clears the whole buffer.
+
+```diff
+- memset(decryptedE, 0, sizeof(SHARED_SECRET_BYTES));
++ memset(decryptedE, 0, sizeof(decryptedE));
 ```
 
 ### lotus-sampler-unaligned-u32
@@ -13994,6 +14345,45 @@ GF_addvec XORs two field_t (16-bit) vectors 64 bits at a time through `(unsigned
 ```diff
 - for (i=0; i<size; i++) longvec3[i]= longvec2[i] ^ longvec1[i];
 + for (i=0; i<size; i++) { unsigned long long a_, b_; memcpy(&a_, (const unsigned char *)(size_t)(longvec2+i), sizeof(a_)); memcpy(&b_, (const unsigned char *)(size_t)(longvec1+i), sizeof(b_)); a_ ^= b_; memcpy((unsigned char *)(size_t)(longvec3+i), &a_, sizeof(a_)); }
+```
+
+### rlce-decrypt-free-on-error-1
+
+Crates: rlce-kem-128a-r1, rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/rlce.c` (1 occurrence(s))
+
+RLCE_decrypt returns on an error (wrong padding, wrong size) without freeing its vectors, so every rejected ciphertext leaks them (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch frees the live ones before each return.
+
+```diff
+- if (ret<0) return CIPHERSIZEWRONG;
++ if (ret<0) { vector_free(cipherFE); return CIPHERSIZEWRONG; }
+```
+
+### rlce-decrypt-free-on-error-2
+
+Crates: rlce-kem-128a-r1, rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/rlce.c` (1 occurrence(s))
+
+part 2 of rlce-decrypt-free-on-error, see above
+
+```diff
+- ret=FE2B11(FE_vec, paddedMSG,paddedLen);
++ ret=FE2B11(FE_vec, paddedMSG,paddedLen); if (ret<0) { vector_free(FE_vec); vector_free(errValue); }
+```
+
+### rlce-decrypt-free-on-error-3
+
+Crates: rlce-kem-128a-r1, rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/rlce.c` (1 occurrence(s))
+
+part 3 of rlce-decrypt-free-on-error, see above
+
+```diff
+- ret=RLCEpadDecode(paddedMSG,paddedLen, msg, mlen, sk, e0, 2*t);
++ ret=RLCEpadDecode(paddedMSG,paddedLen, msg, mlen, sk, e0, 2*t); if (ret<0) vector_free(errValue);
 ```
 
 ### ulong64
@@ -15164,6 +15554,45 @@ The subscalar k1 is declared uint64_t k1[0] (zero length) but is written as k1[0
 ```diff
 - uint64_t k0[2], k1[0];
 + uint64_t k0[2], k1[2];
+```
+
+### mercy-round-loop-bounds-1
+
+Crates: mercy-6
+
+File: `upstream/fast-mercy.c` (1 occurrence(s))
+
+Encryption walks the round spice downwards and stops at `round_spice - 4`, a pointer before the array (undefined; ASan/UBSan layer of CI run 48938371588). The patch counts the SPICE_SIZE/4 rounds instead; the same round keys are used in the same order.
+
+```diff
+- rsstop = round_spice - 4;
++ rsstop = round_spice; /* nextssl: the loop below counts rounds */
+```
+
+### mercy-round-loop-bounds-2
+
+Crates: mercy-6
+
+File: `upstream/fast-mercy.c` (1 occurrence(s))
+
+part 2 of mercy-round-loop-bounds, see above
+
+```diff
+- for (; rsp != rsstop; rsp += rsstep) {
++ int nsl_r; for (nsl_r = 0; nsl_r < (SPICE_SIZE) / 4; nsl_r++) { if (nsl_r) rsp += rsstep;
+```
+
+### mercy-random-fill-shift
+
+Crates: mercy-6
+
+File: `upstream/fast-mercy.c` (1 occurrence(s))
+
+A uint8_t promoted to int is shifted left by 24, which overflows int for bytes >= 128 (ASan/UBSan layer of CI run 48938371588). The uint32_t cast gives the same bits.
+
+```diff
+- tmp += kscprng_new_byte(state) << j;
++ tmp += (uint32_t)kscprng_new_byte(state) << j;
 ```
 
 ### pc1-drop-file-tool-main
@@ -20808,6 +21237,19 @@ part 2 of picnic2-serialize-challenge-unaligned, see above
 +  { uint16_t v_ = fromLittleEndian(sig->challengeP[i]); memcpy((uint8_t*)challengeP + 2 * i, &v_, sizeof(v_)); }
 ```
 
+### picnic2-free-on-reject
+
+Crates: picnic2l1fs, picnic2l3fs, picnic2l5fs
+
+File: `upstream/*/picnic2_impl.c` (1 occurrence(s))
+
+simulateOnline jumps over its three free calls when the recomputed output does not match the public key, so every such rejected signature leaks them (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch frees them before the jump.
+
+```diff
+- printHex("output", (uint8_t*)output, params->stateSizeBytes);
++ printHex("output", (uint8_t*)output, params->stateSizeBytes); free(state); free(roundKey); freeShares(key_masks);
+```
+
 ### pqntrusign-sign-bit-entropy
 
 Crates: pqntrusign-gaussian-1024, pqntrusign-uniform-1024
@@ -22925,6 +23367,19 @@ Same as mir1-i64-suffix-c0 (MSVC-only literal suffix I64 replaced by ULL, same v
 ```diff
 - const ull C3=0x4812481248124812I64;
 + const ull C3=0x4812481248124812ULL;
+```
+
+### py-rotate-by-zero
+
+Crates: py, py6, pypy, tpy, tpy6, tpypy
+
+File: `upstream/*/ecrypt-portable.h` (1 occurrence(s))
+
+The Py family rotates a 32-bit word by a secret count in 0..31 with ECRYPT's portable ROTL32; for count 0 the right shift is by 32 (undefined; ASan/UBSan layer of CI run 48938371588, tpy6). `& 31` makes that shift 0, so the rotation returns the word unchanged, which is the rotation the cipher defines and what x86 computes. Every other count is unaffected.
+
+```diff
+- (U32V((v) << (n)) | ((v) >> (32 - (n))))
++ (U32V((v) << (n)) | ((v) >> ((32 - (n)) & 31)))
 ```
 
 ### comment-end

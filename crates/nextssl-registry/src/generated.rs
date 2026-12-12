@@ -62228,7 +62228,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         tier: Tier::Unverified,
         status: Status::Active,
         standards: &[],
-        license: "MIT/Apache-2.0",
+        license: "MIT",
         copyleft: false,
         c_backed: false,
         fips: false,

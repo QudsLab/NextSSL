@@ -8,8 +8,9 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "sharks", version = "=0.5.0", license = "MIT/Apache-2.0" }
-# c0dearm/sharks 0.5.0 instead of the manifest's vsss-rs 6.0.1 (the brief allows either; vsss-rs' generic share/identifier
+upstream  = { crate = "blahaj", version = "=0.6.0", license = "MIT" }
+# blahaj 0.6.0 (Distrust's maintained fork of c0dearm/sharks 0.5.0, which has the coefficient bias
+# GHSA-jp37-5qhw-mffw and no fixed release) instead of the manifest's vsss-rs 6.0.1 (the brief allows either; vsss-rs' generic share/identifier
 # types could not be pinned down without a compile). Plain Shamir over GF(256), no verifiable sharing. UNTESTED (wire batch 6, owner order).
 
 [kat]

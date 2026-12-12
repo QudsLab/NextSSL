@@ -7,3 +7,11 @@ file: upstream/src/ecrypt-config.h
 count: 1
 find: #if defined(__SSE__) || (defined(_MSC_VER) && (_MSC_VER >= 1300))
 replace: #if defined(__SSE__) || (defined(_MSC_VER) && (_MSC_VER >= 1300) && (defined(_M_X64) || defined(_M_IX86)))
+patch: py-rotate-by-zero
+why: The Py family rotates a 32-bit word by a secret count in 0..31 with ECRYPT's portable ROTL32; for count 0 the right
+why: shift is by 32 (undefined; ASan/UBSan layer of CI run 48938371588, tpy6). `& 31` makes that shift 0, so the rotation returns the word unchanged,
+why: which is the rotation the cipher defines and what x86 computes. Every other count is unaffected.
+file: upstream/src/ecrypt-portable.h
+count: 1
+find: (U32V((v) << (n)) | ((v) >> (32 - (n))))
+replace: (U32V((v) << (n)) | ((v) >> ((32 - (n)) & 31)))

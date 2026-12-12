@@ -14,3 +14,10 @@ file: upstream/src/vector.c
 count: 1
 find: o[i] += v[0] >> (PARAM_N - i);
 replace: o[i] += v[0] >> ((PARAM_N - i) & 31);
+patch: hqc-r1-free-on-reject
+why: crypto_kem_dec returns on a rejected ciphertext without freeing its five vectors and the seed expander, so every
+why: rejected ciphertext leaks them (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch frees them as the success path does.
+file: upstream/src/kem.c
+count: 1
+find: memset(ss, 0, SHARED_SECRET_BYTES);
+replace: memset(ss, 0, SHARED_SECRET_BYTES); vector_u32_clear(u); vector_u32_clear(u2); vector_u32_clear(v); vector_u32_clear(v2); vector_u32_clear(m); free(G_seedexpander);

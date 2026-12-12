@@ -12,3 +12,10 @@ file: upstream/ref/aes.c
 count: 1
 find: w[idx] = ((key[4 * idx]) << 24) | ((key[4 * idx + 1]) << 16) |
 replace: w[idx] = ((uint)(key[4 * idx]) << 24) | ((key[4 * idx + 1]) << 16) |
+patch: julius-free-on-reject
+why: crypto_aead_decrypt returns on a failed authentication without freeing the buffer that holds the decrypted blocks, so
+why: every rejected ciphertext leaks it (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch clears and frees it first.
+file: upstream/ref/encrypt.c
+count: 1
+find: if(pad[cur] != 0){
+replace: if(pad[cur] != 0){ memset(pad, 0, padlen); free(pad);

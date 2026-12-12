@@ -2694,7 +2694,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [shamata-256-sha3r1](shamata-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/shamata-sha3r1/shamata-256-sha3r1` | LICENSE, ORIGIN.md |
 | [shamata-384-sha3r1](shamata-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/shamata-sha3r1/shamata-384-sha3r1` | LICENSE, ORIGIN.md |
 | [shamata-512-sha3r1](shamata-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/shamata-sha3r1/shamata-512-sha3r1` | LICENSE, ORIGIN.md |
-| [shamir](shamir/) | MIT/Apache-2.0 | unverified | `algos/threshold/shamir/shamir` | SOURCE.md |
+| [shamir](shamir/) | MIT | unverified | `algos/threshold/shamir/shamir` | SOURCE.md |
 | [shark](shark/) | BSL-1.0 | unverified | `algos/block/shark/shark` | LICENSE, ORIGIN.md |
 | [shavite3](shavite3/) | MIT | research | `algos/hash/shavite3/shavite3` | LICENSE |
 | [shavite3-224-sha3r1](shavite3-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/shavite3-sha3r1/shavite3-224-sha3r1` | LICENSE, ORIGIN.md |

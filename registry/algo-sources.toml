@@ -2686,7 +2686,7 @@
 "shamata-256-sha3r1" = ["https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/SHAMATA.zip"]
 "shamata-384-sha3r1" = ["https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/SHAMATA.zip"]
 "shamata-512-sha3r1" = ["https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/SHAMATA.zip"]
-"shamir" = ["https://crates.io/crates/sharks/0.5.0", "https://docs.rs/sharks/0.5.0"]
+"shamir" = ["https://crates.io/crates/blahaj/0.6.0", "https://docs.rs/blahaj/0.6.0"]
 "shark" = ["https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780"]
 "shavite3" = ["https://github.com/pornin/sphlib/tree/15b6b8d8f3e4a43c58ba102d712fa6b8a3317035"]
 "shavite3-224-sha3r1" = ["https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/SHAvite3Update.zip"]

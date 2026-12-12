@@ -9,3 +9,29 @@ file: upstream/src/ffi/ffi_vec.cpp
 count: 1
 find:   size = deg(v);
 replace:   { long nsl_d = deg(v); if (nsl_d >= (long)size) nsl_d = (long)size - 1; if (nsl_d < 0) return; size = (unsigned int)nsl_d; } /* nextssl: bound */
+patch: locker-free-on-reject-1
+why: crypto_kem_dec returns on a rejected ciphertext without freeing its two seed expanders, so every rejected ciphertext
+why: leaks them (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch frees both before each return.
+file: upstream/src/kem.cpp
+count: 1
+find: if(memcmp(c.d, c2.d, SHA512_BYTES)) return 1;
+replace: if(memcmp(c.d, c2.d, SHA512_BYTES)) { free(G_seedexpander); free(encSeedexpander); return 1; }
+patch: locker-free-on-reject-2
+why: part 2 of locker-free-on-reject, see above
+file: upstream/src/kem.cpp
+count: 1
+find: if(memcmp(c.v, c2.v, SHA512_BYTES)) return 1;
+replace: if(memcmp(c.v, c2.v, SHA512_BYTES)) { free(G_seedexpander); free(encSeedexpander); return 1; }
+patch: locker-free-on-reject-3
+why: part 3 of locker-free-on-reject, see above
+file: upstream/src/kem.cpp
+count: 1
+find: if(!ffi_vec_cmp(c.u, c2.u)) return 1;
+replace: if(!ffi_vec_cmp(c.u, c2.u)) { free(G_seedexpander); free(encSeedexpander); return 1; }
+patch: locker-zero-whole-hash
+why: When no support is recovered, crypto_kem_dec clears sizeof(SHARED_SECRET_BYTES) = sizeof(int) = 4 of the 64 bytes of
+why: decryptedE and then uses all of them (uninitialised stack). The patch clears the whole buffer.
+file: upstream/src/kem.cpp
+count: 1
+find: memset(decryptedE, 0, sizeof(SHARED_SECRET_BYTES));
+replace: memset(decryptedE, 0, sizeof(decryptedE));

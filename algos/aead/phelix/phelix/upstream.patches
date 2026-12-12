@@ -1,0 +1,83 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: phelix-byte-buffers-1
+why: The reference code casts the caller's byte buffers to 32-bit word pointers. A final partial word is read and written as a
+why: whole word, up to 3 bytes past the end of the data, and every access assumes 4-byte alignment
+why: (ASan/UBSan layer of CI run 48938371588: heap-buffer-overflow and misaligned accesses). The patch loads and stores words with memcpy and
+why: touches exactly msgLen % 4 (aadLen % 4) bytes of the partial word. The masked-off bytes were never used, so
+why: ciphertext, plaintext and MAC are the same.
+file: upstream/phelix.c
+count: 1
+find: typedef const u32b    * c32p;
+replace: typedef const u32b    * c32p; static u32b nsl_ld32(const void *p) { u32b v; memcpy(&v, p, 4); return v; } static void nsl_st32(void *p, u32b v) { memcpy(p, &v, 4); } /* nextssl: unaligned-safe */
+patch: phelix-byte-buffers-2
+why: part 2 of phelix-byte-buffers, see above
+file: upstream/phelix.c
+count: 1
+find: BSWAP(((c32p)keyPtr)[i])
+replace: BSWAP(nsl_ld32((c32p)keyPtr + i))
+patch: phelix-byte-buffers-3
+why: part 3 of phelix-byte-buffers, see above
+file: upstream/phelix.c
+count: 2
+find: BSWAP(nonce[i])
+replace: BSWAP(nsl_ld32(nonce + i))
+patch: phelix-byte-buffers-4
+why: part 4 of phelix-byte-buffers, see above
+file: upstream/phelix.c
+count: 5
+find: BSWAP(*srcPtr)
+replace: BSWAP(nsl_ld32(srcPtr))
+patch: phelix-byte-buffers-5
+why: part 5 of phelix-byte-buffers, see above
+file: upstream/phelix.c
+count: 2
+find: *dstPtr     = BSWAP(cipherText);
+replace: nsl_st32(dstPtr, BSWAP(cipherText));
+patch: phelix-byte-buffers-6
+why: part 6 of phelix-byte-buffers, see above
+file: upstream/phelix.c
+count: 2
+find: *dstPtr     = BSWAP(plainText);
+replace: nsl_st32(dstPtr, BSWAP(plainText));
+patch: phelix-byte-buffers-7
+why: part 7 of phelix-byte-buffers, see above
+file: upstream/phelix.c
+count: 2
+find: w[0]    = srcPtr[0] & BSWAP(MASK_TAB[msgLen%4]);
+replace: w[0]    = 0; memcpy(w, (const void *)srcPtr, msgLen%4);
+patch: phelix-byte-buffers-8
+why: part 8 of phelix-byte-buffers, see above
+file: upstream/phelix.c
+count: 2
+find: p[0] ^= (p[0] ^ w[0]) & BSWAP(MASK_TAB[pc.cs.msgLen%4]);
+replace: memcpy((void *)p, w, pc.cs.msgLen%4);
+patch: phelix-byte-buffers-9
+why: part 9 of phelix-byte-buffers, see above
+file: upstream/phelix.c
+count: 1
+find: w       = srcPtr[0] & BSWAP(MASK_TAB[aadLen % 4]);
+replace: w       = 0; memcpy(&w, (const void *)srcPtr, aadLen % 4);
+patch: phelix-byte-buffers-10
+why: part 10 of phelix-byte-buffers, see above
+file: upstream/phelix.c
+count: 1
+find: tmp[0]  = aadPtr[0] & BSWAP(MASK_TAB[aadLeft % 4]);
+replace: tmp[0]  = 0; memcpy(tmp, (const void *)aadPtr, aadLeft % 4);
+patch: phelix-byte-buffers-11
+why: part 11 of phelix-byte-buffers, see above
+file: upstream/phelix.c
+count: 1
+find: tmp[0]  = srcPtr[0] & BSWAP(MASK_TAB[msgLen % 4]);
+replace: tmp[0]  = 0; memcpy(tmp, (const void *)srcPtr, msgLen % 4);
+patch: phelix-byte-buffers-12
+why: part 12 of phelix-byte-buffers, see above
+file: upstream/phelix.c
+count: 1
+find: dstPtr[msgLen/4] ^= (tmp[0] ^ dstPtr[msgLen/4]) & BSWAP(MASK_TAB[k]);
+replace: memcpy((void *)(dstPtr + msgLen/4), tmp, k);
+patch: phelix-byte-buffers-13
+why: part 13 of phelix-byte-buffers, see above
+file: upstream/phelix.c
+count: 1
+find: #define PM32(dst,src,n) ((u32p)(dst))[n] = ((u32p)(src))[n]
+replace: #define PM32(dst,src,n) nsl_st32((u32p)(dst) + (n), ((u32p)(src))[n])

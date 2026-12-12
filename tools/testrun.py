@@ -236,9 +236,13 @@ def workspace_members(cargo, excluded, meta=None):
 #   * the content of every file of its own directory tree and of every path dependency, transitively
 #     (an algorithm's whole family directory algos/<kind>/<family>/, so sibling parameter sets that
 #     share sources are covered),
-#   * the files every crate can read: third_party/, docker/ (in the container only), Cargo.toml, Cargo.lock,
-#     rust-toolchain.toml, .cargo/, tools/testrun.py, and every Cargo.toml of the workspace (feature
-#     unification: one manifest can change the code of a dependency another crate shares),
+#   * the crates it is built from, transitively: name, version, source and enabled features of each, as cargo
+#     resolves them for the whole workspace (feature unification: one manifest can change the code of a
+#     dependency another crate shares, and that shows up in the features of that dependency). Until 0.0.2 the
+#     whole Cargo.lock and every Cargo.toml were keyed instead, so replacing the one dependency of shamir
+#     would have run all 3395 algorithms again on every platform,
+#   * the files every crate can read: third_party/, docker/ (in the container only), the workspace Cargo.toml,
+#     rust-toolchain.toml, .cargo/, tools/testrun.py,
 #   * the toolchain (rustc -vV, cc/c++ --version, macOS SDK build / glibc version, runner OS, Docker
 #     toolchain image), every environment
 #     variable a build can read (CC*, CXX*, AR*, *FLAGS*, CARGO_*, RUST*, NEXTSSL_* except paths) and
@@ -248,8 +252,9 @@ def workspace_members(cargo, excluded, meta=None):
 # per-algorithm key passed before (KAT_DONE_FILE), so one changed algorithm reruns only itself.
 # --result-cache-write-only records results without skipping anything (the scheduled full run).
 
-GLOBAL_INPUTS = ['third_party', 'docker', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', '.cargo',
-                 'tools/testrun.py']
+GLOBAL_INPUTS = ['third_party', 'docker', 'Cargo.toml', 'rust-toolchain.toml', '.cargo', 'tools/testrun.py']
+LEGACY_GLOBAL_INPUTS = ['third_party', 'docker', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', '.cargo',
+                        'tools/testrun.py']
 # Frozen key inputs (owner rule 2026-12-07: a passed test is never run again while its code is the
 # same). The harness (tools/testrun.py) and docker/ change how tests are scheduled and run, not what a
 # test computes: every input that can change a result (compiler versions, flags, sanitizer options,
@@ -317,6 +322,32 @@ def tree_digest(path, memo):
     return memo[path]
 
 
+# The release version is written only in these two manifests (tools/release_info.py) and their Cargo.lock
+# entries. It is what nextssl_version() returns and changes no algorithm and no other crate, so a release
+# commit that only sets the version keeps every recorded result: the common key reads these files with the
+# version replaced by a fixed value. The two crates themselves are keyed with their real files (dirs_of).
+RELEASE_CRATES = ('nextssl-ffi', 'nextssl-wasm')
+RELEASE_FILES = {'Cargo.lock'} | {f'crates/{c}/Cargo.toml' for c in RELEASE_CRATES}
+LOCK_VERSION = re.compile(rb'(name = "(?:' + '|'.join(RELEASE_CRATES).encode() + rb')"\r?\nversion = ")[^"]*"')
+MANIFEST_VERSION = re.compile(rb'^(version = ")[^"]*"', re.M)
+
+
+def without_release_version(rel, data):
+    """`data` of the file `rel` ('/' form, relative to the root) with the release version masked."""
+    if rel not in RELEASE_FILES:
+        return data
+    rx, n = (LOCK_VERSION, 0) if rel == 'Cargo.lock' else (MANIFEST_VERSION, 1)
+    return rx.sub(rb'\g<1>0.0.2"', data, count=n)
+
+
+def release_masked_digest(root, rel):
+    """tree_digest() of one RELEASE_FILES file, without its release version."""
+    import hashlib
+    with open(os.path.join(root, rel), 'rb') as f:
+        data = without_release_version(rel, f.read())
+    return hashlib.sha256(b'.\0' + hashlib.sha256(data).digest()).hexdigest()
+
+
 def tool_version(cmd):
     try:
         return subprocess.run(cmd, capture_output=True, text=True, timeout=60).stdout.strip()
@@ -336,8 +367,207 @@ def key_options(a, limits, rest):
     return options
 
 
+def toolchain_key(cargo, common):
+    """Adds the toolchain, the system libraries and the environment to the hash `common`."""
+    toolchain = [x for x in shlex.split(cargo)[1:] if x.startswith('+')]
+    common.update(tool_version(['rustc'] + toolchain + ['-vV']).encode())
+    for c in ('cc', 'c++', 'clang', 'clang-cl'):
+        common.update(tool_version([c, '--version']).encode())
+    # The system headers and libraries the compilers use (not the runner image version: GitHub rolls
+    # several image versions at once with the same toolchain, and run 45828577802's macOS image change
+    # dropped every cached result).
+    common.update(tool_version(['xcrun', '--show-sdk-build-version']).encode())
+    common.update(tool_version(['getconf', 'GNU_LIBC_VERSION']).encode())
+    for k in sorted(os.environ):
+        if KEY_ENV.match(k) and k not in KEY_ENV_SKIP:
+            common.update(f'{k}={os.environ[k]}\n'.encode())
+
+
+def resolved_crates(cargo, features):
+    """(closure, label) of the workspace as cargo resolves it with `features`: closure(name, stop) is the set of
+    package ids the member `name` is built from (itself included), not going through members in `stop`; label[id] is
+    "name version source features" of a package. Members carry no version: theirs is fixed (Cargo.toml), except
+    the release version of RELEASE_CRATES, which changes no result."""
+    cmd = shlex.split(cargo) + ['metadata', '--format-version', '1']
+    if features:
+        cmd += ['--features', features]
+    m = json.loads(subprocess.run(cmd, stdout=subprocess.PIPE, check=True).stdout)
+    pkgs = {p['id']: p for p in m['packages']}
+    deps, label = {}, {}
+    for n in m['resolve']['nodes']:
+        p = pkgs[n['id']]
+        src = f"{p['version']} {p['source']}" if p['source'] else 'path'
+        label[n['id']] = f"{p['name']} {src} [{','.join(sorted(n['features']))}]"
+        deps[n['id']] = [d['pkg'] for d in n['deps']]
+    members = {pkgs[i]['name']: i for i in m['workspace_members']}
+
+    def closure(name, stop=()):
+        top = members[name]
+        skip = {members[x] for x in stop}
+        out, todo = {top}, [top]
+        while todo:
+            for d in deps[todo.pop()]:
+                if d not in out and d not in skip:
+                    out.add(d)
+                    todo.append(d)
+        return out
+    return closure, label
+
+
+ALGO_ENTRY = re.compile(r'^    AlgoInfo \{\n        id: "([^"]+)",\n.*?^    \},\n', re.M | re.S)
+
+
+def catalog_dir_digest(path):
+    """(digest, {id: entry}) of a catalog crate's directory: the generated entry of each algorithm is taken out of
+    src/generated.rs (it belongs to that algorithm's key) and the generated dependency list out of Cargo.toml (the
+    resolved crates hold it), so adding or changing one algorithm leaves the keys of all others alone."""
+    import hashlib
+    h, entries = hashlib.sha256(), {}
+    for base, dirs, names in os.walk(path):
+        dirs[:] = sorted(d for d in dirs if d not in ('target', '.git'))
+        for n in sorted(names):
+            rel = os.path.relpath(os.path.join(base, n), path).replace(os.sep, '/')
+            with open(os.path.join(base, n), 'rb') as f:
+                data = f.read()
+            if rel == 'src/generated.rs':
+                text = data.decode('utf-8').replace('\r\n', '\n')
+                entries = {m.group(1): m.group(0) for m in ALGO_ENTRY.finditer(text)}
+                data = ALGO_ENTRY.sub('', text).encode()
+            elif rel == 'Cargo.toml':
+                text = data.decode('utf-8').replace('\r\n', '\n')
+                text = re.sub(r'(?m)^nextssl-algo-.*\n', '', text)
+                data = re.sub(r'"dep:nextssl-algo-[^"]*",?\s*', '', text).encode()
+            h.update(f'{rel}\0'.encode() + hashlib.sha256(data).digest())
+    return h.hexdigest(), entries
+
+
 def result_keys(cargo, meta, names, options):
-    """{crate: key} for `names` (see the result cache comment above)."""
+    """({crate: key}, {catalog crate: {algorithm: key}}, names and ids that use LEGACY_CHANGED) for `names` (see the
+    result cache comment above)."""
+    import hashlib
+    root = meta['workspace_root']
+    by_name = {p['name']: p for p in meta['packages']}
+    by_dir = {os.path.normpath(os.path.dirname(p['manifest_path'])): p for p in meta['packages']}
+    algos = os.path.normpath(os.path.join(root, 'algos'))
+    memo = {}
+
+    def digest(d):
+        return tree_digest(d, memo)
+
+    def rel(d):
+        return os.path.relpath(d, root).replace(os.sep, '/')
+
+    def unit_dir(d):
+        """An algorithm crate is keyed by its family directory (algos/<kind>/<family>)."""
+        d = os.path.normpath(d)
+        r_ = os.path.relpath(d, algos)
+        if not r_.startswith('..') and len(r_.split(os.sep)) >= 3:
+            return os.path.join(algos, *r_.split(os.sep)[:2])
+        return d
+
+    common = hashlib.sha256(b'keys by resolved dependencies\n')
+    for g in GLOBAL_INPUTS:
+        if g == 'docker' and not IN_CONTAINER:
+            continue
+        p = os.path.join(root, g)
+        if os.path.exists(p):
+            common.update(f'{g}={frozen_digest(root, g) if g in FROZEN_DIGESTS else digest(p)}\n'.encode())
+    if RESULT_KEY_EPOCH:
+        common.update(f'epoch={RESULT_KEY_EPOCH}\n'.encode())
+    toolchain_key(cargo, common)
+    common.update(json.dumps(options, sort_keys=True).encode())
+    common = common.hexdigest()
+
+    closure, label = resolved_crates(cargo, options['umbrella'])
+    dirs = {}
+
+    def dirs_of(pkg):
+        name = pkg['name']
+        if name in dirs:
+            return dirs[name]
+        dirs[name] = set()  # cycle guard (dev-dependencies)
+        out = {unit_dir(os.path.dirname(pkg['manifest_path']))}
+        for dep in pkg.get('dependencies', []):
+            p = dep.get('path')
+            if not p:
+                continue
+            sub = by_dir.get(os.path.normpath(p))
+            out |= dirs_of(sub) if sub is not None else {unit_dir(p)}
+        dirs[name] = out
+        return out
+
+    def key(start, ids, ds):
+        h = hashlib.sha256(start.encode())
+        for x in sorted(label[i] for i in ids):
+            h.update(f'{x}\n'.encode())
+        for d in sorted(ds):
+            h.update(f'{rel(d)}={digest(d)}\n'.encode())
+        return h.hexdigest()
+
+    def changed(ids):
+        return any(label[i].startswith(LEGACY_CHANGED + ' ') for i in ids)
+
+    keys, fresh = {}, set()
+    for n in names:
+        ids = closure(n)
+        keys[n] = key(common, ids, dirs_of(by_name[n]))
+        if changed(ids):
+            fresh.add(n)
+
+    # Per-algorithm keys of the catalog crates (see ALGO_CACHE_CRATES): base = what the crate is built from
+    # without its algorithms, an algorithm's key = base + its own generated entry, resolved crates and directories.
+    # A directory below algos/ that no algorithm package covers stays in the base, so every input is in some key.
+    # Known residual: all algorithm C libraries link into this one test binary, so a symbol clash between two of
+    # them could change an unchanged algorithm; the symbols layer (xtask check-symbols) rejects every unprefixed,
+    # common or weak global of a C upstream, which closes that path.
+    algo = {}
+    for n in names:
+        if n not in ALGO_CACHE_CRATES:
+            continue
+        deps = [d['name'] for d in by_name[n].get('dependencies', [])
+                if d['name'].startswith(ALGO_PREFIX) and d['name'] in by_name]
+        own = {dep: {d for d in dirs_of(by_name[dep]) if not os.path.relpath(d, algos).startswith('..')}
+               for dep in deps}
+        here = os.path.normpath(os.path.dirname(by_name[n]['manifest_path']))
+        dig, entries = catalog_dir_digest(here)
+        covered = set().union({here}, *own.values())
+        base = key(f'{common}\n{n}\n{dig}\n', closure(n, deps), dirs_of(by_name[n]) - covered)
+        per = {}
+        for dep in deps:
+            i = dep[len(ALGO_PREFIX):]
+            ids = closure(dep)
+            per[i] = key(f'{base}\n{entries.get(i, "")}\n', ids, own[dep])
+            if changed(ids):
+                fresh.add(i)
+        algo[n] = per
+    return keys, algo, fresh
+
+
+# Results recorded before the keys followed the resolved dependencies (up to 0.0.2) stay valid: the old formula,
+# with the digests that the files changed since then had at commit 56925790e. It is only asked for crates and
+# algorithms that do not use LEGACY_CHANGED, the one dependency changed in between (tools comparison of both trees,
+# 2026-12-13: the resolved dependencies of every other crate are the same). A hit is written back with the new key.
+# Remove this block once every platform's merged results hold new keys.
+LEGACY_CHANGED = 'blahaj'
+LEGACY_DIGESTS = {
+    'Cargo.lock': {'lf': '4bfb9dea43d913e5b2a46169f0348c1f575624e1ba08df5282d204c3ab984a20',
+                   'crlf': '17bba6a8302995eceb8700066d98c9b708da5f674e5b12f735685d158ccc48b0'},
+    'algos/threshold/shamir/shamir/Cargo.toml': 'c3a18910890e0c1af2455071e2c3038c0789c5522ac751d41c32dce77948a944',
+    'crates/nextssl-registry': 'd42829b396ae858061b65c13f9653be9e9e5c3327323922167b215de22f14313',
+}
+
+
+def legacy_digest(root, rel, live):
+    """The recorded digest of `rel` ('/' form), or live() when it has not changed since."""
+    d = LEGACY_DIGESTS.get(rel)
+    if isinstance(d, dict):
+        with open(os.path.join(root, rel), 'rb') as f:
+            return d['crlf' if b'\r\n' in f.read() else 'lf']
+    return d or live()
+
+
+def legacy_result_keys(cargo, meta, names, options):
+    """result_keys() as it was up to 0.0.2, see LEGACY_DIGESTS."""
     import hashlib
     root = meta['workspace_root']
     by_name = {p['name']: p for p in meta['packages']}
@@ -353,28 +583,20 @@ def result_keys(cargo, meta, names, options):
         return d
 
     memo = {}
-    toolchain = [x for x in shlex.split(cargo)[1:] if x.startswith('+')]
     common = hashlib.sha256()
-    for g in GLOBAL_INPUTS:
+    for g in LEGACY_GLOBAL_INPUTS:
         if g == 'docker' and not IN_CONTAINER:
             continue
         p = os.path.join(root, g)
         if os.path.exists(p):
-            d = frozen_digest(root, g) if g in FROZEN_DIGESTS else tree_digest(p, memo)
+            if g in FROZEN_DIGESTS:
+                d = frozen_digest(root, g)
+            else:
+                d = legacy_digest(root, g, lambda: tree_digest(p, memo))
             common.update(f'{g}={d}\n'.encode())
     if RESULT_KEY_EPOCH:
         common.update(f'epoch={RESULT_KEY_EPOCH}\n'.encode())
-    common.update(tool_version(['rustc'] + toolchain + ['-vV']).encode())
-    for c in ('cc', 'c++', 'clang', 'clang-cl'):
-        common.update(tool_version([c, '--version']).encode())
-    # The system headers and libraries the compilers use (not the runner image version: GitHub rolls
-    # several image versions at once with the same toolchain, and run 45828577802's macOS image change
-    # dropped every cached result).
-    common.update(tool_version(['xcrun', '--show-sdk-build-version']).encode())
-    common.update(tool_version(['getconf', 'GNU_LIBC_VERSION']).encode())
-    for k in sorted(os.environ):
-        if KEY_ENV.match(k) and k not in KEY_ENV_SKIP:
-            common.update(f'{k}={os.environ[k]}\n'.encode())
+    toolchain_key(cargo, common)
     common.update(json.dumps(options, sort_keys=True).encode())
     # Cargo (resolver 2) compiles a dependency shared by the crates of one cargo call once, with the
     # union of the features they ask for, so any manifest can change another crate's code (e.g. sha2
@@ -387,7 +609,9 @@ def result_keys(cargo, meta, names, options):
             if 'Cargo.toml' in fs_:
                 manifests.add(os.path.normpath(os.path.join(r_, 'Cargo.toml')))
     for m in sorted(manifests):
-        common.update(f'{os.path.relpath(m, root)}={tree_digest(m, memo)}\n'.encode())
+        rel = os.path.relpath(m, root).replace(os.sep, '/')
+        d = legacy_digest(root, rel, lambda: release_masked_digest(root, rel) if rel in RELEASE_FILES else tree_digest(m, memo))
+        common.update(f'{os.path.relpath(m, root)}={d}\n'.encode())
     common = common.hexdigest()
 
     closure = {}
@@ -434,7 +658,9 @@ def result_keys(cargo, meta, names, options):
         covered = set().union(*own.values()) if own else set()
         base = hashlib.sha256(common.encode())
         for d in sorted(dirs_of(by_name[n]) - covered):
-            base.update(f'{os.path.relpath(d, root)}={tree_digest(d, memo)}\n'.encode())
+            rel = os.path.relpath(d, root).replace(os.sep, '/')
+            dig = legacy_digest(root, rel, lambda: tree_digest(d, memo))
+            base.update(f'{os.path.relpath(d, root)}={dig}\n'.encode())
         # Every manifest is already in `common` (feature unification, see above). Known residual: all
         # algorithm C libraries link into this one test binary, so a symbol clash between two of them
         # could change an unchanged algorithm; the symbols layer (xtask check-symbols) rejects every
@@ -509,6 +735,34 @@ def write_smoke(cache_dir, crate, ids, per):
 
 def cache_file(cache_dir, crate):
     return os.path.join(cache_dir, crate + '.pass')
+
+
+def migrate_records(cache_dir, legacy, keys, algo, fresh):
+    """Give records that match their legacy key (LEGACY_DIGESTS) the current key."""
+    old_keys, old_algo = legacy
+    moved = 0
+    for c, k in keys.items():
+        if c not in fresh and c not in algo and cached_pass(cache_dir, c, old_keys[c]):
+            with open(cache_file(cache_dir, c), encoding='utf-8') as f:
+                rest = f.read().split('\n', 1)[1]
+            with open(cache_file(cache_dir, c), 'w', encoding='utf-8', newline='\n') as f:
+                f.write(f'{k}\n{rest}')
+            moved += 1
+    for c, per in algo.items():
+        for path in (algo_cache_file(cache_dir, c), smoke_cache_file(cache_dir, c)):
+            try:
+                with open(path, encoding='utf-8') as f:
+                    rec = json.load(f)
+            except (OSError, ValueError):
+                continue
+            hit = {i: per[i] for i, k in old_algo[c].items() if i not in fresh and rec.get(i) == k}
+            if hit:
+                rec.update(hit)
+                with open(path, 'w', encoding='utf-8', newline='\n') as f:
+                    json.dump(rec, f, sort_keys=True, indent=0)
+                moved += len(hit)
+    if moved:
+        print(f'[testrun] result cache: {moved} earlier result(s) carried over to the current keys', flush=True)
 
 
 def cached_pass(cache_dir, crate, key):
@@ -987,7 +1241,9 @@ def main():
         os.makedirs(a.result_cache, exist_ok=True)
         options = key_options(a, limits, rest)
         t_key = time.time()
-        keys, algo = result_keys(a.cargo, meta, pkgs, options)
+        keys, algo, fresh = result_keys(a.cargo, meta, pkgs, options)
+        if not a.result_cache_write_only:
+            migrate_records(a.result_cache, legacy_result_keys(a.cargo, meta, pkgs, options), keys, algo, fresh)
         if not a.result_cache_write_only:
             cached = [p for p in pkgs if cached_pass(a.result_cache, p, keys[p])]
             pkgs = [p for p in pkgs if p not in set(cached)]

@@ -7,3 +7,22 @@ file: upstream/ref/common.h
 count: 1
 find: typedef unsigned long uint32_t;
 replace: typedef NEXTSSL_LAEM_U32 uint32_t;
+patch: laem-short-free-on-reject-1
+why: decrypt_short_byte returns in its three failure exits without freeing its temporary buffers, so every rejected short
+why: ciphertext leaks them (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch frees exactly those that are live at each exit.
+file: upstream/ref/encrypt.c
+count: 1
+find: if (msg_byte[i] != 0) {
+replace: if (msg_byte[i] != 0) { free(cipher_byte); free(msg_byte);
+patch: laem-short-free-on-reject-2
+why: part 2 of laem-short-free-on-reject, see above
+file: upstream/ref/encrypt.c
+count: 1
+find: if (msg_b1[1] != 1) {
+replace: if (msg_b1[1] != 1) { free(cipher_byte); free(msg_byte);
+patch: laem-short-free-on-reject-3
+why: part 3 of laem-short-free-on-reject, see above
+file: upstream/ref/encrypt.c
+count: 1
+find: if (msgs[i] != 0) {
+replace: if (msgs[i] != 0) { free(cipher_byte); free(msg_byte); free(msgs);

@@ -1,0 +1,21 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: mercy-round-loop-bounds-1
+why: Encryption walks the round spice downwards and stops at `round_spice - 4`, a pointer before the array (undefined;
+why: ASan/UBSan layer of CI run 48938371588). The patch counts the SPICE_SIZE/4 rounds instead; the same round keys are used in the same order.
+file: upstream/fast-mercy.c
+count: 1
+find: rsstop = round_spice - 4;
+replace: rsstop = round_spice; /* nextssl: the loop below counts rounds */
+patch: mercy-round-loop-bounds-2
+why: part 2 of mercy-round-loop-bounds, see above
+file: upstream/fast-mercy.c
+count: 1
+find: for (; rsp != rsstop; rsp += rsstep) {
+replace: int nsl_r; for (nsl_r = 0; nsl_r < (SPICE_SIZE) / 4; nsl_r++) { if (nsl_r) rsp += rsstep;
+patch: mercy-random-fill-shift
+why: A uint8_t promoted to int is shifted left by 24, which overflows int for bytes >= 128 (ASan/UBSan layer of CI run 48938371588).
+why: The uint32_t cast gives the same bits.
+file: upstream/fast-mercy.c
+count: 1
+find: tmp += kscprng_new_byte(state) << j;
+replace: tmp += (uint32_t)kscprng_new_byte(state) << j;

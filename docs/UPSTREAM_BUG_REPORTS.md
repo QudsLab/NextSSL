@@ -16,6 +16,10 @@ project's current code before it is reported. Nothing has been sent yet; every r
 
 ## 1. Active repositories: worth reporting
 
+Checked again on 2026-12-13 by reading the projects' current code: the XKCP, FrodoKEM, FAEST and MQOM defects are fixed there (only a
+zero-length `memcpy` from NULL in XKCP's Cyclist.inc remains), SDitH's ggm.c defect was reported by someone else (sdith/sdith#9), and
+SDitH's bundled Keccak opt64 still has the unaligned absorb. The UOV row is wrong: those defects are in LUOV and QR-UOV, not in pqov.
+
 | Project | Bugs | Crates | Repository | Stars | Last push | Report? |
 |---|---|---|---|---|---|---|
 | Kyber (round 1) | 1 | 7 | pq-crystals/kyber | 1276 | 2026-08 | Probably not: round 1 code; check the current code first |

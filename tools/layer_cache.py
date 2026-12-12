@@ -20,6 +20,8 @@ The key is a SHA-256 over
   * every environment variable tools/testrun.py keys on (CC*, CFLAGS*, CARGO_*, RUST*, NEXTSSL_*
     including NEXTSSL_IMAGE_ID, the toolchain image fingerprint, ...);
   * the layer name and the extra arguments (e.g. the fuzz seconds).
+The release version (nextssl-ffi, nextssl-wasm and their Cargo.lock entries) is masked: these layers check
+algorithms and symbols, which a version number cannot change.
 Docs, README files and .github/ are not inputs of a build or test and are left out; the CI settings
 that reach the container do so as environment variables, which are keyed.
 """
@@ -27,6 +29,9 @@ import hashlib
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from testrun import without_release_version  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIRS = ['algos', 'algos_parked', 'algos_untrusted', 'crates', 'xtask', 'fuzz', 'third_party', 'tools',
@@ -82,7 +87,7 @@ def key(layer, extra):
         if rel in CI_ONLY:
             continue
         with open(os.path.join(ROOT, rel), 'rb') as f:
-            data = f.read()
+            data = without_release_version(rel, f.read())
         h.update(f'{rel}\0{len(data)}\0'.encode())
         h.update(data)
     for k in sorted(os.environ):

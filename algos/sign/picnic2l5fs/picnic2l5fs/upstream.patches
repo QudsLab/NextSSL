@@ -38,3 +38,10 @@ file: upstream/ref/picnic2_impl.c
 count: 1
 find:  challengeP[i] = fromLittleEndian(sig->challengeP[i]);
 replace:  { uint16_t v_ = fromLittleEndian(sig->challengeP[i]); memcpy((uint8_t*)challengeP + 2 * i, &v_, sizeof(v_)); }
+patch: picnic2-free-on-reject
+why: simulateOnline jumps over its three free calls when the recomputed output does not match the public key, so every such
+why: rejected signature leaks them (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch frees them before the jump.
+file: upstream/ref/picnic2_impl.c
+count: 1
+find: printHex("output", (uint8_t*)output, params->stateSizeBytes);
+replace: printHex("output", (uint8_t*)output, params->stateSizeBytes); free(state); free(roundKey); freeShares(key_masks);

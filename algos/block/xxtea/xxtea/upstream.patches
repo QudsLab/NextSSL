@@ -1,0 +1,9 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: xxtea-decode-first-read
+why: btea() is called with a negative n to decode, but its declarations read v[n-1] before n is made positive: a read
+why: before the buffer (ASan/UBSan layer of CI run 48938371588: stack-buffer-underflow). The decoder overwrites z before using it, so reading v[|n|-1]
+why: instead gives the same result. Encoding (n > 0) is unchanged.
+file: upstream/BTEA.h
+count: 1
+find: unsigned long z=v[n-1], y=v[0], sum=0,e,
+replace: unsigned long z=v[(n<0?-n:n)-1], y=v[0], sum=0,e,
