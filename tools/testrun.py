@@ -862,6 +862,9 @@ def main():
                     help='a test started before the deadline may run this much past it (up to its own limit): '
                          'a test that needs longer than the deadline (XMSS 2^16 trees, gui-448: 5-10 min) can '
                          'then pass once and be cached, instead of being cut at the deadline in every run')
+    ap.add_argument('--plan-out', metavar='PATH',
+                    help='only compute which crates must be built (result cache), write "build=N" to PATH and exit; '
+                         'CI skips restoring the compile caches when N is 0')
     ap.add_argument('--complete-marker', metavar='PATH',
                     help='write this file when the build ran to its end (not stopped at the deadline): only '
                          'then may a cache prune drop entries this run did not use')
@@ -937,6 +940,10 @@ def main():
         if a.select != 'all':
             print(f'[testrun] {a.select}: {len(pkgs)} packages', flush=True)
     keys, cached, algo, done_files, smoke_files = {}, [], {}, {}, {}
+    if a.plan_out and not (a.result_cache and pkgs is not None):
+        with open(a.plan_out, 'a', encoding='utf-8') as f:
+            f.write('build=unknown\n')
+        return 0
     if a.result_cache and pkgs is not None:
         os.makedirs(a.result_cache, exist_ok=True)
         options = key_options(a, limits, rest)
@@ -947,6 +954,10 @@ def main():
             pkgs = [p for p in pkgs if p not in set(cached)]
         print(f'[testrun] result cache: {len(cached)} crate(s) unchanged since a passing run, '
               f'{len(pkgs)} to build and test ({time.time() - t_key:.0f} s to hash the inputs)', flush=True)
+        if a.plan_out:
+            with open(a.plan_out, 'a', encoding='utf-8') as f:
+                f.write(f'build={len(pkgs)}\n')
+            return 0
         # A crate skipped here does not run its build script, so its C library cache entry is not
         # marked used; tools/ccache_prune.py would drop it and a later run that must build the crate
         # again (new harness, new toolchain) would compile it cold. Mark those entries used.

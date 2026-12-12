@@ -27,8 +27,18 @@ What exists:
 
 How the CI keeps them shard-independent: every shard restores the platform's merged entry, uploads
 only what it added (`tools/ci_cache_merge.py delta`, artifact `cachedelta-<platform>-<shard>`, also
-for failed and cancelled shards), and the `cache merge` job folds all deltas into the next merged
-entry and deletes the older ones. testrun records a crate's pass the moment its last test passed, so
+for failed and cancelled shards), and one `combine` job per platform and docker layer, at the end of the
+run (after every test job, right before the release), folds all deltas into the next merged entry and
+deletes the older ones; no merge sits between the stages. Compile caches are stored on every non-PR run
+(pushes and manual or publish runs). A shard first asks testrun which crates it must build (`--plan-out`);
+when none, it restores no compile cache and no target directory and ends in about a minute.
+
+Stage order (`.github/workflows/ci.yml`): guard; layer 1 = `linux-x64` 1..15; layer 2 (after layer 1) =
+`linux-x64-catalog`, `linux-arm64`, `fuzz`, `wasm-test`, `wasm-modules` 1..8, plus the slow `asan`,
+`miri`, `symbols`; layer 3 (after the linux and wasm jobs of layer 2) = `macos-arm64`, `windows-x64`,
+`windows-arm64`, 5 shards each; then `combine / *`, release, publish. The docker layers run through
+`.github/workflows/docker-layer.yml` with the same layer and part names as before, so their cache tags
+are unchanged. testrun records a crate's pass the moment its last test passed, so
 a cancelled or killed shard keeps what it finished, and every layer stops itself with `--deadline`
 before the job limit so the deltas are uploaded.
 

@@ -169,6 +169,28 @@ fn defined_symbols(objs: &[PathBuf]) -> BTreeSet<String> {
             assert!(nm.status.success(), "llvm-nm failed on {}", o.display());
             for n in String::from_utf8_lossy(&nm.stdout).lines() {
                 let n = n.trim();
+                // Itanium-mangled C++ free function `_Z<len><name>...`: rename the plain identifier, as for
+                // ELF and Mach-O below. Without it the C++ names stayed unprefixed on wasm and another crate's
+                // same-named function was linked into the all-algorithm test binary (paeq's
+                // `crypto_aead_encrypt`, CI run 48864137168).
+                if let Some(r) = n
+                    .strip_prefix("_Z")
+                    .filter(|r| r.as_bytes().first().is_some_and(|c| c.is_ascii_digit()))
+                {
+                    let digits: String = r.chars().take_while(|c| c.is_ascii_digit()).collect();
+                    let len: usize = digits.parse().unwrap_or(0);
+                    let rest = &r[digits.len()..];
+                    if len > 0 && rest.len() >= len {
+                        let id = &rest[..len];
+                        if !toolchain_name(id)
+                            && !id.as_bytes()[0].is_ascii_digit()
+                            && id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
+                        {
+                            out.insert(id.to_string());
+                        }
+                    }
+                    continue;
+                }
                 let ok = !n.is_empty()
                     && !toolchain_name(n)
                     && !n.starts_with("nextssl__")

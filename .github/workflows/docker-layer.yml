@@ -1,0 +1,290 @@
+# One docker test layer (asan, miri, symbols or the wasm tests) in the image the owner uses locally
+# (docker/Dockerfile.test); docker/test.sh selects the work from the env flags. Called once per layer by ci.yml,
+# so each layer is its own group in the run view. The matrix values (layer, part, parts, env) are the same as in
+# the former single `docker` job: every cache name (ccache-<layer>, results-<layer>-<part>, target-<layer>-<part>,
+# cachedelta-<layer>-<part>) and every result key stays as it was.
+name: docker-layer
+on:
+  workflow_call:
+    inputs:
+      matrix:
+        description: JSON list of {layer, env, part, parts}
+        required: true
+        type: string
+      release:
+        required: true
+        type: boolean
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CACHE_VERSION: ccache-v1
+  # actions/checkout runs `git init`, and git without init.defaultBranch prints a ten-line hint in every
+  # job; checkout swaps HOME for its own global config, so the setting is passed through the environment.
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+jobs:
+  run:
+    permissions:
+      contents: read
+      packages: write
+      actions: write
+    name: ${{ matrix.part && format('{0}/{1}', matrix.part, matrix.parts) || 'run' }}
+    runs-on: ubuntu-latest
+    # Owner decision 2026-12-11: in a publish run the ASan layer reports its findings but does not block the
+    # release (they are listed in docs/KNOWN_ISSUES.md); every other run still fails on them.
+    continue-on-error: ${{ matrix.layer == 'asan' && github.event.inputs.publish == 'yes' }}
+    # Owner rule 2026-12-07: every batch under 10 minutes; a manual run with warm = yes or a publish run gets 350.
+    timeout-minutes: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 350 || 30 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.matrix) }}
+    steps:
+      # The catalog's release builds with sanitizers outgrow the runner's free disk (run 47370651978,
+      # fuzz-smoke: "No space left on device"). Drop preinstalled SDKs no layer uses.
+      # In the background (60-90 s in the foreground): the caches are restored meanwhile.
+      - name: Free disk space
+        run: nohup sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift > /dev/null 2>&1 &
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Layer cache reference
+        run: echo "BUILDCACHE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-buildcache:test" >> "$GITHUB_ENV"
+      # A failed login only loses the layer cache; the image is then built from scratch.
+      - uses: docker/login-action@v4
+        continue-on-error: true
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # Large caches in ghcr.io (tools/ci_ghcr_cache.py, see platform.yml): the layer's merged C library
+      # and Rust object caches, and this job's own build directories with their mtimes.
+      - uses: oras-project/setup-oras@v1
+        continue-on-error: true
+      - name: Registry login (caches)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "GHCR=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-cache" >> "$GITHUB_ENV"
+          echo "$GH_TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+      # sccache, the static musl build, is mounted into the container as the Rust compiler wrapper (the
+      # image stays as it is, so the toolchain fingerprint and every result key stay the same).
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        continue-on-error: true
+      # Only the toolchain stage: the container works on this checkout (mounted as /src), so the full
+      # image (COPY . ., about 200 s per job) is not built. Its layer digests key the result cache (the
+      # full image's id changed with every commit: run 45679985523 reran 988 of 988 test binaries).
+      - name: Toolchain stage
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile.test
+          target: toolchain
+          tags: nextssl-toolchain
+          load: true
+          cache-from: type=registry,ref=${{ env.BUILDCACHE }}
+          cache-to: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.layer == 'symbols') && format('type=registry,ref={0},mode=max', env.BUILDCACHE) || '' }}
+      - name: Toolchain fingerprint
+        run: |
+          fp=$(docker image inspect nextssl-toolchain --format '{{json .RootFS.Layers}}' | sha256sum | cut -c1-64)
+          echo "toolchain layers: $fp"
+          echo "TOOLCHAIN_FP=$fp" >> "$GITHUB_ENV"
+      - name: C library cache directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/ccache" test-report wasm-out
+          touch "$RUNNER_TEMP/cache-stamp"
+          # Merged entries per layer (see platform.yml); the old per-part entries (<layer>-<part>, part ''
+          # for single jobs) are the fallback of the first run after the change.
+          echo "CKEY=${{ matrix.layer }}-${{ matrix.part }}" >> "$GITHUB_ENV"
+          echo "RUNKEY=${{ github.run_id }}${{ github.run_attempt }}" >> "$GITHUB_ENV"
+      - name: C library and object caches (ghcr)
+        # Hard limit on top of --max-seconds (a pull Python cannot stop ends here and counts as a miss;
+        # windows-x64 sat 35+ min in a pull, CI run 47935183812).
+        timeout-minutes: 12
+        continue-on-error: true
+        id: ghcr
+        run: |
+          mkdir -p "$RUNNER_TEMP/sccache"
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 300
+          python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 300
+      - uses: actions/cache/restore@v6
+        id: restore-ccache
+        if: steps.ghcr.outputs.ccache != 'true'
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-base-${{ env.RUNKEY }}
+          restore-keys: |
+            ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-base-
+            ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-
+      # The last wasm shard also builds the browser module (release, wasm32-unknown-unknown), whose C
+      # libraries are not in shard 1's cache; it keeps them in a cache of its own (wasm-browser). Without
+      # it they were compiled anew in every run: 18 min of wasm 2/2 in run 45828577802, its tests 0 s.
+      - uses: actions/cache/restore@v6
+        if: ${{ matrix.layer == 'wasm' && matrix.part == matrix.parts }}
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ${{ env.CACHE_VERSION }}-wasm-browser-${{ github.run_id }}
+          restore-keys: ${{ env.CACHE_VERSION }}-wasm-browser-
+      - name: Result cache directory
+        run: mkdir -p "$RUNNER_TEMP/results"
+      - uses: actions/cache/restore@v6
+        id: restore-results
+        with:
+          path: ${{ runner.temp }}/results
+          key: results-v1-${{ matrix.layer }}-base-${{ env.RUNKEY }}
+          restore-keys: |
+            results-v1-${{ matrix.layer }}-base-
+            results-v1-${{ env.CKEY }}-
+      # Failsafe: the results this job recorded in its last run, stored by the job itself (also when that run
+      # failed, was cancelled or timed out, so its merge job never ran). Every recorded pass is kept.
+      - name: Result cache of this job (ghcr)
+        # Hard limit on top of --max-seconds (a pull Python cannot stop ends here and counts as a miss;
+        # windows-x64 sat 35+ min in a pull, CI run 47935183812).
+        timeout-minutes: 4
+        continue-on-error: true
+        run: python3 tools/ci_ghcr_cache.py pull "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP" --max-seconds 120
+      - name: Result cache snapshot
+        run: python3 tools/ci_cache_merge.py snapshot "$RUNNER_TEMP/results" "$RUNNER_TEMP/results-restored.txt"
+      # This job's build directories (target/ in the container: /tmp/target, /tmp/target-asan,
+      # /tmp/target-miri), stored by the last run of the same job, with the mtimes of the build (see
+      # platform.yml). The container works on this checkout (mounted as /src), not on the image's copy:
+      # the image's COPY layer can come from the registry cache of an older commit with the same content
+      # but older file times, which would make cargo trust outputs built from other content.
+      - name: Build directory (ghcr)
+        # Hard limit on top of --max-seconds (a pull Python cannot stop ends here and counts as a miss;
+        # windows-x64 sat 35+ min in a pull, CI run 47935183812).
+        id: ghcr-target
+        timeout-minutes: 8
+        continue-on-error: true
+        run: python3 tools/ci_ghcr_cache.py pull "$GHCR:target-$CKEY" "$RUNNER_TEMP/target" --work "$RUNNER_TEMP" --max-seconds 360
+      - name: Build directory mtimes
+        run: |
+          T="$RUNNER_TEMP/target"
+          # a pull stopped by the step limit may have left a half-unpacked directory: moved aside
+          if [ "${{ steps.ghcr-target.outcome }}" = failure ] && [ -d "$T" ]; then mv "$T" "$T.stopped.$$"; fi
+          mkdir -p "$T/t" "$T/asan" "$T/miri"
+          python3 tools/ci_ghcr_cache.py mtimes-restore "$T"
+          python3 tools/ci_ghcr_cache.py mtimes-save "$T"
+          touch "$RUNNER_TEMP/target-stamp"
+      # The toolchain fingerprint is part of the result cache key (compilers, wasmtime, wasi-libc
+      # headers); the sources are keyed per crate by tools/testrun.py itself.
+      # Hard cap: miri, symbols and the browser module build do not run under testrun's deadline, so the
+      # container is stopped DL + 2 minutes after it starts (run 47820589792: those three ran into the
+      # 30-minute job limit). What finished is in the mounted build directory and is stored below.
+      - name: Run ${{ matrix.layer }}
+        id: run
+        env:
+          DL: ${{ (github.event.inputs.warm == 'yes' || github.event.inputs.publish == 'yes') && 300 || 8 }}
+        run: |
+          SHARD=""
+          if [ -n "${{ matrix.part }}" ]; then SHARD="${{ matrix.part }}/${{ matrix.parts }}"; fi
+          # Miri runs its own rustc wrapper (cargo-miri), so it gets no sccache.
+          WRAP=""
+          if [ "${{ matrix.layer }}" != miri ] && command -v sccache > /dev/null; then
+            WRAP="-v $(command -v sccache):/usr/local/bin/sccache:ro -e RUSTC_WRAPPER=/usr/local/bin/sccache"
+            WRAP="$WRAP -v $RUNNER_TEMP/sccache:/sccache -e SCCACHE_DIR=/sccache -e SCCACHE_CACHE_SIZE=12G -e SCCACHE_IDLE_TIMEOUT=0"
+          fi
+          T="$RUNNER_TEMP/target"
+          # The image's /src minus what .dockerignore leaves out of it (empty in-memory directories over
+          # them), so the layer keys (tools/layer_cache.py) see the same files as before.
+          SRC="-v $PWD:/src --tmpfs /src/algos_parked --tmpfs /src/algos_untrusted --tmpfs /src/.git"
+          # A stop by this limit is the planned end of a batch (like testrun's deadline: the build directory
+          # is stored below and the next run continues), so it is a warning, not a failure. Any other
+          # non-zero exit of the container still fails the job.
+          STOPPED="$RUNNER_TEMP/stopped-at-limit"; rm -f "$STOPPED"
+          ( sleep $(( (DL + 2) * 60 )); touch "$STOPPED"; echo "::warning::container stopped at $(( DL + 2 )) min: what finished is stored, the next run continues"; docker stop -t 10 nsl-run > /dev/null 2>&1 ) &
+          STOPPER=$!
+          RC=0
+          python3 tools/ci_test_report.py --out test-report -- \
+            docker run --rm --name nsl-run -w /src -e CARGO_TARGET_DIR=/tmp/target $SRC \
+            -v "$PWD/test-report:/report" -e NEXTSSL_REPORT_DIR=/report \
+            -v "$RUNNER_TEMP/ccache:/ccache" -e NEXTSSL_C_CACHE=/ccache \
+            -v "$RUNNER_TEMP/results:/results" -e NEXTSSL_RESULT_CACHE=/results \
+            -v "$T/t:/tmp/target" -v "$T/asan:/tmp/target-asan" -v "$T/miri:/tmp/target-miri" $WRAP \
+            -e NEXTSSL_IMAGE_ID="$TOOLCHAIN_FP" \
+            -e NEXTSSL_SHARD="$SHARD" -e CARGO_INCREMENTAL -e CARGO_PROFILE_DEV_DEBUG \
+            -e TESTRUN_DEADLINE=$(( DL * 60 )) \
+            -v "$PWD/wasm-out:/wasm-out" -e NEXTSSL_WASM_OUT=/wasm-out \
+            -e NEXTSSL_SKIP_BASE=1 -e ${{ matrix.env }} nextssl-toolchain bash docker/test.sh || RC=$?
+          kill "$STOPPER" 2> /dev/null || true
+          if [ -f "$STOPPED" ] && [ "$RC" = 137 ]; then RC=0; fi
+          exit "$RC"
+      # Whenever the run step ran (also failed or cancelled), pushes to main and manual runs.
+      - name: Store the build directory (ghcr)
+        timeout-minutes: 20
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/target" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results"
+          python3 tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" "$RUNNER_TEMP/target" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
+      # Failsafe: this job's results go to the registry at once, so a cancelled or stuck run (whose merge job
+      # never ran) still keeps every pass it recorded.
+      - name: Store the result cache (ghcr)
+        timeout-minutes: 20
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        run: python3 tools/ci_ghcr_cache.py push "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test-report-${{ matrix.layer }}${{ matrix.part && format('-{0}', matrix.part) || '' }}
+          path: test-report/
+          if-no-files-found: warn
+      # The browser module built by the last wasm shard (docker/test.sh), packaged as is by the wasm package job
+      # below and published by the release job. The per-algorithm modules come from the wasm-algos jobs.
+      - uses: actions/upload-artifact@v7
+        if: ${{ matrix.layer == 'wasm' && matrix.part == matrix.parts && inputs.release }}
+        with:
+          name: wasm-module
+          path: wasm-out/nextssl_wasm.wasm
+          if-no-files-found: error
+      # ---- cache deltas (see platform.yml): whenever the run step ran, also failed or cancelled ----
+      # The container wrote the caches as root.
+      - name: Cache delta
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        env:
+          # A ghcr.io hit is the merged entry itself; the object cache has no Actions fallback.
+          M_CCACHE: ${{ steps.ghcr.outputs.ccache == 'true' && 'ghcr-base-' || steps.restore-ccache.outputs.cache-matched-key }}
+          M_SCCACHE: ${{ steps.ghcr.outputs.sccache == 'true' && 'ghcr-base-' || '' }}
+          M_RESULTS: ${{ steps.restore-results.outputs.cache-matched-key }}
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/sccache"
+          full() { case "$1" in *-base-*) ;; *) echo --full ;; esac; }
+          D="$RUNNER_TEMP/cachedelta"
+          rm -rf "$D"; mkdir -p "$D"
+          ST="$RUNNER_TEMP/cache-stamp"
+          if [ "${{ github.event_name }}" != pull_request ]; then
+            python3 tools/ci_cache_merge.py delta ccache "$RUNNER_TEMP/ccache" "$ST" "$D/ccache" $(full "$M_CCACHE")
+            python3 tools/ci_cache_merge.py delta sccache "$RUNNER_TEMP/sccache" "$ST" "$D/sccache" $(full "$M_SCCACHE")
+          fi
+          python3 tools/ci_cache_merge.py delta results "$RUNNER_TEMP/results" "$ST" "$D/results" \
+            --restored "$RUNNER_TEMP/results-restored.txt" $(full "$M_RESULTS")
+      - uses: actions/upload-artifact@v7
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        with:
+          name: cachedelta-${{ env.CKEY }}
+          path: ${{ runner.temp }}/cachedelta/
+          include-hidden-files: true
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: warn
+      # The browser module's C libraries (see the restore above), in the same directory.
+      - uses: actions/cache/save@v6
+        if: always() && matrix.layer == 'wasm' && matrix.part == matrix.parts && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ${{ env.CACHE_VERSION }}-wasm-browser-${{ env.RUNKEY }}
+      - name: Drop the older browser-module cache entries
+        if: always() && matrix.layer == 'wasm' && matrix.part == matrix.parts && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ci_cache_gc.py --keep "$CACHE_VERSION-wasm-browser-$RUNKEY" --prefix "$CACHE_VERSION-wasm-browser-"
+
+  # fuzz-smoke in a job of its own, started right after guard (the docker layers wait for linux-x64).
+  # docker/test.sh builds the fuzz targets with only the algorithms they reach (fuzz/algos.txt); with
+  # the whole catalog the build alone took 2-5 h (run 47733652654: cancelled at 350 min). One job, so
+  # it saves its caches itself (no delta merge).

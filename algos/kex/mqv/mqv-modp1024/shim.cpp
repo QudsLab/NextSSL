@@ -20,6 +20,14 @@ static const char *const PARAMS =
     "DDDE3D1B3D575B77CD36B001EAE4A2A3BFAFF12FCE74F3330B30ACF6DCFF580ECBFB5B00FD5DD2B8EA9DB09C7E1C7100"
     "BD67";
 
+// Crypto++'s MQV Agree decodes three elements (peer static, peer ephemeral, our ephemeral public half of `sk`);
+// DecodeElement throws DL_BadElement for a value outside the group, which Agree catches itself. A wasm32 build
+// has no exception support, so the throw aborts the process (CI run 48864137168, wasm smoke): the same level-1
+// check is made here first, without exceptions.
+static bool element_ok(const DL_GroupParameters<Integer> &gp, const unsigned char *enc, size_t n) {
+    return gp.ValidateElement(1, Integer(enc, n), NULLPTR);
+}
+
 static MQV make(int) {
     StringSource src(PARAMS, true, new HexDecoder);
     return MQV(src);
@@ -60,7 +68,13 @@ extern "C" int nextssl__mqv_modp1024__agree(int role, const unsigned char *sk, s
         if (d.StaticPrivateKeyLength() + d.EphemeralPrivateKeyLength() != sklen ||
             d.StaticPublicKeyLength() + d.EphemeralPublicKeyLength() != peerlen || d.AgreedValueLength() != sslen)
             return -1;
-        if (!d.Agree(ss, sk, sk + d.StaticPrivateKeyLength(), peer, peer + d.StaticPublicKeyLength(), true)) return -1;
+        const DL_GroupParameters<Integer> &gp = d.GetGroupParameters();
+        const size_t n = gp.GetEncodedElementSize(true);
+        const size_t ssk = d.StaticPrivateKeyLength();
+        if (d.StaticPublicKeyLength() != n || d.EphemeralPublicKeyLength() != n || d.EphemeralPrivateKeyLength() != ssk + n ||
+            !element_ok(gp, peer, n) || !element_ok(gp, peer + n, n) || !element_ok(gp, sk + 2 * ssk, n))
+            return -1;
+        if (!d.Agree(ss, sk, sk + ssk, peer, peer + d.StaticPublicKeyLength(), true)) return -1;
         return 0;
     } catch (...) {
         return -1;

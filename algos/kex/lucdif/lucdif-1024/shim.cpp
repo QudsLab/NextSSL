@@ -15,6 +15,16 @@ static const char *const PARAMS =
     "FC155467F91FD8917DD46EAC55A266B246DFFFEDDDA79D674F77884D34709DB3452C2C1E2578CCC0CCA91C504039C527"
     "62F23F2A391A58B2CAD2DB05666DDF5B9E3C1AC33DB487B770C82B7E7DCDEE4381562FCEE427FD02010A";
 
+// The checks Crypto++'s Agree makes on the peer key (DecodeElement, then AgreeWithStaticPrivateKey with
+// validation), done here without exceptions: Agree catches its DL_BadElement itself, but a wasm32 build has no
+// exception support and the throw aborts the process (CI run 48864137168, wasm smoke).
+template <class E>
+static bool subgroup_ok(const DL_GroupParameters<E> &gp, const E &q) {
+    if (!gp.ValidateElement(1, q, NULLPTR)) return false;
+    if (gp.FastSubgroupCheckAvailable()) return gp.ValidateElement(2, q, NULLPTR);
+    return gp.IsIdentity(gp.ExponentiateElement(q, gp.GetSubgroupOrder()));
+}
+
 static LUC_DH make(int) {
     StringSource src(PARAMS, true, new HexDecoder);
     return LUC_DH(src);
@@ -50,6 +60,8 @@ extern "C" int nextssl__lucdif_1024__agree(int, const unsigned char *sk, size_t 
     try {
         auto d = make(0);
         if (d.PrivateKeyLength() != sklen || d.PublicKeyLength() != peerlen || d.AgreedValueLength() != sslen) return -1;
+        const DL_GroupParameters<Integer> &gp = d.GetGroupParameters();
+        if (!subgroup_ok(gp, Integer(peer, peerlen))) return -1;
         if (!d.Agree(ss, sk, peer, true)) return -1;
         return 0;
     } catch (...) {

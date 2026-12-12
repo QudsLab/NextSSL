@@ -201,7 +201,9 @@ OOM_MARKS = (OOM, 'terminated with signal 9', 'SIGKILL', '__EXIT__ 137')
 
 
 def oom_in(text):
-    return any(m in text for m in OOM_MARKS)
+    # A killed cargo inside docker/test.sh (wasm: `cargo build ... || WASM_FAIL=1`) leaves only bash's 'Killed'
+    # line; its exit status 137 is swallowed (wasm gate, 2026-12-12: rustc of nextssl-root at the 3 GB cap).
+    return any(m in text for m in OOM_MARKS) or '\nKilled\n' in text.replace('\r', '')
 
 LOW_JOBS = 2
 # Targets whose LOW_JOBS retry was OOM-killed too: a workspace-wide link (registry, root, compose, nextssl link
@@ -485,7 +487,7 @@ def run_full(layer, files):
 
 
 def main():
-    global KEEP_DOCKER, JOBS_PER_GB, DEADLINE, DEADLINE_MIN
+    global KEEP_DOCKER, JOBS_PER_GB, DEADLINE, DEADLINE_MIN, MIN_FREE_GB
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--targets', default='linux,wasm,msvc', help='comma list of linux,wasm,msvc,macos (macos: build check via Zig, local only)')
     ap.add_argument('-p', action='append', default=[], metavar='ID', help='algorithm id (repeatable)')
@@ -507,11 +509,15 @@ def main():
                     help='leave Docker Desktop running at the end (default: stop it, which frees its VM memory)')
     ap.add_argument('--jobs-per-gb', type=int, default=JOBS_PER_GB,
                     help=f'cargo jobs per GB of a target\'s RAM share (default {JOBS_PER_GB})')
+    ap.add_argument('--min-free-gb', type=int, default=MIN_FREE_GB,
+                    help=f'refuse to start below this much free space on D: (default {MIN_FREE_GB}; lower it only '
+                         'when the target volumes are already warm and the run adds little)')
     ap.add_argument('--deadline-min', type=int, default=DEADLINE_MIN,
                     help=f'stop the run (containers included) after this many minutes (default {DEADLINE_MIN}; owner cap 40)')
     a = ap.parse_args()
     KEEP_DOCKER = a.keep_docker
     DEADLINE_MIN = min(a.deadline_min, 40)
+    MIN_FREE_GB = a.min_free_gb
     DEADLINE = time.time() + DEADLINE_MIN * 60
     start_watchdog()
     JOBS_PER_GB = max(1, a.jobs_per_gb)

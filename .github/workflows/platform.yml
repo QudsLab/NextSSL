@@ -219,56 +219,6 @@ jobs:
           else
             echo "::warning::sccache is not installed: no object cache in this job"
           fi
-      - name: Object cache (ghcr)
-        id: ghcr-sccache
-        # Hard limit on top of --max-seconds: a pull stuck where Python cannot stop it (windows-x64 sat 35+ min
-        # in the object cache pull, CI run 47935183812) ends here and counts as a miss; the next step moves a
-        # half-unpacked directory aside.
-        timeout-minutes: 7
-        continue-on-error: true
-        shell: bash
-        run: python tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output hit --work "$RUNNER_TEMP" --max-seconds 300
-      - name: Object cache (discard a stopped pull)
-        if: steps.ghcr-sccache.outcome == 'failure'
-        shell: bash
-        run: if [ -d "$RUNNER_TEMP/sccache" ]; then mv "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/sccache.stopped.$$"; fi; mkdir -p "$RUNNER_TEMP/sccache"
-      - uses: actions/cache/restore@v6
-        id: restore-sccache
-        if: runner.os != 'Windows' && steps.ghcr-sccache.outputs.hit != 'true'
-        with:
-          path: ${{ runner.temp }}/sccache
-          key: sccache-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
-          restore-keys: |
-            sccache-v1-${{ inputs.name }}-base-
-            sccache-v1-${{ env.CKEY }}-
-      - name: C library cache directory
-        shell: bash
-        run: |
-          mkdir -p "$RUNNER_TEMP/ccache"
-          [ -f "$RUNNER_TEMP/cache-stamp" ] || touch "$RUNNER_TEMP/cache-stamp"
-          echo "NEXTSSL_C_CACHE=$RUNNER_TEMP/ccache" >> "$GITHUB_ENV"
-      - name: C library cache (ghcr)
-        id: ghcr-ccache
-        # Hard limit on top of --max-seconds: a pull stuck where Python cannot stop it (windows-x64 sat 35+ min
-        # in the object cache pull, CI run 47935183812) ends here and counts as a miss; the next step moves a
-        # half-unpacked directory aside.
-        timeout-minutes: 7
-        continue-on-error: true
-        shell: bash
-        run: python tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output hit --work "$RUNNER_TEMP" --max-seconds 300
-      - name: C library cache (discard a stopped pull)
-        if: steps.ghcr-ccache.outcome == 'failure'
-        shell: bash
-        run: if [ -d "$RUNNER_TEMP/ccache" ]; then mv "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/ccache.stopped.$$"; fi; mkdir -p "$RUNNER_TEMP/ccache"
-      - uses: actions/cache/restore@v6
-        id: restore-ccache
-        if: steps.ghcr-ccache.outputs.hit != 'true'
-        with:
-          path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-${{ env.RUNKEY }}
-          restore-keys: |
-            ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-
-            ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-
       # Test results (tools/testrun.py --result-cache): a crate whose inputs are bit for bit those of an
       # earlier passing run is not built or tested again.
       - name: Result cache directory
@@ -304,12 +254,115 @@ jobs:
       - name: Result cache snapshot
         shell: bash
         run: python tools/ci_cache_merge.py snapshot "$RUNNER_TEMP/results" "$RUNNER_TEMP/results-restored.txt"
+      # The testrun arguments, used by the plan and the test step (identical options = identical result keys).
+      - name: Test arguments
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          if [ "$SHARD" = c ]; then SEL="--select catalog"; else SEL="--shard $SHARD/${{ inputs.nshards }} --select ${{ inputs.select }}"; fi
+          # Linux: 4 GB of address space per test (4 tests at once on a 16 GB runner), so a test that
+          # runs away fails alone instead of killing the runner (run 47570503869: 3 runners lost).
+          # preon192a/b/c: the reference r1cs_init allocates 3 x 8192 x 8192 x 32 bytes = 6 GiB of dense
+          # matrices (7.02 GB peak measured on Windows); 9 GB for them, run one at a time (heavy lane).
+          MEM=""; if [ "$RUNNER_OS" = Linux ]; then MEM="--mem-limit-gb 4"
+            for v in a b c; do MEM="$MEM --crate-mem-limit-gb nextssl-algo-preon192$v=9"; done; fi
+          # Tests that need more than the 600 s limit on a runner (run 47634955177): the XMSS 2^16-leaf
+          # trees (280-590 s per test, at the limit), gui-448 and gravitysphincs l/m (killed at 600 s),
+          # preon192a/b/c (97 s on Windows; their weight is from a crashed run, 4 x 19 s = 77 s killed it).
+          SLOW=""
+          for c in xmss-sha2-16-192 xmss-sha2-16-256 xmss-sha2-16-512 xmss-shake-16-256 xmss-shake-16-512 \
+                   xmss-shake256-16-192 xmss-shake256-16-256 gui-448 gravitysphincsl gravitysphincsm \
+                   preon192a preon192b preon192c; do
+            SLOW="$SLOW --crate-timeout nextssl-algo-$c=1800"
+          done
+          # arm64 has no AES-NI/PCLMUL: faest256sv3/faestem256sv3 (5.0/1.7 s on x86) and edonk192k48n144nu4l4
+          # passed the 120 s floor on linux-arm64, macos-arm64 and windows-arm64 (run 47835345055); 600 s for them.
+          for c in faest256sv3 faestem256sv3 edonk192k48n144nu4l4; do
+            SLOW="$SLOW --crate-timeout nextssl-algo-$c=600"
+          done
+          ARGS="--out test-report --timings --clippy $SEL $RESULT_FLAGS $MEM $SLOW --heavy-secs 60"
+          ARGS="$ARGS --umbrella-features nextssl-registry/copyleft,nextssl-registry/all-heavy"
+          ARGS="$ARGS --timeout 600 --timeout-factor ${{ inputs.timeout_factor }} --min-timeout ${{ inputs.min_timeout }}"
+          ARGS="$ARGS --crate-timeout nextssl-registry=3600 --deadline $(( ${{ inputs.deadline }} * 60 )) --deadline-grace 600"
+          echo "TESTRUN_ARGS=$ARGS" >> "$GITHUB_ENV"
+      # Which crates must be built: every crate whose inputs passed before comes from the result cache. When none
+      # must be built (nothing this shard tests changed), the compile caches and the build directory below are not
+      # restored at all: the shard ends in seconds. The release shard always restores them (release build).
+      - name: Plan
+        id: plan
+        # a failed plan only means the caches are restored as before
+        continue-on-error: true
+        shell: bash
+        env:
+          SMOKE_JOBS: '4'
+        run: |
+          mv .git "$RUNNER_TEMP/dotgit"
+          trap 'mv "$RUNNER_TEMP/dotgit" .git' EXIT
+          python tools/testrun.py $TESTRUN_ARGS --plan-out "$GITHUB_OUTPUT" -- --workspace
+          NEED=$(grep '^build=' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2)
+          if [ "$NEED" = 0 ] && ! { ${{ inputs.release }} && [ "${{ matrix.shard }}" = "${{ inputs.release_shard }}" ]; }; then
+            echo "restore=false" >> "$GITHUB_OUTPUT"; echo "nothing to build: compile caches not restored"
+          else echo "restore=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Object cache (ghcr)
+        id: ghcr-sccache
+        if: steps.plan.outputs.restore != 'false'
+        # Hard limit on top of --max-seconds: a pull stuck where Python cannot stop it (windows-x64 sat 35+ min
+        # in the object cache pull, CI run 47935183812) ends here and counts as a miss; the next step moves a
+        # half-unpacked directory aside.
+        timeout-minutes: 7
+        continue-on-error: true
+        shell: bash
+        run: python tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output hit --work "$RUNNER_TEMP" --max-seconds 300
+      - name: Object cache (discard a stopped pull)
+        if: steps.ghcr-sccache.outcome == 'failure'
+        shell: bash
+        run: if [ -d "$RUNNER_TEMP/sccache" ]; then mv "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/sccache.stopped.$$"; fi; mkdir -p "$RUNNER_TEMP/sccache"
+      - uses: actions/cache/restore@v6
+        id: restore-sccache
+        if: steps.plan.outputs.restore != 'false' && (runner.os != 'Windows' && steps.ghcr-sccache.outputs.hit != 'true')
+        with:
+          path: ${{ runner.temp }}/sccache
+          key: sccache-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
+          restore-keys: |
+            sccache-v1-${{ inputs.name }}-base-
+            sccache-v1-${{ env.CKEY }}-
+      - name: C library cache directory
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ccache"
+          [ -f "$RUNNER_TEMP/cache-stamp" ] || touch "$RUNNER_TEMP/cache-stamp"
+          echo "NEXTSSL_C_CACHE=$RUNNER_TEMP/ccache" >> "$GITHUB_ENV"
+      - name: C library cache (ghcr)
+        id: ghcr-ccache
+        if: steps.plan.outputs.restore != 'false'
+        # Hard limit on top of --max-seconds: a pull stuck where Python cannot stop it (windows-x64 sat 35+ min
+        # in the object cache pull, CI run 47935183812) ends here and counts as a miss; the next step moves a
+        # half-unpacked directory aside.
+        timeout-minutes: 7
+        continue-on-error: true
+        shell: bash
+        run: python tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output hit --work "$RUNNER_TEMP" --max-seconds 300
+      - name: C library cache (discard a stopped pull)
+        if: steps.ghcr-ccache.outcome == 'failure'
+        shell: bash
+        run: if [ -d "$RUNNER_TEMP/ccache" ]; then mv "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/ccache.stopped.$$"; fi; mkdir -p "$RUNNER_TEMP/ccache"
+      - uses: actions/cache/restore@v6
+        id: restore-ccache
+        if: steps.plan.outputs.restore != 'false' && (steps.ghcr-ccache.outputs.hit != 'true')
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-${{ env.RUNKEY }}
+          restore-keys: |
+            ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-
+            ${{ env.CACHE_VERSION }}-${{ env.CKEY }}-
       # This job's compiled Rust output (target/: test binaries, build scripts, clippy results, links),
       # stored by the last run of the same job (also a failed or cancelled one). Unchanged files get the
       # mtime they had in that build, so cargo rebuilds only what a changed file reaches. The mtimes the
       # build sees are saved into target/ and travel with it.
       - name: Build directory (ghcr)
         id: ghcr-target
+        if: steps.plan.outputs.restore != 'false'
         # Hard limit on top of --max-seconds: a pull stuck where Python cannot stop it (windows-x64 sat 35+ min
         # in the object cache pull, CI run 47935183812) ends here and counts as a miss; the next step moves a
         # half-unpacked directory aside.
@@ -348,39 +401,12 @@ jobs:
           SMOKE_JOBS: '4'
           SHARD: ${{ matrix.shard }}
         run: |
-          if [ "$SHARD" = c ]; then SEL="--select catalog"; else SEL="--shard $SHARD/${{ inputs.nshards }} --select ${{ inputs.select }}"; fi
-          # Linux: 4 GB of address space per test (4 tests at once on a 16 GB runner), so a test that
-          # runs away fails alone instead of killing the runner (run 47570503869: 3 runners lost).
-          # preon192a/b/c: the reference r1cs_init allocates 3 x 8192 x 8192 x 32 bytes = 6 GiB of dense
-          # matrices (7.02 GB peak measured on Windows); 9 GB for them, run one at a time (heavy lane).
-          MEM=""; if [ "$RUNNER_OS" = Linux ]; then MEM="--mem-limit-gb 4"
-            for v in a b c; do MEM="$MEM --crate-mem-limit-gb nextssl-algo-preon192$v=9"; done; fi
-          # Tests that need more than the 600 s limit on a runner (run 47634955177): the XMSS 2^16-leaf
-          # trees (280-590 s per test, at the limit), gui-448 and gravitysphincs l/m (killed at 600 s),
-          # preon192a/b/c (97 s on Windows; their weight is from a crashed run, 4 x 19 s = 77 s killed it).
-          SLOW=""
-          for c in xmss-sha2-16-192 xmss-sha2-16-256 xmss-sha2-16-512 xmss-shake-16-256 xmss-shake-16-512 \
-                   xmss-shake256-16-192 xmss-shake256-16-256 gui-448 gravitysphincsl gravitysphincsm \
-                   preon192a preon192b preon192c; do
-            SLOW="$SLOW --crate-timeout nextssl-algo-$c=1800"
-          done
-          # arm64 has no AES-NI/PCLMUL: faest256sv3/faestem256sv3 (5.0/1.7 s on x86) and edonk192k48n144nu4l4
-          # passed the 120 s floor on linux-arm64, macos-arm64 and windows-arm64 (run 47835345055); 600 s for them.
-          for c in faest256sv3 faestem256sv3 edonk192k48n144nu4l4; do
-            SLOW="$SLOW --crate-timeout nextssl-algo-$c=600"
-          done
           # .git out of the way while cargo runs: cargo lists each path package's files through the git index
           # (133k entries) for all 3400 packages, which took 5-6 min on Windows and macOS before the first
-          # crate compiled (run 47829822239; 14 s on linux-arm64). Without it cargo walks the package
-          # directories, as in the docker layers (.git is an empty tmpfs there). Result keys hash the files,
-          # not git. Put back on every exit of this step.
+          # crate compiled (run 47829822239). Result keys hash the files, not git. Put back on every exit.
           mv .git "$RUNNER_TEMP/dotgit"
           trap 'mv "$RUNNER_TEMP/dotgit" .git' EXIT
-          python tools/testrun.py --out test-report --timings --clippy $SEL $RESULT_FLAGS $MEM $SLOW --heavy-secs 60 \
-            --umbrella-features nextssl-registry/copyleft,nextssl-registry/all-heavy \
-            --timeout 600 --timeout-factor ${{ inputs.timeout_factor }} --min-timeout ${{ inputs.min_timeout }} \
-            --crate-timeout nextssl-registry=3600 --deadline $(( ${{ inputs.deadline }} * 60 )) --deadline-grace 600 \
-            --complete-marker "$RUNNER_TEMP/build-complete" -- --workspace
+          python tools/testrun.py $TESTRUN_ARGS --complete-marker "$RUNNER_TEMP/build-complete" -- --workspace
       # .git back if the test step was killed before its own trap ran (release_package.sh reads HEAD).
       - name: Restore .git
         if: always()
@@ -394,7 +420,8 @@ jobs:
       # nothing below target/ changed since the restore.
       - name: Store the build directory (ghcr)
         timeout-minutes: 20
-        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
+        # not when the plan skipped the restore: target/ is then empty and would replace the stored one
+        if: always() && steps.plan.outputs.restore != 'false' && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         shell: bash
         run: python tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" target --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
       # Failsafe: this job's results go to the registry at once, so a cancelled or stuck run (whose merge job
@@ -425,7 +452,8 @@ jobs:
           D="$RUNNER_TEMP/cachedelta"
           rm -rf "$D"; mkdir -p "$D"
           ST="$RUNNER_TEMP/cache-stamp"
-          if [ "${{ github.event_name }}" = push ]; then
+          # compile caches only when they were restored (the plan found something to build)
+          if [ "${{ github.event_name }}" != pull_request ] && [ "${{ steps.plan.outputs.restore }}" != false ]; then
             python tools/ci_cache_merge.py delta ccache "$RUNNER_TEMP/ccache" "$ST" "$D/ccache" $(full "$M_CCACHE")
             python tools/ci_cache_merge.py delta sccache "$RUNNER_TEMP/sccache" "$ST" "$D/sccache" $(full "$M_SCCACHE")
           fi
@@ -536,128 +564,3 @@ jobs:
           name: release-${{ inputs.name }}
           path: dist/
           if-no-files-found: error
-
-  # Folds every shard's delta into the platform's merged entries (see the header). Runs on the same OS
-  # as the shards: a cache entry is bound to its path and OS.
-  cache-merge:
-    name: cache merge
-    needs: test
-    if: always() && github.event_name != 'pull_request'
-    runs-on: ${{ inputs.os }}
-    timeout-minutes: 30
-    env:
-      RUNKEY: ${{ github.run_id }}${{ github.run_attempt }}
-      GHCR_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          sparse-checkout: tools
-      - name: Free disk space
-        if: runner.os == 'Linux'
-        run: nohup sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift > /dev/null 2>&1 &
-      # Defender scanned every file of the sccache restore: windows-x64 merge spent 30 min in that pull
-      # (run 47835345055) and held the next run in the concurrency queue.
-      - name: Scan exclusions (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        continue-on-error: true
-        run: Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE, $env:RUNNER_TEMP
-      - name: Directories
-        shell: bash
-        run: mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/deltas"
-      # No oras release for windows-arm64: ci_ghcr_cache.py uses the registry HTTP API there.
-      - uses: oras-project/setup-oras@v1
-        if: runner.os != 'Windows' || runner.arch != 'ARM64'
-        continue-on-error: true
-      - name: Registry login
-        shell: bash
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          echo "GHCR=ghcr.io/$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/nextssl-cache" >> "$GITHUB_ENV"
-          echo "$GH_TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
-      # The same base the shards restored: ghcr.io first, the last Actions cache entry on a miss.
-      - name: Merged caches (ghcr)
-        id: ghcr
-        if: github.event_name == 'push'
-        # Hard limit on top of --max-seconds (windows-x64 merge hung here past it, CI run 47935183812):
-        # stopped here, both caches count as a timeout and are not pushed.
-        timeout-minutes: 22
-        continue-on-error: true
-        shell: bash
-        run: |
-          # 10 min each at most; a pull that runs out of time sets "timeout" and that cache is not pushed
-          # (the registry keeps its copy instead of a merge without the base).
-          python tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 600
-          python tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 600
-      - uses: actions/cache/restore@v6
-        if: github.event_name == 'push' && steps.ghcr.outputs.ccache != 'true'
-        with:
-          path: ${{ runner.temp }}/ccache
-          key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-${{ env.RUNKEY }}
-          restore-keys: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-
-      - uses: actions/cache/restore@v6
-        if: github.event_name == 'push' && runner.os != 'Windows' && steps.ghcr.outputs.sccache != 'true'
-        with:
-          path: ${{ runner.temp }}/sccache
-          key: sccache-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
-          restore-keys: sccache-v1-${{ inputs.name }}-base-
-      - uses: actions/cache/restore@v6
-        with:
-          path: ${{ runner.temp }}/results
-          key: results-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
-          restore-keys: results-v1-${{ inputs.name }}-base-
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: cachedelta-${{ inputs.name }}-*
-          path: ${{ runner.temp }}/deltas
-      - name: Merge
-        id: merge
-        shell: bash
-        run: |
-          D="$RUNNER_TEMP/deltas"
-          ls "$D"
-          ds() { for x in "$D"/cachedelta-${{ inputs.name }}-*; do [ -d "$x/$1" ] && echo "$x/$1"; done; }
-          if [ "${{ github.event_name }}" = push ]; then
-            # No 10 GB repository limit in ghcr.io; the caps keep restore and merge inside the disk of a runner.
-            CM=8000; SM=12000; [ "$RUNNER_OS" = macOS ] && CM=4000 && SM=6000
-            python tools/ci_cache_merge.py merge ccache "$RUNNER_TEMP/ccache" $(ds ccache) --max-mb $CM
-            python tools/ci_cache_merge.py merge sccache "$RUNNER_TEMP/sccache" $(ds sccache) --max-mb $SM
-          fi
-          python tools/ci_cache_merge.py merge results "$RUNNER_TEMP/results" $(ds results)
-      - name: Store the merged caches (ghcr)
-        id: push
-        if: github.event_name == 'push'
-        shell: bash
-        run: |
-          # a pull stopped by the step limit (outcome failure) leaves no base: the registry keeps its copy
-          if [ "${{ steps.ghcr.outcome }}" != failure ] && [ "${{ steps.ghcr.outputs.ccache }}" != timeout ]; then
-            python tools/ci_ghcr_cache.py push "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
-          fi
-          if [ "${{ steps.ghcr.outcome }}" != failure ] && [ "${{ steps.ghcr.outputs.sccache }}" != timeout ]; then
-            python tools/ci_ghcr_cache.py push "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
-          fi
-      - uses: actions/cache/save@v6
-        with:
-          path: ${{ runner.temp }}/results
-          key: results-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
-      # Older merged entries and the old per-shard entries of this platform. A prefix ends in "-" after
-      # the shard, so "linux-x64-1-" never matches "linux-x64-10-" or "linux-x64-catalog-".
-      - name: Drop the platform's older cache entries
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SHARDS: ${{ inputs.shards }}
-        run: |
-          N="${{ inputs.name }}"
-          SH=$(python -c "import json,os; print(' '.join(str(x) for x in json.loads(os.environ['SHARDS'])))")
-          python tools/ci_cache_gc.py --keep "results-v1-$N-base-$RUNKEY" --prefix "results-v1-$N-base-"
-          for sh in $SH; do
-            python tools/ci_cache_gc.py --if-exists "results-v1-$N-base-$RUNKEY" --drop-prefix "results-v1-$N-$sh-"
-          done
-          # C library and object caches now live in ghcr.io: their Actions entries go once ghcr.io holds
-          # the merged copy (a failed push keeps them as the fallback).
-          [ "${{ steps.push.outputs.ccache }}" = true ] && python tools/ci_cache_gc.py --drop-prefix "$CACHE_VERSION-$N-base-" $(for sh in $SH; do echo --drop-prefix "$CACHE_VERSION-$N-$sh-"; done)
-          [ "${{ steps.push.outputs.sccache }}" = true ] && python tools/ci_cache_gc.py --drop-prefix "sccache-v1-$N-base-" $(for sh in $SH; do echo --drop-prefix "sccache-v1-$N-$sh-"; done)
-          true

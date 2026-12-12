@@ -1,0 +1,156 @@
+# Combine: folds every shard's cache delta (artifacts cachedelta-<name>-<shard>) of one platform into its merged
+# entries (ghcr.io ccache-<name>, sccache-<name>; Actions results-v1-<name>-base-<run>). Called by ci.yml once
+# per platform at the end of the run, after every test job, so no merge sits between the stages. Runs on the
+# platform's own OS: a cache entry is bound to its path and OS. Formerly the cache-merge job of platform.yml;
+# the cache names are unchanged.
+name: combine
+on:
+  workflow_call:
+    inputs:
+      name:
+        required: true
+        type: string
+      os:
+        required: true
+        type: string
+      shards:
+        description: JSON list of the shard ids whose old per-shard Actions entries are dropped
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CACHE_VERSION: ccache-v1
+  # actions/checkout runs `git init`, and git without init.defaultBranch prints a ten-line hint in every
+  # job; checkout swaps HOME for its own global config, so the setting is passed through the environment.
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+jobs:
+  # Folds every shard's delta into the platform's merged entries (see the header). Runs on the same OS
+  # as the shards: a cache entry is bound to its path and OS.
+  merge:
+    name: ${{ inputs.name }}
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 30
+    env:
+      RUNKEY: ${{ github.run_id }}${{ github.run_attempt }}
+      GHCR_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools
+      - name: Free disk space
+        if: runner.os == 'Linux'
+        run: nohup sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift > /dev/null 2>&1 &
+      # Defender scanned every file of the sccache restore: windows-x64 merge spent 30 min in that pull
+      # (run 47835345055) and held the next run in the concurrency queue.
+      - name: Scan exclusions (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        continue-on-error: true
+        run: Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE, $env:RUNNER_TEMP
+      - name: Directories
+        shell: bash
+        run: mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/deltas"
+      # No oras release for windows-arm64: ci_ghcr_cache.py uses the registry HTTP API there.
+      - uses: oras-project/setup-oras@v1
+        if: runner.os != 'Windows' || runner.arch != 'ARM64'
+        continue-on-error: true
+      - name: Registry login
+        shell: bash
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "GHCR=ghcr.io/$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/nextssl-cache" >> "$GITHUB_ENV"
+          echo "$GH_TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+      # The same base the shards restored: ghcr.io first, the last Actions cache entry on a miss.
+      - name: Merged caches (ghcr)
+        id: ghcr
+        if: github.event_name != 'pull_request'
+        # Hard limit on top of --max-seconds (windows-x64 merge hung here past it, CI run 47935183812):
+        # stopped here, both caches count as a timeout and are not pushed.
+        timeout-minutes: 22
+        continue-on-error: true
+        shell: bash
+        run: |
+          # 10 min each at most; a pull that runs out of time sets "timeout" and that cache is not pushed
+          # (the registry keeps its copy instead of a merge without the base).
+          python tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 600
+          python tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 600
+      - uses: actions/cache/restore@v6
+        if: github.event_name != 'pull_request' && steps.ghcr.outputs.ccache != 'true'
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-${{ env.RUNKEY }}
+          restore-keys: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-
+      - uses: actions/cache/restore@v6
+        if: github.event_name != 'pull_request' && runner.os != 'Windows' && steps.ghcr.outputs.sccache != 'true'
+        with:
+          path: ${{ runner.temp }}/sccache
+          key: sccache-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
+          restore-keys: sccache-v1-${{ inputs.name }}-base-
+      - uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/results
+          key: results-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
+          restore-keys: results-v1-${{ inputs.name }}-base-
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: cachedelta-${{ inputs.name }}-*
+          path: ${{ runner.temp }}/deltas
+      - name: Merge
+        id: merge
+        shell: bash
+        run: |
+          D="$RUNNER_TEMP/deltas"
+          ls "$D"
+          ds() { for x in "$D"/cachedelta-${{ inputs.name }}-*; do [ -d "$x/$1" ] && echo "$x/$1"; done; }
+          if [ "${{ github.event_name }}" != pull_request ]; then
+            # No 10 GB repository limit in ghcr.io; the caps keep restore and merge inside the disk of a runner.
+            CM=8000; SM=12000; [ "$RUNNER_OS" = macOS ] && CM=4000 && SM=6000
+            python tools/ci_cache_merge.py merge ccache "$RUNNER_TEMP/ccache" $(ds ccache) --max-mb $CM
+            python tools/ci_cache_merge.py merge sccache "$RUNNER_TEMP/sccache" $(ds sccache) --max-mb $SM
+          fi
+          python tools/ci_cache_merge.py merge results "$RUNNER_TEMP/results" $(ds results)
+      - name: Store the merged caches (ghcr)
+        id: push
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          # a pull stopped by the step limit (outcome failure) leaves no base: the registry keeps its copy
+          if [ "${{ steps.ghcr.outcome }}" != failure ] && [ "${{ steps.ghcr.outputs.ccache }}" != timeout ]; then
+            python tools/ci_ghcr_cache.py push "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP"
+          fi
+          if [ "${{ steps.ghcr.outcome }}" != failure ] && [ "${{ steps.ghcr.outputs.sccache }}" != timeout ]; then
+            python tools/ci_ghcr_cache.py push "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP"
+          fi
+      - uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/results
+          key: results-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
+      # Older merged entries and the old per-shard entries of this platform. A prefix ends in "-" after
+      # the shard, so "linux-x64-1-" never matches "linux-x64-10-" or "linux-x64-catalog-".
+      - name: Drop the platform's older cache entries
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          N="${{ inputs.name }}"
+          SH=$(python -c "import json,os; print(' '.join(str(x) for x in json.loads(os.environ['SHARDS'])))")
+          python tools/ci_cache_gc.py --keep "results-v1-$N-base-$RUNKEY" --prefix "results-v1-$N-base-"
+          for sh in $SH; do
+            python tools/ci_cache_gc.py --if-exists "results-v1-$N-base-$RUNKEY" --drop-prefix "results-v1-$N-$sh-"
+          done
+          # C library and object caches now live in ghcr.io: their Actions entries go once ghcr.io holds
+          # the merged copy (a failed push keeps them as the fallback).
+          [ "${{ steps.push.outputs.ccache }}" = true ] && python tools/ci_cache_gc.py --drop-prefix "$CACHE_VERSION-$N-base-" $(for sh in $SH; do echo --drop-prefix "$CACHE_VERSION-$N-$sh-"; done)
+          [ "${{ steps.push.outputs.sccache }}" = true ] && python tools/ci_cache_gc.py --drop-prefix "sccache-v1-$N-base-" $(for sh in $SH; do echo --drop-prefix "sccache-v1-$N-$sh-"; done)
+          true
