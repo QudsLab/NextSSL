@@ -648,7 +648,7 @@ jobs:
   # One merged C library and Rust object cache for all wasm-algos parts (ci_cache_merge.py).
   wasm-modules-cache:
     name: combine / wasm-modules
-    needs: [guard, asan, miri, symbols, wasm-test, linux-x64-catalog, linux-arm64, fuzz, wasm-modules, windows-x64, windows-arm64, macos-arm64]
+    needs: [guard, miri, symbols, wasm-test, linux-x64-catalog, linux-arm64, fuzz, wasm-modules, windows-x64, windows-arm64, macos-arm64]
     if: ${{ always() && needs.wasm-modules.result != 'skipped' }}
     permissions:
       contents: read
@@ -722,9 +722,10 @@ jobs:
           if-no-files-found: error
 
   # ---- combine: one cache merge per platform, at the end of the run (after every test job), so no merge
-  # sits between the stages; the release waits for them (.github/workflows/combine.yml) ----
+  # sits between the stages; the release waits for them (.github/workflows/combine.yml). They do not wait for asan:
+  # it never holds a release back (see release) and its own merge is docker-cache-merge ----
   combine-linux-x64:
-    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, fuzz, wasm-test, wasm-modules, asan, miri, symbols, windows-x64, windows-arm64, macos-arm64]
+    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, fuzz, wasm-test, wasm-modules, miri, symbols, windows-x64, windows-arm64, macos-arm64]
     if: ${{ always() && github.event_name != 'pull_request' && needs.guard.result == 'success' }}
     permissions:
       contents: read
@@ -736,7 +737,7 @@ jobs:
       os: ubuntu-latest
       shards: '["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "c"]'
   combine-linux-arm64:
-    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, fuzz, wasm-test, wasm-modules, asan, miri, symbols, windows-x64, windows-arm64, macos-arm64]
+    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, fuzz, wasm-test, wasm-modules, miri, symbols, windows-x64, windows-arm64, macos-arm64]
     if: ${{ always() && github.event_name != 'pull_request' && needs.guard.result == 'success' }}
     permissions:
       contents: read
@@ -748,7 +749,7 @@ jobs:
       os: ubuntu-24.04-arm
       shards: '[1, 2, 3]'
   combine-windows-x64:
-    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, fuzz, wasm-test, wasm-modules, asan, miri, symbols, windows-x64, windows-arm64, macos-arm64]
+    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, fuzz, wasm-test, wasm-modules, miri, symbols, windows-x64, windows-arm64, macos-arm64]
     if: ${{ always() && github.event_name != 'pull_request' && needs.guard.result == 'success' }}
     permissions:
       contents: read
@@ -760,7 +761,7 @@ jobs:
       os: windows-latest
       shards: '[1, 2, 3, 4, 5]'
   combine-windows-arm64:
-    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, fuzz, wasm-test, wasm-modules, asan, miri, symbols, windows-x64, windows-arm64, macos-arm64]
+    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, fuzz, wasm-test, wasm-modules, miri, symbols, windows-x64, windows-arm64, macos-arm64]
     if: ${{ always() && github.event_name != 'pull_request' && needs.guard.result == 'success' }}
     permissions:
       contents: read
@@ -772,7 +773,7 @@ jobs:
       os: windows-11-arm
       shards: '[1, 2, 3, 4, 5]'
   combine-macos-arm64:
-    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, fuzz, wasm-test, wasm-modules, asan, miri, symbols, windows-x64, windows-arm64, macos-arm64]
+    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, fuzz, wasm-test, wasm-modules, miri, symbols, windows-x64, windows-arm64, macos-arm64]
     if: ${{ always() && github.event_name != 'pull_request' && needs.guard.result == 'success' }}
     permissions:
       contents: read
@@ -789,9 +790,10 @@ jobs:
   # release.toml says stage = "pre-release" (tools/ci_release.sh).
   release:
     name: release
-    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, windows-x64, windows-arm64, macos-arm64, asan, miri, symbols, wasm-test, fuzz, release-build-wasm, combine-linux-x64, combine-linux-arm64, combine-windows-x64, combine-windows-arm64, combine-macos-arm64, docker-cache-merge, wasm-modules-cache]
-    # ASan findings in upstream code are listed in docs/KNOWN_ISSUES.md (owner: release, list as known), so a
-    # publish run releases whatever asan reports.
+    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, windows-x64, windows-arm64, macos-arm64, miri, symbols, wasm-test, fuzz, release-build-wasm, combine-linux-x64, combine-linux-arm64, combine-windows-x64, combine-windows-arm64, combine-macos-arm64, wasm-modules-cache]
+    # asan is not in `needs`: its findings in upstream code are listed in docs/KNOWN_ISSUES.md (owner: release, list
+    # as known), so its result never decides a release and the release does not wait for it. It still runs and
+    # reports. docker-cache-merge waits for asan, so it is not in `needs` either.
     # Every test job and the wasm package must pass; the combine jobs only have to finish (a cache that could
     # not be stored never holds a release back).
     if: >-
@@ -799,7 +801,6 @@ jobs:
       && needs.linux-x64.result == 'success' && needs.linux-x64-catalog.result == 'success'
       && needs.linux-arm64.result == 'success' && needs.windows-x64.result == 'success'
       && needs.windows-arm64.result == 'success' && needs.macos-arm64.result == 'success'
-      && (needs.asan.result == 'success' || github.event.inputs.publish == 'yes')
       && needs.miri.result == 'success' && needs.symbols.result == 'success'
       && needs.wasm-test.result == 'success' && needs.fuzz.result == 'success'
       && needs.release-build-wasm.result == 'success' }}

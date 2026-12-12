@@ -389,12 +389,13 @@ def selftest(wasm):
         return SLOW, f'round trip still running after {SELFTEST_SECONDS} s'
     if r.returncode != 0:
         return None, (r.stderr.strip().splitlines() or ['wasmtime failed'])[-1][:300]
-    # wasmtime prints the export's return value on a line of its own; an upstream that prints debug traces to
-    # stdout (cilipadi128v1medium, CI run 48916929004) can put text after it, so take the last bare integer line.
-    nums = [ln.strip() for ln in r.stdout.splitlines() if re.fullmatch(r'-?\d+', ln.strip())]
-    if not nums:
-        return None, f'no result: {r.stdout.strip()[:200]}'
-    rc = int(nums[-1])
+    # wasmtime prints the export's return value last. An upstream that prints debug traces to stdout (cilipadi,
+    # CI runs 48916929004 and 48925346542) may leave its last line without a newline, so the value can follow that
+    # text on the same line: take the integer at the very end of stdout.
+    m = re.search(r'(?:^|\s|:)(-?\d+)\s*\Z', r.stdout)
+    if not m:
+        return None, f'no result: {r.stdout.strip()[-200:]}'
+    rc = int(m.group(1))
     if rc in HARD_CODES:
         return None, f'ABI error {rc} ({HARD_CODES[rc]})'
     if rc not in (0, -1):

@@ -207,9 +207,21 @@ jobs:
           STOPPED="$RUNNER_TEMP/stopped-at-limit"; rm -f "$STOPPED"
           ( sleep $(( (DL + 2) * 60 )); touch "$STOPPED"; echo "::warning::container stopped at $(( DL + 2 )) min: what finished is stored, the next run continues"; docker stop -t 10 nsl-run > /dev/null 2>&1 ) &
           STOPPER=$!
+          # wasm: 4 links of whole-catalog test binaries at once need more than the runner's 16 GB; the VM thrashed
+          # until the runner was lost and nothing was stored (wasm-test 1/2, runs 48916929004 and 48925346542).
+          # Two jobs fit (the local gate builds the same with 2 jobs in 10 GB). The limit is a cargo config file
+          # and not CARGO_BUILD_JOBS: every CARGO_* variable is part of the result keys.
+          JOBS=""
+          if [ "${{ matrix.layer }}" = wasm ]; then
+            printf '[build]\njobs = 2\n' > "$RUNNER_TEMP/cargo-jobs.toml"
+            JOBS="-v $RUNNER_TEMP/cargo-jobs.toml:/usr/local/cargo/config.toml:ro"
+          fi
+          # Every layer: memory the container may never take, so the runner itself stays alive; a process over the
+          # cap fails with a message and what finished is stored.
+          MEM="--memory 13g --memory-swap 28g"
           RC=0
           python3 tools/ci_test_report.py --out test-report -- \
-            docker run --rm --name nsl-run -w /src -e CARGO_TARGET_DIR=/tmp/target $SRC \
+            docker run --rm --name nsl-run $MEM $JOBS -w /src -e CARGO_TARGET_DIR=/tmp/target $SRC \
             -v "$PWD/test-report:/report" -e NEXTSSL_REPORT_DIR=/report \
             -v "$RUNNER_TEMP/ccache:/ccache" -e NEXTSSL_C_CACHE=/ccache \
             -v "$RUNNER_TEMP/results:/results" -e NEXTSSL_RESULT_CACHE=/results \

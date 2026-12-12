@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (1764 distinct, in 1017 crates)
+## 1. Patches (1766 distinct, in 1017 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -669,6 +669,19 @@ LeakSanitizer: crypto_aead_decrypt allocates cx and adx (malloc) and returns -1 
 ```diff
 - return -1;
 + free(cx); free(adx); return -1;
+```
+
+### cilipadi-led-debug-static
+
+Crates: cilipadi128v1extrahot, cilipadi128v1hot, cilipadi128v1medium, cilipadi128v1mild
+
+File: `upstream/*/led.c` (1 occurrence(s))
+
+led.c defines the unused global `int DEBUG = 0;`. The symbol rename turns every global into a macro (`#define DEBUG nextssl__<id>__DEBUG`), which made every `#ifdef DEBUG` in encrypt.c and cilipadi.c true, so the library printed its internal state (key schedule, round values) to stdout. Found by the wasm module selftest (CI runs 48916929004 and 48925346542: "no result: -- INIT PHASE --"); native builds printed it too. `static` keeps the variable private to led.c (nothing else refers to it), so it is not renamed and `DEBUG` stays undefined, as upstream's own build has it. Outputs are unchanged.
+
+```diff
+- int DEBUG = 0;
++ static int DEBUG = 0;
 ```
 
 ### cmcc-decrypt-free-on-reject-1
@@ -21651,6 +21664,19 @@ wrhf allocates the index set I and never frees it (LeakSanitizer in wrhf, CI run
 ```diff
 - 	for( i=0 ; i<Isize ; i++ )
 + 	for( i=0 ; i<Isize || (free( I ), 0) ; i++ )
+```
+
+### racoss-open-compare-whole-challenge
+
+Crates: racoss-r1
+
+File: `upstream/sign.c` (1 occurrence(s))
+
+crypto_sign_open unpacks the challenge into one byte per bit (c and c2 are unsigned char[RACOSS_N], 2400 entries) but compares only the first RACOSS_N/8 = 300 of them, so a signature verified for a different message whenever the three set bits of both challenges lie past entry 300: about 40 % of the time (wasm module selftest, CI run 48925346542; 23 of 60 local runs). The patch compares all RACOSS_N entries. Signatures made by crypto_sign verify as before; only forgeries are now rejected.
+
+```diff
+- 	for( i=0 ; i<(RACOSS_N/8) ; i++ )
++ 	for( i=0 ; i<RACOSS_N ; i++ )
 ```
 
 ### array-params-signatureofshorthash

@@ -33,6 +33,10 @@ deletes the older ones; no merge sits between the stages. Compile caches are sto
 (pushes and manual or publish runs). A shard first asks testrun which crates it must build (`--plan-out`);
 when none, it restores no compile cache and no target directory and ends in about a minute.
 
+The release does not wait for `asan`: its findings are listed in `docs/KNOWN_ISSUES.md` and never decide a
+release, so only `combine / docker *` runs after it. Job limits for a docker layer go into a mounted cargo config
+file, never into `CARGO_BUILD_JOBS`: every `CARGO_*` variable is part of the result keys.
+
 Stage order (`.github/workflows/ci.yml`): guard; layer 1 = `linux-x64` 1..15; layer 2 (after layer 1) =
 `linux-x64-catalog`, `linux-arm64`, `fuzz`, `wasm-test`, `wasm-modules` 1..8, plus the slow `asan`,
 `miri`, `symbols`; layer 3 (after the linux and wasm jobs of layer 2) = `macos-arm64`, `windows-x64`,

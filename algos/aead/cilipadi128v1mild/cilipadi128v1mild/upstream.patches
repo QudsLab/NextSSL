@@ -7,3 +7,12 @@ file: upstream/ref/encrypt.c
 count: 1
 find: return -1;
 replace: free(cx); free(adx); return -1;
+
+patch: cilipadi-led-debug-static
+why: led.c defines the unused global `int DEBUG = 0;`. The symbol rename turns every global into a macro (`#define DEBUG nextssl__<id>__DEBUG`), which made every `#ifdef DEBUG` in encrypt.c and cilipadi.c true, so the library printed its internal state (key schedule, round values) to stdout.
+why: Found by the wasm module selftest (CI runs 48916929004 and 48925346542: "no result: -- INIT PHASE --"); native builds printed it too.
+why: `static` keeps the variable private to led.c (nothing else refers to it), so it is not renamed and `DEBUG` stays undefined, as upstream's own build has it. Outputs are unchanged.
+file: upstream/ref/led.c
+count: 1
+find: int DEBUG = 0;
+replace: static int DEBUG = 0;

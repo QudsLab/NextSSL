@@ -13,3 +13,12 @@ file: upstream/sign.c
 count: 1
 find: 	for( i=0 ; i<Isize ; i++ )
 replace: 	for( i=0 ; i<Isize || (free( I ), 0) ; i++ )
+patch: racoss-open-compare-whole-challenge
+why: crypto_sign_open unpacks the challenge into one byte per bit (c and c2 are unsigned char[RACOSS_N], 2400 entries) but compares
+why: only the first RACOSS_N/8 = 300 of them, so a signature verified for a different message whenever the three set bits of both
+why: challenges lie past entry 300: about 40 % of the time (wasm module selftest, CI run 48925346542; 23 of 60 local runs).
+why: The patch compares all RACOSS_N entries. Signatures made by crypto_sign verify as before; only forgeries are now rejected.
+file: upstream/sign.c
+count: 1
+find: 	for( i=0 ; i<(RACOSS_N/8) ; i++ )
+replace: 	for( i=0 ; i<RACOSS_N ; i++ )
