@@ -598,9 +598,27 @@ def cmd_pull(a):
         n = 0
         with tarfile.open(fileobj=src, mode='r|') as tar:
             for m in tar:
-                if not m.isfile() or m.name.startswith('/') or '..' in m.name.split('/'):
+                if not (m.isfile() or m.islnk()) or any(x.startswith('/') or '..' in x.split('/')
+                                                        for x in (m.name, m.linkname)):
                     continue
-                tar.extract(m, dest, set_attrs=True, filter='fully_trusted')
+                if m.islnk():
+                    # A second name of a file already unpacked. cargo 1.99 keeps every build script under two
+                    # names (build-script-build and build_script_build-<hash>); these entries were skipped, so
+                    # cargo found an output missing and rebuilt the whole workspace on Windows in every run
+                    # (windows-x64 1/5, CI run 48938371588: 3100+ crates for 21 that had changed).
+                    first, second = os.path.join(dest, m.linkname), os.path.join(dest, m.name)
+                    if not os.path.isfile(first):
+                        log(f'link {m.name}: {m.linkname} is not in the archive')
+                        continue
+                    os.makedirs(os.path.dirname(second), exist_ok=True)
+                    if os.path.exists(second):
+                        os.remove(second)
+                    try:
+                        os.link(first, second)
+                    except OSError:
+                        shutil.copy2(first, second)
+                else:
+                    tar.extract(m, dest, set_attrs=True, filter='fully_trusted')
                 n += 1
                 if n % 512 == 0:
                     over_deadline()
