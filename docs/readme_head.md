@@ -1,8 +1,12 @@
 <div align="center">
-  <img src="assets/nextssl_logo.svg" width="140" alt="NextSSL logo" />
+  <p>
+    <img src="assets/nextssl_wordmark.svg" width="250" alt="NextSSL: Next Superset Security Library" />
+    <img src="assets/commonssl_wordmark.svg" width="250" alt="CommonSSL: Common Standard Security Library (planned)" />
+    <img src="assets/tinyssl_wordmark.svg" width="250" alt="TinySSL: Tiny Super Secure Layer (planned)" />
+  </p>
   <h1>NextSSL</h1>
-  <p><i>Next Superset Security Library</i></p>
   <p><b>An open, programmable archive of cryptographic algorithms, post-quantum first.</b></p>
+  <p><sub>This repository is NextSSL. CommonSSL and TinySSL are its planned sister libraries; they are not released yet.</sub></p>
   <p>
     <a href="https://github.com/QudsLab/NextSSL/actions/workflows/ci.yml"><img src="https://github.com/QudsLab/NextSSL/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
     <a href="https://github.com/QudsLab/NextSSL/releases/latest"><img src="https://img.shields.io/github/v/release/QudsLab/NextSSL?label=release" alt="latest release" /></a>
@@ -24,24 +28,29 @@ and listed by name below: {total} together.
 
 ## Install
 
-| Language | Command | Registry |
-|---|---|---|
-| Python | `pip install nextssl` | [![PyPI](https://img.shields.io/pypi/v/nextssl?label=PyPI)](https://pypi.org/project/nextssl/) |
-| JavaScript, TypeScript | `npm install nextssl` | [![npm](https://img.shields.io/npm/v/nextssl?label=npm)](https://www.npmjs.com/package/nextssl) |
-| Deno, Bun | `deno add jsr:@qudslab/nextssl` | [![JSR](https://img.shields.io/jsr/v/@qudslab/nextssl?label=JSR)](https://jsr.io/@qudslab/nextssl) |
-| Go | `go get github.com/QudsLab/NextSSL/bindings/go` | [module](https://pkg.go.dev/github.com/QudsLab/NextSSL/bindings/go) |
-| PHP | `composer require qudslab/nextssl` | [![Packagist](https://img.shields.io/packagist/v/qudslab/nextssl?label=Packagist)](https://packagist.org/packages/qudslab/nextssl) |
-| Java, Kotlin (JVM 22+) | `io.github.qudslab:nextssl` | [![Maven Central](https://img.shields.io/maven-central/v/io.github.qudslab/nextssl?label=Maven%20Central)](https://central.sonatype.com/artifact/io.github.qudslab/nextssl) |
-| Dart | `dart pub add nextssl` | [![pub.dev](https://img.shields.io/pub/v/nextssl?label=pub.dev)](https://pub.dev/packages/nextssl) |
-| Rust | `cargo add nextssl` | [![crates.io](https://img.shields.io/crates/v/nextssl?label=crates.io)](https://crates.io/crates/nextssl) |
-| Ruby | `gem install nextssl` | [![RubyGems](https://img.shields.io/gem/v/nextssl?label=RubyGems)](https://rubygems.org/gems/nextssl) |
-| C#, .NET 8+ | `dotnet add package NextSSL` | [![NuGet](https://img.shields.io/nuget/v/NextSSL?label=NuGet)](https://www.nuget.org/packages/NextSSL) |
-| Elixir (Linux, macOS) | `{:nextssl, "~> 0.0.2"}` in `mix.exs` | [![Hex](https://img.shields.io/hexpm/v/nextssl?label=Hex)](https://hex.pm/packages/nextssl) |
-| Lua | `luarocks install nextssl` | [![LuaRocks](https://img.shields.io/luarocks/v/0xahmadyousuf/nextssl?label=LuaRocks)](https://luarocks.org/modules/0xahmadyousuf/nextssl) |
-| C, C++, anything else | archives with the library and `nextssl.h` | [GitHub releases](https://github.com/QudsLab/NextSSL/releases/latest) |
+| | Language | Install | Version | Package |
+|:---:|---|---|---|---:|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" width="32" height="32" alt="Python" /> | **Python** | `pip install nextssl` | [![Python](https://img.shields.io/pypi/v/nextssl?label=PyPI&style=for-the-badge&logo=python&logoColor=FFD43B&labelColor=3776AB&color=FFD43B)](https://pypi.org/project/nextssl/) | {size:pypi} |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" width="32" height="32" alt="JavaScript" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/typescript/typescript-original.svg" width="32" height="32" alt="TypeScript" /> | **JavaScript, TypeScript** | `npm install nextssl` | [![JavaScript, TypeScript](https://img.shields.io/npm/v/nextssl?label=npm&style=for-the-badge&logo=npm&logoColor=F7DF1E&labelColor=323330&color=F7DF1E)](https://www.npmjs.com/package/nextssl) | {size:npm} |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/deno/white" /><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/denojs/denojs-original.svg" width="32" height="32" alt="Deno" /></picture> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/bun/bun-original.svg" width="32" height="32" alt="Bun" /> | **Deno, Bun** | `deno add jsr:@qudslab/nextssl` | [![Deno, Bun](https://img.shields.io/jsr/v/@qudslab/nextssl?label=JSR&style=for-the-badge&logo=jsr&logoColor=F7DF1E&labelColor=083344&color=F7DF1E)](https://jsr.io/@qudslab/nextssl) | {size:jsr} |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/go/go-original-wordmark.svg" width="32" height="32" alt="Go" /> | **Go** | `go get github.com/QudsLab/NextSSL/bindings/go` | [![Go](https://img.shields.io/github/v/release/QudsLab/NextSSL?label=module&style=for-the-badge&logo=go&logoColor=white&labelColor=00758D&color=00ADD8)](https://pkg.go.dev/github.com/QudsLab/NextSSL/bindings/go) | {size:go} |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/rust/CE412B" /><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/rust/rust-original.svg" width="32" height="32" alt="Rust" /></picture> | **Rust** | `cargo add nextssl` | [![Rust](https://img.shields.io/crates/v/nextssl?label=crates.io&style=for-the-badge&logo=rust&logoColor=white&labelColor=2B2B2B&color=CE412B)](https://crates.io/crates/nextssl) | {size:crates} |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/csharp/csharp-original.svg" width="32" height="32" alt="C#" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/dot-net/dot-net-original.svg" width="32" height="32" alt=".NET" /> | **C#, .NET 8+** | `dotnet add package NextSSL` | [![C#, .NET 8+](https://img.shields.io/nuget/v/NextSSL?label=NuGet&style=for-the-badge&logo=nuget&logoColor=white&labelColor=512BD4&color=68217A)](https://www.nuget.org/packages/NextSSL) | {size:nuget} |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/java/java-original.svg" width="32" height="32" alt="Java" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/kotlin/kotlin-original.svg" width="32" height="32" alt="Kotlin" /> | **Java, Kotlin (JVM 22+)** | `io.github.qudslab:nextssl` | [![Java, Kotlin (JVM 22+)](https://img.shields.io/maven-central/v/io.github.qudslab/nextssl?label=Maven%20Central&style=for-the-badge&logo=openjdk&logoColor=white&labelColor=4E7896&color=F58219)](https://central.sonatype.com/artifact/io.github.qudslab/nextssl) | {size:maven} |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/php/php-original.svg" width="32" height="32" alt="PHP" /> | **PHP** | `composer require qudslab/nextssl` | [![PHP](https://img.shields.io/packagist/v/qudslab/nextssl?label=Packagist&style=for-the-badge&logo=php&logoColor=white&labelColor=4F5B93&color=777BB4)](https://packagist.org/packages/qudslab/nextssl) | {size:packagist} |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/dart/dart-original.svg" width="32" height="32" alt="Dart" /> | **Dart** | `dart pub add nextssl` | [![Dart](https://img.shields.io/pub/v/nextssl?label=pub.dev&style=for-the-badge&logo=dart&logoColor=40C4FF&labelColor=01579B&color=29B6F6)](https://pub.dev/packages/nextssl) | {size:pub} |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/ruby/ruby-original.svg" width="32" height="32" alt="Ruby" /> | **Ruby** | `gem install nextssl` | [![Ruby](https://img.shields.io/gem/v/nextssl?label=RubyGems&style=for-the-badge&logo=rubygems&logoColor=white&labelColor=701516&color=CC342D)](https://rubygems.org/gems/nextssl) | {size:rubygems} |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/elixir/elixir-original.svg" width="32" height="32" alt="Elixir" /> | **Elixir (Linux, macOS)** | `{:nextssl, "~> 0.0.2"}` in `mix.exs` | [![Elixir (Linux, macOS)](https://img.shields.io/hexpm/v/nextssl?label=Hex&style=for-the-badge&logo=elixir&logoColor=white&labelColor=4B275F&color=9A6FC0)](https://hex.pm/packages/nextssl) | {size:hex} |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/lua/lua-original.svg" width="32" height="32" alt="Lua" /> | **Lua** | `luarocks install nextssl` | [![Lua](https://img.shields.io/luarocks/v/0xahmadyousuf/nextssl?label=LuaRocks&style=for-the-badge&logo=lua&logoColor=white&labelColor=000080&color=4A6FD4)](https://luarocks.org/modules/0xahmadyousuf/nextssl) | {size:luarocks} |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" width="32" height="32" alt="C" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" width="32" height="32" alt="C++" /> | **C, C++, anything else** | [archive](#release-files) with the library and `nextssl.h` | [![C, C++, anything else](https://img.shields.io/github/v/release/QudsLab/NextSSL?label=GitHub&style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=00427E&color=659AD2)](https://github.com/QudsLab/NextSSL/releases/latest) | see below |
 
-Most packages are small: on first use they download the library of the same release for your platform from GitHub and
-check it against the release's SHA-256 list.
+**The package itself is small, the library is not.** On first use a package downloads the [release file](#release-files) of
+your platform (all {library_main} algorithms that are not GPL/LGPL), checks its SHA-256, keeps the library in a cache and calls it from there.
+JavaScript is different: it loads one small WebAssembly module per algorithm, which you serve with your app.
+
+## Release files
+
+{files}
 
 ## Quick start
 

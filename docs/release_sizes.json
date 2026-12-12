@@ -1,0 +1,39 @@
+{
+ "version": "0.0.2",
+ "archives": {
+  "nextssl-0.0.2-linux-arm64-copyleft.tar.gz": 406374717,
+  "nextssl-0.0.2-linux-arm64.tar.gz": 401253002,
+  "nextssl-0.0.2-linux-x64-copyleft.tar.gz": 408122783,
+  "nextssl-0.0.2-linux-x64.tar.gz": 402963220,
+  "nextssl-0.0.2-macos-arm64-copyleft.tar.gz": 358302145,
+  "nextssl-0.0.2-macos-arm64.tar.gz": 353984389,
+  "nextssl-0.0.2-wasm-algos.tar.gz": 755521806,
+  "nextssl-0.0.2-wasm.tar.gz": 100264970,
+  "nextssl-0.0.2-windows-arm64-copyleft.tar.gz": 521020217,
+  "nextssl-0.0.2-windows-arm64.tar.gz": 515138531,
+  "nextssl-0.0.2-windows-x64-copyleft.tar.gz": 512514298,
+  "nextssl-0.0.2-windows-x64.tar.gz": 506426654,
+  "nextssl-lua-0.0.2.tar.gz": 12893
+ },
+ "library": {
+  "nextssl-0.0.2-linux-arm64.tar.gz": 271447784,
+  "nextssl-0.0.2-linux-x64.tar.gz": 313112336,
+  "nextssl-0.0.2-macos-arm64.tar.gz": 246284080,
+  "nextssl-0.0.2-wasm.tar.gz": 242292716,
+  "nextssl-0.0.2-windows-arm64.tar.gz": 209484288,
+  "nextssl-0.0.2-windows-x64.tar.gz": 221296128
+ },
+ "packages": {
+  "pypi": 12606,
+  "jsr": 1767685,
+  "npm": 396012,
+  "go": 13190,
+  "packagist": 14844,
+  "maven": 21287,
+  "pub": 12103,
+  "crates": 19327,
+  "rubygems": 13312,
+  "nuget": 26999,
+  "hex": 18432
+ }
+}
