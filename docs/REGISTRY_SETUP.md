@@ -20,7 +20,7 @@ TinySSL = Tiny Super Secure Layer (owner decision 2026-12-10).
 | RubyGems | QudsLab (account id 258022) | `nextssl` | OIDC trusted publisher, job publish-rubygems | 0.0.2 published 2026-12-12 from CI (run 48992890696); later releases are automatic |
 | Hex | qudslab@proton.me | `nextssl` (free) | API key (secret), job publish-hex; OIDC possible after the first release | package tested; the account needs two-factor authentication, then a key, and Hex holds the release until the owner approves it under Staged releases |
 | LuaRocks | 0xAhmadYousuf | `nextssl` (free) | API key (secret), job publish-luarocks | 0.0.2 published 2026-12-12 through the website; later releases from CI need the secret |
-| crates.io | 0xAhmadYousuf | `nextssl` (free) | token for the first publish, then OIDC, job publish-crates | package tested (loads the prebuilt library; not the source crates); waits for the token |
+| crates.io | 0xAhmadYousuf | `nextssl` | secret `RUST_TOKEN` (publish-new, 7 days) for the first publish, then OIDC, job publish-crates | 0.0.2 published 2026-12-12 from CI (run 48994206300; loads the prebuilt library, not the source crates). Open before the next release: set the trusted publisher on the crate and delete `RUST_TOKEN`, otherwise the job uses the expired token and fails |
 | NuGet | **not opened** (Claude may not register it): the signed-in Microsoft account has no NuGet account | `NextSSL` (free) | OIDC (job publish-nuget, runs once repo variable `NUGET_USER` is set) | owner: register, add a trusted-publishing policy for QudsLab/NextSSL ci.yml env `release`, set `NUGET_USER` |
 | pub.dev | Google account | `nextssl` (free) | first publish by hand, then OIDC from a tag (publish-dart.yml) | 0.0.2 published by hand 2026-12-12; next: enable automated publishing on the package admin page (see publish-dart.yml) |
 
@@ -53,6 +53,6 @@ A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace;
   into the C ABI; each downloads the native library of its release and checks it against SHA256SUMS. Tested by
   `.github/workflows/bindings.yml` on Linux, Windows and macOS.
 - Ruby, Java, Rust, Dart, Elixir (Linux, macOS) and Lua: written and tested against 0.0.2 (bindings.yml run
-  48978147395, every language on every system). Java, Dart, Lua and Ruby 0.0.2 are published and were installed from their registries in
-  CI (runs 48983216973, 48983725084 and 48993009736); Rust and Elixir are not published yet. Once its credential is there, a registry gets the
+  48978147395, every language on every system). Java, Dart, Lua, Ruby and Rust 0.0.2 are published and were installed from their registries in
+  CI (runs 48983216973, 48983725084, 48993009736 and 48994308294); Elixir is not published yet. Once its credential is there, a registry gets the
   released version without a new release: run ci.yml on main with `only` = `packages`.
