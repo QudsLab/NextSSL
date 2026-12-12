@@ -7,7 +7,7 @@ name: bindings
 on:
   push:
     branches: [main]
-    paths: ['bindings/**', 'packaging/**', 'tools/bindings_abi.py', 'tools/pypi_pkg.py', '.github/workflows/bindings.yml']
+    paths: ['bindings/**', 'packaging/**', 'tools/bindings_abi.py', 'tools/bindings_langs.py', 'tools/pypi_pkg.py', '.github/workflows/bindings.yml']
   workflow_dispatch:
     inputs:
       release:

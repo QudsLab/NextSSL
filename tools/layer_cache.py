@@ -46,6 +46,8 @@ CI_ONLY = {'tools/' + f for f in ('ci_release.sh', 'release_info.py', 'release_p
                                   'layer_cache.py', 'ci_ghcr_cache.py',
                                   # runs the per-crate layers (base, asan, wasm tests); no layer keyed here calls it
                                   'testrun.py',
+                                  # generated files of the language bindings; their tests are in bindings.yml
+                                  'bindings_langs.py',
                                   # keeps the runner's Rust version; the containers have their own
                                   'ci_rust_pin.sh',
                                   # rustc wrapper of the platform jobs: how rustc is started, not what it builds

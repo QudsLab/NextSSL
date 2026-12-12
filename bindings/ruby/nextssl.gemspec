@@ -16,5 +16,5 @@ Gem::Specification.new do |s|
   }
   s.required_ruby_version = '>= 3.0'
   s.files = ['lib/nextssl.rb', 'lib/nextssl/abi.txt', 'README.md', 'LICENSE']
-  s.add_dependency 'fiddle', '>= 1.0'
+  s.add_dependency 'fiddle', '~> 1.0'
 end
