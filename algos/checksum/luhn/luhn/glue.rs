@@ -1,12 +1,20 @@
 //! Adapter: `luhn` crate (Luhn mod-10 check digit (ISO/IEC 7812-1 annex B)) -> nextssl `Checksum`.
 //!
 //! NON-CRYPTOGRAPHIC error-detecting check digit; reachable through the root API only. Input: the payload digits as
-//! ASCII (ASCII 0-9 or A-Z, as the crate allows for ISIN-style input), 1..=4096 bytes, WITHOUT the check digit. Output: exactly 1 byte, the ASCII check digit.
-//! Anything else is an error (never skipped, never truncated), so the upstream panics are unreachable.
+//! ASCII (ASCII 0-9 or A-Z, as the crate allows for ISIN-style input), WITHOUT the check digit, at most
+//! MAX_DIGITS digits after letters are expanded (a letter A-Z is two digits, 10-35). Output: exactly 1 byte, the
+//! ASCII check digit. Anything else is an error (never skipped, never truncated), so the upstream panics are
+//! unreachable.
+//!
+//! Why MAX_DIGITS: the crate (1.0.2) adds the digits as `u8` (`.sum::<u8>()`, then `even + odd`). Every digit
+//! adds at most 9, so 28 digits (252) never overflow; more can (a debug build panics, a release build wraps and
+//! returns a wrong check digit). Longer input is refused with an explicit length error.
 
 use nextssl_core::{Checksum, Error, Len, Params, Result, Sizes};
 
 const OUT: usize = 1;
+/// Largest digit count whose digit sum fits the crate's `u8` arithmetic: 28 x 9 = 252 <= 255.
+const MAX_DIGITS: usize = 28;
 
 fn check_input(data: &[u8]) -> Result<()> {
     Len::range(1, 4096).check("data", data.len())?;
@@ -16,7 +24,11 @@ fn check_input(data: &[u8]) -> Result<()> {
     {
         return Err(Error::InvalidInput("luhn input must be 0-9 or A-Z"));
     }
-    Ok(())
+    let digits = data
+        .iter()
+        .map(|c| if c.is_ascii_digit() { 1 } else { 2 })
+        .sum::<usize>();
+    Len::range(1, MAX_DIGITS).check("luhn digits (a letter counts two)", digits)
 }
 
 struct Impl;
@@ -101,10 +113,25 @@ mod tests {
     }
 
     #[test]
+    fn longest_input_is_accepted() {
+        let c = new(&Params::new()).unwrap();
+        let mut out = [0u8; 1];
+        for ok in [&[b'9'; MAX_DIGITS][..], &[b'Z'; MAX_DIGITS / 2][..]] {
+            c.checksum(ok, &mut out).unwrap();
+            assert!(out[0].is_ascii_digit());
+        }
+    }
+
+    #[test]
     fn rejects_bad_input() {
         let c = new(&Params::new()).unwrap();
         let mut out = [0xAAu8; 1];
         for bad in [&b""[..], b"12 3", b"12a", b"1\x002"] {
+            assert!(c.checksum(bad, &mut out).is_err(), "{bad:?}");
+            assert_eq!(out[0], 0xAA);
+        }
+        // 29 digits, and 15 letters (30 digits), would overflow the crate's u8 sum.
+        for bad in [&[b'9'; 29][..], &[b'Z'; 15][..]] {
             assert!(c.checksum(bad, &mut out).is_err(), "{bad:?}");
             assert_eq!(out[0], 0xAA);
         }

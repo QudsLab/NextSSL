@@ -49,8 +49,15 @@ jobs:
       # The catalog's release builds with sanitizers outgrow the runner's free disk (run 47370651978,
       # fuzz-smoke: "No space left on device"). Drop preinstalled SDKs no layer uses.
       # In the background (60-90 s in the foreground): the caches are restored meanwhile.
-      - name: Free disk space
-        run: nohup sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift > /dev/null 2>&1 &
+      # wasm-test 1/2 lost its runner 6 minutes into the build ("The hosted runner lost communication with the
+      # server", CI run 48916929004) while every large wasm test binary relinked: memory. Swap, as the platform
+      # jobs have it (platform.yml).
+      - name: Free disk space, add swap
+        run: |
+          nohup sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift > /dev/null 2>&1 &
+          free -m
+          sudo fallocate -l 16G /swapfile-ci && sudo chmod 600 /swapfile-ci && sudo mkswap /swapfile-ci && sudo swapon /swapfile-ci
+          free -m
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4
       - name: Layer cache reference

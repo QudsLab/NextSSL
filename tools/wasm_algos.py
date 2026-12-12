@@ -81,6 +81,10 @@ def part_filter(es, part):
     """The entries of shard K/N (`part` 'K/N', None for all): position in the registry table = K-1 mod N."""
     if not part:
         return es
+    if part.startswith('only:'):
+        # debugging: `--part only:ID,ID` builds and checks just these algorithms
+        want = set(part[5:].split(','))
+        return [e for e in es if e[0] in want]
     k, n = (int(x) for x in part.split('/'))
     if not 1 <= k <= n:
         sys.exit(f'wasm_algos: bad part {part}')
@@ -385,10 +389,12 @@ def selftest(wasm):
         return SLOW, f'round trip still running after {SELFTEST_SECONDS} s'
     if r.returncode != 0:
         return None, (r.stderr.strip().splitlines() or ['wasmtime failed'])[-1][:300]
-    try:
-        rc = int(r.stdout.strip().splitlines()[-1])
-    except (ValueError, IndexError):
+    # wasmtime prints the export's return value on a line of its own; an upstream that prints debug traces to
+    # stdout (cilipadi128v1medium, CI run 48916929004) can put text after it, so take the last bare integer line.
+    nums = [ln.strip() for ln in r.stdout.splitlines() if re.fullmatch(r'-?\d+', ln.strip())]
+    if not nums:
         return None, f'no result: {r.stdout.strip()[:200]}'
+    rc = int(nums[-1])
     if rc in HARD_CODES:
         return None, f'ABI error {rc} ({HARD_CODES[rc]})'
     if rc not in (0, -1):

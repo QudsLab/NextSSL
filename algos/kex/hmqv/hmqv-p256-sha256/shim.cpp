@@ -56,6 +56,10 @@ extern "C" int nextssl__hmqv_p256_sha256__agree(int role, const unsigned char *s
         const size_t n = d.StaticPublicKeyLength();
         if (!gp.GetCurve().DecodePoint(q, peer, n) || !gp.ValidateElement(3, q, NULLPTR)) return -1;
         if (!gp.GetCurve().DecodePoint(q, peer + n, peerlen - n) || !gp.ValidateElement(3, q, NULLPTR)) return -1;
+        // In the server role Agree also decodes our own ephemeral public point, stored after the two private
+        // scalars in `sk` (a throw there aborts a wasm32 module: module selftest, CI run 48916929004).
+        const size_t ssk = d.StaticPrivateKeyLength();
+        if (d.EphemeralPrivateKeyLength() != ssk + n || !gp.GetCurve().DecodePoint(q, sk + 2 * ssk, n)) return -1;
         if (!d.Agree(ss, sk, sk + d.StaticPrivateKeyLength(), peer, peer + d.StaticPublicKeyLength(), true)) return -1;
         return 0;
     } catch (...) {

@@ -15,7 +15,7 @@ use crate::exports::*;
 use crate::*;
 use nextssl_core::{Kind, Len};
 use nextssl_registry::AlgoInfo;
-use std::ffi::CString;
+use std::ffi::{c_char, CString};
 use std::ptr::null;
 
 fn cs(s: &str) -> CString {
@@ -84,6 +84,10 @@ pub(crate) enum Swept {
 
 /// One generic round trip of algorithm `a` through the root C ABI, using only registry metadata.
 /// `Err` is the ABI error code; a wrong result panics.
+/// Key exchanges whose two sides differ (parameter `role`); the same list as ROLE_KEX in
+/// crates/nextssl-registry/tests/kat.rs.
+const ROLE_KEX: &[&str] = &["crypto-kx", "hmqv-p256-sha256", "fhmqv-p256-sha256"];
+
 pub(crate) fn sweep_one(a: &AlgoInfo) -> Result<Swept, i32> {
     let fixed = |l: Option<Len>, dflt: usize| l.map_or(dflt, |l| dflt.clamp(l.min(), l.max()));
     let name = cs(a.id);
@@ -128,7 +132,12 @@ pub(crate) fn sweep_one(a: &AlgoInfo) -> Result<Swept, i32> {
                 assert_eq!(o.len(), 40);
             }
             Kind::Checksum => {
-                let (rc, _) = grow(|o| unsafe { nextssl_root_checksum(nm, pp, &d, o) });
+                let (mut rc, _) = grow(|o| unsafe { nextssl_root_checksum(nm, pp, &d, o) });
+                if rc == NEXTSSL_ERR_INVALID_LENGTH || rc == NEXTSSL_ERR_INVALID_INPUT {
+                    // Check-digit schemes take a short run of ASCII digits (Luhn: at most 28 digits).
+                    let ascii = inp(b"7992739871");
+                    (rc, _) = grow(|o| unsafe { nextssl_root_checksum(nm, pp, &ascii, o) });
+                }
                 chk(rc)?;
             }
             Kind::Prng => {
@@ -280,19 +289,38 @@ pub(crate) fn sweep_one(a: &AlgoInfo) -> Result<Swept, i32> {
                 assert_eq!(s1[..s1o.len], s2[..s2o.len], "{}", a.id);
             }
             Kind::Kex => {
-                let mk = || {
+                // Key exchanges whose two sides differ (parameter `role`, as ROLE_KEX in the registry's
+                // kat.rs): side A is the client, side B the server; the others use the same parameters on
+                // both sides.
+                let side = |role: &str| {
+                    let mut p = params_s.clone();
+                    if ROLE_KEX.contains(&a.id) {
+                        if !p.is_empty() {
+                            p.push(';');
+                        }
+                        p.push_str("role=");
+                        p.push_str(role);
+                    }
+                    (!p.is_empty()).then(|| cs(&p))
+                };
+                let (ca, cb) = (side("client"), side("server"));
+                let (ppa, ppb) = (
+                    ca.as_ref().map_or(null(), |p| p.as_ptr()),
+                    cb.as_ref().map_or(null(), |p| p.as_ptr()),
+                );
+                let mk = |pp: *const c_char| {
                     pair(s.pk.unwrap().max(), s.sk.unwrap().max(), |p, q| unsafe {
                         nextssl_root_kex_keygen(nm, pp, p, q)
                     })
                 };
-                let ((pa, sa), (pb, sb)) = (mk()?, mk()?);
-                let agree = |sk: &[u8], pk: &[u8]| {
+                let ((pa, sa), (pb, sb)) = (mk(ppa)?, mk(ppb)?);
+                let agree = |pp: *const c_char, sk: &[u8], pk: &[u8]| {
                     let (ski, pki) = (inp(sk), inp(pk));
                     let (rc, ss) =
                         grow(|o| unsafe { nextssl_root_kex_agree(nm, pp, &ski, &pki, o) });
                     chk(rc).map(|()| ss)
                 };
-                assert_eq!(agree(&sa, &pb)?, agree(&sb, &pa)?, "{}", a.id);
+                assert_eq!(agree(ppa, &sa, &pb)?, agree(ppb, &sb, &pa)?, "{}", a.id);
             }
             Kind::Sign => {
                 let (pk, sk) = pair(s.pk.unwrap().max(), s.sk.unwrap().max(), |p, q| unsafe {
