@@ -1051,6 +1051,9 @@ jobs:
           ver=$(python3 ../../tools/release_info.py version)
           if curl -fsSo /dev/null "https://repo1.maven.org/maven2/io/github/qudslab/nextssl/$ver/nextssl-$ver.pom"; then echo "nextssl $ver is on Maven Central already"; exit 0; fi
           for v in MAVEN_USERNAME MAVEN_PASSWORD MAVEN_GPG_KEY; do [ -n "${!v}" ] || { echo "::error::secret $v is not set in the environment release"; exit 1; }; done
+          # a byte order mark that a Windows shell put in front of a secret is removed; the rest stays masked in the log
+          clean() { local v=${!1#$'\xef\xbb\xbf'} l; while IFS= read -r l; do [ -z "$l" ] || echo "::add-mask::$l"; done <<< "$v"; export "$1=$v"; }
+          for v in MAVEN_USERNAME MAVEN_PASSWORD MAVEN_GPG_KEY; do clean $v; done
           mvn -B -Pcentral deploy
 
   # crates.io: OIDC, the trusted publisher of the crate is this repository, ci.yml, environment `release`.
@@ -1129,8 +1132,12 @@ jobs:
           LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
         run: |
           ver=$(python3 tools/release_info.py version)
-          if curl -fsSo /dev/null "https://luarocks.org/nextssl-$ver-1.rockspec"; then echo "nextssl $ver is on LuaRocks already"; exit 0; fi
           [ -n "$LUAROCKS_API_KEY" ] || { echo "::error::secret LUAROCKS_API_KEY is not set in the environment release"; exit 1; }
+          # a byte order mark that a Windows shell put in front of a secret is removed; the rest stays masked in the log
+          clean() { local v=${!1#$'\xef\xbb\xbf'} l; while IFS= read -r l; do [ -z "$l" ] || echo "::add-mask::$l"; done <<< "$v"; export "$1=$v"; }
+          clean LUAROCKS_API_KEY
+          curl -fsS "https://luarocks.org/api/1/$LUAROCKS_API_KEY/status" | grep -q user_id || { echo "::error::LuaRocks does not accept LUAROCKS_API_KEY"; exit 1; }
+          if curl -fsSo /dev/null "https://luarocks.org/nextssl-$ver-1.rockspec"; then echo "nextssl $ver is on LuaRocks already"; exit 0; fi
           git archive --prefix="nextssl-lua-$ver/" -o "nextssl-lua-$ver.tar.gz" HEAD:bindings/lua
           gh release view "v$ver" --json assets --jq '.assets[].name' | grep -qx "nextssl-lua-$ver.tar.gz" || gh release upload "v$ver" "nextssl-lua-$ver.tar.gz"
           cp bindings/lua/nextssl.rockspec "nextssl-$ver-1.rockspec"

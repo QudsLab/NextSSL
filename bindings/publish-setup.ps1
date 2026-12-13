@@ -8,6 +8,8 @@
 # the packages of the current release that are missing on their registry.
 param([string]$Temp = 'D:\Dev\nextssl-cache\tmp\gpg', [switch]$KeyTest)
 $ErrorActionPreference = 'Stop'
+# without this Windows PowerShell puts a UTF-8 byte order mark in front of everything it pipes to a program
+[Console]::InputEncoding = New-Object System.Text.UTF8Encoding $false
 $repo = 'QudsLab/NextSSL'
 
 function Assert-Exit($what) { if ($LASTEXITCODE -ne 0) { throw "$what failed (exit $LASTEXITCODE)" } }
