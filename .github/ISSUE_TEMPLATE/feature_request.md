@@ -1,20 +1,13 @@
 ---
-name: Feature request
-about: Suggest an idea for this project
+name: Feature or algorithm request
+about: An algorithm that is missing, or a change to the library
 title: ''
 labels: ''
 assignees: ''
 
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+**What do you need, and for what?**
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
-
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
-
-**Additional context**
-Add any other context or screenshots about the feature request here.
+**For an algorithm:** its name, the specification, a source with a complete implementation, and published test vectors if there are any.
+Is it already in [docs/PLANNED.md](https://github.com/QudsLab/NextSSL/blob/main/docs/PLANNED.md)?

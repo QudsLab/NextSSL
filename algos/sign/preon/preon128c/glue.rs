@@ -242,6 +242,16 @@ mod tests {
         let sig = g.sign(&sk, b"message", b"", &mut rng).unwrap();
         assert!(g.verify(&pk, b"message", b"", &sig).unwrap());
         assert!(!g.verify(&pk, b"messagE", b"", &sig).unwrap());
+        // Damaged signatures (lengths, counts and column numbers inside them included) are rejected, never a crash.
+        let n = sig.as_bytes().len();
+        for at in [0, 1, 8, 9, n / 4, n / 2, n - 9, n - 1] {
+            let mut bad = sig.as_bytes().to_vec();
+            bad[at] ^= 0xFF;
+            let bad = Signature::from_vec(bad, Len::range(SIG_MIN, SIG_MAX)).unwrap();
+            assert!(!g.verify(&pk, b"message", b"", &bad).unwrap(), "byte {at}");
+        }
+        let bad = Signature::from_vec(vec![0xFF; n], Len::range(SIG_MIN, SIG_MAX)).unwrap();
+        assert!(!g.verify(&pk, b"message", b"", &bad).unwrap());
         assert!(g.sign(&sk, b"m", b"ctx", &mut rng).is_err());
         // A source that runs dry is an error, never an abort inside the upstream (its asserts on random draws).
         let mut dry = FixedEntropy::new(&[0u8; 1]);

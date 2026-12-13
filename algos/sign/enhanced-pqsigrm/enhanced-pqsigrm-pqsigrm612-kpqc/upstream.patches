@@ -1,0 +1,56 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: pqsigrm612-memory-1
+why: part_perm2 has CODE_N/4 entries; export_sk() copied CODE_N-CODE_K (1586 of 1024; ASan heap-buffer-overflow, slow ASan run
+why: 49037751356). The surplus was overwritten by s_lead right after, so the secret key is byte for byte the same.
+file: upstream/EnhpqsigRM612/keypair.c
+count: 1
+find: part_perm2, sizeof(uint16_t)*(CODE_N-CODE_K));
+replace: part_perm2, sizeof(uint16_t)*CODE_N/4);
+patch: pqsigrm612-memory-2
+why: S was never freed.
+file: upstream/EnhpqsigRM612/keypair.c
+count: 1
+find: deleteMatrix(Sinv);/* deleteMatrix(S);*/
+replace: deleteMatrix(Sinv); deleteMatrix(S);
+patch: pqsigrm612-memory-3
+why: The working copy leaked for every singular candidate of S.
+file: upstream/EnhpqsigRM612/matrix.c
+count: 2
+find: if(r >= temp->rows) 		return INV_FAIL;
+replace: if(r >= temp->rows) { deleteMatrix(temp); return INV_FAIL; }
+patch: pqsigrm612-memory-4
+why: A 64-bit load or store at a byte offset that depends on the message length (UBSan misaligned address). memcpy does the same copy.
+file: upstream/EnhpqsigRM612/sign.c
+count: 1
+find: 	*(unsigned long long*)sm = mlen;
+replace: 	memcpy(sm, &mlen, sizeof(unsigned long long));
+patch: pqsigrm612-memory-5
+why: A 64-bit load or store at a byte offset that depends on the message length (UBSan misaligned address). memcpy does the same copy.
+file: upstream/EnhpqsigRM612/sign.c
+count: 1
+find: 	*(unsigned long long*)(sm + sizeof(unsigned long long) + mlen + sign->alloc_size) 
+replace: 	{ unsigned long long *ns_i = &sign_i; memcpy(sm + sizeof(unsigned long long) + mlen + sign->alloc_size, ns_i, sizeof(unsigned long long)); } sign_i
+patch: pqsigrm612-memory-6
+why: The error vector was never freed.
+file: upstream/EnhpqsigRM612/sign.c
+count: 1
+find: 	deleteMatrix(synd_mtx);	deleteMatrix(scrambled_synd_mtx);
+replace: 	deleteMatrix(synd_mtx);	deleteMatrix(scrambled_synd_mtx); deleteMatrix(sign);
+patch: pqsigrm612-memory-7
+why: A 64-bit load or store at a byte offset that depends on the message length (UBSan misaligned address). memcpy does the same copy.
+file: upstream/EnhpqsigRM612/open.c
+count: 1
+find: 	*sign_i = *((unsigned long long*)(sm+errorMtx->alloc_size));
+replace: 	memcpy(sign_i, sm+errorMtx->alloc_size, sizeof(unsigned long long));
+patch: pqsigrm612-memory-8
+why: The message length in the signed message comes from the signature: it must fit the signed message exactly before it is used.
+file: upstream/EnhpqsigRM612/open.c
+count: 1
+find: 	m_rx = (unsigned char*)malloc(mlen_rx);
+replace: 	if(mlen_rx > smlen || smlen - mlen_rx != 2*sizeof(unsigned long long) + (unsigned long long)errorMtx->alloc_size) { deleteMatrix(errorMtx); deleteMatrix(H_pub); deleteMatrix(syndrome_by_hash); deleteMatrix(syndrome_by_e); return -1; } m_rx = (unsigned char*)malloc(mlen_rx + 1);
+patch: pqsigrm612-memory-9
+why: A rejected signature leaked every matrix (LeakSanitizer, slow ASan run 49037751356).
+file: upstream/EnhpqsigRM612/open.c
+count: 2
+find: return VERIF_REJECT;
+replace: { deleteMatrix(errorMtx); deleteMatrix(H_pub); deleteMatrix(syndrome_by_hash); deleteMatrix(syndrome_by_e); free(m_rx); return VERIF_REJECT; }

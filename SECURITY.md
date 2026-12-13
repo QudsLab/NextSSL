@@ -1,26 +1,25 @@
-# Security Policy
+# Security policy
 
-## Reporting a Vulnerability
+## Report a vulnerability
 
-We take the security of NextSSL seriously. If you discover a security vulnerability, please follow these guidelines:
+Do not open a public issue. Use GitHub's private report form
+(<https://github.com/QudsLab/NextSSL/security/advisories/new>) or write to **<Qudslab@proton.me>**, with:
 
-1. **Do NOT create a public GitHub issue.** Publicly disclosing a vulnerability can put users at risk before a patch is available.
-2. **Email the maintainers** directly at **<Qudslab@proton.me>** or use a private disclosure channel if available.
-3. Include as much detail as possible:
-    - A description of the vulnerability.
-    - Steps to reproduce the issue (proof-of-concept code is highly appreciated).
-    - The version of NextSSL you are using.
-    - Your operating system and compiler details.
+- the algorithm id or function, the NextSSL version, the platform and the language package;
+- how to reproduce it (a small program or an input file helps most);
+- what an attacker could do with it.
 
-We will acknowledge your report within 1 week and provide an estimated timeline for a fix.
+You get an answer within one week. If the defect is in an upstream's code, we also tell that project.
 
-## Post-Quantum Security
+## Supported versions
 
-NextSSL includes implementations of NIST-standardized Post-Quantum Cryptography (PQC) algorithms (Kyber, Dilithium, Falcon, SPHINCS+). While these are based on reference implementations (e.g., PQClean), the field of PQC is evolving. We recommend keeping the library updated to the latest version to ensure you have the latest parameter sets and security fixes.
+Only the newest release gets fixes. NextSSL is in early development: no external audit, not for production use.
 
-## Legacy Algorithms
+## What to expect from an algorithm
 
-The `legacy/` directory contains algorithms that are considered weak (`alive`) or broken (`unsafe`).
+- The safe API reaches only algorithms of tier `safe` and `standard`.
+- `nextssl_root_*` reaches everything, including algorithms that are `broken` (MD5, RC4, broken post-quantum candidates, ...), `legacy` or
+  `unverified`. They are there for compatibility, research and testing. That such an algorithm is weak is known and not a
+  vulnerability; a memory error in it is one.
 
-- **legacy/alive**: (e.g., MD5, SHA-1) Should only be used for compatibility with existing systems, not for new security designs.
-- **legacy/unsafe**: (e.g., MD4, MD2) Included strictly for historical reference or decoding legacy data. **DO NOT USE** these for any security-critical purpose.
+Fixed and open findings: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).

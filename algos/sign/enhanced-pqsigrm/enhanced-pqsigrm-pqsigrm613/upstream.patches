@@ -1,0 +1,50 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: pqsigrm613-memory-1
+why: hash_message() writes (1 + (CODE_N-CODE_K-1)/64)*64/8 = 512 bytes; the buffer had 511 (ASan dynamic-stack-buffer-overflow in
+why: SHAKE256 and randomize(), slow ASan run 49037751356). open.c already uses 512.
+file: upstream/Reference_Implementation/pqsigrm613/src/sign.c
+count: 1
+find:     uint8_t randstr[challenge->ncols/8];
+replace:     uint8_t randstr[(1 + (CODE_N - CODE_K - 1)/64)*64/8];
+patch: pqsigrm613-memory-2
+why: A 64-bit load or store at a byte offset that depends on the message length (UBSan misaligned address). memcpy does the same copy.
+file: upstream/Reference_Implementation/pqsigrm613/src/sign.c
+count: 1
+find:     *(unsigned long long*)sm = mlen;
+replace:     memcpy(sm, &mlen, sizeof(unsigned long long));
+patch: pqsigrm613-memory-3
+why: A 64-bit load or store at a byte offset that depends on the message length (UBSan misaligned address). memcpy does the same copy.
+file: upstream/Reference_Implementation/pqsigrm613/src/sign.c
+count: 1
+find:     *(unsigned long long*)(sm + sizeof(unsigned long long) + mlen + sign->nrows * sign->ncols/8) 
+replace:     memcpy(sm + sizeof(unsigned long long) + mlen + sign->nrows * sign->ncols/8, &sign_i, sizeof(unsigned long long)); sign_i
+patch: pqsigrm613-memory-4
+why: The message length in the signed message comes from the signature: it must fit the signed message exactly before it is used.
+file: upstream/Reference_Implementation/pqsigrm613/src/open.c
+count: 1
+find:     mlen_rx = *(uint64_t*)sm;
+replace:     memcpy(&mlen_rx, sm, sizeof(uint64_t)); if (mlen_rx > smlen || smlen - mlen_rx != 2*sizeof(uint64_t) + sign->nrows * sign->ncols/8) { delete_matrix(sign); delete_matrix(non_identity_hpub); delete_matrix(syndrome_by_hash); delete_matrix(syndrome_by_e); return -1; }
+patch: pqsigrm613-memory-5
+why: A 64-bit load or store at a byte offset that depends on the message length (UBSan misaligned address). memcpy does the same copy.
+file: upstream/Reference_Implementation/pqsigrm613/src/open.c
+count: 1
+find:     sign_i = *(uint64_t*)(sm + sizeof(uint64_t) + mlen_rx + sign->nrows * sign->ncols/8);
+replace:     memcpy(&sign_i, sm + sizeof(uint64_t) + mlen_rx + sign->nrows * sign->ncols/8, sizeof(uint64_t));
+patch: pqsigrm613-memory-6
+why: A rejected signature leaked every matrix (LeakSanitizer, slow ASan run 49037751356).
+file: upstream/Reference_Implementation/pqsigrm613/src/open.c
+count: 1
+find:             return VERIF_REJECT;
+replace:             { delete_matrix(sign); delete_matrix(non_identity_hpub); delete_matrix(syndrome_by_hash); delete_matrix(syndrome_by_e); delete_matrix(sign_tail); free(m_rx); return (VERIF_REJECT); }
+patch: pqsigrm613-memory-7
+why: A rejected signature leaked every matrix (LeakSanitizer, slow ASan run 49037751356).
+file: upstream/Reference_Implementation/pqsigrm613/src/open.c
+count: 1
+find:         return VERIF_REJECT;
+replace:         { delete_matrix(sign); delete_matrix(non_identity_hpub); delete_matrix(syndrome_by_hash); delete_matrix(syndrome_by_e); free(m_rx); return (VERIF_REJECT); }
+patch: pqsigrm613-memory-8
+why: sign_tail was never freed.
+file: upstream/Reference_Implementation/pqsigrm613/src/open.c
+count: 1
+find:     *mlen = mlen_rx;
+replace:     *mlen = mlen_rx; delete_matrix(sign_tail);

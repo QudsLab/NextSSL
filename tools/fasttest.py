@@ -26,7 +26,7 @@ import argparse, io, json, os, pathlib, re, subprocess, sys, tarfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IMAGE = 'nextssl-test:ci'
 IMAGE_MAC = 'nextssl-test:macos'  # docker/Dockerfile.macos: IMAGE + Zig + cargo-zigbuild
-SKIP = ('algos_untrusted/', 'algos_parked/', 'collection/', 'target/', 'docs/p2/')
+SKIP = ('algos_parked/', 'collection/', 'target/', 'docs/p2/')
 
 
 def source_files():

@@ -9,7 +9,6 @@ This file is hand-written (not generated).
 |---|---|---|
 | push to `main` | workflow `ci`: guard, 5 platform chains, docker layers, wasm release build | No |
 | pull request | same checks | No |
-| tag `pypi-reserve*` | workflow `pypi-reserve` | PyPI (see below), only if you push that tag |
 
 ## GitHub release (all platforms, one release `v<version>`)
 
@@ -26,17 +25,14 @@ This file is hand-written (not generated).
 
 Any other value in `publish`, a run on another branch, or a push does a normal build and test only.
 
-## PyPI (`nextssl`, `commonssl`, `tinyssl`, early test releases under `packaging/pypi/`)
+## Language packages
 
-Workflow `pypi-reserve` uploads only in one of two cases:
-- you push a tag named `pypi-reserve<anything>`, or
-- you start it by hand (Actions -> `pypi-reserve` -> Run workflow) and type `publish` in `confirm`.
+The same run publishes them after the GitHub release exists (jobs `publish-*` of `ci.yml`, environment `release`). What each registry needs
+is in [REGISTRY_SETUP.md](REGISTRY_SETUP.md). A version that is on a registry already is skipped. To publish the released version to a registry
+that was added later: run `ci` by hand with `only` = `packages`.
 
-Versions already on PyPI are skipped. The token is the repository secret `PYPI_API_TOKEN`.
-
-Extra safety (done by the owner in the GitHub web UI, not by code): Settings -> Environments -> create
-`pypi`, add yourself under "Required reviewers", move `PYPI_API_TOKEN` into that environment, then add
-`environment: pypi` to the `publish` job. After that every upload also waits for your click.
+After a release: `python tools/release_sizes.py` and `python tools/readme_build.py` (sizes in the README), `bindings.yml` by hand (every package on
+every system), and Hex: approve the staged release at <https://hex.pm/dashboard/staged-releases> within 7 days.
 
 ## Checklist before a real release
 

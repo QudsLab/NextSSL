@@ -20,3 +20,36 @@ file: upstream/ref/include/parameters.h
 count: 1
 find: #define NUM_LEAVES_OF_SEED_TREE (1UL << BITS_TO_REPRESENT(T) )
 replace: #define NUM_LEAVES_OF_SEED_TREE (NEXTSSL_1UL << BITS_TO_REPRESENT(T) )
+patch: less-verify-1
+why: LESS_verify used the column numbers of the signature without a check. A changed signature or message gives numbers
+why: >= N or the same column twice, and apply_action_to_G() then writes past its arrays (UBSan index 400 out of bounds and
+why: ASan stack-buffer-overflow, codes.c:317, slow ASan run 49037751356). The patches reject such an action, a public key
+why: whose matrix does not have exactly K pivot columns, and a matrix without full rank. Valid signatures are unaffected.
+file: upstream/ref/lib/LESS.c
+count: 1
+find:    int employed_monoms = 0, employed_seeds = 0;
+replace:    int employed_monoms = 0, employed_seeds = 0, ns_bad = 0;
+patch: less-verify-2
+why: (see less-verify-1)
+file: upstream/ref/lib/LESS.c
+count: 1
+find:          expand_to_rref(&tmp_full_G, PK->SF_G[fixed_weight_string[i]-1]);
+replace:          { int ns_piv = 0; for (int c = 0; c < N; c++) ns_piv += (PK->SF_G[fixed_weight_string[i]-1][c/8] >> (c%8)) & 1; if (ns_piv != K) { ns_bad = 1; break; } } expand_to_rref(&tmp_full_G, PK->SF_G[fixed_weight_string[i]-1]);
+patch: less-verify-3
+why: (see less-verify-1)
+file: upstream/ref/lib/LESS.c
+count: 1
+find:          expand_to_monom_action(&mono_action, sig->monom_actions[employed_monoms]);
+replace:          expand_to_monom_action(&mono_action, sig->monom_actions[employed_monoms]); { uint8_t ns_seen[N] = {0}; for (int c = 0; c < K; c++) { if (mono_action.permutation[c] >= N || ns_seen[mono_action.permutation[c]]) { ns_bad = 1; break; } ns_seen[mono_action.permutation[c]] = 1; } } if (ns_bad) break;
+patch: less-verify-4
+why: (see less-verify-1)
+file: upstream/ref/lib/LESS.c
+count: 1
+find:          generator_RREF(&G_hat,is_pivot_column);
+replace:          if (!generator_RREF(&G_hat,is_pivot_column)) { ns_bad = 1; break; }
+patch: less-verify-5
+why: (see less-verify-1)
+file: upstream/ref/lib/LESS.c
+count: 1
+find:    return does_hash_match;
+replace:    return does_hash_match && !ns_bad;

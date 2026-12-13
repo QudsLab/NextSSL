@@ -26,7 +26,7 @@ evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standard
 <a id="opaque-p384-sha384"></a>
 ## opaque-p384-sha384
 
-evidence: pending · API: root API · license: Apache-2.0 OR MIT · standards: RFC 9807
+evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standards: RFC 9807
 
 - Code: [algos/pake/opaque/opaque-p384-sha384](../../algos/pake/opaque/opaque-p384-sha384)
 - Source: <https://crates.io/crates/opaque-ke/4.0.1>
@@ -37,7 +37,7 @@ evidence: pending · API: root API · license: Apache-2.0 OR MIT · standards: R
 <a id="opaque-p521-sha512"></a>
 ## opaque-p521-sha512
 
-evidence: pending · API: root API · license: Apache-2.0 OR MIT · standards: RFC 9807
+evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standards: RFC 9807
 
 - Code: [algos/pake/opaque/opaque-p521-sha512](../../algos/pake/opaque/opaque-p521-sha512)
 - Source: <https://crates.io/crates/opaque-ke/4.0.1>

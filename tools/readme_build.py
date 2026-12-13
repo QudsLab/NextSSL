@@ -8,8 +8,7 @@ docs/PLANNED.md  every planned algorithm: permanent number, id, name, status, co
 
 The library comes from docs/algo.generated.json and docs/evidence.json, the planned algorithms from
 registry/planned.toml with their numbers in docs/algo-index.json: files of this repository only, so that the result is
-the same on every machine. It replaces the main() of tools/readme_algos.py, which read a list outside the repository;
-the functions there are still used, and changing that file would invalidate stored CI results (tools/layer_cache.py).
+the same on every machine.
 
     python3 tools/readme_build.py           write them
     python3 tools/readme_build.py --check   exit 1 if one of them is stale (guard)
@@ -39,7 +38,7 @@ NAMES = {
 EVIDENCE = [("🟢", "kat", "KAT verified", "published test vectors replayed, all checks pass"),
             ("🔷", "self-tested", "self-tested", "no published vectors replayed; round trip, tamper and size checks pass"),
             ("🟠", "upstream-limited", "upstream limited", "the published code itself is incomplete (kept as published)"),
-            ("⚪", "pending", "pending", "in the library, checks not passing yet")]
+            ("⚪", "pending", "pending", "in the library, the full check was not run yet (it needs hours or more memory than a CI machine has)")]
 TIERS = ("safe", "standard", "legacy", "broken", "research", "unverified")
 KIND = {"code-exists": "code exists", "spec-only": "specification only", "unknown": "no public code found yet"}
 

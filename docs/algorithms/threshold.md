@@ -7,8 +7,8 @@
 <a id="shamir"></a>
 ## shamir
 
-evidence: self-tested · API: root API · license: MIT/Apache-2.0
+evidence: self-tested · API: root API · license: MIT
 
 - Code: [algos/threshold/shamir/shamir](../../algos/threshold/shamir/shamir)
-- Source: <https://crates.io/crates/sharks/0.5.0>
-- Documentation: <https://docs.rs/sharks/0.5.0>
+- Source: <https://crates.io/crates/blahaj/0.6.0>
+- Documentation: <https://docs.rs/blahaj/0.6.0>

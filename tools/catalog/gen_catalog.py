@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-"""Generate docs/catalog.html: one page listing every NextSSL algorithm (registered and parked).
+"""Generate docs/catalog.html: one page listing every algorithm of the library.
 
 Inputs (all read-only):
   docs/algo.generated.json              registry metadata written by `cargo xtask gen`
   algos/**/kat/*.json                   counts of published vectors per algorithm
   algos/**/build.rs, upstream/ORIGIN.md implementation language and port origin
-  algos_parked/**/PARKED.md + folder    collected algorithms that do not build or pass yet
-  algos_untrusted/**/STAGED.md + folder staged algorithms, kept outside the workspace (not wired yet)
   tools/source_tags.tsv                 source tags (registered rows take them from algo.generated.json)
 
 Output: docs/catalog.html (the template below + the data as one JSON blob).
@@ -149,74 +147,18 @@ def entry(a, algo_dir, status, reason=""):
     }
 
 
-def load_toml_light(text):
-    """Enough of algo.toml for parked folders (no toml dependency): id/kind/category/family/tier/upstream."""
-    def s(key):
-        m = re.search(r'(?m)^%s\s*=\s*"([^"]*)"' % key, text)
-        return m.group(1) if m else ""
-    up = {}
-    m = re.search(r"(?m)^upstream\s*=\s*\{(.*)\}\s*$", text)
-    if m:
-        for k in ("crate", "version", "repo", "commit", "url", "sha256", "license"):
-            mm = re.search(r'\b%s\s*=\s*"([^"]*)"' % k, m.group(1))
-            if mm:
-                up[k] = mm.group(1)
-    kat = re.findall(r'"(kat/[^"]+)"', text)
-    return {"id": s("id"), "kind": s("kind"), "category": s("category"), "family": s("family"),
-            "tier": s("tier"), "upstream": up, "kat": {"files": kat}, "copyleft": "copyleft  = true" in text
-            or "copyleft = true" in text}
-
-
 def main():
     meta = json.loads(read(os.path.join(ROOT, "docs", "algo.generated.json")))
     rows = []
-    seen = set()
     for a in meta["algorithms"]:
         d = os.path.join(ROOT, "algos", a["dir"])
         rows.append(entry(a, d, "registered"))
-        seen.add(a["id"])
-    for pm in glob.glob(os.path.join(ROOT, "algos_parked", "*", "*", "PARKED.md")):
-        pdir = os.path.dirname(pm)
-        text = read(pm)
-        reason = ""
-        for line in text.splitlines()[1:]:
-            line = line.strip()
-            if line and not line.startswith("#"):
-                reason = (reason + " " + line).strip()
-        reason = reason[:400]
-        tomls = glob.glob(os.path.join(pdir, "*", "algo.toml"))
-        if tomls:
-            a = load_toml_light(read(tomls[0]))
-            d = os.path.dirname(tomls[0])
-        else:
-            a = {"id": os.path.basename(pdir), "category": os.path.basename(os.path.dirname(pdir))}
-            d = pdir
-        if not a.get("id") or a["id"] in seen:
-            continue
-        seen.add(a["id"])
-        a["dir"] = os.path.relpath(d, os.path.join(ROOT, "algos_parked")).replace(os.sep, "/")
-        rows.append(entry(a, d, "parked", reason))
-    # Staged: kept as their own workspaces under algos_untrusted/ until they can join the main one.
-    for sm in glob.glob(os.path.join(ROOT, "algos_untrusted", "*", "*", "STAGED.md")):
-        sdir = os.path.dirname(sm)
-        paras = read(sm).replace("\r\n", "\n").split("\n\n")
-        reason = " ".join(paras[1].split()) if len(paras) > 1 else ""
-        for t in sorted(glob.glob(os.path.join(sdir, "*", "algo.toml"))):
-            a = load_toml_light(read(t))
-            d = os.path.dirname(t)
-            if not a.get("id") or a["id"] in seen:
-                continue
-            seen.add(a["id"])
-            a["dir"] = os.path.relpath(d, os.path.join(ROOT, "algos_untrusted")).replace(os.sep, "/")
-            rows.append(entry(a, d, "staged", reason[:400]))
     rows.sort(key=lambda r: (r["c"], r["f"], r["i"]))
     data = json.dumps(rows, separators=(",", ":"), ensure_ascii=False)
     html = TEMPLATE.replace("/*DATA*/[]", data).replace("{{GENERATED_BY}}", meta.get("generated_by", ""))
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
-    n = {k: sum(1 for r in rows if r["st"] == k) for k in ("registered", "parked", "staged")}
-    print("wrote %s: %d algorithms (%d registered, %d parked, %d staged)" % (
-        os.path.relpath(OUT, ROOT), len(rows), n["registered"], n["parked"], n["staged"]))
+    print("wrote %s: %d algorithms" % (os.path.relpath(OUT, ROOT), len(rows)))
 
 
 TEMPLATE = r"""<!doctype html>
@@ -260,14 +202,13 @@ a{color:var(--acc)}.muted{color:var(--mut)}.count{color:var(--mut);font-size:13p
 <body>
 <header>
   <h1>NextSSL Algorithm Catalog</h1>
-  <div class="sub">Every algorithm NextSSL has gathered: registered (built into the library and tested), and upcoming: parked (collected, not building or passing yet) and staged (kept outside the workspace until a dependency conflict is solved). Click a row for its source and evidence.</div>
+  <div class="sub">Every algorithm of the library. Click a row for its source and evidence.</div>
   <div class="stats" id="stats"></div>
 </header>
 <div class="bar"><div class="filters">
   <input type="search" id="q" placeholder="Search id, family, alias, standard, source...">
   <select id="fk"><option value="">All kinds</option></select>
   <select id="ft"><option value="">All tiers</option></select>
-  <select id="fs"><option value="">All statuses</option><option>registered</option><option value="upcoming">upcoming (parked + staged)</option><option>parked</option><option>staged</option></select>
   <select id="fo"><option value="">All sources</option></select>
   <select id="fl"><option value="">All languages</option></select>
   <select id="fe"><option value="">Any evidence</option><option value="kat">Has KAT vectors</option><option value="nokat">No KAT vectors</option><option value="license-known">License known</option><option value="copyleft">Copyleft</option></select>
@@ -288,7 +229,7 @@ function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt
 function stats(){
   const reg=D.filter(r=>r.st==='registered'),kat=reg.filter(r=>r.kv>0);
   const box=(n,l)=>`<div class="stat"><b>${n.toLocaleString()}</b><span>${l}</span></div>`;
-  $('#stats').innerHTML=box(D.length,'algorithms gathered')+box(reg.length,'registered')+box(D.length-reg.length,'upcoming (parked + staged)')+
+  $('#stats').innerHTML=box(reg.length,'algorithms')+
    box(kat.length,'with published KAT vectors')+box(new Set(D.map(r=>r.f)).size,'families')+box(new Set(D.map(r=>r.k)).size,'kinds');
 }
 function link(up){
@@ -303,21 +244,21 @@ function show(i){
   const sz=Object.entries(r.sz||{}).map(([k,v])=>`${k}=${typeof v==='object'?JSON.stringify(v):v}`).join(', ');
   $('#dbody').innerHTML=`<div class="kv">`+
    row('Status',stc(r))+
-   row(r.st==='staged'?'Why staged':'Why parked',esc(r.why))+row('Kind',esc(r.k))+row('Category / family',esc(r.c)+' / '+esc(r.f))+
+   row('Kind',esc(r.k))+row('Category / family',esc(r.c)+' / '+esc(r.f))+
    row('Tier',`<span class="t-${esc(r.t)}">${esc(r.t)}</span>`)+row('Aliases',esc(r.al.join(', ')))+
    row('Standards',esc(r.sd.join(', ')))+row('Language',esc(r.lang))+row('Source tag',`<span class="chip">${esc(r.so)}</span> ${esc(r.sol)}`+r.sof.map(f=>` <span class="chip ev">${esc(f)}</span>`).join(''))+row('Source',link(u))+
    row('Pinned at',esc(u.commit||u.sha256||u.version||''))+row('License',esc(r.lic)+(r.cl?' (copyleft feature)':''))+
    row('Upstream files',r.nf?String(r.nf):'')+row('Sizes',esc(sz))+row('Parameters',esc(r.pr.join(', ')))+
    row('KAT vectors',r.kv?`${r.kv} in ${esc(r.kf.join(', '))}`:'<span class="muted">none yet</span>')+
    row('Evidence',r.ev.map(e=>`<span class="chip ev">${esc(e)}</span>`).join(''))+
-   row('Platforms',esc(r.pl)+(r.xr?' — '+esc(r.xr):''))+row('Folder',esc(({parked:'algos_parked/',staged:'algos_untrusted/'}[r.st]||'algos/')+r.dir))+`</div>`;
+   row('Platforms',esc(r.pl)+(r.xr?' — '+esc(r.xr):''))+row('Folder',esc('algos/'+r.dir))+`</div>`;
   $('#dlg').showModal();
 }
 let sortKey='i',sortDir=1;
 function render(){
-  const q=$('#q').value.toLowerCase().trim(),fk=$('#fk').value,ft=$('#ft').value,fs=$('#fs').value,fl=$('#fl').value,fo=$('#fo').value,
+  const q=$('#q').value.toLowerCase().trim(),fk=$('#fk').value,ft=$('#ft').value,fl=$('#fl').value,fo=$('#fo').value,
         fe=$('#fe').value,fp=$('#fp').value,fg=$('#fg').value;
-  let rows=D.map((r,i)=>[r,i]).filter(([r])=>(!fk||r.k===fk)&&(!ft||r.t===ft)&&(!fs||r.st===fs||(fs==='upcoming'&&r.st!=='registered'))&&(!fo||r.so===fo)&&(!fl||r.lang===fl)&&
+  let rows=D.map((r,i)=>[r,i]).filter(([r])=>(!fk||r.k===fk)&&(!ft||r.t===ft)&&(!fo||r.so===fo)&&(!fl||r.lang===fl)&&
     (!fe||(fe==='kat'?r.kv>0:fe==='nokat'?!r.kv:fe==='copyleft'?r.cl:r.ev.includes(fe)))&&
     (!fp||(fp==='all'?r.pl==='all':r.pl!=='all'))&&
     (!q||[r.i,r.f,r.c,r.k,r.src,r.so,r.sol,r.lic,...r.al,...r.sd].join(' ').toLowerCase().includes(q)));
@@ -336,7 +277,7 @@ function render(){
 }
 document.addEventListener('click',e=>{const tr=e.target.closest('tr.r');if(tr)show(+tr.dataset.i);
   const th=e.target.closest('th[data-k]');if(th){const k=th.dataset.k;sortDir=sortKey===k?-sortDir:1;sortKey=k;render()}});
-['#q','#fk','#ft','#fs','#fo','#fl','#fe','#fp','#fg'].forEach(s=>$(s).addEventListener('input',render));
+['#q','#fk','#ft','#fo','#fl','#fe','#fp','#fg'].forEach(s=>$(s).addEventListener('input',render));
 stats();render();
 </script>
 </body>

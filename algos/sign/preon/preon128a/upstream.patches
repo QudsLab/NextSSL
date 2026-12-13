@@ -21,3 +21,127 @@ file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/preo
 count: 1
 find:         test_ctx = AES(sk, ct);
 replace:         free_AES_ctx(test_ctx); test_ctx = AES(sk, ct);
+patch: preon-verify-1
+why: The verifier trusted every length and count inside the signature, and the number of Merkle siblings a changed
+why: message asks for: a signature checked against another message read past the proof (AddressSanitizer,
+why: heap-buffer-overflow in merkle_tree_validate_membership_proof, and leaks on every reject path; slow ASan run
+why: 49037751356). Patches preon-verify-* check each value before it is used and reject the signature, and free what a
+why: rejected signature had allocated. A valid signature takes the same path as before.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/api.c
+count: 1
+find:     size_t sizeof_size_t = sm[0];
+replace:     if (smlen < 1 + sizeof(size_t) || sm[0] != sizeof(size_t)) return -1; size_t sizeof_size_t = sm[0];
+patch: preon-verify-2
+why: (see preon-verify-1)
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/api.c
+count: 1
+find:     const unsigned char *sig = sm + 1 + sizeof(size_t);
+replace:     if (sig_len > smlen - 1 - sizeof(size_t)) return -1; const unsigned char *sig = sm + 1 + sizeof(size_t);
+patch: preon-verify-3
+why: A malformed signature is rejected (0 bytes used) instead of aborting the process in assert().
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/format.c
+count: 1
+find: #include <assert.h>
+replace: #define NS_NEED(c) do { if (!(c)) return 0; } while (0)
+patch: preon-verify-4
+why: (see preon-verify-3)
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/format.c
+count: 23
+find: assert(
+replace: NS_NEED(
+patch: preon-verify-5
+why: (see preon-verify-1)
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/format.c
+count: 1
+find:         query_responses[i] = (uint64_t **)malloc(query_responses_count[i] * sizeof(uint64_t **));
+replace:         if (query_responses_count[i] > sig_len) { query_responses_count[i] = 0; return 0; } query_responses[i] = (uint64_t **)calloc(query_responses_count[i] + 1, sizeof(uint64_t **));
+patch: preon-verify-6
+why: The signer writes 6 values per position for the first tree and 1 for the others.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/format.c
+count: 1
+find:             query_responses[i][j] = (uint64_t *)malloc(
+replace:             if (query_responses_count_per_pos != (i == 0 ? 6u : 1u)) return 0; query_responses[i][j] = (uint64_t *)malloc(
+patch: preon-verify-7
+why: The two big-endian lengths of the proof (41-byte header) must fit the bytes that are left.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/format.c
+count: 1
+find:         merkle_tree_membership_proof_deserialize(sig + cur, params, merkle_tree_membership_proofs[i]);
+replace:         { uint64_t ns_pl = 0, ns_rl = 0; if (sig_len - cur < 41) return 0; for (size_t b = 0; b < 8; b++) { ns_pl = ns_pl << 8 | sig[cur + 9 + b]; ns_rl = ns_rl << 8 | sig[cur + 17 + b]; } if (ns_pl > sig_len || ns_rl > sig_len || ns_pl * params->hash_bytesize + ns_rl * params->hash_zk_bytesize > sig_len - cur - 41) return 0; } merkle_tree_membership_proof_deserialize(sig + cur, params, merkle_tree_membership_proofs[i]);
+patch: preon-verify-8
+why: One leaf randomness per position, as the prover writes it.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/merkle_tree.c
+count: 1
+find:     uint8_t *hash_digest = (uint8_t *)malloc(positions_len * hash_bytesize);
+replace:     if (!proof->_zk || proof->_randomness_hashes_length != positions_len) return 0; uint8_t *hash_digest = (uint8_t *)malloc(positions_len * hash_bytesize);
+patch: preon-verify-9
+why: No read past the proof. aux_it still counts, so a short proof fails the "entire proof" check below.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/merkle_tree.c
+count: 1
+find:                 left_hash = &proof->proof[(aux_it++) * hash_bytesize];
+replace:                 left_hash = aux_it < proof->proof_length ? &proof->proof[aux_it * hash_bytesize] : it_hash; aux_it++;
+patch: preon-verify-10
+why: (see preon-verify-9)
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/merkle_tree.c
+count: 1
+find:                     right_hash = &proof->proof[(aux_it++) * hash_bytesize];
+replace:                     right_hash = aux_it < proof->proof_length ? &proof->proof[aux_it * hash_bytesize] : it_hash; aux_it++;
+patch: preon-verify-11
+why: A rejected signature frees its buffers and does not print.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/merkle_tree.c
+count: 1
+find:         fprintf(stderr, "Validation did not consume the entire proof.\n");
+replace:         free(digest); free(new_position); free(cur_position); free(new_hash_digest); free(hash_message); free(hash_digest);
+patch: preon-verify-12
+why: One response per queried position, and the tree size the prover uses (prover.c), not the one the signature claims.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/aurora_inner.c
+count: 1
+find:         uint64_t **merkle_tree_leaf_columns = merkle_tree_leaf_responses_init(
+replace:         if (query_responses_count[mt] != unique_query_pos_len || merkle_tree_membership_proofs[mt]->_num_leaves != (mt < 2 ? params->codeword_domain.size : params->fri_domains[mt - 1].size) / cur_coset_size) { free(merkle_tree_pos); return 0; } uint64_t **merkle_tree_leaf_columns = merkle_tree_leaf_responses_init(
+patch: preon-verify-13
+why: (see preon-verify-3)
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/verify.c
+count: 1
+find:     assert(deserialize(prover_messages, mt_roots,
+replace:     size_t ns_used = (deserialize(prover_messages, mt_roots,
+patch: preon-verify-14
+why: (see preon-verify-3)
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/verify.c
+count: 1
+find:                        params) == sig_len);
+replace:                        params)); if (ns_used != sig_len) { for (size_t i = 0; i < merkle_trees_count; i++) { for (size_t j = 0; query_responses[i] && j < query_responses_count[i]; j++) free(query_responses[i][j]); free(query_responses[i]); merkle_tree_membership_proof_free(merkle_tree_membership_proofs[i]); free(mt_roots[i]); } free(query_responses_count); free(merkle_tree_membership_proofs); free(query_responses); free(mt_roots); free(prover_messages); return 0; }
+patch: preon-verify-15
+why: hash_state was never freed; this is its last use.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/verify.c
+count: 1
+find:     get_all_query_sets(query_sets, hash_state, params->fri_domains, params);
+replace:     get_all_query_sets(query_sets, hash_state, params->fri_domains, params); free(hash_state);
+patch: preon-verify-16
+why: Entries a rejected proof never reaches are NULL, so they can be freed.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/verify.c
+count: 1
+find:     size_t **unique_query_pos = (size_t **)malloc(params->fri_num_reductions * sizeof(size_t *));
+replace:     size_t **unique_query_pos = (size_t **)calloc(params->fri_num_reductions, sizeof(size_t *));
+patch: preon-verify-17
+why: (see preon-verify-1)
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/verify.c
+count: 1
+find:     if (!proof_is_valid)
+replace:     if (!proof_is_valid) { for (size_t i = 0; i < params->fri_num_reductions; i++) { free(query_pos[i]); free(unique_query_pos[i]); } free(query_pos); free(unique_query_pos); free(query_sets); free(verifier_messages); for (size_t i = 0; i < merkle_trees_count; i++) { for (size_t j = 0; query_responses[i] && j < query_responses_count[i]; j++) free(query_responses[i][j]); free(query_responses[i]); merkle_tree_membership_proof_free(merkle_tree_membership_proofs[i]); free(mt_roots[i]); } free(query_responses_count); free(merkle_tree_membership_proofs); free(query_responses); free(mt_roots); free(prover_messages); return 0; } if (0)
+patch: preon-verify-18
+why: Reject path: free the buffers of this round.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/fri_ldt.c
+count: 1
+find:                     reduction_decision = 0;
+replace:                     free(fi_on_si_coset); reduction_decision = 0;
+patch: preon-verify-19
+why: Reject path: free the buffers of this query set.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/fri_ldt.c
+count: 1
+find:             decision = 0;
+replace:             free(last_interpolation); free(si); free(last_poly_at_si); decision = 0;
+patch: preon-sign-free-transcript
+why: The signer never freed its transcript hash (LeakSanitizer, one hash per signature); this is its last use.
+file: upstream/Preon_submission/Reference_Implementation/Preon128/Preon128A/prover.c
+count: 1
+find:     get_all_query_positions(query_pos, hash_state, params->fri_domains, params);
+replace:     get_all_query_positions(query_pos, hash_state, params->fri_domains, params); free(hash_state);

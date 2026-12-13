@@ -114,6 +114,8 @@ def evidence_meta(a):
             e += " (%s)" % ev["vectors"]
         elif ev["evidence"] == "upstream-limited":
             e += ": %s" % ev["limit"]
+        elif "not_run" in ev:
+            e += ": the full check was not run, %s" % ev["not_run"]
         meta.append("evidence: %s" % e)
     tier = a.get("tier", "")
     meta.append("API: %s" % ("safe API" if tier in ("safe", "standard") else "root API"))

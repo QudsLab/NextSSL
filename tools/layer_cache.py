@@ -13,8 +13,7 @@ The records live in $NEXTSSL_RESULT_CACHE/layers (the result cache CI keeps per 
 variable `check` always fails and `record` does nothing, so a local run always runs every layer.
 
 The key is a SHA-256 over
-  * every file below the directories a build can read: algos/, algos_parked/, algos_untrusted/,
-    crates/, xtask/, fuzz/ (not its corpus, artifacts or target), third_party/, tools/ (except the
+  * every file below the directories a build can read: algos/, crates/, xtask/, fuzz/ (not its corpus, artifacts or target), third_party/, tools/ (except the
     CI and release scripts in CI_ONLY, which no build or test reads), docker/, .cargo/, and
     Cargo.toml, Cargo.lock, rust-toolchain.toml (path and content);
   * every environment variable tools/testrun.py keys on (CC*, CFLAGS*, CARGO_*, RUST*, NEXTSSL_*
@@ -34,7 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from testrun import without_release_version  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIRS = ['algos', 'algos_parked', 'algos_untrusted', 'crates', 'xtask', 'fuzz', 'third_party', 'tools',
+DIRS = ['algos', 'crates', 'xtask', 'fuzz', 'third_party', 'tools',
         'docker', '.cargo']
 FILES = ['Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml']
 SKIP_DIRS = {os.path.join('fuzz', d) for d in ('corpus', 'artifacts', 'target')} | {'target', '.git',
@@ -54,7 +53,11 @@ CI_ONLY = {'tools/' + f for f in ('ci_release.sh', 'release_info.py', 'release_p
                                   # generated files of the language bindings; their tests are in bindings.yml
                                   'bindings_langs.py',
                                   # writes README.md and docs/PLANNED.md
-                                  'readme_build.py', 'release_sizes.py',
+                                  'readme_build.py', 'release_sizes.py', 'readme_algos.py', 'evidence.py',
+                                  'algo_links.py', 'algo_index.py', 'source_tags.tsv', 'upstream_sources.py',
+                                  # packages and their generated files, and hand tools: no build or layer calls them
+                                  'bindings_abi.py', 'jsr_pkg.py', 'pypi_pkg.py', 'release_count.py',
+                                  'upstream_patch.py', 'progress_log.sh', 'ccheck.py',
                                   # keeps the runner's Rust version; the containers have their own
                                   'ci_rust_pin.sh',
                                   # rustc wrapper of the platform jobs: how rustc is started, not what it builds

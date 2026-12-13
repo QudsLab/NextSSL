@@ -2,10 +2,15 @@
 
 ## Fixed after 0.0.2 (in 0.0.3)
 
-Every sanitizer finding listed for 0.0.2 below is fixed. CI run 49026242161 ran the changed algorithms (smoke test and
-published vectors) with ASan, UBSan and LeakSanitizer: no finding. CI run 49028805317 repeated it for all 3395: no finding.
-Each change is a record in the crate's
-`upstream.patches`, with its reason, and is listed in `docs/UPSTREAM_CHANGES.md`. Results are unchanged for valid input.
+Every sanitizer finding listed for 0.0.2 below is fixed. CI run 49028805317 ran the library's test with ASan, UBSan and LeakSanitizer:
+no finding. That run leaves out the algorithms whose single check takes many minutes, so those were checked separately before this
+release. That found memory errors in 18 of them (three families), fixed here as well: verifying a damaged signature, or a correct
+signature with another message, could read or write outside a buffer. Each change is a record in the crate's `upstream.patches`, with
+its reason, and is listed in `docs/UPSTREAM_CHANGES.md`. Results are unchanged for valid input.
+
+Not checked with the sanitizers, because one run takes hours there: most XMSS, XMSS-MT, LMS and HSS sets with trees of height 15 and
+more. They use the same code as the smaller sets, which are checked. The 20 sets that are marked "pending" in the algorithm lists were
+not run at all.
 
 | Algorithm(s) | Was | Patch |
 |---|---|---|
@@ -20,6 +25,10 @@ Each change is a record in the crate's
 | julius, juliusv1draft | leak on a failed authentication | julius-free-on-reject |
 | laemsimon128/192/256v1 | leak on a failed authentication | laem-short-free-on-reject |
 | picnic2l1fs, picnic2l3fs, picnic2l5fs | leak on a rejected signature | picnic2-free-on-reject |
+| preon128a to preon256c (all nine) | the verifier trusted lengths inside the signature: read past the proof, possible crash; leaks | preon-verify-1 to -19, preon-sign-free-transcript |
+| less-1b/1i/1s/3b/3s/5b/5s-r1 | the verifier trusted column numbers in the signature: write past an array | less-verify-1 to -5 |
+| enhanced-pqsigrm-pqsigrm612-kpqc | read past a buffer in key generation; message length in the signature not checked; leaks; misaligned access | pqsigrm612-memory-1 to -9 |
+| enhanced-pqsigrm-pqsigrm613 | one byte written past a buffer when signing; message length in the signature not checked; leaks; misaligned access | pqsigrm613-memory-1 to -8 |
 
 `shamir` used the crate `sharks` 0.5.0, whose random coefficients were never 0 (GHSA-jp37-5qhw-mffw): someone who holds one
 share less than the threshold could rule out one value per secret byte each time the same secret was split again. It now

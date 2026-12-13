@@ -856,7 +856,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="eccsi"></a>
 ## eccsi
 
-evidence: pending · API: root API · license: GPL-3.0-or-later · standards: RFC 6507 ECCSI
+evidence: self-tested · API: root API · license: GPL-3.0-or-later · standards: RFC 6507 ECCSI
 
 - Code: [algos/sign/eccsi/eccsi](../../algos/sign/eccsi/eccsi)
 - Source: <https://github.com/wolfSSL/wolfssl/tree/85e32e6f7cfbb7bd21943b4be3bc77882a065c27>
@@ -1551,7 +1551,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="fibs"></a>
 ## fibs
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: upstream limited: the published key generation never ends (its hash overruns its own key buffer); only sizes and rejected input are checked · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/fibs/fibs](../../algos/sign/fibs/fibs)
 - Source: <https://github.com/kpqclib/kpqclib/tree/c702522b5c8387af52fc143b84e5cfe61ddfd2ad> <https://github.com/microsoft/PQCrypto-SIDH>
@@ -1689,7 +1689,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="gravitysphincsl"></a>
 ## gravitysphincsl
 
-evidence: pending · API: root API · license: Apache-2.0 / CC0-1.0 / MIT per file
+evidence: self-tested · API: root API · license: Apache-2.0 / CC0-1.0 / MIT per file
 
 - Code: [algos/sign/gravitysphincs/gravitysphincsl](../../algos/sign/gravitysphincs/gravitysphincsl)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1697,7 +1697,7 @@ evidence: pending · API: root API · license: Apache-2.0 / CC0-1.0 / MIT per fi
 <a id="gravitysphincsm"></a>
 ## gravitysphincsm
 
-evidence: pending · API: root API · license: Apache-2.0 / CC0-1.0 / MIT per file
+evidence: self-tested · API: root API · license: Apache-2.0 / CC0-1.0 / MIT per file
 
 - Code: [algos/sign/gravitysphincs/gravitysphincsm](../../algos/sign/gravitysphincs/gravitysphincsm)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1729,7 +1729,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="gui-448"></a>
 ## gui-448
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/gui/gui-448](../../algos/sign/gui/gui-448)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Gui.zip>
@@ -1859,7 +1859,7 @@ evidence: self-tested · API: root API · license: Apache-2.0 · standards: RFC 
 <a id="hss-sha256-h15-h15-w8"></a>
 ## hss-sha256-h15-h15-w8
 
-evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
 
 - Code: [algos/sign/hss/hss-sha256-h15-h15-w8](../../algos/sign/hss/hss-sha256-h15-h15-w8)
 - Source: <https://crates.io/crates/hbs-lms/0.2.0-alpha.1>
@@ -1887,7 +1887,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="kaz-sign"></a>
 ## kaz-sign
 
-evidence: pending · API: root API · license: LicenseRef-Public-Domain AND LicenseRef-GPL-unspecified AND LicenseRef-LGPL-unspecified
+evidence: self-tested · API: root API · license: LicenseRef-Public-Domain AND LicenseRef-GPL-unspecified AND LicenseRef-LGPL-unspecified
 
 - Code: [algos/sign/kaz-sign/kaz-sign](../../algos/sign/kaz-sign/kaz-sign)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/KAZ-SIGN.zip> <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/KAZ-SIGN.zip#sha256=4e96e6189ae90ebd765390f10f80fc27a473edfb7b0aebeef518708e7acddfd3>
@@ -1999,7 +1999,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="less-5b-r1"></a>
 ## less-5b-r1
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/less/less-5b-r1](../../algos/sign/less/less-5b-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/LESS-submission.zip>
@@ -2007,7 +2007,7 @@ evidence: pending · API: root API · license: NOASSERTION
 <a id="less-5s-r1"></a>
 ## less-5s-r1
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/less/less-5s-r1](../../algos/sign/less/less-5s-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/LESS-submission.zip>
@@ -2828,7 +2828,7 @@ evidence: self-tested · API: root API · license: Apache-2.0 · standards: RFC 
 <a id="lms-sha256-h20-w1"></a>
 ## lms-sha256-h20-w1
 
-evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
 
 - Code: [algos/sign/lms/lms-sha256-h20-w1](../../algos/sign/lms/lms-sha256-h20-w1)
 - Source: <https://crates.io/crates/hbs-lms/0.2.0-alpha.1>
@@ -2838,7 +2838,7 @@ evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554
 <a id="lms-sha256-h20-w2"></a>
 ## lms-sha256-h20-w2
 
-evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
 
 - Code: [algos/sign/lms/lms-sha256-h20-w2](../../algos/sign/lms/lms-sha256-h20-w2)
 - Source: <https://crates.io/crates/hbs-lms/0.2.0-alpha.1>
@@ -2848,7 +2848,7 @@ evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554
 <a id="lms-sha256-h20-w4"></a>
 ## lms-sha256-h20-w4
 
-evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
 
 - Code: [algos/sign/lms/lms-sha256-h20-w4](../../algos/sign/lms/lms-sha256-h20-w4)
 - Source: <https://crates.io/crates/hbs-lms/0.2.0-alpha.1>
@@ -2858,7 +2858,7 @@ evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554
 <a id="lms-sha256-h20-w8"></a>
 ## lms-sha256-h20-w8
 
-evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
 
 - Code: [algos/sign/lms/lms-sha256-h20-w8](../../algos/sign/lms/lms-sha256-h20-w8)
 - Source: <https://crates.io/crates/hbs-lms/0.2.0-alpha.1>
@@ -2868,7 +2868,7 @@ evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554
 <a id="lms-sha256-h25-w1"></a>
 ## lms-sha256-h25-w1
 
-evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
 
 - Code: [algos/sign/lms/lms-sha256-h25-w1](../../algos/sign/lms/lms-sha256-h25-w1)
 - Source: <https://crates.io/crates/hbs-lms/0.2.0-alpha.1>
@@ -2878,7 +2878,7 @@ evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554
 <a id="lms-sha256-h25-w2"></a>
 ## lms-sha256-h25-w2
 
-evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
 
 - Code: [algos/sign/lms/lms-sha256-h25-w2](../../algos/sign/lms/lms-sha256-h25-w2)
 - Source: <https://crates.io/crates/hbs-lms/0.2.0-alpha.1>
@@ -2888,7 +2888,7 @@ evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554
 <a id="lms-sha256-h25-w4"></a>
 ## lms-sha256-h25-w4
 
-evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
 
 - Code: [algos/sign/lms/lms-sha256-h25-w4](../../algos/sign/lms/lms-sha256-h25-w4)
 - Source: <https://crates.io/crates/hbs-lms/0.2.0-alpha.1>
@@ -2898,7 +2898,7 @@ evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554
 <a id="lms-sha256-h25-w8"></a>
 ## lms-sha256-h25-w8
 
-evidence: pending · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: Apache-2.0 · standards: RFC 8554; NIST SP 800-208
 
 - Code: [algos/sign/lms/lms-sha256-h25-w8](../../algos/sign/lms/lms-sha256-h25-w8)
 - Source: <https://crates.io/crates/hbs-lms/0.2.0-alpha.1>
@@ -4888,7 +4888,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="pqntrusign-gaussian-1024"></a>
 ## pqntrusign-gaussian-1024
 
-evidence: upstream limited: the published verification rejects the scheme's own signatures · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/pqntrusign/pqntrusign-gaussian-1024](../../algos/sign/pqntrusign/pqntrusign-gaussian-1024)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/pqNTRUSign.zip>
@@ -4896,7 +4896,7 @@ evidence: upstream limited: the published verification rejects the scheme's own 
 <a id="pqntrusign-uniform-1024"></a>
 ## pqntrusign-uniform-1024
 
-evidence: upstream limited: the published verification rejects the scheme's own signatures · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/pqntrusign/pqntrusign-uniform-1024](../../algos/sign/pqntrusign/pqntrusign-uniform-1024)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/pqNTRUSign.zip>
@@ -4928,7 +4928,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="preon128c"></a>
 ## preon128c
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/preon/preon128c](../../algos/sign/preon/preon128c)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Preon-submission-noKAT.zip>
@@ -4936,7 +4936,7 @@ evidence: pending · API: root API · license: NOASSERTION
 <a id="preon192a"></a>
 ## preon192a
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/preon/preon192a](../../algos/sign/preon/preon192a)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Preon-submission-noKAT.zip>
@@ -4944,7 +4944,7 @@ evidence: pending · API: root API · license: NOASSERTION
 <a id="preon192b"></a>
 ## preon192b
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/preon/preon192b](../../algos/sign/preon/preon192b)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Preon-submission-noKAT.zip>
@@ -4952,7 +4952,7 @@ evidence: pending · API: root API · license: NOASSERTION
 <a id="preon192c"></a>
 ## preon192c
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/preon/preon192c](../../algos/sign/preon/preon192c)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Preon-submission-noKAT.zip>
@@ -4960,7 +4960,7 @@ evidence: pending · API: root API · license: NOASSERTION
 <a id="preon256a"></a>
 ## preon256a
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/preon/preon256a](../../algos/sign/preon/preon256a)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Preon-submission-noKAT.zip>
@@ -4968,7 +4968,7 @@ evidence: pending · API: root API · license: NOASSERTION
 <a id="preon256b"></a>
 ## preon256b
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/preon/preon256b](../../algos/sign/preon/preon256b)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Preon-submission-noKAT.zip>
@@ -4976,7 +4976,7 @@ evidence: pending · API: root API · license: NOASSERTION
 <a id="preon256c"></a>
 ## preon256c
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/preon/preon256c](../../algos/sign/preon/preon256c)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Preon-submission-noKAT.zip>
@@ -7965,7 +7965,7 @@ evidence: self-tested · API: root API · license: CC0-1.0 · standards: RFC 839
 <a id="xmss-sha2-16-512"></a>
 ## xmss-sha2-16-512
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: self-tested · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmss/xmss-sha2-16-512](../../algos/sign/xmss/xmss-sha2-16-512)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>
@@ -8028,7 +8028,7 @@ evidence: self-tested · API: root API · license: CC0-1.0 · standards: RFC 839
 <a id="xmss-shake-16-512"></a>
 ## xmss-shake-16-512
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: self-tested · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmss/xmss-shake-16-512](../../algos/sign/xmss/xmss-shake-16-512)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>
@@ -8037,7 +8037,7 @@ evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; N
 <a id="xmss-shake-20-256"></a>
 ## xmss-shake-20-256
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmss/xmss-shake-20-256](../../algos/sign/xmss/xmss-shake-20-256)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>
@@ -8091,7 +8091,7 @@ evidence: self-tested · API: root API · license: CC0-1.0 · standards: RFC 839
 <a id="xmss-shake256-20-192"></a>
 ## xmss-shake256-20-192
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmss/xmss-shake256-20-192](../../algos/sign/xmss/xmss-shake256-20-192)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>
@@ -8100,7 +8100,7 @@ evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; N
 <a id="xmss-shake256-20-256"></a>
 ## xmss-shake256-20-256
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmss/xmss-shake256-20-256](../../algos/sign/xmss/xmss-shake256-20-256)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>
@@ -8163,7 +8163,7 @@ evidence: self-tested · API: root API · license: CC0-1.0 · standards: RFC 839
 <a id="xmssmt-sha2-40-2-192"></a>
 ## xmssmt-sha2-40-2-192
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmssmt/xmssmt-sha2-40-2-192](../../algos/sign/xmssmt/xmssmt-sha2-40-2-192)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>
@@ -8172,7 +8172,7 @@ evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; N
 <a id="xmssmt-sha2-40-2-256"></a>
 ## xmssmt-sha2-40-2-256
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmssmt/xmssmt-sha2-40-2-256](../../algos/sign/xmssmt/xmssmt-sha2-40-2-256)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>
@@ -8181,7 +8181,7 @@ evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; N
 <a id="xmssmt-sha2-40-2-512"></a>
 ## xmssmt-sha2-40-2-512
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmssmt/xmssmt-sha2-40-2-512](../../algos/sign/xmssmt/xmssmt-sha2-40-2-512)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>
@@ -8433,7 +8433,7 @@ evidence: self-tested · API: root API · license: CC0-1.0 · standards: RFC 839
 <a id="xmssmt-shake-60-3-256"></a>
 ## xmssmt-shake-60-3-256
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmssmt/xmssmt-shake-60-3-256](../../algos/sign/xmssmt/xmssmt-shake-60-3-256)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>
@@ -8505,7 +8505,7 @@ evidence: self-tested · API: root API · license: CC0-1.0 · standards: RFC 839
 <a id="xmssmt-shake256-40-2-192"></a>
 ## xmssmt-shake256-40-2-192
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmssmt/xmssmt-shake256-40-2-192](../../algos/sign/xmssmt/xmssmt-shake256-40-2-192)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>
@@ -8514,7 +8514,7 @@ evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; N
 <a id="xmssmt-shake256-40-2-256"></a>
 ## xmssmt-shake256-40-2-256
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmssmt/xmssmt-shake256-40-2-256](../../algos/sign/xmssmt/xmssmt-shake256-40-2-256)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>
@@ -8577,7 +8577,7 @@ evidence: self-tested · API: root API · license: CC0-1.0 · standards: RFC 839
 <a id="xmssmt-shake256-60-3-192"></a>
 ## xmssmt-shake256-60-3-192
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmssmt/xmssmt-shake256-60-3-192](../../algos/sign/xmssmt/xmssmt-shake256-60-3-192)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>
@@ -8586,7 +8586,7 @@ evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; N
 <a id="xmssmt-shake256-60-3-256"></a>
 ## xmssmt-shake256-60-3-256
 
-evidence: pending · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
+evidence: pending: the full check was not run, key generation takes longer than a CI job may · API: root API · license: CC0-1.0 · standards: RFC 8391; NIST SP 800-208
 
 - Code: [algos/sign/xmssmt/xmssmt-shake256-60-3-256](../../algos/sign/xmssmt/xmssmt-shake256-60-3-256)
 - Source: <https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6>

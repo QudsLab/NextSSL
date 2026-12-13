@@ -14,7 +14,7 @@ Evidence (one per algorithm):
   kat              published test vectors are replayed and the smoke test passes
   self-tested      no published vectors exist for it; the smoke test passes
   upstream-limited the upstream code is incomplete (see `limit`); kept as published, the smoke test checks the rest
-  pending          not (yet) passing the smoke test in the latest run
+  pending          the full check was not run (`not_run` says why); sizes and rejected input are checked
 
 `tier` is not evidence: it decides API access (safe/standard: safe API; others: root API only) and records the
 security status (broken, legacy, research). Pages show both separately.
@@ -34,6 +34,13 @@ LIMITS = {
     "DATASET_OPTIONAL": "encryption needs a precomputed dataset; the upstream generator is included, the dataset is not shipped",
     "UPSTREAM_NO_DECRYPT": "the published decryption is incomplete and never authenticates",
     "UPSTREAM_NO_VERIFY": "the published verification rejects the scheme's own signatures",
+    "UPSTREAM_NEVER_ENDS": "the published key generation never ends (its hash overruns its own key buffer); only sizes and rejected input are checked",
+}
+# kat.rs list -> why the full check (key generation, use, tamper rejection) of a pending algorithm was not run
+NOT_RUN = {
+    "SMOKE_TOO_SLOW": "key generation takes longer than a CI job may",
+    "DEEP": "key generation takes longer than a CI job may",
+    "HUGE_MEMORY": "signing needs more than 13 GB of memory",
 }
 LABEL = {"kat": "KAT verified", "self-tested": "self-tested", "upstream-limited": "upstream limited", "pending": "pending"}
 
@@ -42,11 +49,11 @@ def api(tier):
     return "safe API" if tier in ("safe", "standard") else "root API only"
 
 
-def limits():
+def limits(lists=LIMITS):
     src = open(KAT_RS, encoding="utf-8").read()
     out = {}
-    for name, why in LIMITS.items():
-        m = re.search(r"const %s: &\[&str\] = &\[(.*?)\];" % name, src, re.S)
+    for name, why in lists.items():
+        m = re.search(r"const %s: &\[&str\] =\s*&\[(.*?)\];" % name, src, re.S)
         if not m:
             sys.exit("kat.rs has no list %s" % name)
         for i in re.findall(r'"([^"]+)"', m.group(1)):
@@ -56,7 +63,7 @@ def limits():
 
 def build(smoke):
     gen = json.load(open(os.path.join(ROOT, "docs", "algo.generated.json"), encoding="utf-8"))["algorithms"]
-    lim = limits()
+    lim, slow = limits(), limits(NOT_RUN)
     res = {}
     for a in gen:
         i = a["id"]
@@ -71,6 +78,8 @@ def build(smoke):
         e = {"evidence": ev, "vectors": src, "api": api(a.get("tier", "")), "tier": a.get("tier", "")}
         if i in lim:
             e["limit"] = lim[i]
+        if ev == "pending" and i in slow:
+            e["not_run"] = slow[i]
         res[i] = e
     return res
 

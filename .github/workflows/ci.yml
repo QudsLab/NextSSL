@@ -19,7 +19,7 @@ on:
         required: false
         default: 'no'
       only:
-        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "npm" runs only job npm-check (a test version on npm, nothing is built); "packages" publishes the language packages of the released version that are still missing on their registry. Empty runs everything. Not with publish.'
+        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "packages" publishes the language packages of the released version that are still missing on their registry. Empty runs everything. Not with publish.'
         required: false
         default: ''
 
@@ -85,9 +85,8 @@ env:
 
 jobs:
   guard:
-    # only = "npm" or "packages" runs publish jobs alone: without guard every build job is skipped, and no cache is
-    # touched.
-    if: ${{ github.event.inputs.only != 'npm' && github.event.inputs.only != 'packages' }}
+    # only = "packages" runs publish jobs alone: without guard every build job is skipped, and no cache is touched.
+    if: ${{ github.event.inputs.only != 'packages' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -383,7 +382,7 @@ jobs:
             W="-v $(command -v sccache):/usr/local/bin/sccache:ro -e RUSTC_WRAPPER=/usr/local/bin/sccache"
             W="$W -v $RUNNER_TEMP/sccache:/sccache -e SCCACHE_DIR=/sccache -e SCCACHE_CACHE_SIZE=4G -e SCCACHE_IDLE_TIMEOUT=0"
           fi
-          SRC="-v $PWD:/src --tmpfs /src/algos_parked --tmpfs /src/algos_untrusted --tmpfs /src/.git"
+          SRC="-v $PWD:/src --tmpfs /src/algos_parked --tmpfs /src/.git"
           python3 tools/ci_test_report.py --out test-report -- \
             docker run --rm -w /src -e CARGO_TARGET_DIR=/tmp/target $SRC \
             -v "$PWD/test-report:/report" -e NEXTSSL_REPORT_DIR=/report $W \
@@ -627,7 +626,7 @@ jobs:
             WRAP="-v $(command -v sccache):/usr/local/bin/sccache:ro -e RUSTC_WRAPPER=/usr/local/bin/sccache"
             WRAP="$WRAP -v $RUNNER_TEMP/sccache:/sccache -e SCCACHE_DIR=/sccache -e SCCACHE_CACHE_SIZE=12G -e SCCACHE_IDLE_TIMEOUT=0"
           fi
-          SRC="-v $PWD:/src --tmpfs /src/algos_parked --tmpfs /src/algos_untrusted --tmpfs /src/.git"
+          SRC="-v $PWD:/src --tmpfs /src/algos_parked --tmpfs /src/.git"
           docker run --rm --name nsl-run -w /src -e CARGO_TARGET_DIR=/tmp/target $SRC \
             -v "$RUNNER_TEMP/ccache:/ccache" -e NEXTSSL_C_CACHE=/ccache \
             -v "$RUNNER_TEMP/target:/tmp/target" $WRAP \
@@ -916,9 +915,7 @@ jobs:
         working-directory: jsr-out
         run: npx --yes jsr publish --allow-dirty
 
-  # npm `nextssl`: the same files as the JSR package. npm trusted publishing (OIDC) can only be set on a package
-  # that exists, so the first version was published by hand (docs/REGISTRY_SETUP.md); until then this job
-  # fails, so a green job always means the version is on npm.
+  # npm `nextssl`: the same files as the JSR package.
   publish-npm:
     name: publish / npm
     needs: [guard, release]
@@ -943,38 +940,8 @@ jobs:
         run: |
           python3 tools/jsr_pkg.py dist npm-out
           ver=$(python3 tools/release_info.py version)
-          if ! npm view nextssl version > /dev/null 2>&1; then
-            echo "::error::nextssl $ver was NOT published on npm: the package does not exist yet, its first version needs the owner's login (docs/REGISTRY_SETUP.md)"; exit 1
-          fi
           if npm view "nextssl@$ver" version > /dev/null 2>&1; then echo "nextssl@$ver is on npm already"; exit 0; fi
           cd npm-out && npm publish --provenance --access public
-
-  # Proves npm trusted publishing without a release (started by hand on main with only = "npm"): the files of the
-  # newest npm version are published again as <version>-ci.<n> under the tag `next`, so `npm install nextssl` does
-  # not change. npm asks for such a publish within two days after the trusted publisher is saved.
-  npm-check:
-    name: publish / npm check
-    if: github.event_name == 'workflow_dispatch' && github.event.inputs.only == 'npm' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment: release
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
-      - name: Publish a test version under the tag next
-        run: |
-          base=$(npm view nextssl dist-tags.latest)
-          n=$(npm view nextssl versions --json | jq --arg p "$base-ci." '[.[] | select(startswith($p))] | length + 1')
-          npm pack "nextssl@$base" --silent
-          tar -xzf "nextssl-$base.tgz"
-          cd package
-          npm pkg set "version=$base-ci.$n"
-          npm publish --provenance --access public --tag next
 
   # Go module github.com/QudsLab/NextSSL/bindings/go: a module in a subdirectory is versioned by the tag
   # bindings/go/v<version>; the proxy is asked once so `go get` finds it at once.

@@ -127,7 +127,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ding-key-exchange-r1"></a>
 ## ding-key-exchange-r1
 
-evidence: pending · API: root API · security: broken (do not use for security) · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: self-tested · API: root API · security: broken (do not use for security) · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/ding/ding-key-exchange-r1](../../algos/kem/ding/ding-key-exchange-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Ding_LWE_Key_Exchange.zip>
@@ -527,7 +527,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="hqc-rmrs-128"></a>
 ## hqc-rmrs-128
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/hqc/hqc-rmrs-128](../../algos/kem/hqc/hqc-rmrs-128)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -535,7 +535,7 @@ evidence: pending · API: root API · license: NOASSERTION
 <a id="hqc-rmrs-192"></a>
 ## hqc-rmrs-192
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/hqc/hqc-rmrs-192](../../algos/kem/hqc/hqc-rmrs-192)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -543,7 +543,7 @@ evidence: pending · API: root API · license: NOASSERTION
 <a id="hqc-rmrs-256"></a>
 ## hqc-rmrs-256
 
-evidence: pending · API: root API · license: NOASSERTION
+evidence: self-tested · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/hqc/hqc-rmrs-256](../../algos/kem/hqc/hqc-rmrs-256)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1181,7 +1181,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="locker-iii-r1"></a>
 ## locker-iii-r1
 
-evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-iii-r1](../../algos/kem/locker/locker-iii-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1197,7 +1197,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="locker-ix-r1"></a>
 ## locker-ix-r1
 
-evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-ix-r1](../../algos/kem/locker/locker-ix-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1205,7 +1205,7 @@ evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later
 <a id="locker-v-r1"></a>
 ## locker-v-r1
 
-evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-v-r1](../../algos/kem/locker/locker-v-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1213,7 +1213,7 @@ evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later
 <a id="locker-vi-r1"></a>
 ## locker-vi-r1
 
-evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-vi-r1](../../algos/kem/locker/locker-vi-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1841,7 +1841,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ouroboros-r-128-r1"></a>
 ## ouroboros-r-128-r1
 
-evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/ouroboros-r/ouroboros-r-128-r1](../../algos/kem/ouroboros-r/ouroboros-r-128-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Ouroboros_R.zip>
@@ -1849,7 +1849,7 @@ evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later
 <a id="ouroboros-r-192-r1"></a>
 ## ouroboros-r-192-r1
 
-evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/ouroboros-r/ouroboros-r-192-r1](../../algos/kem/ouroboros-r/ouroboros-r-192-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Ouroboros_R.zip>
@@ -1857,7 +1857,7 @@ evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later
 <a id="ouroboros-r-256-r1"></a>
 ## ouroboros-r-256-r1
 
-evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/ouroboros-r/ouroboros-r-256-r1](../../algos/kem/ouroboros-r/ouroboros-r-256-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Ouroboros_R.zip>
@@ -2120,7 +2120,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="rollo-iii-128"></a>
 ## rollo-iii-128
 
-evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
+evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
 
 - Code: [algos/kem/rollo/rollo-iii-128](../../algos/kem/rollo/rollo-iii-128)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/ROLLO-Round2.zip>
@@ -2128,7 +2128,7 @@ evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later
 <a id="rollo-iii-192"></a>
 ## rollo-iii-192
 
-evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
+evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
 
 - Code: [algos/kem/rollo/rollo-iii-192](../../algos/kem/rollo/rollo-iii-192)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/ROLLO-Round2.zip>
@@ -2136,7 +2136,7 @@ evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later
 <a id="rollo-iii-256"></a>
 ## rollo-iii-256
 
-evidence: pending · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
+evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
 
 - Code: [algos/kem/rollo/rollo-iii-256](../../algos/kem/rollo/rollo-iii-256)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/ROLLO-Round2.zip>

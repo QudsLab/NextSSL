@@ -1,10 +1,10 @@
 {
  "generated_by": "tools/evidence.py",
  "counts": {
-  "kat": 935,
-  "pending": 53,
-  "self-tested": 2402,
-  "upstream-limited": 5
+  "kat": 938,
+  "pending": 20,
+  "self-tested": 2433,
+  "upstream-limited": 4
  },
  "algorithms": {
   "128-eea3": {
@@ -1094,8 +1094,8 @@
    "tier": "standard"
   },
   "aria-128-gcm": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4076,7 +4076,7 @@
    "tier": "unverified"
   },
   "ding-key-exchange-r1": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "broken"
@@ -4274,7 +4274,7 @@
    "tier": "unverified"
   },
   "eccsi": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -5588,10 +5588,11 @@
    "tier": "unverified"
   },
   "fibs": {
-   "evidence": "pending",
+   "evidence": "upstream-limited",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "limit": "the published key generation never ends (its hash overruns its own key buffer); only sizes and rejected input are checked"
   },
   "fire-saber-r1": {
    "evidence": "kat",
@@ -6302,13 +6303,13 @@
    "tier": "unverified"
   },
   "gravitysphincsl": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "gravitysphincsm": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -6417,7 +6418,7 @@
    "tier": "unverified"
   },
   "gui-448": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -7131,19 +7132,19 @@
    "tier": "unverified"
   },
   "hqc-rmrs-128": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "hqc-rmrs-192": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "hqc-rmrs-256": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -7236,7 +7237,8 @@
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "hss-sha256-h5-h5-w4": {
    "evidence": "self-tested",
@@ -7781,7 +7783,7 @@
    "tier": "unverified"
   },
   "kaz-sign": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -8987,13 +8989,13 @@
    "tier": "unverified"
   },
   "less-5b-r1": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "less-5s-r1": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -9752,49 +9754,57 @@
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "lms-sha256-h20-w2": {
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "lms-sha256-h20-w4": {
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "lms-sha256-h20-w8": {
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "lms-sha256-h25-w1": {
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "lms-sha256-h25-w2": {
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "lms-sha256-h25-w4": {
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "lms-sha256-h25-w8": {
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "lms-sha256-h5-w1": {
    "evidence": "self-tested",
@@ -9923,7 +9933,7 @@
    "tier": "unverified"
   },
   "locker-iii-r1": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -9935,19 +9945,19 @@
    "tier": "unverified"
   },
   "locker-ix-r1": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "locker-v-r1": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "locker-vi-r1": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -12437,13 +12447,13 @@
    "tier": "unverified"
   },
   "opaque-p384-sha384": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "opaque-p521-sha512": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -12539,19 +12549,19 @@
    "tier": "safe"
   },
   "ouroboros-r-128-r1": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "ouroboros-r-192-r1": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "ouroboros-r-256-r1": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -13349,18 +13359,16 @@
    "tier": "unverified"
   },
   "pqntrusign-gaussian-1024": {
-   "evidence": "upstream-limited",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified",
-   "limit": "the published verification rejects the scheme's own signatures"
+   "tier": "unverified"
   },
   "pqntrusign-uniform-1024": {
-   "evidence": "upstream-limited",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified",
-   "limit": "the published verification rejects the scheme's own signatures"
+   "tier": "unverified"
   },
   "pqrsa15enc": {
    "evidence": "self-tested",
@@ -13417,43 +13425,43 @@
    "tier": "unverified"
   },
   "preon128c": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "preon192a": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "preon192b": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "preon192c": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "preon256a": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "preon256b": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "preon256c": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -14863,19 +14871,19 @@
    "tier": "unverified"
   },
   "rollo-iii-128": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "rollo-iii-192": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
   },
   "rollo-iii-256": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -16921,14 +16929,14 @@
    "tier": "standard"
   },
   "sm4-ccm": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sm4-gcm": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -19687,7 +19695,7 @@
    "tier": "unverified"
   },
   "xmss-sha2-16-512": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -19729,7 +19737,7 @@
    "tier": "unverified"
   },
   "xmss-shake-16-512": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "unverified"
@@ -19738,7 +19746,8 @@
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "xmss-shake-20-512": {
    "evidence": "self-tested",
@@ -19774,13 +19783,15 @@
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "xmss-shake256-20-256": {
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "xmssmt-sha2-20-2-192": {
    "evidence": "self-tested",
@@ -19822,19 +19833,22 @@
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "xmssmt-sha2-40-2-256": {
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "xmssmt-sha2-40-2-512": {
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "xmssmt-sha2-40-4-192": {
    "evidence": "self-tested",
@@ -20002,7 +20016,8 @@
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "xmssmt-shake-60-3-512": {
    "evidence": "self-tested",
@@ -20050,13 +20065,15 @@
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "xmssmt-shake256-40-2-256": {
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "xmssmt-shake256-40-4-192": {
    "evidence": "self-tested",
@@ -20098,13 +20115,15 @@
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "xmssmt-shake256-60-3-256": {
    "evidence": "pending",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "unverified"
+   "tier": "unverified",
+   "not_run": "key generation takes longer than a CI job may"
   },
   "xmssmt-shake256-60-6-192": {
    "evidence": "self-tested",

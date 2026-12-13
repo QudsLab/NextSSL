@@ -13,7 +13,7 @@ TinySSL = Tiny Super Secure Layer (owner decision 2026-12-10).
 |---|---|---|---|---|
 | JSR | GitHub login (Ahmad Yousuf) | scope `@qudslab`: `nextssl`, `commonssl`, `tinyssl` created, descriptions set | OIDC, linked to QudsLab/NextSSL | ready, no secret needed |
 | Maven Central | 0xahmadyousuf (Sonatype) | namespace `io.github.qudslab` **verified** | user token + signing key (secrets), job publish-maven | 0.0.2 published 2026-12-12 through the website (signed bundle, key 973F258C53F757BFC3095D3222616042A8DF61AD, private part not kept); later releases from CI need the secrets |
-| npm | user `qudslab` | `nextssl` (unscoped, free) | first version by hand (web login), then OIDC (job publish-npm) | 0.0.2 published by hand 2026-12-12; trusted publisher (QudsLab/NextSSL, ci.yml, env `release`) works: 0.0.2-ci.1 (tag `next`) published from CI 2026-12-12 (run 48973858190) |
+| npm | user `qudslab` | `nextssl` (unscoped, free) | first version by hand (web login), then OIDC (job publish-npm) | 0.0.2 published by hand 2026-12-12; trusted publisher (QudsLab/NextSSL, ci.yml, env `release`): tested with the version 0.0.2-ci.1 (tag `next`) on 2026-12-12; later releases are automatic |
 | PyPI | QudsLab | `nextssl`, `commonssl`, `tinyssl` (0.0.0.dev1, ours) | OIDC: QudsLab/NextSSL, ci.yml, env `release` | ready, no secret needed |
 | Packagist | 0xAhmadYousuf | `qudslab/nextssl` (free) | from the mirror repo QudsLab/nextssl-php (bindings/php), tag per release; workflow `sync` of the mirror copies the newest release once a day (no Packagist hook yet: without one Packagist crawls only now and then) | 0.0.2 submitted 2026-12-12 |
 | Go | none needed | `github.com/QudsLab/NextSSL/bindings/go` | tag `bindings/go/v<version>` (job publish-go) | automatic |
@@ -54,5 +54,5 @@ A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace;
   `.github/workflows/bindings.yml` on Linux, Windows and macOS.
 - Ruby, Java, Rust, Dart, Elixir (Linux, macOS) and Lua: written and tested against 0.0.2 (bindings.yml run
   48978147395, every language on every system). All of them and .NET are published and were installed from their registries in
-  CI (runs 48983216973, 48983725084, 48993009736, 48994308294, 49013733997 and 49014583284). A registry that is switched on later gets the
+  CI. A registry that is switched on later gets the
   released version without a new release: run ci.yml on main with `only` = `packages`.

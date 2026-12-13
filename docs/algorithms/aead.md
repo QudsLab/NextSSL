@@ -726,7 +726,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aria-128-gcm"></a>
 ## aria-128-gcm
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: RFC 5794 (ARIA); RFC 6209 (ARIA-GCM in TLS); NIST SP 800-38D (GCM mode)
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT OR Apache-2.0 · standards: RFC 5794 (ARIA); RFC 6209 (ARIA-GCM in TLS); NIST SP 800-38D (GCM mode)
 
 - Code: [algos/aead/aria-gcm/aria-128-gcm](../../algos/aead/aria-gcm/aria-128-gcm)
 - Source: <https://crates.io/crates/aes-gcm/0.11.1>
@@ -4578,22 +4578,24 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sm4-ccm"></a>
 ## sm4-ccm
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: RFC 8998; GB/T 32907-2016 (SM4); NIST SP 800-38C (CCM mode)
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT OR Apache-2.0 · standards: RFC 8998; GB/T 32907-2016 (SM4); NIST SP 800-38C (CCM mode)
 
 - Code: [algos/aead/sm4-ccm/sm4-ccm](../../algos/aead/sm4-ccm/sm4-ccm)
 - Source: <https://crates.io/crates/ccm/0.6.1>
 - Documentation: <https://docs.rs/ccm/0.6.1>
 - Standards: <https://www.rfc-editor.org/rfc/rfc8998>
+- Test vectors: <https://www.rfc-editor.org/rfc/rfc8998.txt>
 
 <a id="sm4-gcm"></a>
 ## sm4-gcm
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: RFC 8998; GB/T 32907-2016 (SM4); NIST SP 800-38D (GCM mode)
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT OR Apache-2.0 · standards: RFC 8998; GB/T 32907-2016 (SM4); NIST SP 800-38D (GCM mode)
 
 - Code: [algos/aead/sm4-gcm/sm4-gcm](../../algos/aead/sm4-gcm/sm4-gcm)
 - Source: <https://crates.io/crates/aes-gcm/0.11.1>
 - Documentation: <https://docs.rs/aes-gcm/0.11.1>
 - Standards: <https://www.rfc-editor.org/rfc/rfc8998>
+- Test vectors: <https://www.rfc-editor.org/rfc/rfc8998.txt>
 
 <a id="sneiken128"></a>
 ## sneiken128
