@@ -22,6 +22,7 @@ TinySSL = Tiny Super Secure Layer (owner decision 2026-12-10).
 | LuaRocks | 0xAhmadYousuf | `nextssl` (free) | API key (secret), job publish-luarocks | 0.0.2 published 2026-12-12 and 0.0.3 published 2026-12-13, both through the website; the secret exists since 2026-12-13 and every publish run checks it, so the next release comes from CI |
 | crates.io | 0xAhmadYousuf | `nextssl` | OIDC trusted publisher (`QudsLab/NextSSL`, `ci.yml`, environment `release`), job publish-crates | 0.0.2 published 2026-12-12 from CI (run 48994206300, with a token that is deleted since; the package loads the prebuilt library, not the source crates). 0.0.3 published without a token (run 49044188359) |
 | NuGet | QudsLab | `NextSSL` | OIDC trusted-publishing policy for NextSSL*, CommonSSL*, TinySSL* (`ci.yml`, environment `release`), repo variable `NUGET_USER`, job publish-nuget | 0.0.2 published 2026-12-12 from CI (run 49013871562), 0.0.3 (run 49044188359) |
+| apt | none (files of the GitHub release) | `nextssl`, `nextssl-copyleft` (amd64, arm64) | signed with `MAVEN_GPG_KEY`, job publish-apt (tools/apt_repo.sh), installed and called by job apt-test on Ubuntu x64, Ubuntu arm64 and Debian 13 | 0.0.3 published 2026-12-13 (run 49058021046) |
 | pub.dev | Google account | `nextssl` (free) | first publish by hand, then OIDC from a tag (publish-dart.yml) | 0.0.2 published by hand 2026-12-12; automated publishing enabled 2026-12-13; 0.0.3 published from CI (run 49053003289), no secret needed |
 
 A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace; it can be deleted
@@ -30,9 +31,10 @@ A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace;
 ## What only the owner can do (passwords and tokens are never typed by Claude)
 
 1. LuaRocks and Maven Central: done (secrets of the environment `release`). When a token expires: delete its secret
-   (Maven: `MAVEN_GPG_KEY`), create a new token on the site and run
+   (Maven: `MAVEN_GPG_KEY`; it also signs the apt repository, so after a new key apt users fetch the keyring again,
+   README "apt"), create a new token on the site and run
    `powershell -ExecutionPolicy Bypass -File bindings\publish-setup.ps1`, which asks only for what is missing.
-   `PUBLISH_TO` names the registries that are on (rubygems maven crates hex luarocks pub.dev). A run with `publish` =
+   `PUBLISH_TO` names the registries that are on (rubygems maven crates hex luarocks pub.dev apt). A run with `publish` =
    `yes` stops in its first step when a registry or its secret is missing; a run with `only` = `packages` publishes to
    the registries that `PUBLISH_TO` names.
 2. RubyGems and crates.io: done (trusted publisher for `QudsLab/NextSSL`, workflow `ci.yml`, environment `release`).

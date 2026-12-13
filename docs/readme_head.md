@@ -42,11 +42,26 @@ and listed by name below: {total} together.
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/ruby/ruby-original.svg" width="32" height="32" alt="Ruby" /> | **Ruby** | `gem install nextssl` | [![Ruby](https://img.shields.io/gem/v/nextssl?label=RubyGems&style=for-the-badge&logo=rubygems&logoColor=white&labelColor=701516&color=CC342D)](https://rubygems.org/gems/nextssl) | {size:rubygems} |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/elixir/elixir-original.svg" width="32" height="32" alt="Elixir" /> | **Elixir (Linux, macOS)** | `{:nextssl, "~> 0.0.3"}` in `mix.exs` | [![Elixir (Linux, macOS)](https://img.shields.io/hexpm/v/nextssl?label=Hex&style=for-the-badge&logo=elixir&logoColor=white&labelColor=4B275F&color=9A6FC0)](https://hex.pm/packages/nextssl) | {size:hex} |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/lua/lua-original.svg" width="32" height="32" alt="Lua" /> | **Lua** | `luarocks install nextssl` | [![Lua](https://img.shields.io/luarocks/v/0xahmadyousuf/nextssl?label=LuaRocks&style=for-the-badge&logo=lua&logoColor=white&labelColor=000080&color=4A6FD4)](https://luarocks.org/modules/0xahmadyousuf/nextssl) | {size:luarocks} |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/debian/debian-original.svg" width="32" height="32" alt="Debian" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/ubuntu/ubuntu-original.svg" width="32" height="32" alt="Ubuntu" /> | **Debian, Ubuntu (x64, arm64)** | `sudo apt install nextssl` after [adding the repository](#apt) | [![Debian, Ubuntu](https://img.shields.io/github/v/release/QudsLab/NextSSL?label=apt&style=for-the-badge&logo=debian&logoColor=white&labelColor=A81D33&color=D70A53)](#apt) | {size:apt} |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" width="32" height="32" alt="C" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" width="32" height="32" alt="C++" /> | **C, C++, anything else** | [archive](#release-files) with the library and `nextssl.h` | [![C, C++, anything else](https://img.shields.io/github/v/release/QudsLab/NextSSL?label=GitHub&style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=00427E&color=659AD2)](https://github.com/QudsLab/NextSSL/releases/latest) | see below |
 
 **The package itself is small, the library is not.** On first use a package downloads the [release file](#release-files) of
 your platform (all {library_main} algorithms that are not GPL/LGPL), checks its SHA-256, keeps the library in a cache and calls it from there.
 JavaScript is different: it loads one small WebAssembly module per algorithm, which you serve with your app.
+
+### apt
+
+x64 and arm64. `nextssl` needs glibc 2.34 (Debian 12, Ubuntu 22.04 or newer), `nextssl-copyleft` glibc 2.38 (Debian 13,
+Ubuntu 24.04 or newer); CI installs both on Ubuntu 26.04 (x64, arm64) and Debian 13 in every release. The repository is part of every GitHub release and is signed; `apt upgrade`
+follows new releases. `nextssl-copyleft` has the GPL/LGPL algorithms too and replaces `nextssl`.
+
+```sh
+curl -fsSL https://github.com/QudsLab/NextSSL/releases/latest/download/nextssl-archive-keyring.gpg | sudo tee /usr/share/keyrings/nextssl.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/nextssl.gpg] https://github.com/QudsLab/NextSSL/releases/latest/download ./" | sudo tee /etc/apt/sources.list.d/nextssl.list
+sudo apt update && sudo apt install nextssl
+```
+
+It installs `libnextssl_ffi.so` and `nextssl.h`: `cc app.c -lnextssl_ffi`.
 
 ## Release files
 
