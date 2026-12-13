@@ -1043,6 +1043,7 @@ jobs:
           server-password: MAVEN_PASSWORD
       - name: Sign and publish
         working-directory: bindings/java
+        shell: bash  # with pipefail
         env:
           MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
@@ -1066,7 +1067,16 @@ jobs:
             curl -fsS -o /dev/null --data-urlencode "keytext@$RUNNER_TEMP/public.asc" https://keyserver.ubuntu.com/pks/add || true
             sleep 15
           done
-          mvn -B -Pcentral deploy
+          python3 -c 'import json,sys; print(json.dumps({"keytext": sys.stdin.read()}))' < "$RUNNER_TEMP/public.asc" |
+            curl -fsS -o /dev/null -H 'Content-Type: application/json' -d @- https://keys.openpgp.org/vks/v1/upload || true
+          # a new key takes some minutes until Sonatype sees it; only that error is tried again
+          for i in 1 2 3 4 5 6; do
+            rc=0; mvn -B -Pcentral deploy 2>&1 | tee "$RUNNER_TEMP/mvn.log" || rc=$?
+            [ "$rc" != 0 ] || exit 0
+            grep -q 'Could not find a public key' "$RUNNER_TEMP/mvn.log" || exit "$rc"
+            [ "$i" = 6 ] || sleep 400
+          done
+          exit 1
 
   # crates.io: OIDC, the trusted publisher of the crate is this repository, ci.yml, environment `release`.
   publish-crates:
