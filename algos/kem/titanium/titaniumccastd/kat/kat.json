@@ -1,5 +1,6 @@
 {
  "algorithm": "titaniumccastd",
+ "replay": "registry",
  "source": "NIST PQC round-1 KAT package KAT_Titanium.zip, Titanium_CCA_std/PQCkemKAT_16384.rsp (first 3 vectors, verbatim hex, lowercased). Recorded, not replayed: the registry KAT harness has no replay for this kind yet (kem: pk/sk/ct/ss); the NIST .rsp seeds an AES-CTR DRBG that the EntropySource path does not reproduce.",
  "independence": "independent of the code copy: the KAT comes from the NIST round-1 KAT package (KAT_Titanium.zip), the code from SUPERCOP crypto_kem/titaniumccastd (same designers)",
  "gen": "import-b08",

@@ -319,7 +319,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="composite-sig-mldsa44-ecdsa-p256-sha256"></a>
 ## composite-sig-mldsa44-ecdsa-p256-sha256
 
-evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
+evidence: KAT verified (authors' test vectors) · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
 
 - Code: [algos/sign/composite/composite-sig-mldsa44-ecdsa-p256-sha256](../../algos/sign/composite/composite-sig-mldsa44-ecdsa-p256-sha256)
 - Source: <https://crates.io/crates/ml-dsa/0.1.2>
@@ -329,7 +329,7 @@ evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standard
 <a id="composite-sig-mldsa44-ed25519-sha512"></a>
 ## composite-sig-mldsa44-ed25519-sha512
 
-evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
+evidence: KAT verified (authors' test vectors) · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
 
 - Code: [algos/sign/composite/composite-sig-mldsa44-ed25519-sha512](../../algos/sign/composite/composite-sig-mldsa44-ed25519-sha512)
 - Source: <https://crates.io/crates/ml-dsa/0.1.2>
@@ -339,7 +339,7 @@ evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standard
 <a id="composite-sig-mldsa65-ecdsa-p256-sha512"></a>
 ## composite-sig-mldsa65-ecdsa-p256-sha512
 
-evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
+evidence: KAT verified (authors' test vectors) · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
 
 - Code: [algos/sign/composite/composite-sig-mldsa65-ecdsa-p256-sha512](../../algos/sign/composite/composite-sig-mldsa65-ecdsa-p256-sha512)
 - Source: <https://crates.io/crates/ml-dsa/0.1.2>
@@ -349,7 +349,7 @@ evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standard
 <a id="composite-sig-mldsa65-ecdsa-p384-sha512"></a>
 ## composite-sig-mldsa65-ecdsa-p384-sha512
 
-evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
+evidence: KAT verified (authors' test vectors) · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
 
 - Code: [algos/sign/composite/composite-sig-mldsa65-ecdsa-p384-sha512](../../algos/sign/composite/composite-sig-mldsa65-ecdsa-p384-sha512)
 - Source: <https://crates.io/crates/ml-dsa/0.1.2>
@@ -359,7 +359,7 @@ evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standard
 <a id="composite-sig-mldsa65-ed25519-sha512"></a>
 ## composite-sig-mldsa65-ed25519-sha512
 
-evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
+evidence: KAT verified (authors' test vectors) · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
 
 - Code: [algos/sign/composite/composite-sig-mldsa65-ed25519-sha512](../../algos/sign/composite/composite-sig-mldsa65-ed25519-sha512)
 - Source: <https://crates.io/crates/ml-dsa/0.1.2>
@@ -369,7 +369,7 @@ evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standard
 <a id="composite-sig-mldsa87-ecdsa-p384-sha512"></a>
 ## composite-sig-mldsa87-ecdsa-p384-sha512
 
-evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
+evidence: KAT verified (authors' test vectors) · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
 
 - Code: [algos/sign/composite/composite-sig-mldsa87-ecdsa-p384-sha512](../../algos/sign/composite/composite-sig-mldsa87-ecdsa-p384-sha512)
 - Source: <https://crates.io/crates/ml-dsa/0.1.2>
@@ -379,7 +379,7 @@ evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standard
 <a id="composite-sig-mldsa87-ecdsa-p521-sha512"></a>
 ## composite-sig-mldsa87-ecdsa-p521-sha512
 
-evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
+evidence: KAT verified (authors' test vectors) · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
 
 - Code: [algos/sign/composite/composite-sig-mldsa87-ecdsa-p521-sha512](../../algos/sign/composite/composite-sig-mldsa87-ecdsa-p521-sha512)
 - Source: <https://crates.io/crates/ml-dsa/0.1.2>
@@ -389,7 +389,7 @@ evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standard
 <a id="composite-sig-mldsa87-ed448-shake256"></a>
 ## composite-sig-mldsa87-ed448-shake256
 
-evidence: self-tested · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
+evidence: KAT verified (authors' test vectors) · API: root API · license: Apache-2.0 OR MIT · standards: draft-ietf-lamps-pq-composite-sigs
 
 - Code: [algos/sign/composite/composite-sig-mldsa87-ed448-shake256](../../algos/sign/composite/composite-sig-mldsa87-ed448-shake256)
 - Source: <https://crates.io/crates/ml-dsa/0.1.2>
@@ -1809,7 +1809,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="hawk1024-r2"></a>
 ## hawk1024-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/hawk-r2/hawk1024-r2](../../algos/sign/hawk-r2/hawk1024-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/hawk-submission-round2.zip>
@@ -1817,7 +1817,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="hawk256-r2"></a>
 ## hawk256-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/hawk-r2/hawk256-r2](../../algos/sign/hawk-r2/hawk256-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/hawk-submission-round2.zip>
@@ -1825,7 +1825,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="hawk512-r2"></a>
 ## hawk512-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/hawk-r2/hawk512-r2](../../algos/sign/hawk-r2/hawk512-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/hawk-submission-round2.zip>
@@ -6275,7 +6275,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="schnorr-bip340"></a>
 ## schnorr-bip340
 
-evidence: self-tested · API: safe API · license: Apache-2.0 OR MIT · standards: BIP 340
+evidence: KAT verified (authors' test vectors) · API: safe API · license: Apache-2.0 OR MIT · standards: BIP 340
 
 - Code: [algos/sign/schnorr/schnorr-bip340](../../algos/sign/schnorr/schnorr-bip340)
 - Source: <https://crates.io/crates/k256/0.14.0>

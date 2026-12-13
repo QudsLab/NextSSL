@@ -1,5 +1,6 @@
 {
  "algorithm": "kyber512-90s-r2",
+ "replay": "registry",
  "source": "NIST PQC round-2 submission package crystalskyber kyber512-90s round 2, KAT file CRYSTALS-Kyber-Round2/Additional_Implementations/avx2/crypto_kem/kyber512-90s/PQCkemKAT_1632.rsp (first 3 vectors). Recorded, not replayed: the registry KAT harness has no replay for this kind yet (kem: pk/sk/ct/ss; pke: pk/sk/msg/ct).",
  "independence": "same-source: the KAT is in the same submission package the code was copied from (authors' own KAT)",
  "gen": "wire11",

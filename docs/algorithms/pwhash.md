@@ -34,7 +34,7 @@ evidence: KAT verified (RFC test vectors) · API: safe API · license: MIT OR Ap
 <a id="argon2d-v10"></a>
 ## argon2d-v10
 
-evidence: KAT verified (RFC test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Argon2 version 0x10 (16), phc-winner-argon2 before 1.3 / RFC 9106 draft-12 test vectors
+evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Argon2 version 0x10 (16), phc-winner-argon2 before 1.3 / RFC 9106 draft-12 test vectors
 
 - Code: [algos/pwhash/argon2/argon2d-v10](../../algos/pwhash/argon2/argon2d-v10)
 - Source: <https://crates.io/crates/argon2/0.6.0>
@@ -55,7 +55,7 @@ evidence: KAT verified (RFC test vectors) · API: safe API · license: MIT OR Ap
 <a id="argon2i-v10"></a>
 ## argon2i-v10
 
-evidence: KAT verified (RFC test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Argon2 version 0x10 (16), phc-winner-argon2 before 1.3 / RFC 9106 draft-12 test vectors
+evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Argon2 version 0x10 (16), phc-winner-argon2 before 1.3 / RFC 9106 draft-12 test vectors
 
 - Code: [algos/pwhash/argon2/argon2i-v10](../../algos/pwhash/argon2/argon2i-v10)
 - Source: <https://crates.io/crates/argon2/0.6.0>
@@ -76,7 +76,7 @@ evidence: KAT verified (RFC test vectors) · API: safe API · license: MIT OR Ap
 <a id="balloon"></a>
 ## balloon
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: Balloon hashing (Boneh, Corrigan-Gibbs, Schechter 2016)
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: Balloon hashing (Boneh, Corrigan-Gibbs, Schechter 2016)
 
 - Code: [algos/pwhash/balloon/balloon](../../algos/pwhash/balloon/balloon)
 - Source: <https://crates.io/crates/balloon-hash/0.5.0>
@@ -86,7 +86,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="battcrypt-phc"></a>
 ## battcrypt-phc
 
-evidence: self-tested · API: root API · license: MIT · standards: Password Hashing Competition submission (2014-2015), PHC API PHS()
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT · standards: Password Hashing Competition submission (2014-2015), PHC API PHS()
 
 - Code: [algos/pwhash/battcrypt/battcrypt-phc](../../algos/pwhash/battcrypt/battcrypt-phc)
 - Source: <https://password-hashing.net/submissions/battcrypt-v0.tar.gz>
@@ -94,7 +94,7 @@ evidence: self-tested · API: root API · license: MIT · standards: Password Ha
 <a id="bcrypt"></a>
 ## bcrypt
 
-evidence: self-tested · API: root API · security: legacy · license: MIT · standards: bcrypt (Provos, Mazieres 1999)
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT · standards: bcrypt (Provos, Mazieres 1999)
 
 - Code: [algos/pwhash/bcrypt/bcrypt](../../algos/pwhash/bcrypt/bcrypt)
 - Source: <https://crates.io/crates/bcrypt/0.19.3>
@@ -104,7 +104,7 @@ evidence: self-tested · API: root API · security: legacy · license: MIT · st
 <a id="bcrypt-2x"></a>
 ## bcrypt-2x
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: NOASSERTION · standards: bcrypt $2x$ (crypt_blowfish sign-extension bug compatibility mode)
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: NOASSERTION · standards: bcrypt $2x$ (crypt_blowfish sign-extension bug compatibility mode)
 
 - Code: [algos/pwhash/bcrypt/bcrypt-2x](../../algos/pwhash/bcrypt/bcrypt-2x)
 - Source: <https://www.openwall.com/crypt/crypt_blowfish-1.3.tar.gz>
@@ -128,7 +128,7 @@ evidence: self-tested · API: root API · license: Apache-2.0 · standards: STB 
 <a id="bsdicrypt"></a>
 ## bsdicrypt
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: MIT · standards: BSDi extended DES crypt
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: MIT · standards: BSDi extended DES crypt
 
 - Code: [algos/pwhash/crypt/bsdicrypt](../../algos/pwhash/crypt/bsdicrypt)
 - Source: <https://crates.io/crates/pwhash/1.0.0>
@@ -170,7 +170,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: Pas
 <a id="descrypt"></a>
 ## descrypt
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: MIT · standards: Seventh Edition Unix crypt(3) (traditional DES crypt)
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: MIT · standards: Seventh Edition Unix crypt(3) (traditional DES crypt)
 
 - Code: [algos/pwhash/crypt/descrypt](../../algos/pwhash/crypt/descrypt)
 - Source: <https://crates.io/crates/pwhash/1.0.0>
@@ -236,7 +236,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: Pas
 <a id="md5crypt"></a>
 ## md5crypt
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: MIT · standards: FreeBSD md5crypt ($1$)
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: MIT · standards: FreeBSD md5crypt ($1$)
 
 - Code: [algos/pwhash/crypt/md5crypt](../../algos/pwhash/crypt/md5crypt)
 - Source: <https://crates.io/crates/pwhash/1.0.0>
@@ -246,7 +246,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="omegacrypt-phc"></a>
 ## omegacrypt-phc
 
-evidence: self-tested · API: root API · license: LGPL-2.1-or-later · standards: Password Hashing Competition submission (2014-2015), PHC API PHS()
+evidence: KAT verified (authors' test vectors) · API: root API · license: LGPL-2.1-or-later · standards: Password Hashing Competition submission (2014-2015), PHC API PHS()
 
 - Code: [algos/pwhash/omegacrypt/omegacrypt-phc](../../algos/pwhash/omegacrypt/omegacrypt-phc)
 - Source: <https://password-hashing.net/submissions/OmegaCrypt-v0.tar.gz>
@@ -263,7 +263,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RF
 <a id="parallel-phc"></a>
 ## parallel-phc
 
-evidence: self-tested · API: root API · license: MIT · standards: Password Hashing Competition submission (2014-2015), PHC API PHS()
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT · standards: Password Hashing Competition submission (2014-2015), PHC API PHS()
 
 - Code: [algos/pwhash/parallel/parallel-phc](../../algos/pwhash/parallel/parallel-phc)
 - Source: <https://password-hashing.net/submissions/Parallel-v1.tar.gz>
@@ -330,7 +330,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RF
 <a id="pomelo-phc"></a>
 ## pomelo-phc
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: Password Hashing Competition submission (2014-2015), PHC API PHS()
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION · standards: Password Hashing Competition submission (2014-2015), PHC API PHS()
 
 - Code: [algos/pwhash/pomelo/pomelo-phc](../../algos/pwhash/pomelo/pomelo-phc)
 - Source: <https://password-hashing.net/submissions/POMELO-v3.tar.gz>
@@ -362,7 +362,7 @@ evidence: self-tested · API: root API · license: MIT · standards: Password Ha
 <a id="rig-v1-0-phc"></a>
 ## rig-v1-0-phc
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: Password Hashing Competition submission (2014-2015), PHC API PHS()
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION · standards: Password Hashing Competition submission (2014-2015), PHC API PHS()
 
 - Code: [algos/pwhash/rig/rig-v1-0-phc](../../algos/pwhash/rig/rig-v1-0-phc)
 - Source: <https://github.com/bsdphk/PHC/tree/94115cce314551f60141568211d3958375a1aef6>
@@ -389,7 +389,7 @@ evidence: KAT verified (RFC test vectors) · API: safe API · license: MIT OR Ap
 <a id="sha1crypt"></a>
 ## sha1crypt
 
-evidence: self-tested · API: root API · security: legacy · license: MIT · standards: NetBSD HMAC-SHA1 crypt ($sha1$)
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT · standards: NetBSD HMAC-SHA1 crypt ($sha1$)
 
 - Code: [algos/pwhash/crypt/sha1crypt](../../algos/pwhash/crypt/sha1crypt)
 - Source: <https://crates.io/crates/pwhash/1.0.0>
@@ -399,7 +399,7 @@ evidence: self-tested · API: root API · security: legacy · license: MIT · st
 <a id="sha256crypt"></a>
 ## sha256crypt
 
-evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Drepper SHA-crypt
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Drepper SHA-crypt
 
 - Code: [algos/pwhash/crypt/sha256crypt](../../algos/pwhash/crypt/sha256crypt)
 - Source: <https://crates.io/crates/sha-crypt/0.6.0>
@@ -409,7 +409,7 @@ evidence: self-tested · API: root API · security: legacy · license: MIT OR Ap
 <a id="sha512crypt"></a>
 ## sha512crypt
 
-evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Drepper SHA-crypt
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Drepper SHA-crypt
 
 - Code: [algos/pwhash/crypt/sha512crypt](../../algos/pwhash/crypt/sha512crypt)
 - Source: <https://crates.io/crates/sha-crypt/0.6.0>
@@ -451,7 +451,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: Pas
 <a id="yescrypt"></a>
 ## yescrypt
 
-evidence: self-tested · API: safe API · license: BSD-2-Clause · standards: yescrypt (PHC finalist; Peslyak), YESCRYPT_DEFAULTS flavour
+evidence: KAT verified (authors' test vectors) · API: safe API · license: BSD-2-Clause · standards: yescrypt (PHC finalist; Peslyak), YESCRYPT_DEFAULTS flavour
 
 - Code: [algos/pwhash/yescrypt/yescrypt](../../algos/pwhash/yescrypt/yescrypt)
 - Source: <https://github.com/openwall/yescrypt/tree/86ea42c29d616b1376307b50f40dc56d57d909fe>

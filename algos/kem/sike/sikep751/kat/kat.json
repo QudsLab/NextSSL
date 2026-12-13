@@ -1,5 +1,6 @@
 {
  "algorithm": "sikep751",
+ "replay": "registry",
  "source": "NIST PQC round 3 SIKE package, SIKE/KAT/PQCkemKAT_644.rsp (first 5 vectors). Recorded, not replayed: the registry KAT harness has no replay for this kind yet (kem: pk/sk/ct/ss). The seed is the NIST DRBG seed of the original KAT run.",
  "independence": "same-source for the code (the package also holds the reference code); the .rsp is the authors' KAT as submitted to NIST",
  "vectors": [

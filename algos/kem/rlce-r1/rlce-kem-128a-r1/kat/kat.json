@@ -1,5 +1,6 @@
 {
  "algorithm": "rlce-kem-128a-r1",
+ "replay": "registry",
  "source": "NIST PQC round-1 submission package rlce RLCE_KEM_128A round 1, KAT file KAT_RLCE/PQCkemKAT_179946.rsp (first 2 vectors). Recorded, not replayed: the registry KAT harness has no replay for this kind yet (kem: pk/sk/ct/ss; pke: pk/sk/msg/ct).",
  "independence": "same-source: the KAT is in the same submission package the code was copied from (authors' own KAT)",
  "gen": "wire11",

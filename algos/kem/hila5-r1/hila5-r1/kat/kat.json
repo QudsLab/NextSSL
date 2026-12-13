@@ -1,5 +1,6 @@
 {
  "algorithm": "hila5-r1",
+ "replay": "registry",
  "source": "NIST PQC round-1 submission package hila5 nist-pqc-r1-hila5 round 1, KAT file KAT/PQCkemKAT_1824.rsp (first 3 vectors). Recorded, not replayed: the registry KAT harness has no replay for this kind yet (kem: pk/sk/ct/ss; pke: pk/sk/msg/ct).",
  "independence": "same-source: the KAT is in the same submission package the code was copied from (authors' own KAT)",
  "gen": "wire11",

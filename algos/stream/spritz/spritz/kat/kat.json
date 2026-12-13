@@ -1,5 +1,6 @@
 {
  "algorithm": "spritz",
+ "replay": "registry",
  "source": "examples/SpritzStreamTest/SpritzStreamTest.ino (keystream vectors of the Spritz paper)",
  "independence": "independent (paper vectors)",
  "vectors": [

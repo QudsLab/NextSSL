@@ -15,7 +15,7 @@ evidence: KAT verified (NIST KAT) · API: safe API · license: CC0-1.0 · standa
 <a id="blake2xb"></a>
 ## blake2xb
 
-evidence: self-tested · API: root API · license: CC0-1.0 OR OpenSSL OR Apache-2.0 · standards: BLAKE2X (BLAKE2 team, draft specification at blake2.net/blake2x.pdf)
+evidence: KAT verified (authors' test vectors) · API: root API · license: CC0-1.0 OR OpenSSL OR Apache-2.0 · standards: BLAKE2X (BLAKE2 team, draft specification at blake2.net/blake2x.pdf)
 
 - Code: [algos/xof/blake2x/blake2xb](../../algos/xof/blake2x/blake2xb)
 - Source: <https://github.com/BLAKE2/BLAKE2/tree/ed1974ea83433eba7b2d95c5dcd9ac33cb847913>
@@ -23,7 +23,7 @@ evidence: self-tested · API: root API · license: CC0-1.0 OR OpenSSL OR Apache-
 <a id="blake2xs"></a>
 ## blake2xs
 
-evidence: self-tested · API: root API · license: CC0-1.0 OR OpenSSL OR Apache-2.0 · standards: BLAKE2X (BLAKE2 team, draft specification at blake2.net/blake2x.pdf)
+evidence: KAT verified (authors' test vectors) · API: root API · license: CC0-1.0 OR OpenSSL OR Apache-2.0 · standards: BLAKE2X (BLAKE2 team, draft specification at blake2.net/blake2x.pdf)
 
 - Code: [algos/xof/blake2x/blake2xs](../../algos/xof/blake2x/blake2xs)
 - Source: <https://github.com/BLAKE2/BLAKE2/tree/ed1974ea83433eba7b2d95c5dcd9ac33cb847913>

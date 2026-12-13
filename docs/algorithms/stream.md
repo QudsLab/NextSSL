@@ -7,7 +7,7 @@
 <a id="128-eea3"></a>
 ## 128-eea3
 
-evidence: self-tested · API: root API · security: research · license: MIT · standards: 3GPP TS 35.221 (128-EEA3); 3GPP TS 35.222 (test data)
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: MIT · standards: 3GPP TS 35.221 (128-EEA3); 3GPP TS 35.222 (test data)
 
 - Code: [algos/stream/zuc-3gpp/128-eea3](../../algos/stream/zuc-3gpp/128-eea3)
 - Source: <https://crates.io/crates/zuc/0.4.1>
@@ -17,7 +17,7 @@ evidence: self-tested · API: root API · security: research · license: MIT · 
 <a id="a5-1"></a>
 ## a5-1
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: GPL-2.0-or-later · standards: GSM 03.20
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: GPL-2.0-or-later · standards: GSM 03.20
 
 - Code: [algos/stream/a5/a5-1](../../algos/stream/a5/a5-1)
 - Source: <https://github.com/osmocom/libosmocore/tree/1b72c0288c3f6fcec916cc439623af1c1c4b5d4c>
@@ -25,7 +25,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="a5-2"></a>
 ## a5-2
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: GPL-2.0-or-later · standards: GSM 03.20
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: GPL-2.0-or-later · standards: GSM 03.20
 
 - Code: [algos/stream/a5/a5-2](../../algos/stream/a5/a5-2)
 - Source: <https://github.com/osmocom/libosmocore/tree/1b72c0288c3f6fcec916cc439623af1c1c4b5d4c>
@@ -33,7 +33,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="a5-3"></a>
 ## a5-3
 
-evidence: self-tested · API: root API · security: legacy · license: GPL-2.0-or-later · standards: GSM 03.20; 3GPP TS 55.216
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: GPL-2.0-or-later · standards: GSM 03.20; 3GPP TS 55.216
 
 - Code: [algos/stream/a5/a5-3](../../algos/stream/a5/a5-3)
 - Source: <https://github.com/osmocom/libosmocore/tree/1b72c0288c3f6fcec916cc439623af1c1c4b5d4c>
@@ -41,7 +41,7 @@ evidence: self-tested · API: root API · security: legacy · license: GPL-2.0-o
 <a id="a5-4"></a>
 ## a5-4
 
-evidence: self-tested · API: root API · security: legacy · license: GPL-2.0-or-later · standards: GSM 03.20; 3GPP TS 55.216
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: GPL-2.0-or-later · standards: GSM 03.20; 3GPP TS 55.216
 
 - Code: [algos/stream/a5/a5-4](../../algos/stream/a5/a5-4)
 - Source: <https://github.com/osmocom/libosmocore/tree/1b72c0288c3f6fcec916cc439623af1c1c4b5d4c>
@@ -189,7 +189,7 @@ evidence: KAT verified (NIST KAT) · API: safe API · license: MIT OR Apache-2.0
 <a id="chacha12"></a>
 ## chacha12
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: ChaCha (Bernstein 2008)
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: ChaCha (Bernstein 2008)
 
 - Code: [algos/stream/chacha/chacha12](../../algos/stream/chacha/chacha12)
 - Source: <https://crates.io/crates/chacha20/0.10.2>
@@ -227,7 +227,7 @@ evidence: KAT verified (RFC test vectors) · API: root API · security: legacy �
 <a id="chacha8"></a>
 ## chacha8
 
-evidence: self-tested · API: root API · security: research · license: MIT OR Apache-2.0 · standards: ChaCha (Bernstein 2008)
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: MIT OR Apache-2.0 · standards: ChaCha (Bernstein 2008)
 
 - Code: [algos/stream/chacha/chacha8](../../algos/stream/chacha/chacha8)
 - Source: <https://crates.io/crates/chacha20/0.10.2>
@@ -383,7 +383,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: eST
 <a id="gea1"></a>
 ## gea1
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: AGPL-3.0-or-later
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: AGPL-3.0-or-later
 
 - Code: [algos/stream/gea/gea1](../../algos/stream/gea/gea1)
 - Source: <https://github.com/P1sec/gea-implementation/tree/e86208e94642f36b8747195a73290b8e951452c5>
@@ -391,7 +391,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="gea2"></a>
 ## gea2
 
-evidence: self-tested · API: root API · license: AGPL-3.0-or-later
+evidence: KAT verified (authors' test vectors) · API: root API · license: AGPL-3.0-or-later
 
 - Code: [algos/stream/gea/gea2](../../algos/stream/gea/gea2)
 - Source: <https://github.com/P1sec/gea-implementation/tree/e86208e94642f36b8747195a73290b8e951452c5>
@@ -399,7 +399,7 @@ evidence: self-tested · API: root API · license: AGPL-3.0-or-later
 <a id="gea3"></a>
 ## gea3
 
-evidence: self-tested · API: root API · security: legacy · license: GPL-2.0-or-later · standards: 3GPP TS 55.216
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: GPL-2.0-or-later · standards: 3GPP TS 55.216
 
 - Code: [algos/stream/gea/gea3](../../algos/stream/gea/gea3)
 - Source: <https://github.com/osmocom/libosmocore/tree/1b72c0288c3f6fcec916cc439623af1c1c4b5d4c>
@@ -407,7 +407,7 @@ evidence: self-tested · API: root API · security: legacy · license: GPL-2.0-o
 <a id="gea4"></a>
 ## gea4
 
-evidence: self-tested · API: root API · security: legacy · license: GPL-2.0-or-later · standards: 3GPP TS 55.226
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: GPL-2.0-or-later · standards: 3GPP TS 55.226
 
 - Code: [algos/stream/gea/gea4](../../algos/stream/gea/gea4)
 - Source: <https://github.com/osmocom/libosmocore/tree/1b72c0288c3f6fcec916cc439623af1c1c4b5d4c>
@@ -449,7 +449,7 @@ evidence: KAT verified (competition KAT (authors' package)) · API: root API · 
 <a id="hchacha20"></a>
 ## hchacha20
 
-evidence: self-tested · API: root API · security: research · license: MIT OR Apache-2.0 · standards: draft-irtf-cfrg-xchacha (HChaCha20, XChaCha20)
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: MIT OR Apache-2.0 · standards: draft-irtf-cfrg-xchacha (HChaCha20, XChaCha20)
 
 - Code: [algos/stream/misc/hchacha20](../../algos/stream/misc/hchacha20)
 - Source: <https://crates.io/crates/chacha20/0.10.2>
@@ -475,7 +475,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: eST
 <a id="hitag2"></a>
 ## hitag2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION
 
 - Code: [algos/stream/hitag2/hitag2](../../algos/stream/hitag2/hitag2)
 - Source: <https://github.com/jackiecan/hitag2/tree/0246bb75fa264263d8aec6d6de70de959a1c2cf8>
@@ -483,7 +483,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="hsalsa20"></a>
 ## hsalsa20
 
-evidence: self-tested · API: root API · security: research · license: MIT OR Apache-2.0 · standards: NaCl crypto_core_hsalsa20; Bernstein, Extending the Salsa20 nonce
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: MIT OR Apache-2.0 · standards: NaCl crypto_core_hsalsa20; Bernstein, Extending the Salsa20 nonce
 
 - Code: [algos/stream/misc/hsalsa20](../../algos/stream/misc/hsalsa20)
 - Source: <https://crates.io/crates/salsa20/0.11.0>
@@ -700,7 +700,7 @@ evidence: self-tested · API: root API · license: CC0-1.0
 <a id="snow-3g"></a>
 ## snow-3g
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: 3GPP TS 35.215 (UEA2/UIA2 SNOW 3G); ETSI/SAGE SNOW 3G specification v1.1
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION · standards: 3GPP TS 35.215 (UEA2/UIA2 SNOW 3G); ETSI/SAGE SNOW 3G specification v1.1
 
 - Code: [algos/stream/snow/snow-3g](../../algos/stream/snow/snow-3g)
 - Source: <https://github.com/mitshell/CryptoMobile/tree/0857cbbf140c05c54688bdb2076c25eb8f3ddb89> <https://www.gsma.com/security/security-algorithms/>
@@ -708,7 +708,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: 3GP
 <a id="snow-v"></a>
 ## snow-v
 
-evidence: self-tested · API: root API · license: CC-BY-4.0
+evidence: KAT verified (authors' test vectors) · API: root API · license: CC-BY-4.0
 
 - Code: [algos/stream/snow/snow-v](../../algos/stream/snow/snow-v)
 - Source: <https://tosc.iacr.org/index.php/ToSC/article/download/8356/7705>
@@ -724,7 +724,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="sosemanuk"></a>
 ## sosemanuk
 
-evidence: self-tested · API: root API · license: Unlicense
+evidence: KAT verified (authors' test vectors) · API: root API · license: Unlicense
 
 - Code: [algos/stream/sosemanuk/sosemanuk](../../algos/stream/sosemanuk/sosemanuk)
 - Source: <https://github.com/libtom/libtomcrypt/tree/6c6d5104de66f3ca0dfd7b68540ef86869982b07>
@@ -772,7 +772,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="spritz"></a>
 ## spritz
 
-evidence: self-tested · API: root API · license: ISC · standards: Spritz (Rivest and Schuldt, 2014), ArduinoSpritzCipher C implementation 1.2.0
+evidence: KAT verified (authors' test vectors) · API: root API · license: ISC · standards: Spritz (Rivest and Schuldt, 2014), ArduinoSpritzCipher C implementation 1.2.0
 
 - Code: [algos/stream/spritz/spritz](../../algos/stream/spritz/spritz)
 - Source: <https://github.com/abderraouf-adjal/ArduinoSpritzCipher/tree/d089f3683b16d86d38086c6ca68ac20bef304fd3>
@@ -868,7 +868,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: eST
 <a id="turing"></a>
 ## turing
 
-evidence: self-tested · API: root API · license: LicenseRef-Qualcomm-Turing
+evidence: KAT verified (authors' test vectors) · API: root API · license: LicenseRef-Qualcomm-Turing
 
 - Code: [algos/stream/turing/turing](../../algos/stream/turing/turing)
 - Source: <https://wiretapped.mirrorservice.org/cryptography/algorithms/turing/Turing.tgz>
@@ -964,7 +964,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: eST
 <a id="xchacha20"></a>
 ## xchacha20
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: draft-irtf-cfrg-xchacha
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: draft-irtf-cfrg-xchacha
 
 - Code: [algos/stream/chacha/xchacha20](../../algos/stream/chacha/xchacha20)
 - Source: <https://crates.io/crates/chacha20/0.10.2>
@@ -974,7 +974,7 @@ evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standard
 <a id="xsalsa20"></a>
 ## xsalsa20
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: NaCl crypto_stream_xsalsa20
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: NaCl crypto_stream_xsalsa20
 
 - Code: [algos/stream/salsa/xsalsa20](../../algos/stream/salsa/xsalsa20)
 - Source: <https://crates.io/crates/salsa20/0.11.0>
@@ -1000,7 +1000,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: eST
 <a id="zuc"></a>
 ## zuc
 
-evidence: self-tested · API: root API · security: research · license: MIT · standards: 3GPP TS 35.221 (ZUC-128 keystream)
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: MIT · standards: 3GPP TS 35.221 (ZUC-128 keystream)
 
 - Code: [algos/stream/zuc/zuc](../../algos/stream/zuc/zuc)
 - Source: <https://crates.io/crates/zuc/0.4.1>

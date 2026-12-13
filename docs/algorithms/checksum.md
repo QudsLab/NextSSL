@@ -35,7 +35,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-10-atm"></a>
 ## crc-10-atm
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-10/ATM
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-10/ATM
 
 - Code: [algos/checksum/crc/crc-10-atm](../../algos/checksum/crc/crc-10-atm)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -44,7 +44,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-10-cdma2000"></a>
 ## crc-10-cdma2000
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-10/CDMA2000
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-10/CDMA2000
 
 - Code: [algos/checksum/crc/crc-10-cdma2000](../../algos/checksum/crc/crc-10-cdma2000)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -53,7 +53,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-10-gsm"></a>
 ## crc-10-gsm
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-10/GSM
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-10/GSM
 
 - Code: [algos/checksum/crc/crc-10-gsm](../../algos/checksum/crc/crc-10-gsm)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -62,7 +62,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-11-flexray"></a>
 ## crc-11-flexray
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-11/FLEXRAY
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-11/FLEXRAY
 
 - Code: [algos/checksum/crc/crc-11-flexray](../../algos/checksum/crc/crc-11-flexray)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -71,7 +71,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-11-umts"></a>
 ## crc-11-umts
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-11/UMTS
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-11/UMTS
 
 - Code: [algos/checksum/crc/crc-11-umts](../../algos/checksum/crc/crc-11-umts)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -80,7 +80,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-12-cdma2000"></a>
 ## crc-12-cdma2000
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-12/CDMA2000
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-12/CDMA2000
 
 - Code: [algos/checksum/crc/crc-12-cdma2000](../../algos/checksum/crc/crc-12-cdma2000)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -89,7 +89,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-12-dect"></a>
 ## crc-12-dect
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-12/DECT
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-12/DECT
 
 - Code: [algos/checksum/crc/crc-12-dect](../../algos/checksum/crc/crc-12-dect)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -98,7 +98,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-12-gsm"></a>
 ## crc-12-gsm
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-12/GSM
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-12/GSM
 
 - Code: [algos/checksum/crc/crc-12-gsm](../../algos/checksum/crc/crc-12-gsm)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -107,7 +107,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-12-umts"></a>
 ## crc-12-umts
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-12/UMTS
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-12/UMTS
 
 - Code: [algos/checksum/crc/crc-12-umts](../../algos/checksum/crc/crc-12-umts)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -116,7 +116,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-13-bbc"></a>
 ## crc-13-bbc
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-13/BBC
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-13/BBC
 
 - Code: [algos/checksum/crc/crc-13-bbc](../../algos/checksum/crc/crc-13-bbc)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -125,7 +125,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-14-darc"></a>
 ## crc-14-darc
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-14/DARC
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-14/DARC
 
 - Code: [algos/checksum/crc/crc-14-darc](../../algos/checksum/crc/crc-14-darc)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -134,7 +134,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-14-gsm"></a>
 ## crc-14-gsm
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-14/GSM
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-14/GSM
 
 - Code: [algos/checksum/crc/crc-14-gsm](../../algos/checksum/crc/crc-14-gsm)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -143,7 +143,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-15-can"></a>
 ## crc-15-can
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-15/CAN
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-15/CAN
 
 - Code: [algos/checksum/crc/crc-15-can](../../algos/checksum/crc/crc-15-can)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -152,7 +152,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-15-mpt1327"></a>
 ## crc-15-mpt1327
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-15/MPT1327
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-15/MPT1327
 
 - Code: [algos/checksum/crc/crc-15-mpt1327](../../algos/checksum/crc/crc-15-mpt1327)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -161,7 +161,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-cdma2000"></a>
 ## crc-16-cdma2000
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/CDMA2000
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/CDMA2000
 
 - Code: [algos/checksum/crc/crc-16-cdma2000](../../algos/checksum/crc/crc-16-cdma2000)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -170,7 +170,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-cms"></a>
 ## crc-16-cms
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/CMS
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/CMS
 
 - Code: [algos/checksum/crc/crc-16-cms](../../algos/checksum/crc/crc-16-cms)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -179,7 +179,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-dds-110"></a>
 ## crc-16-dds-110
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/DDS-110
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/DDS-110
 
 - Code: [algos/checksum/crc/crc-16-dds-110](../../algos/checksum/crc/crc-16-dds-110)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -188,7 +188,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-dect-r"></a>
 ## crc-16-dect-r
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/DECT-R
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/DECT-R
 
 - Code: [algos/checksum/crc/crc-16-dect-r](../../algos/checksum/crc/crc-16-dect-r)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -197,7 +197,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-dect-x"></a>
 ## crc-16-dect-x
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/DECT-X
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/DECT-X
 
 - Code: [algos/checksum/crc/crc-16-dect-x](../../algos/checksum/crc/crc-16-dect-x)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -206,7 +206,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-dnp"></a>
 ## crc-16-dnp
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/DNP
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/DNP
 
 - Code: [algos/checksum/crc/crc-16-dnp](../../algos/checksum/crc/crc-16-dnp)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -215,7 +215,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-en-13757"></a>
 ## crc-16-en-13757
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/EN-13757
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/EN-13757
 
 - Code: [algos/checksum/crc/crc-16-en-13757](../../algos/checksum/crc/crc-16-en-13757)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -224,7 +224,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-genibus"></a>
 ## crc-16-genibus
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/GENIBUS
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/GENIBUS
 
 - Code: [algos/checksum/crc/crc-16-genibus](../../algos/checksum/crc/crc-16-genibus)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -233,7 +233,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-gsm"></a>
 ## crc-16-gsm
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/GSM
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/GSM
 
 - Code: [algos/checksum/crc/crc-16-gsm](../../algos/checksum/crc/crc-16-gsm)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -242,7 +242,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-ibm-3740"></a>
 ## crc-16-ibm-3740
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/IBM-3740
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/IBM-3740
 
 - Code: [algos/checksum/crc/crc-16-ibm-3740](../../algos/checksum/crc/crc-16-ibm-3740)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -251,7 +251,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-ibm-sdlc"></a>
 ## crc-16-ibm-sdlc
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/IBM-SDLC
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/IBM-SDLC
 
 - Code: [algos/checksum/crc/crc-16-ibm-sdlc](../../algos/checksum/crc/crc-16-ibm-sdlc)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -260,7 +260,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-iso-iec-14443-3-a"></a>
 ## crc-16-iso-iec-14443-3-a
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/ISO-IEC-14443-3-A
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/ISO-IEC-14443-3-A
 
 - Code: [algos/checksum/crc/crc-16-iso-iec-14443-3-a](../../algos/checksum/crc/crc-16-iso-iec-14443-3-a)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -269,7 +269,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-kermit"></a>
 ## crc-16-kermit
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/KERMIT
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/KERMIT
 
 - Code: [algos/checksum/crc/crc-16-kermit](../../algos/checksum/crc/crc-16-kermit)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -278,7 +278,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-lj1200"></a>
 ## crc-16-lj1200
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/LJ1200
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/LJ1200
 
 - Code: [algos/checksum/crc/crc-16-lj1200](../../algos/checksum/crc/crc-16-lj1200)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -287,7 +287,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-m17"></a>
 ## crc-16-m17
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/M17
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/M17
 
 - Code: [algos/checksum/crc/crc-16-m17](../../algos/checksum/crc/crc-16-m17)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -296,7 +296,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-maxim-dow"></a>
 ## crc-16-maxim-dow
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/MAXIM-DOW
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/MAXIM-DOW
 
 - Code: [algos/checksum/crc/crc-16-maxim-dow](../../algos/checksum/crc/crc-16-maxim-dow)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -305,7 +305,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-mcrf4xx"></a>
 ## crc-16-mcrf4xx
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/MCRF4XX
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/MCRF4XX
 
 - Code: [algos/checksum/crc/crc-16-mcrf4xx](../../algos/checksum/crc/crc-16-mcrf4xx)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -314,7 +314,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-modbus"></a>
 ## crc-16-modbus
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/MODBUS
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/MODBUS
 
 - Code: [algos/checksum/crc/crc-16-modbus](../../algos/checksum/crc/crc-16-modbus)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -323,7 +323,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-nrsc-5"></a>
 ## crc-16-nrsc-5
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/NRSC-5
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/NRSC-5
 
 - Code: [algos/checksum/crc/crc-16-nrsc-5](../../algos/checksum/crc/crc-16-nrsc-5)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -332,7 +332,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-opensafety-a"></a>
 ## crc-16-opensafety-a
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/OPENSAFETY-A
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/OPENSAFETY-A
 
 - Code: [algos/checksum/crc/crc-16-opensafety-a](../../algos/checksum/crc/crc-16-opensafety-a)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -341,7 +341,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-opensafety-b"></a>
 ## crc-16-opensafety-b
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/OPENSAFETY-B
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/OPENSAFETY-B
 
 - Code: [algos/checksum/crc/crc-16-opensafety-b](../../algos/checksum/crc/crc-16-opensafety-b)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -350,7 +350,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-profibus"></a>
 ## crc-16-profibus
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/PROFIBUS
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/PROFIBUS
 
 - Code: [algos/checksum/crc/crc-16-profibus](../../algos/checksum/crc/crc-16-profibus)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -359,7 +359,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-riello"></a>
 ## crc-16-riello
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/RIELLO
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/RIELLO
 
 - Code: [algos/checksum/crc/crc-16-riello](../../algos/checksum/crc/crc-16-riello)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -368,7 +368,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-spi-fujitsu"></a>
 ## crc-16-spi-fujitsu
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/SPI-FUJITSU
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/SPI-FUJITSU
 
 - Code: [algos/checksum/crc/crc-16-spi-fujitsu](../../algos/checksum/crc/crc-16-spi-fujitsu)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -377,7 +377,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-t10-dif"></a>
 ## crc-16-t10-dif
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/T10-DIF
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/T10-DIF
 
 - Code: [algos/checksum/crc/crc-16-t10-dif](../../algos/checksum/crc/crc-16-t10-dif)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -386,7 +386,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-teledisk"></a>
 ## crc-16-teledisk
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/TELEDISK
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/TELEDISK
 
 - Code: [algos/checksum/crc/crc-16-teledisk](../../algos/checksum/crc/crc-16-teledisk)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -395,7 +395,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-tms37157"></a>
 ## crc-16-tms37157
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/TMS37157
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/TMS37157
 
 - Code: [algos/checksum/crc/crc-16-tms37157](../../algos/checksum/crc/crc-16-tms37157)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -404,7 +404,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-umts"></a>
 ## crc-16-umts
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/UMTS
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/UMTS
 
 - Code: [algos/checksum/crc/crc-16-umts](../../algos/checksum/crc/crc-16-umts)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -413,7 +413,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-usb"></a>
 ## crc-16-usb
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/USB
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/USB
 
 - Code: [algos/checksum/crc/crc-16-usb](../../algos/checksum/crc/crc-16-usb)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -422,7 +422,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-16-xmodem"></a>
 ## crc-16-xmodem
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/XMODEM
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-16/XMODEM
 
 - Code: [algos/checksum/crc/crc-16-xmodem](../../algos/checksum/crc/crc-16-xmodem)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -431,7 +431,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-17-can-fd"></a>
 ## crc-17-can-fd
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-17/CAN-FD
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-17/CAN-FD
 
 - Code: [algos/checksum/crc/crc-17-can-fd](../../algos/checksum/crc/crc-17-can-fd)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -440,7 +440,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-21-can-fd"></a>
 ## crc-21-can-fd
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-21/CAN-FD
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-21/CAN-FD
 
 - Code: [algos/checksum/crc/crc-21-can-fd](../../algos/checksum/crc/crc-21-can-fd)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -449,7 +449,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-24-ble"></a>
 ## crc-24-ble
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/BLE
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/BLE
 
 - Code: [algos/checksum/crc/crc-24-ble](../../algos/checksum/crc/crc-24-ble)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -458,7 +458,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-24-flexray-a"></a>
 ## crc-24-flexray-a
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/FLEXRAY-A
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/FLEXRAY-A
 
 - Code: [algos/checksum/crc/crc-24-flexray-a](../../algos/checksum/crc/crc-24-flexray-a)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -467,7 +467,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-24-flexray-b"></a>
 ## crc-24-flexray-b
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/FLEXRAY-B
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/FLEXRAY-B
 
 - Code: [algos/checksum/crc/crc-24-flexray-b](../../algos/checksum/crc/crc-24-flexray-b)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -476,7 +476,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-24-interlaken"></a>
 ## crc-24-interlaken
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/INTERLAKEN
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/INTERLAKEN
 
 - Code: [algos/checksum/crc/crc-24-interlaken](../../algos/checksum/crc/crc-24-interlaken)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -485,7 +485,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-24-lte-a"></a>
 ## crc-24-lte-a
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/LTE-A
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/LTE-A
 
 - Code: [algos/checksum/crc/crc-24-lte-a](../../algos/checksum/crc/crc-24-lte-a)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -494,7 +494,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-24-lte-b"></a>
 ## crc-24-lte-b
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/LTE-B
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/LTE-B
 
 - Code: [algos/checksum/crc/crc-24-lte-b](../../algos/checksum/crc/crc-24-lte-b)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -503,7 +503,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-24-openpgp"></a>
 ## crc-24-openpgp
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/OPENPGP
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/OPENPGP
 
 - Code: [algos/checksum/crc/crc-24-openpgp](../../algos/checksum/crc/crc-24-openpgp)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -512,7 +512,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-24-os-9"></a>
 ## crc-24-os-9
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/OS-9
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-24/OS-9
 
 - Code: [algos/checksum/crc/crc-24-os-9](../../algos/checksum/crc/crc-24-os-9)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -521,7 +521,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-3-gsm"></a>
 ## crc-3-gsm
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-3/GSM
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-3/GSM
 
 - Code: [algos/checksum/crc/crc-3-gsm](../../algos/checksum/crc/crc-3-gsm)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -530,7 +530,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-3-rohc"></a>
 ## crc-3-rohc
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-3/ROHC
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-3/ROHC
 
 - Code: [algos/checksum/crc/crc-3-rohc](../../algos/checksum/crc/crc-3-rohc)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -539,7 +539,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-30-cdma"></a>
 ## crc-30-cdma
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-30/CDMA
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-30/CDMA
 
 - Code: [algos/checksum/crc/crc-30-cdma](../../algos/checksum/crc/crc-30-cdma)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -548,7 +548,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-31-philips"></a>
 ## crc-31-philips
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-31/PHILIPS
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-31/PHILIPS
 
 - Code: [algos/checksum/crc/crc-31-philips](../../algos/checksum/crc/crc-31-philips)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -557,7 +557,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-32-aixm"></a>
 ## crc-32-aixm
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/AIXM
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/AIXM
 
 - Code: [algos/checksum/crc/crc-32-aixm](../../algos/checksum/crc/crc-32-aixm)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -566,7 +566,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-32-autosar"></a>
 ## crc-32-autosar
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/AUTOSAR
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/AUTOSAR
 
 - Code: [algos/checksum/crc/crc-32-autosar](../../algos/checksum/crc/crc-32-autosar)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -575,7 +575,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-32-base91-d"></a>
 ## crc-32-base91-d
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/BASE91-D
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/BASE91-D
 
 - Code: [algos/checksum/crc/crc-32-base91-d](../../algos/checksum/crc/crc-32-base91-d)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -584,7 +584,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-32-bzip2"></a>
 ## crc-32-bzip2
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/BZIP2
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/BZIP2
 
 - Code: [algos/checksum/crc/crc-32-bzip2](../../algos/checksum/crc/crc-32-bzip2)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -593,7 +593,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-32-cd-rom-edc"></a>
 ## crc-32-cd-rom-edc
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/CD-ROM-EDC
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/CD-ROM-EDC
 
 - Code: [algos/checksum/crc/crc-32-cd-rom-edc](../../algos/checksum/crc/crc-32-cd-rom-edc)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -602,7 +602,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-32-cksum"></a>
 ## crc-32-cksum
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/CKSUM
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/CKSUM
 
 - Code: [algos/checksum/crc/crc-32-cksum](../../algos/checksum/crc/crc-32-cksum)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -611,7 +611,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-32-jamcrc"></a>
 ## crc-32-jamcrc
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/JAMCRC
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/JAMCRC
 
 - Code: [algos/checksum/crc/crc-32-jamcrc](../../algos/checksum/crc/crc-32-jamcrc)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -620,7 +620,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-32-mef"></a>
 ## crc-32-mef
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/MEF
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/MEF
 
 - Code: [algos/checksum/crc/crc-32-mef](../../algos/checksum/crc/crc-32-mef)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -629,7 +629,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-32-mpeg-2"></a>
 ## crc-32-mpeg-2
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/MPEG-2
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/MPEG-2
 
 - Code: [algos/checksum/crc/crc-32-mpeg-2](../../algos/checksum/crc/crc-32-mpeg-2)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -638,7 +638,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-32-xfer"></a>
 ## crc-32-xfer
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/XFER
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-32/XFER
 
 - Code: [algos/checksum/crc/crc-32-xfer](../../algos/checksum/crc/crc-32-xfer)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -647,7 +647,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-4-g-704"></a>
 ## crc-4-g-704
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-4/G-704
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-4/G-704
 
 - Code: [algos/checksum/crc/crc-4-g-704](../../algos/checksum/crc/crc-4-g-704)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -656,7 +656,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-4-interlaken"></a>
 ## crc-4-interlaken
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-4/INTERLAKEN
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-4/INTERLAKEN
 
 - Code: [algos/checksum/crc/crc-4-interlaken](../../algos/checksum/crc/crc-4-interlaken)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -665,7 +665,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-40-gsm"></a>
 ## crc-40-gsm
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-40/GSM
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-40/GSM
 
 - Code: [algos/checksum/crc/crc-40-gsm](../../algos/checksum/crc/crc-40-gsm)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -674,7 +674,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-5-epc-c1g2"></a>
 ## crc-5-epc-c1g2
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-5/EPC-C1G2
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-5/EPC-C1G2
 
 - Code: [algos/checksum/crc/crc-5-epc-c1g2](../../algos/checksum/crc/crc-5-epc-c1g2)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -683,7 +683,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-5-g-704"></a>
 ## crc-5-g-704
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-5/G-704
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-5/G-704
 
 - Code: [algos/checksum/crc/crc-5-g-704](../../algos/checksum/crc/crc-5-g-704)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -692,7 +692,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-5-usb"></a>
 ## crc-5-usb
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-5/USB
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-5/USB
 
 - Code: [algos/checksum/crc/crc-5-usb](../../algos/checksum/crc/crc-5-usb)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -701,7 +701,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-6-cdma2000-a"></a>
 ## crc-6-cdma2000-a
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-6/CDMA2000-A
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-6/CDMA2000-A
 
 - Code: [algos/checksum/crc/crc-6-cdma2000-a](../../algos/checksum/crc/crc-6-cdma2000-a)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -710,7 +710,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-6-cdma2000-b"></a>
 ## crc-6-cdma2000-b
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-6/CDMA2000-B
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-6/CDMA2000-B
 
 - Code: [algos/checksum/crc/crc-6-cdma2000-b](../../algos/checksum/crc/crc-6-cdma2000-b)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -719,7 +719,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-6-darc"></a>
 ## crc-6-darc
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-6/DARC
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-6/DARC
 
 - Code: [algos/checksum/crc/crc-6-darc](../../algos/checksum/crc/crc-6-darc)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -728,7 +728,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-6-g-704"></a>
 ## crc-6-g-704
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-6/G-704
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-6/G-704
 
 - Code: [algos/checksum/crc/crc-6-g-704](../../algos/checksum/crc/crc-6-g-704)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -737,7 +737,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-6-gsm"></a>
 ## crc-6-gsm
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-6/GSM
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-6/GSM
 
 - Code: [algos/checksum/crc/crc-6-gsm](../../algos/checksum/crc/crc-6-gsm)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -746,7 +746,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-64-go-iso"></a>
 ## crc-64-go-iso
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-64/GO-ISO
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-64/GO-ISO
 
 - Code: [algos/checksum/crc/crc-64-go-iso](../../algos/checksum/crc/crc-64-go-iso)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -755,7 +755,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-64-ms"></a>
 ## crc-64-ms
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-64/MS
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-64/MS
 
 - Code: [algos/checksum/crc/crc-64-ms](../../algos/checksum/crc/crc-64-ms)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -764,7 +764,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-64-nvme"></a>
 ## crc-64-nvme
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-64/NVME
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-64/NVME
 
 - Code: [algos/checksum/crc/crc-64-nvme](../../algos/checksum/crc/crc-64-nvme)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -773,7 +773,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-64-redis"></a>
 ## crc-64-redis
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-64/REDIS
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-64/REDIS
 
 - Code: [algos/checksum/crc/crc-64-redis](../../algos/checksum/crc/crc-64-redis)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -782,7 +782,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-64-we"></a>
 ## crc-64-we
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-64/WE
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-64/WE
 
 - Code: [algos/checksum/crc/crc-64-we](../../algos/checksum/crc/crc-64-we)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -791,7 +791,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-64-xz"></a>
 ## crc-64-xz
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-64/XZ
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-64/XZ
 
 - Code: [algos/checksum/crc/crc-64-xz](../../algos/checksum/crc/crc-64-xz)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -800,7 +800,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-7-mmc"></a>
 ## crc-7-mmc
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-7/MMC
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-7/MMC
 
 - Code: [algos/checksum/crc/crc-7-mmc](../../algos/checksum/crc/crc-7-mmc)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -809,7 +809,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-7-rohc"></a>
 ## crc-7-rohc
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-7/ROHC
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-7/ROHC
 
 - Code: [algos/checksum/crc/crc-7-rohc](../../algos/checksum/crc/crc-7-rohc)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -818,7 +818,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-7-umts"></a>
 ## crc-7-umts
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-7/UMTS
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-7/UMTS
 
 - Code: [algos/checksum/crc/crc-7-umts](../../algos/checksum/crc/crc-7-umts)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -827,7 +827,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-autosar"></a>
 ## crc-8-autosar
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/AUTOSAR
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/AUTOSAR
 
 - Code: [algos/checksum/crc/crc-8-autosar](../../algos/checksum/crc/crc-8-autosar)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -836,7 +836,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-bluetooth"></a>
 ## crc-8-bluetooth
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/BLUETOOTH
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/BLUETOOTH
 
 - Code: [algos/checksum/crc/crc-8-bluetooth](../../algos/checksum/crc/crc-8-bluetooth)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -845,7 +845,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-cdma2000"></a>
 ## crc-8-cdma2000
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/CDMA2000
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/CDMA2000
 
 - Code: [algos/checksum/crc/crc-8-cdma2000](../../algos/checksum/crc/crc-8-cdma2000)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -854,7 +854,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-darc"></a>
 ## crc-8-darc
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/DARC
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/DARC
 
 - Code: [algos/checksum/crc/crc-8-darc](../../algos/checksum/crc/crc-8-darc)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -863,7 +863,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-dvb-s2"></a>
 ## crc-8-dvb-s2
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/DVB-S2
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/DVB-S2
 
 - Code: [algos/checksum/crc/crc-8-dvb-s2](../../algos/checksum/crc/crc-8-dvb-s2)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -872,7 +872,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-gsm-a"></a>
 ## crc-8-gsm-a
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/GSM-A
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/GSM-A
 
 - Code: [algos/checksum/crc/crc-8-gsm-a](../../algos/checksum/crc/crc-8-gsm-a)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -881,7 +881,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-gsm-b"></a>
 ## crc-8-gsm-b
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/GSM-B
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/GSM-B
 
 - Code: [algos/checksum/crc/crc-8-gsm-b](../../algos/checksum/crc/crc-8-gsm-b)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -890,7 +890,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-hitag"></a>
 ## crc-8-hitag
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/HITAG
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/HITAG
 
 - Code: [algos/checksum/crc/crc-8-hitag](../../algos/checksum/crc/crc-8-hitag)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -899,7 +899,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-i-432-1"></a>
 ## crc-8-i-432-1
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/I-432-1
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/I-432-1
 
 - Code: [algos/checksum/crc/crc-8-i-432-1](../../algos/checksum/crc/crc-8-i-432-1)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -908,7 +908,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-i-code"></a>
 ## crc-8-i-code
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/I-CODE
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/I-CODE
 
 - Code: [algos/checksum/crc/crc-8-i-code](../../algos/checksum/crc/crc-8-i-code)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -917,7 +917,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-lte"></a>
 ## crc-8-lte
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/LTE
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/LTE
 
 - Code: [algos/checksum/crc/crc-8-lte](../../algos/checksum/crc/crc-8-lte)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -926,7 +926,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-maxim-dow"></a>
 ## crc-8-maxim-dow
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/MAXIM-DOW
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/MAXIM-DOW
 
 - Code: [algos/checksum/crc/crc-8-maxim-dow](../../algos/checksum/crc/crc-8-maxim-dow)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -935,7 +935,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-mifare-mad"></a>
 ## crc-8-mifare-mad
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/MIFARE-MAD
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/MIFARE-MAD
 
 - Code: [algos/checksum/crc/crc-8-mifare-mad](../../algos/checksum/crc/crc-8-mifare-mad)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -944,7 +944,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-nrsc-5"></a>
 ## crc-8-nrsc-5
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/NRSC-5
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/NRSC-5
 
 - Code: [algos/checksum/crc/crc-8-nrsc-5](../../algos/checksum/crc/crc-8-nrsc-5)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -953,7 +953,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-opensafety"></a>
 ## crc-8-opensafety
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/OPENSAFETY
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/OPENSAFETY
 
 - Code: [algos/checksum/crc/crc-8-opensafety](../../algos/checksum/crc/crc-8-opensafety)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -962,7 +962,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-rohc"></a>
 ## crc-8-rohc
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/ROHC
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/ROHC
 
 - Code: [algos/checksum/crc/crc-8-rohc](../../algos/checksum/crc/crc-8-rohc)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -971,7 +971,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-sae-j1850"></a>
 ## crc-8-sae-j1850
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/SAE-J1850
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/SAE-J1850
 
 - Code: [algos/checksum/crc/crc-8-sae-j1850](../../algos/checksum/crc/crc-8-sae-j1850)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -980,7 +980,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-tech-3250"></a>
 ## crc-8-tech-3250
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/TECH-3250
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/TECH-3250
 
 - Code: [algos/checksum/crc/crc-8-tech-3250](../../algos/checksum/crc/crc-8-tech-3250)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -989,7 +989,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-8-wcdma"></a>
 ## crc-8-wcdma
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/WCDMA
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-8/WCDMA
 
 - Code: [algos/checksum/crc/crc-8-wcdma](../../algos/checksum/crc/crc-8-wcdma)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -998,7 +998,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc-82-darc"></a>
 ## crc-82-darc
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-82/DARC
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: CRC catalogue (reveng) CRC-82/DARC
 
 - Code: [algos/checksum/crc/crc-82-darc](../../algos/checksum/crc/crc-82-darc)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -1007,7 +1007,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="crc16"></a>
 ## crc16
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: CRC catalogue CRC-16/ARC
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: CRC catalogue CRC-16/ARC
 
 - Code: [algos/checksum/crc/crc16](../../algos/checksum/crc/crc16)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -1017,7 +1017,7 @@ evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standard
 <a id="crc32"></a>
 ## crc32
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: ISO 3309; ITU-T V.42; CRC catalogue CRC-32/ISO-HDLC
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: ISO 3309; ITU-T V.42; CRC catalogue CRC-32/ISO-HDLC
 
 - Code: [algos/checksum/crc/crc32](../../algos/checksum/crc/crc32)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -1038,7 +1038,7 @@ evidence: KAT verified (RFC test vectors) · API: safe API · license: MIT OR Ap
 <a id="crc64-ecma"></a>
 ## crc64-ecma
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: ECMA-182; CRC catalogue CRC-64/ECMA-182
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: ECMA-182; CRC catalogue CRC-64/ECMA-182
 
 - Code: [algos/checksum/crc/crc64-ecma](../../algos/checksum/crc/crc64-ecma)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -1048,7 +1048,7 @@ evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standard
 <a id="crc8"></a>
 ## crc8
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: CRC catalogue CRC-8/SMBUS
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: CRC catalogue CRC-8/SMBUS
 
 - Code: [algos/checksum/crc/crc8](../../algos/checksum/crc/crc8)
 - Source: <https://crates.io/crates/crc/3.4.0>
@@ -1058,7 +1058,7 @@ evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standard
 <a id="damm"></a>
 ## damm
 
-evidence: self-tested · API: root API · license: Unlicense · standards: Damm algorithm (weakly totally anti-symmetric quasigroup of order 10)
+evidence: KAT verified (authors' test vectors) · API: root API · license: Unlicense · standards: Damm algorithm (weakly totally anti-symmetric quasigroup of order 10)
 
 - Code: [algos/checksum/damm/damm](../../algos/checksum/damm/damm)
 - Source: <https://crates.io/crates/damm/0.1.0>
@@ -1067,7 +1067,7 @@ evidence: self-tested · API: root API · license: Unlicense · standards: Damm 
 <a id="fletcher16"></a>
 ## fletcher16
 
-evidence: self-tested · API: safe API · license: MIT · standards: Fletcher 1982
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT · standards: Fletcher 1982
 
 - Code: [algos/checksum/fletcher/fletcher16](../../algos/checksum/fletcher/fletcher16)
 - Source: <https://crates.io/crates/fletcher/1.0.0>
@@ -1077,7 +1077,7 @@ evidence: self-tested · API: safe API · license: MIT · standards: Fletcher 19
 <a id="fletcher32"></a>
 ## fletcher32
 
-evidence: self-tested · API: safe API · license: MIT · standards: Fletcher 1982
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT · standards: Fletcher 1982
 
 - Code: [algos/checksum/fletcher/fletcher32](../../algos/checksum/fletcher/fletcher32)
 - Source: <https://crates.io/crates/fletcher/1.0.0>
@@ -1211,7 +1211,7 @@ evidence: self-tested · API: root API · license: Zlib · standards: t1ha (Fast
 <a id="verhoeff"></a>
 ## verhoeff
 
-evidence: self-tested · API: root API · license: BlueOak-1.0.0 OR MIT OR Apache-2.0 · standards: Verhoeff algorithm (dihedral group D5)
+evidence: KAT verified (authors' test vectors) · API: root API · license: BlueOak-1.0.0 OR MIT OR Apache-2.0 · standards: Verhoeff algorithm (dihedral group D5)
 
 - Code: [algos/checksum/verhoeff/verhoeff](../../algos/checksum/verhoeff/verhoeff)
 - Source: <https://crates.io/crates/verhoeff/1.0.0>
@@ -1229,7 +1229,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="xxh128"></a>
 ## xxh128
 
-evidence: self-tested · API: root API · license: BSD-2-Clause · standards: xxHash (Yann Collet), NON-cryptographic
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSD-2-Clause · standards: xxHash (Yann Collet), NON-cryptographic
 
 - Code: [algos/checksum/xxhash/xxh128](../../algos/checksum/xxhash/xxh128)
 - Source: <https://github.com/Cyan4973/xxHash/tree/2ec67caeb18ec15ae60c0853174331089acddfc0>
@@ -1237,7 +1237,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: xx
 <a id="xxh3"></a>
 ## xxh3
 
-evidence: self-tested · API: safe API · license: BSD-2-Clause · standards: xxHash (Yann Collet), NON-cryptographic
+evidence: KAT verified (authors' test vectors) · API: safe API · license: BSD-2-Clause · standards: xxHash (Yann Collet), NON-cryptographic
 
 - Code: [algos/checksum/xxhash/xxh3](../../algos/checksum/xxhash/xxh3)
 - Source: <https://github.com/Cyan4973/xxHash/tree/2ec67caeb18ec15ae60c0853174331089acddfc0>
@@ -1245,7 +1245,7 @@ evidence: self-tested · API: safe API · license: BSD-2-Clause · standards: xx
 <a id="xxhash32"></a>
 ## xxhash32
 
-evidence: self-tested · API: safe API · license: BSD-2-Clause · standards: xxHash (Yann Collet), NON-cryptographic
+evidence: KAT verified (authors' test vectors) · API: safe API · license: BSD-2-Clause · standards: xxHash (Yann Collet), NON-cryptographic
 
 - Code: [algos/checksum/xxhash/xxhash32](../../algos/checksum/xxhash/xxhash32)
 - Source: <https://github.com/Cyan4973/xxHash/tree/2ec67caeb18ec15ae60c0853174331089acddfc0>
@@ -1253,7 +1253,7 @@ evidence: self-tested · API: safe API · license: BSD-2-Clause · standards: xx
 <a id="xxhash64"></a>
 ## xxhash64
 
-evidence: self-tested · API: safe API · license: BSD-2-Clause · standards: xxHash (Yann Collet), NON-cryptographic
+evidence: KAT verified (authors' test vectors) · API: safe API · license: BSD-2-Clause · standards: xxHash (Yann Collet), NON-cryptographic
 
 - Code: [algos/checksum/xxhash/xxhash64](../../algos/checksum/xxhash/xxhash64)
 - Source: <https://github.com/Cyan4973/xxHash/tree/2ec67caeb18ec15ae60c0853174331089acddfc0>

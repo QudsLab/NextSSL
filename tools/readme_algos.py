@@ -1,7 +1,48 @@
 #!/usr/bin/env python3
 """The README badges: which test vectors an algorithm has (kat_source, also used by tools/evidence.py) and one badge per
 family (badge, used by tools/readme_build.py)."""
-import collections, html, os, re
+import collections, html, json, os, re
+
+
+def kat_vectors(text):
+    """Number of test cases in one kat file (JSON; other files count 0)."""
+    try:
+        doc = json.loads(text)
+    except ValueError:
+        return 0
+    vec = doc.get("vectors") if isinstance(doc, dict) else None
+    if isinstance(vec, list):
+        return len(vec)
+
+    # other published formats (Wycheproof testGroups/tests, ACVP, RFC sections) that a crate's own test reads:
+    # every object inside a list counts once, the innermost ones (the test cases) only
+    def cases(x):
+        if isinstance(x, dict):
+            return sum(cases(v) for v in x.values())
+        if isinstance(x, list):
+            return sum(cases(v) or (1 if isinstance(v, dict) else 0) for v in x)
+        return 0
+
+    return cases(doc)
+
+
+def kat_replayed(d, kind):
+    """True when a test replays the crate's kat files: the registry (every hash and encoding file, and any file
+    marked "replay": "registry") or the crate's own tests (glue.rs reads its kat/ folder)."""
+    kd = os.path.join(d, "kat")
+    docs = []
+    if os.path.isdir(kd):
+        for f in sorted(os.listdir(kd)):
+            if f.endswith(".json"):
+                t = open(os.path.join(kd, f), encoding="utf-8", errors="replace").read()
+                if kat_vectors(t):
+                    docs.append(json.loads(t))
+    if not docs:
+        return False
+    if kind in ("hash", "encoding") or any(doc.get("replay") == "registry" for doc in docs):
+        return True
+    g = os.path.join(d, "glue.rs")
+    return os.path.exists(g) and re.search(r'"kat"|kat/', open(g, encoding="utf-8", errors="replace").read()) is not None
 
 
 def kat_source(d):
@@ -20,7 +61,7 @@ def kat_source(d):
                 continue
             t = open(p, encoding="utf-8", errors="replace").read()
             texts.append(t[:4000])
-            n_vec += len(re.findall(r'"(?:msg|pt|key|seed|count|input|in|md|ct)"\s*:', t))
+            n_vec += kat_vectors(t)
     t = " ".join(texts)
     if n_vec == 0 and re.search(r'"vectors"\s*:\s*\[\s*\]', t):
         return "no KAT yet"

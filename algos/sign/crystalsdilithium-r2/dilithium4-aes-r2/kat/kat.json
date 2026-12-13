@@ -1,5 +1,6 @@
 {
  "algorithm": "dilithium4-aes-r2",
+ "replay": "registry",
  "vectors": [
   {
    "id": "nist-count-0",

@@ -11,7 +11,7 @@ Inputs:
                                     without it the previous docs/evidence.json results are kept
 
 Evidence (one per algorithm):
-  kat              published test vectors are replayed and the smoke test passes
+  kat              published test vectors are replayed by a test (registry or the crate's own) and the smoke test passes
   self-tested      no published vectors exist for it; the smoke test passes
   upstream-limited the upstream code is incomplete (see `limit`); kept as published, the smoke test checks the rest
   pending          the full check was not run (`not_run` says why); sizes and rejected input are checked
@@ -24,7 +24,7 @@ import os
 import re
 import sys
 
-from readme_algos import kat_source
+from readme_algos import kat_replayed, kat_source
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "evidence.json")
@@ -74,7 +74,8 @@ def build(smoke):
         elif not passed:
             ev = "pending"
         else:
-            ev = "self-tested" if src == "no KAT yet" else "kat"
+            # kat only when a test replays the vectors; vectors that no test reads prove nothing
+            ev = "kat" if src != "no KAT yet" and kat_replayed(os.path.join(ROOT, "algos", a["dir"]), a["kind"]) else "self-tested"
         e = {"evidence": ev, "vectors": src, "api": api(a.get("tier", "")), "tier": a.get("tier", "")}
         if i in lim:
             e["limit"] = lim[i]

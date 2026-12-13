@@ -1,5 +1,6 @@
 {
  "algorithm": "crc-7-umts",
+ "replay": "registry",
  "source": "check value of '123456789' for CRC-7/UMTS from the reveng CRC catalogue, as carried in the crc-catalog 2.5.0 crate (field `check`)",
  "vectors": [
   {

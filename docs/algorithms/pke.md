@@ -121,7 +121,7 @@ evidence: self-tested · API: root API · license: MIT/Apache-2.0 · standards: 
 <a id="hpke-p256-sha256-chacha20poly1305"></a>
 ## hpke-p256-sha256-chacha20poly1305
 
-evidence: KAT verified (RFC test vectors) · API: root API · license: MIT/Apache-2.0 · standards: RFC 9180
+evidence: self-tested · API: root API · license: MIT/Apache-2.0 · standards: RFC 9180
 
 - Code: [algos/pke/hpke/hpke-p256-sha256-chacha20poly1305](../../algos/pke/hpke/hpke-p256-sha256-chacha20poly1305)
 - Source: <https://crates.io/crates/hpke/0.15.1>

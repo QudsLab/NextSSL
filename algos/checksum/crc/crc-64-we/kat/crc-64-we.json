@@ -1,5 +1,6 @@
 {
  "algorithm": "crc-64-we",
+ "replay": "registry",
  "source": "check value of '123456789' for CRC-64/WE from the reveng CRC catalogue, as carried in the crc-catalog 2.5.0 crate (field `check`)",
  "vectors": [
   {

@@ -1,5 +1,6 @@
 {
  "algorithm": "newhope1024cca-r2",
+ "replay": "registry",
  "source": "NIST PQC round-2 submission package newhope newhope1024cca round 2, KAT file NIST-PQ-Submission-NewHope-20190330/KAT/newhope1024cca/PQCkemKAT_3680.rsp (first 3 vectors). Recorded, not replayed: the registry KAT harness has no replay for this kind yet (kem: pk/sk/ct/ss; pke: pk/sk/msg/ct).",
  "independence": "same-source: the KAT is in the same submission package the code was copied from (authors' own KAT)",
  "gen": "wire11",

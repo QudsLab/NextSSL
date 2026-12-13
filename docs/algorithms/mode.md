@@ -255,7 +255,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="pc1-128"></a>
 ## pc1-128
 
-evidence: self-tested · API: root API · license: LicenseRef-PC1-Pukall-Free
+evidence: KAT verified (authors' test vectors) · API: root API · license: LicenseRef-PC1-Pukall-Free
 
 - Code: [algos/mode/pc1/pc1-128](../../algos/mode/pc1/pc1-128)
 - Source: <https://alexpukall.github.io/pc1/pc1-128.zip> <https://alexpukall.github.io/pc1/>
@@ -271,7 +271,7 @@ evidence: self-tested · API: root API · license: LicenseRef-PC1-Pukall-Free
 <a id="sm4-xts"></a>
 ## sm4-xts
 
-evidence: self-tested · API: root API · license: Apache-2.0
+evidence: KAT verified (authors' test vectors) · API: root API · license: Apache-2.0
 
 - Code: [algos/mode/sm4-xts/sm4-xts](../../algos/mode/sm4-xts/sm4-xts)
 - Source: <https://github.com/openssl/openssl/tree/a957a4bfc0b9691b20c9036b6ecc110f89f8d15c>

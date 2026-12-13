@@ -1,5 +1,6 @@
 {
  "algorithm": "composite-sig-mldsa87-ecdsa-p521-sha512",
+ "replay": "registry",
  "source": "src/testvectors.json of the draft, id-MLDSA87-ECDSA-P521-SHA512",
  "vectors": [
   {

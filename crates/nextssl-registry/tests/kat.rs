@@ -2072,8 +2072,90 @@ fn replay_registry_vector(inst: &Instance, v: &J) -> Result<(), String> {
             }
             Ok(())
         }
+        Instance::Checksum(c) => {
+            let (data, want) = (hex("data_hex")?, hex("out_hex")?);
+            let mut got = vec![0u8; want.len()];
+            c.checksum(&data, &mut got)
+                .map_err(|e| format!("checksum: {e}"))?;
+            same("checksum", &got, &want)
+        }
+        Instance::Mac(m) => {
+            let (key, msg, want) = (skey(&hex("key_hex")?)?, hex("msg_hex")?, hex("tag_hex")?);
+            let mut got = vec![0u8; want.len()];
+            m.tag(&key, &msg, &mut got)
+                .map_err(|e| format!("tag: {e}"))?;
+            same("tag", &got, &want)
+        }
+        Instance::Xof(x) => {
+            let (msg, want) = (hex("msg_hex")?, hex("out_hex")?);
+            let mut got = vec![0u8; want.len()];
+            x.squeeze(&msg, &mut got)
+                .map_err(|e| format!("squeeze: {e}"))?;
+            same("output", &got, &want)
+        }
+        Instance::Kdf(k) => {
+            let (ikm, salt, info) = (skey(&hex("key_hex")?)?, hex("salt_hex")?, hex("info_hex")?);
+            let want = hex("out_hex")?;
+            let mut got = vec![0u8; want.len()];
+            k.derive(&ikm, &salt, &info, &mut got)
+                .map_err(|e| format!("derive: {e}"))?;
+            same("output", &got, &want)
+        }
+        Instance::Kem(k) => {
+            let (pk, sk, ct, ss) = (
+                hex("pk_hex")?,
+                hex("sk_hex")?,
+                hex("ct_hex")?,
+                hex("ss_hex")?,
+            );
+            // a published seed must give the published key pair (keygen_from_seed)
+            if let Ok(seed) = hex("seed_hex") {
+                let seed = Seed::from_bytes(&seed, nextssl_core::Len::fixed(seed.len()))
+                    .map_err(|e| e.to_string())?;
+                let (gpk, gsk) = k
+                    .keygen_from_seed(&seed)
+                    .map_err(|e| format!("keygen_from_seed: {e}"))?;
+                same("public key", gpk.as_bytes(), &pk)?;
+                same("private key", gsk.as_bytes(), &sk)?;
+            }
+            let sk = PrivateKey::from_bytes(&sk, nextssl_core::Len::fixed(sk.len()))
+                .map_err(|e| e.to_string())?;
+            let n = ct.len();
+            let ct =
+                Ciphertext::from_vec(ct, nextssl_core::Len::fixed(n)).map_err(|e| e.to_string())?;
+            let got = k.decaps(&sk, &ct).map_err(|e| format!("decaps: {e}"))?;
+            same("shared secret", got.as_bytes(), &ss)
+        }
+        Instance::Pke(p) => {
+            let (sk, ct, msg) = (hex("sk_hex")?, hex("ct_hex")?, hex("msg_hex")?);
+            let sk = PrivateKey::from_bytes(&sk, nextssl_core::Len::fixed(sk.len()))
+                .map_err(|e| e.to_string())?;
+            let label = hex("label_hex").unwrap_or_default();
+            let got = p
+                .decrypt(&sk, &ct, &label)
+                .map_err(|e| format!("decrypt: {e}"))?;
+            same("plaintext", &got, &msg)
+        }
         _ => Err("kind not replayable by the registry harness".into()),
     }
+}
+
+/// `Ok` when `got` equals the published value, else the first differing bytes in hex.
+fn same(what: &str, got: &[u8], want: &[u8]) -> Result<(), String> {
+    if got == want {
+        return Ok(());
+    }
+    let h = |b: &[u8]| {
+        b.iter()
+            .take(32)
+            .map(|x| format!("{x:02x}"))
+            .collect::<String>()
+    };
+    Err(format!(
+        "{what} mismatch: got {}.. want {}..",
+        h(got),
+        h(want)
+    ))
 }
 
 #[test]

@@ -158,7 +158,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aegis128x4"></a>
 ## aegis128x4
 
-evidence: self-tested · API: safe API · license: MIT · standards: draft-irtf-cfrg-aegis-aead
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT · standards: draft-irtf-cfrg-aegis-aead
 
 - Code: [algos/aead/aegis/aegis128x4](../../algos/aead/aegis/aegis128x4)
 - Source: <https://crates.io/crates/aegis/0.9.20>
@@ -186,7 +186,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aegis256x4"></a>
 ## aegis256x4
 
-evidence: self-tested · API: safe API · license: MIT · standards: draft-irtf-cfrg-aegis-aead
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT · standards: draft-irtf-cfrg-aegis-aead
 
 - Code: [algos/aead/aegis/aegis256x4](../../algos/aead/aegis/aegis256x4)
 - Source: <https://crates.io/crates/aegis/0.9.20>

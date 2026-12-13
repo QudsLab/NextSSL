@@ -17,7 +17,7 @@ evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: le
 <a id="3way"></a>
 ## 3way
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: 3-Way (Daemen, 1993), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: 3-Way (Daemen, 1993), Crypto++ implementation
 
 - Code: [algos/block/3way/3way](../../algos/block/3way/3way)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -54,7 +54,7 @@ evidence: KAT verified (NIST KAT) · API: safe API · license: MIT OR Apache-2.0
 <a id="anubis"></a>
 ## anubis
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION
 
 - Code: [algos/block/anubis/anubis](../../algos/block/anubis/anubis)
 - Source: <https://github.com/libtom/libtomcrypt/tree/6c6d5104de66f3ca0dfd7b68540ef86869982b07>
@@ -114,7 +114,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="blowfish"></a>
 ## blowfish
 
-evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Schneier 1993
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Schneier 1993
 
 - Code: [algos/block/blowfish/blowfish](../../algos/block/blowfish/blowfish)
 - Source: <https://crates.io/crates/blowfish/0.10.0>
@@ -179,7 +179,7 @@ evidence: KAT verified (RFC test vectors) · API: root API · security: legacy �
 <a id="cham-128"></a>
 ## cham-128
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: CHAM-128/128 and CHAM-128/256 (Koo et al., ICISC 2017), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: CHAM-128/128 and CHAM-128/256 (Koo et al., ICISC 2017), Crypto++ implementation
 
 - Code: [algos/block/cham/cham-128](../../algos/block/cham/cham-128)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -187,7 +187,7 @@ evidence: self-tested · API: root API · license: BSL-1.0 · standards: CHAM-12
 <a id="cham-64"></a>
 ## cham-64
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: CHAM-64/128 (Koo et al., ICISC 2017), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: CHAM-64/128 (Koo et al., ICISC 2017), Crypto++ implementation
 
 - Code: [algos/block/cham/cham-64](../../algos/block/cham/cham-64)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -277,7 +277,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="feal"></a>
 ## feal
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION
 
 - Code: [algos/block/feal/feal](../../algos/block/feal/feal)
 - Source: <https://github.com/Vozec/Feal-ALL/tree/9d01773dd69205eb24c3f541455356e6802c39f0>
@@ -309,7 +309,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="gift-128-128"></a>
 ## gift-128-128
 
-evidence: self-tested · API: root API · license: MIT · standards: GIFT-128/128 (CHES 2017)
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT · standards: GIFT-128/128 (CHES 2017)
 
 - Code: [algos/block/gift/gift-128-128](../../algos/block/gift/gift-128-128)
 - Source: <https://github.com/giftcipher/gift/tree/f43c6b3e214e39c22dc0ae5efcc39297809d9b68>
@@ -317,7 +317,7 @@ evidence: self-tested · API: root API · license: MIT · standards: GIFT-128/12
 <a id="gift-64-128"></a>
 ## gift-64-128
 
-evidence: self-tested · API: root API · license: MIT · standards: GIFT-64/128 (CHES 2017)
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT · standards: GIFT-64/128 (CHES 2017)
 
 - Code: [algos/block/gift/gift-64-128](../../algos/block/gift/gift-64-128)
 - Source: <https://github.com/giftcipher/gift/tree/f43c6b3e214e39c22dc0ae5efcc39297809d9b68>
@@ -427,7 +427,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="idea"></a>
 ## idea
 
-evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: IDEA (Lai, Massey 1991); NESSIE
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: IDEA (Lai, Massey 1991); NESSIE
 
 - Code: [algos/block/idea/idea](../../algos/block/idea/idea)
 - Source: <https://crates.io/crates/idea/0.6.0>
@@ -493,7 +493,7 @@ evidence: KAT verified (standard's test vectors) · API: root API · license: BS
 <a id="kasumi"></a>
 ## kasumi
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION
 
 - Code: [algos/block/kasumi/kasumi](../../algos/block/kasumi/kasumi)
 - Source: <https://github.com/libtom/libtomcrypt/tree/6c6d5104de66f3ca0dfd7b68540ef86869982b07>
@@ -510,7 +510,7 @@ evidence: self-tested · API: root API · license: GPL-3.0-or-later
 <a id="khazad"></a>
 ## khazad
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION
 
 - Code: [algos/block/khazad/khazad](../../algos/block/khazad/khazad)
 - Source: <https://github.com/libtom/libtomcrypt/tree/6c6d5104de66f3ca0dfd7b68540ef86869982b07>
@@ -557,7 +557,7 @@ evidence: self-tested · API: root API · license: MIT · standards: KS X 3246 (
 <a id="loki89"></a>
 ## loki89
 
-evidence: self-tested · API: root API · security: legacy · license: NOASSERTION
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: NOASSERTION
 
 - Code: [algos/block/loki/loki89](../../algos/block/loki/loki89)
 - Source: <https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/loki/loki-3.0.tar.gz> <https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/loki/loki.c>
@@ -565,7 +565,7 @@ evidence: self-tested · API: root API · security: legacy · license: NOASSERTI
 <a id="loki91"></a>
 ## loki91
 
-evidence: self-tested · API: root API · security: legacy · license: NOASSERTION
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: NOASSERTION
 
 - Code: [algos/block/loki/loki91](../../algos/block/loki/loki91)
 - Source: <https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/loki/loki-3.0.tar.gz> <https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/loki/loki.c>
@@ -573,7 +573,7 @@ evidence: self-tested · API: root API · security: legacy · license: NOASSERTI
 <a id="loki97"></a>
 ## loki97
 
-evidence: self-tested · API: root API · security: legacy · license: NOASSERTION · standards: LOKI97 (AES round-1 candidate, 1998)
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: NOASSERTION · standards: LOKI97 (AES round-1 candidate, 1998)
 
 - Code: [algos/block/loki/loki97](../../algos/block/loki/loki97)
 - Source: <https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/loki97/cref.zip>
@@ -617,7 +617,7 @@ evidence: KAT verified (RFC test vectors) · API: safe API · license: MIT OR Ap
 <a id="mars"></a>
 ## mars
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: MARS (IBM, AES finalist, with the 1999 key-setup tweak), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: MARS (IBM, AES finalist, with the 1999 key-setup tweak), Crypto++ implementation
 
 - Code: [algos/block/mars/mars](../../algos/block/mars/mars)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -665,7 +665,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: NEW
 <a id="noekeon"></a>
 ## noekeon
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION
 
 - Code: [algos/block/noekeon/noekeon](../../algos/block/noekeon/noekeon)
 - Source: <https://github.com/libtom/libtomcrypt/tree/6c6d5104de66f3ca0dfd7b68540ef86869982b07>
@@ -682,7 +682,7 @@ evidence: self-tested · API: root API · license: MIT · standards: PRESENT (Bo
 <a id="pride"></a>
 ## pride
 
-evidence: self-tested · API: root API · license: LGPL-3.0-or-later
+evidence: KAT verified (authors' test vectors) · API: root API · license: LGPL-3.0-or-later
 
 - Code: [algos/block/pride/pride](../../algos/block/pride/pride)
 - Source: <https://github.com/obfusk/pypride/tree/97d724c086a0f498bdd049ddaf0b6f9e30822492>
@@ -691,7 +691,7 @@ evidence: self-tested · API: root API · license: LGPL-3.0-or-later
 <a id="prince"></a>
 ## prince
 
-evidence: self-tested · API: root API · license: Apache-2.0 · standards: PRINCE (Borghoff et al., ASIACRYPT 2012), 64-bit block, 128-bit key
+evidence: KAT verified (authors' test vectors) · API: root API · license: Apache-2.0 · standards: PRINCE (Borghoff et al., ASIACRYPT 2012), 64-bit block, 128-bit key
 
 - Code: [algos/block/prince/prince](../../algos/block/prince/prince)
 - Source: <https://github.com/sebastien-riou/prince-c-ref/tree/fe8effcd000a842d17db25f9a6a3dfdde1bdf7bb>
@@ -700,7 +700,7 @@ evidence: self-tested · API: root API · license: Apache-2.0 · standards: PRIN
 <a id="qarma64"></a>
 ## qarma64
 
-evidence: self-tested · API: root API · license: MIT · standards: QARMA-64 (Avanzi, ToSC 2017), sigma2 S-box, 5/6/7 rounds
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT · standards: QARMA-64 (Avanzi, ToSC 2017), sigma2 S-box, 5/6/7 rounds
 
 - Code: [algos/block/qarma/qarma64](../../algos/block/qarma/qarma64)
 - Source: <https://github.com/Phantom1003/QARMA64/tree/d8c700380cae53af30617b0798daf655093570c1>
@@ -730,7 +730,7 @@ evidence: KAT verified (RFC test vectors) · API: root API · security: legacy �
 <a id="rc6"></a>
 ## rc6
 
-evidence: self-tested · API: root API · security: research · license: NOASSERTION
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: NOASSERTION
 
 - Code: [algos/block/rc/rc6](../../algos/block/rc/rc6)
 - Source: <https://github.com/libtom/libtomcrypt/tree/6c6d5104de66f3ca0dfd7b68540ef86869982b07>
@@ -779,7 +779,7 @@ evidence: self-tested · API: root API · license: Unlicense
 <a id="safer-plus"></a>
 ## safer-plus
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION
 
 - Code: [algos/block/safer/safer-plus](../../algos/block/safer/safer-plus)
 - Source: <https://github.com/libtom/libtomcrypt/tree/6c6d5104de66f3ca0dfd7b68540ef86869982b07>
@@ -812,7 +812,7 @@ evidence: self-tested · API: root API · license: Unlicense
 <a id="serpent-128"></a>
 ## serpent-128
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: AES finalist (Serpent); NESSIE
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: AES finalist (Serpent); NESSIE
 
 - Code: [algos/block/serpent/serpent-128](../../algos/block/serpent/serpent-128)
 - Source: <https://crates.io/crates/serpent/0.6.0>
@@ -822,7 +822,7 @@ evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standard
 <a id="serpent-192"></a>
 ## serpent-192
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: AES finalist (Serpent); NESSIE
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: AES finalist (Serpent); NESSIE
 
 - Code: [algos/block/serpent/serpent-192](../../algos/block/serpent/serpent-192)
 - Source: <https://crates.io/crates/serpent/0.6.0>
@@ -832,7 +832,7 @@ evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standard
 <a id="serpent-256"></a>
 ## serpent-256
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: AES finalist (Serpent); NESSIE
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: AES finalist (Serpent); NESSIE
 
 - Code: [algos/block/serpent/serpent-256](../../algos/block/serpent/serpent-256)
 - Source: <https://crates.io/crates/serpent/0.6.0>
@@ -842,7 +842,7 @@ evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standard
 <a id="shacal2"></a>
 ## shacal2
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: SHACAL-2 (Handschuh, Naccache; NESSIE), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: SHACAL-2 (Handschuh, Naccache; NESSIE), Crypto++ implementation
 
 - Code: [algos/block/shacal2/shacal2](../../algos/block/shacal2/shacal2)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -850,7 +850,7 @@ evidence: self-tested · API: root API · license: BSL-1.0 · standards: SHACAL-
 <a id="shark"></a>
 ## shark
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: SHARK (Rijmen et al., 1996), Crypto++ implementation, 6 rounds
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: SHARK (Rijmen et al., 1996), Crypto++ implementation, 6 rounds
 
 - Code: [algos/block/shark/shark](../../algos/block/shark/shark)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -858,7 +858,7 @@ evidence: self-tested · API: root API · license: BSL-1.0 · standards: SHARK (
 <a id="simeck-32"></a>
 ## simeck-32
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: SIMECK32/64 (Yang et al., CHES 2015), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: SIMECK32/64 (Yang et al., CHES 2015), Crypto++ implementation
 
 - Code: [algos/block/simeck/simeck-32](../../algos/block/simeck/simeck-32)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -866,7 +866,7 @@ evidence: self-tested · API: root API · license: BSL-1.0 · standards: SIMECK3
 <a id="simeck-64"></a>
 ## simeck-64
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: SIMECK64/128 (Yang et al., CHES 2015), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: SIMECK64/128 (Yang et al., CHES 2015), Crypto++ implementation
 
 - Code: [algos/block/simeck/simeck-64](../../algos/block/simeck/simeck-64)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -874,7 +874,7 @@ evidence: self-tested · API: root API · license: BSL-1.0 · standards: SIMECK6
 <a id="simon-128"></a>
 ## simon-128
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: SIMON128/128, /192 and /256 (NSA, 2013), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: SIMON128/128, /192 and /256 (NSA, 2013), Crypto++ implementation
 
 - Code: [algos/block/simon/simon-128](../../algos/block/simon/simon-128)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -882,7 +882,7 @@ evidence: self-tested · API: root API · license: BSL-1.0 · standards: SIMON12
 <a id="simon-32"></a>
 ## simon-32
 
-evidence: self-tested · API: root API · license: MIT · standards: SIMON32/64 (NSA, ePrint 2013/404)
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT · standards: SIMON32/64 (NSA, ePrint 2013/404)
 
 - Code: [algos/block/simon/simon-32](../../algos/block/simon/simon-32)
 - Source: <https://github.com/inmcm/Simon_Speck_Ciphers/tree/9eec98160fa27e73a6f3938c1af988caddb158a9>
@@ -898,7 +898,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="simon-64"></a>
 ## simon-64
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: SIMON64/96 and SIMON64/128 (NSA, 2013), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: SIMON64/96 and SIMON64/128 (NSA, 2013), Crypto++ implementation
 
 - Code: [algos/block/simon/simon-64](../../algos/block/simon/simon-64)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -957,7 +957,7 @@ evidence: self-tested · API: root API · license: CC0-1.0 · standards: Dinu et
 <a id="speck-128"></a>
 ## speck-128
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: SPECK128/128, /192 and /256 (NSA, 2013), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: SPECK128/128, /192 and /256 (NSA, 2013), Crypto++ implementation
 
 - Code: [algos/block/speck/speck-128](../../algos/block/speck/speck-128)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -965,7 +965,7 @@ evidence: self-tested · API: root API · license: BSL-1.0 · standards: SPECK12
 <a id="speck-32"></a>
 ## speck-32
 
-evidence: self-tested · API: root API · license: MIT · standards: SPECK32/64 (NSA, ePrint 2013/404)
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT · standards: SPECK32/64 (NSA, ePrint 2013/404)
 
 - Code: [algos/block/speck/speck-32](../../algos/block/speck/speck-32)
 - Source: <https://github.com/inmcm/Simon_Speck_Ciphers/tree/9eec98160fa27e73a6f3938c1af988caddb158a9>
@@ -981,7 +981,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="speck-64"></a>
 ## speck-64
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: SPECK64/96 and SPECK64/128 (NSA, 2013), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: SPECK64/96 and SPECK64/128 (NSA, 2013), Crypto++ implementation
 
 - Code: [algos/block/speck/speck-64](../../algos/block/speck/speck-64)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -997,7 +997,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="square"></a>
 ## square
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: Square (Daemen, Knudsen, Rijmen, 1997), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: Square (Daemen, Knudsen, Rijmen, 1997), Crypto++ implementation
 
 - Code: [algos/block/square/square](../../algos/block/square/square)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -1005,7 +1005,7 @@ evidence: self-tested · API: root API · license: BSL-1.0 · standards: Square 
 <a id="tea"></a>
 ## tea
 
-evidence: self-tested · API: root API · security: research · license: NOASSERTION
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: NOASSERTION
 
 - Code: [algos/block/tea/tea](../../algos/block/tea/tea)
 - Source: <https://github.com/libtom/libtomcrypt/tree/6c6d5104de66f3ca0dfd7b68540ef86869982b07>
@@ -1030,7 +1030,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="threefish-1024"></a>
 ## threefish-1024
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: Skein 1.3 (Threefish)
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: Skein 1.3 (Threefish)
 
 - Code: [algos/block/threefish/threefish-1024](../../algos/block/threefish/threefish-1024)
 - Source: <https://crates.io/crates/threefish/0.6.0>
@@ -1040,7 +1040,7 @@ evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standard
 <a id="threefish-1024-skein1-0"></a>
 ## threefish-1024-skein1-0
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: Threefish-1024 as in Skein 1.0
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION · standards: Threefish-1024 as in Skein 1.0
 
 - Code: [algos/block/threefish-skein/threefish-1024-skein1-0](../../algos/block/threefish-skein/threefish-1024-skein1-0)
 - Source: <https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/Skein.zip>
@@ -1048,7 +1048,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: Thr
 <a id="threefish-1024-skein1-2"></a>
 ## threefish-1024-skein1-2
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: Threefish-1024 as in Skein 1.2
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION · standards: Threefish-1024 as in Skein 1.2
 
 - Code: [algos/block/threefish-skein/threefish-1024-skein1-2](../../algos/block/threefish-skein/threefish-1024-skein1-2)
 - Source: <https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round2/documents/Skein_Round2.zip>
@@ -1056,7 +1056,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: Thr
 <a id="threefish-256"></a>
 ## threefish-256
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: Skein 1.3 (Threefish)
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: Skein 1.3 (Threefish)
 
 - Code: [algos/block/threefish/threefish-256](../../algos/block/threefish/threefish-256)
 - Source: <https://crates.io/crates/threefish/0.6.0>
@@ -1066,7 +1066,7 @@ evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standard
 <a id="threefish-256-skein1-0"></a>
 ## threefish-256-skein1-0
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: Threefish-256 as in Skein 1.0
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION · standards: Threefish-256 as in Skein 1.0
 
 - Code: [algos/block/threefish-skein/threefish-256-skein1-0](../../algos/block/threefish-skein/threefish-256-skein1-0)
 - Source: <https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/Skein.zip>
@@ -1074,7 +1074,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: Thr
 <a id="threefish-256-skein1-2"></a>
 ## threefish-256-skein1-2
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: Threefish-256 as in Skein 1.2
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION · standards: Threefish-256 as in Skein 1.2
 
 - Code: [algos/block/threefish-skein/threefish-256-skein1-2](../../algos/block/threefish-skein/threefish-256-skein1-2)
 - Source: <https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round2/documents/Skein_Round2.zip>
@@ -1082,7 +1082,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: Thr
 <a id="threefish-512"></a>
 ## threefish-512
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: Skein 1.3 (Threefish)
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: Skein 1.3 (Threefish)
 
 - Code: [algos/block/threefish/threefish-512](../../algos/block/threefish/threefish-512)
 - Source: <https://crates.io/crates/threefish/0.6.0>
@@ -1092,7 +1092,7 @@ evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standard
 <a id="threefish-512-skein1-0"></a>
 ## threefish-512-skein1-0
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: Threefish-512 as in Skein 1.0
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION · standards: Threefish-512 as in Skein 1.0
 
 - Code: [algos/block/threefish-skein/threefish-512-skein1-0](../../algos/block/threefish-skein/threefish-512-skein1-0)
 - Source: <https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/Skein.zip>
@@ -1100,7 +1100,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: Thr
 <a id="threefish-512-skein1-2"></a>
 ## threefish-512-skein1-2
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: Threefish-512 as in Skein 1.2
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION · standards: Threefish-512 as in Skein 1.2
 
 - Code: [algos/block/threefish-skein/threefish-512-skein1-2](../../algos/block/threefish-skein/threefish-512-skein1-2)
 - Source: <https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round2/documents/Skein_Round2.zip>
@@ -1108,7 +1108,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: Thr
 <a id="twine-128"></a>
 ## twine-128
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT
 
 - Code: [algos/block/twine/twine-128](../../algos/block/twine/twine-128)
 - Source: <https://github.com/amoallim15/xtwine/tree/fa1e0706ef92afc2ef3031c16e16c3b6232cb5b3>
@@ -1116,7 +1116,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="twine-80"></a>
 ## twine-80
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT
 
 - Code: [algos/block/twine/twine-80](../../algos/block/twine/twine-80)
 - Source: <https://github.com/amoallim15/xtwine/tree/fa1e0706ef92afc2ef3031c16e16c3b6232cb5b3>
@@ -1124,7 +1124,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="twofish"></a>
 ## twofish
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: AES finalist (Twofish)
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: AES finalist (Twofish)
 
 - Code: [algos/block/twofish/twofish](../../algos/block/twofish/twofish)
 - Source: <https://crates.io/crates/twofish/0.8.0>
@@ -1134,7 +1134,7 @@ evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standard
 <a id="xtea"></a>
 ## xtea
 
-evidence: self-tested · API: root API · security: research · license: NOASSERTION
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: NOASSERTION
 
 - Code: [algos/block/xtea/xtea](../../algos/block/xtea/xtea)
 - Source: <https://github.com/libtom/libtomcrypt/tree/6c6d5104de66f3ca0dfd7b68540ef86869982b07>

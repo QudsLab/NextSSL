@@ -369,7 +369,7 @@ evidence: KAT verified (RFC test vectors) · API: safe API · license: CC0-1.0 O
 <a id="blake2bp"></a>
 ## blake2bp
 
-evidence: self-tested · API: safe API · license: MIT · standards: BLAKE2 paper (BLAKE2bp, 4-way)
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT · standards: BLAKE2 paper (BLAKE2bp, 4-way)
 
 - Code: [algos/hash/blake2/blake2bp](../../algos/hash/blake2/blake2bp)
 - Source: <https://crates.io/crates/blake2b_simd/1.0.5>
@@ -388,7 +388,7 @@ evidence: KAT verified (RFC test vectors) · API: safe API · license: MIT OR Ap
 <a id="blake2sp"></a>
 ## blake2sp
 
-evidence: self-tested · API: safe API · license: MIT · standards: BLAKE2 paper (BLAKE2sp, 8-way)
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT · standards: BLAKE2 paper (BLAKE2sp, 8-way)
 
 - Code: [algos/hash/blake2/blake2sp](../../algos/hash/blake2/blake2sp)
 - Source: <https://crates.io/crates/blake2s_simd/1.0.5>
@@ -397,7 +397,7 @@ evidence: self-tested · API: safe API · license: MIT · standards: BLAKE2 pape
 <a id="blake3"></a>
 ## blake3
 
-evidence: self-tested · API: safe API · license: CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception · standards: BLAKE3 specification
+evidence: KAT verified (authors' test vectors) · API: safe API · license: CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception · standards: BLAKE3 specification
 
 - Code: [algos/hash/blake3/blake3](../../algos/hash/blake3/blake3)
 - Source: <https://crates.io/crates/blake3/1.8.7>
@@ -1493,7 +1493,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="groestl"></a>
 ## groestl
 
-evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Groestl (SHA-3 finalist), tweaked round-3 version
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Groestl (SHA-3 finalist), tweaked round-3 version
 
 - Code: [algos/hash/groestl/groestl](../../algos/hash/groestl/groestl)
 - Source: <https://crates.io/crates/groestl/0.11.0>
@@ -1654,7 +1654,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="has160"></a>
 ## has160
 
-evidence: self-tested · API: root API · security: legacy · license: 0BSD · standards: HAS-160 (KISA TTAS.KO-12.0011/R1), RHash implementation
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: 0BSD · standards: HAS-160 (KISA TTAS.KO-12.0011/R1), RHash implementation
 
 - Code: [algos/hash/has160/has160](../../algos/hash/has160/has160)
 - Source: <https://github.com/rhash/RHash/tree/7b2801dfcae0a2afd970d69e822edd49132538b5>
@@ -1663,7 +1663,7 @@ evidence: self-tested · API: root API · security: legacy · license: 0BSD · s
 <a id="haval-3-128"></a>
 ## haval-3-128
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-3-128](../../algos/hash/haval/haval-3-128)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1672,7 +1672,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="haval-3-160"></a>
 ## haval-3-160
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-3-160](../../algos/hash/haval/haval-3-160)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1681,7 +1681,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="haval-3-192"></a>
 ## haval-3-192
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-3-192](../../algos/hash/haval/haval-3-192)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1690,7 +1690,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="haval-3-224"></a>
 ## haval-3-224
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-3-224](../../algos/hash/haval/haval-3-224)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1699,7 +1699,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="haval-3-256"></a>
 ## haval-3-256
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-3-256](../../algos/hash/haval/haval-3-256)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1708,7 +1708,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="haval-4-128"></a>
 ## haval-4-128
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-4-128](../../algos/hash/haval/haval-4-128)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1717,7 +1717,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="haval-4-160"></a>
 ## haval-4-160
 
-evidence: self-tested · API: root API · security: legacy · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-4-160](../../algos/hash/haval/haval-4-160)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1726,7 +1726,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSD-3-Cla
 <a id="haval-4-192"></a>
 ## haval-4-192
 
-evidence: self-tested · API: root API · security: legacy · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-4-192](../../algos/hash/haval/haval-4-192)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1735,7 +1735,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSD-3-Cla
 <a id="haval-4-224"></a>
 ## haval-4-224
 
-evidence: self-tested · API: root API · security: legacy · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-4-224](../../algos/hash/haval/haval-4-224)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1744,7 +1744,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSD-3-Cla
 <a id="haval-4-256"></a>
 ## haval-4-256
 
-evidence: self-tested · API: root API · security: legacy · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-4-256](../../algos/hash/haval/haval-4-256)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1753,7 +1753,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSD-3-Cla
 <a id="haval-5-128"></a>
 ## haval-5-128
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-5-128](../../algos/hash/haval/haval-5-128)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1762,7 +1762,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="haval-5-160"></a>
 ## haval-5-160
 
-evidence: self-tested · API: root API · security: legacy · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-5-160](../../algos/hash/haval/haval-5-160)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1771,7 +1771,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSD-3-Cla
 <a id="haval-5-192"></a>
 ## haval-5-192
 
-evidence: self-tested · API: root API · security: legacy · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-5-192](../../algos/hash/haval/haval-5-192)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1780,7 +1780,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSD-3-Cla
 <a id="haval-5-224"></a>
 ## haval-5-224
 
-evidence: self-tested · API: root API · security: legacy · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-5-224](../../algos/hash/haval/haval-5-224)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1789,7 +1789,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSD-3-Cla
 <a id="haval-5-256"></a>
 ## haval-5-256
 
-evidence: self-tested · API: root API · security: legacy · license: BSD-3-Clause
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: BSD-3-Clause
 
 - Code: [algos/hash/haval/haval-5-256](../../algos/hash/haval/haval-5-256)
 - Source: <https://github.com/mikedld/haval/tree/13f7e4a08fa813a6d554bc63607b58cd4dcd7420>
@@ -1806,7 +1806,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="jh"></a>
 ## jh
 
-evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: JH (SHA-3 finalist), round-3/final version
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: JH (SHA-3 finalist), round-3/final version
 
 - Code: [algos/hash/jh/jh](../../algos/hash/jh/jh)
 - Source: <https://crates.io/crates/jh/0.2.0>
@@ -2306,7 +2306,7 @@ evidence: KAT verified (standard's test vectors) · API: root API · license: MI
 <a id="lm-hash"></a>
 ## lm-hash
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: MIT OR Apache-2.0 · standards: MS-NLMP (LMOWFv1)
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: MIT OR Apache-2.0 · standards: MS-NLMP (LMOWFv1)
 
 - Code: [algos/hash/lm/lm-hash](../../algos/hash/lm/lm-hash)
 - Source: <https://crates.io/crates/des/0.9.0>
@@ -2788,7 +2788,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="nt-hash"></a>
 ## nt-hash
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: MIT OR Apache-2.0 · standards: MS-NLMP 3.3.1 (NTOWFv1)
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: MIT OR Apache-2.0 · standards: MS-NLMP 3.3.1 (NTOWFv1)
 
 - Code: [algos/hash/nt/nt-hash](../../algos/hash/nt/nt-hash)
 - Source: <https://crates.io/crates/md4/0.11.0>
@@ -2813,7 +2813,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="panama-be"></a>
 ## panama-be
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: BSL-1.0 · standards: Panama hash (Daemen, Clapp, FSE 1998), big-endian variant, Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: BSL-1.0 · standards: Panama hash (Daemen, Clapp, FSE 1998), big-endian variant, Crypto++ implementation
 
 - Code: [algos/hash/panama/panama-be](../../algos/hash/panama/panama-be)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -2821,7 +2821,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="panama-le"></a>
 ## panama-le
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: BSL-1.0 · standards: Panama hash (Daemen, Clapp, FSE 1998), little-endian variant, Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: BSL-1.0 · standards: Panama hash (Daemen, Clapp, FSE 1998), little-endian variant, Crypto++ implementation
 
 - Code: [algos/hash/panama/panama-le](../../algos/hash/panama/panama-le)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -2995,7 +2995,7 @@ evidence: KAT verified (standard's test vectors) · API: root API · security: l
 <a id="ripemd320"></a>
 ## ripemd320
 
-evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: RIPEMD-320 (Dobbertin, Bosselaers, Preneel)
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: RIPEMD-320 (Dobbertin, Bosselaers, Preneel)
 
 - Code: [algos/hash/ripemd/ripemd320](../../algos/hash/ripemd/ripemd320)
 - Source: <https://crates.io/crates/ripemd/0.2.0>
@@ -3669,7 +3669,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="skein1024"></a>
 ## skein1024
 
-evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Skein v1.3 (Skein-1024-1024)
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Skein v1.3 (Skein-1024-1024)
 
 - Code: [algos/hash/skein/skein1024](../../algos/hash/skein/skein1024)
 - Source: <https://crates.io/crates/skein/0.2.0>
@@ -3686,7 +3686,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="skein256"></a>
 ## skein256
 
-evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Skein v1.3 (Skein-256-256)
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Skein v1.3 (Skein-256-256)
 
 - Code: [algos/hash/skein/skein256](../../algos/hash/skein/skein256)
 - Source: <https://crates.io/crates/skein/0.2.0>
@@ -3703,7 +3703,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="skein512"></a>
 ## skein512
 
-evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Skein v1.3 (Skein-512-512)
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Skein v1.3 (Skein-512-512)
 
 - Code: [algos/hash/skein/skein512](../../algos/hash/skein/skein512)
 - Source: <https://crates.io/crates/skein/0.2.0>
@@ -3801,7 +3801,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: Sne
 <a id="snefru-8pass-128"></a>
 ## snefru-8pass-128
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: Snefru (Merkle, CRYPTO 1989), version 2.5a: 8 passes, 128-bit output
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION · standards: Snefru (Merkle, CRYPTO 1989), version 2.5a: 8 passes, 128-bit output
 
 - Code: [algos/hash/snefru/snefru-8pass-128](../../algos/hash/snefru/snefru-8pass-128)
 - Source: <https://ftp.nluug.nl/security/coast/crypto/snefru/snefru.c>
@@ -3809,7 +3809,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: Sne
 <a id="snefru-8pass-256"></a>
 ## snefru-8pass-256
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: Snefru (Merkle, CRYPTO 1989), version 2.5a: 8 passes, 256-bit output
+evidence: KAT verified (authors' test vectors) · API: root API · license: NOASSERTION · standards: Snefru (Merkle, CRYPTO 1989), version 2.5a: 8 passes, 256-bit output
 
 - Code: [algos/hash/snefru/snefru-8pass-256](../../algos/hash/snefru/snefru-8pass-256)
 - Source: <https://ftp.nluug.nl/security/coast/crypto/snefru/snefru.c>
@@ -4046,7 +4046,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="tiger"></a>
 ## tiger
 
-evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Tiger/192 (Anderson, Biham 1996), original padding
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Tiger/192 (Anderson, Biham 1996), original padding
 
 - Code: [algos/hash/tiger/tiger](../../algos/hash/tiger/tiger)
 - Source: <https://crates.io/crates/tiger/0.3.0>
@@ -4055,7 +4055,7 @@ evidence: self-tested · API: root API · security: legacy · license: MIT OR Ap
 <a id="tiger2"></a>
 ## tiger2
 
-evidence: self-tested · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Tiger2/192 (Anderson, Biham 1996), MD-style 0x80 padding
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: MIT OR Apache-2.0 · standards: Tiger2/192 (Anderson, Biham 1996), MD-style 0x80 padding
 
 - Code: [algos/hash/tiger/tiger2](../../algos/hash/tiger/tiger2)
 - Source: <https://crates.io/crates/tiger/0.3.0>

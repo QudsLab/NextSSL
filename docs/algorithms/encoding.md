@@ -78,7 +78,7 @@ evidence: self-tested · API: root API · license: MIT · standards: RFC 9285
 <a id="base58"></a>
 ## base58
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: Bitcoin base58 (draft-msporny-base58)
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: Bitcoin base58 (draft-msporny-base58)
 
 - Code: [algos/encoding/base/base58](../../algos/encoding/base/base58)
 - Source: <https://crates.io/crates/bs58/0.5.1>
@@ -106,7 +106,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="base58check"></a>
 ## base58check
 
-evidence: self-tested · API: safe API · license: MIT OR Apache-2.0 · standards: Bitcoin Base58Check
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT OR Apache-2.0 · standards: Bitcoin Base58Check
 
 - Code: [algos/encoding/base/base58check](../../algos/encoding/base/base58check)
 - Source: <https://crates.io/crates/bs58/0.5.1>
@@ -216,7 +216,7 @@ evidence: KAT verified (RFC test vectors) · API: root API · license: MPL-2.0-n
 <a id="base91"></a>
 ## base91
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: basE91 (Joachim Henke)
+evidence: KAT verified (authors' test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: basE91 (Joachim Henke)
 
 - Code: [algos/encoding/base/base91](../../algos/encoding/base/base91)
 - Source: <https://crates.io/crates/base91/0.1.0>
@@ -225,7 +225,7 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="bech32"></a>
 ## bech32
 
-evidence: self-tested · API: safe API · license: MIT · standards: BIP-173
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT · standards: BIP-173
 
 - Code: [algos/encoding/bech32/bech32](../../algos/encoding/bech32/bech32)
 - Source: <https://crates.io/crates/bech32/0.12.0>
@@ -235,7 +235,7 @@ evidence: self-tested · API: safe API · license: MIT · standards: BIP-173
 <a id="bech32m"></a>
 ## bech32m
 
-evidence: self-tested · API: safe API · license: MIT · standards: BIP-350
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT · standards: BIP-350
 
 - Code: [algos/encoding/bech32/bech32m](../../algos/encoding/bech32/bech32m)
 - Source: <https://crates.io/crates/bech32/0.12.0>
@@ -245,7 +245,7 @@ evidence: self-tested · API: safe API · license: MIT · standards: BIP-350
 <a id="ff70"></a>
 ## ff70
 
-evidence: self-tested · API: root API · license: CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception
+evidence: KAT verified (authors' test vectors) · API: root API · license: CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception
 
 - Code: [algos/encoding/ff70/ff70](../../algos/encoding/ff70/ff70)
 - Source: <https://crates.io/crates/blake3/1.8.7>

@@ -7,7 +7,7 @@
 <a id="aegis128l-mac"></a>
 ## aegis128l-mac
 
-evidence: self-tested · API: safe API · license: MIT · standards: draft-irtf-cfrg-aegis-aead
+evidence: KAT verified (authors' test vectors) · API: safe API · license: MIT · standards: draft-irtf-cfrg-aegis-aead
 
 - Code: [algos/mac/misc/aegis128l-mac](../../algos/mac/misc/aegis128l-mac)
 - Source: <https://crates.io/crates/aegis/0.9.20>
@@ -59,7 +59,7 @@ evidence: KAT verified (NIST KAT) · API: root API · security: research · lice
 <a id="aes-xcbc-mac-96"></a>
 ## aes-xcbc-mac-96
 
-evidence: KAT verified (RFC test vectors) · API: root API · license: Unlicense · standards: RFC 3566 (AES-XCBC-MAC-96); IKEv2 AUTH_AES_XCBC_96 (transform type 3, id 5)
+evidence: self-tested · API: root API · license: Unlicense · standards: RFC 3566 (AES-XCBC-MAC-96); IKEv2 AUTH_AES_XCBC_96 (transform type 3, id 5)
 
 - Code: [algos/mac/xcbc/aes-xcbc-mac-96](../../algos/mac/xcbc/aes-xcbc-mac-96)
 - Source: <https://github.com/libtom/libtomcrypt/tree/6c6d5104de66f3ca0dfd7b68540ef86869982b07>
@@ -76,7 +76,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSD-2-Cla
 <a id="ascon-mac"></a>
 ## ascon-mac
 
-evidence: self-tested · API: safe API · license: CC0-1.0 · standards: Ascon-MAC (ascon-c v1.3 reference C)
+evidence: KAT verified (authors' test vectors) · API: safe API · license: CC0-1.0 · standards: Ascon-MAC (ascon-c v1.3 reference C)
 
 - Code: [algos/mac/ascon/ascon-mac](../../algos/mac/ascon/ascon-mac)
 - Source: <https://github.com/ascon/ascon-c/tree/446347f21b209f3921c65ece70027c366cbe1693>
@@ -84,7 +84,7 @@ evidence: self-tested · API: safe API · license: CC0-1.0 · standards: Ascon-M
 <a id="ascon-prf"></a>
 ## ascon-prf
 
-evidence: self-tested · API: safe API · license: CC0-1.0 · standards: Ascon-PRF (ascon-c v1.3 reference C)
+evidence: KAT verified (authors' test vectors) · API: safe API · license: CC0-1.0 · standards: Ascon-PRF (ascon-c v1.3 reference C)
 
 - Code: [algos/mac/ascon/ascon-prf](../../algos/mac/ascon/ascon-prf)
 - Source: <https://github.com/ascon/ascon-c/tree/446347f21b209f3921c65ece70027c366cbe1693>
@@ -134,7 +134,7 @@ evidence: KAT verified (RFC test vectors) · API: safe API · license: MIT OR Ap
 <a id="blake3-mac"></a>
 ## blake3-mac
 
-evidence: self-tested · API: safe API · license: CC0-1.0 OR Apache-2.0 · standards: BLAKE3 specification
+evidence: KAT verified (authors' test vectors) · API: safe API · license: CC0-1.0 OR Apache-2.0 · standards: BLAKE3 specification
 
 - Code: [algos/mac/blake3/blake3-mac](../../algos/mac/blake3/blake3-mac)
 - Source: <https://crates.io/crates/blake3/1.8.7>
@@ -241,7 +241,7 @@ evidence: self-tested · API: root API · security: legacy · license: Apache-2.
 <a id="halfsiphash"></a>
 ## halfsiphash
 
-evidence: self-tested · API: root API · security: legacy · license: CC0-1.0 · standards: HalfSipHash-2-4 (Aumasson), reference C
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: CC0-1.0 · standards: HalfSipHash-2-4 (Aumasson), reference C
 
 - Code: [algos/mac/misc/halfsiphash](../../algos/mac/misc/halfsiphash)
 - Source: <https://github.com/veorq/SipHash/tree/32d067603b93b47828700880649198e0bfbbcffa>
@@ -250,7 +250,7 @@ evidence: self-tested · API: root API · security: legacy · license: CC0-1.0 �
 <a id="highwayhash-128"></a>
 ## highwayhash-128
 
-evidence: self-tested · API: root API · security: research · license: Apache-2.0
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: Apache-2.0
 
 - Code: [algos/mac/highwayhash/highwayhash-128](../../algos/mac/highwayhash/highwayhash-128)
 - Source: <https://github.com/google/highwayhash/tree/f8381f3331d9c56a9792f9b4a35f61c41108c39e>
@@ -258,7 +258,7 @@ evidence: self-tested · API: root API · security: research · license: Apache-
 <a id="highwayhash-256"></a>
 ## highwayhash-256
 
-evidence: self-tested · API: root API · security: research · license: Apache-2.0
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: Apache-2.0
 
 - Code: [algos/mac/highwayhash/highwayhash-256](../../algos/mac/highwayhash/highwayhash-256)
 - Source: <https://github.com/google/highwayhash/tree/f8381f3331d9c56a9792f9b4a35f61c41108c39e>
@@ -266,7 +266,7 @@ evidence: self-tested · API: root API · security: research · license: Apache-
 <a id="highwayhash-64"></a>
 ## highwayhash-64
 
-evidence: self-tested · API: root API · security: research · license: Apache-2.0
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: Apache-2.0
 
 - Code: [algos/mac/highwayhash/highwayhash-64](../../algos/mac/highwayhash/highwayhash-64)
 - Source: <https://github.com/google/highwayhash/tree/f8381f3331d9c56a9792f9b4a35f61c41108c39e>
@@ -446,7 +446,7 @@ evidence: KAT verified (NIST KAT) · API: safe API · license: CC0-1.0 · standa
 <a id="michael-mic"></a>
 ## michael-mic
 
-evidence: self-tested · API: root API · security: broken (do not use for security) · license: GPL-2.0-only · standards: IEEE 802.11i-2004 (TKIP) section 11.4.2.3 / Annex H.2
+evidence: KAT verified (authors' test vectors) · API: root API · security: broken (do not use for security) · license: GPL-2.0-only · standards: IEEE 802.11i-2004 (TKIP) section 11.4.2.3 / Annex H.2
 
 - Code: [algos/mac/misc/michael-mic](../../algos/mac/misc/michael-mic)
 - Source: <https://github.com/torvalds/linux/tree/adc218676eef25575469234709c2d87185ca223a>
@@ -474,7 +474,7 @@ evidence: KAT verified (Wycheproof) · API: safe API · license: MIT OR Apache-2
 <a id="prf-aes128-xcbc"></a>
 ## prf-aes128-xcbc
 
-evidence: KAT verified (RFC test vectors) · API: root API · license: Unlicense · standards: RFC 4434 (AES-XCBC-PRF-128); IKEv2 PRF_AES128_XCBC (transform type 2, id 4)
+evidence: self-tested · API: root API · license: Unlicense · standards: RFC 4434 (AES-XCBC-PRF-128); IKEv2 PRF_AES128_XCBC (transform type 2, id 4)
 
 - Code: [algos/mac/xcbc/prf-aes128-xcbc](../../algos/mac/xcbc/prf-aes128-xcbc)
 - Source: <https://github.com/libtom/libtomcrypt/tree/6c6d5104de66f3ca0dfd7b68540ef86869982b07>
@@ -491,7 +491,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="siphash-1-3"></a>
 ## siphash-1-3
 
-evidence: self-tested · API: root API · security: legacy · license: CC0-1.0 · standards: SipHash (Aumasson, Bernstein), reference C
+evidence: KAT verified (authors' test vectors) · API: root API · security: legacy · license: CC0-1.0 · standards: SipHash (Aumasson, Bernstein), reference C
 
 - Code: [algos/mac/misc/siphash-1-3](../../algos/mac/misc/siphash-1-3)
 - Source: <https://github.com/veorq/SipHash/tree/32d067603b93b47828700880649198e0bfbbcffa>
@@ -499,7 +499,7 @@ evidence: self-tested · API: root API · security: legacy · license: CC0-1.0 �
 <a id="siphash-2-4"></a>
 ## siphash-2-4
 
-evidence: self-tested · API: safe API · license: CC0-1.0 · standards: SipHash (Aumasson, Bernstein), reference C
+evidence: KAT verified (authors' test vectors) · API: safe API · license: CC0-1.0 · standards: SipHash (Aumasson, Bernstein), reference C
 
 - Code: [algos/mac/siphash/siphash-2-4](../../algos/mac/siphash/siphash-2-4)
 - Source: <https://github.com/veorq/SipHash/tree/32d067603b93b47828700880649198e0bfbbcffa>
@@ -507,7 +507,7 @@ evidence: self-tested · API: safe API · license: CC0-1.0 · standards: SipHash
 <a id="siphash-4-8"></a>
 ## siphash-4-8
 
-evidence: self-tested · API: safe API · license: CC0-1.0 · standards: SipHash (Aumasson, Bernstein), reference C
+evidence: KAT verified (authors' test vectors) · API: safe API · license: CC0-1.0 · standards: SipHash (Aumasson, Bernstein), reference C
 
 - Code: [algos/mac/siphash/siphash-4-8](../../algos/mac/siphash/siphash-4-8)
 - Source: <https://github.com/veorq/SipHash/tree/32d067603b93b47828700880649198e0bfbbcffa>
@@ -515,7 +515,7 @@ evidence: self-tested · API: safe API · license: CC0-1.0 · standards: SipHash
 <a id="ttmac"></a>
 ## ttmac
 
-evidence: self-tested · API: root API · license: BSL-1.0 · standards: Two-Track-MAC (Van Rompay et al.; NESSIE), Crypto++ implementation
+evidence: KAT verified (authors' test vectors) · API: root API · license: BSL-1.0 · standards: Two-Track-MAC (Van Rompay et al.; NESSIE), Crypto++ implementation
 
 - Code: [algos/mac/ttmac/ttmac](../../algos/mac/ttmac/ttmac)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>

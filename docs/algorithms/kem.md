@@ -1683,7 +1683,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ntrulpr1013"></a>
 ## ntrulpr1013
 
-evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT
+evidence: self-tested · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT
 
 - Code: [algos/kem/ntruprime/ntrulpr1013](../../algos/kem/ntruprime/ntrulpr1013)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://github.com/PQClean/PQClean>
@@ -1692,7 +1692,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp
 <a id="ntrulpr1277"></a>
 ## ntrulpr1277
 
-evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT
+evidence: self-tested · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT
 
 - Code: [algos/kem/ntruprime/ntrulpr1277](../../algos/kem/ntruprime/ntrulpr1277)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://github.com/PQClean/PQClean>
@@ -1709,7 +1709,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ntrulpr653"></a>
 ## ntrulpr653
 
-evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT
+evidence: self-tested · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT
 
 - Code: [algos/kem/ntruprime/ntrulpr653](../../algos/kem/ntruprime/ntrulpr653)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://github.com/PQClean/PQClean>
@@ -1718,7 +1718,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp
 <a id="ntrulpr761"></a>
 ## ntrulpr761
 
-evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT
+evidence: self-tested · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT
 
 - Code: [algos/kem/ntruprime/ntrulpr761](../../algos/kem/ntruprime/ntrulpr761)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://github.com/PQClean/PQClean>
@@ -1727,7 +1727,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp
 <a id="ntrulpr857"></a>
 ## ntrulpr857
 
-evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT
+evidence: self-tested · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT
 
 - Code: [algos/kem/ntruprime/ntrulpr857](../../algos/kem/ntruprime/ntrulpr857)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://github.com/PQClean/PQClean>
@@ -1736,7 +1736,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp
 <a id="ntrulpr953"></a>
 ## ntrulpr953
 
-evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT
+evidence: self-tested · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT
 
 - Code: [algos/kem/ntruprime/ntrulpr953](../../algos/kem/ntruprime/ntrulpr953)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://github.com/PQClean/PQClean>
@@ -2364,7 +2364,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sntrup1013"></a>
 ## sntrup1013
 
-evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT)
+evidence: self-tested · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT)
 
 - Code: [algos/kem/ntruprime/sntrup1013](../../algos/kem/ntruprime/sntrup1013)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2373,7 +2373,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp
 <a id="sntrup1277"></a>
 ## sntrup1277
 
-evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT)
+evidence: self-tested · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT)
 
 - Code: [algos/kem/ntruprime/sntrup1277](../../algos/kem/ntruprime/sntrup1277)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2406,7 +2406,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="sntrup857"></a>
 ## sntrup857
 
-evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT)
+evidence: self-tested · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT)
 
 - Code: [algos/kem/ntruprime/sntrup857](../../algos/kem/ntruprime/sntrup857)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2415,7 +2415,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp
 <a id="sntrup953"></a>
 ## sntrup953
 
-evidence: KAT verified (NIST KAT) · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT)
+evidence: self-tested · API: root API · license: (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT)
 
 - Code: [algos/kem/ntruprime/sntrup953](../../algos/kem/ntruprime/sntrup953)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>

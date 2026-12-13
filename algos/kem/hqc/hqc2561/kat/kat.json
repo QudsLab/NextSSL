@@ -1,5 +1,6 @@
 {
  "algorithm": "hqc2561",
+ "replay": "registry",
  "source": "NIST PQC round-1 submission HQC, KAT_HQC.zip (https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_HQC.zip, sha256 437169b756de91149895dfeb308002bbecd14c1d8667eddb5d55db9a71f74cd4), file KAT_HQC/Reference_Implementation/PQCkemKAT_8029.rsp (hqc-paranoiac-II); first 3 of 100 vectors. Recorded, not replayed: the registry KAT harness has no replay for this kind yet and the vectors need the NIST AES-CTR DRBG.",
  "independence": "same-package: the KAT zip is the authors' own file next to the code package it was generated with",
  "vectors": [

@@ -1,5 +1,6 @@
 {
  "algorithm": "round5-r5nd-1kem-0d",
+ "replay": "registry",
  "source": "NIST PQC round-2 package Round5-Round2.zip, KAT/kem/R5ND_1KEM_0d/PQCkemKAT_16.rsp (first 3 vectors, verbatim hex, lowercased). Recorded, not replayed: the registry KAT harness has no replay for this kind yet (kem: pk/sk/ct/ss); the NIST .rsp seeds an AES-CTR DRBG that the EntropySource path does not reproduce.",
  "independence": "independent of the code copy: the KAT comes from the NIST round-2 package (designers' published vectors), the code from SUPERCOP crypto_kem/r5nd1kem0d",
  "gen": "import-b05",

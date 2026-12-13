@@ -23,7 +23,7 @@ evidence: self-tested · API: root API · license: ISC · standards: libsodium c
 <a id="ctidh-1024"></a>
 ## ctidh-1024
 
-evidence: self-tested · API: root API · security: research · license: LicenseRef-PD-2
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: LicenseRef-PD-2
 
 - Code: [algos/kex/ctidh/ctidh-1024](../../algos/kex/ctidh/ctidh-1024)
 - Source: <https://codeberg.org/vula/highctidh>
@@ -31,7 +31,7 @@ evidence: self-tested · API: root API · security: research · license: License
 <a id="ctidh-2048"></a>
 ## ctidh-2048
 
-evidence: self-tested · API: root API · security: research · license: LicenseRef-PD-2
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: LicenseRef-PD-2
 
 - Code: [algos/kex/ctidh/ctidh-2048](../../algos/kex/ctidh/ctidh-2048)
 - Source: <https://codeberg.org/vula/highctidh>
@@ -39,7 +39,7 @@ evidence: self-tested · API: root API · security: research · license: License
 <a id="ctidh-511"></a>
 ## ctidh-511
 
-evidence: self-tested · API: root API · security: research · license: LicenseRef-PD-2
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: LicenseRef-PD-2
 
 - Code: [algos/kex/ctidh/ctidh-511](../../algos/kex/ctidh/ctidh-511)
 - Source: <https://codeberg.org/vula/highctidh>
@@ -47,7 +47,7 @@ evidence: self-tested · API: root API · security: research · license: License
 <a id="ctidh-512"></a>
 ## ctidh-512
 
-evidence: self-tested · API: root API · security: research · license: LicenseRef-PD-2
+evidence: KAT verified (authors' test vectors) · API: root API · security: research · license: LicenseRef-PD-2
 
 - Code: [algos/kex/ctidh/ctidh-512](../../algos/kex/ctidh/ctidh-512)
 - Source: <https://codeberg.org/vula/highctidh>

@@ -1,5 +1,6 @@
 {
   "algorithm": "pomaranch",
+  "replay": "registry",
   "source": "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/pomaranch/pomaranchsource.zip",
   "vectors": [
     {"id": "TestV1 first", "key_hex": "00800000000000000000000000000000", "nonce_hex": "f6adc71a4e87c071", "data_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000", "out_hex": "47afab9519e1bc76127cec5be87e9e79b15a6b465d6cc0c6406676bc8c111412adecf614dbfa76d2"},
