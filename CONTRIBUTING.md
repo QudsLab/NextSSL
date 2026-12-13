@@ -88,6 +88,9 @@ Binding rules:
 
 ## Before every push
 
+CI starts by itself only when library code changes (`algos/`, `crates/`, `third_party/`, `fuzz/`, `xtask/`, the Cargo
+files; never for `*.md`). After a change of `tools/`, `docker/` or a workflow, start `ci` by hand.
+
 Run every command of the CI `guard` job locally: `cargo xtask gen --check`,
 `python tools/upstream_changes.py --check`, `python tools/release_info.py --check`,
 `python tools/licenses_gen.py --check`, rustfmt `--check` on the changed `.rs` files,

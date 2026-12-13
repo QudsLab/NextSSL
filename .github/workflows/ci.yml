@@ -1,8 +1,12 @@
 name: ci
 on:
+  # Only a change of the library's own code starts this workflow (owner decision 2026-12-13). README, docs, bindings,
+  # tools and workflow changes start nothing; Actions -> ci -> Run workflow runs everything by hand.
   push:
     branches: [main]
+    paths: ['algos/**', 'crates/**', 'third_party/**', 'fuzz/**', 'xtask/**', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', '.cargo/**', '!**/*.md']
   pull_request:
+    paths: ['algos/**', 'crates/**', 'third_party/**', 'fuzz/**', 'xtask/**', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', '.cargo/**', '!**/*.md']
   # Publishing is manual only (owner decision 2026-12-03): Actions -> ci -> Run workflow -> publish = "yes".
   workflow_dispatch:
     inputs:
@@ -31,7 +35,7 @@ concurrency:
 permissions:
   contents: read
 
-# Every push to main (owner decision 2026-11-24) builds, lints and tests every algorithm on every
+# Every push to main that changes library code (see `paths`) builds, lints and tests every algorithm on every
 # platform. A version is published once (owner decision 2026-11-27, release.toml): when guard finds no
 # release v<version> for nextssl-ffi's version, the run also builds every platform's release archive and,
 # when every job is green, publishes one release v<version> with all of them (no drafts, no

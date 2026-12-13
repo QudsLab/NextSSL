@@ -29,7 +29,7 @@ and listed by name below: 4346 together.
 ## Install
 
 | | Language | Install | Version | Package |
-|:---:|---|---|---|---:|
+|:---:|-----|---|---|---:|
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" width="32" height="32" alt="Python" /> | **Python** | `pip install nextssl` | [![Python](https://img.shields.io/pypi/v/nextssl?label=PyPI&style=for-the-badge&logo=python&logoColor=FFD43B&labelColor=3776AB&color=FFD43B)](https://pypi.org/project/nextssl/) | 13 kB |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" width="32" height="32" alt="JavaScript" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/typescript/typescript-original.svg" width="32" height="32" alt="TypeScript" /> | **JavaScript, TypeScript** | `npm install nextssl` | [![JavaScript, TypeScript](https://img.shields.io/npm/v/nextssl?label=npm&style=for-the-badge&logo=npm&logoColor=F7DF1E&labelColor=323330&color=F7DF1E)](https://www.npmjs.com/package/nextssl) | 396 kB |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/deno/white" /><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/denojs/denojs-original.svg" width="32" height="32" alt="Deno" /></picture> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/bun/bun-original.svg" width="32" height="32" alt="Bun" /> | **Deno, Bun** | `deno add jsr:@qudslab/nextssl` | [![Deno, Bun](https://img.shields.io/jsr/v/@qudslab/nextssl?label=JSR&style=for-the-badge&logo=jsr&logoColor=F7DF1E&labelColor=083344&color=F7DF1E)](https://jsr.io/@qudslab/nextssl) | 1.8 MB |
