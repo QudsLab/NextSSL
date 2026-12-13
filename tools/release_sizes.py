@@ -71,7 +71,9 @@ def main():
     if "--library" in sys.argv:
         skip = ("copyleft", "wasm-algos", "lua")
         lib = {n: library(assets[n]["browser_download_url"]) for n in files if not any(s in n for s in skip)}
-    OUT.write_text(json.dumps({"version": ver, "archives": files, "library": lib, "packages": packages(ver)}, indent=1)
+    pkgs = packages(ver)
+    pkgs["apt"] = assets["nextssl_%s_amd64.deb" % ver]["size"]  # the apt repository is part of the release
+    OUT.write_text(json.dumps({"version": ver, "archives": files, "library": lib, "packages": pkgs}, indent=1)
                    + "\n", encoding="utf-8", newline="\n")
     print("release_sizes: %s, %d archives, %d libraries" % (ver, len(files), len(lib)))
 

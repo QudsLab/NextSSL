@@ -114,7 +114,7 @@ jobs:
           MAVEN: ${{ secrets.MAVEN_USERNAME != '' && secrets.MAVEN_PASSWORD != '' && secrets.MAVEN_GPG_KEY != '' }}
         run: |
           missing=
-          for r in rubygems crates hex maven luarocks pub.dev; do case " $PUBLISH_TO " in *" $r "*) ;; *) missing="$missing $r" ;; esac; done
+          for r in rubygems crates hex maven luarocks pub.dev apt; do case " $PUBLISH_TO " in *" $r "*) ;; *) missing="$missing $r" ;; esac; done
           [ -n "$NUGET_USER" ] || missing="$missing nuget"
           [ "$HEX" = true ] || missing="$missing hex-key"
           [ "$LUAROCKS" = true ] || missing="$missing luarocks-key"
@@ -1169,6 +1169,70 @@ jobs:
           cp bindings/lua/nextssl.rockspec "nextssl-$ver-1.rockspec"
           luarocks install dkjson
           luarocks upload "nextssl-$ver-1.rockspec" --api-key="$LUAROCKS_API_KEY"
+
+  # apt: Debian/Ubuntu packages and a signed flat repository, as files of the GitHub release (tools/apt_repo.sh),
+  # signed with the release key of the environment (the Maven key). apt-test installs them from there.
+  publish-apt:
+    name: publish / apt
+    needs: [guard, release]
+    if: ${{ !cancelled() && contains(vars.PUBLISH_TO, 'apt') && (needs.release.result == 'success' || (github.event.inputs.only == 'packages' && github.ref == 'refs/heads/main')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
+        run: |
+          ver=$(python3 tools/release_info.py version)
+          if gh release view "v$ver" --json assets --jq '.assets[].name' | grep -qx InRelease; then echo "the apt repository of $ver exists already"; exit 0; fi
+          [ -n "$MAVEN_GPG_KEY" ] || { echo "::error::secret MAVEN_GPG_KEY is not set in the environment release"; exit 1; }
+          MAVEN_GPG_KEY=${MAVEN_GPG_KEY#$'\xef\xbb\xbf'}
+          while IFS= read -r l; do [ -z "$l" ] || echo "::add-mask::$l"; done <<< "$MAVEN_GPG_KEY"
+          export GNUPGHOME="$RUNNER_TEMP/gpg"; mkdir -m 700 "$GNUPGHOME"
+          gpg --batch --quiet --import <<< "$MAVEN_GPG_KEY"
+          sudo apt-get install -y -qq apt-utils > /dev/null
+          bash tools/apt_repo.sh "$ver" "$RUNNER_TEMP/apt"
+          cd "$RUNNER_TEMP/apt"
+          # the packages first, the index last, so apt never sees an index whose packages are missing
+          gh release upload "v$ver" *.deb nextssl-archive-keyring.gpg
+          gh release upload "v$ver" Packages Packages.gz Release Release.gpg InRelease
+
+  apt-test:
+    name: apt / ${{ matrix.name }}
+    needs: publish-apt
+    if: ${{ !cancelled() && needs.publish-apt.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: ubuntu x64, os: ubuntu-latest, image: ''}
+          - {name: ubuntu arm64, os: ubuntu-24.04-arm, image: ''}
+          - {name: debian x64, os: ubuntu-latest, image: 'debian:trixie'}
+    runs-on: ${{ matrix.os }}
+    container: ${{ matrix.image }}
+    timeout-minutes: 20
+    steps:
+      - name: Install from the apt repository and call the library
+        run: |
+          s=; [ "$(id -u)" = 0 ] || s=sudo
+          $s apt-get update -qq && $s apt-get install -y -qq curl ca-certificates gcc libc6-dev > /dev/null
+          base=https://github.com/${{ github.repository }}/releases/latest/download
+          curl -fsSL "$base/nextssl-archive-keyring.gpg" | $s tee /usr/share/keyrings/nextssl.gpg > /dev/null
+          echo "deb [signed-by=/usr/share/keyrings/nextssl.gpg] $base ./" | $s tee /etc/apt/sources.list.d/nextssl.list
+          $s apt-get update
+          $s apt-get install -y nextssl
+          printf '#include <stdio.h>\n#include <nextssl.h>\nint main(void){puts(nextssl_version());return 0;}\n' > t.c
+          gcc t.c -o t -lnextssl_ffi
+          got=$(./t); echo "nextssl_version: $got"
+          want=$(curl -fsSL "$base/Packages" | sed -n 's/^Version: //p' | head -1)
+          [ "$got" = "$want" ] || { echo "::error::library says $got, package is $want"; exit 1; }
+          $s apt-get install -y nextssl-copyleft
+          dpkg -s nextssl-copyleft | grep -q 'Status: install ok installed'
+          [ "$(./t)" = "$want" ]
 
   # pub.dev accepts OIDC only from a run on a tag, so this job tags the version and starts publish-dart.yml there. The
   # first version is published by hand.
