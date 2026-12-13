@@ -89,6 +89,8 @@ jobs:
     if: ${{ github.event.inputs.only != 'packages' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # only for a release: the first step checks that the keys of the environment exist (not their values)
+    environment: ${{ github.event.inputs.publish == 'yes' && 'release' || '' }}
     permissions:
       contents: read
       actions: write
@@ -96,6 +98,24 @@ jobs:
     outputs:
       release: ${{ steps.release.outputs.release }}
     steps:
+      # A release goes to every registry or does not start: a registry that is not set up is an error here, before
+      # anything is built, never a silently skipped job at the end (0.0.3 left out three that way).
+      - name: Every registry is set up
+        if: github.event.inputs.publish == 'yes'
+        env:
+          PUBLISH_TO: ${{ vars.PUBLISH_TO }}
+          NUGET_USER: ${{ vars.NUGET_USER }}
+          HEX: ${{ secrets.HEX_API_KEY != '' }}
+          LUAROCKS: ${{ secrets.LUAROCKS_API_KEY != '' }}
+          MAVEN: ${{ secrets.MAVEN_USERNAME != '' && secrets.MAVEN_PASSWORD != '' && secrets.MAVEN_GPG_KEY != '' }}
+        run: |
+          missing=
+          for r in rubygems crates hex maven luarocks pub.dev; do case " $PUBLISH_TO " in *" $r "*) ;; *) missing="$missing $r" ;; esac; done
+          [ -n "$NUGET_USER" ] || missing="$missing nuget"
+          [ "$HEX" = true ] || missing="$missing hex-key"
+          [ "$LUAROCKS" = true ] || missing="$missing luarocks-key"
+          [ "$MAVEN" = true ] || missing="$missing maven-keys"
+          [ -z "$missing" ] || { echo "::error::no release: not set up for publishing from CI:$missing (docs/REGISTRY_SETUP.md, bindings/publish-setup.ps1)"; exit 1; }
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:

@@ -3,8 +3,9 @@
 #
 #   powershell -ExecutionPolicy Bypass -File bindings\publish-setup.ps1
 #
-# It asks for each token (Enter skips a registry), stores it as a secret of the GitHub environment `release`, adds the
-# registry to the repository variable PUBLISH_TO, and at the end offers to publish the packages of the current release.
+# It asks only for the tokens that are still missing (Enter skips a registry), stores each as a secret of the GitHub
+# environment `release`, adds the registry to the repository variable PUBLISH_TO, and then starts the run that publishes
+# the packages of the current release that are missing on their registry.
 param([string]$Temp = 'D:\Dev\nextssl-cache\tmp\gpg', [switch]$KeyTest)
 $ErrorActionPreference = 'Stop'
 $repo = 'QudsLab/NextSSL'
@@ -61,14 +62,21 @@ Assert-Exit 'gh login'
 $on = @((gh variable list --repo $repo --json name,value | ConvertFrom-Json) | Where-Object name -eq 'PUBLISH_TO' |
         ForEach-Object { $_.value -split '\s+' } | Where-Object { $_ })
 
+$have = @(gh secret list --repo $repo --json name | ConvertFrom-Json) + @(gh secret list --env release --repo $repo --json name | ConvertFrom-Json) |
+        ForEach-Object { $_.name }
+$new = $false
+
 foreach ($r in @(
         @('hex', 'HEX_API_KEY', 'Hex API key (https://hex.pm/dashboard/keys)'),
         @('luarocks', 'LUAROCKS_API_KEY', 'LuaRocks API key (https://luarocks.org/settings/api-keys)'))) {
+    if ($have -contains $r[1]) { "$($r[0]): secret $($r[1]) exists"; continue }
     $t = Read-Token "$($r[2]), Enter = skip"
-    if ($t) { Set-Secret $r[1] $t; $on += $r[0] }
+    if ($t) { Set-Secret $r[1] $t; $on += $r[0]; $new = $true }
 }
 
-$user = Read-Token 'Maven Central token, username part (https://central.sonatype.com/usertoken), Enter = skip'
+$user = $null
+if ($have -contains 'MAVEN_GPG_KEY') { 'maven: secrets exist' }
+else { $user = Read-Token 'Maven Central token, username part (https://central.sonatype.com/usertoken), Enter = skip' }
 if ($user) {
     $pass = Read-Token 'Maven Central token, password part'
     if (-not $pass) { throw 'the password part is empty' }
@@ -78,18 +86,14 @@ if ($user) {
     Set-Secret 'MAVEN_USERNAME' $user
     Set-Secret 'MAVEN_PASSWORD' $pass
     Set-Secret 'MAVEN_GPG_KEY' $k.Private
-    $on += 'maven'
+    $on += 'maven'; $new = $true
 }
 
-if ((Read-Host 'RubyGems: is the pending trusted publisher for nextssl saved? (y/N)') -eq 'y') { $on += 'rubygems' }
-
 $on = @($on | Select-Object -Unique)
-if (-not $on) { 'Nothing was set.'; exit 0 }
+if (-not $new) { 'Nothing was set.'; exit 0 }
 gh variable set PUBLISH_TO --repo $repo --body ($on -join ' ')
 Assert-Exit 'variable PUBLISH_TO'
 "Registries that are on: $($on -join ', ')"
-if ((Read-Host 'Publish the packages of the current release now? (y/N)') -eq 'y') {
-    gh workflow run ci.yml --repo $repo --ref main -f only=packages
-    Assert-Exit 'starting the publish run'
-    "Started: https://github.com/$repo/actions/workflows/ci.yml"
-}
+gh workflow run ci.yml --repo $repo --ref main -f only=packages
+Assert-Exit 'starting the publish run'
+"Started: https://github.com/$repo/actions/workflows/ci.yml"

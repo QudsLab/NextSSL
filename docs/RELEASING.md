@@ -31,7 +31,9 @@ The same run publishes them after the GitHub release exists (jobs `publish-*` of
 is in [REGISTRY_SETUP.md](REGISTRY_SETUP.md). A version that is on a registry already is skipped. To publish the released version to a registry
 that was added later: run `ci` by hand with `only` = `packages`.
 
-After a release: `python tools/release_sizes.py` and `python tools/readme_build.py` (sizes in the README), `bindings.yml` by hand (every package on
+A release starts only when every registry is set up: the first step of job `guard` names what is missing and stops the run.
+
+After a release, when every registry shows the version (Hex after its approval): `python tools/release_sizes.py` and `python tools/readme_build.py` (sizes in the README), `bindings.yml` by hand (every package on
 every system), and Hex: approve the staged release at <https://hex.pm/dashboard/staged-releases> within 7 days.
 
 ## Checklist before a real release

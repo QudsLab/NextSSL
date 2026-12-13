@@ -11,18 +11,18 @@ TinySSL = Tiny Super Secure Layer (owner decision 2026-12-10).
 
 | Registry | Account | Namespace / packages | Publishing | State |
 |---|---|---|---|---|
-| JSR | GitHub login (Ahmad Yousuf) | scope `@qudslab`: `nextssl`, `commonssl`, `tinyssl` created, descriptions set | OIDC, linked to QudsLab/NextSSL | ready, no secret needed |
-| Maven Central | 0xahmadyousuf (Sonatype) | namespace `io.github.qudslab` **verified** | user token + signing key (secrets), job publish-maven | 0.0.2 published 2026-12-12 through the website (signed bundle, key 973F258C53F757BFC3095D3222616042A8DF61AD, private part not kept); later releases from CI need the secrets |
-| npm | user `qudslab` | `nextssl` (unscoped, free) | first version by hand (web login), then OIDC (job publish-npm) | 0.0.2 published by hand 2026-12-12; trusted publisher (QudsLab/NextSSL, ci.yml, env `release`): tested with the version 0.0.2-ci.1 (tag `next`) on 2026-12-12; later releases are automatic |
-| PyPI | QudsLab | `nextssl`, `commonssl`, `tinyssl` (0.0.0.dev1, ours) | OIDC: QudsLab/NextSSL, ci.yml, env `release` | ready, no secret needed |
-| Packagist | 0xAhmadYousuf | `qudslab/nextssl` (free) | from the mirror repo QudsLab/nextssl-php (bindings/php), tag per release; workflow `sync` of the mirror copies the newest release once a day (no Packagist hook yet: without one Packagist crawls only now and then) | 0.0.2 submitted 2026-12-12 |
+| JSR | GitHub login (Ahmad Yousuf) | scope `@qudslab`: `nextssl`, `commonssl`, `tinyssl` created, descriptions set | OIDC, linked to QudsLab/NextSSL | 0.0.3 published from CI (run 49044188359), no secret needed |
+| Maven Central | 0xahmadyousuf (Sonatype) | namespace `io.github.qudslab` **verified** | user token + signing key (secrets), job publish-maven | 0.0.2 published 2026-12-12 through the website (signed bundle, key 973F258C53F757BFC3095D3222616042A8DF61AD, private part not kept); 0.0.3 is not there yet: the job is skipped until the secrets exist (`bindings/publish-setup.ps1`) |
+| npm | user `qudslab` | `nextssl` (unscoped, free) | first version by hand (web login), then OIDC (job publish-npm) | 0.0.2 published by hand 2026-12-12; trusted publisher (QudsLab/NextSSL, ci.yml, env `release`): tested with the version 0.0.2-ci.1 (tag `next`) on 2026-12-12; 0.0.3 published from CI (run 49044188359) |
+| PyPI | QudsLab | `nextssl`, `commonssl`, `tinyssl` (0.0.0.dev1, ours) | OIDC: QudsLab/NextSSL, ci.yml, env `release` | 0.0.3 published from CI (run 49044188359), no secret needed |
+| Packagist | 0xAhmadYousuf | `qudslab/nextssl` (free) | from the mirror repo QudsLab/nextssl-php (bindings/php), tag per release; workflow `sync` of the mirror copies the newest release once a day (no Packagist hook yet: without one Packagist crawls only now and then) | 0.0.2 submitted 2026-12-12, 0.0.3 there since 2026-12-13 |
 | Go | none needed | `github.com/QudsLab/NextSSL/bindings/go` | tag `bindings/go/v<version>` (job publish-go) | automatic |
-| RubyGems | QudsLab (account id 258022) | `nextssl` | OIDC trusted publisher, job publish-rubygems | 0.0.2 published 2026-12-12 from CI (run 48992890696); later releases are automatic |
-| Hex | qudslab | `nextssl` | API key (repo secret `HEX_API_KEY`, no expiry), job publish-hex | 0.0.2 published 2026-12-12 from CI (run 49011646904). Every release is staged: the job is green, but the version is public only after the owner approves it under https://hex.pm/dashboard/staged-releases within 7 days |
-| LuaRocks | 0xAhmadYousuf | `nextssl` (free) | API key (secret), job publish-luarocks | 0.0.2 published 2026-12-12 through the website; later releases from CI need the secret |
-| crates.io | 0xAhmadYousuf | `nextssl` | OIDC trusted publisher (`QudsLab/NextSSL`, `ci.yml`, environment `release`), job publish-crates | 0.0.2 published 2026-12-12 from CI (run 48994206300, with a token that is deleted since; the package loads the prebuilt library, not the source crates). The login without a token was tested (run 49006649294); later releases are automatic |
-| NuGet | QudsLab | `NextSSL` | OIDC trusted-publishing policy for NextSSL*, CommonSSL*, TinySSL* (`ci.yml`, environment `release`), repo variable `NUGET_USER`, job publish-nuget | 0.0.2 published 2026-12-12 from CI (run 49013871562); later releases are automatic |
-| pub.dev | Google account | `nextssl` (free) | first publish by hand, then OIDC from a tag (publish-dart.yml) | 0.0.2 published by hand 2026-12-12; next: enable automated publishing on the package admin page (see publish-dart.yml) |
+| RubyGems | QudsLab (account id 258022) | `nextssl` | OIDC trusted publisher, job publish-rubygems | 0.0.2 published 2026-12-12 from CI (run 48992890696), 0.0.3 (run 49044188359) |
+| Hex | qudslab | `nextssl` | API key (repo secret `HEX_API_KEY`, no expiry), job publish-hex | 0.0.2 published 2026-12-12 from CI (run 49011646904). Every release is staged: the job is green, but the version is public only after the owner approves it under https://hex.pm/dashboard/staged-releases within 7 days. 0.0.3 is staged since 2026-12-13 (run 49044188359) |
+| LuaRocks | 0xAhmadYousuf | `nextssl` (free) | API key (secret), job publish-luarocks | 0.0.2 published 2026-12-12 and 0.0.3 published 2026-12-13, both through the website; publishing from CI needs the secret (`bindings/publish-setup.ps1`) |
+| crates.io | 0xAhmadYousuf | `nextssl` | OIDC trusted publisher (`QudsLab/NextSSL`, `ci.yml`, environment `release`), job publish-crates | 0.0.2 published 2026-12-12 from CI (run 48994206300, with a token that is deleted since; the package loads the prebuilt library, not the source crates). 0.0.3 published without a token (run 49044188359) |
+| NuGet | QudsLab | `NextSSL` | OIDC trusted-publishing policy for NextSSL*, CommonSSL*, TinySSL* (`ci.yml`, environment `release`), repo variable `NUGET_USER`, job publish-nuget | 0.0.2 published 2026-12-12 from CI (run 49013871562), 0.0.3 (run 49044188359) |
+| pub.dev | Google account | `nextssl` (free) | first publish by hand, then OIDC from a tag (publish-dart.yml) | 0.0.2 published by hand 2026-12-12; automated publishing enabled 2026-12-13; 0.0.3 published from CI (run 49053003289), no secret needed |
 
 A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace; it can be deleted
 (`gh auth refresh -s delete_repo`, then `gh repo delete QudsLab/62elm6nfxu`).
@@ -32,8 +32,9 @@ A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace;
 1. LuaRocks, Maven Central (for the next release; Hex has its key): create a token on each site, then run
    `powershell -ExecutionPolicy Bypass -File bindings\publish-setup.ps1`. It asks for each token, stores it as a secret
    of the `release` environment, creates the Maven signing key, and adds the registry to the repository variable
-   `PUBLISH_TO` (names: rubygems maven crates hex luarocks pub.dev). A registry that is not in `PUBLISH_TO` is skipped;
-   one that is there and publishes nothing fails the job.
+   `PUBLISH_TO` (names: rubygems maven crates hex luarocks pub.dev). A run with `publish` = `yes`
+   stops in its first step when a registry or its secret is missing, so a release never leaves one out silently;
+   a run with `only` = `packages` publishes to the registries that `PUBLISH_TO` names.
 2. RubyGems and crates.io: done (trusted publisher for `QudsLab/NextSSL`, workflow `ci.yml`, environment `release`).
 3. NuGet: done (policy above). Hex: done; only the approval of each staged release stays by hand.
 4. Repo secret `RUST_KEY` (crates.io: commonssl*, tinyssl*, nextssl*; no expiry) is for the first publish of CommonSSL and
