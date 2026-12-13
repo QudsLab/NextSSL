@@ -1054,6 +1054,18 @@ jobs:
           # a byte order mark that a Windows shell put in front of a secret is removed; the rest stays masked in the log
           clean() { local v=${!1#$'\xef\xbb\xbf'} l; while IFS= read -r l; do [ -z "$l" ] || echo "::add-mask::$l"; done <<< "$v"; export "$1=$v"; }
           for v in MAVEN_USERNAME MAVEN_PASSWORD MAVEN_GPG_KEY; do clean $v; done
+          # Sonatype looks the public key up on a key server: put it there first and wait until it is served
+          export GNUPGHOME="$RUNNER_TEMP/gpg"; mkdir -m 700 "$GNUPGHOME"
+          gpg --batch --quiet --import <<< "$MAVEN_GPG_KEY"
+          fpr=$(gpg --batch --with-colons --list-keys | awk -F: '/^fpr/{print $10; exit}')
+          gpg --batch --armor --export "$fpr" > "$RUNNER_TEMP/public.asc"
+          find="https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x$fpr"
+          for i in $(seq 1 20); do
+            if curl -fsS "$find" | grep -q 'BEGIN PGP PUBLIC KEY'; then echo "public key $fpr is on the key server"; break; fi
+            [ "$i" -lt 20 ] || { echo "::error::public key $fpr did not reach keyserver.ubuntu.com"; exit 1; }
+            curl -fsS -o /dev/null --data-urlencode "keytext@$RUNNER_TEMP/public.asc" https://keyserver.ubuntu.com/pks/add || true
+            sleep 15
+          done
           mvn -B -Pcentral deploy
 
   # crates.io: OIDC, the trusted publisher of the crate is this repository, ci.yml, environment `release`.
