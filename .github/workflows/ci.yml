@@ -1198,8 +1198,8 @@ jobs:
           bash tools/apt_repo.sh "$ver" "$RUNNER_TEMP/apt"
           cd "$RUNNER_TEMP/apt"
           # the packages first, the index last, so apt never sees an index whose packages are missing
-          gh release upload "v$ver" *.deb nextssl-archive-keyring.gpg
-          gh release upload "v$ver" Packages Packages.gz Release Release.gpg InRelease
+          gh release upload --repo "$GITHUB_REPOSITORY" --clobber "v$ver" *.deb nextssl-archive-keyring.gpg
+          gh release upload --repo "$GITHUB_REPOSITORY" --clobber "v$ver" Packages Packages.gz Release Release.gpg InRelease
 
   apt-test:
     name: apt / ${{ matrix.name }}
