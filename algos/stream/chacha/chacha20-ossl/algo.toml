@@ -1,0 +1,32 @@
+id        = "chacha20-ossl"
+kind      = "streamcipher"
+category  = "stream"
+family    = "chacha"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["RFC 8439"]
+oid       = ""
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/chacha/asm/chacha-x86_64.pl", "crypto/perlasm/x86_64-xlate.pl", "crypto/x86_64cpuid.pl", "include/crypto/chacha.h"] }
+# Fast variant of chacha20: OpenSSL 3.5.6's x86_64 ChaCha20 assembly (ChaCha20_ctr32, chacha-x86_64.pl: SSSE3,
+# AVX2 and AVX-512 paths chosen at run time). Inputs of 1 MiB and more are split over the CPU's cores: each part
+# starts at its own block counter (the initial counter plus the part's block offset), so the output is the same
+# bytes as one pass. Same encodings, parameter and KAT files as chacha20; a differential test checks it equals
+# chacha20. On other targets it runs the chacha20 crate.
+
+# IETF variant: 96-bit nonce, 32-bit block counter (64-byte blocks).
+[params.initial_counter]
+type     = "u32"
+min      = 0
+max      = 4294967295
+default  = 0
+required = false
+
+[kat]
+files = ["kat/rfc8439.json"]
+
+[sizes]
+key   = 32
+nonce = 12

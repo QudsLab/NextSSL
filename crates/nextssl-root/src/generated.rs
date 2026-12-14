@@ -3745,6 +3745,63 @@ pub mod aes_256_gcm {
     }
 }
 
+/// `aes-256-gcm-ossl` (aead, tier standard).
+pub mod aes_256_gcm_ossl {
+    /// Registry id.
+    pub const ID: &str = "aes-256-gcm-ossl";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn seal(
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        aad: &[u8],
+        pt: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::aead_seal(ID, key, nonce, aad, pt)
+    }
+    pub fn seal_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        aad: &[u8],
+        pt: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::aead_seal_with(ID, params, key, nonce, aad, pt)
+    }
+    pub fn open(
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        aad: &[u8],
+        ct: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::aead_open(ID, key, nonce, aad, ct)
+    }
+    pub fn open_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        aad: &[u8],
+        ct: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::aead_open_with(ID, params, key, nonce, aad, ct)
+    }
+    pub fn encrypt(
+        key: &::nextssl_core::SymmetricKey,
+        plaintext: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::encrypt_with_key(ID, key, plaintext, aad)
+    }
+    pub fn decrypt(
+        key: &::nextssl_core::SymmetricKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::decrypt_as(ID, key, envelope, aad)
+    }
+}
+
 /// `aes-256-gcm-ring` (aead, tier standard).
 pub mod aes_256_gcm_ring {
     /// Registry id.
@@ -14251,10 +14308,91 @@ pub mod chacha20_djb {
     }
 }
 
+/// `chacha20-ossl` (streamcipher, tier standard).
+pub mod chacha20_ossl {
+    /// Registry id.
+    pub const ID: &str = "chacha20-ossl";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn apply_keystream(
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        data: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::stream_apply(ID, key, nonce, data)
+    }
+    pub fn apply_keystream_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        data: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::stream_apply_with(ID, params, key, nonce, data)
+    }
+}
+
 /// `chacha20-poly1305` (aead, tier standard).
 pub mod chacha20_poly1305 {
     /// Registry id.
     pub const ID: &str = "chacha20-poly1305";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn seal(
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        aad: &[u8],
+        pt: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::aead_seal(ID, key, nonce, aad, pt)
+    }
+    pub fn seal_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        aad: &[u8],
+        pt: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::aead_seal_with(ID, params, key, nonce, aad, pt)
+    }
+    pub fn open(
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        aad: &[u8],
+        ct: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::aead_open(ID, key, nonce, aad, ct)
+    }
+    pub fn open_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        aad: &[u8],
+        ct: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::aead_open_with(ID, params, key, nonce, aad, ct)
+    }
+    pub fn encrypt(
+        key: &::nextssl_core::SymmetricKey,
+        plaintext: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::encrypt_with_key(ID, key, plaintext, aad)
+    }
+    pub fn decrypt(
+        key: &::nextssl_core::SymmetricKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::decrypt_as(ID, key, envelope, aad)
+    }
+}
+
+/// `chacha20-poly1305-ossl` (aead, tier standard).
+pub mod chacha20_poly1305_ossl {
+    /// Registry id.
+    pub const ID: &str = "chacha20-poly1305-ossl";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -90099,6 +90237,21 @@ pub mod sha384 {
     }
 }
 
+/// `sha384-ossl` (hash, tier safe).
+pub mod sha384_ossl {
+    /// Registry id.
+    pub const ID: &str = "sha384-ossl";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn hash(data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::hash(ID, data)
+    }
+    pub fn hash_with(params: &::nextssl_core::Params, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::hash_with(ID, params, data)
+    }
+}
+
 /// `sha512` (hash, tier safe).
 pub mod sha512 {
     /// Registry id.
@@ -90133,6 +90286,21 @@ pub mod sha512_224 {
 pub mod sha512_256 {
     /// Registry id.
     pub const ID: &str = "sha512-256";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn hash(data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::hash(ID, data)
+    }
+    pub fn hash_with(params: &::nextssl_core::Params, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::hash_with(ID, params, data)
+    }
+}
+
+/// `sha512-ossl` (hash, tier safe).
+pub mod sha512_ossl {
+    /// Registry id.
+    pub const ID: &str = "sha512-ossl";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -112889,6 +113057,7 @@ mod generated_module_list {
             ("aes-256-ecb", crate::aes_256_ecb::INFO.id),
             ("aes-256-eme2", crate::aes_256_eme2::INFO.id),
             ("aes-256-gcm", crate::aes_256_gcm::INFO.id),
+            ("aes-256-gcm-ossl", crate::aes_256_gcm_ossl::INFO.id),
             ("aes-256-gcm-ring", crate::aes_256_gcm_ring::INFO.id),
             ("aes-256-gcm-siv", crate::aes_256_gcm_siv::INFO.id),
             ("aes-256-ocb3", crate::aes_256_ocb3::INFO.id),
@@ -113219,7 +113388,12 @@ mod generated_module_list {
             ("chacha12-djb", crate::chacha12_djb::INFO.id),
             ("chacha20", crate::chacha20::INFO.id),
             ("chacha20-djb", crate::chacha20_djb::INFO.id),
+            ("chacha20-ossl", crate::chacha20_ossl::INFO.id),
             ("chacha20-poly1305", crate::chacha20_poly1305::INFO.id),
+            (
+                "chacha20-poly1305-ossl",
+                crate::chacha20_poly1305_ossl::INFO.id,
+            ),
             (
                 "chacha20-poly1305-ring",
                 crate::chacha20_poly1305_ring::INFO.id,
@@ -116785,9 +116959,11 @@ mod generated_module_list {
             ("sha3-384", crate::sha3_384::INFO.id),
             ("sha3-512", crate::sha3_512::INFO.id),
             ("sha384", crate::sha384::INFO.id),
+            ("sha384-ossl", crate::sha384_ossl::INFO.id),
             ("sha512", crate::sha512::INFO.id),
             ("sha512-224", crate::sha512_224::INFO.id),
             ("sha512-256", crate::sha512_256::INFO.id),
+            ("sha512-ossl", crate::sha512_ossl::INFO.id),
             ("sha512crypt", crate::sha512crypt::INFO.id),
             ("shabal", crate::shabal::INFO.id),
             ("shabal-224-sha3r1", crate::shabal_224_sha3r1::INFO.id),

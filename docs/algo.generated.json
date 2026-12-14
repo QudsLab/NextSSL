@@ -4108,6 +4108,53 @@
       }
     },
     {
+      "id": "aes-256-gcm-ossl",
+      "kind": "aead",
+      "category": "aead",
+      "family": "aes-gcm",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "NIST SP 800-38D"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "key": 32,
+        "nonce": 12,
+        "tag": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/aes/asm/aesni-x86_64.pl",
+          "crypto/modes/asm/aes-gcm-avx512.pl",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/x86_64cpuid.pl",
+          "include/crypto/modes.h",
+          "providers/implementations/ciphers/cipher_aes_gcm.h",
+          "providers/implementations/ciphers/cipher_aes_gcm_hw_vaes_avx512.inc",
+          "providers/implementations/include/prov/ciphercommon_aead.h",
+          "providers/implementations/include/prov/ciphercommon_gcm.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/sp800-38d.json"
+        ]
+      },
+      "dir": "aead/aes-gcm/aes-256-gcm-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
+      }
+    },
+    {
       "id": "aes-256-gcm-ring",
       "kind": "aead",
       "category": "aead",
@@ -20194,6 +20241,55 @@
       }
     },
     {
+      "id": "chacha20-ossl",
+      "kind": "streamcipher",
+      "category": "stream",
+      "family": "chacha",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "RFC 8439"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "key": 32,
+        "nonce": 12
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/chacha/asm/chacha-x86_64.pl",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/x86_64cpuid.pl",
+          "include/crypto/chacha.h"
+        ]
+      },
+      "params": {
+        "initial_counter": {
+          "type": "u32",
+          "min": 0,
+          "max": 4294967295,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/rfc8439.json"
+        ]
+      },
+      "dir": "stream/chacha/chacha20-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
+      }
+    },
+    {
       "id": "chacha20-poly1305",
       "kind": "aead",
       "category": "aead",
@@ -20229,6 +20325,56 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "chacha20-poly1305-ossl",
+      "kind": "aead",
+      "category": "aead",
+      "family": "chacha",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "RFC 8439"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "key": 32,
+        "nonce": 12,
+        "tag": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/chacha/asm/chacha-x86_64.pl",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/poly1305/asm/poly1305-x86_64.pl",
+          "crypto/poly1305/poly1305.c",
+          "crypto/x86_64cpuid.pl",
+          "include/crypto/chacha.h",
+          "include/crypto/poly1305.h",
+          "include/internal/endian.h",
+          "providers/implementations/ciphers/cipher_chacha20.h",
+          "providers/implementations/ciphers/cipher_chacha20_hw.c",
+          "providers/implementations/ciphers/cipher_chacha20_poly1305.h",
+          "providers/implementations/ciphers/cipher_chacha20_poly1305_hw.c"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/wycheproof.json"
+        ]
+      },
+      "dir": "aead/chacha/chacha20-poly1305-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
       }
     },
     {
@@ -175539,6 +175685,48 @@
       }
     },
     {
+      "id": "sha384-ossl",
+      "kind": "hash",
+      "category": "hash",
+      "family": "sha2",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 180-4",
+        "RFC 6234"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "out": 48
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/sha/asm/sha512-x86_64.pl",
+          "crypto/sha/sha512.c",
+          "crypto/x86_64cpuid.pl",
+          "include/crypto/sha.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/sha384.json"
+        ]
+      },
+      "dir": "hash/sha2/sha384-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
+      }
+    },
+    {
       "id": "sha512",
       "kind": "hash",
       "category": "hash",
@@ -175653,6 +175841,48 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "sha512-ossl",
+      "kind": "hash",
+      "category": "hash",
+      "family": "sha2",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 180-4",
+        "RFC 6234"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "out": 64
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/sha/asm/sha512-x86_64.pl",
+          "crypto/sha/sha512.c",
+          "crypto/x86_64cpuid.pl",
+          "include/crypto/sha.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/sha512.json"
+        ]
+      },
+      "dir": "hash/sha2/sha512-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
       }
     },
     {

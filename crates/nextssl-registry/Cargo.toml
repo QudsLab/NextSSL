@@ -99,6 +99,7 @@ nextssl-algo-aes-256-eax = { path = "../../algos/aead/aes-eax/aes-256-eax" }
 nextssl-algo-aes-256-ecb = { path = "../../algos/mode/aes-ecb/aes-256-ecb" }
 nextssl-algo-aes-256-eme2 = { path = "../../algos/mode/aes-eme2/aes-256-eme2" }
 nextssl-algo-aes-256-gcm = { path = "../../algos/aead/aes-gcm/aes-256-gcm" }
+nextssl-algo-aes-256-gcm-ossl = { path = "../../algos/aead/aes-gcm/aes-256-gcm-ossl" }
 nextssl-algo-aes-256-gcm-ring = { path = "../../algos/aead/aes-gcm/aes-256-gcm-ring" }
 nextssl-algo-aes-256-gcm-siv = { path = "../../algos/aead/aes-gcm-siv/aes-256-gcm-siv" }
 nextssl-algo-aes-256-ocb3 = { path = "../../algos/aead/ocb3/aes-256-ocb3" }
@@ -394,7 +395,9 @@ nextssl-algo-chacha12 = { path = "../../algos/stream/chacha/chacha12" }
 nextssl-algo-chacha12-djb = { path = "../../algos/stream/chacha/chacha12-djb" }
 nextssl-algo-chacha20 = { path = "../../algos/stream/chacha/chacha20" }
 nextssl-algo-chacha20-djb = { path = "../../algos/stream/chacha/chacha20-djb" }
+nextssl-algo-chacha20-ossl = { path = "../../algos/stream/chacha/chacha20-ossl" }
 nextssl-algo-chacha20-poly1305 = { path = "../../algos/aead/chacha/chacha20-poly1305" }
+nextssl-algo-chacha20-poly1305-ossl = { path = "../../algos/aead/chacha/chacha20-poly1305-ossl" }
 nextssl-algo-chacha20-poly1305-ring = { path = "../../algos/aead/chacha/chacha20-poly1305-ring" }
 nextssl-algo-chacha8 = { path = "../../algos/stream/chacha/chacha8" }
 nextssl-algo-chacha8-djb = { path = "../../algos/stream/chacha/chacha8-djb" }
@@ -2691,9 +2694,11 @@ nextssl-algo-sha3-256 = { path = "../../algos/hash/sha3/sha3-256" }
 nextssl-algo-sha3-384 = { path = "../../algos/hash/sha3/sha3-384" }
 nextssl-algo-sha3-512 = { path = "../../algos/hash/sha3/sha3-512" }
 nextssl-algo-sha384 = { path = "../../algos/hash/sha2/sha384" }
+nextssl-algo-sha384-ossl = { path = "../../algos/hash/sha2/sha384-ossl" }
 nextssl-algo-sha512 = { path = "../../algos/hash/sha2/sha512" }
 nextssl-algo-sha512-224 = { path = "../../algos/hash/sha2/sha512-224" }
 nextssl-algo-sha512-256 = { path = "../../algos/hash/sha2/sha512-256" }
+nextssl-algo-sha512-ossl = { path = "../../algos/hash/sha2/sha512-ossl" }
 nextssl-algo-sha512crypt = { path = "../../algos/pwhash/crypt/sha512crypt" }
 nextssl-algo-shabal = { path = "../../algos/hash/shabal/shabal" }
 nextssl-algo-shabal-224-sha3r1 = { path = "../../algos/hash/shabal-sha3r1/shabal-224-sha3r1" }

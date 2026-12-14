@@ -25,6 +25,12 @@ BULK = {  # our id -> openssl speed args
     'aes-256-gcm': ['-evp', 'aes-256-gcm'], 'aes-256-ccm': ['-evp', 'aes-256-ccm'],
     'aes-256-gcm-siv': ['-evp', 'aes-256-gcm-siv'], 'chacha20-poly1305': ['-evp', 'chacha20-poly1305'],
 }
+# Rows where `openssl speed` measures streaming EVP_EncryptUpdate on one context (apps/speed.c EVP_Update_loop):
+# key and IV are set once, no per-message set-up and, for chacha20-poly1305, no Poly1305 key, padding or tag.
+# Our bulk calls are whole messages (new nonce, and the tag for AEADs), so at small sizes these OpenSSL figures
+# are not like for like. Only GCM, CCM and GCM-SIV (EVP_Update_loop_aead_enc), digests and HMAC are per message.
+STREAMING = {'aes-256-cbc', 'aes-256-ctr', 'aes-256-cfb', 'aes-256-cfb8', 'aes-256-ofb', 'aes-256-xts',
+             'chacha20', 'chacha20-poly1305'}
 PK = {'ml-kem-768': 'ML-KEM-768', 'ml-kem-1024': 'ML-KEM-1024', 'ml-dsa-65': 'ML-DSA-65',
       'ml-dsa-87': 'ML-DSA-87'}
 for v in ('sha2', 'shake'):
@@ -77,15 +83,19 @@ def main():
         t = theirs.get((base, op))
         rows.append({'id': i, 'op': op, 'nextssl': v, 'openssl': t,
                      'ratio': round(v / t, 2) if t else None,
+                     'openssl_streaming': base in STREAMING and op.startswith('bulk'),
                      'unit': 'MB/s' if op.startswith('bulk') else 'ops/s'})
     (out / 'bench.json').write_text(json.dumps(rows, indent=1), encoding='utf-8')
     ver = subprocess.run(['openssl', 'version'], capture_output=True, text=True).stdout.strip()
     md = [f'# NextSSL vs {ver} (this machine)', '',
+          '(s) = OpenSSL figure is streaming EVP_EncryptUpdate on one context (no per-message nonce set-up or tag);'
+          ' ours are whole messages, so small sizes are not like for like.', '',
           '| id | op | NextSSL | OpenSSL | NextSSL / OpenSSL |', '|---|---|---:|---:|---:|']
     for r in rows:
         md.append(f"| {r['id']} | {r['op']} | {r['nextssl']:.1f} {r['unit']} | "
                   + (f"{r['openssl']:.1f}" if r['openssl'] else '—') + ' | '
-                  + (f"{r['ratio']:.2f}x" if r['ratio'] else 'no OpenSSL equivalent') + ' |')
+                  + (f"{r['ratio']:.2f}x" if r['ratio'] else 'no OpenSSL equivalent')
+                  + (' (s)' if r['openssl_streaming'] and r['ratio'] else '') + ' |')
     (out / 'bench.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
     faster = sum(1 for r in rows if r['ratio'] and r['ratio'] >= 1)
     compared = sum(1 for r in rows if r['ratio'])

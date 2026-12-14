@@ -3457,6 +3457,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-aes-256-gcm-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-aes-256-gcm",
+ "nextssl-algo-aes-256-gcm-ring",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+]
+
+[[package]]
 name = "nextssl-algo-aes-256-gcm-ring"
 version = "0.0.2"
 dependencies = [
@@ -6575,11 +6588,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-chacha20-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-chacha20",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "rayon",
+ "serde_json",
+]
+
+[[package]]
 name = "nextssl-algo-chacha20-poly1305"
 version = "0.0.2"
 dependencies = [
  "chacha20poly1305",
  "nextssl-core",
+ "serde_json",
+]
+
+[[package]]
+name = "nextssl-algo-chacha20-poly1305-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-chacha20-poly1305",
+ "nextssl-algo-chacha20-poly1305-ring",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
  "serde_json",
 ]
 
@@ -31160,6 +31199,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-sha384-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-sha384",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+]
+
+[[package]]
 name = "nextssl-algo-sha512"
 version = "0.0.2"
 dependencies = [
@@ -31181,6 +31232,18 @@ version = "0.0.2"
 dependencies = [
  "nextssl-core",
  "sha2 0.11.1",
+]
+
+[[package]]
+name = "nextssl-algo-sha512-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-sha512",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
 ]
 
 [[package]]
@@ -39211,6 +39274,7 @@ dependencies = [
  "nextssl-algo-aes-256-ecb",
  "nextssl-algo-aes-256-eme2",
  "nextssl-algo-aes-256-gcm",
+ "nextssl-algo-aes-256-gcm-ossl",
  "nextssl-algo-aes-256-gcm-ring",
  "nextssl-algo-aes-256-gcm-siv",
  "nextssl-algo-aes-256-ocb3",
@@ -39506,7 +39570,9 @@ dependencies = [
  "nextssl-algo-chacha12-djb",
  "nextssl-algo-chacha20",
  "nextssl-algo-chacha20-djb",
+ "nextssl-algo-chacha20-ossl",
  "nextssl-algo-chacha20-poly1305",
+ "nextssl-algo-chacha20-poly1305-ossl",
  "nextssl-algo-chacha20-poly1305-ring",
  "nextssl-algo-chacha8",
  "nextssl-algo-chacha8-djb",
@@ -41803,9 +41869,11 @@ dependencies = [
  "nextssl-algo-sha3-384",
  "nextssl-algo-sha3-512",
  "nextssl-algo-sha384",
+ "nextssl-algo-sha384-ossl",
  "nextssl-algo-sha512",
  "nextssl-algo-sha512-224",
  "nextssl-algo-sha512-256",
+ "nextssl-algo-sha512-ossl",
  "nextssl-algo-sha512crypt",
  "nextssl-algo-shabal",
  "nextssl-algo-shabal-224-sha3r1",

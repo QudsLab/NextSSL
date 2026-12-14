@@ -186,12 +186,26 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             Algo::Stream(nextssl_algo_aes_256_ctr_ossl::new(&p).expect("aes-256-ctr-ossl")),
         ),
         (
+            "aes-256-gcm-ossl",
+            Algo::Aead(nextssl_algo_aes_256_gcm_ossl::new(&p).expect("aes-256-gcm-ossl")),
+        ),
+        (
             "aes-256-gcm-ring",
             Algo::Aead(nextssl_algo_aes_256_gcm_ring::new(&p).expect("aes-256-gcm-ring")),
         ),
         (
             "aes-256-xts-ossl",
             Algo::Mode(nextssl_algo_aes_256_xts_ossl::new(&p).expect("aes-256-xts-ossl")),
+        ),
+        (
+            "chacha20-ossl",
+            Algo::Stream(nextssl_algo_chacha20_ossl::new(&p).expect("chacha20-ossl")),
+        ),
+        (
+            "chacha20-poly1305-ossl",
+            Algo::Aead(
+                nextssl_algo_chacha20_poly1305_ossl::new(&p).expect("chacha20-poly1305-ossl"),
+            ),
         ),
         (
             "chacha20-poly1305-ring",
@@ -214,6 +228,14 @@ pub fn all() -> Vec<(&'static str, Algo)> {
         (
             "ml-kem-768-libcrux",
             Algo::Kem(nextssl_algo_ml_kem_768_libcrux::new(&p).expect("ml-kem-768-libcrux")),
+        ),
+        (
+            "sha384-ossl",
+            Algo::Hash(nextssl_algo_sha384_ossl::new(&p).expect("sha384-ossl")),
+        ),
+        (
+            "sha512-ossl",
+            Algo::Hash(nextssl_algo_sha512_ossl::new(&p).expect("sha512-ossl")),
         ),
         (
             "aegis128l",

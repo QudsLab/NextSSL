@@ -1,7 +1,7 @@
 {
  "generated_by": "tools/evidence.py",
  "counts": {
-  "kat": 2068,
+  "kat": 2073,
   "pending": 20,
   "self-tested": 1318,
   "upstream-limited": 4
@@ -536,6 +536,12 @@
    "tier": "unverified"
   },
   "aes-256-gcm": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-256-gcm-ossl": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
@@ -2311,7 +2317,19 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "chacha20-ossl": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "chacha20-poly1305": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "chacha20-poly1305-ossl": {
    "evidence": "kat",
    "vectors": "Wycheproof",
    "api": "safe API",
@@ -16106,6 +16124,12 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "sha384-ossl": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "sha512": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -16119,6 +16143,12 @@
    "tier": "safe"
   },
   "sha512-256": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "safe"
+  },
+  "sha512-ossl": {
    "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "safe API",

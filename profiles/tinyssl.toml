@@ -40,4 +40,5 @@ hash = "sha3-512"
 # original crate). Users still name the id on the left. Measured with tools/bench/run.py.
 "ml-kem-1024" = "ml-kem-1024-libcrux"
 "ml-dsa-87" = "ml-dsa-87-libcrux"
-"aes-256-gcm" = "aes-256-gcm-ring"
+"aes-256-gcm" = "aes-256-gcm-ossl"
+"sha512" = "sha512-ossl"

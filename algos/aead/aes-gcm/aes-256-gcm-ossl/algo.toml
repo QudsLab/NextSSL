@@ -1,0 +1,27 @@
+id        = "aes-256-gcm-ossl"
+kind      = "aead"
+category  = "aead"
+family    = "aes-gcm"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38D"]
+oid       = ""
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/aes/asm/aesni-x86_64.pl", "crypto/modes/asm/aes-gcm-avx512.pl", "crypto/perlasm/x86_64-xlate.pl", "crypto/x86_64cpuid.pl", "include/crypto/modes.h", "providers/implementations/ciphers/cipher_aes_gcm.h", "providers/implementations/ciphers/cipher_aes_gcm_hw_vaes_avx512.inc", "providers/implementations/include/prov/ciphercommon_aead.h", "providers/implementations/include/prov/ciphercommon_gcm.h"] }
+# Fast variant of aes-256-gcm: OpenSSL 3.5.6's AES-GCM for AVX-512 VAES + VPCLMULQDQ (the provider's
+# cipher_aes_gcm_hw_vaes_avx512.inc over aes-gcm-avx512.pl), driven in the order of OpenSSL's provider (shim.c).
+# Texts shorter than 8 KiB, CPUs without AVX-512 VAES, and targets other than x86_64 use the aes-256-gcm-ring crate.
+# Same encodings and KAT files as aes-256-gcm; the crate's tests run every KAT vector through OpenSSL's path
+# directly and compare both paths with the aes-256-gcm crate.
+
+[kat]
+files = ["kat/sp800-38d.json"]
+# Wycheproof (C2SP/wycheproof, commit in kat/WYCHEPROOF_COMMIT.txt) is run by the crate's own test:
+# kat/wycheproof_aes_gcm_test.json
+
+[sizes]
+key   = 32
+nonce = 12
+tag   = 16

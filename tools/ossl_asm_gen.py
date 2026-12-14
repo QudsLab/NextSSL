@@ -6,7 +6,9 @@
 
 Every generated/<base>-<flavour>.S comes from the one upstream/**/<base>.pl (verbatim OpenSSL): `perl <base>.pl
 <flavour> <out>`, with CC set to a clang (NEXTSSL_CLANG, else `clang` on PATH; some scripts emit their AVX-512 code
-only for a new enough assembler). The perlasm translators (upstream/crypto/perlasm) are found by the scripts
+only for a new enough assembler). When the crate has generated/GAS, CC is tools/perlasm_gas.sh instead, which
+answers the scripts' assembler probe like GNU as 2.42 (OpenSSL's Linux build), so scripts that judge only by the
+assembler version (chacha-x86_64.pl, poly1305-x86_64.pl) emit their AVX-512 paths too. The perlasm translators (upstream/crypto/perlasm) are found by the scripts
 themselves through their relative paths. Needs perl. Standard library only.
 """
 import difflib
@@ -24,6 +26,10 @@ def main():
     write = '--write' in sys.argv
     gen = crate / 'generated'
     env = dict(os.environ, CC=os.environ.get('NEXTSSL_CLANG', 'clang'))
+    if (crate / 'generated' / 'GAS').exists():
+        gas = pathlib.Path(__file__).resolve().parent / 'perlasm_gas.sh'
+        env['CC'] = f'sh {gas.as_posix()}'
+
     bad = 0
     outs = sorted(gen.glob('*.S'))
     if not outs:

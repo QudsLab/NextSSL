@@ -1,0 +1,22 @@
+id        = "sha384-ossl"
+kind      = "hash"
+category  = "hash"
+family    = "sha2"
+aliases   = []
+tier      = "safe"
+status    = "active"
+standards = ["FIPS 180-4", "RFC 6234"]
+oid       = ""
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/perlasm/x86_64-xlate.pl", "crypto/sha/asm/sha512-x86_64.pl", "crypto/sha/sha512.c", "crypto/x86_64cpuid.pl", "include/crypto/sha.h"] }
+# Fast variant of sha384: OpenSSL 3.5.6's x86_64 SHA-512 assembly (sha512_block_data_order, sha512-x86_64.pl:
+# SSSE3 / AVX / AVX2 paths chosen at run time) under OpenSSL's crypto/sha/sha512.c (SHA384_Init, SHA512_Update,
+# SHA384_Final). Same encodings and KAT files as sha384; a differential test checks it equals sha384. On other targets
+# it runs the sha384 crate.
+
+[kat]
+files = ["kat/sha384.json"]
+
+[sizes]
+out = 48

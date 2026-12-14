@@ -1,0 +1,26 @@
+id        = "chacha20-poly1305-ossl"
+kind      = "aead"
+category  = "aead"
+family    = "chacha"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["RFC 8439"]
+oid       = ""
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/chacha/asm/chacha-x86_64.pl", "crypto/perlasm/x86_64-xlate.pl", "crypto/poly1305/asm/poly1305-x86_64.pl", "crypto/poly1305/poly1305.c", "crypto/x86_64cpuid.pl", "include/crypto/chacha.h", "include/crypto/poly1305.h", "include/internal/endian.h", "providers/implementations/ciphers/cipher_chacha20.h", "providers/implementations/ciphers/cipher_chacha20_hw.c", "providers/implementations/ciphers/cipher_chacha20_poly1305.h", "providers/implementations/ciphers/cipher_chacha20_poly1305_hw.c"] }
+# Fast variant of chacha20-poly1305: OpenSSL 3.5.6's provider ChaCha20-Poly1305 (cipher_chacha20_poly1305_hw.c over
+# cipher_chacha20_hw.c and crypto/poly1305/poly1305.c) with OpenSSL's x86_64 ChaCha20 and Poly1305 assembly, driven
+# in the order of OpenSSL's provider dispatch (shim.c). Same encodings and KAT files as chacha20-poly1305; a
+# differential test checks it equals chacha20-poly1305. Texts shorter than 4 KiB use the chacha20-poly1305-ring
+# crate (ring's stitched assembly has a lower fixed cost per message); on targets other than x86_64 ring does all.
+# IETF ChaCha20-Poly1305 (96-bit nonce). Never repeat a nonce under one key.
+
+[kat]
+files = ["kat/wycheproof.json"]
+
+[sizes]
+key = 32
+nonce = 12
+tag = 16
