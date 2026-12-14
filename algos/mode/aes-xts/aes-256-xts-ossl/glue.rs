@@ -203,6 +203,7 @@ fn check_lengths(key: &SymmetricKey, nonce: &[u8]) -> Result<()> {
     Len::range(NONCE_MIN, NONCE_MAX).check("nonce", nonce.len())
 }
 
+#[cfg(target_arch = "x86_64")]
 fn tweak_and_len(nonce: &[u8], data: &[u8]) -> Result<[u8; 16]> {
     Len::range(NONCE_MIN, NONCE_MAX).check("nonce", nonce.len())?;
     if data.len() < BLOCK_LEN {
