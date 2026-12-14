@@ -1,0 +1,18 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: saber90s-sha256-64bit-length
+why: sha256() keeps the message bit length in a size_t and stores it with shifts of 56, 48, 40 and 32.
+why: On wasm32 (and every 32-bit target) size_t is 32 bits, so those shifts are undefined behaviour and
+why: produced wrong length bytes: usaber-90s-r3 decapsulation disagreed with encapsulation on wasm
+why: (CI run 49286722292). The length becomes uint64_t, as in FIPS 180-4; 64-bit targets are unchanged.
+file: upstream/sha256.c
+count: 1
+find:   size_t bits = inlen << 3;
+replace:   uint64_t bits = (uint64_t)inlen << 3;
+patch: saber90s-sha512-64bit-length
+why: sha512() keeps the message byte length in a size_t and stores it with shifts of 61, 53, 45 and 37.
+why: On wasm32 (and every 32-bit target) size_t is 32 bits, so those shifts are undefined behaviour
+why: (same failure as saber90s-sha256-64bit-length). The length becomes uint64_t; 64-bit targets are unchanged.
+file: upstream/sha512.c
+count: 1
+find:   size_t bytes = inlen;
+replace:   uint64_t bytes = inlen;

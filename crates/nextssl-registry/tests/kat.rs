@@ -470,10 +470,17 @@ fn hash_and_encoding_replay() {
                     }
                     _ => {
                         let data = unhex(v["data_hex"].as_str().unwrap());
-                        let text = v["text"].as_str().unwrap().as_bytes();
-                        let enc = encode_in(all(), Policy::Any, a.id, &params, &data).unwrap();
+                        // `text` (ASCII) or `text_hex` (encodings whose output is not plain text)
+                        let text = match (v["text"].as_str(), v["text_hex"].as_str()) {
+                            (Some(t), _) => t.as_bytes().to_vec(),
+                            (None, Some(h)) => unhex(h),
+                            _ => panic!("{ctx}: vector has neither text nor text_hex"),
+                        };
+                        let enc = encode_in(all(), Policy::Any, a.id, &params, &data)
+                            .unwrap_or_else(|e| panic!("{ctx}: encode: {e}"));
                         assert_eq!(enc, text, "{ctx}: encode");
-                        let dec = decode_in(all(), Policy::Any, a.id, &params, text).unwrap();
+                        let dec = decode_in(all(), Policy::Any, a.id, &params, &text)
+                            .unwrap_or_else(|e| panic!("{ctx}: decode: {e}"));
                         assert_eq!(dec, data, "{ctx}: decode");
                     }
                 }

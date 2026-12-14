@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (2009 distinct, in 1025 crates)
+## 1. Patches (2011 distinct, in 1026 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -14774,6 +14774,32 @@ The Round 3 reference code selects the security level by editing one line of SAB
 ```diff
 - #define SABER_L 3 /* Saber */
 + #define SABER_L 2 /* LightSaber */
+```
+
+### saber90s-sha256-64bit-length
+
+Crates: usaber-90s-r3
+
+File: `upstream/sha256.c` (1 occurrence(s))
+
+sha256() keeps the message bit length in a size_t and stores it with shifts of 56, 48, 40 and 32. On wasm32 (and every 32-bit target) size_t is 32 bits, so those shifts are undefined behaviour and produced wrong length bytes: usaber-90s-r3 decapsulation disagreed with encapsulation on wasm (CI run 49286722292). The length becomes uint64_t, as in FIPS 180-4; 64-bit targets are unchanged.
+
+```diff
+-   size_t bits = inlen << 3;
++   uint64_t bits = (uint64_t)inlen << 3;
+```
+
+### saber90s-sha512-64bit-length
+
+Crates: usaber-90s-r3
+
+File: `upstream/sha512.c` (1 occurrence(s))
+
+sha512() keeps the message byte length in a size_t and stores it with shifts of 61, 53, 45 and 37. On wasm32 (and every 32-bit target) size_t is 32 bits, so those shifts are undefined behaviour (same failure as saber90s-sha256-64bit-length). The length becomes uint64_t; 64-bit targets are unchanged.
+
+```diff
+-   size_t bytes = inlen;
++   uint64_t bytes = inlen;
 ```
 
 ### smaug-bytes-to-rq-unsigned-shift-1
