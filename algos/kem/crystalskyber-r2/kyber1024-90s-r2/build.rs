@@ -16,19 +16,18 @@ const SOURCES: &[&str] = &[
     "upstream/crypto_kem/kyber1024-90s/reduce.c",
     "upstream/crypto_kem/kyber1024-90s/sha256.c",
     "upstream/crypto_kem/kyber1024-90s/sha512.c",
-    "upstream/crypto_kem/kyber1024-90s/symmetric-fips202.c",
     "upstream/crypto_kem/kyber1024-90s/verify.c",
-    "upstream/crypto_kem/kyber1024/fips202.c",
     "shim.c",
 ];
-const INCLUDES: &[&str] = &[
-    "upstream/crypto_kem/kyber1024-90s",
-    "upstream/crypto_kem/kyber1024",
-];
+const INCLUDES: &[&str] = &["upstream/crypto_kem/kyber1024-90s"];
 const PREFIX: &str = "nextssl__kyber1024_90s_r2__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // The upstream Makefile of the 90s variant builds with -DKYBER_90S (AES-256-CTR and SHA-2 instead of SHAKE) and
+    // without fips202.c / symmetric-fips202.c. Without the define this crate was plain Kyber under the 90s name;
+    // with it the NIST round-2 PQCkemKAT vectors (kat/kat.json) decapsulate.
+    b.define("KYBER_90S", None);
     // Plain `char` is unsigned on Linux ARM but signed on x86, Windows and Apple, where the
     // upstreams were written and tested (Khichidi-1's `char i; i >= 0` loop never ends unsigned).
     if !b.get_compiler().is_like_msvc() {

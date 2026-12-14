@@ -148,7 +148,7 @@ evidence: KAT verified (NIST ACVP/CAVP vectors) · API: safe API · license: MIT
 <a id="amastrid"></a>
 ## amastrid
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/stream/amastrid/amastrid](../../algos/stream/amastrid/amastrid)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -544,7 +544,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: eST
 <a id="ocelot1"></a>
 ## ocelot1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/stream/ocelot1/ocelot1](../../algos/stream/ocelot1/ocelot1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -732,7 +732,7 @@ evidence: KAT verified (authors' test vectors) · API: root API · license: Unli
 <a id="speck128128ctr"></a>
 ## speck128128ctr
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/stream/speck-ctr/speck128128ctr](../../algos/stream/speck-ctr/speck128128ctr)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -740,7 +740,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="speck128192ctr"></a>
 ## speck128192ctr
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/stream/speck-ctr/speck128192ctr](../../algos/stream/speck-ctr/speck128192ctr)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -748,7 +748,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="speck128256ctr"></a>
 ## speck128256ctr
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/stream/speck-ctr/speck128256ctr](../../algos/stream/speck-ctr/speck128256ctr)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -756,7 +756,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="speck64128ctr"></a>
 ## speck64128ctr
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/stream/speck-ctr/speck64128ctr](../../algos/stream/speck-ctr/speck64128ctr)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -764,7 +764,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="speck6496ctr"></a>
 ## speck6496ctr
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/stream/speck-ctr/speck6496ctr](../../algos/stream/speck-ctr/speck6496ctr)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -788,7 +788,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: DS
 <a id="tango642"></a>
 ## tango642
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/stream/tango642/tango642](../../algos/stream/tango642/tango642)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -820,7 +820,7 @@ evidence: self-tested · API: root API · security: legacy · license: Apache-2.
 <a id="tpy"></a>
 ## tpy
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: eSTREAM submission
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION · standards: eSTREAM submission
 
 - Code: [algos/stream/py/tpy](../../algos/stream/py/tpy)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#crypto_stream/tpy/e/tpy>
@@ -828,7 +828,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: eST
 <a id="tpy6"></a>
 ## tpy6
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: eSTREAM submission
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION · standards: eSTREAM submission
 
 - Code: [algos/stream/py/tpy6](../../algos/stream/py/tpy6)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#crypto_stream/tpy6/e/tpy6>
@@ -836,7 +836,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: eST
 <a id="tpypy"></a>
 ## tpypy
 
-evidence: self-tested · API: root API · license: NOASSERTION · standards: eSTREAM submission
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION · standards: eSTREAM submission
 
 - Code: [algos/stream/py/tpypy](../../algos/stream/py/tpypy)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#crypto_stream/tpypy/e/tpypy>
@@ -844,7 +844,7 @@ evidence: self-tested · API: root API · license: NOASSERTION · standards: eST
 <a id="trivium"></a>
 ## trivium
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/stream/trivium/trivium](../../algos/stream/trivium/trivium)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#sha256=9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288>

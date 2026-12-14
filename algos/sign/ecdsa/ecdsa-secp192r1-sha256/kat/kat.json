@@ -1,5 +1,79 @@
 {
- "algorithm": "ecdsa-secp192r1-sha256",
- "vectors": [],
- "note": "NIST CAVP ECDSA vectors not fetched yet"
+  "algorithm": "ecdsa-secp192r1-sha256",
+  "replay": "registry",
+  "source": "Wycheproof (github.com/C2SP/wycheproof commit c0cfeee0654850a5f407628a00381e6e685227cd), testvectors_v1/ecdsa_secp192r1_sha256_test.json (valid tests, DER signature as r || s, first 12)",
+  "vectors": [
+    {
+      "id": "tc1",
+      "pk_hex": "042a551b5a39771e436de636d6259ba6afb1afa5d4d897ccf8bca9a6ea5d92d656c4ba4f2dd85c9d86d0e2445fd5db8692",
+      "msg_hex": "",
+      "sig_hex": "e71a129d6448d62998efe3978fc988213eca13b5566717a43d126426794e418914e5670c75a197fbd93b91d55c16abde"
+    },
+    {
+      "id": "tc2",
+      "pk_hex": "042a551b5a39771e436de636d6259ba6afb1afa5d4d897ccf8bca9a6ea5d92d656c4ba4f2dd85c9d86d0e2445fd5db8692",
+      "msg_hex": "4d7367",
+      "sig_hex": "1c5298437de413483c777e1133e62d5b81848747b89480bb03b56152e323216bd9d9e403c8cd229a68014f6e2b69015d"
+    },
+    {
+      "id": "tc3",
+      "pk_hex": "042a551b5a39771e436de636d6259ba6afb1afa5d4d897ccf8bca9a6ea5d92d656c4ba4f2dd85c9d86d0e2445fd5db8692",
+      "msg_hex": "313233343030",
+      "sig_hex": "497b0b598aa3559d6d415fd46c6c3f20fcfb838017e2fc33c8ba739cd63ac91b4dd518b6b52020ef3df72b5c366ea9fd"
+    },
+    {
+      "id": "tc4",
+      "pk_hex": "042a551b5a39771e436de636d6259ba6afb1afa5d4d897ccf8bca9a6ea5d92d656c4ba4f2dd85c9d86d0e2445fd5db8692",
+      "msg_hex": "0000000000000000000000000000000000000000",
+      "sig_hex": "91cd55bb1984e9d793f9a17bd516aa7aa597569d296222503996aa1d58df66bddd4aaf70964775198137c819c9e6b88e"
+    },
+    {
+      "id": "tc5",
+      "pk_hex": "04cd35a0b18eeb8fcd87ff019780012828745f046e785deba28150de1be6cb4376523006beff30ff09b4049125ced29723",
+      "msg_hex": "313233343030",
+      "sig_hex": "184abdfc6df2ed2d0c9c7067af5552c0238ca4aa7f8f8a03508423e042b52945e2198ae8b4a97d3810961d886c6ce1e4"
+    },
+    {
+      "id": "tc7",
+      "pk_hex": "04cd35a0b18eeb8fcd87ff019780012828745f046e785deba28150de1be6cb4376523006beff30ff09b4049125ced29723",
+      "msg_hex": "313233343030",
+      "sig_hex": "184abdfc6df2ed2d0c9c7067af5552c0238ca4aa7f8f8a03af7bdc1fbd4ad6ba1de67516e5357afe03d5ac294865464d"
+    },
+    {
+      "id": "tc295",
+      "pk_hex": "04cd35a0b18eeb8fcd87ff019780012828745f046e785deba28150de1be6cb4376523006beff30ff09b4049125ced29723",
+      "msg_hex": "3536373830",
+      "sig_hex": "ca3c599e99ded921130f3a1afd34dad6b0f02efd13a8df1712c9cb2405eb711785a3add143b054f3cd74499a2bf916d3"
+    },
+    {
+      "id": "tc296",
+      "pk_hex": "04cd35a0b18eeb8fcd87ff019780012828745f046e785deba28150de1be6cb4376523006beff30ff09b4049125ced29723",
+      "msg_hex": "343236343739373234",
+      "sig_hex": "6f20676c0d04fc40ea55d5702f798355787363a91e97a7e59d1c8c171b2b02e7d791c204c17cea4cf556a2034288885b"
+    },
+    {
+      "id": "tc297",
+      "pk_hex": "04cd35a0b18eeb8fcd87ff019780012828745f046e785deba28150de1be6cb4376523006beff30ff09b4049125ced29723",
+      "msg_hex": "37313338363834383931",
+      "sig_hex": "5c6683cf0b0867ba1f80a3c83a740c6b25d067a15524210ac9ec84d890fd8457598d06be72984f6384291b2bd98a9fcc"
+    },
+    {
+      "id": "tc298",
+      "pk_hex": "04cd35a0b18eeb8fcd87ff019780012828745f046e785deba28150de1be6cb4376523006beff30ff09b4049125ced29723",
+      "msg_hex": "3130333539333331363638",
+      "sig_hex": "1c1af41c461fd2e7ac90cf03775430863e0625609392d68956621316c3fb0fc17d1e140c87a8d25141ead133b66fb543"
+    },
+    {
+      "id": "tc299",
+      "pk_hex": "04cd35a0b18eeb8fcd87ff019780012828745f046e785deba28150de1be6cb4376523006beff30ff09b4049125ced29723",
+      "msg_hex": "33393439343031323135",
+      "sig_hex": "837f82d3e38cc20ea4e8fd37cf22b3fe186f5db7887fc9ddc91f2bad58385cc572cf4c5eeb6ecd57c07c55ae54eadbf8"
+    },
+    {
+      "id": "tc300",
+      "pk_hex": "04cd35a0b18eeb8fcd87ff019780012828745f046e785deba28150de1be6cb4376523006beff30ff09b4049125ced29723",
+      "msg_hex": "31333434323933303739",
+      "sig_hex": "c9059b71d8fa9fd88a098fcc8af33b9f80285a7bcffda023c8b24dd67c8bbb00d05ba9a5d5d7883b1fc26dd1cb6bc385"
+    }
+  ]
 }

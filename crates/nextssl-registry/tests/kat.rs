@@ -1938,12 +1938,7 @@ fn replay_registry_vector(inst: &Instance, v: &J) -> Result<(), String> {
             let got = k
                 .agree_with_rng(&sk, &peer, &mut rng())
                 .map_err(|e| format!("agree: {e}"))?;
-            let want = SharedSecret::from_bytes(&ss, nextssl_core::Len::fixed(ss.len()))
-                .map_err(|e| e.to_string())?;
-            if got != want {
-                return Err("shared secret mismatch".into());
-            }
-            Ok(())
+            same("shared secret", got.as_bytes(), &ss)
         }
         Instance::AeadNsec(c) => {
             let (key, nonce, aad) = (skey(&hex("key_hex")?)?, hex("nonce_hex")?, hex("aad_hex")?);
@@ -2102,21 +2097,23 @@ fn replay_registry_vector(inst: &Instance, v: &J) -> Result<(), String> {
             same("output", &got, &want)
         }
         Instance::Kem(k) => {
-            let (pk, sk, ct, ss) = (
-                hex("pk_hex")?,
-                hex("sk_hex")?,
-                hex("ct_hex")?,
-                hex("ss_hex")?,
-            );
-            // a published seed must give the published key pair (keygen_from_seed)
+            // pk is optional: decapsulation needs sk and ct only (Classic McEliece files leave the 1 MB pk out)
+            let pk = hex("pk_hex").ok();
+            let (sk, ct, ss) = (hex("sk_hex")?, hex("ct_hex")?, hex("ss_hex")?);
+            // a published seed must give the published key pair (keygen_from_seed), where the algorithm takes one;
+            // without it the published sk/ct -> ss below is the check
             if let Ok(seed) = hex("seed_hex") {
                 let seed = Seed::from_bytes(&seed, nextssl_core::Len::fixed(seed.len()))
                     .map_err(|e| e.to_string())?;
-                let (gpk, gsk) = k
-                    .keygen_from_seed(&seed)
-                    .map_err(|e| format!("keygen_from_seed: {e}"))?;
-                same("public key", gpk.as_bytes(), &pk)?;
-                same("private key", gsk.as_bytes(), &sk)?;
+                match k.keygen_from_seed(&seed) {
+                    Ok((gpk, gsk)) => {
+                        let pk = pk.ok_or("seed_hex needs pk_hex")?;
+                        same("public key", gpk.as_bytes(), &pk)?;
+                        same("private key", gsk.as_bytes(), &sk)?;
+                    }
+                    Err(nextssl_core::Error::Unsupported) => {}
+                    Err(e) => return Err(format!("keygen_from_seed: {e}")),
+                }
             }
             let sk = PrivateKey::from_bytes(&sk, nextssl_core::Len::fixed(sk.len()))
                 .map_err(|e| e.to_string())?;
@@ -2125,6 +2122,14 @@ fn replay_registry_vector(inst: &Instance, v: &J) -> Result<(), String> {
                 Ciphertext::from_vec(ct, nextssl_core::Len::fixed(n)).map_err(|e| e.to_string())?;
             let got = k.decaps(&sk, &ct).map_err(|e| format!("decaps: {e}"))?;
             same("shared secret", got.as_bytes(), &ss)
+        }
+        Instance::Encoding(e) => {
+            // both directions: the published text from the published bytes, and back
+            let (data, text) = (hex("data_hex")?, hex("text_hex")?);
+            let got = e.encode(&data).map_err(|e| format!("encode: {e}"))?;
+            same("encoding", &got, &text)?;
+            let back = e.decode(&text).map_err(|e| format!("decode: {e}"))?;
+            same("decoding", &back, &data)
         }
         Instance::Pke(p) => {
             let (sk, ct, msg) = (hex("sk_hex")?, hex("ct_hex")?, hex("msg_hex")?);
@@ -2277,4 +2282,243 @@ fn os_entropy_and_drbg_are_registered_and_work() {
         .unwrap();
     d.generate(b"", &mut out).unwrap();
     assert_ne!(out, [0u8; 16]);
+}
+
+/// Differential check against reference libraries (OpenSSL through PyCA `cryptography`, libsodium
+/// through PyNaCl, PyCryptodome, argon2-cffi, Python's hashlib/hmac/base64). `tools/diffvec.py gen`
+/// writes fresh random vectors computed by those libraries into `NEXTSSL_DIFF_DIR`, one JSON file
+/// per algorithm (`{"algorithm", "reference", "vectors"}`); this test runs every vector through
+/// the registry. A vector without `op` uses the published-KAT format (`replay_registry_vector`);
+/// the other ops:
+/// - `hash`: `msg_hex` -> `out_hex` (with `params`);
+/// - `sign_seed`: our key pair from the reference seed must equal its `pk_hex`; its signature
+///   must verify; with `"deterministic": true` our signature must equal it byte for byte;
+/// - `kem_seed`: our key pair from the reference seed must equal its `pk_hex`, our decapsulation
+///   of its `ct_hex` must give its `ss_hex`;
+/// - `pw_verify`: our verify accepts the reference PHC string; `pw_derive`: raw output equal.
+///
+/// Our own outputs go the other way: with `NEXTSSL_DIFF_OUT` set, `kem_seed` also encapsulates to
+/// the reference key and `sign_seed` signs a fresh message, and `pw_verify` hashes the password;
+/// these are written to `NEXTSSL_DIFF_OUT/<id>.json` for `tools/diffvec.py check`, which runs the
+/// reference library on them. Without `NEXTSSL_DIFF_DIR` the test does nothing.
+#[test]
+fn differential_vectors_from_reference_libraries() {
+    let Some(dir) = std::env::var_os("NEXTSSL_DIFF_DIR") else {
+        return;
+    };
+    let out_dir = std::env::var_os("NEXTSSL_DIFF_OUT").map(PathBuf::from);
+    let mut files: Vec<PathBuf> = std::fs::read_dir(&dir)
+        .expect("NEXTSSL_DIFF_DIR")
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|x| x == "json"))
+        .collect();
+    files.sort();
+    let (mut ran, mut failures) = (0usize, Vec::<String>::new());
+    for path in &files {
+        let doc: J = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        let id = doc["algorithm"].as_str().expect("algorithm").to_string();
+        if !selected(&id) {
+            continue;
+        }
+        let Some(a) = all().iter().find(|x| x.id == id) else {
+            failures.push(format!("DIFF FAIL {id}: not in the registry"));
+            continue;
+        };
+        let vectors = doc["vectors"].as_array().expect("vectors").clone();
+        let want_ours = out_dir.is_some();
+        let (tx, rx) = std::sync::mpsc::channel();
+        let h = spawn_worker(format!("diff-{id}"), move || {
+            let mut lines = Vec::new();
+            let mut ours = Vec::new();
+            for v in &vectors {
+                let name = v["id"].as_str().unwrap_or("?").to_string();
+                let params = if v.get("params").is_some() {
+                    typed_params(a, params_of(v))
+                } else {
+                    a.smoke_params()
+                };
+                let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                    diff_vector(a, &params, v, want_ours, &mut ours)
+                }))
+                .unwrap_or_else(|_| Err("panic".into()));
+                lines.push(match r {
+                    Ok(()) => format!("ok {name}"),
+                    Err(m) => format!("DIFF FAIL {} / {name}: {m}", a.id),
+                });
+            }
+            let _ = tx.send((lines, ours));
+        });
+        match wait_reporting(&rx, &id) {
+            Some((lines, ours)) => {
+                join_worker(h);
+                for l in lines {
+                    ran += 1;
+                    if !l.starts_with("ok ") {
+                        println!("{l}");
+                        failures.push(l);
+                    }
+                }
+                if let (Some(o), false) = (&out_dir, ours.is_empty()) {
+                    std::fs::create_dir_all(o).unwrap();
+                    let doc = serde_json::json!({"algorithm": id, "vectors": ours});
+                    std::fs::write(o.join(format!("{id}.json")), doc.to_string()).unwrap();
+                }
+            }
+            None => failures.push(format!("DIFF FAIL {id}: HANG")),
+        }
+    }
+    println!(
+        "differential: {} files, {ran} vectors, {} failed",
+        files.len(),
+        failures.len()
+    );
+    assert!(
+        failures.is_empty(),
+        "{} differential vectors failed",
+        failures.len()
+    );
+}
+
+fn diff_vector(
+    a: &AlgoInfo,
+    params: &Params,
+    v: &J,
+    want_ours: bool,
+    ours: &mut Vec<J>,
+) -> Result<(), String> {
+    use nextssl_registry::new_rng_in;
+    let hex = |k: &str| -> Result<Vec<u8>, String> {
+        v.get(k)
+            .and_then(J::as_str)
+            .map(unhex)
+            .ok_or_else(|| format!("missing {k}"))
+    };
+    let h = |b: &[u8]| b.iter().map(|x| format!("{x:02x}")).collect::<String>();
+    let op = v.get("op").and_then(J::as_str).unwrap_or("");
+    if op == "hash" {
+        let got = hash_in(all(), Policy::Any, a.id, params, &hex("msg_hex")?)
+            .map_err(|e| format!("hash: {e}"))?;
+        return same("digest", &got, &hex("out_hex")?);
+    }
+    let inst = instantiate_in(all(), Policy::Any, a.id, params)
+        .map_err(|e| format!("instantiate: {e}"))?;
+    let os = || new_rng_in(all(), Policy::Any, "os-entropy", &Params::new()).unwrap();
+    let seed_of = |b: &[u8]| {
+        Seed::from_bytes(b, nextssl_core::Len::fixed(b.len())).map_err(|e| e.to_string())
+    };
+    match (op, &inst) {
+        ("sign_seed", Instance::Sign(g)) => {
+            let (seed, msg) = (hex("seed_hex")?, hex("msg_hex")?);
+            let ctx = hex("ctx_hex").unwrap_or_default();
+            let (gpk, gsk) = g
+                .keygen_from_seed(&seed_of(&seed)?)
+                .map_err(|e| format!("keygen_from_seed: {e}"))?;
+            if let Ok(pk) = hex("pk_hex") {
+                same("public key from seed", gpk.as_bytes(), &pk)?;
+            }
+            if let Ok(sig) = hex("sig_hex") {
+                let n = sig.len();
+                let s = Signature::from_vec(sig.clone(), nextssl_core::Len::fixed(n))
+                    .map_err(|e| e.to_string())?;
+                match g.verify(&gpk, &msg, &ctx, &s) {
+                    Ok(true) => {}
+                    Ok(false) => return Err("reference signature does not verify".into()),
+                    Err(e) => return Err(format!("verify error: {e}")),
+                }
+                if v.get("deterministic").and_then(J::as_bool) == Some(true) {
+                    let mine = g
+                        .sign(&gsk, &msg, &ctx, &mut *os())
+                        .map_err(|e| format!("sign: {e}"))?;
+                    same("deterministic signature", mine.as_bytes(), &sig)?;
+                }
+            }
+            if want_ours {
+                let m: Vec<u8> = (0..97u8)
+                    .map(|i| i.wrapping_mul(37) ^ msg.len() as u8)
+                    .collect();
+                let sig = g
+                    .sign(&gsk, &m, &ctx, &mut *os())
+                    .map_err(|e| format!("sign: {e}"))?;
+                ours.push(
+                    serde_json::json!({"op": "sign", "id": v["id"], "pk_hex": h(gpk.as_bytes()),
+                    "msg_hex": h(&m), "ctx_hex": h(&ctx), "sig_hex": h(sig.as_bytes())}),
+                );
+            }
+            Ok(())
+        }
+        ("kem_seed", Instance::Kem(k)) => {
+            let (seed, pk, ct, ss) = (
+                hex("seed_hex")?,
+                hex("pk_hex")?,
+                hex("ct_hex")?,
+                hex("ss_hex")?,
+            );
+            let (gpk, gsk) = k
+                .keygen_from_seed(&seed_of(&seed)?)
+                .map_err(|e| format!("keygen_from_seed: {e}"))?;
+            same("public key from seed", gpk.as_bytes(), &pk)?;
+            let n = ct.len();
+            let ct =
+                Ciphertext::from_vec(ct, nextssl_core::Len::fixed(n)).map_err(|e| e.to_string())?;
+            let got = k.decaps(&gsk, &ct).map_err(|e| format!("decaps: {e}"))?;
+            same("shared secret", got.as_bytes(), &ss)?;
+            if want_ours {
+                let (c, s) = k
+                    .encaps(&gpk, &mut *os())
+                    .map_err(|e| format!("encaps: {e}"))?;
+                ours.push(
+                    serde_json::json!({"op": "kem", "id": v["id"], "seed_hex": h(&seed),
+                    "ct_hex": h(c.as_bytes()), "ss_hex": h(s.as_bytes())}),
+                );
+            }
+            Ok(())
+        }
+        ("pw_verify", Instance::PwHash(p)) => {
+            let pw = hex("password_hex")?;
+            let phc = v["phc"].as_str().ok_or("missing phc")?;
+            match p.verify(&pw, phc) {
+                Ok(true) => {}
+                Ok(false) => return Err("reference PHC string rejected (wrong password)".into()),
+                Err(e) => return Err(format!("verify error: {e}")),
+            }
+            if p.verify(b"not the password", phc) != Ok(false) {
+                return Err("wrong password not rejected".into());
+            }
+            if want_ours {
+                let salt = hex("salt_hex")?;
+                let mine = p.hash(&pw, &salt).map_err(|e| format!("hash: {e}"))?;
+                ours.push(serde_json::json!({"op": "phc", "id": v["id"], "password_hex": h(&pw), "phc": mine}));
+            }
+            Ok(())
+        }
+        ("pw_derive", Instance::PwHash(p)) => {
+            let (pw, salt, want) = (hex("password_hex")?, hex("salt_hex")?, hex("out_hex")?);
+            let mut got = vec![0u8; want.len()];
+            p.derive(&pw, &salt, &mut got)
+                .map_err(|e| format!("derive: {e}"))?;
+            same("derived", &got, &want)
+        }
+        // the reference only has a longer tag (libsodium AEGIS: 256-bit): the ciphertext part is compared
+        ("aead_ct", Instance::Aead(c)) => {
+            let key = hex("key_hex")?;
+            let key = SymmetricKey::from_bytes(&key, nextssl_core::Len::fixed(key.len()))
+                .map_err(|e| e.to_string())?;
+            let (nonce, aad, pt, ct) = (
+                hex("nonce_hex")?,
+                hex("aad_hex")?,
+                hex("pt_hex")?,
+                hex("ct_hex")?,
+            );
+            let got = c
+                .seal(&key, &nonce, &aad, &pt)
+                .map_err(|e| format!("seal: {e}"))?;
+            same("ciphertext (tag not compared)", &got[..pt.len()], &ct)?;
+            let back = c
+                .open(&key, &nonce, &aad, &got)
+                .map_err(|e| format!("open: {e}"))?;
+            same("plaintext", &back, &pt)
+        }
+        ("", _) => replay_registry_vector(&inst, v),
+        (op, _) => Err(format!("op {op} does not fit this kind")),
+    }
 }

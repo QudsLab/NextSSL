@@ -1,5 +1,27 @@
 {
- "algorithm": "base45",
- "vectors": [],
- "note": "no published vectors collected for this crate"
+  "algorithm": "base45",
+  "replay": "registry",
+  "source": "RFC 9285 section 4.3 (https://www.rfc-editor.org/rfc/rfc9285.txt)",
+  "vectors": [
+    {
+      "id": "v0",
+      "data_hex": "4142",
+      "text_hex": "424238"
+    },
+    {
+      "id": "v1",
+      "data_hex": "48656c6c6f2121",
+      "text_hex": "2536392056443932455830"
+    },
+    {
+      "id": "v2",
+      "data_hex": "626173652d3435",
+      "text_hex": "554a434c51453757353831"
+    },
+    {
+      "id": "v3",
+      "data_hex": "6965746621",
+      "text_hex": "5145443857455830"
+    }
+  ]
 }

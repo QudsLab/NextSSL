@@ -78451,12 +78451,9 @@
           "crypto_kem/kyber1024-90s/sha2.h",
           "crypto_kem/kyber1024-90s/sha256.c",
           "crypto_kem/kyber1024-90s/sha512.c",
-          "crypto_kem/kyber1024-90s/symmetric-fips202.c",
           "crypto_kem/kyber1024-90s/symmetric.h",
           "crypto_kem/kyber1024-90s/verify.c",
           "crypto_kem/kyber1024-90s/verify.h",
-          "crypto_kem/kyber1024/fips202.c",
-          "crypto_kem/kyber1024/fips202.h",
           "LICENSE"
         ]
       },
@@ -78820,8 +78817,6 @@
         "sha256": "2e186207a652e2edf89784be3d96e3a563ff11ef0e10a6b7f9e1192c58d979df",
         "license": "NOASSERTION",
         "files": [
-          "crypto_kem/kyber1024/fips202.c",
-          "crypto_kem/kyber1024/fips202.h",
           "crypto_kem/kyber512-90s/aes256ctr.c",
           "crypto_kem/kyber512-90s/aes256ctr.h",
           "crypto_kem/kyber512-90s/api.h",
@@ -78843,7 +78838,6 @@
           "crypto_kem/kyber512-90s/sha2.h",
           "crypto_kem/kyber512-90s/sha256.c",
           "crypto_kem/kyber512-90s/sha512.c",
-          "crypto_kem/kyber512-90s/symmetric-fips202.c",
           "crypto_kem/kyber512-90s/symmetric.h",
           "crypto_kem/kyber512-90s/verify.c",
           "crypto_kem/kyber512-90s/verify.h",
@@ -79210,8 +79204,6 @@
         "sha256": "2e186207a652e2edf89784be3d96e3a563ff11ef0e10a6b7f9e1192c58d979df",
         "license": "NOASSERTION",
         "files": [
-          "crypto_kem/kyber1024/fips202.c",
-          "crypto_kem/kyber1024/fips202.h",
           "crypto_kem/kyber768-90s/aes256ctr.c",
           "crypto_kem/kyber768-90s/aes256ctr.h",
           "crypto_kem/kyber768-90s/api.h",
@@ -79233,7 +79225,6 @@
           "crypto_kem/kyber768-90s/sha2.h",
           "crypto_kem/kyber768-90s/sha256.c",
           "crypto_kem/kyber768-90s/sha512.c",
-          "crypto_kem/kyber768-90s/symmetric-fips202.c",
           "crypto_kem/kyber768-90s/symmetric.h",
           "crypto_kem/kyber768-90s/verify.c",
           "crypto_kem/kyber768-90s/verify.h",
@@ -143279,15 +143270,21 @@
       "sizes": {
         "key": 12,
         "nonce": 4,
-        "tag": 8192
+        "tag": 16
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
         "license": "NOASSERTION",
         "files": [
-          "ref/api.h",
-          "ref/encrypt.c",
+          "ref3/api.h",
+          "ref3/crypto_aead.h",
+          "ref3/encrypt.c",
+          "ref3/pi-cipher.c",
+          "ref3/pi-cipher.h",
+          "ref3/pi16_parameter.h",
+          "ref3/pi32_parameter.h",
+          "ref3/pi64_parameter.h",
           "LICENSE"
         ]
       },
@@ -143355,15 +143352,21 @@
       "sizes": {
         "key": 16,
         "nonce": 4,
-        "tag": 8192
+        "tag": 16
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
         "license": "NOASSERTION",
         "files": [
-          "ref/api.h",
-          "ref/encrypt.c",
+          "ref3/api.h",
+          "ref3/crypto_aead.h",
+          "ref3/encrypt.c",
+          "ref3/pi-cipher.c",
+          "ref3/pi-cipher.h",
+          "ref3/pi16_parameter.h",
+          "ref3/pi32_parameter.h",
+          "ref3/pi64_parameter.h",
           "LICENSE"
         ]
       },
@@ -143431,15 +143434,21 @@
       "sizes": {
         "key": 16,
         "nonce": 16,
-        "tag": 8192
+        "tag": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
         "license": "NOASSERTION",
         "files": [
-          "ref/api.h",
-          "ref/encrypt.c",
+          "ref3/api.h",
+          "ref3/crypto_aead.h",
+          "ref3/encrypt.c",
+          "ref3/pi-cipher.c",
+          "ref3/pi-cipher.h",
+          "ref3/pi16_parameter.h",
+          "ref3/pi32_parameter.h",
+          "ref3/pi64_parameter.h",
           "LICENSE"
         ]
       },
@@ -143507,15 +143516,21 @@
       "sizes": {
         "key": 32,
         "nonce": 16,
-        "tag": 8192
+        "tag": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
         "license": "NOASSERTION",
         "files": [
-          "ref/api.h",
-          "ref/encrypt.c",
+          "ref3/api.h",
+          "ref3/crypto_aead.h",
+          "ref3/encrypt.c",
+          "ref3/pi-cipher.c",
+          "ref3/pi-cipher.h",
+          "ref3/pi16_parameter.h",
+          "ref3/pi32_parameter.h",
+          "ref3/pi64_parameter.h",
           "LICENSE"
         ]
       },
@@ -143583,15 +143598,21 @@
       "sizes": {
         "key": 16,
         "nonce": 16,
-        "tag": 8192
+        "tag": 64
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
         "license": "NOASSERTION",
         "files": [
-          "ref/api.h",
-          "ref/encrypt.c",
+          "ref3/api.h",
+          "ref3/crypto_aead.h",
+          "ref3/encrypt.c",
+          "ref3/pi-cipher.c",
+          "ref3/pi-cipher.h",
+          "ref3/pi16_parameter.h",
+          "ref3/pi32_parameter.h",
+          "ref3/pi64_parameter.h",
           "LICENSE"
         ]
       },
@@ -143659,15 +143680,21 @@
       "sizes": {
         "key": 32,
         "nonce": 16,
-        "tag": 8192
+        "tag": 64
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
         "license": "NOASSERTION",
         "files": [
-          "ref/api.h",
-          "ref/encrypt.c",
+          "ref3/api.h",
+          "ref3/crypto_aead.h",
+          "ref3/encrypt.c",
+          "ref3/pi-cipher.c",
+          "ref3/pi-cipher.h",
+          "ref3/pi16_parameter.h",
+          "ref3/pi32_parameter.h",
+          "ref3/pi64_parameter.h",
           "LICENSE"
         ]
       },
@@ -183924,7 +183951,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "key": 16,
+        "key": {
+          "min": 16,
+          "max": 32
+        },
         "nonce": 16
       },
       "upstream": {

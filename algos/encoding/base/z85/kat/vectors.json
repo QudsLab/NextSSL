@@ -1,5 +1,12 @@
 {
- "algorithm": "z85",
- "vectors": [],
- "note": "no published vectors collected for this crate"
+  "algorithm": "z85",
+  "replay": "registry",
+  "source": "ZeroMQ RFC 32 (Z85) test case (https://rfc.zeromq.org/spec/32/)",
+  "vectors": [
+    {
+      "id": "v0",
+      "data_hex": "864fd26fb559f75b",
+      "text_hex": "48656c6c6f576f726c64"
+    }
+  ]
 }

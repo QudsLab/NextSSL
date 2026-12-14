@@ -26,6 +26,12 @@ fn base(cpp: bool) -> cc::Build {
         b.flag("-std=gnu17");
     }
     b.warnings(false).opt_level(2);
+    // The upstream writes its seed through a uint32_t* and reads it back through a uint64_t* (and the state the same
+    // way). GCC -O2 strict-aliasing reorders those accesses and changes the hash (SUPERCOP's own test, -O2: checksum
+    // mismatch; -O2 -fno-strict-aliasing: SUPERCOP's published checksumsmall). MSVC does no type-based aliasing.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-fno-strict-aliasing");
+    }
     if cpp {
         b.cpp(true);
     }

@@ -1,5 +1,42 @@
 {
- "algorithm": "hex",
- "vectors": [],
- "note": "no published vectors matched; never invented."
+  "algorithm": "hex",
+  "replay": "registry",
+  "source": "RFC 4648 section 10 (https://www.rfc-editor.org/rfc/rfc4648.txt) BASE16 vectors, lowercase as the crate (HEXLOWER) prints them",
+  "vectors": [
+    {
+      "id": "v0",
+      "data_hex": "",
+      "text_hex": ""
+    },
+    {
+      "id": "v1",
+      "data_hex": "66",
+      "text_hex": "3636"
+    },
+    {
+      "id": "v2",
+      "data_hex": "666f",
+      "text_hex": "36363666"
+    },
+    {
+      "id": "v3",
+      "data_hex": "666f6f",
+      "text_hex": "363636663666"
+    },
+    {
+      "id": "v4",
+      "data_hex": "666f6f62",
+      "text_hex": "3636366636663632"
+    },
+    {
+      "id": "v5",
+      "data_hex": "666f6f6261",
+      "text_hex": "36363666366636323631"
+    },
+    {
+      "id": "v6",
+      "data_hex": "666f6f626172",
+      "text_hex": "363636663666363236313732"
+    }
+  ]
 }

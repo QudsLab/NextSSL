@@ -5,8 +5,8 @@ use std::collections::BTreeSet;
 use std::io::Write;
 use std::path::PathBuf;
 
-const SOURCES: &[&str] = &["upstream/ref/encrypt.c"];
-const INCLUDES: &[&str] = &["upstream/ref", "compat"];
+const SOURCES: &[&str] = &["upstream/ref3/encrypt.c", "upstream/ref3/pi-cipher.c"];
+const INCLUDES: &[&str] = &["upstream/ref3", "compat"];
 const PREFIX: &str = "nextssl__pi16cipher128v2__";
 
 fn base() -> cc::Build {

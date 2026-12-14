@@ -1,5 +1,79 @@
 {
- "algorithm": "libecc-ecdsa-secp224r1-sha256",
- "vectors": [],
- "note": "no vectors: libecc's self-tests do not cover this scheme/curve/hash combination; never invented"
+  "algorithm": "libecc-ecdsa-secp224r1-sha256",
+  "replay": "registry",
+  "source": "Wycheproof (github.com/C2SP/wycheproof commit c0cfeee0654850a5f407628a00381e6e685227cd), testvectors_v1/ecdsa_secp224r1_sha256_test.json (valid tests, DER signature as r || s, first 12)",
+  "vectors": [
+    {
+      "id": "tc1",
+      "pk_hex": "4c246670658a1d41f5d77bce246cbe386ac22848e269b9d4cd67c466ddd947153d39b2d42533a460def26880408caf2dd3dd48fe888cd176",
+      "msg_hex": "",
+      "sig_hex": "0364e7d96832614a80216e730c353534d4bffd2c26649c0b4b0e26288f40064b412fe38c5ba9cf664e6172ed48e6e79f0fe5e31a54985dfc"
+    },
+    {
+      "id": "tc2",
+      "pk_hex": "4c246670658a1d41f5d77bce246cbe386ac22848e269b9d4cd67c466ddd947153d39b2d42533a460def26880408caf2dd3dd48fe888cd176",
+      "msg_hex": "4d7367",
+      "sig_hex": "f4b68df62b9238363ccc1bbee00deb3fb2693f7894178e14eeac596a7f51c9451adacd2bcbc721f7df0643d7cd18a6b52064b507e1912f23"
+    },
+    {
+      "id": "tc3",
+      "pk_hex": "4c246670658a1d41f5d77bce246cbe386ac22848e269b9d4cd67c466ddd947153d39b2d42533a460def26880408caf2dd3dd48fe888cd176",
+      "msg_hex": "313233343030",
+      "sig_hex": "b2970cdec29c70294a18bbc49985efa33acc0af509c326a3977a35e80cea3ed8ebaaf6ee6aef6049a23cbc39f61fcf8fc6be4bab13385579"
+    },
+    {
+      "id": "tc4",
+      "pk_hex": "4c246670658a1d41f5d77bce246cbe386ac22848e269b9d4cd67c466ddd947153d39b2d42533a460def26880408caf2dd3dd48fe888cd176",
+      "msg_hex": "0000000000000000000000000000000000000000",
+      "sig_hex": "7e7b0eb7da8c68a7072b11404ee95a5c407fbfe3d69646802e28ae77d409a2f6bbaae59bb60fc0a092b12fa4e67dc8d088cf19a833322fd6"
+    },
+    {
+      "id": "tc5",
+      "pk_hex": "eada93be10b2449e1e8bb58305d52008013c57107c1a20a317a6cba7eca672340c03d1d2e09663286691df55069fa25490c9dd9f9c0bb2b5",
+      "msg_hex": "313233343030",
+      "sig_hex": "3ade5c0624a5677ed7b6450d9420bbe028d499c23be9ef9d8b8a8a049e82950ebe102f37ff3645cc7d3c1bab8864e5e03a5011eeba8150bc"
+    },
+    {
+      "id": "tc6",
+      "pk_hex": "eada93be10b2449e1e8bb58305d52008013c57107c1a20a317a6cba7eca672340c03d1d2e09663286691df55069fa25490c9dd9f9c0bb2b5",
+      "msg_hex": "313233343030",
+      "sig_hex": "3ade5c0624a5677ed7b6450d9420bbe028d499c23be9ef9d8b8a8a04617d6af141efd0c800c9ba3382c2faf758540a5dd98d1756a1dad981"
+    },
+    {
+      "id": "tc295",
+      "pk_hex": "eada93be10b2449e1e8bb58305d52008013c57107c1a20a317a6cba7eca672340c03d1d2e09663286691df55069fa25490c9dd9f9c0bb2b5",
+      "msg_hex": "3839313737",
+      "sig_hex": "326bc06353f7f9c9f77b8f4b55464e8619944e7879402cca572e041a96ad91f02a3bc40c118abd416ed5c6203ed7ced0330860d7b88c10ab"
+    },
+    {
+      "id": "tc296",
+      "pk_hex": "eada93be10b2449e1e8bb58305d52008013c57107c1a20a317a6cba7eca672340c03d1d2e09663286691df55069fa25490c9dd9f9c0bb2b5",
+      "msg_hex": "343236343739373234",
+      "sig_hex": "bcca2365cebdcf7c6cda1ee7b27c7fe79e371537b01869c715eabb1e3ae76f9bbfe519d778816dc8fe10635ee7576b6b7916f0c21df320c0"
+    },
+    {
+      "id": "tc297",
+      "pk_hex": "eada93be10b2449e1e8bb58305d52008013c57107c1a20a317a6cba7eca672340c03d1d2e09663286691df55069fa25490c9dd9f9c0bb2b5",
+      "msg_hex": "37313338363834383931",
+      "sig_hex": "59a9f83289ef6995d5d5592e80ab4f6a81123f69d385d3cfb152faf23a97d5be190d5819241067e2be56375ab84155baab8fc7aeb7f8cb3d"
+    },
+    {
+      "id": "tc298",
+      "pk_hex": "eada93be10b2449e1e8bb58305d52008013c57107c1a20a317a6cba7eca672340c03d1d2e09663286691df55069fa25490c9dd9f9c0bb2b5",
+      "msg_hex": "3130333539333331363638",
+      "sig_hex": "b54bac9be2beaaa09456a3968a1faf27c9d96bd5f6738fec6066d31ed72c22129344a96d52fda60b264cf5e6fae45fd2c1b1b78bcba30070"
+    },
+    {
+      "id": "tc299",
+      "pk_hex": "eada93be10b2449e1e8bb58305d52008013c57107c1a20a317a6cba7eca672340c03d1d2e09663286691df55069fa25490c9dd9f9c0bb2b5",
+      "msg_hex": "33393439343031323135",
+      "sig_hex": "323dbdecd40910c6fa7a5691846fa7769113d1f2ba64ef0dc97d2ddbca9e73a4587af042f8ba924bb61829c5e24046f9803eb76ab80ef327"
+    },
+    {
+      "id": "tc300",
+      "pk_hex": "eada93be10b2449e1e8bb58305d52008013c57107c1a20a317a6cba7eca672340c03d1d2e09663286691df55069fa25490c9dd9f9c0bb2b5",
+      "msg_hex": "31333434323933303739",
+      "sig_hex": "a55dccc27d287f15960ed79908a3edb6bb31aff07c8caa0e65fc0785559cb51aa5f2b9066610199dd01291a47729a6189a622ae9e7af7621"
+    }
+  ]
 }

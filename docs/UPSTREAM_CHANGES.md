@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (2003 distinct, in 1025 crates)
+## 1. Patches (2009 distinct, in 1025 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -12397,6 +12397,19 @@ gf_inverse(0) reads exp[PARAM_GF_MUL_ORDER - log[0]] = exp[-1], out of bounds (U
 + 	uint16_t nz_ = (uint16_t)-(uint16_t)(a != 0); return exp[(uint16_t)(PARAM_GF_MUL_ORDER - log[a]) & nz_] & nz_;
 ```
 
+### hqc-bitmask-64bit
+
+Crates: hqc-128-r3
+
+File: `upstream/*/hqc-submission_2020-10-14/Reference_Implementation/hqc-128/src/parameters.h` (1 occurrence(s))
+
+parameters.h builds the mask of the last vector word with `1UL << (a % size)` and size 64. `unsigned long` is 32 bits on Windows (LLP64), so a shift of 32 or more is undefined there; HQC-256 (n % 64 = 37) then masks the wrong bits and its NIST KAT does not decapsulate (found by replaying the published KAT on Windows). `1ULL` is 64 bits on every target; on LP64 targets nothing changes.
+
+```diff
+- ((1UL << (a % size)) - 1)
++ ((1ULL << (a % size)) - 1)
+```
+
 ### hqc-v5-no-immintrin-hqc
 
 Crates: hqc-128-v5, hqc-192-v5, hqc-256-v5
@@ -12449,6 +12462,19 @@ The package PRNG (global SHAKE state) is the only source of randomness; its outp
 + void nextssl_unused_prng_get_bytes(uint8_t *output, uint32_t outlen) {
 ```
 
+### hqc-bitmask-64bit
+
+Crates: hqc-128-v5
+
+File: `upstream/*/ref/hqc-1/parameters.h` (1 occurrence(s))
+
+parameters.h builds the mask of the last vector word with `1UL << (a % size)` and size 64. `unsigned long` is 32 bits on Windows (LLP64), so a shift of 32 or more is undefined there; HQC-256 (n % 64 = 37) then masks the wrong bits and its NIST KAT does not decapsulate (found by replaying the published KAT on Windows). `1ULL` is 64 bits on every target; on LP64 targets nothing changes.
+
+```diff
+- ((1UL << (a % size)) - 1)
++ ((1ULL << (a % size)) - 1)
+```
+
 ### nist-randombytes
 
 Crates: hqc-192-r3
@@ -12488,6 +12514,32 @@ gf_inverse(0) reads exp[PARAM_GF_MUL_ORDER - log[0]] = exp[-1], out of bounds (U
 + 	uint16_t nz_ = (uint16_t)-(uint16_t)(a != 0); return exp[(uint16_t)(PARAM_GF_MUL_ORDER - log[a]) & nz_] & nz_;
 ```
 
+### hqc-bitmask-64bit
+
+Crates: hqc-192-r3
+
+File: `upstream/*/hqc-submission_2020-10-14/Reference_Implementation/hqc-192/src/parameters.h` (1 occurrence(s))
+
+parameters.h builds the mask of the last vector word with `1UL << (a % size)` and size 64. `unsigned long` is 32 bits on Windows (LLP64), so a shift of 32 or more is undefined there; HQC-256 (n % 64 = 37) then masks the wrong bits and its NIST KAT does not decapsulate (found by replaying the published KAT on Windows). `1ULL` is 64 bits on every target; on LP64 targets nothing changes.
+
+```diff
+- ((1UL << (a % size)) - 1)
++ ((1ULL << (a % size)) - 1)
+```
+
+### hqc-bitmask-64bit
+
+Crates: hqc-192-v5
+
+File: `upstream/*/ref/hqc-3/parameters.h` (1 occurrence(s))
+
+parameters.h builds the mask of the last vector word with `1UL << (a % size)` and size 64. `unsigned long` is 32 bits on Windows (LLP64), so a shift of 32 or more is undefined there; HQC-256 (n % 64 = 37) then masks the wrong bits and its NIST KAT does not decapsulate (found by replaying the published KAT on Windows). `1ULL` is 64 bits on every target; on LP64 targets nothing changes.
+
+```diff
+- ((1UL << (a % size)) - 1)
++ ((1ULL << (a % size)) - 1)
+```
+
 ### nist-randombytes
 
 Crates: hqc-256-r3
@@ -12525,6 +12577,32 @@ gf_inverse(0) reads exp[PARAM_GF_MUL_ORDER - log[0]] = exp[-1], out of bounds (U
 ```diff
 - 	return exp[PARAM_GF_MUL_ORDER - log[a]];
 + 	uint16_t nz_ = (uint16_t)-(uint16_t)(a != 0); return exp[(uint16_t)(PARAM_GF_MUL_ORDER - log[a]) & nz_] & nz_;
+```
+
+### hqc-bitmask-64bit
+
+Crates: hqc-256-r3
+
+File: `upstream/*/hqc-submission_2020-10-14/Reference_Implementation/hqc-256/src/parameters.h` (1 occurrence(s))
+
+parameters.h builds the mask of the last vector word with `1UL << (a % size)` and size 64. `unsigned long` is 32 bits on Windows (LLP64), so a shift of 32 or more is undefined there; HQC-256 (n % 64 = 37) then masks the wrong bits and its NIST KAT does not decapsulate (found by replaying the published KAT on Windows). `1ULL` is 64 bits on every target; on LP64 targets nothing changes.
+
+```diff
+- ((1UL << (a % size)) - 1)
++ ((1ULL << (a % size)) - 1)
+```
+
+### hqc-bitmask-64bit
+
+Crates: hqc-256-v5
+
+File: `upstream/*/ref/hqc-5/parameters.h` (1 occurrence(s))
+
+parameters.h builds the mask of the last vector word with `1UL << (a % size)` and size 64. `unsigned long` is 32 bits on Windows (LLP64), so a shift of 32 or more is undefined there; HQC-256 (n % 64 = 37) then masks the wrong bits and its NIST KAT does not decapsulate (found by replaying the published KAT on Windows). `1ULL` is 64 bits on every target; on LP64 targets nothing changes.
+
+```diff
+- ((1UL << (a % size)) - 1)
++ ((1ULL << (a % size)) - 1)
 ```
 
 ### hqc-rmrs-align-globals
@@ -26422,6 +26500,8 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `#include <stdio.h>` | 6 |
 | `#define _NO_CRT_STDIO_INLINE` | 5 |
 | `#else` | 4 |
+| `#define OCTET_ORDER 1234` | 3 |
+| `#define OCTET_ORDER BIG_ENDIAN` | 3 |
 | `#define __WORDSIZE 64` | 3 |
 | `#elif defined(__x86_64__) \|\| defined(__aarch64__) \|\| defined(__LP64__)` | 3 |
 | `#if defined(_WIN32)` | 3 |

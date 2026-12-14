@@ -1,5 +1,25 @@
 {
-  "algorithm": "sqisign-lvl1",
-  "vectors": [],
-  "note": "no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row."
+ "algorithm": "sqisign-lvl1",
+ "replay": "registry",
+ "source": "NIST package NIST round-2 SQIsign submission package sqisign-submission-round2.zip (Reference_Implementation/KAT) sha256=39f91892af9bcf1feb1692174d8959ca33834b4483e99a43e8b6ed885dc85fc9 https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/sqisign-submission-round2.zip; file Reference_Implementation/KAT/PQCsignKAT_353_SQIsign_lvl1.rsp (first 3 vectors)",
+ "vectors": [
+  {
+   "id": "count-0",
+   "pk_hex": "07ccd21425136f6e865e497d2d4d208f0054ad81372066e817480787aaf7b2029550c89e892d618ce3230f23510bfbe68fccddaea51db1436b462adfaf008a010b",
+   "msg_hex": "d81c4d8d734fcbfbeade3d3f8a039faa2a2c9957e835ad55b22e75bf57bb556ac8",
+   "sig_hex": "84228651f271b0f39f2f19f2e8718f31ed3365ac9e5cb303afe663d0cfc11f0455d891b0ca6c7e653f9ba2667730bb77befe1b1a31828404284af8fd7baacc010001d974b5ca671ff65708d8b462a5a84a1443ee9b5fed7218767c9d85ceed04db0a69a2f6ec3be835b3b2624b9a0df68837ad00bcacc27d1ec806a44840267471d86eff3447018adb0a6551ee8322ab30010202"
+  },
+  {
+   "id": "count-1",
+   "pk_hex": "8fe148717389e48c123c9aa09fb17c5c6f0cef7e3471ef400296e3ec18e59901e7bfbd3aaab48cb49e7198d5543ae786727d904425f343a64bc03513b09472010b",
+   "msg_hex": "225d5ce2ceac61930a07503fb59f7c2f936a3e075481da3ca299a80f8c5df9223a073e7b90e02ebf98ca2227eba38c1ab2568209e46dba961869c6f83983b17dcd49",
+   "sig_hex": "410e68d74d44a5ce60ec0c05232c9e08a12afbc5c4584f3cf9dbf3e235774d01d420a17eba5c5b2ba8b853f5bc66670db2e3bbf8b11944e1d82b22896e76ca040102e9356a08d41768e8b250b54c33de5a3f07f5a5f1667bbfb84e8b68e10b07077fddc9268b4267e5ce42c8c04f17412e200f7b59038d18600d95c2a7c84e54312fa59abf9342169f4a4d7faceab4866b030204"
+  },
+  {
+   "id": "count-2",
+   "pk_hex": "160425888b22c9793c4f9d8228590edc3b11adbd2f17f59fd29ceb3be1b8c003514b7d201bdb3a9251f704e33e7c0b6d0cbbad96a5edc702cd442c4feb96a80402",
+   "msg_hex": "2b8c4b0f29363eaee469a7e33524538aa066ae98980eaa19d1f10593203da2143b9e9e1973f7ff0e6c6aaa3c0b900e50d003412efe96deece3046d8c46bc7709228789775abdf56aed6416c90033780cb7a4984815da1b14660dcf34aa34bf82cebbcf",
+   "sig_hex": "58da3d100c32b8c6dc81ad0ad5c072836a84464e6e1367698cd5160f7f643e0175f0b64f92ca0c144b4542cba07b4b1fac3300a5c474a65b3ee104c167370a000006d93e378906bdca812bba0978c61418bf63037d989e938386d87330480006580941f9f017a013082513bbcd9ac40afc809b2ba02db602e971010d122cf44d853560f50b191f64f3f68f7ada0d57a09e011402"
+  }
+ ]
 }

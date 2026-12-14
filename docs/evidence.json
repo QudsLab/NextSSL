@@ -1,9 +1,9 @@
 {
  "generated_by": "tools/evidence.py",
  "counts": {
-  "kat": 1203,
+  "kat": 2053,
   "pending": 20,
-  "self-tested": 2168,
+  "self-tested": 1318,
   "upstream-limited": 4
  },
  "algorithms": {
@@ -152,14 +152,14 @@
    "tier": "unverified"
   },
   "acorn128v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "acorn128v3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -170,14 +170,14 @@
    "tier": "standard"
   },
   "aeadaes128ocbtaglen128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aeadaes128ocbtaglen64v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -188,38 +188,38 @@
    "tier": "unverified"
   },
   "aeadaes192ocbtaglen64v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aeadaes192ocbtaglen96v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aeadaes256ocbtaglen128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aeadaes256ocbtaglen64v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aeadaes256ocbtaglen96v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aegis128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -236,8 +236,8 @@
    "tier": "standard"
   },
   "aegis128x2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -254,8 +254,8 @@
    "tier": "standard"
   },
   "aegis256x2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -608,218 +608,218 @@
    "tier": "unverified"
   },
   "aes128avalanchev1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128cpfbv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128marble4rv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128n12clocv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128n12silcv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128n12t8clocv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128n12t8clocv3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128n12t8silcv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128n12t8silcv3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128n8clocv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128n8silcv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128n8t8clocv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128n8t8silcv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128otrcv3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128otrpv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128otrpv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128otrpv3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128otrsv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128otrsv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128otrsv3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128poetv1aes128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128poetv1aes4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128poetv2aes128ni": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes128poetv2aes4ni": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes192avalanchev1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes256avalanchev1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes256cpfbv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes256otrcv3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes256otrpv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes256otrpv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes256otrpv3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes256otrsv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes256otrsv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aes256otrsv3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aescopav2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aesjambuv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -830,26 +830,26 @@
    "tier": "unverified"
   },
   "aezv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aezv3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aezv4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "aezv5": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -1022,8 +1022,8 @@
    "tier": "unverified"
   },
   "amastrid": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -1136,26 +1136,26 @@
    "tier": "unverified"
   },
   "artemia128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "artemia128v12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "artemia256v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "artemia256v12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -1220,44 +1220,44 @@
    "tier": "unverified"
   },
   "ascon128abi32v12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ascon128av11": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ascon128av12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ascon128bi32v12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ascon128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ascon128v11": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ascon128v12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -1268,38 +1268,38 @@
    "tier": "unverified"
   },
   "ascon96v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "asconhashabi32v12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "asconhashav12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "asconhashbi32v12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "asconxofav12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "asconxofv12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -1388,8 +1388,8 @@
    "tier": "standard"
   },
   "base45": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -1448,14 +1448,14 @@
    "tier": "unverified"
   },
   "base64-mime": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "unverified"
   },
   "base64-nopad": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -1490,20 +1490,20 @@
    "tier": "unverified"
   },
   "bash256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
    "api": "root API only",
    "tier": "unverified"
   },
   "bash384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
    "api": "root API only",
    "tier": "unverified"
   },
   "bash512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -1514,14 +1514,14 @@
    "tier": "unverified"
   },
   "bblake256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "bblake512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -1700,38 +1700,38 @@
    "tier": "unverified"
   },
   "biscuit-128f-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "biscuit-128s-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "biscuit-192f-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "biscuit-192s-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "biscuit-256f-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "biscuit-256s-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -1784,8 +1784,8 @@
    "tier": "unverified"
   },
   "blake-512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -1802,8 +1802,8 @@
    "tier": "unverified"
   },
   "blake256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -1868,14 +1868,14 @@
    "tier": "standard"
   },
   "blake32": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "blake64": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -2000,14 +2000,14 @@
    "tier": "research"
   },
   "bmw256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "bmw512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -2156,62 +2156,62 @@
    "tier": "unverified"
   },
   "cba1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cba10": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cba2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cba3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cba4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cba5": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cba6": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cba7": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cba8": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cba9": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -2348,26 +2348,26 @@
    "tier": "unverified"
   },
   "cilipadi128v1extrahot": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cilipadi128v1hot": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cilipadi128v1medium": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cilipadi128v1mild": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -2378,8 +2378,8 @@
    "tier": "unverified"
   },
   "clae128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -2414,92 +2414,92 @@
    "tier": "unverified"
   },
   "clx128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "clx128h": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "clx128q": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "clx192h": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "clx192q": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "clx256h": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "clx256q": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "clxhash": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cmcc22v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cmcc24v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cmcc42v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cmcc44v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cmcc84v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "colm0v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "colm127v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -2528,8 +2528,8 @@
    "tier": "unverified"
   },
   "comet128aesv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -2630,8 +2630,8 @@
    "tier": "standard"
   },
   "coral256v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -3548,80 +3548,80 @@
    "tier": "unverified"
   },
   "cubehash161": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cubehash1616": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cubehash162": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cubehash1632": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cubehash164": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cubehash168": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cubehash512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cubehash81": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cubehash816": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cubehash82": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cubehash832": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cubehash84": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "cubehash88": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -3716,74 +3716,74 @@
    "tier": "unverified"
   },
   "deoxyseq128128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "deoxyseq128128v13": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "deoxyseq256128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "deoxyseq256128v13": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "deoxysi128v141": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "deoxysi256v141": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "deoxysii128v141": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "deoxysii256v141": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "deoxysneq128128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "deoxysneq128128v13": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "deoxysneq256128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "deoxysneq256128v13": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -3920,14 +3920,14 @@
    "tier": "unverified"
   },
   "dilithium1-aes-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "dilithium1-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -3938,38 +3938,38 @@
    "tier": "unverified"
   },
   "dilithium2-aes-r-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "dilithium2-aes-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "dilithium2-aes-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "dilithium2-r-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "dilithium2-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "dilithium2-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -3986,8 +3986,8 @@
    "tier": "unverified"
   },
   "dilithium3-aes-r-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -3998,14 +3998,14 @@
    "tier": "unverified"
   },
   "dilithium3-aes-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "dilithium3-r-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4016,8 +4016,8 @@
    "tier": "unverified"
   },
   "dilithium3-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4046,26 +4046,26 @@
    "tier": "unverified"
   },
   "dilithium5-aes-r-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "dilithium5-aes-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "dilithium5-r-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "dilithium5-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4166,8 +4166,8 @@
    "tier": "unverified"
   },
   "drygascon128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4184,8 +4184,8 @@
    "tier": "unverified"
   },
   "drygascon128k16": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4202,8 +4202,8 @@
    "tier": "unverified"
   },
   "drygascon256k32": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4382,8 +4382,8 @@
    "tier": "unverified"
   },
   "ecdh-sect163k1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
@@ -4394,8 +4394,8 @@
    "tier": "legacy"
   },
   "ecdh-sect163r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
@@ -4412,14 +4412,14 @@
    "tier": "legacy"
   },
   "ecdh-sect233k1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdh-sect233r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
@@ -4430,38 +4430,38 @@
    "tier": "legacy"
   },
   "ecdh-sect283k1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdh-sect283r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdh-sect409k1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdh-sect409r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdh-sect571k1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdh-sect571r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
@@ -4484,14 +4484,14 @@
    "tier": "standard"
   },
   "ecdsa-secp160r1-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdsa-secp192r1-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
@@ -4502,62 +4502,62 @@
    "tier": "standard"
   },
   "ecdsa-sect163k1-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdsa-sect163r2-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdsa-sect233k1-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdsa-sect233r1-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdsa-sect283k1-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdsa-sect283r1-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdsa-sect409k1-sha384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdsa-sect409r1-sha384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdsa-sect571k1-sha512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdsa-sect571r1-sha512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
   },
@@ -4634,26 +4634,26 @@
    "tier": "unverified"
   },
   "echo256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "echo512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "echosp256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "echosp512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4754,20 +4754,20 @@
    "tier": "unverified"
   },
   "edonk128k08n72nu8l8": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "edonk128k16n80nu4l6": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "edonk128k16n80nu8l6": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4784,14 +4784,14 @@
    "tier": "unverified"
   },
   "edonk192k16n112nu4l8": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "edonk192k32n128nu4l6": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4802,8 +4802,8 @@
    "tier": "unverified"
   },
   "edonk192ref": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4832,14 +4832,14 @@
    "tier": "unverified"
   },
   "edonr256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "edonr512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4868,14 +4868,14 @@
    "tier": "unverified"
   },
   "efrodokem640aes-oqs": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "efrodokem640shake-oqs": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4898,32 +4898,32 @@
    "tier": "unverified"
   },
   "ehtv3l1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ehtv3l3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ehtv3l5": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ehtv4l1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ehtv4l5": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4952,8 +4952,8 @@
    "tier": "unverified"
   },
   "elephant160v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4964,8 +4964,8 @@
    "tier": "unverified"
   },
   "elephant176v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4976,8 +4976,8 @@
    "tier": "unverified"
   },
   "elephant200v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -4988,98 +4988,98 @@
    "tier": "legacy"
   },
   "elmd1000v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd1000v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd1001v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd1001v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd101270v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd101270v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd101271v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd101271v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd500v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd501v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd51270v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd51271v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd600v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd601v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd61270v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "elmd61271v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -5090,26 +5090,26 @@
    "tier": "unverified"
   },
   "emle-sig-i": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "emle-sig-iii": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "emle-sig-v": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "enchilada128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -5174,8 +5174,8 @@
    "tier": "unverified"
   },
   "esch256v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -5198,26 +5198,26 @@
    "tier": "legacy"
   },
   "essence224": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "essence256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "essence384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "essence512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -5228,14 +5228,14 @@
    "tier": "unverified"
   },
   "estatetweaes128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "estatetwegift128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -5625,44 +5625,44 @@
    "tier": "standard"
   },
   "flexaead128b064v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "flexaead128b064v12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "flexaead128b128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "flexaead128b128v12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "flexaead256b128v12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "flexaead256b256v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "flexaead256b256v12": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -5739,8 +5739,8 @@
    "tier": "unverified"
   },
   "fountain128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -5781,8 +5781,8 @@
    "tier": "unverified"
   },
   "frodokem640aes-oqs": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -5793,8 +5793,8 @@
    "tier": "unverified"
   },
   "frodokem640shake-oqs": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -5955,98 +5955,98 @@
    "tier": "unverified"
   },
   "fugue2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "fugue256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "fugue512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "fuleeca1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "fuleeca3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "fuleeca5": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "gage1h256c224r008": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "gage1h256c224r016": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "gage1h256c224r032": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "gage1h256c224r064": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "gage1h256c256r016": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "gage1h256c256r032": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "gage1h256c256r064": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "gage1h256c256r128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "gage1h256c512r032": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "gage1h256c512r064": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -6147,8 +6147,8 @@
    "tier": "research"
   },
   "giftcofb128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -6165,8 +6165,8 @@
    "tier": "unverified"
   },
   "gimli24v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -6363,14 +6363,14 @@
    "tier": "unverified"
   },
   "groestl256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "groestl512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -6406,8 +6406,8 @@
    "limit": "encryption needs a precomputed dataset; the upstream generator is included, the dataset is not shipped"
   },
   "gui-184": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -6586,8 +6586,8 @@
    "tier": "unverified"
   },
   "hanmre": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -6796,20 +6796,20 @@
    "tier": "unverified"
   },
   "hern128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "heron256v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "hex": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7000,8 +7000,8 @@
    "tier": "safe"
   },
   "hmacsha512256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7072,14 +7072,14 @@
    "tier": "unverified"
   },
   "hqc-128-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "hqc-128-v5": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7096,14 +7096,14 @@
    "tier": "unverified"
   },
   "hqc-192-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "hqc-192-v5": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7120,14 +7120,14 @@
    "tier": "unverified"
   },
   "hqc-256-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "hqc-256-v5": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7192,32 +7192,32 @@
    "tier": "unverified"
   },
   "hs1sivhiv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "hs1sivhiv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "hs1sivlov1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "hs1sivlov2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "hs1sivv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7277,38 +7277,38 @@
    "tier": "unverified"
   },
   "icepole128av1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "icepole128av2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "icepole128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "icepole128v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "icepole256av1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "icepole256av2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7337,50 +7337,50 @@
    "tier": "unverified"
   },
   "ifeedaes128n104v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ifeedaes128n96v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ingage1k128n096c224r008": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ingage1k128n096c224r016": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ingage1k128n096c224r032": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ingage1k128n128c256r064": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ingage1k256n096c448r064": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ingage1k256n128c448r064": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7427,8 +7427,8 @@
    "tier": "unverified"
   },
   "isapa128v20": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7445,14 +7445,14 @@
    "tier": "unverified"
   },
   "isapk128v20": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "isapxv20": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7463,8 +7463,8 @@
    "tier": "unverified"
   },
   "iscream12v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7475,14 +7475,14 @@
    "tier": "unverified"
   },
   "iscream14v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "iscream14v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7589,26 +7589,26 @@
    "tier": "unverified"
   },
   "jh224": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "jh256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "jh384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "jh512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7619,92 +7619,92 @@
    "tier": "unverified"
   },
   "joltikeq12864v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikeq12864v13": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikeq6464v13": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikeq80112v13": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikeq8048v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikeq9696v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikeq9696v13": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikneq12864v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikneq12864v13": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikneq6464v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikneq6464v13": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikneq80112v13": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikneq8048v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikneq9696v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "joltikneq9696v13": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7867,8 +7867,8 @@
    "tier": "unverified"
   },
   "keccak": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -7957,44 +7957,44 @@
    "tier": "legacy"
   },
   "keccakc1024": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "keccakc256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "keccakc256treed2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "keccakc448": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "keccakc512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "keccakc512treed2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "keccakc768": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8011,14 +8011,14 @@
    "tier": "unverified"
   },
   "ketjejrv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ketjejrv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8041,8 +8041,8 @@
    "tier": "unverified"
   },
   "ketjesrv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8089,8 +8089,8 @@
    "tier": "unverified"
   },
   "kiasueq128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8101,44 +8101,44 @@
    "tier": "unverified"
   },
   "kiasuneq128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "kindi-256-3-4-2-pke-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "kindi-256-5-2-2-pke-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "kindi-512-2-2-2-pke-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "kindi-512-2-4-1-pke-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "kindi-512-3-2-1-pke-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "kindi256342": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8155,14 +8155,14 @@
    "tier": "unverified"
   },
   "kindi512241": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "kindi512321": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8251,20 +8251,20 @@
    "tier": "unverified"
   },
   "knot128v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "knot192": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "knot256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8281,26 +8281,26 @@
    "tier": "unverified"
   },
   "knot256v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "knot384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "knot512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "komihash": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8359,8 +8359,8 @@
    "tier": "standard"
   },
   "kyber": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8377,8 +8377,8 @@
    "tier": "unverified"
   },
   "kyber1024-90s-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8395,8 +8395,8 @@
    "tier": "unverified"
   },
   "kyber1024-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8413,8 +8413,8 @@
    "tier": "unverified"
   },
   "kyber512-90s-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8431,8 +8431,8 @@
    "tier": "unverified"
   },
   "kyber512-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8449,8 +8449,8 @@
    "tier": "unverified"
   },
   "kyber768-90s-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8467,8 +8467,8 @@
    "tier": "unverified"
   },
   "kyber768-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8491,38 +8491,38 @@
    "tier": "unverified"
   },
   "lac-lac": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "lac-light-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "lac128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "lac192": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "lac256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "lacv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8545,32 +8545,32 @@
    "tier": "unverified"
   },
   "lake-i-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "lake-ii-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "lake-iii-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "lakekeyakv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "lakekeyakv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8611,14 +8611,14 @@
    "tier": "unverified"
   },
   "lane256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "lane512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8665,224 +8665,224 @@
    "tier": "unverified"
   },
   "led80n6silcv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "led80n6t4silcv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "led80n6t4silcv3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-kem-cpa-sl1-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-kem-cpa-sl1-n0-3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-kem-cpa-sl1-n0-4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-kem-cpa-sl3-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-kem-cpa-sl3-n0-3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-kem-cpa-sl3-n0-4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-kem-cpa-sl5-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-kem-cpa-sl5-n0-3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-kem-cpa-sl5-n0-4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-kem-lt-sl1-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-kem-lt-sl3-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-kem-lt-sl5-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-pkc-sl1-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-pkc-sl3-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledacrypt-pkc-sl5-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledakem-sl1-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledakem-sl1-n0-3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledakem-sl1-n0-4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledakem-sl3-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledakem-sl3-n0-3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledakem-sl3-n0-4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledakem-sl5-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledakem-sl5-n0-3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledakem-sl5-n0-4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledapkc-sl1-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledapkc-sl1-n0-3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledapkc-sl1-n0-4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledapkc-sl3-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledapkc-sl3-n0-3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledapkc-sl3-n0-4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledapkc-sl5-n0-2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledapkc-sl5-n0-3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ledapkc-sl5-n0-4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "lepton": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8935,20 +8935,20 @@
    "tier": "unverified"
   },
   "less-252-192-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "less-252-45-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "less-252-68-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -8965,26 +8965,26 @@
    "tier": "unverified"
   },
   "less-400-102-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "less-400-220-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "less-548-137-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "less-548-345-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -9007,26 +9007,26 @@
    "tier": "unverified"
   },
   "libecc-decdsa-brainpoolp256r1-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "unverified"
   },
   "libecc-decdsa-brainpoolp320r1-sha384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "unverified"
   },
   "libecc-decdsa-brainpoolp384r1-sha384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "unverified"
   },
   "libecc-decdsa-brainpoolp512r1-sha512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -9055,32 +9055,32 @@
    "tier": "unverified"
   },
   "libecc-decdsa-secp224r1-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "libecc-decdsa-secp256k1-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "unverified"
   },
   "libecc-decdsa-secp256r1-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "libecc-decdsa-secp384r1-sha384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "libecc-decdsa-secp521r1-sha512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -9091,8 +9091,8 @@
    "tier": "unverified"
   },
   "libecc-ecdsa-brainpoolp320r1-sha384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -9133,8 +9133,8 @@
    "tier": "unverified"
   },
   "libecc-ecdsa-secp224r1-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -9571,8 +9571,8 @@
    "tier": "unverified"
   },
   "lilliputaei128v11": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -9583,8 +9583,8 @@
    "tier": "unverified"
   },
   "lilliputaei192v11": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -9595,8 +9595,8 @@
    "tier": "unverified"
   },
   "lilliputaei256v11": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -9607,8 +9607,8 @@
    "tier": "unverified"
   },
   "lilliputaeii128v11": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -9619,8 +9619,8 @@
    "tier": "unverified"
   },
   "lilliputaeii192v11": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -9631,8 +9631,8 @@
    "tier": "unverified"
   },
   "lilliputaeii256v11": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -9685,14 +9685,14 @@
    "tier": "unverified"
   },
   "limdolen128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "limdolen256v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -9921,56 +9921,56 @@
    "tier": "unverified"
   },
   "locker-i-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "locker-ii-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "locker-iii-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "locker-iv-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "locker-ix-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "locker-v-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "locker-vi-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "locker-vii-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "locker-viii-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -10065,14 +10065,14 @@
    "tier": "standard"
   },
   "lsh256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "lsh512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -10167,20 +10167,20 @@
    "tier": "unverified"
   },
   "luffa256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "luffa384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "luffa512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -10191,8 +10191,8 @@
    "tier": "unverified"
   },
   "lunarkeyakv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -10443,62 +10443,62 @@
    "tier": "unverified"
   },
   "mceliece-348864": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mceliece-348864f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mceliece-460896": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mceliece-460896f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mceliece-6688128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mceliece-6688128f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mceliece-6960119": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mceliece-6960119f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mceliece-8192128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mceliece-8192128f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -10671,20 +10671,20 @@
    "tier": "unverified"
   },
   "mcssha4": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "mcssha5": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "mcssha6": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -10743,20 +10743,20 @@
    "tier": "unverified"
   },
   "md6d224": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "md6d256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "md6d384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -10863,8 +10863,8 @@
    "tier": "unverified"
   },
   "mgrostl256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -10899,8 +10899,8 @@
    "tier": "unverified"
   },
   "minalpherv11": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -10911,38 +10911,38 @@
    "tier": "unverified"
   },
   "mira-128f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mira-128s": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mira-192f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mira-192s": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mira-256f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mira-256s": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -11019,182 +11019,182 @@
    "tier": "unverified"
   },
   "mirith-hypercube-ia-fast": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-ia-short": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-ia-shorter": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-ib-fast": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-ib-short": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-ib-shorter": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-iiia-fast": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-iiia-short": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-iiia-shorter": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-iiib-fast": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-iiib-short": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-iiib-shorter": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-va-fast": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-va-short": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-va-shorter": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-vb-fast": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-vb-short": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-hypercube-vb-shorter": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-ia-fast": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-ia-short": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-ib-fast": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-ib-short": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-iiia-fast": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-iiia-short": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-iiib-fast": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-iiib-short": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-va-fast": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-va-short": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-vb-fast": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mirith-vb-short": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -11205,8 +11205,8 @@
    "tier": "legacy"
   },
   "mixfeed": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -11259,32 +11259,32 @@
    "tier": "unverified"
   },
   "morus1280128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "morus1280128v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "morus1280256v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "morus1280256v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "morus640128v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -11313,146 +11313,146 @@
    "tier": "unverified"
   },
   "mqom2-cat1-gf2-fast-r3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat1-gf2-fast-r5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat1-gf2-short-r3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat1-gf2-short-r5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat1-gf256-fast-r3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat1-gf256-fast-r5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat1-gf256-short-r3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat1-gf256-short-r5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat3-gf2-fast-r3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat3-gf2-fast-r5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat3-gf2-short-r3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat3-gf2-short-r5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat3-gf256-fast-r3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat3-gf256-fast-r5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat3-gf256-short-r3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat3-gf256-short-r5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat5-gf2-fast-r3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat5-gf2-fast-r5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat5-gf2-short-r3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat5-gf2-short-r5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat5-gf256-fast-r3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat5-gf256-fast-r5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat5-gf256-short-r3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "mqom2-cat5-gf256-short-r5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -11751,14 +11751,14 @@
    "tier": "unverified"
   },
   "nasha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "nasha512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -11817,8 +11817,8 @@
    "tier": "unverified"
   },
   "newhope": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -11895,92 +11895,92 @@
    "tier": "unverified"
   },
   "norx3241v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx3241v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx3241v3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx3261v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx3261v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx3261v3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx6441v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx6441v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx6441v3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx6444v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx6444v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx6444v3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx6461v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx6461v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "norx6461v3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -11991,32 +11991,32 @@
    "tier": "legacy"
   },
   "nround2-kem-nd-l1-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "nround2-kem-nd-l2-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "nround2-kem-nd-l3-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "nround2-kem-nd-l4-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "nround2-kem-nd-l5-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12099,14 +12099,14 @@
    "tier": "unverified"
   },
   "ntruhps2048509": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "ntruhps2048677": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12117,8 +12117,8 @@
    "tier": "unverified"
   },
   "ntruhps4096821": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12129,8 +12129,8 @@
    "tier": "unverified"
   },
   "ntruhrss701": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12273,20 +12273,20 @@
    "tier": "broken"
   },
   "oceankeyakv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "oceankeyakv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "ocelot1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12327,8 +12327,8 @@
    "tier": "unverified"
   },
   "omdsha256k128n96tau128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12339,8 +12339,8 @@
    "tier": "unverified"
   },
   "omdsha256k128n96tau64v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12351,8 +12351,8 @@
    "tier": "unverified"
   },
   "omdsha256k128n96tau96v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12363,8 +12363,8 @@
    "tier": "unverified"
   },
   "omdsha256k192n104tau128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12375,8 +12375,8 @@
    "tier": "unverified"
   },
   "omdsha256k256n104tau160v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12387,8 +12387,8 @@
    "tier": "unverified"
   },
   "omdsha256k256n248tau256v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12399,8 +12399,8 @@
    "tier": "unverified"
   },
   "omdsha512k128n128tau128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12411,8 +12411,8 @@
    "tier": "unverified"
   },
   "omdsha512k256n256tau256v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12423,8 +12423,8 @@
    "tier": "unverified"
   },
   "omdsha512k512n256tau256v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12501,8 +12501,8 @@
    "tier": "unverified"
   },
   "orangezestv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12513,8 +12513,8 @@
    "tier": "unverified"
   },
   "orangishv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12669,32 +12669,32 @@
    "tier": "unverified"
   },
   "paeq128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "paeq128t": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "paeq128tnm": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "paeq160": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "paeq80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12861,8 +12861,8 @@
    "tier": "unverified"
   },
   "perk-128-fast-3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12873,8 +12873,8 @@
    "tier": "unverified"
   },
   "perk-128-fast-5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12897,8 +12897,8 @@
    "tier": "unverified"
   },
   "perk-192-fast-3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12909,8 +12909,8 @@
    "tier": "unverified"
   },
   "perk-192-fast-5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12933,8 +12933,8 @@
    "tier": "unverified"
   },
   "perk-256-fast-3-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -12945,8 +12945,8 @@
    "tier": "unverified"
   },
   "perk-256-fast-5-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13047,8 +13047,8 @@
    "tier": "unverified"
   },
   "photonbeetlehash256rate32v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13059,8 +13059,8 @@
    "tier": "legacy"
   },
   "pi16cipher096v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13071,8 +13071,8 @@
    "tier": "unverified"
   },
   "pi16cipher128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13083,8 +13083,8 @@
    "tier": "unverified"
   },
   "pi32cipher128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13095,8 +13095,8 @@
    "tier": "unverified"
   },
   "pi32cipher256v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13107,8 +13107,8 @@
    "tier": "unverified"
   },
   "pi64cipher128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13119,8 +13119,8 @@
    "tier": "unverified"
   },
   "pi64cipher256v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13353,8 +13353,8 @@
    "tier": "unverified"
   },
   "ppaev11": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13473,20 +13473,20 @@
    "tier": "unverified"
   },
   "present80n6silcv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "present80n6t4silcv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "present80n6t4silcv3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13497,38 +13497,38 @@
    "tier": "unverified"
   },
   "prh42s1024": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "prh42s256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "prh42s512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "prh64s1024": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "prh64s256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "prh64s512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13545,32 +13545,32 @@
    "tier": "unverified"
   },
   "primatesv1ape120": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "primatesv1gibbon120": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "primatesv1gibbon80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "primatesv1hanuman120": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "primatesv1hanuman80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13593,38 +13593,38 @@
    "tier": "research"
   },
   "proest128apev1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "proest128copav1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "proest128otrv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "proest256apev1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "proest256copav1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "proest256otrv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13689,14 +13689,14 @@
    "tier": "research"
   },
   "pyjamask128aeadv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "pyjamask96aeadv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13707,8 +13707,8 @@
    "tier": "unverified"
   },
   "pyrhash": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -13779,8 +13779,8 @@
    "tier": "unverified"
   },
   "qruov-1q127l3shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -14013,182 +14013,182 @@
    "tier": "unverified"
   },
   "qruov-r2-qruov1q127l3v156m54aes": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov1q127l3v156m54shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov1q31l10v600m70aes": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov1q31l10v600m70shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov1q31l3v165m60aes": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov1q31l3v165m60shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov1q7l10v740m100aes": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov1q7l10v740m100shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov3q127l3v228m78aes": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov3q127l3v228m78shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov3q31l10v890m100aes": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov3q31l10v890m100shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov3q31l3v246m87aes": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov3q31l3v246m87shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov3q7l10v1100m140aes": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov3q7l10v1100m140shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov5q127l3v306m105aes": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov5q127l3v306m105shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov5q31l10v1120m120aes": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov5q31l10v1120m120shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov5q31l3v324m114aes": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov5q31l3v324m114shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov5q7l10v1490m190aes": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qruov-r2-qruov5q7l10v1490m190shake": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qtesla-i-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qtesla-i-s-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qtesla-iii-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qtesla-iii-s-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qtesla-v-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "qtesla-v-s-r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -14241,8 +14241,8 @@
    "tier": "unverified"
   },
   "quartet128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -14367,110 +14367,110 @@
    "tier": "standard"
   },
   "raccoon": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-128-16-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-128-2-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-128-32-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-128-4-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-128-8-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-192-1-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-192-16-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-192-2-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-192-32-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-192-4-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-192-8-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-256-1-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-256-16-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-256-2-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-256-32-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-256-4-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "raccoon-256-8-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -14709,38 +14709,38 @@
    "tier": "unverified"
   },
   "remusm1v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "remusm2v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "remusn1v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "remusn2v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "remusn3v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "rfsb509": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -14793,8 +14793,8 @@
    "tier": "legacy"
   },
   "riverkeyakv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -14871,8 +14871,8 @@
    "tier": "unverified"
   },
   "rollo-iii-128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -14931,14 +14931,14 @@
    "tier": "unverified"
   },
   "romulush": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "romulusm": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -14979,8 +14979,8 @@
    "tier": "unverified"
   },
   "romulusn": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15021,8 +15021,8 @@
    "tier": "unverified"
   },
   "romulust": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15069,14 +15069,14 @@
    "tier": "broken"
   },
   "round3jh256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "round3jh512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15093,8 +15093,8 @@
    "tier": "unverified"
   },
   "round5-r5nd-1pke-0d": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15117,8 +15117,8 @@
    "tier": "unverified"
   },
   "rqc-128-r2-2019": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15129,8 +15129,8 @@
    "tier": "unverified"
   },
   "rqc-192-r2-2019": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15141,8 +15141,8 @@
    "tier": "unverified"
   },
   "rqc-256-r2-2019": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15231,8 +15231,8 @@
    "tier": "unverified"
   },
   "ryde1f-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15243,8 +15243,8 @@
    "tier": "unverified"
   },
   "ryde1s-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15255,8 +15255,8 @@
    "tier": "unverified"
   },
   "ryde3f-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15267,8 +15267,8 @@
    "tier": "unverified"
   },
   "ryde3s-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15279,8 +15279,8 @@
    "tier": "unverified"
   },
   "ryde5f-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15291,8 +15291,8 @@
    "tier": "unverified"
   },
   "ryde5s-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15333,62 +15333,62 @@
    "tier": "unverified"
   },
   "saeaes128a120t128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "saeaes128a120t64v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "saeaes128a64t128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "saeaes128a64t64v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "saeaes192a120t128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "saeaes192a64t128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "saeaes192a64t64v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "saeaes256a120t128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "saeaes256a64t128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "saeaes256a64t64v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15507,14 +15507,14 @@
    "tier": "unverified"
   },
   "sarmal256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "sarmal512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15531,8 +15531,8 @@
    "tier": "unverified"
   },
   "saturninctrcascadev2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15609,8 +15609,8 @@
    "tier": "unverified"
   },
   "schwaemm256128v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15645,14 +15645,14 @@
    "tier": "unverified"
   },
   "scream10v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "scream10v3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15663,20 +15663,20 @@
    "tier": "unverified"
   },
   "scream12v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "scream12v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "scream12v3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15831,14 +15831,14 @@
    "tier": "unverified"
   },
   "seakeyakv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "seakeyakv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -15891,8 +15891,8 @@
    "tier": "standard"
   },
   "sestatetweaes128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -16071,14 +16071,14 @@
    "tier": "unverified"
   },
   "shabal256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shabal512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -16107,8 +16107,8 @@
    "tier": "unverified"
   },
   "shamashv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -16203,8 +16203,8 @@
    "tier": "unverified"
   },
   "shavite3256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -16221,122 +16221,122 @@
    "tier": "unverified"
   },
   "shellaes128v1d4n64": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v1d4n80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v1d5n64": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v1d5n80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v1d6n64": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v1d6n80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v1d7n64": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v1d7n80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v1d8n64": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v1d8n80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v2d4n64": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v2d4n80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v2d5n64": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v2d5n80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v2d6n64": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v2d6n80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v2d7n64": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v2d7n80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v2d8n64": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "shellaes128v2d8n80": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -16401,8 +16401,8 @@
    "tier": "unverified"
   },
   "silverv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -16461,14 +16461,14 @@
    "tier": "unverified"
   },
   "simd256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "simd512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -16533,38 +16533,38 @@
    "tier": "unverified"
   },
   "simple128aes10": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "simple128gift": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "simple128speck": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "simple64gift": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "simple64present": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "simple64speck": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -16689,8 +16689,8 @@
    "tier": "legacy"
   },
   "skein10241024": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -16701,8 +16701,8 @@
    "tier": "legacy"
   },
   "skein256256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -16713,14 +16713,14 @@
    "tier": "legacy"
   },
   "skein512256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "skein512512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -16773,14 +16773,14 @@
    "tier": "unverified"
   },
   "skinnyaeadtk296128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "skinnyaeadtk29664v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -16791,38 +16791,38 @@
    "tier": "unverified"
   },
   "skinnyaeadtk3128128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "skinnyaeadtk312864v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "skinnyaeadtk396128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "skinnyaeadtk39664v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "skinnyhashtk2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "skinnyhashtk3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -17025,32 +17025,32 @@
    "tier": "unverified"
   },
   "sneiken128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "sneiken192": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "sneiken256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "sneikha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "sneikha384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -17205,8 +17205,8 @@
    "tier": "unverified"
   },
   "sntrup761": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -17313,32 +17313,32 @@
    "tier": "unverified"
   },
   "speck128128ctr": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "speck128192ctr": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "speck128256ctr": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "speck64128ctr": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "speck6496ctr": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -17367,74 +17367,74 @@
    "tier": "unverified"
   },
   "sphincs-a-sha2-128f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-a-sha2-128s": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-a-sha2-192f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-a-sha2-192s": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-a-sha2-256f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-a-sha2-256s": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-a-shake-128f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-a-shake-128s": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-a-shake-192f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-a-shake-192s": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-a-shake-256f": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-a-shake-256s": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -17655,38 +17655,38 @@
    "tier": "unverified"
   },
   "sphincs-shake-128f-simple": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-shake-128s-simple": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-shake-192f-simple": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-shake-192s-simple": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-shake-256f-simple": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sphincs-shake-256s-simple": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -18105,8 +18105,8 @@
    "tier": "unverified"
   },
   "spook128mu384v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -18117,8 +18117,8 @@
    "tier": "unverified"
   },
   "spook128mu512v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -18135,8 +18135,8 @@
    "tier": "unverified"
   },
   "spook128su384v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -18147,8 +18147,8 @@
    "tier": "unverified"
   },
   "spook128su512v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -18165,20 +18165,20 @@
    "tier": "unverified"
   },
   "sqisign-lvl1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sqisign-lvl3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "sqisign-lvl5": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -18267,14 +18267,14 @@
    "tier": "unverified"
   },
   "stribob192r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "stribob192r2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -18333,26 +18333,26 @@
    "tier": "research"
   },
   "sundaegift0v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "sundaegift128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "sundaegift64v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "sundaegift96v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -18459,8 +18459,8 @@
    "tier": "unverified"
   },
   "tango642": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -18513,26 +18513,26 @@
    "tier": "legacy"
   },
   "tgifm1128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "tgifm2128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "tgifn1128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "tgifn2128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -18843,8 +18843,8 @@
    "tier": "unverified"
   },
   "tinyjambu128v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -18921,26 +18921,26 @@
    "tier": "unverified"
   },
   "tpy": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "tpy6": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "tpypy": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "triadaev1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -18951,38 +18951,38 @@
    "tier": "unverified"
   },
   "triflev1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "trivia0v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "trivia0v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "trivia128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "trivia128v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "trivium": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -19119,14 +19119,14 @@
    "tier": "unverified"
   },
   "twegift64locusaeadv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "twegift64lotusaeadv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -19143,20 +19143,20 @@
    "tier": "unverified"
   },
   "twine80n6clocv1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "twine80n6t4clocv2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "twine80n6t4clocv3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -19197,128 +19197,128 @@
    "tier": "standard"
   },
   "uround2-kem-n1-fn0-l1-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn0-l2-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn0-l3-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn0-l4-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn0-l5-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn1-l1-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn1-l2-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn1-l3-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn1-l4-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn1-l5-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn2-l1-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn2-l2-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn2-l3-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn2-l4-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-n1-fn2-l5-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-nd-l1-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-nd-l2-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-nd-l3-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-nd-l4-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "uround2-kem-nd-l5-r1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
   "usaber-90s-r3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -19569,26 +19569,26 @@
    "tier": "unverified"
   },
   "wheeshtv1mr3fr1t128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "wheeshtv1mr3fr1t256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "wheeshtv1mr3fr3t256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
   "wheeshtv1mr5fr7t256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -19659,8 +19659,8 @@
    "tier": "safe"
   },
   "xifrat1-sign-i": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -20150,8 +20150,8 @@
    "tier": "research"
   },
   "xoodyakround3": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -20330,8 +20330,8 @@
    "tier": "unverified"
   },
   "yaes128v2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -20348,8 +20348,8 @@
    "tier": "unverified"
   },
   "yarara128v1": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "unverified"
   },
@@ -20378,8 +20378,8 @@
    "tier": "unverified"
   },
   "z85": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "unverified"
   },

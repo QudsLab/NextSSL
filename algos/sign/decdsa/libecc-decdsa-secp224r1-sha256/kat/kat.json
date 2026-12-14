@@ -1,5 +1,19 @@
 {
- "algorithm": "libecc-decdsa-secp224r1-sha256",
- "vectors": [],
- "note": "no vectors: libecc's self-tests do not cover this scheme/curve/hash combination; never invented"
+  "algorithm": "libecc-decdsa-secp224r1-sha256",
+  "replay": "registry",
+  "source": "RFC 6979 appendix A.2 (NIST P-224, SHA-256, messages \"sample\" and \"test\"; deterministic signatures, verified)",
+  "vectors": [
+    {
+      "id": "sha-256-sample",
+      "pk_hex": "00cf08da5ad719e42707fa431292dea11244d64fc51610d94b130d6ceeab6f3debe455e3dbf85416f7030cbd94f34f2d6f232c69f3c1385a",
+      "msg_hex": "73616d706c65",
+      "sig_hex": "61aa3da010e8e8406c656bc477a7a7189895e7e840cdfe8ff42307babc814050dab5d23770879494f9e0a680dc1af7161991bde692b10101"
+    },
+    {
+      "id": "sha-256-test",
+      "pk_hex": "00cf08da5ad719e42707fa431292dea11244d64fc51610d94b130d6ceeab6f3debe455e3dbf85416f7030cbd94f34f2d6f232c69f3c1385a",
+      "msg_hex": "74657374",
+      "sig_hex": "ad04dde87b84747a243a631ea47a1ba6d1faa059149ad2440de6fba6178d49b1ae90e3d8b629be3db5683915f4e8c99fdf6e666cf37adcfd"
+    }
+  ]
 }

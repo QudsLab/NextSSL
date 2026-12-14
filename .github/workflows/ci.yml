@@ -827,9 +827,29 @@ jobs:
   # The release v<version> with every platform's files: only after every job above passed (every
   # platform's tests and release build, wasm, asan, miri, symbols, fuzz-smoke). A full release unless
   # release.toml says stage = "pre-release" (tools/ci_release.sh).
+  # SUPERCOP's own test (try.c, verbatim) through the C ABI of the release library: each algorithm in
+  # tools/supercop/passed.txt must still print its primitive's published checksumsmall (tools/supercop_try.py).
+  supercop:
+    name: SUPERCOP checksums
+    needs: [guard, linux-x64-catalog]
+    if: ${{ !cancelled() && needs.guard.outputs.release == 'true' && needs.linux-x64-catalog.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-linux-x64
+          path: dist
+      - run: |
+          tar -C "$RUNNER_TEMP" -xzf dist/nextssl-*-linux-x64-copyleft.tar.gz
+          python3 tools/supercop_try.py --lib "$(ls -d "$RUNNER_TEMP"/nextssl-*-linux-x64-copyleft)" --expect tools/supercop/passed.txt
+
   release:
     name: release
-    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, windows-x64, windows-arm64, macos-arm64, miri, symbols, wasm-test, fuzz, release-build-wasm, combine-linux-x64, combine-linux-arm64, combine-windows-x64, combine-windows-arm64, combine-macos-arm64, wasm-modules-cache]
+    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, windows-x64, windows-arm64, macos-arm64, miri, symbols, wasm-test, fuzz, release-build-wasm, combine-linux-x64, combine-linux-arm64, combine-windows-x64, combine-windows-arm64, combine-macos-arm64, wasm-modules-cache, supercop]
     # asan is not in `needs`: its findings in upstream code are listed in docs/KNOWN_ISSUES.md (owner: release, list
     # as known), so its result never decides a release and the release does not wait for it. It still runs and
     # reports. docker-cache-merge waits for asan, so it is not in `needs` either.
@@ -842,7 +862,7 @@ jobs:
       && needs.windows-arm64.result == 'success' && needs.macos-arm64.result == 'success'
       && needs.miri.result == 'success' && needs.symbols.result == 'success'
       && needs.wasm-test.result == 'success' && needs.fuzz.result == 'success'
-      && needs.release-build-wasm.result == 'success' }}
+      && needs.release-build-wasm.result == 'success' && needs.supercop.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

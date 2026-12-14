@@ -1,5 +1,19 @@
 {
- "algorithm": "ecdsa-sect409k1-sha384",
- "vectors": [],
- "note": "NIST CAVP ECDSA vectors not fetched yet"
+  "algorithm": "ecdsa-sect409k1-sha384",
+  "replay": "registry",
+  "source": "RFC 6979 appendix A.2 (NIST K-409, SHA-384, messages \"sample\" and \"test\"; deterministic signatures, verified)",
+  "vectors": [
+    {
+      "id": "sha-384-sample",
+      "pk_hex": "0400cf923f523fe34a6e863d8ba45fb1fe6d784c8f219c414eef4db8362dbbd3ca71aeb28f568668d5d7a0093e2b84f6fad759db42013b1c374d5132978a1b1123ebbe9a5c54d1a9d56b09afdb4ade93ccd7c4d332e2916f7d4b9d18578ee3c2e2de4d2ece0de63549",
+      "msg_hex": "73616d706c65",
+      "sig_hex": "562bb99ee027644ec04e493c5e81b41f261f6bd18fb2fae3afead91fab8dd44afa910b13b9c79c87555225219e44e72245bb7c25ba5f28047dddbda7ed7e49da31b62b20fd9c7e5b8988817bbf738b3f4dfdd2dcd06ee6df2a1b744c850daf952c12b9a56774"
+    },
+    {
+      "id": "sha-384-test",
+      "pk_hex": "0400cf923f523fe34a6e863d8ba45fb1fe6d784c8f219c414eef4db8362dbbd3ca71aeb28f568668d5d7a0093e2b84f6fad759db42013b1c374d5132978a1b1123ebbe9a5c54d1a9d56b09afdb4ade93ccd7c4d332e2916f7d4b9d18578ee3c2e2de4d2ece0de63549",
+      "msg_hex": "74657374",
+      "sig_hex": "1c5c88642ea216682244e46e24b7ce9aaef9b3f97e585577d158c3cbc3c598250a53f6d46dfb1e2dd9dc302e7da4f0caaff2911d3fd721c35872c74514359f88ad983e170e5de5b31afc0be12e9f4ab2b2538c7797686ba955c1d042fd1f8cdc482775579f11"
+    }
+  ]
 }

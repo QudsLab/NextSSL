@@ -1,5 +1,21 @@
 {
   "algorithm": "bash384",
-  "vectors": [],
-  "note": "no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row."
+  "source": "STB 34.101.77-2020 Appendix A.3 (input: the first n bytes of the belt H table, STB 34.101.31), as checked by bee2 test/crypto/bash_test.c at commit 4341f7a5c300f8e6dc292559e671eb899d831433 (https://github.com/agievich/bee2)",
+  "vectors": [
+    {
+      "id": "stb-34.101.77-a.3.5",
+      "msg_hex": "b194bac80a08f53b366d008e584a5de48504fa9d1bb6c7ac252e72c202fdce0d5be3d61217b96181fe6786ad716b890b5cb0c0ff33c356b835c405aed8e07f99e12bdc1ae28257ec703fccf095ee8df1c1ab76389fe678caf7c6f860d5bb9c",
+      "out_hex": "64334af830d33f63e9acdfa184e32522103fff5c6860110a2cd369edbc04387c501d8f92f749ae4de15a8305c353d64d"
+    },
+    {
+      "id": "stb-34.101.77-a.3.6",
+      "msg_hex": "b194bac80a08f53b366d008e584a5de48504fa9d1bb6c7ac252e72c202fdce0d5be3d61217b96181fe6786ad716b890b5cb0c0ff33c356b835c405aed8e07f99e12bdc1ae28257ec703fccf095ee8df1c1ab76389fe678caf7c6f860d5bb9c4f",
+      "out_hex": "d06efbc16fd6c0880cbfc6a4e3d65ab101fa82826934190faabebfbffede93b22b85ea72a7fb3147a133a5a8febd8320"
+    },
+    {
+      "id": "stb-34.101.77-a.3.7",
+      "msg_hex": "b194bac80a08f53b366d008e584a5de48504fa9d1bb6c7ac252e72c202fdce0d5be3d61217b96181fe6786ad716b890b5cb0c0ff33c356b835c405aed8e07f99e12bdc1ae28257ec703fccf095ee8df1c1ab76389fe678caf7c6f860d5bb9c4ff33c657b637c306add4ea779",
+      "out_hex": "ff763296571e2377e71a1538070cc0de88888606f32eee6b082788d246686b00fc05a17405c5517699da44b7ef5f55ab"
+    }
+  ]
 }

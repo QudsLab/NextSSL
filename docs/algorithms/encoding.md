@@ -68,12 +68,13 @@ evidence: KAT verified (RFC test vectors) · API: safe API · license: MIT OR Ap
 <a id="base45"></a>
 ## base45
 
-evidence: self-tested · API: root API · license: MIT · standards: RFC 9285
+evidence: KAT verified (RFC test vectors) · API: root API · license: MIT · standards: RFC 9285
 
 - Code: [algos/encoding/base/base45](../../algos/encoding/base/base45)
 - Source: <https://crates.io/crates/base45/3.2.0>
 - Documentation: <https://docs.rs/base45/3.2.0>
 - Standards: <https://www.rfc-editor.org/rfc/rfc9285>
+- Test vectors: <https://www.rfc-editor.org/rfc/rfc9285.txt>
 
 <a id="base58"></a>
 ## base58
@@ -164,22 +165,24 @@ evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standard
 <a id="base64-mime"></a>
 ## base64-mime
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: RFC 2045 section 6.8
+evidence: KAT verified (RFC test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: RFC 2045 section 6.8
 
 - Code: [algos/encoding/base/base64-mime](../../algos/encoding/base/base64-mime)
 - Source: <https://crates.io/crates/data-encoding/2.11.1>
 - Documentation: <https://docs.rs/data-encoding/2.11.1>
 - Standards: <https://www.rfc-editor.org/rfc/rfc2045>
+- Test vectors: <https://www.rfc-editor.org/rfc/rfc4648.txt>
 
 <a id="base64-nopad"></a>
 ## base64-nopad
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: RFC 4648 section 4
+evidence: KAT verified (RFC test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: RFC 4648 section 4
 
 - Code: [algos/encoding/base/base64-nopad](../../algos/encoding/base/base64-nopad)
 - Source: <https://crates.io/crates/data-encoding/2.11.1>
 - Documentation: <https://docs.rs/data-encoding/2.11.1>
 - Standards: <https://www.rfc-editor.org/rfc/rfc4648>
+- Test vectors: <https://www.rfc-editor.org/rfc/rfc4648.txt>
 
 <a id="base64url"></a>
 ## base64url
@@ -254,12 +257,13 @@ evidence: KAT verified (authors' test vectors) · API: root API · license: CC0-
 <a id="hex"></a>
 ## hex
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: RFC 4648 section 8 (lowercase)
+evidence: KAT verified (RFC test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: RFC 4648 section 8 (lowercase)
 
 - Code: [algos/encoding/base/hex](../../algos/encoding/base/hex)
 - Source: <https://crates.io/crates/data-encoding/2.11.1>
 - Documentation: <https://docs.rs/data-encoding/2.11.1>
 - Standards: <https://www.rfc-editor.org/rfc/rfc4648>
+- Test vectors: <https://www.rfc-editor.org/rfc/rfc4648.txt>
 
 <a id="z-base-32"></a>
 ## z-base-32
@@ -273,8 +277,9 @@ evidence: self-tested · API: root API · license: MIT · standards: z-base-32 (
 <a id="z85"></a>
 ## z85
 
-evidence: self-tested · API: root API · license: MIT OR Apache-2.0 · standards: ZeroMQ RFC 32/Z85 (crate adds a '#' marker so lengths need not be multiples of 4)
+evidence: KAT verified (RFC test vectors) · API: root API · license: MIT OR Apache-2.0 · standards: ZeroMQ RFC 32/Z85 (crate adds a '#' marker so lengths need not be multiples of 4)
 
 - Code: [algos/encoding/base/z85](../../algos/encoding/base/z85)
 - Source: <https://crates.io/crates/z85/3.0.7>
 - Documentation: <https://docs.rs/z85/3.0.7>
+- Test vectors: <https://rfc.zeromq.org/spec/32/>

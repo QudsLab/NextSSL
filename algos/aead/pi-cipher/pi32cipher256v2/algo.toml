@@ -8,8 +8,8 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/encrypt.c", "LICENSE"] }
-# Variant wired: ref. Uses a secret message number (CRYPTO_NSECBYTES = 32).
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref3/api.h", "ref3/crypto_aead.h", "ref3/encrypt.c", "ref3/pi-cipher.c", "ref3/pi-cipher.h", "ref3/pi16_parameter.h", "ref3/pi32_parameter.h", "ref3/pi64_parameter.h", "LICENSE"] }
+# Variant wired: ref3 (SUPERCOP's ref returns an 8192-byte tag and fails SUPERCOP's own test; ref3 reproduces the published checksumsmall). upstream/ref is the earlier copy, not built. Uses a secret message number (CRYPTO_NSECBYTES = 32).
 # No published vectors (SUPERCOP checksum only): tier unverified.
 
 [kat]
@@ -18,4 +18,4 @@ files = ["kat/kat.json"]
 [sizes]
 key = 32
 nonce = 16
-tag = 8192
+tag = 32

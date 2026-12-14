@@ -135,26 +135,29 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="edonk128k08n72nu8l8"></a>
 ## edonk128k08n72nu8l8
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/edon-k/edonk128k08n72nu8l8](../../algos/kem/edon-k/edonk128k08n72nu8l8)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/EdonK.zip>
 
 <a id="edonk128k16n80nu4l6"></a>
 ## edonk128k16n80nu4l6
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/edon-k/edonk128k16n80nu4l6](../../algos/kem/edon-k/edonk128k16n80nu4l6)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/EdonK.zip>
 
 <a id="edonk128k16n80nu8l6"></a>
 ## edonk128k16n80nu8l6
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/edon-k/edonk128k16n80nu8l6](../../algos/kem/edon-k/edonk128k16n80nu8l6)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/EdonK.zip>
 
 <a id="edonk128k32n96nu4l4"></a>
 ## edonk128k32n96nu4l4
@@ -175,18 +178,20 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="edonk192k16n112nu4l8"></a>
 ## edonk192k16n112nu4l8
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/edon-k/edonk192k16n112nu4l8](../../algos/kem/edon-k/edonk192k16n112nu4l8)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/EdonK.zip>
 
 <a id="edonk192k32n128nu4l6"></a>
 ## edonk192k32n128nu4l6
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/edon-k/edonk192k32n128nu4l6](../../algos/kem/edon-k/edonk192k32n128nu4l6)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/EdonK.zip>
 
 <a id="edonk192k48n144nu4l4"></a>
 ## edonk192k48n144nu4l4
@@ -199,10 +204,11 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="edonk192ref"></a>
 ## edonk192ref
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/edon-k/edonk192ref](../../algos/kem/edon-k/edonk192ref)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/EdonK.zip>
 
 <a id="efrodokem1344aes-oqs"></a>
 ## efrodokem1344aes-oqs
@@ -223,7 +229,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="efrodokem640aes-oqs"></a>
 ## efrodokem640aes-oqs
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/kem/efrodokem-oqs/efrodokem640aes-oqs](../../algos/kem/efrodokem-oqs/efrodokem640aes-oqs)
 - Source: <https://github.com/open-quantum-safe/liboqs/tree/7bf154f197696f5bf04be2ea4c576db86bb6a238>
@@ -231,7 +237,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="efrodokem640shake-oqs"></a>
 ## efrodokem640shake-oqs
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/kem/efrodokem-oqs/efrodokem640shake-oqs](../../algos/kem/efrodokem-oqs/efrodokem640shake-oqs)
 - Source: <https://github.com/open-quantum-safe/liboqs/tree/7bf154f197696f5bf04be2ea4c576db86bb6a238>
@@ -335,7 +341,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="frodokem640aes-oqs"></a>
 ## frodokem640aes-oqs
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/kem/frodokem-oqs/frodokem640aes-oqs](../../algos/kem/frodokem-oqs/frodokem640aes-oqs)
 - Source: <https://github.com/open-quantum-safe/liboqs/tree/7bf154f197696f5bf04be2ea4c576db86bb6a238>
@@ -351,7 +357,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="frodokem640shake-oqs"></a>
 ## frodokem640shake-oqs
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/kem/frodokem-oqs/frodokem640shake-oqs](../../algos/kem/frodokem-oqs/frodokem640shake-oqs)
 - Source: <https://github.com/open-quantum-safe/liboqs/tree/7bf154f197696f5bf04be2ea4c576db86bb6a238>
@@ -447,7 +453,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="hqc-128-r3"></a>
 ## hqc-128-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/hqc/hqc-128-r3](../../algos/kem/hqc/hqc-128-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/HQC-Round3.zip>
@@ -455,7 +461,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="hqc-128-v5"></a>
 ## hqc-128-v5
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/hqc/hqc-128-v5](../../algos/kem/hqc/hqc-128-v5)
 - Source: <https://gitlab.com/api/v4/projects/pqc-hqc%2Fhqc/repository/archive.tar.gz?sha=f46e54222ffb76706678a9ec8a43cd2188a12ab1> <https://gitlab.com/pqc-hqc/hqc>
@@ -479,7 +485,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="hqc-192-r3"></a>
 ## hqc-192-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/hqc/hqc-192-r3](../../algos/kem/hqc/hqc-192-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/HQC-Round3.zip>
@@ -487,7 +493,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="hqc-192-v5"></a>
 ## hqc-192-v5
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/hqc/hqc-192-v5](../../algos/kem/hqc/hqc-192-v5)
 - Source: <https://gitlab.com/api/v4/projects/pqc-hqc%2Fhqc/repository/archive.tar.gz?sha=f46e54222ffb76706678a9ec8a43cd2188a12ab1> <https://gitlab.com/pqc-hqc/hqc>
@@ -511,7 +517,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="hqc-256-r3"></a>
 ## hqc-256-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/hqc/hqc-256-r3](../../algos/kem/hqc/hqc-256-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/HQC-Round3.zip>
@@ -519,7 +525,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="hqc-256-v5"></a>
 ## hqc-256-v5
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/hqc/hqc-256-v5](../../algos/kem/hqc/hqc-256-v5)
 - Source: <https://gitlab.com/api/v4/projects/pqc-hqc%2Fhqc/repository/archive.tar.gz?sha=f46e54222ffb76706678a9ec8a43cd2188a12ab1> <https://gitlab.com/pqc-hqc/hqc>
@@ -621,10 +627,11 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="kindi256342"></a>
 ## kindi256342
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/kindi256342/kindi256342](../../algos/kem/kindi256342/kindi256342)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KINDI.zip>
 
 <a id="kindi256522"></a>
 ## kindi256522
@@ -645,26 +652,29 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="kindi512241"></a>
 ## kindi512241
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/kindi512241/kindi512241](../../algos/kem/kindi512241/kindi512241)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KINDI.zip>
 
 <a id="kindi512321"></a>
 ## kindi512321
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/kindi512321/kindi512321](../../algos/kem/kindi512321/kindi512321)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KINDI.zip>
 
 <a id="kyber"></a>
 ## kyber
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain AND MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain AND MIT
 
 - Code: [algos/kem/kyber/kyber](../../algos/kem/kyber/kyber)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#sha256=9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Kyber-Round3.zip>
 
 <a id="kyber1024"></a>
 ## kyber1024
@@ -685,7 +695,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="kyber1024-90s-r3"></a>
 ## kyber1024-90s-r3
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/kem/kyber-r3/kyber1024-90s-r3](../../algos/kem/kyber-r3/kyber1024-90s-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Kyber-Round3.zip>
@@ -709,7 +719,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="kyber1024-r3"></a>
 ## kyber1024-r3
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/kem/kyber-r3/kyber1024-r3](../../algos/kem/kyber-r3/kyber1024-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Kyber-Round3.zip>
@@ -733,7 +743,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="kyber512-90s-r3"></a>
 ## kyber512-90s-r3
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/kem/kyber-r3/kyber512-90s-r3](../../algos/kem/kyber-r3/kyber512-90s-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Kyber-Round3.zip>
@@ -757,7 +767,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="kyber512-r3"></a>
 ## kyber512-r3
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/kem/kyber-r3/kyber512-r3](../../algos/kem/kyber-r3/kyber512-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Kyber-Round3.zip>
@@ -781,7 +791,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="kyber768-90s-r3"></a>
 ## kyber768-90s-r3
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/kem/kyber-r3/kyber768-90s-r3](../../algos/kem/kyber-r3/kyber768-90s-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Kyber-Round3.zip>
@@ -805,7 +815,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="kyber768-r3"></a>
 ## kyber768-r3
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/kem/kyber-r3/kyber768-r3](../../algos/kem/kyber-r3/kyber768-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Kyber-Round3.zip>
@@ -837,7 +847,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="lac-lac"></a>
 ## lac-lac
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/lac/lac-lac](../../algos/kem/lac/lac-lac)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LAC-Round2.zip>
@@ -845,7 +855,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="lac-light-r1"></a>
 ## lac-light-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/lac/lac-light-r1](../../algos/kem/lac/lac-light-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LAC.zip>
@@ -853,7 +863,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="lac128"></a>
 ## lac128
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/lac/lac128](../../algos/kem/lac/lac128)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LAC-Round2.zip>
@@ -861,7 +871,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="lac192"></a>
 ## lac192
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/lac/lac192](../../algos/kem/lac/lac192)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LAC-Round2.zip>
@@ -869,7 +879,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="lac256"></a>
 ## lac256
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/lac/lac256](../../algos/kem/lac/lac256)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LAC-Round2.zip>
@@ -877,7 +887,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="lake-i-r1"></a>
 ## lake-i-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/lake/lake-i-r1](../../algos/kem/lake/lake-i-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LAKE.zip>
@@ -885,7 +895,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="lake-ii-r1"></a>
 ## lake-ii-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/lake/lake-ii-r1](../../algos/kem/lake/lake-ii-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LAKE.zip>
@@ -893,7 +903,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="lake-iii-r1"></a>
 ## lake-iii-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/lake/lake-iii-r1](../../algos/kem/lake/lake-iii-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LAKE.zip>
@@ -901,103 +911,115 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="ledacrypt-kem-cpa-sl1-n0-2"></a>
 ## ledacrypt-kem-cpa-sl1-n0-2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl1-n0-2](../../algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl1-n0-2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/KAT_LEDAcrypt-Round2.zip>
 
 <a id="ledacrypt-kem-cpa-sl1-n0-3"></a>
 ## ledacrypt-kem-cpa-sl1-n0-3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl1-n0-3](../../algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl1-n0-3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/KAT_LEDAcrypt-Round2.zip>
 
 <a id="ledacrypt-kem-cpa-sl1-n0-4"></a>
 ## ledacrypt-kem-cpa-sl1-n0-4
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl1-n0-4](../../algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl1-n0-4)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/KAT_LEDAcrypt-Round2.zip>
 
 <a id="ledacrypt-kem-cpa-sl3-n0-2"></a>
 ## ledacrypt-kem-cpa-sl3-n0-2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl3-n0-2](../../algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl3-n0-2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/KAT_LEDAcrypt-Round2.zip>
 
 <a id="ledacrypt-kem-cpa-sl3-n0-3"></a>
 ## ledacrypt-kem-cpa-sl3-n0-3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl3-n0-3](../../algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl3-n0-3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/KAT_LEDAcrypt-Round2.zip>
 
 <a id="ledacrypt-kem-cpa-sl3-n0-4"></a>
 ## ledacrypt-kem-cpa-sl3-n0-4
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl3-n0-4](../../algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl3-n0-4)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/KAT_LEDAcrypt-Round2.zip>
 
 <a id="ledacrypt-kem-cpa-sl5-n0-2"></a>
 ## ledacrypt-kem-cpa-sl5-n0-2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl5-n0-2](../../algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl5-n0-2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/KAT_LEDAcrypt-Round2.zip>
 
 <a id="ledacrypt-kem-cpa-sl5-n0-3"></a>
 ## ledacrypt-kem-cpa-sl5-n0-3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl5-n0-3](../../algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl5-n0-3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/KAT_LEDAcrypt-Round2.zip>
 
 <a id="ledacrypt-kem-cpa-sl5-n0-4"></a>
 ## ledacrypt-kem-cpa-sl5-n0-4
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl5-n0-4](../../algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl5-n0-4)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/KAT_LEDAcrypt-Round2.zip>
 
 <a id="ledacrypt-kem-lt-sl1-n0-2"></a>
 ## ledacrypt-kem-lt-sl1-n0-2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledacrypt-kem-lt/ledacrypt-kem-lt-sl1-n0-2](../../algos/kem/ledacrypt-kem-lt/ledacrypt-kem-lt-sl1-n0-2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/KAT_LEDAcrypt-Round2.zip>
 
 <a id="ledacrypt-kem-lt-sl3-n0-2"></a>
 ## ledacrypt-kem-lt-sl3-n0-2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledacrypt-kem-lt/ledacrypt-kem-lt-sl3-n0-2](../../algos/kem/ledacrypt-kem-lt/ledacrypt-kem-lt-sl3-n0-2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/KAT_LEDAcrypt-Round2.zip>
 
 <a id="ledacrypt-kem-lt-sl5-n0-2"></a>
 ## ledacrypt-kem-lt-sl5-n0-2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledacrypt-kem-lt/ledacrypt-kem-lt-sl5-n0-2](../../algos/kem/ledacrypt-kem-lt/ledacrypt-kem-lt-sl5-n0-2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LEDAcrypt-Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/KAT_LEDAcrypt-Round2.zip>
 
 <a id="ledakem-sl1-n0-2"></a>
 ## ledakem-sl1-n0-2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledakem/ledakem-sl1-n0-2](../../algos/kem/ledakem/ledakem-sl1-n0-2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip>
@@ -1005,7 +1027,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ledakem-sl1-n0-3"></a>
 ## ledakem-sl1-n0-3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledakem/ledakem-sl1-n0-3](../../algos/kem/ledakem/ledakem-sl1-n0-3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip>
@@ -1013,7 +1035,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ledakem-sl1-n0-4"></a>
 ## ledakem-sl1-n0-4
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledakem/ledakem-sl1-n0-4](../../algos/kem/ledakem/ledakem-sl1-n0-4)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip>
@@ -1021,7 +1043,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ledakem-sl3-n0-2"></a>
 ## ledakem-sl3-n0-2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledakem/ledakem-sl3-n0-2](../../algos/kem/ledakem/ledakem-sl3-n0-2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip>
@@ -1029,7 +1051,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ledakem-sl3-n0-3"></a>
 ## ledakem-sl3-n0-3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledakem/ledakem-sl3-n0-3](../../algos/kem/ledakem/ledakem-sl3-n0-3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip>
@@ -1037,7 +1059,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ledakem-sl3-n0-4"></a>
 ## ledakem-sl3-n0-4
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledakem/ledakem-sl3-n0-4](../../algos/kem/ledakem/ledakem-sl3-n0-4)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip>
@@ -1045,7 +1067,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ledakem-sl5-n0-2"></a>
 ## ledakem-sl5-n0-2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledakem/ledakem-sl5-n0-2](../../algos/kem/ledakem/ledakem-sl5-n0-2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip>
@@ -1053,7 +1075,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ledakem-sl5-n0-3"></a>
 ## ledakem-sl5-n0-3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledakem/ledakem-sl5-n0-3](../../algos/kem/ledakem/ledakem-sl5-n0-3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip>
@@ -1061,7 +1083,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ledakem-sl5-n0-4"></a>
 ## ledakem-sl5-n0-4
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/ledakem/ledakem-sl5-n0-4](../../algos/kem/ledakem/ledakem-sl5-n0-4)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip>
@@ -1069,7 +1091,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="lepton"></a>
 ## lepton
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/lepton/lepton](../../algos/kem/lepton/lepton)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Lepton.zip>
@@ -1165,7 +1187,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="locker-i-r1"></a>
 ## locker-i-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-i-r1](../../algos/kem/locker/locker-i-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1173,7 +1195,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="locker-ii-r1"></a>
 ## locker-ii-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-ii-r1](../../algos/kem/locker/locker-ii-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1181,7 +1203,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="locker-iii-r1"></a>
 ## locker-iii-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-iii-r1](../../algos/kem/locker/locker-iii-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1189,7 +1211,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="locker-iv-r1"></a>
 ## locker-iv-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-iv-r1](../../algos/kem/locker/locker-iv-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1197,7 +1219,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="locker-ix-r1"></a>
 ## locker-ix-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-ix-r1](../../algos/kem/locker/locker-ix-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1205,7 +1227,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="locker-v-r1"></a>
 ## locker-v-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-v-r1](../../algos/kem/locker/locker-v-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1213,7 +1235,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="locker-vi-r1"></a>
 ## locker-vi-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-vi-r1](../../algos/kem/locker/locker-vi-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1221,7 +1243,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="locker-vii-r1"></a>
 ## locker-vii-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-vii-r1](../../algos/kem/locker/locker-vii-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1229,7 +1251,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="locker-viii-r1"></a>
 ## locker-viii-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 1 submission
 
 - Code: [algos/kem/locker/locker-viii-r1](../../algos/kem/locker/locker-viii-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LOCKER.zip>
@@ -1261,7 +1283,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mceliece-348864"></a>
 ## mceliece-348864
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/classic-mceliece/mceliece-348864](../../algos/kem/classic-mceliece/mceliece-348864)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
@@ -1269,7 +1291,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="mceliece-348864f"></a>
 ## mceliece-348864f
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/classic-mceliece/mceliece-348864f](../../algos/kem/classic-mceliece/mceliece-348864f)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
@@ -1277,7 +1299,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="mceliece-460896"></a>
 ## mceliece-460896
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/classic-mceliece/mceliece-460896](../../algos/kem/classic-mceliece/mceliece-460896)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
@@ -1285,7 +1307,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="mceliece-460896f"></a>
 ## mceliece-460896f
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/classic-mceliece/mceliece-460896f](../../algos/kem/classic-mceliece/mceliece-460896f)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
@@ -1293,7 +1315,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="mceliece-6688128"></a>
 ## mceliece-6688128
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/classic-mceliece/mceliece-6688128](../../algos/kem/classic-mceliece/mceliece-6688128)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
@@ -1301,7 +1323,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="mceliece-6688128f"></a>
 ## mceliece-6688128f
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/classic-mceliece/mceliece-6688128f](../../algos/kem/classic-mceliece/mceliece-6688128f)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
@@ -1309,7 +1331,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="mceliece-6960119"></a>
 ## mceliece-6960119
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/classic-mceliece/mceliece-6960119](../../algos/kem/classic-mceliece/mceliece-6960119)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
@@ -1317,7 +1339,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="mceliece-6960119f"></a>
 ## mceliece-6960119f
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/classic-mceliece/mceliece-6960119f](../../algos/kem/classic-mceliece/mceliece-6960119f)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
@@ -1325,7 +1347,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="mceliece-8192128"></a>
 ## mceliece-8192128
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/classic-mceliece/mceliece-8192128](../../algos/kem/classic-mceliece/mceliece-8192128)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
@@ -1333,7 +1355,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="mceliece-8192128f"></a>
 ## mceliece-8192128f
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/classic-mceliece/mceliece-8192128f](../../algos/kem/classic-mceliece/mceliece-8192128f)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
@@ -1459,10 +1481,11 @@ evidence: KAT verified (NIST ACVP/CAVP vectors) · API: safe API · license: Apa
 <a id="newhope"></a>
 ## newhope
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/newhope/newhope](../../algos/kem/newhope/newhope)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#sha256=9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/NewHope-Round2.zip>
 
 <a id="newhope1024cca"></a>
 ## newhope1024cca
@@ -1531,42 +1554,47 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="nround2-kem-nd-l1-r1"></a>
 ## nround2-kem-nd-l1-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/nround2-kem-nd-l1-r1](../../algos/kem/round2/nround2-kem-nd-l1-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="nround2-kem-nd-l2-r1"></a>
 ## nround2-kem-nd-l2-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/nround2-kem-nd-l2-r1](../../algos/kem/round2/nround2-kem-nd-l2-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="nround2-kem-nd-l3-r1"></a>
 ## nround2-kem-nd-l3-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/nround2-kem-nd-l3-r1](../../algos/kem/round2/nround2-kem-nd-l3-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="nround2-kem-nd-l4-r1"></a>
 ## nround2-kem-nd-l4-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/nround2-kem-nd-l4-r1](../../algos/kem/round2/nround2-kem-nd-l4-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="nround2-kem-nd-l5-r1"></a>
 ## nround2-kem-nd-l5-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/nround2-kem-nd-l5-r1](../../algos/kem/round2/nround2-kem-nd-l5-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="ntru-hps2048509-r2"></a>
 ## ntru-hps2048509-r2
@@ -1611,18 +1639,20 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="ntruhps2048509"></a>
 ## ntruhps2048509
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/ntru/ntruhps2048509](../../algos/kem/ntru/ntruhps2048509)
 - Source: <https://github.com/open-quantum-safe/liboqs/tree/7bf154f197696f5bf04be2ea4c576db86bb6a238>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/NTRU-Round3.zip>
 
 <a id="ntruhps2048677"></a>
 ## ntruhps2048677
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/ntru/ntruhps2048677](../../algos/kem/ntru/ntruhps2048677)
 - Source: <https://github.com/open-quantum-safe/liboqs/tree/7bf154f197696f5bf04be2ea4c576db86bb6a238>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/NTRU-Round3.zip>
 
 <a id="ntruhps40961229"></a>
 ## ntruhps40961229
@@ -1635,10 +1665,11 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="ntruhps4096821"></a>
 ## ntruhps4096821
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/ntru/ntruhps4096821](../../algos/kem/ntru/ntruhps4096821)
 - Source: <https://github.com/open-quantum-safe/liboqs/tree/7bf154f197696f5bf04be2ea4c576db86bb6a238>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/NTRU-Round3.zip>
 
 <a id="ntruhrss1373"></a>
 ## ntruhrss1373
@@ -1651,10 +1682,11 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="ntruhrss701"></a>
 ## ntruhrss701
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/ntru/ntruhrss701](../../algos/kem/ntru/ntruhrss701)
 - Source: <https://github.com/open-quantum-safe/liboqs/tree/7bf154f197696f5bf04be2ea4c576db86bb6a238>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/NTRU-Round3.zip>
 
 <a id="ntruhrss701-r1"></a>
 ## ntruhrss701-r1
@@ -2120,7 +2152,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="rollo-iii-128"></a>
 ## rollo-iii-128
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
 
 - Code: [algos/kem/rollo/rollo-iii-128](../../algos/kem/rollo/rollo-iii-128)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/ROLLO-Round2.zip>
@@ -2188,7 +2220,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="rqc-128-r2-2019"></a>
 ## rqc-128-r2-2019
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
 
 - Code: [algos/kem/rqc-r2/rqc-128-r2-2019](../../algos/kem/rqc-r2/rqc-128-r2-2019)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/RQC-Round2.zip>
@@ -2204,7 +2236,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="rqc-192-r2-2019"></a>
 ## rqc-192-r2-2019
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
 
 - Code: [algos/kem/rqc-r2/rqc-192-r2-2019](../../algos/kem/rqc-r2/rqc-192-r2-2019)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/RQC-Round2.zip>
@@ -2220,7 +2252,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="rqc-256-r2-2019"></a>
 ## rqc-256-r2-2019
 
-evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION AND LGPL-2.1-or-later · standards: NIST PQC round 2 submission
 
 - Code: [algos/kem/rqc-r2/rqc-256-r2-2019](../../algos/kem/rqc-r2/rqc-256-r2-2019)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/RQC-Round2.zip>
@@ -2398,10 +2430,11 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sntrup761"></a>
 ## sntrup761
 
-evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
+evidence: KAT verified (NIST KAT) · API: root API · license: LicenseRef-Public-Domain
 
 - Code: [algos/kem/ntruprime/sntrup761](../../algos/kem/ntruprime/sntrup761)
 - Source: <https://github.com/open-quantum-safe/liboqs/tree/7bf154f197696f5bf04be2ea4c576db86bb6a238>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/NTRU-Prime-Round3.zip>
 
 <a id="sntrup857"></a>
 ## sntrup857
@@ -2709,167 +2742,188 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="uround2-kem-n1-fn0-l1-r1"></a>
 ## uround2-kem-n1-fn0-l1-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn0-l1-r1](../../algos/kem/round2/uround2-kem-n1-fn0-l1-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn0-l2-r1"></a>
 ## uround2-kem-n1-fn0-l2-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn0-l2-r1](../../algos/kem/round2/uround2-kem-n1-fn0-l2-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn0-l3-r1"></a>
 ## uround2-kem-n1-fn0-l3-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn0-l3-r1](../../algos/kem/round2/uround2-kem-n1-fn0-l3-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn0-l4-r1"></a>
 ## uround2-kem-n1-fn0-l4-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn0-l4-r1](../../algos/kem/round2/uround2-kem-n1-fn0-l4-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn0-l5-r1"></a>
 ## uround2-kem-n1-fn0-l5-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn0-l5-r1](../../algos/kem/round2/uround2-kem-n1-fn0-l5-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn1-l1-r1"></a>
 ## uround2-kem-n1-fn1-l1-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn1-l1-r1](../../algos/kem/round2/uround2-kem-n1-fn1-l1-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn1-l2-r1"></a>
 ## uround2-kem-n1-fn1-l2-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn1-l2-r1](../../algos/kem/round2/uround2-kem-n1-fn1-l2-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn1-l3-r1"></a>
 ## uround2-kem-n1-fn1-l3-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn1-l3-r1](../../algos/kem/round2/uround2-kem-n1-fn1-l3-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn1-l4-r1"></a>
 ## uround2-kem-n1-fn1-l4-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn1-l4-r1](../../algos/kem/round2/uround2-kem-n1-fn1-l4-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn1-l5-r1"></a>
 ## uround2-kem-n1-fn1-l5-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn1-l5-r1](../../algos/kem/round2/uround2-kem-n1-fn1-l5-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn2-l1-r1"></a>
 ## uround2-kem-n1-fn2-l1-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn2-l1-r1](../../algos/kem/round2/uround2-kem-n1-fn2-l1-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn2-l2-r1"></a>
 ## uround2-kem-n1-fn2-l2-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn2-l2-r1](../../algos/kem/round2/uround2-kem-n1-fn2-l2-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn2-l3-r1"></a>
 ## uround2-kem-n1-fn2-l3-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn2-l3-r1](../../algos/kem/round2/uround2-kem-n1-fn2-l3-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn2-l4-r1"></a>
 ## uround2-kem-n1-fn2-l4-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn2-l4-r1](../../algos/kem/round2/uround2-kem-n1-fn2-l4-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-n1-fn2-l5-r1"></a>
 ## uround2-kem-n1-fn2-l5-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-n1-fn2-l5-r1](../../algos/kem/round2/uround2-kem-n1-fn2-l5-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-nd-l1-r1"></a>
 ## uround2-kem-nd-l1-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-nd-l1-r1](../../algos/kem/round2/uround2-kem-nd-l1-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-nd-l2-r1"></a>
 ## uround2-kem-nd-l2-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-nd-l2-r1](../../algos/kem/round2/uround2-kem-nd-l2-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-nd-l3-r1"></a>
 ## uround2-kem-nd-l3-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-nd-l3-r1](../../algos/kem/round2/uround2-kem-nd-l3-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-nd-l4-r1"></a>
 ## uround2-kem-nd-l4-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-nd-l4-r1](../../algos/kem/round2/uround2-kem-nd-l4-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="uround2-kem-nd-l5-r1"></a>
 ## uround2-kem-nd-l5-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/round2/uround2-kem-nd-l5-r1](../../algos/kem/round2/uround2-kem-nd-l5-r1)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Round2.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Round2.zip>
 
 <a id="usaber-90s-r3"></a>
 ## usaber-90s-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/kem/saber-r3/usaber-90s-r3](../../algos/kem/saber-r3/usaber-90s-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Saber-Round3.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/SABER-Round3.zip>

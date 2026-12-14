@@ -239,7 +239,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="biscuit-128f-r1"></a>
 ## biscuit-128f-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/biscuit/biscuit-128f-r1](../../algos/sign/biscuit/biscuit-128f-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Biscuit-submission.zip>
@@ -247,7 +247,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="biscuit-128s-r1"></a>
 ## biscuit-128s-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/biscuit/biscuit-128s-r1](../../algos/sign/biscuit/biscuit-128s-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Biscuit-submission.zip>
@@ -255,7 +255,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="biscuit-192f-r1"></a>
 ## biscuit-192f-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/biscuit/biscuit-192f-r1](../../algos/sign/biscuit/biscuit-192f-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Biscuit-submission.zip>
@@ -263,7 +263,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="biscuit-192s-r1"></a>
 ## biscuit-192s-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/biscuit/biscuit-192s-r1](../../algos/sign/biscuit/biscuit-192s-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Biscuit-submission.zip>
@@ -271,7 +271,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="biscuit-256f-r1"></a>
 ## biscuit-256f-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/biscuit/biscuit-256f-r1](../../algos/sign/biscuit/biscuit-256f-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Biscuit-submission.zip>
@@ -279,7 +279,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="biscuit-256s-r1"></a>
 ## biscuit-256s-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/biscuit/biscuit-256s-r1](../../algos/sign/biscuit/biscuit-256s-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Biscuit-submission.zip>
@@ -575,7 +575,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="dilithium1-aes-r2"></a>
 ## dilithium1-aes-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/crystalsdilithium-r2/dilithium1-aes-r2](../../algos/sign/crystalsdilithium-r2/dilithium1-aes-r2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/CRYSTALS-Dilithium-Round2.zip>
@@ -583,7 +583,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium1-r2"></a>
 ## dilithium1-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/crystalsdilithium-r2/dilithium1-r2](../../algos/sign/crystalsdilithium-r2/dilithium1-r2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/CRYSTALS-Dilithium-Round2.zip>
@@ -599,7 +599,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium2-aes-r-r3"></a>
 ## dilithium2-aes-r-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/dilithium-r3/dilithium2-aes-r-r3](../../algos/sign/dilithium-r3/dilithium2-aes-r-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Dilithium-Round3.zip>
@@ -607,7 +607,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium2-aes-r2"></a>
 ## dilithium2-aes-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/crystalsdilithium-r2/dilithium2-aes-r2](../../algos/sign/crystalsdilithium-r2/dilithium2-aes-r2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/CRYSTALS-Dilithium-Round2.zip>
@@ -615,7 +615,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium2-aes-r3"></a>
 ## dilithium2-aes-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/dilithium-r3/dilithium2-aes-r3](../../algos/sign/dilithium-r3/dilithium2-aes-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Dilithium-Round3.zip>
@@ -623,7 +623,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium2-r-r3"></a>
 ## dilithium2-r-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/dilithium-r3/dilithium2-r-r3](../../algos/sign/dilithium-r3/dilithium2-r-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Dilithium-Round3.zip>
@@ -631,7 +631,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium2-r2"></a>
 ## dilithium2-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/crystalsdilithium-r2/dilithium2-r2](../../algos/sign/crystalsdilithium-r2/dilithium2-r2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/CRYSTALS-Dilithium-Round2.zip>
@@ -639,7 +639,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium2-r3"></a>
 ## dilithium2-r3
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/sign/dilithium-r3/dilithium2-r3](../../algos/sign/dilithium-r3/dilithium2-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Dilithium-Round3.zip>
@@ -663,7 +663,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium3-aes-r-r3"></a>
 ## dilithium3-aes-r-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/dilithium-r3/dilithium3-aes-r-r3](../../algos/sign/dilithium-r3/dilithium3-aes-r-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Dilithium-Round3.zip>
@@ -679,7 +679,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="dilithium3-aes-r3"></a>
 ## dilithium3-aes-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/dilithium-r3/dilithium3-aes-r3](../../algos/sign/dilithium-r3/dilithium3-aes-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Dilithium-Round3.zip>
@@ -687,7 +687,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium3-r-r3"></a>
 ## dilithium3-r-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/dilithium-r3/dilithium3-r-r3](../../algos/sign/dilithium-r3/dilithium3-r-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Dilithium-Round3.zip>
@@ -703,7 +703,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="dilithium3-r3"></a>
 ## dilithium3-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/dilithium-r3/dilithium3-r3](../../algos/sign/dilithium-r3/dilithium3-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Dilithium-Round3.zip>
@@ -743,7 +743,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium5-aes-r-r3"></a>
 ## dilithium5-aes-r-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/dilithium-r3/dilithium5-aes-r-r3](../../algos/sign/dilithium-r3/dilithium5-aes-r-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Dilithium-Round3.zip>
@@ -751,7 +751,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium5-aes-r3"></a>
 ## dilithium5-aes-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/dilithium-r3/dilithium5-aes-r3](../../algos/sign/dilithium-r3/dilithium5-aes-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Dilithium-Round3.zip>
@@ -759,7 +759,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium5-r-r3"></a>
 ## dilithium5-r-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/dilithium-r3/dilithium5-r-r3](../../algos/sign/dilithium-r3/dilithium5-r-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Dilithium-Round3.zip>
@@ -767,7 +767,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="dilithium5-r3"></a>
 ## dilithium5-r3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/dilithium-r3/dilithium5-r3](../../algos/sign/dilithium-r3/dilithium5-r3)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/Dilithium-Round3.zip>
@@ -898,7 +898,7 @@ evidence: KAT verified (NIST ACVP/CAVP vectors) · API: safe API · license: Apa
 <a id="ecdsa-secp160r1-sha256"></a>
 ## ecdsa-secp160r1-sha256
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, secp160r1); SEC 1 v2; ANSI X9.62
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, secp160r1); SEC 1 v2; ANSI X9.62
 
 - Code: [algos/sign/ecdsa/ecdsa-secp160r1-sha256](../../algos/sign/ecdsa/ecdsa-secp160r1-sha256)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -906,7 +906,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdsa-secp192r1-sha256"></a>
 ## ecdsa-secp192r1-sha256
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, P-192); SEC 1 v2; ANSI X9.62
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, P-192); SEC 1 v2; ANSI X9.62
 
 - Code: [algos/sign/ecdsa/ecdsa-secp192r1-sha256](../../algos/sign/ecdsa/ecdsa-secp192r1-sha256)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -925,7 +925,7 @@ evidence: KAT verified (NIST ACVP/CAVP vectors) · API: safe API · license: Apa
 <a id="ecdsa-sect163k1-sha256"></a>
 ## ecdsa-sect163k1-sha256
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, K-163); SEC 1 v2; ANSI X9.62
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, K-163); SEC 1 v2; ANSI X9.62
 
 - Code: [algos/sign/ecdsa/ecdsa-sect163k1-sha256](../../algos/sign/ecdsa/ecdsa-sect163k1-sha256)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -933,7 +933,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdsa-sect163r2-sha256"></a>
 ## ecdsa-sect163r2-sha256
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, B-163); SEC 1 v2; ANSI X9.62
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, B-163); SEC 1 v2; ANSI X9.62
 
 - Code: [algos/sign/ecdsa/ecdsa-sect163r2-sha256](../../algos/sign/ecdsa/ecdsa-sect163r2-sha256)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -941,7 +941,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdsa-sect233k1-sha256"></a>
 ## ecdsa-sect233k1-sha256
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, K-233); SEC 1 v2; ANSI X9.62
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, K-233); SEC 1 v2; ANSI X9.62
 
 - Code: [algos/sign/ecdsa/ecdsa-sect233k1-sha256](../../algos/sign/ecdsa/ecdsa-sect233k1-sha256)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -949,7 +949,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdsa-sect233r1-sha256"></a>
 ## ecdsa-sect233r1-sha256
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, B-233); SEC 1 v2; ANSI X9.62
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, B-233); SEC 1 v2; ANSI X9.62
 
 - Code: [algos/sign/ecdsa/ecdsa-sect233r1-sha256](../../algos/sign/ecdsa/ecdsa-sect233r1-sha256)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -957,7 +957,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdsa-sect283k1-sha256"></a>
 ## ecdsa-sect283k1-sha256
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, K-283); SEC 1 v2; ANSI X9.62
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, K-283); SEC 1 v2; ANSI X9.62
 
 - Code: [algos/sign/ecdsa/ecdsa-sect283k1-sha256](../../algos/sign/ecdsa/ecdsa-sect283k1-sha256)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -965,7 +965,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdsa-sect283r1-sha256"></a>
 ## ecdsa-sect283r1-sha256
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, B-283); SEC 1 v2; ANSI X9.62
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, B-283); SEC 1 v2; ANSI X9.62
 
 - Code: [algos/sign/ecdsa/ecdsa-sect283r1-sha256](../../algos/sign/ecdsa/ecdsa-sect283r1-sha256)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -973,7 +973,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdsa-sect409k1-sha384"></a>
 ## ecdsa-sect409k1-sha384
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, K-409); SEC 1 v2; ANSI X9.62
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, K-409); SEC 1 v2; ANSI X9.62
 
 - Code: [algos/sign/ecdsa/ecdsa-sect409k1-sha384](../../algos/sign/ecdsa/ecdsa-sect409k1-sha384)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -981,7 +981,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdsa-sect409r1-sha384"></a>
 ## ecdsa-sect409r1-sha384
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, B-409); SEC 1 v2; ANSI X9.62
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, B-409); SEC 1 v2; ANSI X9.62
 
 - Code: [algos/sign/ecdsa/ecdsa-sect409r1-sha384](../../algos/sign/ecdsa/ecdsa-sect409r1-sha384)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -989,7 +989,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdsa-sect571k1-sha512"></a>
 ## ecdsa-sect571k1-sha512
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, K-571); SEC 1 v2; ANSI X9.62
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, K-571); SEC 1 v2; ANSI X9.62
 
 - Code: [algos/sign/ecdsa/ecdsa-sect571k1-sha512](../../algos/sign/ecdsa/ecdsa-sect571k1-sha512)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -997,7 +997,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdsa-sect571r1-sha512"></a>
 ## ecdsa-sect571r1-sha512
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, B-571); SEC 1 v2; ANSI X9.62
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: FIPS 186-4 (ECDSA, B-571); SEC 1 v2; ANSI X9.62
 
 - Code: [algos/sign/ecdsa/ecdsa-sect571r1-sha512](../../algos/sign/ecdsa/ecdsa-sect571r1-sha512)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -1077,7 +1077,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ehtv3l1"></a>
 ## ehtv3l1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/ehtv/ehtv3l1](../../algos/sign/ehtv/ehtv3l1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/EHTv3v4-Submission.zip>
@@ -1085,7 +1085,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ehtv3l3"></a>
 ## ehtv3l3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/ehtv/ehtv3l3](../../algos/sign/ehtv/ehtv3l3)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/EHTv3v4-Submission.zip>
@@ -1093,7 +1093,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ehtv3l5"></a>
 ## ehtv3l5
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/ehtv/ehtv3l5](../../algos/sign/ehtv/ehtv3l5)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/EHTv3v4-Submission.zip>
@@ -1101,7 +1101,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ehtv4l1"></a>
 ## ehtv4l1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/ehtv/ehtv4l1](../../algos/sign/ehtv/ehtv4l1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/EHTv3v4-Submission.zip>
@@ -1109,7 +1109,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ehtv4l5"></a>
 ## ehtv4l5
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/ehtv/ehtv4l5](../../algos/sign/ehtv/ehtv4l5)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/EHTv3v4-Submission.zip>
@@ -1117,7 +1117,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="emle-sig-i"></a>
 ## emle-sig-i
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/emle-sig/emle-sig-i](../../algos/sign/emle-sig/emle-sig-i)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/eMLE2.0-submission.zip>
@@ -1125,7 +1125,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="emle-sig-iii"></a>
 ## emle-sig-iii
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/emle-sig/emle-sig-iii](../../algos/sign/emle-sig/emle-sig-iii)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/eMLE2.0-submission.zip>
@@ -1133,7 +1133,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="emle-sig-v"></a>
 ## emle-sig-v
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/emle-sig/emle-sig-v](../../algos/sign/emle-sig/emle-sig-v)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/eMLE2.0-submission.zip>
@@ -1609,7 +1609,7 @@ evidence: self-tested · API: root API · license: NOASSERTION AND LGPL-2.1-or-l
 <a id="fuleeca1"></a>
 ## fuleeca1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/fuleeca/fuleeca1](../../algos/sign/fuleeca/fuleeca1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/FuLeeca-submission.zip>
@@ -1617,7 +1617,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="fuleeca3"></a>
 ## fuleeca3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/fuleeca/fuleeca3](../../algos/sign/fuleeca/fuleeca3)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/FuLeeca-submission.zip>
@@ -1625,7 +1625,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="fuleeca5"></a>
 ## fuleeca5
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/fuleeca/fuleeca5](../../algos/sign/fuleeca/fuleeca5)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/FuLeeca-submission.zip>
@@ -1713,10 +1713,11 @@ evidence: self-tested · API: root API · license: Apache-2.0 / CC0-1.0 / MIT pe
 <a id="gui-184"></a>
 ## gui-184
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/gui/gui-184](../../algos/sign/gui/gui-184)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Gui.zip>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/KAT_Gui.zip>
 
 <a id="gui-312"></a>
 ## gui-312
@@ -1927,26 +1928,29 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="less-252-192-r2"></a>
 ## less-252-192-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/less/less-252-192-r2](../../algos/sign/less/less-252-192-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/less-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/less-kats-round2.zip>
 
 <a id="less-252-45-r2"></a>
 ## less-252-45-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/less/less-252-45-r2](../../algos/sign/less/less-252-45-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/less-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/less-kats-round2.zip>
 
 <a id="less-252-68-r2"></a>
 ## less-252-68-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/less/less-252-68-r2](../../algos/sign/less/less-252-68-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/less-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/less-kats-round2.zip>
 
 <a id="less-3b-r1"></a>
 ## less-3b-r1
@@ -1967,34 +1971,38 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="less-400-102-r2"></a>
 ## less-400-102-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/less/less-400-102-r2](../../algos/sign/less/less-400-102-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/less-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/less-kats-round2.zip>
 
 <a id="less-400-220-r2"></a>
 ## less-400-220-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/less/less-400-220-r2](../../algos/sign/less/less-400-220-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/less-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/less-kats-round2.zip>
 
 <a id="less-548-137-r2"></a>
 ## less-548-137-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/less/less-548-137-r2](../../algos/sign/less/less-548-137-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/less-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/less-kats-round2.zip>
 
 <a id="less-548-345-r2"></a>
 ## less-548-345-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/less/less-548-345-r2](../../algos/sign/less/less-548-345-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/less-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/less-kats-round2.zip>
 
 <a id="less-5b-r1"></a>
 ## less-5b-r1
@@ -2015,7 +2023,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="libecc-decdsa-brainpoolp256r1-sha256"></a>
 ## libecc-decdsa-brainpoolp256r1-sha256
 
-evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RFC 6979
+evidence: KAT verified (Wycheproof) · API: root API · license: BSD-2-Clause · standards: RFC 6979
 
 - Code: [algos/sign/decdsa/libecc-decdsa-brainpoolp256r1-sha256](../../algos/sign/decdsa/libecc-decdsa-brainpoolp256r1-sha256)
 - Source: <https://github.com/ANSSI-FR/libecc/tree/059972c47c0c37b3a2557961210073b18d324ce6>
@@ -2024,7 +2032,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RF
 <a id="libecc-decdsa-brainpoolp320r1-sha384"></a>
 ## libecc-decdsa-brainpoolp320r1-sha384
 
-evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RFC 6979
+evidence: KAT verified (Wycheproof) · API: root API · license: BSD-2-Clause · standards: RFC 6979
 
 - Code: [algos/sign/decdsa/libecc-decdsa-brainpoolp320r1-sha384](../../algos/sign/decdsa/libecc-decdsa-brainpoolp320r1-sha384)
 - Source: <https://github.com/ANSSI-FR/libecc/tree/059972c47c0c37b3a2557961210073b18d324ce6>
@@ -2033,7 +2041,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RF
 <a id="libecc-decdsa-brainpoolp384r1-sha384"></a>
 ## libecc-decdsa-brainpoolp384r1-sha384
 
-evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RFC 6979
+evidence: KAT verified (Wycheproof) · API: root API · license: BSD-2-Clause · standards: RFC 6979
 
 - Code: [algos/sign/decdsa/libecc-decdsa-brainpoolp384r1-sha384](../../algos/sign/decdsa/libecc-decdsa-brainpoolp384r1-sha384)
 - Source: <https://github.com/ANSSI-FR/libecc/tree/059972c47c0c37b3a2557961210073b18d324ce6>
@@ -2042,7 +2050,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RF
 <a id="libecc-decdsa-brainpoolp512r1-sha512"></a>
 ## libecc-decdsa-brainpoolp512r1-sha512
 
-evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RFC 6979
+evidence: KAT verified (Wycheproof) · API: root API · license: BSD-2-Clause · standards: RFC 6979
 
 - Code: [algos/sign/decdsa/libecc-decdsa-brainpoolp512r1-sha512](../../algos/sign/decdsa/libecc-decdsa-brainpoolp512r1-sha512)
 - Source: <https://github.com/ANSSI-FR/libecc/tree/059972c47c0c37b3a2557961210073b18d324ce6>
@@ -2087,7 +2095,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RF
 <a id="libecc-decdsa-secp224r1-sha256"></a>
 ## libecc-decdsa-secp224r1-sha256
 
-evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RFC 6979
+evidence: KAT verified (NIST KAT) · API: root API · license: BSD-2-Clause · standards: RFC 6979
 
 - Code: [algos/sign/decdsa/libecc-decdsa-secp224r1-sha256](../../algos/sign/decdsa/libecc-decdsa-secp224r1-sha256)
 - Source: <https://github.com/ANSSI-FR/libecc/tree/059972c47c0c37b3a2557961210073b18d324ce6>
@@ -2096,7 +2104,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RF
 <a id="libecc-decdsa-secp256k1-sha256"></a>
 ## libecc-decdsa-secp256k1-sha256
 
-evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RFC 6979
+evidence: KAT verified (Wycheproof) · API: root API · license: BSD-2-Clause · standards: RFC 6979
 
 - Code: [algos/sign/decdsa/libecc-decdsa-secp256k1-sha256](../../algos/sign/decdsa/libecc-decdsa-secp256k1-sha256)
 - Source: <https://github.com/ANSSI-FR/libecc/tree/059972c47c0c37b3a2557961210073b18d324ce6>
@@ -2105,7 +2113,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RF
 <a id="libecc-decdsa-secp256r1-sha256"></a>
 ## libecc-decdsa-secp256r1-sha256
 
-evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RFC 6979
+evidence: KAT verified (NIST KAT) · API: root API · license: BSD-2-Clause · standards: RFC 6979
 
 - Code: [algos/sign/decdsa/libecc-decdsa-secp256r1-sha256](../../algos/sign/decdsa/libecc-decdsa-secp256r1-sha256)
 - Source: <https://github.com/ANSSI-FR/libecc/tree/059972c47c0c37b3a2557961210073b18d324ce6>
@@ -2114,7 +2122,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RF
 <a id="libecc-decdsa-secp384r1-sha384"></a>
 ## libecc-decdsa-secp384r1-sha384
 
-evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RFC 6979
+evidence: KAT verified (NIST KAT) · API: root API · license: BSD-2-Clause · standards: RFC 6979
 
 - Code: [algos/sign/decdsa/libecc-decdsa-secp384r1-sha384](../../algos/sign/decdsa/libecc-decdsa-secp384r1-sha384)
 - Source: <https://github.com/ANSSI-FR/libecc/tree/059972c47c0c37b3a2557961210073b18d324ce6>
@@ -2123,7 +2131,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RF
 <a id="libecc-decdsa-secp521r1-sha512"></a>
 ## libecc-decdsa-secp521r1-sha512
 
-evidence: self-tested · API: root API · license: BSD-2-Clause · standards: RFC 6979
+evidence: KAT verified (NIST KAT) · API: root API · license: BSD-2-Clause · standards: RFC 6979
 
 - Code: [algos/sign/decdsa/libecc-decdsa-secp521r1-sha512](../../algos/sign/decdsa/libecc-decdsa-secp521r1-sha512)
 - Source: <https://github.com/ANSSI-FR/libecc/tree/059972c47c0c37b3a2557961210073b18d324ce6>
@@ -2140,7 +2148,7 @@ evidence: KAT verified (standard's test vectors) · API: root API · license: BS
 <a id="libecc-ecdsa-brainpoolp320r1-sha384"></a>
 ## libecc-ecdsa-brainpoolp320r1-sha384
 
-evidence: self-tested · API: root API · license: BSD-2-Clause · standards: ISO/IEC 14888-3, ANSI X9.62
+evidence: KAT verified (Wycheproof) · API: root API · license: BSD-2-Clause · standards: ISO/IEC 14888-3, ANSI X9.62
 
 - Code: [algos/sign/ecdsa/libecc-ecdsa-brainpoolp320r1-sha384](../../algos/sign/ecdsa/libecc-ecdsa-brainpoolp320r1-sha384)
 - Source: <https://github.com/ANSSI-FR/libecc/tree/059972c47c0c37b3a2557961210073b18d324ce6>
@@ -2196,7 +2204,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: IS
 <a id="libecc-ecdsa-secp224r1-sha256"></a>
 ## libecc-ecdsa-secp224r1-sha256
 
-evidence: self-tested · API: root API · license: BSD-2-Clause · standards: ISO/IEC 14888-3, ANSI X9.62
+evidence: KAT verified (Wycheproof) · API: root API · license: BSD-2-Clause · standards: ISO/IEC 14888-3, ANSI X9.62
 
 - Code: [algos/sign/ecdsa/libecc-ecdsa-secp224r1-sha256](../../algos/sign/ecdsa/libecc-ecdsa-secp224r1-sha256)
 - Source: <https://github.com/ANSSI-FR/libecc/tree/059972c47c0c37b3a2557961210073b18d324ce6>
@@ -3338,7 +3346,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mira-128f"></a>
 ## mira-128f
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mira/mira-128f](../../algos/sign/mira/mira-128f)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MIRA-submission.zip>
@@ -3346,7 +3354,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mira-128s"></a>
 ## mira-128s
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mira/mira-128s](../../algos/sign/mira/mira-128s)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MIRA-submission.zip>
@@ -3354,7 +3362,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mira-192f"></a>
 ## mira-192f
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mira/mira-192f](../../algos/sign/mira/mira-192f)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MIRA-submission.zip>
@@ -3362,7 +3370,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mira-192s"></a>
 ## mira-192s
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mira/mira-192s](../../algos/sign/mira/mira-192s)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MIRA-submission.zip>
@@ -3370,7 +3378,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mira-256f"></a>
 ## mira-256f
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mira/mira-256f](../../algos/sign/mira/mira-256f)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MIRA-submission.zip>
@@ -3378,7 +3386,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mira-256s"></a>
 ## mira-256s
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mira/mira-256s](../../algos/sign/mira/mira-256s)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MIRA-submission.zip>
@@ -3482,242 +3490,272 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mirith-hypercube-ia-fast"></a>
 ## mirith-hypercube-ia-fast
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-ia-fast](../../algos/sign/mirith/mirith-hypercube-ia-fast)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-ia-short"></a>
 ## mirith-hypercube-ia-short
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-ia-short](../../algos/sign/mirith/mirith-hypercube-ia-short)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-ia-shorter"></a>
 ## mirith-hypercube-ia-shorter
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-ia-shorter](../../algos/sign/mirith/mirith-hypercube-ia-shorter)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-ib-fast"></a>
 ## mirith-hypercube-ib-fast
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-ib-fast](../../algos/sign/mirith/mirith-hypercube-ib-fast)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-ib-short"></a>
 ## mirith-hypercube-ib-short
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-ib-short](../../algos/sign/mirith/mirith-hypercube-ib-short)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-ib-shorter"></a>
 ## mirith-hypercube-ib-shorter
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-ib-shorter](../../algos/sign/mirith/mirith-hypercube-ib-shorter)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-iiia-fast"></a>
 ## mirith-hypercube-iiia-fast
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-iiia-fast](../../algos/sign/mirith/mirith-hypercube-iiia-fast)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-iiia-short"></a>
 ## mirith-hypercube-iiia-short
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-iiia-short](../../algos/sign/mirith/mirith-hypercube-iiia-short)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-iiia-shorter"></a>
 ## mirith-hypercube-iiia-shorter
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-iiia-shorter](../../algos/sign/mirith/mirith-hypercube-iiia-shorter)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-iiib-fast"></a>
 ## mirith-hypercube-iiib-fast
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-iiib-fast](../../algos/sign/mirith/mirith-hypercube-iiib-fast)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-iiib-short"></a>
 ## mirith-hypercube-iiib-short
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-iiib-short](../../algos/sign/mirith/mirith-hypercube-iiib-short)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-iiib-shorter"></a>
 ## mirith-hypercube-iiib-shorter
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-iiib-shorter](../../algos/sign/mirith/mirith-hypercube-iiib-shorter)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-va-fast"></a>
 ## mirith-hypercube-va-fast
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-va-fast](../../algos/sign/mirith/mirith-hypercube-va-fast)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-va-short"></a>
 ## mirith-hypercube-va-short
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-va-short](../../algos/sign/mirith/mirith-hypercube-va-short)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-va-shorter"></a>
 ## mirith-hypercube-va-shorter
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-va-shorter](../../algos/sign/mirith/mirith-hypercube-va-shorter)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-vb-fast"></a>
 ## mirith-hypercube-vb-fast
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-vb-fast](../../algos/sign/mirith/mirith-hypercube-vb-fast)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-vb-short"></a>
 ## mirith-hypercube-vb-short
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-vb-short](../../algos/sign/mirith/mirith-hypercube-vb-short)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-hypercube-vb-shorter"></a>
 ## mirith-hypercube-vb-shorter
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-hypercube-vb-shorter](../../algos/sign/mirith/mirith-hypercube-vb-shorter)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-ia-fast"></a>
 ## mirith-ia-fast
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-ia-fast](../../algos/sign/mirith/mirith-ia-fast)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-ia-short"></a>
 ## mirith-ia-short
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-ia-short](../../algos/sign/mirith/mirith-ia-short)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-ib-fast"></a>
 ## mirith-ib-fast
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-ib-fast](../../algos/sign/mirith/mirith-ib-fast)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-ib-short"></a>
 ## mirith-ib-short
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-ib-short](../../algos/sign/mirith/mirith-ib-short)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-iiia-fast"></a>
 ## mirith-iiia-fast
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-iiia-fast](../../algos/sign/mirith/mirith-iiia-fast)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-iiia-short"></a>
 ## mirith-iiia-short
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-iiia-short](../../algos/sign/mirith/mirith-iiia-short)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-iiib-fast"></a>
 ## mirith-iiib-fast
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-iiib-fast](../../algos/sign/mirith/mirith-iiib-fast)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-iiib-short"></a>
 ## mirith-iiib-short
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-iiib-short](../../algos/sign/mirith/mirith-iiib-short)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-va-fast"></a>
 ## mirith-va-fast
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-va-fast](../../algos/sign/mirith/mirith-va-fast)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-va-short"></a>
 ## mirith-va-short
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-va-short](../../algos/sign/mirith/mirith-va-short)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-vb-fast"></a>
 ## mirith-vb-fast
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-vb-fast](../../algos/sign/mirith/mirith-vb-fast)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="mirith-vb-short"></a>
 ## mirith-vb-short
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mirith/mirith-vb-short](../../algos/sign/mirith/mirith-vb-short)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/MiRitH-submission.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/mirith-submission.zip>
 
 <a id="ml-dsa-44"></a>
 ## ml-dsa-44
@@ -3784,7 +3822,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat1-gf2-fast-r3-r2"></a>
 ## mqom2-cat1-gf2-fast-r3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat1-gf2-fast-r3-r2](../../algos/sign/mqom-r2/mqom2-cat1-gf2-fast-r3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3792,7 +3830,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat1-gf2-fast-r5-r2"></a>
 ## mqom2-cat1-gf2-fast-r5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat1-gf2-fast-r5-r2](../../algos/sign/mqom-r2/mqom2-cat1-gf2-fast-r5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3800,7 +3838,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat1-gf2-short-r3-r2"></a>
 ## mqom2-cat1-gf2-short-r3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat1-gf2-short-r3-r2](../../algos/sign/mqom-r2/mqom2-cat1-gf2-short-r3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3808,7 +3846,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat1-gf2-short-r5-r2"></a>
 ## mqom2-cat1-gf2-short-r5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat1-gf2-short-r5-r2](../../algos/sign/mqom-r2/mqom2-cat1-gf2-short-r5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3816,7 +3854,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat1-gf256-fast-r3-r2"></a>
 ## mqom2-cat1-gf256-fast-r3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat1-gf256-fast-r3-r2](../../algos/sign/mqom-r2/mqom2-cat1-gf256-fast-r3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3824,7 +3862,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat1-gf256-fast-r5-r2"></a>
 ## mqom2-cat1-gf256-fast-r5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat1-gf256-fast-r5-r2](../../algos/sign/mqom-r2/mqom2-cat1-gf256-fast-r5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3832,7 +3870,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat1-gf256-short-r3-r2"></a>
 ## mqom2-cat1-gf256-short-r3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat1-gf256-short-r3-r2](../../algos/sign/mqom-r2/mqom2-cat1-gf256-short-r3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3840,7 +3878,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat1-gf256-short-r5-r2"></a>
 ## mqom2-cat1-gf256-short-r5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat1-gf256-short-r5-r2](../../algos/sign/mqom-r2/mqom2-cat1-gf256-short-r5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3848,7 +3886,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat3-gf2-fast-r3-r2"></a>
 ## mqom2-cat3-gf2-fast-r3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat3-gf2-fast-r3-r2](../../algos/sign/mqom-r2/mqom2-cat3-gf2-fast-r3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3856,7 +3894,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat3-gf2-fast-r5-r2"></a>
 ## mqom2-cat3-gf2-fast-r5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat3-gf2-fast-r5-r2](../../algos/sign/mqom-r2/mqom2-cat3-gf2-fast-r5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3864,7 +3902,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat3-gf2-short-r3-r2"></a>
 ## mqom2-cat3-gf2-short-r3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat3-gf2-short-r3-r2](../../algos/sign/mqom-r2/mqom2-cat3-gf2-short-r3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3872,7 +3910,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat3-gf2-short-r5-r2"></a>
 ## mqom2-cat3-gf2-short-r5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat3-gf2-short-r5-r2](../../algos/sign/mqom-r2/mqom2-cat3-gf2-short-r5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3880,7 +3918,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat3-gf256-fast-r3-r2"></a>
 ## mqom2-cat3-gf256-fast-r3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat3-gf256-fast-r3-r2](../../algos/sign/mqom-r2/mqom2-cat3-gf256-fast-r3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3888,7 +3926,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat3-gf256-fast-r5-r2"></a>
 ## mqom2-cat3-gf256-fast-r5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat3-gf256-fast-r5-r2](../../algos/sign/mqom-r2/mqom2-cat3-gf256-fast-r5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3896,7 +3934,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat3-gf256-short-r3-r2"></a>
 ## mqom2-cat3-gf256-short-r3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat3-gf256-short-r3-r2](../../algos/sign/mqom-r2/mqom2-cat3-gf256-short-r3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3904,7 +3942,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat3-gf256-short-r5-r2"></a>
 ## mqom2-cat3-gf256-short-r5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat3-gf256-short-r5-r2](../../algos/sign/mqom-r2/mqom2-cat3-gf256-short-r5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3912,7 +3950,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat5-gf2-fast-r3-r2"></a>
 ## mqom2-cat5-gf2-fast-r3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat5-gf2-fast-r3-r2](../../algos/sign/mqom-r2/mqom2-cat5-gf2-fast-r3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3920,7 +3958,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat5-gf2-fast-r5-r2"></a>
 ## mqom2-cat5-gf2-fast-r5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat5-gf2-fast-r5-r2](../../algos/sign/mqom-r2/mqom2-cat5-gf2-fast-r5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3928,7 +3966,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat5-gf2-short-r3-r2"></a>
 ## mqom2-cat5-gf2-short-r3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat5-gf2-short-r3-r2](../../algos/sign/mqom-r2/mqom2-cat5-gf2-short-r3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3936,7 +3974,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat5-gf2-short-r5-r2"></a>
 ## mqom2-cat5-gf2-short-r5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat5-gf2-short-r5-r2](../../algos/sign/mqom-r2/mqom2-cat5-gf2-short-r5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3944,7 +3982,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat5-gf256-fast-r3-r2"></a>
 ## mqom2-cat5-gf256-fast-r3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat5-gf256-fast-r3-r2](../../algos/sign/mqom-r2/mqom2-cat5-gf256-fast-r3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3952,7 +3990,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat5-gf256-fast-r5-r2"></a>
 ## mqom2-cat5-gf256-fast-r5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat5-gf256-fast-r5-r2](../../algos/sign/mqom-r2/mqom2-cat5-gf256-fast-r5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3960,7 +3998,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat5-gf256-short-r3-r2"></a>
 ## mqom2-cat5-gf256-short-r3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat5-gf256-short-r3-r2](../../algos/sign/mqom-r2/mqom2-cat5-gf256-short-r3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -3968,7 +4006,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mqom2-cat5-gf256-short-r5-r2"></a>
 ## mqom2-cat5-gf256-short-r5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/mqom-r2/mqom2-cat5-gf256-short-r5-r2](../../algos/sign/mqom-r2/mqom2-cat5-gf256-short-r5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/mqom-submission-round2.zip>
@@ -4528,7 +4566,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="perk-128-fast-3-r2"></a>
 ## perk-128-fast-3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/perk-r2/perk-128-fast-3-r2](../../algos/sign/perk-r2/perk-128-fast-3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/perk-submission-round2.zip>
@@ -4544,7 +4582,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="perk-128-fast-5-r2"></a>
 ## perk-128-fast-5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/perk-r2/perk-128-fast-5-r2](../../algos/sign/perk-r2/perk-128-fast-5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/perk-submission-round2.zip>
@@ -4576,7 +4614,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="perk-192-fast-3-r2"></a>
 ## perk-192-fast-3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/perk-r2/perk-192-fast-3-r2](../../algos/sign/perk-r2/perk-192-fast-3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/perk-submission-round2.zip>
@@ -4592,7 +4630,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="perk-192-fast-5-r2"></a>
 ## perk-192-fast-5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/perk-r2/perk-192-fast-5-r2](../../algos/sign/perk-r2/perk-192-fast-5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/perk-submission-round2.zip>
@@ -4624,7 +4662,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="perk-256-fast-3-r2"></a>
 ## perk-256-fast-3-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/perk-r2/perk-256-fast-3-r2](../../algos/sign/perk-r2/perk-256-fast-3-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/perk-submission-round2.zip>
@@ -4640,7 +4678,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="perk-256-fast-5-r2"></a>
 ## perk-256-fast-5-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/perk-r2/perk-256-fast-5-r2](../../algos/sign/perk-r2/perk-256-fast-5-r2)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/perk-submission-round2.zip>
@@ -5032,10 +5070,11 @@ evidence: self-tested · API: root API · license: 0BSD
 <a id="qruov-1q127l3shake"></a>
 ## qruov-1q127l3shake
 
-evidence: self-tested · API: root API · license: 0BSD
+evidence: KAT verified (NIST KAT) · API: root API · license: 0BSD
 
 - Code: [algos/sign/qruov/qruov-1q127l3shake](../../algos/sign/qruov/qruov-1q127l3shake)
 - Source: <https://github.com/open-quantum-safe/liboqs/tree/7bf154f197696f5bf04be2ea4c576db86bb6a238>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-1q31l10aes"></a>
 ## qruov-1q31l10aes
@@ -5344,199 +5383,223 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="qruov-r2-qruov1q127l3v156m54aes"></a>
 ## qruov-r2-qruov1q127l3v156m54aes
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov1q127l3v156m54aes](../../algos/sign/qruov/qruov-r2-qruov1q127l3v156m54aes)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov1q127l3v156m54shake"></a>
 ## qruov-r2-qruov1q127l3v156m54shake
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov1q127l3v156m54shake](../../algos/sign/qruov/qruov-r2-qruov1q127l3v156m54shake)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov1q31l10v600m70aes"></a>
 ## qruov-r2-qruov1q31l10v600m70aes
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov1q31l10v600m70aes](../../algos/sign/qruov/qruov-r2-qruov1q31l10v600m70aes)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov1q31l10v600m70shake"></a>
 ## qruov-r2-qruov1q31l10v600m70shake
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov1q31l10v600m70shake](../../algos/sign/qruov/qruov-r2-qruov1q31l10v600m70shake)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov1q31l3v165m60aes"></a>
 ## qruov-r2-qruov1q31l3v165m60aes
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov1q31l3v165m60aes](../../algos/sign/qruov/qruov-r2-qruov1q31l3v165m60aes)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov1q31l3v165m60shake"></a>
 ## qruov-r2-qruov1q31l3v165m60shake
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov1q31l3v165m60shake](../../algos/sign/qruov/qruov-r2-qruov1q31l3v165m60shake)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov1q7l10v740m100aes"></a>
 ## qruov-r2-qruov1q7l10v740m100aes
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov1q7l10v740m100aes](../../algos/sign/qruov/qruov-r2-qruov1q7l10v740m100aes)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov1q7l10v740m100shake"></a>
 ## qruov-r2-qruov1q7l10v740m100shake
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov1q7l10v740m100shake](../../algos/sign/qruov/qruov-r2-qruov1q7l10v740m100shake)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov3q127l3v228m78aes"></a>
 ## qruov-r2-qruov3q127l3v228m78aes
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov3q127l3v228m78aes](../../algos/sign/qruov/qruov-r2-qruov3q127l3v228m78aes)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov3q127l3v228m78shake"></a>
 ## qruov-r2-qruov3q127l3v228m78shake
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov3q127l3v228m78shake](../../algos/sign/qruov/qruov-r2-qruov3q127l3v228m78shake)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov3q31l10v890m100aes"></a>
 ## qruov-r2-qruov3q31l10v890m100aes
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov3q31l10v890m100aes](../../algos/sign/qruov/qruov-r2-qruov3q31l10v890m100aes)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov3q31l10v890m100shake"></a>
 ## qruov-r2-qruov3q31l10v890m100shake
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov3q31l10v890m100shake](../../algos/sign/qruov/qruov-r2-qruov3q31l10v890m100shake)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov3q31l3v246m87aes"></a>
 ## qruov-r2-qruov3q31l3v246m87aes
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov3q31l3v246m87aes](../../algos/sign/qruov/qruov-r2-qruov3q31l3v246m87aes)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov3q31l3v246m87shake"></a>
 ## qruov-r2-qruov3q31l3v246m87shake
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov3q31l3v246m87shake](../../algos/sign/qruov/qruov-r2-qruov3q31l3v246m87shake)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov3q7l10v1100m140aes"></a>
 ## qruov-r2-qruov3q7l10v1100m140aes
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov3q7l10v1100m140aes](../../algos/sign/qruov/qruov-r2-qruov3q7l10v1100m140aes)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov3q7l10v1100m140shake"></a>
 ## qruov-r2-qruov3q7l10v1100m140shake
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov3q7l10v1100m140shake](../../algos/sign/qruov/qruov-r2-qruov3q7l10v1100m140shake)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov5q127l3v306m105aes"></a>
 ## qruov-r2-qruov5q127l3v306m105aes
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov5q127l3v306m105aes](../../algos/sign/qruov/qruov-r2-qruov5q127l3v306m105aes)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov5q127l3v306m105shake"></a>
 ## qruov-r2-qruov5q127l3v306m105shake
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov5q127l3v306m105shake](../../algos/sign/qruov/qruov-r2-qruov5q127l3v306m105shake)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov5q31l10v1120m120aes"></a>
 ## qruov-r2-qruov5q31l10v1120m120aes
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov5q31l10v1120m120aes](../../algos/sign/qruov/qruov-r2-qruov5q31l10v1120m120aes)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov5q31l10v1120m120shake"></a>
 ## qruov-r2-qruov5q31l10v1120m120shake
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov5q31l10v1120m120shake](../../algos/sign/qruov/qruov-r2-qruov5q31l10v1120m120shake)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov5q31l3v324m114aes"></a>
 ## qruov-r2-qruov5q31l3v324m114aes
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov5q31l3v324m114aes](../../algos/sign/qruov/qruov-r2-qruov5q31l3v324m114aes)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov5q31l3v324m114shake"></a>
 ## qruov-r2-qruov5q31l3v324m114shake
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov5q31l3v324m114shake](../../algos/sign/qruov/qruov-r2-qruov5q31l3v324m114shake)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov5q7l10v1490m190aes"></a>
 ## qruov-r2-qruov5q7l10v1490m190aes
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov5q7l10v1490m190aes](../../algos/sign/qruov/qruov-r2-qruov5q7l10v1490m190aes)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qruov-r2-qruov5q7l10v1490m190shake"></a>
 ## qruov-r2-qruov5q7l10v1490m190shake
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qruov/qruov-r2-qruov5q7l10v1490m190shake](../../algos/sign/qruov/qruov-r2-qruov5q7l10v1490m190shake)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/qr-uov-submission-round2.zip>
+- Test vectors: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/kat-files/qr-uov-kats-round2.zip>
 
 <a id="qtesla-i-r2"></a>
 ## qtesla-i-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qtesla-r2/qtesla-i-r2](../../algos/sign/qtesla-r2/qtesla-i-r2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/qTESLA-Round2.zip>
@@ -5544,7 +5607,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="qtesla-i-s-r2"></a>
 ## qtesla-i-s-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qtesla-r2/qtesla-i-s-r2](../../algos/sign/qtesla-r2/qtesla-i-s-r2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/qTESLA-Round2.zip>
@@ -5552,7 +5615,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="qtesla-iii-r2"></a>
 ## qtesla-iii-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qtesla-r2/qtesla-iii-r2](../../algos/sign/qtesla-r2/qtesla-iii-r2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/qTESLA-Round2.zip>
@@ -5560,7 +5623,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="qtesla-iii-s-r2"></a>
 ## qtesla-iii-s-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qtesla-r2/qtesla-iii-s-r2](../../algos/sign/qtesla-r2/qtesla-iii-s-r2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/qTESLA-Round2.zip>
@@ -5568,7 +5631,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="qtesla-v-r2"></a>
 ## qtesla-v-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qtesla-r2/qtesla-v-r2](../../algos/sign/qtesla-r2/qtesla-v-r2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/qTESLA-Round2.zip>
@@ -5576,7 +5639,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="qtesla-v-s-r2"></a>
 ## qtesla-v-s-r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/qtesla-r2/qtesla-v-s-r2](../../algos/sign/qtesla-r2/qtesla-v-s-r2)
 - Source: <https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/qTESLA-Round2.zip>
@@ -5648,7 +5711,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="raccoon"></a>
 ## raccoon
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon/raccoon](../../algos/sign/raccoon/raccoon)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip> <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip#sha256=5987c78c646d73d895ed4aac8c452336a9b8cb8d3e145fbbbde313802cb877df>
@@ -5656,7 +5719,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-128-16-r1"></a>
 ## raccoon-128-16-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-128-16-r1](../../algos/sign/raccoon-r1/raccoon-128-16-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5664,7 +5727,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-128-2-r1"></a>
 ## raccoon-128-2-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-128-2-r1](../../algos/sign/raccoon-r1/raccoon-128-2-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5672,7 +5735,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-128-32-r1"></a>
 ## raccoon-128-32-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-128-32-r1](../../algos/sign/raccoon-r1/raccoon-128-32-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5680,7 +5743,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-128-4-r1"></a>
 ## raccoon-128-4-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-128-4-r1](../../algos/sign/raccoon-r1/raccoon-128-4-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5688,7 +5751,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-128-8-r1"></a>
 ## raccoon-128-8-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-128-8-r1](../../algos/sign/raccoon-r1/raccoon-128-8-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5696,7 +5759,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-192-1-r1"></a>
 ## raccoon-192-1-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-192-1-r1](../../algos/sign/raccoon-r1/raccoon-192-1-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5704,7 +5767,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-192-16-r1"></a>
 ## raccoon-192-16-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-192-16-r1](../../algos/sign/raccoon-r1/raccoon-192-16-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5712,7 +5775,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-192-2-r1"></a>
 ## raccoon-192-2-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-192-2-r1](../../algos/sign/raccoon-r1/raccoon-192-2-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5720,7 +5783,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-192-32-r1"></a>
 ## raccoon-192-32-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-192-32-r1](../../algos/sign/raccoon-r1/raccoon-192-32-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5728,7 +5791,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-192-4-r1"></a>
 ## raccoon-192-4-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-192-4-r1](../../algos/sign/raccoon-r1/raccoon-192-4-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5736,7 +5799,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-192-8-r1"></a>
 ## raccoon-192-8-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-192-8-r1](../../algos/sign/raccoon-r1/raccoon-192-8-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5744,7 +5807,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-256-1-r1"></a>
 ## raccoon-256-1-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-256-1-r1](../../algos/sign/raccoon-r1/raccoon-256-1-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5752,7 +5815,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-256-16-r1"></a>
 ## raccoon-256-16-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-256-16-r1](../../algos/sign/raccoon-r1/raccoon-256-16-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5760,7 +5823,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-256-2-r1"></a>
 ## raccoon-256-2-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-256-2-r1](../../algos/sign/raccoon-r1/raccoon-256-2-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5768,7 +5831,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-256-32-r1"></a>
 ## raccoon-256-32-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-256-32-r1](../../algos/sign/raccoon-r1/raccoon-256-32-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5776,7 +5839,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-256-4-r1"></a>
 ## raccoon-256-4-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-256-4-r1](../../algos/sign/raccoon-r1/raccoon-256-4-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -5784,7 +5847,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="raccoon-256-8-r1"></a>
 ## raccoon-256-8-r1
 
-evidence: self-tested · API: root API · license: MIT
+evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 
 - Code: [algos/sign/raccoon-r1/raccoon-256-8-r1](../../algos/sign/raccoon-r1/raccoon-256-8-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/raccoon-submission.zip>
@@ -6179,7 +6242,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ryde1f-r1"></a>
 ## ryde1f-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/ryde-r1/ryde1f-r1](../../algos/sign/ryde-r1/ryde1f-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/ryde-submission.zip>
@@ -6195,7 +6258,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ryde1s-r1"></a>
 ## ryde1s-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/ryde-r1/ryde1s-r1](../../algos/sign/ryde-r1/ryde1s-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/ryde-submission.zip>
@@ -6211,7 +6274,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ryde3f-r1"></a>
 ## ryde3f-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/ryde-r1/ryde3f-r1](../../algos/sign/ryde-r1/ryde3f-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/ryde-submission.zip>
@@ -6227,7 +6290,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ryde3s-r1"></a>
 ## ryde3s-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/ryde-r1/ryde3s-r1](../../algos/sign/ryde-r1/ryde3s-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/ryde-submission.zip>
@@ -6243,7 +6306,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ryde5f-r1"></a>
 ## ryde5f-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/ryde-r1/ryde5f-r1](../../algos/sign/ryde-r1/ryde5f-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/ryde-submission.zip>
@@ -6259,7 +6322,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ryde5s-r1"></a>
 ## ryde5s-r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/ryde-r1/ryde5s-r1](../../algos/sign/ryde-r1/ryde5s-r1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/ryde-submission.zip>
@@ -6784,7 +6847,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sphincs-a-sha2-128f"></a>
 ## sphincs-a-sha2-128f
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sphincs-alpha/sphincs-a-sha2-128f](../../algos/sign/sphincs-alpha/sphincs-a-sha2-128f)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip>
@@ -6792,7 +6855,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sphincs-a-sha2-128s"></a>
 ## sphincs-a-sha2-128s
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sphincs-alpha/sphincs-a-sha2-128s](../../algos/sign/sphincs-alpha/sphincs-a-sha2-128s)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip>
@@ -6800,7 +6863,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sphincs-a-sha2-192f"></a>
 ## sphincs-a-sha2-192f
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sphincs-alpha/sphincs-a-sha2-192f](../../algos/sign/sphincs-alpha/sphincs-a-sha2-192f)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip>
@@ -6808,7 +6871,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sphincs-a-sha2-192s"></a>
 ## sphincs-a-sha2-192s
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sphincs-alpha/sphincs-a-sha2-192s](../../algos/sign/sphincs-alpha/sphincs-a-sha2-192s)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip>
@@ -6816,7 +6879,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sphincs-a-sha2-256f"></a>
 ## sphincs-a-sha2-256f
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sphincs-alpha/sphincs-a-sha2-256f](../../algos/sign/sphincs-alpha/sphincs-a-sha2-256f)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip>
@@ -6824,7 +6887,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sphincs-a-sha2-256s"></a>
 ## sphincs-a-sha2-256s
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sphincs-alpha/sphincs-a-sha2-256s](../../algos/sign/sphincs-alpha/sphincs-a-sha2-256s)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip>
@@ -6832,7 +6895,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sphincs-a-shake-128f"></a>
 ## sphincs-a-shake-128f
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sphincs-alpha/sphincs-a-shake-128f](../../algos/sign/sphincs-alpha/sphincs-a-shake-128f)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip>
@@ -6840,7 +6903,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sphincs-a-shake-128s"></a>
 ## sphincs-a-shake-128s
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sphincs-alpha/sphincs-a-shake-128s](../../algos/sign/sphincs-alpha/sphincs-a-shake-128s)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip>
@@ -6848,7 +6911,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sphincs-a-shake-192f"></a>
 ## sphincs-a-shake-192f
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sphincs-alpha/sphincs-a-shake-192f](../../algos/sign/sphincs-alpha/sphincs-a-shake-192f)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip>
@@ -6856,7 +6919,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sphincs-a-shake-192s"></a>
 ## sphincs-a-shake-192s
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sphincs-alpha/sphincs-a-shake-192s](../../algos/sign/sphincs-alpha/sphincs-a-shake-192s)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip>
@@ -6864,7 +6927,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sphincs-a-shake-256f"></a>
 ## sphincs-a-shake-256f
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sphincs-alpha/sphincs-a-shake-256f](../../algos/sign/sphincs-alpha/sphincs-a-shake-256f)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip>
@@ -6872,7 +6935,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sphincs-a-shake-256s"></a>
 ## sphincs-a-shake-256s
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sphincs-alpha/sphincs-a-shake-256s](../../algos/sign/sphincs-alpha/sphincs-a-shake-256s)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/SPHINCS-ALPHA-submission.zip>
@@ -7168,50 +7231,56 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="sphincs-shake-128f-simple"></a>
 ## sphincs-shake-128f-simple
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/sign/sphincs-plus/sphincs-shake-128f-simple](../../algos/sign/sphincs-plus/sphincs-shake-128f-simple)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/SPHINCS-Round3.zip>
 
 <a id="sphincs-shake-128s-simple"></a>
 ## sphincs-shake-128s-simple
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/sign/sphincs-plus/sphincs-shake-128s-simple](../../algos/sign/sphincs-plus/sphincs-shake-128s-simple)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/SPHINCS-Round3.zip>
 
 <a id="sphincs-shake-192f-simple"></a>
 ## sphincs-shake-192f-simple
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/sign/sphincs-plus/sphincs-shake-192f-simple](../../algos/sign/sphincs-plus/sphincs-shake-192f-simple)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/SPHINCS-Round3.zip>
 
 <a id="sphincs-shake-192s-simple"></a>
 ## sphincs-shake-192s-simple
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/sign/sphincs-plus/sphincs-shake-192s-simple](../../algos/sign/sphincs-plus/sphincs-shake-192s-simple)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/SPHINCS-Round3.zip>
 
 <a id="sphincs-shake-256f-simple"></a>
 ## sphincs-shake-256f-simple
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/sign/sphincs-plus/sphincs-shake-256f-simple](../../algos/sign/sphincs-plus/sphincs-shake-256f-simple)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/SPHINCS-Round3.zip>
 
 <a id="sphincs-shake-256s-simple"></a>
 ## sphincs-shake-256s-simple
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0
 
 - Code: [algos/sign/sphincs-plus/sphincs-shake-256s-simple](../../algos/sign/sphincs-plus/sphincs-shake-256s-simple)
 - Source: <https://github.com/PQClean/PQClean/tree/0586a824fc0d49df0b6b6e9179d8d15d06d0974f>
+- Test vectors: <https://csrc.nist.gov/CSRC/media/Projects/post-quantum-cryptography/documents/round-3/submissions/SPHINCS-Round3.zip>
 
 <a id="sphincs-shake256-128f-r1"></a>
 ## sphincs-shake256-128f-r1
@@ -7656,7 +7725,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sqisign-lvl1"></a>
 ## sqisign-lvl1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sqisign/sqisign-lvl1](../../algos/sign/sqisign/sqisign-lvl1)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/sqisign-submission-round2.zip>
@@ -7664,7 +7733,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sqisign-lvl3"></a>
 ## sqisign-lvl3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sqisign/sqisign-lvl3](../../algos/sign/sqisign/sqisign-lvl3)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/sqisign-submission-round2.zip>
@@ -7672,7 +7741,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sqisign-lvl5"></a>
 ## sqisign-lvl5
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/sqisign/sqisign-lvl5](../../algos/sign/sqisign/sqisign-lvl5)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/sqisign-submission-round2.zip>
@@ -7912,7 +7981,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="xifrat1-sign-i"></a>
 ## xifrat1-sign-i
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 
 - Code: [algos/sign/xifrat1-sign-i/xifrat1-sign-i](../../algos/sign/xifrat1-sign-i/xifrat1-sign-i)
 - Source: <https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/Xifrat-submission.zip>

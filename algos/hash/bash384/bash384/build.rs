@@ -25,7 +25,15 @@ fn base() -> cc::Build {
 
     // Force-included preamble: scheme macros upstream's own build passes on the command line, plus (MSVC only) a no-op
     // `__attribute__` (GNU annotations carry no semantics for the portable C; cl.exe cannot take a function-like macro with /D).
-    let mut pre = String::from("");
+    // bee2's defs.h sets OCTET_ORDER; this SUPERCOP copy has no defs.h, so `#if (OCTET_ORDER == BIG_ENDIAN)` read 0 == 0 and
+    // byte-swapped every state word on little-endian targets (output did not match STB 34.101.77 Appendix A.3). The
+    // target's byte order is set here; the C code is unchanged.
+    let mut pre = String::from("#ifndef BIG_ENDIAN\n#define BIG_ENDIAN 4321\n#endif\n");
+    if std::env::var("CARGO_CFG_TARGET_ENDIAN").as_deref() == Ok("big") {
+        pre.push_str("#define OCTET_ORDER BIG_ENDIAN\n");
+    } else {
+        pre.push_str("#define OCTET_ORDER 1234\n");
+    }
     let msvc = b.get_compiler().is_like_msvc();
     if msvc {
         pre.push_str("#define __attribute__(x)\n");

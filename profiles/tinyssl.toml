@@ -1,0 +1,36 @@
+# TinySSL (Tiny Super Secure Layer): one best algorithm per role, small enough to audit in full.
+# Same rule as profiles/commonssl.toml (owner decision 2026-12-14), at the strict level only:
+# NIST category 5 everywhere, authenticated encryption only, no classical public-key algorithm on its own
+# (only inside a hybrid). Checked by tools/profile_check.py against docs/evidence.json: every `core` id must
+# exist, be tier safe/standard and have evidence "kat" (rng ids are exempt from kat, they are covered by
+# health tests). `pending` ids may join only after they pass the same gate; nothing else joins before 1.0
+# without the owner's approval. Ids are never renamed or removed within a major version.
+name = "tinyssl"
+version = 2
+level = "strict"
+
+[core]
+hash     = ["sha512", "sha3-512"]
+xof      = ["shake256"]
+mac      = ["hmac-sha512"]
+kdf      = ["hkdf-sha256"]
+password = ["argon2id"]
+aead     = ["xchacha20-poly1305", "aes-256-gcm"]
+kem      = ["ml-kem-1024"]
+# ML-DSA for speed; SLH-DSA as the hash-only fallback that does not depend on lattices
+sign     = ["ml-dsa-87", "slh-dsa-shake-256s"]
+rng      = ["os-entropy", "hmac-drbg-sha256"]
+encoding = ["base64url", "base16"]
+
+[pending]
+# hybrids: classical + post-quantum, secure while either half holds; import, never hand-written
+hybrid_kem  = ["secp384r1-mlkem1024"]
+hybrid_sign = ["composite-sig-mldsa87-ed448-shake256"]
+
+[defaults]
+# what TinySSL's easy API uses when no algorithm is named
+aead = "xchacha20-poly1305"
+sign = "ml-dsa-87"
+kem = "ml-kem-1024"
+password = "argon2id"
+hash = "sha3-512"

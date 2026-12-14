@@ -23,3 +23,12 @@ file: upstream/src/common/symmetric.c
 count: 1
 find: void prng_get_bytes(uint8_t *output, uint32_t outlen) {
 replace: void nextssl_unused_prng_get_bytes(uint8_t *output, uint32_t outlen) {
+patch: hqc-bitmask-64bit
+why: parameters.h builds the mask of the last vector word with `1UL << (a % size)` and size 64. `unsigned long` is
+why: 32 bits on Windows (LLP64), so a shift of 32 or more is undefined there; HQC-256 (n % 64 = 37) then masks the
+why: wrong bits and its NIST KAT does not decapsulate (found by replaying the published KAT on Windows). `1ULL` is
+why: 64 bits on every target; on LP64 targets nothing changes.
+file: upstream/src/ref/hqc-3/parameters.h
+count: 1
+find: ((1UL << (a % size)) - 1)
+replace: ((1ULL << (a % size)) - 1)

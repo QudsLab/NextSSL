@@ -1,5 +1,19 @@
 {
- "algorithm": "ecdsa-sect571k1-sha512",
- "vectors": [],
- "note": "NIST CAVP ECDSA vectors not fetched yet"
+  "algorithm": "ecdsa-sect571k1-sha512",
+  "replay": "registry",
+  "source": "RFC 6979 appendix A.2 (NIST K-571, SHA-512, messages \"sample\" and \"test\"; deterministic signatures, verified)",
+  "vectors": [
+    {
+      "id": "sha-512-sample",
+      "pk_hex": "0406cfb0df7541cdd4c41ef319ea88e849efc8605d97779148082ec991c463ed32319596f9fdf4779c17caf20efd9beb57e9f4ed55bfc52a2fa15ca23bc62b7bf019db59793dd7731801cfc91102f7759a561bd8d5b51aaaeec7f40e659d67870361990d6de29f6b4f7e18ae13bde5ea5c1f77b23d676f44050c9dbfccdd7b3756328dda059779aae8446fc5158a75c227",
+      "msg_hex": "73616d706c65",
+      "sig_hex": "0086c9e048eadd7d3d2908501086f3af449a01af6beb2026dc381b39530bcddbe8e854251cbd5c31e6976553813c11213e4761cb8ca2e5352240ad9fb9c635d55fab13ae42e4ee4f009fee0a68f322b380217fcf6abff15d78c432bd8dd82e18b6ba877c01c860e24410f5150a44f979920147826219766ecb4e2e11a151b6a15bb8e2e825ac95bcca228d8a1c9d3568"
+    },
+    {
+      "id": "sha-512-test",
+      "pk_hex": "0406cfb0df7541cdd4c41ef319ea88e849efc8605d97779148082ec991c463ed32319596f9fdf4779c17caf20efd9beb57e9f4ed55bfc52a2fa15ca23bc62b7bf019db59793dd7731801cfc91102f7759a561bd8d5b51aaaeec7f40e659d67870361990d6de29f6b4f7e18ae13bde5ea5c1f77b23d676f44050c9dbfccdd7b3756328dda059779aae8446fc5158a75c227",
+      "msg_hex": "74657374",
+      "sig_hex": "00f1e50353a39ea64cdf23081d6bb4b2a91dd73e99d3dd5a1aa1c49b4f6e34a665ead24fd530b9103d522609a395af3ef174c85206f67ef84835ed1632e0f6bab718ea90df9e2da000b385004d7596625028e3fde72282de4edc5b4ce33c1127f21cc37527c90b7307ae7d09281b840aebcecaa711b00718103ddb32b3e9f6a9fbc6af23e224a73b9435f619d9c62527"
+    }
+  ]
 }

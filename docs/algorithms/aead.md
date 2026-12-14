@@ -40,7 +40,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="acorn128v2"></a>
 ## acorn128v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/acorn128v2/acorn128v2](../../algos/aead/acorn128v2/acorn128v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -48,7 +48,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="acorn128v3"></a>
 ## acorn128v3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/acorn128v3/acorn128v3](../../algos/aead/acorn128v3/acorn128v3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -56,7 +56,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aeadaes128ocbtaglen128v1"></a>
 ## aeadaes128ocbtaglen128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aeadaes128ocbtaglen128v1/aeadaes128ocbtaglen128v1](../../algos/aead/aeadaes128ocbtaglen128v1/aeadaes128ocbtaglen128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -64,7 +64,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aeadaes128ocbtaglen64v1"></a>
 ## aeadaes128ocbtaglen64v1
 
-evidence: self-tested · API: root API · license: Unlicense · standards: RFC 7253
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: Unlicense · standards: RFC 7253
 
 - Code: [algos/aead/ocb/aeadaes128ocbtaglen64v1](../../algos/aead/ocb/aeadaes128ocbtaglen64v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <http://www.cs.ucdavis.edu/~rogaway/ocb/grant.htm>
@@ -84,7 +84,7 @@ evidence: KAT verified (RFC test vectors) · API: root API · license: Unlicense
 <a id="aeadaes192ocbtaglen64v1"></a>
 ## aeadaes192ocbtaglen64v1
 
-evidence: self-tested · API: root API · license: Unlicense · standards: RFC 7253
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: Unlicense · standards: RFC 7253
 
 - Code: [algos/aead/ocb/aeadaes192ocbtaglen64v1](../../algos/aead/ocb/aeadaes192ocbtaglen64v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <http://www.cs.ucdavis.edu/~rogaway/ocb/grant.htm>
@@ -94,7 +94,7 @@ evidence: self-tested · API: root API · license: Unlicense · standards: RFC 7
 <a id="aeadaes192ocbtaglen96v1"></a>
 ## aeadaes192ocbtaglen96v1
 
-evidence: self-tested · API: root API · license: Unlicense · standards: RFC 7253
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: Unlicense · standards: RFC 7253
 
 - Code: [algos/aead/ocb/aeadaes192ocbtaglen96v1](../../algos/aead/ocb/aeadaes192ocbtaglen96v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <http://www.cs.ucdavis.edu/~rogaway/ocb/grant.htm>
@@ -104,7 +104,7 @@ evidence: self-tested · API: root API · license: Unlicense · standards: RFC 7
 <a id="aeadaes256ocbtaglen128v1"></a>
 ## aeadaes256ocbtaglen128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aeadaes256ocbtaglen128v1/aeadaes256ocbtaglen128v1](../../algos/aead/aeadaes256ocbtaglen128v1/aeadaes256ocbtaglen128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -112,7 +112,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aeadaes256ocbtaglen64v1"></a>
 ## aeadaes256ocbtaglen64v1
 
-evidence: self-tested · API: root API · license: Unlicense · standards: RFC 7253
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: Unlicense · standards: RFC 7253
 
 - Code: [algos/aead/ocb/aeadaes256ocbtaglen64v1](../../algos/aead/ocb/aeadaes256ocbtaglen64v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <http://www.cs.ucdavis.edu/~rogaway/ocb/grant.htm>
@@ -122,7 +122,7 @@ evidence: self-tested · API: root API · license: Unlicense · standards: RFC 7
 <a id="aeadaes256ocbtaglen96v1"></a>
 ## aeadaes256ocbtaglen96v1
 
-evidence: self-tested · API: root API · license: Unlicense · standards: RFC 7253
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: Unlicense · standards: RFC 7253
 
 - Code: [algos/aead/ocb/aeadaes256ocbtaglen96v1](../../algos/aead/ocb/aeadaes256ocbtaglen96v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <http://www.cs.ucdavis.edu/~rogaway/ocb/grant.htm>
@@ -132,7 +132,7 @@ evidence: self-tested · API: root API · license: Unlicense · standards: RFC 7
 <a id="aegis128"></a>
 ## aegis128
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aegis/aegis128](../../algos/aead/aegis/aegis128)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -150,7 +150,7 @@ evidence: KAT verified (competition KAT (authors' package)) · API: safe API · 
 <a id="aegis128x2"></a>
 ## aegis128x2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aegis128x2/aegis128x2](../../algos/aead/aegis128x2/aegis128x2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -178,7 +178,7 @@ evidence: KAT verified (competition KAT (authors' package)) · API: safe API · 
 <a id="aegis256x2"></a>
 ## aegis256x2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aegis256x2/aegis256x2](../../algos/aead/aegis256x2/aegis256x2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -398,7 +398,7 @@ evidence: KAT verified (Wycheproof) · API: safe API · license: Apache-2.0 OR M
 <a id="aes128avalanchev1"></a>
 ## aes128avalanchev1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/avalanche/aes128avalanchev1](../../algos/aead/avalanche/aes128avalanchev1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -406,7 +406,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128cpfbv1"></a>
 ## aes128cpfbv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128cpfb/aes128cpfbv1](../../algos/aead/aes128cpfb/aes128cpfbv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -414,7 +414,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128marble4rv1"></a>
 ## aes128marble4rv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128marble4r/aes128marble4rv1](../../algos/aead/aes128marble4r/aes128marble4rv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -422,7 +422,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128n12clocv1"></a>
 ## aes128n12clocv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128n12cloc/aes128n12clocv1](../../algos/aead/aes128n12cloc/aes128n12clocv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -430,7 +430,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128n12silcv1"></a>
 ## aes128n12silcv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128n12silc/aes128n12silcv1](../../algos/aead/aes128n12silc/aes128n12silcv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -438,7 +438,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128n12t8clocv2"></a>
 ## aes128n12t8clocv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128n12t8clocv2/aes128n12t8clocv2](../../algos/aead/aes128n12t8clocv2/aes128n12t8clocv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -446,7 +446,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128n12t8clocv3"></a>
 ## aes128n12t8clocv3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128n12t8cloc/aes128n12t8clocv3](../../algos/aead/aes128n12t8cloc/aes128n12t8clocv3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -454,7 +454,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128n12t8silcv2"></a>
 ## aes128n12t8silcv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128n12t8silcv2/aes128n12t8silcv2](../../algos/aead/aes128n12t8silcv2/aes128n12t8silcv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -462,7 +462,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128n12t8silcv3"></a>
 ## aes128n12t8silcv3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128n12t8silc/aes128n12t8silcv3](../../algos/aead/aes128n12t8silc/aes128n12t8silcv3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -470,7 +470,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128n8clocv1"></a>
 ## aes128n8clocv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128n8cloc/aes128n8clocv1](../../algos/aead/aes128n8cloc/aes128n8clocv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -478,7 +478,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128n8silcv1"></a>
 ## aes128n8silcv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128n8silc/aes128n8silcv1](../../algos/aead/aes128n8silc/aes128n8silcv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -486,7 +486,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128n8t8clocv2"></a>
 ## aes128n8t8clocv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128n8t8cloc/aes128n8t8clocv2](../../algos/aead/aes128n8t8cloc/aes128n8t8clocv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -494,7 +494,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128n8t8silcv2"></a>
 ## aes128n8t8silcv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128n8t8silc/aes128n8t8silcv2](../../algos/aead/aes128n8t8silc/aes128n8t8silcv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -502,7 +502,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128otrcv3"></a>
 ## aes128otrcv3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128otrc/aes128otrcv3](../../algos/aead/aes128otrc/aes128otrcv3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -510,7 +510,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128otrpv1"></a>
 ## aes128otrpv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128otrpv1/aes128otrpv1](../../algos/aead/aes128otrpv1/aes128otrpv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -518,7 +518,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128otrpv2"></a>
 ## aes128otrpv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128otrpv2/aes128otrpv2](../../algos/aead/aes128otrpv2/aes128otrpv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -526,7 +526,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128otrpv3"></a>
 ## aes128otrpv3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128otrp/aes128otrpv3](../../algos/aead/aes128otrp/aes128otrpv3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -534,7 +534,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128otrsv1"></a>
 ## aes128otrsv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128otrsv1/aes128otrsv1](../../algos/aead/aes128otrsv1/aes128otrsv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -542,7 +542,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128otrsv2"></a>
 ## aes128otrsv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128otrsv2/aes128otrsv2](../../algos/aead/aes128otrsv2/aes128otrsv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -550,7 +550,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128otrsv3"></a>
 ## aes128otrsv3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128otrs/aes128otrsv3](../../algos/aead/aes128otrs/aes128otrsv3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -558,7 +558,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128poetv1aes128"></a>
 ## aes128poetv1aes128
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128poetv1aes128/aes128poetv1aes128](../../algos/aead/aes128poetv1aes128/aes128poetv1aes128)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -566,7 +566,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128poetv1aes4"></a>
 ## aes128poetv1aes4
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128poetv1aes4/aes128poetv1aes4](../../algos/aead/aes128poetv1aes4/aes128poetv1aes4)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -574,7 +574,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128poetv2aes128ni"></a>
 ## aes128poetv2aes128ni
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128poetv2aes128ni/aes128poetv2aes128ni](../../algos/aead/aes128poetv2aes128ni/aes128poetv2aes128ni)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -582,7 +582,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes128poetv2aes4ni"></a>
 ## aes128poetv2aes4ni
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes128poetv2aes4ni/aes128poetv2aes4ni](../../algos/aead/aes128poetv2aes4ni/aes128poetv2aes4ni)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -590,7 +590,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes192avalanchev1"></a>
 ## aes192avalanchev1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/avalanche/aes192avalanchev1](../../algos/aead/avalanche/aes192avalanchev1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -598,7 +598,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes256avalanchev1"></a>
 ## aes256avalanchev1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/avalanche/aes256avalanchev1](../../algos/aead/avalanche/aes256avalanchev1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -606,7 +606,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes256cpfbv1"></a>
 ## aes256cpfbv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes256cpfb/aes256cpfbv1](../../algos/aead/aes256cpfb/aes256cpfbv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -614,7 +614,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes256otrcv3"></a>
 ## aes256otrcv3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes256otrc/aes256otrcv3](../../algos/aead/aes256otrc/aes256otrcv3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -622,7 +622,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes256otrpv1"></a>
 ## aes256otrpv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes256otrpv1/aes256otrpv1](../../algos/aead/aes256otrpv1/aes256otrpv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -630,7 +630,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes256otrpv2"></a>
 ## aes256otrpv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes256otrpv2/aes256otrpv2](../../algos/aead/aes256otrpv2/aes256otrpv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -638,7 +638,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes256otrpv3"></a>
 ## aes256otrpv3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes256otrp/aes256otrpv3](../../algos/aead/aes256otrp/aes256otrpv3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -646,7 +646,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes256otrsv1"></a>
 ## aes256otrsv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes256otrsv1/aes256otrsv1](../../algos/aead/aes256otrsv1/aes256otrsv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -654,7 +654,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes256otrsv2"></a>
 ## aes256otrsv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes256otrsv2/aes256otrsv2](../../algos/aead/aes256otrsv2/aes256otrsv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -662,7 +662,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aes256otrsv3"></a>
 ## aes256otrsv3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aes256otrs/aes256otrsv3](../../algos/aead/aes256otrs/aes256otrsv3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -670,7 +670,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aescopav2"></a>
 ## aescopav2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aescopav2/aescopav2](../../algos/aead/aescopav2/aescopav2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -678,7 +678,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aesjambuv1"></a>
 ## aesjambuv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aesjambuv1/aesjambuv1](../../algos/aead/aesjambuv1/aesjambuv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -694,7 +694,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aezv1"></a>
 ## aezv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aezv1/aezv1](../../algos/aead/aezv1/aezv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -702,7 +702,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aezv3"></a>
 ## aezv3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aezv3/aezv3](../../algos/aead/aezv3/aezv3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -710,7 +710,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aezv4"></a>
 ## aezv4
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aezv4/aezv4](../../algos/aead/aezv4/aezv4)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -718,7 +718,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="aezv5"></a>
 ## aezv5
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/aezv5/aezv5](../../algos/aead/aezv5/aezv5)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -736,7 +736,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: MIT OR Apache-2.0
 <a id="artemia128v1"></a>
 ## artemia128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/artemia/artemia128v1](../../algos/aead/artemia/artemia128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -744,7 +744,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="artemia128v12"></a>
 ## artemia128v12
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/artemia/artemia128v12](../../algos/aead/artemia/artemia128v12)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -752,7 +752,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="artemia256v1"></a>
 ## artemia256v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/artemia/artemia256v1](../../algos/aead/artemia/artemia256v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -760,7 +760,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="artemia256v12"></a>
 ## artemia256v12
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/artemia/artemia256v12](../../algos/aead/artemia/artemia256v12)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -793,7 +793,7 @@ evidence: KAT verified (NIST KAT) · API: root API · security: research · lice
 <a id="ascon128abi32v12"></a>
 ## ascon128abi32v12
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ascon128abi32/ascon128abi32v12](../../algos/aead/ascon128abi32/ascon128abi32v12)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -801,7 +801,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ascon128av11"></a>
 ## ascon128av11
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ascon128av11/ascon128av11](../../algos/aead/ascon128av11/ascon128av11)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -809,7 +809,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ascon128av12"></a>
 ## ascon128av12
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ascon128a/ascon128av12](../../algos/aead/ascon128a/ascon128av12)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -817,7 +817,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ascon128bi32v12"></a>
 ## ascon128bi32v12
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ascon128bi32/ascon128bi32v12](../../algos/aead/ascon128bi32/ascon128bi32v12)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -825,7 +825,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ascon128v1"></a>
 ## ascon128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ascon128v1/ascon128v1](../../algos/aead/ascon128v1/ascon128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -833,7 +833,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ascon128v11"></a>
 ## ascon128v11
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ascon128v11/ascon128v11](../../algos/aead/ascon128v11/ascon128v11)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -841,7 +841,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ascon128v12"></a>
 ## ascon128v12
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ascon128/ascon128v12](../../algos/aead/ascon128/ascon128v12)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -857,7 +857,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="ascon96v1"></a>
 ## ascon96v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ascon96/ascon96v1](../../algos/aead/ascon96/ascon96v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -926,7 +926,7 @@ evidence: KAT verified (RFC test vectors) · API: safe API · license: Apache-2.
 <a id="cba1"></a>
 ## cba1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cba/cba1](../../algos/aead/cba/cba1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -934,7 +934,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cba10"></a>
 ## cba10
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cba/cba10](../../algos/aead/cba/cba10)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -942,7 +942,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cba2"></a>
 ## cba2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cba/cba2](../../algos/aead/cba/cba2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -950,7 +950,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cba3"></a>
 ## cba3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cba/cba3](../../algos/aead/cba/cba3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -958,7 +958,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cba4"></a>
 ## cba4
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cba/cba4](../../algos/aead/cba/cba4)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -966,7 +966,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cba5"></a>
 ## cba5
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cba/cba5](../../algos/aead/cba/cba5)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -974,7 +974,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cba6"></a>
 ## cba6
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cba/cba6](../../algos/aead/cba/cba6)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -982,7 +982,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cba7"></a>
 ## cba7
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cba/cba7](../../algos/aead/cba/cba7)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -990,7 +990,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cba8"></a>
 ## cba8
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cba/cba8](../../algos/aead/cba/cba8)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -998,7 +998,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cba9"></a>
 ## cba9
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cba/cba9](../../algos/aead/cba/cba9)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1017,7 +1017,7 @@ evidence: KAT verified (Wycheproof) · API: safe API · license: Apache-2.0 OR M
 <a id="cilipadi128v1extrahot"></a>
 ## cilipadi128v1extrahot
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cilipadi128v1extrahot/cilipadi128v1extrahot](../../algos/aead/cilipadi128v1extrahot/cilipadi128v1extrahot)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1025,7 +1025,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cilipadi128v1hot"></a>
 ## cilipadi128v1hot
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cilipadi128v1hot/cilipadi128v1hot](../../algos/aead/cilipadi128v1hot/cilipadi128v1hot)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1033,7 +1033,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cilipadi128v1medium"></a>
 ## cilipadi128v1medium
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cilipadi128v1medium/cilipadi128v1medium](../../algos/aead/cilipadi128v1medium/cilipadi128v1medium)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1041,7 +1041,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cilipadi128v1mild"></a>
 ## cilipadi128v1mild
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cilipadi128v1mild/cilipadi128v1mild](../../algos/aead/cilipadi128v1mild/cilipadi128v1mild)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1049,7 +1049,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="clae128v1"></a>
 ## clae128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/clae128/clae128v1](../../algos/aead/clae128/clae128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1065,7 +1065,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="clx128"></a>
 ## clx128
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/clx128/clx128](../../algos/aead/clx128/clx128)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1073,7 +1073,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="clx128h"></a>
 ## clx128h
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/clx128h/clx128h](../../algos/aead/clx128h/clx128h)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1081,7 +1081,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="clx128q"></a>
 ## clx128q
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/clx128q/clx128q](../../algos/aead/clx128q/clx128q)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1089,7 +1089,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="clx192h"></a>
 ## clx192h
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/clx192h/clx192h](../../algos/aead/clx192h/clx192h)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1097,7 +1097,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="clx192q"></a>
 ## clx192q
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/clx192q/clx192q](../../algos/aead/clx192q/clx192q)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1105,7 +1105,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="clx256h"></a>
 ## clx256h
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/clx256h/clx256h](../../algos/aead/clx256h/clx256h)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1113,7 +1113,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="clx256q"></a>
 ## clx256q
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/clx256q/clx256q](../../algos/aead/clx256q/clx256q)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1121,7 +1121,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cmcc22v1"></a>
 ## cmcc22v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cmcc22v1/cmcc22v1](../../algos/aead/cmcc22v1/cmcc22v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1129,7 +1129,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cmcc24v1"></a>
 ## cmcc24v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cmcc24v1/cmcc24v1](../../algos/aead/cmcc24v1/cmcc24v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1137,7 +1137,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cmcc42v1"></a>
 ## cmcc42v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cmcc42v1/cmcc42v1](../../algos/aead/cmcc42v1/cmcc42v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1145,7 +1145,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cmcc44v1"></a>
 ## cmcc44v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cmcc44v1/cmcc44v1](../../algos/aead/cmcc44v1/cmcc44v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1153,7 +1153,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="cmcc84v1"></a>
 ## cmcc84v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/cmcc84v1/cmcc84v1](../../algos/aead/cmcc84v1/cmcc84v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1161,7 +1161,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="colm0v1"></a>
 ## colm0v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/colm0v1/colm0v1](../../algos/aead/colm0v1/colm0v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1169,7 +1169,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="colm127v1"></a>
 ## colm127v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/colm127v1/colm127v1](../../algos/aead/colm127v1/colm127v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1201,7 +1201,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="comet128aesv1"></a>
 ## comet128aesv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/comet128aes/comet128aesv1](../../algos/aead/comet128aes/comet128aesv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1249,7 +1249,7 @@ evidence: self-tested · API: root API · license: LicenseRef-GPL-unspecified
 <a id="deoxyseq128128v1"></a>
 ## deoxyseq128128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/deoxyseq128128v1/deoxyseq128128v1](../../algos/aead/deoxyseq128128v1/deoxyseq128128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1257,7 +1257,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="deoxyseq128128v13"></a>
 ## deoxyseq128128v13
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/deoxyseq128128/deoxyseq128128v13](../../algos/aead/deoxyseq128128/deoxyseq128128v13)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1265,7 +1265,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="deoxyseq256128v1"></a>
 ## deoxyseq256128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/deoxyseq256128v1/deoxyseq256128v1](../../algos/aead/deoxyseq256128v1/deoxyseq256128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1273,7 +1273,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="deoxyseq256128v13"></a>
 ## deoxyseq256128v13
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/deoxyseq256128/deoxyseq256128v13](../../algos/aead/deoxyseq256128/deoxyseq256128v13)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1281,7 +1281,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="deoxysi128v141"></a>
 ## deoxysi128v141
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/deoxysi128/deoxysi128v141](../../algos/aead/deoxysi128/deoxysi128v141)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1289,7 +1289,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="deoxysi256v141"></a>
 ## deoxysi256v141
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/deoxysi256/deoxysi256v141](../../algos/aead/deoxysi256/deoxysi256v141)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1297,7 +1297,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="deoxysii128v141"></a>
 ## deoxysii128v141
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/deoxysii128/deoxysii128v141](../../algos/aead/deoxysii128/deoxysii128v141)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1305,7 +1305,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="deoxysii256v141"></a>
 ## deoxysii256v141
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/deoxysii256v141/deoxysii256v141](../../algos/aead/deoxysii256v141/deoxysii256v141)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1313,7 +1313,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="deoxysneq128128v1"></a>
 ## deoxysneq128128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/deoxysneq128128v1/deoxysneq128128v1](../../algos/aead/deoxysneq128128v1/deoxysneq128128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1321,7 +1321,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="deoxysneq128128v13"></a>
 ## deoxysneq128128v13
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/deoxysneq128128/deoxysneq128128v13](../../algos/aead/deoxysneq128128/deoxysneq128128v13)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1329,7 +1329,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="deoxysneq256128v1"></a>
 ## deoxysneq256128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/deoxysneq256128v1/deoxysneq256128v1](../../algos/aead/deoxysneq256128v1/deoxysneq256128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1337,7 +1337,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="deoxysneq256128v13"></a>
 ## deoxysneq256128v13
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/deoxysneq256128/deoxysneq256128v13](../../algos/aead/deoxysneq256128/deoxysneq256128v13)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1395,7 +1395,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="drygascon128k16"></a>
 ## drygascon128k16
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/drygascon128k16/drygascon128k16](../../algos/aead/drygascon128k16/drygascon128k16)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1403,7 +1403,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="drygascon256k32"></a>
 ## drygascon256k32
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/drygascon256k32/drygascon256k32](../../algos/aead/drygascon256k32/drygascon256k32)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1445,7 +1445,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elephant160v2"></a>
 ## elephant160v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elephant160/elephant160v2](../../algos/aead/elephant160/elephant160v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1461,7 +1461,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elephant176v2"></a>
 ## elephant176v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elephant176/elephant176v2](../../algos/aead/elephant176/elephant176v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1477,7 +1477,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elephant200v2"></a>
 ## elephant200v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elephant200/elephant200v2](../../algos/aead/elephant200/elephant200v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1485,7 +1485,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd1000v1"></a>
 ## elmd1000v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd1000v1](../../algos/aead/elmd/elmd1000v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1493,7 +1493,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd1000v2"></a>
 ## elmd1000v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd1000v2](../../algos/aead/elmd/elmd1000v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1501,7 +1501,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd1001v1"></a>
 ## elmd1001v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd1001v1](../../algos/aead/elmd/elmd1001v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1509,7 +1509,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd1001v2"></a>
 ## elmd1001v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd1001v2](../../algos/aead/elmd/elmd1001v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1517,7 +1517,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd101270v1"></a>
 ## elmd101270v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd101270v1](../../algos/aead/elmd/elmd101270v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1525,7 +1525,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd101270v2"></a>
 ## elmd101270v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd101270v2](../../algos/aead/elmd/elmd101270v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1533,7 +1533,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd101271v1"></a>
 ## elmd101271v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd101271v1](../../algos/aead/elmd/elmd101271v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1541,7 +1541,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd101271v2"></a>
 ## elmd101271v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd101271v2](../../algos/aead/elmd/elmd101271v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1549,7 +1549,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd500v1"></a>
 ## elmd500v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd500v1](../../algos/aead/elmd/elmd500v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1557,7 +1557,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd501v1"></a>
 ## elmd501v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd501v1](../../algos/aead/elmd/elmd501v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1565,7 +1565,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd51270v1"></a>
 ## elmd51270v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd51270v1](../../algos/aead/elmd/elmd51270v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1573,7 +1573,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd51271v1"></a>
 ## elmd51271v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd51271v1](../../algos/aead/elmd/elmd51271v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1581,7 +1581,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd600v2"></a>
 ## elmd600v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd600v2](../../algos/aead/elmd/elmd600v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1589,7 +1589,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd601v2"></a>
 ## elmd601v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd601v2](../../algos/aead/elmd/elmd601v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1597,7 +1597,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd61270v2"></a>
 ## elmd61270v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd61270v2](../../algos/aead/elmd/elmd61270v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1605,7 +1605,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="elmd61271v2"></a>
 ## elmd61271v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/elmd/elmd61271v2](../../algos/aead/elmd/elmd61271v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1613,7 +1613,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="enchilada128v1"></a>
 ## enchilada128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/enchilada128/enchilada128v1](../../algos/aead/enchilada128/enchilada128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1637,7 +1637,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="estatetweaes128v1"></a>
 ## estatetweaes128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/estatetweaes128/estatetweaes128v1](../../algos/aead/estatetweaes128/estatetweaes128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1645,7 +1645,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="estatetwegift128v1"></a>
 ## estatetwegift128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/estatetwegift128/estatetwegift128v1](../../algos/aead/estatetwegift128/estatetwegift128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1653,7 +1653,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="flexaead128b064v1"></a>
 ## flexaead128b064v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/flexaead/flexaead128b064v1](../../algos/aead/flexaead/flexaead128b064v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1661,7 +1661,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="flexaead128b064v12"></a>
 ## flexaead128b064v12
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/flexaead128b064/flexaead128b064v12](../../algos/aead/flexaead128b064/flexaead128b064v12)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1669,7 +1669,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="flexaead128b128v1"></a>
 ## flexaead128b128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/flexaead/flexaead128b128v1](../../algos/aead/flexaead/flexaead128b128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1677,7 +1677,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="flexaead128b128v12"></a>
 ## flexaead128b128v12
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/flexaead128b128/flexaead128b128v12](../../algos/aead/flexaead128b128/flexaead128b128v12)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1685,7 +1685,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="flexaead256b128v12"></a>
 ## flexaead256b128v12
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/flexaead256b128/flexaead256b128v12](../../algos/aead/flexaead256b128/flexaead256b128v12)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1693,7 +1693,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="flexaead256b256v1"></a>
 ## flexaead256b256v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/flexaead/flexaead256b256v1](../../algos/aead/flexaead/flexaead256b256v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1701,7 +1701,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="flexaead256b256v12"></a>
 ## flexaead256b256v12
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/flexaead256b256/flexaead256b256v12](../../algos/aead/flexaead256b256/flexaead256b256v12)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1765,7 +1765,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="fountain128v1"></a>
 ## fountain128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/fountain128/fountain128v1](../../algos/aead/fountain128/fountain128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1790,7 +1790,7 @@ evidence: KAT verified (NIST KAT) · API: root API · security: research · lice
 <a id="giftcofb128v1"></a>
 ## giftcofb128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/giftcofb128/giftcofb128v1](../../algos/aead/giftcofb128/giftcofb128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1832,7 +1832,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="hanmre"></a>
 ## hanmre
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/hanmre/hanmre](../../algos/aead/hanmre/hanmre)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1840,7 +1840,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="hern128v1"></a>
 ## hern128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/hern128/hern128v1](../../algos/aead/hern128/hern128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1856,7 +1856,7 @@ evidence: self-tested · API: root API · license: CC0-1.0
 <a id="hs1sivhiv1"></a>
 ## hs1sivhiv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/hs1sivhiv1/hs1sivhiv1](../../algos/aead/hs1sivhiv1/hs1sivhiv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1864,7 +1864,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="hs1sivhiv2"></a>
 ## hs1sivhiv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/hs1sivhi/hs1sivhiv2](../../algos/aead/hs1sivhi/hs1sivhiv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1872,7 +1872,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="hs1sivlov1"></a>
 ## hs1sivlov1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/hs1sivlov1/hs1sivlov1](../../algos/aead/hs1sivlov1/hs1sivlov1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1880,7 +1880,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="hs1sivlov2"></a>
 ## hs1sivlov2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/hs1sivlo/hs1sivlov2](../../algos/aead/hs1sivlo/hs1sivlov2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1888,7 +1888,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="hs1sivv2"></a>
 ## hs1sivv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/hs1sivv2/hs1sivv2](../../algos/aead/hs1sivv2/hs1sivv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1914,7 +1914,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 <a id="icepole128av1"></a>
 ## icepole128av1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/icepole128av1/icepole128av1](../../algos/aead/icepole128av1/icepole128av1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1922,7 +1922,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="icepole128av2"></a>
 ## icepole128av2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/icepole128av2/icepole128av2](../../algos/aead/icepole128av2/icepole128av2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1930,7 +1930,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="icepole128v1"></a>
 ## icepole128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/icepole/icepole128v1](../../algos/aead/icepole/icepole128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1938,7 +1938,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="icepole128v2"></a>
 ## icepole128v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/icepole/icepole128v2](../../algos/aead/icepole/icepole128v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1946,7 +1946,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="icepole256av1"></a>
 ## icepole256av1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/icepole256av1/icepole256av1](../../algos/aead/icepole256av1/icepole256av1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1954,7 +1954,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="icepole256av2"></a>
 ## icepole256av2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/icepole256av2/icepole256av2](../../algos/aead/icepole256av2/icepole256av2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1970,7 +1970,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ifeedaes128n104v1"></a>
 ## ifeedaes128n104v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ifeedaes128n104v1/ifeedaes128n104v1](../../algos/aead/ifeedaes128n104v1/ifeedaes128n104v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1978,7 +1978,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ifeedaes128n96v1"></a>
 ## ifeedaes128n96v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ifeedaes128n96/ifeedaes128n96v1](../../algos/aead/ifeedaes128n96/ifeedaes128n96v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1986,7 +1986,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ingage1k128n096c224r008"></a>
 ## ingage1k128n096c224r008
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ingage1k128n096c224r008/ingage1k128n096c224r008](../../algos/aead/ingage1k128n096c224r008/ingage1k128n096c224r008)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -1994,7 +1994,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ingage1k128n096c224r016"></a>
 ## ingage1k128n096c224r016
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ingage1k128n096c224r016/ingage1k128n096c224r016](../../algos/aead/ingage1k128n096c224r016/ingage1k128n096c224r016)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2002,7 +2002,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ingage1k128n096c224r032"></a>
 ## ingage1k128n096c224r032
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ingage1k128n096c224r032/ingage1k128n096c224r032](../../algos/aead/ingage1k128n096c224r032/ingage1k128n096c224r032)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2010,7 +2010,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ingage1k128n128c256r064"></a>
 ## ingage1k128n128c256r064
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ingage1k128n128c256r064/ingage1k128n128c256r064](../../algos/aead/ingage1k128n128c256r064/ingage1k128n128c256r064)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2018,7 +2018,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ingage1k256n096c448r064"></a>
 ## ingage1k256n096c448r064
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ingage1k256n096c448r064/ingage1k256n096c448r064](../../algos/aead/ingage1k256n096c448r064/ingage1k256n096c448r064)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2026,7 +2026,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ingage1k256n128c448r064"></a>
 ## ingage1k256n128c448r064
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ingage1k256n128c448r064/ingage1k256n128c448r064](../../algos/aead/ingage1k256n128c448r064/ingage1k256n128c448r064)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2068,7 +2068,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="isapa128v20"></a>
 ## isapa128v20
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/isapa128/isapa128v20](../../algos/aead/isapa128/isapa128v20)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2092,7 +2092,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="isapk128v20"></a>
 ## isapk128v20
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/isapk128/isapk128v20](../../algos/aead/isapk128/isapk128v20)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2100,7 +2100,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="isapxv20"></a>
 ## isapxv20
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/isapxv20/isapxv20](../../algos/aead/isapxv20/isapxv20)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2116,7 +2116,7 @@ evidence: self-tested · API: root API · license: CC0-1.0
 <a id="iscream12v2"></a>
 ## iscream12v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/iscream12/iscream12v2](../../algos/aead/iscream12/iscream12v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2132,7 +2132,7 @@ evidence: self-tested · API: root API · license: CC0-1.0
 <a id="iscream14v1"></a>
 ## iscream14v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/iscream14v1/iscream14v1](../../algos/aead/iscream14v1/iscream14v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2140,7 +2140,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="iscream14v2"></a>
 ## iscream14v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/iscream14v2/iscream14v2](../../algos/aead/iscream14v2/iscream14v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2196,7 +2196,7 @@ evidence: self-tested · API: root API · license: LicenseRef-GPL-unspecified
 <a id="joltikeq12864v1"></a>
 ## joltikeq12864v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikeq12864v1/joltikeq12864v1](../../algos/aead/joltikeq12864v1/joltikeq12864v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2204,7 +2204,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikeq12864v13"></a>
 ## joltikeq12864v13
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikeq12864/joltikeq12864v13](../../algos/aead/joltikeq12864/joltikeq12864v13)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2212,7 +2212,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikeq6464v13"></a>
 ## joltikeq6464v13
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikeq6464/joltikeq6464v13](../../algos/aead/joltikeq6464/joltikeq6464v13)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2220,7 +2220,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikeq80112v13"></a>
 ## joltikeq80112v13
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikeq80112/joltikeq80112v13](../../algos/aead/joltikeq80112/joltikeq80112v13)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2228,7 +2228,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikeq8048v1"></a>
 ## joltikeq8048v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikeq8048/joltikeq8048v1](../../algos/aead/joltikeq8048/joltikeq8048v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2236,7 +2236,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikeq9696v1"></a>
 ## joltikeq9696v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikeq9696v1/joltikeq9696v1](../../algos/aead/joltikeq9696v1/joltikeq9696v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2244,7 +2244,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikeq9696v13"></a>
 ## joltikeq9696v13
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikeq9696/joltikeq9696v13](../../algos/aead/joltikeq9696/joltikeq9696v13)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2252,7 +2252,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikneq12864v1"></a>
 ## joltikneq12864v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikneq12864v1/joltikneq12864v1](../../algos/aead/joltikneq12864v1/joltikneq12864v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2260,7 +2260,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikneq12864v13"></a>
 ## joltikneq12864v13
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikneq12864/joltikneq12864v13](../../algos/aead/joltikneq12864/joltikneq12864v13)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2268,7 +2268,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikneq6464v1"></a>
 ## joltikneq6464v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikneq6464v1/joltikneq6464v1](../../algos/aead/joltikneq6464v1/joltikneq6464v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2276,7 +2276,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikneq6464v13"></a>
 ## joltikneq6464v13
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikneq6464/joltikneq6464v13](../../algos/aead/joltikneq6464/joltikneq6464v13)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2284,7 +2284,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikneq80112v13"></a>
 ## joltikneq80112v13
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikneq80112/joltikneq80112v13](../../algos/aead/joltikneq80112/joltikneq80112v13)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2292,7 +2292,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikneq8048v1"></a>
 ## joltikneq8048v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikneq8048/joltikneq8048v1](../../algos/aead/joltikneq8048/joltikneq8048v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2300,7 +2300,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikneq9696v1"></a>
 ## joltikneq9696v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikneq9696v1/joltikneq9696v1](../../algos/aead/joltikneq9696v1/joltikneq9696v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2308,7 +2308,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="joltikneq9696v13"></a>
 ## joltikneq9696v13
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/joltikneq9696/joltikneq9696v13](../../algos/aead/joltikneq9696/joltikneq9696v13)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2340,7 +2340,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ketjejrv1"></a>
 ## ketjejrv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ketjejrv1/ketjejrv1](../../algos/aead/ketjejrv1/ketjejrv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2348,7 +2348,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ketjejrv2"></a>
 ## ketjejrv2
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: CC0-1.0
 
 - Code: [algos/aead/ketje-v2/ketjejrv2](../../algos/aead/ketje-v2/ketjejrv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2380,7 +2380,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ketjesrv1"></a>
 ## ketjesrv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ketjesrv1/ketjesrv1](../../algos/aead/ketjesrv1/ketjesrv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2404,7 +2404,7 @@ evidence: self-tested · API: root API · license: LicenseRef-GPL-unspecified
 <a id="kiasueq128v1"></a>
 ## kiasueq128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/kiasueq128/kiasueq128v1](../../algos/aead/kiasueq128/kiasueq128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2420,7 +2420,7 @@ evidence: self-tested · API: root API · license: LicenseRef-GPL-unspecified
 <a id="kiasuneq128v1"></a>
 ## kiasuneq128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/kiasuneq128v1/kiasuneq128v1](../../algos/aead/kiasuneq128v1/kiasuneq128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2476,7 +2476,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="knot128v2"></a>
 ## knot128v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/knot128/knot128v2](../../algos/aead/knot128/knot128v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2484,7 +2484,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="knot192"></a>
 ## knot192
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/knot192/knot192](../../algos/aead/knot192/knot192)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2492,7 +2492,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="knot256"></a>
 ## knot256
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/knot256/knot256](../../algos/aead/knot256/knot256)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2500,7 +2500,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="lacv1"></a>
 ## lacv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/lacv1/lacv1](../../algos/aead/lacv1/lacv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2532,7 +2532,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="lakekeyakv1"></a>
 ## lakekeyakv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/lakekeyakv1/lakekeyakv1](../../algos/aead/lakekeyakv1/lakekeyakv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2540,7 +2540,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="lakekeyakv2"></a>
 ## lakekeyakv2
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: CC0-1.0
 
 - Code: [algos/aead/keyakv2/lakekeyakv2](../../algos/aead/keyakv2/lakekeyakv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2572,7 +2572,7 @@ evidence: self-tested · API: root API · license: BSL-1.0 · standards: KS X 32
 <a id="led80n6silcv1"></a>
 ## led80n6silcv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/led80n6silc/led80n6silcv1](../../algos/aead/led80n6silc/led80n6silcv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2580,7 +2580,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="led80n6t4silcv2"></a>
 ## led80n6t4silcv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/led80n6t4silcv2/led80n6t4silcv2](../../algos/aead/led80n6t4silcv2/led80n6t4silcv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2588,7 +2588,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="led80n6t4silcv3"></a>
 ## led80n6t4silcv3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/led80n6t4silc/led80n6t4silcv3](../../algos/aead/led80n6t4silc/led80n6t4silcv3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2604,7 +2604,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="lilliputaei128v11"></a>
 ## lilliputaei128v11
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/lilliputaei128/lilliputaei128v11](../../algos/aead/lilliputaei128/lilliputaei128v11)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2620,7 +2620,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="lilliputaei192v11"></a>
 ## lilliputaei192v11
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/lilliputaei192/lilliputaei192v11](../../algos/aead/lilliputaei192/lilliputaei192v11)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2636,7 +2636,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="lilliputaei256v11"></a>
 ## lilliputaei256v11
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/lilliputaei256/lilliputaei256v11](../../algos/aead/lilliputaei256/lilliputaei256v11)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2652,7 +2652,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="lilliputaeii128v11"></a>
 ## lilliputaeii128v11
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/lilliputaeii128/lilliputaeii128v11](../../algos/aead/lilliputaeii128/lilliputaeii128v11)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2668,7 +2668,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="lilliputaeii192v11"></a>
 ## lilliputaeii192v11
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/lilliputaeii192/lilliputaeii192v11](../../algos/aead/lilliputaeii192/lilliputaeii192v11)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2684,7 +2684,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="lilliputaeii256v11"></a>
 ## lilliputaeii256v11
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/lilliputaeii256/lilliputaeii256v11](../../algos/aead/lilliputaeii256/lilliputaeii256v11)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2692,7 +2692,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="limdolen128v1"></a>
 ## limdolen128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/limdolen128/limdolen128v1](../../algos/aead/limdolen128/limdolen128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2700,7 +2700,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="limdolen256v1"></a>
 ## limdolen256v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/limdolen256/limdolen256v1](../../algos/aead/limdolen256/limdolen256v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2726,7 +2726,7 @@ evidence: KAT verified (NIST KAT) · API: root API · security: research · lice
 <a id="lunarkeyakv2"></a>
 ## lunarkeyakv2
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: CC0-1.0
 
 - Code: [algos/aead/keyakv2/lunarkeyakv2](../../algos/aead/keyakv2/lunarkeyakv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2762,7 +2762,7 @@ evidence: self-tested · API: root API · license: LicenseRef-BSD-unspecified
 <a id="minalpherv11"></a>
 ## minalpherv11
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/minalpher/minalpherv11](../../algos/aead/minalpher/minalpherv11)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2770,7 +2770,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="mixfeed"></a>
 ## mixfeed
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/mixfeed/mixfeed](../../algos/aead/mixfeed/mixfeed)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#sha256=9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288>
@@ -2786,7 +2786,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="morus1280128v1"></a>
 ## morus1280128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/morus1280128v1/morus1280128v1](../../algos/aead/morus1280128v1/morus1280128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2794,7 +2794,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="morus1280128v2"></a>
 ## morus1280128v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/morus1280128v2/morus1280128v2](../../algos/aead/morus1280128v2/morus1280128v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2802,7 +2802,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="morus1280256v1"></a>
 ## morus1280256v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/morus/morus1280256v1](../../algos/aead/morus/morus1280256v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2810,7 +2810,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="morus1280256v2"></a>
 ## morus1280256v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/morus1280256v2/morus1280256v2](../../algos/aead/morus1280256v2/morus1280256v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2818,7 +2818,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="morus640128v2"></a>
 ## morus640128v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/morus640128/morus640128v2](../../algos/aead/morus640128/morus640128v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2834,7 +2834,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: CC0-1.0 · standa
 <a id="norx3241v1"></a>
 ## norx3241v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx3241v1/norx3241v1](../../algos/aead/norx3241v1/norx3241v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2842,7 +2842,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx3241v2"></a>
 ## norx3241v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx/norx3241v2](../../algos/aead/norx/norx3241v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2850,7 +2850,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx3241v3"></a>
 ## norx3241v3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx3241/norx3241v3](../../algos/aead/norx3241/norx3241v3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2858,7 +2858,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx3261v1"></a>
 ## norx3261v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx3261v1/norx3261v1](../../algos/aead/norx3261v1/norx3261v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2866,7 +2866,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx3261v2"></a>
 ## norx3261v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx/norx3261v2](../../algos/aead/norx/norx3261v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2874,7 +2874,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx3261v3"></a>
 ## norx3261v3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx3261/norx3261v3](../../algos/aead/norx3261/norx3261v3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2882,7 +2882,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx6441v1"></a>
 ## norx6441v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx6441v1/norx6441v1](../../algos/aead/norx6441v1/norx6441v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2890,7 +2890,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx6441v2"></a>
 ## norx6441v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx6441v2/norx6441v2](../../algos/aead/norx6441v2/norx6441v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2898,7 +2898,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx6441v3"></a>
 ## norx6441v3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx6441/norx6441v3](../../algos/aead/norx6441/norx6441v3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2906,7 +2906,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx6444v1"></a>
 ## norx6444v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx6444v1/norx6444v1](../../algos/aead/norx6444v1/norx6444v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2914,7 +2914,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx6444v2"></a>
 ## norx6444v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx6444v2/norx6444v2](../../algos/aead/norx6444v2/norx6444v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2922,7 +2922,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx6444v3"></a>
 ## norx6444v3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx6444/norx6444v3](../../algos/aead/norx6444/norx6444v3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2930,7 +2930,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx6461v1"></a>
 ## norx6461v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx6461v1/norx6461v1](../../algos/aead/norx6461v1/norx6461v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2938,7 +2938,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx6461v2"></a>
 ## norx6461v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx6461v2/norx6461v2](../../algos/aead/norx6461v2/norx6461v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2946,7 +2946,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="norx6461v3"></a>
 ## norx6461v3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/norx6461/norx6461v3](../../algos/aead/norx6461/norx6461v3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2970,7 +2970,7 @@ evidence: self-tested · API: root API · security: broken (do not use for secur
 <a id="oceankeyakv1"></a>
 ## oceankeyakv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/oceankeyakv1/oceankeyakv1](../../algos/aead/oceankeyakv1/oceankeyakv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2978,7 +2978,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="oceankeyakv2"></a>
 ## oceankeyakv2
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: CC0-1.0
 
 - Code: [algos/aead/keyakv2/oceankeyakv2](../../algos/aead/keyakv2/oceankeyakv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -2986,7 +2986,7 @@ evidence: self-tested · API: root API · license: CC0-1.0
 <a id="omdsha256k128n96tau128v1"></a>
 ## omdsha256k128n96tau128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/omdsha256k128n96tau128v1/omdsha256k128n96tau128v1](../../algos/aead/omdsha256k128n96tau128v1/omdsha256k128n96tau128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3002,7 +3002,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="omdsha256k128n96tau64v1"></a>
 ## omdsha256k128n96tau64v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/omdsha256k128n96tau64v1/omdsha256k128n96tau64v1](../../algos/aead/omdsha256k128n96tau64v1/omdsha256k128n96tau64v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3018,7 +3018,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="omdsha256k128n96tau96v1"></a>
 ## omdsha256k128n96tau96v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/omdsha256k128n96tau96v1/omdsha256k128n96tau96v1](../../algos/aead/omdsha256k128n96tau96v1/omdsha256k128n96tau96v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3034,7 +3034,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="omdsha256k192n104tau128v1"></a>
 ## omdsha256k192n104tau128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/omdsha256k192n104tau128v1/omdsha256k192n104tau128v1](../../algos/aead/omdsha256k192n104tau128v1/omdsha256k192n104tau128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3050,7 +3050,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="omdsha256k256n104tau160v1"></a>
 ## omdsha256k256n104tau160v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/omdsha256k256n104tau160v1/omdsha256k256n104tau160v1](../../algos/aead/omdsha256k256n104tau160v1/omdsha256k256n104tau160v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3066,7 +3066,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="omdsha256k256n248tau256v1"></a>
 ## omdsha256k256n248tau256v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/omdsha256k256n248tau256v1/omdsha256k256n248tau256v1](../../algos/aead/omdsha256k256n248tau256v1/omdsha256k256n248tau256v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3082,7 +3082,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="omdsha512k128n128tau128v1"></a>
 ## omdsha512k128n128tau128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/omdsha512k128n128tau128v1/omdsha512k128n128tau128v1](../../algos/aead/omdsha512k128n128tau128v1/omdsha512k128n128tau128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3098,7 +3098,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="omdsha512k256n256tau256v1"></a>
 ## omdsha512k256n256tau256v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/omdsha512k256n256tau256v1/omdsha512k256n256tau256v1](../../algos/aead/omdsha512k256n256tau256v1/omdsha512k256n256tau256v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3114,7 +3114,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="omdsha512k512n256tau256v1"></a>
 ## omdsha512k512n256tau256v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/omdsha512k512n256tau256v1/omdsha512k512n256tau256v1](../../algos/aead/omdsha512k512n256tau256v1/omdsha512k512n256tau256v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3139,7 +3139,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 <a id="orangezestv1"></a>
 ## orangezestv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/orangezest/orangezestv1](../../algos/aead/orangezest/orangezestv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3221,7 +3221,7 @@ evidence: self-tested · API: root API · license: CC0-1.0
 <a id="paeq128"></a>
 ## paeq128
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/paeq128/paeq128](../../algos/aead/paeq128/paeq128)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3229,7 +3229,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="paeq128t"></a>
 ## paeq128t
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/paeq128t/paeq128t](../../algos/aead/paeq128t/paeq128t)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3237,7 +3237,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="paeq128tnm"></a>
 ## paeq128tnm
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/paeq128tnm/paeq128tnm](../../algos/aead/paeq128tnm/paeq128tnm)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3245,7 +3245,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="paeq160"></a>
 ## paeq160
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/paeq160/paeq160](../../algos/aead/paeq160/paeq160)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3253,7 +3253,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="paeq80"></a>
 ## paeq80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/paeq80/paeq80](../../algos/aead/paeq80/paeq80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3310,7 +3310,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="pi16cipher096v1"></a>
 ## pi16cipher096v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/pi-cipher/pi16cipher096v1](../../algos/aead/pi-cipher/pi16cipher096v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3326,7 +3326,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="pi16cipher128v1"></a>
 ## pi16cipher128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/pi-cipher/pi16cipher128v1](../../algos/aead/pi-cipher/pi16cipher128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3342,7 +3342,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="pi32cipher128v1"></a>
 ## pi32cipher128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/pi-cipher/pi32cipher128v1](../../algos/aead/pi-cipher/pi32cipher128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3358,7 +3358,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="pi32cipher256v1"></a>
 ## pi32cipher256v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/pi-cipher/pi32cipher256v1](../../algos/aead/pi-cipher/pi32cipher256v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3374,7 +3374,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="pi64cipher128v1"></a>
 ## pi64cipher128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/pi-cipher/pi64cipher128v1](../../algos/aead/pi-cipher/pi64cipher128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3390,7 +3390,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="pi64cipher256v1"></a>
 ## pi64cipher256v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/pi-cipher/pi64cipher256v1](../../algos/aead/pi-cipher/pi64cipher256v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3446,7 +3446,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="ppaev11"></a>
 ## ppaev11
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/ppaev11/ppaev11](../../algos/aead/ppaev11/ppaev11)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3454,7 +3454,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="present80n6silcv1"></a>
 ## present80n6silcv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/present80n6silc/present80n6silcv1](../../algos/aead/present80n6silc/present80n6silcv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3462,7 +3462,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="present80n6t4silcv2"></a>
 ## present80n6t4silcv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/present80n6t4silcv2/present80n6t4silcv2](../../algos/aead/present80n6t4silcv2/present80n6t4silcv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3470,7 +3470,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="present80n6t4silcv3"></a>
 ## present80n6t4silcv3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/present80n6t4silc/present80n6t4silcv3](../../algos/aead/present80n6t4silc/present80n6t4silcv3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3486,7 +3486,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="primatesv1ape120"></a>
 ## primatesv1ape120
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/primatesv1ape120/primatesv1ape120](../../algos/aead/primatesv1ape120/primatesv1ape120)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3494,7 +3494,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="primatesv1gibbon120"></a>
 ## primatesv1gibbon120
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/primatesv1gibbon120/primatesv1gibbon120](../../algos/aead/primatesv1gibbon120/primatesv1gibbon120)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3502,7 +3502,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="primatesv1gibbon80"></a>
 ## primatesv1gibbon80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/primatesv1gibbon80/primatesv1gibbon80](../../algos/aead/primatesv1gibbon80/primatesv1gibbon80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3510,7 +3510,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="primatesv1hanuman120"></a>
 ## primatesv1hanuman120
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/primatesv1hanuman120/primatesv1hanuman120](../../algos/aead/primatesv1hanuman120/primatesv1hanuman120)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3518,7 +3518,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="primatesv1hanuman80"></a>
 ## primatesv1hanuman80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/primatesv1hanuman80/primatesv1hanuman80](../../algos/aead/primatesv1hanuman80/primatesv1hanuman80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3526,7 +3526,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="proest128apev1"></a>
 ## proest128apev1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/proest128ape/proest128apev1](../../algos/aead/proest128ape/proest128apev1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3534,7 +3534,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="proest128copav1"></a>
 ## proest128copav1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/proest128copav1/proest128copav1](../../algos/aead/proest128copav1/proest128copav1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3542,7 +3542,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="proest128otrv1"></a>
 ## proest128otrv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/proest128otrv1/proest128otrv1](../../algos/aead/proest128otrv1/proest128otrv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3550,7 +3550,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="proest256apev1"></a>
 ## proest256apev1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/proest256ape/proest256apev1](../../algos/aead/proest256ape/proest256apev1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3558,7 +3558,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="proest256copav1"></a>
 ## proest256copav1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/proest256copav1/proest256copav1](../../algos/aead/proest256copav1/proest256copav1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3566,7 +3566,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="proest256otrv1"></a>
 ## proest256otrv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/proest256otrv1/proest256otrv1](../../algos/aead/proest256otrv1/proest256otrv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3592,7 +3592,7 @@ evidence: KAT verified (NIST KAT) · API: root API · security: research · lice
 <a id="pyjamask128aeadv1"></a>
 ## pyjamask128aeadv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/pyjamask128aead/pyjamask128aeadv1](../../algos/aead/pyjamask128aead/pyjamask128aeadv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3600,7 +3600,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="pyjamask96aeadv1"></a>
 ## pyjamask96aeadv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/pyjamask96aead/pyjamask96aeadv1](../../algos/aead/pyjamask96aead/pyjamask96aeadv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3656,7 +3656,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="quartet128v1"></a>
 ## quartet128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/quartet128/quartet128v1](../../algos/aead/quartet128/quartet128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3672,7 +3672,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="remusm1v1"></a>
 ## remusm1v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/remusm1/remusm1v1](../../algos/aead/remusm1/remusm1v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3680,7 +3680,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="remusm2v1"></a>
 ## remusm2v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/remusm2/remusm2v1](../../algos/aead/remusm2/remusm2v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3688,7 +3688,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="remusn1v1"></a>
 ## remusn1v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/remusn1/remusn1v1](../../algos/aead/remusn1/remusn1v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3696,7 +3696,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="remusn2v1"></a>
 ## remusn2v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/remusn2/remusn2v1](../../algos/aead/remusn2/remusn2v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3704,7 +3704,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="remusn3v1"></a>
 ## remusn3v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/remusn3/remusn3v1](../../algos/aead/remusn3/remusn3v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3712,7 +3712,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="riverkeyakv1"></a>
 ## riverkeyakv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/riverkeyakv1/riverkeyakv1](../../algos/aead/riverkeyakv1/riverkeyakv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3769,7 +3769,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="romulusm"></a>
 ## romulusm
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/romulusm/romulusm](../../algos/aead/romulusm/romulusm)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3825,7 +3825,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="romulusn"></a>
 ## romulusn
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/romulusn/romulusn](../../algos/aead/romulusn/romulusn)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3881,7 +3881,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="romulust"></a>
 ## romulust
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/romulust/romulust](../../algos/aead/romulust/romulust)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3905,7 +3905,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="saeaes128a120t128v1"></a>
 ## saeaes128a120t128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/saeaes128a120t128v1/saeaes128a120t128v1](../../algos/aead/saeaes128a120t128v1/saeaes128a120t128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3913,7 +3913,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="saeaes128a120t64v1"></a>
 ## saeaes128a120t64v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/saeaes128a120t64v1/saeaes128a120t64v1](../../algos/aead/saeaes128a120t64v1/saeaes128a120t64v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3921,7 +3921,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="saeaes128a64t128v1"></a>
 ## saeaes128a64t128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/saeaes128a64t128v1/saeaes128a64t128v1](../../algos/aead/saeaes128a64t128v1/saeaes128a64t128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3929,7 +3929,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="saeaes128a64t64v1"></a>
 ## saeaes128a64t64v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/saeaes128a64t64/saeaes128a64t64v1](../../algos/aead/saeaes128a64t64/saeaes128a64t64v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3937,7 +3937,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="saeaes192a120t128v1"></a>
 ## saeaes192a120t128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/saeaes192a120t128v1/saeaes192a120t128v1](../../algos/aead/saeaes192a120t128v1/saeaes192a120t128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3945,7 +3945,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="saeaes192a64t128v1"></a>
 ## saeaes192a64t128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/saeaes192a64t128v1/saeaes192a64t128v1](../../algos/aead/saeaes192a64t128v1/saeaes192a64t128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3953,7 +3953,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="saeaes192a64t64v1"></a>
 ## saeaes192a64t64v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/saeaes192a64t64v1/saeaes192a64t64v1](../../algos/aead/saeaes192a64t64v1/saeaes192a64t64v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3961,7 +3961,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="saeaes256a120t128v1"></a>
 ## saeaes256a120t128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/saeaes256a120t128v1/saeaes256a120t128v1](../../algos/aead/saeaes256a120t128v1/saeaes256a120t128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3969,7 +3969,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="saeaes256a64t128v1"></a>
 ## saeaes256a64t128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/saeaes256a64t128v1/saeaes256a64t128v1](../../algos/aead/saeaes256a64t128v1/saeaes256a64t128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -3977,7 +3977,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="saeaes256a64t64v1"></a>
 ## saeaes256a64t64v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/saeaes256a64t64v1/saeaes256a64t64v1](../../algos/aead/saeaes256a64t64v1/saeaes256a64t64v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4010,7 +4010,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: MIT
 <a id="saturninctrcascadev2"></a>
 ## saturninctrcascadev2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/saturninctrcascade/saturninctrcascadev2](../../algos/aead/saturninctrcascade/saturninctrcascadev2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4082,7 +4082,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="schwaemm256128v2"></a>
 ## schwaemm256128v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/schwaemm256128/schwaemm256128v2](../../algos/aead/schwaemm256128/schwaemm256128v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4114,7 +4114,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="scream10v2"></a>
 ## scream10v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/scream10v2/scream10v2](../../algos/aead/scream10v2/scream10v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4122,7 +4122,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="scream10v3"></a>
 ## scream10v3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/scream10/scream10v3](../../algos/aead/scream10/scream10v3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4138,7 +4138,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="scream12v1"></a>
 ## scream12v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/scream12v1/scream12v1](../../algos/aead/scream12v1/scream12v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4146,7 +4146,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="scream12v2"></a>
 ## scream12v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/scream12v2/scream12v2](../../algos/aead/scream12v2/scream12v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4154,7 +4154,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="scream12v3"></a>
 ## scream12v3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/scream12v3/scream12v3](../../algos/aead/scream12v3/scream12v3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4162,7 +4162,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="seakeyakv1"></a>
 ## seakeyakv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/seakeyakv1/seakeyakv1](../../algos/aead/seakeyakv1/seakeyakv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4170,7 +4170,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="seakeyakv2"></a>
 ## seakeyakv2
 
-evidence: self-tested · API: root API · license: CC0-1.0
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: CC0-1.0
 
 - Code: [algos/aead/keyakv2/seakeyakv2](../../algos/aead/keyakv2/seakeyakv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4186,7 +4186,7 @@ evidence: self-tested · API: root API · license: ISC · standards: libsodium s
 <a id="sestatetweaes128v1"></a>
 ## sestatetweaes128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/sestatetweaes128/sestatetweaes128v1](../../algos/aead/sestatetweaes128/sestatetweaes128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4194,7 +4194,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shamashv1"></a>
 ## shamashv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shamash/shamashv1](../../algos/aead/shamash/shamashv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4210,7 +4210,7 @@ evidence: self-tested · API: root API · license: LicenseRef-GPL-unspecified AN
 <a id="shellaes128v1d4n64"></a>
 ## shellaes128v1d4n64
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v1d4n64/shellaes128v1d4n64](../../algos/aead/shellaes128v1d4n64/shellaes128v1d4n64)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4218,7 +4218,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v1d4n80"></a>
 ## shellaes128v1d4n80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v1d4n80/shellaes128v1d4n80](../../algos/aead/shellaes128v1d4n80/shellaes128v1d4n80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4226,7 +4226,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v1d5n64"></a>
 ## shellaes128v1d5n64
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v1d5n64/shellaes128v1d5n64](../../algos/aead/shellaes128v1d5n64/shellaes128v1d5n64)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4234,7 +4234,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v1d5n80"></a>
 ## shellaes128v1d5n80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v1d5n80/shellaes128v1d5n80](../../algos/aead/shellaes128v1d5n80/shellaes128v1d5n80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4242,7 +4242,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v1d6n64"></a>
 ## shellaes128v1d6n64
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v1d6n64/shellaes128v1d6n64](../../algos/aead/shellaes128v1d6n64/shellaes128v1d6n64)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4250,7 +4250,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v1d6n80"></a>
 ## shellaes128v1d6n80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v1d6n80/shellaes128v1d6n80](../../algos/aead/shellaes128v1d6n80/shellaes128v1d6n80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4258,7 +4258,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v1d7n64"></a>
 ## shellaes128v1d7n64
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v1d7n64/shellaes128v1d7n64](../../algos/aead/shellaes128v1d7n64/shellaes128v1d7n64)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4266,7 +4266,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v1d7n80"></a>
 ## shellaes128v1d7n80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v1d7n80/shellaes128v1d7n80](../../algos/aead/shellaes128v1d7n80/shellaes128v1d7n80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4274,7 +4274,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v1d8n64"></a>
 ## shellaes128v1d8n64
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v1d8n64/shellaes128v1d8n64](../../algos/aead/shellaes128v1d8n64/shellaes128v1d8n64)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4282,7 +4282,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v1d8n80"></a>
 ## shellaes128v1d8n80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v1d8n80/shellaes128v1d8n80](../../algos/aead/shellaes128v1d8n80/shellaes128v1d8n80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4290,7 +4290,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v2d4n64"></a>
 ## shellaes128v2d4n64
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v2d4n64/shellaes128v2d4n64](../../algos/aead/shellaes128v2d4n64/shellaes128v2d4n64)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4298,7 +4298,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v2d4n80"></a>
 ## shellaes128v2d4n80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v2d4n80/shellaes128v2d4n80](../../algos/aead/shellaes128v2d4n80/shellaes128v2d4n80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4306,7 +4306,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v2d5n64"></a>
 ## shellaes128v2d5n64
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v2d5n64/shellaes128v2d5n64](../../algos/aead/shellaes128v2d5n64/shellaes128v2d5n64)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4314,7 +4314,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v2d5n80"></a>
 ## shellaes128v2d5n80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v2d5n80/shellaes128v2d5n80](../../algos/aead/shellaes128v2d5n80/shellaes128v2d5n80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4322,7 +4322,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v2d6n64"></a>
 ## shellaes128v2d6n64
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v2d6n64/shellaes128v2d6n64](../../algos/aead/shellaes128v2d6n64/shellaes128v2d6n64)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4330,7 +4330,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v2d6n80"></a>
 ## shellaes128v2d6n80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v2d6n80/shellaes128v2d6n80](../../algos/aead/shellaes128v2d6n80/shellaes128v2d6n80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4338,7 +4338,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v2d7n64"></a>
 ## shellaes128v2d7n64
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v2d7n64/shellaes128v2d7n64](../../algos/aead/shellaes128v2d7n64/shellaes128v2d7n64)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4346,7 +4346,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v2d7n80"></a>
 ## shellaes128v2d7n80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v2d7n80/shellaes128v2d7n80](../../algos/aead/shellaes128v2d7n80/shellaes128v2d7n80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4354,7 +4354,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v2d8n64"></a>
 ## shellaes128v2d8n64
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v2d8n64/shellaes128v2d8n64](../../algos/aead/shellaes128v2d8n64/shellaes128v2d8n64)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4362,7 +4362,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="shellaes128v2d8n80"></a>
 ## shellaes128v2d8n80
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/shellaes128v2d8n80/shellaes128v2d8n80](../../algos/aead/shellaes128v2d8n80/shellaes128v2d8n80)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4378,7 +4378,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="silverv1"></a>
 ## silverv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/silver/silverv1](../../algos/aead/silver/silverv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4410,7 +4410,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="simple128aes10"></a>
 ## simple128aes10
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/simple128aes10/simple128aes10](../../algos/aead/simple128aes10/simple128aes10)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4418,7 +4418,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="simple128gift"></a>
 ## simple128gift
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/simple128gift/simple128gift](../../algos/aead/simple128gift/simple128gift)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4426,7 +4426,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="simple128speck"></a>
 ## simple128speck
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/simple128speck/simple128speck](../../algos/aead/simple128speck/simple128speck)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4434,7 +4434,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="simple64gift"></a>
 ## simple64gift
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/simple64gift/simple64gift](../../algos/aead/simple64gift/simple64gift)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4442,7 +4442,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="simple64present"></a>
 ## simple64present
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/simple64present/simple64present](../../algos/aead/simple64present/simple64present)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4450,7 +4450,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="simple64speck"></a>
 ## simple64speck
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/simple64speck/simple64speck](../../algos/aead/simple64speck/simple64speck)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4522,7 +4522,7 @@ evidence: self-tested · API: root API · license: MIT
 <a id="skinnyaeadtk296128v1"></a>
 ## skinnyaeadtk296128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/skinnyaeadtk296128/skinnyaeadtk296128v1](../../algos/aead/skinnyaeadtk296128/skinnyaeadtk296128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4530,7 +4530,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="skinnyaeadtk29664v1"></a>
 ## skinnyaeadtk29664v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/skinnyaeadtk29664/skinnyaeadtk29664v1](../../algos/aead/skinnyaeadtk29664/skinnyaeadtk29664v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4546,7 +4546,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="skinnyaeadtk3128128v1"></a>
 ## skinnyaeadtk3128128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/skinnyaeadtk3128128/skinnyaeadtk3128128v1](../../algos/aead/skinnyaeadtk3128128/skinnyaeadtk3128128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4554,7 +4554,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="skinnyaeadtk312864v1"></a>
 ## skinnyaeadtk312864v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/skinnyaeadtk312864/skinnyaeadtk312864v1](../../algos/aead/skinnyaeadtk312864/skinnyaeadtk312864v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4562,7 +4562,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="skinnyaeadtk396128v1"></a>
 ## skinnyaeadtk396128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/skinnyaeadtk396128/skinnyaeadtk396128v1](../../algos/aead/skinnyaeadtk396128/skinnyaeadtk396128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4570,7 +4570,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="skinnyaeadtk39664v1"></a>
 ## skinnyaeadtk39664v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/skinnyaeadtk39664/skinnyaeadtk39664v1](../../algos/aead/skinnyaeadtk39664/skinnyaeadtk39664v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4600,7 +4600,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: MIT OR Apache-2.0
 <a id="sneiken128"></a>
 ## sneiken128
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/sneiken128/sneiken128](../../algos/aead/sneiken128/sneiken128)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4608,7 +4608,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sneiken192"></a>
 ## sneiken192
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/sneiken192/sneiken192](../../algos/aead/sneiken192/sneiken192)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4616,7 +4616,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sneiken256"></a>
 ## sneiken256
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/sneiken256/sneiken256](../../algos/aead/sneiken256/sneiken256)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4742,7 +4742,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="spook128mu384v2"></a>
 ## spook128mu384v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/spook128mu384/spook128mu384v2](../../algos/aead/spook128mu384/spook128mu384v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4758,7 +4758,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="spook128mu512v2"></a>
 ## spook128mu512v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/spook128mu512/spook128mu512v2](../../algos/aead/spook128mu512/spook128mu512v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4782,7 +4782,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="spook128su384v2"></a>
 ## spook128su384v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/spook128su384/spook128su384v2](../../algos/aead/spook128su384/spook128su384v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4798,7 +4798,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="spook128su512v2"></a>
 ## spook128su512v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/spook128su512/spook128su512v2](../../algos/aead/spook128su512/spook128su512v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4822,7 +4822,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="stribob192r1"></a>
 ## stribob192r1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/stribob192r1/stribob192r1](../../algos/aead/stribob192r1/stribob192r1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4830,7 +4830,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="stribob192r2"></a>
 ## stribob192r2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/stribob192r2/stribob192r2](../../algos/aead/stribob192r2/stribob192r2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4891,7 +4891,7 @@ evidence: KAT verified (NIST KAT) · API: root API · security: research · lice
 <a id="sundaegift0v1"></a>
 ## sundaegift0v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/sundaegift0/sundaegift0v1](../../algos/aead/sundaegift0/sundaegift0v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4899,7 +4899,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sundaegift128v1"></a>
 ## sundaegift128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/sundaegift128/sundaegift128v1](../../algos/aead/sundaegift128/sundaegift128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4907,7 +4907,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sundaegift64v1"></a>
 ## sundaegift64v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/sundaegift64/sundaegift64v1](../../algos/aead/sundaegift64/sundaegift64v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4915,7 +4915,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="sundaegift96v1"></a>
 ## sundaegift96v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/sundaegift96/sundaegift96v1](../../algos/aead/sundaegift96/sundaegift96v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4939,7 +4939,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="tgifm1128v1"></a>
 ## tgifm1128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/tgifm1128/tgifm1128v1](../../algos/aead/tgifm1128/tgifm1128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4947,7 +4947,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="tgifm2128v1"></a>
 ## tgifm2128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/tgifm2128/tgifm2128v1](../../algos/aead/tgifm2128/tgifm2128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4955,7 +4955,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="tgifn1128v1"></a>
 ## tgifn1128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/tgifn1128/tgifn1128v1](../../algos/aead/tgifn1128/tgifn1128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -4963,7 +4963,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="tgifn2128v1"></a>
 ## tgifn2128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/tgifn2128/tgifn2128v1](../../algos/aead/tgifn2128/tgifn2128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5022,7 +5022,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="tinyjambu128v2"></a>
 ## tinyjambu128v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/tinyjambu128/tinyjambu128v2](../../algos/aead/tinyjambu128/tinyjambu128v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5046,7 +5046,7 @@ evidence: KAT verified (NIST KAT) · API: root API · license: NOASSERTION
 <a id="triadaev1"></a>
 ## triadaev1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/triadae/triadaev1](../../algos/aead/triadae/triadaev1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5054,7 +5054,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="triflev1"></a>
 ## triflev1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/trifle/triflev1](../../algos/aead/trifle/triflev1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5062,7 +5062,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="trivia0v1"></a>
 ## trivia0v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/trivia0v1/trivia0v1](../../algos/aead/trivia0v1/trivia0v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5070,7 +5070,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="trivia0v2"></a>
 ## trivia0v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/trivia0/trivia0v2](../../algos/aead/trivia0/trivia0v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5078,7 +5078,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="trivia128v1"></a>
 ## trivia128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/trivia128/trivia128v1](../../algos/aead/trivia128/trivia128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5086,7 +5086,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="trivia128v2"></a>
 ## trivia128v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/trivia128/trivia128v2](../../algos/aead/trivia128/trivia128v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5094,7 +5094,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="twegift64locusaeadv1"></a>
 ## twegift64locusaeadv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/twegift64locusaead/twegift64locusaeadv1](../../algos/aead/twegift64locusaead/twegift64locusaeadv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5102,7 +5102,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="twegift64lotusaeadv1"></a>
 ## twegift64lotusaeadv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/twegift64lotusaead/twegift64lotusaeadv1](../../algos/aead/twegift64lotusaead/twegift64lotusaeadv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5110,7 +5110,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="twine80n6clocv1"></a>
 ## twine80n6clocv1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/twine80n6cloc/twine80n6clocv1](../../algos/aead/twine80n6cloc/twine80n6clocv1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5118,7 +5118,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="twine80n6t4clocv2"></a>
 ## twine80n6t4clocv2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/twine80n6t4clocv2/twine80n6t4clocv2](../../algos/aead/twine80n6t4clocv2/twine80n6t4clocv2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5126,7 +5126,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="twine80n6t4clocv3"></a>
 ## twine80n6t4clocv3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/twine80n6t4cloc/twine80n6t4clocv3](../../algos/aead/twine80n6t4cloc/twine80n6t4clocv3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5175,7 +5175,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="wheeshtv1mr3fr1t128"></a>
 ## wheeshtv1mr3fr1t128
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/wheeshtv1mr3fr1t128/wheeshtv1mr3fr1t128](../../algos/aead/wheeshtv1mr3fr1t128/wheeshtv1mr3fr1t128)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5183,7 +5183,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="wheeshtv1mr3fr1t256"></a>
 ## wheeshtv1mr3fr1t256
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/wheesht/wheeshtv1mr3fr1t256](../../algos/aead/wheesht/wheeshtv1mr3fr1t256)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#sha256=9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288>
@@ -5191,7 +5191,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="wheeshtv1mr3fr3t256"></a>
 ## wheeshtv1mr3fr3t256
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/wheesht/wheeshtv1mr3fr3t256](../../algos/aead/wheesht/wheeshtv1mr3fr3t256)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#sha256=9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288>
@@ -5199,7 +5199,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="wheeshtv1mr5fr7t256"></a>
 ## wheeshtv1mr5fr7t256
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/wheesht/wheeshtv1mr5fr7t256](../../algos/aead/wheesht/wheeshtv1mr5fr7t256)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz> <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#sha256=9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288>
@@ -5235,7 +5235,7 @@ evidence: KAT verified (NIST KAT) · API: root API · security: research · lice
 <a id="xoodyakround3"></a>
 ## xoodyakround3
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/xoodyakround3/xoodyakround3](../../algos/aead/xoodyakround3/xoodyakround3)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5267,7 +5267,7 @@ evidence: self-tested · API: root API · license: LicenseRef-Public-Domain
 <a id="yaes128v2"></a>
 ## yaes128v2
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/yaes128/yaes128v2](../../algos/aead/yaes128/yaes128v2)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -5275,7 +5275,7 @@ evidence: self-tested · API: root API · license: NOASSERTION
 <a id="yarara128v1"></a>
 ## yarara128v1
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/aead/yarara128/yarara128v1](../../algos/aead/yarara128/yarara128v1)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>

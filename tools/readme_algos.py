@@ -26,9 +26,25 @@ def kat_vectors(text):
     return cases(doc)
 
 
+_SUPERCOP = None
+
+
+def supercop_passed():
+    """Ids whose SUPERCOP test (try.c, through the C ABI) prints the primitive's published checksumsmall
+    (tools/supercop/passed.txt; tools/supercop_try.py --expect checks every one of them in each release)."""
+    global _SUPERCOP
+    if _SUPERCOP is None:
+        p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "supercop", "passed.txt")
+        _SUPERCOP = set(open(p).read().split()) if os.path.exists(p) else set()
+    return _SUPERCOP
+
+
 def kat_replayed(d, kind):
     """True when a test replays the crate's kat files: the registry (every hash and encoding file, and any file
-    marked "replay": "registry") or the crate's own tests (glue.rs reads its kat/ folder)."""
+    marked "replay": "registry") or the crate's own tests (glue.rs reads its kat/ folder), or SUPERCOP's published
+    checksum is reproduced (supercop_passed)."""
+    if os.path.basename(os.path.normpath(d)) in supercop_passed():
+        return True
     kd = os.path.join(d, "kat")
     docs = []
     if os.path.isdir(kd):
@@ -63,6 +79,8 @@ def kat_source(d):
             texts.append(t[:4000])
             n_vec += kat_vectors(t)
     t = " ".join(texts)
+    if n_vec == 0 and os.path.basename(os.path.normpath(d)) in supercop_passed():
+        return "SUPERCOP published checksum"
     if n_vec == 0 and re.search(r'"vectors"\s*:\s*\[\s*\]', t):
         return "no KAT yet"
     for pat, lab in ((r"ACVP|CAVP|CAVS", "NIST ACVP/CAVP vectors"), (r"\.rsp|PQCkemKAT|PQCsignKAT|NIST|FIPS|SP 800", "NIST KAT"),

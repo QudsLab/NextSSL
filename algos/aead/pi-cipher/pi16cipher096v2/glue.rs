@@ -1,4 +1,4 @@
-//! Adapter: pi16cipher096v2 (SUPERCOP crypto_aead) (ref) (verbatim C, symbols renamed `nextssl__pi16cipher096v2__*`) -> nextssl `AeadNsec`.
+//! Adapter: pi16cipher096v2 (SUPERCOP crypto_aead) (ref3) (verbatim C, symbols renamed `nextssl__pi16cipher096v2__*`) -> nextssl `AeadNsec`.
 //! Generated wiring, no crypto logic. `seal` returns the upstream ciphertext (`pt.len() + tag` bytes, which carries the
 //! encrypted secret message number); `open` returns the plaintext and the recovered secret message number.
 
@@ -7,7 +7,7 @@ use nextssl_core::{AeadNsec, Error, Len, Params, Result, Sizes, SymmetricKey, Ze
 const KEY: usize = 12;
 const NONCE: usize = 4;
 const NSEC: usize = 16;
-const TAG: usize = 8192;
+const TAG: usize = 16;
 
 mod ffi {
     #![allow(unsafe_code)]

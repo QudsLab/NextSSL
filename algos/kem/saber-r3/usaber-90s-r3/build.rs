@@ -25,6 +25,10 @@ const PREFIX: &str = "nextssl__usaber_90s_r3__";
 
 fn base() -> cc::Build {
     let mut b = cc::Build::new();
+    // Supporting_Documentation/Variants/uSaber-90s/ref ships SABER_params.h with uSaber on and Saber90s commented out
+    // ("Uncomment this to enable Saber-90s"); this crate is uSaber-90s, so Saber90s is set here (the avx2 copy of the
+    // same variant has it set). Without it the crate was plain uSaber. No published vectors exist for this variant.
+    b.define("Saber90s", None);
     // Plain `char` is unsigned on Linux ARM but signed on x86, Windows and Apple, where the
     // upstreams were written and tested (Khichidi-1's `char i; i >= 0` loop never ends unsigned).
     if !b.get_compiler().is_like_msvc() {

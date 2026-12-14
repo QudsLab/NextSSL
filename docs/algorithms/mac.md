@@ -398,7 +398,7 @@ evidence: KAT verified (NIST KAT) · API: safe API · license: MIT OR Apache-2.0
 <a id="hmacsha512256"></a>
 ## hmacsha512256
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/mac/hmacsha512256/hmacsha512256](../../algos/mac/hmacsha512256/hmacsha512256)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>
@@ -483,7 +483,7 @@ evidence: self-tested · API: root API · license: Unlicense · standards: RFC 4
 <a id="pyrhash"></a>
 ## pyrhash
 
-evidence: self-tested · API: root API · license: NOASSERTION
+evidence: KAT verified (SUPERCOP published checksum) · API: root API · license: NOASSERTION
 
 - Code: [algos/mac/pyrhash/pyrhash](../../algos/mac/pyrhash/pyrhash)
 - Source: <https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz>

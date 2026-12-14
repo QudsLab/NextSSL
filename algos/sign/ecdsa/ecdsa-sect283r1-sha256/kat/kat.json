@@ -1,5 +1,19 @@
 {
- "algorithm": "ecdsa-sect283r1-sha256",
- "vectors": [],
- "note": "NIST CAVP ECDSA vectors not fetched yet"
+  "algorithm": "ecdsa-sect283r1-sha256",
+  "replay": "registry",
+  "source": "RFC 6979 appendix A.2 (NIST B-283, SHA-256, messages \"sample\" and \"test\"; deterministic signatures, verified)",
+  "vectors": [
+    {
+      "id": "sha-256-sample",
+      "pk_hex": "04017e3409a13c399f0ca8a192f028d46e3446bcffcdf51ff8a905ed2ded786e74f9c3e8a9047efcbcc31c01d86d1992f7bfac0277dbd02a6d289274099a2c0f039c8f59f318371b0e",
+      "msg_hex": "73616d706c65",
+      "sig_hex": "029fd82497fb3e5cef65579272138de59e2b666b8689466572b3b69a172cee83be145659005a89d9166b40795af0fe5958201b9c0523e500013ca12b4840ea2bc53f25f9b3ce87c0"
+    },
+    {
+      "id": "sha-256-test",
+      "pk_hex": "04017e3409a13c399f0ca8a192f028d46e3446bcffcdf51ff8a905ed2ded786e74f9c3e8a9047efcbcc31c01d86d1992f7bfac0277dbd02a6d289274099a2c0f039c8f59f318371b0e",
+      "msg_hex": "74657374",
+      "sig_hex": "03597b406f5329d11a79e887847e5ec60861ccbb19ec61f252db7bd549c699951c18279600a6a100b997bc622d91701d9f5c6f6d3815517e577622da69d3a0e8917c1cbe63acd345"
+    }
+  ]
 }

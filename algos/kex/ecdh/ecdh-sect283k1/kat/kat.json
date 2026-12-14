@@ -1,5 +1,79 @@
 {
- "algorithm": "ecdh-sect283k1",
- "vectors": [],
- "note": "NIST CAVP ECC CDH vectors not fetched yet"
+  "algorithm": "ecdh-sect283k1",
+  "replay": "registry",
+  "source": "NIST CAVP KAS ECC CDH primitive vectors (ecccdhtestvectors.zip, sha256 5fff092551f2d72e89a3d9362711878708f9a14b502f0dfae819649105b0ea39), [K-283], first 12 (SP 800-56A cofactor ECDH, as Crypto++ ECDH<EC2N>/<ECP> computes it)",
+  "vectors": [
+    {
+      "id": "count-0",
+      "sk_hex": "015fde49b802542a52c70b23a0b1784e5f8780b56853f9a5f8c3a5266e8727dce97d4a17",
+      "peer_pk_hex": "0403f075c24c35a9dc9952be6fd32b761dce63f4720a22408e3a14bbd097e012b5694c22a00675825b40202e95be7dab5a826147e04b8c51a09b0034577c1f31f8c16a70c8e1c85b89",
+      "ss_hex": "0745552817b5d729310b7dbebae687648714a9ae695dad20ca1ab6111c3d054670f21132"
+    },
+    {
+      "id": "count-1",
+      "sk_hex": "013b911f62f3aa884354634547ee622807d5d106020330ae2b9798c0c4cd0eadb10ba948",
+      "peer_pk_hex": "040799b430e92320ffeabf2d6cc87399e30c0aa84420ff8eba2309b99487b742d722e8b7a50217362801fd6d2d286e5cdf375cd0ae569b700005312e37e8e35b1592efb9b5eaf47b3a",
+      "ss_hex": "02eb0c1ceb6179232e91cff91fc8a30553c6ed7e0a71deb1bda0a10735a84593dd903636"
+    },
+    {
+      "id": "count-2",
+      "sk_hex": "0177632b69e7edda3cf007307504343cc2162326f62017cbddf360a876dc93b81f04c58e",
+      "peer_pk_hex": "0400ce47a743d48b86fefd6b5c02f2a97b2762a2fe57e0bdf85c1d6a29de8862c4c99ed53a0322e596069f916568ca248ced57efe90534af4a9f90a4f40f797e452967031726bf41d7",
+      "ss_hex": "04a9dd2cf5076814e5329c518c4f27b429dbe01d46682d476e7e78880de368b064236ba9"
+    },
+    {
+      "id": "count-3",
+      "sk_hex": "003bfe9a1c985386e5ba2b31553a55151e78ddc38f07432b5c42a1cd2da278fd0b68e047",
+      "peer_pk_hex": "040728975839b42c62036a7afffaddefc3024b7258407bed565caea939be33d16ac94445c707712630790b05ae04d8d7d9f2365dae9ad24c4c61b3eb20c0a7987e6a4c4b0f598c371f",
+      "ss_hex": "044e2cd2bc164d21cf4b9833c0aa62ed059282e62b82f4500aeb422d17e1f6e7e8bbd500"
+    },
+    {
+      "id": "count-4",
+      "sk_hex": "00d95af52a708e692d02677b21032f7aead6003f124e72013f37c06e0bbc20e3532b3cea",
+      "peer_pk_hex": "04055672d73998451089e2b7c7104b42247dddd132d40ad087b588d6a385da64f5a2f4683802b4cb1581f9e2b378eb7a4f64f5a7d4320b2ca3d3474726f670c3883bb8da47f3d745be",
+      "ss_hex": "04d4f04d2fcf1bcd8150eaded90e467d3d38f753b6fb54eed8f9d29cd3dcc7be2c83de11"
+    },
+    {
+      "id": "count-5",
+      "sk_hex": "00c733d9094032cc7aed6c54a8ced753eaf2a48882285a3b4c7e6021f26bece0722840ad",
+      "peer_pk_hex": "0402cc28a4cb76d147d98dfa677dca14e1771347b9681c65cdb540f22c907613fdccb0c8da07d4065f990c8fc37d100ece38fbf574ce444dc37355e0702b80d1eb1bdd670997e8f271",
+      "ss_hex": "01c343540541604f68ddbd63c483760d824ded5c18be7e56e6d36a9ac6d25772afb0a90a"
+    },
+    {
+      "id": "count-6",
+      "sk_hex": "00db39d7536072dc3448cd7d2160e50c811f648358eb0db1d5428e81aa7a686b7865adfd",
+      "peer_pk_hex": "04063880eb538c7275ecba4db53d9b68c287fb3778bef514974d1e7e31a9ae365a2181415f04af9f2cf92542e1ff8ff28f8e7c8e809584e243a4902949a765a284986c750b1b06c89a",
+      "ss_hex": "05e38079815477b8a79096ce339c4a255f8b213be74715ea61ef7dd0c0b5f161d9de7521"
+    },
+    {
+      "id": "count-7",
+      "sk_hex": "006649bfd641dabf1b9d499d4fb04beb099475d0aa15d5ef6848b734d2d413008b604308",
+      "peer_pk_hex": "0405bfd2895a2e66366db7a83788c72bce48f79b5c9524a08ae273c78ceb39ae97559d5ac304a2b0a55f80155a1a330fde6cb6d97eddb0a9dcb66c49b392904abe8b381f91090dbb21",
+      "ss_hex": "0531ccf51d1096982f7c2ec513a92bf51c7ac5069cb15c5e2a053ceae7e5550908a19101"
+    },
+    {
+      "id": "count-8",
+      "sk_hex": "0081860a653d6d94446d7766164ff92c6c5c1545c735304b3ad4d5178c8b14d0181e9471",
+      "peer_pk_hex": "04063547f7570bd6959733c03d2e6c4c88971f314adcf28bc851dc52ed4e8c1a4ea06f87020122d3773b0934e900fba7ebfe1ad5ed5bec0fb1a9ddcf4eeb61cbed040074313c0b3170",
+      "ss_hex": "06ffe79d2b7664ee2d8303ffe0ceca8c49a581fcdb49c4af6a060ff204eea74f4cf39cef"
+    },
+    {
+      "id": "count-9",
+      "sk_hex": "002243e8919bd7a97cef0e9cde63c76d4e107150294fcf8dd7676451ca3bfa5c5edb964c",
+      "peer_pk_hex": "04009047f7d77397db70e39fe9e4ba9d97a995a7ee066ecf538179e937ac86cacdac510950007cd875167f06a2fb9a819e2cbdacefc16cae0eef2cbb0b2d49beae109db753c9506170",
+      "ss_hex": "0311c430db78b6203e27b52988e1e9dae890c655dac4acefa7ee9612bec32e3e5f52be55"
+    },
+    {
+      "id": "count-10",
+      "sk_hex": "00512a42841e1227fc9fed51c2268731684136f225cfbf45648987e2453a7186f6a7edef",
+      "peer_pk_hex": "0404bdec19300c8afdeed86499d2703922df57b2ffec37e45c03a5e2909de3c333bd06a5e101aa4f40844f2413f1fcbded003b1d15c9f1df7548de2a2bbf71b516657ad8d8c77cf72d",
+      "ss_hex": "0701d92ed8687138014b4379f1c34677e1744f6ae8c89958a5962f14408d587b95472db3"
+    },
+    {
+      "id": "count-11",
+      "sk_hex": "002a8af497d1a3dac0732a393dedf75394a3f519ce07faed3f77dc0e669f3a1b1c6ddadb",
+      "peer_pk_hex": "040611f53af4b488990e7a52e5c73856a1e74279bb0f36d3ab1989b2ccd99391b6c6b3a13d054ea95a234f65897195bc97b03fa6d246ea5ab5f41da22c08ed817aa7c04adf372982b3",
+      "ss_hex": "04f2301ed85a5c91c31a7fd125854904340a55e34976a20743bd33d95e476450f301ee62"
+    }
+  ]
 }

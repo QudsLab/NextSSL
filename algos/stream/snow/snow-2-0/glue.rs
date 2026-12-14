@@ -1,11 +1,12 @@
 //! Adapter: snow-2-0 (eSTREAM ECRYPT synchronous API, verbatim C, symbols renamed `nextssl__snow_2_0__*`) -> nextssl `StreamCipher`.
-//! Generated wiring, no crypto logic. UNTESTED (not yet compiled). Key 16 bytes, IV (nonce) 16 bytes: one (key, IV)
-//! pair out of the sizes the upstream header allows (128-bit key and IV; 256-bit key also allowed upstream). Raw keystream XOR, unauthenticated: pair with a MAC.
+//! Generated wiring, no crypto logic. Key 16 or 32 bytes (the two key sizes the upstream header allows, 128 and 256
+//! bits; SUPERCOP's snow-2-0 uses 32), IV (nonce) 16 bytes. Raw keystream XOR, unauthenticated: pair with a MAC.
 //! The C side (shim.c) sets up and wipes a context per call.
 
 use nextssl_core::{Error, Len, Params, Result, Sizes, StreamCipher, SymmetricKey};
 
-const KEY_LEN: usize = 16;
+const KEY_MIN: usize = 16;
+const KEY_MAX: usize = 32;
 const NONCE_LEN: usize = 16;
 
 mod ffi {
@@ -29,23 +30,30 @@ struct Cipher;
 impl StreamCipher for Cipher {
     fn sizes(&self) -> Sizes {
         Sizes {
-            key: Some(Len::fixed(KEY_LEN)),
+            key: Some(Len::range(KEY_MIN, KEY_MAX)),
             nonce: Some(Len::fixed(NONCE_LEN)),
             ..Sizes::NONE
         }
     }
 
     fn apply_keystream(&self, key: &SymmetricKey, nonce: &[u8], data: &mut [u8]) -> Result<()> {
-        Len::fixed(KEY_LEN).check("key", key.len())?;
+        if !matches!(key.len(), KEY_MIN | KEY_MAX) {
+            return Err(Error::InvalidLength {
+                what: "key",
+                got: key.len(),
+                min: KEY_MIN,
+                max: KEY_MAX,
+            });
+        }
         Len::fixed(NONCE_LEN).check("nonce", nonce.len())?;
         let len = u32::try_from(data.len()).map_err(|_| Error::InvalidInput("data too long"))?;
-        // SAFETY: key and nonce are valid for exactly KEY_LEN / NONCE_LEN bytes (checked above) and are only read;
+        // SAFETY: key and nonce are valid for exactly key.len() (16 or 32) / NONCE_LEN bytes (checked above) and are only read;
         // `data` is a valid mutable slice of `len` bytes, processed in place; the callee keeps no pointer.
         #[allow(unsafe_code)]
         let rc = unsafe {
             ffi::apply(
                 key.as_bytes().as_ptr(),
-                KEY_LEN as core::ffi::c_int,
+                key.len() as core::ffi::c_int,
                 nonce.as_ptr(),
                 NONCE_LEN as core::ffi::c_int,
                 data.as_mut_ptr(),

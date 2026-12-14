@@ -317,7 +317,7 @@ evidence: self-tested · API: root API · license: BSD-2-Clause · standards: SE
 <a id="ecdh-sect163k1"></a>
 ## ecdh-sect163k1
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect163k1); FIPS 186-4 D.1.3 (K-163, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect163k1); FIPS 186-4 D.1.3 (K-163, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
 
 - Code: [algos/kex/ecdh/ecdh-sect163k1](../../algos/kex/ecdh/ecdh-sect163k1)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -333,7 +333,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdh-sect163r2"></a>
 ## ecdh-sect163r2
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect163r2); FIPS 186-4 D.1.3 (B-163, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect163r2); FIPS 186-4 D.1.3 (B-163, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
 
 - Code: [algos/kex/ecdh/ecdh-sect163r2](../../algos/kex/ecdh/ecdh-sect163r2)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -357,7 +357,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdh-sect233k1"></a>
 ## ecdh-sect233k1
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect233k1); FIPS 186-4 D.1.3 (K-233, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect233k1); FIPS 186-4 D.1.3 (K-233, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
 
 - Code: [algos/kex/ecdh/ecdh-sect233k1](../../algos/kex/ecdh/ecdh-sect233k1)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -365,7 +365,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdh-sect233r1"></a>
 ## ecdh-sect233r1
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect233r1); FIPS 186-4 D.1.3 (B-233, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect233r1); FIPS 186-4 D.1.3 (B-233, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
 
 - Code: [algos/kex/ecdh/ecdh-sect233r1](../../algos/kex/ecdh/ecdh-sect233r1)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -381,7 +381,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdh-sect283k1"></a>
 ## ecdh-sect283k1
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect283k1); FIPS 186-4 D.1.3 (K-283, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect283k1); FIPS 186-4 D.1.3 (K-283, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
 
 - Code: [algos/kex/ecdh/ecdh-sect283k1](../../algos/kex/ecdh/ecdh-sect283k1)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -389,7 +389,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdh-sect283r1"></a>
 ## ecdh-sect283r1
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect283r1); FIPS 186-4 D.1.3 (B-283, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect283r1); FIPS 186-4 D.1.3 (B-283, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
 
 - Code: [algos/kex/ecdh/ecdh-sect283r1](../../algos/kex/ecdh/ecdh-sect283r1)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -397,7 +397,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdh-sect409k1"></a>
 ## ecdh-sect409k1
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect409k1); FIPS 186-4 D.1.3 (K-409, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect409k1); FIPS 186-4 D.1.3 (K-409, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
 
 - Code: [algos/kex/ecdh/ecdh-sect409k1](../../algos/kex/ecdh/ecdh-sect409k1)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -405,7 +405,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdh-sect409r1"></a>
 ## ecdh-sect409r1
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect409r1); FIPS 186-4 D.1.3 (B-409, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect409r1); FIPS 186-4 D.1.3 (B-409, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
 
 - Code: [algos/kex/ecdh/ecdh-sect409r1](../../algos/kex/ecdh/ecdh-sect409r1)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -413,7 +413,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdh-sect571k1"></a>
 ## ecdh-sect571k1
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect571k1); FIPS 186-4 D.1.3 (K-571, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect571k1); FIPS 186-4 D.1.3 (K-571, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
 
 - Code: [algos/kex/ecdh/ecdh-sect571k1](../../algos/kex/ecdh/ecdh-sect571k1)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>
@@ -421,7 +421,7 @@ evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 �
 <a id="ecdh-sect571r1"></a>
 ## ecdh-sect571r1
 
-evidence: self-tested · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect571r1); FIPS 186-4 D.1.3 (B-571, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
+evidence: KAT verified (NIST ACVP/CAVP vectors) · API: root API · security: legacy · license: BSL-1.0 · standards: SEC 2 v2 (sect571r1); FIPS 186-4 D.1.3 (B-571, withdrawn for new use in FIPS 186-5); NIST SP 800-56A Rev. 3 (ECC CDH)
 
 - Code: [algos/kex/ecdh/ecdh-sect571r1](../../algos/kex/ecdh/ecdh-sect571r1)
 - Source: <https://github.com/weidai11/cryptopp/tree/5873a73a231c95771f5bbf3466a484952fb22780>

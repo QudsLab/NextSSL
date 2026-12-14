@@ -1,5 +1,79 @@
 {
- "algorithm": "ecdh-sect233r1",
- "vectors": [],
- "note": "NIST CAVP ECC CDH vectors not fetched yet"
+  "algorithm": "ecdh-sect233r1",
+  "replay": "registry",
+  "source": "NIST CAVP KAS ECC CDH primitive vectors (ecccdhtestvectors.zip, sha256 5fff092551f2d72e89a3d9362711878708f9a14b502f0dfae819649105b0ea39), [B-233], first 12 (SP 800-56A cofactor ECDH, as Crypto++ ECDH<EC2N>/<ECP> computes it)",
+  "vectors": [
+    {
+      "id": "count-0",
+      "sk_hex": "003c3ee474ac0d0bc1df567e3c35f5f766c5332b2d6730ff0e4d8e75aedb",
+      "peer_pk_hex": "04004756baddefc3dc337ab27b5452eb10affd9e31f5b55c330e90f0f686a2012a79f65232308a21c98c01555ccafc7dce15c8fed3025a760cbd6c2327",
+      "ss_hex": "00e9f3d8c4f1bec0f920e763ea1bb7415899f01734609e7547dc425ec946"
+    },
+    {
+      "id": "count-1",
+      "sk_hex": "00aa41a5a01a4e66a67997b0be16f56b160b0561ad07f3af2964386461d0",
+      "peer_pk_hex": "0401186a028f9a18db927f63253c203eb26aa3aba0d40b1a3abc64e47a22ad00cbd8b95f89e421128bc73a43c5cc254e3867096ab89d788b2ed3b90a96",
+      "ss_hex": "00f1fbecfadb158d62eb1109c085124fad67a8795b58815eb396c95db4b9"
+    },
+    {
+      "id": "count-2",
+      "sk_hex": "00c6677c28068b462e34862ce6c9d8ad8c1b3c7efe80cbab41da419278e4",
+      "peer_pk_hex": "040093bf85621602238e98d09c98828d51a49460362c23c5141d3d1b235296008497152187a8b3b2958a1d0a2eecff4492251807cbfd03d5f2685bca37",
+      "ss_hex": "019ea831c51d88a7cf754495a1c474082ed481c8eb83190a77defb09d479"
+    },
+    {
+      "id": "count-3",
+      "sk_hex": "009c61024b3dff219b37f1be6701804adf247414448dd0f0dc51293ac913",
+      "peer_pk_hex": "04004549648692af95d88e4e1d4914d8c9769aadac5a0f75783265f3eb965701b094b4802f397663d0e682fabf1c94c4e214e48327b95eefcb92b771fd",
+      "ss_hex": "00088425fb04c2ce408f08d81385a322703a077bf00ba0791e4e79b80419"
+    },
+    {
+      "id": "count-4",
+      "sk_hex": "006e69d064dbd9a794f68e699a0e941bdda6a53a1ceca3b3db82925b6f8b",
+      "peer_pk_hex": "040073c5cf4a01d09e3b41b5e7778c6b9ba52daf88fc404f8e2fd09db4027e0070391edaa76f0e3970394cac0338061058858c3c73d5cb512e5326304f",
+      "ss_hex": "019b5efb23bc18a4f18c22fe2fd5cdbd02372cabde5e5c9f4b4f9a49438f"
+    },
+    {
+      "id": "count-5",
+      "sk_hex": "005ae5de30c7c3171813a2dd3e3ea2c5ceaa0473c39457e9929071e1a420",
+      "peer_pk_hex": "040123a6b081a761e86c042e1914af47f093b2655543e564584b60642539a900518ee3c1ae546404df1eccd69aa6856431d1c8881cf0578cff4eb8c11b",
+      "ss_hex": "01f36d9519c3d47f030eeac3338db583b96fefa551a4b56cc5567f2d9d7a"
+    },
+    {
+      "id": "count-6",
+      "sk_hex": "00c68796955b68b5f8827e38ac0782b1ac2c4552caef0c60958467cd85c1",
+      "peer_pk_hex": "040141fbbf2b361c2c8ce5edabfa22aa4755581e5b1a66600362a0ee7bc57401aea3cac203f8c780475a2609b2970cc86f96ea4011c348da8262b334aa",
+      "ss_hex": "00e54b1c916ff3ba1aa0b2b99f0ebde4f1a4cc6a10d959bb2f7f4c777b84"
+    },
+    {
+      "id": "count-7",
+      "sk_hex": "0074245cc97dd450935689ea3fca7b0b30c1d67ce6e8be17cb1192575caf",
+      "peer_pk_hex": "040096a0d3f36e8f753791074cea697b2471627e0c9e7a294a029a9d3b942900b767174a2920b62f1f02fa79097845d51d93e0c8104410831a2dd55c3c",
+      "ss_hex": "00bc0dcf7585753cc79aa412d2740b4b2d1c644fc9755cb0550286bcf68e"
+    },
+    {
+      "id": "count-8",
+      "sk_hex": "0097beed4b738a6205cc9ea046b448b523128b93101a02d964435eb17806",
+      "peer_pk_hex": "040166be2426b3bf8e6d05a24d7d1f2c0e329e4120cfc8e6ff52486f095586007371e288145fc25a5a9cb5f2a386034f2f328c6eaa24c8b096e8ab1f0c",
+      "ss_hex": "01b7ef3148be331115321b1c2a68832fdfb991b26224a60dddce3e060d27"
+    },
+    {
+      "id": "count-9",
+      "sk_hex": "00759c55da55e1fdb5ba7f8b893abaae5925b9b08184a3d554957acf3ec0",
+      "peer_pk_hex": "040181f3bb0b097713277c5f3b46cef02aa9cbe29ab95c76e9b60a1f7a51e5002e2fb672d72bf78f7cfedc40d3726c6b4fb585417c7476b655e32bbd3b",
+      "ss_hex": "0041249865c913b287a253150b207e2682efd96057cb0709e9bbb48c0fc9"
+    },
+    {
+      "id": "count-10",
+      "sk_hex": "00ee639d89f0e433c075e2ef57cc243581e95b261f8a93b8ef6f5ebf8015",
+      "peer_pk_hex": "040065aa4115e59e6045aaf99ee1beca1fab923bbdc919206e0931620ba9960128d00b775899a58a59bcb2ab79d609e2dcda98e6523bb67168554f84e6",
+      "ss_hex": "01cf480fbc2be2c2c4448c88890972c7ff9cbe08a75e26c3809596b8b5c0"
+    },
+    {
+      "id": "count-11",
+      "sk_hex": "00929b09b67b29aa4ff15d6779a1733065049faeb2c227012c49f277ed51",
+      "peer_pk_hex": "04013576e700f36367fb741842f231889f36822aab2933c245eed57b9dacad017910e9071a3e42e7f21b363f0e687d289810a4ec29c36ece14854e1dd1",
+      "ss_hex": "01ce8abf3c8ccfa30e5f35ddb75f5e106aab1e67086156a1ededa1717b77"
+    }
+  ]
 }

@@ -1,5 +1,43 @@
 # Known issues
 
+## Found after 0.0.3 (fixed on main, in the next release)
+
+SUPERCOP's own test (`try.c`, run through the C ABI by `tools/supercop_try.py`) and the published test vectors that a test now
+replays found these. Each is fixed in the crate's wiring or build. The C code is the upstream's, unchanged.
+
+- **qameleon128128128tcgpv1, qameleon12812864gpv1:** decryption takes the message length from the last 8 bytes of the
+  ciphertext and writes that many bytes before it checks the tag. A forged ciphertext made it read past a 16-byte stack buffer
+  and write past the output (AddressSanitizer). The glue now rejects a ciphertext whose length does not match that field,
+  before any C code runs.
+- **rlce-kem-128a/128b/192a/192b/256a/256b-r1:** the GF(2^m) tables are built lazily, by key generation and encryption only.
+  Decapsulating in a process that had not run either read a NULL table and crashed (the published KAT did so in CI). Two
+  threads making their first call at once could race on the tables. The glue now builds them once, before any C call.
+- **kyber512/768/1024-90s-r2:** the build lacked the upstream Makefile's `-DKYBER_90S`, so these were plain Kyber (SHAKE)
+  under the 90s name. They now build as the Makefile does, and the NIST round-2 KAT vectors decapsulate.
+- **usaber-90s-r3:** the variant's `SABER_params.h` ships with Saber90s commented out, so the crate was plain uSaber. Saber90s
+  is set now. No published vectors exist for this variant.
+- **bash256, bash384, bash512:** the SUPERCOP copy of bee2's code has no `defs.h`, so `OCTET_ORDER == BIG_ENDIAN` read
+  `0 == 0`, and every word was byte-swapped on little-endian machines. The output did not match STB 34.101.77. The build now
+  sets the byte order, and the standard's Appendix A.3 vectors pass.
+- **pi16cipher096v2 … pi64cipher256v2 (6):** the wired SUPERCOP `ref` code returns an 8192-byte tag and fails SUPERCOP's
+  own test. They now use SUPERCOP's `ref3`, which reproduces the published checksum.
+- **beamsplitter, bebb4185:** the hash depends on GCC's strict-aliasing optimisation (the code writes through `uint32_t*`
+  and reads through `uint64_t*`). These are built with `-fno-strict-aliasing` now, which gives SUPERCOP's published checksum.
+- **snow-2-0:** only a 16-byte key was accepted. SUPERCOP's snow-2-0 uses 32 bytes, and the upstream allows both, so the
+  glue now accepts both.
+
+- **hqc-128/192/256-r3, hqc-128/192/256-v5 (Windows only):** `parameters.h` builds a mask with `1UL << (n % 64)`.
+  `unsigned long` is 32 bits on Windows, and for HQC-256 the shift is 37, so the Windows library did not decapsulate the
+  NIST KAT (Linux and macOS were right). A patch in `upstream.patches` makes it `1ULL`. hqc-rmrs already had the same patch.
+- **ecdh-sect163k1 … ecdh-sect571r1 (10):** not a bug, a note: Crypto++'s `ECDH<EC2N>` multiplies by the cofactor
+  (SP 800-56A "ECC CDH"), so plain-ECDH vectors (Wycheproof) do not apply. The NIST CAVP ECC CDH vectors do, and pass.
+
+Open:
+- **enchilada256v1:** SUPERCOP's checksum comes from the reference code as it is, which reads past its AES context (two
+  NextSSL patches in `upstream.patches` fix that). So the published checksum cannot be reproduced by a memory-safe build.
+- **md6d512:** SUPERCOP's only implementation does not reproduce SUPERCOP's own published checksum either.
+- **giophantus-iec*-pke-r1:** the upstream prints debug text to stdout during decryption.
+
 ## Fixed after 0.0.2 (in 0.0.3)
 
 Every sanitizer finding listed for 0.0.2 below is fixed. CI run 49028805317 ran the library's test with ASan, UBSan and LeakSanitizer:

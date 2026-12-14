@@ -1,5 +1,42 @@
 {
- "algorithm": "base64-mime",
- "vectors": [],
- "note": "no published vectors matched; never invented."
+  "algorithm": "base64-mime",
+  "replay": "registry",
+  "source": "RFC 4648 section 10 (https://www.rfc-editor.org/rfc/rfc4648.txt) BASE64 vectors (no line is long enough to wrap)",
+  "vectors": [
+    {
+      "id": "v0",
+      "data_hex": "",
+      "text_hex": ""
+    },
+    {
+      "id": "v1",
+      "data_hex": "66",
+      "text_hex": "5a673d3d"
+    },
+    {
+      "id": "v2",
+      "data_hex": "666f",
+      "text_hex": "5a6d383d"
+    },
+    {
+      "id": "v3",
+      "data_hex": "666f6f",
+      "text_hex": "5a6d3976"
+    },
+    {
+      "id": "v4",
+      "data_hex": "666f6f62",
+      "text_hex": "5a6d397659673d3d"
+    },
+    {
+      "id": "v5",
+      "data_hex": "666f6f6261",
+      "text_hex": "5a6d3976596d453d"
+    },
+    {
+      "id": "v6",
+      "data_hex": "666f6f626172",
+      "text_hex": "5a6d3976596d4679"
+    }
+  ]
 }

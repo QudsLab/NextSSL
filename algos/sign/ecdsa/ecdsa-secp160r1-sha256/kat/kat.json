@@ -1,5 +1,79 @@
 {
- "algorithm": "ecdsa-secp160r1-sha256",
- "vectors": [],
- "note": "NIST CAVP ECDSA vectors not fetched yet"
+  "algorithm": "ecdsa-secp160r1-sha256",
+  "replay": "registry",
+  "source": "Wycheproof (github.com/C2SP/wycheproof commit c0cfeee0654850a5f407628a00381e6e685227cd), testvectors_v1/ecdsa_secp160r1_sha256_test.json (valid tests, DER signature as r || s, first 12)",
+  "vectors": [
+    {
+      "id": "tc1",
+      "pk_hex": "04b0046a56f874d30ea2ba7ac1a935fd9d754ee6417b9a54d275806819ec30b15618f5625115241f46",
+      "msg_hex": "",
+      "sig_hex": "0049c9656cd8cbee4456548d63a7fc480791909c42006ff78980793ee086a2e66e01a490bdfc03f2d302"
+    },
+    {
+      "id": "tc2",
+      "pk_hex": "04b0046a56f874d30ea2ba7ac1a935fd9d754ee6417b9a54d275806819ec30b15618f5625115241f46",
+      "msg_hex": "4d7367",
+      "sig_hex": "000f5720c6bd95624b603b2be5a75e487b34268d5f00bfd6d370b516687113b12a4fc95eebb874a646fa"
+    },
+    {
+      "id": "tc3",
+      "pk_hex": "04b0046a56f874d30ea2ba7ac1a935fd9d754ee6417b9a54d275806819ec30b15618f5625115241f46",
+      "msg_hex": "313233343030",
+      "sig_hex": "002dfc21da5c39d441fc6683e54da009f413a0ff8700647382b3e39a8ac8cbe02f4666d045928a0eb061"
+    },
+    {
+      "id": "tc4",
+      "pk_hex": "04b0046a56f874d30ea2ba7ac1a935fd9d754ee6417b9a54d275806819ec30b15618f5625115241f46",
+      "msg_hex": "0000000000000000000000000000000000000000",
+      "sig_hex": "004f71014057dde59269ba089c49082dab3ffa9af3008d1abb842b2f932a04c2dd19a2f2109a57c88c32"
+    },
+    {
+      "id": "tc5",
+      "pk_hex": "0450cd6584a80522992ecc20c20280c358c15e5085e0a12cbbb20fbec12ce194c0f90b72331db90fce",
+      "msg_hex": "313233343030",
+      "sig_hex": "00c0d64c9119a1ef31b0b2a60b24a93580b2ff29e500a064880a1352852176abfa15c2787c05d84f5e8d"
+    },
+    {
+      "id": "tc7",
+      "pk_hex": "0450cd6584a80522992ecc20c20280c358c15e5085e0a12cbbb20fbec12ce194c0f90b72331db90fce",
+      "msg_hex": "313233343030",
+      "sig_hex": "00c0d64c9119a1ef31b0b2a60b24a93580b2ff29e5005f9b77f5ecad7ade8955fab336af32cdf225c3ca"
+    },
+    {
+      "id": "tc295",
+      "pk_hex": "0450cd6584a80522992ecc20c20280c358c15e5085e0a12cbbb20fbec12ce194c0f90b72331db90fce",
+      "msg_hex": "3730353035",
+      "sig_hex": "00de3a6ee112b425f2144e452abaa9d11a237cec61009c406f41e1688cd89e0a1651c5740c961c59949e"
+    },
+    {
+      "id": "tc296",
+      "pk_hex": "0450cd6584a80522992ecc20c20280c358c15e5085e0a12cbbb20fbec12ce194c0f90b72331db90fce",
+      "msg_hex": "343236343739373234",
+      "sig_hex": "00ad3f5fc09120df90e8740111934bdc50723172a100410ae1236da5eda0b327bdbc9e6d545a34764051"
+    },
+    {
+      "id": "tc297",
+      "pk_hex": "0450cd6584a80522992ecc20c20280c358c15e5085e0a12cbbb20fbec12ce194c0f90b72331db90fce",
+      "msg_hex": "37313338363834383931",
+      "sig_hex": "002a08a7f52a3506c5ff0b0bdfc41ed256a998deca003d5324b851f80f334befa39b77241cf06535a1f6"
+    },
+    {
+      "id": "tc298",
+      "pk_hex": "0450cd6584a80522992ecc20c20280c358c15e5085e0a12cbbb20fbec12ce194c0f90b72331db90fce",
+      "msg_hex": "3130333539333331363638",
+      "sig_hex": "0048dbbef868af35b058bd34e507e85fc61fd60f31002efb7e448ba59de5835198c3d5f5015113a3dae5"
+    },
+    {
+      "id": "tc299",
+      "pk_hex": "0450cd6584a80522992ecc20c20280c358c15e5085e0a12cbbb20fbec12ce194c0f90b72331db90fce",
+      "msg_hex": "33393439343031323135",
+      "sig_hex": "00a679ae2d7bc1f7d4c03fb2325928b253b090a56f00646f90a9210a87b28324d7c50a454abcdca7f53c"
+    },
+    {
+      "id": "tc300",
+      "pk_hex": "0450cd6584a80522992ecc20c20280c358c15e5085e0a12cbbb20fbec12ce194c0f90b72331db90fce",
+      "msg_hex": "31333434323933303739",
+      "sig_hex": "0047398e906863d57ea273977083d36ce35f1f619e0024959c9b1f06bb8822bd8fac8f45945fd1c7ebeb"
+    }
+  ]
 }
