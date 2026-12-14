@@ -47,12 +47,16 @@ nextssl-algo-aeadaes256ocbtaglen64v1 = { path = "../../algos/aead/ocb/aeadaes256
 nextssl-algo-aeadaes256ocbtaglen96v1 = { path = "../../algos/aead/ocb/aeadaes256ocbtaglen96v1" }
 nextssl-algo-aegis128 = { path = "../../algos/aead/aegis/aegis128" }
 nextssl-algo-aegis128l = { path = "../../algos/aead/aegis/aegis128l" }
+nextssl-algo-aegis128l-aegisc = { path = "../../algos/aead/aegis/aegis128l-aegisc" }
 nextssl-algo-aegis128l-mac = { path = "../../algos/mac/misc/aegis128l-mac" }
 nextssl-algo-aegis128x2 = { path = "../../algos/aead/aegis128x2/aegis128x2" }
 nextssl-algo-aegis128x4 = { path = "../../algos/aead/aegis/aegis128x4" }
+nextssl-algo-aegis128x4-aegisc = { path = "../../algos/aead/aegis/aegis128x4-aegisc" }
 nextssl-algo-aegis256 = { path = "../../algos/aead/aegis/aegis256" }
+nextssl-algo-aegis256-aegisc = { path = "../../algos/aead/aegis/aegis256-aegisc" }
 nextssl-algo-aegis256x2 = { path = "../../algos/aead/aegis256x2/aegis256x2" }
 nextssl-algo-aegis256x4 = { path = "../../algos/aead/aegis/aegis256x4" }
+nextssl-algo-aegis256x4-aegisc = { path = "../../algos/aead/aegis/aegis256x4-aegisc" }
 nextssl-algo-aes-128 = { path = "../../algos/block/aes/aes-128" }
 nextssl-algo-aes-128-cbc = { path = "../../algos/mode/aes-cbc/aes-128-cbc" }
 nextssl-algo-aes-128-cbc-cs1 = { path = "../../algos/mode/cbc-cts/aes-128-cbc-cs1" }
@@ -67,6 +71,7 @@ nextssl-algo-aes-128-eax = { path = "../../algos/aead/aes-eax/aes-128-eax" }
 nextssl-algo-aes-128-ecb = { path = "../../algos/mode/aes-ecb/aes-128-ecb" }
 nextssl-algo-aes-128-eme2 = { path = "../../algos/mode/aes-eme2/aes-128-eme2" }
 nextssl-algo-aes-128-gcm = { path = "../../algos/aead/aes-gcm/aes-128-gcm" }
+nextssl-algo-aes-128-gcm-ring = { path = "../../algos/aead/aes-gcm/aes-128-gcm-ring" }
 nextssl-algo-aes-128-gcm-siv = { path = "../../algos/aead/aes-gcm-siv/aes-128-gcm-siv" }
 nextssl-algo-aes-128-ocb3 = { path = "../../algos/aead/ocb3/aes-128-ocb3" }
 nextssl-algo-aes-128-ofb = { path = "../../algos/stream/aes-ofb/aes-128-ofb" }
@@ -93,6 +98,7 @@ nextssl-algo-aes-256-eax = { path = "../../algos/aead/aes-eax/aes-256-eax" }
 nextssl-algo-aes-256-ecb = { path = "../../algos/mode/aes-ecb/aes-256-ecb" }
 nextssl-algo-aes-256-eme2 = { path = "../../algos/mode/aes-eme2/aes-256-eme2" }
 nextssl-algo-aes-256-gcm = { path = "../../algos/aead/aes-gcm/aes-256-gcm" }
+nextssl-algo-aes-256-gcm-ring = { path = "../../algos/aead/aes-gcm/aes-256-gcm-ring" }
 nextssl-algo-aes-256-gcm-siv = { path = "../../algos/aead/aes-gcm-siv/aes-256-gcm-siv" }
 nextssl-algo-aes-256-ocb3 = { path = "../../algos/aead/ocb3/aes-256-ocb3" }
 nextssl-algo-aes-256-ofb = { path = "../../algos/stream/aes-ofb/aes-256-ofb" }
@@ -387,6 +393,7 @@ nextssl-algo-chacha12-djb = { path = "../../algos/stream/chacha/chacha12-djb" }
 nextssl-algo-chacha20 = { path = "../../algos/stream/chacha/chacha20" }
 nextssl-algo-chacha20-djb = { path = "../../algos/stream/chacha/chacha20-djb" }
 nextssl-algo-chacha20-poly1305 = { path = "../../algos/aead/chacha/chacha20-poly1305" }
+nextssl-algo-chacha20-poly1305-ring = { path = "../../algos/aead/chacha/chacha20-poly1305-ring" }
 nextssl-algo-chacha8 = { path = "../../algos/stream/chacha/chacha8" }
 nextssl-algo-chacha8-djb = { path = "../../algos/stream/chacha/chacha8-djb" }
 nextssl-algo-cham-128 = { path = "../../algos/block/cham/cham-128" }

@@ -187,6 +187,9 @@ jobs:
           # took it as a second source file (run 47733652654: "cannot specify -Fo when compiling multiple
           # source files", 839 crates did not build).
           "CL=-D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          # ring (fast AEAD variants) compiles its C and assembly with `clang` (by name) on aarch64 Windows;
+          # choco does not put LLVM on this job's PATH. PATH is not part of the result-cache key (tools/testrun.py).
+          if ($env:RUNNER_ARCH -eq 'ARM64') { 'C:\Program Files\LLVM\bin' | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8 }
       # Large caches in ghcr.io (see the header). A failed login or pull is a cache miss, never an error.
       # No oras release for windows-arm64: ci_ghcr_cache.py uses the registry HTTP API there.
       - uses: oras-project/setup-oras@v1

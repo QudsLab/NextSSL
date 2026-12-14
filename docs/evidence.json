@@ -2,7 +2,7 @@
  "generated_by": "tools/evidence.py",
  "counts": {
   "kat": 2053,
-  "pending": 26,
+  "pending": 33,
   "self-tested": 1318,
   "upstream-limited": 4
  },
@@ -229,6 +229,12 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "aegis128l-aegisc": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "aegis128l-mac": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
@@ -247,9 +253,21 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "aegis128x4-aegisc": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "aegis256": {
    "evidence": "kat",
    "vectors": "competition KAT (authors' package)",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aegis256-aegisc": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
    "api": "safe API",
    "tier": "standard"
   },
@@ -261,6 +279,12 @@
   },
   "aegis256x4": {
    "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aegis256x4-aegisc": {
+   "evidence": "pending",
    "vectors": "authors' test vectors",
    "api": "safe API",
    "tier": "standard"
@@ -345,6 +369,12 @@
   },
   "aes-128-gcm": {
    "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-128-gcm-ring": {
+   "evidence": "pending",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
    "tier": "standard"
@@ -501,6 +531,12 @@
   },
   "aes-256-gcm": {
    "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-256-gcm-ring": {
+   "evidence": "pending",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
    "tier": "standard"
@@ -2265,6 +2301,12 @@
   },
   "chacha20-poly1305": {
    "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "chacha20-poly1305-ring": {
+   "evidence": "pending",
    "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"

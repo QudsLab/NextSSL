@@ -1,0 +1,24 @@
+id        = "chacha20-poly1305-ring"
+kind      = "aead"
+category  = "aead"
+family    = "chacha"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["RFC 8439"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "ring", version = "=0.17.14", license = "Apache-2.0 AND ISC" }
+# Fast variant of chacha20-poly1305: ring (Brian Smith; BoringSSL/OpenSSL assembly, pregenerated, incl. Windows objects):
+# AES-NI/VAES+AVX2/CLMUL (x86_64), ARMv8 crypto/NEON (aarch64), portable C elsewhere (wasm). Same encodings and
+# the same KAT files as chacha20-poly1305; a differential test checks it equals chacha20-poly1305. C/asm symbols carry ring's own
+# versioned prefix ring_core_0_17_14_ (allowed by cargo xtask check-symbols, BUNDLED_C_PREFIXES).
+# IETF ChaCha20-Poly1305 (96-bit nonce). Never repeat a nonce under one key.
+
+[kat]
+files = ["kat/wycheproof.json"]
+
+[sizes]
+key = 32
+nonce = 12
+tag = 16

@@ -1,0 +1,21 @@
+[package]
+name = "nextssl-algo-aes-128-gcm-ring"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+ring = { version = "=0.17.14", default-features = false }
+
+[dev-dependencies]
+nextssl-algo-aes-128-gcm = { path = "../aes-128-gcm" }
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -8,11 +8,14 @@ KIND = {'hash': 'Hash', 'xof': 'Xof', 'mac': 'Mac', 'aead': 'Aead', 'streamciphe
 prof = tomllib.loads((ROOT / 'profiles/commonssl.toml').read_text(encoding='utf-8'))
 ids = [i for v in prof['core'].values() for i in v]
 idx = {}
-FAST = ('-libcrux', '-aegisc', '-asm')  # fast variants of a profile id are measured next to it
+FAST = ('-libcrux', '-aegisc', '-ring', '-asm')  # fast variants of a profile id are measured next to it
 for f in ROOT.glob('algos/*/*/*/algo.toml'):
     d = tomllib.loads(f.read_text(encoding='utf-8'))
     idx[d['id']] = (d['kind'], f.parent)
 ids += sorted(v for v in idx if any(v == i + f for i in ids for f in FAST))
+# every other id with a fast variant is measured too, next to that variant
+extra = sorted({v[:-len(f)] for v in idx for f in FAST if v.endswith(f) and v[:-len(f)] in idx} - set(ids))
+ids += [x for b in extra for x in [b] + [b + f for f in FAST if b + f in idx]]
 rows = [(i, KIND[idx[i][0]], idx[i][1]) for i in ids if i in idx and idx[i][0] in KIND]
 crate = lambda i: 'nextssl-algo-' + i
 deps = '\n'.join(f'{crate(i)} = {{ path = "../../{p.relative_to(ROOT).as_posix()}" }}' for i, _, p in rows)

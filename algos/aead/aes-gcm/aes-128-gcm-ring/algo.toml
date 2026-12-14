@@ -1,0 +1,26 @@
+id        = "aes-128-gcm-ring"
+kind      = "aead"
+category  = "aead"
+family    = "aes-gcm"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38D"]
+oid       = ""  # same algorithm as aes-128-gcm; OID lookups resolve to aes-128-gcm
+fips      = true
+copyleft  = false
+upstream  = { crate = "ring", version = "=0.17.14", license = "Apache-2.0 AND ISC" }
+# Fast variant of aes-128-gcm: ring (Brian Smith; BoringSSL/OpenSSL assembly, pregenerated, incl. Windows objects):
+# AES-NI/VAES+AVX2/CLMUL (x86_64), ARMv8 crypto/NEON (aarch64), portable C elsewhere (wasm). Same encodings and
+# the same KAT files as aes-128-gcm; a differential test checks it equals aes-128-gcm. C/asm symbols carry ring's own
+# versioned prefix ring_core_0_17_14_ (allowed by cargo xtask check-symbols, BUNDLED_C_PREFIXES).
+# 96-bit nonce, 128-bit tag. The caller owns nonce uniqueness: never repeat a nonce under one key (use aes-gcm-
+# siv if that cannot be guaranteed).
+
+[kat]
+files = ["kat/acvp-gcm.json", "kat/wycheproof.json"]
+
+[sizes]
+key = 16
+nonce = 12
+tag = 16

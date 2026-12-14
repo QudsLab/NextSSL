@@ -3401,3 +3401,10 @@
 0010fe 821e5aacd390ca56 ml-dsa-44-libcrux
 0010ff f40d08f70081016f ml-dsa-65-libcrux
 001100 b7b4f716012e9967 ml-dsa-87-libcrux
+001101 8d0719fa20f0af56 aegis128l-aegisc
+001102 fa491b018bc7e428 aegis128x4-aegisc
+001103 3f0c6210827df2bc aegis256-aegisc
+001104 252b7eec99e42832 aegis256x4-aegisc
+001105 d73b8cbbbd05faaa aes-128-gcm-ring
+001106 90d3baad708bfc8b aes-256-gcm-ring
+001107 82d859b116b4ca34 chacha20-poly1305-ring

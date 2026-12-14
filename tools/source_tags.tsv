@@ -121,3 +121,4 @@ repo:zOrg1331	third-party	individual or small project source (libdect)
 url:tosc.iacr.org	designer	code printed in the designers' paper
 url:vmpcfunction.com	designer	designer's site
 url:cix.co.uk	designer	code printed in the designers' paper
+url:static.crates.io	crates-io	Rust crate (crates.io), C sources bundled in the .crate archive

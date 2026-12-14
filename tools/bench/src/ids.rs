@@ -178,6 +178,20 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             Algo::Sign(nextssl_algo_slh_dsa_shake_256f::new(&p).expect("slh-dsa-shake-256f")),
         ),
         (
+            "aegis256-aegisc",
+            Algo::Aead(nextssl_algo_aegis256_aegisc::new(&p).expect("aegis256-aegisc")),
+        ),
+        (
+            "aes-256-gcm-ring",
+            Algo::Aead(nextssl_algo_aes_256_gcm_ring::new(&p).expect("aes-256-gcm-ring")),
+        ),
+        (
+            "chacha20-poly1305-ring",
+            Algo::Aead(
+                nextssl_algo_chacha20_poly1305_ring::new(&p).expect("chacha20-poly1305-ring"),
+            ),
+        ),
+        (
             "ml-dsa-65-libcrux",
             Algo::Sign(nextssl_algo_ml_dsa_65_libcrux::new(&p).expect("ml-dsa-65-libcrux")),
         ),
@@ -192,6 +206,54 @@ pub fn all() -> Vec<(&'static str, Algo)> {
         (
             "ml-kem-768-libcrux",
             Algo::Kem(nextssl_algo_ml_kem_768_libcrux::new(&p).expect("ml-kem-768-libcrux")),
+        ),
+        (
+            "aegis128l",
+            Algo::Aead(nextssl_algo_aegis128l::new(&p).expect("aegis128l")),
+        ),
+        (
+            "aegis128l-aegisc",
+            Algo::Aead(nextssl_algo_aegis128l_aegisc::new(&p).expect("aegis128l-aegisc")),
+        ),
+        (
+            "aegis128x4",
+            Algo::Aead(nextssl_algo_aegis128x4::new(&p).expect("aegis128x4")),
+        ),
+        (
+            "aegis128x4-aegisc",
+            Algo::Aead(nextssl_algo_aegis128x4_aegisc::new(&p).expect("aegis128x4-aegisc")),
+        ),
+        (
+            "aegis256x4",
+            Algo::Aead(nextssl_algo_aegis256x4::new(&p).expect("aegis256x4")),
+        ),
+        (
+            "aegis256x4-aegisc",
+            Algo::Aead(nextssl_algo_aegis256x4_aegisc::new(&p).expect("aegis256x4-aegisc")),
+        ),
+        (
+            "aes-128-gcm",
+            Algo::Aead(nextssl_algo_aes_128_gcm::new(&p).expect("aes-128-gcm")),
+        ),
+        (
+            "aes-128-gcm-ring",
+            Algo::Aead(nextssl_algo_aes_128_gcm_ring::new(&p).expect("aes-128-gcm-ring")),
+        ),
+        (
+            "ml-dsa-44",
+            Algo::Sign(nextssl_algo_ml_dsa_44::new(&p).expect("ml-dsa-44")),
+        ),
+        (
+            "ml-dsa-44-libcrux",
+            Algo::Sign(nextssl_algo_ml_dsa_44_libcrux::new(&p).expect("ml-dsa-44-libcrux")),
+        ),
+        (
+            "ml-kem-512",
+            Algo::Kem(nextssl_algo_ml_kem_512::new(&p).expect("ml-kem-512")),
+        ),
+        (
+            "ml-kem-512-libcrux",
+            Algo::Kem(nextssl_algo_ml_kem_512_libcrux::new(&p).expect("ml-kem-512-libcrux")),
         ),
     ]
 }

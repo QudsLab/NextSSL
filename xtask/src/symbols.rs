@@ -110,6 +110,16 @@ fn is_toolchain_symbol(n: &str) -> bool {
 
 /// std / compiler_builtins / third-party Rust runtime members of the staticlib: their unmangled
 /// symbols are libc-style helpers (`memcpy`, `__udivti3`, ...) and are not part of our ABI.
+/// Rust crates used as algorithm upstreams that compile their own C/assembly into the staticlib with a
+/// unique, versioned symbol prefix of their own (the purpose of the `nextssl__<algo>__` rule: no two copies
+/// collide). Only these exact prefixes are accepted, and only for non-Rust objects. ring: cargo `links =
+/// "ring_core_0_17_14_"` guarantees one copy per build; a version bump changes the prefix and this list.
+const BUNDLED_C_PREFIXES: &[&str] = &["ring_core_0_17_14_"];
+
+fn bundled_c_symbol(n: &str) -> bool {
+    BUNDLED_C_PREFIXES.iter().any(|p| n.starts_with(p))
+}
+
 fn is_runtime_symbol(n: &str) -> bool {
     is_toolchain_symbol(n)
         || n.starts_with("__")
@@ -273,7 +283,10 @@ pub fn bad_staticlib(
         } else if is_rust_member(member) && SYSROOT_CRATES.contains(&krate) {
             true
         } else {
-            is_runtime_symbol(n) || n.starts_with("nextssl_") || cxx_nextssl_component(n)
+            is_runtime_symbol(n)
+                || n.starts_with("nextssl_")
+                || cxx_nextssl_component(n)
+                || bundled_c_symbol(n)
         };
         if !ok {
             bad.push(format!("{n}  (in {member})"));

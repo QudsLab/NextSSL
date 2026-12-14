@@ -65,7 +65,7 @@ def main():
                 theirs[(i, op)] = float(v)
     rows = []
     for (i, op), v in sorted(ours.items()):
-        base = re.sub(r'-(libcrux|aegisc|asm)$', '', i)
+        base = re.sub(r'-(libcrux|aegisc|ring|asm)$', '', i)
         t = theirs.get((base, op))
         rows.append({'id': i, 'op': op, 'nextssl': v, 'openssl': t,
                      'ratio': round(v / t, 2) if t else None,

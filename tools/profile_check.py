@@ -28,7 +28,7 @@ FREE_SIZE = {"hmac", "hkdf", "hkdf-extract", "hkdf-expand", "pbkdf2", "aes-cmac"
              "aes-kwp", "x963-kdf", "concat-kdf", "aes-fpe-ff1"}
 
 
-FAST = ("-libcrux", "-aegisc", "-asm")
+FAST = ("-libcrux", "-aegisc", "-ring", "-asm")
 
 
 def load(profile):

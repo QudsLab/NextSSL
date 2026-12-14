@@ -1,0 +1,23 @@
+id        = "aegis128l-aegisc"
+kind      = "aead"
+category  = "aead"
+family    = "aegis"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["draft-irtf-cfrg-aegis-aead"]
+fips      = false
+copyleft  = false
+upstream  = { url = "https://static.crates.io/crates/aegis/aegis-0.9.20.crate", sha256 = "41585f248ed9406567ae6d61ca2a55ed3dc7348e65203a01229881253acb95e3", license = "MIT", files = ["src/aegis128l/aegis128l.c", "src/aegis128l/aegis128l_aesni.c", "src/aegis128l/aegis128l_aesni.h", "src/aegis128l/aegis128l_altivec.c", "src/aegis128l/aegis128l_altivec.h", "src/aegis128l/aegis128l_common.h", "src/aegis128l/aegis128l_neon_aes.c", "src/aegis128l/aegis128l_neon_aes.h", "src/aegis128l/aegis128l_neon_sha3.c", "src/aegis128l/aegis128l_neon_sha3.h", "src/aegis128l/aegis128l_soft.c", "src/aegis128l/aegis128l_soft.h", "src/aegis128l/implementations.h", "src/aegis128x2/aegis128x2.c", "src/aegis128x2/aegis128x2_aesni.c", "src/aegis128x2/aegis128x2_aesni.h", "src/aegis128x2/aegis128x2_altivec.c", "src/aegis128x2/aegis128x2_altivec.h", "src/aegis128x2/aegis128x2_avx2.c", "src/aegis128x2/aegis128x2_avx2.h", "src/aegis128x2/aegis128x2_common.h", "src/aegis128x2/aegis128x2_neon_aes.c", "src/aegis128x2/aegis128x2_neon_aes.h", "src/aegis128x2/aegis128x2_soft.c", "src/aegis128x2/aegis128x2_soft.h", "src/aegis128x2/implementations.h", "src/aegis128x4/aegis128x4.c", "src/aegis128x4/aegis128x4_aesni.c", "src/aegis128x4/aegis128x4_aesni.h", "src/aegis128x4/aegis128x4_altivec.c", "src/aegis128x4/aegis128x4_altivec.h", "src/aegis128x4/aegis128x4_avx2.c", "src/aegis128x4/aegis128x4_avx2.h", "src/aegis128x4/aegis128x4_avx512.c", "src/aegis128x4/aegis128x4_avx512.h", "src/aegis128x4/aegis128x4_common.h", "src/aegis128x4/aegis128x4_neon_aes.c", "src/aegis128x4/aegis128x4_neon_aes.h", "src/aegis128x4/aegis128x4_soft.c", "src/aegis128x4/aegis128x4_soft.h", "src/aegis128x4/implementations.h", "src/aegis256/aegis256.c", "src/aegis256/aegis256_aesni.c", "src/aegis256/aegis256_aesni.h", "src/aegis256/aegis256_altivec.c", "src/aegis256/aegis256_altivec.h", "src/aegis256/aegis256_common.h", "src/aegis256/aegis256_neon_aes.c", "src/aegis256/aegis256_neon_aes.h", "src/aegis256/aegis256_soft.c", "src/aegis256/aegis256_soft.h", "src/aegis256/implementations.h", "src/aegis256x2/aegis256x2.c", "src/aegis256x2/aegis256x2_aesni.c", "src/aegis256x2/aegis256x2_aesni.h", "src/aegis256x2/aegis256x2_altivec.c", "src/aegis256x2/aegis256x2_altivec.h", "src/aegis256x2/aegis256x2_avx2.c", "src/aegis256x2/aegis256x2_avx2.h", "src/aegis256x2/aegis256x2_common.h", "src/aegis256x2/aegis256x2_neon_aes.c", "src/aegis256x2/aegis256x2_neon_aes.h", "src/aegis256x2/aegis256x2_soft.c", "src/aegis256x2/aegis256x2_soft.h", "src/aegis256x2/implementations.h", "src/aegis256x4/aegis256x4.c", "src/aegis256x4/aegis256x4_aesni.c", "src/aegis256x4/aegis256x4_aesni.h", "src/aegis256x4/aegis256x4_altivec.c", "src/aegis256x4/aegis256x4_altivec.h", "src/aegis256x4/aegis256x4_avx2.c", "src/aegis256x4/aegis256x4_avx2.h", "src/aegis256x4/aegis256x4_avx512.c", "src/aegis256x4/aegis256x4_avx512.h", "src/aegis256x4/aegis256x4_avx512vl.c", "src/aegis256x4/aegis256x4_avx512vl.h", "src/aegis256x4/aegis256x4_common.h", "src/aegis256x4/aegis256x4_neon_aes.c", "src/aegis256x4/aegis256x4_neon_aes.h", "src/aegis256x4/aegis256x4_soft.c", "src/aegis256x4/aegis256x4_soft.h", "src/aegis256x4/implementations.h", "src/common/common.c", "src/common/common.h", "src/common/cpu.c", "src/common/cpu.h", "src/common/softaes.c", "src/common/softaes.h", "src/include/aegis.h", "src/include/aegis128l.h", "src/include/aegis128x2.h", "src/include/aegis128x4.h", "src/include/aegis256.h", "src/include/aegis256x2.h", "src/include/aegis256x4.h", "src/include/aegis_raf.h", "LICENSE"] }
+# Faster implementation of aegis128l (same algorithm, same encodings, same KATs): libaegis C, the copy bundled
+# in the aegis crate 0.9.20 (sha256 = the .crate file), compiled by build.rs with every global symbol renamed.
+# Run-time dispatch: AES-NI+AVX (x86/x86_64), NEON+AES (aarch64), AltiVec (ppc64), portable otherwise (wasm).
+# aegis128l (pure-rust build of the same crate) stays as it is; the tests compare both.
+
+[kat]
+files = ["kat/draft-aegis.json"]
+
+[sizes]
+key = 16
+nonce = 16
+tag = 16

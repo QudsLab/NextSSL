@@ -1,0 +1,26 @@
+id        = "aes-256-gcm-ring"
+kind      = "aead"
+category  = "aead"
+family    = "aes-gcm"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38D"]
+oid       = ""  # same algorithm as aes-256-gcm; OID lookups resolve to aes-256-gcm
+fips      = true
+copyleft  = false
+upstream  = { crate = "ring", version = "=0.17.14", license = "Apache-2.0 AND ISC" }
+# Fast variant of aes-256-gcm: ring (Brian Smith; BoringSSL/OpenSSL assembly, pregenerated, incl. Windows objects):
+# AES-NI/VAES+AVX2/CLMUL (x86_64), ARMv8 crypto/NEON (aarch64), portable C elsewhere (wasm). Same encodings and
+# the same KAT files as aes-256-gcm; a differential test checks it equals aes-256-gcm. C/asm symbols carry ring's own
+# versioned prefix ring_core_0_17_14_ (allowed by cargo xtask check-symbols, BUNDLED_C_PREFIXES).
+
+[kat]
+files = ["kat/sp800-38d.json"]
+# Wycheproof (C2SP/wycheproof, commit in kat/WYCHEPROOF_COMMIT.txt) is run by the crate's own test:
+# kat/wycheproof_aes_gcm_test.json
+
+[sizes]
+key   = 32
+nonce = 12
+tag   = 16
