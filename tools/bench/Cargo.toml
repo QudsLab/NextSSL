@@ -59,6 +59,7 @@ nextssl-algo-slh-dsa-shake-256s = { path = "../../algos/sign/slh-dsa/slh-dsa-sha
 nextssl-algo-slh-dsa-shake-256f = { path = "../../algos/sign/slh-dsa/slh-dsa-shake-256f" }
 nextssl-algo-aegis256-aegisc = { path = "../../algos/aead/aegis/aegis256-aegisc" }
 nextssl-algo-aes-256-gcm-ring = { path = "../../algos/aead/aes-gcm/aes-256-gcm-ring" }
+nextssl-algo-aes-256-xts-ossl = { path = "../../algos/mode/aes-xts/aes-256-xts-ossl" }
 nextssl-algo-chacha20-poly1305-ring = { path = "../../algos/aead/chacha/chacha20-poly1305-ring" }
 nextssl-algo-ml-dsa-65-libcrux = { path = "../../algos/sign/ml-dsa/ml-dsa-65-libcrux" }
 nextssl-algo-ml-dsa-87-libcrux = { path = "../../algos/sign/ml-dsa/ml-dsa-87-libcrux" }

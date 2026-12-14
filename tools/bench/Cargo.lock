@@ -1107,6 +1107,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-aes-256-xts-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-aes-256-xts",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-aes-siv-cmac-512"
 version = "0.0.2"
 dependencies = [
@@ -1496,6 +1508,7 @@ dependencies = [
  "nextssl-algo-aes-256-gcm-siv",
  "nextssl-algo-aes-256-ofb",
  "nextssl-algo-aes-256-xts",
+ "nextssl-algo-aes-256-xts-ossl",
  "nextssl-algo-aes-siv-cmac-512",
  "nextssl-algo-blake2b-512",
  "nextssl-algo-blake2b-mac",

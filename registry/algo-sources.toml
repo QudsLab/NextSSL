@@ -93,6 +93,7 @@
 "aes-256-ocb3" = ["https://github.com/libtom/libtomcrypt/tree/6c6d5104de66f3ca0dfd7b68540ef86869982b07", "https://www.rfc-editor.org/rfc/rfc7253"]
 "aes-256-ofb" = ["https://crates.io/crates/ofb/0.7.1", "https://docs.rs/ofb/0.7.1", "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/ACVP-AES-OFB-1.0/internalProjection.json"]
 "aes-256-xts" = ["https://crates.io/crates/xts-mode/0.6.0", "https://docs.rs/xts-mode/0.6.0", "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/ACVP-AES-XTS-2.0/internalProjection.json"]
+"aes-256-xts-ossl" = ["https://github.com/openssl/openssl/tree/286ddeaac037533bbdce65b3c689e3f7ffebf0f6", "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/ACVP-AES-XTS-2.0/internalProjection.json"]
 "aes-cbc-hmac-sha256" = ["https://crates.io/crates/askar-crypto/0.3.7", "https://docs.rs/askar-crypto/0.3.7", "https://www.rfc-editor.org/rfc/rfc7518"]
 "aes-cbc-hmac-sha512" = ["https://crates.io/crates/askar-crypto/0.3.7", "https://docs.rs/askar-crypto/0.3.7", "https://www.rfc-editor.org/rfc/rfc7518"]
 "aes-cmac" = ["https://crates.io/crates/cmac/0.8.0", "https://docs.rs/cmac/0.8.0", "https://www.rfc-editor.org/rfc/rfc4493", "https://www.rfc-editor.org/rfc/rfc4493.txt"]

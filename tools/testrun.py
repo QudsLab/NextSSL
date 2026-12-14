@@ -184,11 +184,18 @@ def build(cargo, args, log, timings, extra_env=None, deadline=None):
     if any('ignoring `resolver.feature-unification`' in x for x in stderr_lines):
         sys.exit('[testrun] cargo ignored resolver.feature-unification (see SAME_FEATURES_ENV): every batch '
                  'would rebuild the shared crates under new hashes; fix the cargo setting first')
+    real = set(errors)  # crates with a compiler error message (a real compile error)
     for line in stderr_lines:
         log.write(line + '\n')
         m = COULD_NOT.match(line) or BUILD_SCRIPT.match(line)
         if m and m.group(1) not in errors:
             errors[m.group(1)] = [('compile', line.strip())]
+    if stopped[0]:
+        # Killed by the deadline while rustc or a build script ran: cargo reports "could not compile" /
+        # "failed to run custom build" with no compiler error. Not built yet, so pending (deadline), not a
+        # failure (runs 49296995846 windows-x64 1/5 and windows-arm64 4/5 failed on exactly this).
+        for crate in [c for c in errors if c not in real]:
+            errors[crate] = [('deadline', f'not built: stopped at the deadline while it compiled ({errors[crate][0][1]})')]
     # A build script failure has no compiler-message; keep the panic/error lines it printed.
     for crate in list(errors):
         if errors[crate] and errors[crate][0][1].startswith('error: failed to run custom build'):

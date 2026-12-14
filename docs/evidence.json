@@ -2,7 +2,7 @@
  "generated_by": "tools/evidence.py",
  "counts": {
   "kat": 2053,
-  "pending": 33,
+  "pending": 34,
   "self-tested": 1318,
   "upstream-limited": 4
  },
@@ -561,6 +561,12 @@
   },
   "aes-256-xts": {
    "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-256-xts-ossl": {
+   "evidence": "pending",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
    "tier": "standard"

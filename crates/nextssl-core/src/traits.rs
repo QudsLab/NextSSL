@@ -19,7 +19,7 @@ use crate::keys::{
     SymmetricKey,
 };
 use crate::len::fixed_nonzero;
-use crate::{Error, Result, Sizes};
+use crate::{Error, Len, Result, Sizes};
 use alloc::boxed::Box;
 use alloc::string::String;
 use alloc::vec;
@@ -186,6 +186,80 @@ pub trait Aead: Send + Sync {
         aad: &[u8],
         ct: &[u8],
     ) -> Result<Zeroizing<Vec<u8>>>;
+
+    /// Checks the key and does its key schedule once; the returned object seals and opens under that
+    /// key with output identical to `seal`/`open`. Implementations with a costly key schedule
+    /// (AES-GCM tables, ...) override this; the default keeps a copy of the key and calls
+    /// `seal`/`open`, so it is correct for every AEAD but no faster.
+    fn with_key<'a>(&'a self, key: &SymmetricKey) -> Result<Box<dyn AeadKeyed + 'a>> {
+        check_key_len(self.sizes().key, key)?;
+        Ok(Box::new(Rekeyed {
+            alg: self,
+            key: copy_key(key)?,
+        }))
+    }
+}
+
+/// An [`Aead`] bound to one key (`Aead::with_key`).
+pub trait AeadKeyed: Send + Sync {
+    /// Same as [`Aead::seal`] under the bound key.
+    fn seal(&self, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec<u8>>;
+
+    /// Same as [`Aead::open`] under the bound key.
+    fn open(&self, nonce: &[u8], aad: &[u8], ct: &[u8]) -> Result<Zeroizing<Vec<u8>>>;
+
+    /// Replaces the plaintext in `buf` with `ciphertext || tag` (the output of `seal`), reusing the
+    /// buffer. The default calls `seal`; implementations that encrypt in place override it.
+    fn seal_in_place(&self, nonce: &[u8], aad: &[u8], buf: &mut Vec<u8>) -> Result<()> {
+        let ct = self.seal(nonce, aad, buf)?;
+        buf.clear();
+        buf.extend_from_slice(&ct);
+        Ok(())
+    }
+}
+
+/// The default keyed object of `with_key`: the algorithm plus a copy of the key.
+struct Rekeyed<'a, A: ?Sized> {
+    alg: &'a A,
+    key: SymmetricKey,
+}
+
+impl<A: Aead + ?Sized> AeadKeyed for Rekeyed<'_, A> {
+    fn seal(&self, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
+        self.alg.seal(&self.key, nonce, aad, pt)
+    }
+
+    fn open(&self, nonce: &[u8], aad: &[u8], ct: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
+        self.alg.open(&self.key, nonce, aad, ct)
+    }
+}
+
+impl<A: StreamCipher + ?Sized> StreamKeyed for Rekeyed<'_, A> {
+    fn apply_keystream(&self, nonce: &[u8], data: &mut [u8]) -> Result<()> {
+        self.alg.apply_keystream(&self.key, nonce, data)
+    }
+}
+
+impl<A: BlockMode + ?Sized> BlockModeKeyed for Rekeyed<'_, A> {
+    fn encrypt(&self, nonce: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
+        self.alg.encrypt(&self.key, nonce, pt)
+    }
+
+    fn decrypt(&self, nonce: &[u8], ct: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
+        self.alg.decrypt(&self.key, nonce, ct)
+    }
+}
+
+/// `key` must fit the algorithm's key length (when it declares one).
+fn check_key_len(len: Option<Len>, key: &SymmetricKey) -> Result<()> {
+    match len {
+        Some(l) => l.check("key", key.len()),
+        None => Ok(()),
+    }
+}
+
+fn copy_key(key: &SymmetricKey) -> Result<SymmetricKey> {
+    SymmetricKey::from_bytes(key.as_bytes(), Len::range(0, usize::MAX))
 }
 
 /// Authenticated encryption with a *secret message number* (the CAESAR `nsec` input): `nsec` is encrypted inside the
@@ -257,6 +331,21 @@ pub trait StreamCipher: Send + Sync {
     /// (or at the `initial_counter` param if the cipher declares one). Fails, without
     /// processing, if `data` would exceed the cipher's keystream limit.
     fn apply_keystream(&self, key: &SymmetricKey, nonce: &[u8], data: &mut [u8]) -> Result<()>;
+
+    /// Key schedule once (see [`Aead::with_key`]); the default calls `apply_keystream` with a copy of the key.
+    fn with_key<'a>(&'a self, key: &SymmetricKey) -> Result<Box<dyn StreamKeyed + 'a>> {
+        check_key_len(self.sizes().key, key)?;
+        Ok(Box::new(Rekeyed {
+            alg: self,
+            key: copy_key(key)?,
+        }))
+    }
+}
+
+/// A [`StreamCipher`] bound to one key (`StreamCipher::with_key`).
+pub trait StreamKeyed: Send + Sync {
+    /// Same as [`StreamCipher::apply_keystream`] under the bound key.
+    fn apply_keystream(&self, nonce: &[u8], data: &mut [u8]) -> Result<()>;
 }
 
 /// Unauthenticated mode of operation over any registered [`BlockCipher`] (ECB, CBC, CBC-CS1/2/3,
@@ -304,6 +393,50 @@ pub trait BlockMode: Send + Sync {
     fn encrypt(&self, key: &SymmetricKey, nonce: &[u8], pt: &[u8]) -> Result<Vec<u8>>;
 
     fn decrypt(&self, key: &SymmetricKey, nonce: &[u8], ct: &[u8]) -> Result<Zeroizing<Vec<u8>>>;
+
+    /// Key schedule once (see [`Aead::with_key`]); the default calls `encrypt`/`decrypt` with a copy of the key.
+    fn with_key<'a>(&'a self, key: &SymmetricKey) -> Result<Box<dyn BlockModeKeyed + 'a>> {
+        check_key_len(self.sizes().key, key)?;
+        Ok(Box::new(Rekeyed {
+            alg: self,
+            key: copy_key(key)?,
+        }))
+    }
+}
+
+/// A [`BlockMode`] bound to one key (`BlockMode::with_key`).
+pub trait BlockModeKeyed: Send + Sync {
+    /// Same as [`BlockMode::encrypt`] under the bound key.
+    fn encrypt(&self, nonce: &[u8], pt: &[u8]) -> Result<Vec<u8>>;
+
+    /// Same as [`BlockMode::decrypt`] under the bound key.
+    fn decrypt(&self, nonce: &[u8], ct: &[u8]) -> Result<Zeroizing<Vec<u8>>>;
+
+    /// Encrypts `buf` in place. Only for modes whose ciphertext has the plaintext's length (XTS, CTR,
+    /// CTS, ...); for any other mode this is `Error::InvalidInput` and `buf` is unchanged. The default
+    /// calls `encrypt`; implementations that work in place override it.
+    fn encrypt_in_place(&self, nonce: &[u8], buf: &mut [u8]) -> Result<()> {
+        let ct = self.encrypt(nonce, buf)?;
+        if ct.len() != buf.len() {
+            return Err(Error::InvalidInput(
+                "encrypt_in_place: this mode changes the length",
+            ));
+        }
+        buf.copy_from_slice(&ct);
+        Ok(())
+    }
+
+    /// Decrypts `buf` in place (same rules as `encrypt_in_place`).
+    fn decrypt_in_place(&self, nonce: &[u8], buf: &mut [u8]) -> Result<()> {
+        let pt = self.decrypt(nonce, buf)?;
+        if pt.len() != buf.len() {
+            return Err(Error::InvalidInput(
+                "decrypt_in_place: this mode changes the length",
+            ));
+        }
+        buf.copy_from_slice(&pt);
+        Ok(())
+    }
 }
 
 // ---------------------------------------------------------------------------------------

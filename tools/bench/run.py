@@ -4,7 +4,8 @@
 
 Builds tools/bench in release (target dir under D:/Dev/nextssl-cache/bench-target), runs it,
 runs the matching `openssl speed` commands, and writes DIR/bench.md and DIR/bench.json.
-Bulk numbers are MB/s over 16384-byte one-shot calls; public-key numbers are operations/s.
+Bulk numbers are MB/s over calls (key set once with with_key, as `openssl speed` does) of 16, 256, 1024 and 16384 bytes (op bulk16, bulk256, bulk1024,
+bulk = 16 KiB); public-key numbers are operations/s. `--only id1,id2` limits both sides to those ids.
 """
 import json, os, re, subprocess, sys
 from pathlib import Path
@@ -48,15 +49,22 @@ def main():
                         str(ROOT / 'tools/bench/Cargo.toml')], check=True, env=env)
     exe = Path(env['CARGO_TARGET_DIR']) / 'release' / ('nextssl-bench.exe' if os.name == 'nt' else 'nextssl-bench')
     ours = {}
-    for line in subprocess.run([str(exe)], capture_output=True, text=True, check=True).stdout.splitlines():
+    only = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else []
+    bases = {re.sub(r'-(libcrux|aegisc|ring|ossl|asm)$', '', i) for i in only}  # OpenSSL side of a fast variant
+    for line in subprocess.run([str(exe)] + only, capture_output=True, text=True, check=True).stdout.splitlines():
         d = json.loads(line)
         ours[(d['id'], d['op'])] = d['value']
     theirs = {}
     for i, a in BULK.items():
-        m = re.search(r'^\S+\s+([0-9.]+)k\s*$', ossl(['-bytes', '16384'] + a), re.M)
-        if m:
-            theirs[(i, 'bulk')] = float(m.group(1)) * 1000 / 1e6
+        if only and i not in bases:
+            continue
+        for size in (16, 256, 1024, 16384):
+            m = re.search(r'^\S+\s+([0-9.]+)k\s*$', ossl(['-bytes', str(size)] + a), re.M)
+            if m:
+                theirs[(i, 'bulk' if size == 16384 else f'bulk{size}')] = float(m.group(1)) * 1000 / 1e6
     for i, n in PK.items():
+        if only and i not in bases:
+            continue
         txt = ossl([n])
         m = re.search(r'^\s*' + re.escape(n) + r'\s+\S+s\s+\S+s\s+\S+s\s+([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)', txt, re.M)
         if m:
@@ -65,11 +73,11 @@ def main():
                 theirs[(i, op)] = float(v)
     rows = []
     for (i, op), v in sorted(ours.items()):
-        base = re.sub(r'-(libcrux|aegisc|ring|asm)$', '', i)
+        base = re.sub(r'-(libcrux|aegisc|ring|ossl|asm)$', '', i)
         t = theirs.get((base, op))
         rows.append({'id': i, 'op': op, 'nextssl': v, 'openssl': t,
                      'ratio': round(v / t, 2) if t else None,
-                     'unit': 'MB/s' if op == 'bulk' else 'ops/s'})
+                     'unit': 'MB/s' if op.startswith('bulk') else 'ops/s'})
     (out / 'bench.json').write_text(json.dumps(rows, indent=1), encoding='utf-8')
     ver = subprocess.run(['openssl', 'version'], capture_output=True, text=True).stdout.strip()
     md = [f'# NextSSL vs {ver} (this machine)', '',

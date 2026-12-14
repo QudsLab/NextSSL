@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Regenerate the OpenSSL perlasm output of an `-ossl` crate and compare it with generated/.
+
+    python tools/ossl_asm_gen.py algos/mode/aes-xts/aes-256-xts-ossl          # compare (exit 1 on a difference)
+    python tools/ossl_asm_gen.py algos/mode/aes-xts/aes-256-xts-ossl --write  # rewrite generated/
+
+Every generated/<base>-<flavour>.S comes from the one upstream/**/<base>.pl (verbatim OpenSSL): `perl <base>.pl
+<flavour> <out>`, with CC set to a clang (NEXTSSL_CLANG, else `clang` on PATH; some scripts emit their AVX-512 code
+only for a new enough assembler). The perlasm translators (upstream/crypto/perlasm) are found by the scripts
+themselves through their relative paths. Needs perl. Standard library only.
+"""
+import difflib
+import os
+import pathlib
+import subprocess
+import sys
+import tempfile
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    crate = pathlib.Path(sys.argv[1]).resolve()
+    write = '--write' in sys.argv
+    gen = crate / 'generated'
+    env = dict(os.environ, CC=os.environ.get('NEXTSSL_CLANG', 'clang'))
+    bad = 0
+    outs = sorted(gen.glob('*.S'))
+    if not outs:
+        sys.exit(f'{gen}: no .S files')
+    with tempfile.TemporaryDirectory(dir=os.environ.get('NEXTSSL_TMP')) as tmp:
+        for out in outs:
+            base, flavour = out.stem.rsplit('-', 1)
+            pls = list((crate / 'upstream').rglob(f'{base}.pl'))
+            if len(pls) != 1:
+                sys.exit(f'{out.name}: expected one upstream/**/{base}.pl, found {len(pls)}')
+            fresh = pathlib.Path(tmp) / out.name
+            subprocess.run(['perl', str(pls[0]), flavour, str(fresh)], check=True, env=env)
+            new = fresh.read_bytes()
+            if write:
+                out.write_bytes(new)
+            elif new != out.read_bytes():
+                bad += 1
+                diff = difflib.unified_diff(out.read_text(errors='replace').splitlines(),
+                                            new.decode(errors='replace').splitlines(),
+                                            str(out), 'regenerated', lineterm='', n=1)
+                print('\n'.join(list(diff)[:20]))
+    print(f'ossl_asm_gen: {len(outs)} files, {bad} differ' + (' (rewritten)' if write else ''))
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__':
+    main()

@@ -26507,7 +26507,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 
 | line | crates |
 |---|---|
-| `#define __attribute__(x)` | 1908 |
+| `#define __attribute__(x)` | 1909 |
 | `#define weak selectany` | 31 |
 | `#define SUPERCOP 1` | 27 |
 | `#define RIJNDAEL_CONSTANT_TIME_REF` | 24 |

@@ -1,0 +1,24 @@
+id        = "aes-256-xts-ossl"
+kind      = "blockmode"
+category  = "mode"
+family    = "aes-xts"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["IEEE 1619", "NIST SP 800-38E"]
+oid       = ""  # same algorithm as aes-256-xts; OID lookups resolve to aes-256-xts
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/aes/asm/aesni-x86_64.pl", "crypto/aes/asm/aesni-xts-avx512.pl", "crypto/perlasm/x86_64-xlate.pl", "crypto/x86_64cpuid.pl"] }
+# Fast variant of aes-256-xts: OpenSSL 3.5.6's own x86_64 assembly (aesni_xts_encrypt/decrypt from
+# aesni-x86_64.pl, aesni_xts_256_*_avx512 from aesni-xts-avx512.pl when VAES/AVX-512 is present), chosen at run
+# time exactly as OpenSSL's provider does. generated/ holds the perlasm output (generated/README.md).
+# Same encodings and KAT file as aes-256-xts; a differential test checks it equals aes-256-xts.
+# On CPUs without AES-NI and on targets other than x86_64 it runs the aes-256-xts crate (same algorithm).
+[kat]
+files = ["kat/acvp-xts.json"]
+
+[sizes]
+key = 64
+nonce = 16
+block = 16

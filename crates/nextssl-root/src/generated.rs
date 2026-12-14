@@ -3955,6 +3955,45 @@ pub mod aes_256_xts {
     }
 }
 
+/// `aes-256-xts-ossl` (blockmode, tier standard).
+pub mod aes_256_xts_ossl {
+    /// Registry id.
+    pub const ID: &str = "aes-256-xts-ossl";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn encrypt(
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        data: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::blockmode_encrypt(ID, key, nonce, data)
+    }
+    pub fn encrypt_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        data: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::blockmode_encrypt_with(ID, params, key, nonce, data)
+    }
+    pub fn decrypt(
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        data: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::blockmode_decrypt(ID, key, nonce, data)
+    }
+    pub fn decrypt_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        data: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::blockmode_decrypt_with(ID, params, key, nonce, data)
+    }
+}
+
 /// `aes-cbc-hmac-sha256` (aead, tier unverified).
 pub mod aes_cbc_hmac_sha256 {
     /// Registry id.
@@ -112830,6 +112869,7 @@ mod generated_module_list {
             ("aes-256-ocb3", crate::aes_256_ocb3::INFO.id),
             ("aes-256-ofb", crate::aes_256_ofb::INFO.id),
             ("aes-256-xts", crate::aes_256_xts::INFO.id),
+            ("aes-256-xts-ossl", crate::aes_256_xts_ossl::INFO.id),
             ("aes-cbc-hmac-sha256", crate::aes_cbc_hmac_sha256::INFO.id),
             ("aes-cbc-hmac-sha512", crate::aes_cbc_hmac_sha512::INFO.id),
             ("aes-cmac", crate::aes_cmac::INFO.id),

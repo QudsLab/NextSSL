@@ -2,7 +2,7 @@
 //! Same algorithm and encodings as `aes-256-gcm`: key 32 bytes, nonce 12 bytes, tag 16 bytes; `seal` returns
 //! `ciphertext || tag`.
 
-use nextssl_core::{Aead, Error, Len, Params, Result, Sizes, SymmetricKey, Zeroizing};
+use nextssl_core::{Aead, AeadKeyed, Error, Len, Params, Result, Sizes, SymmetricKey, Zeroizing};
 use ring::aead::{Aad, LessSafeKey, Nonce, UnboundKey, AES_256_GCM};
 
 const KEY_LEN: usize = 32;
@@ -36,18 +36,7 @@ impl Aead for Cipher {
     }
 
     fn seal(&self, key: &SymmetricKey, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
-        let k = Self::key(key)?;
-        let n = Self::nonce(nonce)?;
-        let mut buf = Vec::new();
-        buf.try_reserve_exact(pt.len() + TAG_LEN)
-            .map_err(|_| Error::Backend("allocation failed"))?;
-        buf.extend_from_slice(pt);
-        // ring refuses only inputs longer than the algorithm's limit.
-        let tag = k
-            .seal_in_place_separate_tag(n, Aad::from(aad), &mut buf)
-            .map_err(|_| Error::InvalidInput("aes-256-gcm: input too long"))?;
-        buf.extend_from_slice(tag.as_ref());
-        Ok(buf)
+        seal_with(&Self::key(key)?, nonce, aad, pt)
     }
 
     fn open(
@@ -57,21 +46,67 @@ impl Aead for Cipher {
         aad: &[u8],
         ct: &[u8],
     ) -> Result<Zeroizing<Vec<u8>>> {
-        let k = Self::key(key)?;
-        let n = Self::nonce(nonce)?;
-        Len::range(TAG_LEN, usize::MAX).check("ciphertext", ct.len())?;
-        let mut buf = Zeroizing::new(Vec::new());
-        buf.try_reserve_exact(ct.len())
-            .map_err(|_| Error::Backend("allocation failed"))?;
-        buf.extend_from_slice(ct);
-        let len = match k.open_in_place(n, Aad::from(aad), &mut buf[..]) {
-            Ok(pt) => pt.len(),
-            // `buf` is wiped on drop: no unauthenticated plaintext is released.
-            Err(_) => return Err(Error::AuthenticationFailed),
-        };
-        buf.truncate(len);
-        Ok(buf)
+        open_with(&Self::key(key)?, nonce, aad, ct)
     }
+
+    /// ring's key object holds the expanded key (and the GHASH table for AES-GCM): built once here.
+    fn with_key<'a>(&'a self, key: &SymmetricKey) -> Result<Box<dyn AeadKeyed + 'a>> {
+        Ok(Box::new(Keyed(Self::key(key)?)))
+    }
+}
+
+struct Keyed(LessSafeKey);
+
+impl AeadKeyed for Keyed {
+    fn seal(&self, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
+        seal_with(&self.0, nonce, aad, pt)
+    }
+
+    fn open(&self, nonce: &[u8], aad: &[u8], ct: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
+        open_with(&self.0, nonce, aad, ct)
+    }
+
+    fn seal_in_place(&self, nonce: &[u8], aad: &[u8], buf: &mut Vec<u8>) -> Result<()> {
+        let n = Cipher::nonce(nonce)?;
+        buf.try_reserve(TAG_LEN)
+            .map_err(|_| Error::Backend("allocation failed"))?;
+        let tag = self
+            .0
+            .seal_in_place_separate_tag(n, Aad::from(aad), &mut buf[..])
+            .map_err(|_| Error::InvalidInput("aes-256-gcm: input too long"))?;
+        buf.extend_from_slice(tag.as_ref());
+        Ok(())
+    }
+}
+
+fn seal_with(k: &LessSafeKey, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
+    let n = Cipher::nonce(nonce)?;
+    let mut buf = Vec::new();
+    buf.try_reserve_exact(pt.len() + TAG_LEN)
+        .map_err(|_| Error::Backend("allocation failed"))?;
+    buf.extend_from_slice(pt);
+    // ring refuses only inputs longer than the algorithm's limit.
+    let tag = k
+        .seal_in_place_separate_tag(n, Aad::from(aad), &mut buf)
+        .map_err(|_| Error::InvalidInput("aes-256-gcm: input too long"))?;
+    buf.extend_from_slice(tag.as_ref());
+    Ok(buf)
+}
+
+fn open_with(k: &LessSafeKey, nonce: &[u8], aad: &[u8], ct: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
+    let n = Cipher::nonce(nonce)?;
+    Len::range(TAG_LEN, usize::MAX).check("ciphertext", ct.len())?;
+    let mut buf = Zeroizing::new(Vec::new());
+    buf.try_reserve_exact(ct.len())
+        .map_err(|_| Error::Backend("allocation failed"))?;
+    buf.extend_from_slice(ct);
+    let len = match k.open_in_place(n, Aad::from(aad), &mut buf[..]) {
+        Ok(pt) => pt.len(),
+        // `buf` is wiped on drop: no unauthenticated plaintext is released.
+        Err(_) => return Err(Error::AuthenticationFailed),
+    };
+    buf.truncate(len);
+    Ok(buf)
 }
 
 /// Registry constructor. aes-256-gcm-ring takes no parameters.
@@ -317,5 +352,30 @@ mod tests {
                 Error::AuthenticationFailed
             );
         }
+    }
+
+    /// `with_key` gives the same output as `seal`/`open`, and checks the key length.
+    #[test]
+    fn with_key_equals_one_shot() {
+        let a = new(&Params::new()).unwrap();
+        let k = SymmetricKey::from_bytes(&[7u8; KEY_LEN], Len::fixed(KEY_LEN)).unwrap();
+        let kd = a.with_key(&k).unwrap();
+        for len in [0usize, 1, 16, 100, 4097] {
+            let pt = vec![len as u8; len];
+            let ct = a.seal(&k, &[3u8; NONCE_LEN], b"ad", &pt).unwrap();
+            assert_eq!(kd.seal(&[3u8; NONCE_LEN], b"ad", &pt).unwrap(), ct);
+            assert_eq!(
+                &kd.open(&[3u8; NONCE_LEN], b"ad", &ct).unwrap()[..],
+                &pt[..]
+            );
+            let mut b = pt.clone();
+            kd.seal_in_place(&[3u8; NONCE_LEN], b"ad", &mut b).unwrap();
+            assert_eq!(b, ct, "seal_in_place {len}");
+        }
+        let short = SymmetricKey::from_bytes(&[7u8; 5], Len::fixed(5)).unwrap();
+        assert!(matches!(
+            a.with_key(&short),
+            Err(Error::InvalidLength { .. })
+        ));
     }
 }

@@ -14,14 +14,14 @@
     <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos%20%7C%20wasm-blue" alt="platforms" />
   </p>
   <p>
-    <img src="https://img.shields.io/badge/in%20the%20library-3408-2ea043" alt="3408 algorithms in the library" />
+    <img src="https://img.shields.io/badge/in%20the%20library-3409-2ea043" alt="3409 algorithms in the library" />
     <a href="docs/PLANNED.md"><img src="https://img.shields.io/badge/planned-951-6e7681" alt="951 planned algorithms" /></a>
   </p>
 </div>
 
-**3408 algorithms** you can call today, taken from trustworthy upstreams, copied verbatim and pinned to a commit,
+**3409 algorithms** you can call today, taken from trustworthy upstreams, copied verbatim and pinned to a commit,
 behind one safe Rust shell and reachable by name from any language that can call a C ABI. **951 more are planned**
-and listed by name below: 4359 together.
+and listed by name below: 4360 together.
 
 > [!WARNING]
 > **Early development. Not for production.** No external audit, nothing is FIPS validated, the API may change.
@@ -46,7 +46,7 @@ and listed by name below: 4359 together.
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" width="32" height="32" alt="C" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" width="32" height="32" alt="C++" /> | **C, C++, anything else** | [archive](#release-files) with the library and `nextssl.h` | [![C, C++, anything else](https://img.shields.io/github/v/release/QudsLab/NextSSL?label=GitHub&style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=00427E&color=659AD2)](https://github.com/QudsLab/NextSSL/releases/latest) | see below |
 
 **The package itself is small, the library is not.** On first use a package downloads the [release file](#release-files) of
-your platform (all 3337 algorithms that are not GPL/LGPL), checks its SHA-256, keeps the library in a cache and calls it from there.
+your platform (all 3338 algorithms that are not GPL/LGPL), checks its SHA-256, keeps the library in a cache and calls it from there.
 JavaScript is different: it loads one small WebAssembly module per algorithm, which you serve with your app.
 
 ### apt
@@ -117,17 +117,17 @@ Licenses of the bundled upstreams: [docs/LICENSING.md](docs/LICENSING.md).
 
 | | Algorithms | Where |
 |---|---:|---|
-| **In the library**, usable now | **3408** | [docs/algorithms](docs/algorithms/README.md), [registry/algo.txt](registry/algo.txt) |
+| **In the library**, usable now | **3409** | [docs/algorithms](docs/algorithms/README.md), [registry/algo.txt](registry/algo.txt) |
 | **Planned**, not usable yet | **951** | [docs/PLANNED.md](docs/PLANNED.md), [registry/planned.toml](registry/planned.toml) |
-| Together | **4359** | [docs/algo-index.json](docs/algo-index.json): one permanent number each |
+| Together | **4360** | [docs/algo-index.json](docs/algo-index.json): one permanent number each |
 
-### In the library <sub>3408</sub>
+### In the library <sub>3409</sub>
 
-🟢 KAT verified **2053** · 🔷 self-tested **1318** · 🟠 upstream limited **4** · ⚪ pending **33**
+🟢 KAT verified **2053** · 🔷 self-tested **1318** · 🟠 upstream limited **4** · ⚪ pending **34**
 
 <sub>🟢 KAT verified: published test vectors replayed, all checks pass · 🔷 self-tested: no published vectors replayed; round trip, tamper and size checks pass · 🟠 upstream limited: the published code itself is incomplete (kept as published) · ⚪ pending: in the library, the full check was not run yet (it needs hours or more memory than a CI machine has). ⚠ = tier broken (kept for completeness and interoperability, not for new security use).</sub>
 
-Tiers: `safe` 39 · `standard` 173 · `legacy` 131 · `broken` 94 · `research` 88 · `unverified` 2883. Only `safe` and `standard` are on the default API; `unverified` means that the source was found and the checks above pass where shown, but nobody independent has reviewed it. 71 algorithms are GPL/LGPL and only in the `copyleft` archives.
+Tiers: `safe` 39 · `standard` 174 · `legacy` 131 · `broken` 94 · `research` 88 · `unverified` 2883. Only `safe` and `standard` are on the default API; `unverified` means that the source was found and the checks above pass where shown, but nobody independent has reviewed it. 71 algorithms are GPL/LGPL and only in the `copyleft` archives.
 
 One badge per family: the message counts its variants by evidence, the colour is the least proven one. Click a badge for source, documentation and reference links.
 
@@ -191,10 +191,10 @@ One badge per family: the message counts its variants by evidence, the colour is
 
 [![concat](https://img.shields.io/badge/concat-KAT-2ea043)](docs/algorithms/kdf.md#concat-kdf) [![hkdf](https://img.shields.io/badge/hkdf-KAT_4_%C2%B7_self_1-1f6feb)](docs/algorithms/kdf.md#hkdf) [![x963kdf](https://img.shields.io/badge/x963kdf-KAT-2ea043)](docs/algorithms/kdf.md#x963-kdf) [![bake-kdf](https://img.shields.io/badge/bake--kdf-self-1f6feb)](docs/algorithms/kdf.md#bake-kdf) [![comp128 ⚠](https://img.shields.io/badge/comp128_%E2%9A%A0-self_3-1f6feb)](docs/algorithms/kdf.md#comp128-1) [![dect ⚠](https://img.shields.io/badge/dect_%E2%9A%A0-self-1f6feb)](docs/algorithms/kdf.md#dect-dsaa) [![gost](https://img.shields.io/badge/gost-self-1f6feb)](docs/algorithms/kdf.md#kdf-gostr3411-2012-256) [![kbkdf](https://img.shields.io/badge/kbkdf-self_5-1f6feb)](docs/algorithms/kdf.md#kbkdf-counter) [![kdf1](https://img.shields.io/badge/kdf1-self_2-1f6feb)](docs/algorithms/kdf.md#kdf1) [![kdf2](https://img.shields.io/badge/kdf2-self-1f6feb)](docs/algorithms/kdf.md#kdf2) [![krb5kdf](https://img.shields.io/badge/krb5kdf-self-1f6feb)](docs/algorithms/kdf.md#krb5kdf-hmac-sha2) [![milenage](https://img.shields.io/badge/milenage-self-1f6feb)](docs/algorithms/kdf.md#milenage) [![pbkdf1](https://img.shields.io/badge/pbkdf1-self-1f6feb)](docs/algorithms/kdf.md#pbkdf1-sha1) [![pvkkdf](https://img.shields.io/badge/pvkkdf-self-1f6feb)](docs/algorithms/kdf.md#pvkkdf) [![sm2kdf](https://img.shields.io/badge/sm2kdf-self-1f6feb)](docs/algorithms/kdf.md#sm2-kdf) [![sodium](https://img.shields.io/badge/sodium-self-1f6feb)](docs/algorithms/kdf.md#ed25519-to-curve25519) [![ssh](https://img.shields.io/badge/ssh-self-1f6feb)](docs/algorithms/kdf.md#kdf-ssh) [![tetra-taa1](https://img.shields.io/badge/tetra--taa1-self_3-1f6feb)](docs/algorithms/kdf.md#tetra-taa1-ta11) [![tls-prf](https://img.shields.io/badge/tls--prf-self_2-1f6feb)](docs/algorithms/kdf.md#tls10-prf) [![tuak](https://img.shields.io/badge/tuak-self-1f6feb)](docs/algorithms/kdf.md#tuak) [![x942kdf](https://img.shields.io/badge/x942kdf-self-1f6feb)](docs/algorithms/kdf.md#x942-kdf) [![xmd](https://img.shields.io/badge/xmd-self-1f6feb)](docs/algorithms/kdf.md#expand-message-xmd)
 
-#### Block cipher modes <sub>29</sub>
-<sub>NIST ACVP/CAVP vectors 17 · no KAT yet 5 · NIST KAT 3 · standard's test vectors 2 · authors' test vectors 2</sub>
+#### Block cipher modes <sub>30</sub>
+<sub>NIST ACVP/CAVP vectors 18 · no KAT yet 5 · NIST KAT 3 · standard's test vectors 2 · authors' test vectors 2</sub>
 
-[![aes-cbc](https://img.shields.io/badge/aes--cbc-KAT_3-2ea043)](docs/algorithms/mode.md#aes-128-cbc) [![aes-cfb](https://img.shields.io/badge/aes--cfb-KAT_6-2ea043)](docs/algorithms/mode.md#aes-128-cfb) [![aes-ecb](https://img.shields.io/badge/aes--ecb-KAT_3-2ea043)](docs/algorithms/mode.md#aes-128-ecb) [![aes-fpe](https://img.shields.io/badge/aes--fpe-KAT-2ea043)](docs/algorithms/mode.md#aes-fpe-ff1) [![aes-kw](https://img.shields.io/badge/aes--kw-KAT_2-2ea043)](docs/algorithms/mode.md#aes-kw) [![aes-xts](https://img.shields.io/badge/aes--xts-KAT_2-2ea043)](docs/algorithms/mode.md#aes-128-xts) [![belt-kwp](https://img.shields.io/badge/belt--kwp-KAT-2ea043)](docs/algorithms/mode.md#belt-kwp) [![cbc-cts](https://img.shields.io/badge/cbc--cts-KAT_3-2ea043)](docs/algorithms/mode.md#aes-128-cbc-cs1) [![pc1](https://img.shields.io/badge/pc1-KAT_1_%C2%B7_self_1-1f6feb)](docs/algorithms/mode.md#pc1-128) [![sm4-xts](https://img.shields.io/badge/sm4--xts-KAT_2-2ea043)](docs/algorithms/mode.md#sm4-xts) [![aes-eme2](https://img.shields.io/badge/aes--eme2-self_3-1f6feb)](docs/algorithms/mode.md#aes-128-eme2) [![mercy](https://img.shields.io/badge/mercy-self-1f6feb)](docs/algorithms/mode.md#mercy-6)
+[![aes-cbc](https://img.shields.io/badge/aes--cbc-KAT_3-2ea043)](docs/algorithms/mode.md#aes-128-cbc) [![aes-cfb](https://img.shields.io/badge/aes--cfb-KAT_6-2ea043)](docs/algorithms/mode.md#aes-128-cfb) [![aes-ecb](https://img.shields.io/badge/aes--ecb-KAT_3-2ea043)](docs/algorithms/mode.md#aes-128-ecb) [![aes-fpe](https://img.shields.io/badge/aes--fpe-KAT-2ea043)](docs/algorithms/mode.md#aes-fpe-ff1) [![aes-kw](https://img.shields.io/badge/aes--kw-KAT_2-2ea043)](docs/algorithms/mode.md#aes-kw) [![aes-xts](https://img.shields.io/badge/aes--xts-KAT_2_%C2%B7_pending_1-6e7681)](docs/algorithms/mode.md#aes-128-xts) [![belt-kwp](https://img.shields.io/badge/belt--kwp-KAT-2ea043)](docs/algorithms/mode.md#belt-kwp) [![cbc-cts](https://img.shields.io/badge/cbc--cts-KAT_3-2ea043)](docs/algorithms/mode.md#aes-128-cbc-cs1) [![pc1](https://img.shields.io/badge/pc1-KAT_1_%C2%B7_self_1-1f6feb)](docs/algorithms/mode.md#pc1-128) [![sm4-xts](https://img.shields.io/badge/sm4--xts-KAT_2-2ea043)](docs/algorithms/mode.md#sm4-xts) [![aes-eme2](https://img.shields.io/badge/aes--eme2-self_3-1f6feb)](docs/algorithms/mode.md#aes-128-eme2) [![mercy](https://img.shields.io/badge/mercy-self-1f6feb)](docs/algorithms/mode.md#mercy-6)
 
 #### Encodings <sub>28</sub>
 <sub>no KAT yet 11 · RFC test vectors 11 · authors' test vectors 6</sub>

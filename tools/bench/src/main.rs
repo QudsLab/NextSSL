@@ -33,7 +33,8 @@ impl EntropySource for Pattern {
     }
 }
 
-const BUF: usize = 16384;
+/// Message sizes for the bulk operations (bytes); OpenSSL `speed -bytes N` is run for the same sizes.
+const SIZES: [usize; 4] = [16, 256, 1024, 16384];
 const KEY: [u8; 64] = {
     let mut k = [0u8; 64];
     let mut i = 0;
@@ -49,10 +50,21 @@ fn rate(mut f: impl FnMut()) -> f64 {
     for _ in 0..3 {
         f();
     }
-    let (start, mut n) = (Instant::now(), 0u64);
-    while start.elapsed() < TIME {
-        f();
-        n += 1;
+    // The clock is read once per batch, not per call (`openssl speed` uses a timer): at 16 bytes a clock
+    // read costs as much as the operation. The batch doubles while it takes under 1 ms.
+    let (start, mut n, mut batch) = (Instant::now(), 0u64, 1u64);
+    loop {
+        let t = Instant::now();
+        for _ in 0..batch {
+            f();
+        }
+        n += batch;
+        if start.elapsed() >= TIME {
+            break;
+        }
+        if t.elapsed() < Duration::from_millis(1) {
+            batch *= 2;
+        }
     }
     n as f64 / start.elapsed().as_secs_f64()
 }
@@ -69,55 +81,113 @@ fn emit(id: &str, op: &str, value: f64, unit: &str) {
     println!("{{\"id\":\"{id}\",\"op\":\"{op}\",\"value\":{value:.1},\"unit\":\"{unit}\"}}");
 }
 
-fn mbps(id: &str, ops: f64) {
-    emit(id, "bulk", ops * BUF as f64 / 1e6, "MB/s");
+/// op "bulk" is 16 KiB (the earlier tables); smaller sizes are "bulk<N>".
+fn mbps(id: &str, size: usize, ops: f64) {
+    let op = if size == 16384 {
+        "bulk".to_string()
+    } else {
+        format!("bulk{size}")
+    };
+    emit(id, &op, ops * size as f64 / 1e6, "MB/s");
 }
 
 fn main() {
     let only: Vec<String> = std::env::args().skip(1).collect();
-    let data = vec![0x5au8; BUF];
     let mut out = vec![0u8; 256];
     for (id, algo) in ids::all() {
         if !only.is_empty() && !only.iter().any(|o| o == id) {
             continue;
         }
-        match algo {
-            Algo::Hash(h) => {
-                let n = h.output_len();
-                mbps(id, rate(|| h.digest(&data, &mut out[..n]).unwrap()));
-            }
-            Algo::Xof(x) => mbps(id, rate(|| x.squeeze(&data, &mut out[..64]).unwrap())),
-            Algo::Mac(m) => {
-                let s = m.sizes();
-                let key =
-                    SymmetricKey::from_bytes(&KEY[..pick(s.key, 32)], Len::range(0, 64)).unwrap();
-                let t = pick(s.tag.or(s.out), 32);
-                mbps(id, rate(|| m.tag(&key, &data, &mut out[..t]).unwrap()));
-            }
-            Algo::Aead(a) => {
-                let s = a.sizes();
-                let key =
-                    SymmetricKey::from_bytes(&KEY[..pick(s.key, 32)], Len::range(0, 64)).unwrap();
-                let nonce = vec![1u8; pick(s.nonce, 12)];
-                mbps(id, rate(|| drop(a.seal(&key, &nonce, &[], &data).unwrap())));
-            }
-            Algo::Stream(c) => {
-                let s = c.sizes();
-                let key =
-                    SymmetricKey::from_bytes(&KEY[..pick(s.key, 32)], Len::range(0, 64)).unwrap();
-                let nonce = vec![1u8; pick(s.nonce, 12)];
-                let mut buf = data.clone();
-                mbps(
-                    id,
-                    rate(|| c.apply_keystream(&key, &nonce, &mut buf).unwrap()),
-                );
-            }
-            Algo::Mode(b) => {
-                let s = b.sizes();
-                let key =
-                    SymmetricKey::from_bytes(&KEY[..pick(s.key, 32)], Len::range(0, 64)).unwrap();
-                let nonce = vec![1u8; pick(s.nonce, 16)];
-                mbps(id, rate(|| drop(b.encrypt(&key, &nonce, &data).unwrap())));
+        match &algo {
+            Algo::Hash(_)
+            | Algo::Xof(_)
+            | Algo::Mac(_)
+            | Algo::Aead(_)
+            | Algo::Stream(_)
+            | Algo::Mode(_) => {
+                for size in SIZES {
+                    let data = vec![0x5au8; size];
+                    match &algo {
+                        Algo::Hash(h) => {
+                            let n = h.output_len();
+                            mbps(id, size, rate(|| h.digest(&data, &mut out[..n]).unwrap()));
+                        }
+                        Algo::Xof(x) => {
+                            mbps(id, size, rate(|| x.squeeze(&data, &mut out[..64]).unwrap()))
+                        }
+                        Algo::Mac(m) => {
+                            let s = m.sizes();
+                            let key = SymmetricKey::from_bytes(
+                                &KEY[..pick(s.key, 32)],
+                                Len::range(0, 64),
+                            )
+                            .unwrap();
+                            let t = pick(s.tag.or(s.out), 32);
+                            mbps(
+                                id,
+                                size,
+                                rate(|| m.tag(&key, &data, &mut out[..t]).unwrap()),
+                            );
+                        }
+                        Algo::Aead(a) => {
+                            let s = a.sizes();
+                            let key = SymmetricKey::from_bytes(
+                                &KEY[..pick(s.key, 32)],
+                                Len::range(0, 64),
+                            )
+                            .unwrap();
+                            let nonce = vec![1u8; pick(s.nonce, 12)];
+                            mbps(id, size, {
+                                let kd = a.with_key(&key).unwrap();
+                                {
+                                    // in place, as `openssl speed` does: the buffer is encrypted again each round
+                                    let mut buf = data.clone();
+                                    rate(|| {
+                                        buf.truncate(size);
+                                        kd.seal_in_place(&nonce, &[], &mut buf).unwrap()
+                                    })
+                                }
+                            });
+                        }
+                        Algo::Stream(c) => {
+                            let s = c.sizes();
+                            let key = SymmetricKey::from_bytes(
+                                &KEY[..pick(s.key, 32)],
+                                Len::range(0, 64),
+                            )
+                            .unwrap();
+                            let nonce = vec![1u8; pick(s.nonce, 12)];
+                            let mut buf = data.clone();
+                            mbps(id, size, {
+                                let kd = c.with_key(&key).unwrap();
+                                rate(|| kd.apply_keystream(&nonce, &mut buf).unwrap())
+                            });
+                        }
+                        Algo::Mode(b) => {
+                            let s = b.sizes();
+                            let key = SymmetricKey::from_bytes(
+                                &KEY[..pick(s.key, 32)],
+                                Len::range(0, 64),
+                            )
+                            .unwrap();
+                            let nonce = vec![1u8; pick(s.nonce, 16)];
+                            mbps(id, size, {
+                                let kd = b.with_key(&key).unwrap();
+                                {
+                                    let mut buf = data.clone();
+                                    match kd.encrypt_in_place(&nonce, &mut buf) {
+                                        // length-preserving mode: in place, as `openssl speed` does
+                                        Ok(()) => {
+                                            rate(|| kd.encrypt_in_place(&nonce, &mut buf).unwrap())
+                                        }
+                                        Err(_) => rate(|| drop(kd.encrypt(&nonce, &data).unwrap())),
+                                    }
+                                }
+                            });
+                        }
+                        _ => unreachable!(),
+                    }
+                }
             }
             Algo::Kem(k) => {
                 let mut r = Pattern(1);
