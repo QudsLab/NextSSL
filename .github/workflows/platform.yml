@@ -449,21 +449,24 @@ jobs:
         if: always()
         shell: bash
         run: sccache --show-stats 2>/dev/null || true
+      # Failsafe: this job's results go to the registry at once, so a cancelled or stuck run (whose merge job
+      # never ran) still keeps every pass it recorded. Before the build directory: the results are small, and a
+      # long build directory push ran into the 30-minute job limit and took this step with it (CI run 49296995846).
+      - name: Store the result cache (ghcr)
+        timeout-minutes: 8
+        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
+        shell: bash
+        run: python tools/ci_ghcr_cache.py push "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP" --max-seconds 420
       # Pushes to main and manual runs, whenever the test step ran (also failed or cancelled). Skipped when
-      # nothing below target/ changed since the restore.
+      # nothing below target/ changed since the restore. Capped at 10 minutes so the job ends inside its limit and
+      # the report and cache-delta steps still run; a push cut there is a cache miss next time, never a wrong result.
       - name: Store the build directory (ghcr)
-        timeout-minutes: 30
+        timeout-minutes: 11
+        continue-on-error: true
         # not when the plan skipped the restore: target/ then holds little and would replace the stored one
         if: always() && steps.plan.outputs.restore != 'false' && steps.plan.outputs.target != 'false' && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         shell: bash
-        run: python tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" target --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
-      # Failsafe: this job's results go to the registry at once, so a cancelled or stuck run (whose merge job
-      # never ran) still keeps every pass it recorded.
-      - name: Store the result cache (ghcr)
-        timeout-minutes: 20
-        if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
-        shell: bash
-        run: python tools/ci_ghcr_cache.py push "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP"
+        run: python tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" target --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP" --max-seconds 600
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

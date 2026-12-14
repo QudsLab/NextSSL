@@ -84,6 +84,7 @@
 "aes-256-cfb" = ["https://crates.io/crates/cfb-mode/0.9.1", "https://docs.rs/cfb-mode/0.9.1", "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/ACVP-AES-CFB128-1.0/internalProjection.json"]
 "aes-256-cfb8" = ["https://crates.io/crates/cfb8/0.9.1", "https://docs.rs/cfb8/0.9.1", "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/ACVP-AES-CFB8-1.0/internalProjection.json"]
 "aes-256-ctr" = ["https://crates.io/crates/ctr/0.10.1", "https://docs.rs/ctr/0.10.1"]
+"aes-256-ctr-ossl" = ["https://github.com/openssl/openssl/tree/286ddeaac037533bbdce65b3c689e3f7ffebf0f6"]
 "aes-256-eax" = ["https://crates.io/crates/eax/0.6.1", "https://docs.rs/eax/0.6.1", "https://raw.githubusercontent.com/C2SP/wycheproof/d17cc89fa5c8f4f4d378b5385ebf75da5d0926c9/testvectors_v1/aes_eax_test.json"]
 "aes-256-ecb" = ["https://crates.io/crates/ecb/0.2.1", "https://docs.rs/ecb/0.2.1", "https://raw.githubusercontent.com/usnistgov/ACVP-Server/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files/ACVP-AES-ECB-1.0/internalProjection.json"]
 "aes-256-eme2" = ["https://crates.io/crates/eme2/0.3.0", "https://docs.rs/eme2/0.3.0"]

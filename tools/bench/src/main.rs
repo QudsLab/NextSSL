@@ -34,7 +34,7 @@ impl EntropySource for Pattern {
 }
 
 /// Message sizes for the bulk operations (bytes); OpenSSL `speed -bytes N` is run for the same sizes.
-const SIZES: [usize; 4] = [16, 256, 1024, 16384];
+const SIZES: [usize; 5] = [16, 256, 1024, 16384, 4 << 20];
 const KEY: [u8; 64] = {
     let mut k = [0u8; 64];
     let mut i = 0;

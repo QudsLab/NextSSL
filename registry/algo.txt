@@ -3409,3 +3409,4 @@
 001106 90d3baad708bfc8b aes-256-gcm-ring
 001107 82d859b116b4ca34 chacha20-poly1305-ring
 001108 d6a768ab6f55a888 aes-256-xts-ossl
+001109 f940cb2910ad9876 aes-256-ctr-ossl

@@ -76,7 +76,7 @@ macro_rules! kinds {
             ) -> Result<Box<dyn $tr>> {
                 let info = resolve(table, policy, name, Kind::$var)?;
                 let params = params.validate(info.params)?;
-                let Ctor::$var(new) = info.ctor else {
+                let Ctor::$var(new) = ctor_for(table, policy, info) else {
                     return Err(Error::WrongKind);
                 };
                 new(&params)
@@ -231,6 +231,28 @@ pub fn lookup_cose_in(table: &[AlgoInfo], id: i64) -> Option<&AlgoInfo> {
     table.iter().find(|a| a.cose_alg == Some(id))
 }
 
+/// The faster crate of the same algorithm for `id` under `policy` ([`generated::FAST_IMPL`]): safe API
+/// only, and only when that crate is in `table`, of the same kind and with the same parameter schema (so the
+/// validated parameters mean the same to both).
+/// The root API always builds the crate it names, so each implementation stays reachable on its own.
+pub fn fast_impl_in<'a>(table: &'a [AlgoInfo], policy: Policy, id: &str) -> Option<&'a AlgoInfo> {
+    if policy != Policy::Safe {
+        return None;
+    }
+    let info = table.iter().find(|a| a.id == id)?;
+    let (_, fast) = generated::FAST_IMPL.iter().find(|(i, _)| *i == id)?;
+    table
+        .iter()
+        .find(|a| a.id == *fast)
+        .filter(|f| f.kind == info.kind && f.params == info.params && allowed(f.tier, policy))
+}
+
+/// The constructor the call uses: the faster crate's ([`fast_impl_in`]) or the algorithm's own. The id,
+/// sizes, parameters and encodings are the core id's either way (same algorithm, same KATs).
+fn ctor_for(table: &[AlgoInfo], policy: Policy, info: &AlgoInfo) -> Ctor {
+    fast_impl_in(table, policy, info.id).map_or(info.ctor, |f| f.ctor)
+}
+
 fn resolve<'a>(
     table: &'a [AlgoInfo],
     policy: Policy,
@@ -262,7 +284,7 @@ pub fn instantiate_in(
     let params = params.validate(info.params)?;
     macro_rules! build {
         ($($var:ident),*) => {
-            match info.ctor {
+            match ctor_for(table, policy, info) {
                 $(Ctor::$var(new) => Instance::$var(new(&params)?),)*
             }
         };
@@ -369,6 +391,30 @@ pub fn decode_in(
 
 #[cfg(test)]
 mod tests {
+    /// Every FAST_IMPL pair is two registered crates of one kind with one parameter schema; the safe API routes the
+    /// core id to the fast crate, the root API never does, and the instance still answers with the core
+    /// id's sizes.
+    #[test]
+    fn fast_impl_routes_safe_api_only() {
+        for (id, fast) in generated::FAST_IMPL {
+            let a = lookup(id).unwrap_or_else(|| panic!("{id} not registered"));
+            let f = lookup(fast).unwrap_or_else(|| panic!("{fast} not registered"));
+            assert_eq!(a.kind, f.kind, "{id} -> {fast}");
+            assert_eq!(a.params, f.params, "{id} -> {fast}");
+            assert_eq!(
+                fast_impl_in(all(), Policy::Safe, id).map(|x| x.id),
+                Some(*fast)
+            );
+            assert!(fast_impl_in(all(), Policy::Any, id).is_none());
+            assert!(fast_impl_in(all(), Policy::Safe, fast).is_none());
+        }
+        if generated::FAST_IMPL.iter().any(|(i, _)| *i == "ml-kem-768") {
+            let k = new_kem_in(all(), Policy::Safe, "ml-kem-768", &Params::new()).unwrap();
+            let r = new_kem_in(all(), Policy::Any, "ml-kem-768", &Params::new()).unwrap();
+            assert_eq!(k.sizes(), r.sizes());
+        }
+    }
+
     #[test]
     fn names_are_unique_ignoring_case() {
         let mut seen = std::collections::BTreeMap::new();

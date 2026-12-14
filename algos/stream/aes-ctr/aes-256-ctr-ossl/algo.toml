@@ -1,0 +1,25 @@
+id        = "aes-256-ctr-ossl"
+kind      = "streamcipher"
+category  = "stream"
+family    = "aes-ctr"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38A"]
+oid       = ""
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/aes/asm/aesni-x86_64.pl", "crypto/modes/ctr128.c", "crypto/perlasm/x86_64-xlate.pl", "crypto/x86_64cpuid.pl", "include/internal/endian.h"] }
+# Fast variant of aes-256-ctr: OpenSSL 3.5.6's AES-NI assembly (aesni_ctr32_encrypt_blocks, aesni-x86_64.pl) driven
+# by OpenSSL's crypto/modes/ctr128.c (CRYPTO_ctr128_encrypt_ctr32), as OpenSSL's provider runs AES-CTR with AES-NI.
+# Inputs of 1 MiB and more are split over the CPU's cores: each part starts at its own counter block (the initial
+# block plus the part's block offset, a 128-bit big-endian addition), so the output is the same bytes as one pass.
+# Same encodings and KAT files as aes-256-ctr; a differential test checks it equals aes-256-ctr. On other targets
+# and CPUs without AES-NI it runs the aes-256-ctr crate. nonce = the whole 16-byte initial counter block.
+
+[kat]
+files = ["kat/sp800-38a.json", "kat/xcheck-wrap.json"]
+
+[sizes]
+key   = 32
+nonce = 16

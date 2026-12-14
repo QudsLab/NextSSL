@@ -114,9 +114,14 @@ fn is_toolchain_symbol(n: &str) -> bool {
 /// unique, versioned symbol prefix of their own (the purpose of the `nextssl__<algo>__` rule: no two copies
 /// collide). Only these exact prefixes are accepted, and only for non-Rust objects. ring: cargo `links =
 /// "ring_core_0_17_14_"` guarantees one copy per build; a version bump changes the prefix and this list.
-const BUNDLED_C_PREFIXES: &[&str] = &["ring_core_0_17_14_"];
+/// blake3: the blake3 crate's own SIMD C/asm (`blake3_hash_many_avx2`, ...); cargo resolves one blake3 version
+/// (pinned =1.8.7 in every algorithm crate), and NextSSL's C upstreams are all renamed `nextssl__<id>__`.
+const BUNDLED_C_PREFIXES: &[&str] = &["ring_core_0_17_14_", "blake3_"];
 
 fn bundled_c_symbol(n: &str) -> bool {
+    // One leading underscore is the platform's C name decoration (Mach-O; blake3's MSVC assembly spells its
+    // globals `_blake3_*` too).
+    let n = n.strip_prefix('_').unwrap_or(n);
     BUNDLED_C_PREFIXES.iter().any(|p| n.starts_with(p))
 }
 

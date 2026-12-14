@@ -3906,6 +3906,49 @@
       }
     },
     {
+      "id": "aes-256-ctr-ossl",
+      "kind": "streamcipher",
+      "category": "stream",
+      "family": "aes-ctr",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "NIST SP 800-38A"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "key": 32,
+        "nonce": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/aes/asm/aesni-x86_64.pl",
+          "crypto/modes/ctr128.c",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/x86_64cpuid.pl",
+          "include/internal/endian.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/sp800-38a.json",
+          "kat/xcheck-wrap.json"
+        ]
+      },
+      "dir": "stream/aes-ctr/aes-256-ctr-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
+      }
+    },
+    {
       "id": "aes-256-eax",
       "kind": "aead",
       "category": "aead",

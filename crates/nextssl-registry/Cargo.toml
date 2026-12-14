@@ -94,6 +94,7 @@ nextssl-algo-aes-256-ccm = { path = "../../algos/aead/aes-ccm/aes-256-ccm" }
 nextssl-algo-aes-256-cfb = { path = "../../algos/mode/aes-cfb/aes-256-cfb" }
 nextssl-algo-aes-256-cfb8 = { path = "../../algos/mode/aes-cfb/aes-256-cfb8" }
 nextssl-algo-aes-256-ctr = { path = "../../algos/stream/aes-ctr/aes-256-ctr" }
+nextssl-algo-aes-256-ctr-ossl = { path = "../../algos/stream/aes-ctr/aes-256-ctr-ossl" }
 nextssl-algo-aes-256-eax = { path = "../../algos/aead/aes-eax/aes-256-eax" }
 nextssl-algo-aes-256-ecb = { path = "../../algos/mode/aes-ecb/aes-256-ecb" }
 nextssl-algo-aes-256-eme2 = { path = "../../algos/mode/aes-eme2/aes-256-eme2" }

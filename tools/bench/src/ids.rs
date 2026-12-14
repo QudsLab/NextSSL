@@ -182,6 +182,10 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             Algo::Aead(nextssl_algo_aegis256_aegisc::new(&p).expect("aegis256-aegisc")),
         ),
         (
+            "aes-256-ctr-ossl",
+            Algo::Stream(nextssl_algo_aes_256_ctr_ossl::new(&p).expect("aes-256-ctr-ossl")),
+        ),
+        (
             "aes-256-gcm-ring",
             Algo::Aead(nextssl_algo_aes_256_gcm_ring::new(&p).expect("aes-256-gcm-ring")),
         ),

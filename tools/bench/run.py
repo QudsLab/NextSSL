@@ -4,7 +4,7 @@
 
 Builds tools/bench in release (target dir under D:/Dev/nextssl-cache/bench-target), runs it,
 runs the matching `openssl speed` commands, and writes DIR/bench.md and DIR/bench.json.
-Bulk numbers are MB/s over calls (key set once with with_key, as `openssl speed` does) of 16, 256, 1024 and 16384 bytes (op bulk16, bulk256, bulk1024,
+Bulk numbers are MB/s over calls (key set once with with_key, as `openssl speed` does) of 16, 256, 1024, 16384 and 4194304 bytes (op bulk16, bulk256, bulk1024, bulk4194304,
 bulk = 16 KiB); public-key numbers are operations/s. `--only id1,id2` limits both sides to those ids.
 """
 import json, os, re, subprocess, sys
@@ -58,7 +58,7 @@ def main():
     for i, a in BULK.items():
         if only and i not in bases:
             continue
-        for size in (16, 256, 1024, 16384):
+        for size in (16, 256, 1024, 16384, 4 << 20):
             m = re.search(r'^\S+\s+([0-9.]+)k\s*$', ossl(['-bytes', str(size)] + a), re.M)
             if m:
                 theirs[(i, 'bulk' if size == 16384 else f'bulk{size}')] = float(m.group(1)) * 1000 / 1e6

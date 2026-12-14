@@ -3529,6 +3529,30 @@ pub mod aes_256_ctr {
     }
 }
 
+/// `aes-256-ctr-ossl` (streamcipher, tier standard).
+pub mod aes_256_ctr_ossl {
+    /// Registry id.
+    pub const ID: &str = "aes-256-ctr-ossl";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn apply_keystream(
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        data: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::stream_apply(ID, key, nonce, data)
+    }
+    pub fn apply_keystream_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        data: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::stream_apply_with(ID, params, key, nonce, data)
+    }
+}
+
 /// `aes-256-eax` (aead, tier standard).
 pub mod aes_256_eax {
     /// Registry id.
@@ -112860,6 +112884,7 @@ mod generated_module_list {
             ("aes-256-cfb", crate::aes_256_cfb::INFO.id),
             ("aes-256-cfb8", crate::aes_256_cfb8::INFO.id),
             ("aes-256-ctr", crate::aes_256_ctr::INFO.id),
+            ("aes-256-ctr-ossl", crate::aes_256_ctr_ossl::INFO.id),
             ("aes-256-eax", crate::aes_256_eax::INFO.id),
             ("aes-256-ecb", crate::aes_256_ecb::INFO.id),
             ("aes-256-eme2", crate::aes_256_eme2::INFO.id),

@@ -20,11 +20,28 @@ impl Mac for Impl {
         Len::fixed(32).check("tag", out.len())?;
         let mut k = [0u8; 32];
         k.copy_from_slice(key.as_bytes());
-        let hash = blake3::keyed_hash(&k, data);
+        let hash = keyed_hash(&k, data);
         k.zeroize();
         out.copy_from_slice(hash.as_bytes());
         Ok(())
     }
+}
+
+/// Inputs from this size on are hashed on all cores (blake3's guideline for `update_rayon`). Same tag either way.
+pub const PARALLEL_MIN: usize = 128 << 10;
+
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+fn keyed_hash(k: &[u8; 32], data: &[u8]) -> blake3::Hash {
+    if data.len() >= PARALLEL_MIN {
+        blake3::Hasher::new_keyed(k).update_rayon(data).finalize()
+    } else {
+        blake3::keyed_hash(k, data)
+    }
+}
+
+#[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+fn keyed_hash(k: &[u8; 32], data: &[u8]) -> blake3::Hash {
+    blake3::keyed_hash(k, data)
 }
 
 /// Registry constructor. BLAKE3 keyed mode takes no parameters.
@@ -34,6 +51,26 @@ pub fn new(_params: &Params) -> Result<Box<dyn Mac>> {
 
 #[cfg(test)]
 mod tests {
+    /// The multi-core path gives the same tag as blake3's single-thread keyed hash.
+    #[test]
+    fn parallel_equals_single_thread() {
+        let m = super::new(&nextssl_core::Params::new()).unwrap();
+        let k = [9u8; 32];
+        let key = nextssl_core::SymmetricKey::from_bytes(&k, nextssl_core::Len::fixed(32)).unwrap();
+        for len in [
+            0usize,
+            100,
+            super::PARALLEL_MIN - 1,
+            super::PARALLEL_MIN,
+            (3 << 20) + 5,
+        ] {
+            let data: Vec<u8> = (0..len).map(|i| (i % 253) as u8).collect();
+            let mut out = [0u8; 32];
+            m.tag(&key, &data, &mut out).unwrap();
+            assert_eq!(&out, blake3::keyed_hash(&k, &data).as_bytes(), "len {len}");
+        }
+    }
+
     use super::*;
     use nextssl_core::Error;
     use serde_json::Value as J;

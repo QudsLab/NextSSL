@@ -11,7 +11,9 @@ path = "glue.rs"
 
 [dependencies]
 nextssl-core.workspace = true
-blake3 = { version = "=1.8.7", default-features = false, features = ["pure"] }
+# blake3's own SIMD (SSE4.1/AVX2/AVX-512 assembly on x86_64, NEON on aarch64; portable code elsewhere). Its C/asm
+# symbols carry the crate's own blake3_ prefix (cargo xtask check-symbols, BUNDLED_C_PREFIXES); cargo links one copy.
+blake3 = { version = "=1.8.7", default-features = false }
 
 [dev-dependencies]
 serde_json.workspace = true

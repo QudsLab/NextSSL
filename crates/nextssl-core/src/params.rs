@@ -39,7 +39,7 @@ impl core::fmt::Debug for Value {
 }
 
 /// Schema entry for one parameter (generated from `algo.toml`).
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ParamSpec {
     pub name: &'static str,
     pub ty: ParamType,
