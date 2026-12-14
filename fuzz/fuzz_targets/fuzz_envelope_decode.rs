@@ -11,6 +11,7 @@ fuzz_target!(|data: &[u8]| {
         kdf: KdfCaps {
             max_m_kib: 64,
             max_t: 2,
+            max_p: 1,
         },
         ..Limits::default()
     };
