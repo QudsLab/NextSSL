@@ -227,6 +227,13 @@ fn main() {
         b.flag("-include").flag(hdr.to_str().unwrap());
     }
     b.compile("nextssl_aes_256_ctr_ossl");
+    // clang-cl leaves the preprocessed assembly (<name>.asm) next to the crate when it assembles a .S file;
+    // remove it so the source tree stays clean (blake3's build script does the same).
+    for s in sources() {
+        if let Some(stem) = std::path::Path::new(&s).file_stem() {
+            let _ = std::fs::remove_file(format!("{}.asm", stem.to_string_lossy()));
+        }
+    }
     println!("cargo:rerun-if-env-changed=NEXTSSL_C_SANITIZE");
     println!("cargo:rerun-if-changed=build.rs");
 }
