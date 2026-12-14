@@ -2,7 +2,7 @@
  "generated_by": "tools/evidence.py",
  "counts": {
   "kat": 2053,
-  "pending": 20,
+  "pending": 26,
   "self-tested": 1318,
   "upstream-limited": 4
  },
@@ -11216,8 +11216,20 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "ml-dsa-44-libcrux": {
+   "evidence": "pending",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "ml-dsa-65": {
    "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
+  "ml-dsa-65-libcrux": {
+   "evidence": "pending",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
    "tier": "safe"
@@ -11228,8 +11240,20 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "ml-dsa-87-libcrux": {
+   "evidence": "pending",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "ml-kem-1024": {
    "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
+  "ml-kem-1024-libcrux": {
+   "evidence": "pending",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
    "tier": "safe"
@@ -11240,8 +11264,20 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "ml-kem-512-libcrux": {
+   "evidence": "pending",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "ml-kem-768": {
    "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
+  "ml-kem-768-libcrux": {
+   "evidence": "pending",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
    "tier": "safe"

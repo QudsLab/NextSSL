@@ -66,3 +66,11 @@ hybrid_sign = ["composite-sig-mldsa65-ecdsa-p384-sha512", "composite-sig-mldsa87
                "composite-sig-mldsa87-ed448-shake256"]
 rng = ["ctr-drbg-aes256", "hash-drbg-sha512"]
 kdf = ["kbkdf-kmac256"]
+
+[impl]
+# Faster implementation of the same id (same encodings, same KATs, differential test against the
+# original crate). Users still name the id on the left. Measured with tools/bench/run.py.
+"ml-kem-768" = "ml-kem-768-libcrux"
+"ml-kem-1024" = "ml-kem-1024-libcrux"
+"ml-dsa-65" = "ml-dsa-65-libcrux"
+"ml-dsa-87" = "ml-dsa-87-libcrux"

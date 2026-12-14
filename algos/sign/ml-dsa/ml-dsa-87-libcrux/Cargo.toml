@@ -1,0 +1,23 @@
+[package]
+name = "nextssl-algo-ml-dsa-87-libcrux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+zeroize.workspace = true
+libcrux-ml-dsa = { version = "=0.0.13", default-features = false, features = ["mldsa87"] }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+nextssl-algo-ml-dsa-87 = { path = "../ml-dsa-87" }
+
+[lints]
+workspace = true

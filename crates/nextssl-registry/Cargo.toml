@@ -1876,11 +1876,17 @@ nextssl-algo-mirith-vb-short = { path = "../../algos/sign/mirith/mirith-vb-short
 nextssl-algo-misty1 = { path = "../../algos/block/misty1/misty1" }
 nextssl-algo-mixfeed = { path = "../../algos/aead/mixfeed/mixfeed" }
 nextssl-algo-ml-dsa-44 = { path = "../../algos/sign/ml-dsa/ml-dsa-44" }
+nextssl-algo-ml-dsa-44-libcrux = { path = "../../algos/sign/ml-dsa/ml-dsa-44-libcrux" }
 nextssl-algo-ml-dsa-65 = { path = "../../algos/sign/ml-dsa/ml-dsa-65" }
+nextssl-algo-ml-dsa-65-libcrux = { path = "../../algos/sign/ml-dsa/ml-dsa-65-libcrux" }
 nextssl-algo-ml-dsa-87 = { path = "../../algos/sign/ml-dsa/ml-dsa-87" }
+nextssl-algo-ml-dsa-87-libcrux = { path = "../../algos/sign/ml-dsa/ml-dsa-87-libcrux" }
 nextssl-algo-ml-kem-1024 = { path = "../../algos/kem/ml-kem/ml-kem-1024" }
+nextssl-algo-ml-kem-1024-libcrux = { path = "../../algos/kem/ml-kem/ml-kem-1024-libcrux" }
 nextssl-algo-ml-kem-512 = { path = "../../algos/kem/ml-kem/ml-kem-512" }
+nextssl-algo-ml-kem-512-libcrux = { path = "../../algos/kem/ml-kem/ml-kem-512-libcrux" }
 nextssl-algo-ml-kem-768 = { path = "../../algos/kem/ml-kem/ml-kem-768" }
+nextssl-algo-ml-kem-768-libcrux = { path = "../../algos/kem/ml-kem/ml-kem-768-libcrux" }
 nextssl-algo-mmb = { path = "../../algos/block/mmb/mmb" }
 nextssl-algo-morus = { path = "../../algos/aead/morus/morus" }
 nextssl-algo-morus1280128v1 = { path = "../../algos/aead/morus1280128v1/morus1280128v1" }

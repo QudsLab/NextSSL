@@ -177,5 +177,21 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             "slh-dsa-shake-256f",
             Algo::Sign(nextssl_algo_slh_dsa_shake_256f::new(&p).expect("slh-dsa-shake-256f")),
         ),
+        (
+            "ml-dsa-65-libcrux",
+            Algo::Sign(nextssl_algo_ml_dsa_65_libcrux::new(&p).expect("ml-dsa-65-libcrux")),
+        ),
+        (
+            "ml-dsa-87-libcrux",
+            Algo::Sign(nextssl_algo_ml_dsa_87_libcrux::new(&p).expect("ml-dsa-87-libcrux")),
+        ),
+        (
+            "ml-kem-1024-libcrux",
+            Algo::Kem(nextssl_algo_ml_kem_1024_libcrux::new(&p).expect("ml-kem-1024-libcrux")),
+        ),
+        (
+            "ml-kem-768-libcrux",
+            Algo::Kem(nextssl_algo_ml_kem_768_libcrux::new(&p).expect("ml-kem-768-libcrux")),
+        ),
     ]
 }

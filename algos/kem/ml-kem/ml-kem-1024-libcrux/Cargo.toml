@@ -1,0 +1,23 @@
+[package]
+name = "nextssl-algo-ml-kem-1024-libcrux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+zeroize.workspace = true
+libcrux-ml-kem = { version = "=0.0.13", default-features = false, features = ["mlkem1024"] }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+nextssl-algo-ml-kem-1024 = { path = "../ml-kem-1024" }
+
+[lints]
+workspace = true

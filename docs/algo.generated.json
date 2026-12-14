@@ -121568,6 +121568,56 @@
       }
     },
     {
+      "id": "ml-dsa-44-libcrux",
+      "kind": "sign",
+      "category": "sign",
+      "family": "ml-dsa",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 204"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 1312,
+        "sk": 32,
+        "sig": 2420,
+        "seed": 32,
+        "ctx": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "upstream": {
+        "crate": "libcrux-ml-dsa",
+        "version": "=0.0.13",
+        "license": "Apache-2.0"
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-siggen.json",
+          "kat/acvp-sigver.json"
+        ]
+      },
+      "dir": "sign/ml-dsa/ml-dsa-44-libcrux",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
       "id": "ml-dsa-65",
       "kind": "sign",
       "category": "sign",
@@ -121616,6 +121666,56 @@
         ]
       },
       "dir": "sign/ml-dsa/ml-dsa-65",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "ml-dsa-65-libcrux",
+      "kind": "sign",
+      "category": "sign",
+      "family": "ml-dsa",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 204"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 1952,
+        "sk": 32,
+        "sig": 3309,
+        "seed": 32,
+        "ctx": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "upstream": {
+        "crate": "libcrux-ml-dsa",
+        "version": "=0.0.13",
+        "license": "Apache-2.0"
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-siggen.json",
+          "kat/acvp-sigver.json"
+        ]
+      },
+      "dir": "sign/ml-dsa/ml-dsa-65-libcrux",
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
@@ -121676,6 +121776,56 @@
       }
     },
     {
+      "id": "ml-dsa-87-libcrux",
+      "kind": "sign",
+      "category": "sign",
+      "family": "ml-dsa",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 204"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 2592,
+        "sk": 32,
+        "sig": 4627,
+        "seed": 32,
+        "ctx": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "upstream": {
+        "crate": "libcrux-ml-dsa",
+        "version": "=0.0.13",
+        "license": "Apache-2.0"
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-siggen.json",
+          "kat/acvp-sigver.json"
+        ]
+      },
+      "dir": "sign/ml-dsa/ml-dsa-87-libcrux",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
       "id": "ml-kem-1024",
       "kind": "kem",
       "category": "kem",
@@ -121712,6 +121862,45 @@
         ]
       },
       "dir": "kem/ml-kem/ml-kem-1024",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "ml-kem-1024-libcrux",
+      "kind": "kem",
+      "category": "kem",
+      "family": "ml-kem",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 203"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 1568,
+        "sk": 3168,
+        "ct": 1568,
+        "ss": 32,
+        "seed": 64,
+        "coins": 32
+      },
+      "upstream": {
+        "crate": "libcrux-ml-kem",
+        "version": "=0.0.13",
+        "license": "Apache-2.0"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-encapdecap.json"
+        ]
+      },
+      "dir": "kem/ml-kem/ml-kem-1024-libcrux",
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
@@ -121760,6 +121949,45 @@
       }
     },
     {
+      "id": "ml-kem-512-libcrux",
+      "kind": "kem",
+      "category": "kem",
+      "family": "ml-kem",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 203"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 800,
+        "sk": 1632,
+        "ct": 768,
+        "ss": 32,
+        "seed": 64,
+        "coins": 32
+      },
+      "upstream": {
+        "crate": "libcrux-ml-kem",
+        "version": "=0.0.13",
+        "license": "Apache-2.0"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-encapdecap.json"
+        ]
+      },
+      "dir": "kem/ml-kem/ml-kem-512-libcrux",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
       "id": "ml-kem-768",
       "kind": "kem",
       "category": "kem",
@@ -121796,6 +122024,45 @@
         ]
       },
       "dir": "kem/ml-kem/ml-kem-768",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "ml-kem-768-libcrux",
+      "kind": "kem",
+      "category": "kem",
+      "family": "ml-kem",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 203"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 1184,
+        "sk": 2400,
+        "ct": 1088,
+        "ss": 32,
+        "seed": 64,
+        "coins": 32
+      },
+      "upstream": {
+        "crate": "libcrux-ml-kem",
+        "version": "=0.0.13",
+        "license": "Apache-2.0"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-encapdecap.json"
+        ]
+      },
+      "dir": "kem/ml-kem/ml-kem-768-libcrux",
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"

@@ -3395,3 +3395,9 @@
 000d41 96f84f7fb3cbadac turboshake128
 000d42 8fbc29a74cdb9c19 turboshake256
 000d43 56f4d7442304e6d1 bulletproofs-range
+0010fb 4fbc5f6528100b89 ml-kem-1024-libcrux
+0010fc 8dfaae613b1a9304 ml-kem-512-libcrux
+0010fd a876dad526544f21 ml-kem-768-libcrux
+0010fe 821e5aacd390ca56 ml-dsa-44-libcrux
+0010ff f40d08f70081016f ml-dsa-65-libcrux
+001100 b7b4f716012e9967 ml-dsa-87-libcrux

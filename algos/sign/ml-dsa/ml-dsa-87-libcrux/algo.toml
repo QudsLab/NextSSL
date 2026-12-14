@@ -1,0 +1,33 @@
+id        = "ml-dsa-87-libcrux"
+kind      = "sign"
+category  = "sign"
+family    = "ml-dsa"
+aliases   = []
+tier      = "safe"
+status    = "active"
+standards = ["FIPS 204"]
+oid       = ""  # same algorithm as ml-dsa-87 (2.16.840.1.101.3.4.3.19); OID and COSE lookups resolve to ml-dsa-87
+fips      = true
+copyleft  = false
+upstream  = { crate = "libcrux-ml-dsa", version = "=0.0.13", license = "Apache-2.0" }
+
+# FIPS 204 default is hedged signing; deterministic = 1 selects the deterministic variant.
+[params.deterministic]
+type     = "u32"
+min      = 0
+max      = 1
+default  = 0
+required = false
+
+# Fast variant of ml-dsa-87: libcrux (verified with hax/F*; runtime AVX2 on x86_64, NEON on aarch64,
+# portable elsewhere). Same encodings; a differential test checks it equals ml-dsa-87.
+[kat]
+files = ["kat/acvp-keygen.json", "kat/acvp-siggen.json", "kat/acvp-sigver.json"]
+
+# sk is the 32-byte seed xi (the upstream decoder for the expanded 4896-byte sk can panic on hostile input).
+[sizes]
+pk   = 2592
+sk   = 32
+sig  = 4627
+seed = 32
+ctx  = { min = 0, max = 255 }

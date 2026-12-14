@@ -1,0 +1,27 @@
+id        = "ml-kem-768-libcrux"
+kind      = "kem"
+category  = "kem"
+family    = "ml-kem"
+aliases   = []
+tier      = "safe"
+status    = "active"
+standards = ["FIPS 203"]
+oid       = ""  # same algorithm as ml-kem-768 (2.16.840.1.101.3.4.4.2); OID lookups resolve to ml-kem-768
+fips      = true
+copyleft  = false
+upstream  = { crate = "libcrux-ml-kem", version = "=0.0.13", license = "Apache-2.0" }
+
+# Fast variant of ml-kem-768: libcrux (formally verified with hax/F*; runtime AVX2 on x86_64,
+# NEON on aarch64, portable elsewhere incl. wasm). Same key and ciphertext encodings; a
+# differential test checks it equals ml-kem-768 on 200 random seeds.
+[kat]
+files = ["kat/acvp-keygen.json", "kat/acvp-encapdecap.json"]
+
+# sk is the FIPS 203 expanded decapsulation key (dk, 2400 bytes) so NIST decapsulation vectors replay.
+[sizes]
+pk    = 1184
+sk    = 2400
+ct    = 1088
+ss    = 32
+seed  = 64
+coins = 32

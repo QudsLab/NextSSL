@@ -391,6 +391,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "bindgen"
+version = "0.73.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "787ef8ef523575546b106a58213d6e6b06198a05c2f757258c68a74273670cfa"
+dependencies = [
+ "bitflags",
+ "cexpr",
+ "clang-sys",
+ "log",
+ "prettyplease",
+ "proc-macro2",
+ "quote",
+ "regex",
+ "rustc-hash",
+ "shlex 2.0.1",
+ "syn 3.0.9",
+]
+
+[[package]]
 name = "bitflags"
 version = "2.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -941,7 +960,19 @@ version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "035c801dc4b418e1d857a6536dc88b4d1929c7a1fd163389766e18d322d34a84"
 dependencies = [
- "bindgen",
+ "bindgen 0.72.1",
+ "cc",
+ "pkg-config",
+ "rustversion",
+]
+
+[[package]]
+name = "crabgrind"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e3f4bc9b199b6cfdf87ef7960ac7be99306a1ad4d6c442b1c3701cddb22ea47d"
+dependencies = [
+ "bindgen 0.73.2",
  "cc",
  "pkg-config",
  "rustversion",
@@ -2088,7 +2119,7 @@ version = "0.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "27ce64ead37fc67c1039fdbcf1e8c97044e6a644cb3d1f79060b5c9ac8fdfe0a"
 dependencies = [
- "libcrux-macros",
+ "libcrux-macros 0.0.4",
 ]
 
 [[package]]
@@ -2098,10 +2129,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1b454775ca55f79559f4dbc03b9896d46d929f11041d1c71c14501f0c1b97d75"
 dependencies = [
  "libcrux-hacl-rs",
- "libcrux-macros",
+ "libcrux-macros 0.0.4",
  "libcrux-sha2",
- "libcrux-sha3",
- "libcrux-traits",
+ "libcrux-sha3 0.0.11",
+ "libcrux-traits 0.0.9",
 ]
 
 [[package]]
@@ -2124,6 +2155,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "libcrux-intrinsics"
+version = "0.0.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8030d9236ae55f63ae88d52cbe528b36bd654918e9fcbe5fcf357395a410c0ab"
+dependencies = [
+ "core-models",
+ "hax-lib 0.4.2",
+ "libcrux-secrets 0.0.9",
+]
+
+[[package]]
 name = "libcrux-macros"
 version = "0.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2131,6 +2173,45 @@ checksum = "2afdd4da30d6e23f76bd6f3ad61be5c773720349eef3e791f8b79cfea3fe1436"
 dependencies = [
  "quote",
  "syn 3.0.9",
+]
+
+[[package]]
+name = "libcrux-macros"
+version = "0.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "53ad01308a93d9ba66b6b77b596766a6dd1a38a62eecdfc5337bc0d320a13a2e"
+dependencies = [
+ "quote",
+ "syn 3.0.9",
+]
+
+[[package]]
+name = "libcrux-ml-dsa"
+version = "0.0.13"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b00332309ea847bf528a0676c6115b506711fa755a9546949d72291d849b1c5"
+dependencies = [
+ "core-models",
+ "hax-lib 0.4.2",
+ "libcrux-intrinsics 0.0.11",
+ "libcrux-macros 0.0.5",
+ "libcrux-platform 0.0.5",
+ "libcrux-secrets 0.0.9",
+ "libcrux-sha3 0.0.13",
+]
+
+[[package]]
+name = "libcrux-ml-kem"
+version = "0.0.13"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "39c44bacc9330cc97492ab535ac35edcb65085509e6643a9d17366eaf91f2949"
+dependencies = [
+ "hax-lib 0.4.2",
+ "libcrux-intrinsics 0.0.11",
+ "libcrux-platform 0.0.5",
+ "libcrux-secrets 0.0.9",
+ "libcrux-sha3 0.0.13",
+ "libcrux-traits 0.0.11",
 ]
 
 [[package]]
@@ -2143,12 +2224,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "libcrux-platform"
+version = "0.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b8e5a6facac729a89a4a665a4ed2b007fbe6994d82106deb637d5b4cfdec4e7"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "libcrux-secrets"
 version = "0.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "03c4ba47b3596f2771213ff162c792e9b93ddc0cdd178a2e407e00bb8ae4afcd"
 dependencies = [
- "crabgrind",
+ "crabgrind 0.3.1",
+ "hax-lib 0.4.2",
+]
+
+[[package]]
+name = "libcrux-secrets"
+version = "0.0.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "620d7c4946a6bca70c07923417489b61a0b81f3cb299614b47ea4dd245b591af"
+dependencies = [
+ "crabgrind 0.4.0",
  "hax-lib 0.4.2",
 ]
 
@@ -2159,8 +2259,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "86aa35d8fc9576a41df34af4d95d1f11186c1f65cd6c829329748915ea556d71"
 dependencies = [
  "libcrux-hacl-rs",
- "libcrux-macros",
- "libcrux-traits",
+ "libcrux-macros 0.0.4",
+ "libcrux-traits 0.0.9",
 ]
 
 [[package]]
@@ -2170,9 +2270,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2c8117e86e1f03417d8ebe50ed298c6ee0b05557783a75697d0c59a2ef2dcfc6"
 dependencies = [
  "hax-lib 0.4.2",
- "libcrux-intrinsics",
- "libcrux-platform",
- "libcrux-traits",
+ "libcrux-intrinsics 0.0.9",
+ "libcrux-platform 0.0.4",
+ "libcrux-traits 0.0.9",
+]
+
+[[package]]
+name = "libcrux-sha3"
+version = "0.0.13"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "820f37a6e9c7ced5eeb3e8b48217ec0a23a950ca0ffadecfa0e55c837af36734"
+dependencies = [
+ "hax-lib 0.4.2",
+ "libcrux-intrinsics 0.0.11",
+ "libcrux-secrets 0.0.9",
+ "libcrux-traits 0.0.11",
 ]
 
 [[package]]
@@ -2181,7 +2293,17 @@ version = "0.0.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8958bb5c3780eb7c3355aeeb051629b830e47bfefd36befed93c81b53366bbc4"
 dependencies = [
- "libcrux-secrets",
+ "libcrux-secrets 0.0.7",
+ "rand 0.10.3",
+]
+
+[[package]]
+name = "libcrux-traits"
+version = "0.0.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "14202d9a914ad4658ebbc78472a761819535f9915d32ff73f65af1d2097067fa"
+dependencies = [
+ "libcrux-secrets 0.0.9",
  "rand 0.10.3",
 ]
 
@@ -22058,10 +22180,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ml-dsa-44-libcrux"
+version = "0.0.2"
+dependencies = [
+ "libcrux-ml-dsa",
+ "nextssl-algo-ml-dsa-44",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-ml-dsa-65"
 version = "0.0.2"
 dependencies = [
  "ml-dsa",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ml-dsa-65-libcrux"
+version = "0.0.2"
+dependencies = [
+ "libcrux-ml-dsa",
+ "nextssl-algo-ml-dsa-65",
  "nextssl-core",
  "serde_json",
  "zeroize",
@@ -22078,10 +22222,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ml-dsa-87-libcrux"
+version = "0.0.2"
+dependencies = [
+ "libcrux-ml-dsa",
+ "nextssl-algo-ml-dsa-87",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-ml-kem-1024"
 version = "0.0.2"
 dependencies = [
  "ml-kem",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ml-kem-1024-libcrux"
+version = "0.0.2"
+dependencies = [
+ "libcrux-ml-kem",
+ "nextssl-algo-ml-kem-1024",
  "nextssl-core",
  "serde_json",
  "zeroize",
@@ -22098,10 +22264,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ml-kem-512-libcrux"
+version = "0.0.2"
+dependencies = [
+ "libcrux-ml-kem",
+ "nextssl-algo-ml-kem-512",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-ml-kem-768"
 version = "0.0.2"
 dependencies = [
  "ml-kem",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ml-kem-768-libcrux"
+version = "0.0.2"
+dependencies = [
+ "libcrux-ml-kem",
+ "nextssl-algo-ml-kem-768",
  "nextssl-core",
  "serde_json",
  "zeroize",
@@ -40665,11 +40853,17 @@ dependencies = [
  "nextssl-algo-misty1",
  "nextssl-algo-mixfeed",
  "nextssl-algo-ml-dsa-44",
+ "nextssl-algo-ml-dsa-44-libcrux",
  "nextssl-algo-ml-dsa-65",
+ "nextssl-algo-ml-dsa-65-libcrux",
  "nextssl-algo-ml-dsa-87",
+ "nextssl-algo-ml-dsa-87-libcrux",
  "nextssl-algo-ml-kem-1024",
+ "nextssl-algo-ml-kem-1024-libcrux",
  "nextssl-algo-ml-kem-512",
+ "nextssl-algo-ml-kem-512-libcrux",
  "nextssl-algo-ml-kem-768",
+ "nextssl-algo-ml-kem-768-libcrux",
  "nextssl-algo-mmb",
  "nextssl-algo-morus",
  "nextssl-algo-morus1280128v1",

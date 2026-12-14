@@ -34,3 +34,9 @@ sign = "ml-dsa-87"
 kem = "ml-kem-1024"
 password = "argon2id"
 hash = "sha3-512"
+
+[impl]
+# Faster implementation of the same id (same encodings, same KATs, differential test against the
+# original crate). Users still name the id on the left. Measured with tools/bench/run.py.
+"ml-kem-1024" = "ml-kem-1024-libcrux"
+"ml-dsa-87" = "ml-dsa-87-libcrux"

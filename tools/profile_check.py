@@ -7,6 +7,9 @@ no known-weak size (category 1/2), no id whose key or hash size is a free parame
 be core ids; a profile with level = "strict" must be a subset of CommonSSL's strict level. Exit 1 on any
 violation.
 pending ids: printed with what still blocks them (missing, tier, evidence); never an error.
+[impl] maps a core id to a faster implementation of the same algorithm (`<id>-libcrux`, ...): it must
+be a different crate of the same id plus a known suffix, tier safe/standard, not a core id itself. It is
+used only once its evidence is "kat" (until then a note is printed, not an error).
 --list prints the core ids, one per line (input for tooling)."""
 import json, re, sys, tomllib
 from pathlib import Path
@@ -23,6 +26,9 @@ WEAK = re.compile(r"^(aes-(128|192)|ascon|aegis128|sm[34]$|md\d|sha1|sha224$|sha
 # key or hash size chosen by the caller, so the profile could not promise a level
 FREE_SIZE = {"hmac", "hkdf", "hkdf-extract", "hkdf-expand", "pbkdf2", "aes-cmac", "aes-gmac", "aes-kw",
              "aes-kwp", "x963-kdf", "concat-kdf", "aes-fpe-ff1"}
+
+
+FAST = ("-libcrux", "-aegisc", "-asm")
 
 
 def load(profile):
@@ -89,6 +95,18 @@ def main():
         for k, v in p.get("defaults", {}).items():
             if v not in {i for _, i in core}:
                 print(f"{n}: default {k}={v} is not a core id"); bad += 1
+        for i, impl in sorted(p.get("impl", {}).items()):
+            if i not in core_ids:
+                print(f"{n}: impl {i} is not a core id"); bad += 1
+                continue
+            if not any(impl == i + f for f in FAST) or impl in core_ids:
+                print(f"{n}: impl {i} -> {impl}: must be {i} plus one of {FAST}"); bad += 1
+                continue
+            e = ev.get(impl)
+            if e is None or e["tier"] not in ALLOWED:
+                print(f"{n}: impl {i} -> {impl}: {'not in the library' if e is None else 'tier ' + e['tier']}"); bad += 1
+            elif e["evidence"] != "kat":
+                print(f"  impl {i} -> {impl}: not used yet (evidence {e['evidence']}; the next full run decides)")
         pend = ids(p.get("pending", {}))
         lvl = p.get("level") or f"core {len(core)} / strict {len(core_ids - ns)}"
         print(f"{n}: core {len(core)} ids ({lvl}), pending {len(pend)}")

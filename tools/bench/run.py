@@ -42,6 +42,8 @@ def main():
     env = dict(os.environ, CARGO_TARGET_DIR='D:/Dev/nextssl-cache/bench-target')
     if '--skip-build' not in sys.argv:
         subprocess.run([sys.executable, str(ROOT / 'tools/bench/gen.py')], check=True)
+        # same versions as the library: start from the workspace lock (cargo drops unused entries)
+        (ROOT / 'tools/bench/Cargo.lock').write_bytes((ROOT / 'Cargo.lock').read_bytes())
         subprocess.run(['cargo', 'build', '--release', '--offline', '--manifest-path',
                         str(ROOT / 'tools/bench/Cargo.toml')], check=True, env=env)
     exe = Path(env['CARGO_TARGET_DIR']) / 'release' / ('nextssl-bench.exe' if os.name == 'nt' else 'nextssl-bench')
@@ -63,7 +65,8 @@ def main():
                 theirs[(i, op)] = float(v)
     rows = []
     for (i, op), v in sorted(ours.items()):
-        t = theirs.get((i, op))
+        base = re.sub(r'-(libcrux|aegisc|asm)$', '', i)
+        t = theirs.get((base, op))
         rows.append({'id': i, 'op': op, 'nextssl': v, 'openssl': t,
                      'ratio': round(v / t, 2) if t else None,
                      'unit': 'MB/s' if op == 'bulk' else 'ops/s'})
