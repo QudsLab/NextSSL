@@ -945,6 +945,18 @@ int32_t nextssl_root_stateful_sign(const char *alg,
                                    struct nextssl_out *sig,
                                    struct nextssl_out *new_state);
 
+// Stateful signature with the signature held back (root only, recommended over
+// `nextssl_root_stateful_sign`). Writes only the advanced `new_state` and a `*handle`. Store
+// `new_state` durably first, then release the signature with `nextssl_ctx_final(handle, 0, sig)`
+// (or drop it with `nextssl_ctx_free`). On any error `*handle` is 0 and no signature exists, so
+// retrying from the old state cannot release two signatures for one one-time key.
+int32_t nextssl_root_stateful_sign_sealed(const char *alg,
+                                          const char *params,
+                                          const struct nextssl_in *state,
+                                          const struct nextssl_in *msg,
+                                          struct nextssl_out *new_state,
+                                          uint64_t *handle);
+
 // Verify a stateful signature (root only).
 int32_t nextssl_root_stateful_verify(const char *alg,
                                      const char *params,

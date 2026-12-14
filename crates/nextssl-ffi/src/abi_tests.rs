@@ -841,3 +841,72 @@ fn key_containers_round_trip() {
         assert_ne!(nextssl_key_export(h.as_ptr(), 0, &r, 0, &mut o), NEXTSSL_OK);
     }
 }
+
+/// F3: the sealed stateful signature is released only through ctx_final, a too-small
+/// `new_state` buffer leaves no handle behind, and a sealed signature takes no input.
+#[cfg(not(miri))]
+#[test]
+fn stateful_signature_is_sealed_until_released() {
+    // small trees, quick key generation; whichever this build has
+    let Some(id) = ["lms-sha256-h5-w8", "xmss-sha2-10-256"]
+        .into_iter()
+        .find(|id| crate::reg::lookup(id).is_some())
+    else {
+        eprintln!("no small stateful signature in this build; test not run");
+        return;
+    };
+    let a = cs(id);
+    let mut pk = vec![0u8; 1 << 12];
+    let mut st = vec![0u8; 1 << 20];
+    let (mut po, mut so) = (outp(&mut pk), outp(&mut st));
+    // SAFETY: all pointers refer to live locals with matching lengths.
+    unsafe {
+        assert_eq!(
+            nextssl_root_stateful_keygen(a.as_ptr(), null(), &mut po, &mut so),
+            NEXTSSL_OK
+        );
+        pk.truncate(po.len);
+        st.truncate(so.len);
+        let (s, m) = (inp(&st), inp(b"sealed"));
+
+        // new_state buffer too small: error, and no handle
+        let mut tiny = [0u8; 1];
+        let mut o = outp(&mut tiny);
+        let mut h = 7u64;
+        let rc = nextssl_root_stateful_sign_sealed(a.as_ptr(), null(), &s, &m, &mut o, &mut h);
+        assert_eq!(rc, NEXTSSL_ERR_BAD_OUTPUT_LEN);
+        assert_eq!(h, 0);
+
+        // normal use: store new_state, then release the signature
+        let mut ns = vec![0u8; st.len() + 64];
+        let mut o = outp(&mut ns);
+        assert_eq!(
+            nextssl_root_stateful_sign_sealed(a.as_ptr(), null(), &s, &m, &mut o, &mut h),
+            NEXTSSL_OK
+        );
+        ns.truncate(o.len);
+        assert_ne!(h, 0);
+        let (rc, sig) = grow(|o| nextssl_ctx_final(h, 0, o));
+        assert_eq!(rc, NEXTSSL_OK);
+        let (k, si) = (inp(&pk), inp(&sig));
+        assert_eq!(
+            nextssl_root_stateful_verify(a.as_ptr(), null(), &k, &m, &si),
+            NEXTSSL_OK
+        );
+        assert_eq!(nextssl_ctx_free(h), NEXTSSL_ERR_BAD_HANDLE);
+
+        // input to a sealed signature is refused and discards it
+        let s2 = inp(&ns);
+        let mut ns2 = vec![0u8; st.len() + 64];
+        let mut o = outp(&mut ns2);
+        assert_eq!(
+            nextssl_root_stateful_sign_sealed(a.as_ptr(), null(), &s2, &m, &mut o, &mut h),
+            NEXTSSL_OK
+        );
+        let d = inp(b"x");
+        assert_ne!(nextssl_ctx_update(h, &d), NEXTSSL_OK);
+        let mut buf = vec![0u8; 1 << 16];
+        let mut o = outp(&mut buf);
+        assert_eq!(nextssl_ctx_final(h, 0, &mut o), NEXTSSL_ERR_BAD_HANDLE);
+    }
+}

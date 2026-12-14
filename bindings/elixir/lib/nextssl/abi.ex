@@ -106,6 +106,7 @@ defmodule NextSSL.ABI do
   def signature("root_stateful_keygen"), do: ["S", "S", "O", "O"]
   def signature("root_stateful_remaining"), do: ["S", "S", "I", "P64", "P64"]
   def signature("root_stateful_sign"), do: ["S", "S", "I", "I", "O", "O"]
+  def signature("root_stateful_sign_sealed"), do: ["S", "S", "I", "I", "O", "P64"]
   def signature("root_stateful_verify"), do: ["S", "S", "I", "I", "I"]
   def signature("root_stream_apply"), do: ["S", "S", "I", "I", "I", "O"]
   def signature("root_threshold_combine"), do: ["S", "S", "I", "O"]

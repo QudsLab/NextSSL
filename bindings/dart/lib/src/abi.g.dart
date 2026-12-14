@@ -108,6 +108,7 @@ const Map<String, List<String>> abiSignatures = {
   'root_stateful_keygen': ['S', 'S', 'O', 'O'],
   'root_stateful_remaining': ['S', 'S', 'I', 'P64', 'P64'],
   'root_stateful_sign': ['S', 'S', 'I', 'I', 'O', 'O'],
+  'root_stateful_sign_sealed': ['S', 'S', 'I', 'I', 'O', 'P64'],
   'root_stateful_verify': ['S', 'S', 'I', 'I', 'I'],
   'root_stream_apply': ['S', 'S', 'I', 'I', 'I', 'O'],
   'root_threshold_combine': ['S', 'S', 'I', 'O'],

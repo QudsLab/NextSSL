@@ -110,7 +110,7 @@ pub const DIGESTS: &[Part] = &[
     },
     Part {
         name: "md5",
-        aliases: &[],
+        aliases: &["ssl3-md5"],
         algo: "md5",
         tier: Tier::Broken,
         compiled: cfg!(feature = "compose-all"),
@@ -124,7 +124,7 @@ pub const DIGESTS: &[Part] = &[
     },
     Part {
         name: "ripemd160",
-        aliases: &["rmd160"],
+        aliases: &["rmd160", "ripemd", "ripemd-160"],
         algo: "ripemd160",
         tier: Tier::Legacy,
         compiled: cfg!(feature = "compose-all"),
@@ -145,7 +145,7 @@ pub const DIGESTS: &[Part] = &[
     },
     Part {
         name: "sha1",
-        aliases: &[],
+        aliases: &["sha-1", "ssl3-sha1"],
         algo: "sha1",
         tier: Tier::Broken,
         compiled: cfg!(feature = "compose-all"),
@@ -208,14 +208,14 @@ pub const DIGESTS: &[Part] = &[
     },
     Part {
         name: "sha512-224",
-        aliases: &["sha-512/224"],
+        aliases: &["sha-512/224", "sha2-512/224"],
         algo: "sha512-224",
         tier: Tier::Safe,
         compiled: true,
     },
     Part {
         name: "sha512-256",
-        aliases: &["sha-512/256"],
+        aliases: &["sha-512/256", "sha2-512/256"],
         algo: "sha512-256",
         tier: Tier::Safe,
         compiled: true,

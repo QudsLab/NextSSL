@@ -837,6 +837,41 @@ pub fn stateful_sign(alg: &str, params: Option<&str>, state: &[u8], msg: &[u8]) 
     Ok(vec![z(sig.into_vec()), z(key.as_bytes().to_vec())])
 }
 
+/// A finished stateful signature held back until the caller has stored the new state
+/// (bug-hunt F3). It is released by `stream_final` (C: `nextssl_ctx_final`); `update` on it is
+/// refused.
+struct Sealed(Vec<u8>);
+
+impl nextssl_core::Stream for Sealed {
+    fn update(&mut self, _data: &[u8]) -> nextssl_core::Result<()> {
+        Err(Error::Unsupported)
+    }
+
+    fn finish(self: Box<Self>, out: &mut [u8]) -> nextssl_core::Result<()> {
+        check_len("sig", out.len(), self.0.len(), self.0.len())?;
+        out.copy_from_slice(&self.0);
+        Ok(())
+    }
+}
+
+/// Stateful signature in two steps: returns `(handle, new_state)`; the signature stays sealed
+/// behind `handle` until `stream_final`. If the caller never gets `new_state` (any error), the
+/// handle must be dropped too, so a signature is never released for a state the caller did not
+/// receive.
+pub fn stateful_sign_sealed(
+    alg: &str,
+    params: Option<&str>,
+    state: &[u8],
+    msg: &[u8],
+) -> Result<(u64, Out), Fail> {
+    let mut outs = stateful_sign(alg, params, state, msg)?;
+    let new_state = outs.pop().ok_or(Error::Backend("stateful sign output"))?;
+    let sig = outs.pop().ok_or(Error::Backend("stateful sign output"))?;
+    let n = sig.len();
+    let h = stream_open(Box::new(Sealed(sig.to_vec())), Some(n), false)?;
+    Ok((h, new_state))
+}
+
 pub fn stateful_verify(alg: &str, params: Option<&str>, pk: &[u8], msg: &[u8], sig: &[u8]) -> R {
     chk(msg)?;
     let s = make!(

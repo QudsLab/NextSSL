@@ -721,6 +721,14 @@
    "O",
    "O"
   ],
+  "root_stateful_sign_sealed": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O",
+   "P64"
+  ],
   "root_stateful_verify": [
    "S",
    "S",

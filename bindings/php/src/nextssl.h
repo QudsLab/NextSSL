@@ -558,6 +558,12 @@ int32_t nextssl_root_stateful_sign(const char *alg,
                                    const struct nextssl_in *msg,
                                    struct nextssl_out *sig,
                                    struct nextssl_out *new_state);
+int32_t nextssl_root_stateful_sign_sealed(const char *alg,
+                                          const char *params,
+                                          const struct nextssl_in *state,
+                                          const struct nextssl_in *msg,
+                                          struct nextssl_out *new_state,
+                                          uint64_t *handle);
 int32_t nextssl_root_stateful_verify(const char *alg,
                                      const char *params,
                                      const struct nextssl_in *pk,

@@ -2371,7 +2371,8 @@
       "family": "aes-gcm",
       "aliases": [
         "aes128-gcm",
-        "aes-128-gcm-96"
+        "aes-128-gcm-96",
+        "id-aes128-gcm"
       ],
       "tier": "standard",
       "status": "active",
@@ -2949,7 +2950,8 @@
       "family": "aes-gcm",
       "aliases": [
         "aes192-gcm",
-        "aes-192-gcm-96"
+        "aes-192-gcm-96",
+        "id-aes192-gcm"
       ],
       "tier": "standard",
       "status": "active",
@@ -3456,7 +3458,8 @@
       "family": "aes-gcm",
       "aliases": [
         "aes256-gcm",
-        "aes-256-gcm-96"
+        "aes-256-gcm-96",
+        "id-aes256-gcm"
       ],
       "tier": "standard",
       "status": "active",
@@ -3763,7 +3766,6 @@
         "RFC 4493",
         "NIST SP 800-38B"
       ],
-      "oid": "2.16.840.1.101.3.4.1.2",
       "fips": true,
       "copyleft": false,
       "sizes": {
@@ -15477,7 +15479,8 @@
       "category": "hash",
       "family": "blake2",
       "aliases": [
-        "blake2b"
+        "blake2b",
+        "blake2b512"
       ],
       "tier": "standard",
       "status": "active",
@@ -116620,7 +116623,9 @@
       "kind": "hash",
       "category": "hash",
       "family": "md",
-      "aliases": [],
+      "aliases": [
+        "ssl3-md5"
+      ],
       "tier": "broken",
       "status": "active",
       "standards": [
@@ -160993,7 +160998,9 @@
       "category": "hash",
       "family": "ripemd",
       "aliases": [
-        "rmd160"
+        "rmd160",
+        "ripemd",
+        "ripemd-160"
       ],
       "tier": "legacy",
       "status": "active",
@@ -174137,7 +174144,10 @@
       "kind": "hash",
       "category": "hash",
       "family": "sha1",
-      "aliases": [],
+      "aliases": [
+        "sha-1",
+        "ssl3-sha1"
+      ],
       "tier": "broken",
       "status": "active",
       "standards": [
@@ -174579,7 +174589,8 @@
       "category": "hash",
       "family": "sha2",
       "aliases": [
-        "sha-512/224"
+        "sha-512/224",
+        "sha2-512/224"
       ],
       "tier": "safe",
       "status": "active",
@@ -174616,7 +174627,8 @@
       "category": "hash",
       "family": "sha2",
       "aliases": [
-        "sha-512/256"
+        "sha-512/256",
+        "sha2-512/256"
       ],
       "tier": "safe",
       "status": "active",

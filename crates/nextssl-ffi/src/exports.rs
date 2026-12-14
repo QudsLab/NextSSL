@@ -1836,6 +1836,44 @@ pub unsafe extern "C" fn nextssl_root_stateful_sign(
     unsafe { run(&[sig, new_state], || ops::stateful_sign(a, p, s, m)) }
 }
 
+/// Stateful signature with the signature held back (root only, recommended over
+/// `nextssl_root_stateful_sign`). Writes only the advanced `new_state` and a `*handle`. Store
+/// `new_state` durably first, then release the signature with `nextssl_ctx_final(handle, 0, sig)`
+/// (or drop it with `nextssl_ctx_free`). On any error `*handle` is 0 and no signature exists, so
+/// retrying from the old state cannot release two signatures for one one-time key.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_root_stateful_sign_sealed(
+    alg: *const c_char,
+    params: *const c_char,
+    state: *const NextsslIn,
+    msg: *const NextsslIn,
+    new_state: *mut NextsslOut,
+    handle: *mut u64,
+) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    if !unsafe { put(handle, 0) } {
+        return NEXTSSL_ERR_NULL_POINTER;
+    }
+    let (a, p, s, m) = (n!(alg), t!(params), i!(state), i!(msg));
+    let mut h = 0u64;
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    let rc = unsafe {
+        run(&[new_state], || {
+            let (id, ns) = ops::stateful_sign_sealed(a, p, s, m)?;
+            h = id;
+            Ok(vec![ns])
+        })
+    };
+    if rc == NEXTSSL_OK {
+        // SAFETY: `handle` was checked non-null and written above under the caller's contract.
+        unsafe { put(handle, h) };
+    } else if h != 0 {
+        // The caller did not get the new state: the sealed signature must never be released.
+        let _ = handles::remove(h);
+    }
+    rc
+}
+
 /// Verify a stateful signature (root only).
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_root_stateful_verify(

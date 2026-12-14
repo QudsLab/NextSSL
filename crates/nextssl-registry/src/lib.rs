@@ -212,11 +212,13 @@ pub fn all() -> &'static [AlgoInfo] {
     generated::ALGORITHMS
 }
 
-/// Finds an algorithm by id or alias in `table`.
+/// Finds an algorithm by id or alias in `table`, ignoring ASCII case (as OpenSSL does, so
+/// `SHA2-512/256` and `ML-KEM-768` work). No two names in the table are equal ignoring case
+/// (checked by `names_are_unique_ignoring_case`), so the result never depends on table order.
 pub fn lookup_in<'a>(table: &'a [AlgoInfo], name: &str) -> Option<&'a AlgoInfo> {
-    table
-        .iter()
-        .find(|a| a.id == name || a.aliases.contains(&name))
+    table.iter().find(|a| {
+        a.id.eq_ignore_ascii_case(name) || a.aliases.iter().any(|x| x.eq_ignore_ascii_case(name))
+    })
 }
 
 /// Finds an algorithm by id or alias in the generated table.
@@ -367,6 +369,24 @@ pub fn decode_in(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn names_are_unique_ignoring_case() {
+        let mut seen = std::collections::BTreeMap::new();
+        for a in super::all() {
+            for n in core::iter::once(&a.id).chain(a.aliases.iter()) {
+                if let Some(prev) = seen.insert(n.to_ascii_lowercase(), a.id) {
+                    assert_eq!(prev, a.id, "name {n:?} used by {prev} and {}", a.id);
+                }
+            }
+        }
+        let a = super::lookup("SHA2-512/256").expect("OpenSSL spelling");
+        assert_eq!(a.id, "sha512-256");
+        assert_eq!(
+            super::lookup("ML-KEM-768").map(|a| a.id),
+            Some("ml-kem-768")
+        );
+    }
+
     use super::*;
 
     #[test]

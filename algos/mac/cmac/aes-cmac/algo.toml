@@ -6,7 +6,7 @@ aliases   = ["omac"]
 tier      = "standard"
 status    = "active"
 standards = ["RFC 4493", "NIST SP 800-38B"]
-oid       = "2.16.840.1.101.3.4.1.2"
+oid       = ""  # none assigned; 2.16.840.1.101.3.4.1.2 (used before) is aes128-CBC
 fips      = true
 copyleft  = false
 upstream  = { crate = "cmac", version = "=0.8.0", license = "MIT OR Apache-2.0" }
