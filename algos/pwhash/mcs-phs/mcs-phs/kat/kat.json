@@ -1,5 +1,5 @@
 {
  "algorithm": "mcs-phs",
  "vectors": [],
- "note": "no vectors replayed (untested, tier unverified). The package ships no test vector for the PHS entry point."
+ "note": "no vectors replayed (untested, tier research). The package ships no test vector for the PHS entry point."
 }

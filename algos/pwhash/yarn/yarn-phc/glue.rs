@@ -1,5 +1,5 @@
 //! Adapter: Yarn v2 (PHC entry, software AES) (verbatim upstream, PHC competition `PHS` entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 0..=1048576, `m_cost` 0..=20, salt 0..=16 bytes,

@@ -3,14 +3,14 @@ kind      = "aeadnsec"
 category  = "aead"
 family    = "elmd"
 aliases   = []
-tier      = "unverified"
+tier      = "research"
 status    = "active"
 standards = []
 fips      = false
 copyleft  = false
 upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/aes_round_6.h", "ref/api.h", "ref/encrypt.c", "ref/module.h", "LICENSE"] }
 # Variant wired: ref. Uses a secret message number (CRYPTO_NSECBYTES = 8). AES from the shared crate nextssl-ossl-min.
-# No published vectors (SUPERCOP checksum only): tier unverified.
+# No published vectors (SUPERCOP checksum only): tier candidate.
 
 [kat]
 files = ["kat/kat.json"]

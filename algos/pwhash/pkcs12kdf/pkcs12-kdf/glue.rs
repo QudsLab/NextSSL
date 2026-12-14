@@ -1,6 +1,6 @@
 //! Adapter: Botan 3.14.1 `PKCS12-KDF(SHA-1,1) / PKCS12-KDF(SHA-1,2) / PKCS12-KDF(SHA-1,3)` (verbatim amalgamation, namespace renamed) -> nextssl `PwHash`.
 //! PKCS #12 KDF with SHA-1 (RFC 7292 B.2): `purpose_id` 1 = key, 2 = IV, 3 = MAC key; password is UTF-8, converted by Botan to BMPString with the trailing NUL (B.1). Invalid UTF-8 is an error.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only. UNTESTED (not yet compiled).
+//! Generated wiring, no crypto logic. Tier `legacy`: root API only. UNTESTED (not yet compiled).
 //! Policy (DoS guard, applied in `new`, `derive` and to a PHC string read by `verify`, before any work):
 //! `purpose_id` 1..=3, `iterations` 1..=1000000, salt 0..=64 bytes, password 0..=1024 bytes, output 1..=64 bytes.
 //! PHC form: `$pkcs12-kdf$id=<n>,i=<n>$<salt>$<hash>` (NextSSL framing, strict parser in `nextssl_core::phc`).

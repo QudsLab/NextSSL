@@ -598,7 +598,7 @@ const TRUNC_HASH: &[&str] = &["dstu4145-m163-pb-test"];
 const DATASET_OPTIONAL: &[&str] = &["guessagain-pke-r1"];
 
 /// AEADs whose upstream decryption is incomplete (JULIUS v1 draft: crypto_aead_decrypt never undoes the involution
-/// that encryption applies, so it can never authenticate). Kept as published (tier unverified); seal is checked,
+/// that encryption applies, so it can never authenticate). Kept as published (tier candidate); seal is checked,
 /// open must fail with an explicit error.
 const UPSTREAM_NO_DECRYPT: &[&str] = &["julius", "juliusv1draft"];
 

@@ -2,7 +2,7 @@
 
 - Source: owner-supplied C reference, `collection/encoding/ff70/ff70/upstream/ff70.c` and `ff70.h`
   (retrieved 2026-11-08; no upstream URL). This crate is a **rewrite in safe Rust**, not a verbatim copy
-  (owner decision, docs/p2/BRIEF_engine.md). Tier `unverified`. License: as the repository (Apache-2.0).
+  (owner decision, docs/p2/BRIEF_engine.md). Tier `standard`. License: as the repository (Apache-2.0).
 - Checksum: BLAKE3 from the pinned `blake3` crate (first 4 bytes of the digest).
 - Differential KAT: `kat/vectors.json`, entries `c-original-*` come from a literal Python transcription of
   the C `base_n_encode` / `ff70_encode`; the compiled C original was not run (Docker daemon not running,

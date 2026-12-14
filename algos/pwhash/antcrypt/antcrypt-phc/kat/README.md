@@ -1,3 +1,3 @@
 # KAT provenance: antcrypt-phc
 
-Empty: not extracted yet. Tier unverified.
+Empty: not extracted yet. Tier research.

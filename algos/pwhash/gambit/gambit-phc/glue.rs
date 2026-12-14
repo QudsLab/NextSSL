@@ -1,5 +1,5 @@
 //! Adapter: Gambit v1 (PHC entry, C++ quick-and-dirty implementation, Keccak) (verbatim upstream, PHC competition `PHS` entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 1..=4096, `m_cost` 1..=17407, salt 16..=16 bytes,

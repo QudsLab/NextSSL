@@ -612,7 +612,7 @@ Crates: bleep64
 
 File: `upstream/*/encrypt.c` (1 occurrence(s))
 
-The key is CRYPTO_KEYBYTES = 16 bytes = 4 words (key[0..3]), but the IV setup reads key[4], a fifth word past the key (AddressSanitizer heap-buffer-overflow, CI run 45610244076): every output depended on whatever followed the key in memory, so the same key/nonce/message encrypted differently on different platforms (macOS decrypt failure). The rest of the setup uses the key words cyclically (key[0], key[1], key[2], key[3], key[0], key[1]); the patch reads word 4 mod 4 = key[0], the same cycle. No KATs exist, so this is a NextSSL choice (tier stays unverified).
+The key is CRYPTO_KEYBYTES = 16 bytes = 4 words (key[0..3]), but the IV setup reads key[4], a fifth word past the key (AddressSanitizer heap-buffer-overflow, CI run 45610244076): every output depended on whatever followed the key in memory, so the same key/nonce/message encrypted differently on different platforms (macOS decrypt failure). The rest of the setup uses the key words cyclically (key[0], key[1], key[2], key[3], key[0], key[1]); the patch reads word 4 mod 4 = key[0], the same cycle. No KATs exist, so this is a NextSSL choice (tier research).
 
 ```diff
 -   t  = key[0] * (iv[0] + key[4]);
@@ -755,7 +755,7 @@ Crates: enchilada256v1
 
 File: `upstream/*/enchilada256.c` (1 occurrence(s))
 
-aes_enc_blk returns aes_bad without encrypting unless bit 0 of n_blk is set (Gladman: the encryption key schedule is ready), and with BLOCK_SIZE fixed n_blk carries only these flags. enchilada256.c set it to RD_RKEYS * RD_BYTES = 480 (even), so with the layout fixed every block would be left unencrypted (the return value is ignored). The setup builds 15 round keys of 8 words and sets n_rnd = 14, i.e. it means Rijndael-256 with 14 rounds; n_blk is now RD_BYTES | 1 (32-byte block, encryption ready). No KATs exist, so this is a NextSSL reading of the evident intent (tier stays unverified).
+aes_enc_blk returns aes_bad without encrypting unless bit 0 of n_blk is set (Gladman: the encryption key schedule is ready), and with BLOCK_SIZE fixed n_blk carries only these flags. enchilada256.c set it to RD_RKEYS * RD_BYTES = 480 (even), so with the layout fixed every block would be left unencrypted (the return value is ignored). The setup builds 15 round keys of 8 words and sets n_rnd = 14, i.e. it means Rijndael-256 with 14 rounds; n_blk is now RD_BYTES | 1 (32-byte block, encryption ready). No KATs exist, so this is a NextSSL reading of the evident intent (tier research).
 
 ```diff
 - 	rd_context.n_blk = RD_RKEYS * RD_BYTES ;
@@ -1353,7 +1353,7 @@ Crates: jambusimon64v2
 
 File: `upstream/*/encrypt.c` (1 occurrence(s))
 
-jambu_initialization loads the state from iv[0..7], but the nonce is CRYPTO_NPUBBYTES = 4 bytes: it read 4 bytes past the nonce (AddressSanitizer heap-buffer-overflow, CI run 45581879065), so every output depended on whatever followed the nonce in memory. JAMBU starts from 0^n || V; the 96-bit variant of the same submission (simonjambu96v2) loads the nonce and sets the other state word to 0. The patch loads the 4-byte nonce byte by byte and sets stateS[1] = 0, the same construction. No KATs exist for this crate (tier unverified).
+jambu_initialization loads the state from iv[0..7], but the nonce is CRYPTO_NPUBBYTES = 4 bytes: it read 4 bytes past the nonce (AddressSanitizer heap-buffer-overflow, CI run 45581879065), so every output depended on whatever followed the nonce in memory. JAMBU starts from 0^n || V; the 96-bit variant of the same submission (simonjambu96v2) loads the nonce and sets the other state word to 0. The patch loads the 4-byte nonce byte by byte and sets stateS[1] = 0, the same construction. No KATs exist for this crate (tier research).
 
 ```diff
 - 	stateS[0] = ((unsigned int *)iv)[0]; stateS[1] = ((unsigned int *)iv)[1]; 
@@ -2848,7 +2848,7 @@ Crates: simonjambu64v2
 
 File: `upstream/*/encrypt_simon64.c` (1 occurrence(s))
 
-jambu_initialization loads the state from iv[0..7], but the nonce is CRYPTO_NPUBBYTES = 4 bytes: it read 4 bytes past the nonce (AddressSanitizer heap-buffer-overflow, CI run 45581879065), so every output depended on whatever followed the nonce in memory. JAMBU starts from 0^n || V; the 96-bit variant of the same submission (simonjambu96v2) loads the nonce and sets the other state word to 0. The patch loads the 4-byte nonce byte by byte and sets stateS[1] = 0, the same construction. No KATs exist for this crate (tier unverified).
+jambu_initialization loads the state from iv[0..7], but the nonce is CRYPTO_NPUBBYTES = 4 bytes: it read 4 bytes past the nonce (AddressSanitizer heap-buffer-overflow, CI run 45581879065), so every output depended on whatever followed the nonce in memory. JAMBU starts from 0^n || V; the 96-bit variant of the same submission (simonjambu96v2) loads the nonce and sets the other state word to 0. The patch loads the 4-byte nonce byte by byte and sets stateS[1] = 0, the same construction. No KATs exist for this crate (tier research).
 
 ```diff
 - 	stateS[0] = ((unsigned int *)iv)[0]; stateS[1] = ((unsigned int *)iv)[1]; 

@@ -6,4 +6,4 @@
   mcg.h   sha256 38edd2943bd7e92893fa00d26479f9bb7251f86439fae96c04aee3c2c3e16c18
   retrieved: 2026-11-29
 - license: NOASSERTION. Header: "Copyright (c) 1994 by AT&T ... Permission to use, copy, and modify this software without fee is hereby granted, provided that this entire notice is included in all copies" (see LICENSE). Custom text, no SPDX id. Owner must review.
-- note: the three files are unmodified. The cipher is MacGuffin (Blaze and Schneier, 1994); this is the unrolled, constant-mask version by the co-designer (mcg.c) with table init and key setup (mcgsbox.c). Tier unverified: the package has no test vectors.
+- note: the three files are unmodified. The cipher is MacGuffin (Blaze and Schneier, 1994); this is the unrolled, constant-mask version by the co-designer (mcg.c) with table init and key setup (mcgsbox.c). Tier broken: the package has no test vectors.

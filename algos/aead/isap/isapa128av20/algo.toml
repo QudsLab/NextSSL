@@ -3,7 +3,7 @@ kind      = "aead"
 category  = "aead"
 family    = "isap"
 aliases   = []
-tier      = "unverified"
+tier      = "research"
 status    = "active"
 standards = []
 fips      = false
@@ -11,7 +11,7 @@ copyleft  = false
 upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/round-2/submissions-rnd2/isap.zip", sha256 = "33868c5c0c0dbd38596f04aa1ff2e3e95df3beb8373357e69377dddecddb831c", license = "CC0-1.0", files = ["ref/Ascon-reference.c", "ref/Ascon-reference.h", "ref/api.h", "ref/brg_endian.h", "ref/decrypt.c", "ref/encrypt.c", "ref/isap.c", "ref/isap.h", "ref/permutation.c", "ref/permutation.h", "LICENSE"] }
 
 # Variant wired: ref (aead). Other variants not wired: none.
-# KAT: no KAT file for this variant in the package; empty vectors file, nothing fabricated. Tier unverified.
+# KAT: no KAT file for this variant in the package; empty vectors file, nothing fabricated. Tier candidate.
 # License file kept in upstream/. Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
 # Identical source in: round 1 (nist-lwc-r1-isap),round 2 (nist-lwc-r2-isap).
 [kat]

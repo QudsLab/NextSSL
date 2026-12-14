@@ -264,7 +264,7 @@ fn aeadnsec_round_trip_tamper_and_tier() {
         inp(b"aad"),
         inp(b"secret"),
     );
-    // The safe API refuses an unverified-tier algorithm; root reaches it.
+    // The safe API refuses a candidate-tier algorithm; root reaches it.
     let (rc, _) = grow(|o| {
         // SAFETY: as above.
         unsafe { nextssl_aeadnsec_seal(a.as_ptr(), null(), &k, &n, &s, &ad, &p, o) }

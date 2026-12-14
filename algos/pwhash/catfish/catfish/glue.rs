@@ -1,5 +1,5 @@
 //! Adapter: Catfish (PHC entry point, verbatim reference C) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before any work):
 //! `t_cost` 1..=8, `m_cost` 1..=2048 (the upstream keeps `m_cost` * 128 bytes on the stack), salt exactly 16 bytes,

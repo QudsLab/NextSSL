@@ -3,7 +3,7 @@ kind      = "streamcipher"
 category  = "stream"
 family    = "strumok"
 aliases   = []
-tier      = "unverified"
+tier      = "candidate"
 status    = "active"
 standards = ["DSTU 8845:2019 (Strumok), 512 bit key"]
 fips      = false
@@ -13,7 +13,7 @@ upstream  = { repo = "https://github.com/outspace/dstu8845", commit = "752b1e0c5
 # Key exactly 64 bytes, nonce (IV) exactly 32 bytes; any other length is an error. The 256 bit key variant of the standard is not wired (separate id, not part of this row).
 # The upstream's dstu8845_init keeps temporaries in a function-level static: the glue serialises every call with a process-wide Mutex.
 # License: BSD-2-Clause notice in the header of strumok.h (no LICENSE file in the repository); upstream/LICENSE is that notice extracted verbatim.
-# No test vectors in the repository: kat.json is empty, never invented. The byte order of key and IV words is a shim choice not checked against the standard's vectors. Tier unverified: third-party implementation, root only.
+# No test vectors in the repository: kat.json is empty, never invented. The byte order of key and IV words is a shim choice not checked against the standard's vectors. Tier candidate: third-party implementation, root only.
 
 [kat]
 files = ["kat/kat.json"]

@@ -655,7 +655,7 @@ To change or add one, edit [registry/planned.toml](../registry/planned.toml), th
 
 | Number | Id | Name | Status | Code | Specification | Why not yet |
 |---|---|---|---|---|---|---|
-| `001088` | `thr-agg-schnorr-cisa` | Half-aggregation of Schnorr signatures | proven | specification only |  | not imported yet; spec number unverified |
+| `001088` | `thr-agg-schnorr-cisa` | Half-aggregation of Schnorr signatures | proven | specification only |  | not imported yet; spec number not checked yet |
 | `001089` | `thr-aggregate-bls` | BLS aggregate signature (Boneh-Gentry-Lynn-Shacham) | proven | [source](<https://github.com/supranational/blst>) | [link](<https://www.iacr.org/archive/eurocrypt2003/26560416/26560416.pdf>) | not imported yet |
 | `00108a` | `thr-bellare-neven` | Bellare-Neven multisignature | proven | specification only | [link](<https://dl.acm.org/doi/10.1145/1180405.1180453>) | not imported yet |
 | `00108b` | `thr-bgls-batch` | BLS batch verification (rogue-key proof-of-possession) | proven | [source](<https://github.com/supranational/blst>) | [link](<https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature/>) | not imported yet |

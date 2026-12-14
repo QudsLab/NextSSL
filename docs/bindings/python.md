@@ -26,7 +26,7 @@ python examples/python/nextssl_demo.py                    # list every algorithm
 python examples/python/nextssl_demo.py --list kem         # one kind
 python examples/python/nextssl_demo.py sha256             # demo for one algorithm
 python examples/python/nextssl_demo.py ml-kem-768
-python examples/python/nextssl_demo.py --root md5         # legacy/broken/research/unverified need --root
+python examples/python/nextssl_demo.py --root md5         # legacy/broken/research/candidate need --root
 python examples/python/nextssl_demo.py --params hash=sha512 hmac
 python examples/python/nextssl_demo.py --info ml-dsa-65   # registry entry as JSON
 python examples/python/nextssl_demo.py --all              # demo for every algorithm (root API), with a summary
@@ -95,7 +95,7 @@ The Python names are the C names without the `nextssl_` / `nextssl_root_` prefix
 ## Tiers and root access
 
 `NextSSL()` raises `NextSSLError` with `code == 3` for any algorithm outside `safe`/`standard`. Use `NextSSL(root=True)`
-(`--root` in the example) to accept the risk of `legacy`, `broken`, `research` and `unverified` algorithms. Root-only
+(`--root` in the example) to accept the risk of `legacy`, `broken`, `research` and `candidate` algorithms. Root-only
 kinds (pke, pake, statefulsign, zk, threshold, he, vdf) are reachable only with `root=True`; with `root=False` the
 binding reports that the operation exists only as `nextssl_root_*`. `info["safe_api"]` says which a given
 algorithm needs.

@@ -393,11 +393,11 @@ mod tests {
         assert_eq!(c.tier(), Tier::Standard);
         assert_eq!(
             compose("hmac-drbg(sha256)").err(),
-            Some(Error::TierNotAllowed(Tier::Unverified))
+            Some(Error::TierNotAllowed(Tier::Candidate))
         );
         assert_eq!(
             compose("hashcash(sha256)").err(),
-            Some(Error::TierNotAllowed(Tier::Unverified))
+            Some(Error::TierNotAllowed(Tier::Candidate))
         );
         assert_eq!(random_bytes(16, "os-entropy").unwrap().len(), 16);
         assert_eq!(random_bytes(16, "hmac-drbg-sha256").unwrap().len(), 16);

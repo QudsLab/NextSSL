@@ -1,5 +1,5 @@
 //! Adapter: POMELO v3 (PHC entry, 64-bit portable C) (verbatim upstream, PHC competition `PHS` entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 0..=4, `m_cost` 0..=12, salt 0..=64 bytes,

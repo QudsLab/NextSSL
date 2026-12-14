@@ -1,6 +1,6 @@
 //! Adapter: TETRA TA12/TA22 (response RES and derived cipher key DCK from session key KS and challenge RAND) (midnightbluelabs/tetra_crypto taa1.c, verbatim C, symbols renamed `nextssl__tetra_taa1_ta12__*`) -> nextssl `Kdf`.
 //! Glue only, no crypto logic. Shape: ikm = KS (16 bytes), salt = RAND (10 bytes), no info, output = RES (4 bytes) || DCK (10 bytes), exactly 14 bytes.
-//! Kind kdf is the closest fit for a keyed challenge-response function. Tier unverified (reconstructed from firmware).
+//! Kind kdf is the closest fit for a keyed challenge-response function. Tier research (reconstructed from firmware).
 
 use nextssl_core::{Error, Kdf, Len, Params, Result, Sizes, SymmetricKey};
 

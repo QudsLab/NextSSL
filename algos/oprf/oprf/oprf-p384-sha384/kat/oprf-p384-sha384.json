@@ -1,5 +1,5 @@
 {
  "algorithm": "oprf-p384-sha384",
  "vectors": [],
- "note": "no vectors wired; never invented. Tier unverified."
+ "note": "no vectors wired; never invented. Tier candidate."
 }

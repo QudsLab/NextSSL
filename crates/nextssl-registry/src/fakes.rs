@@ -1199,7 +1199,7 @@ fn every_kind_registers_instantiates_and_matches_its_metadata() {
 
 #[test]
 fn tier_policy_applies_to_every_kind() {
-    for tier in [Tier::Legacy, Tier::Broken, Tier::Research, Tier::Unverified] {
+    for tier in [Tier::Legacy, Tier::Broken, Tier::Research, Tier::Candidate] {
         let t = table(tier);
         for info in &t {
             assert!(

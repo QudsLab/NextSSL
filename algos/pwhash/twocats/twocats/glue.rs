@@ -1,5 +1,5 @@
 //! Adapter: TwoCats (PHC submission, verbatim C, BLAKE2s, PHS entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 0..=8 (inner loop repeats 2^t), `m_cost` 0..=16 (memory = 2^m KiB), salt 0..=64 bytes,

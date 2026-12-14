@@ -24,7 +24,7 @@ const TIERS: &[&str] = &[
     "legacy",
     "broken",
     "research",
-    "unverified",
+    "candidate",
 ];
 const STATUSES: &[&str] = &["importing", "active", "deprecated", "revoked"];
 

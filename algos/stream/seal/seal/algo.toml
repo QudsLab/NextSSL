@@ -3,7 +3,7 @@ kind      = "streamcipher"
 category  = "stream"
 family    = "seal"
 aliases   = []
-tier      = "unverified"
+tier      = "legacy"
 status    = "active"
 standards = []
 fips      = false
@@ -14,7 +14,7 @@ upstream  = { url = "https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/s
 # Data length is limited to 4096 bytes (one n); longer is an error, never a wrap or truncation. Key exactly 20 bytes.
 # Old C with a 32-bit `long`: compat/pre.h (ours) maps `long` to `int`; implicit-declaration errors are demoted to warnings (seal.c calls calloc without a header). seal.c is unchanged.
 # License: none stated in the file (license NOASSERTION, placeholder in upstream/LICENSE).
-# No test vectors in the package: kat.json is empty, never invented. Byte-order choice is unverified against the SEAL paper's test vector.
+# No test vectors in the package: kat.json is empty, never invented. Byte-order choice is candidate against the SEAL paper's test vector.
 
 
 [kat]

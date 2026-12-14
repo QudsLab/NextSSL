@@ -365,7 +365,7 @@ fn effective_tier_is_the_worst_part() {
     assert_eq!(effective_tier("ecb(aes-128)").unwrap(), Tier::Legacy);
     assert_eq!(
         effective_tier("hmac-drbg(sha256)").unwrap(),
-        Tier::Unverified
+        Tier::Candidate
     );
     assert_eq!(effective_tier("hashcash(crc32)").unwrap(), Tier::Broken);
     if has_all() {
@@ -638,7 +638,7 @@ fn random_bytes_and_keys() {
     );
     assert!(matches!(
         keygen::random_bytes(8, "hmac-drbg(sha512)", Policy::Safe),
-        Err(Error::TierNotAllowed(Tier::Unverified))
+        Err(Error::TierNotAllowed(Tier::Candidate))
     ));
     assert!(keygen::random_bytes(0, "os-entropy", Policy::Any).is_err());
     assert_eq!(

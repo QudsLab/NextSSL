@@ -1,5 +1,5 @@
 //! Adapter: Rig v1.0 (PHC entry, C++ reference implementation, BLAKE2b based; verbatim upstream, symbols renamed `nextssl__rig_v1_0_phc__*`) -> nextssl `PwHash`.
-//! Glue only, no crypto logic. Tier `unverified`: root API only.
+//! Glue only, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before any work or allocation):
 //! `t_cost` 1..=8, `m_cost` 1..=22 (memory 120 bytes * 2^m_cost, about 500 MB at 22; upstream allows 31), salt exactly 16 bytes

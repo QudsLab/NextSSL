@@ -235,8 +235,10 @@ pub fn lookup_cose_in(table: &[AlgoInfo], id: i64) -> Option<&AlgoInfo> {
 /// only, and only when that crate is in `table`, of the same kind and with the same parameter schema (so the
 /// validated parameters mean the same to both).
 /// The root API always builds the crate it names, so each implementation stays reachable on its own.
+/// Under Miri there is no routing: the fast crates run assembly or C (ring, OpenSSL, libaegis) that Miri cannot
+/// execute, so Miri checks the original crates the fast ones are compared against.
 pub fn fast_impl_in<'a>(table: &'a [AlgoInfo], policy: Policy, id: &str) -> Option<&'a AlgoInfo> {
-    if policy != Policy::Safe {
+    if cfg!(miri) || policy != Policy::Safe {
         return None;
     }
     let info = table.iter().find(|a| a.id == id)?;
@@ -395,6 +397,7 @@ mod tests {
     /// core id to the fast crate, the root API never does, and the instance still answers with the core
     /// id's sizes.
     #[test]
+    #[cfg_attr(miri, ignore = "no fast-crate routing under Miri (fast_impl_in)")]
     fn fast_impl_routes_safe_api_only() {
         for (id, fast) in generated::FAST_IMPL {
             let a = lookup(id).unwrap_or_else(|| panic!("{id} not registered"));
@@ -440,7 +443,7 @@ mod tests {
         for t in [Tier::Safe, Tier::Standard] {
             assert!(allowed(t, Policy::Safe));
         }
-        for t in [Tier::Legacy, Tier::Broken, Tier::Research, Tier::Unverified] {
+        for t in [Tier::Legacy, Tier::Broken, Tier::Research, Tier::Candidate] {
             assert!(!allowed(t, Policy::Safe));
             assert!(allowed(t, Policy::Any));
         }

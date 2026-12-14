@@ -8492,7 +8492,7 @@ family = "aggregate"
 kind = "spec-only"
 status = "proven"
 reason = "not imported yet"
-notes = "spec number unverified"
+notes = "spec number not checked yet"
 
 ["thr-aggregate-bls"]
 name = "BLS aggregate signature (Boneh-Gentry-Lynn-Shacham)"

@@ -1,6 +1,6 @@
 //! Adapter: Botan 3.14.1 `Bcrypt-PBKDF` (verbatim amalgamation, namespace renamed) -> nextssl `PwHash`.
 //! OpenBSD bcrypt_pbkdf: Blowfish-based (bcrypt core) PBKDF2-like construction with SHA-512; `rounds` capped at 1024 (DoS guard).
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only. UNTESTED (not yet compiled).
+//! Generated wiring, no crypto logic. Tier `research`: root API only. UNTESTED (not yet compiled).
 //! Policy (DoS guard, applied in `new`, `derive` and to a PHC string read by `verify`, before any work):
 //! `rounds` 1..=1024, salt 1..=64 bytes, password 0..=1024 bytes, output 1..=1024 bytes.
 //! PHC form: `$bcrypt-pbkdf$r=<n>$<salt>$<hash>` (NextSSL framing, strict parser in `nextssl_core::phc`).

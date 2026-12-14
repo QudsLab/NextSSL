@@ -176,9 +176,9 @@ for(const [id,k] of [['fk','kind'],['fc','cat'],['ft','tier']])for(const v of un
 function bySource(rows){const m=new Map();
  for(const r of rows){const k=r.kind+'|'+r.src;let g=m.get(k);
   if(!g){g={kind:r.kind,src:r.src,stars:r.stars,forks:r.forks,pushed:r.pushed,archived:r.archived,prov:r.prov,note:r.note,n:0,fam:new Set(),cat:new Set(),unv:0};m.set(k,g)}
-  g.n++;g.fam.add(r.family);g.cat.add(r.cat);if(r.tier==='unverified')g.unv++}
+  g.n++;g.fam.add(r.family);g.cat.add(r.cat);if(r.tier==='candidate')g.unv++}
  return [...m.values()].map(g=>({...g,fams:g.fam.size,fam:[...g.fam].sort().slice(0,6).join(', ')+(g.fam.size>6?' …':''),cat:[...g.cat].sort().join(', ')}))}
-const C1=[['src','Source'],['kind','Kind'],['stars','Stars / downloads'],['forks','Forks'],['pushed','Last push'],['archived','Archived'],['n','Crates'],['fams','Families'],['unv','Unverified'],['cat','Categories'],['fam','Some families'],['prov','Provenance'],['note','Note']];
+const C1=[['src','Source'],['kind','Kind'],['stars','Stars / downloads'],['forks','Forks'],['pushed','Last push'],['archived','Archived'],['n','Crates'],['fams','Families'],['unv','Candidate'],['cat','Categories'],['fam','Some families'],['prov','Provenance'],['note','Note']];
 const C2=[['id','Crate'],['family','Family'],['cat','Category'],['tier','Tier'],['src','Source'],['kind','Kind'],['stars','Stars / downloads'],['forks','Forks'],['pushed','Last push'],['archived','Archived'],['lic','License'],['note','Note']];
 const NUM=new Set(['stars','forks','n','fams','unv']);
 function render(){

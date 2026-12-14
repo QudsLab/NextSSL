@@ -19,7 +19,7 @@ Only the newest release gets fixes. NextSSL is in early development: no external
 
 - The safe API reaches only algorithms of tier `safe` and `standard`.
 - `nextssl_root_*` reaches everything, including algorithms that are `broken` (MD5, RC4, broken post-quantum candidates, ...), `legacy` or
-  `unverified`. They are there for compatibility, research and testing. That such an algorithm is weak is known and not a
+  `candidate`. They are there for compatibility, research and testing. That such an algorithm is weak is known and not a
   vulnerability; a memory error in it is one.
 
 Fixed and open findings: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).

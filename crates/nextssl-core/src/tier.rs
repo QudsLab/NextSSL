@@ -7,7 +7,7 @@ pub enum Tier {
     Broken,
     Research,
     /// Source found but not fully proven (no independent KAT or unclear provenance). Root only.
-    Unverified,
+    Candidate,
 }
 
 impl Tier {
@@ -18,7 +18,7 @@ impl Tier {
             Tier::Legacy => "legacy",
             Tier::Broken => "broken",
             Tier::Research => "research",
-            Tier::Unverified => "unverified",
+            Tier::Candidate => "candidate",
         }
     }
 
@@ -29,7 +29,7 @@ impl Tier {
             "legacy" => Tier::Legacy,
             "broken" => Tier::Broken,
             "research" => Tier::Research,
-            "unverified" => Tier::Unverified,
+            "candidate" => Tier::Candidate,
             _ => return None,
         })
     }

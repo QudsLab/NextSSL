@@ -91,7 +91,7 @@ pub mod a_3icp {
     }
 }
 
-/// `3way` (blockcipher, tier unverified).
+/// `3way` (blockcipher, tier legacy).
 pub mod a_3way {
     /// Registry id.
     pub const ID: &str = "3way";
@@ -273,7 +273,7 @@ pub mod a5_4 {
     }
 }
 
-/// `abacus-224-sha3r1` (hash, tier unverified).
+/// `abacus-224-sha3r1` (hash, tier research).
 pub mod abacus_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "abacus-224-sha3r1";
@@ -288,7 +288,7 @@ pub mod abacus_224_sha3r1 {
     }
 }
 
-/// `abacus-256-sha3r1` (hash, tier unverified).
+/// `abacus-256-sha3r1` (hash, tier research).
 pub mod abacus_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "abacus-256-sha3r1";
@@ -303,7 +303,7 @@ pub mod abacus_256_sha3r1 {
     }
 }
 
-/// `abacus-384-sha3r1` (hash, tier unverified).
+/// `abacus-384-sha3r1` (hash, tier research).
 pub mod abacus_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "abacus-384-sha3r1";
@@ -318,7 +318,7 @@ pub mod abacus_384_sha3r1 {
     }
 }
 
-/// `abacus-512-sha3r1` (hash, tier unverified).
+/// `abacus-512-sha3r1` (hash, tier research).
 pub mod abacus_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "abacus-512-sha3r1";
@@ -333,7 +333,7 @@ pub mod abacus_512_sha3r1 {
     }
 }
 
-/// `abc` (streamcipher, tier unverified).
+/// `abc` (streamcipher, tier broken).
 pub mod abc {
     /// Registry id.
     pub const ID: &str = "abc";
@@ -381,7 +381,7 @@ pub mod abc_v1 {
     }
 }
 
-/// `ace` (aead, tier unverified).
+/// `ace` (aead, tier research).
 pub mod ace {
     /// Registry id.
     pub const ID: &str = "ace";
@@ -438,7 +438,7 @@ pub mod ace {
     }
 }
 
-/// `aceae128v1` (aead, tier unverified).
+/// `aceae128v1` (aead, tier research).
 pub mod aceae128v1 {
     /// Registry id.
     pub const ID: &str = "aceae128v1";
@@ -495,7 +495,7 @@ pub mod aceae128v1 {
     }
 }
 
-/// `aceae128v1-lwc1` (aead, tier unverified).
+/// `aceae128v1-lwc1` (aead, tier research).
 pub mod aceae128v1_lwc1 {
     /// Registry id.
     pub const ID: &str = "aceae128v1-lwc1";
@@ -552,7 +552,7 @@ pub mod aceae128v1_lwc1 {
     }
 }
 
-/// `acehash256v1` (hash, tier unverified).
+/// `acehash256v1` (hash, tier research).
 pub mod acehash256v1 {
     /// Registry id.
     pub const ID: &str = "acehash256v1";
@@ -567,7 +567,7 @@ pub mod acehash256v1 {
     }
 }
 
-/// `acehash256v1-lwc1` (hash, tier unverified).
+/// `acehash256v1-lwc1` (hash, tier research).
 pub mod acehash256v1_lwc1 {
     /// Registry id.
     pub const ID: &str = "acehash256v1-lwc1";
@@ -582,7 +582,7 @@ pub mod acehash256v1_lwc1 {
     }
 }
 
-/// `achterbahn-128` (streamcipher, tier unverified).
+/// `achterbahn-128` (streamcipher, tier broken).
 pub mod achterbahn_128 {
     /// Registry id.
     pub const ID: &str = "achterbahn-128";
@@ -606,7 +606,7 @@ pub mod achterbahn_128 {
     }
 }
 
-/// `achterbahn-80` (streamcipher, tier unverified).
+/// `achterbahn-80` (streamcipher, tier broken).
 pub mod achterbahn_80 {
     /// Registry id.
     pub const ID: &str = "achterbahn-80";
@@ -630,7 +630,7 @@ pub mod achterbahn_80 {
     }
 }
 
-/// `achterbahn-v1` (streamcipher, tier unverified).
+/// `achterbahn-v1` (streamcipher, tier broken).
 pub mod achterbahn_v1 {
     /// Registry id.
     pub const ID: &str = "achterbahn-v1";
@@ -654,7 +654,7 @@ pub mod achterbahn_v1 {
     }
 }
 
-/// `acorn` (aead, tier unverified).
+/// `acorn` (aead, tier research).
 pub mod acorn {
     /// Registry id.
     pub const ID: &str = "acorn";
@@ -711,7 +711,7 @@ pub mod acorn {
     }
 }
 
-/// `acorn128v2` (aead, tier unverified).
+/// `acorn128v2` (aead, tier research).
 pub mod acorn128v2 {
     /// Registry id.
     pub const ID: &str = "acorn128v2";
@@ -768,7 +768,7 @@ pub mod acorn128v2 {
     }
 }
 
-/// `acorn128v3` (aead, tier unverified).
+/// `acorn128v3` (aead, tier research).
 pub mod acorn128v3 {
     /// Registry id.
     pub const ID: &str = "acorn128v3";
@@ -840,7 +840,7 @@ pub mod adler32 {
     }
 }
 
-/// `aeadaes128ocbtaglen128v1` (aead, tier unverified).
+/// `aeadaes128ocbtaglen128v1` (aead, tier research).
 pub mod aeadaes128ocbtaglen128v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes128ocbtaglen128v1";
@@ -897,7 +897,7 @@ pub mod aeadaes128ocbtaglen128v1 {
     }
 }
 
-/// `aeadaes128ocbtaglen64v1` (aead, tier unverified).
+/// `aeadaes128ocbtaglen64v1` (aead, tier standard).
 pub mod aeadaes128ocbtaglen64v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes128ocbtaglen64v1";
@@ -954,7 +954,7 @@ pub mod aeadaes128ocbtaglen64v1 {
     }
 }
 
-/// `aeadaes128ocbtaglen96v1` (aead, tier unverified).
+/// `aeadaes128ocbtaglen96v1` (aead, tier standard).
 pub mod aeadaes128ocbtaglen96v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes128ocbtaglen96v1";
@@ -1011,7 +1011,7 @@ pub mod aeadaes128ocbtaglen96v1 {
     }
 }
 
-/// `aeadaes192ocbtaglen64v1` (aead, tier unverified).
+/// `aeadaes192ocbtaglen64v1` (aead, tier standard).
 pub mod aeadaes192ocbtaglen64v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes192ocbtaglen64v1";
@@ -1068,7 +1068,7 @@ pub mod aeadaes192ocbtaglen64v1 {
     }
 }
 
-/// `aeadaes192ocbtaglen96v1` (aead, tier unverified).
+/// `aeadaes192ocbtaglen96v1` (aead, tier standard).
 pub mod aeadaes192ocbtaglen96v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes192ocbtaglen96v1";
@@ -1125,7 +1125,7 @@ pub mod aeadaes192ocbtaglen96v1 {
     }
 }
 
-/// `aeadaes256ocbtaglen128v1` (aead, tier unverified).
+/// `aeadaes256ocbtaglen128v1` (aead, tier research).
 pub mod aeadaes256ocbtaglen128v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes256ocbtaglen128v1";
@@ -1182,7 +1182,7 @@ pub mod aeadaes256ocbtaglen128v1 {
     }
 }
 
-/// `aeadaes256ocbtaglen64v1` (aead, tier unverified).
+/// `aeadaes256ocbtaglen64v1` (aead, tier standard).
 pub mod aeadaes256ocbtaglen64v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes256ocbtaglen64v1";
@@ -1239,7 +1239,7 @@ pub mod aeadaes256ocbtaglen64v1 {
     }
 }
 
-/// `aeadaes256ocbtaglen96v1` (aead, tier unverified).
+/// `aeadaes256ocbtaglen96v1` (aead, tier standard).
 pub mod aeadaes256ocbtaglen96v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes256ocbtaglen96v1";
@@ -1296,7 +1296,7 @@ pub mod aeadaes256ocbtaglen96v1 {
     }
 }
 
-/// `aegis128` (aead, tier unverified).
+/// `aegis128` (aead, tier research).
 pub mod aegis128 {
     /// Registry id.
     pub const ID: &str = "aegis128";
@@ -1501,7 +1501,7 @@ pub mod aegis128l_mac {
     }
 }
 
-/// `aegis128x2` (aead, tier unverified).
+/// `aegis128x2` (aead, tier research).
 pub mod aegis128x2 {
     /// Registry id.
     pub const ID: &str = "aegis128x2";
@@ -1786,7 +1786,7 @@ pub mod aegis256_aegisc {
     }
 }
 
-/// `aegis256x2` (aead, tier unverified).
+/// `aegis256x2` (aead, tier research).
 pub mod aegis256x2 {
     /// Registry id.
     pub const ID: &str = "aegis256x2";
@@ -2460,7 +2460,7 @@ pub mod aes_128_ecb {
     }
 }
 
-/// `aes-128-eme2` (blockmode, tier unverified).
+/// `aes-128-eme2` (blockmode, tier candidate).
 pub mod aes_128_eme2 {
     /// Registry id.
     pub const ID: &str = "aes-128-eme2";
@@ -2670,7 +2670,7 @@ pub mod aes_128_gcm_siv {
     }
 }
 
-/// `aes-128-ocb3` (aead, tier unverified).
+/// `aes-128-ocb3` (aead, tier research).
 pub mod aes_128_ocb3 {
     /// Registry id.
     pub const ID: &str = "aes-128-ocb3";
@@ -3119,7 +3119,7 @@ pub mod aes_192_ecb {
     }
 }
 
-/// `aes-192-eme2` (blockmode, tier unverified).
+/// `aes-192-eme2` (blockmode, tier candidate).
 pub mod aes_192_eme2 {
     /// Registry id.
     pub const ID: &str = "aes-192-eme2";
@@ -3215,7 +3215,7 @@ pub mod aes_192_gcm {
     }
 }
 
-/// `aes-192-ocb3` (aead, tier unverified).
+/// `aes-192-ocb3` (aead, tier research).
 pub mod aes_192_ocb3 {
     /// Registry id.
     pub const ID: &str = "aes-192-ocb3";
@@ -3649,7 +3649,7 @@ pub mod aes_256_ecb {
     }
 }
 
-/// `aes-256-eme2` (blockmode, tier unverified).
+/// `aes-256-eme2` (blockmode, tier candidate).
 pub mod aes_256_eme2 {
     /// Registry id.
     pub const ID: &str = "aes-256-eme2";
@@ -3916,7 +3916,7 @@ pub mod aes_256_gcm_siv {
     }
 }
 
-/// `aes-256-ocb3` (aead, tier unverified).
+/// `aes-256-ocb3` (aead, tier research).
 pub mod aes_256_ocb3 {
     /// Registry id.
     pub const ID: &str = "aes-256-ocb3";
@@ -4075,7 +4075,7 @@ pub mod aes_256_xts_ossl {
     }
 }
 
-/// `aes-cbc-hmac-sha256` (aead, tier unverified).
+/// `aes-cbc-hmac-sha256` (aead, tier candidate).
 pub mod aes_cbc_hmac_sha256 {
     /// Registry id.
     pub const ID: &str = "aes-cbc-hmac-sha256";
@@ -4132,7 +4132,7 @@ pub mod aes_cbc_hmac_sha256 {
     }
 }
 
-/// `aes-cbc-hmac-sha512` (aead, tier unverified).
+/// `aes-cbc-hmac-sha512` (aead, tier candidate).
 pub mod aes_cbc_hmac_sha512 {
     /// Registry id.
     pub const ID: &str = "aes-cbc-hmac-sha512";
@@ -4257,7 +4257,7 @@ pub mod aes_cmac_prf_128 {
     }
 }
 
-/// `aes-copa` (aead, tier unverified).
+/// `aes-copa` (aead, tier research).
 pub mod aes_copa {
     /// Registry id.
     pub const ID: &str = "aes-copa";
@@ -4613,7 +4613,7 @@ pub mod aes_siv_cmac_512 {
     }
 }
 
-/// `aes-xcbc-mac-96` (mac, tier unverified).
+/// `aes-xcbc-mac-96` (mac, tier candidate).
 pub mod aes_xcbc_mac_96 {
     /// Registry id.
     pub const ID: &str = "aes-xcbc-mac-96";
@@ -4647,7 +4647,7 @@ pub mod aes_xcbc_mac_96 {
     }
 }
 
-/// `aes128avalanchev1` (aead, tier unverified).
+/// `aes128avalanchev1` (aead, tier research).
 pub mod aes128avalanchev1 {
     /// Registry id.
     pub const ID: &str = "aes128avalanchev1";
@@ -4704,7 +4704,7 @@ pub mod aes128avalanchev1 {
     }
 }
 
-/// `aes128cpfbv1` (aead, tier unverified).
+/// `aes128cpfbv1` (aead, tier research).
 pub mod aes128cpfbv1 {
     /// Registry id.
     pub const ID: &str = "aes128cpfbv1";
@@ -4761,7 +4761,7 @@ pub mod aes128cpfbv1 {
     }
 }
 
-/// `aes128marble4rv1` (aead, tier unverified).
+/// `aes128marble4rv1` (aead, tier research).
 pub mod aes128marble4rv1 {
     /// Registry id.
     pub const ID: &str = "aes128marble4rv1";
@@ -4818,7 +4818,7 @@ pub mod aes128marble4rv1 {
     }
 }
 
-/// `aes128n12clocv1` (aead, tier unverified).
+/// `aes128n12clocv1` (aead, tier research).
 pub mod aes128n12clocv1 {
     /// Registry id.
     pub const ID: &str = "aes128n12clocv1";
@@ -4875,7 +4875,7 @@ pub mod aes128n12clocv1 {
     }
 }
 
-/// `aes128n12silcv1` (aead, tier unverified).
+/// `aes128n12silcv1` (aead, tier research).
 pub mod aes128n12silcv1 {
     /// Registry id.
     pub const ID: &str = "aes128n12silcv1";
@@ -4932,7 +4932,7 @@ pub mod aes128n12silcv1 {
     }
 }
 
-/// `aes128n12t8clocv2` (aead, tier unverified).
+/// `aes128n12t8clocv2` (aead, tier research).
 pub mod aes128n12t8clocv2 {
     /// Registry id.
     pub const ID: &str = "aes128n12t8clocv2";
@@ -4989,7 +4989,7 @@ pub mod aes128n12t8clocv2 {
     }
 }
 
-/// `aes128n12t8clocv3` (aead, tier unverified).
+/// `aes128n12t8clocv3` (aead, tier research).
 pub mod aes128n12t8clocv3 {
     /// Registry id.
     pub const ID: &str = "aes128n12t8clocv3";
@@ -5046,7 +5046,7 @@ pub mod aes128n12t8clocv3 {
     }
 }
 
-/// `aes128n12t8silcv2` (aead, tier unverified).
+/// `aes128n12t8silcv2` (aead, tier research).
 pub mod aes128n12t8silcv2 {
     /// Registry id.
     pub const ID: &str = "aes128n12t8silcv2";
@@ -5103,7 +5103,7 @@ pub mod aes128n12t8silcv2 {
     }
 }
 
-/// `aes128n12t8silcv3` (aead, tier unverified).
+/// `aes128n12t8silcv3` (aead, tier research).
 pub mod aes128n12t8silcv3 {
     /// Registry id.
     pub const ID: &str = "aes128n12t8silcv3";
@@ -5160,7 +5160,7 @@ pub mod aes128n12t8silcv3 {
     }
 }
 
-/// `aes128n8clocv1` (aead, tier unverified).
+/// `aes128n8clocv1` (aead, tier research).
 pub mod aes128n8clocv1 {
     /// Registry id.
     pub const ID: &str = "aes128n8clocv1";
@@ -5217,7 +5217,7 @@ pub mod aes128n8clocv1 {
     }
 }
 
-/// `aes128n8silcv1` (aead, tier unverified).
+/// `aes128n8silcv1` (aead, tier research).
 pub mod aes128n8silcv1 {
     /// Registry id.
     pub const ID: &str = "aes128n8silcv1";
@@ -5274,7 +5274,7 @@ pub mod aes128n8silcv1 {
     }
 }
 
-/// `aes128n8t8clocv2` (aead, tier unverified).
+/// `aes128n8t8clocv2` (aead, tier research).
 pub mod aes128n8t8clocv2 {
     /// Registry id.
     pub const ID: &str = "aes128n8t8clocv2";
@@ -5331,7 +5331,7 @@ pub mod aes128n8t8clocv2 {
     }
 }
 
-/// `aes128n8t8silcv2` (aead, tier unverified).
+/// `aes128n8t8silcv2` (aead, tier research).
 pub mod aes128n8t8silcv2 {
     /// Registry id.
     pub const ID: &str = "aes128n8t8silcv2";
@@ -5388,7 +5388,7 @@ pub mod aes128n8t8silcv2 {
     }
 }
 
-/// `aes128otrcv3` (aead, tier unverified).
+/// `aes128otrcv3` (aead, tier research).
 pub mod aes128otrcv3 {
     /// Registry id.
     pub const ID: &str = "aes128otrcv3";
@@ -5445,7 +5445,7 @@ pub mod aes128otrcv3 {
     }
 }
 
-/// `aes128otrpv1` (aead, tier unverified).
+/// `aes128otrpv1` (aead, tier research).
 pub mod aes128otrpv1 {
     /// Registry id.
     pub const ID: &str = "aes128otrpv1";
@@ -5502,7 +5502,7 @@ pub mod aes128otrpv1 {
     }
 }
 
-/// `aes128otrpv2` (aead, tier unverified).
+/// `aes128otrpv2` (aead, tier research).
 pub mod aes128otrpv2 {
     /// Registry id.
     pub const ID: &str = "aes128otrpv2";
@@ -5559,7 +5559,7 @@ pub mod aes128otrpv2 {
     }
 }
 
-/// `aes128otrpv3` (aead, tier unverified).
+/// `aes128otrpv3` (aead, tier research).
 pub mod aes128otrpv3 {
     /// Registry id.
     pub const ID: &str = "aes128otrpv3";
@@ -5616,7 +5616,7 @@ pub mod aes128otrpv3 {
     }
 }
 
-/// `aes128otrsv1` (aead, tier unverified).
+/// `aes128otrsv1` (aead, tier research).
 pub mod aes128otrsv1 {
     /// Registry id.
     pub const ID: &str = "aes128otrsv1";
@@ -5673,7 +5673,7 @@ pub mod aes128otrsv1 {
     }
 }
 
-/// `aes128otrsv2` (aead, tier unverified).
+/// `aes128otrsv2` (aead, tier research).
 pub mod aes128otrsv2 {
     /// Registry id.
     pub const ID: &str = "aes128otrsv2";
@@ -5730,7 +5730,7 @@ pub mod aes128otrsv2 {
     }
 }
 
-/// `aes128otrsv3` (aead, tier unverified).
+/// `aes128otrsv3` (aead, tier research).
 pub mod aes128otrsv3 {
     /// Registry id.
     pub const ID: &str = "aes128otrsv3";
@@ -5787,7 +5787,7 @@ pub mod aes128otrsv3 {
     }
 }
 
-/// `aes128poetv1aes128` (aead, tier unverified).
+/// `aes128poetv1aes128` (aead, tier research).
 pub mod aes128poetv1aes128 {
     /// Registry id.
     pub const ID: &str = "aes128poetv1aes128";
@@ -5844,7 +5844,7 @@ pub mod aes128poetv1aes128 {
     }
 }
 
-/// `aes128poetv1aes4` (aead, tier unverified).
+/// `aes128poetv1aes4` (aead, tier research).
 pub mod aes128poetv1aes4 {
     /// Registry id.
     pub const ID: &str = "aes128poetv1aes4";
@@ -5901,7 +5901,7 @@ pub mod aes128poetv1aes4 {
     }
 }
 
-/// `aes128poetv2aes128ni` (aead, tier unverified).
+/// `aes128poetv2aes128ni` (aead, tier research).
 pub mod aes128poetv2aes128ni {
     /// Registry id.
     pub const ID: &str = "aes128poetv2aes128ni";
@@ -5958,7 +5958,7 @@ pub mod aes128poetv2aes128ni {
     }
 }
 
-/// `aes128poetv2aes4ni` (aead, tier unverified).
+/// `aes128poetv2aes4ni` (aead, tier research).
 pub mod aes128poetv2aes4ni {
     /// Registry id.
     pub const ID: &str = "aes128poetv2aes4ni";
@@ -6015,7 +6015,7 @@ pub mod aes128poetv2aes4ni {
     }
 }
 
-/// `aes192avalanchev1` (aead, tier unverified).
+/// `aes192avalanchev1` (aead, tier research).
 pub mod aes192avalanchev1 {
     /// Registry id.
     pub const ID: &str = "aes192avalanchev1";
@@ -6072,7 +6072,7 @@ pub mod aes192avalanchev1 {
     }
 }
 
-/// `aes256avalanchev1` (aead, tier unverified).
+/// `aes256avalanchev1` (aead, tier research).
 pub mod aes256avalanchev1 {
     /// Registry id.
     pub const ID: &str = "aes256avalanchev1";
@@ -6129,7 +6129,7 @@ pub mod aes256avalanchev1 {
     }
 }
 
-/// `aes256cpfbv1` (aead, tier unverified).
+/// `aes256cpfbv1` (aead, tier research).
 pub mod aes256cpfbv1 {
     /// Registry id.
     pub const ID: &str = "aes256cpfbv1";
@@ -6186,7 +6186,7 @@ pub mod aes256cpfbv1 {
     }
 }
 
-/// `aes256otrcv3` (aead, tier unverified).
+/// `aes256otrcv3` (aead, tier research).
 pub mod aes256otrcv3 {
     /// Registry id.
     pub const ID: &str = "aes256otrcv3";
@@ -6243,7 +6243,7 @@ pub mod aes256otrcv3 {
     }
 }
 
-/// `aes256otrpv1` (aead, tier unverified).
+/// `aes256otrpv1` (aead, tier research).
 pub mod aes256otrpv1 {
     /// Registry id.
     pub const ID: &str = "aes256otrpv1";
@@ -6300,7 +6300,7 @@ pub mod aes256otrpv1 {
     }
 }
 
-/// `aes256otrpv2` (aead, tier unverified).
+/// `aes256otrpv2` (aead, tier research).
 pub mod aes256otrpv2 {
     /// Registry id.
     pub const ID: &str = "aes256otrpv2";
@@ -6357,7 +6357,7 @@ pub mod aes256otrpv2 {
     }
 }
 
-/// `aes256otrpv3` (aead, tier unverified).
+/// `aes256otrpv3` (aead, tier research).
 pub mod aes256otrpv3 {
     /// Registry id.
     pub const ID: &str = "aes256otrpv3";
@@ -6414,7 +6414,7 @@ pub mod aes256otrpv3 {
     }
 }
 
-/// `aes256otrsv1` (aead, tier unverified).
+/// `aes256otrsv1` (aead, tier research).
 pub mod aes256otrsv1 {
     /// Registry id.
     pub const ID: &str = "aes256otrsv1";
@@ -6471,7 +6471,7 @@ pub mod aes256otrsv1 {
     }
 }
 
-/// `aes256otrsv2` (aead, tier unverified).
+/// `aes256otrsv2` (aead, tier research).
 pub mod aes256otrsv2 {
     /// Registry id.
     pub const ID: &str = "aes256otrsv2";
@@ -6528,7 +6528,7 @@ pub mod aes256otrsv2 {
     }
 }
 
-/// `aes256otrsv3` (aead, tier unverified).
+/// `aes256otrsv3` (aead, tier research).
 pub mod aes256otrsv3 {
     /// Registry id.
     pub const ID: &str = "aes256otrsv3";
@@ -6585,7 +6585,7 @@ pub mod aes256otrsv3 {
     }
 }
 
-/// `aescopav2` (aead, tier unverified).
+/// `aescopav2` (aead, tier research).
 pub mod aescopav2 {
     /// Registry id.
     pub const ID: &str = "aescopav2";
@@ -6642,7 +6642,7 @@ pub mod aescopav2 {
     }
 }
 
-/// `aesjambuv1` (aead, tier unverified).
+/// `aesjambuv1` (aead, tier research).
 pub mod aesjambuv1 {
     /// Registry id.
     pub const ID: &str = "aesjambuv1";
@@ -6699,7 +6699,7 @@ pub mod aesjambuv1 {
     }
 }
 
-/// `aesjambuv2` (aead, tier unverified).
+/// `aesjambuv2` (aead, tier research).
 pub mod aesjambuv2 {
     /// Registry id.
     pub const ID: &str = "aesjambuv2";
@@ -6756,7 +6756,7 @@ pub mod aesjambuv2 {
     }
 }
 
-/// `aezv1` (aead, tier unverified).
+/// `aezv1` (aead, tier research).
 pub mod aezv1 {
     /// Registry id.
     pub const ID: &str = "aezv1";
@@ -6813,7 +6813,7 @@ pub mod aezv1 {
     }
 }
 
-/// `aezv3` (aead, tier unverified).
+/// `aezv3` (aead, tier research).
 pub mod aezv3 {
     /// Registry id.
     pub const ID: &str = "aezv3";
@@ -6870,7 +6870,7 @@ pub mod aezv3 {
     }
 }
 
-/// `aezv4` (aead, tier unverified).
+/// `aezv4` (aead, tier research).
 pub mod aezv4 {
     /// Registry id.
     pub const ID: &str = "aezv4";
@@ -6927,7 +6927,7 @@ pub mod aezv4 {
     }
 }
 
-/// `aezv5` (aead, tier unverified).
+/// `aezv5` (aead, tier research).
 pub mod aezv5 {
     /// Registry id.
     pub const ID: &str = "aezv5";
@@ -6984,7 +6984,7 @@ pub mod aezv5 {
     }
 }
 
-/// `aimer-l1-param1-r1` (sign, tier unverified).
+/// `aimer-l1-param1-r1` (sign, tier research).
 pub mod aimer_l1_param1_r1 {
     /// Registry id.
     pub const ID: &str = "aimer-l1-param1-r1";
@@ -7015,7 +7015,7 @@ pub mod aimer_l1_param1_r1 {
     }
 }
 
-/// `aimer-l1-param2-r1` (sign, tier unverified).
+/// `aimer-l1-param2-r1` (sign, tier research).
 pub mod aimer_l1_param2_r1 {
     /// Registry id.
     pub const ID: &str = "aimer-l1-param2-r1";
@@ -7046,7 +7046,7 @@ pub mod aimer_l1_param2_r1 {
     }
 }
 
-/// `aimer-l1-param3-r1` (sign, tier unverified).
+/// `aimer-l1-param3-r1` (sign, tier research).
 pub mod aimer_l1_param3_r1 {
     /// Registry id.
     pub const ID: &str = "aimer-l1-param3-r1";
@@ -7077,7 +7077,7 @@ pub mod aimer_l1_param3_r1 {
     }
 }
 
-/// `aimer-l3-param1-r1` (sign, tier unverified).
+/// `aimer-l3-param1-r1` (sign, tier research).
 pub mod aimer_l3_param1_r1 {
     /// Registry id.
     pub const ID: &str = "aimer-l3-param1-r1";
@@ -7108,7 +7108,7 @@ pub mod aimer_l3_param1_r1 {
     }
 }
 
-/// `aimer-l3-param2-r1` (sign, tier unverified).
+/// `aimer-l3-param2-r1` (sign, tier research).
 pub mod aimer_l3_param2_r1 {
     /// Registry id.
     pub const ID: &str = "aimer-l3-param2-r1";
@@ -7139,7 +7139,7 @@ pub mod aimer_l3_param2_r1 {
     }
 }
 
-/// `aimer-l3-param3-r1` (sign, tier unverified).
+/// `aimer-l3-param3-r1` (sign, tier research).
 pub mod aimer_l3_param3_r1 {
     /// Registry id.
     pub const ID: &str = "aimer-l3-param3-r1";
@@ -7170,7 +7170,7 @@ pub mod aimer_l3_param3_r1 {
     }
 }
 
-/// `aimer-l5-param1-r1` (sign, tier unverified).
+/// `aimer-l5-param1-r1` (sign, tier research).
 pub mod aimer_l5_param1_r1 {
     /// Registry id.
     pub const ID: &str = "aimer-l5-param1-r1";
@@ -7201,7 +7201,7 @@ pub mod aimer_l5_param1_r1 {
     }
 }
 
-/// `aimer-l5-param2-r1` (sign, tier unverified).
+/// `aimer-l5-param2-r1` (sign, tier research).
 pub mod aimer_l5_param2_r1 {
     /// Registry id.
     pub const ID: &str = "aimer-l5-param2-r1";
@@ -7232,7 +7232,7 @@ pub mod aimer_l5_param2_r1 {
     }
 }
 
-/// `aimer-l5-param3-r1` (sign, tier unverified).
+/// `aimer-l5-param3-r1` (sign, tier research).
 pub mod aimer_l5_param3_r1 {
     /// Registry id.
     pub const ID: &str = "aimer-l5-param3-r1";
@@ -7263,7 +7263,7 @@ pub mod aimer_l5_param3_r1 {
     }
 }
 
-/// `aimer128fv3` (sign, tier unverified).
+/// `aimer128fv3` (sign, tier research).
 pub mod aimer128fv3 {
     /// Registry id.
     pub const ID: &str = "aimer128fv3";
@@ -7294,7 +7294,7 @@ pub mod aimer128fv3 {
     }
 }
 
-/// `aimer128fv3new` (sign, tier unverified).
+/// `aimer128fv3new` (sign, tier research).
 pub mod aimer128fv3new {
     /// Registry id.
     pub const ID: &str = "aimer128fv3new";
@@ -7325,7 +7325,7 @@ pub mod aimer128fv3new {
     }
 }
 
-/// `aimer128sv3` (sign, tier unverified).
+/// `aimer128sv3` (sign, tier research).
 pub mod aimer128sv3 {
     /// Registry id.
     pub const ID: &str = "aimer128sv3";
@@ -7356,7 +7356,7 @@ pub mod aimer128sv3 {
     }
 }
 
-/// `aimer128sv3new` (sign, tier unverified).
+/// `aimer128sv3new` (sign, tier research).
 pub mod aimer128sv3new {
     /// Registry id.
     pub const ID: &str = "aimer128sv3new";
@@ -7387,7 +7387,7 @@ pub mod aimer128sv3new {
     }
 }
 
-/// `aimer192fv3` (sign, tier unverified).
+/// `aimer192fv3` (sign, tier research).
 pub mod aimer192fv3 {
     /// Registry id.
     pub const ID: &str = "aimer192fv3";
@@ -7418,7 +7418,7 @@ pub mod aimer192fv3 {
     }
 }
 
-/// `aimer192fv3new` (sign, tier unverified).
+/// `aimer192fv3new` (sign, tier research).
 pub mod aimer192fv3new {
     /// Registry id.
     pub const ID: &str = "aimer192fv3new";
@@ -7449,7 +7449,7 @@ pub mod aimer192fv3new {
     }
 }
 
-/// `aimer192sv3` (sign, tier unverified).
+/// `aimer192sv3` (sign, tier research).
 pub mod aimer192sv3 {
     /// Registry id.
     pub const ID: &str = "aimer192sv3";
@@ -7480,7 +7480,7 @@ pub mod aimer192sv3 {
     }
 }
 
-/// `aimer192sv3new` (sign, tier unverified).
+/// `aimer192sv3new` (sign, tier research).
 pub mod aimer192sv3new {
     /// Registry id.
     pub const ID: &str = "aimer192sv3new";
@@ -7511,7 +7511,7 @@ pub mod aimer192sv3new {
     }
 }
 
-/// `aimer256fv3` (sign, tier unverified).
+/// `aimer256fv3` (sign, tier research).
 pub mod aimer256fv3 {
     /// Registry id.
     pub const ID: &str = "aimer256fv3";
@@ -7542,7 +7542,7 @@ pub mod aimer256fv3 {
     }
 }
 
-/// `aimer256fv3new` (sign, tier unverified).
+/// `aimer256fv3new` (sign, tier research).
 pub mod aimer256fv3new {
     /// Registry id.
     pub const ID: &str = "aimer256fv3new";
@@ -7573,7 +7573,7 @@ pub mod aimer256fv3new {
     }
 }
 
-/// `aimer256sv3` (sign, tier unverified).
+/// `aimer256sv3` (sign, tier research).
 pub mod aimer256sv3 {
     /// Registry id.
     pub const ID: &str = "aimer256sv3";
@@ -7604,7 +7604,7 @@ pub mod aimer256sv3 {
     }
 }
 
-/// `aimer256sv3new` (sign, tier unverified).
+/// `aimer256sv3new` (sign, tier research).
 pub mod aimer256sv3new {
     /// Registry id.
     pub const ID: &str = "aimer256sv3new";
@@ -7682,7 +7682,7 @@ pub mod akcn_mlwe_cca_r1 {
     }
 }
 
-/// `alteq-1fe` (sign, tier unverified).
+/// `alteq-1fe` (sign, tier research).
 pub mod alteq_1fe {
     /// Registry id.
     pub const ID: &str = "alteq-1fe";
@@ -7713,7 +7713,7 @@ pub mod alteq_1fe {
     }
 }
 
-/// `alteq-1lp` (sign, tier unverified).
+/// `alteq-1lp` (sign, tier research).
 pub mod alteq_1lp {
     /// Registry id.
     pub const ID: &str = "alteq-1lp";
@@ -7744,7 +7744,7 @@ pub mod alteq_1lp {
     }
 }
 
-/// `alteq-3fe` (sign, tier unverified).
+/// `alteq-3fe` (sign, tier research).
 pub mod alteq_3fe {
     /// Registry id.
     pub const ID: &str = "alteq-3fe";
@@ -7775,7 +7775,7 @@ pub mod alteq_3fe {
     }
 }
 
-/// `alteq-3lp` (sign, tier unverified).
+/// `alteq-3lp` (sign, tier research).
 pub mod alteq_3lp {
     /// Registry id.
     pub const ID: &str = "alteq-3lp";
@@ -7806,7 +7806,7 @@ pub mod alteq_3lp {
     }
 }
 
-/// `alteq-5fe` (sign, tier unverified).
+/// `alteq-5fe` (sign, tier research).
 pub mod alteq_5fe {
     /// Registry id.
     pub const ID: &str = "alteq-5fe";
@@ -7837,7 +7837,7 @@ pub mod alteq_5fe {
     }
 }
 
-/// `alteq-5lp` (sign, tier unverified).
+/// `alteq-5lp` (sign, tier research).
 pub mod alteq_5lp {
     /// Registry id.
     pub const ID: &str = "alteq-5lp";
@@ -7868,7 +7868,7 @@ pub mod alteq_5lp {
     }
 }
 
-/// `amastrid` (streamcipher, tier unverified).
+/// `amastrid` (streamcipher, tier research).
 pub mod amastrid {
     /// Registry id.
     pub const ID: &str = "amastrid";
@@ -7935,7 +7935,7 @@ pub mod ansi_x919_mac {
     }
 }
 
-/// `antcrypt-phc` (pwhash, tier unverified).
+/// `antcrypt-phc` (pwhash, tier research).
 pub mod antcrypt_phc {
     /// Registry id.
     pub const ID: &str = "antcrypt-phc";
@@ -7985,7 +7985,7 @@ pub mod antcrypt_phc {
     }
 }
 
-/// `anubis` (blockcipher, tier unverified).
+/// `anubis` (blockcipher, tier research).
 pub mod anubis {
     /// Registry id.
     pub const ID: &str = "anubis";
@@ -8355,7 +8355,7 @@ pub mod aria_128 {
     }
 }
 
-/// `aria-128-gcm` (aead, tier unverified).
+/// `aria-128-gcm` (aead, tier standard).
 pub mod aria_128_gcm {
     /// Registry id.
     pub const ID: &str = "aria-128-gcm";
@@ -8482,7 +8482,7 @@ pub mod aria_256 {
     }
 }
 
-/// `arirang-224-sha3r1` (hash, tier unverified).
+/// `arirang-224-sha3r1` (hash, tier research).
 pub mod arirang_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "arirang-224-sha3r1";
@@ -8497,7 +8497,7 @@ pub mod arirang_224_sha3r1 {
     }
 }
 
-/// `arirang-256-sha3r1` (hash, tier unverified).
+/// `arirang-256-sha3r1` (hash, tier research).
 pub mod arirang_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "arirang-256-sha3r1";
@@ -8512,7 +8512,7 @@ pub mod arirang_256_sha3r1 {
     }
 }
 
-/// `arirang-384-sha3r1` (hash, tier unverified).
+/// `arirang-384-sha3r1` (hash, tier research).
 pub mod arirang_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "arirang-384-sha3r1";
@@ -8527,7 +8527,7 @@ pub mod arirang_384_sha3r1 {
     }
 }
 
-/// `arirang-512-sha3r1` (hash, tier unverified).
+/// `arirang-512-sha3r1` (hash, tier research).
 pub mod arirang_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "arirang-512-sha3r1";
@@ -8542,7 +8542,7 @@ pub mod arirang_512_sha3r1 {
     }
 }
 
-/// `artemia128v1` (aead, tier unverified).
+/// `artemia128v1` (aead, tier research).
 pub mod artemia128v1 {
     /// Registry id.
     pub const ID: &str = "artemia128v1";
@@ -8599,7 +8599,7 @@ pub mod artemia128v1 {
     }
 }
 
-/// `artemia128v12` (aead, tier unverified).
+/// `artemia128v12` (aead, tier research).
 pub mod artemia128v12 {
     /// Registry id.
     pub const ID: &str = "artemia128v12";
@@ -8656,7 +8656,7 @@ pub mod artemia128v12 {
     }
 }
 
-/// `artemia256v1` (aead, tier unverified).
+/// `artemia256v1` (aead, tier research).
 pub mod artemia256v1 {
     /// Registry id.
     pub const ID: &str = "artemia256v1";
@@ -8713,7 +8713,7 @@ pub mod artemia256v1 {
     }
 }
 
-/// `artemia256v12` (aead, tier unverified).
+/// `artemia256v12` (aead, tier research).
 pub mod artemia256v12 {
     /// Registry id.
     pub const ID: &str = "artemia256v12";
@@ -8770,7 +8770,7 @@ pub mod artemia256v12 {
     }
 }
 
-/// `ascii85` (encoding, tier unverified).
+/// `ascii85` (encoding, tier candidate).
 pub mod ascii85 {
     /// Registry id.
     pub const ID: &str = "ascii85";
@@ -8791,7 +8791,7 @@ pub mod ascii85 {
     }
 }
 
-/// `ascon-80pq` (aead, tier unverified).
+/// `ascon-80pq` (aead, tier research).
 pub mod ascon_80pq {
     /// Registry id.
     pub const ID: &str = "ascon-80pq";
@@ -8981,7 +8981,7 @@ pub mod ascon_cxof128 {
     }
 }
 
-/// `ascon-hash-v12` (hash, tier unverified).
+/// `ascon-hash-v12` (hash, tier research).
 pub mod ascon_hash_v12 {
     /// Registry id.
     pub const ID: &str = "ascon-hash-v12";
@@ -9079,7 +9079,7 @@ pub mod ascon_prf {
     }
 }
 
-/// `ascon-sign` (sign, tier unverified).
+/// `ascon-sign` (sign, tier research).
 pub mod ascon_sign {
     /// Registry id.
     pub const ID: &str = "ascon-sign";
@@ -9110,7 +9110,7 @@ pub mod ascon_sign {
     }
 }
 
-/// `ascon128abi32v12` (aead, tier unverified).
+/// `ascon128abi32v12` (aead, tier research).
 pub mod ascon128abi32v12 {
     /// Registry id.
     pub const ID: &str = "ascon128abi32v12";
@@ -9167,7 +9167,7 @@ pub mod ascon128abi32v12 {
     }
 }
 
-/// `ascon128av11` (aead, tier unverified).
+/// `ascon128av11` (aead, tier research).
 pub mod ascon128av11 {
     /// Registry id.
     pub const ID: &str = "ascon128av11";
@@ -9224,7 +9224,7 @@ pub mod ascon128av11 {
     }
 }
 
-/// `ascon128av12` (aead, tier unverified).
+/// `ascon128av12` (aead, tier research).
 pub mod ascon128av12 {
     /// Registry id.
     pub const ID: &str = "ascon128av12";
@@ -9281,7 +9281,7 @@ pub mod ascon128av12 {
     }
 }
 
-/// `ascon128bi32v12` (aead, tier unverified).
+/// `ascon128bi32v12` (aead, tier research).
 pub mod ascon128bi32v12 {
     /// Registry id.
     pub const ID: &str = "ascon128bi32v12";
@@ -9338,7 +9338,7 @@ pub mod ascon128bi32v12 {
     }
 }
 
-/// `ascon128v1` (aead, tier unverified).
+/// `ascon128v1` (aead, tier research).
 pub mod ascon128v1 {
     /// Registry id.
     pub const ID: &str = "ascon128v1";
@@ -9395,7 +9395,7 @@ pub mod ascon128v1 {
     }
 }
 
-/// `ascon128v11` (aead, tier unverified).
+/// `ascon128v11` (aead, tier research).
 pub mod ascon128v11 {
     /// Registry id.
     pub const ID: &str = "ascon128v11";
@@ -9452,7 +9452,7 @@ pub mod ascon128v11 {
     }
 }
 
-/// `ascon128v12` (aead, tier unverified).
+/// `ascon128v12` (aead, tier research).
 pub mod ascon128v12 {
     /// Registry id.
     pub const ID: &str = "ascon128v12";
@@ -9509,7 +9509,7 @@ pub mod ascon128v12 {
     }
 }
 
-/// `ascon80pqv12` (aead, tier unverified).
+/// `ascon80pqv12` (aead, tier research).
 pub mod ascon80pqv12 {
     /// Registry id.
     pub const ID: &str = "ascon80pqv12";
@@ -9566,7 +9566,7 @@ pub mod ascon80pqv12 {
     }
 }
 
-/// `ascon96v1` (aead, tier unverified).
+/// `ascon96v1` (aead, tier research).
 pub mod ascon96v1 {
     /// Registry id.
     pub const ID: &str = "ascon96v1";
@@ -9623,7 +9623,7 @@ pub mod ascon96v1 {
     }
 }
 
-/// `asconhashabi32v12` (hash, tier unverified).
+/// `asconhashabi32v12` (hash, tier research).
 pub mod asconhashabi32v12 {
     /// Registry id.
     pub const ID: &str = "asconhashabi32v12";
@@ -9638,7 +9638,7 @@ pub mod asconhashabi32v12 {
     }
 }
 
-/// `asconhashav12` (hash, tier unverified).
+/// `asconhashav12` (hash, tier research).
 pub mod asconhashav12 {
     /// Registry id.
     pub const ID: &str = "asconhashav12";
@@ -9653,7 +9653,7 @@ pub mod asconhashav12 {
     }
 }
 
-/// `asconhashbi32v12` (hash, tier unverified).
+/// `asconhashbi32v12` (hash, tier research).
 pub mod asconhashbi32v12 {
     /// Registry id.
     pub const ID: &str = "asconhashbi32v12";
@@ -9668,7 +9668,7 @@ pub mod asconhashbi32v12 {
     }
 }
 
-/// `asconxofav12` (hash, tier unverified).
+/// `asconxofav12` (hash, tier research).
 pub mod asconxofav12 {
     /// Registry id.
     pub const ID: &str = "asconxofav12";
@@ -9683,7 +9683,7 @@ pub mod asconxofav12 {
     }
 }
 
-/// `asconxofv12` (hash, tier unverified).
+/// `asconxofv12` (hash, tier research).
 pub mod asconxofv12 {
     /// Registry id.
     pub const ID: &str = "asconxofv12";
@@ -9698,7 +9698,7 @@ pub mod asconxofv12 {
     }
 }
 
-/// `atelopus32` (hash, tier unverified).
+/// `atelopus32` (hash, tier research).
 pub mod atelopus32 {
     /// Registry id.
     pub const ID: &str = "atelopus32";
@@ -9713,7 +9713,7 @@ pub mod atelopus32 {
     }
 }
 
-/// `atelopus64` (hash, tier unverified).
+/// `atelopus64` (hash, tier research).
 pub mod atelopus64 {
     /// Registry id.
     pub const ID: &str = "atelopus64";
@@ -9728,7 +9728,7 @@ pub mod atelopus64 {
     }
 }
 
-/// `aurora-224-sha3r1` (hash, tier unverified).
+/// `aurora-224-sha3r1` (hash, tier research).
 pub mod aurora_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "aurora-224-sha3r1";
@@ -9743,7 +9743,7 @@ pub mod aurora_224_sha3r1 {
     }
 }
 
-/// `aurora-256-sha3r1` (hash, tier unverified).
+/// `aurora-256-sha3r1` (hash, tier research).
 pub mod aurora_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "aurora-256-sha3r1";
@@ -9758,7 +9758,7 @@ pub mod aurora_256_sha3r1 {
     }
 }
 
-/// `aurora-384-sha3r1` (hash, tier unverified).
+/// `aurora-384-sha3r1` (hash, tier research).
 pub mod aurora_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "aurora-384-sha3r1";
@@ -9773,7 +9773,7 @@ pub mod aurora_384_sha3r1 {
     }
 }
 
-/// `aurora-512-sha3r1` (hash, tier unverified).
+/// `aurora-512-sha3r1` (hash, tier research).
 pub mod aurora_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "aurora-512-sha3r1";
@@ -9788,7 +9788,7 @@ pub mod aurora_512_sha3r1 {
     }
 }
 
-/// `bake-bpace` (pake, tier unverified).
+/// `bake-bpace` (pake, tier candidate).
 pub mod bake_bpace {
     /// Registry id.
     pub const ID: &str = "bake-bpace";
@@ -9797,7 +9797,7 @@ pub mod bake_bpace {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `bake-kdf` (kdf, tier unverified).
+/// `bake-kdf` (kdf, tier candidate).
 pub mod bake_kdf {
     /// Registry id.
     pub const ID: &str = "bake-kdf";
@@ -9823,7 +9823,7 @@ pub mod bake_kdf {
     }
 }
 
-/// `balloon` (pwhash, tier unverified).
+/// `balloon` (pwhash, tier research).
 pub mod balloon {
     /// Registry id.
     pub const ID: &str = "balloon";
@@ -9915,7 +9915,7 @@ pub mod base32 {
     }
 }
 
-/// `base32-dnscurve` (encoding, tier unverified).
+/// `base32-dnscurve` (encoding, tier candidate).
 pub mod base32_dnscurve {
     /// Registry id.
     pub const ID: &str = "base32-dnscurve";
@@ -9936,7 +9936,7 @@ pub mod base32_dnscurve {
     }
 }
 
-/// `base32-dnssec` (encoding, tier unverified).
+/// `base32-dnssec` (encoding, tier candidate).
 pub mod base32_dnssec {
     /// Registry id.
     pub const ID: &str = "base32-dnssec";
@@ -9978,7 +9978,7 @@ pub mod base32hex {
     }
 }
 
-/// `base45` (encoding, tier unverified).
+/// `base45` (encoding, tier standard).
 pub mod base45 {
     /// Registry id.
     pub const ID: &str = "base45";
@@ -10020,7 +10020,7 @@ pub mod base58 {
     }
 }
 
-/// `base58-flickr` (encoding, tier unverified).
+/// `base58-flickr` (encoding, tier candidate).
 pub mod base58_flickr {
     /// Registry id.
     pub const ID: &str = "base58-flickr";
@@ -10041,7 +10041,7 @@ pub mod base58_flickr {
     }
 }
 
-/// `base58-ripple` (encoding, tier unverified).
+/// `base58-ripple` (encoding, tier candidate).
 pub mod base58_ripple {
     /// Registry id.
     pub const ID: &str = "base58-ripple";
@@ -10104,7 +10104,7 @@ pub mod base64 {
     }
 }
 
-/// `base64-bcrypt` (encoding, tier unverified).
+/// `base64-bcrypt` (encoding, tier candidate).
 pub mod base64_bcrypt {
     /// Registry id.
     pub const ID: &str = "base64-bcrypt";
@@ -10125,7 +10125,7 @@ pub mod base64_bcrypt {
     }
 }
 
-/// `base64-binhex` (encoding, tier unverified).
+/// `base64-binhex` (encoding, tier candidate).
 pub mod base64_binhex {
     /// Registry id.
     pub const ID: &str = "base64-binhex";
@@ -10146,7 +10146,7 @@ pub mod base64_binhex {
     }
 }
 
-/// `base64-crypt` (encoding, tier unverified).
+/// `base64-crypt` (encoding, tier candidate).
 pub mod base64_crypt {
     /// Registry id.
     pub const ID: &str = "base64-crypt";
@@ -10167,7 +10167,7 @@ pub mod base64_crypt {
     }
 }
 
-/// `base64-imap-mutf7` (encoding, tier unverified).
+/// `base64-imap-mutf7` (encoding, tier candidate).
 pub mod base64_imap_mutf7 {
     /// Registry id.
     pub const ID: &str = "base64-imap-mutf7";
@@ -10188,7 +10188,7 @@ pub mod base64_imap_mutf7 {
     }
 }
 
-/// `base64-mime` (encoding, tier unverified).
+/// `base64-mime` (encoding, tier standard).
 pub mod base64_mime {
     /// Registry id.
     pub const ID: &str = "base64-mime";
@@ -10209,7 +10209,7 @@ pub mod base64_mime {
     }
 }
 
-/// `base64-nopad` (encoding, tier unverified).
+/// `base64-nopad` (encoding, tier standard).
 pub mod base64_nopad {
     /// Registry id.
     pub const ID: &str = "base64-nopad";
@@ -10251,7 +10251,7 @@ pub mod base64url {
     }
 }
 
-/// `base64url-nopad` (encoding, tier unverified).
+/// `base64url-nopad` (encoding, tier candidate).
 pub mod base64url_nopad {
     /// Registry id.
     pub const ID: &str = "base64url-nopad";
@@ -10272,7 +10272,7 @@ pub mod base64url_nopad {
     }
 }
 
-/// `base85` (encoding, tier unverified).
+/// `base85` (encoding, tier standard).
 pub mod base85 {
     /// Registry id.
     pub const ID: &str = "base85";
@@ -10293,7 +10293,7 @@ pub mod base85 {
     }
 }
 
-/// `base91` (encoding, tier unverified).
+/// `base91` (encoding, tier standard).
 pub mod base91 {
     /// Registry id.
     pub const ID: &str = "base91";
@@ -10314,7 +10314,7 @@ pub mod base91 {
     }
 }
 
-/// `bash224` (hash, tier unverified).
+/// `bash224` (hash, tier candidate).
 pub mod bash224 {
     /// Registry id.
     pub const ID: &str = "bash224";
@@ -10329,7 +10329,7 @@ pub mod bash224 {
     }
 }
 
-/// `bash256` (hash, tier unverified).
+/// `bash256` (hash, tier standard).
 pub mod bash256 {
     /// Registry id.
     pub const ID: &str = "bash256";
@@ -10344,7 +10344,7 @@ pub mod bash256 {
     }
 }
 
-/// `bash384` (hash, tier unverified).
+/// `bash384` (hash, tier standard).
 pub mod bash384 {
     /// Registry id.
     pub const ID: &str = "bash384";
@@ -10359,7 +10359,7 @@ pub mod bash384 {
     }
 }
 
-/// `bash512` (hash, tier unverified).
+/// `bash512` (hash, tier standard).
 pub mod bash512 {
     /// Registry id.
     pub const ID: &str = "bash512";
@@ -10374,7 +10374,7 @@ pub mod bash512 {
     }
 }
 
-/// `battcrypt-phc` (pwhash, tier unverified).
+/// `battcrypt-phc` (pwhash, tier research).
 pub mod battcrypt_phc {
     /// Registry id.
     pub const ID: &str = "battcrypt-phc";
@@ -10424,7 +10424,7 @@ pub mod battcrypt_phc {
     }
 }
 
-/// `bblake256` (hash, tier unverified).
+/// `bblake256` (hash, tier research).
 pub mod bblake256 {
     /// Registry id.
     pub const ID: &str = "bblake256";
@@ -10439,7 +10439,7 @@ pub mod bblake256 {
     }
 }
 
-/// `bblake512` (hash, tier unverified).
+/// `bblake512` (hash, tier research).
 pub mod bblake512 {
     /// Registry id.
     pub const ID: &str = "bblake512";
@@ -10554,7 +10554,7 @@ pub mod bcrypt_2x {
     }
 }
 
-/// `bcrypt-pbkdf` (pwhash, tier unverified).
+/// `bcrypt-pbkdf` (pwhash, tier research).
 pub mod bcrypt_pbkdf {
     /// Registry id.
     pub const ID: &str = "bcrypt-pbkdf";
@@ -10604,7 +10604,7 @@ pub mod bcrypt_pbkdf {
     }
 }
 
-/// `beamsplitter` (hash, tier unverified).
+/// `beamsplitter` (hash, tier research).
 pub mod beamsplitter {
     /// Registry id.
     pub const ID: &str = "beamsplitter";
@@ -10619,7 +10619,7 @@ pub mod beamsplitter {
     }
 }
 
-/// `bebb4185` (hash, tier unverified).
+/// `bebb4185` (hash, tier research).
 pub mod bebb4185 {
     /// Registry id.
     pub const ID: &str = "bebb4185";
@@ -10701,7 +10701,7 @@ pub mod belt {
     }
 }
 
-/// `belt-che` (aead, tier unverified).
+/// `belt-che` (aead, tier standard).
 pub mod belt_che {
     /// Registry id.
     pub const ID: &str = "belt-che";
@@ -10758,7 +10758,7 @@ pub mod belt_che {
     }
 }
 
-/// `belt-dwp` (aead, tier unverified).
+/// `belt-dwp` (aead, tier standard).
 pub mod belt_dwp {
     /// Registry id.
     pub const ID: &str = "belt-dwp";
@@ -10815,7 +10815,7 @@ pub mod belt_dwp {
     }
 }
 
-/// `belt-hash` (hash, tier unverified).
+/// `belt-hash` (hash, tier candidate).
 pub mod belt_hash {
     /// Registry id.
     pub const ID: &str = "belt-hash";
@@ -10830,7 +10830,7 @@ pub mod belt_hash {
     }
 }
 
-/// `belt-hmac` (mac, tier unverified).
+/// `belt-hmac` (mac, tier standard).
 pub mod belt_hmac {
     /// Registry id.
     pub const ID: &str = "belt-hmac";
@@ -10903,7 +10903,7 @@ pub mod belt_kwp {
     }
 }
 
-/// `belt-mac` (mac, tier unverified).
+/// `belt-mac` (mac, tier standard).
 pub mod belt_mac {
     /// Registry id.
     pub const ID: &str = "belt-mac";
@@ -10937,7 +10937,7 @@ pub mod belt_mac {
     }
 }
 
-/// `belt-pbkdf` (pwhash, tier unverified).
+/// `belt-pbkdf` (pwhash, tier candidate).
 pub mod belt_pbkdf {
     /// Registry id.
     pub const ID: &str = "belt-pbkdf";
@@ -10987,7 +10987,7 @@ pub mod belt_pbkdf {
     }
 }
 
-/// `bign-keytransport` (pke, tier unverified).
+/// `bign-keytransport` (pke, tier candidate).
 pub mod bign_keytransport {
     /// Registry id.
     pub const ID: &str = "bign-keytransport";
@@ -11034,7 +11034,7 @@ pub mod bign_keytransport {
     }
 }
 
-/// `bign-keytransport-192` (pke, tier unverified).
+/// `bign-keytransport-192` (pke, tier candidate).
 pub mod bign_keytransport_192 {
     /// Registry id.
     pub const ID: &str = "bign-keytransport-192";
@@ -11081,7 +11081,7 @@ pub mod bign_keytransport_192 {
     }
 }
 
-/// `bign-keytransport-256` (pke, tier unverified).
+/// `bign-keytransport-256` (pke, tier candidate).
 pub mod bign_keytransport_256 {
     /// Registry id.
     pub const ID: &str = "bign-keytransport-256";
@@ -11128,7 +11128,7 @@ pub mod bign_keytransport_256 {
     }
 }
 
-/// `bigquake1` (kem, tier unverified).
+/// `bigquake1` (kem, tier research).
 pub mod bigquake1 {
     /// Registry id.
     pub const ID: &str = "bigquake1";
@@ -11169,7 +11169,7 @@ pub mod bigquake1 {
     }
 }
 
-/// `bigquake3` (kem, tier unverified).
+/// `bigquake3` (kem, tier research).
 pub mod bigquake3 {
     /// Registry id.
     pub const ID: &str = "bigquake3";
@@ -11210,7 +11210,7 @@ pub mod bigquake3 {
     }
 }
 
-/// `bigquake5` (kem, tier unverified).
+/// `bigquake5` (kem, tier research).
 pub mod bigquake5 {
     /// Registry id.
     pub const ID: &str = "bigquake5";
@@ -11251,7 +11251,7 @@ pub mod bigquake5 {
     }
 }
 
-/// `bike-l1` (kem, tier unverified).
+/// `bike-l1` (kem, tier research).
 pub mod bike_l1 {
     /// Registry id.
     pub const ID: &str = "bike-l1";
@@ -11292,7 +11292,7 @@ pub mod bike_l1 {
     }
 }
 
-/// `bike-l3` (kem, tier unverified).
+/// `bike-l3` (kem, tier research).
 pub mod bike_l3 {
     /// Registry id.
     pub const ID: &str = "bike-l3";
@@ -11333,7 +11333,7 @@ pub mod bike_l3 {
     }
 }
 
-/// `bike-l5` (kem, tier unverified).
+/// `bike-l5` (kem, tier research).
 pub mod bike_l5 {
     /// Registry id.
     pub const ID: &str = "bike-l5";
@@ -11374,7 +11374,7 @@ pub mod bike_l5 {
     }
 }
 
-/// `bike1-l1-fo-r2` (kem, tier unverified).
+/// `bike1-l1-fo-r2` (kem, tier research).
 pub mod bike1_l1_fo_r2 {
     /// Registry id.
     pub const ID: &str = "bike1-l1-fo-r2";
@@ -11415,7 +11415,7 @@ pub mod bike1_l1_fo_r2 {
     }
 }
 
-/// `bike1-l1-r2` (kem, tier unverified).
+/// `bike1-l1-r2` (kem, tier research).
 pub mod bike1_l1_r2 {
     /// Registry id.
     pub const ID: &str = "bike1-l1-r2";
@@ -11456,7 +11456,7 @@ pub mod bike1_l1_r2 {
     }
 }
 
-/// `bike1-l3-fo-r2` (kem, tier unverified).
+/// `bike1-l3-fo-r2` (kem, tier research).
 pub mod bike1_l3_fo_r2 {
     /// Registry id.
     pub const ID: &str = "bike1-l3-fo-r2";
@@ -11497,7 +11497,7 @@ pub mod bike1_l3_fo_r2 {
     }
 }
 
-/// `bike2-l1-r2` (kem, tier unverified).
+/// `bike2-l1-r2` (kem, tier research).
 pub mod bike2_l1_r2 {
     /// Registry id.
     pub const ID: &str = "bike2-l1-r2";
@@ -11538,7 +11538,7 @@ pub mod bike2_l1_r2 {
     }
 }
 
-/// `bike3-l1-r2` (kem, tier unverified).
+/// `bike3-l1-r2` (kem, tier research).
 pub mod bike3_l1_r2 {
     /// Registry id.
     pub const ID: &str = "bike3-l1-r2";
@@ -11579,7 +11579,7 @@ pub mod bike3_l1_r2 {
     }
 }
 
-/// `biscuit-128f-r1` (sign, tier unverified).
+/// `biscuit-128f-r1` (sign, tier research).
 pub mod biscuit_128f_r1 {
     /// Registry id.
     pub const ID: &str = "biscuit-128f-r1";
@@ -11610,7 +11610,7 @@ pub mod biscuit_128f_r1 {
     }
 }
 
-/// `biscuit-128s-r1` (sign, tier unverified).
+/// `biscuit-128s-r1` (sign, tier research).
 pub mod biscuit_128s_r1 {
     /// Registry id.
     pub const ID: &str = "biscuit-128s-r1";
@@ -11641,7 +11641,7 @@ pub mod biscuit_128s_r1 {
     }
 }
 
-/// `biscuit-192f-r1` (sign, tier unverified).
+/// `biscuit-192f-r1` (sign, tier research).
 pub mod biscuit_192f_r1 {
     /// Registry id.
     pub const ID: &str = "biscuit-192f-r1";
@@ -11672,7 +11672,7 @@ pub mod biscuit_192f_r1 {
     }
 }
 
-/// `biscuit-192s-r1` (sign, tier unverified).
+/// `biscuit-192s-r1` (sign, tier research).
 pub mod biscuit_192s_r1 {
     /// Registry id.
     pub const ID: &str = "biscuit-192s-r1";
@@ -11703,7 +11703,7 @@ pub mod biscuit_192s_r1 {
     }
 }
 
-/// `biscuit-256f-r1` (sign, tier unverified).
+/// `biscuit-256f-r1` (sign, tier research).
 pub mod biscuit_256f_r1 {
     /// Registry id.
     pub const ID: &str = "biscuit-256f-r1";
@@ -11734,7 +11734,7 @@ pub mod biscuit_256f_r1 {
     }
 }
 
-/// `biscuit-256s-r1` (sign, tier unverified).
+/// `biscuit-256s-r1` (sign, tier research).
 pub mod biscuit_256s_r1 {
     /// Registry id.
     pub const ID: &str = "biscuit-256s-r1";
@@ -11765,7 +11765,7 @@ pub mod biscuit_256s_r1 {
     }
 }
 
-/// `blake-224-sha3r1` (hash, tier unverified).
+/// `blake-224-sha3r1` (hash, tier research).
 pub mod blake_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "blake-224-sha3r1";
@@ -11780,7 +11780,7 @@ pub mod blake_224_sha3r1 {
     }
 }
 
-/// `blake-224-sha3r2` (hash, tier unverified).
+/// `blake-224-sha3r2` (hash, tier research).
 pub mod blake_224_sha3r2 {
     /// Registry id.
     pub const ID: &str = "blake-224-sha3r2";
@@ -11795,7 +11795,7 @@ pub mod blake_224_sha3r2 {
     }
 }
 
-/// `blake-224-sha3r3` (hash, tier unverified).
+/// `blake-224-sha3r3` (hash, tier research).
 pub mod blake_224_sha3r3 {
     /// Registry id.
     pub const ID: &str = "blake-224-sha3r3";
@@ -11810,7 +11810,7 @@ pub mod blake_224_sha3r3 {
     }
 }
 
-/// `blake-256-sha3r1` (hash, tier unverified).
+/// `blake-256-sha3r1` (hash, tier research).
 pub mod blake_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "blake-256-sha3r1";
@@ -11825,7 +11825,7 @@ pub mod blake_256_sha3r1 {
     }
 }
 
-/// `blake-256-sha3r2` (hash, tier unverified).
+/// `blake-256-sha3r2` (hash, tier research).
 pub mod blake_256_sha3r2 {
     /// Registry id.
     pub const ID: &str = "blake-256-sha3r2";
@@ -11840,7 +11840,7 @@ pub mod blake_256_sha3r2 {
     }
 }
 
-/// `blake-256-sha3r3` (hash, tier unverified).
+/// `blake-256-sha3r3` (hash, tier research).
 pub mod blake_256_sha3r3 {
     /// Registry id.
     pub const ID: &str = "blake-256-sha3r3";
@@ -11855,7 +11855,7 @@ pub mod blake_256_sha3r3 {
     }
 }
 
-/// `blake-384-sha3r1` (hash, tier unverified).
+/// `blake-384-sha3r1` (hash, tier research).
 pub mod blake_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "blake-384-sha3r1";
@@ -11870,7 +11870,7 @@ pub mod blake_384_sha3r1 {
     }
 }
 
-/// `blake-384-sha3r3` (hash, tier unverified).
+/// `blake-384-sha3r3` (hash, tier research).
 pub mod blake_384_sha3r3 {
     /// Registry id.
     pub const ID: &str = "blake-384-sha3r3";
@@ -11885,7 +11885,7 @@ pub mod blake_384_sha3r3 {
     }
 }
 
-/// `blake-512` (hash, tier unverified).
+/// `blake-512` (hash, tier research).
 pub mod blake_512 {
     /// Registry id.
     pub const ID: &str = "blake-512";
@@ -11900,7 +11900,7 @@ pub mod blake_512 {
     }
 }
 
-/// `blake-512-sha3r1` (hash, tier unverified).
+/// `blake-512-sha3r1` (hash, tier research).
 pub mod blake_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "blake-512-sha3r1";
@@ -11915,7 +11915,7 @@ pub mod blake_512_sha3r1 {
     }
 }
 
-/// `blake-512-sha3r3` (hash, tier unverified).
+/// `blake-512-sha3r3` (hash, tier research).
 pub mod blake_512_sha3r3 {
     /// Registry id.
     pub const ID: &str = "blake-512-sha3r3";
@@ -11930,7 +11930,7 @@ pub mod blake_512_sha3r3 {
     }
 }
 
-/// `blake256` (hash, tier unverified).
+/// `blake256` (hash, tier research).
 pub mod blake256 {
     /// Registry id.
     pub const ID: &str = "blake256";
@@ -12073,7 +12073,7 @@ pub mod blake2sp {
     }
 }
 
-/// `blake2xb` (xof, tier unverified).
+/// `blake2xb` (xof, tier research).
 pub mod blake2xb {
     /// Registry id.
     pub const ID: &str = "blake2xb";
@@ -12092,7 +12092,7 @@ pub mod blake2xb {
     }
 }
 
-/// `blake2xs` (xof, tier unverified).
+/// `blake2xs` (xof, tier research).
 pub mod blake2xs {
     /// Registry id.
     pub const ID: &str = "blake2xs";
@@ -12160,7 +12160,7 @@ pub mod blake3_mac {
     }
 }
 
-/// `blake32` (hash, tier unverified).
+/// `blake32` (hash, tier research).
 pub mod blake32 {
     /// Registry id.
     pub const ID: &str = "blake32";
@@ -12175,7 +12175,7 @@ pub mod blake32 {
     }
 }
 
-/// `blake64` (hash, tier unverified).
+/// `blake64` (hash, tier research).
 pub mod blake64 {
     /// Registry id.
     pub const ID: &str = "blake64";
@@ -12190,7 +12190,7 @@ pub mod blake64 {
     }
 }
 
-/// `bleep64` (aead, tier unverified).
+/// `bleep64` (aead, tier research).
 pub mod bleep64 {
     /// Registry id.
     pub const ID: &str = "bleep64";
@@ -12247,7 +12247,7 @@ pub mod bleep64 {
     }
 }
 
-/// `blender-224-sha3r1` (hash, tier unverified).
+/// `blender-224-sha3r1` (hash, tier research).
 pub mod blender_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "blender-224-sha3r1";
@@ -12262,7 +12262,7 @@ pub mod blender_224_sha3r1 {
     }
 }
 
-/// `blender-256-sha3r1` (hash, tier unverified).
+/// `blender-256-sha3r1` (hash, tier research).
 pub mod blender_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "blender-256-sha3r1";
@@ -12277,7 +12277,7 @@ pub mod blender_256_sha3r1 {
     }
 }
 
-/// `blender-384-sha3r1` (hash, tier unverified).
+/// `blender-384-sha3r1` (hash, tier research).
 pub mod blender_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "blender-384-sha3r1";
@@ -12292,7 +12292,7 @@ pub mod blender_384_sha3r1 {
     }
 }
 
-/// `blender-512-sha3r1` (hash, tier unverified).
+/// `blender-512-sha3r1` (hash, tier research).
 pub mod blender_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "blender-512-sha3r1";
@@ -12377,7 +12377,7 @@ pub mod blowfish {
     }
 }
 
-/// `bls12381-sig` (sign, tier unverified).
+/// `bls12381-sig` (sign, tier research).
 pub mod bls12381_sig {
     /// Registry id.
     pub const ID: &str = "bls12381-sig";
@@ -12408,7 +12408,7 @@ pub mod bls12381_sig {
     }
 }
 
-/// `bluegemss128v2` (sign, tier unverified).
+/// `bluegemss128v2` (sign, tier broken).
 pub mod bluegemss128v2 {
     /// Registry id.
     pub const ID: &str = "bluegemss128v2";
@@ -12439,7 +12439,7 @@ pub mod bluegemss128v2 {
     }
 }
 
-/// `bluegemss192v2` (sign, tier unverified).
+/// `bluegemss192v2` (sign, tier broken).
 pub mod bluegemss192v2 {
     /// Registry id.
     pub const ID: &str = "bluegemss192v2";
@@ -12470,7 +12470,7 @@ pub mod bluegemss192v2 {
     }
 }
 
-/// `bluegemss256v2` (sign, tier unverified).
+/// `bluegemss256v2` (sign, tier broken).
 pub mod bluegemss256v2 {
     /// Registry id.
     pub const ID: &str = "bluegemss256v2";
@@ -12501,7 +12501,7 @@ pub mod bluegemss256v2 {
     }
 }
 
-/// `bluemidnightwish-224-sha3r1` (hash, tier unverified).
+/// `bluemidnightwish-224-sha3r1` (hash, tier research).
 pub mod bluemidnightwish_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "bluemidnightwish-224-sha3r1";
@@ -12516,7 +12516,7 @@ pub mod bluemidnightwish_224_sha3r1 {
     }
 }
 
-/// `bluemidnightwish-224-sha3r2` (hash, tier unverified).
+/// `bluemidnightwish-224-sha3r2` (hash, tier research).
 pub mod bluemidnightwish_224_sha3r2 {
     /// Registry id.
     pub const ID: &str = "bluemidnightwish-224-sha3r2";
@@ -12531,7 +12531,7 @@ pub mod bluemidnightwish_224_sha3r2 {
     }
 }
 
-/// `bluemidnightwish-256-sha3r1` (hash, tier unverified).
+/// `bluemidnightwish-256-sha3r1` (hash, tier research).
 pub mod bluemidnightwish_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "bluemidnightwish-256-sha3r1";
@@ -12546,7 +12546,7 @@ pub mod bluemidnightwish_256_sha3r1 {
     }
 }
 
-/// `bluemidnightwish-256-sha3r2` (hash, tier unverified).
+/// `bluemidnightwish-256-sha3r2` (hash, tier research).
 pub mod bluemidnightwish_256_sha3r2 {
     /// Registry id.
     pub const ID: &str = "bluemidnightwish-256-sha3r2";
@@ -12561,7 +12561,7 @@ pub mod bluemidnightwish_256_sha3r2 {
     }
 }
 
-/// `bluemidnightwish-384-sha3r1` (hash, tier unverified).
+/// `bluemidnightwish-384-sha3r1` (hash, tier research).
 pub mod bluemidnightwish_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "bluemidnightwish-384-sha3r1";
@@ -12576,7 +12576,7 @@ pub mod bluemidnightwish_384_sha3r1 {
     }
 }
 
-/// `bluemidnightwish-384-sha3r2` (hash, tier unverified).
+/// `bluemidnightwish-384-sha3r2` (hash, tier research).
 pub mod bluemidnightwish_384_sha3r2 {
     /// Registry id.
     pub const ID: &str = "bluemidnightwish-384-sha3r2";
@@ -12591,7 +12591,7 @@ pub mod bluemidnightwish_384_sha3r2 {
     }
 }
 
-/// `bluemidnightwish-512-sha3r1` (hash, tier unverified).
+/// `bluemidnightwish-512-sha3r1` (hash, tier research).
 pub mod bluemidnightwish_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "bluemidnightwish-512-sha3r1";
@@ -12606,7 +12606,7 @@ pub mod bluemidnightwish_512_sha3r1 {
     }
 }
 
-/// `bluemidnightwish-512-sha3r2` (hash, tier unverified).
+/// `bluemidnightwish-512-sha3r2` (hash, tier research).
 pub mod bluemidnightwish_512_sha3r2 {
     /// Registry id.
     pub const ID: &str = "bluemidnightwish-512-sha3r2";
@@ -12636,7 +12636,7 @@ pub mod bmw {
     }
 }
 
-/// `bmw256` (hash, tier unverified).
+/// `bmw256` (hash, tier research).
 pub mod bmw256 {
     /// Registry id.
     pub const ID: &str = "bmw256";
@@ -12651,7 +12651,7 @@ pub mod bmw256 {
     }
 }
 
-/// `bmw512` (hash, tier unverified).
+/// `bmw512` (hash, tier research).
 pub mod bmw512 {
     /// Registry id.
     pub const ID: &str = "bmw512";
@@ -12666,7 +12666,7 @@ pub mod bmw512 {
     }
 }
 
-/// `boole-224-sha3r1` (hash, tier unverified).
+/// `boole-224-sha3r1` (hash, tier research).
 pub mod boole_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "boole-224-sha3r1";
@@ -12681,7 +12681,7 @@ pub mod boole_224_sha3r1 {
     }
 }
 
-/// `boole-256-sha3r1` (hash, tier unverified).
+/// `boole-256-sha3r1` (hash, tier research).
 pub mod boole_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "boole-256-sha3r1";
@@ -12696,7 +12696,7 @@ pub mod boole_256_sha3r1 {
     }
 }
 
-/// `boole-384-sha3r1` (hash, tier unverified).
+/// `boole-384-sha3r1` (hash, tier research).
 pub mod boole_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "boole-384-sha3r1";
@@ -12711,7 +12711,7 @@ pub mod boole_384_sha3r1 {
     }
 }
 
-/// `boole-512-sha3r1` (hash, tier unverified).
+/// `boole-512-sha3r1` (hash, tier research).
 pub mod boole_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "boole-512-sha3r1";
@@ -12726,7 +12726,7 @@ pub mod boole_512_sha3r1 {
     }
 }
 
-/// `box-curve25519xsalsa20poly1305` (aead, tier unverified).
+/// `box-curve25519xsalsa20poly1305` (aead, tier research).
 pub mod box_curve25519xsalsa20poly1305 {
     /// Registry id.
     pub const ID: &str = "box-curve25519xsalsa20poly1305";
@@ -12783,7 +12783,7 @@ pub mod box_curve25519xsalsa20poly1305 {
     }
 }
 
-/// `brng-ctr` (drbg, tier unverified).
+/// `brng-ctr` (drbg, tier candidate).
 pub mod brng_ctr {
     /// Registry id.
     pub const ID: &str = "brng-ctr";
@@ -12792,7 +12792,7 @@ pub mod brng_ctr {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `brng-hmac` (drbg, tier unverified).
+/// `brng-hmac` (drbg, tier candidate).
 pub mod brng_hmac {
     /// Registry id.
     pub const ID: &str = "brng-hmac";
@@ -12801,7 +12801,7 @@ pub mod brng_hmac {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `bsd-sum` (checksum, tier unverified).
+/// `bsd-sum` (checksum, tier candidate).
 #[cfg(feature = "copyleft")]
 pub mod bsd_sum {
     /// Registry id.
@@ -12867,7 +12867,7 @@ pub mod bsdicrypt {
     }
 }
 
-/// `bulletproofs-range` (zk, tier unverified).
+/// `bulletproofs-range` (zk, tier research).
 #[cfg(feature = "bulletproofs")]
 pub mod bulletproofs_range {
     /// Registry id.
@@ -12908,7 +12908,7 @@ pub mod bulletproofs_range {
     }
 }
 
-/// `calico` (aead, tier unverified).
+/// `calico` (aead, tier research).
 pub mod calico {
     /// Registry id.
     pub const ID: &str = "calico";
@@ -13024,7 +13024,7 @@ pub mod camellia_128_ctr {
     }
 }
 
-/// `camellia-128-gcm` (aead, tier unverified).
+/// `camellia-128-gcm` (aead, tier candidate).
 pub mod camellia_128_gcm {
     /// Registry id.
     pub const ID: &str = "camellia-128-gcm";
@@ -13326,7 +13326,7 @@ pub mod cast6 {
     }
 }
 
-/// `catena-butterfly-phc` (pwhash, tier unverified).
+/// `catena-butterfly-phc` (pwhash, tier research).
 pub mod catena_butterfly_phc {
     /// Registry id.
     pub const ID: &str = "catena-butterfly-phc";
@@ -13376,7 +13376,7 @@ pub mod catena_butterfly_phc {
     }
 }
 
-/// `catena-dragonfly-phc` (pwhash, tier unverified).
+/// `catena-dragonfly-phc` (pwhash, tier research).
 pub mod catena_dragonfly_phc {
     /// Registry id.
     pub const ID: &str = "catena-dragonfly-phc";
@@ -13426,7 +13426,7 @@ pub mod catena_dragonfly_phc {
     }
 }
 
-/// `catfish` (pwhash, tier unverified).
+/// `catfish` (pwhash, tier research).
 pub mod catfish {
     /// Registry id.
     pub const ID: &str = "catfish";
@@ -13476,7 +13476,7 @@ pub mod catfish {
     }
 }
 
-/// `cba1` (aead, tier unverified).
+/// `cba1` (aead, tier research).
 pub mod cba1 {
     /// Registry id.
     pub const ID: &str = "cba1";
@@ -13533,7 +13533,7 @@ pub mod cba1 {
     }
 }
 
-/// `cba10` (aead, tier unverified).
+/// `cba10` (aead, tier research).
 pub mod cba10 {
     /// Registry id.
     pub const ID: &str = "cba10";
@@ -13590,7 +13590,7 @@ pub mod cba10 {
     }
 }
 
-/// `cba2` (aead, tier unverified).
+/// `cba2` (aead, tier research).
 pub mod cba2 {
     /// Registry id.
     pub const ID: &str = "cba2";
@@ -13647,7 +13647,7 @@ pub mod cba2 {
     }
 }
 
-/// `cba3` (aead, tier unverified).
+/// `cba3` (aead, tier research).
 pub mod cba3 {
     /// Registry id.
     pub const ID: &str = "cba3";
@@ -13704,7 +13704,7 @@ pub mod cba3 {
     }
 }
 
-/// `cba4` (aead, tier unverified).
+/// `cba4` (aead, tier research).
 pub mod cba4 {
     /// Registry id.
     pub const ID: &str = "cba4";
@@ -13761,7 +13761,7 @@ pub mod cba4 {
     }
 }
 
-/// `cba5` (aead, tier unverified).
+/// `cba5` (aead, tier research).
 pub mod cba5 {
     /// Registry id.
     pub const ID: &str = "cba5";
@@ -13818,7 +13818,7 @@ pub mod cba5 {
     }
 }
 
-/// `cba6` (aead, tier unverified).
+/// `cba6` (aead, tier research).
 pub mod cba6 {
     /// Registry id.
     pub const ID: &str = "cba6";
@@ -13875,7 +13875,7 @@ pub mod cba6 {
     }
 }
 
-/// `cba7` (aead, tier unverified).
+/// `cba7` (aead, tier research).
 pub mod cba7 {
     /// Registry id.
     pub const ID: &str = "cba7";
@@ -13932,7 +13932,7 @@ pub mod cba7 {
     }
 }
 
-/// `cba8` (aead, tier unverified).
+/// `cba8` (aead, tier research).
 pub mod cba8 {
     /// Registry id.
     pub const ID: &str = "cba8";
@@ -13989,7 +13989,7 @@ pub mod cba8 {
     }
 }
 
-/// `cba9` (aead, tier unverified).
+/// `cba9` (aead, tier research).
 pub mod cba9 {
     /// Registry id.
     pub const ID: &str = "cba9";
@@ -14080,7 +14080,7 @@ pub mod cbc_mac {
     }
 }
 
-/// `centrifuge-phc` (pwhash, tier unverified).
+/// `centrifuge-phc` (pwhash, tier research).
 pub mod centrifuge_phc {
     /// Registry id.
     pub const ID: &str = "centrifuge-phc";
@@ -14130,7 +14130,7 @@ pub mod centrifuge_phc {
     }
 }
 
-/// `cfpkm128-r1` (kem, tier unverified).
+/// `cfpkm128-r1` (kem, tier broken).
 pub mod cfpkm128_r1 {
     /// Registry id.
     pub const ID: &str = "cfpkm128-r1";
@@ -14171,7 +14171,7 @@ pub mod cfpkm128_r1 {
     }
 }
 
-/// `cfpkm182-r1` (kem, tier unverified).
+/// `cfpkm182-r1` (kem, tier broken).
 pub mod cfpkm182_r1 {
     /// Registry id.
     pub const ID: &str = "cfpkm182-r1";
@@ -14236,7 +14236,7 @@ pub mod chacha12 {
     }
 }
 
-/// `chacha12-djb` (streamcipher, tier unverified).
+/// `chacha12-djb` (streamcipher, tier research).
 pub mod chacha12_djb {
     /// Registry id.
     pub const ID: &str = "chacha12-djb";
@@ -14527,7 +14527,7 @@ pub mod chacha8 {
     }
 }
 
-/// `chacha8-djb` (streamcipher, tier unverified).
+/// `chacha8-djb` (streamcipher, tier research).
 pub mod chacha8_djb {
     /// Registry id.
     pub const ID: &str = "chacha8-djb";
@@ -14551,7 +14551,7 @@ pub mod chacha8_djb {
     }
 }
 
-/// `cham-128` (blockcipher, tier unverified).
+/// `cham-128` (blockcipher, tier research).
 pub mod cham_128 {
     /// Registry id.
     pub const ID: &str = "cham-128";
@@ -14586,7 +14586,7 @@ pub mod cham_128 {
     }
 }
 
-/// `cham-64` (blockcipher, tier unverified).
+/// `cham-64` (blockcipher, tier research).
 pub mod cham_64 {
     /// Registry id.
     pub const ID: &str = "cham-64";
@@ -14655,7 +14655,7 @@ pub mod chaskey {
     }
 }
 
-/// `cheetah-224-sha3r1` (hash, tier unverified).
+/// `cheetah-224-sha3r1` (hash, tier research).
 pub mod cheetah_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "cheetah-224-sha3r1";
@@ -14670,7 +14670,7 @@ pub mod cheetah_224_sha3r1 {
     }
 }
 
-/// `cheetah-256-sha3r1` (hash, tier unverified).
+/// `cheetah-256-sha3r1` (hash, tier research).
 pub mod cheetah_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "cheetah-256-sha3r1";
@@ -14685,7 +14685,7 @@ pub mod cheetah_256_sha3r1 {
     }
 }
 
-/// `cheetah-384-sha3r1` (hash, tier unverified).
+/// `cheetah-384-sha3r1` (hash, tier research).
 pub mod cheetah_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "cheetah-384-sha3r1";
@@ -14700,7 +14700,7 @@ pub mod cheetah_384_sha3r1 {
     }
 }
 
-/// `cheetah-512-sha3r1` (hash, tier unverified).
+/// `cheetah-512-sha3r1` (hash, tier research).
 pub mod cheetah_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "cheetah-512-sha3r1";
@@ -14715,7 +14715,7 @@ pub mod cheetah_512_sha3r1 {
     }
 }
 
-/// `chi-224-sha3r1` (hash, tier unverified).
+/// `chi-224-sha3r1` (hash, tier research).
 pub mod chi_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "chi-224-sha3r1";
@@ -14730,7 +14730,7 @@ pub mod chi_224_sha3r1 {
     }
 }
 
-/// `chi-256-sha3r1` (hash, tier unverified).
+/// `chi-256-sha3r1` (hash, tier research).
 pub mod chi_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "chi-256-sha3r1";
@@ -14745,7 +14745,7 @@ pub mod chi_256_sha3r1 {
     }
 }
 
-/// `chi-384-sha3r1` (hash, tier unverified).
+/// `chi-384-sha3r1` (hash, tier research).
 pub mod chi_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "chi-384-sha3r1";
@@ -14760,7 +14760,7 @@ pub mod chi_384_sha3r1 {
     }
 }
 
-/// `chi-512-sha3r1` (hash, tier unverified).
+/// `chi-512-sha3r1` (hash, tier research).
 pub mod chi_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "chi-512-sha3r1";
@@ -14775,7 +14775,7 @@ pub mod chi_512_sha3r1 {
     }
 }
 
-/// `cilipadi128v1extrahot` (aead, tier unverified).
+/// `cilipadi128v1extrahot` (aead, tier research).
 pub mod cilipadi128v1extrahot {
     /// Registry id.
     pub const ID: &str = "cilipadi128v1extrahot";
@@ -14832,7 +14832,7 @@ pub mod cilipadi128v1extrahot {
     }
 }
 
-/// `cilipadi128v1hot` (aead, tier unverified).
+/// `cilipadi128v1hot` (aead, tier research).
 pub mod cilipadi128v1hot {
     /// Registry id.
     pub const ID: &str = "cilipadi128v1hot";
@@ -14889,7 +14889,7 @@ pub mod cilipadi128v1hot {
     }
 }
 
-/// `cilipadi128v1medium` (aead, tier unverified).
+/// `cilipadi128v1medium` (aead, tier research).
 pub mod cilipadi128v1medium {
     /// Registry id.
     pub const ID: &str = "cilipadi128v1medium";
@@ -14946,7 +14946,7 @@ pub mod cilipadi128v1medium {
     }
 }
 
-/// `cilipadi128v1mild` (aead, tier unverified).
+/// `cilipadi128v1mild` (aead, tier research).
 pub mod cilipadi128v1mild {
     /// Registry id.
     pub const ID: &str = "cilipadi128v1mild";
@@ -15003,7 +15003,7 @@ pub mod cilipadi128v1mild {
     }
 }
 
-/// `cityhash` (checksum, tier unverified).
+/// `cityhash` (checksum, tier candidate).
 pub mod cityhash {
     /// Registry id.
     pub const ID: &str = "cityhash";
@@ -15018,7 +15018,7 @@ pub mod cityhash {
     }
 }
 
-/// `clae128v1` (aead, tier unverified).
+/// `clae128v1` (aead, tier research).
 pub mod clae128v1 {
     /// Registry id.
     pub const ID: &str = "clae128v1";
@@ -15105,7 +15105,7 @@ pub mod claus {
     }
 }
 
-/// `clefia-128` (blockcipher, tier unverified).
+/// `clefia-128` (blockcipher, tier candidate).
 pub mod clefia_128 {
     /// Registry id.
     pub const ID: &str = "clefia-128";
@@ -15140,7 +15140,7 @@ pub mod clefia_128 {
     }
 }
 
-/// `clefia-192` (blockcipher, tier unverified).
+/// `clefia-192` (blockcipher, tier candidate).
 pub mod clefia_192 {
     /// Registry id.
     pub const ID: &str = "clefia-192";
@@ -15175,7 +15175,7 @@ pub mod clefia_192 {
     }
 }
 
-/// `clefia-256` (blockcipher, tier unverified).
+/// `clefia-256` (blockcipher, tier candidate).
 pub mod clefia_256 {
     /// Registry id.
     pub const ID: &str = "clefia-256";
@@ -15210,7 +15210,7 @@ pub mod clefia_256 {
     }
 }
 
-/// `cloc` (aead, tier unverified).
+/// `cloc` (aead, tier research).
 pub mod cloc {
     /// Registry id.
     pub const ID: &str = "cloc";
@@ -15267,7 +15267,7 @@ pub mod cloc {
     }
 }
 
-/// `clx128` (aead, tier unverified).
+/// `clx128` (aead, tier research).
 pub mod clx128 {
     /// Registry id.
     pub const ID: &str = "clx128";
@@ -15324,7 +15324,7 @@ pub mod clx128 {
     }
 }
 
-/// `clx128h` (aead, tier unverified).
+/// `clx128h` (aead, tier research).
 pub mod clx128h {
     /// Registry id.
     pub const ID: &str = "clx128h";
@@ -15381,7 +15381,7 @@ pub mod clx128h {
     }
 }
 
-/// `clx128q` (aead, tier unverified).
+/// `clx128q` (aead, tier research).
 pub mod clx128q {
     /// Registry id.
     pub const ID: &str = "clx128q";
@@ -15438,7 +15438,7 @@ pub mod clx128q {
     }
 }
 
-/// `clx192h` (aead, tier unverified).
+/// `clx192h` (aead, tier research).
 pub mod clx192h {
     /// Registry id.
     pub const ID: &str = "clx192h";
@@ -15495,7 +15495,7 @@ pub mod clx192h {
     }
 }
 
-/// `clx192q` (aead, tier unverified).
+/// `clx192q` (aead, tier research).
 pub mod clx192q {
     /// Registry id.
     pub const ID: &str = "clx192q";
@@ -15552,7 +15552,7 @@ pub mod clx192q {
     }
 }
 
-/// `clx256h` (aead, tier unverified).
+/// `clx256h` (aead, tier research).
 pub mod clx256h {
     /// Registry id.
     pub const ID: &str = "clx256h";
@@ -15609,7 +15609,7 @@ pub mod clx256h {
     }
 }
 
-/// `clx256q` (aead, tier unverified).
+/// `clx256q` (aead, tier research).
 pub mod clx256q {
     /// Registry id.
     pub const ID: &str = "clx256q";
@@ -15666,7 +15666,7 @@ pub mod clx256q {
     }
 }
 
-/// `clxhash` (hash, tier unverified).
+/// `clxhash` (hash, tier research).
 pub mod clxhash {
     /// Registry id.
     pub const ID: &str = "clxhash";
@@ -15681,7 +15681,7 @@ pub mod clxhash {
     }
 }
 
-/// `cmcc22v1` (aead, tier unverified).
+/// `cmcc22v1` (aead, tier research).
 pub mod cmcc22v1 {
     /// Registry id.
     pub const ID: &str = "cmcc22v1";
@@ -15738,7 +15738,7 @@ pub mod cmcc22v1 {
     }
 }
 
-/// `cmcc24v1` (aead, tier unverified).
+/// `cmcc24v1` (aead, tier research).
 pub mod cmcc24v1 {
     /// Registry id.
     pub const ID: &str = "cmcc24v1";
@@ -15795,7 +15795,7 @@ pub mod cmcc24v1 {
     }
 }
 
-/// `cmcc42v1` (aead, tier unverified).
+/// `cmcc42v1` (aead, tier research).
 pub mod cmcc42v1 {
     /// Registry id.
     pub const ID: &str = "cmcc42v1";
@@ -15852,7 +15852,7 @@ pub mod cmcc42v1 {
     }
 }
 
-/// `cmcc44v1` (aead, tier unverified).
+/// `cmcc44v1` (aead, tier research).
 pub mod cmcc44v1 {
     /// Registry id.
     pub const ID: &str = "cmcc44v1";
@@ -15909,7 +15909,7 @@ pub mod cmcc44v1 {
     }
 }
 
-/// `cmcc84v1` (aead, tier unverified).
+/// `cmcc84v1` (aead, tier research).
 pub mod cmcc84v1 {
     /// Registry id.
     pub const ID: &str = "cmcc84v1";
@@ -15966,7 +15966,7 @@ pub mod cmcc84v1 {
     }
 }
 
-/// `colm0v1` (aead, tier unverified).
+/// `colm0v1` (aead, tier research).
 pub mod colm0v1 {
     /// Registry id.
     pub const ID: &str = "colm0v1";
@@ -16023,7 +16023,7 @@ pub mod colm0v1 {
     }
 }
 
-/// `colm127v1` (aead, tier unverified).
+/// `colm127v1` (aead, tier research).
 pub mod colm127v1 {
     /// Registry id.
     pub const ID: &str = "colm127v1";
@@ -16095,7 +16095,7 @@ pub mod comb4p_sha1_rmd160 {
     }
 }
 
-/// `comet-128-cham` (aead, tier unverified).
+/// `comet-128-cham` (aead, tier research).
 pub mod comet_128_cham {
     /// Registry id.
     pub const ID: &str = "comet-128-cham";
@@ -16152,7 +16152,7 @@ pub mod comet_128_cham {
     }
 }
 
-/// `comet-64-cham` (aead, tier unverified).
+/// `comet-64-cham` (aead, tier research).
 pub mod comet_64_cham {
     /// Registry id.
     pub const ID: &str = "comet-64-cham";
@@ -16209,7 +16209,7 @@ pub mod comet_64_cham {
     }
 }
 
-/// `comet-64-speck` (aead, tier unverified).
+/// `comet-64-speck` (aead, tier research).
 pub mod comet_64_speck {
     /// Registry id.
     pub const ID: &str = "comet-64-speck";
@@ -16266,7 +16266,7 @@ pub mod comet_64_speck {
     }
 }
 
-/// `comet128aesv1` (aead, tier unverified).
+/// `comet128aesv1` (aead, tier research).
 pub mod comet128aesv1 {
     /// Registry id.
     pub const ID: &str = "comet128aesv1";
@@ -16323,7 +16323,7 @@ pub mod comet128aesv1 {
     }
 }
 
-/// `comet128chamv1` (aead, tier unverified).
+/// `comet128chamv1` (aead, tier research).
 pub mod comet128chamv1 {
     /// Registry id.
     pub const ID: &str = "comet128chamv1";
@@ -16380,7 +16380,7 @@ pub mod comet128chamv1 {
     }
 }
 
-/// `comet64chamv1` (aead, tier unverified).
+/// `comet64chamv1` (aead, tier research).
 pub mod comet64chamv1 {
     /// Registry id.
     pub const ID: &str = "comet64chamv1";
@@ -16437,7 +16437,7 @@ pub mod comet64chamv1 {
     }
 }
 
-/// `comet64speckv1` (aead, tier unverified).
+/// `comet64speckv1` (aead, tier research).
 pub mod comet64speckv1 {
     /// Registry id.
     pub const ID: &str = "comet64speckv1";
@@ -16521,7 +16521,7 @@ pub mod comp128_1 {
     }
 }
 
-/// `comp128-2` (kdf, tier unverified).
+/// `comp128-2` (kdf, tier broken).
 #[cfg(feature = "copyleft")]
 pub mod comp128_2 {
     /// Registry id.
@@ -16548,7 +16548,7 @@ pub mod comp128_2 {
     }
 }
 
-/// `comp128-3` (kdf, tier unverified).
+/// `comp128-3` (kdf, tier broken).
 #[cfg(feature = "copyleft")]
 pub mod comp128_3 {
     /// Registry id.
@@ -16575,7 +16575,7 @@ pub mod comp128_3 {
     }
 }
 
-/// `compact-lwe-public-key-enc-r1` (pke, tier unverified).
+/// `compact-lwe-public-key-enc-r1` (pke, tier broken).
 pub mod compact_lwe_public_key_enc_r1 {
     /// Registry id.
     pub const ID: &str = "compact-lwe-public-key-enc-r1";
@@ -16622,7 +16622,7 @@ pub mod compact_lwe_public_key_enc_r1 {
     }
 }
 
-/// `composite-sig-mldsa44-ecdsa-p256-sha256` (sign, tier unverified).
+/// `composite-sig-mldsa44-ecdsa-p256-sha256` (sign, tier research).
 pub mod composite_sig_mldsa44_ecdsa_p256_sha256 {
     /// Registry id.
     pub const ID: &str = "composite-sig-mldsa44-ecdsa-p256-sha256";
@@ -16653,7 +16653,7 @@ pub mod composite_sig_mldsa44_ecdsa_p256_sha256 {
     }
 }
 
-/// `composite-sig-mldsa44-ed25519-sha512` (sign, tier unverified).
+/// `composite-sig-mldsa44-ed25519-sha512` (sign, tier research).
 pub mod composite_sig_mldsa44_ed25519_sha512 {
     /// Registry id.
     pub const ID: &str = "composite-sig-mldsa44-ed25519-sha512";
@@ -16684,7 +16684,7 @@ pub mod composite_sig_mldsa44_ed25519_sha512 {
     }
 }
 
-/// `composite-sig-mldsa65-ecdsa-p256-sha512` (sign, tier unverified).
+/// `composite-sig-mldsa65-ecdsa-p256-sha512` (sign, tier research).
 pub mod composite_sig_mldsa65_ecdsa_p256_sha512 {
     /// Registry id.
     pub const ID: &str = "composite-sig-mldsa65-ecdsa-p256-sha512";
@@ -16715,7 +16715,7 @@ pub mod composite_sig_mldsa65_ecdsa_p256_sha512 {
     }
 }
 
-/// `composite-sig-mldsa65-ecdsa-p384-sha512` (sign, tier unverified).
+/// `composite-sig-mldsa65-ecdsa-p384-sha512` (sign, tier research).
 pub mod composite_sig_mldsa65_ecdsa_p384_sha512 {
     /// Registry id.
     pub const ID: &str = "composite-sig-mldsa65-ecdsa-p384-sha512";
@@ -16746,7 +16746,7 @@ pub mod composite_sig_mldsa65_ecdsa_p384_sha512 {
     }
 }
 
-/// `composite-sig-mldsa65-ed25519-sha512` (sign, tier unverified).
+/// `composite-sig-mldsa65-ed25519-sha512` (sign, tier research).
 pub mod composite_sig_mldsa65_ed25519_sha512 {
     /// Registry id.
     pub const ID: &str = "composite-sig-mldsa65-ed25519-sha512";
@@ -16777,7 +16777,7 @@ pub mod composite_sig_mldsa65_ed25519_sha512 {
     }
 }
 
-/// `composite-sig-mldsa87-ecdsa-p384-sha512` (sign, tier unverified).
+/// `composite-sig-mldsa87-ecdsa-p384-sha512` (sign, tier research).
 pub mod composite_sig_mldsa87_ecdsa_p384_sha512 {
     /// Registry id.
     pub const ID: &str = "composite-sig-mldsa87-ecdsa-p384-sha512";
@@ -16808,7 +16808,7 @@ pub mod composite_sig_mldsa87_ecdsa_p384_sha512 {
     }
 }
 
-/// `composite-sig-mldsa87-ecdsa-p521-sha512` (sign, tier unverified).
+/// `composite-sig-mldsa87-ecdsa-p521-sha512` (sign, tier research).
 pub mod composite_sig_mldsa87_ecdsa_p521_sha512 {
     /// Registry id.
     pub const ID: &str = "composite-sig-mldsa87-ecdsa-p521-sha512";
@@ -16839,7 +16839,7 @@ pub mod composite_sig_mldsa87_ecdsa_p521_sha512 {
     }
 }
 
-/// `composite-sig-mldsa87-ed448-shake256` (sign, tier unverified).
+/// `composite-sig-mldsa87-ed448-shake256` (sign, tier research).
 pub mod composite_sig_mldsa87_ed448_shake256 {
     /// Registry id.
     pub const ID: &str = "composite-sig-mldsa87-ed448-shake256";
@@ -16896,7 +16896,7 @@ pub mod concat_kdf {
     }
 }
 
-/// `coral256v1` (hash, tier unverified).
+/// `coral256v1` (hash, tier research).
 pub mod coral256v1 {
     /// Registry id.
     pub const ID: &str = "coral256v1";
@@ -16911,7 +16911,7 @@ pub mod coral256v1 {
     }
 }
 
-/// `crc-10-atm` (checksum, tier unverified).
+/// `crc-10-atm` (checksum, tier standard).
 pub mod crc_10_atm {
     /// Registry id.
     pub const ID: &str = "crc-10-atm";
@@ -16926,7 +16926,7 @@ pub mod crc_10_atm {
     }
 }
 
-/// `crc-10-cdma2000` (checksum, tier unverified).
+/// `crc-10-cdma2000` (checksum, tier standard).
 pub mod crc_10_cdma2000 {
     /// Registry id.
     pub const ID: &str = "crc-10-cdma2000";
@@ -16941,7 +16941,7 @@ pub mod crc_10_cdma2000 {
     }
 }
 
-/// `crc-10-gsm` (checksum, tier unverified).
+/// `crc-10-gsm` (checksum, tier standard).
 pub mod crc_10_gsm {
     /// Registry id.
     pub const ID: &str = "crc-10-gsm";
@@ -16956,7 +16956,7 @@ pub mod crc_10_gsm {
     }
 }
 
-/// `crc-11-flexray` (checksum, tier unverified).
+/// `crc-11-flexray` (checksum, tier standard).
 pub mod crc_11_flexray {
     /// Registry id.
     pub const ID: &str = "crc-11-flexray";
@@ -16971,7 +16971,7 @@ pub mod crc_11_flexray {
     }
 }
 
-/// `crc-11-umts` (checksum, tier unverified).
+/// `crc-11-umts` (checksum, tier standard).
 pub mod crc_11_umts {
     /// Registry id.
     pub const ID: &str = "crc-11-umts";
@@ -16986,7 +16986,7 @@ pub mod crc_11_umts {
     }
 }
 
-/// `crc-12-cdma2000` (checksum, tier unverified).
+/// `crc-12-cdma2000` (checksum, tier standard).
 pub mod crc_12_cdma2000 {
     /// Registry id.
     pub const ID: &str = "crc-12-cdma2000";
@@ -17001,7 +17001,7 @@ pub mod crc_12_cdma2000 {
     }
 }
 
-/// `crc-12-dect` (checksum, tier unverified).
+/// `crc-12-dect` (checksum, tier standard).
 pub mod crc_12_dect {
     /// Registry id.
     pub const ID: &str = "crc-12-dect";
@@ -17016,7 +17016,7 @@ pub mod crc_12_dect {
     }
 }
 
-/// `crc-12-gsm` (checksum, tier unverified).
+/// `crc-12-gsm` (checksum, tier standard).
 pub mod crc_12_gsm {
     /// Registry id.
     pub const ID: &str = "crc-12-gsm";
@@ -17031,7 +17031,7 @@ pub mod crc_12_gsm {
     }
 }
 
-/// `crc-12-umts` (checksum, tier unverified).
+/// `crc-12-umts` (checksum, tier standard).
 pub mod crc_12_umts {
     /// Registry id.
     pub const ID: &str = "crc-12-umts";
@@ -17046,7 +17046,7 @@ pub mod crc_12_umts {
     }
 }
 
-/// `crc-13-bbc` (checksum, tier unverified).
+/// `crc-13-bbc` (checksum, tier standard).
 pub mod crc_13_bbc {
     /// Registry id.
     pub const ID: &str = "crc-13-bbc";
@@ -17061,7 +17061,7 @@ pub mod crc_13_bbc {
     }
 }
 
-/// `crc-14-darc` (checksum, tier unverified).
+/// `crc-14-darc` (checksum, tier standard).
 pub mod crc_14_darc {
     /// Registry id.
     pub const ID: &str = "crc-14-darc";
@@ -17076,7 +17076,7 @@ pub mod crc_14_darc {
     }
 }
 
-/// `crc-14-gsm` (checksum, tier unverified).
+/// `crc-14-gsm` (checksum, tier standard).
 pub mod crc_14_gsm {
     /// Registry id.
     pub const ID: &str = "crc-14-gsm";
@@ -17091,7 +17091,7 @@ pub mod crc_14_gsm {
     }
 }
 
-/// `crc-15-can` (checksum, tier unverified).
+/// `crc-15-can` (checksum, tier standard).
 pub mod crc_15_can {
     /// Registry id.
     pub const ID: &str = "crc-15-can";
@@ -17106,7 +17106,7 @@ pub mod crc_15_can {
     }
 }
 
-/// `crc-15-mpt1327` (checksum, tier unverified).
+/// `crc-15-mpt1327` (checksum, tier standard).
 pub mod crc_15_mpt1327 {
     /// Registry id.
     pub const ID: &str = "crc-15-mpt1327";
@@ -17121,7 +17121,7 @@ pub mod crc_15_mpt1327 {
     }
 }
 
-/// `crc-16-cdma2000` (checksum, tier unverified).
+/// `crc-16-cdma2000` (checksum, tier standard).
 pub mod crc_16_cdma2000 {
     /// Registry id.
     pub const ID: &str = "crc-16-cdma2000";
@@ -17136,7 +17136,7 @@ pub mod crc_16_cdma2000 {
     }
 }
 
-/// `crc-16-cms` (checksum, tier unverified).
+/// `crc-16-cms` (checksum, tier standard).
 pub mod crc_16_cms {
     /// Registry id.
     pub const ID: &str = "crc-16-cms";
@@ -17151,7 +17151,7 @@ pub mod crc_16_cms {
     }
 }
 
-/// `crc-16-dds-110` (checksum, tier unverified).
+/// `crc-16-dds-110` (checksum, tier standard).
 pub mod crc_16_dds_110 {
     /// Registry id.
     pub const ID: &str = "crc-16-dds-110";
@@ -17166,7 +17166,7 @@ pub mod crc_16_dds_110 {
     }
 }
 
-/// `crc-16-dect-r` (checksum, tier unverified).
+/// `crc-16-dect-r` (checksum, tier standard).
 pub mod crc_16_dect_r {
     /// Registry id.
     pub const ID: &str = "crc-16-dect-r";
@@ -17181,7 +17181,7 @@ pub mod crc_16_dect_r {
     }
 }
 
-/// `crc-16-dect-x` (checksum, tier unverified).
+/// `crc-16-dect-x` (checksum, tier standard).
 pub mod crc_16_dect_x {
     /// Registry id.
     pub const ID: &str = "crc-16-dect-x";
@@ -17196,7 +17196,7 @@ pub mod crc_16_dect_x {
     }
 }
 
-/// `crc-16-dnp` (checksum, tier unverified).
+/// `crc-16-dnp` (checksum, tier standard).
 pub mod crc_16_dnp {
     /// Registry id.
     pub const ID: &str = "crc-16-dnp";
@@ -17211,7 +17211,7 @@ pub mod crc_16_dnp {
     }
 }
 
-/// `crc-16-en-13757` (checksum, tier unverified).
+/// `crc-16-en-13757` (checksum, tier standard).
 pub mod crc_16_en_13757 {
     /// Registry id.
     pub const ID: &str = "crc-16-en-13757";
@@ -17226,7 +17226,7 @@ pub mod crc_16_en_13757 {
     }
 }
 
-/// `crc-16-genibus` (checksum, tier unverified).
+/// `crc-16-genibus` (checksum, tier standard).
 pub mod crc_16_genibus {
     /// Registry id.
     pub const ID: &str = "crc-16-genibus";
@@ -17241,7 +17241,7 @@ pub mod crc_16_genibus {
     }
 }
 
-/// `crc-16-gsm` (checksum, tier unverified).
+/// `crc-16-gsm` (checksum, tier standard).
 pub mod crc_16_gsm {
     /// Registry id.
     pub const ID: &str = "crc-16-gsm";
@@ -17256,7 +17256,7 @@ pub mod crc_16_gsm {
     }
 }
 
-/// `crc-16-ibm-3740` (checksum, tier unverified).
+/// `crc-16-ibm-3740` (checksum, tier standard).
 pub mod crc_16_ibm_3740 {
     /// Registry id.
     pub const ID: &str = "crc-16-ibm-3740";
@@ -17271,7 +17271,7 @@ pub mod crc_16_ibm_3740 {
     }
 }
 
-/// `crc-16-ibm-sdlc` (checksum, tier unverified).
+/// `crc-16-ibm-sdlc` (checksum, tier standard).
 pub mod crc_16_ibm_sdlc {
     /// Registry id.
     pub const ID: &str = "crc-16-ibm-sdlc";
@@ -17286,7 +17286,7 @@ pub mod crc_16_ibm_sdlc {
     }
 }
 
-/// `crc-16-iso-iec-14443-3-a` (checksum, tier unverified).
+/// `crc-16-iso-iec-14443-3-a` (checksum, tier standard).
 pub mod crc_16_iso_iec_14443_3_a {
     /// Registry id.
     pub const ID: &str = "crc-16-iso-iec-14443-3-a";
@@ -17301,7 +17301,7 @@ pub mod crc_16_iso_iec_14443_3_a {
     }
 }
 
-/// `crc-16-kermit` (checksum, tier unverified).
+/// `crc-16-kermit` (checksum, tier standard).
 pub mod crc_16_kermit {
     /// Registry id.
     pub const ID: &str = "crc-16-kermit";
@@ -17316,7 +17316,7 @@ pub mod crc_16_kermit {
     }
 }
 
-/// `crc-16-lj1200` (checksum, tier unverified).
+/// `crc-16-lj1200` (checksum, tier standard).
 pub mod crc_16_lj1200 {
     /// Registry id.
     pub const ID: &str = "crc-16-lj1200";
@@ -17331,7 +17331,7 @@ pub mod crc_16_lj1200 {
     }
 }
 
-/// `crc-16-m17` (checksum, tier unverified).
+/// `crc-16-m17` (checksum, tier standard).
 pub mod crc_16_m17 {
     /// Registry id.
     pub const ID: &str = "crc-16-m17";
@@ -17346,7 +17346,7 @@ pub mod crc_16_m17 {
     }
 }
 
-/// `crc-16-maxim-dow` (checksum, tier unverified).
+/// `crc-16-maxim-dow` (checksum, tier standard).
 pub mod crc_16_maxim_dow {
     /// Registry id.
     pub const ID: &str = "crc-16-maxim-dow";
@@ -17361,7 +17361,7 @@ pub mod crc_16_maxim_dow {
     }
 }
 
-/// `crc-16-mcrf4xx` (checksum, tier unverified).
+/// `crc-16-mcrf4xx` (checksum, tier standard).
 pub mod crc_16_mcrf4xx {
     /// Registry id.
     pub const ID: &str = "crc-16-mcrf4xx";
@@ -17376,7 +17376,7 @@ pub mod crc_16_mcrf4xx {
     }
 }
 
-/// `crc-16-modbus` (checksum, tier unverified).
+/// `crc-16-modbus` (checksum, tier standard).
 pub mod crc_16_modbus {
     /// Registry id.
     pub const ID: &str = "crc-16-modbus";
@@ -17391,7 +17391,7 @@ pub mod crc_16_modbus {
     }
 }
 
-/// `crc-16-nrsc-5` (checksum, tier unverified).
+/// `crc-16-nrsc-5` (checksum, tier standard).
 pub mod crc_16_nrsc_5 {
     /// Registry id.
     pub const ID: &str = "crc-16-nrsc-5";
@@ -17406,7 +17406,7 @@ pub mod crc_16_nrsc_5 {
     }
 }
 
-/// `crc-16-opensafety-a` (checksum, tier unverified).
+/// `crc-16-opensafety-a` (checksum, tier standard).
 pub mod crc_16_opensafety_a {
     /// Registry id.
     pub const ID: &str = "crc-16-opensafety-a";
@@ -17421,7 +17421,7 @@ pub mod crc_16_opensafety_a {
     }
 }
 
-/// `crc-16-opensafety-b` (checksum, tier unverified).
+/// `crc-16-opensafety-b` (checksum, tier standard).
 pub mod crc_16_opensafety_b {
     /// Registry id.
     pub const ID: &str = "crc-16-opensafety-b";
@@ -17436,7 +17436,7 @@ pub mod crc_16_opensafety_b {
     }
 }
 
-/// `crc-16-profibus` (checksum, tier unverified).
+/// `crc-16-profibus` (checksum, tier standard).
 pub mod crc_16_profibus {
     /// Registry id.
     pub const ID: &str = "crc-16-profibus";
@@ -17451,7 +17451,7 @@ pub mod crc_16_profibus {
     }
 }
 
-/// `crc-16-riello` (checksum, tier unverified).
+/// `crc-16-riello` (checksum, tier standard).
 pub mod crc_16_riello {
     /// Registry id.
     pub const ID: &str = "crc-16-riello";
@@ -17466,7 +17466,7 @@ pub mod crc_16_riello {
     }
 }
 
-/// `crc-16-spi-fujitsu` (checksum, tier unverified).
+/// `crc-16-spi-fujitsu` (checksum, tier standard).
 pub mod crc_16_spi_fujitsu {
     /// Registry id.
     pub const ID: &str = "crc-16-spi-fujitsu";
@@ -17481,7 +17481,7 @@ pub mod crc_16_spi_fujitsu {
     }
 }
 
-/// `crc-16-t10-dif` (checksum, tier unverified).
+/// `crc-16-t10-dif` (checksum, tier standard).
 pub mod crc_16_t10_dif {
     /// Registry id.
     pub const ID: &str = "crc-16-t10-dif";
@@ -17496,7 +17496,7 @@ pub mod crc_16_t10_dif {
     }
 }
 
-/// `crc-16-teledisk` (checksum, tier unverified).
+/// `crc-16-teledisk` (checksum, tier standard).
 pub mod crc_16_teledisk {
     /// Registry id.
     pub const ID: &str = "crc-16-teledisk";
@@ -17511,7 +17511,7 @@ pub mod crc_16_teledisk {
     }
 }
 
-/// `crc-16-tms37157` (checksum, tier unverified).
+/// `crc-16-tms37157` (checksum, tier standard).
 pub mod crc_16_tms37157 {
     /// Registry id.
     pub const ID: &str = "crc-16-tms37157";
@@ -17526,7 +17526,7 @@ pub mod crc_16_tms37157 {
     }
 }
 
-/// `crc-16-umts` (checksum, tier unverified).
+/// `crc-16-umts` (checksum, tier standard).
 pub mod crc_16_umts {
     /// Registry id.
     pub const ID: &str = "crc-16-umts";
@@ -17541,7 +17541,7 @@ pub mod crc_16_umts {
     }
 }
 
-/// `crc-16-usb` (checksum, tier unverified).
+/// `crc-16-usb` (checksum, tier standard).
 pub mod crc_16_usb {
     /// Registry id.
     pub const ID: &str = "crc-16-usb";
@@ -17556,7 +17556,7 @@ pub mod crc_16_usb {
     }
 }
 
-/// `crc-16-xmodem` (checksum, tier unverified).
+/// `crc-16-xmodem` (checksum, tier standard).
 pub mod crc_16_xmodem {
     /// Registry id.
     pub const ID: &str = "crc-16-xmodem";
@@ -17571,7 +17571,7 @@ pub mod crc_16_xmodem {
     }
 }
 
-/// `crc-17-can-fd` (checksum, tier unverified).
+/// `crc-17-can-fd` (checksum, tier standard).
 pub mod crc_17_can_fd {
     /// Registry id.
     pub const ID: &str = "crc-17-can-fd";
@@ -17586,7 +17586,7 @@ pub mod crc_17_can_fd {
     }
 }
 
-/// `crc-21-can-fd` (checksum, tier unverified).
+/// `crc-21-can-fd` (checksum, tier standard).
 pub mod crc_21_can_fd {
     /// Registry id.
     pub const ID: &str = "crc-21-can-fd";
@@ -17601,7 +17601,7 @@ pub mod crc_21_can_fd {
     }
 }
 
-/// `crc-24-ble` (checksum, tier unverified).
+/// `crc-24-ble` (checksum, tier standard).
 pub mod crc_24_ble {
     /// Registry id.
     pub const ID: &str = "crc-24-ble";
@@ -17616,7 +17616,7 @@ pub mod crc_24_ble {
     }
 }
 
-/// `crc-24-flexray-a` (checksum, tier unverified).
+/// `crc-24-flexray-a` (checksum, tier standard).
 pub mod crc_24_flexray_a {
     /// Registry id.
     pub const ID: &str = "crc-24-flexray-a";
@@ -17631,7 +17631,7 @@ pub mod crc_24_flexray_a {
     }
 }
 
-/// `crc-24-flexray-b` (checksum, tier unverified).
+/// `crc-24-flexray-b` (checksum, tier standard).
 pub mod crc_24_flexray_b {
     /// Registry id.
     pub const ID: &str = "crc-24-flexray-b";
@@ -17646,7 +17646,7 @@ pub mod crc_24_flexray_b {
     }
 }
 
-/// `crc-24-interlaken` (checksum, tier unverified).
+/// `crc-24-interlaken` (checksum, tier standard).
 pub mod crc_24_interlaken {
     /// Registry id.
     pub const ID: &str = "crc-24-interlaken";
@@ -17661,7 +17661,7 @@ pub mod crc_24_interlaken {
     }
 }
 
-/// `crc-24-lte-a` (checksum, tier unverified).
+/// `crc-24-lte-a` (checksum, tier standard).
 pub mod crc_24_lte_a {
     /// Registry id.
     pub const ID: &str = "crc-24-lte-a";
@@ -17676,7 +17676,7 @@ pub mod crc_24_lte_a {
     }
 }
 
-/// `crc-24-lte-b` (checksum, tier unverified).
+/// `crc-24-lte-b` (checksum, tier standard).
 pub mod crc_24_lte_b {
     /// Registry id.
     pub const ID: &str = "crc-24-lte-b";
@@ -17691,7 +17691,7 @@ pub mod crc_24_lte_b {
     }
 }
 
-/// `crc-24-openpgp` (checksum, tier unverified).
+/// `crc-24-openpgp` (checksum, tier standard).
 pub mod crc_24_openpgp {
     /// Registry id.
     pub const ID: &str = "crc-24-openpgp";
@@ -17706,7 +17706,7 @@ pub mod crc_24_openpgp {
     }
 }
 
-/// `crc-24-os-9` (checksum, tier unverified).
+/// `crc-24-os-9` (checksum, tier standard).
 pub mod crc_24_os_9 {
     /// Registry id.
     pub const ID: &str = "crc-24-os-9";
@@ -17721,7 +17721,7 @@ pub mod crc_24_os_9 {
     }
 }
 
-/// `crc-3-gsm` (checksum, tier unverified).
+/// `crc-3-gsm` (checksum, tier standard).
 pub mod crc_3_gsm {
     /// Registry id.
     pub const ID: &str = "crc-3-gsm";
@@ -17736,7 +17736,7 @@ pub mod crc_3_gsm {
     }
 }
 
-/// `crc-3-rohc` (checksum, tier unverified).
+/// `crc-3-rohc` (checksum, tier standard).
 pub mod crc_3_rohc {
     /// Registry id.
     pub const ID: &str = "crc-3-rohc";
@@ -17751,7 +17751,7 @@ pub mod crc_3_rohc {
     }
 }
 
-/// `crc-30-cdma` (checksum, tier unverified).
+/// `crc-30-cdma` (checksum, tier standard).
 pub mod crc_30_cdma {
     /// Registry id.
     pub const ID: &str = "crc-30-cdma";
@@ -17766,7 +17766,7 @@ pub mod crc_30_cdma {
     }
 }
 
-/// `crc-31-philips` (checksum, tier unverified).
+/// `crc-31-philips` (checksum, tier standard).
 pub mod crc_31_philips {
     /// Registry id.
     pub const ID: &str = "crc-31-philips";
@@ -17781,7 +17781,7 @@ pub mod crc_31_philips {
     }
 }
 
-/// `crc-32-aixm` (checksum, tier unverified).
+/// `crc-32-aixm` (checksum, tier standard).
 pub mod crc_32_aixm {
     /// Registry id.
     pub const ID: &str = "crc-32-aixm";
@@ -17796,7 +17796,7 @@ pub mod crc_32_aixm {
     }
 }
 
-/// `crc-32-autosar` (checksum, tier unverified).
+/// `crc-32-autosar` (checksum, tier standard).
 pub mod crc_32_autosar {
     /// Registry id.
     pub const ID: &str = "crc-32-autosar";
@@ -17811,7 +17811,7 @@ pub mod crc_32_autosar {
     }
 }
 
-/// `crc-32-base91-d` (checksum, tier unverified).
+/// `crc-32-base91-d` (checksum, tier standard).
 pub mod crc_32_base91_d {
     /// Registry id.
     pub const ID: &str = "crc-32-base91-d";
@@ -17826,7 +17826,7 @@ pub mod crc_32_base91_d {
     }
 }
 
-/// `crc-32-bzip2` (checksum, tier unverified).
+/// `crc-32-bzip2` (checksum, tier standard).
 pub mod crc_32_bzip2 {
     /// Registry id.
     pub const ID: &str = "crc-32-bzip2";
@@ -17841,7 +17841,7 @@ pub mod crc_32_bzip2 {
     }
 }
 
-/// `crc-32-cd-rom-edc` (checksum, tier unverified).
+/// `crc-32-cd-rom-edc` (checksum, tier standard).
 pub mod crc_32_cd_rom_edc {
     /// Registry id.
     pub const ID: &str = "crc-32-cd-rom-edc";
@@ -17856,7 +17856,7 @@ pub mod crc_32_cd_rom_edc {
     }
 }
 
-/// `crc-32-cksum` (checksum, tier unverified).
+/// `crc-32-cksum` (checksum, tier standard).
 pub mod crc_32_cksum {
     /// Registry id.
     pub const ID: &str = "crc-32-cksum";
@@ -17871,7 +17871,7 @@ pub mod crc_32_cksum {
     }
 }
 
-/// `crc-32-jamcrc` (checksum, tier unverified).
+/// `crc-32-jamcrc` (checksum, tier standard).
 pub mod crc_32_jamcrc {
     /// Registry id.
     pub const ID: &str = "crc-32-jamcrc";
@@ -17886,7 +17886,7 @@ pub mod crc_32_jamcrc {
     }
 }
 
-/// `crc-32-mef` (checksum, tier unverified).
+/// `crc-32-mef` (checksum, tier standard).
 pub mod crc_32_mef {
     /// Registry id.
     pub const ID: &str = "crc-32-mef";
@@ -17901,7 +17901,7 @@ pub mod crc_32_mef {
     }
 }
 
-/// `crc-32-mpeg-2` (checksum, tier unverified).
+/// `crc-32-mpeg-2` (checksum, tier standard).
 pub mod crc_32_mpeg_2 {
     /// Registry id.
     pub const ID: &str = "crc-32-mpeg-2";
@@ -17916,7 +17916,7 @@ pub mod crc_32_mpeg_2 {
     }
 }
 
-/// `crc-32-xfer` (checksum, tier unverified).
+/// `crc-32-xfer` (checksum, tier standard).
 pub mod crc_32_xfer {
     /// Registry id.
     pub const ID: &str = "crc-32-xfer";
@@ -17931,7 +17931,7 @@ pub mod crc_32_xfer {
     }
 }
 
-/// `crc-4-g-704` (checksum, tier unverified).
+/// `crc-4-g-704` (checksum, tier standard).
 pub mod crc_4_g_704 {
     /// Registry id.
     pub const ID: &str = "crc-4-g-704";
@@ -17946,7 +17946,7 @@ pub mod crc_4_g_704 {
     }
 }
 
-/// `crc-4-interlaken` (checksum, tier unverified).
+/// `crc-4-interlaken` (checksum, tier standard).
 pub mod crc_4_interlaken {
     /// Registry id.
     pub const ID: &str = "crc-4-interlaken";
@@ -17961,7 +17961,7 @@ pub mod crc_4_interlaken {
     }
 }
 
-/// `crc-40-gsm` (checksum, tier unverified).
+/// `crc-40-gsm` (checksum, tier standard).
 pub mod crc_40_gsm {
     /// Registry id.
     pub const ID: &str = "crc-40-gsm";
@@ -17976,7 +17976,7 @@ pub mod crc_40_gsm {
     }
 }
 
-/// `crc-5-epc-c1g2` (checksum, tier unverified).
+/// `crc-5-epc-c1g2` (checksum, tier standard).
 pub mod crc_5_epc_c1g2 {
     /// Registry id.
     pub const ID: &str = "crc-5-epc-c1g2";
@@ -17991,7 +17991,7 @@ pub mod crc_5_epc_c1g2 {
     }
 }
 
-/// `crc-5-g-704` (checksum, tier unverified).
+/// `crc-5-g-704` (checksum, tier standard).
 pub mod crc_5_g_704 {
     /// Registry id.
     pub const ID: &str = "crc-5-g-704";
@@ -18006,7 +18006,7 @@ pub mod crc_5_g_704 {
     }
 }
 
-/// `crc-5-usb` (checksum, tier unverified).
+/// `crc-5-usb` (checksum, tier standard).
 pub mod crc_5_usb {
     /// Registry id.
     pub const ID: &str = "crc-5-usb";
@@ -18021,7 +18021,7 @@ pub mod crc_5_usb {
     }
 }
 
-/// `crc-6-cdma2000-a` (checksum, tier unverified).
+/// `crc-6-cdma2000-a` (checksum, tier standard).
 pub mod crc_6_cdma2000_a {
     /// Registry id.
     pub const ID: &str = "crc-6-cdma2000-a";
@@ -18036,7 +18036,7 @@ pub mod crc_6_cdma2000_a {
     }
 }
 
-/// `crc-6-cdma2000-b` (checksum, tier unverified).
+/// `crc-6-cdma2000-b` (checksum, tier standard).
 pub mod crc_6_cdma2000_b {
     /// Registry id.
     pub const ID: &str = "crc-6-cdma2000-b";
@@ -18051,7 +18051,7 @@ pub mod crc_6_cdma2000_b {
     }
 }
 
-/// `crc-6-darc` (checksum, tier unverified).
+/// `crc-6-darc` (checksum, tier standard).
 pub mod crc_6_darc {
     /// Registry id.
     pub const ID: &str = "crc-6-darc";
@@ -18066,7 +18066,7 @@ pub mod crc_6_darc {
     }
 }
 
-/// `crc-6-g-704` (checksum, tier unverified).
+/// `crc-6-g-704` (checksum, tier standard).
 pub mod crc_6_g_704 {
     /// Registry id.
     pub const ID: &str = "crc-6-g-704";
@@ -18081,7 +18081,7 @@ pub mod crc_6_g_704 {
     }
 }
 
-/// `crc-6-gsm` (checksum, tier unverified).
+/// `crc-6-gsm` (checksum, tier standard).
 pub mod crc_6_gsm {
     /// Registry id.
     pub const ID: &str = "crc-6-gsm";
@@ -18096,7 +18096,7 @@ pub mod crc_6_gsm {
     }
 }
 
-/// `crc-64-go-iso` (checksum, tier unverified).
+/// `crc-64-go-iso` (checksum, tier standard).
 pub mod crc_64_go_iso {
     /// Registry id.
     pub const ID: &str = "crc-64-go-iso";
@@ -18111,7 +18111,7 @@ pub mod crc_64_go_iso {
     }
 }
 
-/// `crc-64-ms` (checksum, tier unverified).
+/// `crc-64-ms` (checksum, tier standard).
 pub mod crc_64_ms {
     /// Registry id.
     pub const ID: &str = "crc-64-ms";
@@ -18126,7 +18126,7 @@ pub mod crc_64_ms {
     }
 }
 
-/// `crc-64-nvme` (checksum, tier unverified).
+/// `crc-64-nvme` (checksum, tier standard).
 pub mod crc_64_nvme {
     /// Registry id.
     pub const ID: &str = "crc-64-nvme";
@@ -18141,7 +18141,7 @@ pub mod crc_64_nvme {
     }
 }
 
-/// `crc-64-redis` (checksum, tier unverified).
+/// `crc-64-redis` (checksum, tier standard).
 pub mod crc_64_redis {
     /// Registry id.
     pub const ID: &str = "crc-64-redis";
@@ -18156,7 +18156,7 @@ pub mod crc_64_redis {
     }
 }
 
-/// `crc-64-we` (checksum, tier unverified).
+/// `crc-64-we` (checksum, tier standard).
 pub mod crc_64_we {
     /// Registry id.
     pub const ID: &str = "crc-64-we";
@@ -18171,7 +18171,7 @@ pub mod crc_64_we {
     }
 }
 
-/// `crc-64-xz` (checksum, tier unverified).
+/// `crc-64-xz` (checksum, tier standard).
 pub mod crc_64_xz {
     /// Registry id.
     pub const ID: &str = "crc-64-xz";
@@ -18186,7 +18186,7 @@ pub mod crc_64_xz {
     }
 }
 
-/// `crc-7-mmc` (checksum, tier unverified).
+/// `crc-7-mmc` (checksum, tier standard).
 pub mod crc_7_mmc {
     /// Registry id.
     pub const ID: &str = "crc-7-mmc";
@@ -18201,7 +18201,7 @@ pub mod crc_7_mmc {
     }
 }
 
-/// `crc-7-rohc` (checksum, tier unverified).
+/// `crc-7-rohc` (checksum, tier standard).
 pub mod crc_7_rohc {
     /// Registry id.
     pub const ID: &str = "crc-7-rohc";
@@ -18216,7 +18216,7 @@ pub mod crc_7_rohc {
     }
 }
 
-/// `crc-7-umts` (checksum, tier unverified).
+/// `crc-7-umts` (checksum, tier standard).
 pub mod crc_7_umts {
     /// Registry id.
     pub const ID: &str = "crc-7-umts";
@@ -18231,7 +18231,7 @@ pub mod crc_7_umts {
     }
 }
 
-/// `crc-8-autosar` (checksum, tier unverified).
+/// `crc-8-autosar` (checksum, tier standard).
 pub mod crc_8_autosar {
     /// Registry id.
     pub const ID: &str = "crc-8-autosar";
@@ -18246,7 +18246,7 @@ pub mod crc_8_autosar {
     }
 }
 
-/// `crc-8-bluetooth` (checksum, tier unverified).
+/// `crc-8-bluetooth` (checksum, tier standard).
 pub mod crc_8_bluetooth {
     /// Registry id.
     pub const ID: &str = "crc-8-bluetooth";
@@ -18261,7 +18261,7 @@ pub mod crc_8_bluetooth {
     }
 }
 
-/// `crc-8-cdma2000` (checksum, tier unverified).
+/// `crc-8-cdma2000` (checksum, tier standard).
 pub mod crc_8_cdma2000 {
     /// Registry id.
     pub const ID: &str = "crc-8-cdma2000";
@@ -18276,7 +18276,7 @@ pub mod crc_8_cdma2000 {
     }
 }
 
-/// `crc-8-darc` (checksum, tier unverified).
+/// `crc-8-darc` (checksum, tier standard).
 pub mod crc_8_darc {
     /// Registry id.
     pub const ID: &str = "crc-8-darc";
@@ -18291,7 +18291,7 @@ pub mod crc_8_darc {
     }
 }
 
-/// `crc-8-dvb-s2` (checksum, tier unverified).
+/// `crc-8-dvb-s2` (checksum, tier standard).
 pub mod crc_8_dvb_s2 {
     /// Registry id.
     pub const ID: &str = "crc-8-dvb-s2";
@@ -18306,7 +18306,7 @@ pub mod crc_8_dvb_s2 {
     }
 }
 
-/// `crc-8-gsm-a` (checksum, tier unverified).
+/// `crc-8-gsm-a` (checksum, tier standard).
 pub mod crc_8_gsm_a {
     /// Registry id.
     pub const ID: &str = "crc-8-gsm-a";
@@ -18321,7 +18321,7 @@ pub mod crc_8_gsm_a {
     }
 }
 
-/// `crc-8-gsm-b` (checksum, tier unverified).
+/// `crc-8-gsm-b` (checksum, tier standard).
 pub mod crc_8_gsm_b {
     /// Registry id.
     pub const ID: &str = "crc-8-gsm-b";
@@ -18336,7 +18336,7 @@ pub mod crc_8_gsm_b {
     }
 }
 
-/// `crc-8-hitag` (checksum, tier unverified).
+/// `crc-8-hitag` (checksum, tier standard).
 pub mod crc_8_hitag {
     /// Registry id.
     pub const ID: &str = "crc-8-hitag";
@@ -18351,7 +18351,7 @@ pub mod crc_8_hitag {
     }
 }
 
-/// `crc-8-i-432-1` (checksum, tier unverified).
+/// `crc-8-i-432-1` (checksum, tier standard).
 pub mod crc_8_i_432_1 {
     /// Registry id.
     pub const ID: &str = "crc-8-i-432-1";
@@ -18366,7 +18366,7 @@ pub mod crc_8_i_432_1 {
     }
 }
 
-/// `crc-8-i-code` (checksum, tier unverified).
+/// `crc-8-i-code` (checksum, tier standard).
 pub mod crc_8_i_code {
     /// Registry id.
     pub const ID: &str = "crc-8-i-code";
@@ -18381,7 +18381,7 @@ pub mod crc_8_i_code {
     }
 }
 
-/// `crc-8-lte` (checksum, tier unverified).
+/// `crc-8-lte` (checksum, tier standard).
 pub mod crc_8_lte {
     /// Registry id.
     pub const ID: &str = "crc-8-lte";
@@ -18396,7 +18396,7 @@ pub mod crc_8_lte {
     }
 }
 
-/// `crc-8-maxim-dow` (checksum, tier unverified).
+/// `crc-8-maxim-dow` (checksum, tier standard).
 pub mod crc_8_maxim_dow {
     /// Registry id.
     pub const ID: &str = "crc-8-maxim-dow";
@@ -18411,7 +18411,7 @@ pub mod crc_8_maxim_dow {
     }
 }
 
-/// `crc-8-mifare-mad` (checksum, tier unverified).
+/// `crc-8-mifare-mad` (checksum, tier standard).
 pub mod crc_8_mifare_mad {
     /// Registry id.
     pub const ID: &str = "crc-8-mifare-mad";
@@ -18426,7 +18426,7 @@ pub mod crc_8_mifare_mad {
     }
 }
 
-/// `crc-8-nrsc-5` (checksum, tier unverified).
+/// `crc-8-nrsc-5` (checksum, tier standard).
 pub mod crc_8_nrsc_5 {
     /// Registry id.
     pub const ID: &str = "crc-8-nrsc-5";
@@ -18441,7 +18441,7 @@ pub mod crc_8_nrsc_5 {
     }
 }
 
-/// `crc-8-opensafety` (checksum, tier unverified).
+/// `crc-8-opensafety` (checksum, tier standard).
 pub mod crc_8_opensafety {
     /// Registry id.
     pub const ID: &str = "crc-8-opensafety";
@@ -18456,7 +18456,7 @@ pub mod crc_8_opensafety {
     }
 }
 
-/// `crc-8-rohc` (checksum, tier unverified).
+/// `crc-8-rohc` (checksum, tier standard).
 pub mod crc_8_rohc {
     /// Registry id.
     pub const ID: &str = "crc-8-rohc";
@@ -18471,7 +18471,7 @@ pub mod crc_8_rohc {
     }
 }
 
-/// `crc-8-sae-j1850` (checksum, tier unverified).
+/// `crc-8-sae-j1850` (checksum, tier standard).
 pub mod crc_8_sae_j1850 {
     /// Registry id.
     pub const ID: &str = "crc-8-sae-j1850";
@@ -18486,7 +18486,7 @@ pub mod crc_8_sae_j1850 {
     }
 }
 
-/// `crc-8-tech-3250` (checksum, tier unverified).
+/// `crc-8-tech-3250` (checksum, tier standard).
 pub mod crc_8_tech_3250 {
     /// Registry id.
     pub const ID: &str = "crc-8-tech-3250";
@@ -18501,7 +18501,7 @@ pub mod crc_8_tech_3250 {
     }
 }
 
-/// `crc-8-wcdma` (checksum, tier unverified).
+/// `crc-8-wcdma` (checksum, tier standard).
 pub mod crc_8_wcdma {
     /// Registry id.
     pub const ID: &str = "crc-8-wcdma";
@@ -18516,7 +18516,7 @@ pub mod crc_8_wcdma {
     }
 }
 
-/// `crc-82-darc` (checksum, tier unverified).
+/// `crc-82-darc` (checksum, tier standard).
 pub mod crc_82_darc {
     /// Registry id.
     pub const ID: &str = "crc-82-darc";
@@ -18606,7 +18606,7 @@ pub mod crc8 {
     }
 }
 
-/// `cross-rsdp-128-balanced` (sign, tier unverified).
+/// `cross-rsdp-128-balanced` (sign, tier research).
 pub mod cross_rsdp_128_balanced {
     /// Registry id.
     pub const ID: &str = "cross-rsdp-128-balanced";
@@ -18637,7 +18637,7 @@ pub mod cross_rsdp_128_balanced {
     }
 }
 
-/// `cross-rsdp-128-fast` (sign, tier unverified).
+/// `cross-rsdp-128-fast` (sign, tier research).
 pub mod cross_rsdp_128_fast {
     /// Registry id.
     pub const ID: &str = "cross-rsdp-128-fast";
@@ -18668,7 +18668,7 @@ pub mod cross_rsdp_128_fast {
     }
 }
 
-/// `cross-rsdp-128-small` (sign, tier unverified).
+/// `cross-rsdp-128-small` (sign, tier research).
 pub mod cross_rsdp_128_small {
     /// Registry id.
     pub const ID: &str = "cross-rsdp-128-small";
@@ -18699,7 +18699,7 @@ pub mod cross_rsdp_128_small {
     }
 }
 
-/// `cross-rsdp-192-balanced` (sign, tier unverified).
+/// `cross-rsdp-192-balanced` (sign, tier research).
 pub mod cross_rsdp_192_balanced {
     /// Registry id.
     pub const ID: &str = "cross-rsdp-192-balanced";
@@ -18730,7 +18730,7 @@ pub mod cross_rsdp_192_balanced {
     }
 }
 
-/// `cross-rsdp-192-fast` (sign, tier unverified).
+/// `cross-rsdp-192-fast` (sign, tier research).
 pub mod cross_rsdp_192_fast {
     /// Registry id.
     pub const ID: &str = "cross-rsdp-192-fast";
@@ -18761,7 +18761,7 @@ pub mod cross_rsdp_192_fast {
     }
 }
 
-/// `cross-rsdp-192-small` (sign, tier unverified).
+/// `cross-rsdp-192-small` (sign, tier research).
 pub mod cross_rsdp_192_small {
     /// Registry id.
     pub const ID: &str = "cross-rsdp-192-small";
@@ -18792,7 +18792,7 @@ pub mod cross_rsdp_192_small {
     }
 }
 
-/// `cross-rsdp-256-balanced` (sign, tier unverified).
+/// `cross-rsdp-256-balanced` (sign, tier research).
 pub mod cross_rsdp_256_balanced {
     /// Registry id.
     pub const ID: &str = "cross-rsdp-256-balanced";
@@ -18823,7 +18823,7 @@ pub mod cross_rsdp_256_balanced {
     }
 }
 
-/// `cross-rsdp-256-fast` (sign, tier unverified).
+/// `cross-rsdp-256-fast` (sign, tier research).
 pub mod cross_rsdp_256_fast {
     /// Registry id.
     pub const ID: &str = "cross-rsdp-256-fast";
@@ -18854,7 +18854,7 @@ pub mod cross_rsdp_256_fast {
     }
 }
 
-/// `cross-rsdp-256-small` (sign, tier unverified).
+/// `cross-rsdp-256-small` (sign, tier research).
 pub mod cross_rsdp_256_small {
     /// Registry id.
     pub const ID: &str = "cross-rsdp-256-small";
@@ -18885,7 +18885,7 @@ pub mod cross_rsdp_256_small {
     }
 }
 
-/// `cross-rsdpg-128-balanced` (sign, tier unverified).
+/// `cross-rsdpg-128-balanced` (sign, tier research).
 pub mod cross_rsdpg_128_balanced {
     /// Registry id.
     pub const ID: &str = "cross-rsdpg-128-balanced";
@@ -18916,7 +18916,7 @@ pub mod cross_rsdpg_128_balanced {
     }
 }
 
-/// `cross-rsdpg-128-fast` (sign, tier unverified).
+/// `cross-rsdpg-128-fast` (sign, tier research).
 pub mod cross_rsdpg_128_fast {
     /// Registry id.
     pub const ID: &str = "cross-rsdpg-128-fast";
@@ -18947,7 +18947,7 @@ pub mod cross_rsdpg_128_fast {
     }
 }
 
-/// `cross-rsdpg-128-small` (sign, tier unverified).
+/// `cross-rsdpg-128-small` (sign, tier research).
 pub mod cross_rsdpg_128_small {
     /// Registry id.
     pub const ID: &str = "cross-rsdpg-128-small";
@@ -18978,7 +18978,7 @@ pub mod cross_rsdpg_128_small {
     }
 }
 
-/// `cross-rsdpg-192-balanced` (sign, tier unverified).
+/// `cross-rsdpg-192-balanced` (sign, tier research).
 pub mod cross_rsdpg_192_balanced {
     /// Registry id.
     pub const ID: &str = "cross-rsdpg-192-balanced";
@@ -19009,7 +19009,7 @@ pub mod cross_rsdpg_192_balanced {
     }
 }
 
-/// `cross-rsdpg-192-fast` (sign, tier unverified).
+/// `cross-rsdpg-192-fast` (sign, tier research).
 pub mod cross_rsdpg_192_fast {
     /// Registry id.
     pub const ID: &str = "cross-rsdpg-192-fast";
@@ -19040,7 +19040,7 @@ pub mod cross_rsdpg_192_fast {
     }
 }
 
-/// `cross-rsdpg-192-small` (sign, tier unverified).
+/// `cross-rsdpg-192-small` (sign, tier research).
 pub mod cross_rsdpg_192_small {
     /// Registry id.
     pub const ID: &str = "cross-rsdpg-192-small";
@@ -19071,7 +19071,7 @@ pub mod cross_rsdpg_192_small {
     }
 }
 
-/// `cross-rsdpg-256-balanced` (sign, tier unverified).
+/// `cross-rsdpg-256-balanced` (sign, tier research).
 pub mod cross_rsdpg_256_balanced {
     /// Registry id.
     pub const ID: &str = "cross-rsdpg-256-balanced";
@@ -19102,7 +19102,7 @@ pub mod cross_rsdpg_256_balanced {
     }
 }
 
-/// `cross-rsdpg-256-fast` (sign, tier unverified).
+/// `cross-rsdpg-256-fast` (sign, tier research).
 pub mod cross_rsdpg_256_fast {
     /// Registry id.
     pub const ID: &str = "cross-rsdpg-256-fast";
@@ -19133,7 +19133,7 @@ pub mod cross_rsdpg_256_fast {
     }
 }
 
-/// `cross-rsdpg-256-small` (sign, tier unverified).
+/// `cross-rsdpg-256-small` (sign, tier research).
 pub mod cross_rsdpg_256_small {
     /// Registry id.
     pub const ID: &str = "cross-rsdpg-256-small";
@@ -19164,7 +19164,7 @@ pub mod cross_rsdpg_256_small {
     }
 }
 
-/// `crunch-224-sha3r1` (hash, tier unverified).
+/// `crunch-224-sha3r1` (hash, tier research).
 pub mod crunch_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "crunch-224-sha3r1";
@@ -19179,7 +19179,7 @@ pub mod crunch_224_sha3r1 {
     }
 }
 
-/// `crunch-256-sha3r1` (hash, tier unverified).
+/// `crunch-256-sha3r1` (hash, tier research).
 pub mod crunch_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "crunch-256-sha3r1";
@@ -19194,7 +19194,7 @@ pub mod crunch_256_sha3r1 {
     }
 }
 
-/// `crunch-384-sha3r1` (hash, tier unverified).
+/// `crunch-384-sha3r1` (hash, tier research).
 pub mod crunch_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "crunch-384-sha3r1";
@@ -19209,7 +19209,7 @@ pub mod crunch_384_sha3r1 {
     }
 }
 
-/// `crunch-512-sha3r1` (hash, tier unverified).
+/// `crunch-512-sha3r1` (hash, tier research).
 pub mod crunch_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "crunch-512-sha3r1";
@@ -19224,7 +19224,7 @@ pub mod crunch_512_sha3r1 {
     }
 }
 
-/// `cryptmt` (streamcipher, tier unverified).
+/// `cryptmt` (streamcipher, tier research).
 pub mod cryptmt {
     /// Registry id.
     pub const ID: &str = "cryptmt";
@@ -19248,7 +19248,7 @@ pub mod cryptmt {
     }
 }
 
-/// `crypto-kx` (kex, tier unverified).
+/// `crypto-kx` (kex, tier research).
 pub mod crypto_kx {
     /// Registry id.
     pub const ID: &str = "crypto-kx";
@@ -19303,7 +19303,7 @@ pub mod crypto1 {
     }
 }
 
-/// `crypton` (blockcipher, tier unverified).
+/// `crypton` (blockcipher, tier research).
 pub mod crypton {
     /// Registry id.
     pub const ID: &str = "crypton";
@@ -19338,7 +19338,7 @@ pub mod crypton {
     }
 }
 
-/// `crypton-v1` (blockcipher, tier unverified).
+/// `crypton-v1` (blockcipher, tier research).
 pub mod crypton_v1 {
     /// Registry id.
     pub const ID: &str = "crypton-v1";
@@ -19531,7 +19531,7 @@ pub mod ctidh_512 {
     }
 }
 
-/// `ctr-drbg-aes256` (drbg, tier unverified).
+/// `ctr-drbg-aes256` (drbg, tier candidate).
 pub mod ctr_drbg_aes256 {
     /// Registry id.
     pub const ID: &str = "ctr-drbg-aes256";
@@ -19555,7 +19555,7 @@ pub mod cubehash {
     }
 }
 
-/// `cubehash-224-sha3r2` (hash, tier unverified).
+/// `cubehash-224-sha3r2` (hash, tier research).
 pub mod cubehash_224_sha3r2 {
     /// Registry id.
     pub const ID: &str = "cubehash-224-sha3r2";
@@ -19570,7 +19570,7 @@ pub mod cubehash_224_sha3r2 {
     }
 }
 
-/// `cubehash-256-sha3r2` (hash, tier unverified).
+/// `cubehash-256-sha3r2` (hash, tier research).
 pub mod cubehash_256_sha3r2 {
     /// Registry id.
     pub const ID: &str = "cubehash-256-sha3r2";
@@ -19585,7 +19585,7 @@ pub mod cubehash_256_sha3r2 {
     }
 }
 
-/// `cubehash-384-sha3r2` (hash, tier unverified).
+/// `cubehash-384-sha3r2` (hash, tier research).
 pub mod cubehash_384_sha3r2 {
     /// Registry id.
     pub const ID: &str = "cubehash-384-sha3r2";
@@ -19600,7 +19600,7 @@ pub mod cubehash_384_sha3r2 {
     }
 }
 
-/// `cubehash-512-sha3r2` (hash, tier unverified).
+/// `cubehash-512-sha3r2` (hash, tier research).
 pub mod cubehash_512_sha3r2 {
     /// Registry id.
     pub const ID: &str = "cubehash-512-sha3r2";
@@ -19615,7 +19615,7 @@ pub mod cubehash_512_sha3r2 {
     }
 }
 
-/// `cubehash161` (hash, tier unverified).
+/// `cubehash161` (hash, tier research).
 pub mod cubehash161 {
     /// Registry id.
     pub const ID: &str = "cubehash161";
@@ -19630,7 +19630,7 @@ pub mod cubehash161 {
     }
 }
 
-/// `cubehash1616` (hash, tier unverified).
+/// `cubehash1616` (hash, tier research).
 pub mod cubehash1616 {
     /// Registry id.
     pub const ID: &str = "cubehash1616";
@@ -19645,7 +19645,7 @@ pub mod cubehash1616 {
     }
 }
 
-/// `cubehash162` (hash, tier unverified).
+/// `cubehash162` (hash, tier research).
 pub mod cubehash162 {
     /// Registry id.
     pub const ID: &str = "cubehash162";
@@ -19660,7 +19660,7 @@ pub mod cubehash162 {
     }
 }
 
-/// `cubehash1632` (hash, tier unverified).
+/// `cubehash1632` (hash, tier research).
 pub mod cubehash1632 {
     /// Registry id.
     pub const ID: &str = "cubehash1632";
@@ -19675,7 +19675,7 @@ pub mod cubehash1632 {
     }
 }
 
-/// `cubehash164` (hash, tier unverified).
+/// `cubehash164` (hash, tier research).
 pub mod cubehash164 {
     /// Registry id.
     pub const ID: &str = "cubehash164";
@@ -19690,7 +19690,7 @@ pub mod cubehash164 {
     }
 }
 
-/// `cubehash168` (hash, tier unverified).
+/// `cubehash168` (hash, tier research).
 pub mod cubehash168 {
     /// Registry id.
     pub const ID: &str = "cubehash168";
@@ -19705,7 +19705,7 @@ pub mod cubehash168 {
     }
 }
 
-/// `cubehash512` (hash, tier unverified).
+/// `cubehash512` (hash, tier research).
 pub mod cubehash512 {
     /// Registry id.
     pub const ID: &str = "cubehash512";
@@ -19720,7 +19720,7 @@ pub mod cubehash512 {
     }
 }
 
-/// `cubehash81` (hash, tier unverified).
+/// `cubehash81` (hash, tier research).
 pub mod cubehash81 {
     /// Registry id.
     pub const ID: &str = "cubehash81";
@@ -19735,7 +19735,7 @@ pub mod cubehash81 {
     }
 }
 
-/// `cubehash816` (hash, tier unverified).
+/// `cubehash816` (hash, tier research).
 pub mod cubehash816 {
     /// Registry id.
     pub const ID: &str = "cubehash816";
@@ -19750,7 +19750,7 @@ pub mod cubehash816 {
     }
 }
 
-/// `cubehash82` (hash, tier unverified).
+/// `cubehash82` (hash, tier research).
 pub mod cubehash82 {
     /// Registry id.
     pub const ID: &str = "cubehash82";
@@ -19765,7 +19765,7 @@ pub mod cubehash82 {
     }
 }
 
-/// `cubehash832` (hash, tier unverified).
+/// `cubehash832` (hash, tier research).
 pub mod cubehash832 {
     /// Registry id.
     pub const ID: &str = "cubehash832";
@@ -19780,7 +19780,7 @@ pub mod cubehash832 {
     }
 }
 
-/// `cubehash84` (hash, tier unverified).
+/// `cubehash84` (hash, tier research).
 pub mod cubehash84 {
     /// Registry id.
     pub const ID: &str = "cubehash84";
@@ -19795,7 +19795,7 @@ pub mod cubehash84 {
     }
 }
 
-/// `cubehash88` (hash, tier unverified).
+/// `cubehash88` (hash, tier research).
 pub mod cubehash88 {
     /// Registry id.
     pub const ID: &str = "cubehash88";
@@ -19810,7 +19810,7 @@ pub mod cubehash88 {
     }
 }
 
-/// `cwc-aes` (aead, tier unverified).
+/// `cwc-aes` (aead, tier research).
 pub mod cwc_aes {
     /// Registry id.
     pub const ID: &str = "cwc-aes";
@@ -19867,7 +19867,7 @@ pub mod cwc_aes {
     }
 }
 
-/// `dags3` (kem, tier unverified).
+/// `dags3` (kem, tier broken).
 pub mod dags3 {
     /// Registry id.
     pub const ID: &str = "dags3";
@@ -19908,7 +19908,7 @@ pub mod dags3 {
     }
 }
 
-/// `dags5` (kem, tier unverified).
+/// `dags5` (kem, tier broken).
 pub mod dags5 {
     /// Registry id.
     pub const ID: &str = "dags5";
@@ -19949,7 +19949,7 @@ pub mod dags5 {
     }
 }
 
-/// `damm` (checksum, tier unverified).
+/// `damm` (checksum, tier standard).
 pub mod damm {
     /// Registry id.
     pub const ID: &str = "damm";
@@ -19964,7 +19964,7 @@ pub mod damm {
     }
 }
 
-/// `dch-224-sha3r1` (hash, tier unverified).
+/// `dch-224-sha3r1` (hash, tier research).
 pub mod dch_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "dch-224-sha3r1";
@@ -19979,7 +19979,7 @@ pub mod dch_224_sha3r1 {
     }
 }
 
-/// `dch-256-sha3r1` (hash, tier unverified).
+/// `dch-256-sha3r1` (hash, tier research).
 pub mod dch_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "dch-256-sha3r1";
@@ -19994,7 +19994,7 @@ pub mod dch_256_sha3r1 {
     }
 }
 
-/// `dch-384-sha3r1` (hash, tier unverified).
+/// `dch-384-sha3r1` (hash, tier research).
 pub mod dch_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "dch-384-sha3r1";
@@ -20009,7 +20009,7 @@ pub mod dch_384_sha3r1 {
     }
 }
 
-/// `dch-512-sha3r1` (hash, tier unverified).
+/// `dch-512-sha3r1` (hash, tier research).
 pub mod dch_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "dch-512-sha3r1";
@@ -20024,7 +20024,7 @@ pub mod dch_512_sha3r1 {
     }
 }
 
-/// `deal` (blockcipher, tier unverified).
+/// `deal` (blockcipher, tier research).
 pub mod deal {
     /// Registry id.
     pub const ID: &str = "deal";
@@ -20059,7 +20059,7 @@ pub mod deal {
     }
 }
 
-/// `decim-128` (streamcipher, tier unverified).
+/// `decim-128` (streamcipher, tier research).
 pub mod decim_128 {
     /// Registry id.
     pub const ID: &str = "decim-128";
@@ -20107,7 +20107,7 @@ pub mod decim_v1 {
     }
 }
 
-/// `decim-v2` (streamcipher, tier unverified).
+/// `decim-v2` (streamcipher, tier research).
 pub mod decim_v2 {
     /// Registry id.
     pub const ID: &str = "decim-v2";
@@ -20183,7 +20183,7 @@ pub mod dect_dsc {
     }
 }
 
-/// `deoxys-ii` (aead, tier unverified).
+/// `deoxys-ii` (aead, tier research).
 #[cfg(feature = "copyleft")]
 pub mod deoxys_ii {
     /// Registry id.
@@ -20241,7 +20241,7 @@ pub mod deoxys_ii {
     }
 }
 
-/// `deoxyseq128128v1` (aead, tier unverified).
+/// `deoxyseq128128v1` (aead, tier research).
 pub mod deoxyseq128128v1 {
     /// Registry id.
     pub const ID: &str = "deoxyseq128128v1";
@@ -20298,7 +20298,7 @@ pub mod deoxyseq128128v1 {
     }
 }
 
-/// `deoxyseq128128v13` (aead, tier unverified).
+/// `deoxyseq128128v13` (aead, tier research).
 pub mod deoxyseq128128v13 {
     /// Registry id.
     pub const ID: &str = "deoxyseq128128v13";
@@ -20355,7 +20355,7 @@ pub mod deoxyseq128128v13 {
     }
 }
 
-/// `deoxyseq256128v1` (aead, tier unverified).
+/// `deoxyseq256128v1` (aead, tier research).
 pub mod deoxyseq256128v1 {
     /// Registry id.
     pub const ID: &str = "deoxyseq256128v1";
@@ -20412,7 +20412,7 @@ pub mod deoxyseq256128v1 {
     }
 }
 
-/// `deoxyseq256128v13` (aead, tier unverified).
+/// `deoxyseq256128v13` (aead, tier research).
 pub mod deoxyseq256128v13 {
     /// Registry id.
     pub const ID: &str = "deoxyseq256128v13";
@@ -20469,7 +20469,7 @@ pub mod deoxyseq256128v13 {
     }
 }
 
-/// `deoxysi128v141` (aead, tier unverified).
+/// `deoxysi128v141` (aead, tier research).
 pub mod deoxysi128v141 {
     /// Registry id.
     pub const ID: &str = "deoxysi128v141";
@@ -20526,7 +20526,7 @@ pub mod deoxysi128v141 {
     }
 }
 
-/// `deoxysi256v141` (aead, tier unverified).
+/// `deoxysi256v141` (aead, tier research).
 pub mod deoxysi256v141 {
     /// Registry id.
     pub const ID: &str = "deoxysi256v141";
@@ -20583,7 +20583,7 @@ pub mod deoxysi256v141 {
     }
 }
 
-/// `deoxysii128v141` (aead, tier unverified).
+/// `deoxysii128v141` (aead, tier research).
 pub mod deoxysii128v141 {
     /// Registry id.
     pub const ID: &str = "deoxysii128v141";
@@ -20640,7 +20640,7 @@ pub mod deoxysii128v141 {
     }
 }
 
-/// `deoxysii256v141` (aead, tier unverified).
+/// `deoxysii256v141` (aead, tier research).
 pub mod deoxysii256v141 {
     /// Registry id.
     pub const ID: &str = "deoxysii256v141";
@@ -20697,7 +20697,7 @@ pub mod deoxysii256v141 {
     }
 }
 
-/// `deoxysneq128128v1` (aead, tier unverified).
+/// `deoxysneq128128v1` (aead, tier research).
 pub mod deoxysneq128128v1 {
     /// Registry id.
     pub const ID: &str = "deoxysneq128128v1";
@@ -20754,7 +20754,7 @@ pub mod deoxysneq128128v1 {
     }
 }
 
-/// `deoxysneq128128v13` (aead, tier unverified).
+/// `deoxysneq128128v13` (aead, tier research).
 pub mod deoxysneq128128v13 {
     /// Registry id.
     pub const ID: &str = "deoxysneq128128v13";
@@ -20811,7 +20811,7 @@ pub mod deoxysneq128128v13 {
     }
 }
 
-/// `deoxysneq256128v1` (aead, tier unverified).
+/// `deoxysneq256128v1` (aead, tier research).
 pub mod deoxysneq256128v1 {
     /// Registry id.
     pub const ID: &str = "deoxysneq256128v1";
@@ -20868,7 +20868,7 @@ pub mod deoxysneq256128v1 {
     }
 }
 
-/// `deoxysneq256128v13` (aead, tier unverified).
+/// `deoxysneq256128v13` (aead, tier research).
 pub mod deoxysneq256128v13 {
     /// Registry id.
     pub const ID: &str = "deoxysneq256128v13";
@@ -21079,7 +21079,7 @@ pub mod desx {
     }
 }
 
-/// `dfc` (blockcipher, tier unverified).
+/// `dfc` (blockcipher, tier research).
 pub mod dfc {
     /// Registry id.
     pub const ID: &str = "dfc";
@@ -21114,7 +21114,7 @@ pub mod dfc {
     }
 }
 
-/// `dh-ffdhe2048` (kex, tier unverified).
+/// `dh-ffdhe2048` (kex, tier candidate).
 pub mod dh_ffdhe2048 {
     /// Registry id.
     pub const ID: &str = "dh-ffdhe2048";
@@ -21144,7 +21144,7 @@ pub mod dh_ffdhe2048 {
     }
 }
 
-/// `dh-ffdhe3072` (kex, tier unverified).
+/// `dh-ffdhe3072` (kex, tier candidate).
 pub mod dh_ffdhe3072 {
     /// Registry id.
     pub const ID: &str = "dh-ffdhe3072";
@@ -21174,7 +21174,7 @@ pub mod dh_ffdhe3072 {
     }
 }
 
-/// `dh-ffdhe4096` (kex, tier unverified).
+/// `dh-ffdhe4096` (kex, tier candidate).
 pub mod dh_ffdhe4096 {
     /// Registry id.
     pub const ID: &str = "dh-ffdhe4096";
@@ -21204,7 +21204,7 @@ pub mod dh_ffdhe4096 {
     }
 }
 
-/// `dh-ffdhe6144` (kex, tier unverified).
+/// `dh-ffdhe6144` (kex, tier candidate).
 pub mod dh_ffdhe6144 {
     /// Registry id.
     pub const ID: &str = "dh-ffdhe6144";
@@ -21234,7 +21234,7 @@ pub mod dh_ffdhe6144 {
     }
 }
 
-/// `dh-ffdhe8192` (kex, tier unverified).
+/// `dh-ffdhe8192` (kex, tier candidate).
 pub mod dh_ffdhe8192 {
     /// Registry id.
     pub const ID: &str = "dh-ffdhe8192";
@@ -21264,7 +21264,7 @@ pub mod dh_ffdhe8192 {
     }
 }
 
-/// `dh-modp1024` (kex, tier unverified).
+/// `dh-modp1024` (kex, tier legacy).
 pub mod dh_modp1024 {
     /// Registry id.
     pub const ID: &str = "dh-modp1024";
@@ -21294,7 +21294,7 @@ pub mod dh_modp1024 {
     }
 }
 
-/// `dh-modp1536` (kex, tier unverified).
+/// `dh-modp1536` (kex, tier legacy).
 pub mod dh_modp1536 {
     /// Registry id.
     pub const ID: &str = "dh-modp1536";
@@ -21324,7 +21324,7 @@ pub mod dh_modp1536 {
     }
 }
 
-/// `dh-modp2048` (kex, tier unverified).
+/// `dh-modp2048` (kex, tier candidate).
 pub mod dh_modp2048 {
     /// Registry id.
     pub const ID: &str = "dh-modp2048";
@@ -21354,7 +21354,7 @@ pub mod dh_modp2048 {
     }
 }
 
-/// `dh-modp3072` (kex, tier unverified).
+/// `dh-modp3072` (kex, tier candidate).
 pub mod dh_modp3072 {
     /// Registry id.
     pub const ID: &str = "dh-modp3072";
@@ -21384,7 +21384,7 @@ pub mod dh_modp3072 {
     }
 }
 
-/// `dh-modp4096` (kex, tier unverified).
+/// `dh-modp4096` (kex, tier candidate).
 pub mod dh_modp4096 {
     /// Registry id.
     pub const ID: &str = "dh-modp4096";
@@ -21414,7 +21414,7 @@ pub mod dh_modp4096 {
     }
 }
 
-/// `dh-modp6144` (kex, tier unverified).
+/// `dh-modp6144` (kex, tier candidate).
 pub mod dh_modp6144 {
     /// Registry id.
     pub const ID: &str = "dh-modp6144";
@@ -21444,7 +21444,7 @@ pub mod dh_modp6144 {
     }
 }
 
-/// `dh-modp8192` (kex, tier unverified).
+/// `dh-modp8192` (kex, tier candidate).
 pub mod dh_modp8192 {
     /// Registry id.
     pub const ID: &str = "dh-modp8192";
@@ -21474,7 +21474,7 @@ pub mod dh_modp8192 {
     }
 }
 
-/// `dicing` (streamcipher, tier unverified).
+/// `dicing` (streamcipher, tier research).
 pub mod dicing {
     /// Registry id.
     pub const ID: &str = "dicing";
@@ -21498,7 +21498,7 @@ pub mod dicing {
     }
 }
 
-/// `dilithium-medium-r1` (sign, tier unverified).
+/// `dilithium-medium-r1` (sign, tier research).
 pub mod dilithium_medium_r1 {
     /// Registry id.
     pub const ID: &str = "dilithium-medium-r1";
@@ -21529,7 +21529,7 @@ pub mod dilithium_medium_r1 {
     }
 }
 
-/// `dilithium-recommended-r1` (sign, tier unverified).
+/// `dilithium-recommended-r1` (sign, tier research).
 pub mod dilithium_recommended_r1 {
     /// Registry id.
     pub const ID: &str = "dilithium-recommended-r1";
@@ -21560,7 +21560,7 @@ pub mod dilithium_recommended_r1 {
     }
 }
 
-/// `dilithium-very-high-r1` (sign, tier unverified).
+/// `dilithium-very-high-r1` (sign, tier research).
 pub mod dilithium_very_high_r1 {
     /// Registry id.
     pub const ID: &str = "dilithium-very-high-r1";
@@ -21591,7 +21591,7 @@ pub mod dilithium_very_high_r1 {
     }
 }
 
-/// `dilithium-weak-r1` (sign, tier unverified).
+/// `dilithium-weak-r1` (sign, tier research).
 pub mod dilithium_weak_r1 {
     /// Registry id.
     pub const ID: &str = "dilithium-weak-r1";
@@ -21622,7 +21622,7 @@ pub mod dilithium_weak_r1 {
     }
 }
 
-/// `dilithium1-aes-r2` (sign, tier unverified).
+/// `dilithium1-aes-r2` (sign, tier research).
 pub mod dilithium1_aes_r2 {
     /// Registry id.
     pub const ID: &str = "dilithium1-aes-r2";
@@ -21653,7 +21653,7 @@ pub mod dilithium1_aes_r2 {
     }
 }
 
-/// `dilithium1-r2` (sign, tier unverified).
+/// `dilithium1-r2` (sign, tier research).
 pub mod dilithium1_r2 {
     /// Registry id.
     pub const ID: &str = "dilithium1-r2";
@@ -21684,7 +21684,7 @@ pub mod dilithium1_r2 {
     }
 }
 
-/// `dilithium2` (sign, tier unverified).
+/// `dilithium2` (sign, tier research).
 pub mod dilithium2 {
     /// Registry id.
     pub const ID: &str = "dilithium2";
@@ -21715,7 +21715,7 @@ pub mod dilithium2 {
     }
 }
 
-/// `dilithium2-aes-r-r3` (sign, tier unverified).
+/// `dilithium2-aes-r-r3` (sign, tier research).
 pub mod dilithium2_aes_r_r3 {
     /// Registry id.
     pub const ID: &str = "dilithium2-aes-r-r3";
@@ -21746,7 +21746,7 @@ pub mod dilithium2_aes_r_r3 {
     }
 }
 
-/// `dilithium2-aes-r2` (sign, tier unverified).
+/// `dilithium2-aes-r2` (sign, tier research).
 pub mod dilithium2_aes_r2 {
     /// Registry id.
     pub const ID: &str = "dilithium2-aes-r2";
@@ -21777,7 +21777,7 @@ pub mod dilithium2_aes_r2 {
     }
 }
 
-/// `dilithium2-aes-r3` (sign, tier unverified).
+/// `dilithium2-aes-r3` (sign, tier research).
 pub mod dilithium2_aes_r3 {
     /// Registry id.
     pub const ID: &str = "dilithium2-aes-r3";
@@ -21808,7 +21808,7 @@ pub mod dilithium2_aes_r3 {
     }
 }
 
-/// `dilithium2-r-r3` (sign, tier unverified).
+/// `dilithium2-r-r3` (sign, tier research).
 pub mod dilithium2_r_r3 {
     /// Registry id.
     pub const ID: &str = "dilithium2-r-r3";
@@ -21839,7 +21839,7 @@ pub mod dilithium2_r_r3 {
     }
 }
 
-/// `dilithium2-r2` (sign, tier unverified).
+/// `dilithium2-r2` (sign, tier research).
 pub mod dilithium2_r2 {
     /// Registry id.
     pub const ID: &str = "dilithium2-r2";
@@ -21870,7 +21870,7 @@ pub mod dilithium2_r2 {
     }
 }
 
-/// `dilithium2-r3` (sign, tier unverified).
+/// `dilithium2-r3` (sign, tier research).
 pub mod dilithium2_r3 {
     /// Registry id.
     pub const ID: &str = "dilithium2-r3";
@@ -21901,7 +21901,7 @@ pub mod dilithium2_r3 {
     }
 }
 
-/// `dilithium2aes` (sign, tier unverified).
+/// `dilithium2aes` (sign, tier research).
 pub mod dilithium2aes {
     /// Registry id.
     pub const ID: &str = "dilithium2aes";
@@ -21932,7 +21932,7 @@ pub mod dilithium2aes {
     }
 }
 
-/// `dilithium3` (sign, tier unverified).
+/// `dilithium3` (sign, tier research).
 pub mod dilithium3 {
     /// Registry id.
     pub const ID: &str = "dilithium3";
@@ -21963,7 +21963,7 @@ pub mod dilithium3 {
     }
 }
 
-/// `dilithium3-aes-r-r3` (sign, tier unverified).
+/// `dilithium3-aes-r-r3` (sign, tier research).
 pub mod dilithium3_aes_r_r3 {
     /// Registry id.
     pub const ID: &str = "dilithium3-aes-r-r3";
@@ -21994,7 +21994,7 @@ pub mod dilithium3_aes_r_r3 {
     }
 }
 
-/// `dilithium3-aes-r2` (sign, tier unverified).
+/// `dilithium3-aes-r2` (sign, tier research).
 pub mod dilithium3_aes_r2 {
     /// Registry id.
     pub const ID: &str = "dilithium3-aes-r2";
@@ -22025,7 +22025,7 @@ pub mod dilithium3_aes_r2 {
     }
 }
 
-/// `dilithium3-aes-r3` (sign, tier unverified).
+/// `dilithium3-aes-r3` (sign, tier research).
 pub mod dilithium3_aes_r3 {
     /// Registry id.
     pub const ID: &str = "dilithium3-aes-r3";
@@ -22056,7 +22056,7 @@ pub mod dilithium3_aes_r3 {
     }
 }
 
-/// `dilithium3-r-r3` (sign, tier unverified).
+/// `dilithium3-r-r3` (sign, tier research).
 pub mod dilithium3_r_r3 {
     /// Registry id.
     pub const ID: &str = "dilithium3-r-r3";
@@ -22087,7 +22087,7 @@ pub mod dilithium3_r_r3 {
     }
 }
 
-/// `dilithium3-r2` (sign, tier unverified).
+/// `dilithium3-r2` (sign, tier research).
 pub mod dilithium3_r2 {
     /// Registry id.
     pub const ID: &str = "dilithium3-r2";
@@ -22118,7 +22118,7 @@ pub mod dilithium3_r2 {
     }
 }
 
-/// `dilithium3-r3` (sign, tier unverified).
+/// `dilithium3-r3` (sign, tier research).
 pub mod dilithium3_r3 {
     /// Registry id.
     pub const ID: &str = "dilithium3-r3";
@@ -22149,7 +22149,7 @@ pub mod dilithium3_r3 {
     }
 }
 
-/// `dilithium3aes` (sign, tier unverified).
+/// `dilithium3aes` (sign, tier research).
 pub mod dilithium3aes {
     /// Registry id.
     pub const ID: &str = "dilithium3aes";
@@ -22180,7 +22180,7 @@ pub mod dilithium3aes {
     }
 }
 
-/// `dilithium4-aes-r2` (sign, tier unverified).
+/// `dilithium4-aes-r2` (sign, tier research).
 pub mod dilithium4_aes_r2 {
     /// Registry id.
     pub const ID: &str = "dilithium4-aes-r2";
@@ -22211,7 +22211,7 @@ pub mod dilithium4_aes_r2 {
     }
 }
 
-/// `dilithium4-r2` (sign, tier unverified).
+/// `dilithium4-r2` (sign, tier research).
 pub mod dilithium4_r2 {
     /// Registry id.
     pub const ID: &str = "dilithium4-r2";
@@ -22242,7 +22242,7 @@ pub mod dilithium4_r2 {
     }
 }
 
-/// `dilithium5` (sign, tier unverified).
+/// `dilithium5` (sign, tier research).
 pub mod dilithium5 {
     /// Registry id.
     pub const ID: &str = "dilithium5";
@@ -22273,7 +22273,7 @@ pub mod dilithium5 {
     }
 }
 
-/// `dilithium5-aes-r-r3` (sign, tier unverified).
+/// `dilithium5-aes-r-r3` (sign, tier research).
 pub mod dilithium5_aes_r_r3 {
     /// Registry id.
     pub const ID: &str = "dilithium5-aes-r-r3";
@@ -22304,7 +22304,7 @@ pub mod dilithium5_aes_r_r3 {
     }
 }
 
-/// `dilithium5-aes-r3` (sign, tier unverified).
+/// `dilithium5-aes-r3` (sign, tier research).
 pub mod dilithium5_aes_r3 {
     /// Registry id.
     pub const ID: &str = "dilithium5-aes-r3";
@@ -22335,7 +22335,7 @@ pub mod dilithium5_aes_r3 {
     }
 }
 
-/// `dilithium5-r-r3` (sign, tier unverified).
+/// `dilithium5-r-r3` (sign, tier research).
 pub mod dilithium5_r_r3 {
     /// Registry id.
     pub const ID: &str = "dilithium5-r-r3";
@@ -22366,7 +22366,7 @@ pub mod dilithium5_r_r3 {
     }
 }
 
-/// `dilithium5-r3` (sign, tier unverified).
+/// `dilithium5-r3` (sign, tier research).
 pub mod dilithium5_r3 {
     /// Registry id.
     pub const ID: &str = "dilithium5-r3";
@@ -22397,7 +22397,7 @@ pub mod dilithium5_r3 {
     }
 }
 
-/// `dilithium5aes` (sign, tier unverified).
+/// `dilithium5aes` (sign, tier research).
 pub mod dilithium5aes {
     /// Registry id.
     pub const ID: &str = "dilithium5aes";
@@ -22551,7 +22551,7 @@ pub mod dmac_aes_128 {
     }
 }
 
-/// `dme-3rnds-8vars-32bits-sign-r1` (sign, tier unverified).
+/// `dme-3rnds-8vars-32bits-sign-r1` (sign, tier broken).
 pub mod dme_3rnds_8vars_32bits_sign_r1 {
     /// Registry id.
     pub const ID: &str = "dme-3rnds-8vars-32bits-sign-r1";
@@ -22582,7 +22582,7 @@ pub mod dme_3rnds_8vars_32bits_sign_r1 {
     }
 }
 
-/// `dme-3rnds-8vars-48bits-sign-r1` (sign, tier unverified).
+/// `dme-3rnds-8vars-48bits-sign-r1` (sign, tier broken).
 pub mod dme_3rnds_8vars_48bits_sign_r1 {
     /// Registry id.
     pub const ID: &str = "dme-3rnds-8vars-48bits-sign-r1";
@@ -22613,7 +22613,7 @@ pub mod dme_3rnds_8vars_48bits_sign_r1 {
     }
 }
 
-/// `dme-sign` (sign, tier unverified).
+/// `dme-sign` (sign, tier broken).
 pub mod dme_sign {
     /// Registry id.
     pub const ID: &str = "dme-sign";
@@ -22644,7 +22644,7 @@ pub mod dme_sign {
     }
 }
 
-/// `dragon` (streamcipher, tier unverified).
+/// `dragon` (streamcipher, tier research).
 pub mod dragon {
     /// Registry id.
     pub const ID: &str = "dragon";
@@ -22668,7 +22668,7 @@ pub mod dragon {
     }
 }
 
-/// `dragon-128` (streamcipher, tier unverified).
+/// `dragon-128` (streamcipher, tier research).
 pub mod dragon_128 {
     /// Registry id.
     pub const ID: &str = "dragon-128";
@@ -22692,7 +22692,7 @@ pub mod dragon_128 {
     }
 }
 
-/// `drs-r1` (sign, tier unverified).
+/// `drs-r1` (sign, tier broken).
 pub mod drs_r1 {
     /// Registry id.
     pub const ID: &str = "drs-r1";
@@ -22780,7 +22780,7 @@ pub mod drygascon {
     }
 }
 
-/// `drygascon-128-hash` (hash, tier unverified).
+/// `drygascon-128-hash` (hash, tier research).
 pub mod drygascon_128_hash {
     /// Registry id.
     pub const ID: &str = "drygascon-128-hash";
@@ -22795,7 +22795,7 @@ pub mod drygascon_128_hash {
     }
 }
 
-/// `drygascon-128-k32` (aead, tier unverified).
+/// `drygascon-128-k32` (aead, tier research).
 pub mod drygascon_128_k32 {
     /// Registry id.
     pub const ID: &str = "drygascon-128-k32";
@@ -22852,7 +22852,7 @@ pub mod drygascon_128_k32 {
     }
 }
 
-/// `drygascon-128-k56` (aead, tier unverified).
+/// `drygascon-128-k56` (aead, tier research).
 pub mod drygascon_128_k56 {
     /// Registry id.
     pub const ID: &str = "drygascon-128-k56";
@@ -22966,7 +22966,7 @@ pub mod drygascon_256 {
     }
 }
 
-/// `drygascon-256-hash` (hash, tier unverified).
+/// `drygascon-256-hash` (hash, tier research).
 pub mod drygascon_256_hash {
     /// Registry id.
     pub const ID: &str = "drygascon-256-hash";
@@ -22981,7 +22981,7 @@ pub mod drygascon_256_hash {
     }
 }
 
-/// `drygascon128` (hash, tier unverified).
+/// `drygascon128` (hash, tier research).
 pub mod drygascon128 {
     /// Registry id.
     pub const ID: &str = "drygascon128";
@@ -22996,7 +22996,7 @@ pub mod drygascon128 {
     }
 }
 
-/// `drygascon128-aead` (aead, tier unverified).
+/// `drygascon128-aead` (aead, tier research).
 pub mod drygascon128_aead {
     /// Registry id.
     pub const ID: &str = "drygascon128-aead";
@@ -23053,7 +23053,7 @@ pub mod drygascon128_aead {
     }
 }
 
-/// `drygascon128-aead-lwc1` (aead, tier unverified).
+/// `drygascon128-aead-lwc1` (aead, tier research).
 pub mod drygascon128_aead_lwc1 {
     /// Registry id.
     pub const ID: &str = "drygascon128-aead-lwc1";
@@ -23110,7 +23110,7 @@ pub mod drygascon128_aead_lwc1 {
     }
 }
 
-/// `drygascon128k16` (aead, tier unverified).
+/// `drygascon128k16` (aead, tier research).
 pub mod drygascon128k16 {
     /// Registry id.
     pub const ID: &str = "drygascon128k16";
@@ -23167,7 +23167,7 @@ pub mod drygascon128k16 {
     }
 }
 
-/// `drygascon256` (hash, tier unverified).
+/// `drygascon256` (hash, tier research).
 pub mod drygascon256 {
     /// Registry id.
     pub const ID: &str = "drygascon256";
@@ -23182,7 +23182,7 @@ pub mod drygascon256 {
     }
 }
 
-/// `drygascon256-lwc1` (hash, tier unverified).
+/// `drygascon256-lwc1` (hash, tier research).
 pub mod drygascon256_lwc1 {
     /// Registry id.
     pub const ID: &str = "drygascon256-lwc1";
@@ -23197,7 +23197,7 @@ pub mod drygascon256_lwc1 {
     }
 }
 
-/// `drygascon256k32` (aead, tier unverified).
+/// `drygascon256k32` (aead, tier research).
 pub mod drygascon256k32 {
     /// Registry id.
     pub const ID: &str = "drygascon256k32";
@@ -23316,7 +23316,7 @@ pub mod dsa_rfc6979_2048_256_sha256 {
     }
 }
 
-/// `dstu4145-m163-pb-test` (sign, tier unverified).
+/// `dstu4145-m163-pb-test` (sign, tier research).
 pub mod dstu4145_m163_pb_test {
     /// Registry id.
     pub const ID: &str = "dstu4145-m163-pb-test";
@@ -23347,7 +23347,7 @@ pub mod dstu4145_m163_pb_test {
     }
 }
 
-/// `dynamicsha-384-sha3r1` (hash, tier unverified).
+/// `dynamicsha-384-sha3r1` (hash, tier research).
 pub mod dynamicsha_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "dynamicsha-384-sha3r1";
@@ -23362,7 +23362,7 @@ pub mod dynamicsha_384_sha3r1 {
     }
 }
 
-/// `dynamicsha-512-sha3r1` (hash, tier unverified).
+/// `dynamicsha-512-sha3r1` (hash, tier research).
 pub mod dynamicsha_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "dynamicsha-512-sha3r1";
@@ -23377,7 +23377,7 @@ pub mod dynamicsha_512_sha3r1 {
     }
 }
 
-/// `dynamicsha2-384-sha3r1` (hash, tier unverified).
+/// `dynamicsha2-384-sha3r1` (hash, tier research).
 pub mod dynamicsha2_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "dynamicsha2-384-sha3r1";
@@ -23392,7 +23392,7 @@ pub mod dynamicsha2_384_sha3r1 {
     }
 }
 
-/// `dynamicsha2-512-sha3r1` (hash, tier unverified).
+/// `dynamicsha2-512-sha3r1` (hash, tier research).
 pub mod dynamicsha2_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "dynamicsha2-512-sha3r1";
@@ -23407,7 +23407,7 @@ pub mod dynamicsha2_512_sha3r1 {
     }
 }
 
-/// `e2` (blockcipher, tier unverified).
+/// `e2` (blockcipher, tier research).
 pub mod e2 {
     /// Registry id.
     pub const ID: &str = "e2";
@@ -23442,7 +23442,7 @@ pub mod e2 {
     }
 }
 
-/// `eaglesign3-r1` (sign, tier unverified).
+/// `eaglesign3-r1` (sign, tier broken).
 pub mod eaglesign3_r1 {
     /// Registry id.
     pub const ID: &str = "eaglesign3-r1";
@@ -23473,7 +23473,7 @@ pub mod eaglesign3_r1 {
     }
 }
 
-/// `eaglesign5-r1` (sign, tier unverified).
+/// `eaglesign5-r1` (sign, tier broken).
 pub mod eaglesign5_r1 {
     /// Registry id.
     pub const ID: &str = "eaglesign5-r1";
@@ -23504,7 +23504,7 @@ pub mod eaglesign5_r1 {
     }
 }
 
-/// `earworm-phc` (pwhash, tier unverified).
+/// `earworm-phc` (pwhash, tier research).
 pub mod earworm_phc {
     /// Registry id.
     pub const ID: &str = "earworm-phc";
@@ -23554,7 +23554,7 @@ pub mod earworm_phc {
     }
 }
 
-/// `eccsi` (sign, tier unverified).
+/// `eccsi` (sign, tier candidate).
 #[cfg(feature = "copyleft")]
 pub mod eccsi {
     /// Registry id.
@@ -23586,7 +23586,7 @@ pub mod eccsi {
     }
 }
 
-/// `ecdh-bign-curve256v1` (kex, tier unverified).
+/// `ecdh-bign-curve256v1` (kex, tier candidate).
 pub mod ecdh_bign_curve256v1 {
     /// Registry id.
     pub const ID: &str = "ecdh-bign-curve256v1";
@@ -23616,7 +23616,7 @@ pub mod ecdh_bign_curve256v1 {
     }
 }
 
-/// `ecdh-bign-curve384v1` (kex, tier unverified).
+/// `ecdh-bign-curve384v1` (kex, tier candidate).
 pub mod ecdh_bign_curve384v1 {
     /// Registry id.
     pub const ID: &str = "ecdh-bign-curve384v1";
@@ -23646,7 +23646,7 @@ pub mod ecdh_bign_curve384v1 {
     }
 }
 
-/// `ecdh-bign-curve512v1` (kex, tier unverified).
+/// `ecdh-bign-curve512v1` (kex, tier candidate).
 pub mod ecdh_bign_curve512v1 {
     /// Registry id.
     pub const ID: &str = "ecdh-bign-curve512v1";
@@ -23676,7 +23676,7 @@ pub mod ecdh_bign_curve512v1 {
     }
 }
 
-/// `ecdh-brainpoolp224r1` (kex, tier unverified).
+/// `ecdh-brainpoolp224r1` (kex, tier standard).
 pub mod ecdh_brainpoolp224r1 {
     /// Registry id.
     pub const ID: &str = "ecdh-brainpoolp224r1";
@@ -23706,7 +23706,7 @@ pub mod ecdh_brainpoolp224r1 {
     }
 }
 
-/// `ecdh-brainpoolp256r1` (kex, tier unverified).
+/// `ecdh-brainpoolp256r1` (kex, tier standard).
 pub mod ecdh_brainpoolp256r1 {
     /// Registry id.
     pub const ID: &str = "ecdh-brainpoolp256r1";
@@ -23736,7 +23736,7 @@ pub mod ecdh_brainpoolp256r1 {
     }
 }
 
-/// `ecdh-gc256a` (kex, tier unverified).
+/// `ecdh-gc256a` (kex, tier candidate).
 pub mod ecdh_gc256a {
     /// Registry id.
     pub const ID: &str = "ecdh-gc256a";
@@ -23766,7 +23766,7 @@ pub mod ecdh_gc256a {
     }
 }
 
-/// `ecdh-gc256c` (kex, tier unverified).
+/// `ecdh-gc256c` (kex, tier candidate).
 pub mod ecdh_gc256c {
     /// Registry id.
     pub const ID: &str = "ecdh-gc256c";
@@ -23796,7 +23796,7 @@ pub mod ecdh_gc256c {
     }
 }
 
-/// `ecdh-gc256d` (kex, tier unverified).
+/// `ecdh-gc256d` (kex, tier candidate).
 pub mod ecdh_gc256d {
     /// Registry id.
     pub const ID: &str = "ecdh-gc256d";
@@ -23826,7 +23826,7 @@ pub mod ecdh_gc256d {
     }
 }
 
-/// `ecdh-gc512a` (kex, tier unverified).
+/// `ecdh-gc512a` (kex, tier candidate).
 pub mod ecdh_gc512a {
     /// Registry id.
     pub const ID: &str = "ecdh-gc512a";
@@ -23856,7 +23856,7 @@ pub mod ecdh_gc512a {
     }
 }
 
-/// `ecdh-gc512b` (kex, tier unverified).
+/// `ecdh-gc512b` (kex, tier candidate).
 pub mod ecdh_gc512b {
     /// Registry id.
     pub const ID: &str = "ecdh-gc512b";
@@ -23886,7 +23886,7 @@ pub mod ecdh_gc512b {
     }
 }
 
-/// `ecdh-gc512c` (kex, tier unverified).
+/// `ecdh-gc512c` (kex, tier candidate).
 pub mod ecdh_gc512c {
     /// Registry id.
     pub const ID: &str = "ecdh-gc512c";
@@ -24006,7 +24006,7 @@ pub mod ecdh_p521 {
     }
 }
 
-/// `ecdh-secp192k1` (kex, tier unverified).
+/// `ecdh-secp192k1` (kex, tier candidate).
 pub mod ecdh_secp192k1 {
     /// Registry id.
     pub const ID: &str = "ecdh-secp192k1";
@@ -24036,7 +24036,7 @@ pub mod ecdh_secp192k1 {
     }
 }
 
-/// `ecdh-secp192r1` (kex, tier unverified).
+/// `ecdh-secp192r1` (kex, tier standard).
 pub mod ecdh_secp192r1 {
     /// Registry id.
     pub const ID: &str = "ecdh-secp192r1";
@@ -24066,7 +24066,7 @@ pub mod ecdh_secp192r1 {
     }
 }
 
-/// `ecdh-secp224k1` (kex, tier unverified).
+/// `ecdh-secp224k1` (kex, tier candidate).
 pub mod ecdh_secp224k1 {
     /// Registry id.
     pub const ID: &str = "ecdh-secp224k1";
@@ -25177,7 +25177,7 @@ pub mod echo {
     }
 }
 
-/// `echo-224-sha3r1` (hash, tier unverified).
+/// `echo-224-sha3r1` (hash, tier research).
 pub mod echo_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "echo-224-sha3r1";
@@ -25192,7 +25192,7 @@ pub mod echo_224_sha3r1 {
     }
 }
 
-/// `echo-224-sha3r2` (hash, tier unverified).
+/// `echo-224-sha3r2` (hash, tier research).
 pub mod echo_224_sha3r2 {
     /// Registry id.
     pub const ID: &str = "echo-224-sha3r2";
@@ -25207,7 +25207,7 @@ pub mod echo_224_sha3r2 {
     }
 }
 
-/// `echo-256-sha3r1` (hash, tier unverified).
+/// `echo-256-sha3r1` (hash, tier research).
 pub mod echo_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "echo-256-sha3r1";
@@ -25222,7 +25222,7 @@ pub mod echo_256_sha3r1 {
     }
 }
 
-/// `echo-384-sha3r1` (hash, tier unverified).
+/// `echo-384-sha3r1` (hash, tier research).
 pub mod echo_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "echo-384-sha3r1";
@@ -25237,7 +25237,7 @@ pub mod echo_384_sha3r1 {
     }
 }
 
-/// `echo-384-sha3r2` (hash, tier unverified).
+/// `echo-384-sha3r2` (hash, tier research).
 pub mod echo_384_sha3r2 {
     /// Registry id.
     pub const ID: &str = "echo-384-sha3r2";
@@ -25252,7 +25252,7 @@ pub mod echo_384_sha3r2 {
     }
 }
 
-/// `echo-512-sha3r1` (hash, tier unverified).
+/// `echo-512-sha3r1` (hash, tier research).
 pub mod echo_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "echo-512-sha3r1";
@@ -25267,7 +25267,7 @@ pub mod echo_512_sha3r1 {
     }
 }
 
-/// `echo256` (hash, tier unverified).
+/// `echo256` (hash, tier research).
 pub mod echo256 {
     /// Registry id.
     pub const ID: &str = "echo256";
@@ -25282,7 +25282,7 @@ pub mod echo256 {
     }
 }
 
-/// `echo512` (hash, tier unverified).
+/// `echo512` (hash, tier research).
 pub mod echo512 {
     /// Registry id.
     pub const ID: &str = "echo512";
@@ -25297,7 +25297,7 @@ pub mod echo512 {
     }
 }
 
-/// `echosp256` (hash, tier unverified).
+/// `echosp256` (hash, tier research).
 pub mod echosp256 {
     /// Registry id.
     pub const ID: &str = "echosp256";
@@ -25312,7 +25312,7 @@ pub mod echosp256 {
     }
 }
 
-/// `echosp512` (hash, tier unverified).
+/// `echosp512` (hash, tier research).
 pub mod echosp512 {
     /// Registry id.
     pub const ID: &str = "echosp512";
@@ -25374,7 +25374,7 @@ pub mod ecies_p256_sha256_cryptopp {
     }
 }
 
-/// `ecmqv-p256` (kex, tier unverified).
+/// `ecmqv-p256` (kex, tier candidate).
 pub mod ecmqv_p256 {
     /// Registry id.
     pub const ID: &str = "ecmqv-p256";
@@ -25435,7 +25435,7 @@ pub mod ecnr_p256_sha256 {
     }
 }
 
-/// `ecoh-224-sha3r1` (hash, tier unverified).
+/// `ecoh-224-sha3r1` (hash, tier research).
 pub mod ecoh_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "ecoh-224-sha3r1";
@@ -25450,7 +25450,7 @@ pub mod ecoh_224_sha3r1 {
     }
 }
 
-/// `ecoh-256-sha3r1` (hash, tier unverified).
+/// `ecoh-256-sha3r1` (hash, tier research).
 pub mod ecoh_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "ecoh-256-sha3r1";
@@ -25465,7 +25465,7 @@ pub mod ecoh_256_sha3r1 {
     }
 }
 
-/// `ecoh-384-sha3r1` (hash, tier unverified).
+/// `ecoh-384-sha3r1` (hash, tier research).
 pub mod ecoh_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "ecoh-384-sha3r1";
@@ -25480,7 +25480,7 @@ pub mod ecoh_384_sha3r1 {
     }
 }
 
-/// `ecoh-512-sha3r1` (hash, tier unverified).
+/// `ecoh-512-sha3r1` (hash, tier research).
 pub mod ecoh_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "ecoh-512-sha3r1";
@@ -25526,7 +25526,7 @@ pub mod ed25519 {
     }
 }
 
-/// `ed25519-to-curve25519` (kdf, tier unverified).
+/// `ed25519-to-curve25519` (kdf, tier research).
 pub mod ed25519_to_curve25519 {
     /// Registry id.
     pub const ID: &str = "ed25519-to-curve25519";
@@ -25583,7 +25583,7 @@ pub mod ed448 {
     }
 }
 
-/// `ed448goldilocks` (sign, tier unverified).
+/// `ed448goldilocks` (sign, tier candidate).
 pub mod ed448goldilocks {
     /// Registry id.
     pub const ID: &str = "ed448goldilocks";
@@ -25614,7 +25614,7 @@ pub mod ed448goldilocks {
     }
 }
 
-/// `ed448ph` (sign, tier unverified).
+/// `ed448ph` (sign, tier candidate).
 pub mod ed448ph {
     /// Registry id.
     pub const ID: &str = "ed448ph";
@@ -25645,7 +25645,7 @@ pub mod ed448ph {
     }
 }
 
-/// `ed521gs` (kex, tier unverified).
+/// `ed521gs` (kex, tier research).
 pub mod ed521gs {
     /// Registry id.
     pub const ID: &str = "ed521gs";
@@ -25675,7 +25675,7 @@ pub mod ed521gs {
     }
 }
 
-/// `edon-r` (hash, tier unverified).
+/// `edon-r` (hash, tier research).
 pub mod edon_r {
     /// Registry id.
     pub const ID: &str = "edon-r";
@@ -25690,7 +25690,7 @@ pub mod edon_r {
     }
 }
 
-/// `edon80` (streamcipher, tier unverified).
+/// `edon80` (streamcipher, tier broken).
 pub mod edon80 {
     /// Registry id.
     pub const ID: &str = "edon80";
@@ -25714,7 +25714,7 @@ pub mod edon80 {
     }
 }
 
-/// `edon80-p3source` (streamcipher, tier unverified).
+/// `edon80-p3source` (streamcipher, tier broken).
 pub mod edon80_p3source {
     /// Registry id.
     pub const ID: &str = "edon80-p3source";
@@ -25738,7 +25738,7 @@ pub mod edon80_p3source {
     }
 }
 
-/// `edonk128k08n72nu8l8` (kem, tier unverified).
+/// `edonk128k08n72nu8l8` (kem, tier broken).
 pub mod edonk128k08n72nu8l8 {
     /// Registry id.
     pub const ID: &str = "edonk128k08n72nu8l8";
@@ -25779,7 +25779,7 @@ pub mod edonk128k08n72nu8l8 {
     }
 }
 
-/// `edonk128k16n80nu4l6` (kem, tier unverified).
+/// `edonk128k16n80nu4l6` (kem, tier broken).
 pub mod edonk128k16n80nu4l6 {
     /// Registry id.
     pub const ID: &str = "edonk128k16n80nu4l6";
@@ -25820,7 +25820,7 @@ pub mod edonk128k16n80nu4l6 {
     }
 }
 
-/// `edonk128k16n80nu8l6` (kem, tier unverified).
+/// `edonk128k16n80nu8l6` (kem, tier broken).
 pub mod edonk128k16n80nu8l6 {
     /// Registry id.
     pub const ID: &str = "edonk128k16n80nu8l6";
@@ -25861,7 +25861,7 @@ pub mod edonk128k16n80nu8l6 {
     }
 }
 
-/// `edonk128k32n96nu4l4` (kem, tier unverified).
+/// `edonk128k32n96nu4l4` (kem, tier broken).
 pub mod edonk128k32n96nu4l4 {
     /// Registry id.
     pub const ID: &str = "edonk128k32n96nu4l4";
@@ -25902,7 +25902,7 @@ pub mod edonk128k32n96nu4l4 {
     }
 }
 
-/// `edonk128ref` (kem, tier unverified).
+/// `edonk128ref` (kem, tier broken).
 pub mod edonk128ref {
     /// Registry id.
     pub const ID: &str = "edonk128ref";
@@ -25943,7 +25943,7 @@ pub mod edonk128ref {
     }
 }
 
-/// `edonk192k16n112nu4l8` (kem, tier unverified).
+/// `edonk192k16n112nu4l8` (kem, tier broken).
 pub mod edonk192k16n112nu4l8 {
     /// Registry id.
     pub const ID: &str = "edonk192k16n112nu4l8";
@@ -25984,7 +25984,7 @@ pub mod edonk192k16n112nu4l8 {
     }
 }
 
-/// `edonk192k32n128nu4l6` (kem, tier unverified).
+/// `edonk192k32n128nu4l6` (kem, tier broken).
 pub mod edonk192k32n128nu4l6 {
     /// Registry id.
     pub const ID: &str = "edonk192k32n128nu4l6";
@@ -26025,7 +26025,7 @@ pub mod edonk192k32n128nu4l6 {
     }
 }
 
-/// `edonk192k48n144nu4l4` (kem, tier unverified).
+/// `edonk192k48n144nu4l4` (kem, tier broken).
 pub mod edonk192k48n144nu4l4 {
     /// Registry id.
     pub const ID: &str = "edonk192k48n144nu4l4";
@@ -26066,7 +26066,7 @@ pub mod edonk192k48n144nu4l4 {
     }
 }
 
-/// `edonk192ref` (kem, tier unverified).
+/// `edonk192ref` (kem, tier broken).
 pub mod edonk192ref {
     /// Registry id.
     pub const ID: &str = "edonk192ref";
@@ -26107,7 +26107,7 @@ pub mod edonk192ref {
     }
 }
 
-/// `edonr-224-sha3r1` (hash, tier unverified).
+/// `edonr-224-sha3r1` (hash, tier research).
 pub mod edonr_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "edonr-224-sha3r1";
@@ -26122,7 +26122,7 @@ pub mod edonr_224_sha3r1 {
     }
 }
 
-/// `edonr-256-sha3r1` (hash, tier unverified).
+/// `edonr-256-sha3r1` (hash, tier research).
 pub mod edonr_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "edonr-256-sha3r1";
@@ -26137,7 +26137,7 @@ pub mod edonr_256_sha3r1 {
     }
 }
 
-/// `edonr-384-sha3r1` (hash, tier unverified).
+/// `edonr-384-sha3r1` (hash, tier research).
 pub mod edonr_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "edonr-384-sha3r1";
@@ -26152,7 +26152,7 @@ pub mod edonr_384_sha3r1 {
     }
 }
 
-/// `edonr-512-sha3r1` (hash, tier unverified).
+/// `edonr-512-sha3r1` (hash, tier research).
 pub mod edonr_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "edonr-512-sha3r1";
@@ -26167,7 +26167,7 @@ pub mod edonr_512_sha3r1 {
     }
 }
 
-/// `edonr256` (hash, tier unverified).
+/// `edonr256` (hash, tier research).
 pub mod edonr256 {
     /// Registry id.
     pub const ID: &str = "edonr256";
@@ -26182,7 +26182,7 @@ pub mod edonr256 {
     }
 }
 
-/// `edonr512` (hash, tier unverified).
+/// `edonr512` (hash, tier research).
 pub mod edonr512 {
     /// Registry id.
     pub const ID: &str = "edonr512";
@@ -26197,7 +26197,7 @@ pub mod edonr512 {
     }
 }
 
-/// `edons128k08n72nu8l4mu3` (sign, tier unverified).
+/// `edons128k08n72nu8l4mu3` (sign, tier research).
 pub mod edons128k08n72nu8l4mu3 {
     /// Registry id.
     pub const ID: &str = "edons128k08n72nu8l4mu3";
@@ -26228,7 +26228,7 @@ pub mod edons128k08n72nu8l4mu3 {
     }
 }
 
-/// `edons128ref` (sign, tier unverified).
+/// `edons128ref` (sign, tier research).
 pub mod edons128ref {
     /// Registry id.
     pub const ID: &str = "edons128ref";
@@ -26259,7 +26259,7 @@ pub mod edons128ref {
     }
 }
 
-/// `efrodokem1344aes-oqs` (kem, tier unverified).
+/// `efrodokem1344aes-oqs` (kem, tier research).
 pub mod efrodokem1344aes_oqs {
     /// Registry id.
     pub const ID: &str = "efrodokem1344aes-oqs";
@@ -26300,7 +26300,7 @@ pub mod efrodokem1344aes_oqs {
     }
 }
 
-/// `efrodokem1344shake-oqs` (kem, tier unverified).
+/// `efrodokem1344shake-oqs` (kem, tier research).
 pub mod efrodokem1344shake_oqs {
     /// Registry id.
     pub const ID: &str = "efrodokem1344shake-oqs";
@@ -26341,7 +26341,7 @@ pub mod efrodokem1344shake_oqs {
     }
 }
 
-/// `efrodokem640aes-oqs` (kem, tier unverified).
+/// `efrodokem640aes-oqs` (kem, tier research).
 pub mod efrodokem640aes_oqs {
     /// Registry id.
     pub const ID: &str = "efrodokem640aes-oqs";
@@ -26382,7 +26382,7 @@ pub mod efrodokem640aes_oqs {
     }
 }
 
-/// `efrodokem640shake-oqs` (kem, tier unverified).
+/// `efrodokem640shake-oqs` (kem, tier research).
 pub mod efrodokem640shake_oqs {
     /// Registry id.
     pub const ID: &str = "efrodokem640shake-oqs";
@@ -26423,7 +26423,7 @@ pub mod efrodokem640shake_oqs {
     }
 }
 
-/// `efrodokem976aes-oqs` (kem, tier unverified).
+/// `efrodokem976aes-oqs` (kem, tier research).
 pub mod efrodokem976aes_oqs {
     /// Registry id.
     pub const ID: &str = "efrodokem976aes-oqs";
@@ -26464,7 +26464,7 @@ pub mod efrodokem976aes_oqs {
     }
 }
 
-/// `efrodokem976shake-oqs` (kem, tier unverified).
+/// `efrodokem976shake-oqs` (kem, tier research).
 pub mod efrodokem976shake_oqs {
     /// Registry id.
     pub const ID: &str = "efrodokem976shake-oqs";
@@ -26505,7 +26505,7 @@ pub mod efrodokem976shake_oqs {
     }
 }
 
-/// `ehtv3` (sign, tier unverified).
+/// `ehtv3` (sign, tier broken).
 pub mod ehtv3 {
     /// Registry id.
     pub const ID: &str = "ehtv3";
@@ -26536,7 +26536,7 @@ pub mod ehtv3 {
     }
 }
 
-/// `ehtv3l1` (sign, tier unverified).
+/// `ehtv3l1` (sign, tier broken).
 pub mod ehtv3l1 {
     /// Registry id.
     pub const ID: &str = "ehtv3l1";
@@ -26567,7 +26567,7 @@ pub mod ehtv3l1 {
     }
 }
 
-/// `ehtv3l3` (sign, tier unverified).
+/// `ehtv3l3` (sign, tier broken).
 pub mod ehtv3l3 {
     /// Registry id.
     pub const ID: &str = "ehtv3l3";
@@ -26598,7 +26598,7 @@ pub mod ehtv3l3 {
     }
 }
 
-/// `ehtv3l5` (sign, tier unverified).
+/// `ehtv3l5` (sign, tier broken).
 pub mod ehtv3l5 {
     /// Registry id.
     pub const ID: &str = "ehtv3l5";
@@ -26629,7 +26629,7 @@ pub mod ehtv3l5 {
     }
 }
 
-/// `ehtv4l1` (sign, tier unverified).
+/// `ehtv4l1` (sign, tier broken).
 pub mod ehtv4l1 {
     /// Registry id.
     pub const ID: &str = "ehtv4l1";
@@ -26660,7 +26660,7 @@ pub mod ehtv4l1 {
     }
 }
 
-/// `ehtv4l5` (sign, tier unverified).
+/// `ehtv4l5` (sign, tier broken).
 pub mod ehtv4l5 {
     /// Registry id.
     pub const ID: &str = "ehtv4l5";
@@ -26691,7 +26691,7 @@ pub mod ehtv4l5 {
     }
 }
 
-/// `elephant-delirium` (aead, tier unverified).
+/// `elephant-delirium` (aead, tier research).
 pub mod elephant_delirium {
     /// Registry id.
     pub const ID: &str = "elephant-delirium";
@@ -26862,7 +26862,7 @@ pub mod elephant_jumbo {
     }
 }
 
-/// `elephant160v1` (aead, tier unverified).
+/// `elephant160v1` (aead, tier research).
 pub mod elephant160v1 {
     /// Registry id.
     pub const ID: &str = "elephant160v1";
@@ -26919,7 +26919,7 @@ pub mod elephant160v1 {
     }
 }
 
-/// `elephant160v2` (aead, tier unverified).
+/// `elephant160v2` (aead, tier research).
 pub mod elephant160v2 {
     /// Registry id.
     pub const ID: &str = "elephant160v2";
@@ -26976,7 +26976,7 @@ pub mod elephant160v2 {
     }
 }
 
-/// `elephant176v1` (aead, tier unverified).
+/// `elephant176v1` (aead, tier research).
 pub mod elephant176v1 {
     /// Registry id.
     pub const ID: &str = "elephant176v1";
@@ -27033,7 +27033,7 @@ pub mod elephant176v1 {
     }
 }
 
-/// `elephant176v2` (aead, tier unverified).
+/// `elephant176v2` (aead, tier research).
 pub mod elephant176v2 {
     /// Registry id.
     pub const ID: &str = "elephant176v2";
@@ -27090,7 +27090,7 @@ pub mod elephant176v2 {
     }
 }
 
-/// `elephant200v1` (aead, tier unverified).
+/// `elephant200v1` (aead, tier research).
 pub mod elephant200v1 {
     /// Registry id.
     pub const ID: &str = "elephant200v1";
@@ -27147,7 +27147,7 @@ pub mod elephant200v1 {
     }
 }
 
-/// `elephant200v2` (aead, tier unverified).
+/// `elephant200v2` (aead, tier research).
 pub mod elephant200v2 {
     /// Registry id.
     pub const ID: &str = "elephant200v2";
@@ -27251,7 +27251,7 @@ pub mod elgamal_2048 {
     }
 }
 
-/// `elmd1000v1` (aeadnsec, tier unverified).
+/// `elmd1000v1` (aeadnsec, tier research).
 pub mod elmd1000v1 {
     /// Registry id.
     pub const ID: &str = "elmd1000v1";
@@ -27260,7 +27260,7 @@ pub mod elmd1000v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd1000v2` (aeadnsec, tier unverified).
+/// `elmd1000v2` (aeadnsec, tier research).
 pub mod elmd1000v2 {
     /// Registry id.
     pub const ID: &str = "elmd1000v2";
@@ -27269,7 +27269,7 @@ pub mod elmd1000v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd1001v1` (aeadnsec, tier unverified).
+/// `elmd1001v1` (aeadnsec, tier research).
 pub mod elmd1001v1 {
     /// Registry id.
     pub const ID: &str = "elmd1001v1";
@@ -27278,7 +27278,7 @@ pub mod elmd1001v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd1001v2` (aeadnsec, tier unverified).
+/// `elmd1001v2` (aeadnsec, tier research).
 pub mod elmd1001v2 {
     /// Registry id.
     pub const ID: &str = "elmd1001v2";
@@ -27287,7 +27287,7 @@ pub mod elmd1001v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd101270v1` (aeadnsec, tier unverified).
+/// `elmd101270v1` (aeadnsec, tier research).
 pub mod elmd101270v1 {
     /// Registry id.
     pub const ID: &str = "elmd101270v1";
@@ -27296,7 +27296,7 @@ pub mod elmd101270v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd101270v2` (aeadnsec, tier unverified).
+/// `elmd101270v2` (aeadnsec, tier research).
 pub mod elmd101270v2 {
     /// Registry id.
     pub const ID: &str = "elmd101270v2";
@@ -27305,7 +27305,7 @@ pub mod elmd101270v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd101271v1` (aeadnsec, tier unverified).
+/// `elmd101271v1` (aeadnsec, tier research).
 pub mod elmd101271v1 {
     /// Registry id.
     pub const ID: &str = "elmd101271v1";
@@ -27314,7 +27314,7 @@ pub mod elmd101271v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd101271v2` (aeadnsec, tier unverified).
+/// `elmd101271v2` (aeadnsec, tier research).
 pub mod elmd101271v2 {
     /// Registry id.
     pub const ID: &str = "elmd101271v2";
@@ -27323,7 +27323,7 @@ pub mod elmd101271v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd500v1` (aeadnsec, tier unverified).
+/// `elmd500v1` (aeadnsec, tier research).
 pub mod elmd500v1 {
     /// Registry id.
     pub const ID: &str = "elmd500v1";
@@ -27332,7 +27332,7 @@ pub mod elmd500v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd501v1` (aeadnsec, tier unverified).
+/// `elmd501v1` (aeadnsec, tier research).
 pub mod elmd501v1 {
     /// Registry id.
     pub const ID: &str = "elmd501v1";
@@ -27341,7 +27341,7 @@ pub mod elmd501v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd51270v1` (aeadnsec, tier unverified).
+/// `elmd51270v1` (aeadnsec, tier research).
 pub mod elmd51270v1 {
     /// Registry id.
     pub const ID: &str = "elmd51270v1";
@@ -27350,7 +27350,7 @@ pub mod elmd51270v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd51271v1` (aeadnsec, tier unverified).
+/// `elmd51271v1` (aeadnsec, tier research).
 pub mod elmd51271v1 {
     /// Registry id.
     pub const ID: &str = "elmd51271v1";
@@ -27359,7 +27359,7 @@ pub mod elmd51271v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd600v2` (aeadnsec, tier unverified).
+/// `elmd600v2` (aeadnsec, tier research).
 pub mod elmd600v2 {
     /// Registry id.
     pub const ID: &str = "elmd600v2";
@@ -27368,7 +27368,7 @@ pub mod elmd600v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd601v2` (aeadnsec, tier unverified).
+/// `elmd601v2` (aeadnsec, tier research).
 pub mod elmd601v2 {
     /// Registry id.
     pub const ID: &str = "elmd601v2";
@@ -27377,7 +27377,7 @@ pub mod elmd601v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd61270v2` (aeadnsec, tier unverified).
+/// `elmd61270v2` (aeadnsec, tier research).
 pub mod elmd61270v2 {
     /// Registry id.
     pub const ID: &str = "elmd61270v2";
@@ -27386,7 +27386,7 @@ pub mod elmd61270v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `elmd61271v2` (aeadnsec, tier unverified).
+/// `elmd61271v2` (aeadnsec, tier research).
 pub mod elmd61271v2 {
     /// Registry id.
     pub const ID: &str = "elmd61271v2";
@@ -27395,7 +27395,7 @@ pub mod elmd61271v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `emblem-r1` (kem, tier unverified).
+/// `emblem-r1` (kem, tier research).
 pub mod emblem_r1 {
     /// Registry id.
     pub const ID: &str = "emblem-r1";
@@ -27436,7 +27436,7 @@ pub mod emblem_r1 {
     }
 }
 
-/// `emle-sig-i` (sign, tier unverified).
+/// `emle-sig-i` (sign, tier research).
 pub mod emle_sig_i {
     /// Registry id.
     pub const ID: &str = "emle-sig-i";
@@ -27467,7 +27467,7 @@ pub mod emle_sig_i {
     }
 }
 
-/// `emle-sig-iii` (sign, tier unverified).
+/// `emle-sig-iii` (sign, tier research).
 pub mod emle_sig_iii {
     /// Registry id.
     pub const ID: &str = "emle-sig-iii";
@@ -27498,7 +27498,7 @@ pub mod emle_sig_iii {
     }
 }
 
-/// `emle-sig-v` (sign, tier unverified).
+/// `emle-sig-v` (sign, tier research).
 pub mod emle_sig_v {
     /// Registry id.
     pub const ID: &str = "emle-sig-v";
@@ -27529,7 +27529,7 @@ pub mod emle_sig_v {
     }
 }
 
-/// `enchilada128v1` (aead, tier unverified).
+/// `enchilada128v1` (aead, tier research).
 pub mod enchilada128v1 {
     /// Registry id.
     pub const ID: &str = "enchilada128v1";
@@ -27586,7 +27586,7 @@ pub mod enchilada128v1 {
     }
 }
 
-/// `enchilada256v1` (aead, tier unverified).
+/// `enchilada256v1` (aead, tier research).
 pub mod enchilada256v1 {
     /// Registry id.
     pub const ID: &str = "enchilada256v1";
@@ -27643,7 +27643,7 @@ pub mod enchilada256v1 {
     }
 }
 
-/// `enhanced-pqsigrm-pqsigrm612-kpqc` (sign, tier unverified).
+/// `enhanced-pqsigrm-pqsigrm612-kpqc` (sign, tier broken).
 pub mod enhanced_pqsigrm_pqsigrm612_kpqc {
     /// Registry id.
     pub const ID: &str = "enhanced-pqsigrm-pqsigrm612-kpqc";
@@ -27674,7 +27674,7 @@ pub mod enhanced_pqsigrm_pqsigrm612_kpqc {
     }
 }
 
-/// `enhanced-pqsigrm-pqsigrm613` (sign, tier unverified).
+/// `enhanced-pqsigrm-pqsigrm613` (sign, tier broken).
 pub mod enhanced_pqsigrm_pqsigrm613 {
     /// Registry id.
     pub const ID: &str = "enhanced-pqsigrm-pqsigrm613";
@@ -27729,7 +27729,7 @@ pub mod enocoro_128v2 {
     }
 }
 
-/// `enrupt-224-sha3r1` (hash, tier unverified).
+/// `enrupt-224-sha3r1` (hash, tier research).
 pub mod enrupt_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "enrupt-224-sha3r1";
@@ -27744,7 +27744,7 @@ pub mod enrupt_224_sha3r1 {
     }
 }
 
-/// `enrupt-256-sha3r1` (hash, tier unverified).
+/// `enrupt-256-sha3r1` (hash, tier research).
 pub mod enrupt_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "enrupt-256-sha3r1";
@@ -27759,7 +27759,7 @@ pub mod enrupt_256_sha3r1 {
     }
 }
 
-/// `enrupt-384-sha3r1` (hash, tier unverified).
+/// `enrupt-384-sha3r1` (hash, tier research).
 pub mod enrupt_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "enrupt-384-sha3r1";
@@ -27774,7 +27774,7 @@ pub mod enrupt_384_sha3r1 {
     }
 }
 
-/// `enrupt-512-sha3r1` (hash, tier unverified).
+/// `enrupt-512-sha3r1` (hash, tier research).
 pub mod enrupt_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "enrupt-512-sha3r1";
@@ -27789,7 +27789,7 @@ pub mod enrupt_512_sha3r1 {
     }
 }
 
-/// `esch-384` (hash, tier unverified).
+/// `esch-384` (hash, tier research).
 pub mod esch_384 {
     /// Registry id.
     pub const ID: &str = "esch-384";
@@ -27804,7 +27804,7 @@ pub mod esch_384 {
     }
 }
 
-/// `esch256v1` (hash, tier unverified).
+/// `esch256v1` (hash, tier research).
 pub mod esch256v1 {
     /// Registry id.
     pub const ID: &str = "esch256v1";
@@ -27819,7 +27819,7 @@ pub mod esch256v1 {
     }
 }
 
-/// `esch256v2` (hash, tier unverified).
+/// `esch256v2` (hash, tier research).
 pub mod esch256v2 {
     /// Registry id.
     pub const ID: &str = "esch256v2";
@@ -27834,7 +27834,7 @@ pub mod esch256v2 {
     }
 }
 
-/// `esch384v1` (hash, tier unverified).
+/// `esch384v1` (hash, tier research).
 pub mod esch384v1 {
     /// Registry id.
     pub const ID: &str = "esch384v1";
@@ -27849,7 +27849,7 @@ pub mod esch384v1 {
     }
 }
 
-/// `esch384v2` (hash, tier unverified).
+/// `esch384v2` (hash, tier research).
 pub mod esch384v2 {
     /// Registry id.
     pub const ID: &str = "esch384v2";
@@ -27895,7 +27895,7 @@ pub mod esign_1536_sha256 {
     }
 }
 
-/// `essence224` (hash, tier unverified).
+/// `essence224` (hash, tier research).
 pub mod essence224 {
     /// Registry id.
     pub const ID: &str = "essence224";
@@ -27910,7 +27910,7 @@ pub mod essence224 {
     }
 }
 
-/// `essence256` (hash, tier unverified).
+/// `essence256` (hash, tier research).
 pub mod essence256 {
     /// Registry id.
     pub const ID: &str = "essence256";
@@ -27925,7 +27925,7 @@ pub mod essence256 {
     }
 }
 
-/// `essence384` (hash, tier unverified).
+/// `essence384` (hash, tier research).
 pub mod essence384 {
     /// Registry id.
     pub const ID: &str = "essence384";
@@ -27940,7 +27940,7 @@ pub mod essence384 {
     }
 }
 
-/// `essence512` (hash, tier unverified).
+/// `essence512` (hash, tier research).
 pub mod essence512 {
     /// Registry id.
     pub const ID: &str = "essence512";
@@ -27955,7 +27955,7 @@ pub mod essence512 {
     }
 }
 
-/// `estate-twegift` (aead, tier unverified).
+/// `estate-twegift` (aead, tier research).
 pub mod estate_twegift {
     /// Registry id.
     pub const ID: &str = "estate-twegift";
@@ -28012,7 +28012,7 @@ pub mod estate_twegift {
     }
 }
 
-/// `estatetweaes128v1` (aead, tier unverified).
+/// `estatetweaes128v1` (aead, tier research).
 pub mod estatetweaes128v1 {
     /// Registry id.
     pub const ID: &str = "estatetweaes128v1";
@@ -28069,7 +28069,7 @@ pub mod estatetweaes128v1 {
     }
 }
 
-/// `estatetwegift128v1` (aead, tier unverified).
+/// `estatetwegift128v1` (aead, tier research).
 pub mod estatetwegift128v1 {
     /// Registry id.
     pub const ID: &str = "estatetwegift128v1";
@@ -28126,7 +28126,7 @@ pub mod estatetwegift128v1 {
     }
 }
 
-/// `expand-message-xmd` (kdf, tier unverified).
+/// `expand-message-xmd` (kdf, tier candidate).
 pub mod expand_message_xmd {
     /// Registry id.
     pub const ID: &str = "expand-message-xmd";
@@ -28152,7 +28152,7 @@ pub mod expand_message_xmd {
     }
 }
 
-/// `f-fcsr-16` (streamcipher, tier unverified).
+/// `f-fcsr-16` (streamcipher, tier broken).
 pub mod f_fcsr_16 {
     /// Registry id.
     pub const ID: &str = "f-fcsr-16";
@@ -28224,7 +28224,7 @@ pub mod f_fcsr_h_v1 {
     }
 }
 
-/// `f-fcsr-h-v2` (streamcipher, tier unverified).
+/// `f-fcsr-h-v2` (streamcipher, tier broken).
 pub mod f_fcsr_h_v2 {
     /// Registry id.
     pub const ID: &str = "f-fcsr-h-v2";
@@ -28248,7 +28248,7 @@ pub mod f_fcsr_h_v2 {
     }
 }
 
-/// `faest-128f-r1` (sign, tier unverified).
+/// `faest-128f-r1` (sign, tier research).
 pub mod faest_128f_r1 {
     /// Registry id.
     pub const ID: &str = "faest-128f-r1";
@@ -28279,7 +28279,7 @@ pub mod faest_128f_r1 {
     }
 }
 
-/// `faest-128f-r2` (sign, tier unverified).
+/// `faest-128f-r2` (sign, tier research).
 pub mod faest_128f_r2 {
     /// Registry id.
     pub const ID: &str = "faest-128f-r2";
@@ -28310,7 +28310,7 @@ pub mod faest_128f_r2 {
     }
 }
 
-/// `faest-128s-r1` (sign, tier unverified).
+/// `faest-128s-r1` (sign, tier research).
 pub mod faest_128s_r1 {
     /// Registry id.
     pub const ID: &str = "faest-128s-r1";
@@ -28341,7 +28341,7 @@ pub mod faest_128s_r1 {
     }
 }
 
-/// `faest-128s-r2` (sign, tier unverified).
+/// `faest-128s-r2` (sign, tier research).
 pub mod faest_128s_r2 {
     /// Registry id.
     pub const ID: &str = "faest-128s-r2";
@@ -28372,7 +28372,7 @@ pub mod faest_128s_r2 {
     }
 }
 
-/// `faest-192f-r1` (sign, tier unverified).
+/// `faest-192f-r1` (sign, tier research).
 pub mod faest_192f_r1 {
     /// Registry id.
     pub const ID: &str = "faest-192f-r1";
@@ -28403,7 +28403,7 @@ pub mod faest_192f_r1 {
     }
 }
 
-/// `faest-192f-r2` (sign, tier unverified).
+/// `faest-192f-r2` (sign, tier research).
 pub mod faest_192f_r2 {
     /// Registry id.
     pub const ID: &str = "faest-192f-r2";
@@ -28434,7 +28434,7 @@ pub mod faest_192f_r2 {
     }
 }
 
-/// `faest-192s-r1` (sign, tier unverified).
+/// `faest-192s-r1` (sign, tier research).
 pub mod faest_192s_r1 {
     /// Registry id.
     pub const ID: &str = "faest-192s-r1";
@@ -28465,7 +28465,7 @@ pub mod faest_192s_r1 {
     }
 }
 
-/// `faest-192s-r2` (sign, tier unverified).
+/// `faest-192s-r2` (sign, tier research).
 pub mod faest_192s_r2 {
     /// Registry id.
     pub const ID: &str = "faest-192s-r2";
@@ -28496,7 +28496,7 @@ pub mod faest_192s_r2 {
     }
 }
 
-/// `faest-256f-r1` (sign, tier unverified).
+/// `faest-256f-r1` (sign, tier research).
 pub mod faest_256f_r1 {
     /// Registry id.
     pub const ID: &str = "faest-256f-r1";
@@ -28527,7 +28527,7 @@ pub mod faest_256f_r1 {
     }
 }
 
-/// `faest-256f-r2` (sign, tier unverified).
+/// `faest-256f-r2` (sign, tier research).
 pub mod faest_256f_r2 {
     /// Registry id.
     pub const ID: &str = "faest-256f-r2";
@@ -28558,7 +28558,7 @@ pub mod faest_256f_r2 {
     }
 }
 
-/// `faest-256s-r1` (sign, tier unverified).
+/// `faest-256s-r1` (sign, tier research).
 pub mod faest_256s_r1 {
     /// Registry id.
     pub const ID: &str = "faest-256s-r1";
@@ -28589,7 +28589,7 @@ pub mod faest_256s_r1 {
     }
 }
 
-/// `faest-256s-r2` (sign, tier unverified).
+/// `faest-256s-r2` (sign, tier research).
 pub mod faest_256s_r2 {
     /// Registry id.
     pub const ID: &str = "faest-256s-r2";
@@ -28620,7 +28620,7 @@ pub mod faest_256s_r2 {
     }
 }
 
-/// `faest-em-128f-r1` (sign, tier unverified).
+/// `faest-em-128f-r1` (sign, tier research).
 pub mod faest_em_128f_r1 {
     /// Registry id.
     pub const ID: &str = "faest-em-128f-r1";
@@ -28651,7 +28651,7 @@ pub mod faest_em_128f_r1 {
     }
 }
 
-/// `faest-em-128f-r2` (sign, tier unverified).
+/// `faest-em-128f-r2` (sign, tier research).
 pub mod faest_em_128f_r2 {
     /// Registry id.
     pub const ID: &str = "faest-em-128f-r2";
@@ -28682,7 +28682,7 @@ pub mod faest_em_128f_r2 {
     }
 }
 
-/// `faest-em-128s-r1` (sign, tier unverified).
+/// `faest-em-128s-r1` (sign, tier research).
 pub mod faest_em_128s_r1 {
     /// Registry id.
     pub const ID: &str = "faest-em-128s-r1";
@@ -28713,7 +28713,7 @@ pub mod faest_em_128s_r1 {
     }
 }
 
-/// `faest-em-128s-r2` (sign, tier unverified).
+/// `faest-em-128s-r2` (sign, tier research).
 pub mod faest_em_128s_r2 {
     /// Registry id.
     pub const ID: &str = "faest-em-128s-r2";
@@ -28744,7 +28744,7 @@ pub mod faest_em_128s_r2 {
     }
 }
 
-/// `faest-em-192f-r1` (sign, tier unverified).
+/// `faest-em-192f-r1` (sign, tier research).
 pub mod faest_em_192f_r1 {
     /// Registry id.
     pub const ID: &str = "faest-em-192f-r1";
@@ -28775,7 +28775,7 @@ pub mod faest_em_192f_r1 {
     }
 }
 
-/// `faest-em-192f-r2` (sign, tier unverified).
+/// `faest-em-192f-r2` (sign, tier research).
 pub mod faest_em_192f_r2 {
     /// Registry id.
     pub const ID: &str = "faest-em-192f-r2";
@@ -28806,7 +28806,7 @@ pub mod faest_em_192f_r2 {
     }
 }
 
-/// `faest-em-192s-r1` (sign, tier unverified).
+/// `faest-em-192s-r1` (sign, tier research).
 pub mod faest_em_192s_r1 {
     /// Registry id.
     pub const ID: &str = "faest-em-192s-r1";
@@ -28837,7 +28837,7 @@ pub mod faest_em_192s_r1 {
     }
 }
 
-/// `faest-em-192s-r2` (sign, tier unverified).
+/// `faest-em-192s-r2` (sign, tier research).
 pub mod faest_em_192s_r2 {
     /// Registry id.
     pub const ID: &str = "faest-em-192s-r2";
@@ -28868,7 +28868,7 @@ pub mod faest_em_192s_r2 {
     }
 }
 
-/// `faest-em-256f-r1` (sign, tier unverified).
+/// `faest-em-256f-r1` (sign, tier research).
 pub mod faest_em_256f_r1 {
     /// Registry id.
     pub const ID: &str = "faest-em-256f-r1";
@@ -28899,7 +28899,7 @@ pub mod faest_em_256f_r1 {
     }
 }
 
-/// `faest-em-256f-r2` (sign, tier unverified).
+/// `faest-em-256f-r2` (sign, tier research).
 pub mod faest_em_256f_r2 {
     /// Registry id.
     pub const ID: &str = "faest-em-256f-r2";
@@ -28930,7 +28930,7 @@ pub mod faest_em_256f_r2 {
     }
 }
 
-/// `faest-em-256s-r1` (sign, tier unverified).
+/// `faest-em-256s-r1` (sign, tier research).
 pub mod faest_em_256s_r1 {
     /// Registry id.
     pub const ID: &str = "faest-em-256s-r1";
@@ -28961,7 +28961,7 @@ pub mod faest_em_256s_r1 {
     }
 }
 
-/// `faest-em-256s-r2` (sign, tier unverified).
+/// `faest-em-256s-r2` (sign, tier research).
 pub mod faest_em_256s_r2 {
     /// Registry id.
     pub const ID: &str = "faest-em-256s-r2";
@@ -28992,7 +28992,7 @@ pub mod faest_em_256s_r2 {
     }
 }
 
-/// `faest128fv3` (sign, tier unverified).
+/// `faest128fv3` (sign, tier research).
 pub mod faest128fv3 {
     /// Registry id.
     pub const ID: &str = "faest128fv3";
@@ -29023,7 +29023,7 @@ pub mod faest128fv3 {
     }
 }
 
-/// `faest128sv3` (sign, tier unverified).
+/// `faest128sv3` (sign, tier research).
 pub mod faest128sv3 {
     /// Registry id.
     pub const ID: &str = "faest128sv3";
@@ -29054,7 +29054,7 @@ pub mod faest128sv3 {
     }
 }
 
-/// `faest192fv3` (sign, tier unverified).
+/// `faest192fv3` (sign, tier research).
 pub mod faest192fv3 {
     /// Registry id.
     pub const ID: &str = "faest192fv3";
@@ -29085,7 +29085,7 @@ pub mod faest192fv3 {
     }
 }
 
-/// `faest192sv3` (sign, tier unverified).
+/// `faest192sv3` (sign, tier research).
 pub mod faest192sv3 {
     /// Registry id.
     pub const ID: &str = "faest192sv3";
@@ -29116,7 +29116,7 @@ pub mod faest192sv3 {
     }
 }
 
-/// `faest256fv3` (sign, tier unverified).
+/// `faest256fv3` (sign, tier research).
 pub mod faest256fv3 {
     /// Registry id.
     pub const ID: &str = "faest256fv3";
@@ -29147,7 +29147,7 @@ pub mod faest256fv3 {
     }
 }
 
-/// `faest256sv3` (sign, tier unverified).
+/// `faest256sv3` (sign, tier research).
 pub mod faest256sv3 {
     /// Registry id.
     pub const ID: &str = "faest256sv3";
@@ -29178,7 +29178,7 @@ pub mod faest256sv3 {
     }
 }
 
-/// `faestem128fv3` (sign, tier unverified).
+/// `faestem128fv3` (sign, tier research).
 pub mod faestem128fv3 {
     /// Registry id.
     pub const ID: &str = "faestem128fv3";
@@ -29209,7 +29209,7 @@ pub mod faestem128fv3 {
     }
 }
 
-/// `faestem128sv3` (sign, tier unverified).
+/// `faestem128sv3` (sign, tier research).
 pub mod faestem128sv3 {
     /// Registry id.
     pub const ID: &str = "faestem128sv3";
@@ -29240,7 +29240,7 @@ pub mod faestem128sv3 {
     }
 }
 
-/// `faestem192fv3` (sign, tier unverified).
+/// `faestem192fv3` (sign, tier research).
 pub mod faestem192fv3 {
     /// Registry id.
     pub const ID: &str = "faestem192fv3";
@@ -29271,7 +29271,7 @@ pub mod faestem192fv3 {
     }
 }
 
-/// `faestem192sv3` (sign, tier unverified).
+/// `faestem192sv3` (sign, tier research).
 pub mod faestem192sv3 {
     /// Registry id.
     pub const ID: &str = "faestem192sv3";
@@ -29302,7 +29302,7 @@ pub mod faestem192sv3 {
     }
 }
 
-/// `faestem256fv3` (sign, tier unverified).
+/// `faestem256fv3` (sign, tier research).
 pub mod faestem256fv3 {
     /// Registry id.
     pub const ID: &str = "faestem256fv3";
@@ -29333,7 +29333,7 @@ pub mod faestem256fv3 {
     }
 }
 
-/// `faestem256sv3` (sign, tier unverified).
+/// `faestem256sv3` (sign, tier research).
 pub mod faestem256sv3 {
     /// Registry id.
     pub const ID: &str = "faestem256sv3";
@@ -29364,7 +29364,7 @@ pub mod faestem256sv3 {
     }
 }
 
-/// `falcon-1024` (sign, tier unverified).
+/// `falcon-1024` (sign, tier research).
 pub mod falcon_1024 {
     /// Registry id.
     pub const ID: &str = "falcon-1024";
@@ -29395,7 +29395,7 @@ pub mod falcon_1024 {
     }
 }
 
-/// `falcon-512` (sign, tier unverified).
+/// `falcon-512` (sign, tier research).
 pub mod falcon_512 {
     /// Registry id.
     pub const ID: &str = "falcon-512";
@@ -29426,7 +29426,7 @@ pub mod falcon_512 {
     }
 }
 
-/// `falcon-padded-1024` (sign, tier unverified).
+/// `falcon-padded-1024` (sign, tier research).
 pub mod falcon_padded_1024 {
     /// Registry id.
     pub const ID: &str = "falcon-padded-1024";
@@ -29457,7 +29457,7 @@ pub mod falcon_padded_1024 {
     }
 }
 
-/// `falcon-padded-512` (sign, tier unverified).
+/// `falcon-padded-512` (sign, tier research).
 pub mod falcon_padded_512 {
     /// Registry id.
     pub const ID: &str = "falcon-padded-512";
@@ -29488,7 +29488,7 @@ pub mod falcon_padded_512 {
     }
 }
 
-/// `falcon1024-r1` (sign, tier unverified).
+/// `falcon1024-r1` (sign, tier research).
 pub mod falcon1024_r1 {
     /// Registry id.
     pub const ID: &str = "falcon1024-r1";
@@ -29519,7 +29519,7 @@ pub mod falcon1024_r1 {
     }
 }
 
-/// `falcon1024-r2` (sign, tier unverified).
+/// `falcon1024-r2` (sign, tier research).
 pub mod falcon1024_r2 {
     /// Registry id.
     pub const ID: &str = "falcon1024-r2";
@@ -29550,7 +29550,7 @@ pub mod falcon1024_r2 {
     }
 }
 
-/// `falcon1024dyn` (sign, tier unverified).
+/// `falcon1024dyn` (sign, tier research).
 pub mod falcon1024dyn {
     /// Registry id.
     pub const ID: &str = "falcon1024dyn";
@@ -29581,7 +29581,7 @@ pub mod falcon1024dyn {
     }
 }
 
-/// `falcon1024tree` (sign, tier unverified).
+/// `falcon1024tree` (sign, tier research).
 pub mod falcon1024tree {
     /// Registry id.
     pub const ID: &str = "falcon1024tree";
@@ -29612,7 +29612,7 @@ pub mod falcon1024tree {
     }
 }
 
-/// `falcon512-r2` (sign, tier unverified).
+/// `falcon512-r2` (sign, tier research).
 pub mod falcon512_r2 {
     /// Registry id.
     pub const ID: &str = "falcon512-r2";
@@ -29643,7 +29643,7 @@ pub mod falcon512_r2 {
     }
 }
 
-/// `falcon512dyn` (sign, tier unverified).
+/// `falcon512dyn` (sign, tier research).
 pub mod falcon512dyn {
     /// Registry id.
     pub const ID: &str = "falcon512dyn";
@@ -29674,7 +29674,7 @@ pub mod falcon512dyn {
     }
 }
 
-/// `falcon512tree` (sign, tier unverified).
+/// `falcon512tree` (sign, tier research).
 pub mod falcon512tree {
     /// Registry id.
     pub const ID: &str = "falcon512tree";
@@ -29705,7 +29705,7 @@ pub mod falcon512tree {
     }
 }
 
-/// `falcon768-r2` (sign, tier unverified).
+/// `falcon768-r2` (sign, tier research).
 pub mod falcon768_r2 {
     /// Registry id.
     pub const ID: &str = "falcon768-r2";
@@ -29736,7 +29736,7 @@ pub mod falcon768_r2 {
     }
 }
 
-/// `feal` (blockcipher, tier unverified).
+/// `feal` (blockcipher, tier broken).
 pub mod feal {
     /// Registry id.
     pub const ID: &str = "feal";
@@ -29806,7 +29806,7 @@ pub mod feal8 {
     }
 }
 
-/// `fealnx` (blockcipher, tier unverified).
+/// `fealnx` (blockcipher, tier broken).
 pub mod fealnx {
     /// Registry id.
     pub const ID: &str = "fealnx";
@@ -29841,7 +29841,7 @@ pub mod fealnx {
     }
 }
 
-/// `ff70` (encoding, tier unverified).
+/// `ff70` (encoding, tier standard).
 pub mod ff70 {
     /// Registry id.
     pub const ID: &str = "ff70";
@@ -29862,7 +29862,7 @@ pub mod ff70 {
     }
 }
 
-/// `fhmqv-p256-sha256` (kex, tier unverified).
+/// `fhmqv-p256-sha256` (kex, tier research).
 pub mod fhmqv_p256_sha256 {
     /// Registry id.
     pub const ID: &str = "fhmqv-p256-sha256";
@@ -29892,7 +29892,7 @@ pub mod fhmqv_p256_sha256 {
     }
 }
 
-/// `fibs` (sign, tier unverified).
+/// `fibs` (sign, tier candidate).
 pub mod fibs {
     /// Registry id.
     pub const ID: &str = "fibs";
@@ -29923,7 +29923,7 @@ pub mod fibs {
     }
 }
 
-/// `fire-saber-r1` (kem, tier unverified).
+/// `fire-saber-r1` (kem, tier research).
 pub mod fire_saber_r1 {
     /// Registry id.
     pub const ID: &str = "fire-saber-r1";
@@ -29964,7 +29964,7 @@ pub mod fire_saber_r1 {
     }
 }
 
-/// `firesaber-r3` (kem, tier unverified).
+/// `firesaber-r3` (kem, tier research).
 pub mod firesaber_r3 {
     /// Registry id.
     pub const ID: &str = "firesaber-r3";
@@ -30005,7 +30005,7 @@ pub mod firesaber_r3 {
     }
 }
 
-/// `firesaber2` (kem, tier unverified).
+/// `firesaber2` (kem, tier research).
 pub mod firesaber2 {
     /// Registry id.
     pub const ID: &str = "firesaber2";
@@ -30076,7 +30076,7 @@ pub mod fletcher32 {
     }
 }
 
-/// `flexaead128b064v1` (aead, tier unverified).
+/// `flexaead128b064v1` (aead, tier research).
 pub mod flexaead128b064v1 {
     /// Registry id.
     pub const ID: &str = "flexaead128b064v1";
@@ -30133,7 +30133,7 @@ pub mod flexaead128b064v1 {
     }
 }
 
-/// `flexaead128b064v12` (aead, tier unverified).
+/// `flexaead128b064v12` (aead, tier research).
 pub mod flexaead128b064v12 {
     /// Registry id.
     pub const ID: &str = "flexaead128b064v12";
@@ -30190,7 +30190,7 @@ pub mod flexaead128b064v12 {
     }
 }
 
-/// `flexaead128b128v1` (aead, tier unverified).
+/// `flexaead128b128v1` (aead, tier research).
 pub mod flexaead128b128v1 {
     /// Registry id.
     pub const ID: &str = "flexaead128b128v1";
@@ -30247,7 +30247,7 @@ pub mod flexaead128b128v1 {
     }
 }
 
-/// `flexaead128b128v12` (aead, tier unverified).
+/// `flexaead128b128v12` (aead, tier research).
 pub mod flexaead128b128v12 {
     /// Registry id.
     pub const ID: &str = "flexaead128b128v12";
@@ -30304,7 +30304,7 @@ pub mod flexaead128b128v12 {
     }
 }
 
-/// `flexaead256b128v12` (aead, tier unverified).
+/// `flexaead256b128v12` (aead, tier research).
 pub mod flexaead256b128v12 {
     /// Registry id.
     pub const ID: &str = "flexaead256b128v12";
@@ -30361,7 +30361,7 @@ pub mod flexaead256b128v12 {
     }
 }
 
-/// `flexaead256b256v1` (aead, tier unverified).
+/// `flexaead256b256v1` (aead, tier research).
 pub mod flexaead256b256v1 {
     /// Registry id.
     pub const ID: &str = "flexaead256b256v1";
@@ -30418,7 +30418,7 @@ pub mod flexaead256b256v1 {
     }
 }
 
-/// `flexaead256b256v12` (aead, tier unverified).
+/// `flexaead256b256v12` (aead, tier research).
 pub mod flexaead256b256v12 {
     /// Registry id.
     pub const ID: &str = "flexaead256b256v12";
@@ -30475,7 +30475,7 @@ pub mod flexaead256b256v12 {
     }
 }
 
-/// `floppsy` (hash, tier unverified).
+/// `floppsy` (hash, tier research).
 pub mod floppsy {
     /// Registry id.
     pub const ID: &str = "floppsy";
@@ -30490,7 +30490,7 @@ pub mod floppsy {
     }
 }
 
-/// `fn-dsa-1024` (sign, tier unverified).
+/// `fn-dsa-1024` (sign, tier research).
 pub mod fn_dsa_1024 {
     /// Registry id.
     pub const ID: &str = "fn-dsa-1024";
@@ -30521,7 +30521,7 @@ pub mod fn_dsa_1024 {
     }
 }
 
-/// `fn-dsa-512` (sign, tier unverified).
+/// `fn-dsa-512` (sign, tier research).
 pub mod fn_dsa_512 {
     /// Registry id.
     pub const ID: &str = "fn-dsa-512";
@@ -30552,7 +30552,7 @@ pub mod fn_dsa_512 {
     }
 }
 
-/// `fnv-1` (checksum, tier unverified).
+/// `fnv-1` (checksum, tier candidate).
 pub mod fnv_1 {
     /// Registry id.
     pub const ID: &str = "fnv-1";
@@ -30567,7 +30567,7 @@ pub mod fnv_1 {
     }
 }
 
-/// `fnv-1a` (checksum, tier unverified).
+/// `fnv-1a` (checksum, tier candidate).
 pub mod fnv_1a {
     /// Registry id.
     pub const ID: &str = "fnv-1a";
@@ -30582,7 +30582,7 @@ pub mod fnv_1a {
     }
 }
 
-/// `forkae-paef-128-192` (aead, tier unverified).
+/// `forkae-paef-128-192` (aead, tier research).
 pub mod forkae_paef_128_192 {
     /// Registry id.
     pub const ID: &str = "forkae-paef-128-192";
@@ -30639,7 +30639,7 @@ pub mod forkae_paef_128_192 {
     }
 }
 
-/// `forkae-paef-128-256` (aead, tier unverified).
+/// `forkae-paef-128-256` (aead, tier research).
 pub mod forkae_paef_128_256 {
     /// Registry id.
     pub const ID: &str = "forkae-paef-128-256";
@@ -30696,7 +30696,7 @@ pub mod forkae_paef_128_256 {
     }
 }
 
-/// `forkae-paef-128-288` (aead, tier unverified).
+/// `forkae-paef-128-288` (aead, tier research).
 pub mod forkae_paef_128_288 {
     /// Registry id.
     pub const ID: &str = "forkae-paef-128-288";
@@ -30753,7 +30753,7 @@ pub mod forkae_paef_128_288 {
     }
 }
 
-/// `forkae-paef-64-192` (aead, tier unverified).
+/// `forkae-paef-64-192` (aead, tier research).
 pub mod forkae_paef_64_192 {
     /// Registry id.
     pub const ID: &str = "forkae-paef-64-192";
@@ -30810,7 +30810,7 @@ pub mod forkae_paef_64_192 {
     }
 }
 
-/// `forkae-saef-128-192` (aead, tier unverified).
+/// `forkae-saef-128-192` (aead, tier research).
 pub mod forkae_saef_128_192 {
     /// Registry id.
     pub const ID: &str = "forkae-saef-128-192";
@@ -30867,7 +30867,7 @@ pub mod forkae_saef_128_192 {
     }
 }
 
-/// `forkae-saef-128-256` (aead, tier unverified).
+/// `forkae-saef-128-256` (aead, tier research).
 pub mod forkae_saef_128_256 {
     /// Registry id.
     pub const ID: &str = "forkae-saef-128-256";
@@ -30924,7 +30924,7 @@ pub mod forkae_saef_128_256 {
     }
 }
 
-/// `fountain` (aead, tier unverified).
+/// `fountain` (aead, tier research).
 pub mod fountain {
     /// Registry id.
     pub const ID: &str = "fountain";
@@ -30981,7 +30981,7 @@ pub mod fountain {
     }
 }
 
-/// `fountain128v1` (aead, tier unverified).
+/// `fountain128v1` (aead, tier research).
 pub mod fountain128v1 {
     /// Registry id.
     pub const ID: &str = "fountain128v1";
@@ -31038,7 +31038,7 @@ pub mod fountain128v1 {
     }
 }
 
-/// `frodokem1344aes` (kem, tier unverified).
+/// `frodokem1344aes` (kem, tier research).
 pub mod frodokem1344aes {
     /// Registry id.
     pub const ID: &str = "frodokem1344aes";
@@ -31079,7 +31079,7 @@ pub mod frodokem1344aes {
     }
 }
 
-/// `frodokem1344aes-oqs` (kem, tier unverified).
+/// `frodokem1344aes-oqs` (kem, tier research).
 pub mod frodokem1344aes_oqs {
     /// Registry id.
     pub const ID: &str = "frodokem1344aes-oqs";
@@ -31120,7 +31120,7 @@ pub mod frodokem1344aes_oqs {
     }
 }
 
-/// `frodokem1344shake` (kem, tier unverified).
+/// `frodokem1344shake` (kem, tier research).
 pub mod frodokem1344shake {
     /// Registry id.
     pub const ID: &str = "frodokem1344shake";
@@ -31161,7 +31161,7 @@ pub mod frodokem1344shake {
     }
 }
 
-/// `frodokem1344shake-oqs` (kem, tier unverified).
+/// `frodokem1344shake-oqs` (kem, tier research).
 pub mod frodokem1344shake_oqs {
     /// Registry id.
     pub const ID: &str = "frodokem1344shake-oqs";
@@ -31202,7 +31202,7 @@ pub mod frodokem1344shake_oqs {
     }
 }
 
-/// `frodokem640` (kem, tier unverified).
+/// `frodokem640` (kem, tier research).
 pub mod frodokem640 {
     /// Registry id.
     pub const ID: &str = "frodokem640";
@@ -31243,7 +31243,7 @@ pub mod frodokem640 {
     }
 }
 
-/// `frodokem640aes` (kem, tier unverified).
+/// `frodokem640aes` (kem, tier research).
 pub mod frodokem640aes {
     /// Registry id.
     pub const ID: &str = "frodokem640aes";
@@ -31284,7 +31284,7 @@ pub mod frodokem640aes {
     }
 }
 
-/// `frodokem640aes-oqs` (kem, tier unverified).
+/// `frodokem640aes-oqs` (kem, tier research).
 pub mod frodokem640aes_oqs {
     /// Registry id.
     pub const ID: &str = "frodokem640aes-oqs";
@@ -31325,7 +31325,7 @@ pub mod frodokem640aes_oqs {
     }
 }
 
-/// `frodokem640shake` (kem, tier unverified).
+/// `frodokem640shake` (kem, tier research).
 pub mod frodokem640shake {
     /// Registry id.
     pub const ID: &str = "frodokem640shake";
@@ -31366,7 +31366,7 @@ pub mod frodokem640shake {
     }
 }
 
-/// `frodokem640shake-oqs` (kem, tier unverified).
+/// `frodokem640shake-oqs` (kem, tier research).
 pub mod frodokem640shake_oqs {
     /// Registry id.
     pub const ID: &str = "frodokem640shake-oqs";
@@ -31407,7 +31407,7 @@ pub mod frodokem640shake_oqs {
     }
 }
 
-/// `frodokem976` (kem, tier unverified).
+/// `frodokem976` (kem, tier research).
 pub mod frodokem976 {
     /// Registry id.
     pub const ID: &str = "frodokem976";
@@ -31448,7 +31448,7 @@ pub mod frodokem976 {
     }
 }
 
-/// `frodokem976aes` (kem, tier unverified).
+/// `frodokem976aes` (kem, tier research).
 pub mod frodokem976aes {
     /// Registry id.
     pub const ID: &str = "frodokem976aes";
@@ -31489,7 +31489,7 @@ pub mod frodokem976aes {
     }
 }
 
-/// `frodokem976aes-oqs` (kem, tier unverified).
+/// `frodokem976aes-oqs` (kem, tier research).
 pub mod frodokem976aes_oqs {
     /// Registry id.
     pub const ID: &str = "frodokem976aes-oqs";
@@ -31530,7 +31530,7 @@ pub mod frodokem976aes_oqs {
     }
 }
 
-/// `frodokem976shake` (kem, tier unverified).
+/// `frodokem976shake` (kem, tier research).
 pub mod frodokem976shake {
     /// Registry id.
     pub const ID: &str = "frodokem976shake";
@@ -31571,7 +31571,7 @@ pub mod frodokem976shake {
     }
 }
 
-/// `frodokem976shake-oqs` (kem, tier unverified).
+/// `frodokem976shake-oqs` (kem, tier research).
 pub mod frodokem976shake_oqs {
     /// Registry id.
     pub const ID: &str = "frodokem976shake-oqs";
@@ -31612,7 +31612,7 @@ pub mod frodokem976shake_oqs {
     }
 }
 
-/// `frog` (blockcipher, tier unverified).
+/// `frog` (blockcipher, tier research).
 pub mod frog {
     /// Registry id.
     pub const ID: &str = "frog";
@@ -31647,7 +31647,7 @@ pub mod frog {
     }
 }
 
-/// `frogbit` (aead, tier unverified).
+/// `frogbit` (aead, tier research).
 pub mod frogbit {
     /// Registry id.
     pub const ID: &str = "frogbit";
@@ -31704,7 +31704,7 @@ pub mod frogbit {
     }
 }
 
-/// `fsb-160` (hash, tier unverified).
+/// `fsb-160` (hash, tier research).
 pub mod fsb_160 {
     /// Registry id.
     pub const ID: &str = "fsb-160";
@@ -31719,7 +31719,7 @@ pub mod fsb_160 {
     }
 }
 
-/// `fsb-224` (hash, tier unverified).
+/// `fsb-224` (hash, tier research).
 pub mod fsb_224 {
     /// Registry id.
     pub const ID: &str = "fsb-224";
@@ -31734,7 +31734,7 @@ pub mod fsb_224 {
     }
 }
 
-/// `fsb-224-sha3r1` (hash, tier unverified).
+/// `fsb-224-sha3r1` (hash, tier research).
 pub mod fsb_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "fsb-224-sha3r1";
@@ -31749,7 +31749,7 @@ pub mod fsb_224_sha3r1 {
     }
 }
 
-/// `fsb-256` (hash, tier unverified).
+/// `fsb-256` (hash, tier research).
 pub mod fsb_256 {
     /// Registry id.
     pub const ID: &str = "fsb-256";
@@ -31764,7 +31764,7 @@ pub mod fsb_256 {
     }
 }
 
-/// `fsb-256-sha3r1` (hash, tier unverified).
+/// `fsb-256-sha3r1` (hash, tier research).
 pub mod fsb_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "fsb-256-sha3r1";
@@ -31779,7 +31779,7 @@ pub mod fsb_256_sha3r1 {
     }
 }
 
-/// `fsb-384` (hash, tier unverified).
+/// `fsb-384` (hash, tier research).
 pub mod fsb_384 {
     /// Registry id.
     pub const ID: &str = "fsb-384";
@@ -31794,7 +31794,7 @@ pub mod fsb_384 {
     }
 }
 
-/// `fsb-384-sha3r1` (hash, tier unverified).
+/// `fsb-384-sha3r1` (hash, tier research).
 pub mod fsb_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "fsb-384-sha3r1";
@@ -31809,7 +31809,7 @@ pub mod fsb_384_sha3r1 {
     }
 }
 
-/// `fsb-512` (hash, tier unverified).
+/// `fsb-512` (hash, tier research).
 pub mod fsb_512 {
     /// Registry id.
     pub const ID: &str = "fsb-512";
@@ -31824,7 +31824,7 @@ pub mod fsb_512 {
     }
 }
 
-/// `fsb-512-sha3r1` (hash, tier unverified).
+/// `fsb-512-sha3r1` (hash, tier research).
 pub mod fsb_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "fsb-512-sha3r1";
@@ -31839,7 +31839,7 @@ pub mod fsb_512_sha3r1 {
     }
 }
 
-/// `fslwe25` (sign, tier unverified).
+/// `fslwe25` (sign, tier research).
 #[cfg(feature = "copyleft")]
 pub mod fslwe25 {
     /// Registry id.
@@ -31871,7 +31871,7 @@ pub mod fslwe25 {
     }
 }
 
-/// `fslwe37` (sign, tier unverified).
+/// `fslwe37` (sign, tier research).
 #[cfg(feature = "copyleft")]
 pub mod fslwe37 {
     /// Registry id.
@@ -31903,7 +31903,7 @@ pub mod fslwe37 {
     }
 }
 
-/// `fslwe47` (sign, tier unverified).
+/// `fslwe47` (sign, tier research).
 #[cfg(feature = "copyleft")]
 pub mod fslwe47 {
     /// Registry id.
@@ -31935,7 +31935,7 @@ pub mod fslwe47 {
     }
 }
 
-/// `fslwe69` (sign, tier unverified).
+/// `fslwe69` (sign, tier research).
 #[cfg(feature = "copyleft")]
 pub mod fslwe69 {
     /// Registry id.
@@ -31967,7 +31967,7 @@ pub mod fslwe69 {
     }
 }
 
-/// `fubuki` (blockmode, tier unverified).
+/// `fubuki` (blockmode, tier research).
 pub mod fubuki {
     /// Registry id.
     pub const ID: &str = "fubuki";
@@ -32021,7 +32021,7 @@ pub mod fugue {
     }
 }
 
-/// `fugue-224-sha3r2` (hash, tier unverified).
+/// `fugue-224-sha3r2` (hash, tier research).
 pub mod fugue_224_sha3r2 {
     /// Registry id.
     pub const ID: &str = "fugue-224-sha3r2";
@@ -32036,7 +32036,7 @@ pub mod fugue_224_sha3r2 {
     }
 }
 
-/// `fugue-256-sha3r2` (hash, tier unverified).
+/// `fugue-256-sha3r2` (hash, tier research).
 pub mod fugue_256_sha3r2 {
     /// Registry id.
     pub const ID: &str = "fugue-256-sha3r2";
@@ -32051,7 +32051,7 @@ pub mod fugue_256_sha3r2 {
     }
 }
 
-/// `fugue-384-sha3r2` (hash, tier unverified).
+/// `fugue-384-sha3r2` (hash, tier research).
 pub mod fugue_384_sha3r2 {
     /// Registry id.
     pub const ID: &str = "fugue-384-sha3r2";
@@ -32066,7 +32066,7 @@ pub mod fugue_384_sha3r2 {
     }
 }
 
-/// `fugue-512-sha3r2` (hash, tier unverified).
+/// `fugue-512-sha3r2` (hash, tier research).
 pub mod fugue_512_sha3r2 {
     /// Registry id.
     pub const ID: &str = "fugue-512-sha3r2";
@@ -32081,7 +32081,7 @@ pub mod fugue_512_sha3r2 {
     }
 }
 
-/// `fugue2` (hash, tier unverified).
+/// `fugue2` (hash, tier research).
 pub mod fugue2 {
     /// Registry id.
     pub const ID: &str = "fugue2";
@@ -32096,7 +32096,7 @@ pub mod fugue2 {
     }
 }
 
-/// `fugue256` (hash, tier unverified).
+/// `fugue256` (hash, tier research).
 pub mod fugue256 {
     /// Registry id.
     pub const ID: &str = "fugue256";
@@ -32111,7 +32111,7 @@ pub mod fugue256 {
     }
 }
 
-/// `fugue512` (hash, tier unverified).
+/// `fugue512` (hash, tier research).
 pub mod fugue512 {
     /// Registry id.
     pub const ID: &str = "fugue512";
@@ -32126,7 +32126,7 @@ pub mod fugue512 {
     }
 }
 
-/// `fuleeca1` (sign, tier unverified).
+/// `fuleeca1` (sign, tier broken).
 pub mod fuleeca1 {
     /// Registry id.
     pub const ID: &str = "fuleeca1";
@@ -32157,7 +32157,7 @@ pub mod fuleeca1 {
     }
 }
 
-/// `fuleeca3` (sign, tier unverified).
+/// `fuleeca3` (sign, tier broken).
 pub mod fuleeca3 {
     /// Registry id.
     pub const ID: &str = "fuleeca3";
@@ -32188,7 +32188,7 @@ pub mod fuleeca3 {
     }
 }
 
-/// `fuleeca5` (sign, tier unverified).
+/// `fuleeca5` (sign, tier broken).
 pub mod fuleeca5 {
     /// Registry id.
     pub const ID: &str = "fuleeca5";
@@ -32219,7 +32219,7 @@ pub mod fuleeca5 {
     }
 }
 
-/// `gage1h256c224r008` (hash, tier unverified).
+/// `gage1h256c224r008` (hash, tier research).
 pub mod gage1h256c224r008 {
     /// Registry id.
     pub const ID: &str = "gage1h256c224r008";
@@ -32234,7 +32234,7 @@ pub mod gage1h256c224r008 {
     }
 }
 
-/// `gage1h256c224r016` (hash, tier unverified).
+/// `gage1h256c224r016` (hash, tier research).
 pub mod gage1h256c224r016 {
     /// Registry id.
     pub const ID: &str = "gage1h256c224r016";
@@ -32249,7 +32249,7 @@ pub mod gage1h256c224r016 {
     }
 }
 
-/// `gage1h256c224r032` (hash, tier unverified).
+/// `gage1h256c224r032` (hash, tier research).
 pub mod gage1h256c224r032 {
     /// Registry id.
     pub const ID: &str = "gage1h256c224r032";
@@ -32264,7 +32264,7 @@ pub mod gage1h256c224r032 {
     }
 }
 
-/// `gage1h256c224r064` (hash, tier unverified).
+/// `gage1h256c224r064` (hash, tier research).
 pub mod gage1h256c224r064 {
     /// Registry id.
     pub const ID: &str = "gage1h256c224r064";
@@ -32279,7 +32279,7 @@ pub mod gage1h256c224r064 {
     }
 }
 
-/// `gage1h256c256r016` (hash, tier unverified).
+/// `gage1h256c256r016` (hash, tier research).
 pub mod gage1h256c256r016 {
     /// Registry id.
     pub const ID: &str = "gage1h256c256r016";
@@ -32294,7 +32294,7 @@ pub mod gage1h256c256r016 {
     }
 }
 
-/// `gage1h256c256r032` (hash, tier unverified).
+/// `gage1h256c256r032` (hash, tier research).
 pub mod gage1h256c256r032 {
     /// Registry id.
     pub const ID: &str = "gage1h256c256r032";
@@ -32309,7 +32309,7 @@ pub mod gage1h256c256r032 {
     }
 }
 
-/// `gage1h256c256r064` (hash, tier unverified).
+/// `gage1h256c256r064` (hash, tier research).
 pub mod gage1h256c256r064 {
     /// Registry id.
     pub const ID: &str = "gage1h256c256r064";
@@ -32324,7 +32324,7 @@ pub mod gage1h256c256r064 {
     }
 }
 
-/// `gage1h256c256r128` (hash, tier unverified).
+/// `gage1h256c256r128` (hash, tier research).
 pub mod gage1h256c256r128 {
     /// Registry id.
     pub const ID: &str = "gage1h256c256r128";
@@ -32339,7 +32339,7 @@ pub mod gage1h256c256r128 {
     }
 }
 
-/// `gage1h256c512r032` (hash, tier unverified).
+/// `gage1h256c512r032` (hash, tier research).
 pub mod gage1h256c512r032 {
     /// Registry id.
     pub const ID: &str = "gage1h256c512r032";
@@ -32354,7 +32354,7 @@ pub mod gage1h256c512r032 {
     }
 }
 
-/// `gage1h256c512r064` (hash, tier unverified).
+/// `gage1h256c512r064` (hash, tier research).
 pub mod gage1h256c512r064 {
     /// Registry id.
     pub const ID: &str = "gage1h256c512r064";
@@ -32369,7 +32369,7 @@ pub mod gage1h256c512r064 {
     }
 }
 
-/// `gambit-phc` (pwhash, tier unverified).
+/// `gambit-phc` (pwhash, tier research).
 pub mod gambit_phc {
     /// Registry id.
     pub const ID: &str = "gambit-phc";
@@ -32419,7 +32419,7 @@ pub mod gambit_phc {
     }
 }
 
-/// `gcksign-ii` (sign, tier unverified).
+/// `gcksign-ii` (sign, tier research).
 pub mod gcksign_ii {
     /// Registry id.
     pub const ID: &str = "gcksign-ii";
@@ -32450,7 +32450,7 @@ pub mod gcksign_ii {
     }
 }
 
-/// `gcksign-iii` (sign, tier unverified).
+/// `gcksign-iii` (sign, tier research).
 pub mod gcksign_iii {
     /// Registry id.
     pub const ID: &str = "gcksign-iii";
@@ -32481,7 +32481,7 @@ pub mod gcksign_iii {
     }
 }
 
-/// `gcksign-v` (sign, tier unverified).
+/// `gcksign-v` (sign, tier research).
 pub mod gcksign_v {
     /// Registry id.
     pub const ID: &str = "gcksign-v";
@@ -32512,7 +32512,7 @@ pub mod gcksign_v {
     }
 }
 
-/// `ge-mss` (sign, tier unverified).
+/// `ge-mss` (sign, tier broken).
 pub mod ge_mss {
     /// Registry id.
     pub const ID: &str = "ge-mss";
@@ -32568,7 +32568,7 @@ pub mod gea1 {
     }
 }
 
-/// `gea2` (streamcipher, tier unverified).
+/// `gea2` (streamcipher, tier broken).
 #[cfg(feature = "copyleft")]
 pub mod gea2 {
     /// Registry id.
@@ -32643,7 +32643,7 @@ pub mod gea4 {
     }
 }
 
-/// `gemss128v2` (sign, tier unverified).
+/// `gemss128v2` (sign, tier broken).
 pub mod gemss128v2 {
     /// Registry id.
     pub const ID: &str = "gemss128v2";
@@ -32674,7 +32674,7 @@ pub mod gemss128v2 {
     }
 }
 
-/// `gemss192v2` (sign, tier unverified).
+/// `gemss192v2` (sign, tier broken).
 pub mod gemss192v2 {
     /// Registry id.
     pub const ID: &str = "gemss192v2";
@@ -32705,7 +32705,7 @@ pub mod gemss192v2 {
     }
 }
 
-/// `gemss256v2` (sign, tier unverified).
+/// `gemss256v2` (sign, tier broken).
 pub mod gemss256v2 {
     /// Registry id.
     pub const ID: &str = "gemss256v2";
@@ -32770,7 +32770,7 @@ pub mod ghash {
     }
 }
 
-/// `gift-128-128` (blockcipher, tier unverified).
+/// `gift-128-128` (blockcipher, tier research).
 pub mod gift_128_128 {
     /// Registry id.
     pub const ID: &str = "gift-128-128";
@@ -32805,7 +32805,7 @@ pub mod gift_128_128 {
     }
 }
 
-/// `gift-64-128` (blockcipher, tier unverified).
+/// `gift-64-128` (blockcipher, tier research).
 pub mod gift_64_128 {
     /// Registry id.
     pub const ID: &str = "gift-64-128";
@@ -32897,7 +32897,7 @@ pub mod gift_cofb {
     }
 }
 
-/// `giftcofb128v1` (aead, tier unverified).
+/// `giftcofb128v1` (aead, tier research).
 pub mod giftcofb128v1 {
     /// Registry id.
     pub const ID: &str = "giftcofb128v1";
@@ -32954,7 +32954,7 @@ pub mod giftcofb128v1 {
     }
 }
 
-/// `gimli` (aead, tier unverified).
+/// `gimli` (aead, tier research).
 pub mod gimli {
     /// Registry id.
     pub const ID: &str = "gimli";
@@ -33011,7 +33011,7 @@ pub mod gimli {
     }
 }
 
-/// `gimli24-hash` (hash, tier unverified).
+/// `gimli24-hash` (hash, tier research).
 pub mod gimli24_hash {
     /// Registry id.
     pub const ID: &str = "gimli24-hash";
@@ -33026,7 +33026,7 @@ pub mod gimli24_hash {
     }
 }
 
-/// `gimli24v1` (hash, tier unverified).
+/// `gimli24v1` (hash, tier research).
 pub mod gimli24v1 {
     /// Registry id.
     pub const ID: &str = "gimli24v1";
@@ -33041,7 +33041,7 @@ pub mod gimli24v1 {
     }
 }
 
-/// `gimli24v1-aead` (aead, tier unverified).
+/// `gimli24v1-aead` (aead, tier research).
 pub mod gimli24v1_aead {
     /// Registry id.
     pub const ID: &str = "gimli24v1-aead";
@@ -33098,7 +33098,7 @@ pub mod gimli24v1_aead {
     }
 }
 
-/// `giophantus-iec1134-pke-r1` (pke, tier unverified).
+/// `giophantus-iec1134-pke-r1` (pke, tier broken).
 pub mod giophantus_iec1134_pke_r1 {
     /// Registry id.
     pub const ID: &str = "giophantus-iec1134-pke-r1";
@@ -33145,7 +33145,7 @@ pub mod giophantus_iec1134_pke_r1 {
     }
 }
 
-/// `giophantus-iec602-pke-r1` (pke, tier unverified).
+/// `giophantus-iec602-pke-r1` (pke, tier broken).
 pub mod giophantus_iec602_pke_r1 {
     /// Registry id.
     pub const ID: &str = "giophantus-iec602-pke-r1";
@@ -33192,7 +33192,7 @@ pub mod giophantus_iec602_pke_r1 {
     }
 }
 
-/// `giophantus-iec868-pke-r1` (pke, tier unverified).
+/// `giophantus-iec868-pke-r1` (pke, tier broken).
 pub mod giophantus_iec868_pke_r1 {
     /// Registry id.
     pub const ID: &str = "giophantus-iec868-pke-r1";
@@ -33239,7 +33239,7 @@ pub mod giophantus_iec868_pke_r1 {
     }
 }
 
-/// `gls254` (kex, tier unverified).
+/// `gls254` (kex, tier research).
 pub mod gls254 {
     /// Registry id.
     pub const ID: &str = "gls254";
@@ -33698,7 +33698,7 @@ pub mod gost28147_89_test {
     }
 }
 
-/// `grain-128` (streamcipher, tier unverified).
+/// `grain-128` (streamcipher, tier research).
 pub mod grain_128 {
     /// Registry id.
     pub const ID: &str = "grain-128";
@@ -33779,7 +33779,7 @@ pub mod grain_128aead {
     }
 }
 
-/// `grain-v1` (streamcipher, tier unverified).
+/// `grain-v1` (streamcipher, tier research).
 pub mod grain_v1 {
     /// Registry id.
     pub const ID: &str = "grain-v1";
@@ -33803,7 +33803,7 @@ pub mod grain_v1 {
     }
 }
 
-/// `grain128aeadv2` (aead, tier unverified).
+/// `grain128aeadv2` (aead, tier research).
 pub mod grain128aeadv2 {
     /// Registry id.
     pub const ID: &str = "grain128aeadv2";
@@ -33860,7 +33860,7 @@ pub mod grain128aeadv2 {
     }
 }
 
-/// `gravitysphincsl` (sign, tier unverified).
+/// `gravitysphincsl` (sign, tier research).
 pub mod gravitysphincsl {
     /// Registry id.
     pub const ID: &str = "gravitysphincsl";
@@ -33891,7 +33891,7 @@ pub mod gravitysphincsl {
     }
 }
 
-/// `gravitysphincsm` (sign, tier unverified).
+/// `gravitysphincsm` (sign, tier research).
 pub mod gravitysphincsm {
     /// Registry id.
     pub const ID: &str = "gravitysphincsm";
@@ -33922,7 +33922,7 @@ pub mod gravitysphincsm {
     }
 }
 
-/// `gravitysphincss` (sign, tier unverified).
+/// `gravitysphincss` (sign, tier research).
 pub mod gravitysphincss {
     /// Registry id.
     pub const ID: &str = "gravitysphincss";
@@ -33998,7 +33998,7 @@ pub mod groestl {
     }
 }
 
-/// `groestl-224-sha3r3` (hash, tier unverified).
+/// `groestl-224-sha3r3` (hash, tier research).
 pub mod groestl_224_sha3r3 {
     /// Registry id.
     pub const ID: &str = "groestl-224-sha3r3";
@@ -34013,7 +34013,7 @@ pub mod groestl_224_sha3r3 {
     }
 }
 
-/// `groestl-256-sha3r3` (hash, tier unverified).
+/// `groestl-256-sha3r3` (hash, tier research).
 pub mod groestl_256_sha3r3 {
     /// Registry id.
     pub const ID: &str = "groestl-256-sha3r3";
@@ -34028,7 +34028,7 @@ pub mod groestl_256_sha3r3 {
     }
 }
 
-/// `groestl-384-sha3r3` (hash, tier unverified).
+/// `groestl-384-sha3r3` (hash, tier research).
 pub mod groestl_384_sha3r3 {
     /// Registry id.
     pub const ID: &str = "groestl-384-sha3r3";
@@ -34043,7 +34043,7 @@ pub mod groestl_384_sha3r3 {
     }
 }
 
-/// `groestl-512-sha3r3` (hash, tier unverified).
+/// `groestl-512-sha3r3` (hash, tier research).
 pub mod groestl_512_sha3r3 {
     /// Registry id.
     pub const ID: &str = "groestl-512-sha3r3";
@@ -34058,7 +34058,7 @@ pub mod groestl_512_sha3r3 {
     }
 }
 
-/// `groestl256` (hash, tier unverified).
+/// `groestl256` (hash, tier research).
 pub mod groestl256 {
     /// Registry id.
     pub const ID: &str = "groestl256";
@@ -34073,7 +34073,7 @@ pub mod groestl256 {
     }
 }
 
-/// `groestl512` (hash, tier unverified).
+/// `groestl512` (hash, tier research).
 pub mod groestl512 {
     /// Registry id.
     pub const ID: &str = "groestl512";
@@ -34088,7 +34088,7 @@ pub mod groestl512 {
     }
 }
 
-/// `grostl-224-sha3r1` (hash, tier unverified).
+/// `grostl-224-sha3r1` (hash, tier research).
 pub mod grostl_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "grostl-224-sha3r1";
@@ -34103,7 +34103,7 @@ pub mod grostl_224_sha3r1 {
     }
 }
 
-/// `grostl-256-sha3r1` (hash, tier unverified).
+/// `grostl-256-sha3r1` (hash, tier research).
 pub mod grostl_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "grostl-256-sha3r1";
@@ -34118,7 +34118,7 @@ pub mod grostl_256_sha3r1 {
     }
 }
 
-/// `grostl-384-sha3r1` (hash, tier unverified).
+/// `grostl-384-sha3r1` (hash, tier research).
 pub mod grostl_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "grostl-384-sha3r1";
@@ -34133,7 +34133,7 @@ pub mod grostl_384_sha3r1 {
     }
 }
 
-/// `grostl-512-sha3r1` (hash, tier unverified).
+/// `grostl-512-sha3r1` (hash, tier research).
 pub mod grostl_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "grostl-512-sha3r1";
@@ -34148,7 +34148,7 @@ pub mod grostl_512_sha3r1 {
     }
 }
 
-/// `guessagain-pke-r1` (pke, tier unverified).
+/// `guessagain-pke-r1` (pke, tier candidate).
 pub mod guessagain_pke_r1 {
     /// Registry id.
     pub const ID: &str = "guessagain-pke-r1";
@@ -34195,7 +34195,7 @@ pub mod guessagain_pke_r1 {
     }
 }
 
-/// `gui-184` (sign, tier unverified).
+/// `gui-184` (sign, tier research).
 pub mod gui_184 {
     /// Registry id.
     pub const ID: &str = "gui-184";
@@ -34226,7 +34226,7 @@ pub mod gui_184 {
     }
 }
 
-/// `gui-312` (sign, tier unverified).
+/// `gui-312` (sign, tier research).
 pub mod gui_312 {
     /// Registry id.
     pub const ID: &str = "gui-312";
@@ -34257,7 +34257,7 @@ pub mod gui_312 {
     }
 }
 
-/// `gui-448` (sign, tier unverified).
+/// `gui-448` (sign, tier research).
 pub mod gui_448 {
     /// Registry id.
     pub const ID: &str = "gui-448";
@@ -34288,7 +34288,7 @@ pub mod gui_448 {
     }
 }
 
-/// `h2c-bls12381g1-sha256-sswu` (h2c, tier unverified).
+/// `h2c-bls12381g1-sha256-sswu` (h2c, tier candidate).
 pub mod h2c_bls12381g1_sha256_sswu {
     /// Registry id.
     pub const ID: &str = "h2c-bls12381g1-sha256-sswu";
@@ -34317,7 +34317,7 @@ pub mod h2c_bls12381g1_sha256_sswu {
     }
 }
 
-/// `h2c-bls12381g2-sha256-sswu` (h2c, tier unverified).
+/// `h2c-bls12381g2-sha256-sswu` (h2c, tier candidate).
 pub mod h2c_bls12381g2_sha256_sswu {
     /// Registry id.
     pub const ID: &str = "h2c-bls12381g2-sha256-sswu";
@@ -34346,7 +34346,7 @@ pub mod h2c_bls12381g2_sha256_sswu {
     }
 }
 
-/// `h2c-edwards25519-sha512-ell2` (h2c, tier unverified).
+/// `h2c-edwards25519-sha512-ell2` (h2c, tier standard).
 pub mod h2c_edwards25519_sha512_ell2 {
     /// Registry id.
     pub const ID: &str = "h2c-edwards25519-sha512-ell2";
@@ -34375,7 +34375,7 @@ pub mod h2c_edwards25519_sha512_ell2 {
     }
 }
 
-/// `h2c-edwards448-shake256-ell2` (h2c, tier unverified).
+/// `h2c-edwards448-shake256-ell2` (h2c, tier standard).
 pub mod h2c_edwards448_shake256_ell2 {
     /// Registry id.
     pub const ID: &str = "h2c-edwards448-shake256-ell2";
@@ -34404,7 +34404,7 @@ pub mod h2c_edwards448_shake256_ell2 {
     }
 }
 
-/// `h2c-p256-sha256-sswu` (h2c, tier unverified).
+/// `h2c-p256-sha256-sswu` (h2c, tier candidate).
 pub mod h2c_p256_sha256_sswu {
     /// Registry id.
     pub const ID: &str = "h2c-p256-sha256-sswu";
@@ -34433,7 +34433,7 @@ pub mod h2c_p256_sha256_sswu {
     }
 }
 
-/// `h2c-p384-sha384-sswu` (h2c, tier unverified).
+/// `h2c-p384-sha384-sswu` (h2c, tier candidate).
 pub mod h2c_p384_sha384_sswu {
     /// Registry id.
     pub const ID: &str = "h2c-p384-sha384-sswu";
@@ -34462,7 +34462,7 @@ pub mod h2c_p384_sha384_sswu {
     }
 }
 
-/// `h2c-p521-sha512-sswu` (h2c, tier unverified).
+/// `h2c-p521-sha512-sswu` (h2c, tier candidate).
 pub mod h2c_p521_sha512_sswu {
     /// Registry id.
     pub const ID: &str = "h2c-p521-sha512-sswu";
@@ -34491,7 +34491,7 @@ pub mod h2c_p521_sha512_sswu {
     }
 }
 
-/// `h2c-secp256k1-sha256-sswu` (h2c, tier unverified).
+/// `h2c-secp256k1-sha256-sswu` (h2c, tier candidate).
 pub mod h2c_secp256k1_sha256_sswu {
     /// Registry id.
     pub const ID: &str = "h2c-secp256k1-sha256-sswu";
@@ -34520,7 +34520,7 @@ pub mod h2c_secp256k1_sha256_sswu {
     }
 }
 
-/// `haetae2` (sign, tier unverified).
+/// `haetae2` (sign, tier research).
 pub mod haetae2 {
     /// Registry id.
     pub const ID: &str = "haetae2";
@@ -34551,7 +34551,7 @@ pub mod haetae2 {
     }
 }
 
-/// `haetae2v4` (sign, tier unverified).
+/// `haetae2v4` (sign, tier research).
 pub mod haetae2v4 {
     /// Registry id.
     pub const ID: &str = "haetae2v4";
@@ -34582,7 +34582,7 @@ pub mod haetae2v4 {
     }
 }
 
-/// `haetae2v5` (sign, tier unverified).
+/// `haetae2v5` (sign, tier research).
 pub mod haetae2v5 {
     /// Registry id.
     pub const ID: &str = "haetae2v5";
@@ -34613,7 +34613,7 @@ pub mod haetae2v5 {
     }
 }
 
-/// `haetae3` (sign, tier unverified).
+/// `haetae3` (sign, tier research).
 pub mod haetae3 {
     /// Registry id.
     pub const ID: &str = "haetae3";
@@ -34644,7 +34644,7 @@ pub mod haetae3 {
     }
 }
 
-/// `haetae3v4` (sign, tier unverified).
+/// `haetae3v4` (sign, tier research).
 pub mod haetae3v4 {
     /// Registry id.
     pub const ID: &str = "haetae3v4";
@@ -34675,7 +34675,7 @@ pub mod haetae3v4 {
     }
 }
 
-/// `haetae3v5` (sign, tier unverified).
+/// `haetae3v5` (sign, tier research).
 pub mod haetae3v5 {
     /// Registry id.
     pub const ID: &str = "haetae3v5";
@@ -34706,7 +34706,7 @@ pub mod haetae3v5 {
     }
 }
 
-/// `haetae5` (sign, tier unverified).
+/// `haetae5` (sign, tier research).
 pub mod haetae5 {
     /// Registry id.
     pub const ID: &str = "haetae5";
@@ -34737,7 +34737,7 @@ pub mod haetae5 {
     }
 }
 
-/// `haetae5v4` (sign, tier unverified).
+/// `haetae5v4` (sign, tier research).
 pub mod haetae5v4 {
     /// Registry id.
     pub const ID: &str = "haetae5v4";
@@ -34768,7 +34768,7 @@ pub mod haetae5v4 {
     }
 }
 
-/// `haetae5v5` (sign, tier unverified).
+/// `haetae5v5` (sign, tier research).
 pub mod haetae5v5 {
     /// Registry id.
     pub const ID: &str = "haetae5v5";
@@ -34848,7 +34848,7 @@ pub mod hamsi {
     }
 }
 
-/// `hamsi-224-sha3r1` (hash, tier unverified).
+/// `hamsi-224-sha3r1` (hash, tier research).
 pub mod hamsi_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "hamsi-224-sha3r1";
@@ -34863,7 +34863,7 @@ pub mod hamsi_224_sha3r1 {
     }
 }
 
-/// `hamsi-224-sha3r2` (hash, tier unverified).
+/// `hamsi-224-sha3r2` (hash, tier research).
 pub mod hamsi_224_sha3r2 {
     /// Registry id.
     pub const ID: &str = "hamsi-224-sha3r2";
@@ -34878,7 +34878,7 @@ pub mod hamsi_224_sha3r2 {
     }
 }
 
-/// `hamsi-256-sha3r1` (hash, tier unverified).
+/// `hamsi-256-sha3r1` (hash, tier research).
 pub mod hamsi_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "hamsi-256-sha3r1";
@@ -34893,7 +34893,7 @@ pub mod hamsi_256_sha3r1 {
     }
 }
 
-/// `hamsi-256-sha3r2` (hash, tier unverified).
+/// `hamsi-256-sha3r2` (hash, tier research).
 pub mod hamsi_256_sha3r2 {
     /// Registry id.
     pub const ID: &str = "hamsi-256-sha3r2";
@@ -34908,7 +34908,7 @@ pub mod hamsi_256_sha3r2 {
     }
 }
 
-/// `hamsi-384-sha3r1` (hash, tier unverified).
+/// `hamsi-384-sha3r1` (hash, tier research).
 pub mod hamsi_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "hamsi-384-sha3r1";
@@ -34923,7 +34923,7 @@ pub mod hamsi_384_sha3r1 {
     }
 }
 
-/// `hamsi-384-sha3r2` (hash, tier unverified).
+/// `hamsi-384-sha3r2` (hash, tier research).
 pub mod hamsi_384_sha3r2 {
     /// Registry id.
     pub const ID: &str = "hamsi-384-sha3r2";
@@ -34938,7 +34938,7 @@ pub mod hamsi_384_sha3r2 {
     }
 }
 
-/// `hamsi-512-sha3r1` (hash, tier unverified).
+/// `hamsi-512-sha3r1` (hash, tier research).
 pub mod hamsi_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "hamsi-512-sha3r1";
@@ -34953,7 +34953,7 @@ pub mod hamsi_512_sha3r1 {
     }
 }
 
-/// `hamsi-512-sha3r2` (hash, tier unverified).
+/// `hamsi-512-sha3r2` (hash, tier research).
 pub mod hamsi_512_sha3r2 {
     /// Registry id.
     pub const ID: &str = "hamsi-512-sha3r2";
@@ -34968,7 +34968,7 @@ pub mod hamsi_512_sha3r2 {
     }
 }
 
-/// `hanmre` (aead, tier unverified).
+/// `hanmre` (aead, tier research).
 pub mod hanmre {
     /// Registry id.
     pub const ID: &str = "hanmre";
@@ -35040,7 +35040,7 @@ pub mod has160 {
     }
 }
 
-/// `hash-drbg-sha256` (drbg, tier unverified).
+/// `hash-drbg-sha256` (drbg, tier candidate).
 pub mod hash_drbg_sha256 {
     /// Registry id.
     pub const ID: &str = "hash-drbg-sha256";
@@ -35049,7 +35049,7 @@ pub mod hash_drbg_sha256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `hash-drbg-sha512` (drbg, tier unverified).
+/// `hash-drbg-sha512` (drbg, tier candidate).
 pub mod hash_drbg_sha512 {
     /// Registry id.
     pub const ID: &str = "hash-drbg-sha512";
@@ -35283,7 +35283,7 @@ pub mod haval_5_256 {
     }
 }
 
-/// `hawk1024-r2` (sign, tier unverified).
+/// `hawk1024-r2` (sign, tier research).
 pub mod hawk1024_r2 {
     /// Registry id.
     pub const ID: &str = "hawk1024-r2";
@@ -35314,7 +35314,7 @@ pub mod hawk1024_r2 {
     }
 }
 
-/// `hawk256-r2` (sign, tier unverified).
+/// `hawk256-r2` (sign, tier research).
 pub mod hawk256_r2 {
     /// Registry id.
     pub const ID: &str = "hawk256-r2";
@@ -35345,7 +35345,7 @@ pub mod hawk256_r2 {
     }
 }
 
-/// `hawk512-r2` (sign, tier unverified).
+/// `hawk512-r2` (sign, tier research).
 pub mod hawk512_r2 {
     /// Registry id.
     pub const ID: &str = "hawk512-r2";
@@ -35376,7 +35376,7 @@ pub mod hawk512_r2 {
     }
 }
 
-/// `hc128` (streamcipher, tier unverified).
+/// `hc128` (streamcipher, tier research).
 pub mod hc128 {
     /// Registry id.
     pub const ID: &str = "hc128";
@@ -35400,7 +35400,7 @@ pub mod hc128 {
     }
 }
 
-/// `hc256` (streamcipher, tier unverified).
+/// `hc256` (streamcipher, tier research).
 pub mod hc256 {
     /// Registry id.
     pub const ID: &str = "hc256";
@@ -35690,7 +35690,7 @@ pub mod hecfp64e2i {
     }
 }
 
-/// `hermes8-128` (streamcipher, tier unverified).
+/// `hermes8-128` (streamcipher, tier broken).
 pub mod hermes8_128 {
     /// Registry id.
     pub const ID: &str = "hermes8-128";
@@ -35714,7 +35714,7 @@ pub mod hermes8_128 {
     }
 }
 
-/// `hermes8-80` (streamcipher, tier unverified).
+/// `hermes8-80` (streamcipher, tier broken).
 pub mod hermes8_80 {
     /// Registry id.
     pub const ID: &str = "hermes8-80";
@@ -35738,7 +35738,7 @@ pub mod hermes8_80 {
     }
 }
 
-/// `hern128v1` (aead, tier unverified).
+/// `hern128v1` (aead, tier research).
 pub mod hern128v1 {
     /// Registry id.
     pub const ID: &str = "hern128v1";
@@ -35795,7 +35795,7 @@ pub mod hern128v1 {
     }
 }
 
-/// `heron256v1` (hash, tier unverified).
+/// `heron256v1` (hash, tier research).
 pub mod heron256v1 {
     /// Registry id.
     pub const ID: &str = "heron256v1";
@@ -35810,7 +35810,7 @@ pub mod heron256v1 {
     }
 }
 
-/// `hex` (encoding, tier unverified).
+/// `hex` (encoding, tier standard).
 pub mod hex {
     /// Registry id.
     pub const ID: &str = "hex";
@@ -35831,7 +35831,7 @@ pub mod hex {
     }
 }
 
-/// `hierocrypt-3` (blockcipher, tier unverified).
+/// `hierocrypt-3` (blockcipher, tier research).
 pub mod hierocrypt_3 {
     /// Registry id.
     pub const ID: &str = "hierocrypt-3";
@@ -35866,7 +35866,7 @@ pub mod hierocrypt_3 {
     }
 }
 
-/// `hierocrypt-l1` (blockcipher, tier unverified).
+/// `hierocrypt-l1` (blockcipher, tier research).
 pub mod hierocrypt_l1 {
     /// Registry id.
     pub const ID: &str = "hierocrypt-l1";
@@ -35901,7 +35901,7 @@ pub mod hierocrypt_l1 {
     }
 }
 
-/// `hight` (blockcipher, tier unverified).
+/// `hight` (blockcipher, tier standard).
 pub mod hight {
     /// Registry id.
     pub const ID: &str = "hight";
@@ -36038,7 +36038,7 @@ pub mod highwayhash_64 {
     }
 }
 
-/// `hila5` (kem, tier unverified).
+/// `hila5` (kem, tier broken).
 pub mod hila5 {
     /// Registry id.
     pub const ID: &str = "hila5";
@@ -36079,7 +36079,7 @@ pub mod hila5 {
     }
 }
 
-/// `hila5-r1` (kem, tier unverified).
+/// `hila5-r1` (kem, tier broken).
 pub mod hila5_r1 {
     /// Registry id.
     pub const ID: &str = "hila5-r1";
@@ -36120,7 +36120,7 @@ pub mod hila5_r1 {
     }
 }
 
-/// `himq-3` (sign, tier unverified).
+/// `himq-3` (sign, tier broken).
 pub mod himq_3 {
     /// Registry id.
     pub const ID: &str = "himq-3";
@@ -36151,7 +36151,7 @@ pub mod himq_3 {
     }
 }
 
-/// `himq-3f` (sign, tier unverified).
+/// `himq-3f` (sign, tier broken).
 pub mod himq_3f {
     /// Registry id.
     pub const ID: &str = "himq-3f";
@@ -36182,7 +36182,7 @@ pub mod himq_3f {
     }
 }
 
-/// `hitag2` (streamcipher, tier unverified).
+/// `hitag2` (streamcipher, tier broken).
 pub mod hitag2 {
     /// Registry id.
     pub const ID: &str = "hitag2";
@@ -36206,7 +36206,7 @@ pub mod hitag2 {
     }
 }
 
-/// `hk17-implementation-16bit` (kem, tier unverified).
+/// `hk17-implementation-16bit` (kem, tier broken).
 pub mod hk17_implementation_16bit {
     /// Registry id.
     pub const ID: &str = "hk17-implementation-16bit";
@@ -36247,7 +36247,7 @@ pub mod hk17_implementation_16bit {
     }
 }
 
-/// `hk17-implementation-8bit` (kem, tier unverified).
+/// `hk17-implementation-8bit` (kem, tier broken).
 pub mod hk17_implementation_8bit {
     /// Registry id.
     pub const ID: &str = "hk17-implementation-8bit";
@@ -36340,7 +36340,7 @@ pub mod hkdf_expand {
     }
 }
 
-/// `hkdf-expand-label` (kdf, tier unverified).
+/// `hkdf-expand-label` (kdf, tier candidate).
 #[cfg(feature = "copyleft")]
 pub mod hkdf_expand_label {
     /// Registry id.
@@ -36453,7 +36453,7 @@ pub mod hmac {
     }
 }
 
-/// `hmac-blake2b` (mac, tier unverified).
+/// `hmac-blake2b` (mac, tier candidate).
 pub mod hmac_blake2b {
     /// Registry id.
     pub const ID: &str = "hmac-blake2b";
@@ -36487,7 +36487,7 @@ pub mod hmac_blake2b {
     }
 }
 
-/// `hmac-blake2s` (mac, tier unverified).
+/// `hmac-blake2s` (mac, tier candidate).
 pub mod hmac_blake2s {
     /// Registry id.
     pub const ID: &str = "hmac-blake2s";
@@ -36530,7 +36530,7 @@ pub mod hmac_drbg_sha256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `hmac-gostr3411-2012-256` (mac, tier unverified).
+/// `hmac-gostr3411-2012-256` (mac, tier candidate).
 pub mod hmac_gostr3411_2012_256 {
     /// Registry id.
     pub const ID: &str = "hmac-gostr3411-2012-256";
@@ -36564,7 +36564,7 @@ pub mod hmac_gostr3411_2012_256 {
     }
 }
 
-/// `hmac-gostr3411-2012-512` (mac, tier unverified).
+/// `hmac-gostr3411-2012-512` (mac, tier candidate).
 pub mod hmac_gostr3411_2012_512 {
     /// Registry id.
     pub const ID: &str = "hmac-gostr3411-2012-512";
@@ -36836,7 +36836,7 @@ pub mod hmac_sha512 {
     }
 }
 
-/// `hmacsha512256` (mac, tier unverified).
+/// `hmacsha512256` (mac, tier research).
 pub mod hmacsha512256 {
     /// Registry id.
     pub const ID: &str = "hmacsha512256";
@@ -36870,7 +36870,7 @@ pub mod hmacsha512256 {
     }
 }
 
-/// `hmqv-p256-sha256` (kex, tier unverified).
+/// `hmqv-p256-sha256` (kex, tier research).
 pub mod hmqv_p256_sha256 {
     /// Registry id.
     pub const ID: &str = "hmqv-p256-sha256";
@@ -36900,7 +36900,7 @@ pub mod hmqv_p256_sha256 {
     }
 }
 
-/// `hpc` (blockcipher, tier unverified).
+/// `hpc` (blockcipher, tier research).
 pub mod hpc {
     /// Registry id.
     pub const ID: &str = "hpc";
@@ -36935,7 +36935,7 @@ pub mod hpc {
     }
 }
 
-/// `hpke-p256-sha256-aes128gcm` (pke, tier unverified).
+/// `hpke-p256-sha256-aes128gcm` (pke, tier candidate).
 #[cfg(feature = "hpke")]
 pub mod hpke_p256_sha256_aes128gcm {
     /// Registry id.
@@ -36983,7 +36983,7 @@ pub mod hpke_p256_sha256_aes128gcm {
     }
 }
 
-/// `hpke-p256-sha256-chacha20poly1305` (pke, tier unverified).
+/// `hpke-p256-sha256-chacha20poly1305` (pke, tier candidate).
 #[cfg(feature = "hpke")]
 pub mod hpke_p256_sha256_chacha20poly1305 {
     /// Registry id.
@@ -37031,7 +37031,7 @@ pub mod hpke_p256_sha256_chacha20poly1305 {
     }
 }
 
-/// `hpke-p384-sha384-aes256gcm` (pke, tier unverified).
+/// `hpke-p384-sha384-aes256gcm` (pke, tier candidate).
 #[cfg(feature = "hpke")]
 pub mod hpke_p384_sha384_aes256gcm {
     /// Registry id.
@@ -37079,7 +37079,7 @@ pub mod hpke_p384_sha384_aes256gcm {
     }
 }
 
-/// `hpke-p521-sha512-aes256gcm` (pke, tier unverified).
+/// `hpke-p521-sha512-aes256gcm` (pke, tier candidate).
 #[cfg(feature = "hpke")]
 pub mod hpke_p521_sha512_aes256gcm {
     /// Registry id.
@@ -37127,7 +37127,7 @@ pub mod hpke_p521_sha512_aes256gcm {
     }
 }
 
-/// `hpke-x25519-sha256-aes128gcm` (pke, tier unverified).
+/// `hpke-x25519-sha256-aes128gcm` (pke, tier candidate).
 #[cfg(feature = "hpke")]
 pub mod hpke_x25519_sha256_aes128gcm {
     /// Registry id.
@@ -37175,7 +37175,7 @@ pub mod hpke_x25519_sha256_aes128gcm {
     }
 }
 
-/// `hpke-x25519-sha256-aes256gcm` (pke, tier unverified).
+/// `hpke-x25519-sha256-aes256gcm` (pke, tier candidate).
 #[cfg(feature = "hpke")]
 pub mod hpke_x25519_sha256_aes256gcm {
     /// Registry id.
@@ -37223,7 +37223,7 @@ pub mod hpke_x25519_sha256_aes256gcm {
     }
 }
 
-/// `hpke-x25519-sha256-chacha20poly1305` (pke, tier unverified).
+/// `hpke-x25519-sha256-chacha20poly1305` (pke, tier candidate).
 #[cfg(feature = "hpke")]
 pub mod hpke_x25519_sha256_chacha20poly1305 {
     /// Registry id.
@@ -37271,7 +37271,7 @@ pub mod hpke_x25519_sha256_chacha20poly1305 {
     }
 }
 
-/// `hqc-128` (kem, tier unverified).
+/// `hqc-128` (kem, tier research).
 pub mod hqc_128 {
     /// Registry id.
     pub const ID: &str = "hqc-128";
@@ -37312,7 +37312,7 @@ pub mod hqc_128 {
     }
 }
 
-/// `hqc-128-oqs` (kem, tier unverified).
+/// `hqc-128-oqs` (kem, tier research).
 pub mod hqc_128_oqs {
     /// Registry id.
     pub const ID: &str = "hqc-128-oqs";
@@ -37353,7 +37353,7 @@ pub mod hqc_128_oqs {
     }
 }
 
-/// `hqc-128-r3` (kem, tier unverified).
+/// `hqc-128-r3` (kem, tier research).
 pub mod hqc_128_r3 {
     /// Registry id.
     pub const ID: &str = "hqc-128-r3";
@@ -37394,7 +37394,7 @@ pub mod hqc_128_r3 {
     }
 }
 
-/// `hqc-128-v5` (kem, tier unverified).
+/// `hqc-128-v5` (kem, tier research).
 pub mod hqc_128_v5 {
     /// Registry id.
     pub const ID: &str = "hqc-128-v5";
@@ -37435,7 +37435,7 @@ pub mod hqc_128_v5 {
     }
 }
 
-/// `hqc-192` (kem, tier unverified).
+/// `hqc-192` (kem, tier research).
 pub mod hqc_192 {
     /// Registry id.
     pub const ID: &str = "hqc-192";
@@ -37476,7 +37476,7 @@ pub mod hqc_192 {
     }
 }
 
-/// `hqc-192-oqs` (kem, tier unverified).
+/// `hqc-192-oqs` (kem, tier research).
 pub mod hqc_192_oqs {
     /// Registry id.
     pub const ID: &str = "hqc-192-oqs";
@@ -37517,7 +37517,7 @@ pub mod hqc_192_oqs {
     }
 }
 
-/// `hqc-192-r3` (kem, tier unverified).
+/// `hqc-192-r3` (kem, tier research).
 pub mod hqc_192_r3 {
     /// Registry id.
     pub const ID: &str = "hqc-192-r3";
@@ -37558,7 +37558,7 @@ pub mod hqc_192_r3 {
     }
 }
 
-/// `hqc-192-v5` (kem, tier unverified).
+/// `hqc-192-v5` (kem, tier research).
 pub mod hqc_192_v5 {
     /// Registry id.
     pub const ID: &str = "hqc-192-v5";
@@ -37599,7 +37599,7 @@ pub mod hqc_192_v5 {
     }
 }
 
-/// `hqc-256` (kem, tier unverified).
+/// `hqc-256` (kem, tier research).
 pub mod hqc_256 {
     /// Registry id.
     pub const ID: &str = "hqc-256";
@@ -37640,7 +37640,7 @@ pub mod hqc_256 {
     }
 }
 
-/// `hqc-256-oqs` (kem, tier unverified).
+/// `hqc-256-oqs` (kem, tier research).
 pub mod hqc_256_oqs {
     /// Registry id.
     pub const ID: &str = "hqc-256-oqs";
@@ -37681,7 +37681,7 @@ pub mod hqc_256_oqs {
     }
 }
 
-/// `hqc-256-r3` (kem, tier unverified).
+/// `hqc-256-r3` (kem, tier research).
 pub mod hqc_256_r3 {
     /// Registry id.
     pub const ID: &str = "hqc-256-r3";
@@ -37722,7 +37722,7 @@ pub mod hqc_256_r3 {
     }
 }
 
-/// `hqc-256-v5` (kem, tier unverified).
+/// `hqc-256-v5` (kem, tier research).
 pub mod hqc_256_v5 {
     /// Registry id.
     pub const ID: &str = "hqc-256-v5";
@@ -37763,7 +37763,7 @@ pub mod hqc_256_v5 {
     }
 }
 
-/// `hqc-rmrs-128` (kem, tier unverified).
+/// `hqc-rmrs-128` (kem, tier research).
 pub mod hqc_rmrs_128 {
     /// Registry id.
     pub const ID: &str = "hqc-rmrs-128";
@@ -37804,7 +37804,7 @@ pub mod hqc_rmrs_128 {
     }
 }
 
-/// `hqc-rmrs-192` (kem, tier unverified).
+/// `hqc-rmrs-192` (kem, tier research).
 pub mod hqc_rmrs_192 {
     /// Registry id.
     pub const ID: &str = "hqc-rmrs-192";
@@ -37845,7 +37845,7 @@ pub mod hqc_rmrs_192 {
     }
 }
 
-/// `hqc-rmrs-256` (kem, tier unverified).
+/// `hqc-rmrs-256` (kem, tier research).
 pub mod hqc_rmrs_256 {
     /// Registry id.
     pub const ID: &str = "hqc-rmrs-256";
@@ -37886,7 +37886,7 @@ pub mod hqc_rmrs_256 {
     }
 }
 
-/// `hqc1281` (kem, tier unverified).
+/// `hqc1281` (kem, tier research).
 pub mod hqc1281 {
     /// Registry id.
     pub const ID: &str = "hqc1281";
@@ -37927,7 +37927,7 @@ pub mod hqc1281 {
     }
 }
 
-/// `hqc1921` (kem, tier unverified).
+/// `hqc1921` (kem, tier research).
 pub mod hqc1921 {
     /// Registry id.
     pub const ID: &str = "hqc1921";
@@ -37968,7 +37968,7 @@ pub mod hqc1921 {
     }
 }
 
-/// `hqc1922` (kem, tier unverified).
+/// `hqc1922` (kem, tier research).
 pub mod hqc1922 {
     /// Registry id.
     pub const ID: &str = "hqc1922";
@@ -38009,7 +38009,7 @@ pub mod hqc1922 {
     }
 }
 
-/// `hqc2561` (kem, tier unverified).
+/// `hqc2561` (kem, tier research).
 pub mod hqc2561 {
     /// Registry id.
     pub const ID: &str = "hqc2561";
@@ -38050,7 +38050,7 @@ pub mod hqc2561 {
     }
 }
 
-/// `hqc2562` (kem, tier unverified).
+/// `hqc2562` (kem, tier research).
 pub mod hqc2562 {
     /// Registry id.
     pub const ID: &str = "hqc2562";
@@ -38091,7 +38091,7 @@ pub mod hqc2562 {
     }
 }
 
-/// `hqc2563` (kem, tier unverified).
+/// `hqc2563` (kem, tier research).
 pub mod hqc2563 {
     /// Registry id.
     pub const ID: &str = "hqc2563";
@@ -38132,7 +38132,7 @@ pub mod hqc2563 {
     }
 }
 
-/// `hs1-siv` (aead, tier unverified).
+/// `hs1-siv` (aead, tier research).
 pub mod hs1_siv {
     /// Registry id.
     pub const ID: &str = "hs1-siv";
@@ -38189,7 +38189,7 @@ pub mod hs1_siv {
     }
 }
 
-/// `hs1sivhiv1` (aead, tier unverified).
+/// `hs1sivhiv1` (aead, tier research).
 pub mod hs1sivhiv1 {
     /// Registry id.
     pub const ID: &str = "hs1sivhiv1";
@@ -38246,7 +38246,7 @@ pub mod hs1sivhiv1 {
     }
 }
 
-/// `hs1sivhiv2` (aead, tier unverified).
+/// `hs1sivhiv2` (aead, tier research).
 pub mod hs1sivhiv2 {
     /// Registry id.
     pub const ID: &str = "hs1sivhiv2";
@@ -38303,7 +38303,7 @@ pub mod hs1sivhiv2 {
     }
 }
 
-/// `hs1sivlov1` (aead, tier unverified).
+/// `hs1sivlov1` (aead, tier research).
 pub mod hs1sivlov1 {
     /// Registry id.
     pub const ID: &str = "hs1sivlov1";
@@ -38360,7 +38360,7 @@ pub mod hs1sivlov1 {
     }
 }
 
-/// `hs1sivlov2` (aead, tier unverified).
+/// `hs1sivlov2` (aead, tier research).
 pub mod hs1sivlov2 {
     /// Registry id.
     pub const ID: &str = "hs1sivlov2";
@@ -38417,7 +38417,7 @@ pub mod hs1sivlov2 {
     }
 }
 
-/// `hs1sivv2` (aead, tier unverified).
+/// `hs1sivv2` (aead, tier research).
 pub mod hs1sivv2 {
     /// Registry id.
     pub const ID: &str = "hs1sivv2";
@@ -38500,7 +38500,7 @@ pub mod hsalsa20 {
     }
 }
 
-/// `hss-sha256-h10-h10-w4` (statefulsign, tier unverified).
+/// `hss-sha256-h10-h10-w4` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod hss_sha256_h10_h10_w4 {
     /// Registry id.
@@ -38510,7 +38510,7 @@ pub mod hss_sha256_h10_h10_w4 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `hss-sha256-h15-h15-w8` (statefulsign, tier unverified).
+/// `hss-sha256-h15-h15-w8` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod hss_sha256_h15_h15_w8 {
     /// Registry id.
@@ -38520,7 +38520,7 @@ pub mod hss_sha256_h15_h15_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `hss-sha256-h5-h5-w4` (statefulsign, tier unverified).
+/// `hss-sha256-h5-h5-w4` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod hss_sha256_h5_h5_w4 {
     /// Registry id.
@@ -38530,7 +38530,7 @@ pub mod hss_sha256_h5_h5_w4 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `hufu` (sign, tier unverified).
+/// `hufu` (sign, tier research).
 pub mod hufu {
     /// Registry id.
     pub const ID: &str = "hufu";
@@ -38561,7 +38561,7 @@ pub mod hufu {
     }
 }
 
-/// `hyena-v1` (aead, tier unverified).
+/// `hyena-v1` (aead, tier research).
 pub mod hyena_v1 {
     /// Registry id.
     pub const ID: &str = "hyena-v1";
@@ -38618,7 +38618,7 @@ pub mod hyena_v1 {
     }
 }
 
-/// `hyena-v2` (aead, tier unverified).
+/// `hyena-v2` (aead, tier research).
 pub mod hyena_v2 {
     /// Registry id.
     pub const ID: &str = "hyena-v2";
@@ -38675,7 +38675,7 @@ pub mod hyena_v2 {
     }
 }
 
-/// `ice` (blockcipher, tier unverified).
+/// `ice` (blockcipher, tier research).
 pub mod ice {
     /// Registry id.
     pub const ID: &str = "ice";
@@ -38710,7 +38710,7 @@ pub mod ice {
     }
 }
 
-/// `ice-2` (blockcipher, tier unverified).
+/// `ice-2` (blockcipher, tier research).
 pub mod ice_2 {
     /// Registry id.
     pub const ID: &str = "ice-2";
@@ -38745,7 +38745,7 @@ pub mod ice_2 {
     }
 }
 
-/// `icepole128av1` (aead, tier unverified).
+/// `icepole128av1` (aead, tier research).
 pub mod icepole128av1 {
     /// Registry id.
     pub const ID: &str = "icepole128av1";
@@ -38802,7 +38802,7 @@ pub mod icepole128av1 {
     }
 }
 
-/// `icepole128av2` (aead, tier unverified).
+/// `icepole128av2` (aead, tier research).
 pub mod icepole128av2 {
     /// Registry id.
     pub const ID: &str = "icepole128av2";
@@ -38859,7 +38859,7 @@ pub mod icepole128av2 {
     }
 }
 
-/// `icepole128v1` (aeadnsec, tier unverified).
+/// `icepole128v1` (aeadnsec, tier research).
 pub mod icepole128v1 {
     /// Registry id.
     pub const ID: &str = "icepole128v1";
@@ -38868,7 +38868,7 @@ pub mod icepole128v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `icepole128v2` (aeadnsec, tier unverified).
+/// `icepole128v2` (aeadnsec, tier research).
 pub mod icepole128v2 {
     /// Registry id.
     pub const ID: &str = "icepole128v2";
@@ -38877,7 +38877,7 @@ pub mod icepole128v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `icepole256av1` (aead, tier unverified).
+/// `icepole256av1` (aead, tier research).
 pub mod icepole256av1 {
     /// Registry id.
     pub const ID: &str = "icepole256av1";
@@ -38934,7 +38934,7 @@ pub mod icepole256av1 {
     }
 }
 
-/// `icepole256av2` (aead, tier unverified).
+/// `icepole256av2` (aead, tier research).
 pub mod icepole256av2 {
     /// Registry id.
     pub const ID: &str = "icepole256av2";
@@ -39026,7 +39026,7 @@ pub mod idea {
     }
 }
 
-/// `idea-nxt-128` (blockcipher, tier unverified).
+/// `idea-nxt-128` (blockcipher, tier research).
 pub mod idea_nxt_128 {
     /// Registry id.
     pub const ID: &str = "idea-nxt-128";
@@ -39061,7 +39061,7 @@ pub mod idea_nxt_128 {
     }
 }
 
-/// `idea-nxt-64` (blockcipher, tier unverified).
+/// `idea-nxt-64` (blockcipher, tier research).
 pub mod idea_nxt_64 {
     /// Registry id.
     pub const ID: &str = "idea-nxt-64";
@@ -39096,7 +39096,7 @@ pub mod idea_nxt_64 {
     }
 }
 
-/// `ifeed` (aead, tier unverified).
+/// `ifeed` (aead, tier research).
 pub mod ifeed {
     /// Registry id.
     pub const ID: &str = "ifeed";
@@ -39153,7 +39153,7 @@ pub mod ifeed {
     }
 }
 
-/// `ifeedaes128n104v1` (aead, tier unverified).
+/// `ifeedaes128n104v1` (aead, tier research).
 pub mod ifeedaes128n104v1 {
     /// Registry id.
     pub const ID: &str = "ifeedaes128n104v1";
@@ -39210,7 +39210,7 @@ pub mod ifeedaes128n104v1 {
     }
 }
 
-/// `ifeedaes128n96v1` (aead, tier unverified).
+/// `ifeedaes128n96v1` (aead, tier research).
 pub mod ifeedaes128n96v1 {
     /// Registry id.
     pub const ID: &str = "ifeedaes128n96v1";
@@ -39267,7 +39267,7 @@ pub mod ifeedaes128n96v1 {
     }
 }
 
-/// `ingage1k128n096c224r008` (aead, tier unverified).
+/// `ingage1k128n096c224r008` (aead, tier research).
 pub mod ingage1k128n096c224r008 {
     /// Registry id.
     pub const ID: &str = "ingage1k128n096c224r008";
@@ -39324,7 +39324,7 @@ pub mod ingage1k128n096c224r008 {
     }
 }
 
-/// `ingage1k128n096c224r016` (aead, tier unverified).
+/// `ingage1k128n096c224r016` (aead, tier research).
 pub mod ingage1k128n096c224r016 {
     /// Registry id.
     pub const ID: &str = "ingage1k128n096c224r016";
@@ -39381,7 +39381,7 @@ pub mod ingage1k128n096c224r016 {
     }
 }
 
-/// `ingage1k128n096c224r032` (aead, tier unverified).
+/// `ingage1k128n096c224r032` (aead, tier research).
 pub mod ingage1k128n096c224r032 {
     /// Registry id.
     pub const ID: &str = "ingage1k128n096c224r032";
@@ -39438,7 +39438,7 @@ pub mod ingage1k128n096c224r032 {
     }
 }
 
-/// `ingage1k128n128c256r064` (aead, tier unverified).
+/// `ingage1k128n128c256r064` (aead, tier research).
 pub mod ingage1k128n128c256r064 {
     /// Registry id.
     pub const ID: &str = "ingage1k128n128c256r064";
@@ -39495,7 +39495,7 @@ pub mod ingage1k128n128c256r064 {
     }
 }
 
-/// `ingage1k256n096c448r064` (aead, tier unverified).
+/// `ingage1k256n096c448r064` (aead, tier research).
 pub mod ingage1k256n096c448r064 {
     /// Registry id.
     pub const ID: &str = "ingage1k256n096c448r064";
@@ -39552,7 +39552,7 @@ pub mod ingage1k256n096c448r064 {
     }
 }
 
-/// `ingage1k256n128c448r064` (aead, tier unverified).
+/// `ingage1k256n128c448r064` (aead, tier research).
 pub mod ingage1k256n128c448r064 {
     /// Registry id.
     pub const ID: &str = "ingage1k256n128c448r064";
@@ -39609,7 +39609,7 @@ pub mod ingage1k256n128c448r064 {
     }
 }
 
-/// `internet-checksum` (checksum, tier unverified).
+/// `internet-checksum` (checksum, tier candidate).
 pub mod internet_checksum {
     /// Registry id.
     pub const ID: &str = "internet-checksum";
@@ -39624,7 +39624,7 @@ pub mod internet_checksum {
     }
 }
 
-/// `isaac` (prng, tier unverified).
+/// `isaac` (prng, tier research).
 pub mod isaac {
     /// Registry id.
     pub const ID: &str = "isaac";
@@ -39643,7 +39643,7 @@ pub mod isaac {
     }
 }
 
-/// `isaac64` (prng, tier unverified).
+/// `isaac64` (prng, tier research).
 pub mod isaac64 {
     /// Registry id.
     pub const ID: &str = "isaac64";
@@ -39776,7 +39776,7 @@ pub mod isap_k_128a {
     }
 }
 
-/// `isapa128av20` (aead, tier unverified).
+/// `isapa128av20` (aead, tier research).
 pub mod isapa128av20 {
     /// Registry id.
     pub const ID: &str = "isapa128av20";
@@ -39833,7 +39833,7 @@ pub mod isapa128av20 {
     }
 }
 
-/// `isapa128av20-lwc3` (aead, tier unverified).
+/// `isapa128av20-lwc3` (aead, tier research).
 pub mod isapa128av20_lwc3 {
     /// Registry id.
     pub const ID: &str = "isapa128av20-lwc3";
@@ -39890,7 +39890,7 @@ pub mod isapa128av20_lwc3 {
     }
 }
 
-/// `isapa128v20` (aead, tier unverified).
+/// `isapa128v20` (aead, tier research).
 pub mod isapa128v20 {
     /// Registry id.
     pub const ID: &str = "isapa128v20";
@@ -39947,7 +39947,7 @@ pub mod isapa128v20 {
     }
 }
 
-/// `isapk128av20` (aead, tier unverified).
+/// `isapk128av20` (aead, tier research).
 pub mod isapk128av20 {
     /// Registry id.
     pub const ID: &str = "isapk128av20";
@@ -40004,7 +40004,7 @@ pub mod isapk128av20 {
     }
 }
 
-/// `isapk128av20-lwc3` (aead, tier unverified).
+/// `isapk128av20-lwc3` (aead, tier research).
 pub mod isapk128av20_lwc3 {
     /// Registry id.
     pub const ID: &str = "isapk128av20-lwc3";
@@ -40061,7 +40061,7 @@ pub mod isapk128av20_lwc3 {
     }
 }
 
-/// `isapk128v20` (aead, tier unverified).
+/// `isapk128v20` (aead, tier research).
 pub mod isapk128v20 {
     /// Registry id.
     pub const ID: &str = "isapk128v20";
@@ -40118,7 +40118,7 @@ pub mod isapk128v20 {
     }
 }
 
-/// `isapxv20` (aead, tier unverified).
+/// `isapxv20` (aead, tier research).
 pub mod isapxv20 {
     /// Registry id.
     pub const ID: &str = "isapxv20";
@@ -40175,7 +40175,7 @@ pub mod isapxv20 {
     }
 }
 
-/// `iscream` (aead, tier unverified).
+/// `iscream` (aead, tier research).
 pub mod iscream {
     /// Registry id.
     pub const ID: &str = "iscream";
@@ -40232,7 +40232,7 @@ pub mod iscream {
     }
 }
 
-/// `iscream12v2` (aead, tier unverified).
+/// `iscream12v2` (aead, tier research).
 pub mod iscream12v2 {
     /// Registry id.
     pub const ID: &str = "iscream12v2";
@@ -40289,7 +40289,7 @@ pub mod iscream12v2 {
     }
 }
 
-/// `iscream14` (aead, tier unverified).
+/// `iscream14` (aead, tier research).
 pub mod iscream14 {
     /// Registry id.
     pub const ID: &str = "iscream14";
@@ -40346,7 +40346,7 @@ pub mod iscream14 {
     }
 }
 
-/// `iscream14v1` (aead, tier unverified).
+/// `iscream14v1` (aead, tier research).
 pub mod iscream14v1 {
     /// Registry id.
     pub const ID: &str = "iscream14v1";
@@ -40403,7 +40403,7 @@ pub mod iscream14v1 {
     }
 }
 
-/// `iscream14v2` (aead, tier unverified).
+/// `iscream14v2` (aead, tier research).
 pub mod iscream14v2 {
     /// Registry id.
     pub const ID: &str = "iscream14v2";
@@ -40520,7 +40520,7 @@ pub mod jacfp128bk {
     }
 }
 
-/// `jambu` (aead, tier unverified).
+/// `jambu` (aead, tier research).
 pub mod jambu {
     /// Registry id.
     pub const ID: &str = "jambu";
@@ -40577,7 +40577,7 @@ pub mod jambu {
     }
 }
 
-/// `jambuaes128v2` (aead, tier unverified).
+/// `jambuaes128v2` (aead, tier research).
 pub mod jambuaes128v2 {
     /// Registry id.
     pub const ID: &str = "jambuaes128v2";
@@ -40634,7 +40634,7 @@ pub mod jambuaes128v2 {
     }
 }
 
-/// `jambusimon128v2` (aead, tier unverified).
+/// `jambusimon128v2` (aead, tier research).
 pub mod jambusimon128v2 {
     /// Registry id.
     pub const ID: &str = "jambusimon128v2";
@@ -40691,7 +40691,7 @@ pub mod jambusimon128v2 {
     }
 }
 
-/// `jambusimon64v2` (aead, tier unverified).
+/// `jambusimon64v2` (aead, tier research).
 pub mod jambusimon64v2 {
     /// Registry id.
     pub const ID: &str = "jambusimon64v2";
@@ -40748,7 +40748,7 @@ pub mod jambusimon64v2 {
     }
 }
 
-/// `jambusimon96v2` (aead, tier unverified).
+/// `jambusimon96v2` (aead, tier research).
 pub mod jambusimon96v2 {
     /// Registry id.
     pub const ID: &str = "jambusimon96v2";
@@ -40805,7 +40805,7 @@ pub mod jambusimon96v2 {
     }
 }
 
-/// `jenkins-lookup3` (checksum, tier unverified).
+/// `jenkins-lookup3` (checksum, tier candidate).
 pub mod jenkins_lookup3 {
     /// Registry id.
     pub const ID: &str = "jenkins-lookup3";
@@ -40835,7 +40835,7 @@ pub mod jh {
     }
 }
 
-/// `jh-224-sha3r1` (hash, tier unverified).
+/// `jh-224-sha3r1` (hash, tier research).
 pub mod jh_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "jh-224-sha3r1";
@@ -40850,7 +40850,7 @@ pub mod jh_224_sha3r1 {
     }
 }
 
-/// `jh-224-sha3r3` (hash, tier unverified).
+/// `jh-224-sha3r3` (hash, tier research).
 pub mod jh_224_sha3r3 {
     /// Registry id.
     pub const ID: &str = "jh-224-sha3r3";
@@ -40865,7 +40865,7 @@ pub mod jh_224_sha3r3 {
     }
 }
 
-/// `jh-256-sha3r1` (hash, tier unverified).
+/// `jh-256-sha3r1` (hash, tier research).
 pub mod jh_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "jh-256-sha3r1";
@@ -40880,7 +40880,7 @@ pub mod jh_256_sha3r1 {
     }
 }
 
-/// `jh-256-sha3r3` (hash, tier unverified).
+/// `jh-256-sha3r3` (hash, tier research).
 pub mod jh_256_sha3r3 {
     /// Registry id.
     pub const ID: &str = "jh-256-sha3r3";
@@ -40895,7 +40895,7 @@ pub mod jh_256_sha3r3 {
     }
 }
 
-/// `jh-384-sha3r1` (hash, tier unverified).
+/// `jh-384-sha3r1` (hash, tier research).
 pub mod jh_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "jh-384-sha3r1";
@@ -40910,7 +40910,7 @@ pub mod jh_384_sha3r1 {
     }
 }
 
-/// `jh-384-sha3r3` (hash, tier unverified).
+/// `jh-384-sha3r3` (hash, tier research).
 pub mod jh_384_sha3r3 {
     /// Registry id.
     pub const ID: &str = "jh-384-sha3r3";
@@ -40925,7 +40925,7 @@ pub mod jh_384_sha3r3 {
     }
 }
 
-/// `jh-512-sha3r1` (hash, tier unverified).
+/// `jh-512-sha3r1` (hash, tier research).
 pub mod jh_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "jh-512-sha3r1";
@@ -40940,7 +40940,7 @@ pub mod jh_512_sha3r1 {
     }
 }
 
-/// `jh-512-sha3r3` (hash, tier unverified).
+/// `jh-512-sha3r3` (hash, tier research).
 pub mod jh_512_sha3r3 {
     /// Registry id.
     pub const ID: &str = "jh-512-sha3r3";
@@ -40955,7 +40955,7 @@ pub mod jh_512_sha3r3 {
     }
 }
 
-/// `jh224` (hash, tier unverified).
+/// `jh224` (hash, tier research).
 pub mod jh224 {
     /// Registry id.
     pub const ID: &str = "jh224";
@@ -40970,7 +40970,7 @@ pub mod jh224 {
     }
 }
 
-/// `jh256` (hash, tier unverified).
+/// `jh256` (hash, tier research).
 pub mod jh256 {
     /// Registry id.
     pub const ID: &str = "jh256";
@@ -40985,7 +40985,7 @@ pub mod jh256 {
     }
 }
 
-/// `jh384` (hash, tier unverified).
+/// `jh384` (hash, tier research).
 pub mod jh384 {
     /// Registry id.
     pub const ID: &str = "jh384";
@@ -41000,7 +41000,7 @@ pub mod jh384 {
     }
 }
 
-/// `jh512` (hash, tier unverified).
+/// `jh512` (hash, tier research).
 pub mod jh512 {
     /// Registry id.
     pub const ID: &str = "jh512";
@@ -41015,7 +41015,7 @@ pub mod jh512 {
     }
 }
 
-/// `joltik` (aead, tier unverified).
+/// `joltik` (aead, tier research).
 #[cfg(feature = "copyleft")]
 pub mod joltik {
     /// Registry id.
@@ -41073,7 +41073,7 @@ pub mod joltik {
     }
 }
 
-/// `joltikeq12864v1` (aead, tier unverified).
+/// `joltikeq12864v1` (aead, tier research).
 pub mod joltikeq12864v1 {
     /// Registry id.
     pub const ID: &str = "joltikeq12864v1";
@@ -41130,7 +41130,7 @@ pub mod joltikeq12864v1 {
     }
 }
 
-/// `joltikeq12864v13` (aead, tier unverified).
+/// `joltikeq12864v13` (aead, tier research).
 pub mod joltikeq12864v13 {
     /// Registry id.
     pub const ID: &str = "joltikeq12864v13";
@@ -41187,7 +41187,7 @@ pub mod joltikeq12864v13 {
     }
 }
 
-/// `joltikeq6464v13` (aead, tier unverified).
+/// `joltikeq6464v13` (aead, tier research).
 pub mod joltikeq6464v13 {
     /// Registry id.
     pub const ID: &str = "joltikeq6464v13";
@@ -41244,7 +41244,7 @@ pub mod joltikeq6464v13 {
     }
 }
 
-/// `joltikeq80112v13` (aead, tier unverified).
+/// `joltikeq80112v13` (aead, tier research).
 pub mod joltikeq80112v13 {
     /// Registry id.
     pub const ID: &str = "joltikeq80112v13";
@@ -41301,7 +41301,7 @@ pub mod joltikeq80112v13 {
     }
 }
 
-/// `joltikeq8048v1` (aead, tier unverified).
+/// `joltikeq8048v1` (aead, tier research).
 pub mod joltikeq8048v1 {
     /// Registry id.
     pub const ID: &str = "joltikeq8048v1";
@@ -41358,7 +41358,7 @@ pub mod joltikeq8048v1 {
     }
 }
 
-/// `joltikeq9696v1` (aead, tier unverified).
+/// `joltikeq9696v1` (aead, tier research).
 pub mod joltikeq9696v1 {
     /// Registry id.
     pub const ID: &str = "joltikeq9696v1";
@@ -41415,7 +41415,7 @@ pub mod joltikeq9696v1 {
     }
 }
 
-/// `joltikeq9696v13` (aead, tier unverified).
+/// `joltikeq9696v13` (aead, tier research).
 pub mod joltikeq9696v13 {
     /// Registry id.
     pub const ID: &str = "joltikeq9696v13";
@@ -41472,7 +41472,7 @@ pub mod joltikeq9696v13 {
     }
 }
 
-/// `joltikneq12864v1` (aead, tier unverified).
+/// `joltikneq12864v1` (aead, tier research).
 pub mod joltikneq12864v1 {
     /// Registry id.
     pub const ID: &str = "joltikneq12864v1";
@@ -41529,7 +41529,7 @@ pub mod joltikneq12864v1 {
     }
 }
 
-/// `joltikneq12864v13` (aead, tier unverified).
+/// `joltikneq12864v13` (aead, tier research).
 pub mod joltikneq12864v13 {
     /// Registry id.
     pub const ID: &str = "joltikneq12864v13";
@@ -41586,7 +41586,7 @@ pub mod joltikneq12864v13 {
     }
 }
 
-/// `joltikneq6464v1` (aead, tier unverified).
+/// `joltikneq6464v1` (aead, tier research).
 pub mod joltikneq6464v1 {
     /// Registry id.
     pub const ID: &str = "joltikneq6464v1";
@@ -41643,7 +41643,7 @@ pub mod joltikneq6464v1 {
     }
 }
 
-/// `joltikneq6464v13` (aead, tier unverified).
+/// `joltikneq6464v13` (aead, tier research).
 pub mod joltikneq6464v13 {
     /// Registry id.
     pub const ID: &str = "joltikneq6464v13";
@@ -41700,7 +41700,7 @@ pub mod joltikneq6464v13 {
     }
 }
 
-/// `joltikneq80112v13` (aead, tier unverified).
+/// `joltikneq80112v13` (aead, tier research).
 pub mod joltikneq80112v13 {
     /// Registry id.
     pub const ID: &str = "joltikneq80112v13";
@@ -41757,7 +41757,7 @@ pub mod joltikneq80112v13 {
     }
 }
 
-/// `joltikneq8048v1` (aead, tier unverified).
+/// `joltikneq8048v1` (aead, tier research).
 pub mod joltikneq8048v1 {
     /// Registry id.
     pub const ID: &str = "joltikneq8048v1";
@@ -41814,7 +41814,7 @@ pub mod joltikneq8048v1 {
     }
 }
 
-/// `joltikneq9696v1` (aead, tier unverified).
+/// `joltikneq9696v1` (aead, tier research).
 pub mod joltikneq9696v1 {
     /// Registry id.
     pub const ID: &str = "joltikneq9696v1";
@@ -41871,7 +41871,7 @@ pub mod joltikneq9696v1 {
     }
 }
 
-/// `joltikneq9696v13` (aead, tier unverified).
+/// `joltikneq9696v13` (aead, tier research).
 pub mod joltikneq9696v13 {
     /// Registry id.
     pub const ID: &str = "joltikneq9696v13";
@@ -41928,7 +41928,7 @@ pub mod joltikneq9696v13 {
     }
 }
 
-/// `julius` (aead, tier unverified).
+/// `julius` (aead, tier candidate).
 pub mod julius {
     /// Registry id.
     pub const ID: &str = "julius";
@@ -41985,7 +41985,7 @@ pub mod julius {
     }
 }
 
-/// `juliusv1draft` (aead, tier unverified).
+/// `juliusv1draft` (aead, tier candidate).
 pub mod juliusv1draft {
     /// Registry id.
     pub const ID: &str = "juliusv1draft";
@@ -42042,7 +42042,7 @@ pub mod juliusv1draft {
     }
 }
 
-/// `k277mon` (kex, tier unverified).
+/// `k277mon` (kex, tier research).
 pub mod k277mon {
     /// Registry id.
     pub const ID: &str = "k277mon";
@@ -42072,7 +42072,7 @@ pub mod k277mon {
     }
 }
 
-/// `k277taa` (kex, tier unverified).
+/// `k277taa` (kex, tier research).
 pub mod k277taa {
     /// Registry id.
     pub const ID: &str = "k277taa";
@@ -42102,7 +42102,7 @@ pub mod k277taa {
     }
 }
 
-/// `k298` (kex, tier unverified).
+/// `k298` (kex, tier research).
 pub mod k298 {
     /// Registry id.
     pub const ID: &str = "k298";
@@ -42132,7 +42132,7 @@ pub mod k298 {
     }
 }
 
-/// `kalyna` (blockcipher, tier unverified).
+/// `kalyna` (blockcipher, tier standard).
 pub mod kalyna {
     /// Registry id.
     pub const ID: &str = "kalyna";
@@ -42167,7 +42167,7 @@ pub mod kalyna {
     }
 }
 
-/// `kalyna-128-256` (blockcipher, tier unverified).
+/// `kalyna-128-256` (blockcipher, tier standard).
 pub mod kalyna_128_256 {
     /// Registry id.
     pub const ID: &str = "kalyna-128-256";
@@ -42202,7 +42202,7 @@ pub mod kalyna_128_256 {
     }
 }
 
-/// `kalyna-256-256` (blockcipher, tier unverified).
+/// `kalyna-256-256` (blockcipher, tier standard).
 pub mod kalyna_256_256 {
     /// Registry id.
     pub const ID: &str = "kalyna-256-256";
@@ -42237,7 +42237,7 @@ pub mod kalyna_256_256 {
     }
 }
 
-/// `kalyna-256-512` (blockcipher, tier unverified).
+/// `kalyna-256-512` (blockcipher, tier standard).
 pub mod kalyna_256_512 {
     /// Registry id.
     pub const ID: &str = "kalyna-256-512";
@@ -42272,7 +42272,7 @@ pub mod kalyna_256_512 {
     }
 }
 
-/// `kalyna-512-512` (blockcipher, tier unverified).
+/// `kalyna-512-512` (blockcipher, tier standard).
 pub mod kalyna_512_512 {
     /// Registry id.
     pub const ID: &str = "kalyna-512-512";
@@ -42326,7 +42326,7 @@ pub mod kangarootwelve {
     }
 }
 
-/// `kasumi` (blockcipher, tier unverified).
+/// `kasumi` (blockcipher, tier legacy).
 pub mod kasumi {
     /// Registry id.
     pub const ID: &str = "kasumi";
@@ -42361,7 +42361,7 @@ pub mod kasumi {
     }
 }
 
-/// `kaz-sign` (sign, tier unverified).
+/// `kaz-sign` (sign, tier broken).
 #[cfg(feature = "copyleft")]
 pub mod kaz_sign {
     /// Registry id.
@@ -42393,7 +42393,7 @@ pub mod kaz_sign {
     }
 }
 
-/// `kbkdf-counter` (kdf, tier unverified).
+/// `kbkdf-counter` (kdf, tier candidate).
 pub mod kbkdf_counter {
     /// Registry id.
     pub const ID: &str = "kbkdf-counter";
@@ -42419,7 +42419,7 @@ pub mod kbkdf_counter {
     }
 }
 
-/// `kbkdf-double-pipeline` (kdf, tier unverified).
+/// `kbkdf-double-pipeline` (kdf, tier candidate).
 pub mod kbkdf_double_pipeline {
     /// Registry id.
     pub const ID: &str = "kbkdf-double-pipeline";
@@ -42445,7 +42445,7 @@ pub mod kbkdf_double_pipeline {
     }
 }
 
-/// `kbkdf-feedback` (kdf, tier unverified).
+/// `kbkdf-feedback` (kdf, tier candidate).
 pub mod kbkdf_feedback {
     /// Registry id.
     pub const ID: &str = "kbkdf-feedback";
@@ -42471,7 +42471,7 @@ pub mod kbkdf_feedback {
     }
 }
 
-/// `kbkdf-kmac128` (kdf, tier unverified).
+/// `kbkdf-kmac128` (kdf, tier candidate).
 pub mod kbkdf_kmac128 {
     /// Registry id.
     pub const ID: &str = "kbkdf-kmac128";
@@ -42497,7 +42497,7 @@ pub mod kbkdf_kmac128 {
     }
 }
 
-/// `kbkdf-kmac256` (kdf, tier unverified).
+/// `kbkdf-kmac256` (kdf, tier candidate).
 pub mod kbkdf_kmac256 {
     /// Registry id.
     pub const ID: &str = "kbkdf-kmac256";
@@ -42547,7 +42547,7 @@ pub mod kcipher_2 {
     }
 }
 
-/// `kcl-akcn-mlwe` (kem, tier unverified).
+/// `kcl-akcn-mlwe` (kem, tier research).
 pub mod kcl_akcn_mlwe {
     /// Registry id.
     pub const ID: &str = "kcl-akcn-mlwe";
@@ -42588,7 +42588,7 @@ pub mod kcl_akcn_mlwe {
     }
 }
 
-/// `kcl-akcn-sec` (kem, tier unverified).
+/// `kcl-akcn-sec` (kem, tier research).
 pub mod kcl_akcn_sec {
     /// Registry id.
     pub const ID: &str = "kcl-akcn-sec";
@@ -42629,7 +42629,7 @@ pub mod kcl_akcn_sec {
     }
 }
 
-/// `kdf-gostr3411-2012-256` (kdf, tier unverified).
+/// `kdf-gostr3411-2012-256` (kdf, tier candidate).
 pub mod kdf_gostr3411_2012_256 {
     /// Registry id.
     pub const ID: &str = "kdf-gostr3411-2012-256";
@@ -42655,7 +42655,7 @@ pub mod kdf_gostr3411_2012_256 {
     }
 }
 
-/// `kdf-ssh` (kdf, tier unverified).
+/// `kdf-ssh` (kdf, tier candidate).
 #[cfg(feature = "copyleft")]
 pub mod kdf_ssh {
     /// Registry id.
@@ -42682,7 +42682,7 @@ pub mod kdf_ssh {
     }
 }
 
-/// `kdf1` (kdf, tier unverified).
+/// `kdf1` (kdf, tier candidate).
 pub mod kdf1 {
     /// Registry id.
     pub const ID: &str = "kdf1";
@@ -42708,7 +42708,7 @@ pub mod kdf1 {
     }
 }
 
-/// `kdf1-iso18033` (kdf, tier unverified).
+/// `kdf1-iso18033` (kdf, tier candidate).
 pub mod kdf1_iso18033 {
     /// Registry id.
     pub const ID: &str = "kdf1-iso18033";
@@ -42734,7 +42734,7 @@ pub mod kdf1_iso18033 {
     }
 }
 
-/// `kdf2` (kdf, tier unverified).
+/// `kdf2` (kdf, tier candidate).
 pub mod kdf2 {
     /// Registry id.
     pub const ID: &str = "kdf2";
@@ -42760,7 +42760,7 @@ pub mod kdf2 {
     }
 }
 
-/// `keccak` (hash, tier unverified).
+/// `keccak` (hash, tier research).
 pub mod keccak {
     /// Registry id.
     pub const ID: &str = "keccak";
@@ -42775,7 +42775,7 @@ pub mod keccak {
     }
 }
 
-/// `keccak-224-sha3r1` (hash, tier unverified).
+/// `keccak-224-sha3r1` (hash, tier research).
 pub mod keccak_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "keccak-224-sha3r1";
@@ -42790,7 +42790,7 @@ pub mod keccak_224_sha3r1 {
     }
 }
 
-/// `keccak-224-sha3r2` (hash, tier unverified).
+/// `keccak-224-sha3r2` (hash, tier research).
 pub mod keccak_224_sha3r2 {
     /// Registry id.
     pub const ID: &str = "keccak-224-sha3r2";
@@ -42805,7 +42805,7 @@ pub mod keccak_224_sha3r2 {
     }
 }
 
-/// `keccak-224-sha3r3` (hash, tier unverified).
+/// `keccak-224-sha3r3` (hash, tier research).
 pub mod keccak_224_sha3r3 {
     /// Registry id.
     pub const ID: &str = "keccak-224-sha3r3";
@@ -42820,7 +42820,7 @@ pub mod keccak_224_sha3r3 {
     }
 }
 
-/// `keccak-256-sha3r1` (hash, tier unverified).
+/// `keccak-256-sha3r1` (hash, tier research).
 pub mod keccak_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "keccak-256-sha3r1";
@@ -42835,7 +42835,7 @@ pub mod keccak_256_sha3r1 {
     }
 }
 
-/// `keccak-256-sha3r2` (hash, tier unverified).
+/// `keccak-256-sha3r2` (hash, tier research).
 pub mod keccak_256_sha3r2 {
     /// Registry id.
     pub const ID: &str = "keccak-256-sha3r2";
@@ -42850,7 +42850,7 @@ pub mod keccak_256_sha3r2 {
     }
 }
 
-/// `keccak-256-sha3r3` (hash, tier unverified).
+/// `keccak-256-sha3r3` (hash, tier research).
 pub mod keccak_256_sha3r3 {
     /// Registry id.
     pub const ID: &str = "keccak-256-sha3r3";
@@ -42865,7 +42865,7 @@ pub mod keccak_256_sha3r3 {
     }
 }
 
-/// `keccak-384-sha3r1` (hash, tier unverified).
+/// `keccak-384-sha3r1` (hash, tier research).
 pub mod keccak_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "keccak-384-sha3r1";
@@ -42880,7 +42880,7 @@ pub mod keccak_384_sha3r1 {
     }
 }
 
-/// `keccak-384-sha3r2` (hash, tier unverified).
+/// `keccak-384-sha3r2` (hash, tier research).
 pub mod keccak_384_sha3r2 {
     /// Registry id.
     pub const ID: &str = "keccak-384-sha3r2";
@@ -42895,7 +42895,7 @@ pub mod keccak_384_sha3r2 {
     }
 }
 
-/// `keccak-384-sha3r3` (hash, tier unverified).
+/// `keccak-384-sha3r3` (hash, tier research).
 pub mod keccak_384_sha3r3 {
     /// Registry id.
     pub const ID: &str = "keccak-384-sha3r3";
@@ -42910,7 +42910,7 @@ pub mod keccak_384_sha3r3 {
     }
 }
 
-/// `keccak-512-sha3r1` (hash, tier unverified).
+/// `keccak-512-sha3r1` (hash, tier research).
 pub mod keccak_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "keccak-512-sha3r1";
@@ -42925,7 +42925,7 @@ pub mod keccak_512_sha3r1 {
     }
 }
 
-/// `keccak-512-sha3r2` (hash, tier unverified).
+/// `keccak-512-sha3r2` (hash, tier research).
 pub mod keccak_512_sha3r2 {
     /// Registry id.
     pub const ID: &str = "keccak-512-sha3r2";
@@ -42940,7 +42940,7 @@ pub mod keccak_512_sha3r2 {
     }
 }
 
-/// `keccak-512-sha3r3` (hash, tier unverified).
+/// `keccak-512-sha3r3` (hash, tier research).
 pub mod keccak_512_sha3r3 {
     /// Registry id.
     pub const ID: &str = "keccak-512-sha3r3";
@@ -42985,7 +42985,7 @@ pub mod keccak512 {
     }
 }
 
-/// `keccakc1024` (hash, tier unverified).
+/// `keccakc1024` (hash, tier research).
 pub mod keccakc1024 {
     /// Registry id.
     pub const ID: &str = "keccakc1024";
@@ -43000,7 +43000,7 @@ pub mod keccakc1024 {
     }
 }
 
-/// `keccakc256` (hash, tier unverified).
+/// `keccakc256` (hash, tier research).
 pub mod keccakc256 {
     /// Registry id.
     pub const ID: &str = "keccakc256";
@@ -43015,7 +43015,7 @@ pub mod keccakc256 {
     }
 }
 
-/// `keccakc256treed2` (hash, tier unverified).
+/// `keccakc256treed2` (hash, tier research).
 pub mod keccakc256treed2 {
     /// Registry id.
     pub const ID: &str = "keccakc256treed2";
@@ -43030,7 +43030,7 @@ pub mod keccakc256treed2 {
     }
 }
 
-/// `keccakc448` (hash, tier unverified).
+/// `keccakc448` (hash, tier research).
 pub mod keccakc448 {
     /// Registry id.
     pub const ID: &str = "keccakc448";
@@ -43045,7 +43045,7 @@ pub mod keccakc448 {
     }
 }
 
-/// `keccakc512` (hash, tier unverified).
+/// `keccakc512` (hash, tier research).
 pub mod keccakc512 {
     /// Registry id.
     pub const ID: &str = "keccakc512";
@@ -43060,7 +43060,7 @@ pub mod keccakc512 {
     }
 }
 
-/// `keccakc512treed2` (hash, tier unverified).
+/// `keccakc512treed2` (hash, tier research).
 pub mod keccakc512treed2 {
     /// Registry id.
     pub const ID: &str = "keccakc512treed2";
@@ -43075,7 +43075,7 @@ pub mod keccakc512treed2 {
     }
 }
 
-/// `keccakc768` (hash, tier unverified).
+/// `keccakc768` (hash, tier research).
 pub mod keccakc768 {
     /// Registry id.
     pub const ID: &str = "keccakc768";
@@ -43090,7 +43090,7 @@ pub mod keccakc768 {
     }
 }
 
-/// `keeloq` (blockcipher, tier unverified).
+/// `keeloq` (blockcipher, tier broken).
 #[cfg(feature = "copyleft")]
 pub mod keeloq {
     /// Registry id.
@@ -43126,7 +43126,7 @@ pub mod keeloq {
     }
 }
 
-/// `ketje` (aead, tier unverified).
+/// `ketje` (aead, tier research).
 pub mod ketje {
     /// Registry id.
     pub const ID: &str = "ketje";
@@ -43183,7 +43183,7 @@ pub mod ketje {
     }
 }
 
-/// `ketjejrv1` (aead, tier unverified).
+/// `ketjejrv1` (aead, tier research).
 pub mod ketjejrv1 {
     /// Registry id.
     pub const ID: &str = "ketjejrv1";
@@ -43240,7 +43240,7 @@ pub mod ketjejrv1 {
     }
 }
 
-/// `ketjejrv2` (aead, tier unverified).
+/// `ketjejrv2` (aead, tier research).
 pub mod ketjejrv2 {
     /// Registry id.
     pub const ID: &str = "ketjejrv2";
@@ -43297,7 +43297,7 @@ pub mod ketjejrv2 {
     }
 }
 
-/// `ketjemajor` (aead, tier unverified).
+/// `ketjemajor` (aead, tier research).
 pub mod ketjemajor {
     /// Registry id.
     pub const ID: &str = "ketjemajor";
@@ -43354,7 +43354,7 @@ pub mod ketjemajor {
     }
 }
 
-/// `ketjeminor` (aead, tier unverified).
+/// `ketjeminor` (aead, tier research).
 pub mod ketjeminor {
     /// Registry id.
     pub const ID: &str = "ketjeminor";
@@ -43411,7 +43411,7 @@ pub mod ketjeminor {
     }
 }
 
-/// `ketjesr` (aead, tier unverified).
+/// `ketjesr` (aead, tier research).
 pub mod ketjesr {
     /// Registry id.
     pub const ID: &str = "ketjesr";
@@ -43468,7 +43468,7 @@ pub mod ketjesr {
     }
 }
 
-/// `ketjesrv1` (aead, tier unverified).
+/// `ketjesrv1` (aead, tier research).
 pub mod ketjesrv1 {
     /// Registry id.
     pub const ID: &str = "ketjesrv1";
@@ -43525,7 +43525,7 @@ pub mod ketjesrv1 {
     }
 }
 
-/// `keyak` (aead, tier unverified).
+/// `keyak` (aead, tier research).
 pub mod keyak {
     /// Registry id.
     pub const ID: &str = "keyak";
@@ -43582,7 +43582,7 @@ pub mod keyak {
     }
 }
 
-/// `khazad` (blockcipher, tier unverified).
+/// `khazad` (blockcipher, tier research).
 pub mod khazad {
     /// Registry id.
     pub const ID: &str = "khazad";
@@ -43617,7 +43617,7 @@ pub mod khazad {
     }
 }
 
-/// `khichidi1-224-sha3r1` (hash, tier unverified).
+/// `khichidi1-224-sha3r1` (hash, tier research).
 pub mod khichidi1_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "khichidi1-224-sha3r1";
@@ -43632,7 +43632,7 @@ pub mod khichidi1_224_sha3r1 {
     }
 }
 
-/// `khichidi1-256-sha3r1` (hash, tier unverified).
+/// `khichidi1-256-sha3r1` (hash, tier research).
 pub mod khichidi1_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "khichidi1-256-sha3r1";
@@ -43647,7 +43647,7 @@ pub mod khichidi1_256_sha3r1 {
     }
 }
 
-/// `khichidi1-384-sha3r1` (hash, tier unverified).
+/// `khichidi1-384-sha3r1` (hash, tier research).
 pub mod khichidi1_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "khichidi1-384-sha3r1";
@@ -43662,7 +43662,7 @@ pub mod khichidi1_384_sha3r1 {
     }
 }
 
-/// `khichidi1-512-sha3r1` (hash, tier unverified).
+/// `khichidi1-512-sha3r1` (hash, tier research).
 pub mod khichidi1_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "khichidi1-512-sha3r1";
@@ -43677,7 +43677,7 @@ pub mod khichidi1_512_sha3r1 {
     }
 }
 
-/// `kiasu` (aead, tier unverified).
+/// `kiasu` (aead, tier research).
 #[cfg(feature = "copyleft")]
 pub mod kiasu {
     /// Registry id.
@@ -43735,7 +43735,7 @@ pub mod kiasu {
     }
 }
 
-/// `kiasueq128v1` (aead, tier unverified).
+/// `kiasueq128v1` (aead, tier research).
 pub mod kiasueq128v1 {
     /// Registry id.
     pub const ID: &str = "kiasueq128v1";
@@ -43792,7 +43792,7 @@ pub mod kiasueq128v1 {
     }
 }
 
-/// `kiasuneq128` (aead, tier unverified).
+/// `kiasuneq128` (aead, tier research).
 #[cfg(feature = "copyleft")]
 pub mod kiasuneq128 {
     /// Registry id.
@@ -43850,7 +43850,7 @@ pub mod kiasuneq128 {
     }
 }
 
-/// `kiasuneq128v1` (aead, tier unverified).
+/// `kiasuneq128v1` (aead, tier research).
 pub mod kiasuneq128v1 {
     /// Registry id.
     pub const ID: &str = "kiasuneq128v1";
@@ -43907,7 +43907,7 @@ pub mod kiasuneq128v1 {
     }
 }
 
-/// `kindi-256-3-4-2-pke-r1` (pke, tier unverified).
+/// `kindi-256-3-4-2-pke-r1` (pke, tier research).
 pub mod kindi_256_3_4_2_pke_r1 {
     /// Registry id.
     pub const ID: &str = "kindi-256-3-4-2-pke-r1";
@@ -43954,7 +43954,7 @@ pub mod kindi_256_3_4_2_pke_r1 {
     }
 }
 
-/// `kindi-256-5-2-2-pke-r1` (pke, tier unverified).
+/// `kindi-256-5-2-2-pke-r1` (pke, tier research).
 pub mod kindi_256_5_2_2_pke_r1 {
     /// Registry id.
     pub const ID: &str = "kindi-256-5-2-2-pke-r1";
@@ -44001,7 +44001,7 @@ pub mod kindi_256_5_2_2_pke_r1 {
     }
 }
 
-/// `kindi-512-2-2-2-pke-r1` (pke, tier unverified).
+/// `kindi-512-2-2-2-pke-r1` (pke, tier research).
 pub mod kindi_512_2_2_2_pke_r1 {
     /// Registry id.
     pub const ID: &str = "kindi-512-2-2-2-pke-r1";
@@ -44048,7 +44048,7 @@ pub mod kindi_512_2_2_2_pke_r1 {
     }
 }
 
-/// `kindi-512-2-4-1-pke-r1` (pke, tier unverified).
+/// `kindi-512-2-4-1-pke-r1` (pke, tier research).
 pub mod kindi_512_2_4_1_pke_r1 {
     /// Registry id.
     pub const ID: &str = "kindi-512-2-4-1-pke-r1";
@@ -44095,7 +44095,7 @@ pub mod kindi_512_2_4_1_pke_r1 {
     }
 }
 
-/// `kindi-512-3-2-1-pke-r1` (pke, tier unverified).
+/// `kindi-512-3-2-1-pke-r1` (pke, tier research).
 pub mod kindi_512_3_2_1_pke_r1 {
     /// Registry id.
     pub const ID: &str = "kindi-512-3-2-1-pke-r1";
@@ -44142,7 +44142,7 @@ pub mod kindi_512_3_2_1_pke_r1 {
     }
 }
 
-/// `kindi256342` (kem, tier unverified).
+/// `kindi256342` (kem, tier research).
 pub mod kindi256342 {
     /// Registry id.
     pub const ID: &str = "kindi256342";
@@ -44183,7 +44183,7 @@ pub mod kindi256342 {
     }
 }
 
-/// `kindi256522` (kem, tier unverified).
+/// `kindi256522` (kem, tier research).
 pub mod kindi256522 {
     /// Registry id.
     pub const ID: &str = "kindi256522";
@@ -44224,7 +44224,7 @@ pub mod kindi256522 {
     }
 }
 
-/// `kindi512222` (kem, tier unverified).
+/// `kindi512222` (kem, tier research).
 pub mod kindi512222 {
     /// Registry id.
     pub const ID: &str = "kindi512222";
@@ -44265,7 +44265,7 @@ pub mod kindi512222 {
     }
 }
 
-/// `kindi512241` (kem, tier unverified).
+/// `kindi512241` (kem, tier research).
 pub mod kindi512241 {
     /// Registry id.
     pub const ID: &str = "kindi512241";
@@ -44306,7 +44306,7 @@ pub mod kindi512241 {
     }
 }
 
-/// `kindi512321` (kem, tier unverified).
+/// `kindi512321` (kem, tier research).
 pub mod kindi512321 {
     /// Registry id.
     pub const ID: &str = "kindi512321";
@@ -44483,7 +44483,7 @@ pub mod kmacxof256 {
     }
 }
 
-/// `knot-aead-128-256` (aead, tier unverified).
+/// `knot-aead-128-256` (aead, tier research).
 pub mod knot_aead_128_256 {
     /// Registry id.
     pub const ID: &str = "knot-aead-128-256";
@@ -44540,7 +44540,7 @@ pub mod knot_aead_128_256 {
     }
 }
 
-/// `knot-aead-128-384` (aead, tier unverified).
+/// `knot-aead-128-384` (aead, tier research).
 pub mod knot_aead_128_384 {
     /// Registry id.
     pub const ID: &str = "knot-aead-128-384";
@@ -44597,7 +44597,7 @@ pub mod knot_aead_128_384 {
     }
 }
 
-/// `knot-aead-192-384` (aead, tier unverified).
+/// `knot-aead-192-384` (aead, tier research).
 pub mod knot_aead_192_384 {
     /// Registry id.
     pub const ID: &str = "knot-aead-192-384";
@@ -44654,7 +44654,7 @@ pub mod knot_aead_192_384 {
     }
 }
 
-/// `knot-aead-256-512` (aead, tier unverified).
+/// `knot-aead-256-512` (aead, tier research).
 pub mod knot_aead_256_512 {
     /// Registry id.
     pub const ID: &str = "knot-aead-256-512";
@@ -44711,7 +44711,7 @@ pub mod knot_aead_256_512 {
     }
 }
 
-/// `knot-hash-256-256` (hash, tier unverified).
+/// `knot-hash-256-256` (hash, tier research).
 pub mod knot_hash_256_256 {
     /// Registry id.
     pub const ID: &str = "knot-hash-256-256";
@@ -44726,7 +44726,7 @@ pub mod knot_hash_256_256 {
     }
 }
 
-/// `knot-hash-256-384` (hash, tier unverified).
+/// `knot-hash-256-384` (hash, tier research).
 pub mod knot_hash_256_384 {
     /// Registry id.
     pub const ID: &str = "knot-hash-256-384";
@@ -44741,7 +44741,7 @@ pub mod knot_hash_256_384 {
     }
 }
 
-/// `knot-hash-384-384` (hash, tier unverified).
+/// `knot-hash-384-384` (hash, tier research).
 pub mod knot_hash_384_384 {
     /// Registry id.
     pub const ID: &str = "knot-hash-384-384";
@@ -44756,7 +44756,7 @@ pub mod knot_hash_384_384 {
     }
 }
 
-/// `knot-hash-512-512` (hash, tier unverified).
+/// `knot-hash-512-512` (hash, tier research).
 pub mod knot_hash_512_512 {
     /// Registry id.
     pub const ID: &str = "knot-hash-512-512";
@@ -44771,7 +44771,7 @@ pub mod knot_hash_512_512 {
     }
 }
 
-/// `knot128v1` (aead, tier unverified).
+/// `knot128v1` (aead, tier research).
 pub mod knot128v1 {
     /// Registry id.
     pub const ID: &str = "knot128v1";
@@ -44828,7 +44828,7 @@ pub mod knot128v1 {
     }
 }
 
-/// `knot128v1-lwc1` (aead, tier unverified).
+/// `knot128v1-lwc1` (aead, tier research).
 pub mod knot128v1_lwc1 {
     /// Registry id.
     pub const ID: &str = "knot128v1-lwc1";
@@ -44885,7 +44885,7 @@ pub mod knot128v1_lwc1 {
     }
 }
 
-/// `knot128v2` (aead, tier unverified).
+/// `knot128v2` (aead, tier research).
 pub mod knot128v2 {
     /// Registry id.
     pub const ID: &str = "knot128v2";
@@ -44942,7 +44942,7 @@ pub mod knot128v2 {
     }
 }
 
-/// `knot192` (aead, tier unverified).
+/// `knot192` (aead, tier research).
 pub mod knot192 {
     /// Registry id.
     pub const ID: &str = "knot192";
@@ -44999,7 +44999,7 @@ pub mod knot192 {
     }
 }
 
-/// `knot256` (aead, tier unverified).
+/// `knot256` (aead, tier research).
 pub mod knot256 {
     /// Registry id.
     pub const ID: &str = "knot256";
@@ -45056,7 +45056,7 @@ pub mod knot256 {
     }
 }
 
-/// `knot256v1` (hash, tier unverified).
+/// `knot256v1` (hash, tier research).
 pub mod knot256v1 {
     /// Registry id.
     pub const ID: &str = "knot256v1";
@@ -45071,7 +45071,7 @@ pub mod knot256v1 {
     }
 }
 
-/// `knot256v1-lwc1` (hash, tier unverified).
+/// `knot256v1-lwc1` (hash, tier research).
 pub mod knot256v1_lwc1 {
     /// Registry id.
     pub const ID: &str = "knot256v1-lwc1";
@@ -45086,7 +45086,7 @@ pub mod knot256v1_lwc1 {
     }
 }
 
-/// `knot256v2` (hash, tier unverified).
+/// `knot256v2` (hash, tier research).
 pub mod knot256v2 {
     /// Registry id.
     pub const ID: &str = "knot256v2";
@@ -45101,7 +45101,7 @@ pub mod knot256v2 {
     }
 }
 
-/// `knot384` (hash, tier unverified).
+/// `knot384` (hash, tier research).
 pub mod knot384 {
     /// Registry id.
     pub const ID: &str = "knot384";
@@ -45116,7 +45116,7 @@ pub mod knot384 {
     }
 }
 
-/// `knot512` (hash, tier unverified).
+/// `knot512` (hash, tier research).
 pub mod knot512 {
     /// Registry id.
     pub const ID: &str = "knot512";
@@ -45131,7 +45131,7 @@ pub mod knot512 {
     }
 }
 
-/// `komihash` (hash, tier unverified).
+/// `komihash` (hash, tier research).
 pub mod komihash {
     /// Registry id.
     pub const ID: &str = "komihash";
@@ -45146,7 +45146,7 @@ pub mod komihash {
     }
 }
 
-/// `krb5kdf-hmac-sha2` (kdf, tier unverified).
+/// `krb5kdf-hmac-sha2` (kdf, tier candidate).
 pub mod krb5kdf_hmac_sha2 {
     /// Registry id.
     pub const ID: &str = "krb5kdf-hmac-sha2";
@@ -45341,7 +45341,7 @@ pub mod kumjacfp127g {
     }
 }
 
-/// `kupyna` (hash, tier unverified).
+/// `kupyna` (hash, tier candidate).
 pub mod kupyna {
     /// Registry id.
     pub const ID: &str = "kupyna";
@@ -45391,7 +45391,7 @@ pub mod kuznyechik {
     }
 }
 
-/// `kyber` (kem, tier unverified).
+/// `kyber` (kem, tier research).
 pub mod kyber {
     /// Registry id.
     pub const ID: &str = "kyber";
@@ -45432,7 +45432,7 @@ pub mod kyber {
     }
 }
 
-/// `kyber1024` (kem, tier unverified).
+/// `kyber1024` (kem, tier research).
 pub mod kyber1024 {
     /// Registry id.
     pub const ID: &str = "kyber1024";
@@ -45473,7 +45473,7 @@ pub mod kyber1024 {
     }
 }
 
-/// `kyber1024-90s-r2` (kem, tier unverified).
+/// `kyber1024-90s-r2` (kem, tier research).
 pub mod kyber1024_90s_r2 {
     /// Registry id.
     pub const ID: &str = "kyber1024-90s-r2";
@@ -45514,7 +45514,7 @@ pub mod kyber1024_90s_r2 {
     }
 }
 
-/// `kyber1024-90s-r3` (kem, tier unverified).
+/// `kyber1024-90s-r3` (kem, tier research).
 pub mod kyber1024_90s_r3 {
     /// Registry id.
     pub const ID: &str = "kyber1024-90s-r3";
@@ -45555,7 +45555,7 @@ pub mod kyber1024_90s_r3 {
     }
 }
 
-/// `kyber1024-r1` (kem, tier unverified).
+/// `kyber1024-r1` (kem, tier research).
 pub mod kyber1024_r1 {
     /// Registry id.
     pub const ID: &str = "kyber1024-r1";
@@ -45596,7 +45596,7 @@ pub mod kyber1024_r1 {
     }
 }
 
-/// `kyber1024-r2` (kem, tier unverified).
+/// `kyber1024-r2` (kem, tier research).
 pub mod kyber1024_r2 {
     /// Registry id.
     pub const ID: &str = "kyber1024-r2";
@@ -45637,7 +45637,7 @@ pub mod kyber1024_r2 {
     }
 }
 
-/// `kyber1024-r3` (kem, tier unverified).
+/// `kyber1024-r3` (kem, tier research).
 pub mod kyber1024_r3 {
     /// Registry id.
     pub const ID: &str = "kyber1024-r3";
@@ -45678,7 +45678,7 @@ pub mod kyber1024_r3 {
     }
 }
 
-/// `kyber512` (kem, tier unverified).
+/// `kyber512` (kem, tier research).
 pub mod kyber512 {
     /// Registry id.
     pub const ID: &str = "kyber512";
@@ -45719,7 +45719,7 @@ pub mod kyber512 {
     }
 }
 
-/// `kyber512-90s-r2` (kem, tier unverified).
+/// `kyber512-90s-r2` (kem, tier research).
 pub mod kyber512_90s_r2 {
     /// Registry id.
     pub const ID: &str = "kyber512-90s-r2";
@@ -45760,7 +45760,7 @@ pub mod kyber512_90s_r2 {
     }
 }
 
-/// `kyber512-90s-r3` (kem, tier unverified).
+/// `kyber512-90s-r3` (kem, tier research).
 pub mod kyber512_90s_r3 {
     /// Registry id.
     pub const ID: &str = "kyber512-90s-r3";
@@ -45801,7 +45801,7 @@ pub mod kyber512_90s_r3 {
     }
 }
 
-/// `kyber512-r1` (kem, tier unverified).
+/// `kyber512-r1` (kem, tier research).
 pub mod kyber512_r1 {
     /// Registry id.
     pub const ID: &str = "kyber512-r1";
@@ -45842,7 +45842,7 @@ pub mod kyber512_r1 {
     }
 }
 
-/// `kyber512-r2` (kem, tier unverified).
+/// `kyber512-r2` (kem, tier research).
 pub mod kyber512_r2 {
     /// Registry id.
     pub const ID: &str = "kyber512-r2";
@@ -45883,7 +45883,7 @@ pub mod kyber512_r2 {
     }
 }
 
-/// `kyber512-r3` (kem, tier unverified).
+/// `kyber512-r3` (kem, tier research).
 pub mod kyber512_r3 {
     /// Registry id.
     pub const ID: &str = "kyber512-r3";
@@ -45924,7 +45924,7 @@ pub mod kyber512_r3 {
     }
 }
 
-/// `kyber768` (kem, tier unverified).
+/// `kyber768` (kem, tier research).
 pub mod kyber768 {
     /// Registry id.
     pub const ID: &str = "kyber768";
@@ -45965,7 +45965,7 @@ pub mod kyber768 {
     }
 }
 
-/// `kyber768-90s-r2` (kem, tier unverified).
+/// `kyber768-90s-r2` (kem, tier research).
 pub mod kyber768_90s_r2 {
     /// Registry id.
     pub const ID: &str = "kyber768-90s-r2";
@@ -46006,7 +46006,7 @@ pub mod kyber768_90s_r2 {
     }
 }
 
-/// `kyber768-90s-r3` (kem, tier unverified).
+/// `kyber768-90s-r3` (kem, tier research).
 pub mod kyber768_90s_r3 {
     /// Registry id.
     pub const ID: &str = "kyber768-90s-r3";
@@ -46047,7 +46047,7 @@ pub mod kyber768_90s_r3 {
     }
 }
 
-/// `kyber768-r1` (kem, tier unverified).
+/// `kyber768-r1` (kem, tier research).
 pub mod kyber768_r1 {
     /// Registry id.
     pub const ID: &str = "kyber768-r1";
@@ -46088,7 +46088,7 @@ pub mod kyber768_r1 {
     }
 }
 
-/// `kyber768-r2` (kem, tier unverified).
+/// `kyber768-r2` (kem, tier research).
 pub mod kyber768_r2 {
     /// Registry id.
     pub const ID: &str = "kyber768-r2";
@@ -46129,7 +46129,7 @@ pub mod kyber768_r2 {
     }
 }
 
-/// `kyber768-r3` (kem, tier unverified).
+/// `kyber768-r3` (kem, tier research).
 pub mod kyber768_r3 {
     /// Registry id.
     pub const ID: &str = "kyber768-r3";
@@ -46170,7 +46170,7 @@ pub mod kyber768_r3 {
     }
 }
 
-/// `kyber90s1024` (kem, tier unverified).
+/// `kyber90s1024` (kem, tier research).
 pub mod kyber90s1024 {
     /// Registry id.
     pub const ID: &str = "kyber90s1024";
@@ -46211,7 +46211,7 @@ pub mod kyber90s1024 {
     }
 }
 
-/// `kyber90s512` (kem, tier unverified).
+/// `kyber90s512` (kem, tier research).
 pub mod kyber90s512 {
     /// Registry id.
     pub const ID: &str = "kyber90s512";
@@ -46252,7 +46252,7 @@ pub mod kyber90s512 {
     }
 }
 
-/// `kyber90s768` (kem, tier unverified).
+/// `kyber90s768` (kem, tier research).
 pub mod kyber90s768 {
     /// Registry id.
     pub const ID: &str = "kyber90s768";
@@ -46293,7 +46293,7 @@ pub mod kyber90s768 {
     }
 }
 
-/// `lac-lac` (kem, tier unverified).
+/// `lac-lac` (kem, tier research).
 pub mod lac_lac {
     /// Registry id.
     pub const ID: &str = "lac-lac";
@@ -46334,7 +46334,7 @@ pub mod lac_lac {
     }
 }
 
-/// `lac-light-r1` (kem, tier unverified).
+/// `lac-light-r1` (kem, tier research).
 pub mod lac_light_r1 {
     /// Registry id.
     pub const ID: &str = "lac-light-r1";
@@ -46375,7 +46375,7 @@ pub mod lac_light_r1 {
     }
 }
 
-/// `lac128` (kem, tier unverified).
+/// `lac128` (kem, tier research).
 pub mod lac128 {
     /// Registry id.
     pub const ID: &str = "lac128";
@@ -46416,7 +46416,7 @@ pub mod lac128 {
     }
 }
 
-/// `lac192` (kem, tier unverified).
+/// `lac192` (kem, tier research).
 pub mod lac192 {
     /// Registry id.
     pub const ID: &str = "lac192";
@@ -46457,7 +46457,7 @@ pub mod lac192 {
     }
 }
 
-/// `lac256` (kem, tier unverified).
+/// `lac256` (kem, tier research).
 pub mod lac256 {
     /// Registry id.
     pub const ID: &str = "lac256";
@@ -46498,7 +46498,7 @@ pub mod lac256 {
     }
 }
 
-/// `lacv1` (aead, tier unverified).
+/// `lacv1` (aead, tier research).
 pub mod lacv1 {
     /// Registry id.
     pub const ID: &str = "lacv1";
@@ -46555,7 +46555,7 @@ pub mod lacv1 {
     }
 }
 
-/// `laemsimon128v1` (aead, tier unverified).
+/// `laemsimon128v1` (aead, tier research).
 pub mod laemsimon128v1 {
     /// Registry id.
     pub const ID: &str = "laemsimon128v1";
@@ -46612,7 +46612,7 @@ pub mod laemsimon128v1 {
     }
 }
 
-/// `laemsimon192v1` (aead, tier unverified).
+/// `laemsimon192v1` (aead, tier research).
 pub mod laemsimon192v1 {
     /// Registry id.
     pub const ID: &str = "laemsimon192v1";
@@ -46669,7 +46669,7 @@ pub mod laemsimon192v1 {
     }
 }
 
-/// `laemsimon256v1` (aead, tier unverified).
+/// `laemsimon256v1` (aead, tier research).
 pub mod laemsimon256v1 {
     /// Registry id.
     pub const ID: &str = "laemsimon256v1";
@@ -46726,7 +46726,7 @@ pub mod laemsimon256v1 {
     }
 }
 
-/// `lake-i-r1` (kem, tier unverified).
+/// `lake-i-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod lake_i_r1 {
     /// Registry id.
@@ -46768,7 +46768,7 @@ pub mod lake_i_r1 {
     }
 }
 
-/// `lake-ii-r1` (kem, tier unverified).
+/// `lake-ii-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod lake_ii_r1 {
     /// Registry id.
@@ -46810,7 +46810,7 @@ pub mod lake_ii_r1 {
     }
 }
 
-/// `lake-iii-r1` (kem, tier unverified).
+/// `lake-iii-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod lake_iii_r1 {
     /// Registry id.
@@ -46852,7 +46852,7 @@ pub mod lake_iii_r1 {
     }
 }
 
-/// `lakekeyakv1` (aead, tier unverified).
+/// `lakekeyakv1` (aead, tier research).
 pub mod lakekeyakv1 {
     /// Registry id.
     pub const ID: &str = "lakekeyakv1";
@@ -46909,7 +46909,7 @@ pub mod lakekeyakv1 {
     }
 }
 
-/// `lakekeyakv2` (aead, tier unverified).
+/// `lakekeyakv2` (aead, tier research).
 pub mod lakekeyakv2 {
     /// Registry id.
     pub const ID: &str = "lakekeyakv2";
@@ -46966,7 +46966,7 @@ pub mod lakekeyakv2 {
     }
 }
 
-/// `lanarea-phc` (pwhash, tier unverified).
+/// `lanarea-phc` (pwhash, tier research).
 pub mod lanarea_phc {
     /// Registry id.
     pub const ID: &str = "lanarea-phc";
@@ -47016,7 +47016,7 @@ pub mod lanarea_phc {
     }
 }
 
-/// `lane` (hash, tier unverified).
+/// `lane` (hash, tier research).
 pub mod lane {
     /// Registry id.
     pub const ID: &str = "lane";
@@ -47031,7 +47031,7 @@ pub mod lane {
     }
 }
 
-/// `lane-224-sha3r1` (hash, tier unverified).
+/// `lane-224-sha3r1` (hash, tier research).
 pub mod lane_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "lane-224-sha3r1";
@@ -47046,7 +47046,7 @@ pub mod lane_224_sha3r1 {
     }
 }
 
-/// `lane-256-sha3r1` (hash, tier unverified).
+/// `lane-256-sha3r1` (hash, tier research).
 pub mod lane_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "lane-256-sha3r1";
@@ -47061,7 +47061,7 @@ pub mod lane_256_sha3r1 {
     }
 }
 
-/// `lane-384-sha3r1` (hash, tier unverified).
+/// `lane-384-sha3r1` (hash, tier research).
 pub mod lane_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "lane-384-sha3r1";
@@ -47076,7 +47076,7 @@ pub mod lane_384_sha3r1 {
     }
 }
 
-/// `lane-512-sha3r1` (hash, tier unverified).
+/// `lane-512-sha3r1` (hash, tier research).
 pub mod lane_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "lane-512-sha3r1";
@@ -47091,7 +47091,7 @@ pub mod lane_512_sha3r1 {
     }
 }
 
-/// `lane256` (hash, tier unverified).
+/// `lane256` (hash, tier research).
 pub mod lane256 {
     /// Registry id.
     pub const ID: &str = "lane256";
@@ -47106,7 +47106,7 @@ pub mod lane256 {
     }
 }
 
-/// `lane512` (hash, tier unverified).
+/// `lane512` (hash, tier research).
 pub mod lane512 {
     /// Registry id.
     pub const ID: &str = "lane512";
@@ -47121,7 +47121,7 @@ pub mod lane512 {
     }
 }
 
-/// `lattisigns512` (sign, tier unverified).
+/// `lattisigns512` (sign, tier research).
 pub mod lattisigns512 {
     /// Registry id.
     pub const ID: &str = "lattisigns512";
@@ -47152,7 +47152,7 @@ pub mod lattisigns512 {
     }
 }
 
-/// `lea-128` (blockcipher, tier unverified).
+/// `lea-128` (blockcipher, tier candidate).
 pub mod lea_128 {
     /// Registry id.
     pub const ID: &str = "lea-128";
@@ -47187,7 +47187,7 @@ pub mod lea_128 {
     }
 }
 
-/// `lea-128-gcm` (aead, tier unverified).
+/// `lea-128-gcm` (aead, tier candidate).
 pub mod lea_128_gcm {
     /// Registry id.
     pub const ID: &str = "lea-128-gcm";
@@ -47244,7 +47244,7 @@ pub mod lea_128_gcm {
     }
 }
 
-/// `lea-192` (blockcipher, tier unverified).
+/// `lea-192` (blockcipher, tier candidate).
 pub mod lea_192 {
     /// Registry id.
     pub const ID: &str = "lea-192";
@@ -47279,7 +47279,7 @@ pub mod lea_192 {
     }
 }
 
-/// `lea-192-gcm` (aead, tier unverified).
+/// `lea-192-gcm` (aead, tier candidate).
 pub mod lea_192_gcm {
     /// Registry id.
     pub const ID: &str = "lea-192-gcm";
@@ -47336,7 +47336,7 @@ pub mod lea_192_gcm {
     }
 }
 
-/// `lea-256` (blockcipher, tier unverified).
+/// `lea-256` (blockcipher, tier candidate).
 pub mod lea_256 {
     /// Registry id.
     pub const ID: &str = "lea-256";
@@ -47371,7 +47371,7 @@ pub mod lea_256 {
     }
 }
 
-/// `lea-256-gcm` (aead, tier unverified).
+/// `lea-256-gcm` (aead, tier candidate).
 pub mod lea_256_gcm {
     /// Registry id.
     pub const ID: &str = "lea-256-gcm";
@@ -47428,7 +47428,7 @@ pub mod lea_256_gcm {
     }
 }
 
-/// `led80n6silcv1` (aead, tier unverified).
+/// `led80n6silcv1` (aead, tier research).
 pub mod led80n6silcv1 {
     /// Registry id.
     pub const ID: &str = "led80n6silcv1";
@@ -47485,7 +47485,7 @@ pub mod led80n6silcv1 {
     }
 }
 
-/// `led80n6t4silcv2` (aead, tier unverified).
+/// `led80n6t4silcv2` (aead, tier research).
 pub mod led80n6t4silcv2 {
     /// Registry id.
     pub const ID: &str = "led80n6t4silcv2";
@@ -47542,7 +47542,7 @@ pub mod led80n6t4silcv2 {
     }
 }
 
-/// `led80n6t4silcv3` (aead, tier unverified).
+/// `led80n6t4silcv3` (aead, tier research).
 pub mod led80n6t4silcv3 {
     /// Registry id.
     pub const ID: &str = "led80n6t4silcv3";
@@ -47599,7 +47599,7 @@ pub mod led80n6t4silcv3 {
     }
 }
 
-/// `ledacrypt-kem-cpa-sl1-n0-2` (kem, tier unverified).
+/// `ledacrypt-kem-cpa-sl1-n0-2` (kem, tier research).
 pub mod ledacrypt_kem_cpa_sl1_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-kem-cpa-sl1-n0-2";
@@ -47640,7 +47640,7 @@ pub mod ledacrypt_kem_cpa_sl1_n0_2 {
     }
 }
 
-/// `ledacrypt-kem-cpa-sl1-n0-3` (kem, tier unverified).
+/// `ledacrypt-kem-cpa-sl1-n0-3` (kem, tier research).
 pub mod ledacrypt_kem_cpa_sl1_n0_3 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-kem-cpa-sl1-n0-3";
@@ -47681,7 +47681,7 @@ pub mod ledacrypt_kem_cpa_sl1_n0_3 {
     }
 }
 
-/// `ledacrypt-kem-cpa-sl1-n0-4` (kem, tier unverified).
+/// `ledacrypt-kem-cpa-sl1-n0-4` (kem, tier research).
 pub mod ledacrypt_kem_cpa_sl1_n0_4 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-kem-cpa-sl1-n0-4";
@@ -47722,7 +47722,7 @@ pub mod ledacrypt_kem_cpa_sl1_n0_4 {
     }
 }
 
-/// `ledacrypt-kem-cpa-sl3-n0-2` (kem, tier unverified).
+/// `ledacrypt-kem-cpa-sl3-n0-2` (kem, tier research).
 pub mod ledacrypt_kem_cpa_sl3_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-kem-cpa-sl3-n0-2";
@@ -47763,7 +47763,7 @@ pub mod ledacrypt_kem_cpa_sl3_n0_2 {
     }
 }
 
-/// `ledacrypt-kem-cpa-sl3-n0-3` (kem, tier unverified).
+/// `ledacrypt-kem-cpa-sl3-n0-3` (kem, tier research).
 pub mod ledacrypt_kem_cpa_sl3_n0_3 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-kem-cpa-sl3-n0-3";
@@ -47804,7 +47804,7 @@ pub mod ledacrypt_kem_cpa_sl3_n0_3 {
     }
 }
 
-/// `ledacrypt-kem-cpa-sl3-n0-4` (kem, tier unverified).
+/// `ledacrypt-kem-cpa-sl3-n0-4` (kem, tier research).
 pub mod ledacrypt_kem_cpa_sl3_n0_4 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-kem-cpa-sl3-n0-4";
@@ -47845,7 +47845,7 @@ pub mod ledacrypt_kem_cpa_sl3_n0_4 {
     }
 }
 
-/// `ledacrypt-kem-cpa-sl5-n0-2` (kem, tier unverified).
+/// `ledacrypt-kem-cpa-sl5-n0-2` (kem, tier research).
 pub mod ledacrypt_kem_cpa_sl5_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-kem-cpa-sl5-n0-2";
@@ -47886,7 +47886,7 @@ pub mod ledacrypt_kem_cpa_sl5_n0_2 {
     }
 }
 
-/// `ledacrypt-kem-cpa-sl5-n0-3` (kem, tier unverified).
+/// `ledacrypt-kem-cpa-sl5-n0-3` (kem, tier research).
 pub mod ledacrypt_kem_cpa_sl5_n0_3 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-kem-cpa-sl5-n0-3";
@@ -47927,7 +47927,7 @@ pub mod ledacrypt_kem_cpa_sl5_n0_3 {
     }
 }
 
-/// `ledacrypt-kem-cpa-sl5-n0-4` (kem, tier unverified).
+/// `ledacrypt-kem-cpa-sl5-n0-4` (kem, tier research).
 pub mod ledacrypt_kem_cpa_sl5_n0_4 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-kem-cpa-sl5-n0-4";
@@ -47968,7 +47968,7 @@ pub mod ledacrypt_kem_cpa_sl5_n0_4 {
     }
 }
 
-/// `ledacrypt-kem-lt-sl1-n0-2` (kem, tier unverified).
+/// `ledacrypt-kem-lt-sl1-n0-2` (kem, tier research).
 pub mod ledacrypt_kem_lt_sl1_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-kem-lt-sl1-n0-2";
@@ -48009,7 +48009,7 @@ pub mod ledacrypt_kem_lt_sl1_n0_2 {
     }
 }
 
-/// `ledacrypt-kem-lt-sl3-n0-2` (kem, tier unverified).
+/// `ledacrypt-kem-lt-sl3-n0-2` (kem, tier research).
 pub mod ledacrypt_kem_lt_sl3_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-kem-lt-sl3-n0-2";
@@ -48050,7 +48050,7 @@ pub mod ledacrypt_kem_lt_sl3_n0_2 {
     }
 }
 
-/// `ledacrypt-kem-lt-sl5-n0-2` (kem, tier unverified).
+/// `ledacrypt-kem-lt-sl5-n0-2` (kem, tier research).
 pub mod ledacrypt_kem_lt_sl5_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-kem-lt-sl5-n0-2";
@@ -48091,7 +48091,7 @@ pub mod ledacrypt_kem_lt_sl5_n0_2 {
     }
 }
 
-/// `ledacrypt-pkc-sl1-n0-2` (pke, tier unverified).
+/// `ledacrypt-pkc-sl1-n0-2` (pke, tier research).
 pub mod ledacrypt_pkc_sl1_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-pkc-sl1-n0-2";
@@ -48138,7 +48138,7 @@ pub mod ledacrypt_pkc_sl1_n0_2 {
     }
 }
 
-/// `ledacrypt-pkc-sl3-n0-2` (pke, tier unverified).
+/// `ledacrypt-pkc-sl3-n0-2` (pke, tier research).
 pub mod ledacrypt_pkc_sl3_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-pkc-sl3-n0-2";
@@ -48185,7 +48185,7 @@ pub mod ledacrypt_pkc_sl3_n0_2 {
     }
 }
 
-/// `ledacrypt-pkc-sl5-n0-2` (pke, tier unverified).
+/// `ledacrypt-pkc-sl5-n0-2` (pke, tier research).
 pub mod ledacrypt_pkc_sl5_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledacrypt-pkc-sl5-n0-2";
@@ -48232,7 +48232,7 @@ pub mod ledacrypt_pkc_sl5_n0_2 {
     }
 }
 
-/// `ledakem-sl1-n0-2` (kem, tier unverified).
+/// `ledakem-sl1-n0-2` (kem, tier research).
 pub mod ledakem_sl1_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledakem-sl1-n0-2";
@@ -48273,7 +48273,7 @@ pub mod ledakem_sl1_n0_2 {
     }
 }
 
-/// `ledakem-sl1-n0-3` (kem, tier unverified).
+/// `ledakem-sl1-n0-3` (kem, tier research).
 pub mod ledakem_sl1_n0_3 {
     /// Registry id.
     pub const ID: &str = "ledakem-sl1-n0-3";
@@ -48314,7 +48314,7 @@ pub mod ledakem_sl1_n0_3 {
     }
 }
 
-/// `ledakem-sl1-n0-4` (kem, tier unverified).
+/// `ledakem-sl1-n0-4` (kem, tier research).
 pub mod ledakem_sl1_n0_4 {
     /// Registry id.
     pub const ID: &str = "ledakem-sl1-n0-4";
@@ -48355,7 +48355,7 @@ pub mod ledakem_sl1_n0_4 {
     }
 }
 
-/// `ledakem-sl3-n0-2` (kem, tier unverified).
+/// `ledakem-sl3-n0-2` (kem, tier research).
 pub mod ledakem_sl3_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledakem-sl3-n0-2";
@@ -48396,7 +48396,7 @@ pub mod ledakem_sl3_n0_2 {
     }
 }
 
-/// `ledakem-sl3-n0-3` (kem, tier unverified).
+/// `ledakem-sl3-n0-3` (kem, tier research).
 pub mod ledakem_sl3_n0_3 {
     /// Registry id.
     pub const ID: &str = "ledakem-sl3-n0-3";
@@ -48437,7 +48437,7 @@ pub mod ledakem_sl3_n0_3 {
     }
 }
 
-/// `ledakem-sl3-n0-4` (kem, tier unverified).
+/// `ledakem-sl3-n0-4` (kem, tier research).
 pub mod ledakem_sl3_n0_4 {
     /// Registry id.
     pub const ID: &str = "ledakem-sl3-n0-4";
@@ -48478,7 +48478,7 @@ pub mod ledakem_sl3_n0_4 {
     }
 }
 
-/// `ledakem-sl5-n0-2` (kem, tier unverified).
+/// `ledakem-sl5-n0-2` (kem, tier research).
 pub mod ledakem_sl5_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledakem-sl5-n0-2";
@@ -48519,7 +48519,7 @@ pub mod ledakem_sl5_n0_2 {
     }
 }
 
-/// `ledakem-sl5-n0-3` (kem, tier unverified).
+/// `ledakem-sl5-n0-3` (kem, tier research).
 pub mod ledakem_sl5_n0_3 {
     /// Registry id.
     pub const ID: &str = "ledakem-sl5-n0-3";
@@ -48560,7 +48560,7 @@ pub mod ledakem_sl5_n0_3 {
     }
 }
 
-/// `ledakem-sl5-n0-4` (kem, tier unverified).
+/// `ledakem-sl5-n0-4` (kem, tier research).
 pub mod ledakem_sl5_n0_4 {
     /// Registry id.
     pub const ID: &str = "ledakem-sl5-n0-4";
@@ -48601,7 +48601,7 @@ pub mod ledakem_sl5_n0_4 {
     }
 }
 
-/// `ledapkc-sl1-n0-2` (pke, tier unverified).
+/// `ledapkc-sl1-n0-2` (pke, tier research).
 pub mod ledapkc_sl1_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledapkc-sl1-n0-2";
@@ -48648,7 +48648,7 @@ pub mod ledapkc_sl1_n0_2 {
     }
 }
 
-/// `ledapkc-sl1-n0-3` (pke, tier unverified).
+/// `ledapkc-sl1-n0-3` (pke, tier research).
 pub mod ledapkc_sl1_n0_3 {
     /// Registry id.
     pub const ID: &str = "ledapkc-sl1-n0-3";
@@ -48695,7 +48695,7 @@ pub mod ledapkc_sl1_n0_3 {
     }
 }
 
-/// `ledapkc-sl1-n0-4` (pke, tier unverified).
+/// `ledapkc-sl1-n0-4` (pke, tier research).
 pub mod ledapkc_sl1_n0_4 {
     /// Registry id.
     pub const ID: &str = "ledapkc-sl1-n0-4";
@@ -48742,7 +48742,7 @@ pub mod ledapkc_sl1_n0_4 {
     }
 }
 
-/// `ledapkc-sl3-n0-2` (pke, tier unverified).
+/// `ledapkc-sl3-n0-2` (pke, tier research).
 pub mod ledapkc_sl3_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledapkc-sl3-n0-2";
@@ -48789,7 +48789,7 @@ pub mod ledapkc_sl3_n0_2 {
     }
 }
 
-/// `ledapkc-sl3-n0-3` (pke, tier unverified).
+/// `ledapkc-sl3-n0-3` (pke, tier research).
 pub mod ledapkc_sl3_n0_3 {
     /// Registry id.
     pub const ID: &str = "ledapkc-sl3-n0-3";
@@ -48836,7 +48836,7 @@ pub mod ledapkc_sl3_n0_3 {
     }
 }
 
-/// `ledapkc-sl3-n0-4` (pke, tier unverified).
+/// `ledapkc-sl3-n0-4` (pke, tier research).
 pub mod ledapkc_sl3_n0_4 {
     /// Registry id.
     pub const ID: &str = "ledapkc-sl3-n0-4";
@@ -48883,7 +48883,7 @@ pub mod ledapkc_sl3_n0_4 {
     }
 }
 
-/// `ledapkc-sl5-n0-2` (pke, tier unverified).
+/// `ledapkc-sl5-n0-2` (pke, tier research).
 pub mod ledapkc_sl5_n0_2 {
     /// Registry id.
     pub const ID: &str = "ledapkc-sl5-n0-2";
@@ -48930,7 +48930,7 @@ pub mod ledapkc_sl5_n0_2 {
     }
 }
 
-/// `ledapkc-sl5-n0-3` (pke, tier unverified).
+/// `ledapkc-sl5-n0-3` (pke, tier research).
 pub mod ledapkc_sl5_n0_3 {
     /// Registry id.
     pub const ID: &str = "ledapkc-sl5-n0-3";
@@ -48977,7 +48977,7 @@ pub mod ledapkc_sl5_n0_3 {
     }
 }
 
-/// `ledapkc-sl5-n0-4` (pke, tier unverified).
+/// `ledapkc-sl5-n0-4` (pke, tier research).
 pub mod ledapkc_sl5_n0_4 {
     /// Registry id.
     pub const ID: &str = "ledapkc-sl5-n0-4";
@@ -49024,7 +49024,7 @@ pub mod ledapkc_sl5_n0_4 {
     }
 }
 
-/// `lepton` (kem, tier unverified).
+/// `lepton` (kem, tier research).
 pub mod lepton {
     /// Registry id.
     pub const ID: &str = "lepton";
@@ -49065,7 +49065,7 @@ pub mod lepton {
     }
 }
 
-/// `lesamnta-224-sha3r1` (hash, tier unverified).
+/// `lesamnta-224-sha3r1` (hash, tier research).
 pub mod lesamnta_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "lesamnta-224-sha3r1";
@@ -49080,7 +49080,7 @@ pub mod lesamnta_224_sha3r1 {
     }
 }
 
-/// `lesamnta-256-sha3r1` (hash, tier unverified).
+/// `lesamnta-256-sha3r1` (hash, tier research).
 pub mod lesamnta_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "lesamnta-256-sha3r1";
@@ -49095,7 +49095,7 @@ pub mod lesamnta_256_sha3r1 {
     }
 }
 
-/// `lesamnta-384-sha3r1` (hash, tier unverified).
+/// `lesamnta-384-sha3r1` (hash, tier research).
 pub mod lesamnta_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "lesamnta-384-sha3r1";
@@ -49110,7 +49110,7 @@ pub mod lesamnta_384_sha3r1 {
     }
 }
 
-/// `lesamnta-512-sha3r1` (hash, tier unverified).
+/// `lesamnta-512-sha3r1` (hash, tier research).
 pub mod lesamnta_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "lesamnta-512-sha3r1";
@@ -49125,7 +49125,7 @@ pub mod lesamnta_512_sha3r1 {
     }
 }
 
-/// `lesamnta-lw` (hash, tier unverified).
+/// `lesamnta-lw` (hash, tier standard).
 pub mod lesamnta_lw {
     /// Registry id.
     pub const ID: &str = "lesamnta-lw";
@@ -49140,7 +49140,7 @@ pub mod lesamnta_lw {
     }
 }
 
-/// `less-1b-r1` (sign, tier unverified).
+/// `less-1b-r1` (sign, tier research).
 pub mod less_1b_r1 {
     /// Registry id.
     pub const ID: &str = "less-1b-r1";
@@ -49171,7 +49171,7 @@ pub mod less_1b_r1 {
     }
 }
 
-/// `less-1i-r1` (sign, tier unverified).
+/// `less-1i-r1` (sign, tier research).
 pub mod less_1i_r1 {
     /// Registry id.
     pub const ID: &str = "less-1i-r1";
@@ -49202,7 +49202,7 @@ pub mod less_1i_r1 {
     }
 }
 
-/// `less-1s-r1` (sign, tier unverified).
+/// `less-1s-r1` (sign, tier research).
 pub mod less_1s_r1 {
     /// Registry id.
     pub const ID: &str = "less-1s-r1";
@@ -49233,7 +49233,7 @@ pub mod less_1s_r1 {
     }
 }
 
-/// `less-252-192-r2` (sign, tier unverified).
+/// `less-252-192-r2` (sign, tier research).
 pub mod less_252_192_r2 {
     /// Registry id.
     pub const ID: &str = "less-252-192-r2";
@@ -49264,7 +49264,7 @@ pub mod less_252_192_r2 {
     }
 }
 
-/// `less-252-45-r2` (sign, tier unverified).
+/// `less-252-45-r2` (sign, tier research).
 pub mod less_252_45_r2 {
     /// Registry id.
     pub const ID: &str = "less-252-45-r2";
@@ -49295,7 +49295,7 @@ pub mod less_252_45_r2 {
     }
 }
 
-/// `less-252-68-r2` (sign, tier unverified).
+/// `less-252-68-r2` (sign, tier research).
 pub mod less_252_68_r2 {
     /// Registry id.
     pub const ID: &str = "less-252-68-r2";
@@ -49326,7 +49326,7 @@ pub mod less_252_68_r2 {
     }
 }
 
-/// `less-3b-r1` (sign, tier unverified).
+/// `less-3b-r1` (sign, tier research).
 pub mod less_3b_r1 {
     /// Registry id.
     pub const ID: &str = "less-3b-r1";
@@ -49357,7 +49357,7 @@ pub mod less_3b_r1 {
     }
 }
 
-/// `less-3s-r1` (sign, tier unverified).
+/// `less-3s-r1` (sign, tier research).
 pub mod less_3s_r1 {
     /// Registry id.
     pub const ID: &str = "less-3s-r1";
@@ -49388,7 +49388,7 @@ pub mod less_3s_r1 {
     }
 }
 
-/// `less-400-102-r2` (sign, tier unverified).
+/// `less-400-102-r2` (sign, tier research).
 pub mod less_400_102_r2 {
     /// Registry id.
     pub const ID: &str = "less-400-102-r2";
@@ -49419,7 +49419,7 @@ pub mod less_400_102_r2 {
     }
 }
 
-/// `less-400-220-r2` (sign, tier unverified).
+/// `less-400-220-r2` (sign, tier research).
 pub mod less_400_220_r2 {
     /// Registry id.
     pub const ID: &str = "less-400-220-r2";
@@ -49450,7 +49450,7 @@ pub mod less_400_220_r2 {
     }
 }
 
-/// `less-548-137-r2` (sign, tier unverified).
+/// `less-548-137-r2` (sign, tier research).
 pub mod less_548_137_r2 {
     /// Registry id.
     pub const ID: &str = "less-548-137-r2";
@@ -49481,7 +49481,7 @@ pub mod less_548_137_r2 {
     }
 }
 
-/// `less-548-345-r2` (sign, tier unverified).
+/// `less-548-345-r2` (sign, tier research).
 pub mod less_548_345_r2 {
     /// Registry id.
     pub const ID: &str = "less-548-345-r2";
@@ -49512,7 +49512,7 @@ pub mod less_548_345_r2 {
     }
 }
 
-/// `less-5b-r1` (sign, tier unverified).
+/// `less-5b-r1` (sign, tier research).
 pub mod less_5b_r1 {
     /// Registry id.
     pub const ID: &str = "less-5b-r1";
@@ -49543,7 +49543,7 @@ pub mod less_5b_r1 {
     }
 }
 
-/// `less-5s-r1` (sign, tier unverified).
+/// `less-5s-r1` (sign, tier research).
 pub mod less_5s_r1 {
     /// Registry id.
     pub const ID: &str = "less-5s-r1";
@@ -49574,7 +49574,7 @@ pub mod less_5s_r1 {
     }
 }
 
-/// `lex` (streamcipher, tier unverified).
+/// `lex` (streamcipher, tier broken).
 pub mod lex {
     /// Registry id.
     pub const ID: &str = "lex";
@@ -49598,7 +49598,7 @@ pub mod lex {
     }
 }
 
-/// `libecc-decdsa-brainpoolp256r1-sha256` (sign, tier unverified).
+/// `libecc-decdsa-brainpoolp256r1-sha256` (sign, tier standard).
 pub mod libecc_decdsa_brainpoolp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-brainpoolp256r1-sha256";
@@ -49629,7 +49629,7 @@ pub mod libecc_decdsa_brainpoolp256r1_sha256 {
     }
 }
 
-/// `libecc-decdsa-brainpoolp320r1-sha384` (sign, tier unverified).
+/// `libecc-decdsa-brainpoolp320r1-sha384` (sign, tier standard).
 pub mod libecc_decdsa_brainpoolp320r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-brainpoolp320r1-sha384";
@@ -49660,7 +49660,7 @@ pub mod libecc_decdsa_brainpoolp320r1_sha384 {
     }
 }
 
-/// `libecc-decdsa-brainpoolp384r1-sha384` (sign, tier unverified).
+/// `libecc-decdsa-brainpoolp384r1-sha384` (sign, tier standard).
 pub mod libecc_decdsa_brainpoolp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-brainpoolp384r1-sha384";
@@ -49691,7 +49691,7 @@ pub mod libecc_decdsa_brainpoolp384r1_sha384 {
     }
 }
 
-/// `libecc-decdsa-brainpoolp512r1-sha512` (sign, tier unverified).
+/// `libecc-decdsa-brainpoolp512r1-sha512` (sign, tier standard).
 pub mod libecc_decdsa_brainpoolp512r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-brainpoolp512r1-sha512";
@@ -49722,7 +49722,7 @@ pub mod libecc_decdsa_brainpoolp512r1_sha512 {
     }
 }
 
-/// `libecc-decdsa-frp256v1-sha256` (sign, tier unverified).
+/// `libecc-decdsa-frp256v1-sha256` (sign, tier candidate).
 pub mod libecc_decdsa_frp256v1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-frp256v1-sha256";
@@ -49753,7 +49753,7 @@ pub mod libecc_decdsa_frp256v1_sha256 {
     }
 }
 
-/// `libecc-decdsa-gost2001-cryptopro-a-streebog256` (sign, tier unverified).
+/// `libecc-decdsa-gost2001-cryptopro-a-streebog256` (sign, tier candidate).
 pub mod libecc_decdsa_gost2001_cryptopro_a_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-gost2001-cryptopro-a-streebog256";
@@ -49784,7 +49784,7 @@ pub mod libecc_decdsa_gost2001_cryptopro_a_streebog256 {
     }
 }
 
-/// `libecc-decdsa-gost256-streebog256` (sign, tier unverified).
+/// `libecc-decdsa-gost256-streebog256` (sign, tier candidate).
 pub mod libecc_decdsa_gost256_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-gost256-streebog256";
@@ -49815,7 +49815,7 @@ pub mod libecc_decdsa_gost256_streebog256 {
     }
 }
 
-/// `libecc-decdsa-gost512-streebog512` (sign, tier unverified).
+/// `libecc-decdsa-gost512-streebog512` (sign, tier candidate).
 pub mod libecc_decdsa_gost512_streebog512 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-gost512-streebog512";
@@ -49846,7 +49846,7 @@ pub mod libecc_decdsa_gost512_streebog512 {
     }
 }
 
-/// `libecc-decdsa-secp224r1-sha256` (sign, tier unverified).
+/// `libecc-decdsa-secp224r1-sha256` (sign, tier standard).
 pub mod libecc_decdsa_secp224r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-secp224r1-sha256";
@@ -49877,7 +49877,7 @@ pub mod libecc_decdsa_secp224r1_sha256 {
     }
 }
 
-/// `libecc-decdsa-secp256k1-sha256` (sign, tier unverified).
+/// `libecc-decdsa-secp256k1-sha256` (sign, tier standard).
 pub mod libecc_decdsa_secp256k1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-secp256k1-sha256";
@@ -49908,7 +49908,7 @@ pub mod libecc_decdsa_secp256k1_sha256 {
     }
 }
 
-/// `libecc-decdsa-secp256r1-sha256` (sign, tier unverified).
+/// `libecc-decdsa-secp256r1-sha256` (sign, tier standard).
 pub mod libecc_decdsa_secp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-secp256r1-sha256";
@@ -49939,7 +49939,7 @@ pub mod libecc_decdsa_secp256r1_sha256 {
     }
 }
 
-/// `libecc-decdsa-secp384r1-sha384` (sign, tier unverified).
+/// `libecc-decdsa-secp384r1-sha384` (sign, tier standard).
 pub mod libecc_decdsa_secp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-secp384r1-sha384";
@@ -49970,7 +49970,7 @@ pub mod libecc_decdsa_secp384r1_sha384 {
     }
 }
 
-/// `libecc-decdsa-secp521r1-sha512` (sign, tier unverified).
+/// `libecc-decdsa-secp521r1-sha512` (sign, tier standard).
 pub mod libecc_decdsa_secp521r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-decdsa-secp521r1-sha512";
@@ -50001,7 +50001,7 @@ pub mod libecc_decdsa_secp521r1_sha512 {
     }
 }
 
-/// `libecc-ecdsa-brainpoolp256r1-sha256` (sign, tier unverified).
+/// `libecc-ecdsa-brainpoolp256r1-sha256` (sign, tier standard).
 pub mod libecc_ecdsa_brainpoolp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecdsa-brainpoolp256r1-sha256";
@@ -50032,7 +50032,7 @@ pub mod libecc_ecdsa_brainpoolp256r1_sha256 {
     }
 }
 
-/// `libecc-ecdsa-brainpoolp320r1-sha384` (sign, tier unverified).
+/// `libecc-ecdsa-brainpoolp320r1-sha384` (sign, tier standard).
 pub mod libecc_ecdsa_brainpoolp320r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecdsa-brainpoolp320r1-sha384";
@@ -50063,7 +50063,7 @@ pub mod libecc_ecdsa_brainpoolp320r1_sha384 {
     }
 }
 
-/// `libecc-ecdsa-brainpoolp384r1-sha384` (sign, tier unverified).
+/// `libecc-ecdsa-brainpoolp384r1-sha384` (sign, tier standard).
 pub mod libecc_ecdsa_brainpoolp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecdsa-brainpoolp384r1-sha384";
@@ -50094,7 +50094,7 @@ pub mod libecc_ecdsa_brainpoolp384r1_sha384 {
     }
 }
 
-/// `libecc-ecdsa-brainpoolp512r1-sha512` (sign, tier unverified).
+/// `libecc-ecdsa-brainpoolp512r1-sha512` (sign, tier standard).
 pub mod libecc_ecdsa_brainpoolp512r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecdsa-brainpoolp512r1-sha512";
@@ -50125,7 +50125,7 @@ pub mod libecc_ecdsa_brainpoolp512r1_sha512 {
     }
 }
 
-/// `libecc-ecdsa-frp256v1-sha256` (sign, tier unverified).
+/// `libecc-ecdsa-frp256v1-sha256` (sign, tier standard).
 pub mod libecc_ecdsa_frp256v1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecdsa-frp256v1-sha256";
@@ -50156,7 +50156,7 @@ pub mod libecc_ecdsa_frp256v1_sha256 {
     }
 }
 
-/// `libecc-ecdsa-gost2001-cryptopro-a-streebog256` (sign, tier unverified).
+/// `libecc-ecdsa-gost2001-cryptopro-a-streebog256` (sign, tier candidate).
 pub mod libecc_ecdsa_gost2001_cryptopro_a_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecdsa-gost2001-cryptopro-a-streebog256";
@@ -50187,7 +50187,7 @@ pub mod libecc_ecdsa_gost2001_cryptopro_a_streebog256 {
     }
 }
 
-/// `libecc-ecdsa-gost256-streebog256` (sign, tier unverified).
+/// `libecc-ecdsa-gost256-streebog256` (sign, tier candidate).
 pub mod libecc_ecdsa_gost256_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecdsa-gost256-streebog256";
@@ -50218,7 +50218,7 @@ pub mod libecc_ecdsa_gost256_streebog256 {
     }
 }
 
-/// `libecc-ecdsa-gost512-streebog512` (sign, tier unverified).
+/// `libecc-ecdsa-gost512-streebog512` (sign, tier candidate).
 pub mod libecc_ecdsa_gost512_streebog512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecdsa-gost512-streebog512";
@@ -50249,7 +50249,7 @@ pub mod libecc_ecdsa_gost512_streebog512 {
     }
 }
 
-/// `libecc-ecdsa-secp224r1-sha256` (sign, tier unverified).
+/// `libecc-ecdsa-secp224r1-sha256` (sign, tier standard).
 pub mod libecc_ecdsa_secp224r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecdsa-secp224r1-sha256";
@@ -50280,7 +50280,7 @@ pub mod libecc_ecdsa_secp224r1_sha256 {
     }
 }
 
-/// `libecc-ecfsdsa-brainpoolp256r1-sha256` (sign, tier unverified).
+/// `libecc-ecfsdsa-brainpoolp256r1-sha256` (sign, tier standard).
 pub mod libecc_ecfsdsa_brainpoolp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-brainpoolp256r1-sha256";
@@ -50311,7 +50311,7 @@ pub mod libecc_ecfsdsa_brainpoolp256r1_sha256 {
     }
 }
 
-/// `libecc-ecfsdsa-brainpoolp320r1-sha384` (sign, tier unverified).
+/// `libecc-ecfsdsa-brainpoolp320r1-sha384` (sign, tier candidate).
 pub mod libecc_ecfsdsa_brainpoolp320r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-brainpoolp320r1-sha384";
@@ -50342,7 +50342,7 @@ pub mod libecc_ecfsdsa_brainpoolp320r1_sha384 {
     }
 }
 
-/// `libecc-ecfsdsa-brainpoolp384r1-sha384` (sign, tier unverified).
+/// `libecc-ecfsdsa-brainpoolp384r1-sha384` (sign, tier standard).
 pub mod libecc_ecfsdsa_brainpoolp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-brainpoolp384r1-sha384";
@@ -50373,7 +50373,7 @@ pub mod libecc_ecfsdsa_brainpoolp384r1_sha384 {
     }
 }
 
-/// `libecc-ecfsdsa-brainpoolp512r1-sha512` (sign, tier unverified).
+/// `libecc-ecfsdsa-brainpoolp512r1-sha512` (sign, tier standard).
 pub mod libecc_ecfsdsa_brainpoolp512r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-brainpoolp512r1-sha512";
@@ -50404,7 +50404,7 @@ pub mod libecc_ecfsdsa_brainpoolp512r1_sha512 {
     }
 }
 
-/// `libecc-ecfsdsa-frp256v1-sha256` (sign, tier unverified).
+/// `libecc-ecfsdsa-frp256v1-sha256` (sign, tier standard).
 pub mod libecc_ecfsdsa_frp256v1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-frp256v1-sha256";
@@ -50435,7 +50435,7 @@ pub mod libecc_ecfsdsa_frp256v1_sha256 {
     }
 }
 
-/// `libecc-ecfsdsa-gost2001-cryptopro-a-streebog256` (sign, tier unverified).
+/// `libecc-ecfsdsa-gost2001-cryptopro-a-streebog256` (sign, tier candidate).
 pub mod libecc_ecfsdsa_gost2001_cryptopro_a_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-gost2001-cryptopro-a-streebog256";
@@ -50466,7 +50466,7 @@ pub mod libecc_ecfsdsa_gost2001_cryptopro_a_streebog256 {
     }
 }
 
-/// `libecc-ecfsdsa-gost256-streebog256` (sign, tier unverified).
+/// `libecc-ecfsdsa-gost256-streebog256` (sign, tier candidate).
 pub mod libecc_ecfsdsa_gost256_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-gost256-streebog256";
@@ -50497,7 +50497,7 @@ pub mod libecc_ecfsdsa_gost256_streebog256 {
     }
 }
 
-/// `libecc-ecfsdsa-gost512-streebog512` (sign, tier unverified).
+/// `libecc-ecfsdsa-gost512-streebog512` (sign, tier candidate).
 pub mod libecc_ecfsdsa_gost512_streebog512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-gost512-streebog512";
@@ -50528,7 +50528,7 @@ pub mod libecc_ecfsdsa_gost512_streebog512 {
     }
 }
 
-/// `libecc-ecfsdsa-secp224r1-sha256` (sign, tier unverified).
+/// `libecc-ecfsdsa-secp224r1-sha256` (sign, tier candidate).
 pub mod libecc_ecfsdsa_secp224r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-secp224r1-sha256";
@@ -50559,7 +50559,7 @@ pub mod libecc_ecfsdsa_secp224r1_sha256 {
     }
 }
 
-/// `libecc-ecfsdsa-secp256k1-sha256` (sign, tier unverified).
+/// `libecc-ecfsdsa-secp256k1-sha256` (sign, tier candidate).
 pub mod libecc_ecfsdsa_secp256k1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-secp256k1-sha256";
@@ -50590,7 +50590,7 @@ pub mod libecc_ecfsdsa_secp256k1_sha256 {
     }
 }
 
-/// `libecc-ecfsdsa-secp256r1-sha256` (sign, tier unverified).
+/// `libecc-ecfsdsa-secp256r1-sha256` (sign, tier standard).
 pub mod libecc_ecfsdsa_secp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-secp256r1-sha256";
@@ -50621,7 +50621,7 @@ pub mod libecc_ecfsdsa_secp256r1_sha256 {
     }
 }
 
-/// `libecc-ecfsdsa-secp384r1-sha384` (sign, tier unverified).
+/// `libecc-ecfsdsa-secp384r1-sha384` (sign, tier standard).
 pub mod libecc_ecfsdsa_secp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-secp384r1-sha384";
@@ -50652,7 +50652,7 @@ pub mod libecc_ecfsdsa_secp384r1_sha384 {
     }
 }
 
-/// `libecc-ecfsdsa-secp521r1-sha512` (sign, tier unverified).
+/// `libecc-ecfsdsa-secp521r1-sha512` (sign, tier standard).
 pub mod libecc_ecfsdsa_secp521r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecfsdsa-secp521r1-sha512";
@@ -50683,7 +50683,7 @@ pub mod libecc_ecfsdsa_secp521r1_sha512 {
     }
 }
 
-/// `libecc-ecgdsa-brainpoolp256r1-sha256` (sign, tier unverified).
+/// `libecc-ecgdsa-brainpoolp256r1-sha256` (sign, tier standard).
 pub mod libecc_ecgdsa_brainpoolp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-brainpoolp256r1-sha256";
@@ -50714,7 +50714,7 @@ pub mod libecc_ecgdsa_brainpoolp256r1_sha256 {
     }
 }
 
-/// `libecc-ecgdsa-brainpoolp320r1-sha384` (sign, tier unverified).
+/// `libecc-ecgdsa-brainpoolp320r1-sha384` (sign, tier candidate).
 pub mod libecc_ecgdsa_brainpoolp320r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-brainpoolp320r1-sha384";
@@ -50745,7 +50745,7 @@ pub mod libecc_ecgdsa_brainpoolp320r1_sha384 {
     }
 }
 
-/// `libecc-ecgdsa-brainpoolp384r1-sha384` (sign, tier unverified).
+/// `libecc-ecgdsa-brainpoolp384r1-sha384` (sign, tier standard).
 pub mod libecc_ecgdsa_brainpoolp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-brainpoolp384r1-sha384";
@@ -50776,7 +50776,7 @@ pub mod libecc_ecgdsa_brainpoolp384r1_sha384 {
     }
 }
 
-/// `libecc-ecgdsa-brainpoolp512r1-sha512` (sign, tier unverified).
+/// `libecc-ecgdsa-brainpoolp512r1-sha512` (sign, tier candidate).
 pub mod libecc_ecgdsa_brainpoolp512r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-brainpoolp512r1-sha512";
@@ -50807,7 +50807,7 @@ pub mod libecc_ecgdsa_brainpoolp512r1_sha512 {
     }
 }
 
-/// `libecc-ecgdsa-frp256v1-sha256` (sign, tier unverified).
+/// `libecc-ecgdsa-frp256v1-sha256` (sign, tier candidate).
 pub mod libecc_ecgdsa_frp256v1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-frp256v1-sha256";
@@ -50838,7 +50838,7 @@ pub mod libecc_ecgdsa_frp256v1_sha256 {
     }
 }
 
-/// `libecc-ecgdsa-gost2001-cryptopro-a-streebog256` (sign, tier unverified).
+/// `libecc-ecgdsa-gost2001-cryptopro-a-streebog256` (sign, tier candidate).
 pub mod libecc_ecgdsa_gost2001_cryptopro_a_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-gost2001-cryptopro-a-streebog256";
@@ -50869,7 +50869,7 @@ pub mod libecc_ecgdsa_gost2001_cryptopro_a_streebog256 {
     }
 }
 
-/// `libecc-ecgdsa-gost256-streebog256` (sign, tier unverified).
+/// `libecc-ecgdsa-gost256-streebog256` (sign, tier candidate).
 pub mod libecc_ecgdsa_gost256_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-gost256-streebog256";
@@ -50900,7 +50900,7 @@ pub mod libecc_ecgdsa_gost256_streebog256 {
     }
 }
 
-/// `libecc-ecgdsa-gost512-streebog512` (sign, tier unverified).
+/// `libecc-ecgdsa-gost512-streebog512` (sign, tier candidate).
 pub mod libecc_ecgdsa_gost512_streebog512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-gost512-streebog512";
@@ -50931,7 +50931,7 @@ pub mod libecc_ecgdsa_gost512_streebog512 {
     }
 }
 
-/// `libecc-ecgdsa-secp224r1-sha256` (sign, tier unverified).
+/// `libecc-ecgdsa-secp224r1-sha256` (sign, tier candidate).
 pub mod libecc_ecgdsa_secp224r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-secp224r1-sha256";
@@ -50962,7 +50962,7 @@ pub mod libecc_ecgdsa_secp224r1_sha256 {
     }
 }
 
-/// `libecc-ecgdsa-secp256k1-sha256` (sign, tier unverified).
+/// `libecc-ecgdsa-secp256k1-sha256` (sign, tier candidate).
 pub mod libecc_ecgdsa_secp256k1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-secp256k1-sha256";
@@ -50993,7 +50993,7 @@ pub mod libecc_ecgdsa_secp256k1_sha256 {
     }
 }
 
-/// `libecc-ecgdsa-secp256r1-sha256` (sign, tier unverified).
+/// `libecc-ecgdsa-secp256r1-sha256` (sign, tier candidate).
 pub mod libecc_ecgdsa_secp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-secp256r1-sha256";
@@ -51024,7 +51024,7 @@ pub mod libecc_ecgdsa_secp256r1_sha256 {
     }
 }
 
-/// `libecc-ecgdsa-secp384r1-sha384` (sign, tier unverified).
+/// `libecc-ecgdsa-secp384r1-sha384` (sign, tier candidate).
 pub mod libecc_ecgdsa_secp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-secp384r1-sha384";
@@ -51055,7 +51055,7 @@ pub mod libecc_ecgdsa_secp384r1_sha384 {
     }
 }
 
-/// `libecc-ecgdsa-secp521r1-sha512` (sign, tier unverified).
+/// `libecc-ecgdsa-secp521r1-sha512` (sign, tier candidate).
 pub mod libecc_ecgdsa_secp521r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecgdsa-secp521r1-sha512";
@@ -51086,7 +51086,7 @@ pub mod libecc_ecgdsa_secp521r1_sha512 {
     }
 }
 
-/// `libecc-eckcdsa-brainpoolp256r1-sha256` (sign, tier unverified).
+/// `libecc-eckcdsa-brainpoolp256r1-sha256` (sign, tier standard).
 pub mod libecc_eckcdsa_brainpoolp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-brainpoolp256r1-sha256";
@@ -51117,7 +51117,7 @@ pub mod libecc_eckcdsa_brainpoolp256r1_sha256 {
     }
 }
 
-/// `libecc-eckcdsa-brainpoolp320r1-sha384` (sign, tier unverified).
+/// `libecc-eckcdsa-brainpoolp320r1-sha384` (sign, tier candidate).
 pub mod libecc_eckcdsa_brainpoolp320r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-brainpoolp320r1-sha384";
@@ -51148,7 +51148,7 @@ pub mod libecc_eckcdsa_brainpoolp320r1_sha384 {
     }
 }
 
-/// `libecc-eckcdsa-brainpoolp384r1-sha384` (sign, tier unverified).
+/// `libecc-eckcdsa-brainpoolp384r1-sha384` (sign, tier standard).
 pub mod libecc_eckcdsa_brainpoolp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-brainpoolp384r1-sha384";
@@ -51179,7 +51179,7 @@ pub mod libecc_eckcdsa_brainpoolp384r1_sha384 {
     }
 }
 
-/// `libecc-eckcdsa-brainpoolp512r1-sha512` (sign, tier unverified).
+/// `libecc-eckcdsa-brainpoolp512r1-sha512` (sign, tier standard).
 pub mod libecc_eckcdsa_brainpoolp512r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-brainpoolp512r1-sha512";
@@ -51210,7 +51210,7 @@ pub mod libecc_eckcdsa_brainpoolp512r1_sha512 {
     }
 }
 
-/// `libecc-eckcdsa-frp256v1-sha256` (sign, tier unverified).
+/// `libecc-eckcdsa-frp256v1-sha256` (sign, tier standard).
 pub mod libecc_eckcdsa_frp256v1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-frp256v1-sha256";
@@ -51241,7 +51241,7 @@ pub mod libecc_eckcdsa_frp256v1_sha256 {
     }
 }
 
-/// `libecc-eckcdsa-gost2001-cryptopro-a-streebog256` (sign, tier unverified).
+/// `libecc-eckcdsa-gost2001-cryptopro-a-streebog256` (sign, tier candidate).
 pub mod libecc_eckcdsa_gost2001_cryptopro_a_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-gost2001-cryptopro-a-streebog256";
@@ -51272,7 +51272,7 @@ pub mod libecc_eckcdsa_gost2001_cryptopro_a_streebog256 {
     }
 }
 
-/// `libecc-eckcdsa-gost256-streebog256` (sign, tier unverified).
+/// `libecc-eckcdsa-gost256-streebog256` (sign, tier candidate).
 pub mod libecc_eckcdsa_gost256_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-gost256-streebog256";
@@ -51303,7 +51303,7 @@ pub mod libecc_eckcdsa_gost256_streebog256 {
     }
 }
 
-/// `libecc-eckcdsa-gost512-streebog512` (sign, tier unverified).
+/// `libecc-eckcdsa-gost512-streebog512` (sign, tier candidate).
 pub mod libecc_eckcdsa_gost512_streebog512 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-gost512-streebog512";
@@ -51334,7 +51334,7 @@ pub mod libecc_eckcdsa_gost512_streebog512 {
     }
 }
 
-/// `libecc-eckcdsa-secp224r1-sha256` (sign, tier unverified).
+/// `libecc-eckcdsa-secp224r1-sha256` (sign, tier standard).
 pub mod libecc_eckcdsa_secp224r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-secp224r1-sha256";
@@ -51365,7 +51365,7 @@ pub mod libecc_eckcdsa_secp224r1_sha256 {
     }
 }
 
-/// `libecc-eckcdsa-secp256k1-sha256` (sign, tier unverified).
+/// `libecc-eckcdsa-secp256k1-sha256` (sign, tier candidate).
 pub mod libecc_eckcdsa_secp256k1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-secp256k1-sha256";
@@ -51396,7 +51396,7 @@ pub mod libecc_eckcdsa_secp256k1_sha256 {
     }
 }
 
-/// `libecc-eckcdsa-secp256r1-sha256` (sign, tier unverified).
+/// `libecc-eckcdsa-secp256r1-sha256` (sign, tier standard).
 pub mod libecc_eckcdsa_secp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-secp256r1-sha256";
@@ -51427,7 +51427,7 @@ pub mod libecc_eckcdsa_secp256r1_sha256 {
     }
 }
 
-/// `libecc-eckcdsa-secp384r1-sha384` (sign, tier unverified).
+/// `libecc-eckcdsa-secp384r1-sha384` (sign, tier standard).
 pub mod libecc_eckcdsa_secp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-secp384r1-sha384";
@@ -51458,7 +51458,7 @@ pub mod libecc_eckcdsa_secp384r1_sha384 {
     }
 }
 
-/// `libecc-eckcdsa-secp521r1-sha512` (sign, tier unverified).
+/// `libecc-eckcdsa-secp521r1-sha512` (sign, tier standard).
 pub mod libecc_eckcdsa_secp521r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-eckcdsa-secp521r1-sha512";
@@ -51489,7 +51489,7 @@ pub mod libecc_eckcdsa_secp521r1_sha512 {
     }
 }
 
-/// `libecc-ecosdsa-brainpoolp256r1-sha256` (sign, tier unverified).
+/// `libecc-ecosdsa-brainpoolp256r1-sha256` (sign, tier standard).
 pub mod libecc_ecosdsa_brainpoolp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-brainpoolp256r1-sha256";
@@ -51520,7 +51520,7 @@ pub mod libecc_ecosdsa_brainpoolp256r1_sha256 {
     }
 }
 
-/// `libecc-ecosdsa-brainpoolp320r1-sha384` (sign, tier unverified).
+/// `libecc-ecosdsa-brainpoolp320r1-sha384` (sign, tier candidate).
 pub mod libecc_ecosdsa_brainpoolp320r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-brainpoolp320r1-sha384";
@@ -51551,7 +51551,7 @@ pub mod libecc_ecosdsa_brainpoolp320r1_sha384 {
     }
 }
 
-/// `libecc-ecosdsa-brainpoolp384r1-sha384` (sign, tier unverified).
+/// `libecc-ecosdsa-brainpoolp384r1-sha384` (sign, tier standard).
 pub mod libecc_ecosdsa_brainpoolp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-brainpoolp384r1-sha384";
@@ -51582,7 +51582,7 @@ pub mod libecc_ecosdsa_brainpoolp384r1_sha384 {
     }
 }
 
-/// `libecc-ecosdsa-brainpoolp512r1-sha512` (sign, tier unverified).
+/// `libecc-ecosdsa-brainpoolp512r1-sha512` (sign, tier standard).
 pub mod libecc_ecosdsa_brainpoolp512r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-brainpoolp512r1-sha512";
@@ -51613,7 +51613,7 @@ pub mod libecc_ecosdsa_brainpoolp512r1_sha512 {
     }
 }
 
-/// `libecc-ecosdsa-frp256v1-sha256` (sign, tier unverified).
+/// `libecc-ecosdsa-frp256v1-sha256` (sign, tier standard).
 pub mod libecc_ecosdsa_frp256v1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-frp256v1-sha256";
@@ -51644,7 +51644,7 @@ pub mod libecc_ecosdsa_frp256v1_sha256 {
     }
 }
 
-/// `libecc-ecosdsa-gost2001-cryptopro-a-streebog256` (sign, tier unverified).
+/// `libecc-ecosdsa-gost2001-cryptopro-a-streebog256` (sign, tier candidate).
 pub mod libecc_ecosdsa_gost2001_cryptopro_a_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-gost2001-cryptopro-a-streebog256";
@@ -51675,7 +51675,7 @@ pub mod libecc_ecosdsa_gost2001_cryptopro_a_streebog256 {
     }
 }
 
-/// `libecc-ecosdsa-gost256-streebog256` (sign, tier unverified).
+/// `libecc-ecosdsa-gost256-streebog256` (sign, tier candidate).
 pub mod libecc_ecosdsa_gost256_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-gost256-streebog256";
@@ -51706,7 +51706,7 @@ pub mod libecc_ecosdsa_gost256_streebog256 {
     }
 }
 
-/// `libecc-ecosdsa-gost512-streebog512` (sign, tier unverified).
+/// `libecc-ecosdsa-gost512-streebog512` (sign, tier candidate).
 pub mod libecc_ecosdsa_gost512_streebog512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-gost512-streebog512";
@@ -51737,7 +51737,7 @@ pub mod libecc_ecosdsa_gost512_streebog512 {
     }
 }
 
-/// `libecc-ecosdsa-secp224r1-sha256` (sign, tier unverified).
+/// `libecc-ecosdsa-secp224r1-sha256` (sign, tier candidate).
 pub mod libecc_ecosdsa_secp224r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-secp224r1-sha256";
@@ -51768,7 +51768,7 @@ pub mod libecc_ecosdsa_secp224r1_sha256 {
     }
 }
 
-/// `libecc-ecosdsa-secp256k1-sha256` (sign, tier unverified).
+/// `libecc-ecosdsa-secp256k1-sha256` (sign, tier candidate).
 pub mod libecc_ecosdsa_secp256k1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-secp256k1-sha256";
@@ -51799,7 +51799,7 @@ pub mod libecc_ecosdsa_secp256k1_sha256 {
     }
 }
 
-/// `libecc-ecosdsa-secp256r1-sha256` (sign, tier unverified).
+/// `libecc-ecosdsa-secp256r1-sha256` (sign, tier standard).
 pub mod libecc_ecosdsa_secp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-secp256r1-sha256";
@@ -51830,7 +51830,7 @@ pub mod libecc_ecosdsa_secp256r1_sha256 {
     }
 }
 
-/// `libecc-ecosdsa-secp384r1-sha384` (sign, tier unverified).
+/// `libecc-ecosdsa-secp384r1-sha384` (sign, tier standard).
 pub mod libecc_ecosdsa_secp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-secp384r1-sha384";
@@ -51861,7 +51861,7 @@ pub mod libecc_ecosdsa_secp384r1_sha384 {
     }
 }
 
-/// `libecc-ecosdsa-secp521r1-sha512` (sign, tier unverified).
+/// `libecc-ecosdsa-secp521r1-sha512` (sign, tier standard).
 pub mod libecc_ecosdsa_secp521r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecosdsa-secp521r1-sha512";
@@ -51892,7 +51892,7 @@ pub mod libecc_ecosdsa_secp521r1_sha512 {
     }
 }
 
-/// `libecc-ecrdsa-gost2001-cryptopro-a-streebog256` (sign, tier unverified).
+/// `libecc-ecrdsa-gost2001-cryptopro-a-streebog256` (sign, tier candidate).
 pub mod libecc_ecrdsa_gost2001_cryptopro_a_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecrdsa-gost2001-cryptopro-a-streebog256";
@@ -51923,7 +51923,7 @@ pub mod libecc_ecrdsa_gost2001_cryptopro_a_streebog256 {
     }
 }
 
-/// `libecc-ecrdsa-gost256-streebog256` (sign, tier unverified).
+/// `libecc-ecrdsa-gost256-streebog256` (sign, tier candidate).
 pub mod libecc_ecrdsa_gost256_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecrdsa-gost256-streebog256";
@@ -51954,7 +51954,7 @@ pub mod libecc_ecrdsa_gost256_streebog256 {
     }
 }
 
-/// `libecc-ecrdsa-gost512-streebog512` (sign, tier unverified).
+/// `libecc-ecrdsa-gost512-streebog512` (sign, tier candidate).
 pub mod libecc_ecrdsa_gost512_streebog512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecrdsa-gost512-streebog512";
@@ -51985,7 +51985,7 @@ pub mod libecc_ecrdsa_gost512_streebog512 {
     }
 }
 
-/// `libecc-ecsdsa-brainpoolp256r1-sha256` (sign, tier unverified).
+/// `libecc-ecsdsa-brainpoolp256r1-sha256` (sign, tier standard).
 pub mod libecc_ecsdsa_brainpoolp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-brainpoolp256r1-sha256";
@@ -52016,7 +52016,7 @@ pub mod libecc_ecsdsa_brainpoolp256r1_sha256 {
     }
 }
 
-/// `libecc-ecsdsa-brainpoolp320r1-sha384` (sign, tier unverified).
+/// `libecc-ecsdsa-brainpoolp320r1-sha384` (sign, tier candidate).
 pub mod libecc_ecsdsa_brainpoolp320r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-brainpoolp320r1-sha384";
@@ -52047,7 +52047,7 @@ pub mod libecc_ecsdsa_brainpoolp320r1_sha384 {
     }
 }
 
-/// `libecc-ecsdsa-brainpoolp384r1-sha384` (sign, tier unverified).
+/// `libecc-ecsdsa-brainpoolp384r1-sha384` (sign, tier standard).
 pub mod libecc_ecsdsa_brainpoolp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-brainpoolp384r1-sha384";
@@ -52078,7 +52078,7 @@ pub mod libecc_ecsdsa_brainpoolp384r1_sha384 {
     }
 }
 
-/// `libecc-ecsdsa-brainpoolp512r1-sha512` (sign, tier unverified).
+/// `libecc-ecsdsa-brainpoolp512r1-sha512` (sign, tier standard).
 pub mod libecc_ecsdsa_brainpoolp512r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-brainpoolp512r1-sha512";
@@ -52109,7 +52109,7 @@ pub mod libecc_ecsdsa_brainpoolp512r1_sha512 {
     }
 }
 
-/// `libecc-ecsdsa-frp256v1-sha256` (sign, tier unverified).
+/// `libecc-ecsdsa-frp256v1-sha256` (sign, tier standard).
 pub mod libecc_ecsdsa_frp256v1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-frp256v1-sha256";
@@ -52140,7 +52140,7 @@ pub mod libecc_ecsdsa_frp256v1_sha256 {
     }
 }
 
-/// `libecc-ecsdsa-gost2001-cryptopro-a-streebog256` (sign, tier unverified).
+/// `libecc-ecsdsa-gost2001-cryptopro-a-streebog256` (sign, tier candidate).
 pub mod libecc_ecsdsa_gost2001_cryptopro_a_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-gost2001-cryptopro-a-streebog256";
@@ -52171,7 +52171,7 @@ pub mod libecc_ecsdsa_gost2001_cryptopro_a_streebog256 {
     }
 }
 
-/// `libecc-ecsdsa-gost256-streebog256` (sign, tier unverified).
+/// `libecc-ecsdsa-gost256-streebog256` (sign, tier candidate).
 pub mod libecc_ecsdsa_gost256_streebog256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-gost256-streebog256";
@@ -52202,7 +52202,7 @@ pub mod libecc_ecsdsa_gost256_streebog256 {
     }
 }
 
-/// `libecc-ecsdsa-gost512-streebog512` (sign, tier unverified).
+/// `libecc-ecsdsa-gost512-streebog512` (sign, tier candidate).
 pub mod libecc_ecsdsa_gost512_streebog512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-gost512-streebog512";
@@ -52233,7 +52233,7 @@ pub mod libecc_ecsdsa_gost512_streebog512 {
     }
 }
 
-/// `libecc-ecsdsa-secp224r1-sha256` (sign, tier unverified).
+/// `libecc-ecsdsa-secp224r1-sha256` (sign, tier candidate).
 pub mod libecc_ecsdsa_secp224r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-secp224r1-sha256";
@@ -52264,7 +52264,7 @@ pub mod libecc_ecsdsa_secp224r1_sha256 {
     }
 }
 
-/// `libecc-ecsdsa-secp256k1-sha256` (sign, tier unverified).
+/// `libecc-ecsdsa-secp256k1-sha256` (sign, tier candidate).
 pub mod libecc_ecsdsa_secp256k1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-secp256k1-sha256";
@@ -52295,7 +52295,7 @@ pub mod libecc_ecsdsa_secp256k1_sha256 {
     }
 }
 
-/// `libecc-ecsdsa-secp256r1-sha256` (sign, tier unverified).
+/// `libecc-ecsdsa-secp256r1-sha256` (sign, tier standard).
 pub mod libecc_ecsdsa_secp256r1_sha256 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-secp256r1-sha256";
@@ -52326,7 +52326,7 @@ pub mod libecc_ecsdsa_secp256r1_sha256 {
     }
 }
 
-/// `libecc-ecsdsa-secp384r1-sha384` (sign, tier unverified).
+/// `libecc-ecsdsa-secp384r1-sha384` (sign, tier standard).
 pub mod libecc_ecsdsa_secp384r1_sha384 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-secp384r1-sha384";
@@ -52357,7 +52357,7 @@ pub mod libecc_ecsdsa_secp384r1_sha384 {
     }
 }
 
-/// `libecc-ecsdsa-secp521r1-sha512` (sign, tier unverified).
+/// `libecc-ecsdsa-secp521r1-sha512` (sign, tier standard).
 pub mod libecc_ecsdsa_secp521r1_sha512 {
     /// Registry id.
     pub const ID: &str = "libecc-ecsdsa-secp521r1-sha512";
@@ -52388,7 +52388,7 @@ pub mod libecc_ecsdsa_secp521r1_sha512 {
     }
 }
 
-/// `light-saber-r1` (kem, tier unverified).
+/// `light-saber-r1` (kem, tier research).
 pub mod light_saber_r1 {
     /// Registry id.
     pub const ID: &str = "light-saber-r1";
@@ -52429,7 +52429,7 @@ pub mod light_saber_r1 {
     }
 }
 
-/// `lightsaber-r3` (kem, tier unverified).
+/// `lightsaber-r3` (kem, tier research).
 pub mod lightsaber_r3 {
     /// Registry id.
     pub const ID: &str = "lightsaber-r3";
@@ -52470,7 +52470,7 @@ pub mod lightsaber_r3 {
     }
 }
 
-/// `lightsaber2` (kem, tier unverified).
+/// `lightsaber2` (kem, tier research).
 pub mod lightsaber2 {
     /// Registry id.
     pub const ID: &str = "lightsaber2";
@@ -52511,7 +52511,7 @@ pub mod lightsaber2 {
     }
 }
 
-/// `lilliputaei128v1` (aead, tier unverified).
+/// `lilliputaei128v1` (aead, tier research).
 pub mod lilliputaei128v1 {
     /// Registry id.
     pub const ID: &str = "lilliputaei128v1";
@@ -52568,7 +52568,7 @@ pub mod lilliputaei128v1 {
     }
 }
 
-/// `lilliputaei128v11` (aead, tier unverified).
+/// `lilliputaei128v11` (aead, tier research).
 pub mod lilliputaei128v11 {
     /// Registry id.
     pub const ID: &str = "lilliputaei128v11";
@@ -52625,7 +52625,7 @@ pub mod lilliputaei128v11 {
     }
 }
 
-/// `lilliputaei192v1` (aead, tier unverified).
+/// `lilliputaei192v1` (aead, tier research).
 pub mod lilliputaei192v1 {
     /// Registry id.
     pub const ID: &str = "lilliputaei192v1";
@@ -52682,7 +52682,7 @@ pub mod lilliputaei192v1 {
     }
 }
 
-/// `lilliputaei192v11` (aead, tier unverified).
+/// `lilliputaei192v11` (aead, tier research).
 pub mod lilliputaei192v11 {
     /// Registry id.
     pub const ID: &str = "lilliputaei192v11";
@@ -52739,7 +52739,7 @@ pub mod lilliputaei192v11 {
     }
 }
 
-/// `lilliputaei256v1` (aead, tier unverified).
+/// `lilliputaei256v1` (aead, tier research).
 pub mod lilliputaei256v1 {
     /// Registry id.
     pub const ID: &str = "lilliputaei256v1";
@@ -52796,7 +52796,7 @@ pub mod lilliputaei256v1 {
     }
 }
 
-/// `lilliputaei256v11` (aead, tier unverified).
+/// `lilliputaei256v11` (aead, tier research).
 pub mod lilliputaei256v11 {
     /// Registry id.
     pub const ID: &str = "lilliputaei256v11";
@@ -52853,7 +52853,7 @@ pub mod lilliputaei256v11 {
     }
 }
 
-/// `lilliputaeii128v1` (aead, tier unverified).
+/// `lilliputaeii128v1` (aead, tier research).
 pub mod lilliputaeii128v1 {
     /// Registry id.
     pub const ID: &str = "lilliputaeii128v1";
@@ -52910,7 +52910,7 @@ pub mod lilliputaeii128v1 {
     }
 }
 
-/// `lilliputaeii128v11` (aead, tier unverified).
+/// `lilliputaeii128v11` (aead, tier research).
 pub mod lilliputaeii128v11 {
     /// Registry id.
     pub const ID: &str = "lilliputaeii128v11";
@@ -52967,7 +52967,7 @@ pub mod lilliputaeii128v11 {
     }
 }
 
-/// `lilliputaeii192v1` (aead, tier unverified).
+/// `lilliputaeii192v1` (aead, tier research).
 pub mod lilliputaeii192v1 {
     /// Registry id.
     pub const ID: &str = "lilliputaeii192v1";
@@ -53024,7 +53024,7 @@ pub mod lilliputaeii192v1 {
     }
 }
 
-/// `lilliputaeii192v11` (aead, tier unverified).
+/// `lilliputaeii192v11` (aead, tier research).
 pub mod lilliputaeii192v11 {
     /// Registry id.
     pub const ID: &str = "lilliputaeii192v11";
@@ -53081,7 +53081,7 @@ pub mod lilliputaeii192v11 {
     }
 }
 
-/// `lilliputaeii256v1` (aead, tier unverified).
+/// `lilliputaeii256v1` (aead, tier research).
 pub mod lilliputaeii256v1 {
     /// Registry id.
     pub const ID: &str = "lilliputaeii256v1";
@@ -53138,7 +53138,7 @@ pub mod lilliputaeii256v1 {
     }
 }
 
-/// `lilliputaeii256v11` (aead, tier unverified).
+/// `lilliputaeii256v11` (aead, tier research).
 pub mod lilliputaeii256v11 {
     /// Registry id.
     pub const ID: &str = "lilliputaeii256v11";
@@ -53195,7 +53195,7 @@ pub mod lilliputaeii256v11 {
     }
 }
 
-/// `lima-encapcca` (kem, tier unverified).
+/// `lima-encapcca` (kem, tier research).
 pub mod lima_encapcca {
     /// Registry id.
     pub const ID: &str = "lima-encapcca";
@@ -53236,7 +53236,7 @@ pub mod lima_encapcca {
     }
 }
 
-/// `lima-encapcpa` (kem, tier unverified).
+/// `lima-encapcpa` (kem, tier research).
 pub mod lima_encapcpa {
     /// Registry id.
     pub const ID: &str = "lima-encapcpa";
@@ -53277,7 +53277,7 @@ pub mod lima_encapcpa {
     }
 }
 
-/// `lima2p1024cca` (kem, tier unverified).
+/// `lima2p1024cca` (kem, tier research).
 pub mod lima2p1024cca {
     /// Registry id.
     pub const ID: &str = "lima2p1024cca";
@@ -53318,7 +53318,7 @@ pub mod lima2p1024cca {
     }
 }
 
-/// `lima2p2048cca` (kem, tier unverified).
+/// `lima2p2048cca` (kem, tier research).
 pub mod lima2p2048cca {
     /// Registry id.
     pub const ID: &str = "lima2p2048cca";
@@ -53359,7 +53359,7 @@ pub mod lima2p2048cca {
     }
 }
 
-/// `limasp1018cca` (kem, tier unverified).
+/// `limasp1018cca` (kem, tier research).
 pub mod limasp1018cca {
     /// Registry id.
     pub const ID: &str = "limasp1018cca";
@@ -53400,7 +53400,7 @@ pub mod limasp1018cca {
     }
 }
 
-/// `limasp1306cca` (kem, tier unverified).
+/// `limasp1306cca` (kem, tier research).
 pub mod limasp1306cca {
     /// Registry id.
     pub const ID: &str = "limasp1306cca";
@@ -53441,7 +53441,7 @@ pub mod limasp1306cca {
     }
 }
 
-/// `limasp1822cca` (kem, tier unverified).
+/// `limasp1822cca` (kem, tier research).
 pub mod limasp1822cca {
     /// Registry id.
     pub const ID: &str = "limasp1822cca";
@@ -53482,7 +53482,7 @@ pub mod limasp1822cca {
     }
 }
 
-/// `limasp2062cca` (kem, tier unverified).
+/// `limasp2062cca` (kem, tier research).
 pub mod limasp2062cca {
     /// Registry id.
     pub const ID: &str = "limasp2062cca";
@@ -53523,7 +53523,7 @@ pub mod limasp2062cca {
     }
 }
 
-/// `limdolen128v1` (aead, tier unverified).
+/// `limdolen128v1` (aead, tier research).
 pub mod limdolen128v1 {
     /// Registry id.
     pub const ID: &str = "limdolen128v1";
@@ -53580,7 +53580,7 @@ pub mod limdolen128v1 {
     }
 }
 
-/// `limdolen256v1` (aead, tier unverified).
+/// `limdolen256v1` (aead, tier research).
 pub mod limdolen256v1 {
     /// Registry id.
     pub const ID: &str = "limdolen256v1";
@@ -53652,7 +53652,7 @@ pub mod lm_hash {
     }
 }
 
-/// `lms-sha256-h10-w1` (statefulsign, tier unverified).
+/// `lms-sha256-h10-w1` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h10_w1 {
     /// Registry id.
@@ -53662,7 +53662,7 @@ pub mod lms_sha256_h10_w1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h10-w2` (statefulsign, tier unverified).
+/// `lms-sha256-h10-w2` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h10_w2 {
     /// Registry id.
@@ -53672,7 +53672,7 @@ pub mod lms_sha256_h10_w2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h10-w4` (statefulsign, tier unverified).
+/// `lms-sha256-h10-w4` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h10_w4 {
     /// Registry id.
@@ -53682,7 +53682,7 @@ pub mod lms_sha256_h10_w4 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h10-w8` (statefulsign, tier unverified).
+/// `lms-sha256-h10-w8` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h10_w8 {
     /// Registry id.
@@ -53692,7 +53692,7 @@ pub mod lms_sha256_h10_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h15-w1` (statefulsign, tier unverified).
+/// `lms-sha256-h15-w1` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h15_w1 {
     /// Registry id.
@@ -53702,7 +53702,7 @@ pub mod lms_sha256_h15_w1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h15-w2` (statefulsign, tier unverified).
+/// `lms-sha256-h15-w2` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h15_w2 {
     /// Registry id.
@@ -53712,7 +53712,7 @@ pub mod lms_sha256_h15_w2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h15-w4` (statefulsign, tier unverified).
+/// `lms-sha256-h15-w4` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h15_w4 {
     /// Registry id.
@@ -53722,7 +53722,7 @@ pub mod lms_sha256_h15_w4 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h15-w8` (statefulsign, tier unverified).
+/// `lms-sha256-h15-w8` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h15_w8 {
     /// Registry id.
@@ -53732,7 +53732,7 @@ pub mod lms_sha256_h15_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h20-w1` (statefulsign, tier unverified).
+/// `lms-sha256-h20-w1` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h20_w1 {
     /// Registry id.
@@ -53742,7 +53742,7 @@ pub mod lms_sha256_h20_w1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h20-w2` (statefulsign, tier unverified).
+/// `lms-sha256-h20-w2` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h20_w2 {
     /// Registry id.
@@ -53752,7 +53752,7 @@ pub mod lms_sha256_h20_w2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h20-w4` (statefulsign, tier unverified).
+/// `lms-sha256-h20-w4` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h20_w4 {
     /// Registry id.
@@ -53762,7 +53762,7 @@ pub mod lms_sha256_h20_w4 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h20-w8` (statefulsign, tier unverified).
+/// `lms-sha256-h20-w8` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h20_w8 {
     /// Registry id.
@@ -53772,7 +53772,7 @@ pub mod lms_sha256_h20_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h25-w1` (statefulsign, tier unverified).
+/// `lms-sha256-h25-w1` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h25_w1 {
     /// Registry id.
@@ -53782,7 +53782,7 @@ pub mod lms_sha256_h25_w1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h25-w2` (statefulsign, tier unverified).
+/// `lms-sha256-h25-w2` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h25_w2 {
     /// Registry id.
@@ -53792,7 +53792,7 @@ pub mod lms_sha256_h25_w2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h25-w4` (statefulsign, tier unverified).
+/// `lms-sha256-h25-w4` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h25_w4 {
     /// Registry id.
@@ -53802,7 +53802,7 @@ pub mod lms_sha256_h25_w4 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h25-w8` (statefulsign, tier unverified).
+/// `lms-sha256-h25-w8` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h25_w8 {
     /// Registry id.
@@ -53812,7 +53812,7 @@ pub mod lms_sha256_h25_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h5-w1` (statefulsign, tier unverified).
+/// `lms-sha256-h5-w1` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h5_w1 {
     /// Registry id.
@@ -53822,7 +53822,7 @@ pub mod lms_sha256_h5_w1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h5-w2` (statefulsign, tier unverified).
+/// `lms-sha256-h5-w2` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h5_w2 {
     /// Registry id.
@@ -53832,7 +53832,7 @@ pub mod lms_sha256_h5_w2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h5-w4` (statefulsign, tier unverified).
+/// `lms-sha256-h5-w4` (statefulsign, tier candidate).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h5_w4 {
     /// Registry id.
@@ -53842,7 +53842,7 @@ pub mod lms_sha256_h5_w4 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-h5-w8` (statefulsign, tier unverified).
+/// `lms-sha256-h5-w8` (statefulsign, tier standard).
 #[cfg(feature = "hbs-lms")]
 pub mod lms_sha256_h5_w8 {
     /// Registry id.
@@ -53852,7 +53852,7 @@ pub mod lms_sha256_h5_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-m24-h10-w8` (statefulsign, tier unverified).
+/// `lms-sha256-m24-h10-w8` (statefulsign, tier candidate).
 pub mod lms_sha256_m24_h10_w8 {
     /// Registry id.
     pub const ID: &str = "lms-sha256-m24-h10-w8";
@@ -53861,7 +53861,7 @@ pub mod lms_sha256_m24_h10_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-m24-h15-w8` (statefulsign, tier unverified).
+/// `lms-sha256-m24-h15-w8` (statefulsign, tier candidate).
 pub mod lms_sha256_m24_h15_w8 {
     /// Registry id.
     pub const ID: &str = "lms-sha256-m24-h15-w8";
@@ -53870,7 +53870,7 @@ pub mod lms_sha256_m24_h15_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-m24-h20-w8` (statefulsign, tier unverified).
+/// `lms-sha256-m24-h20-w8` (statefulsign, tier candidate).
 pub mod lms_sha256_m24_h20_w8 {
     /// Registry id.
     pub const ID: &str = "lms-sha256-m24-h20-w8";
@@ -53879,7 +53879,7 @@ pub mod lms_sha256_m24_h20_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-m24-h25-w8` (statefulsign, tier unverified).
+/// `lms-sha256-m24-h25-w8` (statefulsign, tier candidate).
 pub mod lms_sha256_m24_h25_w8 {
     /// Registry id.
     pub const ID: &str = "lms-sha256-m24-h25-w8";
@@ -53888,7 +53888,7 @@ pub mod lms_sha256_m24_h25_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-sha256-m24-h5-w8` (statefulsign, tier unverified).
+/// `lms-sha256-m24-h5-w8` (statefulsign, tier standard).
 pub mod lms_sha256_m24_h5_w8 {
     /// Registry id.
     pub const ID: &str = "lms-sha256-m24-h5-w8";
@@ -53897,7 +53897,7 @@ pub mod lms_sha256_m24_h5_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-shake256-m24-h10-w8` (statefulsign, tier unverified).
+/// `lms-shake256-m24-h10-w8` (statefulsign, tier candidate).
 pub mod lms_shake256_m24_h10_w8 {
     /// Registry id.
     pub const ID: &str = "lms-shake256-m24-h10-w8";
@@ -53906,7 +53906,7 @@ pub mod lms_shake256_m24_h10_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-shake256-m24-h15-w8` (statefulsign, tier unverified).
+/// `lms-shake256-m24-h15-w8` (statefulsign, tier candidate).
 pub mod lms_shake256_m24_h15_w8 {
     /// Registry id.
     pub const ID: &str = "lms-shake256-m24-h15-w8";
@@ -53915,7 +53915,7 @@ pub mod lms_shake256_m24_h15_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-shake256-m24-h20-w8` (statefulsign, tier unverified).
+/// `lms-shake256-m24-h20-w8` (statefulsign, tier candidate).
 pub mod lms_shake256_m24_h20_w8 {
     /// Registry id.
     pub const ID: &str = "lms-shake256-m24-h20-w8";
@@ -53924,7 +53924,7 @@ pub mod lms_shake256_m24_h20_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-shake256-m24-h25-w8` (statefulsign, tier unverified).
+/// `lms-shake256-m24-h25-w8` (statefulsign, tier candidate).
 pub mod lms_shake256_m24_h25_w8 {
     /// Registry id.
     pub const ID: &str = "lms-shake256-m24-h25-w8";
@@ -53933,7 +53933,7 @@ pub mod lms_shake256_m24_h25_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-shake256-m24-h5-w8` (statefulsign, tier unverified).
+/// `lms-shake256-m24-h5-w8` (statefulsign, tier standard).
 pub mod lms_shake256_m24_h5_w8 {
     /// Registry id.
     pub const ID: &str = "lms-shake256-m24-h5-w8";
@@ -53942,7 +53942,7 @@ pub mod lms_shake256_m24_h5_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-shake256-m32-h10-w8` (statefulsign, tier unverified).
+/// `lms-shake256-m32-h10-w8` (statefulsign, tier candidate).
 pub mod lms_shake256_m32_h10_w8 {
     /// Registry id.
     pub const ID: &str = "lms-shake256-m32-h10-w8";
@@ -53951,7 +53951,7 @@ pub mod lms_shake256_m32_h10_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-shake256-m32-h15-w8` (statefulsign, tier unverified).
+/// `lms-shake256-m32-h15-w8` (statefulsign, tier candidate).
 pub mod lms_shake256_m32_h15_w8 {
     /// Registry id.
     pub const ID: &str = "lms-shake256-m32-h15-w8";
@@ -53960,7 +53960,7 @@ pub mod lms_shake256_m32_h15_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-shake256-m32-h20-w8` (statefulsign, tier unverified).
+/// `lms-shake256-m32-h20-w8` (statefulsign, tier candidate).
 pub mod lms_shake256_m32_h20_w8 {
     /// Registry id.
     pub const ID: &str = "lms-shake256-m32-h20-w8";
@@ -53969,7 +53969,7 @@ pub mod lms_shake256_m32_h20_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-shake256-m32-h25-w8` (statefulsign, tier unverified).
+/// `lms-shake256-m32-h25-w8` (statefulsign, tier candidate).
 pub mod lms_shake256_m32_h25_w8 {
     /// Registry id.
     pub const ID: &str = "lms-shake256-m32-h25-w8";
@@ -53978,7 +53978,7 @@ pub mod lms_shake256_m32_h25_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `lms-shake256-m32-h5-w8` (statefulsign, tier unverified).
+/// `lms-shake256-m32-h5-w8` (statefulsign, tier standard).
 pub mod lms_shake256_m32_h5_w8 {
     /// Registry id.
     pub const ID: &str = "lms-shake256-m32-h5-w8";
@@ -53987,7 +53987,7 @@ pub mod lms_shake256_m32_h5_w8 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `locker-i-r1` (kem, tier unverified).
+/// `locker-i-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod locker_i_r1 {
     /// Registry id.
@@ -54029,7 +54029,7 @@ pub mod locker_i_r1 {
     }
 }
 
-/// `locker-ii-r1` (kem, tier unverified).
+/// `locker-ii-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod locker_ii_r1 {
     /// Registry id.
@@ -54071,7 +54071,7 @@ pub mod locker_ii_r1 {
     }
 }
 
-/// `locker-iii-r1` (kem, tier unverified).
+/// `locker-iii-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod locker_iii_r1 {
     /// Registry id.
@@ -54113,7 +54113,7 @@ pub mod locker_iii_r1 {
     }
 }
 
-/// `locker-iv-r1` (kem, tier unverified).
+/// `locker-iv-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod locker_iv_r1 {
     /// Registry id.
@@ -54155,7 +54155,7 @@ pub mod locker_iv_r1 {
     }
 }
 
-/// `locker-ix-r1` (kem, tier unverified).
+/// `locker-ix-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod locker_ix_r1 {
     /// Registry id.
@@ -54197,7 +54197,7 @@ pub mod locker_ix_r1 {
     }
 }
 
-/// `locker-v-r1` (kem, tier unverified).
+/// `locker-v-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod locker_v_r1 {
     /// Registry id.
@@ -54239,7 +54239,7 @@ pub mod locker_v_r1 {
     }
 }
 
-/// `locker-vi-r1` (kem, tier unverified).
+/// `locker-vi-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod locker_vi_r1 {
     /// Registry id.
@@ -54281,7 +54281,7 @@ pub mod locker_vi_r1 {
     }
 }
 
-/// `locker-vii-r1` (kem, tier unverified).
+/// `locker-vii-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod locker_vii_r1 {
     /// Registry id.
@@ -54323,7 +54323,7 @@ pub mod locker_vii_r1 {
     }
 }
 
-/// `locker-viii-r1` (kem, tier unverified).
+/// `locker-viii-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod locker_viii_r1 {
     /// Registry id.
@@ -54584,7 +54584,7 @@ pub mod lotus {
     }
 }
 
-/// `lotus128` (kem, tier unverified).
+/// `lotus128` (kem, tier research).
 pub mod lotus128 {
     /// Registry id.
     pub const ID: &str = "lotus128";
@@ -54625,7 +54625,7 @@ pub mod lotus128 {
     }
 }
 
-/// `lotus128-pke` (pke, tier unverified).
+/// `lotus128-pke` (pke, tier research).
 pub mod lotus128_pke {
     /// Registry id.
     pub const ID: &str = "lotus128-pke";
@@ -54672,7 +54672,7 @@ pub mod lotus128_pke {
     }
 }
 
-/// `lotus192` (kem, tier unverified).
+/// `lotus192` (kem, tier research).
 pub mod lotus192 {
     /// Registry id.
     pub const ID: &str = "lotus192";
@@ -54713,7 +54713,7 @@ pub mod lotus192 {
     }
 }
 
-/// `lotus192-pke` (pke, tier unverified).
+/// `lotus192-pke` (pke, tier research).
 pub mod lotus192_pke {
     /// Registry id.
     pub const ID: &str = "lotus192-pke";
@@ -54760,7 +54760,7 @@ pub mod lotus192_pke {
     }
 }
 
-/// `lotus256` (kem, tier unverified).
+/// `lotus256` (kem, tier research).
 pub mod lotus256 {
     /// Registry id.
     pub const ID: &str = "lotus256";
@@ -54801,7 +54801,7 @@ pub mod lotus256 {
     }
 }
 
-/// `lotus256-pke` (pke, tier unverified).
+/// `lotus256-pke` (pke, tier research).
 pub mod lotus256_pke {
     /// Registry id.
     pub const ID: &str = "lotus256-pke";
@@ -54863,7 +54863,7 @@ pub mod lsh_256_224 {
     }
 }
 
-/// `lsh-512-224` (hash, tier unverified).
+/// `lsh-512-224` (hash, tier candidate).
 pub mod lsh_512_224 {
     /// Registry id.
     pub const ID: &str = "lsh-512-224";
@@ -54908,7 +54908,7 @@ pub mod lsh_512_384 {
     }
 }
 
-/// `lsh256` (hash, tier unverified).
+/// `lsh256` (hash, tier research).
 pub mod lsh256 {
     /// Registry id.
     pub const ID: &str = "lsh256";
@@ -54923,7 +54923,7 @@ pub mod lsh256 {
     }
 }
 
-/// `lsh512` (hash, tier unverified).
+/// `lsh512` (hash, tier research).
 pub mod lsh512 {
     /// Registry id.
     pub const ID: &str = "lsh512";
@@ -55174,7 +55174,7 @@ pub mod luffa {
     }
 }
 
-/// `luffa-224-sha3r1` (hash, tier unverified).
+/// `luffa-224-sha3r1` (hash, tier research).
 pub mod luffa_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "luffa-224-sha3r1";
@@ -55189,7 +55189,7 @@ pub mod luffa_224_sha3r1 {
     }
 }
 
-/// `luffa-224-sha3r2` (hash, tier unverified).
+/// `luffa-224-sha3r2` (hash, tier research).
 pub mod luffa_224_sha3r2 {
     /// Registry id.
     pub const ID: &str = "luffa-224-sha3r2";
@@ -55204,7 +55204,7 @@ pub mod luffa_224_sha3r2 {
     }
 }
 
-/// `luffa-256-sha3r1` (hash, tier unverified).
+/// `luffa-256-sha3r1` (hash, tier research).
 pub mod luffa_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "luffa-256-sha3r1";
@@ -55219,7 +55219,7 @@ pub mod luffa_256_sha3r1 {
     }
 }
 
-/// `luffa-256-sha3r2` (hash, tier unverified).
+/// `luffa-256-sha3r2` (hash, tier research).
 pub mod luffa_256_sha3r2 {
     /// Registry id.
     pub const ID: &str = "luffa-256-sha3r2";
@@ -55234,7 +55234,7 @@ pub mod luffa_256_sha3r2 {
     }
 }
 
-/// `luffa-384-sha3r1` (hash, tier unverified).
+/// `luffa-384-sha3r1` (hash, tier research).
 pub mod luffa_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "luffa-384-sha3r1";
@@ -55249,7 +55249,7 @@ pub mod luffa_384_sha3r1 {
     }
 }
 
-/// `luffa-384-sha3r2` (hash, tier unverified).
+/// `luffa-384-sha3r2` (hash, tier research).
 pub mod luffa_384_sha3r2 {
     /// Registry id.
     pub const ID: &str = "luffa-384-sha3r2";
@@ -55264,7 +55264,7 @@ pub mod luffa_384_sha3r2 {
     }
 }
 
-/// `luffa-512-sha3r1` (hash, tier unverified).
+/// `luffa-512-sha3r1` (hash, tier research).
 pub mod luffa_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "luffa-512-sha3r1";
@@ -55279,7 +55279,7 @@ pub mod luffa_512_sha3r1 {
     }
 }
 
-/// `luffa-512-sha3r2` (hash, tier unverified).
+/// `luffa-512-sha3r2` (hash, tier research).
 pub mod luffa_512_sha3r2 {
     /// Registry id.
     pub const ID: &str = "luffa-512-sha3r2";
@@ -55294,7 +55294,7 @@ pub mod luffa_512_sha3r2 {
     }
 }
 
-/// `luffa256` (hash, tier unverified).
+/// `luffa256` (hash, tier research).
 pub mod luffa256 {
     /// Registry id.
     pub const ID: &str = "luffa256";
@@ -55309,7 +55309,7 @@ pub mod luffa256 {
     }
 }
 
-/// `luffa384` (hash, tier unverified).
+/// `luffa384` (hash, tier research).
 pub mod luffa384 {
     /// Registry id.
     pub const ID: &str = "luffa384";
@@ -55324,7 +55324,7 @@ pub mod luffa384 {
     }
 }
 
-/// `luffa512` (hash, tier unverified).
+/// `luffa512` (hash, tier research).
 pub mod luffa512 {
     /// Registry id.
     pub const ID: &str = "luffa512";
@@ -55339,7 +55339,7 @@ pub mod luffa512 {
     }
 }
 
-/// `luhn` (checksum, tier unverified).
+/// `luhn` (checksum, tier standard).
 pub mod luhn {
     /// Registry id.
     pub const ID: &str = "luhn";
@@ -55354,7 +55354,7 @@ pub mod luhn {
     }
 }
 
-/// `lunarkeyakv2` (aead, tier unverified).
+/// `lunarkeyakv2` (aead, tier research).
 pub mod lunarkeyakv2 {
     /// Registry id.
     pub const ID: &str = "lunarkeyakv2";
@@ -55411,7 +55411,7 @@ pub mod lunarkeyakv2 {
     }
 }
 
-/// `luov47-42-182` (sign, tier unverified).
+/// `luov47-42-182` (sign, tier broken).
 pub mod luov47_42_182 {
     /// Registry id.
     pub const ID: &str = "luov47-42-182";
@@ -55442,7 +55442,7 @@ pub mod luov47_42_182 {
     }
 }
 
-/// `luov4849242` (sign, tier unverified).
+/// `luov4849242` (sign, tier broken).
 pub mod luov4849242 {
     /// Registry id.
     pub const ID: &str = "luov4849242";
@@ -55473,7 +55473,7 @@ pub mod luov4849242 {
     }
 }
 
-/// `luov61-60-261` (sign, tier unverified).
+/// `luov61-60-261` (sign, tier broken).
 pub mod luov61_60_261 {
     /// Registry id.
     pub const ID: &str = "luov61-60-261";
@@ -55504,7 +55504,7 @@ pub mod luov61_60_261 {
     }
 }
 
-/// `luov6468330` (sign, tier unverified).
+/// `luov6468330` (sign, tier broken).
 pub mod luov6468330 {
     /// Registry id.
     pub const ID: &str = "luov6468330";
@@ -55535,7 +55535,7 @@ pub mod luov6468330 {
     }
 }
 
-/// `luov7-110-374` (sign, tier unverified).
+/// `luov7-110-374` (sign, tier broken).
 pub mod luov7_110_374 {
     /// Registry id.
     pub const ID: &str = "luov7-110-374";
@@ -55566,7 +55566,7 @@ pub mod luov7_110_374 {
     }
 }
 
-/// `luov7-57-197` (sign, tier unverified).
+/// `luov7-57-197` (sign, tier broken).
 pub mod luov7_57_197 {
     /// Registry id.
     pub const ID: &str = "luov7-57-197";
@@ -55597,7 +55597,7 @@ pub mod luov7_57_197 {
     }
 }
 
-/// `luov7-83-283` (sign, tier unverified).
+/// `luov7-83-283` (sign, tier broken).
 pub mod luov7_83_283 {
     /// Registry id.
     pub const ID: &str = "luov7-83-283";
@@ -55628,7 +55628,7 @@ pub mod luov7_83_283 {
     }
 }
 
-/// `luov79-76-341` (sign, tier unverified).
+/// `luov79-76-341` (sign, tier broken).
 pub mod luov79_76_341 {
     /// Registry id.
     pub const ID: &str = "luov79-76-341";
@@ -55659,7 +55659,7 @@ pub mod luov79_76_341 {
     }
 }
 
-/// `luov8086399` (sign, tier unverified).
+/// `luov8086399` (sign, tier broken).
 pub mod luov8086399 {
     /// Registry id.
     pub const ID: &str = "luov8086399";
@@ -55690,7 +55690,7 @@ pub mod luov8086399 {
     }
 }
 
-/// `luov8117404` (sign, tier unverified).
+/// `luov8117404` (sign, tier research).
 pub mod luov8117404 {
     /// Registry id.
     pub const ID: &str = "luov8117404";
@@ -55721,7 +55721,7 @@ pub mod luov8117404 {
     }
 }
 
-/// `luov863256` (sign, tier unverified).
+/// `luov863256` (sign, tier broken).
 pub mod luov863256 {
     /// Registry id.
     pub const ID: &str = "luov863256";
@@ -55752,7 +55752,7 @@ pub mod luov863256 {
     }
 }
 
-/// `luov890351` (sign, tier unverified).
+/// `luov890351` (sign, tier broken).
 pub mod luov890351 {
     /// Registry id.
     pub const ID: &str = "luov890351";
@@ -55783,7 +55783,7 @@ pub mod luov890351 {
     }
 }
 
-/// `lux-224-sha3r1` (hash, tier unverified).
+/// `lux-224-sha3r1` (hash, tier research).
 pub mod lux_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "lux-224-sha3r1";
@@ -55798,7 +55798,7 @@ pub mod lux_224_sha3r1 {
     }
 }
 
-/// `lux-256-sha3r1` (hash, tier unverified).
+/// `lux-256-sha3r1` (hash, tier research).
 pub mod lux_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "lux-256-sha3r1";
@@ -55813,7 +55813,7 @@ pub mod lux_256_sha3r1 {
     }
 }
 
-/// `lux-384-sha3r1` (hash, tier unverified).
+/// `lux-384-sha3r1` (hash, tier research).
 pub mod lux_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "lux-384-sha3r1";
@@ -55828,7 +55828,7 @@ pub mod lux_384_sha3r1 {
     }
 }
 
-/// `lux-512-sha3r1` (hash, tier unverified).
+/// `lux-512-sha3r1` (hash, tier research).
 pub mod lux_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "lux-512-sha3r1";
@@ -55843,7 +55843,7 @@ pub mod lux_512_sha3r1 {
     }
 }
 
-/// `lyra2-phc` (pwhash, tier unverified).
+/// `lyra2-phc` (pwhash, tier research).
 pub mod lyra2_phc {
     /// Registry id.
     pub const ID: &str = "lyra2-phc";
@@ -55893,7 +55893,7 @@ pub mod lyra2_phc {
     }
 }
 
-/// `m3lcrypt` (pwhash, tier unverified).
+/// `m3lcrypt` (pwhash, tier research).
 pub mod m3lcrypt {
     /// Registry id.
     pub const ID: &str = "m3lcrypt";
@@ -55943,7 +55943,7 @@ pub mod m3lcrypt {
     }
 }
 
-/// `macguffin` (blockcipher, tier unverified).
+/// `macguffin` (blockcipher, tier broken).
 pub mod macguffin {
     /// Registry id.
     pub const ID: &str = "macguffin";
@@ -56048,7 +56048,7 @@ pub mod magma {
     }
 }
 
-/// `makwa` (pwhash, tier unverified).
+/// `makwa` (pwhash, tier research).
 pub mod makwa {
     /// Registry id.
     pub const ID: &str = "makwa";
@@ -56098,7 +56098,7 @@ pub mod makwa {
     }
 }
 
-/// `maraca-1024-sha3r1` (hash, tier unverified).
+/// `maraca-1024-sha3r1` (hash, tier research).
 pub mod maraca_1024_sha3r1 {
     /// Registry id.
     pub const ID: &str = "maraca-1024-sha3r1";
@@ -56113,7 +56113,7 @@ pub mod maraca_1024_sha3r1 {
     }
 }
 
-/// `maraca-224-sha3r1` (hash, tier unverified).
+/// `maraca-224-sha3r1` (hash, tier research).
 pub mod maraca_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "maraca-224-sha3r1";
@@ -56128,7 +56128,7 @@ pub mod maraca_224_sha3r1 {
     }
 }
 
-/// `maraca-256-sha3r1` (hash, tier unverified).
+/// `maraca-256-sha3r1` (hash, tier research).
 pub mod maraca_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "maraca-256-sha3r1";
@@ -56143,7 +56143,7 @@ pub mod maraca_256_sha3r1 {
     }
 }
 
-/// `maraca-384-sha3r1` (hash, tier unverified).
+/// `maraca-384-sha3r1` (hash, tier research).
 pub mod maraca_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "maraca-384-sha3r1";
@@ -56158,7 +56158,7 @@ pub mod maraca_384_sha3r1 {
     }
 }
 
-/// `maraca-512-sha3r1` (hash, tier unverified).
+/// `maraca-512-sha3r1` (hash, tier research).
 pub mod maraca_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "maraca-512-sha3r1";
@@ -56173,7 +56173,7 @@ pub mod maraca_512_sha3r1 {
     }
 }
 
-/// `mars` (blockcipher, tier unverified).
+/// `mars` (blockcipher, tier research).
 pub mod mars {
     /// Registry id.
     pub const ID: &str = "mars";
@@ -56208,7 +56208,7 @@ pub mod mars {
     }
 }
 
-/// `mayo` (sign, tier unverified).
+/// `mayo` (sign, tier research).
 pub mod mayo {
     /// Registry id.
     pub const ID: &str = "mayo";
@@ -56239,7 +56239,7 @@ pub mod mayo {
     }
 }
 
-/// `mayo-1` (sign, tier unverified).
+/// `mayo-1` (sign, tier research).
 pub mod mayo_1 {
     /// Registry id.
     pub const ID: &str = "mayo-1";
@@ -56270,7 +56270,7 @@ pub mod mayo_1 {
     }
 }
 
-/// `mayo-1-r2` (sign, tier unverified).
+/// `mayo-1-r2` (sign, tier research).
 pub mod mayo_1_r2 {
     /// Registry id.
     pub const ID: &str = "mayo-1-r2";
@@ -56301,7 +56301,7 @@ pub mod mayo_1_r2 {
     }
 }
 
-/// `mayo-2` (sign, tier unverified).
+/// `mayo-2` (sign, tier research).
 pub mod mayo_2 {
     /// Registry id.
     pub const ID: &str = "mayo-2";
@@ -56332,7 +56332,7 @@ pub mod mayo_2 {
     }
 }
 
-/// `mayo-2-r2` (sign, tier unverified).
+/// `mayo-2-r2` (sign, tier research).
 pub mod mayo_2_r2 {
     /// Registry id.
     pub const ID: &str = "mayo-2-r2";
@@ -56363,7 +56363,7 @@ pub mod mayo_2_r2 {
     }
 }
 
-/// `mayo-3` (sign, tier unverified).
+/// `mayo-3` (sign, tier research).
 pub mod mayo_3 {
     /// Registry id.
     pub const ID: &str = "mayo-3";
@@ -56394,7 +56394,7 @@ pub mod mayo_3 {
     }
 }
 
-/// `mayo-3-r2` (sign, tier unverified).
+/// `mayo-3-r2` (sign, tier research).
 pub mod mayo_3_r2 {
     /// Registry id.
     pub const ID: &str = "mayo-3-r2";
@@ -56425,7 +56425,7 @@ pub mod mayo_3_r2 {
     }
 }
 
-/// `mayo-5` (sign, tier unverified).
+/// `mayo-5` (sign, tier research).
 pub mod mayo_5 {
     /// Registry id.
     pub const ID: &str = "mayo-5";
@@ -56456,7 +56456,7 @@ pub mod mayo_5 {
     }
 }
 
-/// `mayo-5-r2` (sign, tier unverified).
+/// `mayo-5-r2` (sign, tier research).
 pub mod mayo_5_r2 {
     /// Registry id.
     pub const ID: &str = "mayo-5-r2";
@@ -56487,7 +56487,7 @@ pub mod mayo_5_r2 {
     }
 }
 
-/// `mayo1-r3` (sign, tier unverified).
+/// `mayo1-r3` (sign, tier research).
 pub mod mayo1_r3 {
     /// Registry id.
     pub const ID: &str = "mayo1-r3";
@@ -56518,7 +56518,7 @@ pub mod mayo1_r3 {
     }
 }
 
-/// `mayo2-r3` (sign, tier unverified).
+/// `mayo2-r3` (sign, tier research).
 pub mod mayo2_r3 {
     /// Registry id.
     pub const ID: &str = "mayo2-r3";
@@ -56549,7 +56549,7 @@ pub mod mayo2_r3 {
     }
 }
 
-/// `mayo3-r3` (sign, tier unverified).
+/// `mayo3-r3` (sign, tier research).
 pub mod mayo3_r3 {
     /// Registry id.
     pub const ID: &str = "mayo3-r3";
@@ -56580,7 +56580,7 @@ pub mod mayo3_r3 {
     }
 }
 
-/// `mayo5-r3` (sign, tier unverified).
+/// `mayo5-r3` (sign, tier research).
 pub mod mayo5_r3 {
     /// Registry id.
     pub const ID: &str = "mayo5-r3";
@@ -56611,7 +56611,7 @@ pub mod mayo5_r3 {
     }
 }
 
-/// `mceliece-348864` (kem, tier unverified).
+/// `mceliece-348864` (kem, tier research).
 pub mod mceliece_348864 {
     /// Registry id.
     pub const ID: &str = "mceliece-348864";
@@ -56652,7 +56652,7 @@ pub mod mceliece_348864 {
     }
 }
 
-/// `mceliece-348864f` (kem, tier unverified).
+/// `mceliece-348864f` (kem, tier research).
 pub mod mceliece_348864f {
     /// Registry id.
     pub const ID: &str = "mceliece-348864f";
@@ -56693,7 +56693,7 @@ pub mod mceliece_348864f {
     }
 }
 
-/// `mceliece-460896` (kem, tier unverified).
+/// `mceliece-460896` (kem, tier research).
 pub mod mceliece_460896 {
     /// Registry id.
     pub const ID: &str = "mceliece-460896";
@@ -56734,7 +56734,7 @@ pub mod mceliece_460896 {
     }
 }
 
-/// `mceliece-460896f` (kem, tier unverified).
+/// `mceliece-460896f` (kem, tier research).
 pub mod mceliece_460896f {
     /// Registry id.
     pub const ID: &str = "mceliece-460896f";
@@ -56775,7 +56775,7 @@ pub mod mceliece_460896f {
     }
 }
 
-/// `mceliece-6688128` (kem, tier unverified).
+/// `mceliece-6688128` (kem, tier research).
 pub mod mceliece_6688128 {
     /// Registry id.
     pub const ID: &str = "mceliece-6688128";
@@ -56816,7 +56816,7 @@ pub mod mceliece_6688128 {
     }
 }
 
-/// `mceliece-6688128f` (kem, tier unverified).
+/// `mceliece-6688128f` (kem, tier research).
 pub mod mceliece_6688128f {
     /// Registry id.
     pub const ID: &str = "mceliece-6688128f";
@@ -56857,7 +56857,7 @@ pub mod mceliece_6688128f {
     }
 }
 
-/// `mceliece-6960119` (kem, tier unverified).
+/// `mceliece-6960119` (kem, tier research).
 pub mod mceliece_6960119 {
     /// Registry id.
     pub const ID: &str = "mceliece-6960119";
@@ -56898,7 +56898,7 @@ pub mod mceliece_6960119 {
     }
 }
 
-/// `mceliece-6960119f` (kem, tier unverified).
+/// `mceliece-6960119f` (kem, tier research).
 pub mod mceliece_6960119f {
     /// Registry id.
     pub const ID: &str = "mceliece-6960119f";
@@ -56939,7 +56939,7 @@ pub mod mceliece_6960119f {
     }
 }
 
-/// `mceliece-8192128` (kem, tier unverified).
+/// `mceliece-8192128` (kem, tier research).
 pub mod mceliece_8192128 {
     /// Registry id.
     pub const ID: &str = "mceliece-8192128";
@@ -56980,7 +56980,7 @@ pub mod mceliece_8192128 {
     }
 }
 
-/// `mceliece-8192128f` (kem, tier unverified).
+/// `mceliece-8192128f` (kem, tier research).
 pub mod mceliece_8192128f {
     /// Registry id.
     pub const ID: &str = "mceliece-8192128f";
@@ -57021,7 +57021,7 @@ pub mod mceliece_8192128f {
     }
 }
 
-/// `mceliece-pke` (pke, tier unverified).
+/// `mceliece-pke` (pke, tier research).
 pub mod mceliece_pke {
     /// Registry id.
     pub const ID: &str = "mceliece-pke";
@@ -57068,7 +57068,7 @@ pub mod mceliece_pke {
     }
 }
 
-/// `mceliece348864pc` (kem, tier unverified).
+/// `mceliece348864pc` (kem, tier research).
 pub mod mceliece348864pc {
     /// Registry id.
     pub const ID: &str = "mceliece348864pc";
@@ -57109,7 +57109,7 @@ pub mod mceliece348864pc {
     }
 }
 
-/// `mceliece348864pcf` (kem, tier unverified).
+/// `mceliece348864pcf` (kem, tier research).
 pub mod mceliece348864pcf {
     /// Registry id.
     pub const ID: &str = "mceliece348864pcf";
@@ -57150,7 +57150,7 @@ pub mod mceliece348864pcf {
     }
 }
 
-/// `mceliece460896pc` (kem, tier unverified).
+/// `mceliece460896pc` (kem, tier research).
 pub mod mceliece460896pc {
     /// Registry id.
     pub const ID: &str = "mceliece460896pc";
@@ -57191,7 +57191,7 @@ pub mod mceliece460896pc {
     }
 }
 
-/// `mceliece460896pcf` (kem, tier unverified).
+/// `mceliece460896pcf` (kem, tier research).
 pub mod mceliece460896pcf {
     /// Registry id.
     pub const ID: &str = "mceliece460896pcf";
@@ -57232,7 +57232,7 @@ pub mod mceliece460896pcf {
     }
 }
 
-/// `mceliece6688128pc` (kem, tier unverified).
+/// `mceliece6688128pc` (kem, tier research).
 pub mod mceliece6688128pc {
     /// Registry id.
     pub const ID: &str = "mceliece6688128pc";
@@ -57273,7 +57273,7 @@ pub mod mceliece6688128pc {
     }
 }
 
-/// `mceliece6688128pcf` (kem, tier unverified).
+/// `mceliece6688128pcf` (kem, tier research).
 pub mod mceliece6688128pcf {
     /// Registry id.
     pub const ID: &str = "mceliece6688128pcf";
@@ -57314,7 +57314,7 @@ pub mod mceliece6688128pcf {
     }
 }
 
-/// `mceliece6960119pc` (kem, tier unverified).
+/// `mceliece6960119pc` (kem, tier research).
 pub mod mceliece6960119pc {
     /// Registry id.
     pub const ID: &str = "mceliece6960119pc";
@@ -57355,7 +57355,7 @@ pub mod mceliece6960119pc {
     }
 }
 
-/// `mceliece6960119pcf` (kem, tier unverified).
+/// `mceliece6960119pcf` (kem, tier research).
 pub mod mceliece6960119pcf {
     /// Registry id.
     pub const ID: &str = "mceliece6960119pcf";
@@ -57396,7 +57396,7 @@ pub mod mceliece6960119pcf {
     }
 }
 
-/// `mceliece8192128pc` (kem, tier unverified).
+/// `mceliece8192128pc` (kem, tier research).
 pub mod mceliece8192128pc {
     /// Registry id.
     pub const ID: &str = "mceliece8192128pc";
@@ -57437,7 +57437,7 @@ pub mod mceliece8192128pc {
     }
 }
 
-/// `mceliece8192128pcf` (kem, tier unverified).
+/// `mceliece8192128pcf` (kem, tier research).
 pub mod mceliece8192128pcf {
     /// Registry id.
     pub const ID: &str = "mceliece8192128pcf";
@@ -57478,7 +57478,7 @@ pub mod mceliece8192128pcf {
     }
 }
 
-/// `mcnie3q1281` (pke, tier unverified).
+/// `mcnie3q1281` (pke, tier broken).
 pub mod mcnie3q1281 {
     /// Registry id.
     pub const ID: &str = "mcnie3q1281";
@@ -57525,7 +57525,7 @@ pub mod mcnie3q1281 {
     }
 }
 
-/// `mcnie3q1282` (pke, tier unverified).
+/// `mcnie3q1282` (pke, tier broken).
 pub mod mcnie3q1282 {
     /// Registry id.
     pub const ID: &str = "mcnie3q1282";
@@ -57572,7 +57572,7 @@ pub mod mcnie3q1282 {
     }
 }
 
-/// `mcnie3q1921` (pke, tier unverified).
+/// `mcnie3q1921` (pke, tier broken).
 pub mod mcnie3q1921 {
     /// Registry id.
     pub const ID: &str = "mcnie3q1921";
@@ -57619,7 +57619,7 @@ pub mod mcnie3q1921 {
     }
 }
 
-/// `mcnie3q1922` (pke, tier unverified).
+/// `mcnie3q1922` (pke, tier broken).
 pub mod mcnie3q1922 {
     /// Registry id.
     pub const ID: &str = "mcnie3q1922";
@@ -57666,7 +57666,7 @@ pub mod mcnie3q1922 {
     }
 }
 
-/// `mcnie3q2561` (pke, tier unverified).
+/// `mcnie3q2561` (pke, tier broken).
 pub mod mcnie3q2561 {
     /// Registry id.
     pub const ID: &str = "mcnie3q2561";
@@ -57713,7 +57713,7 @@ pub mod mcnie3q2561 {
     }
 }
 
-/// `mcnie3q2562` (pke, tier unverified).
+/// `mcnie3q2562` (pke, tier broken).
 pub mod mcnie3q2562 {
     /// Registry id.
     pub const ID: &str = "mcnie3q2562";
@@ -57760,7 +57760,7 @@ pub mod mcnie3q2562 {
     }
 }
 
-/// `mcnie4q1281` (pke, tier unverified).
+/// `mcnie4q1281` (pke, tier broken).
 pub mod mcnie4q1281 {
     /// Registry id.
     pub const ID: &str = "mcnie4q1281";
@@ -57807,7 +57807,7 @@ pub mod mcnie4q1281 {
     }
 }
 
-/// `mcnie4q1282` (pke, tier unverified).
+/// `mcnie4q1282` (pke, tier broken).
 pub mod mcnie4q1282 {
     /// Registry id.
     pub const ID: &str = "mcnie4q1282";
@@ -57854,7 +57854,7 @@ pub mod mcnie4q1282 {
     }
 }
 
-/// `mcnie4q1921` (pke, tier unverified).
+/// `mcnie4q1921` (pke, tier broken).
 pub mod mcnie4q1921 {
     /// Registry id.
     pub const ID: &str = "mcnie4q1921";
@@ -57901,7 +57901,7 @@ pub mod mcnie4q1921 {
     }
 }
 
-/// `mcnie4q1922` (pke, tier unverified).
+/// `mcnie4q1922` (pke, tier broken).
 pub mod mcnie4q1922 {
     /// Registry id.
     pub const ID: &str = "mcnie4q1922";
@@ -57948,7 +57948,7 @@ pub mod mcnie4q1922 {
     }
 }
 
-/// `mcnie4q2561` (pke, tier unverified).
+/// `mcnie4q2561` (pke, tier broken).
 pub mod mcnie4q2561 {
     /// Registry id.
     pub const ID: &str = "mcnie4q2561";
@@ -57995,7 +57995,7 @@ pub mod mcnie4q2561 {
     }
 }
 
-/// `mcnie4q2562` (pke, tier unverified).
+/// `mcnie4q2562` (pke, tier broken).
 pub mod mcnie4q2562 {
     /// Registry id.
     pub const ID: &str = "mcnie4q2562";
@@ -58042,7 +58042,7 @@ pub mod mcnie4q2562 {
     }
 }
 
-/// `mcs-phs` (pwhash, tier unverified).
+/// `mcs-phs` (pwhash, tier research).
 pub mod mcs_phs {
     /// Registry id.
     pub const ID: &str = "mcs-phs";
@@ -58092,7 +58092,7 @@ pub mod mcs_phs {
     }
 }
 
-/// `mcssha3-224-sha3r1` (hash, tier unverified).
+/// `mcssha3-224-sha3r1` (hash, tier research).
 pub mod mcssha3_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "mcssha3-224-sha3r1";
@@ -58107,7 +58107,7 @@ pub mod mcssha3_224_sha3r1 {
     }
 }
 
-/// `mcssha3-256-sha3r1` (hash, tier unverified).
+/// `mcssha3-256-sha3r1` (hash, tier research).
 pub mod mcssha3_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "mcssha3-256-sha3r1";
@@ -58122,7 +58122,7 @@ pub mod mcssha3_256_sha3r1 {
     }
 }
 
-/// `mcssha3-384-sha3r1` (hash, tier unverified).
+/// `mcssha3-384-sha3r1` (hash, tier research).
 pub mod mcssha3_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "mcssha3-384-sha3r1";
@@ -58137,7 +58137,7 @@ pub mod mcssha3_384_sha3r1 {
     }
 }
 
-/// `mcssha3-512-sha3r1` (hash, tier unverified).
+/// `mcssha3-512-sha3r1` (hash, tier research).
 pub mod mcssha3_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "mcssha3-512-sha3r1";
@@ -58152,7 +58152,7 @@ pub mod mcssha3_512_sha3r1 {
     }
 }
 
-/// `mcssha4` (hash, tier unverified).
+/// `mcssha4` (hash, tier research).
 pub mod mcssha4 {
     /// Registry id.
     pub const ID: &str = "mcssha4";
@@ -58167,7 +58167,7 @@ pub mod mcssha4 {
     }
 }
 
-/// `mcssha5` (hash, tier unverified).
+/// `mcssha5` (hash, tier research).
 pub mod mcssha5 {
     /// Registry id.
     pub const ID: &str = "mcssha5";
@@ -58182,7 +58182,7 @@ pub mod mcssha5 {
     }
 }
 
-/// `mcssha6` (hash, tier unverified).
+/// `mcssha6` (hash, tier research).
 pub mod mcssha6 {
     /// Registry id.
     pub const ID: &str = "mcssha6";
@@ -58292,7 +58292,7 @@ pub mod md5crypt {
     }
 }
 
-/// `md6` (hash, tier unverified).
+/// `md6` (hash, tier research).
 pub mod md6 {
     /// Registry id.
     pub const ID: &str = "md6";
@@ -58307,7 +58307,7 @@ pub mod md6 {
     }
 }
 
-/// `md6-224-sha3r1` (hash, tier unverified).
+/// `md6-224-sha3r1` (hash, tier research).
 pub mod md6_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "md6-224-sha3r1";
@@ -58322,7 +58322,7 @@ pub mod md6_224_sha3r1 {
     }
 }
 
-/// `md6-256-sha3r1` (hash, tier unverified).
+/// `md6-256-sha3r1` (hash, tier research).
 pub mod md6_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "md6-256-sha3r1";
@@ -58337,7 +58337,7 @@ pub mod md6_256_sha3r1 {
     }
 }
 
-/// `md6-384-sha3r1` (hash, tier unverified).
+/// `md6-384-sha3r1` (hash, tier research).
 pub mod md6_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "md6-384-sha3r1";
@@ -58352,7 +58352,7 @@ pub mod md6_384_sha3r1 {
     }
 }
 
-/// `md6-512-sha3r1` (hash, tier unverified).
+/// `md6-512-sha3r1` (hash, tier research).
 pub mod md6_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "md6-512-sha3r1";
@@ -58367,7 +58367,7 @@ pub mod md6_512_sha3r1 {
     }
 }
 
-/// `md6d224` (hash, tier unverified).
+/// `md6d224` (hash, tier research).
 pub mod md6d224 {
     /// Registry id.
     pub const ID: &str = "md6d224";
@@ -58382,7 +58382,7 @@ pub mod md6d224 {
     }
 }
 
-/// `md6d256` (hash, tier unverified).
+/// `md6d256` (hash, tier research).
 pub mod md6d256 {
     /// Registry id.
     pub const ID: &str = "md6d256";
@@ -58397,7 +58397,7 @@ pub mod md6d256 {
     }
 }
 
-/// `md6d384` (hash, tier unverified).
+/// `md6d384` (hash, tier research).
 pub mod md6d384 {
     /// Registry id.
     pub const ID: &str = "md6d384";
@@ -58412,7 +58412,7 @@ pub mod md6d384 {
     }
 }
 
-/// `md6d512` (hash, tier unverified).
+/// `md6d512` (hash, tier research).
 pub mod md6d512 {
     /// Registry id.
     pub const ID: &str = "md6d512";
@@ -58442,7 +58442,7 @@ pub mod mdc_2 {
     }
 }
 
-/// `meds13220-r1` (sign, tier unverified).
+/// `meds13220-r1` (sign, tier research).
 pub mod meds13220_r1 {
     /// Registry id.
     pub const ID: &str = "meds13220-r1";
@@ -58473,7 +58473,7 @@ pub mod meds13220_r1 {
     }
 }
 
-/// `meds134180-r1` (sign, tier unverified).
+/// `meds134180-r1` (sign, tier research).
 pub mod meds134180_r1 {
     /// Registry id.
     pub const ID: &str = "meds134180-r1";
@@ -58504,7 +58504,7 @@ pub mod meds134180_r1 {
     }
 }
 
-/// `meds167717-r1` (sign, tier unverified).
+/// `meds167717-r1` (sign, tier research).
 pub mod meds167717_r1 {
     /// Registry id.
     pub const ID: &str = "meds167717-r1";
@@ -58535,7 +58535,7 @@ pub mod meds167717_r1 {
     }
 }
 
-/// `meds41711-r1` (sign, tier unverified).
+/// `meds41711-r1` (sign, tier research).
 pub mod meds41711_r1 {
     /// Registry id.
     pub const ID: &str = "meds41711-r1";
@@ -58566,7 +58566,7 @@ pub mod meds41711_r1 {
     }
 }
 
-/// `meds55604-r1` (sign, tier unverified).
+/// `meds55604-r1` (sign, tier research).
 pub mod meds55604_r1 {
     /// Registry id.
     pub const ID: &str = "meds55604-r1";
@@ -58597,7 +58597,7 @@ pub mod meds55604_r1 {
     }
 }
 
-/// `meds9923-r1` (sign, tier unverified).
+/// `meds9923-r1` (sign, tier research).
 pub mod meds9923_r1 {
     /// Registry id.
     pub const ID: &str = "meds9923-r1";
@@ -58628,7 +58628,7 @@ pub mod meds9923_r1 {
     }
 }
 
-/// `mercy-6` (blockmode, tier unverified).
+/// `mercy-6` (blockmode, tier research).
 pub mod mercy_6 {
     /// Registry id.
     pub const ID: &str = "mercy-6";
@@ -58667,7 +58667,7 @@ pub mod mercy_6 {
     }
 }
 
-/// `mersenne-756839` (kem, tier unverified).
+/// `mersenne-756839` (kem, tier research).
 pub mod mersenne_756839 {
     /// Registry id.
     pub const ID: &str = "mersenne-756839";
@@ -58708,7 +58708,7 @@ pub mod mersenne_756839 {
     }
 }
 
-/// `meshhash-224-sha3r1` (hash, tier unverified).
+/// `meshhash-224-sha3r1` (hash, tier research).
 pub mod meshhash_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "meshhash-224-sha3r1";
@@ -58723,7 +58723,7 @@ pub mod meshhash_224_sha3r1 {
     }
 }
 
-/// `meshhash-256-sha3r1` (hash, tier unverified).
+/// `meshhash-256-sha3r1` (hash, tier research).
 pub mod meshhash_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "meshhash-256-sha3r1";
@@ -58738,7 +58738,7 @@ pub mod meshhash_256_sha3r1 {
     }
 }
 
-/// `meshhash-384-sha3r1` (hash, tier unverified).
+/// `meshhash-384-sha3r1` (hash, tier research).
 pub mod meshhash_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "meshhash-384-sha3r1";
@@ -58753,7 +58753,7 @@ pub mod meshhash_384_sha3r1 {
     }
 }
 
-/// `meshhash-512-sha3r1` (hash, tier unverified).
+/// `meshhash-512-sha3r1` (hash, tier research).
 pub mod meshhash_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "meshhash-512-sha3r1";
@@ -58768,7 +58768,7 @@ pub mod meshhash_512_sha3r1 {
     }
 }
 
-/// `metrohash` (checksum, tier unverified).
+/// `metrohash` (checksum, tier candidate).
 pub mod metrohash {
     /// Registry id.
     pub const ID: &str = "metrohash";
@@ -58783,7 +58783,7 @@ pub mod metrohash {
     }
 }
 
-/// `mgm-kuznyechik` (aead, tier unverified).
+/// `mgm-kuznyechik` (aead, tier candidate).
 pub mod mgm_kuznyechik {
     /// Registry id.
     pub const ID: &str = "mgm-kuznyechik";
@@ -58840,7 +58840,7 @@ pub mod mgm_kuznyechik {
     }
 }
 
-/// `mgm-magma` (aead, tier unverified).
+/// `mgm-magma` (aead, tier candidate).
 pub mod mgm_magma {
     /// Registry id.
     pub const ID: &str = "mgm-magma";
@@ -58897,7 +58897,7 @@ pub mod mgm_magma {
     }
 }
 
-/// `mgrostl256` (hash, tier unverified).
+/// `mgrostl256` (hash, tier research).
 pub mod mgrostl256 {
     /// Registry id.
     pub const ID: &str = "mgrostl256";
@@ -58947,7 +58947,7 @@ pub mod michael_mic {
     }
 }
 
-/// `mickey-128-v2` (streamcipher, tier unverified).
+/// `mickey-128-v2` (streamcipher, tier research).
 pub mod mickey_128_v2 {
     /// Registry id.
     pub const ID: &str = "mickey-128-v2";
@@ -58971,7 +58971,7 @@ pub mod mickey_128_v2 {
     }
 }
 
-/// `mickey-v2-80` (streamcipher, tier unverified).
+/// `mickey-v2-80` (streamcipher, tier research).
 pub mod mickey_v2_80 {
     /// Registry id.
     pub const ID: &str = "mickey-v2-80";
@@ -58995,7 +58995,7 @@ pub mod mickey_v2_80 {
     }
 }
 
-/// `milenage` (kdf, tier unverified).
+/// `milenage` (kdf, tier candidate).
 #[cfg(feature = "copyleft")]
 pub mod milenage {
     /// Registry id.
@@ -59022,7 +59022,7 @@ pub mod milenage {
     }
 }
 
-/// `minalpher` (aead, tier unverified).
+/// `minalpher` (aead, tier research).
 pub mod minalpher {
     /// Registry id.
     pub const ID: &str = "minalpher";
@@ -59079,7 +59079,7 @@ pub mod minalpher {
     }
 }
 
-/// `minalpherv11` (aead, tier unverified).
+/// `minalpherv11` (aead, tier research).
 pub mod minalpherv11 {
     /// Registry id.
     pub const ID: &str = "minalpherv11";
@@ -59136,7 +59136,7 @@ pub mod minalpherv11 {
     }
 }
 
-/// `mir-1` (streamcipher, tier unverified).
+/// `mir-1` (streamcipher, tier broken).
 pub mod mir_1 {
     /// Registry id.
     pub const ID: &str = "mir-1";
@@ -59160,7 +59160,7 @@ pub mod mir_1 {
     }
 }
 
-/// `mira-128f` (sign, tier unverified).
+/// `mira-128f` (sign, tier research).
 pub mod mira_128f {
     /// Registry id.
     pub const ID: &str = "mira-128f";
@@ -59191,7 +59191,7 @@ pub mod mira_128f {
     }
 }
 
-/// `mira-128s` (sign, tier unverified).
+/// `mira-128s` (sign, tier research).
 pub mod mira_128s {
     /// Registry id.
     pub const ID: &str = "mira-128s";
@@ -59222,7 +59222,7 @@ pub mod mira_128s {
     }
 }
 
-/// `mira-192f` (sign, tier unverified).
+/// `mira-192f` (sign, tier research).
 pub mod mira_192f {
     /// Registry id.
     pub const ID: &str = "mira-192f";
@@ -59253,7 +59253,7 @@ pub mod mira_192f {
     }
 }
 
-/// `mira-192s` (sign, tier unverified).
+/// `mira-192s` (sign, tier research).
 pub mod mira_192s {
     /// Registry id.
     pub const ID: &str = "mira-192s";
@@ -59284,7 +59284,7 @@ pub mod mira_192s {
     }
 }
 
-/// `mira-256f` (sign, tier unverified).
+/// `mira-256f` (sign, tier research).
 pub mod mira_256f {
     /// Registry id.
     pub const ID: &str = "mira-256f";
@@ -59315,7 +59315,7 @@ pub mod mira_256f {
     }
 }
 
-/// `mira-256s` (sign, tier unverified).
+/// `mira-256s` (sign, tier research).
 pub mod mira_256s {
     /// Registry id.
     pub const ID: &str = "mira-256s";
@@ -59346,7 +59346,7 @@ pub mod mira_256s {
     }
 }
 
-/// `mirath-tcith-1a-fast-r2` (sign, tier unverified).
+/// `mirath-tcith-1a-fast-r2` (sign, tier research).
 pub mod mirath_tcith_1a_fast_r2 {
     /// Registry id.
     pub const ID: &str = "mirath-tcith-1a-fast-r2";
@@ -59377,7 +59377,7 @@ pub mod mirath_tcith_1a_fast_r2 {
     }
 }
 
-/// `mirath-tcith-1a-short-r2` (sign, tier unverified).
+/// `mirath-tcith-1a-short-r2` (sign, tier research).
 pub mod mirath_tcith_1a_short_r2 {
     /// Registry id.
     pub const ID: &str = "mirath-tcith-1a-short-r2";
@@ -59408,7 +59408,7 @@ pub mod mirath_tcith_1a_short_r2 {
     }
 }
 
-/// `mirath-tcith-1b-fast-r2` (sign, tier unverified).
+/// `mirath-tcith-1b-fast-r2` (sign, tier research).
 pub mod mirath_tcith_1b_fast_r2 {
     /// Registry id.
     pub const ID: &str = "mirath-tcith-1b-fast-r2";
@@ -59439,7 +59439,7 @@ pub mod mirath_tcith_1b_fast_r2 {
     }
 }
 
-/// `mirath-tcith-1b-short-r2` (sign, tier unverified).
+/// `mirath-tcith-1b-short-r2` (sign, tier research).
 pub mod mirath_tcith_1b_short_r2 {
     /// Registry id.
     pub const ID: &str = "mirath-tcith-1b-short-r2";
@@ -59470,7 +59470,7 @@ pub mod mirath_tcith_1b_short_r2 {
     }
 }
 
-/// `mirath-tcith-3a-fast-r2` (sign, tier unverified).
+/// `mirath-tcith-3a-fast-r2` (sign, tier research).
 pub mod mirath_tcith_3a_fast_r2 {
     /// Registry id.
     pub const ID: &str = "mirath-tcith-3a-fast-r2";
@@ -59501,7 +59501,7 @@ pub mod mirath_tcith_3a_fast_r2 {
     }
 }
 
-/// `mirath-tcith-3a-short-r2` (sign, tier unverified).
+/// `mirath-tcith-3a-short-r2` (sign, tier research).
 pub mod mirath_tcith_3a_short_r2 {
     /// Registry id.
     pub const ID: &str = "mirath-tcith-3a-short-r2";
@@ -59532,7 +59532,7 @@ pub mod mirath_tcith_3a_short_r2 {
     }
 }
 
-/// `mirath-tcith-3b-fast-r2` (sign, tier unverified).
+/// `mirath-tcith-3b-fast-r2` (sign, tier research).
 pub mod mirath_tcith_3b_fast_r2 {
     /// Registry id.
     pub const ID: &str = "mirath-tcith-3b-fast-r2";
@@ -59563,7 +59563,7 @@ pub mod mirath_tcith_3b_fast_r2 {
     }
 }
 
-/// `mirath-tcith-3b-short-r2` (sign, tier unverified).
+/// `mirath-tcith-3b-short-r2` (sign, tier research).
 pub mod mirath_tcith_3b_short_r2 {
     /// Registry id.
     pub const ID: &str = "mirath-tcith-3b-short-r2";
@@ -59594,7 +59594,7 @@ pub mod mirath_tcith_3b_short_r2 {
     }
 }
 
-/// `mirath-tcith-5a-fast-r2` (sign, tier unverified).
+/// `mirath-tcith-5a-fast-r2` (sign, tier research).
 pub mod mirath_tcith_5a_fast_r2 {
     /// Registry id.
     pub const ID: &str = "mirath-tcith-5a-fast-r2";
@@ -59625,7 +59625,7 @@ pub mod mirath_tcith_5a_fast_r2 {
     }
 }
 
-/// `mirath-tcith-5a-short-r2` (sign, tier unverified).
+/// `mirath-tcith-5a-short-r2` (sign, tier research).
 pub mod mirath_tcith_5a_short_r2 {
     /// Registry id.
     pub const ID: &str = "mirath-tcith-5a-short-r2";
@@ -59656,7 +59656,7 @@ pub mod mirath_tcith_5a_short_r2 {
     }
 }
 
-/// `mirath-tcith-5b-fast-r2` (sign, tier unverified).
+/// `mirath-tcith-5b-fast-r2` (sign, tier research).
 pub mod mirath_tcith_5b_fast_r2 {
     /// Registry id.
     pub const ID: &str = "mirath-tcith-5b-fast-r2";
@@ -59687,7 +59687,7 @@ pub mod mirath_tcith_5b_fast_r2 {
     }
 }
 
-/// `mirath-tcith-5b-short-r2` (sign, tier unverified).
+/// `mirath-tcith-5b-short-r2` (sign, tier research).
 pub mod mirath_tcith_5b_short_r2 {
     /// Registry id.
     pub const ID: &str = "mirath-tcith-5b-short-r2";
@@ -59718,7 +59718,7 @@ pub mod mirath_tcith_5b_short_r2 {
     }
 }
 
-/// `mirith-hypercube-ia-fast` (sign, tier unverified).
+/// `mirith-hypercube-ia-fast` (sign, tier research).
 pub mod mirith_hypercube_ia_fast {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-ia-fast";
@@ -59749,7 +59749,7 @@ pub mod mirith_hypercube_ia_fast {
     }
 }
 
-/// `mirith-hypercube-ia-short` (sign, tier unverified).
+/// `mirith-hypercube-ia-short` (sign, tier research).
 pub mod mirith_hypercube_ia_short {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-ia-short";
@@ -59780,7 +59780,7 @@ pub mod mirith_hypercube_ia_short {
     }
 }
 
-/// `mirith-hypercube-ia-shorter` (sign, tier unverified).
+/// `mirith-hypercube-ia-shorter` (sign, tier research).
 pub mod mirith_hypercube_ia_shorter {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-ia-shorter";
@@ -59811,7 +59811,7 @@ pub mod mirith_hypercube_ia_shorter {
     }
 }
 
-/// `mirith-hypercube-ib-fast` (sign, tier unverified).
+/// `mirith-hypercube-ib-fast` (sign, tier research).
 pub mod mirith_hypercube_ib_fast {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-ib-fast";
@@ -59842,7 +59842,7 @@ pub mod mirith_hypercube_ib_fast {
     }
 }
 
-/// `mirith-hypercube-ib-short` (sign, tier unverified).
+/// `mirith-hypercube-ib-short` (sign, tier research).
 pub mod mirith_hypercube_ib_short {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-ib-short";
@@ -59873,7 +59873,7 @@ pub mod mirith_hypercube_ib_short {
     }
 }
 
-/// `mirith-hypercube-ib-shorter` (sign, tier unverified).
+/// `mirith-hypercube-ib-shorter` (sign, tier research).
 pub mod mirith_hypercube_ib_shorter {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-ib-shorter";
@@ -59904,7 +59904,7 @@ pub mod mirith_hypercube_ib_shorter {
     }
 }
 
-/// `mirith-hypercube-iiia-fast` (sign, tier unverified).
+/// `mirith-hypercube-iiia-fast` (sign, tier research).
 pub mod mirith_hypercube_iiia_fast {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-iiia-fast";
@@ -59935,7 +59935,7 @@ pub mod mirith_hypercube_iiia_fast {
     }
 }
 
-/// `mirith-hypercube-iiia-short` (sign, tier unverified).
+/// `mirith-hypercube-iiia-short` (sign, tier research).
 pub mod mirith_hypercube_iiia_short {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-iiia-short";
@@ -59966,7 +59966,7 @@ pub mod mirith_hypercube_iiia_short {
     }
 }
 
-/// `mirith-hypercube-iiia-shorter` (sign, tier unverified).
+/// `mirith-hypercube-iiia-shorter` (sign, tier research).
 pub mod mirith_hypercube_iiia_shorter {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-iiia-shorter";
@@ -59997,7 +59997,7 @@ pub mod mirith_hypercube_iiia_shorter {
     }
 }
 
-/// `mirith-hypercube-iiib-fast` (sign, tier unverified).
+/// `mirith-hypercube-iiib-fast` (sign, tier research).
 pub mod mirith_hypercube_iiib_fast {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-iiib-fast";
@@ -60028,7 +60028,7 @@ pub mod mirith_hypercube_iiib_fast {
     }
 }
 
-/// `mirith-hypercube-iiib-short` (sign, tier unverified).
+/// `mirith-hypercube-iiib-short` (sign, tier research).
 pub mod mirith_hypercube_iiib_short {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-iiib-short";
@@ -60059,7 +60059,7 @@ pub mod mirith_hypercube_iiib_short {
     }
 }
 
-/// `mirith-hypercube-iiib-shorter` (sign, tier unverified).
+/// `mirith-hypercube-iiib-shorter` (sign, tier research).
 pub mod mirith_hypercube_iiib_shorter {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-iiib-shorter";
@@ -60090,7 +60090,7 @@ pub mod mirith_hypercube_iiib_shorter {
     }
 }
 
-/// `mirith-hypercube-va-fast` (sign, tier unverified).
+/// `mirith-hypercube-va-fast` (sign, tier research).
 pub mod mirith_hypercube_va_fast {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-va-fast";
@@ -60121,7 +60121,7 @@ pub mod mirith_hypercube_va_fast {
     }
 }
 
-/// `mirith-hypercube-va-short` (sign, tier unverified).
+/// `mirith-hypercube-va-short` (sign, tier research).
 pub mod mirith_hypercube_va_short {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-va-short";
@@ -60152,7 +60152,7 @@ pub mod mirith_hypercube_va_short {
     }
 }
 
-/// `mirith-hypercube-va-shorter` (sign, tier unverified).
+/// `mirith-hypercube-va-shorter` (sign, tier research).
 pub mod mirith_hypercube_va_shorter {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-va-shorter";
@@ -60183,7 +60183,7 @@ pub mod mirith_hypercube_va_shorter {
     }
 }
 
-/// `mirith-hypercube-vb-fast` (sign, tier unverified).
+/// `mirith-hypercube-vb-fast` (sign, tier research).
 pub mod mirith_hypercube_vb_fast {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-vb-fast";
@@ -60214,7 +60214,7 @@ pub mod mirith_hypercube_vb_fast {
     }
 }
 
-/// `mirith-hypercube-vb-short` (sign, tier unverified).
+/// `mirith-hypercube-vb-short` (sign, tier research).
 pub mod mirith_hypercube_vb_short {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-vb-short";
@@ -60245,7 +60245,7 @@ pub mod mirith_hypercube_vb_short {
     }
 }
 
-/// `mirith-hypercube-vb-shorter` (sign, tier unverified).
+/// `mirith-hypercube-vb-shorter` (sign, tier research).
 pub mod mirith_hypercube_vb_shorter {
     /// Registry id.
     pub const ID: &str = "mirith-hypercube-vb-shorter";
@@ -60276,7 +60276,7 @@ pub mod mirith_hypercube_vb_shorter {
     }
 }
 
-/// `mirith-ia-fast` (sign, tier unverified).
+/// `mirith-ia-fast` (sign, tier research).
 pub mod mirith_ia_fast {
     /// Registry id.
     pub const ID: &str = "mirith-ia-fast";
@@ -60307,7 +60307,7 @@ pub mod mirith_ia_fast {
     }
 }
 
-/// `mirith-ia-short` (sign, tier unverified).
+/// `mirith-ia-short` (sign, tier research).
 pub mod mirith_ia_short {
     /// Registry id.
     pub const ID: &str = "mirith-ia-short";
@@ -60338,7 +60338,7 @@ pub mod mirith_ia_short {
     }
 }
 
-/// `mirith-ib-fast` (sign, tier unverified).
+/// `mirith-ib-fast` (sign, tier research).
 pub mod mirith_ib_fast {
     /// Registry id.
     pub const ID: &str = "mirith-ib-fast";
@@ -60369,7 +60369,7 @@ pub mod mirith_ib_fast {
     }
 }
 
-/// `mirith-ib-short` (sign, tier unverified).
+/// `mirith-ib-short` (sign, tier research).
 pub mod mirith_ib_short {
     /// Registry id.
     pub const ID: &str = "mirith-ib-short";
@@ -60400,7 +60400,7 @@ pub mod mirith_ib_short {
     }
 }
 
-/// `mirith-iiia-fast` (sign, tier unverified).
+/// `mirith-iiia-fast` (sign, tier research).
 pub mod mirith_iiia_fast {
     /// Registry id.
     pub const ID: &str = "mirith-iiia-fast";
@@ -60431,7 +60431,7 @@ pub mod mirith_iiia_fast {
     }
 }
 
-/// `mirith-iiia-short` (sign, tier unverified).
+/// `mirith-iiia-short` (sign, tier research).
 pub mod mirith_iiia_short {
     /// Registry id.
     pub const ID: &str = "mirith-iiia-short";
@@ -60462,7 +60462,7 @@ pub mod mirith_iiia_short {
     }
 }
 
-/// `mirith-iiib-fast` (sign, tier unverified).
+/// `mirith-iiib-fast` (sign, tier research).
 pub mod mirith_iiib_fast {
     /// Registry id.
     pub const ID: &str = "mirith-iiib-fast";
@@ -60493,7 +60493,7 @@ pub mod mirith_iiib_fast {
     }
 }
 
-/// `mirith-iiib-short` (sign, tier unverified).
+/// `mirith-iiib-short` (sign, tier research).
 pub mod mirith_iiib_short {
     /// Registry id.
     pub const ID: &str = "mirith-iiib-short";
@@ -60524,7 +60524,7 @@ pub mod mirith_iiib_short {
     }
 }
 
-/// `mirith-va-fast` (sign, tier unverified).
+/// `mirith-va-fast` (sign, tier research).
 pub mod mirith_va_fast {
     /// Registry id.
     pub const ID: &str = "mirith-va-fast";
@@ -60555,7 +60555,7 @@ pub mod mirith_va_fast {
     }
 }
 
-/// `mirith-va-short` (sign, tier unverified).
+/// `mirith-va-short` (sign, tier research).
 pub mod mirith_va_short {
     /// Registry id.
     pub const ID: &str = "mirith-va-short";
@@ -60586,7 +60586,7 @@ pub mod mirith_va_short {
     }
 }
 
-/// `mirith-vb-fast` (sign, tier unverified).
+/// `mirith-vb-fast` (sign, tier research).
 pub mod mirith_vb_fast {
     /// Registry id.
     pub const ID: &str = "mirith-vb-fast";
@@ -60617,7 +60617,7 @@ pub mod mirith_vb_fast {
     }
 }
 
-/// `mirith-vb-short` (sign, tier unverified).
+/// `mirith-vb-short` (sign, tier research).
 pub mod mirith_vb_short {
     /// Registry id.
     pub const ID: &str = "mirith-vb-short";
@@ -60683,7 +60683,7 @@ pub mod misty1 {
     }
 }
 
-/// `mixfeed` (aead, tier unverified).
+/// `mixfeed` (aead, tier research).
 pub mod mixfeed {
     /// Registry id.
     pub const ID: &str = "mixfeed";
@@ -61172,7 +61172,7 @@ pub mod ml_kem_768_libcrux {
     }
 }
 
-/// `mmb` (blockcipher, tier unverified).
+/// `mmb` (blockcipher, tier research).
 pub mod mmb {
     /// Registry id.
     pub const ID: &str = "mmb";
@@ -61207,7 +61207,7 @@ pub mod mmb {
     }
 }
 
-/// `morus` (aead, tier unverified).
+/// `morus` (aead, tier research).
 pub mod morus {
     /// Registry id.
     pub const ID: &str = "morus";
@@ -61264,7 +61264,7 @@ pub mod morus {
     }
 }
 
-/// `morus1280128v1` (aead, tier unverified).
+/// `morus1280128v1` (aead, tier research).
 pub mod morus1280128v1 {
     /// Registry id.
     pub const ID: &str = "morus1280128v1";
@@ -61321,7 +61321,7 @@ pub mod morus1280128v1 {
     }
 }
 
-/// `morus1280128v2` (aead, tier unverified).
+/// `morus1280128v2` (aead, tier research).
 pub mod morus1280128v2 {
     /// Registry id.
     pub const ID: &str = "morus1280128v2";
@@ -61378,7 +61378,7 @@ pub mod morus1280128v2 {
     }
 }
 
-/// `morus1280256v1` (aead, tier unverified).
+/// `morus1280256v1` (aead, tier research).
 pub mod morus1280256v1 {
     /// Registry id.
     pub const ID: &str = "morus1280256v1";
@@ -61435,7 +61435,7 @@ pub mod morus1280256v1 {
     }
 }
 
-/// `morus1280256v2` (aead, tier unverified).
+/// `morus1280256v2` (aead, tier research).
 pub mod morus1280256v2 {
     /// Registry id.
     pub const ID: &str = "morus1280256v2";
@@ -61492,7 +61492,7 @@ pub mod morus1280256v2 {
     }
 }
 
-/// `morus640128v2` (aead, tier unverified).
+/// `morus640128v2` (aead, tier research).
 pub mod morus640128v2 {
     /// Registry id.
     pub const ID: &str = "morus640128v2";
@@ -61549,7 +61549,7 @@ pub mod morus640128v2 {
     }
 }
 
-/// `mqdss-48-r2` (sign, tier unverified).
+/// `mqdss-48-r2` (sign, tier research).
 pub mod mqdss_48_r2 {
     /// Registry id.
     pub const ID: &str = "mqdss-48-r2";
@@ -61580,7 +61580,7 @@ pub mod mqdss_48_r2 {
     }
 }
 
-/// `mqdss-64-r2` (sign, tier unverified).
+/// `mqdss-64-r2` (sign, tier research).
 pub mod mqdss_64_r2 {
     /// Registry id.
     pub const ID: &str = "mqdss-64-r2";
@@ -61611,7 +61611,7 @@ pub mod mqdss_64_r2 {
     }
 }
 
-/// `mqdss48` (sign, tier unverified).
+/// `mqdss48` (sign, tier research).
 pub mod mqdss48 {
     /// Registry id.
     pub const ID: &str = "mqdss48";
@@ -61642,7 +61642,7 @@ pub mod mqdss48 {
     }
 }
 
-/// `mqdss64` (sign, tier unverified).
+/// `mqdss64` (sign, tier research).
 pub mod mqdss64 {
     /// Registry id.
     pub const ID: &str = "mqdss64";
@@ -61673,7 +61673,7 @@ pub mod mqdss64 {
     }
 }
 
-/// `mqom2-cat1-gf2-fast-r3-r2` (sign, tier unverified).
+/// `mqom2-cat1-gf2-fast-r3-r2` (sign, tier research).
 pub mod mqom2_cat1_gf2_fast_r3_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat1-gf2-fast-r3-r2";
@@ -61704,7 +61704,7 @@ pub mod mqom2_cat1_gf2_fast_r3_r2 {
     }
 }
 
-/// `mqom2-cat1-gf2-fast-r5-r2` (sign, tier unverified).
+/// `mqom2-cat1-gf2-fast-r5-r2` (sign, tier research).
 pub mod mqom2_cat1_gf2_fast_r5_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat1-gf2-fast-r5-r2";
@@ -61735,7 +61735,7 @@ pub mod mqom2_cat1_gf2_fast_r5_r2 {
     }
 }
 
-/// `mqom2-cat1-gf2-short-r3-r2` (sign, tier unverified).
+/// `mqom2-cat1-gf2-short-r3-r2` (sign, tier research).
 pub mod mqom2_cat1_gf2_short_r3_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat1-gf2-short-r3-r2";
@@ -61766,7 +61766,7 @@ pub mod mqom2_cat1_gf2_short_r3_r2 {
     }
 }
 
-/// `mqom2-cat1-gf2-short-r5-r2` (sign, tier unverified).
+/// `mqom2-cat1-gf2-short-r5-r2` (sign, tier research).
 pub mod mqom2_cat1_gf2_short_r5_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat1-gf2-short-r5-r2";
@@ -61797,7 +61797,7 @@ pub mod mqom2_cat1_gf2_short_r5_r2 {
     }
 }
 
-/// `mqom2-cat1-gf256-fast-r3-r2` (sign, tier unverified).
+/// `mqom2-cat1-gf256-fast-r3-r2` (sign, tier research).
 pub mod mqom2_cat1_gf256_fast_r3_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat1-gf256-fast-r3-r2";
@@ -61828,7 +61828,7 @@ pub mod mqom2_cat1_gf256_fast_r3_r2 {
     }
 }
 
-/// `mqom2-cat1-gf256-fast-r5-r2` (sign, tier unverified).
+/// `mqom2-cat1-gf256-fast-r5-r2` (sign, tier research).
 pub mod mqom2_cat1_gf256_fast_r5_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat1-gf256-fast-r5-r2";
@@ -61859,7 +61859,7 @@ pub mod mqom2_cat1_gf256_fast_r5_r2 {
     }
 }
 
-/// `mqom2-cat1-gf256-short-r3-r2` (sign, tier unverified).
+/// `mqom2-cat1-gf256-short-r3-r2` (sign, tier research).
 pub mod mqom2_cat1_gf256_short_r3_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat1-gf256-short-r3-r2";
@@ -61890,7 +61890,7 @@ pub mod mqom2_cat1_gf256_short_r3_r2 {
     }
 }
 
-/// `mqom2-cat1-gf256-short-r5-r2` (sign, tier unverified).
+/// `mqom2-cat1-gf256-short-r5-r2` (sign, tier research).
 pub mod mqom2_cat1_gf256_short_r5_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat1-gf256-short-r5-r2";
@@ -61921,7 +61921,7 @@ pub mod mqom2_cat1_gf256_short_r5_r2 {
     }
 }
 
-/// `mqom2-cat3-gf2-fast-r3-r2` (sign, tier unverified).
+/// `mqom2-cat3-gf2-fast-r3-r2` (sign, tier research).
 pub mod mqom2_cat3_gf2_fast_r3_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat3-gf2-fast-r3-r2";
@@ -61952,7 +61952,7 @@ pub mod mqom2_cat3_gf2_fast_r3_r2 {
     }
 }
 
-/// `mqom2-cat3-gf2-fast-r5-r2` (sign, tier unverified).
+/// `mqom2-cat3-gf2-fast-r5-r2` (sign, tier research).
 pub mod mqom2_cat3_gf2_fast_r5_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat3-gf2-fast-r5-r2";
@@ -61983,7 +61983,7 @@ pub mod mqom2_cat3_gf2_fast_r5_r2 {
     }
 }
 
-/// `mqom2-cat3-gf2-short-r3-r2` (sign, tier unverified).
+/// `mqom2-cat3-gf2-short-r3-r2` (sign, tier research).
 pub mod mqom2_cat3_gf2_short_r3_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat3-gf2-short-r3-r2";
@@ -62014,7 +62014,7 @@ pub mod mqom2_cat3_gf2_short_r3_r2 {
     }
 }
 
-/// `mqom2-cat3-gf2-short-r5-r2` (sign, tier unverified).
+/// `mqom2-cat3-gf2-short-r5-r2` (sign, tier research).
 pub mod mqom2_cat3_gf2_short_r5_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat3-gf2-short-r5-r2";
@@ -62045,7 +62045,7 @@ pub mod mqom2_cat3_gf2_short_r5_r2 {
     }
 }
 
-/// `mqom2-cat3-gf256-fast-r3-r2` (sign, tier unverified).
+/// `mqom2-cat3-gf256-fast-r3-r2` (sign, tier research).
 pub mod mqom2_cat3_gf256_fast_r3_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat3-gf256-fast-r3-r2";
@@ -62076,7 +62076,7 @@ pub mod mqom2_cat3_gf256_fast_r3_r2 {
     }
 }
 
-/// `mqom2-cat3-gf256-fast-r5-r2` (sign, tier unverified).
+/// `mqom2-cat3-gf256-fast-r5-r2` (sign, tier research).
 pub mod mqom2_cat3_gf256_fast_r5_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat3-gf256-fast-r5-r2";
@@ -62107,7 +62107,7 @@ pub mod mqom2_cat3_gf256_fast_r5_r2 {
     }
 }
 
-/// `mqom2-cat3-gf256-short-r3-r2` (sign, tier unverified).
+/// `mqom2-cat3-gf256-short-r3-r2` (sign, tier research).
 pub mod mqom2_cat3_gf256_short_r3_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat3-gf256-short-r3-r2";
@@ -62138,7 +62138,7 @@ pub mod mqom2_cat3_gf256_short_r3_r2 {
     }
 }
 
-/// `mqom2-cat3-gf256-short-r5-r2` (sign, tier unverified).
+/// `mqom2-cat3-gf256-short-r5-r2` (sign, tier research).
 pub mod mqom2_cat3_gf256_short_r5_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat3-gf256-short-r5-r2";
@@ -62169,7 +62169,7 @@ pub mod mqom2_cat3_gf256_short_r5_r2 {
     }
 }
 
-/// `mqom2-cat5-gf2-fast-r3-r2` (sign, tier unverified).
+/// `mqom2-cat5-gf2-fast-r3-r2` (sign, tier research).
 pub mod mqom2_cat5_gf2_fast_r3_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat5-gf2-fast-r3-r2";
@@ -62200,7 +62200,7 @@ pub mod mqom2_cat5_gf2_fast_r3_r2 {
     }
 }
 
-/// `mqom2-cat5-gf2-fast-r5-r2` (sign, tier unverified).
+/// `mqom2-cat5-gf2-fast-r5-r2` (sign, tier research).
 pub mod mqom2_cat5_gf2_fast_r5_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat5-gf2-fast-r5-r2";
@@ -62231,7 +62231,7 @@ pub mod mqom2_cat5_gf2_fast_r5_r2 {
     }
 }
 
-/// `mqom2-cat5-gf2-short-r3-r2` (sign, tier unverified).
+/// `mqom2-cat5-gf2-short-r3-r2` (sign, tier research).
 pub mod mqom2_cat5_gf2_short_r3_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat5-gf2-short-r3-r2";
@@ -62262,7 +62262,7 @@ pub mod mqom2_cat5_gf2_short_r3_r2 {
     }
 }
 
-/// `mqom2-cat5-gf2-short-r5-r2` (sign, tier unverified).
+/// `mqom2-cat5-gf2-short-r5-r2` (sign, tier research).
 pub mod mqom2_cat5_gf2_short_r5_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat5-gf2-short-r5-r2";
@@ -62293,7 +62293,7 @@ pub mod mqom2_cat5_gf2_short_r5_r2 {
     }
 }
 
-/// `mqom2-cat5-gf256-fast-r3-r2` (sign, tier unverified).
+/// `mqom2-cat5-gf256-fast-r3-r2` (sign, tier research).
 pub mod mqom2_cat5_gf256_fast_r3_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat5-gf256-fast-r3-r2";
@@ -62324,7 +62324,7 @@ pub mod mqom2_cat5_gf256_fast_r3_r2 {
     }
 }
 
-/// `mqom2-cat5-gf256-fast-r5-r2` (sign, tier unverified).
+/// `mqom2-cat5-gf256-fast-r5-r2` (sign, tier research).
 pub mod mqom2_cat5_gf256_fast_r5_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat5-gf256-fast-r5-r2";
@@ -62355,7 +62355,7 @@ pub mod mqom2_cat5_gf256_fast_r5_r2 {
     }
 }
 
-/// `mqom2-cat5-gf256-short-r3-r2` (sign, tier unverified).
+/// `mqom2-cat5-gf256-short-r3-r2` (sign, tier research).
 pub mod mqom2_cat5_gf256_short_r3_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat5-gf256-short-r3-r2";
@@ -62386,7 +62386,7 @@ pub mod mqom2_cat5_gf256_short_r3_r2 {
     }
 }
 
-/// `mqom2-cat5-gf256-short-r5-r2` (sign, tier unverified).
+/// `mqom2-cat5-gf256-short-r5-r2` (sign, tier research).
 pub mod mqom2_cat5_gf256_short_r5_r2 {
     /// Registry id.
     pub const ID: &str = "mqom2-cat5-gf256-short-r5-r2";
@@ -62417,7 +62417,7 @@ pub mod mqom2_cat5_gf256_short_r5_r2 {
     }
 }
 
-/// `mqom2cat1gf16fastr3` (sign, tier unverified).
+/// `mqom2cat1gf16fastr3` (sign, tier research).
 pub mod mqom2cat1gf16fastr3 {
     /// Registry id.
     pub const ID: &str = "mqom2cat1gf16fastr3";
@@ -62448,7 +62448,7 @@ pub mod mqom2cat1gf16fastr3 {
     }
 }
 
-/// `mqom2cat1gf16fastr5` (sign, tier unverified).
+/// `mqom2cat1gf16fastr5` (sign, tier research).
 pub mod mqom2cat1gf16fastr5 {
     /// Registry id.
     pub const ID: &str = "mqom2cat1gf16fastr5";
@@ -62479,7 +62479,7 @@ pub mod mqom2cat1gf16fastr5 {
     }
 }
 
-/// `mqom2cat1gf16shortr3` (sign, tier unverified).
+/// `mqom2cat1gf16shortr3` (sign, tier research).
 pub mod mqom2cat1gf16shortr3 {
     /// Registry id.
     pub const ID: &str = "mqom2cat1gf16shortr3";
@@ -62510,7 +62510,7 @@ pub mod mqom2cat1gf16shortr3 {
     }
 }
 
-/// `mqom2cat1gf16shortr5` (sign, tier unverified).
+/// `mqom2cat1gf16shortr5` (sign, tier research).
 pub mod mqom2cat1gf16shortr5 {
     /// Registry id.
     pub const ID: &str = "mqom2cat1gf16shortr5";
@@ -62541,7 +62541,7 @@ pub mod mqom2cat1gf16shortr5 {
     }
 }
 
-/// `mqom2cat3gf16fastr3` (sign, tier unverified).
+/// `mqom2cat3gf16fastr3` (sign, tier research).
 pub mod mqom2cat3gf16fastr3 {
     /// Registry id.
     pub const ID: &str = "mqom2cat3gf16fastr3";
@@ -62572,7 +62572,7 @@ pub mod mqom2cat3gf16fastr3 {
     }
 }
 
-/// `mqom2cat3gf16fastr5` (sign, tier unverified).
+/// `mqom2cat3gf16fastr5` (sign, tier research).
 pub mod mqom2cat3gf16fastr5 {
     /// Registry id.
     pub const ID: &str = "mqom2cat3gf16fastr5";
@@ -62603,7 +62603,7 @@ pub mod mqom2cat3gf16fastr5 {
     }
 }
 
-/// `mqom2cat3gf16shortr3` (sign, tier unverified).
+/// `mqom2cat3gf16shortr3` (sign, tier research).
 pub mod mqom2cat3gf16shortr3 {
     /// Registry id.
     pub const ID: &str = "mqom2cat3gf16shortr3";
@@ -62634,7 +62634,7 @@ pub mod mqom2cat3gf16shortr3 {
     }
 }
 
-/// `mqom2cat3gf16shortr5` (sign, tier unverified).
+/// `mqom2cat3gf16shortr5` (sign, tier research).
 pub mod mqom2cat3gf16shortr5 {
     /// Registry id.
     pub const ID: &str = "mqom2cat3gf16shortr5";
@@ -62665,7 +62665,7 @@ pub mod mqom2cat3gf16shortr5 {
     }
 }
 
-/// `mqom2cat5gf16fastr3` (sign, tier unverified).
+/// `mqom2cat5gf16fastr3` (sign, tier research).
 pub mod mqom2cat5gf16fastr3 {
     /// Registry id.
     pub const ID: &str = "mqom2cat5gf16fastr3";
@@ -62696,7 +62696,7 @@ pub mod mqom2cat5gf16fastr3 {
     }
 }
 
-/// `mqom2cat5gf16fastr5` (sign, tier unverified).
+/// `mqom2cat5gf16fastr5` (sign, tier research).
 pub mod mqom2cat5gf16fastr5 {
     /// Registry id.
     pub const ID: &str = "mqom2cat5gf16fastr5";
@@ -62727,7 +62727,7 @@ pub mod mqom2cat5gf16fastr5 {
     }
 }
 
-/// `mqom2cat5gf16shortr3` (sign, tier unverified).
+/// `mqom2cat5gf16shortr3` (sign, tier research).
 pub mod mqom2cat5gf16shortr3 {
     /// Registry id.
     pub const ID: &str = "mqom2cat5gf16shortr3";
@@ -62758,7 +62758,7 @@ pub mod mqom2cat5gf16shortr3 {
     }
 }
 
-/// `mqom2cat5gf16shortr5` (sign, tier unverified).
+/// `mqom2cat5gf16shortr5` (sign, tier research).
 pub mod mqom2cat5gf16shortr5 {
     /// Registry id.
     pub const ID: &str = "mqom2cat5gf16shortr5";
@@ -62789,7 +62789,7 @@ pub mod mqom2cat5gf16shortr5 {
     }
 }
 
-/// `mqom3cat1gf16fastct` (sign, tier unverified).
+/// `mqom3cat1gf16fastct` (sign, tier research).
 pub mod mqom3cat1gf16fastct {
     /// Registry id.
     pub const ID: &str = "mqom3cat1gf16fastct";
@@ -62820,7 +62820,7 @@ pub mod mqom3cat1gf16fastct {
     }
 }
 
-/// `mqom3cat1gf16fastot` (sign, tier unverified).
+/// `mqom3cat1gf16fastot` (sign, tier research).
 pub mod mqom3cat1gf16fastot {
     /// Registry id.
     pub const ID: &str = "mqom3cat1gf16fastot";
@@ -62851,7 +62851,7 @@ pub mod mqom3cat1gf16fastot {
     }
 }
 
-/// `mqom3cat1gf16shortct` (sign, tier unverified).
+/// `mqom3cat1gf16shortct` (sign, tier research).
 pub mod mqom3cat1gf16shortct {
     /// Registry id.
     pub const ID: &str = "mqom3cat1gf16shortct";
@@ -62882,7 +62882,7 @@ pub mod mqom3cat1gf16shortct {
     }
 }
 
-/// `mqom3cat1gf16shortot` (sign, tier unverified).
+/// `mqom3cat1gf16shortot` (sign, tier research).
 pub mod mqom3cat1gf16shortot {
     /// Registry id.
     pub const ID: &str = "mqom3cat1gf16shortot";
@@ -62913,7 +62913,7 @@ pub mod mqom3cat1gf16shortot {
     }
 }
 
-/// `mqom3cat1gf2shorterct` (sign, tier unverified).
+/// `mqom3cat1gf2shorterct` (sign, tier research).
 pub mod mqom3cat1gf2shorterct {
     /// Registry id.
     pub const ID: &str = "mqom3cat1gf2shorterct";
@@ -62944,7 +62944,7 @@ pub mod mqom3cat1gf2shorterct {
     }
 }
 
-/// `mqom3cat1gf2shorterot` (sign, tier unverified).
+/// `mqom3cat1gf2shorterot` (sign, tier research).
 pub mod mqom3cat1gf2shorterot {
     /// Registry id.
     pub const ID: &str = "mqom3cat1gf2shorterot";
@@ -62975,7 +62975,7 @@ pub mod mqom3cat1gf2shorterot {
     }
 }
 
-/// `mqom3cat3gf16fastct` (sign, tier unverified).
+/// `mqom3cat3gf16fastct` (sign, tier research).
 pub mod mqom3cat3gf16fastct {
     /// Registry id.
     pub const ID: &str = "mqom3cat3gf16fastct";
@@ -63006,7 +63006,7 @@ pub mod mqom3cat3gf16fastct {
     }
 }
 
-/// `mqom3cat3gf16fastot` (sign, tier unverified).
+/// `mqom3cat3gf16fastot` (sign, tier research).
 pub mod mqom3cat3gf16fastot {
     /// Registry id.
     pub const ID: &str = "mqom3cat3gf16fastot";
@@ -63037,7 +63037,7 @@ pub mod mqom3cat3gf16fastot {
     }
 }
 
-/// `mqom3cat3gf16shortct` (sign, tier unverified).
+/// `mqom3cat3gf16shortct` (sign, tier research).
 pub mod mqom3cat3gf16shortct {
     /// Registry id.
     pub const ID: &str = "mqom3cat3gf16shortct";
@@ -63068,7 +63068,7 @@ pub mod mqom3cat3gf16shortct {
     }
 }
 
-/// `mqom3cat3gf16shortot` (sign, tier unverified).
+/// `mqom3cat3gf16shortot` (sign, tier research).
 pub mod mqom3cat3gf16shortot {
     /// Registry id.
     pub const ID: &str = "mqom3cat3gf16shortot";
@@ -63099,7 +63099,7 @@ pub mod mqom3cat3gf16shortot {
     }
 }
 
-/// `mqom3cat3gf2shorterct` (sign, tier unverified).
+/// `mqom3cat3gf2shorterct` (sign, tier research).
 pub mod mqom3cat3gf2shorterct {
     /// Registry id.
     pub const ID: &str = "mqom3cat3gf2shorterct";
@@ -63130,7 +63130,7 @@ pub mod mqom3cat3gf2shorterct {
     }
 }
 
-/// `mqom3cat3gf2shorterot` (sign, tier unverified).
+/// `mqom3cat3gf2shorterot` (sign, tier research).
 pub mod mqom3cat3gf2shorterot {
     /// Registry id.
     pub const ID: &str = "mqom3cat3gf2shorterot";
@@ -63161,7 +63161,7 @@ pub mod mqom3cat3gf2shorterot {
     }
 }
 
-/// `mqom3cat5gf16fastct` (sign, tier unverified).
+/// `mqom3cat5gf16fastct` (sign, tier research).
 pub mod mqom3cat5gf16fastct {
     /// Registry id.
     pub const ID: &str = "mqom3cat5gf16fastct";
@@ -63192,7 +63192,7 @@ pub mod mqom3cat5gf16fastct {
     }
 }
 
-/// `mqom3cat5gf16fastot` (sign, tier unverified).
+/// `mqom3cat5gf16fastot` (sign, tier research).
 pub mod mqom3cat5gf16fastot {
     /// Registry id.
     pub const ID: &str = "mqom3cat5gf16fastot";
@@ -63223,7 +63223,7 @@ pub mod mqom3cat5gf16fastot {
     }
 }
 
-/// `mqom3cat5gf16shortct` (sign, tier unverified).
+/// `mqom3cat5gf16shortct` (sign, tier research).
 pub mod mqom3cat5gf16shortct {
     /// Registry id.
     pub const ID: &str = "mqom3cat5gf16shortct";
@@ -63254,7 +63254,7 @@ pub mod mqom3cat5gf16shortct {
     }
 }
 
-/// `mqom3cat5gf16shortot` (sign, tier unverified).
+/// `mqom3cat5gf16shortot` (sign, tier research).
 pub mod mqom3cat5gf16shortot {
     /// Registry id.
     pub const ID: &str = "mqom3cat5gf16shortot";
@@ -63285,7 +63285,7 @@ pub mod mqom3cat5gf16shortot {
     }
 }
 
-/// `mqom3cat5gf2shorterct` (sign, tier unverified).
+/// `mqom3cat5gf2shorterct` (sign, tier research).
 pub mod mqom3cat5gf2shorterct {
     /// Registry id.
     pub const ID: &str = "mqom3cat5gf2shorterct";
@@ -63316,7 +63316,7 @@ pub mod mqom3cat5gf2shorterct {
     }
 }
 
-/// `mqom3cat5gf2shorterot` (sign, tier unverified).
+/// `mqom3cat5gf2shorterot` (sign, tier research).
 pub mod mqom3cat5gf2shorterot {
     /// Registry id.
     pub const ID: &str = "mqom3cat5gf2shorterot";
@@ -63347,7 +63347,7 @@ pub mod mqom3cat5gf2shorterot {
     }
 }
 
-/// `mqqsig160` (sign, tier unverified).
+/// `mqqsig160` (sign, tier broken).
 pub mod mqqsig160 {
     /// Registry id.
     pub const ID: &str = "mqqsig160";
@@ -63378,7 +63378,7 @@ pub mod mqqsig160 {
     }
 }
 
-/// `mqqsig192` (sign, tier unverified).
+/// `mqqsig192` (sign, tier broken).
 pub mod mqqsig192 {
     /// Registry id.
     pub const ID: &str = "mqqsig192";
@@ -63409,7 +63409,7 @@ pub mod mqqsig192 {
     }
 }
 
-/// `mqqsig224` (sign, tier unverified).
+/// `mqqsig224` (sign, tier broken).
 pub mod mqqsig224 {
     /// Registry id.
     pub const ID: &str = "mqqsig224";
@@ -63440,7 +63440,7 @@ pub mod mqqsig224 {
     }
 }
 
-/// `mqqsig256` (sign, tier unverified).
+/// `mqqsig256` (sign, tier broken).
 pub mod mqqsig256 {
     /// Registry id.
     pub const ID: &str = "mqqsig256";
@@ -63471,7 +63471,7 @@ pub mod mqqsig256 {
     }
 }
 
-/// `mqsignlr25611272` (sign, tier unverified).
+/// `mqsignlr25611272` (sign, tier research).
 pub mod mqsignlr25611272 {
     /// Registry id.
     pub const ID: &str = "mqsignlr25611272";
@@ -63502,7 +63502,7 @@ pub mod mqsignlr25611272 {
     }
 }
 
-/// `mqsignlr25614896` (sign, tier unverified).
+/// `mqsignlr25614896` (sign, tier research).
 pub mod mqsignlr25614896 {
     /// Registry id.
     pub const ID: &str = "mqsignlr25614896";
@@ -63533,7 +63533,7 @@ pub mod mqsignlr25614896 {
     }
 }
 
-/// `mqsignlr2567246` (sign, tier unverified).
+/// `mqsignlr2567246` (sign, tier research).
 pub mod mqsignlr2567246 {
     /// Registry id.
     pub const ID: &str = "mqsignlr2567246";
@@ -63564,7 +63564,7 @@ pub mod mqsignlr2567246 {
     }
 }
 
-/// `mqsignrr25611272` (sign, tier unverified).
+/// `mqsignrr25611272` (sign, tier research).
 pub mod mqsignrr25611272 {
     /// Registry id.
     pub const ID: &str = "mqsignrr25611272";
@@ -63595,7 +63595,7 @@ pub mod mqsignrr25611272 {
     }
 }
 
-/// `mqsignrr25614896` (sign, tier unverified).
+/// `mqsignrr25614896` (sign, tier research).
 pub mod mqsignrr25614896 {
     /// Registry id.
     pub const ID: &str = "mqsignrr25614896";
@@ -63626,7 +63626,7 @@ pub mod mqsignrr25614896 {
     }
 }
 
-/// `mqsignrr2567246` (sign, tier unverified).
+/// `mqsignrr2567246` (sign, tier research).
 pub mod mqsignrr2567246 {
     /// Registry id.
     pub const ID: &str = "mqsignrr2567246";
@@ -63687,7 +63687,7 @@ pub mod mqv_modp1024 {
     }
 }
 
-/// `mt19937` (prng, tier unverified).
+/// `mt19937` (prng, tier broken).
 pub mod mt19937 {
     /// Registry id.
     pub const ID: &str = "mt19937";
@@ -63706,7 +63706,7 @@ pub mod mt19937 {
     }
 }
 
-/// `mt19937-64` (prng, tier unverified).
+/// `mt19937-64` (prng, tier broken).
 pub mod mt19937_64 {
     /// Registry id.
     pub const ID: &str = "mt19937-64";
@@ -63725,7 +63725,7 @@ pub mod mt19937_64 {
     }
 }
 
-/// `multi2` (blockcipher, tier unverified).
+/// `multi2` (blockcipher, tier legacy).
 pub mod multi2 {
     /// Registry id.
     pub const ID: &str = "multi2";
@@ -63760,7 +63760,7 @@ pub mod multi2 {
     }
 }
 
-/// `murmurhash3` (checksum, tier unverified).
+/// `murmurhash3` (checksum, tier candidate).
 pub mod murmurhash3 {
     /// Registry id.
     pub const ID: &str = "murmurhash3";
@@ -63775,7 +63775,7 @@ pub mod murmurhash3 {
     }
 }
 
-/// `nasha-224-sha3r1` (hash, tier unverified).
+/// `nasha-224-sha3r1` (hash, tier research).
 pub mod nasha_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "nasha-224-sha3r1";
@@ -63790,7 +63790,7 @@ pub mod nasha_224_sha3r1 {
     }
 }
 
-/// `nasha-256-sha3r1` (hash, tier unverified).
+/// `nasha-256-sha3r1` (hash, tier research).
 pub mod nasha_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "nasha-256-sha3r1";
@@ -63805,7 +63805,7 @@ pub mod nasha_256_sha3r1 {
     }
 }
 
-/// `nasha-384-sha3r1` (hash, tier unverified).
+/// `nasha-384-sha3r1` (hash, tier research).
 pub mod nasha_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "nasha-384-sha3r1";
@@ -63820,7 +63820,7 @@ pub mod nasha_384_sha3r1 {
     }
 }
 
-/// `nasha-512-sha3r1` (hash, tier unverified).
+/// `nasha-512-sha3r1` (hash, tier research).
 pub mod nasha_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "nasha-512-sha3r1";
@@ -63835,7 +63835,7 @@ pub mod nasha_512_sha3r1 {
     }
 }
 
-/// `nasha256` (hash, tier unverified).
+/// `nasha256` (hash, tier research).
 pub mod nasha256 {
     /// Registry id.
     pub const ID: &str = "nasha256";
@@ -63850,7 +63850,7 @@ pub mod nasha256 {
     }
 }
 
-/// `nasha512` (hash, tier unverified).
+/// `nasha512` (hash, tier research).
 pub mod nasha512 {
     /// Registry id.
     pub const ID: &str = "nasha512";
@@ -63865,7 +63865,7 @@ pub mod nasha512 {
     }
 }
 
-/// `ncc-sign` (sign, tier unverified).
+/// `ncc-sign` (sign, tier research).
 pub mod ncc_sign {
     /// Registry id.
     pub const ID: &str = "ncc-sign";
@@ -63896,7 +63896,7 @@ pub mod ncc_sign {
     }
 }
 
-/// `nccsign1` (sign, tier unverified).
+/// `nccsign1` (sign, tier research).
 pub mod nccsign1 {
     /// Registry id.
     pub const ID: &str = "nccsign1";
@@ -63927,7 +63927,7 @@ pub mod nccsign1 {
     }
 }
 
-/// `nccsign1aes` (sign, tier unverified).
+/// `nccsign1aes` (sign, tier research).
 pub mod nccsign1aes {
     /// Registry id.
     pub const ID: &str = "nccsign1aes";
@@ -63958,7 +63958,7 @@ pub mod nccsign1aes {
     }
 }
 
-/// `nccsign3` (sign, tier unverified).
+/// `nccsign3` (sign, tier research).
 pub mod nccsign3 {
     /// Registry id.
     pub const ID: &str = "nccsign3";
@@ -63989,7 +63989,7 @@ pub mod nccsign3 {
     }
 }
 
-/// `nccsign3aes` (sign, tier unverified).
+/// `nccsign3aes` (sign, tier research).
 pub mod nccsign3aes {
     /// Registry id.
     pub const ID: &str = "nccsign3aes";
@@ -64020,7 +64020,7 @@ pub mod nccsign3aes {
     }
 }
 
-/// `nccsign5` (sign, tier unverified).
+/// `nccsign5` (sign, tier research).
 pub mod nccsign5 {
     /// Registry id.
     pub const ID: &str = "nccsign5";
@@ -64051,7 +64051,7 @@ pub mod nccsign5 {
     }
 }
 
-/// `nccsign5aes` (sign, tier unverified).
+/// `nccsign5aes` (sign, tier research).
 pub mod nccsign5aes {
     /// Registry id.
     pub const ID: &str = "nccsign5aes";
@@ -64117,7 +64117,7 @@ pub mod newdes {
     }
 }
 
-/// `newdes-scott-1996` (blockcipher, tier unverified).
+/// `newdes-scott-1996` (blockcipher, tier broken).
 pub mod newdes_scott_1996 {
     /// Registry id.
     pub const ID: &str = "newdes-scott-1996";
@@ -64152,7 +64152,7 @@ pub mod newdes_scott_1996 {
     }
 }
 
-/// `newhope` (kem, tier unverified).
+/// `newhope` (kem, tier research).
 pub mod newhope {
     /// Registry id.
     pub const ID: &str = "newhope";
@@ -64193,7 +64193,7 @@ pub mod newhope {
     }
 }
 
-/// `newhope1024cca` (kem, tier unverified).
+/// `newhope1024cca` (kem, tier research).
 pub mod newhope1024cca {
     /// Registry id.
     pub const ID: &str = "newhope1024cca";
@@ -64234,7 +64234,7 @@ pub mod newhope1024cca {
     }
 }
 
-/// `newhope1024cca-r2` (kem, tier unverified).
+/// `newhope1024cca-r2` (kem, tier research).
 pub mod newhope1024cca_r2 {
     /// Registry id.
     pub const ID: &str = "newhope1024cca-r2";
@@ -64275,7 +64275,7 @@ pub mod newhope1024cca_r2 {
     }
 }
 
-/// `newhope1024cpa-r1` (kem, tier unverified).
+/// `newhope1024cpa-r1` (kem, tier research).
 pub mod newhope1024cpa_r1 {
     /// Registry id.
     pub const ID: &str = "newhope1024cpa-r1";
@@ -64316,7 +64316,7 @@ pub mod newhope1024cpa_r1 {
     }
 }
 
-/// `newhope1024cpa-r2` (kem, tier unverified).
+/// `newhope1024cpa-r2` (kem, tier research).
 pub mod newhope1024cpa_r2 {
     /// Registry id.
     pub const ID: &str = "newhope1024cpa-r2";
@@ -64357,7 +64357,7 @@ pub mod newhope1024cpa_r2 {
     }
 }
 
-/// `newhope512cca` (kem, tier unverified).
+/// `newhope512cca` (kem, tier research).
 pub mod newhope512cca {
     /// Registry id.
     pub const ID: &str = "newhope512cca";
@@ -64398,7 +64398,7 @@ pub mod newhope512cca {
     }
 }
 
-/// `newhope512cca-r2` (kem, tier unverified).
+/// `newhope512cca-r2` (kem, tier research).
 pub mod newhope512cca_r2 {
     /// Registry id.
     pub const ID: &str = "newhope512cca-r2";
@@ -64439,7 +64439,7 @@ pub mod newhope512cca_r2 {
     }
 }
 
-/// `newhope512cpa-r1` (kem, tier unverified).
+/// `newhope512cpa-r1` (kem, tier research).
 pub mod newhope512cpa_r1 {
     /// Registry id.
     pub const ID: &str = "newhope512cpa-r1";
@@ -64480,7 +64480,7 @@ pub mod newhope512cpa_r1 {
     }
 }
 
-/// `newhope512cpa-r2` (kem, tier unverified).
+/// `newhope512cpa-r2` (kem, tier research).
 pub mod newhope512cpa_r2 {
     /// Registry id.
     pub const ID: &str = "newhope512cpa-r2";
@@ -64521,7 +64521,7 @@ pub mod newhope512cpa_r2 {
     }
 }
 
-/// `nist521gs` (kex, tier unverified).
+/// `nist521gs` (kex, tier research).
 pub mod nist521gs {
     /// Registry id.
     pub const ID: &str = "nist521gs";
@@ -64551,7 +64551,7 @@ pub mod nist521gs {
     }
 }
 
-/// `nls` (streamcipher, tier unverified).
+/// `nls` (streamcipher, tier research).
 pub mod nls {
     /// Registry id.
     pub const ID: &str = "nls";
@@ -64575,7 +64575,7 @@ pub mod nls {
     }
 }
 
-/// `noekeon` (blockcipher, tier unverified).
+/// `noekeon` (blockcipher, tier research).
 pub mod noekeon {
     /// Registry id.
     pub const ID: &str = "noekeon";
@@ -64610,7 +64610,7 @@ pub mod noekeon {
     }
 }
 
-/// `norx` (aead, tier unverified).
+/// `norx` (aead, tier research).
 pub mod norx {
     /// Registry id.
     pub const ID: &str = "norx";
@@ -64667,7 +64667,7 @@ pub mod norx {
     }
 }
 
-/// `norx3241v1` (aead, tier unverified).
+/// `norx3241v1` (aead, tier research).
 pub mod norx3241v1 {
     /// Registry id.
     pub const ID: &str = "norx3241v1";
@@ -64724,7 +64724,7 @@ pub mod norx3241v1 {
     }
 }
 
-/// `norx3241v2` (aead, tier unverified).
+/// `norx3241v2` (aead, tier research).
 pub mod norx3241v2 {
     /// Registry id.
     pub const ID: &str = "norx3241v2";
@@ -64781,7 +64781,7 @@ pub mod norx3241v2 {
     }
 }
 
-/// `norx3241v3` (aead, tier unverified).
+/// `norx3241v3` (aead, tier research).
 pub mod norx3241v3 {
     /// Registry id.
     pub const ID: &str = "norx3241v3";
@@ -64838,7 +64838,7 @@ pub mod norx3241v3 {
     }
 }
 
-/// `norx3261v1` (aead, tier unverified).
+/// `norx3261v1` (aead, tier research).
 pub mod norx3261v1 {
     /// Registry id.
     pub const ID: &str = "norx3261v1";
@@ -64895,7 +64895,7 @@ pub mod norx3261v1 {
     }
 }
 
-/// `norx3261v2` (aead, tier unverified).
+/// `norx3261v2` (aead, tier research).
 pub mod norx3261v2 {
     /// Registry id.
     pub const ID: &str = "norx3261v2";
@@ -64952,7 +64952,7 @@ pub mod norx3261v2 {
     }
 }
 
-/// `norx3261v3` (aead, tier unverified).
+/// `norx3261v3` (aead, tier research).
 pub mod norx3261v3 {
     /// Registry id.
     pub const ID: &str = "norx3261v3";
@@ -65009,7 +65009,7 @@ pub mod norx3261v3 {
     }
 }
 
-/// `norx6441v1` (aead, tier unverified).
+/// `norx6441v1` (aead, tier research).
 pub mod norx6441v1 {
     /// Registry id.
     pub const ID: &str = "norx6441v1";
@@ -65066,7 +65066,7 @@ pub mod norx6441v1 {
     }
 }
 
-/// `norx6441v2` (aead, tier unverified).
+/// `norx6441v2` (aead, tier research).
 pub mod norx6441v2 {
     /// Registry id.
     pub const ID: &str = "norx6441v2";
@@ -65123,7 +65123,7 @@ pub mod norx6441v2 {
     }
 }
 
-/// `norx6441v3` (aead, tier unverified).
+/// `norx6441v3` (aead, tier research).
 pub mod norx6441v3 {
     /// Registry id.
     pub const ID: &str = "norx6441v3";
@@ -65180,7 +65180,7 @@ pub mod norx6441v3 {
     }
 }
 
-/// `norx6444v1` (aead, tier unverified).
+/// `norx6444v1` (aead, tier research).
 pub mod norx6444v1 {
     /// Registry id.
     pub const ID: &str = "norx6444v1";
@@ -65237,7 +65237,7 @@ pub mod norx6444v1 {
     }
 }
 
-/// `norx6444v2` (aead, tier unverified).
+/// `norx6444v2` (aead, tier research).
 pub mod norx6444v2 {
     /// Registry id.
     pub const ID: &str = "norx6444v2";
@@ -65294,7 +65294,7 @@ pub mod norx6444v2 {
     }
 }
 
-/// `norx6444v3` (aead, tier unverified).
+/// `norx6444v3` (aead, tier research).
 pub mod norx6444v3 {
     /// Registry id.
     pub const ID: &str = "norx6444v3";
@@ -65351,7 +65351,7 @@ pub mod norx6444v3 {
     }
 }
 
-/// `norx6461v1` (aead, tier unverified).
+/// `norx6461v1` (aead, tier research).
 pub mod norx6461v1 {
     /// Registry id.
     pub const ID: &str = "norx6461v1";
@@ -65408,7 +65408,7 @@ pub mod norx6461v1 {
     }
 }
 
-/// `norx6461v2` (aead, tier unverified).
+/// `norx6461v2` (aead, tier research).
 pub mod norx6461v2 {
     /// Registry id.
     pub const ID: &str = "norx6461v2";
@@ -65465,7 +65465,7 @@ pub mod norx6461v2 {
     }
 }
 
-/// `norx6461v3` (aead, tier unverified).
+/// `norx6461v3` (aead, tier research).
 pub mod norx6461v3 {
     /// Registry id.
     pub const ID: &str = "norx6461v3";
@@ -65553,7 +65553,7 @@ pub mod nr_2048_sha256 {
     }
 }
 
-/// `nround2-kem-nd-l1-r1` (kem, tier unverified).
+/// `nround2-kem-nd-l1-r1` (kem, tier research).
 pub mod nround2_kem_nd_l1_r1 {
     /// Registry id.
     pub const ID: &str = "nround2-kem-nd-l1-r1";
@@ -65594,7 +65594,7 @@ pub mod nround2_kem_nd_l1_r1 {
     }
 }
 
-/// `nround2-kem-nd-l2-r1` (kem, tier unverified).
+/// `nround2-kem-nd-l2-r1` (kem, tier research).
 pub mod nround2_kem_nd_l2_r1 {
     /// Registry id.
     pub const ID: &str = "nround2-kem-nd-l2-r1";
@@ -65635,7 +65635,7 @@ pub mod nround2_kem_nd_l2_r1 {
     }
 }
 
-/// `nround2-kem-nd-l3-r1` (kem, tier unverified).
+/// `nround2-kem-nd-l3-r1` (kem, tier research).
 pub mod nround2_kem_nd_l3_r1 {
     /// Registry id.
     pub const ID: &str = "nround2-kem-nd-l3-r1";
@@ -65676,7 +65676,7 @@ pub mod nround2_kem_nd_l3_r1 {
     }
 }
 
-/// `nround2-kem-nd-l4-r1` (kem, tier unverified).
+/// `nround2-kem-nd-l4-r1` (kem, tier research).
 pub mod nround2_kem_nd_l4_r1 {
     /// Registry id.
     pub const ID: &str = "nround2-kem-nd-l4-r1";
@@ -65717,7 +65717,7 @@ pub mod nround2_kem_nd_l4_r1 {
     }
 }
 
-/// `nround2-kem-nd-l5-r1` (kem, tier unverified).
+/// `nround2-kem-nd-l5-r1` (kem, tier research).
 pub mod nround2_kem_nd_l5_r1 {
     /// Registry id.
     pub const ID: &str = "nround2-kem-nd-l5-r1";
@@ -65773,7 +65773,7 @@ pub mod nt_hash {
     }
 }
 
-/// `ntru-hps2048509-r2` (kem, tier unverified).
+/// `ntru-hps2048509-r2` (kem, tier research).
 pub mod ntru_hps2048509_r2 {
     /// Registry id.
     pub const ID: &str = "ntru-hps2048509-r2";
@@ -65814,7 +65814,7 @@ pub mod ntru_hps2048509_r2 {
     }
 }
 
-/// `ntru-hps2048677-r2` (kem, tier unverified).
+/// `ntru-hps2048677-r2` (kem, tier research).
 pub mod ntru_hps2048677_r2 {
     /// Registry id.
     pub const ID: &str = "ntru-hps2048677-r2";
@@ -65855,7 +65855,7 @@ pub mod ntru_hps2048677_r2 {
     }
 }
 
-/// `ntru-hps4096821-r2` (kem, tier unverified).
+/// `ntru-hps4096821-r2` (kem, tier research).
 pub mod ntru_hps4096821_r2 {
     /// Registry id.
     pub const ID: &str = "ntru-hps4096821-r2";
@@ -65896,7 +65896,7 @@ pub mod ntru_hps4096821_r2 {
     }
 }
 
-/// `ntru-hrss701-r2` (kem, tier unverified).
+/// `ntru-hrss701-r2` (kem, tier research).
 pub mod ntru_hrss701_r2 {
     /// Registry id.
     pub const ID: &str = "ntru-hrss701-r2";
@@ -65937,7 +65937,7 @@ pub mod ntru_hrss701_r2 {
     }
 }
 
-/// `ntru-plus` (kem, tier unverified).
+/// `ntru-plus` (kem, tier research).
 pub mod ntru_plus {
     /// Registry id.
     pub const ID: &str = "ntru-plus";
@@ -65978,7 +65978,7 @@ pub mod ntru_plus {
     }
 }
 
-/// `ntruees1087ep1` (pke, tier unverified).
+/// `ntruees1087ep1` (pke, tier research).
 pub mod ntruees1087ep1 {
     /// Registry id.
     pub const ID: &str = "ntruees1087ep1";
@@ -66025,7 +66025,7 @@ pub mod ntruees1087ep1 {
     }
 }
 
-/// `ntruees1499ep1` (pke, tier unverified).
+/// `ntruees1499ep1` (pke, tier research).
 pub mod ntruees1499ep1 {
     /// Registry id.
     pub const ID: &str = "ntruees1499ep1";
@@ -66072,7 +66072,7 @@ pub mod ntruees1499ep1 {
     }
 }
 
-/// `ntruees401ep2` (pke, tier unverified).
+/// `ntruees401ep2` (pke, tier research).
 #[cfg(feature = "copyleft")]
 pub mod ntruees401ep2 {
     /// Registry id.
@@ -66120,7 +66120,7 @@ pub mod ntruees401ep2 {
     }
 }
 
-/// `ntruees439ep1` (pke, tier unverified).
+/// `ntruees439ep1` (pke, tier research).
 #[cfg(feature = "copyleft")]
 pub mod ntruees439ep1 {
     /// Registry id.
@@ -66168,7 +66168,7 @@ pub mod ntruees439ep1 {
     }
 }
 
-/// `ntruees593ep1` (pke, tier unverified).
+/// `ntruees593ep1` (pke, tier research).
 #[cfg(feature = "copyleft")]
 pub mod ntruees593ep1 {
     /// Registry id.
@@ -66216,7 +66216,7 @@ pub mod ntruees593ep1 {
     }
 }
 
-/// `ntruees743ep1` (pke, tier unverified).
+/// `ntruees743ep1` (pke, tier research).
 #[cfg(feature = "copyleft")]
 pub mod ntruees743ep1 {
     /// Registry id.
@@ -66264,7 +66264,7 @@ pub mod ntruees743ep1 {
     }
 }
 
-/// `ntruees787ep1` (pke, tier unverified).
+/// `ntruees787ep1` (pke, tier research).
 pub mod ntruees787ep1 {
     /// Registry id.
     pub const ID: &str = "ntruees787ep1";
@@ -66311,7 +66311,7 @@ pub mod ntruees787ep1 {
     }
 }
 
-/// `ntruhps2048509` (kem, tier unverified).
+/// `ntruhps2048509` (kem, tier research).
 pub mod ntruhps2048509 {
     /// Registry id.
     pub const ID: &str = "ntruhps2048509";
@@ -66352,7 +66352,7 @@ pub mod ntruhps2048509 {
     }
 }
 
-/// `ntruhps2048677` (kem, tier unverified).
+/// `ntruhps2048677` (kem, tier research).
 pub mod ntruhps2048677 {
     /// Registry id.
     pub const ID: &str = "ntruhps2048677";
@@ -66393,7 +66393,7 @@ pub mod ntruhps2048677 {
     }
 }
 
-/// `ntruhps40961229` (kem, tier unverified).
+/// `ntruhps40961229` (kem, tier research).
 pub mod ntruhps40961229 {
     /// Registry id.
     pub const ID: &str = "ntruhps40961229";
@@ -66434,7 +66434,7 @@ pub mod ntruhps40961229 {
     }
 }
 
-/// `ntruhps4096821` (kem, tier unverified).
+/// `ntruhps4096821` (kem, tier research).
 pub mod ntruhps4096821 {
     /// Registry id.
     pub const ID: &str = "ntruhps4096821";
@@ -66475,7 +66475,7 @@ pub mod ntruhps4096821 {
     }
 }
 
-/// `ntruhrss1373` (kem, tier unverified).
+/// `ntruhrss1373` (kem, tier research).
 pub mod ntruhrss1373 {
     /// Registry id.
     pub const ID: &str = "ntruhrss1373";
@@ -66516,7 +66516,7 @@ pub mod ntruhrss1373 {
     }
 }
 
-/// `ntruhrss701` (kem, tier unverified).
+/// `ntruhrss701` (kem, tier research).
 pub mod ntruhrss701 {
     /// Registry id.
     pub const ID: &str = "ntruhrss701";
@@ -66557,7 +66557,7 @@ pub mod ntruhrss701 {
     }
 }
 
-/// `ntruhrss701-r1` (kem, tier unverified).
+/// `ntruhrss701-r1` (kem, tier research).
 pub mod ntruhrss701_r1 {
     /// Registry id.
     pub const ID: &str = "ntruhrss701-r1";
@@ -66598,7 +66598,7 @@ pub mod ntruhrss701_r1 {
     }
 }
 
-/// `ntrukem443` (kem, tier unverified).
+/// `ntrukem443` (kem, tier research).
 pub mod ntrukem443 {
     /// Registry id.
     pub const ID: &str = "ntrukem443";
@@ -66639,7 +66639,7 @@ pub mod ntrukem443 {
     }
 }
 
-/// `ntrukem743` (kem, tier unverified).
+/// `ntrukem743` (kem, tier research).
 pub mod ntrukem743 {
     /// Registry id.
     pub const ID: &str = "ntrukem743";
@@ -66680,7 +66680,7 @@ pub mod ntrukem743 {
     }
 }
 
-/// `ntrulpr1013` (kem, tier unverified).
+/// `ntrulpr1013` (kem, tier research).
 pub mod ntrulpr1013 {
     /// Registry id.
     pub const ID: &str = "ntrulpr1013";
@@ -66721,7 +66721,7 @@ pub mod ntrulpr1013 {
     }
 }
 
-/// `ntrulpr1277` (kem, tier unverified).
+/// `ntrulpr1277` (kem, tier research).
 pub mod ntrulpr1277 {
     /// Registry id.
     pub const ID: &str = "ntrulpr1277";
@@ -66762,7 +66762,7 @@ pub mod ntrulpr1277 {
     }
 }
 
-/// `ntrulpr4591761` (kem, tier unverified).
+/// `ntrulpr4591761` (kem, tier research).
 pub mod ntrulpr4591761 {
     /// Registry id.
     pub const ID: &str = "ntrulpr4591761";
@@ -66803,7 +66803,7 @@ pub mod ntrulpr4591761 {
     }
 }
 
-/// `ntrulpr653` (kem, tier unverified).
+/// `ntrulpr653` (kem, tier research).
 pub mod ntrulpr653 {
     /// Registry id.
     pub const ID: &str = "ntrulpr653";
@@ -66844,7 +66844,7 @@ pub mod ntrulpr653 {
     }
 }
 
-/// `ntrulpr761` (kem, tier unverified).
+/// `ntrulpr761` (kem, tier research).
 pub mod ntrulpr761 {
     /// Registry id.
     pub const ID: &str = "ntrulpr761";
@@ -66885,7 +66885,7 @@ pub mod ntrulpr761 {
     }
 }
 
-/// `ntrulpr857` (kem, tier unverified).
+/// `ntrulpr857` (kem, tier research).
 pub mod ntrulpr857 {
     /// Registry id.
     pub const ID: &str = "ntrulpr857";
@@ -66926,7 +66926,7 @@ pub mod ntrulpr857 {
     }
 }
 
-/// `ntrulpr953` (kem, tier unverified).
+/// `ntrulpr953` (kem, tier research).
 pub mod ntrulpr953 {
     /// Registry id.
     pub const ID: &str = "ntrulpr953";
@@ -66967,7 +66967,7 @@ pub mod ntrulpr953 {
     }
 }
 
-/// `ntrumls401x` (sign, tier unverified).
+/// `ntrumls401x` (sign, tier research).
 pub mod ntrumls401x {
     /// Registry id.
     pub const ID: &str = "ntrumls401x";
@@ -66998,7 +66998,7 @@ pub mod ntrumls401x {
     }
 }
 
-/// `ntrumls439x` (sign, tier unverified).
+/// `ntrumls439x` (sign, tier research).
 pub mod ntrumls439x {
     /// Registry id.
     pub const ID: &str = "ntrumls439x";
@@ -67029,7 +67029,7 @@ pub mod ntrumls439x {
     }
 }
 
-/// `ntrumls593x` (sign, tier unverified).
+/// `ntrumls593x` (sign, tier research).
 pub mod ntrumls593x {
     /// Registry id.
     pub const ID: &str = "ntrumls593x";
@@ -67060,7 +67060,7 @@ pub mod ntrumls593x {
     }
 }
 
-/// `ntrumls743x` (sign, tier unverified).
+/// `ntrumls743x` (sign, tier research).
 pub mod ntrumls743x {
     /// Registry id.
     pub const ID: &str = "ntrumls743x";
@@ -67091,7 +67091,7 @@ pub mod ntrumls743x {
     }
 }
 
-/// `ntruplus1152` (kem, tier unverified).
+/// `ntruplus1152` (kem, tier research).
 pub mod ntruplus1152 {
     /// Registry id.
     pub const ID: &str = "ntruplus1152";
@@ -67132,7 +67132,7 @@ pub mod ntruplus1152 {
     }
 }
 
-/// `ntruplus576` (kem, tier unverified).
+/// `ntruplus576` (kem, tier research).
 pub mod ntruplus576 {
     /// Registry id.
     pub const ID: &str = "ntruplus576";
@@ -67173,7 +67173,7 @@ pub mod ntruplus576 {
     }
 }
 
-/// `ntruplus768` (kem, tier unverified).
+/// `ntruplus768` (kem, tier research).
 pub mod ntruplus768 {
     /// Registry id.
     pub const ID: &str = "ntruplus768";
@@ -67214,7 +67214,7 @@ pub mod ntruplus768 {
     }
 }
 
-/// `ntruplus864` (kem, tier unverified).
+/// `ntruplus864` (kem, tier research).
 pub mod ntruplus864 {
     /// Registry id.
     pub const ID: &str = "ntruplus864";
@@ -67255,7 +67255,7 @@ pub mod ntruplus864 {
     }
 }
 
-/// `nts-kem-12-64` (kem, tier unverified).
+/// `nts-kem-12-64` (kem, tier research).
 pub mod nts_kem_12_64 {
     /// Registry id.
     pub const ID: &str = "nts-kem-12-64";
@@ -67296,7 +67296,7 @@ pub mod nts_kem_12_64 {
     }
 }
 
-/// `nts-kem-13-136` (kem, tier unverified).
+/// `nts-kem-13-136` (kem, tier research).
 pub mod nts_kem_13_136 {
     /// Registry id.
     pub const ID: &str = "nts-kem-13-136";
@@ -67337,7 +67337,7 @@ pub mod nts_kem_13_136 {
     }
 }
 
-/// `nts-kem-13-80` (kem, tier unverified).
+/// `nts-kem-13-80` (kem, tier research).
 pub mod nts_kem_13_80 {
     /// Registry id.
     pub const ID: &str = "nts-kem-13-80";
@@ -67378,7 +67378,7 @@ pub mod nts_kem_13_80 {
     }
 }
 
-/// `ocb1` (aead, tier unverified).
+/// `ocb1` (aead, tier candidate).
 pub mod ocb1 {
     /// Registry id.
     pub const ID: &str = "ocb1";
@@ -67492,7 +67492,7 @@ pub mod ocb2_aes128 {
     }
 }
 
-/// `oceankeyakv1` (aead, tier unverified).
+/// `oceankeyakv1` (aead, tier research).
 pub mod oceankeyakv1 {
     /// Registry id.
     pub const ID: &str = "oceankeyakv1";
@@ -67549,7 +67549,7 @@ pub mod oceankeyakv1 {
     }
 }
 
-/// `oceankeyakv2` (aead, tier unverified).
+/// `oceankeyakv2` (aead, tier research).
 pub mod oceankeyakv2 {
     /// Registry id.
     pub const ID: &str = "oceankeyakv2";
@@ -67606,7 +67606,7 @@ pub mod oceankeyakv2 {
     }
 }
 
-/// `ocelot1` (streamcipher, tier unverified).
+/// `ocelot1` (streamcipher, tier research).
 pub mod ocelot1 {
     /// Registry id.
     pub const ID: &str = "ocelot1";
@@ -67630,7 +67630,7 @@ pub mod ocelot1 {
     }
 }
 
-/// `ocelot2` (streamcipher, tier unverified).
+/// `ocelot2` (streamcipher, tier research).
 pub mod ocelot2 {
     /// Registry id.
     pub const ID: &str = "ocelot2";
@@ -67654,7 +67654,7 @@ pub mod ocelot2 {
     }
 }
 
-/// `oddmanhattan128` (kem, tier unverified).
+/// `oddmanhattan128` (kem, tier research).
 pub mod oddmanhattan128 {
     /// Registry id.
     pub const ID: &str = "oddmanhattan128";
@@ -67695,7 +67695,7 @@ pub mod oddmanhattan128 {
     }
 }
 
-/// `oddmanhattan192` (kem, tier unverified).
+/// `oddmanhattan192` (kem, tier research).
 pub mod oddmanhattan192 {
     /// Registry id.
     pub const ID: &str = "oddmanhattan192";
@@ -67736,7 +67736,7 @@ pub mod oddmanhattan192 {
     }
 }
 
-/// `oddmanhattan256` (kem, tier unverified).
+/// `oddmanhattan256` (kem, tier research).
 pub mod oddmanhattan256 {
     /// Registry id.
     pub const ID: &str = "oddmanhattan256";
@@ -67777,7 +67777,7 @@ pub mod oddmanhattan256 {
     }
 }
 
-/// `okcn-mlwe` (kem, tier unverified).
+/// `okcn-mlwe` (kem, tier research).
 pub mod okcn_mlwe {
     /// Registry id.
     pub const ID: &str = "okcn-mlwe";
@@ -67818,7 +67818,7 @@ pub mod okcn_mlwe {
     }
 }
 
-/// `okcn-sec` (kem, tier unverified).
+/// `okcn-sec` (kem, tier research).
 pub mod okcn_sec {
     /// Registry id.
     pub const ID: &str = "okcn-sec";
@@ -67859,7 +67859,7 @@ pub mod okcn_sec {
     }
 }
 
-/// `omdsha256k128n96tau128v1` (aead, tier unverified).
+/// `omdsha256k128n96tau128v1` (aead, tier research).
 pub mod omdsha256k128n96tau128v1 {
     /// Registry id.
     pub const ID: &str = "omdsha256k128n96tau128v1";
@@ -67916,7 +67916,7 @@ pub mod omdsha256k128n96tau128v1 {
     }
 }
 
-/// `omdsha256k128n96tau128v2` (aead, tier unverified).
+/// `omdsha256k128n96tau128v2` (aead, tier research).
 pub mod omdsha256k128n96tau128v2 {
     /// Registry id.
     pub const ID: &str = "omdsha256k128n96tau128v2";
@@ -67973,7 +67973,7 @@ pub mod omdsha256k128n96tau128v2 {
     }
 }
 
-/// `omdsha256k128n96tau64v1` (aead, tier unverified).
+/// `omdsha256k128n96tau64v1` (aead, tier research).
 pub mod omdsha256k128n96tau64v1 {
     /// Registry id.
     pub const ID: &str = "omdsha256k128n96tau64v1";
@@ -68030,7 +68030,7 @@ pub mod omdsha256k128n96tau64v1 {
     }
 }
 
-/// `omdsha256k128n96tau64v2` (aead, tier unverified).
+/// `omdsha256k128n96tau64v2` (aead, tier research).
 pub mod omdsha256k128n96tau64v2 {
     /// Registry id.
     pub const ID: &str = "omdsha256k128n96tau64v2";
@@ -68087,7 +68087,7 @@ pub mod omdsha256k128n96tau64v2 {
     }
 }
 
-/// `omdsha256k128n96tau96v1` (aead, tier unverified).
+/// `omdsha256k128n96tau96v1` (aead, tier research).
 pub mod omdsha256k128n96tau96v1 {
     /// Registry id.
     pub const ID: &str = "omdsha256k128n96tau96v1";
@@ -68144,7 +68144,7 @@ pub mod omdsha256k128n96tau96v1 {
     }
 }
 
-/// `omdsha256k128n96tau96v2` (aead, tier unverified).
+/// `omdsha256k128n96tau96v2` (aead, tier research).
 pub mod omdsha256k128n96tau96v2 {
     /// Registry id.
     pub const ID: &str = "omdsha256k128n96tau96v2";
@@ -68201,7 +68201,7 @@ pub mod omdsha256k128n96tau96v2 {
     }
 }
 
-/// `omdsha256k192n104tau128v1` (aead, tier unverified).
+/// `omdsha256k192n104tau128v1` (aead, tier research).
 pub mod omdsha256k192n104tau128v1 {
     /// Registry id.
     pub const ID: &str = "omdsha256k192n104tau128v1";
@@ -68258,7 +68258,7 @@ pub mod omdsha256k192n104tau128v1 {
     }
 }
 
-/// `omdsha256k192n104tau128v2` (aead, tier unverified).
+/// `omdsha256k192n104tau128v2` (aead, tier research).
 pub mod omdsha256k192n104tau128v2 {
     /// Registry id.
     pub const ID: &str = "omdsha256k192n104tau128v2";
@@ -68315,7 +68315,7 @@ pub mod omdsha256k192n104tau128v2 {
     }
 }
 
-/// `omdsha256k256n104tau160v1` (aead, tier unverified).
+/// `omdsha256k256n104tau160v1` (aead, tier research).
 pub mod omdsha256k256n104tau160v1 {
     /// Registry id.
     pub const ID: &str = "omdsha256k256n104tau160v1";
@@ -68372,7 +68372,7 @@ pub mod omdsha256k256n104tau160v1 {
     }
 }
 
-/// `omdsha256k256n104tau160v2` (aead, tier unverified).
+/// `omdsha256k256n104tau160v2` (aead, tier research).
 pub mod omdsha256k256n104tau160v2 {
     /// Registry id.
     pub const ID: &str = "omdsha256k256n104tau160v2";
@@ -68429,7 +68429,7 @@ pub mod omdsha256k256n104tau160v2 {
     }
 }
 
-/// `omdsha256k256n248tau256v1` (aead, tier unverified).
+/// `omdsha256k256n248tau256v1` (aead, tier research).
 pub mod omdsha256k256n248tau256v1 {
     /// Registry id.
     pub const ID: &str = "omdsha256k256n248tau256v1";
@@ -68486,7 +68486,7 @@ pub mod omdsha256k256n248tau256v1 {
     }
 }
 
-/// `omdsha256k256n248tau256v2` (aead, tier unverified).
+/// `omdsha256k256n248tau256v2` (aead, tier research).
 pub mod omdsha256k256n248tau256v2 {
     /// Registry id.
     pub const ID: &str = "omdsha256k256n248tau256v2";
@@ -68543,7 +68543,7 @@ pub mod omdsha256k256n248tau256v2 {
     }
 }
 
-/// `omdsha512k128n128tau128v1` (aead, tier unverified).
+/// `omdsha512k128n128tau128v1` (aead, tier research).
 pub mod omdsha512k128n128tau128v1 {
     /// Registry id.
     pub const ID: &str = "omdsha512k128n128tau128v1";
@@ -68600,7 +68600,7 @@ pub mod omdsha512k128n128tau128v1 {
     }
 }
 
-/// `omdsha512k128n128tau128v2` (aead, tier unverified).
+/// `omdsha512k128n128tau128v2` (aead, tier research).
 pub mod omdsha512k128n128tau128v2 {
     /// Registry id.
     pub const ID: &str = "omdsha512k128n128tau128v2";
@@ -68657,7 +68657,7 @@ pub mod omdsha512k128n128tau128v2 {
     }
 }
 
-/// `omdsha512k256n256tau256v1` (aead, tier unverified).
+/// `omdsha512k256n256tau256v1` (aead, tier research).
 pub mod omdsha512k256n256tau256v1 {
     /// Registry id.
     pub const ID: &str = "omdsha512k256n256tau256v1";
@@ -68714,7 +68714,7 @@ pub mod omdsha512k256n256tau256v1 {
     }
 }
 
-/// `omdsha512k256n256tau256v2` (aead, tier unverified).
+/// `omdsha512k256n256tau256v2` (aead, tier research).
 pub mod omdsha512k256n256tau256v2 {
     /// Registry id.
     pub const ID: &str = "omdsha512k256n256tau256v2";
@@ -68771,7 +68771,7 @@ pub mod omdsha512k256n256tau256v2 {
     }
 }
 
-/// `omdsha512k512n256tau256v1` (aead, tier unverified).
+/// `omdsha512k512n256tau256v1` (aead, tier research).
 pub mod omdsha512k512n256tau256v1 {
     /// Registry id.
     pub const ID: &str = "omdsha512k512n256tau256v1";
@@ -68828,7 +68828,7 @@ pub mod omdsha512k512n256tau256v1 {
     }
 }
 
-/// `omdsha512k512n256tau256v2` (aead, tier unverified).
+/// `omdsha512k512n256tau256v2` (aead, tier research).
 pub mod omdsha512k512n256tau256v2 {
     /// Registry id.
     pub const ID: &str = "omdsha512k512n256tau256v2";
@@ -68885,7 +68885,7 @@ pub mod omdsha512k512n256tau256v2 {
     }
 }
 
-/// `omegacrypt-phc` (pwhash, tier unverified).
+/// `omegacrypt-phc` (pwhash, tier research).
 #[cfg(feature = "copyleft")]
 pub mod omegacrypt_phc {
     /// Registry id.
@@ -68936,7 +68936,7 @@ pub mod omegacrypt_phc {
     }
 }
 
-/// `opaque-p256-sha256` (pake, tier unverified).
+/// `opaque-p256-sha256` (pake, tier candidate).
 #[cfg(feature = "opaque-ke")]
 pub mod opaque_p256_sha256 {
     /// Registry id.
@@ -68946,7 +68946,7 @@ pub mod opaque_p256_sha256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `opaque-p384-sha384` (pake, tier unverified).
+/// `opaque-p384-sha384` (pake, tier candidate).
 #[cfg(feature = "opaque-ke")]
 pub mod opaque_p384_sha384 {
     /// Registry id.
@@ -68956,7 +68956,7 @@ pub mod opaque_p384_sha384 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `opaque-p521-sha512` (pake, tier unverified).
+/// `opaque-p521-sha512` (pake, tier candidate).
 #[cfg(feature = "opaque-ke")]
 pub mod opaque_p521_sha512 {
     /// Registry id.
@@ -68966,7 +68966,7 @@ pub mod opaque_p521_sha512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `opaque-ristretto255-sha512` (pake, tier unverified).
+/// `opaque-ristretto255-sha512` (pake, tier candidate).
 #[cfg(feature = "opaque-ke")]
 pub mod opaque_ristretto255_sha512 {
     /// Registry id.
@@ -68976,7 +68976,7 @@ pub mod opaque_ristretto255_sha512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `openpgp-s2k` (pwhash, tier unverified).
+/// `openpgp-s2k` (pwhash, tier legacy).
 pub mod openpgp_s2k {
     /// Registry id.
     pub const ID: &str = "openpgp-s2k";
@@ -69026,7 +69026,7 @@ pub mod openpgp_s2k {
     }
 }
 
-/// `oprf-p256-sha256` (oprf, tier unverified).
+/// `oprf-p256-sha256` (oprf, tier candidate).
 pub mod oprf_p256_sha256 {
     /// Registry id.
     pub const ID: &str = "oprf-p256-sha256";
@@ -69088,7 +69088,7 @@ pub mod oprf_p256_sha256 {
     }
 }
 
-/// `oprf-p384-sha384` (oprf, tier unverified).
+/// `oprf-p384-sha384` (oprf, tier candidate).
 pub mod oprf_p384_sha384 {
     /// Registry id.
     pub const ID: &str = "oprf-p384-sha384";
@@ -69150,7 +69150,7 @@ pub mod oprf_p384_sha384 {
     }
 }
 
-/// `oprf-p521-sha512` (oprf, tier unverified).
+/// `oprf-p521-sha512` (oprf, tier candidate).
 pub mod oprf_p521_sha512 {
     /// Registry id.
     pub const ID: &str = "oprf-p521-sha512";
@@ -69212,7 +69212,7 @@ pub mod oprf_p521_sha512 {
     }
 }
 
-/// `oprf-ristretto255-sha512` (oprf, tier unverified).
+/// `oprf-ristretto255-sha512` (oprf, tier candidate).
 pub mod oprf_ristretto255_sha512 {
     /// Registry id.
     pub const ID: &str = "oprf-ristretto255-sha512";
@@ -69274,7 +69274,7 @@ pub mod oprf_ristretto255_sha512 {
     }
 }
 
-/// `orange` (aead, tier unverified).
+/// `orange` (aead, tier research).
 pub mod orange {
     /// Registry id.
     pub const ID: &str = "orange";
@@ -69331,7 +69331,7 @@ pub mod orange {
     }
 }
 
-/// `orangezestv1` (aead, tier unverified).
+/// `orangezestv1` (aead, tier research).
 pub mod orangezestv1 {
     /// Registry id.
     pub const ID: &str = "orangezestv1";
@@ -69388,7 +69388,7 @@ pub mod orangezestv1 {
     }
 }
 
-/// `orangish-hash` (hash, tier unverified).
+/// `orangish-hash` (hash, tier research).
 pub mod orangish_hash {
     /// Registry id.
     pub const ID: &str = "orangish-hash";
@@ -69403,7 +69403,7 @@ pub mod orangish_hash {
     }
 }
 
-/// `orangishv1` (hash, tier unverified).
+/// `orangishv1` (hash, tier research).
 pub mod orangishv1 {
     /// Registry id.
     pub const ID: &str = "orangishv1";
@@ -69418,7 +69418,7 @@ pub mod orangishv1 {
     }
 }
 
-/// `oribatida-192` (aead, tier unverified).
+/// `oribatida-192` (aead, tier research).
 pub mod oribatida_192 {
     /// Registry id.
     pub const ID: &str = "oribatida-192";
@@ -69475,7 +69475,7 @@ pub mod oribatida_192 {
     }
 }
 
-/// `oribatida-256` (aead, tier unverified).
+/// `oribatida-256` (aead, tier research).
 pub mod oribatida_256 {
     /// Registry id.
     pub const ID: &str = "oribatida-256";
@@ -69532,7 +69532,7 @@ pub mod oribatida_256 {
     }
 }
 
-/// `oribatida192v12` (aead, tier unverified).
+/// `oribatida192v12` (aead, tier research).
 pub mod oribatida192v12 {
     /// Registry id.
     pub const ID: &str = "oribatida192v12";
@@ -69589,7 +69589,7 @@ pub mod oribatida192v12 {
     }
 }
 
-/// `oribatida256v12` (aead, tier unverified).
+/// `oribatida256v12` (aead, tier research).
 pub mod oribatida256v12 {
     /// Registry id.
     pub const ID: &str = "oribatida256v12";
@@ -69655,7 +69655,7 @@ pub mod os_entropy {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `ouroboros-r-128-r1` (kem, tier unverified).
+/// `ouroboros-r-128-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod ouroboros_r_128_r1 {
     /// Registry id.
@@ -69697,7 +69697,7 @@ pub mod ouroboros_r_128_r1 {
     }
 }
 
-/// `ouroboros-r-192-r1` (kem, tier unverified).
+/// `ouroboros-r-192-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod ouroboros_r_192_r1 {
     /// Registry id.
@@ -69739,7 +69739,7 @@ pub mod ouroboros_r_192_r1 {
     }
 }
 
-/// `ouroboros-r-256-r1` (kem, tier unverified).
+/// `ouroboros-r-256-r1` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod ouroboros_r_256_r1 {
     /// Registry id.
@@ -69781,7 +69781,7 @@ pub mod ouroboros_r_256_r1 {
     }
 }
 
-/// `ov-iii` (sign, tier unverified).
+/// `ov-iii` (sign, tier research).
 pub mod ov_iii {
     /// Registry id.
     pub const ID: &str = "ov-iii";
@@ -69812,7 +69812,7 @@ pub mod ov_iii {
     }
 }
 
-/// `ov-iii-pkc` (sign, tier unverified).
+/// `ov-iii-pkc` (sign, tier research).
 pub mod ov_iii_pkc {
     /// Registry id.
     pub const ID: &str = "ov-iii-pkc";
@@ -69843,7 +69843,7 @@ pub mod ov_iii_pkc {
     }
 }
 
-/// `ov-iii-pkc-skc` (sign, tier unverified).
+/// `ov-iii-pkc-skc` (sign, tier research).
 pub mod ov_iii_pkc_skc {
     /// Registry id.
     pub const ID: &str = "ov-iii-pkc-skc";
@@ -69874,7 +69874,7 @@ pub mod ov_iii_pkc_skc {
     }
 }
 
-/// `ov-ip` (sign, tier unverified).
+/// `ov-ip` (sign, tier research).
 pub mod ov_ip {
     /// Registry id.
     pub const ID: &str = "ov-ip";
@@ -69905,7 +69905,7 @@ pub mod ov_ip {
     }
 }
 
-/// `ov-ip-pkc` (sign, tier unverified).
+/// `ov-ip-pkc` (sign, tier research).
 pub mod ov_ip_pkc {
     /// Registry id.
     pub const ID: &str = "ov-ip-pkc";
@@ -69936,7 +69936,7 @@ pub mod ov_ip_pkc {
     }
 }
 
-/// `ov-ip-pkc-skc` (sign, tier unverified).
+/// `ov-ip-pkc-skc` (sign, tier research).
 pub mod ov_ip_pkc_skc {
     /// Registry id.
     pub const ID: &str = "ov-ip-pkc-skc";
@@ -69967,7 +69967,7 @@ pub mod ov_ip_pkc_skc {
     }
 }
 
-/// `ov-is` (sign, tier unverified).
+/// `ov-is` (sign, tier research).
 pub mod ov_is {
     /// Registry id.
     pub const ID: &str = "ov-is";
@@ -69998,7 +69998,7 @@ pub mod ov_is {
     }
 }
 
-/// `ov-is-pkc` (sign, tier unverified).
+/// `ov-is-pkc` (sign, tier research).
 pub mod ov_is_pkc {
     /// Registry id.
     pub const ID: &str = "ov-is-pkc";
@@ -70029,7 +70029,7 @@ pub mod ov_is_pkc {
     }
 }
 
-/// `ov-is-pkc-skc` (sign, tier unverified).
+/// `ov-is-pkc-skc` (sign, tier research).
 pub mod ov_is_pkc_skc {
     /// Registry id.
     pub const ID: &str = "ov-is-pkc-skc";
@@ -70060,7 +70060,7 @@ pub mod ov_is_pkc_skc {
     }
 }
 
-/// `ov-v` (sign, tier unverified).
+/// `ov-v` (sign, tier research).
 pub mod ov_v {
     /// Registry id.
     pub const ID: &str = "ov-v";
@@ -70091,7 +70091,7 @@ pub mod ov_v {
     }
 }
 
-/// `ov-v-pkc` (sign, tier unverified).
+/// `ov-v-pkc` (sign, tier research).
 pub mod ov_v_pkc {
     /// Registry id.
     pub const ID: &str = "ov-v-pkc";
@@ -70122,7 +70122,7 @@ pub mod ov_v_pkc {
     }
 }
 
-/// `ov-v-pkc-skc` (sign, tier unverified).
+/// `ov-v-pkc-skc` (sign, tier research).
 pub mod ov_v_pkc_skc {
     /// Registry id.
     pub const ID: &str = "ov-v-pkc-skc";
@@ -70153,7 +70153,7 @@ pub mod ov_v_pkc_skc {
     }
 }
 
-/// `paefforkskinnyb128t192n48v1` (aead, tier unverified).
+/// `paefforkskinnyb128t192n48v1` (aead, tier research).
 pub mod paefforkskinnyb128t192n48v1 {
     /// Registry id.
     pub const ID: &str = "paefforkskinnyb128t192n48v1";
@@ -70210,7 +70210,7 @@ pub mod paefforkskinnyb128t192n48v1 {
     }
 }
 
-/// `paefforkskinnyb128t256n112v1` (aead, tier unverified).
+/// `paefforkskinnyb128t256n112v1` (aead, tier research).
 pub mod paefforkskinnyb128t256n112v1 {
     /// Registry id.
     pub const ID: &str = "paefforkskinnyb128t256n112v1";
@@ -70267,7 +70267,7 @@ pub mod paefforkskinnyb128t256n112v1 {
     }
 }
 
-/// `paefforkskinnyb128t288n104v1` (aead, tier unverified).
+/// `paefforkskinnyb128t288n104v1` (aead, tier research).
 pub mod paefforkskinnyb128t288n104v1 {
     /// Registry id.
     pub const ID: &str = "paefforkskinnyb128t288n104v1";
@@ -70324,7 +70324,7 @@ pub mod paefforkskinnyb128t288n104v1 {
     }
 }
 
-/// `paefforkskinnyb64t192n48v1` (aead, tier unverified).
+/// `paefforkskinnyb64t192n48v1` (aead, tier research).
 pub mod paefforkskinnyb64t192n48v1 {
     /// Registry id.
     pub const ID: &str = "paefforkskinnyb64t192n48v1";
@@ -70381,7 +70381,7 @@ pub mod paefforkskinnyb64t192n48v1 {
     }
 }
 
-/// `paeq` (aead, tier unverified).
+/// `paeq` (aead, tier research).
 pub mod paeq {
     /// Registry id.
     pub const ID: &str = "paeq";
@@ -70438,7 +70438,7 @@ pub mod paeq {
     }
 }
 
-/// `paeq128` (aead, tier unverified).
+/// `paeq128` (aead, tier research).
 pub mod paeq128 {
     /// Registry id.
     pub const ID: &str = "paeq128";
@@ -70495,7 +70495,7 @@ pub mod paeq128 {
     }
 }
 
-/// `paeq128t` (aead, tier unverified).
+/// `paeq128t` (aead, tier research).
 pub mod paeq128t {
     /// Registry id.
     pub const ID: &str = "paeq128t";
@@ -70552,7 +70552,7 @@ pub mod paeq128t {
     }
 }
 
-/// `paeq128tnm` (aead, tier unverified).
+/// `paeq128tnm` (aead, tier research).
 pub mod paeq128tnm {
     /// Registry id.
     pub const ID: &str = "paeq128tnm";
@@ -70609,7 +70609,7 @@ pub mod paeq128tnm {
     }
 }
 
-/// `paeq160` (aead, tier unverified).
+/// `paeq160` (aead, tier research).
 pub mod paeq160 {
     /// Registry id.
     pub const ID: &str = "paeq160";
@@ -70666,7 +70666,7 @@ pub mod paeq160 {
     }
 }
 
-/// `paeq80` (aead, tier unverified).
+/// `paeq80` (aead, tier research).
 pub mod paeq80 {
     /// Registry id.
     pub const ID: &str = "paeq80";
@@ -70723,7 +70723,7 @@ pub mod paeq80 {
     }
 }
 
-/// `paloma128` (kem, tier unverified).
+/// `paloma128` (kem, tier research).
 pub mod paloma128 {
     /// Registry id.
     pub const ID: &str = "paloma128";
@@ -70764,7 +70764,7 @@ pub mod paloma128 {
     }
 }
 
-/// `paloma192` (kem, tier unverified).
+/// `paloma192` (kem, tier research).
 pub mod paloma192 {
     /// Registry id.
     pub const ID: &str = "paloma192";
@@ -70805,7 +70805,7 @@ pub mod paloma192 {
     }
 }
 
-/// `paloma256` (kem, tier unverified).
+/// `paloma256` (kem, tier research).
 pub mod paloma256 {
     /// Registry id.
     pub const ID: &str = "paloma256";
@@ -70924,7 +70924,7 @@ pub mod panama_le {
     }
 }
 
-/// `parallel-phc` (pwhash, tier unverified).
+/// `parallel-phc` (pwhash, tier research).
 pub mod parallel_phc {
     /// Registry id.
     pub const ID: &str = "parallel-phc";
@@ -71004,7 +71004,7 @@ pub mod parallelhash256 {
     }
 }
 
-/// `pass769` (sign, tier unverified).
+/// `pass769` (sign, tier research).
 pub mod pass769 {
     /// Registry id.
     pub const ID: &str = "pass769";
@@ -71035,7 +71035,7 @@ pub mod pass769 {
     }
 }
 
-/// `pass863` (sign, tier unverified).
+/// `pass863` (sign, tier research).
 pub mod pass863 {
     /// Registry id.
     pub const ID: &str = "pass863";
@@ -71292,7 +71292,7 @@ pub mod pbkdf2_hmac_sha512 {
     }
 }
 
-/// `pc1-128` (blockmode, tier unverified).
+/// `pc1-128` (blockmode, tier research).
 pub mod pc1_128 {
     /// Registry id.
     pub const ID: &str = "pc1-128";
@@ -71331,7 +71331,7 @@ pub mod pc1_128 {
     }
 }
 
-/// `pc1-256` (blockmode, tier unverified).
+/// `pc1-256` (blockmode, tier research).
 pub mod pc1_256 {
     /// Registry id.
     pub const ID: &str = "pc1-256";
@@ -71370,7 +71370,7 @@ pub mod pc1_256 {
     }
 }
 
-/// `pcg32` (prng, tier unverified).
+/// `pcg32` (prng, tier broken).
 pub mod pcg32 {
     /// Registry id.
     pub const ID: &str = "pcg32";
@@ -71389,7 +71389,7 @@ pub mod pcg32 {
     }
 }
 
-/// `pcg64` (prng, tier unverified).
+/// `pcg64` (prng, tier broken).
 pub mod pcg64 {
     /// Registry id.
     pub const ID: &str = "pcg64";
@@ -71408,7 +71408,7 @@ pub mod pcg64 {
     }
 }
 
-/// `pcg64-dxsm` (prng, tier unverified).
+/// `pcg64-dxsm` (prng, tier broken).
 pub mod pcg64_dxsm {
     /// Registry id.
     pub const ID: &str = "pcg64-dxsm";
@@ -71427,7 +71427,7 @@ pub mod pcg64_dxsm {
     }
 }
 
-/// `pcg64-mcg` (prng, tier unverified).
+/// `pcg64-mcg` (prng, tier broken).
 pub mod pcg64_mcg {
     /// Registry id.
     pub const ID: &str = "pcg64-mcg";
@@ -71446,7 +71446,7 @@ pub mod pcg64_mcg {
     }
 }
 
-/// `pelican` (mac, tier unverified).
+/// `pelican` (mac, tier research).
 pub mod pelican {
     /// Registry id.
     pub const ID: &str = "pelican";
@@ -71480,7 +71480,7 @@ pub mod pelican {
     }
 }
 
-/// `peregrine-1024` (sign, tier unverified).
+/// `peregrine-1024` (sign, tier research).
 pub mod peregrine_1024 {
     /// Registry id.
     pub const ID: &str = "peregrine-1024";
@@ -71511,7 +71511,7 @@ pub mod peregrine_1024 {
     }
 }
 
-/// `peregrine-512` (sign, tier unverified).
+/// `peregrine-512` (sign, tier research).
 pub mod peregrine_512 {
     /// Registry id.
     pub const ID: &str = "peregrine-512";
@@ -71542,7 +71542,7 @@ pub mod peregrine_512 {
     }
 }
 
-/// `perk-128-fast-3-r1` (sign, tier unverified).
+/// `perk-128-fast-3-r1` (sign, tier research).
 pub mod perk_128_fast_3_r1 {
     /// Registry id.
     pub const ID: &str = "perk-128-fast-3-r1";
@@ -71573,7 +71573,7 @@ pub mod perk_128_fast_3_r1 {
     }
 }
 
-/// `perk-128-fast-3-r2` (sign, tier unverified).
+/// `perk-128-fast-3-r2` (sign, tier research).
 pub mod perk_128_fast_3_r2 {
     /// Registry id.
     pub const ID: &str = "perk-128-fast-3-r2";
@@ -71604,7 +71604,7 @@ pub mod perk_128_fast_3_r2 {
     }
 }
 
-/// `perk-128-fast-5-r1` (sign, tier unverified).
+/// `perk-128-fast-5-r1` (sign, tier research).
 pub mod perk_128_fast_5_r1 {
     /// Registry id.
     pub const ID: &str = "perk-128-fast-5-r1";
@@ -71635,7 +71635,7 @@ pub mod perk_128_fast_5_r1 {
     }
 }
 
-/// `perk-128-fast-5-r2` (sign, tier unverified).
+/// `perk-128-fast-5-r2` (sign, tier research).
 pub mod perk_128_fast_5_r2 {
     /// Registry id.
     pub const ID: &str = "perk-128-fast-5-r2";
@@ -71666,7 +71666,7 @@ pub mod perk_128_fast_5_r2 {
     }
 }
 
-/// `perk-128-short-3-r1` (sign, tier unverified).
+/// `perk-128-short-3-r1` (sign, tier research).
 pub mod perk_128_short_3_r1 {
     /// Registry id.
     pub const ID: &str = "perk-128-short-3-r1";
@@ -71697,7 +71697,7 @@ pub mod perk_128_short_3_r1 {
     }
 }
 
-/// `perk-128-short-5-r1` (sign, tier unverified).
+/// `perk-128-short-5-r1` (sign, tier research).
 pub mod perk_128_short_5_r1 {
     /// Registry id.
     pub const ID: &str = "perk-128-short-5-r1";
@@ -71728,7 +71728,7 @@ pub mod perk_128_short_5_r1 {
     }
 }
 
-/// `perk-192-fast-3-r1` (sign, tier unverified).
+/// `perk-192-fast-3-r1` (sign, tier research).
 pub mod perk_192_fast_3_r1 {
     /// Registry id.
     pub const ID: &str = "perk-192-fast-3-r1";
@@ -71759,7 +71759,7 @@ pub mod perk_192_fast_3_r1 {
     }
 }
 
-/// `perk-192-fast-3-r2` (sign, tier unverified).
+/// `perk-192-fast-3-r2` (sign, tier research).
 pub mod perk_192_fast_3_r2 {
     /// Registry id.
     pub const ID: &str = "perk-192-fast-3-r2";
@@ -71790,7 +71790,7 @@ pub mod perk_192_fast_3_r2 {
     }
 }
 
-/// `perk-192-fast-5-r1` (sign, tier unverified).
+/// `perk-192-fast-5-r1` (sign, tier research).
 pub mod perk_192_fast_5_r1 {
     /// Registry id.
     pub const ID: &str = "perk-192-fast-5-r1";
@@ -71821,7 +71821,7 @@ pub mod perk_192_fast_5_r1 {
     }
 }
 
-/// `perk-192-fast-5-r2` (sign, tier unverified).
+/// `perk-192-fast-5-r2` (sign, tier research).
 pub mod perk_192_fast_5_r2 {
     /// Registry id.
     pub const ID: &str = "perk-192-fast-5-r2";
@@ -71852,7 +71852,7 @@ pub mod perk_192_fast_5_r2 {
     }
 }
 
-/// `perk-192-short-3-r1` (sign, tier unverified).
+/// `perk-192-short-3-r1` (sign, tier research).
 pub mod perk_192_short_3_r1 {
     /// Registry id.
     pub const ID: &str = "perk-192-short-3-r1";
@@ -71883,7 +71883,7 @@ pub mod perk_192_short_3_r1 {
     }
 }
 
-/// `perk-192-short-5-r1` (sign, tier unverified).
+/// `perk-192-short-5-r1` (sign, tier research).
 pub mod perk_192_short_5_r1 {
     /// Registry id.
     pub const ID: &str = "perk-192-short-5-r1";
@@ -71914,7 +71914,7 @@ pub mod perk_192_short_5_r1 {
     }
 }
 
-/// `perk-256-fast-3-r1` (sign, tier unverified).
+/// `perk-256-fast-3-r1` (sign, tier research).
 pub mod perk_256_fast_3_r1 {
     /// Registry id.
     pub const ID: &str = "perk-256-fast-3-r1";
@@ -71945,7 +71945,7 @@ pub mod perk_256_fast_3_r1 {
     }
 }
 
-/// `perk-256-fast-3-r2` (sign, tier unverified).
+/// `perk-256-fast-3-r2` (sign, tier research).
 pub mod perk_256_fast_3_r2 {
     /// Registry id.
     pub const ID: &str = "perk-256-fast-3-r2";
@@ -71976,7 +71976,7 @@ pub mod perk_256_fast_3_r2 {
     }
 }
 
-/// `perk-256-fast-5-r1` (sign, tier unverified).
+/// `perk-256-fast-5-r1` (sign, tier research).
 pub mod perk_256_fast_5_r1 {
     /// Registry id.
     pub const ID: &str = "perk-256-fast-5-r1";
@@ -72007,7 +72007,7 @@ pub mod perk_256_fast_5_r1 {
     }
 }
 
-/// `perk-256-fast-5-r2` (sign, tier unverified).
+/// `perk-256-fast-5-r2` (sign, tier research).
 pub mod perk_256_fast_5_r2 {
     /// Registry id.
     pub const ID: &str = "perk-256-fast-5-r2";
@@ -72038,7 +72038,7 @@ pub mod perk_256_fast_5_r2 {
     }
 }
 
-/// `perk-256-short-3-r1` (sign, tier unverified).
+/// `perk-256-short-3-r1` (sign, tier research).
 pub mod perk_256_short_3_r1 {
     /// Registry id.
     pub const ID: &str = "perk-256-short-3-r1";
@@ -72069,7 +72069,7 @@ pub mod perk_256_short_3_r1 {
     }
 }
 
-/// `perk-256-short-5-r1` (sign, tier unverified).
+/// `perk-256-short-5-r1` (sign, tier research).
 pub mod perk_256_short_5_r1 {
     /// Registry id.
     pub const ID: &str = "perk-256-short-5-r1";
@@ -72100,7 +72100,7 @@ pub mod perk_256_short_5_r1 {
     }
 }
 
-/// `pflash1` (sign, tier unverified).
+/// `pflash1` (sign, tier research).
 pub mod pflash1 {
     /// Registry id.
     pub const ID: &str = "pflash1";
@@ -72260,7 +72260,7 @@ pub mod photon_beetle_hash {
     }
 }
 
-/// `photon-hash-128` (hash, tier unverified).
+/// `photon-hash-128` (hash, tier candidate).
 pub mod photon_hash_128 {
     /// Registry id.
     pub const ID: &str = "photon-hash-128";
@@ -72275,7 +72275,7 @@ pub mod photon_hash_128 {
     }
 }
 
-/// `photon-hash-160` (hash, tier unverified).
+/// `photon-hash-160` (hash, tier candidate).
 pub mod photon_hash_160 {
     /// Registry id.
     pub const ID: &str = "photon-hash-160";
@@ -72290,7 +72290,7 @@ pub mod photon_hash_160 {
     }
 }
 
-/// `photon-hash-192` (hash, tier unverified).
+/// `photon-hash-192` (hash, tier candidate).
 pub mod photon_hash_192 {
     /// Registry id.
     pub const ID: &str = "photon-hash-192";
@@ -72305,7 +72305,7 @@ pub mod photon_hash_192 {
     }
 }
 
-/// `photon-hash-224` (hash, tier unverified).
+/// `photon-hash-224` (hash, tier candidate).
 pub mod photon_hash_224 {
     /// Registry id.
     pub const ID: &str = "photon-hash-224";
@@ -72320,7 +72320,7 @@ pub mod photon_hash_224 {
     }
 }
 
-/// `photon-hash-256` (hash, tier unverified).
+/// `photon-hash-256` (hash, tier candidate).
 pub mod photon_hash_256 {
     /// Registry id.
     pub const ID: &str = "photon-hash-256";
@@ -72335,7 +72335,7 @@ pub mod photon_hash_256 {
     }
 }
 
-/// `photon-hash-80` (hash, tier unverified).
+/// `photon-hash-80` (hash, tier candidate).
 pub mod photon_hash_80 {
     /// Registry id.
     pub const ID: &str = "photon-hash-80";
@@ -72350,7 +72350,7 @@ pub mod photon_hash_80 {
     }
 }
 
-/// `photonbeetleaead128rate128v1` (aead, tier unverified).
+/// `photonbeetleaead128rate128v1` (aead, tier research).
 pub mod photonbeetleaead128rate128v1 {
     /// Registry id.
     pub const ID: &str = "photonbeetleaead128rate128v1";
@@ -72407,7 +72407,7 @@ pub mod photonbeetleaead128rate128v1 {
     }
 }
 
-/// `photonbeetleaead128rate128v1-lwc3` (aead, tier unverified).
+/// `photonbeetleaead128rate128v1-lwc3` (aead, tier research).
 pub mod photonbeetleaead128rate128v1_lwc3 {
     /// Registry id.
     pub const ID: &str = "photonbeetleaead128rate128v1-lwc3";
@@ -72464,7 +72464,7 @@ pub mod photonbeetleaead128rate128v1_lwc3 {
     }
 }
 
-/// `photonbeetleaead128rate32v1` (aead, tier unverified).
+/// `photonbeetleaead128rate32v1` (aead, tier research).
 pub mod photonbeetleaead128rate32v1 {
     /// Registry id.
     pub const ID: &str = "photonbeetleaead128rate32v1";
@@ -72521,7 +72521,7 @@ pub mod photonbeetleaead128rate32v1 {
     }
 }
 
-/// `photonbeetleaead128rate32v1-lwc3` (aead, tier unverified).
+/// `photonbeetleaead128rate32v1-lwc3` (aead, tier research).
 pub mod photonbeetleaead128rate32v1_lwc3 {
     /// Registry id.
     pub const ID: &str = "photonbeetleaead128rate32v1-lwc3";
@@ -72578,7 +72578,7 @@ pub mod photonbeetleaead128rate32v1_lwc3 {
     }
 }
 
-/// `photonbeetlehash256rate32v1` (hash, tier unverified).
+/// `photonbeetlehash256rate32v1` (hash, tier research).
 pub mod photonbeetlehash256rate32v1 {
     /// Registry id.
     pub const ID: &str = "photonbeetlehash256rate32v1";
@@ -72643,7 +72643,7 @@ pub mod phpass {
     }
 }
 
-/// `pi16cipher096v1` (aeadnsec, tier unverified).
+/// `pi16cipher096v1` (aeadnsec, tier research).
 pub mod pi16cipher096v1 {
     /// Registry id.
     pub const ID: &str = "pi16cipher096v1";
@@ -72652,7 +72652,7 @@ pub mod pi16cipher096v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi16cipher096v2` (aeadnsec, tier unverified).
+/// `pi16cipher096v2` (aeadnsec, tier research).
 pub mod pi16cipher096v2 {
     /// Registry id.
     pub const ID: &str = "pi16cipher096v2";
@@ -72661,7 +72661,7 @@ pub mod pi16cipher096v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi16cipher128v1` (aeadnsec, tier unverified).
+/// `pi16cipher128v1` (aeadnsec, tier research).
 pub mod pi16cipher128v1 {
     /// Registry id.
     pub const ID: &str = "pi16cipher128v1";
@@ -72670,7 +72670,7 @@ pub mod pi16cipher128v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi16cipher128v2` (aeadnsec, tier unverified).
+/// `pi16cipher128v2` (aeadnsec, tier research).
 pub mod pi16cipher128v2 {
     /// Registry id.
     pub const ID: &str = "pi16cipher128v2";
@@ -72679,7 +72679,7 @@ pub mod pi16cipher128v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi32cipher128v1` (aeadnsec, tier unverified).
+/// `pi32cipher128v1` (aeadnsec, tier research).
 pub mod pi32cipher128v1 {
     /// Registry id.
     pub const ID: &str = "pi32cipher128v1";
@@ -72688,7 +72688,7 @@ pub mod pi32cipher128v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi32cipher128v2` (aeadnsec, tier unverified).
+/// `pi32cipher128v2` (aeadnsec, tier research).
 pub mod pi32cipher128v2 {
     /// Registry id.
     pub const ID: &str = "pi32cipher128v2";
@@ -72697,7 +72697,7 @@ pub mod pi32cipher128v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi32cipher256v1` (aeadnsec, tier unverified).
+/// `pi32cipher256v1` (aeadnsec, tier research).
 pub mod pi32cipher256v1 {
     /// Registry id.
     pub const ID: &str = "pi32cipher256v1";
@@ -72706,7 +72706,7 @@ pub mod pi32cipher256v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi32cipher256v2` (aeadnsec, tier unverified).
+/// `pi32cipher256v2` (aeadnsec, tier research).
 pub mod pi32cipher256v2 {
     /// Registry id.
     pub const ID: &str = "pi32cipher256v2";
@@ -72715,7 +72715,7 @@ pub mod pi32cipher256v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi64cipher128v1` (aeadnsec, tier unverified).
+/// `pi64cipher128v1` (aeadnsec, tier research).
 pub mod pi64cipher128v1 {
     /// Registry id.
     pub const ID: &str = "pi64cipher128v1";
@@ -72724,7 +72724,7 @@ pub mod pi64cipher128v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi64cipher128v2` (aeadnsec, tier unverified).
+/// `pi64cipher128v2` (aeadnsec, tier research).
 pub mod pi64cipher128v2 {
     /// Registry id.
     pub const ID: &str = "pi64cipher128v2";
@@ -72733,7 +72733,7 @@ pub mod pi64cipher128v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi64cipher256v1` (aeadnsec, tier unverified).
+/// `pi64cipher256v1` (aeadnsec, tier research).
 pub mod pi64cipher256v1 {
     /// Registry id.
     pub const ID: &str = "pi64cipher256v1";
@@ -72742,7 +72742,7 @@ pub mod pi64cipher256v1 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi64cipher256v2` (aeadnsec, tier unverified).
+/// `pi64cipher256v2` (aeadnsec, tier research).
 pub mod pi64cipher256v2 {
     /// Registry id.
     pub const ID: &str = "pi64cipher256v2";
@@ -72751,7 +72751,7 @@ pub mod pi64cipher256v2 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi64cipher256v2wideblock16kb` (aeadnsec, tier unverified).
+/// `pi64cipher256v2wideblock16kb` (aeadnsec, tier research).
 pub mod pi64cipher256v2wideblock16kb {
     /// Registry id.
     pub const ID: &str = "pi64cipher256v2wideblock16kb";
@@ -72760,7 +72760,7 @@ pub mod pi64cipher256v2wideblock16kb {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi64cipher256v2wideblock2kb` (aeadnsec, tier unverified).
+/// `pi64cipher256v2wideblock2kb` (aeadnsec, tier research).
 pub mod pi64cipher256v2wideblock2kb {
     /// Registry id.
     pub const ID: &str = "pi64cipher256v2wideblock2kb";
@@ -72769,7 +72769,7 @@ pub mod pi64cipher256v2wideblock2kb {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi64cipher256v2wideblock4kb` (aeadnsec, tier unverified).
+/// `pi64cipher256v2wideblock4kb` (aeadnsec, tier research).
 pub mod pi64cipher256v2wideblock4kb {
     /// Registry id.
     pub const ID: &str = "pi64cipher256v2wideblock4kb";
@@ -72778,7 +72778,7 @@ pub mod pi64cipher256v2wideblock4kb {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi64cipher256v2wideblock512b` (aeadnsec, tier unverified).
+/// `pi64cipher256v2wideblock512b` (aeadnsec, tier research).
 pub mod pi64cipher256v2wideblock512b {
     /// Registry id.
     pub const ID: &str = "pi64cipher256v2wideblock512b";
@@ -72787,7 +72787,7 @@ pub mod pi64cipher256v2wideblock512b {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `pi64cipher256v2wideblock8kb` (aeadnsec, tier unverified).
+/// `pi64cipher256v2wideblock8kb` (aeadnsec, tier research).
 pub mod pi64cipher256v2wideblock8kb {
     /// Registry id.
     pub const ID: &str = "pi64cipher256v2wideblock8kb";
@@ -72796,7 +72796,7 @@ pub mod pi64cipher256v2wideblock8kb {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `picnic2l1fs` (sign, tier unverified).
+/// `picnic2l1fs` (sign, tier research).
 pub mod picnic2l1fs {
     /// Registry id.
     pub const ID: &str = "picnic2l1fs";
@@ -72827,7 +72827,7 @@ pub mod picnic2l1fs {
     }
 }
 
-/// `picnic2l3fs` (sign, tier unverified).
+/// `picnic2l3fs` (sign, tier research).
 pub mod picnic2l3fs {
     /// Registry id.
     pub const ID: &str = "picnic2l3fs";
@@ -72858,7 +72858,7 @@ pub mod picnic2l3fs {
     }
 }
 
-/// `picnic2l5fs` (sign, tier unverified).
+/// `picnic2l5fs` (sign, tier research).
 pub mod picnic2l5fs {
     /// Registry id.
     pub const ID: &str = "picnic2l5fs";
@@ -72889,7 +72889,7 @@ pub mod picnic2l5fs {
     }
 }
 
-/// `picnic3l1` (sign, tier unverified).
+/// `picnic3l1` (sign, tier research).
 pub mod picnic3l1 {
     /// Registry id.
     pub const ID: &str = "picnic3l1";
@@ -72920,7 +72920,7 @@ pub mod picnic3l1 {
     }
 }
 
-/// `picnic3l1-r3` (sign, tier unverified).
+/// `picnic3l1-r3` (sign, tier research).
 pub mod picnic3l1_r3 {
     /// Registry id.
     pub const ID: &str = "picnic3l1-r3";
@@ -72951,7 +72951,7 @@ pub mod picnic3l1_r3 {
     }
 }
 
-/// `picnic3l3` (sign, tier unverified).
+/// `picnic3l3` (sign, tier research).
 pub mod picnic3l3 {
     /// Registry id.
     pub const ID: &str = "picnic3l3";
@@ -72982,7 +72982,7 @@ pub mod picnic3l3 {
     }
 }
 
-/// `picnic3l3-r3` (sign, tier unverified).
+/// `picnic3l3-r3` (sign, tier research).
 pub mod picnic3l3_r3 {
     /// Registry id.
     pub const ID: &str = "picnic3l3-r3";
@@ -73013,7 +73013,7 @@ pub mod picnic3l3_r3 {
     }
 }
 
-/// `picnic3l5` (sign, tier unverified).
+/// `picnic3l5` (sign, tier research).
 pub mod picnic3l5 {
     /// Registry id.
     pub const ID: &str = "picnic3l5";
@@ -73044,7 +73044,7 @@ pub mod picnic3l5 {
     }
 }
 
-/// `picnic3l5-r3` (sign, tier unverified).
+/// `picnic3l5-r3` (sign, tier research).
 pub mod picnic3l5_r3 {
     /// Registry id.
     pub const ID: &str = "picnic3l5-r3";
@@ -73075,7 +73075,7 @@ pub mod picnic3l5_r3 {
     }
 }
 
-/// `picnicl1fs` (sign, tier unverified).
+/// `picnicl1fs` (sign, tier research).
 pub mod picnicl1fs {
     /// Registry id.
     pub const ID: &str = "picnicl1fs";
@@ -73106,7 +73106,7 @@ pub mod picnicl1fs {
     }
 }
 
-/// `picnicl1fs-r3` (sign, tier unverified).
+/// `picnicl1fs-r3` (sign, tier research).
 pub mod picnicl1fs_r3 {
     /// Registry id.
     pub const ID: &str = "picnicl1fs-r3";
@@ -73137,7 +73137,7 @@ pub mod picnicl1fs_r3 {
     }
 }
 
-/// `picnicl1full` (sign, tier unverified).
+/// `picnicl1full` (sign, tier research).
 pub mod picnicl1full {
     /// Registry id.
     pub const ID: &str = "picnicl1full";
@@ -73168,7 +73168,7 @@ pub mod picnicl1full {
     }
 }
 
-/// `picnicl1full-r3` (sign, tier unverified).
+/// `picnicl1full-r3` (sign, tier research).
 pub mod picnicl1full_r3 {
     /// Registry id.
     pub const ID: &str = "picnicl1full-r3";
@@ -73199,7 +73199,7 @@ pub mod picnicl1full_r3 {
     }
 }
 
-/// `picnicl1ur` (sign, tier unverified).
+/// `picnicl1ur` (sign, tier research).
 pub mod picnicl1ur {
     /// Registry id.
     pub const ID: &str = "picnicl1ur";
@@ -73230,7 +73230,7 @@ pub mod picnicl1ur {
     }
 }
 
-/// `picnicl1ur-r3` (sign, tier unverified).
+/// `picnicl1ur-r3` (sign, tier research).
 pub mod picnicl1ur_r3 {
     /// Registry id.
     pub const ID: &str = "picnicl1ur-r3";
@@ -73261,7 +73261,7 @@ pub mod picnicl1ur_r3 {
     }
 }
 
-/// `picnicl3fs` (sign, tier unverified).
+/// `picnicl3fs` (sign, tier research).
 pub mod picnicl3fs {
     /// Registry id.
     pub const ID: &str = "picnicl3fs";
@@ -73292,7 +73292,7 @@ pub mod picnicl3fs {
     }
 }
 
-/// `picnicl3fs-r3` (sign, tier unverified).
+/// `picnicl3fs-r3` (sign, tier research).
 pub mod picnicl3fs_r3 {
     /// Registry id.
     pub const ID: &str = "picnicl3fs-r3";
@@ -73323,7 +73323,7 @@ pub mod picnicl3fs_r3 {
     }
 }
 
-/// `picnicl3full` (sign, tier unverified).
+/// `picnicl3full` (sign, tier research).
 pub mod picnicl3full {
     /// Registry id.
     pub const ID: &str = "picnicl3full";
@@ -73354,7 +73354,7 @@ pub mod picnicl3full {
     }
 }
 
-/// `picnicl3full-r3` (sign, tier unverified).
+/// `picnicl3full-r3` (sign, tier research).
 pub mod picnicl3full_r3 {
     /// Registry id.
     pub const ID: &str = "picnicl3full-r3";
@@ -73385,7 +73385,7 @@ pub mod picnicl3full_r3 {
     }
 }
 
-/// `picnicl3ur` (sign, tier unverified).
+/// `picnicl3ur` (sign, tier research).
 pub mod picnicl3ur {
     /// Registry id.
     pub const ID: &str = "picnicl3ur";
@@ -73416,7 +73416,7 @@ pub mod picnicl3ur {
     }
 }
 
-/// `picnicl3ur-r3` (sign, tier unverified).
+/// `picnicl3ur-r3` (sign, tier research).
 pub mod picnicl3ur_r3 {
     /// Registry id.
     pub const ID: &str = "picnicl3ur-r3";
@@ -73447,7 +73447,7 @@ pub mod picnicl3ur_r3 {
     }
 }
 
-/// `picnicl5fs` (sign, tier unverified).
+/// `picnicl5fs` (sign, tier research).
 pub mod picnicl5fs {
     /// Registry id.
     pub const ID: &str = "picnicl5fs";
@@ -73478,7 +73478,7 @@ pub mod picnicl5fs {
     }
 }
 
-/// `picnicl5fs-r3` (sign, tier unverified).
+/// `picnicl5fs-r3` (sign, tier research).
 pub mod picnicl5fs_r3 {
     /// Registry id.
     pub const ID: &str = "picnicl5fs-r3";
@@ -73509,7 +73509,7 @@ pub mod picnicl5fs_r3 {
     }
 }
 
-/// `picnicl5full` (sign, tier unverified).
+/// `picnicl5full` (sign, tier research).
 pub mod picnicl5full {
     /// Registry id.
     pub const ID: &str = "picnicl5full";
@@ -73540,7 +73540,7 @@ pub mod picnicl5full {
     }
 }
 
-/// `picnicl5full-r3` (sign, tier unverified).
+/// `picnicl5full-r3` (sign, tier research).
 pub mod picnicl5full_r3 {
     /// Registry id.
     pub const ID: &str = "picnicl5full-r3";
@@ -73571,7 +73571,7 @@ pub mod picnicl5full_r3 {
     }
 }
 
-/// `picnicl5ur` (sign, tier unverified).
+/// `picnicl5ur` (sign, tier research).
 pub mod picnicl5ur {
     /// Registry id.
     pub const ID: &str = "picnicl5ur";
@@ -73602,7 +73602,7 @@ pub mod picnicl5ur {
     }
 }
 
-/// `picnicl5ur-r3` (sign, tier unverified).
+/// `picnicl5ur-r3` (sign, tier research).
 pub mod picnicl5ur_r3 {
     /// Registry id.
     pub const ID: &str = "picnicl5ur-r3";
@@ -73633,7 +73633,7 @@ pub mod picnicl5ur_r3 {
     }
 }
 
-/// `pkcs12-kdf` (pwhash, tier unverified).
+/// `pkcs12-kdf` (pwhash, tier legacy).
 pub mod pkcs12_kdf {
     /// Registry id.
     pub const ID: &str = "pkcs12-kdf";
@@ -73683,7 +73683,7 @@ pub mod pkcs12_kdf {
     }
 }
 
-/// `polar-bear` (streamcipher, tier unverified).
+/// `polar-bear` (streamcipher, tier research).
 pub mod polar_bear {
     /// Registry id.
     pub const ID: &str = "polar-bear";
@@ -73765,7 +73765,7 @@ pub mod pomaranch {
     }
 }
 
-/// `pomelo-phc` (pwhash, tier unverified).
+/// `pomelo-phc` (pwhash, tier research).
 pub mod pomelo_phc {
     /// Registry id.
     pub const ID: &str = "pomelo-phc";
@@ -73815,7 +73815,7 @@ pub mod pomelo_phc {
     }
 }
 
-/// `ppaev11` (aead, tier unverified).
+/// `ppaev11` (aead, tier research).
 pub mod ppaev11 {
     /// Registry id.
     pub const ID: &str = "ppaev11";
@@ -73872,7 +73872,7 @@ pub mod ppaev11 {
     }
 }
 
-/// `pqntrusign-gaussian-1024` (sign, tier unverified).
+/// `pqntrusign-gaussian-1024` (sign, tier research).
 pub mod pqntrusign_gaussian_1024 {
     /// Registry id.
     pub const ID: &str = "pqntrusign-gaussian-1024";
@@ -73903,7 +73903,7 @@ pub mod pqntrusign_gaussian_1024 {
     }
 }
 
-/// `pqntrusign-uniform-1024` (sign, tier unverified).
+/// `pqntrusign-uniform-1024` (sign, tier research).
 pub mod pqntrusign_uniform_1024 {
     /// Registry id.
     pub const ID: &str = "pqntrusign-uniform-1024";
@@ -73934,7 +73934,7 @@ pub mod pqntrusign_uniform_1024 {
     }
 }
 
-/// `pqrsa15enc` (pke, tier unverified).
+/// `pqrsa15enc` (pke, tier research).
 pub mod pqrsa15enc {
     /// Registry id.
     pub const ID: &str = "pqrsa15enc";
@@ -73981,7 +73981,7 @@ pub mod pqrsa15enc {
     }
 }
 
-/// `pqrsa15kem` (kem, tier unverified).
+/// `pqrsa15kem` (kem, tier research).
 pub mod pqrsa15kem {
     /// Registry id.
     pub const ID: &str = "pqrsa15kem";
@@ -74022,7 +74022,7 @@ pub mod pqrsa15kem {
     }
 }
 
-/// `pqrsa15sign` (sign, tier unverified).
+/// `pqrsa15sign` (sign, tier research).
 pub mod pqrsa15sign {
     /// Registry id.
     pub const ID: &str = "pqrsa15sign";
@@ -74053,7 +74053,7 @@ pub mod pqrsa15sign {
     }
 }
 
-/// `pqrsa20enc` (pke, tier unverified).
+/// `pqrsa20enc` (pke, tier research).
 pub mod pqrsa20enc {
     /// Registry id.
     pub const ID: &str = "pqrsa20enc";
@@ -74100,7 +74100,7 @@ pub mod pqrsa20enc {
     }
 }
 
-/// `pqrsa20kem` (kem, tier unverified).
+/// `pqrsa20kem` (kem, tier research).
 pub mod pqrsa20kem {
     /// Registry id.
     pub const ID: &str = "pqrsa20kem";
@@ -74141,7 +74141,7 @@ pub mod pqrsa20kem {
     }
 }
 
-/// `pqrsa25enc` (pke, tier unverified).
+/// `pqrsa25enc` (pke, tier research).
 pub mod pqrsa25enc {
     /// Registry id.
     pub const ID: &str = "pqrsa25enc";
@@ -74188,7 +74188,7 @@ pub mod pqrsa25enc {
     }
 }
 
-/// `pqrsa25kem` (kem, tier unverified).
+/// `pqrsa25kem` (kem, tier research).
 pub mod pqrsa25kem {
     /// Registry id.
     pub const ID: &str = "pqrsa25kem";
@@ -74229,7 +74229,7 @@ pub mod pqrsa25kem {
     }
 }
 
-/// `preon128a` (sign, tier unverified).
+/// `preon128a` (sign, tier research).
 pub mod preon128a {
     /// Registry id.
     pub const ID: &str = "preon128a";
@@ -74260,7 +74260,7 @@ pub mod preon128a {
     }
 }
 
-/// `preon128b` (sign, tier unverified).
+/// `preon128b` (sign, tier research).
 pub mod preon128b {
     /// Registry id.
     pub const ID: &str = "preon128b";
@@ -74291,7 +74291,7 @@ pub mod preon128b {
     }
 }
 
-/// `preon128c` (sign, tier unverified).
+/// `preon128c` (sign, tier research).
 pub mod preon128c {
     /// Registry id.
     pub const ID: &str = "preon128c";
@@ -74322,7 +74322,7 @@ pub mod preon128c {
     }
 }
 
-/// `preon192a` (sign, tier unverified).
+/// `preon192a` (sign, tier research).
 pub mod preon192a {
     /// Registry id.
     pub const ID: &str = "preon192a";
@@ -74353,7 +74353,7 @@ pub mod preon192a {
     }
 }
 
-/// `preon192b` (sign, tier unverified).
+/// `preon192b` (sign, tier research).
 pub mod preon192b {
     /// Registry id.
     pub const ID: &str = "preon192b";
@@ -74384,7 +74384,7 @@ pub mod preon192b {
     }
 }
 
-/// `preon192c` (sign, tier unverified).
+/// `preon192c` (sign, tier research).
 pub mod preon192c {
     /// Registry id.
     pub const ID: &str = "preon192c";
@@ -74415,7 +74415,7 @@ pub mod preon192c {
     }
 }
 
-/// `preon256a` (sign, tier unverified).
+/// `preon256a` (sign, tier research).
 pub mod preon256a {
     /// Registry id.
     pub const ID: &str = "preon256a";
@@ -74446,7 +74446,7 @@ pub mod preon256a {
     }
 }
 
-/// `preon256b` (sign, tier unverified).
+/// `preon256b` (sign, tier research).
 pub mod preon256b {
     /// Registry id.
     pub const ID: &str = "preon256b";
@@ -74477,7 +74477,7 @@ pub mod preon256b {
     }
 }
 
-/// `preon256c` (sign, tier unverified).
+/// `preon256c` (sign, tier research).
 pub mod preon256c {
     /// Registry id.
     pub const ID: &str = "preon256c";
@@ -74508,7 +74508,7 @@ pub mod preon256c {
     }
 }
 
-/// `present-128` (blockcipher, tier unverified).
+/// `present-128` (blockcipher, tier candidate).
 pub mod present_128 {
     /// Registry id.
     pub const ID: &str = "present-128";
@@ -74543,7 +74543,7 @@ pub mod present_128 {
     }
 }
 
-/// `present80n6silcv1` (aead, tier unverified).
+/// `present80n6silcv1` (aead, tier research).
 pub mod present80n6silcv1 {
     /// Registry id.
     pub const ID: &str = "present80n6silcv1";
@@ -74600,7 +74600,7 @@ pub mod present80n6silcv1 {
     }
 }
 
-/// `present80n6t4silcv2` (aead, tier unverified).
+/// `present80n6t4silcv2` (aead, tier research).
 pub mod present80n6t4silcv2 {
     /// Registry id.
     pub const ID: &str = "present80n6t4silcv2";
@@ -74657,7 +74657,7 @@ pub mod present80n6t4silcv2 {
     }
 }
 
-/// `present80n6t4silcv3` (aead, tier unverified).
+/// `present80n6t4silcv3` (aead, tier research).
 pub mod present80n6t4silcv3 {
     /// Registry id.
     pub const ID: &str = "present80n6t4silcv3";
@@ -74714,7 +74714,7 @@ pub mod present80n6t4silcv3 {
     }
 }
 
-/// `prf-aes128-xcbc` (mac, tier unverified).
+/// `prf-aes128-xcbc` (mac, tier candidate).
 pub mod prf_aes128_xcbc {
     /// Registry id.
     pub const ID: &str = "prf-aes128-xcbc";
@@ -74748,7 +74748,7 @@ pub mod prf_aes128_xcbc {
     }
 }
 
-/// `prh42s1024` (hash, tier unverified).
+/// `prh42s1024` (hash, tier research).
 pub mod prh42s1024 {
     /// Registry id.
     pub const ID: &str = "prh42s1024";
@@ -74763,7 +74763,7 @@ pub mod prh42s1024 {
     }
 }
 
-/// `prh42s256` (hash, tier unverified).
+/// `prh42s256` (hash, tier research).
 pub mod prh42s256 {
     /// Registry id.
     pub const ID: &str = "prh42s256";
@@ -74778,7 +74778,7 @@ pub mod prh42s256 {
     }
 }
 
-/// `prh42s512` (hash, tier unverified).
+/// `prh42s512` (hash, tier research).
 pub mod prh42s512 {
     /// Registry id.
     pub const ID: &str = "prh42s512";
@@ -74793,7 +74793,7 @@ pub mod prh42s512 {
     }
 }
 
-/// `prh64s1024` (hash, tier unverified).
+/// `prh64s1024` (hash, tier research).
 pub mod prh64s1024 {
     /// Registry id.
     pub const ID: &str = "prh64s1024";
@@ -74808,7 +74808,7 @@ pub mod prh64s1024 {
     }
 }
 
-/// `prh64s256` (hash, tier unverified).
+/// `prh64s256` (hash, tier research).
 pub mod prh64s256 {
     /// Registry id.
     pub const ID: &str = "prh64s256";
@@ -74823,7 +74823,7 @@ pub mod prh64s256 {
     }
 }
 
-/// `prh64s512` (hash, tier unverified).
+/// `prh64s512` (hash, tier research).
 pub mod prh64s512 {
     /// Registry id.
     pub const ID: &str = "prh64s512";
@@ -74838,7 +74838,7 @@ pub mod prh64s512 {
     }
 }
 
-/// `pride` (blockcipher, tier unverified).
+/// `pride` (blockcipher, tier research).
 #[cfg(feature = "copyleft")]
 pub mod pride {
     /// Registry id.
@@ -74874,7 +74874,7 @@ pub mod pride {
     }
 }
 
-/// `primates` (aead, tier unverified).
+/// `primates` (aead, tier research).
 pub mod primates {
     /// Registry id.
     pub const ID: &str = "primates";
@@ -74931,7 +74931,7 @@ pub mod primates {
     }
 }
 
-/// `primatesv1ape120` (aead, tier unverified).
+/// `primatesv1ape120` (aead, tier research).
 pub mod primatesv1ape120 {
     /// Registry id.
     pub const ID: &str = "primatesv1ape120";
@@ -74988,7 +74988,7 @@ pub mod primatesv1ape120 {
     }
 }
 
-/// `primatesv1gibbon120` (aead, tier unverified).
+/// `primatesv1gibbon120` (aead, tier research).
 pub mod primatesv1gibbon120 {
     /// Registry id.
     pub const ID: &str = "primatesv1gibbon120";
@@ -75045,7 +75045,7 @@ pub mod primatesv1gibbon120 {
     }
 }
 
-/// `primatesv1gibbon80` (aead, tier unverified).
+/// `primatesv1gibbon80` (aead, tier research).
 pub mod primatesv1gibbon80 {
     /// Registry id.
     pub const ID: &str = "primatesv1gibbon80";
@@ -75102,7 +75102,7 @@ pub mod primatesv1gibbon80 {
     }
 }
 
-/// `primatesv1hanuman120` (aead, tier unverified).
+/// `primatesv1hanuman120` (aead, tier research).
 pub mod primatesv1hanuman120 {
     /// Registry id.
     pub const ID: &str = "primatesv1hanuman120";
@@ -75159,7 +75159,7 @@ pub mod primatesv1hanuman120 {
     }
 }
 
-/// `primatesv1hanuman80` (aead, tier unverified).
+/// `primatesv1hanuman80` (aead, tier research).
 pub mod primatesv1hanuman80 {
     /// Registry id.
     pub const ID: &str = "primatesv1hanuman80";
@@ -75216,7 +75216,7 @@ pub mod primatesv1hanuman80 {
     }
 }
 
-/// `prince` (blockcipher, tier unverified).
+/// `prince` (blockcipher, tier research).
 pub mod prince {
     /// Registry id.
     pub const ID: &str = "prince";
@@ -75311,7 +75311,7 @@ pub mod prjfp128bk {
     }
 }
 
-/// `proest128apev1` (aead, tier unverified).
+/// `proest128apev1` (aead, tier research).
 pub mod proest128apev1 {
     /// Registry id.
     pub const ID: &str = "proest128apev1";
@@ -75368,7 +75368,7 @@ pub mod proest128apev1 {
     }
 }
 
-/// `proest128copav1` (aead, tier unverified).
+/// `proest128copav1` (aead, tier research).
 pub mod proest128copav1 {
     /// Registry id.
     pub const ID: &str = "proest128copav1";
@@ -75425,7 +75425,7 @@ pub mod proest128copav1 {
     }
 }
 
-/// `proest128otrv1` (aead, tier unverified).
+/// `proest128otrv1` (aead, tier research).
 pub mod proest128otrv1 {
     /// Registry id.
     pub const ID: &str = "proest128otrv1";
@@ -75482,7 +75482,7 @@ pub mod proest128otrv1 {
     }
 }
 
-/// `proest256apev1` (aead, tier unverified).
+/// `proest256apev1` (aead, tier research).
 pub mod proest256apev1 {
     /// Registry id.
     pub const ID: &str = "proest256apev1";
@@ -75539,7 +75539,7 @@ pub mod proest256apev1 {
     }
 }
 
-/// `proest256copav1` (aead, tier unverified).
+/// `proest256copav1` (aead, tier research).
 pub mod proest256copav1 {
     /// Registry id.
     pub const ID: &str = "proest256copav1";
@@ -75596,7 +75596,7 @@ pub mod proest256copav1 {
     }
 }
 
-/// `proest256otrv1` (aead, tier unverified).
+/// `proest256otrv1` (aead, tier research).
 pub mod proest256otrv1 {
     /// Registry id.
     pub const ID: &str = "proest256otrv1";
@@ -75653,7 +75653,7 @@ pub mod proest256otrv1 {
     }
 }
 
-/// `prov1-r1` (sign, tier unverified).
+/// `prov1-r1` (sign, tier research).
 pub mod prov1_r1 {
     /// Registry id.
     pub const ID: &str = "prov1-r1";
@@ -75684,7 +75684,7 @@ pub mod prov1_r1 {
     }
 }
 
-/// `prov2-r1` (sign, tier unverified).
+/// `prov2-r1` (sign, tier research).
 pub mod prov2_r1 {
     /// Registry id.
     pub const ID: &str = "prov2-r1";
@@ -75715,7 +75715,7 @@ pub mod prov2_r1 {
     }
 }
 
-/// `prov3-r1` (sign, tier unverified).
+/// `prov3-r1` (sign, tier research).
 pub mod prov3_r1 {
     /// Registry id.
     pub const ID: &str = "prov3-r1";
@@ -75746,7 +75746,7 @@ pub mod prov3_r1 {
     }
 }
 
-/// `pufferfish` (pwhash, tier unverified).
+/// `pufferfish` (pwhash, tier research).
 pub mod pufferfish {
     /// Registry id.
     pub const ID: &str = "pufferfish";
@@ -75796,7 +75796,7 @@ pub mod pufferfish {
     }
 }
 
-/// `pufferfish2` (pwhash, tier unverified).
+/// `pufferfish2` (pwhash, tier research).
 pub mod pufferfish2 {
     /// Registry id.
     pub const ID: &str = "pufferfish2";
@@ -75872,7 +75872,7 @@ pub mod pvkkdf {
     }
 }
 
-/// `py` (streamcipher, tier unverified).
+/// `py` (streamcipher, tier broken).
 pub mod py {
     /// Registry id.
     pub const ID: &str = "py";
@@ -75896,7 +75896,7 @@ pub mod py {
     }
 }
 
-/// `py6` (streamcipher, tier unverified).
+/// `py6` (streamcipher, tier broken).
 pub mod py6 {
     /// Registry id.
     pub const ID: &str = "py6";
@@ -76034,7 +76034,7 @@ pub mod pyjamask_96 {
     }
 }
 
-/// `pyjamask128aeadv1` (aead, tier unverified).
+/// `pyjamask128aeadv1` (aead, tier research).
 pub mod pyjamask128aeadv1 {
     /// Registry id.
     pub const ID: &str = "pyjamask128aeadv1";
@@ -76091,7 +76091,7 @@ pub mod pyjamask128aeadv1 {
     }
 }
 
-/// `pyjamask96aeadv1` (aead, tier unverified).
+/// `pyjamask96aeadv1` (aead, tier research).
 pub mod pyjamask96aeadv1 {
     /// Registry id.
     pub const ID: &str = "pyjamask96aeadv1";
@@ -76148,7 +76148,7 @@ pub mod pyjamask96aeadv1 {
     }
 }
 
-/// `pypy` (streamcipher, tier unverified).
+/// `pypy` (streamcipher, tier broken).
 pub mod pypy {
     /// Registry id.
     pub const ID: &str = "pypy";
@@ -76172,7 +76172,7 @@ pub mod pypy {
     }
 }
 
-/// `pyrhash` (mac, tier unverified).
+/// `pyrhash` (mac, tier research).
 pub mod pyrhash {
     /// Registry id.
     pub const ID: &str = "pyrhash";
@@ -76206,7 +76206,7 @@ pub mod pyrhash {
     }
 }
 
-/// `qameleon128128128tcgpv1` (aead, tier unverified).
+/// `qameleon128128128tcgpv1` (aead, tier research).
 pub mod qameleon128128128tcgpv1 {
     /// Registry id.
     pub const ID: &str = "qameleon128128128tcgpv1";
@@ -76263,7 +76263,7 @@ pub mod qameleon128128128tcgpv1 {
     }
 }
 
-/// `qameleon12812864gpv1` (aead, tier unverified).
+/// `qameleon12812864gpv1` (aead, tier research).
 pub mod qameleon12812864gpv1 {
     /// Registry id.
     pub const ID: &str = "qameleon12812864gpv1";
@@ -76320,7 +76320,7 @@ pub mod qameleon12812864gpv1 {
     }
 }
 
-/// `qameleon12812896gpv1` (aead, tier unverified).
+/// `qameleon12812896gpv1` (aead, tier research).
 pub mod qameleon12812896gpv1 {
     /// Registry id.
     pub const ID: &str = "qameleon12812896gpv1";
@@ -76377,7 +76377,7 @@ pub mod qameleon12812896gpv1 {
     }
 }
 
-/// `qameleon1286464mev1` (aead, tier unverified).
+/// `qameleon1286464mev1` (aead, tier research).
 pub mod qameleon1286464mev1 {
     /// Registry id.
     pub const ID: &str = "qameleon1286464mev1";
@@ -76434,7 +76434,7 @@ pub mod qameleon1286464mev1 {
     }
 }
 
-/// `qameleon6464nnmev1` (aead, tier unverified).
+/// `qameleon6464nnmev1` (aead, tier research).
 pub mod qameleon6464nnmev1 {
     /// Registry id.
     pub const ID: &str = "qameleon6464nnmev1";
@@ -76491,7 +76491,7 @@ pub mod qameleon6464nnmev1 {
     }
 }
 
-/// `qameleon6464tcmev1` (aead, tier unverified).
+/// `qameleon6464tcmev1` (aead, tier research).
 pub mod qameleon6464tcmev1 {
     /// Registry id.
     pub const ID: &str = "qameleon6464tcmev1";
@@ -76548,7 +76548,7 @@ pub mod qameleon6464tcmev1 {
     }
 }
 
-/// `qarma64` (blockcipher, tier unverified).
+/// `qarma64` (blockcipher, tier research).
 pub mod qarma64 {
     /// Registry id.
     pub const ID: &str = "qarma64";
@@ -76583,7 +76583,7 @@ pub mod qarma64 {
     }
 }
 
-/// `qc-mdpc-mdpc` (kem, tier unverified).
+/// `qc-mdpc-mdpc` (kem, tier research).
 pub mod qc_mdpc_mdpc {
     /// Registry id.
     pub const ID: &str = "qc-mdpc-mdpc";
@@ -76624,7 +76624,7 @@ pub mod qc_mdpc_mdpc {
     }
 }
 
-/// `qruov-1q127l10aes` (sign, tier unverified).
+/// `qruov-1q127l10aes` (sign, tier research).
 pub mod qruov_1q127l10aes {
     /// Registry id.
     pub const ID: &str = "qruov-1q127l10aes";
@@ -76655,7 +76655,7 @@ pub mod qruov_1q127l10aes {
     }
 }
 
-/// `qruov-1q127l10shake` (sign, tier unverified).
+/// `qruov-1q127l10shake` (sign, tier research).
 pub mod qruov_1q127l10shake {
     /// Registry id.
     pub const ID: &str = "qruov-1q127l10shake";
@@ -76686,7 +76686,7 @@ pub mod qruov_1q127l10shake {
     }
 }
 
-/// `qruov-1q127l3aes` (sign, tier unverified).
+/// `qruov-1q127l3aes` (sign, tier research).
 pub mod qruov_1q127l3aes {
     /// Registry id.
     pub const ID: &str = "qruov-1q127l3aes";
@@ -76717,7 +76717,7 @@ pub mod qruov_1q127l3aes {
     }
 }
 
-/// `qruov-1q127l3shake` (sign, tier unverified).
+/// `qruov-1q127l3shake` (sign, tier research).
 pub mod qruov_1q127l3shake {
     /// Registry id.
     pub const ID: &str = "qruov-1q127l3shake";
@@ -76748,7 +76748,7 @@ pub mod qruov_1q127l3shake {
     }
 }
 
-/// `qruov-1q31l10aes` (sign, tier unverified).
+/// `qruov-1q31l10aes` (sign, tier research).
 pub mod qruov_1q31l10aes {
     /// Registry id.
     pub const ID: &str = "qruov-1q31l10aes";
@@ -76779,7 +76779,7 @@ pub mod qruov_1q31l10aes {
     }
 }
 
-/// `qruov-1q31l10shake` (sign, tier unverified).
+/// `qruov-1q31l10shake` (sign, tier research).
 pub mod qruov_1q31l10shake {
     /// Registry id.
     pub const ID: &str = "qruov-1q31l10shake";
@@ -76810,7 +76810,7 @@ pub mod qruov_1q31l10shake {
     }
 }
 
-/// `qruov-1q31l3aes` (sign, tier unverified).
+/// `qruov-1q31l3aes` (sign, tier research).
 pub mod qruov_1q31l3aes {
     /// Registry id.
     pub const ID: &str = "qruov-1q31l3aes";
@@ -76841,7 +76841,7 @@ pub mod qruov_1q31l3aes {
     }
 }
 
-/// `qruov-1q31l3shake` (sign, tier unverified).
+/// `qruov-1q31l3shake` (sign, tier research).
 pub mod qruov_1q31l3shake {
     /// Registry id.
     pub const ID: &str = "qruov-1q31l3shake";
@@ -76872,7 +76872,7 @@ pub mod qruov_1q31l3shake {
     }
 }
 
-/// `qruov-1q7l10aes` (sign, tier unverified).
+/// `qruov-1q7l10aes` (sign, tier research).
 pub mod qruov_1q7l10aes {
     /// Registry id.
     pub const ID: &str = "qruov-1q7l10aes";
@@ -76903,7 +76903,7 @@ pub mod qruov_1q7l10aes {
     }
 }
 
-/// `qruov-1q7l10shake` (sign, tier unverified).
+/// `qruov-1q7l10shake` (sign, tier research).
 pub mod qruov_1q7l10shake {
     /// Registry id.
     pub const ID: &str = "qruov-1q7l10shake";
@@ -76934,7 +76934,7 @@ pub mod qruov_1q7l10shake {
     }
 }
 
-/// `qruov-3q127l10aes` (sign, tier unverified).
+/// `qruov-3q127l10aes` (sign, tier research).
 pub mod qruov_3q127l10aes {
     /// Registry id.
     pub const ID: &str = "qruov-3q127l10aes";
@@ -76965,7 +76965,7 @@ pub mod qruov_3q127l10aes {
     }
 }
 
-/// `qruov-3q127l10shake` (sign, tier unverified).
+/// `qruov-3q127l10shake` (sign, tier research).
 pub mod qruov_3q127l10shake {
     /// Registry id.
     pub const ID: &str = "qruov-3q127l10shake";
@@ -76996,7 +76996,7 @@ pub mod qruov_3q127l10shake {
     }
 }
 
-/// `qruov-3q127l3aes` (sign, tier unverified).
+/// `qruov-3q127l3aes` (sign, tier research).
 pub mod qruov_3q127l3aes {
     /// Registry id.
     pub const ID: &str = "qruov-3q127l3aes";
@@ -77027,7 +77027,7 @@ pub mod qruov_3q127l3aes {
     }
 }
 
-/// `qruov-3q127l3shake` (sign, tier unverified).
+/// `qruov-3q127l3shake` (sign, tier research).
 pub mod qruov_3q127l3shake {
     /// Registry id.
     pub const ID: &str = "qruov-3q127l3shake";
@@ -77058,7 +77058,7 @@ pub mod qruov_3q127l3shake {
     }
 }
 
-/// `qruov-3q31l10aes` (sign, tier unverified).
+/// `qruov-3q31l10aes` (sign, tier research).
 pub mod qruov_3q31l10aes {
     /// Registry id.
     pub const ID: &str = "qruov-3q31l10aes";
@@ -77089,7 +77089,7 @@ pub mod qruov_3q31l10aes {
     }
 }
 
-/// `qruov-3q31l10shake` (sign, tier unverified).
+/// `qruov-3q31l10shake` (sign, tier research).
 pub mod qruov_3q31l10shake {
     /// Registry id.
     pub const ID: &str = "qruov-3q31l10shake";
@@ -77120,7 +77120,7 @@ pub mod qruov_3q31l10shake {
     }
 }
 
-/// `qruov-3q31l3aes` (sign, tier unverified).
+/// `qruov-3q31l3aes` (sign, tier research).
 pub mod qruov_3q31l3aes {
     /// Registry id.
     pub const ID: &str = "qruov-3q31l3aes";
@@ -77151,7 +77151,7 @@ pub mod qruov_3q31l3aes {
     }
 }
 
-/// `qruov-3q31l3shake` (sign, tier unverified).
+/// `qruov-3q31l3shake` (sign, tier research).
 pub mod qruov_3q31l3shake {
     /// Registry id.
     pub const ID: &str = "qruov-3q31l3shake";
@@ -77182,7 +77182,7 @@ pub mod qruov_3q31l3shake {
     }
 }
 
-/// `qruov-3q7l10aes` (sign, tier unverified).
+/// `qruov-3q7l10aes` (sign, tier research).
 pub mod qruov_3q7l10aes {
     /// Registry id.
     pub const ID: &str = "qruov-3q7l10aes";
@@ -77213,7 +77213,7 @@ pub mod qruov_3q7l10aes {
     }
 }
 
-/// `qruov-3q7l10shake` (sign, tier unverified).
+/// `qruov-3q7l10shake` (sign, tier research).
 pub mod qruov_3q7l10shake {
     /// Registry id.
     pub const ID: &str = "qruov-3q7l10shake";
@@ -77244,7 +77244,7 @@ pub mod qruov_3q7l10shake {
     }
 }
 
-/// `qruov-5q127l10aes` (sign, tier unverified).
+/// `qruov-5q127l10aes` (sign, tier research).
 pub mod qruov_5q127l10aes {
     /// Registry id.
     pub const ID: &str = "qruov-5q127l10aes";
@@ -77275,7 +77275,7 @@ pub mod qruov_5q127l10aes {
     }
 }
 
-/// `qruov-5q127l10shake` (sign, tier unverified).
+/// `qruov-5q127l10shake` (sign, tier research).
 pub mod qruov_5q127l10shake {
     /// Registry id.
     pub const ID: &str = "qruov-5q127l10shake";
@@ -77306,7 +77306,7 @@ pub mod qruov_5q127l10shake {
     }
 }
 
-/// `qruov-5q127l3aes` (sign, tier unverified).
+/// `qruov-5q127l3aes` (sign, tier research).
 pub mod qruov_5q127l3aes {
     /// Registry id.
     pub const ID: &str = "qruov-5q127l3aes";
@@ -77337,7 +77337,7 @@ pub mod qruov_5q127l3aes {
     }
 }
 
-/// `qruov-5q127l3shake` (sign, tier unverified).
+/// `qruov-5q127l3shake` (sign, tier research).
 pub mod qruov_5q127l3shake {
     /// Registry id.
     pub const ID: &str = "qruov-5q127l3shake";
@@ -77368,7 +77368,7 @@ pub mod qruov_5q127l3shake {
     }
 }
 
-/// `qruov-5q31l10aes` (sign, tier unverified).
+/// `qruov-5q31l10aes` (sign, tier research).
 pub mod qruov_5q31l10aes {
     /// Registry id.
     pub const ID: &str = "qruov-5q31l10aes";
@@ -77399,7 +77399,7 @@ pub mod qruov_5q31l10aes {
     }
 }
 
-/// `qruov-5q31l10shake` (sign, tier unverified).
+/// `qruov-5q31l10shake` (sign, tier research).
 pub mod qruov_5q31l10shake {
     /// Registry id.
     pub const ID: &str = "qruov-5q31l10shake";
@@ -77430,7 +77430,7 @@ pub mod qruov_5q31l10shake {
     }
 }
 
-/// `qruov-5q31l3aes` (sign, tier unverified).
+/// `qruov-5q31l3aes` (sign, tier research).
 pub mod qruov_5q31l3aes {
     /// Registry id.
     pub const ID: &str = "qruov-5q31l3aes";
@@ -77461,7 +77461,7 @@ pub mod qruov_5q31l3aes {
     }
 }
 
-/// `qruov-5q31l3shake` (sign, tier unverified).
+/// `qruov-5q31l3shake` (sign, tier research).
 pub mod qruov_5q31l3shake {
     /// Registry id.
     pub const ID: &str = "qruov-5q31l3shake";
@@ -77492,7 +77492,7 @@ pub mod qruov_5q31l3shake {
     }
 }
 
-/// `qruov-5q7l10aes` (sign, tier unverified).
+/// `qruov-5q7l10aes` (sign, tier research).
 pub mod qruov_5q7l10aes {
     /// Registry id.
     pub const ID: &str = "qruov-5q7l10aes";
@@ -77523,7 +77523,7 @@ pub mod qruov_5q7l10aes {
     }
 }
 
-/// `qruov-5q7l10shake` (sign, tier unverified).
+/// `qruov-5q7l10shake` (sign, tier research).
 pub mod qruov_5q7l10shake {
     /// Registry id.
     pub const ID: &str = "qruov-5q7l10shake";
@@ -77554,7 +77554,7 @@ pub mod qruov_5q7l10shake {
     }
 }
 
-/// `qruov-r1-qruov1q127l3v156m54aes` (sign, tier unverified).
+/// `qruov-r1-qruov1q127l3v156m54aes` (sign, tier research).
 pub mod qruov_r1_qruov1q127l3v156m54aes {
     /// Registry id.
     pub const ID: &str = "qruov-r1-qruov1q127l3v156m54aes";
@@ -77585,7 +77585,7 @@ pub mod qruov_r1_qruov1q127l3v156m54aes {
     }
 }
 
-/// `qruov-r1-qruov1q31l10v600m70aes` (sign, tier unverified).
+/// `qruov-r1-qruov1q31l10v600m70aes` (sign, tier research).
 pub mod qruov_r1_qruov1q31l10v600m70aes {
     /// Registry id.
     pub const ID: &str = "qruov-r1-qruov1q31l10v600m70aes";
@@ -77616,7 +77616,7 @@ pub mod qruov_r1_qruov1q31l10v600m70aes {
     }
 }
 
-/// `qruov-r1-qruov1q31l3v165m60aes` (sign, tier unverified).
+/// `qruov-r1-qruov1q31l3v165m60aes` (sign, tier research).
 pub mod qruov_r1_qruov1q31l3v165m60aes {
     /// Registry id.
     pub const ID: &str = "qruov-r1-qruov1q31l3v165m60aes";
@@ -77647,7 +77647,7 @@ pub mod qruov_r1_qruov1q31l3v165m60aes {
     }
 }
 
-/// `qruov-r1-qruov1q7l10v740m100aes` (sign, tier unverified).
+/// `qruov-r1-qruov1q7l10v740m100aes` (sign, tier research).
 pub mod qruov_r1_qruov1q7l10v740m100aes {
     /// Registry id.
     pub const ID: &str = "qruov-r1-qruov1q7l10v740m100aes";
@@ -77678,7 +77678,7 @@ pub mod qruov_r1_qruov1q7l10v740m100aes {
     }
 }
 
-/// `qruov-r1-qruov3q127l3v228m78aes` (sign, tier unverified).
+/// `qruov-r1-qruov3q127l3v228m78aes` (sign, tier research).
 pub mod qruov_r1_qruov3q127l3v228m78aes {
     /// Registry id.
     pub const ID: &str = "qruov-r1-qruov3q127l3v228m78aes";
@@ -77709,7 +77709,7 @@ pub mod qruov_r1_qruov3q127l3v228m78aes {
     }
 }
 
-/// `qruov-r1-qruov3q31l10v890m100aes` (sign, tier unverified).
+/// `qruov-r1-qruov3q31l10v890m100aes` (sign, tier research).
 pub mod qruov_r1_qruov3q31l10v890m100aes {
     /// Registry id.
     pub const ID: &str = "qruov-r1-qruov3q31l10v890m100aes";
@@ -77740,7 +77740,7 @@ pub mod qruov_r1_qruov3q31l10v890m100aes {
     }
 }
 
-/// `qruov-r1-qruov3q31l3v246m87aes` (sign, tier unverified).
+/// `qruov-r1-qruov3q31l3v246m87aes` (sign, tier research).
 pub mod qruov_r1_qruov3q31l3v246m87aes {
     /// Registry id.
     pub const ID: &str = "qruov-r1-qruov3q31l3v246m87aes";
@@ -77771,7 +77771,7 @@ pub mod qruov_r1_qruov3q31l3v246m87aes {
     }
 }
 
-/// `qruov-r1-qruov3q7l10v1100m140aes` (sign, tier unverified).
+/// `qruov-r1-qruov3q7l10v1100m140aes` (sign, tier research).
 pub mod qruov_r1_qruov3q7l10v1100m140aes {
     /// Registry id.
     pub const ID: &str = "qruov-r1-qruov3q7l10v1100m140aes";
@@ -77802,7 +77802,7 @@ pub mod qruov_r1_qruov3q7l10v1100m140aes {
     }
 }
 
-/// `qruov-r1-qruov5q127l3v306m105aes` (sign, tier unverified).
+/// `qruov-r1-qruov5q127l3v306m105aes` (sign, tier research).
 pub mod qruov_r1_qruov5q127l3v306m105aes {
     /// Registry id.
     pub const ID: &str = "qruov-r1-qruov5q127l3v306m105aes";
@@ -77833,7 +77833,7 @@ pub mod qruov_r1_qruov5q127l3v306m105aes {
     }
 }
 
-/// `qruov-r1-qruov5q31l10v1120m120aes` (sign, tier unverified).
+/// `qruov-r1-qruov5q31l10v1120m120aes` (sign, tier research).
 pub mod qruov_r1_qruov5q31l10v1120m120aes {
     /// Registry id.
     pub const ID: &str = "qruov-r1-qruov5q31l10v1120m120aes";
@@ -77864,7 +77864,7 @@ pub mod qruov_r1_qruov5q31l10v1120m120aes {
     }
 }
 
-/// `qruov-r1-qruov5q31l3v324m114aes` (sign, tier unverified).
+/// `qruov-r1-qruov5q31l3v324m114aes` (sign, tier research).
 pub mod qruov_r1_qruov5q31l3v324m114aes {
     /// Registry id.
     pub const ID: &str = "qruov-r1-qruov5q31l3v324m114aes";
@@ -77895,7 +77895,7 @@ pub mod qruov_r1_qruov5q31l3v324m114aes {
     }
 }
 
-/// `qruov-r1-qruov5q7l10v1490m190aes` (sign, tier unverified).
+/// `qruov-r1-qruov5q7l10v1490m190aes` (sign, tier research).
 pub mod qruov_r1_qruov5q7l10v1490m190aes {
     /// Registry id.
     pub const ID: &str = "qruov-r1-qruov5q7l10v1490m190aes";
@@ -77926,7 +77926,7 @@ pub mod qruov_r1_qruov5q7l10v1490m190aes {
     }
 }
 
-/// `qruov-r2-qruov1q127l3v156m54aes` (sign, tier unverified).
+/// `qruov-r2-qruov1q127l3v156m54aes` (sign, tier research).
 pub mod qruov_r2_qruov1q127l3v156m54aes {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov1q127l3v156m54aes";
@@ -77957,7 +77957,7 @@ pub mod qruov_r2_qruov1q127l3v156m54aes {
     }
 }
 
-/// `qruov-r2-qruov1q127l3v156m54shake` (sign, tier unverified).
+/// `qruov-r2-qruov1q127l3v156m54shake` (sign, tier research).
 pub mod qruov_r2_qruov1q127l3v156m54shake {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov1q127l3v156m54shake";
@@ -77988,7 +77988,7 @@ pub mod qruov_r2_qruov1q127l3v156m54shake {
     }
 }
 
-/// `qruov-r2-qruov1q31l10v600m70aes` (sign, tier unverified).
+/// `qruov-r2-qruov1q31l10v600m70aes` (sign, tier research).
 pub mod qruov_r2_qruov1q31l10v600m70aes {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov1q31l10v600m70aes";
@@ -78019,7 +78019,7 @@ pub mod qruov_r2_qruov1q31l10v600m70aes {
     }
 }
 
-/// `qruov-r2-qruov1q31l10v600m70shake` (sign, tier unverified).
+/// `qruov-r2-qruov1q31l10v600m70shake` (sign, tier research).
 pub mod qruov_r2_qruov1q31l10v600m70shake {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov1q31l10v600m70shake";
@@ -78050,7 +78050,7 @@ pub mod qruov_r2_qruov1q31l10v600m70shake {
     }
 }
 
-/// `qruov-r2-qruov1q31l3v165m60aes` (sign, tier unverified).
+/// `qruov-r2-qruov1q31l3v165m60aes` (sign, tier research).
 pub mod qruov_r2_qruov1q31l3v165m60aes {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov1q31l3v165m60aes";
@@ -78081,7 +78081,7 @@ pub mod qruov_r2_qruov1q31l3v165m60aes {
     }
 }
 
-/// `qruov-r2-qruov1q31l3v165m60shake` (sign, tier unverified).
+/// `qruov-r2-qruov1q31l3v165m60shake` (sign, tier research).
 pub mod qruov_r2_qruov1q31l3v165m60shake {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov1q31l3v165m60shake";
@@ -78112,7 +78112,7 @@ pub mod qruov_r2_qruov1q31l3v165m60shake {
     }
 }
 
-/// `qruov-r2-qruov1q7l10v740m100aes` (sign, tier unverified).
+/// `qruov-r2-qruov1q7l10v740m100aes` (sign, tier research).
 pub mod qruov_r2_qruov1q7l10v740m100aes {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov1q7l10v740m100aes";
@@ -78143,7 +78143,7 @@ pub mod qruov_r2_qruov1q7l10v740m100aes {
     }
 }
 
-/// `qruov-r2-qruov1q7l10v740m100shake` (sign, tier unverified).
+/// `qruov-r2-qruov1q7l10v740m100shake` (sign, tier research).
 pub mod qruov_r2_qruov1q7l10v740m100shake {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov1q7l10v740m100shake";
@@ -78174,7 +78174,7 @@ pub mod qruov_r2_qruov1q7l10v740m100shake {
     }
 }
 
-/// `qruov-r2-qruov3q127l3v228m78aes` (sign, tier unverified).
+/// `qruov-r2-qruov3q127l3v228m78aes` (sign, tier research).
 pub mod qruov_r2_qruov3q127l3v228m78aes {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov3q127l3v228m78aes";
@@ -78205,7 +78205,7 @@ pub mod qruov_r2_qruov3q127l3v228m78aes {
     }
 }
 
-/// `qruov-r2-qruov3q127l3v228m78shake` (sign, tier unverified).
+/// `qruov-r2-qruov3q127l3v228m78shake` (sign, tier research).
 pub mod qruov_r2_qruov3q127l3v228m78shake {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov3q127l3v228m78shake";
@@ -78236,7 +78236,7 @@ pub mod qruov_r2_qruov3q127l3v228m78shake {
     }
 }
 
-/// `qruov-r2-qruov3q31l10v890m100aes` (sign, tier unverified).
+/// `qruov-r2-qruov3q31l10v890m100aes` (sign, tier research).
 pub mod qruov_r2_qruov3q31l10v890m100aes {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov3q31l10v890m100aes";
@@ -78267,7 +78267,7 @@ pub mod qruov_r2_qruov3q31l10v890m100aes {
     }
 }
 
-/// `qruov-r2-qruov3q31l10v890m100shake` (sign, tier unverified).
+/// `qruov-r2-qruov3q31l10v890m100shake` (sign, tier research).
 pub mod qruov_r2_qruov3q31l10v890m100shake {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov3q31l10v890m100shake";
@@ -78298,7 +78298,7 @@ pub mod qruov_r2_qruov3q31l10v890m100shake {
     }
 }
 
-/// `qruov-r2-qruov3q31l3v246m87aes` (sign, tier unverified).
+/// `qruov-r2-qruov3q31l3v246m87aes` (sign, tier research).
 pub mod qruov_r2_qruov3q31l3v246m87aes {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov3q31l3v246m87aes";
@@ -78329,7 +78329,7 @@ pub mod qruov_r2_qruov3q31l3v246m87aes {
     }
 }
 
-/// `qruov-r2-qruov3q31l3v246m87shake` (sign, tier unverified).
+/// `qruov-r2-qruov3q31l3v246m87shake` (sign, tier research).
 pub mod qruov_r2_qruov3q31l3v246m87shake {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov3q31l3v246m87shake";
@@ -78360,7 +78360,7 @@ pub mod qruov_r2_qruov3q31l3v246m87shake {
     }
 }
 
-/// `qruov-r2-qruov3q7l10v1100m140aes` (sign, tier unverified).
+/// `qruov-r2-qruov3q7l10v1100m140aes` (sign, tier research).
 pub mod qruov_r2_qruov3q7l10v1100m140aes {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov3q7l10v1100m140aes";
@@ -78391,7 +78391,7 @@ pub mod qruov_r2_qruov3q7l10v1100m140aes {
     }
 }
 
-/// `qruov-r2-qruov3q7l10v1100m140shake` (sign, tier unverified).
+/// `qruov-r2-qruov3q7l10v1100m140shake` (sign, tier research).
 pub mod qruov_r2_qruov3q7l10v1100m140shake {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov3q7l10v1100m140shake";
@@ -78422,7 +78422,7 @@ pub mod qruov_r2_qruov3q7l10v1100m140shake {
     }
 }
 
-/// `qruov-r2-qruov5q127l3v306m105aes` (sign, tier unverified).
+/// `qruov-r2-qruov5q127l3v306m105aes` (sign, tier research).
 pub mod qruov_r2_qruov5q127l3v306m105aes {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov5q127l3v306m105aes";
@@ -78453,7 +78453,7 @@ pub mod qruov_r2_qruov5q127l3v306m105aes {
     }
 }
 
-/// `qruov-r2-qruov5q127l3v306m105shake` (sign, tier unverified).
+/// `qruov-r2-qruov5q127l3v306m105shake` (sign, tier research).
 pub mod qruov_r2_qruov5q127l3v306m105shake {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov5q127l3v306m105shake";
@@ -78484,7 +78484,7 @@ pub mod qruov_r2_qruov5q127l3v306m105shake {
     }
 }
 
-/// `qruov-r2-qruov5q31l10v1120m120aes` (sign, tier unverified).
+/// `qruov-r2-qruov5q31l10v1120m120aes` (sign, tier research).
 pub mod qruov_r2_qruov5q31l10v1120m120aes {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov5q31l10v1120m120aes";
@@ -78515,7 +78515,7 @@ pub mod qruov_r2_qruov5q31l10v1120m120aes {
     }
 }
 
-/// `qruov-r2-qruov5q31l10v1120m120shake` (sign, tier unverified).
+/// `qruov-r2-qruov5q31l10v1120m120shake` (sign, tier research).
 pub mod qruov_r2_qruov5q31l10v1120m120shake {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov5q31l10v1120m120shake";
@@ -78546,7 +78546,7 @@ pub mod qruov_r2_qruov5q31l10v1120m120shake {
     }
 }
 
-/// `qruov-r2-qruov5q31l3v324m114aes` (sign, tier unverified).
+/// `qruov-r2-qruov5q31l3v324m114aes` (sign, tier research).
 pub mod qruov_r2_qruov5q31l3v324m114aes {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov5q31l3v324m114aes";
@@ -78577,7 +78577,7 @@ pub mod qruov_r2_qruov5q31l3v324m114aes {
     }
 }
 
-/// `qruov-r2-qruov5q31l3v324m114shake` (sign, tier unverified).
+/// `qruov-r2-qruov5q31l3v324m114shake` (sign, tier research).
 pub mod qruov_r2_qruov5q31l3v324m114shake {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov5q31l3v324m114shake";
@@ -78608,7 +78608,7 @@ pub mod qruov_r2_qruov5q31l3v324m114shake {
     }
 }
 
-/// `qruov-r2-qruov5q7l10v1490m190aes` (sign, tier unverified).
+/// `qruov-r2-qruov5q7l10v1490m190aes` (sign, tier research).
 pub mod qruov_r2_qruov5q7l10v1490m190aes {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov5q7l10v1490m190aes";
@@ -78639,7 +78639,7 @@ pub mod qruov_r2_qruov5q7l10v1490m190aes {
     }
 }
 
-/// `qruov-r2-qruov5q7l10v1490m190shake` (sign, tier unverified).
+/// `qruov-r2-qruov5q7l10v1490m190shake` (sign, tier research).
 pub mod qruov_r2_qruov5q7l10v1490m190shake {
     /// Registry id.
     pub const ID: &str = "qruov-r2-qruov5q7l10v1490m190shake";
@@ -78670,7 +78670,7 @@ pub mod qruov_r2_qruov5q7l10v1490m190shake {
     }
 }
 
-/// `qtesla-i-r2` (sign, tier unverified).
+/// `qtesla-i-r2` (sign, tier research).
 pub mod qtesla_i_r2 {
     /// Registry id.
     pub const ID: &str = "qtesla-i-r2";
@@ -78701,7 +78701,7 @@ pub mod qtesla_i_r2 {
     }
 }
 
-/// `qtesla-i-s-r2` (sign, tier unverified).
+/// `qtesla-i-s-r2` (sign, tier research).
 pub mod qtesla_i_s_r2 {
     /// Registry id.
     pub const ID: &str = "qtesla-i-s-r2";
@@ -78732,7 +78732,7 @@ pub mod qtesla_i_s_r2 {
     }
 }
 
-/// `qtesla-iii-r2` (sign, tier unverified).
+/// `qtesla-iii-r2` (sign, tier research).
 pub mod qtesla_iii_r2 {
     /// Registry id.
     pub const ID: &str = "qtesla-iii-r2";
@@ -78763,7 +78763,7 @@ pub mod qtesla_iii_r2 {
     }
 }
 
-/// `qtesla-iii-s-r2` (sign, tier unverified).
+/// `qtesla-iii-s-r2` (sign, tier research).
 pub mod qtesla_iii_s_r2 {
     /// Registry id.
     pub const ID: &str = "qtesla-iii-s-r2";
@@ -78794,7 +78794,7 @@ pub mod qtesla_iii_s_r2 {
     }
 }
 
-/// `qtesla-v-r2` (sign, tier unverified).
+/// `qtesla-v-r2` (sign, tier research).
 pub mod qtesla_v_r2 {
     /// Registry id.
     pub const ID: &str = "qtesla-v-r2";
@@ -78825,7 +78825,7 @@ pub mod qtesla_v_r2 {
     }
 }
 
-/// `qtesla-v-s-r2` (sign, tier unverified).
+/// `qtesla-v-s-r2` (sign, tier research).
 pub mod qtesla_v_s_r2 {
     /// Registry id.
     pub const ID: &str = "qtesla-v-s-r2";
@@ -78856,7 +78856,7 @@ pub mod qtesla_v_s_r2 {
     }
 }
 
-/// `qtesla1` (sign, tier unverified).
+/// `qtesla1` (sign, tier research).
 pub mod qtesla1 {
     /// Registry id.
     pub const ID: &str = "qtesla1";
@@ -78887,7 +78887,7 @@ pub mod qtesla1 {
     }
 }
 
-/// `qtesla128` (sign, tier unverified).
+/// `qtesla128` (sign, tier research).
 pub mod qtesla128 {
     /// Registry id.
     pub const ID: &str = "qtesla128";
@@ -78918,7 +78918,7 @@ pub mod qtesla128 {
     }
 }
 
-/// `qtesla192` (sign, tier unverified).
+/// `qtesla192` (sign, tier research).
 pub mod qtesla192 {
     /// Registry id.
     pub const ID: &str = "qtesla192";
@@ -78949,7 +78949,7 @@ pub mod qtesla192 {
     }
 }
 
-/// `qtesla1p` (sign, tier unverified).
+/// `qtesla1p` (sign, tier research).
 pub mod qtesla1p {
     /// Registry id.
     pub const ID: &str = "qtesla1p";
@@ -78980,7 +78980,7 @@ pub mod qtesla1p {
     }
 }
 
-/// `qtesla256` (sign, tier unverified).
+/// `qtesla256` (sign, tier research).
 pub mod qtesla256 {
     /// Registry id.
     pub const ID: &str = "qtesla256";
@@ -79011,7 +79011,7 @@ pub mod qtesla256 {
     }
 }
 
-/// `qtesla3f` (sign, tier unverified).
+/// `qtesla3f` (sign, tier research).
 pub mod qtesla3f {
     /// Registry id.
     pub const ID: &str = "qtesla3f";
@@ -79042,7 +79042,7 @@ pub mod qtesla3f {
     }
 }
 
-/// `qtesla3p` (sign, tier unverified).
+/// `qtesla3p` (sign, tier research).
 pub mod qtesla3p {
     /// Registry id.
     pub const ID: &str = "qtesla3p";
@@ -79073,7 +79073,7 @@ pub mod qtesla3p {
     }
 }
 
-/// `qtesla3s` (sign, tier unverified).
+/// `qtesla3s` (sign, tier research).
 pub mod qtesla3s {
     /// Registry id.
     pub const ID: &str = "qtesla3s";
@@ -79104,7 +79104,7 @@ pub mod qtesla3s {
     }
 }
 
-/// `quartet128v1` (aead, tier unverified).
+/// `quartet128v1` (aead, tier research).
 pub mod quartet128v1 {
     /// Registry id.
     pub const ID: &str = "quartet128v1";
@@ -79161,7 +79161,7 @@ pub mod quartet128v1 {
     }
 }
 
-/// `r-emblem-r1` (kem, tier unverified).
+/// `r-emblem-r1` (kem, tier research).
 pub mod r_emblem_r1 {
     /// Registry id.
     pub const ID: &str = "r-emblem-r1";
@@ -79202,7 +79202,7 @@ pub mod r_emblem_r1 {
     }
 }
 
-/// `r-emblem1056` (kem, tier unverified).
+/// `r-emblem1056` (kem, tier research).
 pub mod r_emblem1056 {
     /// Registry id.
     pub const ID: &str = "r-emblem1056";
@@ -79243,7 +79243,7 @@ pub mod r_emblem1056 {
     }
 }
 
-/// `r-emblem928` (kem, tier unverified).
+/// `r-emblem928` (kem, tier research).
 pub mod r_emblem928 {
     /// Registry id.
     pub const ID: &str = "r-emblem928";
@@ -79284,7 +79284,7 @@ pub mod r_emblem928 {
     }
 }
 
-/// `r5n11pke0d` (pke, tier unverified).
+/// `r5n11pke0d` (pke, tier research).
 pub mod r5n11pke0d {
     /// Registry id.
     pub const ID: &str = "r5n11pke0d";
@@ -79331,7 +79331,7 @@ pub mod r5n11pke0d {
     }
 }
 
-/// `r5n13kem0d` (kem, tier unverified).
+/// `r5n13kem0d` (kem, tier research).
 pub mod r5n13kem0d {
     /// Registry id.
     pub const ID: &str = "r5n13kem0d";
@@ -79372,7 +79372,7 @@ pub mod r5n13kem0d {
     }
 }
 
-/// `r5n13pke0d` (pke, tier unverified).
+/// `r5n13pke0d` (pke, tier research).
 pub mod r5n13pke0d {
     /// Registry id.
     pub const ID: &str = "r5n13pke0d";
@@ -79419,7 +79419,7 @@ pub mod r5n13pke0d {
     }
 }
 
-/// `r5n13pke0smallct` (pke, tier unverified).
+/// `r5n13pke0smallct` (pke, tier research).
 pub mod r5n13pke0smallct {
     /// Registry id.
     pub const ID: &str = "r5n13pke0smallct";
@@ -79466,7 +79466,7 @@ pub mod r5n13pke0smallct {
     }
 }
 
-/// `r5n15kem0d` (kem, tier unverified).
+/// `r5n15kem0d` (kem, tier research).
 pub mod r5n15kem0d {
     /// Registry id.
     pub const ID: &str = "r5n15kem0d";
@@ -79507,7 +79507,7 @@ pub mod r5n15kem0d {
     }
 }
 
-/// `r5n15pke0d` (pke, tier unverified).
+/// `r5n15pke0d` (pke, tier research).
 pub mod r5n15pke0d {
     /// Registry id.
     pub const ID: &str = "r5n15pke0d";
@@ -79554,7 +79554,7 @@ pub mod r5n15pke0d {
     }
 }
 
-/// `r5nd0kem2iot` (kem, tier unverified).
+/// `r5nd0kem2iot` (kem, tier research).
 pub mod r5nd0kem2iot {
     /// Registry id.
     pub const ID: &str = "r5nd0kem2iot";
@@ -79595,7 +79595,7 @@ pub mod r5nd0kem2iot {
     }
 }
 
-/// `r5nd1kem4longkey` (kem, tier unverified).
+/// `r5nd1kem4longkey` (kem, tier research).
 pub mod r5nd1kem4longkey {
     /// Registry id.
     pub const ID: &str = "r5nd1kem4longkey";
@@ -79636,7 +79636,7 @@ pub mod r5nd1kem4longkey {
     }
 }
 
-/// `r5nd1kem5d` (kem, tier unverified).
+/// `r5nd1kem5d` (kem, tier research).
 pub mod r5nd1kem5d {
     /// Registry id.
     pub const ID: &str = "r5nd1kem5d";
@@ -79677,7 +79677,7 @@ pub mod r5nd1kem5d {
     }
 }
 
-/// `r5nd1pke5d` (pke, tier unverified).
+/// `r5nd1pke5d` (pke, tier research).
 pub mod r5nd1pke5d {
     /// Registry id.
     pub const ID: &str = "r5nd1pke5d";
@@ -79724,7 +79724,7 @@ pub mod r5nd1pke5d {
     }
 }
 
-/// `r5nd3kem5d` (kem, tier unverified).
+/// `r5nd3kem5d` (kem, tier research).
 pub mod r5nd3kem5d {
     /// Registry id.
     pub const ID: &str = "r5nd3kem5d";
@@ -79765,7 +79765,7 @@ pub mod r5nd3kem5d {
     }
 }
 
-/// `r5nd3pke0d` (pke, tier unverified).
+/// `r5nd3pke0d` (pke, tier research).
 pub mod r5nd3pke0d {
     /// Registry id.
     pub const ID: &str = "r5nd3pke0d";
@@ -79812,7 +79812,7 @@ pub mod r5nd3pke0d {
     }
 }
 
-/// `r5nd3pke5d` (pke, tier unverified).
+/// `r5nd3pke5d` (pke, tier research).
 pub mod r5nd3pke5d {
     /// Registry id.
     pub const ID: &str = "r5nd3pke5d";
@@ -79859,7 +79859,7 @@ pub mod r5nd3pke5d {
     }
 }
 
-/// `r5nd5kem5d` (kem, tier unverified).
+/// `r5nd5kem5d` (kem, tier research).
 pub mod r5nd5kem5d {
     /// Registry id.
     pub const ID: &str = "r5nd5kem5d";
@@ -79900,7 +79900,7 @@ pub mod r5nd5kem5d {
     }
 }
 
-/// `r5nd5pke0d` (pke, tier unverified).
+/// `r5nd5pke0d` (pke, tier research).
 pub mod r5nd5pke0d {
     /// Registry id.
     pub const ID: &str = "r5nd5pke0d";
@@ -79947,7 +79947,7 @@ pub mod r5nd5pke0d {
     }
 }
 
-/// `r5nd5pke5d` (pke, tier unverified).
+/// `r5nd5pke5d` (pke, tier research).
 pub mod r5nd5pke5d {
     /// Registry id.
     pub const ID: &str = "r5nd5pke5d";
@@ -80018,7 +80018,7 @@ pub mod rabbit {
     }
 }
 
-/// `raccoon` (sign, tier unverified).
+/// `raccoon` (sign, tier research).
 pub mod raccoon {
     /// Registry id.
     pub const ID: &str = "raccoon";
@@ -80049,7 +80049,7 @@ pub mod raccoon {
     }
 }
 
-/// `raccoon-128-16-r1` (sign, tier unverified).
+/// `raccoon-128-16-r1` (sign, tier research).
 pub mod raccoon_128_16_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-128-16-r1";
@@ -80080,7 +80080,7 @@ pub mod raccoon_128_16_r1 {
     }
 }
 
-/// `raccoon-128-2-r1` (sign, tier unverified).
+/// `raccoon-128-2-r1` (sign, tier research).
 pub mod raccoon_128_2_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-128-2-r1";
@@ -80111,7 +80111,7 @@ pub mod raccoon_128_2_r1 {
     }
 }
 
-/// `raccoon-128-32-r1` (sign, tier unverified).
+/// `raccoon-128-32-r1` (sign, tier research).
 pub mod raccoon_128_32_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-128-32-r1";
@@ -80142,7 +80142,7 @@ pub mod raccoon_128_32_r1 {
     }
 }
 
-/// `raccoon-128-4-r1` (sign, tier unverified).
+/// `raccoon-128-4-r1` (sign, tier research).
 pub mod raccoon_128_4_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-128-4-r1";
@@ -80173,7 +80173,7 @@ pub mod raccoon_128_4_r1 {
     }
 }
 
-/// `raccoon-128-8-r1` (sign, tier unverified).
+/// `raccoon-128-8-r1` (sign, tier research).
 pub mod raccoon_128_8_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-128-8-r1";
@@ -80204,7 +80204,7 @@ pub mod raccoon_128_8_r1 {
     }
 }
 
-/// `raccoon-192-1-r1` (sign, tier unverified).
+/// `raccoon-192-1-r1` (sign, tier research).
 pub mod raccoon_192_1_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-192-1-r1";
@@ -80235,7 +80235,7 @@ pub mod raccoon_192_1_r1 {
     }
 }
 
-/// `raccoon-192-16-r1` (sign, tier unverified).
+/// `raccoon-192-16-r1` (sign, tier research).
 pub mod raccoon_192_16_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-192-16-r1";
@@ -80266,7 +80266,7 @@ pub mod raccoon_192_16_r1 {
     }
 }
 
-/// `raccoon-192-2-r1` (sign, tier unverified).
+/// `raccoon-192-2-r1` (sign, tier research).
 pub mod raccoon_192_2_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-192-2-r1";
@@ -80297,7 +80297,7 @@ pub mod raccoon_192_2_r1 {
     }
 }
 
-/// `raccoon-192-32-r1` (sign, tier unverified).
+/// `raccoon-192-32-r1` (sign, tier research).
 pub mod raccoon_192_32_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-192-32-r1";
@@ -80328,7 +80328,7 @@ pub mod raccoon_192_32_r1 {
     }
 }
 
-/// `raccoon-192-4-r1` (sign, tier unverified).
+/// `raccoon-192-4-r1` (sign, tier research).
 pub mod raccoon_192_4_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-192-4-r1";
@@ -80359,7 +80359,7 @@ pub mod raccoon_192_4_r1 {
     }
 }
 
-/// `raccoon-192-8-r1` (sign, tier unverified).
+/// `raccoon-192-8-r1` (sign, tier research).
 pub mod raccoon_192_8_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-192-8-r1";
@@ -80390,7 +80390,7 @@ pub mod raccoon_192_8_r1 {
     }
 }
 
-/// `raccoon-256-1-r1` (sign, tier unverified).
+/// `raccoon-256-1-r1` (sign, tier research).
 pub mod raccoon_256_1_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-256-1-r1";
@@ -80421,7 +80421,7 @@ pub mod raccoon_256_1_r1 {
     }
 }
 
-/// `raccoon-256-16-r1` (sign, tier unverified).
+/// `raccoon-256-16-r1` (sign, tier research).
 pub mod raccoon_256_16_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-256-16-r1";
@@ -80452,7 +80452,7 @@ pub mod raccoon_256_16_r1 {
     }
 }
 
-/// `raccoon-256-2-r1` (sign, tier unverified).
+/// `raccoon-256-2-r1` (sign, tier research).
 pub mod raccoon_256_2_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-256-2-r1";
@@ -80483,7 +80483,7 @@ pub mod raccoon_256_2_r1 {
     }
 }
 
-/// `raccoon-256-32-r1` (sign, tier unverified).
+/// `raccoon-256-32-r1` (sign, tier research).
 pub mod raccoon_256_32_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-256-32-r1";
@@ -80514,7 +80514,7 @@ pub mod raccoon_256_32_r1 {
     }
 }
 
-/// `raccoon-256-4-r1` (sign, tier unverified).
+/// `raccoon-256-4-r1` (sign, tier research).
 pub mod raccoon_256_4_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-256-4-r1";
@@ -80545,7 +80545,7 @@ pub mod raccoon_256_4_r1 {
     }
 }
 
-/// `raccoon-256-8-r1` (sign, tier unverified).
+/// `raccoon-256-8-r1` (sign, tier research).
 pub mod raccoon_256_8_r1 {
     /// Registry id.
     pub const ID: &str = "raccoon-256-8-r1";
@@ -80576,7 +80576,7 @@ pub mod raccoon_256_8_r1 {
     }
 }
 
-/// `racoss-r1` (sign, tier unverified).
+/// `racoss-r1` (sign, tier broken).
 pub mod racoss_r1 {
     /// Registry id.
     pub const ID: &str = "racoss-r1";
@@ -80607,7 +80607,7 @@ pub mod racoss_r1 {
     }
 }
 
-/// `radiogatun32` (xof, tier unverified).
+/// `radiogatun32` (xof, tier research).
 pub mod radiogatun32 {
     /// Registry id.
     pub const ID: &str = "radiogatun32";
@@ -80657,7 +80657,7 @@ pub mod rainbow1a {
     }
 }
 
-/// `rainbow1aclassic363232` (sign, tier unverified).
+/// `rainbow1aclassic363232` (sign, tier broken).
 pub mod rainbow1aclassic363232 {
     /// Registry id.
     pub const ID: &str = "rainbow1aclassic363232";
@@ -80688,7 +80688,7 @@ pub mod rainbow1aclassic363232 {
     }
 }
 
-/// `rainbow1acompres363232` (sign, tier unverified).
+/// `rainbow1acompres363232` (sign, tier broken).
 pub mod rainbow1acompres363232 {
     /// Registry id.
     pub const ID: &str = "rainbow1acompres363232";
@@ -80719,7 +80719,7 @@ pub mod rainbow1acompres363232 {
     }
 }
 
-/// `rainbow1acyclicc363232` (sign, tier unverified).
+/// `rainbow1acyclicc363232` (sign, tier broken).
 pub mod rainbow1acyclicc363232 {
     /// Registry id.
     pub const ID: &str = "rainbow1acyclicc363232";
@@ -80874,7 +80874,7 @@ pub mod rainbow3c {
     }
 }
 
-/// `rainbow3cclassic683248` (sign, tier unverified).
+/// `rainbow3cclassic683248` (sign, tier broken).
 pub mod rainbow3cclassic683248 {
     /// Registry id.
     pub const ID: &str = "rainbow3cclassic683248";
@@ -80905,7 +80905,7 @@ pub mod rainbow3cclassic683248 {
     }
 }
 
-/// `rainbow3ccompres683248` (sign, tier unverified).
+/// `rainbow3ccompres683248` (sign, tier broken).
 pub mod rainbow3ccompres683248 {
     /// Registry id.
     pub const ID: &str = "rainbow3ccompres683248";
@@ -80936,7 +80936,7 @@ pub mod rainbow3ccompres683248 {
     }
 }
 
-/// `rainbow3ccyclicc683248` (sign, tier unverified).
+/// `rainbow3ccyclicc683248` (sign, tier broken).
 pub mod rainbow3ccyclicc683248 {
     /// Registry id.
     pub const ID: &str = "rainbow3ccyclicc683248";
@@ -81060,7 +81060,7 @@ pub mod rainbow5c {
     }
 }
 
-/// `rainbow5cclassic963664` (sign, tier unverified).
+/// `rainbow5cclassic963664` (sign, tier broken).
 pub mod rainbow5cclassic963664 {
     /// Registry id.
     pub const ID: &str = "rainbow5cclassic963664";
@@ -81091,7 +81091,7 @@ pub mod rainbow5cclassic963664 {
     }
 }
 
-/// `rainbow5ccompres963664` (sign, tier unverified).
+/// `rainbow5ccompres963664` (sign, tier broken).
 pub mod rainbow5ccompres963664 {
     /// Registry id.
     pub const ID: &str = "rainbow5ccompres963664";
@@ -81122,7 +81122,7 @@ pub mod rainbow5ccompres963664 {
     }
 }
 
-/// `rainbow5ccyclicc963664` (sign, tier unverified).
+/// `rainbow5ccyclicc963664` (sign, tier broken).
 pub mod rainbow5ccyclicc963664 {
     /// Registry id.
     pub const ID: &str = "rainbow5ccyclicc963664";
@@ -81215,7 +81215,7 @@ pub mod rainbow6a {
     }
 }
 
-/// `rainbow6b` (sign, tier unverified).
+/// `rainbow6b` (sign, tier broken).
 pub mod rainbow6b {
     /// Registry id.
     pub const ID: &str = "rainbow6b";
@@ -81308,7 +81308,7 @@ pub mod rainbowbinary256181212 {
     }
 }
 
-/// `ramstakers216091` (kem, tier unverified).
+/// `ramstakers216091` (kem, tier research).
 pub mod ramstakers216091 {
     /// Registry id.
     pub const ID: &str = "ramstakers216091";
@@ -81349,7 +81349,7 @@ pub mod ramstakers216091 {
     }
 }
 
-/// `ramstakers756839` (kem, tier unverified).
+/// `ramstakers756839` (kem, tier research).
 pub mod ramstakers756839 {
     /// Registry id.
     pub const ID: &str = "ramstakers756839";
@@ -81390,7 +81390,7 @@ pub mod ramstakers756839 {
     }
 }
 
-/// `rapidhash` (checksum, tier unverified).
+/// `rapidhash` (checksum, tier candidate).
 pub mod rapidhash {
     /// Registry id.
     pub const ID: &str = "rapidhash";
@@ -81405,7 +81405,7 @@ pub mod rapidhash {
     }
 }
 
-/// `raviyoyla` (aead, tier unverified).
+/// `raviyoyla` (aead, tier research).
 pub mod raviyoyla {
     /// Registry id.
     pub const ID: &str = "raviyoyla";
@@ -81591,7 +81591,7 @@ pub mod rc6 {
     }
 }
 
-/// `red-pike` (blockcipher, tier unverified).
+/// `red-pike` (blockcipher, tier research).
 pub mod red_pike {
     /// Registry id.
     pub const ID: &str = "red-pike";
@@ -81658,7 +81658,7 @@ pub mod redgemss128 {
     }
 }
 
-/// `redgemss128v2` (sign, tier unverified).
+/// `redgemss128v2` (sign, tier broken).
 pub mod redgemss128v2 {
     /// Registry id.
     pub const ID: &str = "redgemss128v2";
@@ -81721,7 +81721,7 @@ pub mod redgemss192 {
     }
 }
 
-/// `redgemss192v2` (sign, tier unverified).
+/// `redgemss192v2` (sign, tier broken).
 pub mod redgemss192v2 {
     /// Registry id.
     pub const ID: &str = "redgemss192v2";
@@ -81784,7 +81784,7 @@ pub mod redgemss256 {
     }
 }
 
-/// `redgemss256v2` (sign, tier unverified).
+/// `redgemss256v2` (sign, tier broken).
 pub mod redgemss256v2 {
     /// Registry id.
     pub const ID: &str = "redgemss256v2";
@@ -81815,7 +81815,7 @@ pub mod redgemss256v2 {
     }
 }
 
-/// `remusm1v1` (aead, tier unverified).
+/// `remusm1v1` (aead, tier research).
 pub mod remusm1v1 {
     /// Registry id.
     pub const ID: &str = "remusm1v1";
@@ -81872,7 +81872,7 @@ pub mod remusm1v1 {
     }
 }
 
-/// `remusm2v1` (aead, tier unverified).
+/// `remusm2v1` (aead, tier research).
 pub mod remusm2v1 {
     /// Registry id.
     pub const ID: &str = "remusm2v1";
@@ -81929,7 +81929,7 @@ pub mod remusm2v1 {
     }
 }
 
-/// `remusn1v1` (aead, tier unverified).
+/// `remusn1v1` (aead, tier research).
 pub mod remusn1v1 {
     /// Registry id.
     pub const ID: &str = "remusn1v1";
@@ -81986,7 +81986,7 @@ pub mod remusn1v1 {
     }
 }
 
-/// `remusn2v1` (aead, tier unverified).
+/// `remusn2v1` (aead, tier research).
 pub mod remusn2v1 {
     /// Registry id.
     pub const ID: &str = "remusn2v1";
@@ -82043,7 +82043,7 @@ pub mod remusn2v1 {
     }
 }
 
-/// `remusn3v1` (aead, tier unverified).
+/// `remusn3v1` (aead, tier research).
 pub mod remusn3v1 {
     /// Registry id.
     pub const ID: &str = "remusn3v1";
@@ -82100,7 +82100,7 @@ pub mod remusn3v1 {
     }
 }
 
-/// `rfsb509` (hash, tier unverified).
+/// `rfsb509` (hash, tier research).
 pub mod rfsb509 {
     /// Registry id.
     pub const ID: &str = "rfsb509";
@@ -82115,7 +82115,7 @@ pub mod rfsb509 {
     }
 }
 
-/// `rig-phc` (pwhash, tier unverified).
+/// `rig-phc` (pwhash, tier research).
 pub mod rig_phc {
     /// Registry id.
     pub const ID: &str = "rig-phc";
@@ -82165,7 +82165,7 @@ pub mod rig_phc {
     }
 }
 
-/// `rig-v1-0-phc` (pwhash, tier unverified).
+/// `rig-v1-0-phc` (pwhash, tier research).
 pub mod rig_v1_0_phc {
     /// Registry id.
     pub const ID: &str = "rig-v1-0-phc";
@@ -82215,7 +82215,7 @@ pub mod rig_v1_0_phc {
     }
 }
 
-/// `rijndael-192-block` (blockcipher, tier unverified).
+/// `rijndael-192-block` (blockcipher, tier research).
 #[cfg(feature = "copyleft")]
 pub mod rijndael_192_block {
     /// Registry id.
@@ -82251,7 +82251,7 @@ pub mod rijndael_192_block {
     }
 }
 
-/// `rijndael-256-block` (blockcipher, tier unverified).
+/// `rijndael-256-block` (blockcipher, tier research).
 #[cfg(feature = "copyleft")]
 pub mod rijndael_256_block {
     /// Registry id.
@@ -82347,7 +82347,7 @@ pub mod ripemd320 {
     }
 }
 
-/// `riverkeyakv1` (aead, tier unverified).
+/// `riverkeyakv1` (aead, tier research).
 pub mod riverkeyakv1 {
     /// Registry id.
     pub const ID: &str = "riverkeyakv1";
@@ -82404,7 +82404,7 @@ pub mod riverkeyakv1 {
     }
 }
 
-/// `rlce-kem-128a-r1` (kem, tier unverified).
+/// `rlce-kem-128a-r1` (kem, tier research).
 pub mod rlce_kem_128a_r1 {
     /// Registry id.
     pub const ID: &str = "rlce-kem-128a-r1";
@@ -82445,7 +82445,7 @@ pub mod rlce_kem_128a_r1 {
     }
 }
 
-/// `rlce-kem-128b-r1` (kem, tier unverified).
+/// `rlce-kem-128b-r1` (kem, tier research).
 pub mod rlce_kem_128b_r1 {
     /// Registry id.
     pub const ID: &str = "rlce-kem-128b-r1";
@@ -82486,7 +82486,7 @@ pub mod rlce_kem_128b_r1 {
     }
 }
 
-/// `rlce-kem-192a-r1` (kem, tier unverified).
+/// `rlce-kem-192a-r1` (kem, tier research).
 pub mod rlce_kem_192a_r1 {
     /// Registry id.
     pub const ID: &str = "rlce-kem-192a-r1";
@@ -82527,7 +82527,7 @@ pub mod rlce_kem_192a_r1 {
     }
 }
 
-/// `rlce-kem-192b-r1` (kem, tier unverified).
+/// `rlce-kem-192b-r1` (kem, tier research).
 pub mod rlce_kem_192b_r1 {
     /// Registry id.
     pub const ID: &str = "rlce-kem-192b-r1";
@@ -82568,7 +82568,7 @@ pub mod rlce_kem_192b_r1 {
     }
 }
 
-/// `rlce-kem-256a-r1` (kem, tier unverified).
+/// `rlce-kem-256a-r1` (kem, tier research).
 pub mod rlce_kem_256a_r1 {
     /// Registry id.
     pub const ID: &str = "rlce-kem-256a-r1";
@@ -82609,7 +82609,7 @@ pub mod rlce_kem_256a_r1 {
     }
 }
 
-/// `rlce-kem-256b-r1` (kem, tier unverified).
+/// `rlce-kem-256b-r1` (kem, tier research).
 pub mod rlce_kem_256b_r1 {
     /// Registry id.
     pub const ID: &str = "rlce-kem-256b-r1";
@@ -82650,7 +82650,7 @@ pub mod rlce_kem_256b_r1 {
     }
 }
 
-/// `rollo-i-128` (kem, tier unverified).
+/// `rollo-i-128` (kem, tier research).
 pub mod rollo_i_128 {
     /// Registry id.
     pub const ID: &str = "rollo-i-128";
@@ -82691,7 +82691,7 @@ pub mod rollo_i_128 {
     }
 }
 
-/// `rollo-i-192` (kem, tier unverified).
+/// `rollo-i-192` (kem, tier research).
 pub mod rollo_i_192 {
     /// Registry id.
     pub const ID: &str = "rollo-i-192";
@@ -82732,7 +82732,7 @@ pub mod rollo_i_192 {
     }
 }
 
-/// `rollo-i-256` (kem, tier unverified).
+/// `rollo-i-256` (kem, tier research).
 pub mod rollo_i_256 {
     /// Registry id.
     pub const ID: &str = "rollo-i-256";
@@ -82773,7 +82773,7 @@ pub mod rollo_i_256 {
     }
 }
 
-/// `rollo-ii-128` (kem, tier unverified).
+/// `rollo-ii-128` (kem, tier research).
 pub mod rollo_ii_128 {
     /// Registry id.
     pub const ID: &str = "rollo-ii-128";
@@ -82814,7 +82814,7 @@ pub mod rollo_ii_128 {
     }
 }
 
-/// `rollo-ii-192` (kem, tier unverified).
+/// `rollo-ii-192` (kem, tier research).
 pub mod rollo_ii_192 {
     /// Registry id.
     pub const ID: &str = "rollo-ii-192";
@@ -82855,7 +82855,7 @@ pub mod rollo_ii_192 {
     }
 }
 
-/// `rollo-ii-256` (kem, tier unverified).
+/// `rollo-ii-256` (kem, tier research).
 pub mod rollo_ii_256 {
     /// Registry id.
     pub const ID: &str = "rollo-ii-256";
@@ -82896,7 +82896,7 @@ pub mod rollo_ii_256 {
     }
 }
 
-/// `rollo-iii-128` (kem, tier unverified).
+/// `rollo-iii-128` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod rollo_iii_128 {
     /// Registry id.
@@ -82938,7 +82938,7 @@ pub mod rollo_iii_128 {
     }
 }
 
-/// `rollo-iii-192` (kem, tier unverified).
+/// `rollo-iii-192` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod rollo_iii_192 {
     /// Registry id.
@@ -82980,7 +82980,7 @@ pub mod rollo_iii_192 {
     }
 }
 
-/// `rollo-iii-256` (kem, tier unverified).
+/// `rollo-iii-256` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod rollo_iii_256 {
     /// Registry id.
@@ -83094,7 +83094,7 @@ pub mod romulus_hash {
     }
 }
 
-/// `romulus-m1` (aead, tier unverified).
+/// `romulus-m1` (aead, tier research).
 pub mod romulus_m1 {
     /// Registry id.
     pub const ID: &str = "romulus-m1";
@@ -83151,7 +83151,7 @@ pub mod romulus_m1 {
     }
 }
 
-/// `romulus-m2` (aead, tier unverified).
+/// `romulus-m2` (aead, tier research).
 pub mod romulus_m2 {
     /// Registry id.
     pub const ID: &str = "romulus-m2";
@@ -83208,7 +83208,7 @@ pub mod romulus_m2 {
     }
 }
 
-/// `romulus-m3` (aead, tier unverified).
+/// `romulus-m3` (aead, tier research).
 pub mod romulus_m3 {
     /// Registry id.
     pub const ID: &str = "romulus-m3";
@@ -83265,7 +83265,7 @@ pub mod romulus_m3 {
     }
 }
 
-/// `romulus-n2` (aead, tier unverified).
+/// `romulus-n2` (aead, tier research).
 pub mod romulus_n2 {
     /// Registry id.
     pub const ID: &str = "romulus-n2";
@@ -83322,7 +83322,7 @@ pub mod romulus_n2 {
     }
 }
 
-/// `romulus-n3` (aead, tier unverified).
+/// `romulus-n3` (aead, tier research).
 pub mod romulus_n3 {
     /// Registry id.
     pub const ID: &str = "romulus-n3";
@@ -83379,7 +83379,7 @@ pub mod romulus_n3 {
     }
 }
 
-/// `romulush` (hash, tier unverified).
+/// `romulush` (hash, tier research).
 pub mod romulush {
     /// Registry id.
     pub const ID: &str = "romulush";
@@ -83394,7 +83394,7 @@ pub mod romulush {
     }
 }
 
-/// `romulusm` (aead, tier unverified).
+/// `romulusm` (aead, tier research).
 pub mod romulusm {
     /// Registry id.
     pub const ID: &str = "romulusm";
@@ -83451,7 +83451,7 @@ pub mod romulusm {
     }
 }
 
-/// `romulusm1plusv13` (aead, tier unverified).
+/// `romulusm1plusv13` (aead, tier research).
 pub mod romulusm1plusv13 {
     /// Registry id.
     pub const ID: &str = "romulusm1plusv13";
@@ -83508,7 +83508,7 @@ pub mod romulusm1plusv13 {
     }
 }
 
-/// `romulusm1v12` (aead, tier unverified).
+/// `romulusm1v12` (aead, tier research).
 pub mod romulusm1v12 {
     /// Registry id.
     pub const ID: &str = "romulusm1v12";
@@ -83565,7 +83565,7 @@ pub mod romulusm1v12 {
     }
 }
 
-/// `romulusm2v1` (aead, tier unverified).
+/// `romulusm2v1` (aead, tier research).
 pub mod romulusm2v1 {
     /// Registry id.
     pub const ID: &str = "romulusm2v1";
@@ -83622,7 +83622,7 @@ pub mod romulusm2v1 {
     }
 }
 
-/// `romulusm2v12` (aead, tier unverified).
+/// `romulusm2v12` (aead, tier research).
 pub mod romulusm2v12 {
     /// Registry id.
     pub const ID: &str = "romulusm2v12";
@@ -83679,7 +83679,7 @@ pub mod romulusm2v12 {
     }
 }
 
-/// `romulusm3v1` (aead, tier unverified).
+/// `romulusm3v1` (aead, tier research).
 pub mod romulusm3v1 {
     /// Registry id.
     pub const ID: &str = "romulusm3v1";
@@ -83736,7 +83736,7 @@ pub mod romulusm3v1 {
     }
 }
 
-/// `romulusm3v12` (aead, tier unverified).
+/// `romulusm3v12` (aead, tier research).
 pub mod romulusm3v12 {
     /// Registry id.
     pub const ID: &str = "romulusm3v12";
@@ -83793,7 +83793,7 @@ pub mod romulusm3v12 {
     }
 }
 
-/// `romulusn` (aead, tier unverified).
+/// `romulusn` (aead, tier research).
 pub mod romulusn {
     /// Registry id.
     pub const ID: &str = "romulusn";
@@ -83850,7 +83850,7 @@ pub mod romulusn {
     }
 }
 
-/// `romulusn1plusv13` (aead, tier unverified).
+/// `romulusn1plusv13` (aead, tier research).
 pub mod romulusn1plusv13 {
     /// Registry id.
     pub const ID: &str = "romulusn1plusv13";
@@ -83907,7 +83907,7 @@ pub mod romulusn1plusv13 {
     }
 }
 
-/// `romulusn1v12` (aead, tier unverified).
+/// `romulusn1v12` (aead, tier research).
 pub mod romulusn1v12 {
     /// Registry id.
     pub const ID: &str = "romulusn1v12";
@@ -83964,7 +83964,7 @@ pub mod romulusn1v12 {
     }
 }
 
-/// `romulusn2v1` (aead, tier unverified).
+/// `romulusn2v1` (aead, tier research).
 pub mod romulusn2v1 {
     /// Registry id.
     pub const ID: &str = "romulusn2v1";
@@ -84021,7 +84021,7 @@ pub mod romulusn2v1 {
     }
 }
 
-/// `romulusn2v12` (aead, tier unverified).
+/// `romulusn2v12` (aead, tier research).
 pub mod romulusn2v12 {
     /// Registry id.
     pub const ID: &str = "romulusn2v12";
@@ -84078,7 +84078,7 @@ pub mod romulusn2v12 {
     }
 }
 
-/// `romulusn3v1` (aead, tier unverified).
+/// `romulusn3v1` (aead, tier research).
 pub mod romulusn3v1 {
     /// Registry id.
     pub const ID: &str = "romulusn3v1";
@@ -84135,7 +84135,7 @@ pub mod romulusn3v1 {
     }
 }
 
-/// `romulusn3v12` (aead, tier unverified).
+/// `romulusn3v12` (aead, tier research).
 pub mod romulusn3v12 {
     /// Registry id.
     pub const ID: &str = "romulusn3v12";
@@ -84192,7 +84192,7 @@ pub mod romulusn3v12 {
     }
 }
 
-/// `romulust` (aead, tier unverified).
+/// `romulust` (aead, tier research).
 pub mod romulust {
     /// Registry id.
     pub const ID: &str = "romulust";
@@ -84466,7 +84466,7 @@ pub mod ronald768 {
     }
 }
 
-/// `round3jh256` (hash, tier unverified).
+/// `round3jh256` (hash, tier research).
 pub mod round3jh256 {
     /// Registry id.
     pub const ID: &str = "round3jh256";
@@ -84481,7 +84481,7 @@ pub mod round3jh256 {
     }
 }
 
-/// `round3jh512` (hash, tier unverified).
+/// `round3jh512` (hash, tier research).
 pub mod round3jh512 {
     /// Registry id.
     pub const ID: &str = "round3jh512";
@@ -84496,7 +84496,7 @@ pub mod round3jh512 {
     }
 }
 
-/// `round5-r5n1-1kem-0d` (kem, tier unverified).
+/// `round5-r5n1-1kem-0d` (kem, tier research).
 pub mod round5_r5n1_1kem_0d {
     /// Registry id.
     pub const ID: &str = "round5-r5n1-1kem-0d";
@@ -84537,7 +84537,7 @@ pub mod round5_r5n1_1kem_0d {
     }
 }
 
-/// `round5-r5nd-1kem-0d` (kem, tier unverified).
+/// `round5-r5nd-1kem-0d` (kem, tier research).
 pub mod round5_r5nd_1kem_0d {
     /// Registry id.
     pub const ID: &str = "round5-r5nd-1kem-0d";
@@ -84578,7 +84578,7 @@ pub mod round5_r5nd_1kem_0d {
     }
 }
 
-/// `round5-r5nd-1pke-0d` (pke, tier unverified).
+/// `round5-r5nd-1pke-0d` (pke, tier research).
 pub mod round5_r5nd_1pke_0d {
     /// Registry id.
     pub const ID: &str = "round5-r5nd-1pke-0d";
@@ -84625,7 +84625,7 @@ pub mod round5_r5nd_1pke_0d {
     }
 }
 
-/// `round5-r5nd-3kem-0d` (kem, tier unverified).
+/// `round5-r5nd-3kem-0d` (kem, tier research).
 pub mod round5_r5nd_3kem_0d {
     /// Registry id.
     pub const ID: &str = "round5-r5nd-3kem-0d";
@@ -84666,7 +84666,7 @@ pub mod round5_r5nd_3kem_0d {
     }
 }
 
-/// `round5-r5nd-5kem-0d` (kem, tier unverified).
+/// `round5-r5nd-5kem-0d` (kem, tier research).
 pub mod round5_r5nd_5kem_0d {
     /// Registry id.
     pub const ID: &str = "round5-r5nd-5kem-0d";
@@ -84707,7 +84707,7 @@ pub mod round5_r5nd_5kem_0d {
     }
 }
 
-/// `rqc-128` (kem, tier unverified).
+/// `rqc-128` (kem, tier research).
 pub mod rqc_128 {
     /// Registry id.
     pub const ID: &str = "rqc-128";
@@ -84748,7 +84748,7 @@ pub mod rqc_128 {
     }
 }
 
-/// `rqc-128-r2-2019` (kem, tier unverified).
+/// `rqc-128-r2-2019` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod rqc_128_r2_2019 {
     /// Registry id.
@@ -84790,7 +84790,7 @@ pub mod rqc_128_r2_2019 {
     }
 }
 
-/// `rqc-192` (kem, tier unverified).
+/// `rqc-192` (kem, tier research).
 pub mod rqc_192 {
     /// Registry id.
     pub const ID: &str = "rqc-192";
@@ -84831,7 +84831,7 @@ pub mod rqc_192 {
     }
 }
 
-/// `rqc-192-r2-2019` (kem, tier unverified).
+/// `rqc-192-r2-2019` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod rqc_192_r2_2019 {
     /// Registry id.
@@ -84873,7 +84873,7 @@ pub mod rqc_192_r2_2019 {
     }
 }
 
-/// `rqc-256` (kem, tier unverified).
+/// `rqc-256` (kem, tier research).
 pub mod rqc_256 {
     /// Registry id.
     pub const ID: &str = "rqc-256";
@@ -84914,7 +84914,7 @@ pub mod rqc_256 {
     }
 }
 
-/// `rqc-256-r2-2019` (kem, tier unverified).
+/// `rqc-256-r2-2019` (kem, tier research).
 #[cfg(feature = "copyleft")]
 pub mod rqc_256_r2_2019 {
     /// Registry id.
@@ -85467,7 +85467,7 @@ pub mod rw_2048_sha256 {
     }
 }
 
-/// `rwb0fuz1024` (sign, tier unverified).
+/// `rwb0fuz1024` (sign, tier research).
 pub mod rwb0fuz1024 {
     /// Registry id.
     pub const ID: &str = "rwb0fuz1024";
@@ -85498,7 +85498,7 @@ pub mod rwb0fuz1024 {
     }
 }
 
-/// `ryde1f-r1` (sign, tier unverified).
+/// `ryde1f-r1` (sign, tier research).
 pub mod ryde1f_r1 {
     /// Registry id.
     pub const ID: &str = "ryde1f-r1";
@@ -85529,7 +85529,7 @@ pub mod ryde1f_r1 {
     }
 }
 
-/// `ryde1f-r2` (sign, tier unverified).
+/// `ryde1f-r2` (sign, tier research).
 pub mod ryde1f_r2 {
     /// Registry id.
     pub const ID: &str = "ryde1f-r2";
@@ -85560,7 +85560,7 @@ pub mod ryde1f_r2 {
     }
 }
 
-/// `ryde1s-r1` (sign, tier unverified).
+/// `ryde1s-r1` (sign, tier research).
 pub mod ryde1s_r1 {
     /// Registry id.
     pub const ID: &str = "ryde1s-r1";
@@ -85591,7 +85591,7 @@ pub mod ryde1s_r1 {
     }
 }
 
-/// `ryde1s-r2` (sign, tier unverified).
+/// `ryde1s-r2` (sign, tier research).
 pub mod ryde1s_r2 {
     /// Registry id.
     pub const ID: &str = "ryde1s-r2";
@@ -85622,7 +85622,7 @@ pub mod ryde1s_r2 {
     }
 }
 
-/// `ryde3f-r1` (sign, tier unverified).
+/// `ryde3f-r1` (sign, tier research).
 pub mod ryde3f_r1 {
     /// Registry id.
     pub const ID: &str = "ryde3f-r1";
@@ -85653,7 +85653,7 @@ pub mod ryde3f_r1 {
     }
 }
 
-/// `ryde3f-r2` (sign, tier unverified).
+/// `ryde3f-r2` (sign, tier research).
 pub mod ryde3f_r2 {
     /// Registry id.
     pub const ID: &str = "ryde3f-r2";
@@ -85684,7 +85684,7 @@ pub mod ryde3f_r2 {
     }
 }
 
-/// `ryde3s-r1` (sign, tier unverified).
+/// `ryde3s-r1` (sign, tier research).
 pub mod ryde3s_r1 {
     /// Registry id.
     pub const ID: &str = "ryde3s-r1";
@@ -85715,7 +85715,7 @@ pub mod ryde3s_r1 {
     }
 }
 
-/// `ryde3s-r2` (sign, tier unverified).
+/// `ryde3s-r2` (sign, tier research).
 pub mod ryde3s_r2 {
     /// Registry id.
     pub const ID: &str = "ryde3s-r2";
@@ -85746,7 +85746,7 @@ pub mod ryde3s_r2 {
     }
 }
 
-/// `ryde5f-r1` (sign, tier unverified).
+/// `ryde5f-r1` (sign, tier research).
 pub mod ryde5f_r1 {
     /// Registry id.
     pub const ID: &str = "ryde5f-r1";
@@ -85777,7 +85777,7 @@ pub mod ryde5f_r1 {
     }
 }
 
-/// `ryde5f-r2` (sign, tier unverified).
+/// `ryde5f-r2` (sign, tier research).
 pub mod ryde5f_r2 {
     /// Registry id.
     pub const ID: &str = "ryde5f-r2";
@@ -85808,7 +85808,7 @@ pub mod ryde5f_r2 {
     }
 }
 
-/// `ryde5s-r1` (sign, tier unverified).
+/// `ryde5s-r1` (sign, tier research).
 pub mod ryde5s_r1 {
     /// Registry id.
     pub const ID: &str = "ryde5s-r1";
@@ -85839,7 +85839,7 @@ pub mod ryde5s_r1 {
     }
 }
 
-/// `ryde5s-r2` (sign, tier unverified).
+/// `ryde5s-r2` (sign, tier research).
 pub mod ryde5s_r2 {
     /// Registry id.
     pub const ID: &str = "ryde5s-r2";
@@ -85870,7 +85870,7 @@ pub mod ryde5s_r2 {
     }
 }
 
-/// `saber-r1` (kem, tier unverified).
+/// `saber-r1` (kem, tier research).
 pub mod saber_r1 {
     /// Registry id.
     pub const ID: &str = "saber-r1";
@@ -85911,7 +85911,7 @@ pub mod saber_r1 {
     }
 }
 
-/// `saber-r3` (kem, tier unverified).
+/// `saber-r3` (kem, tier research).
 pub mod saber_r3 {
     /// Registry id.
     pub const ID: &str = "saber-r3";
@@ -85952,7 +85952,7 @@ pub mod saber_r3 {
     }
 }
 
-/// `saber2` (kem, tier unverified).
+/// `saber2` (kem, tier research).
 pub mod saber2 {
     /// Registry id.
     pub const ID: &str = "saber2";
@@ -85993,7 +85993,7 @@ pub mod saber2 {
     }
 }
 
-/// `sablier` (aead, tier unverified).
+/// `sablier` (aead, tier research).
 pub mod sablier {
     /// Registry id.
     pub const ID: &str = "sablier";
@@ -86050,7 +86050,7 @@ pub mod sablier {
     }
 }
 
-/// `saeaes` (aead, tier unverified).
+/// `saeaes` (aead, tier research).
 pub mod saeaes {
     /// Registry id.
     pub const ID: &str = "saeaes";
@@ -86107,7 +86107,7 @@ pub mod saeaes {
     }
 }
 
-/// `saeaes128a120t128v1` (aead, tier unverified).
+/// `saeaes128a120t128v1` (aead, tier research).
 pub mod saeaes128a120t128v1 {
     /// Registry id.
     pub const ID: &str = "saeaes128a120t128v1";
@@ -86164,7 +86164,7 @@ pub mod saeaes128a120t128v1 {
     }
 }
 
-/// `saeaes128a120t64v1` (aead, tier unverified).
+/// `saeaes128a120t64v1` (aead, tier research).
 pub mod saeaes128a120t64v1 {
     /// Registry id.
     pub const ID: &str = "saeaes128a120t64v1";
@@ -86221,7 +86221,7 @@ pub mod saeaes128a120t64v1 {
     }
 }
 
-/// `saeaes128a64t128v1` (aead, tier unverified).
+/// `saeaes128a64t128v1` (aead, tier research).
 pub mod saeaes128a64t128v1 {
     /// Registry id.
     pub const ID: &str = "saeaes128a64t128v1";
@@ -86278,7 +86278,7 @@ pub mod saeaes128a64t128v1 {
     }
 }
 
-/// `saeaes128a64t64v1` (aead, tier unverified).
+/// `saeaes128a64t64v1` (aead, tier research).
 pub mod saeaes128a64t64v1 {
     /// Registry id.
     pub const ID: &str = "saeaes128a64t64v1";
@@ -86335,7 +86335,7 @@ pub mod saeaes128a64t64v1 {
     }
 }
 
-/// `saeaes192a120t128v1` (aead, tier unverified).
+/// `saeaes192a120t128v1` (aead, tier research).
 pub mod saeaes192a120t128v1 {
     /// Registry id.
     pub const ID: &str = "saeaes192a120t128v1";
@@ -86392,7 +86392,7 @@ pub mod saeaes192a120t128v1 {
     }
 }
 
-/// `saeaes192a64t128v1` (aead, tier unverified).
+/// `saeaes192a64t128v1` (aead, tier research).
 pub mod saeaes192a64t128v1 {
     /// Registry id.
     pub const ID: &str = "saeaes192a64t128v1";
@@ -86449,7 +86449,7 @@ pub mod saeaes192a64t128v1 {
     }
 }
 
-/// `saeaes192a64t64v1` (aead, tier unverified).
+/// `saeaes192a64t64v1` (aead, tier research).
 pub mod saeaes192a64t64v1 {
     /// Registry id.
     pub const ID: &str = "saeaes192a64t64v1";
@@ -86506,7 +86506,7 @@ pub mod saeaes192a64t64v1 {
     }
 }
 
-/// `saeaes256a120t128v1` (aead, tier unverified).
+/// `saeaes256a120t128v1` (aead, tier research).
 pub mod saeaes256a120t128v1 {
     /// Registry id.
     pub const ID: &str = "saeaes256a120t128v1";
@@ -86563,7 +86563,7 @@ pub mod saeaes256a120t128v1 {
     }
 }
 
-/// `saeaes256a64t128v1` (aead, tier unverified).
+/// `saeaes256a64t128v1` (aead, tier research).
 pub mod saeaes256a64t128v1 {
     /// Registry id.
     pub const ID: &str = "saeaes256a64t128v1";
@@ -86620,7 +86620,7 @@ pub mod saeaes256a64t128v1 {
     }
 }
 
-/// `saeaes256a64t64v1` (aead, tier unverified).
+/// `saeaes256a64t64v1` (aead, tier research).
 pub mod saeaes256a64t64v1 {
     /// Registry id.
     pub const ID: &str = "saeaes256a64t64v1";
@@ -86677,7 +86677,7 @@ pub mod saeaes256a64t64v1 {
     }
 }
 
-/// `saefforkskinnyb128t192n56v1` (aead, tier unverified).
+/// `saefforkskinnyb128t192n56v1` (aead, tier research).
 pub mod saefforkskinnyb128t192n56v1 {
     /// Registry id.
     pub const ID: &str = "saefforkskinnyb128t192n56v1";
@@ -86734,7 +86734,7 @@ pub mod saefforkskinnyb128t192n56v1 {
     }
 }
 
-/// `saefforkskinnyb128t256n120v1` (aead, tier unverified).
+/// `saefforkskinnyb128t256n120v1` (aead, tier research).
 pub mod saefforkskinnyb128t256n120v1 {
     /// Registry id.
     pub const ID: &str = "saefforkskinnyb128t256n120v1";
@@ -86791,7 +86791,7 @@ pub mod saefforkskinnyb128t256n120v1 {
     }
 }
 
-/// `safer-k128` (blockcipher, tier unverified).
+/// `safer-k128` (blockcipher, tier research).
 pub mod safer_k128 {
     /// Registry id.
     pub const ID: &str = "safer-k128";
@@ -86826,7 +86826,7 @@ pub mod safer_k128 {
     }
 }
 
-/// `safer-k64` (blockcipher, tier unverified).
+/// `safer-k64` (blockcipher, tier research).
 pub mod safer_k64 {
     /// Registry id.
     pub const ID: &str = "safer-k64";
@@ -86861,7 +86861,7 @@ pub mod safer_k64 {
     }
 }
 
-/// `safer-plus` (blockcipher, tier unverified).
+/// `safer-plus` (blockcipher, tier research).
 pub mod safer_plus {
     /// Registry id.
     pub const ID: &str = "safer-plus";
@@ -86896,7 +86896,7 @@ pub mod safer_plus {
     }
 }
 
-/// `safer-sk128` (blockcipher, tier unverified).
+/// `safer-sk128` (blockcipher, tier research).
 pub mod safer_sk128 {
     /// Registry id.
     pub const ID: &str = "safer-sk128";
@@ -86931,7 +86931,7 @@ pub mod safer_sk128 {
     }
 }
 
-/// `safer-sk64` (blockcipher, tier unverified).
+/// `safer-sk64` (blockcipher, tier research).
 pub mod safer_sk64 {
     /// Registry id.
     pub const ID: &str = "safer-sk64";
@@ -86966,7 +86966,7 @@ pub mod safer_sk64 {
     }
 }
 
-/// `sakke` (pke, tier unverified).
+/// `sakke` (pke, tier candidate).
 #[cfg(feature = "copyleft")]
 pub mod sakke {
     /// Registry id.
@@ -87086,7 +87086,7 @@ pub mod salsa20_8 {
     }
 }
 
-/// `sandstorm-224-sha3r1` (hash, tier unverified).
+/// `sandstorm-224-sha3r1` (hash, tier research).
 pub mod sandstorm_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "sandstorm-224-sha3r1";
@@ -87101,7 +87101,7 @@ pub mod sandstorm_224_sha3r1 {
     }
 }
 
-/// `sandstorm-256-sha3r1` (hash, tier unverified).
+/// `sandstorm-256-sha3r1` (hash, tier research).
 pub mod sandstorm_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "sandstorm-256-sha3r1";
@@ -87116,7 +87116,7 @@ pub mod sandstorm_256_sha3r1 {
     }
 }
 
-/// `sandstorm-384-sha3r1` (hash, tier unverified).
+/// `sandstorm-384-sha3r1` (hash, tier research).
 pub mod sandstorm_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "sandstorm-384-sha3r1";
@@ -87131,7 +87131,7 @@ pub mod sandstorm_384_sha3r1 {
     }
 }
 
-/// `sandstorm-512-sha3r1` (hash, tier unverified).
+/// `sandstorm-512-sha3r1` (hash, tier research).
 pub mod sandstorm_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "sandstorm-512-sha3r1";
@@ -87146,7 +87146,7 @@ pub mod sandstorm_512_sha3r1 {
     }
 }
 
-/// `sarmal-224-sha3r1` (hash, tier unverified).
+/// `sarmal-224-sha3r1` (hash, tier research).
 pub mod sarmal_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "sarmal-224-sha3r1";
@@ -87161,7 +87161,7 @@ pub mod sarmal_224_sha3r1 {
     }
 }
 
-/// `sarmal-256-sha3r1` (hash, tier unverified).
+/// `sarmal-256-sha3r1` (hash, tier research).
 pub mod sarmal_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "sarmal-256-sha3r1";
@@ -87176,7 +87176,7 @@ pub mod sarmal_256_sha3r1 {
     }
 }
 
-/// `sarmal-384-sha3r1` (hash, tier unverified).
+/// `sarmal-384-sha3r1` (hash, tier research).
 pub mod sarmal_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "sarmal-384-sha3r1";
@@ -87191,7 +87191,7 @@ pub mod sarmal_384_sha3r1 {
     }
 }
 
-/// `sarmal-512-sha3r1` (hash, tier unverified).
+/// `sarmal-512-sha3r1` (hash, tier research).
 pub mod sarmal_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "sarmal-512-sha3r1";
@@ -87206,7 +87206,7 @@ pub mod sarmal_512_sha3r1 {
     }
 }
 
-/// `sarmal256` (hash, tier unverified).
+/// `sarmal256` (hash, tier research).
 pub mod sarmal256 {
     /// Registry id.
     pub const ID: &str = "sarmal256";
@@ -87221,7 +87221,7 @@ pub mod sarmal256 {
     }
 }
 
-/// `sarmal512` (hash, tier unverified).
+/// `sarmal512` (hash, tier research).
 pub mod sarmal512 {
     /// Registry id.
     pub const ID: &str = "sarmal512";
@@ -87236,7 +87236,7 @@ pub mod sarmal512 {
     }
 }
 
-/// `saturnin` (aead, tier unverified).
+/// `saturnin` (aead, tier research).
 pub mod saturnin {
     /// Registry id.
     pub const ID: &str = "saturnin";
@@ -87293,7 +87293,7 @@ pub mod saturnin {
     }
 }
 
-/// `saturnin-hash` (hash, tier unverified).
+/// `saturnin-hash` (hash, tier research).
 pub mod saturnin_hash {
     /// Registry id.
     pub const ID: &str = "saturnin-hash";
@@ -87308,7 +87308,7 @@ pub mod saturnin_hash {
     }
 }
 
-/// `saturninctrcascadev2` (aead, tier unverified).
+/// `saturninctrcascadev2` (aead, tier research).
 pub mod saturninctrcascadev2 {
     /// Registry id.
     pub const ID: &str = "saturninctrcascadev2";
@@ -87365,7 +87365,7 @@ pub mod saturninctrcascadev2 {
     }
 }
 
-/// `saturninhashv2` (hash, tier unverified).
+/// `saturninhashv2` (hash, tier research).
 pub mod saturninhashv2 {
     /// Registry id.
     pub const ID: &str = "saturninhashv2";
@@ -87380,7 +87380,7 @@ pub mod saturninhashv2 {
     }
 }
 
-/// `scalarmult-ed25519` (kex, tier unverified).
+/// `scalarmult-ed25519` (kex, tier research).
 pub mod scalarmult_ed25519 {
     /// Registry id.
     pub const ID: &str = "scalarmult-ed25519";
@@ -87441,7 +87441,7 @@ pub mod schnorr_bip340 {
     }
 }
 
-/// `schvrch-phc` (pwhash, tier unverified).
+/// `schvrch-phc` (pwhash, tier research).
 pub mod schvrch_phc {
     /// Registry id.
     pub const ID: &str = "schvrch-phc";
@@ -87491,7 +87491,7 @@ pub mod schvrch_phc {
     }
 }
 
-/// `schwaemm-128-128` (aead, tier unverified).
+/// `schwaemm-128-128` (aead, tier research).
 pub mod schwaemm_128_128 {
     /// Registry id.
     pub const ID: &str = "schwaemm-128-128";
@@ -87548,7 +87548,7 @@ pub mod schwaemm_128_128 {
     }
 }
 
-/// `schwaemm-192-192` (aead, tier unverified).
+/// `schwaemm-192-192` (aead, tier research).
 pub mod schwaemm_192_192 {
     /// Registry id.
     pub const ID: &str = "schwaemm-192-192";
@@ -87605,7 +87605,7 @@ pub mod schwaemm_192_192 {
     }
 }
 
-/// `schwaemm-256-256` (aead, tier unverified).
+/// `schwaemm-256-256` (aead, tier research).
 pub mod schwaemm_256_256 {
     /// Registry id.
     pub const ID: &str = "schwaemm-256-256";
@@ -87662,7 +87662,7 @@ pub mod schwaemm_256_256 {
     }
 }
 
-/// `schwaemm128128v1` (aead, tier unverified).
+/// `schwaemm128128v1` (aead, tier research).
 pub mod schwaemm128128v1 {
     /// Registry id.
     pub const ID: &str = "schwaemm128128v1";
@@ -87719,7 +87719,7 @@ pub mod schwaemm128128v1 {
     }
 }
 
-/// `schwaemm128128v2` (aead, tier unverified).
+/// `schwaemm128128v2` (aead, tier research).
 pub mod schwaemm128128v2 {
     /// Registry id.
     pub const ID: &str = "schwaemm128128v2";
@@ -87776,7 +87776,7 @@ pub mod schwaemm128128v2 {
     }
 }
 
-/// `schwaemm192192v1` (aead, tier unverified).
+/// `schwaemm192192v1` (aead, tier research).
 pub mod schwaemm192192v1 {
     /// Registry id.
     pub const ID: &str = "schwaemm192192v1";
@@ -87833,7 +87833,7 @@ pub mod schwaemm192192v1 {
     }
 }
 
-/// `schwaemm192192v2` (aead, tier unverified).
+/// `schwaemm192192v2` (aead, tier research).
 pub mod schwaemm192192v2 {
     /// Registry id.
     pub const ID: &str = "schwaemm192192v2";
@@ -87890,7 +87890,7 @@ pub mod schwaemm192192v2 {
     }
 }
 
-/// `schwaemm256128v1` (aead, tier unverified).
+/// `schwaemm256128v1` (aead, tier research).
 pub mod schwaemm256128v1 {
     /// Registry id.
     pub const ID: &str = "schwaemm256128v1";
@@ -87947,7 +87947,7 @@ pub mod schwaemm256128v1 {
     }
 }
 
-/// `schwaemm256128v2` (aead, tier unverified).
+/// `schwaemm256128v2` (aead, tier research).
 pub mod schwaemm256128v2 {
     /// Registry id.
     pub const ID: &str = "schwaemm256128v2";
@@ -88004,7 +88004,7 @@ pub mod schwaemm256128v2 {
     }
 }
 
-/// `schwaemm256256v1` (aead, tier unverified).
+/// `schwaemm256256v1` (aead, tier research).
 pub mod schwaemm256256v1 {
     /// Registry id.
     pub const ID: &str = "schwaemm256256v1";
@@ -88061,7 +88061,7 @@ pub mod schwaemm256256v1 {
     }
 }
 
-/// `schwaemm256256v2` (aead, tier unverified).
+/// `schwaemm256256v2` (aead, tier research).
 pub mod schwaemm256256v2 {
     /// Registry id.
     pub const ID: &str = "schwaemm256256v2";
@@ -88178,7 +88178,7 @@ pub mod sclaus2048 {
     }
 }
 
-/// `scream` (aead, tier unverified).
+/// `scream` (aead, tier research).
 pub mod scream {
     /// Registry id.
     pub const ID: &str = "scream";
@@ -88235,7 +88235,7 @@ pub mod scream {
     }
 }
 
-/// `scream10v2` (aead, tier unverified).
+/// `scream10v2` (aead, tier research).
 pub mod scream10v2 {
     /// Registry id.
     pub const ID: &str = "scream10v2";
@@ -88292,7 +88292,7 @@ pub mod scream10v2 {
     }
 }
 
-/// `scream10v3` (aead, tier unverified).
+/// `scream10v3` (aead, tier research).
 pub mod scream10v3 {
     /// Registry id.
     pub const ID: &str = "scream10v3";
@@ -88349,7 +88349,7 @@ pub mod scream10v3 {
     }
 }
 
-/// `scream12` (aead, tier unverified).
+/// `scream12` (aead, tier research).
 pub mod scream12 {
     /// Registry id.
     pub const ID: &str = "scream12";
@@ -88406,7 +88406,7 @@ pub mod scream12 {
     }
 }
 
-/// `scream12v1` (aead, tier unverified).
+/// `scream12v1` (aead, tier research).
 pub mod scream12v1 {
     /// Registry id.
     pub const ID: &str = "scream12v1";
@@ -88463,7 +88463,7 @@ pub mod scream12v1 {
     }
 }
 
-/// `scream12v2` (aead, tier unverified).
+/// `scream12v2` (aead, tier research).
 pub mod scream12v2 {
     /// Registry id.
     pub const ID: &str = "scream12v2";
@@ -88520,7 +88520,7 @@ pub mod scream12v2 {
     }
 }
 
-/// `scream12v3` (aead, tier unverified).
+/// `scream12v3` (aead, tier research).
 pub mod scream12v3 {
     /// Registry id.
     pub const ID: &str = "scream12v3";
@@ -88627,7 +88627,7 @@ pub mod scrypt {
     }
 }
 
-/// `sdith-l1-gf2-fast` (sign, tier unverified).
+/// `sdith-l1-gf2-fast` (sign, tier research).
 pub mod sdith_l1_gf2_fast {
     /// Registry id.
     pub const ID: &str = "sdith-l1-gf2-fast";
@@ -88658,7 +88658,7 @@ pub mod sdith_l1_gf2_fast {
     }
 }
 
-/// `sdith-l1-gf2-fast-cipherpow` (sign, tier unverified).
+/// `sdith-l1-gf2-fast-cipherpow` (sign, tier research).
 pub mod sdith_l1_gf2_fast_cipherpow {
     /// Registry id.
     pub const ID: &str = "sdith-l1-gf2-fast-cipherpow";
@@ -88689,7 +88689,7 @@ pub mod sdith_l1_gf2_fast_cipherpow {
     }
 }
 
-/// `sdith-l1-gf2-short` (sign, tier unverified).
+/// `sdith-l1-gf2-short` (sign, tier research).
 pub mod sdith_l1_gf2_short {
     /// Registry id.
     pub const ID: &str = "sdith-l1-gf2-short";
@@ -88720,7 +88720,7 @@ pub mod sdith_l1_gf2_short {
     }
 }
 
-/// `sdith-l1-gf2-short-cipherpow` (sign, tier unverified).
+/// `sdith-l1-gf2-short-cipherpow` (sign, tier research).
 pub mod sdith_l1_gf2_short_cipherpow {
     /// Registry id.
     pub const ID: &str = "sdith-l1-gf2-short-cipherpow";
@@ -88751,7 +88751,7 @@ pub mod sdith_l1_gf2_short_cipherpow {
     }
 }
 
-/// `sdith-l3-gf2-fast` (sign, tier unverified).
+/// `sdith-l3-gf2-fast` (sign, tier research).
 pub mod sdith_l3_gf2_fast {
     /// Registry id.
     pub const ID: &str = "sdith-l3-gf2-fast";
@@ -88782,7 +88782,7 @@ pub mod sdith_l3_gf2_fast {
     }
 }
 
-/// `sdith-l3-gf2-fast-cipherpow` (sign, tier unverified).
+/// `sdith-l3-gf2-fast-cipherpow` (sign, tier research).
 pub mod sdith_l3_gf2_fast_cipherpow {
     /// Registry id.
     pub const ID: &str = "sdith-l3-gf2-fast-cipherpow";
@@ -88813,7 +88813,7 @@ pub mod sdith_l3_gf2_fast_cipherpow {
     }
 }
 
-/// `sdith-l3-gf2-short` (sign, tier unverified).
+/// `sdith-l3-gf2-short` (sign, tier research).
 pub mod sdith_l3_gf2_short {
     /// Registry id.
     pub const ID: &str = "sdith-l3-gf2-short";
@@ -88844,7 +88844,7 @@ pub mod sdith_l3_gf2_short {
     }
 }
 
-/// `sdith-l3-gf2-short-cipherpow` (sign, tier unverified).
+/// `sdith-l3-gf2-short-cipherpow` (sign, tier research).
 pub mod sdith_l3_gf2_short_cipherpow {
     /// Registry id.
     pub const ID: &str = "sdith-l3-gf2-short-cipherpow";
@@ -88875,7 +88875,7 @@ pub mod sdith_l3_gf2_short_cipherpow {
     }
 }
 
-/// `sdith-l5-gf2-fast` (sign, tier unverified).
+/// `sdith-l5-gf2-fast` (sign, tier research).
 pub mod sdith_l5_gf2_fast {
     /// Registry id.
     pub const ID: &str = "sdith-l5-gf2-fast";
@@ -88906,7 +88906,7 @@ pub mod sdith_l5_gf2_fast {
     }
 }
 
-/// `sdith-l5-gf2-fast-cipherpow` (sign, tier unverified).
+/// `sdith-l5-gf2-fast-cipherpow` (sign, tier research).
 pub mod sdith_l5_gf2_fast_cipherpow {
     /// Registry id.
     pub const ID: &str = "sdith-l5-gf2-fast-cipherpow";
@@ -88937,7 +88937,7 @@ pub mod sdith_l5_gf2_fast_cipherpow {
     }
 }
 
-/// `sdith-l5-gf2-short` (sign, tier unverified).
+/// `sdith-l5-gf2-short` (sign, tier research).
 pub mod sdith_l5_gf2_short {
     /// Registry id.
     pub const ID: &str = "sdith-l5-gf2-short";
@@ -88968,7 +88968,7 @@ pub mod sdith_l5_gf2_short {
     }
 }
 
-/// `sdith-l5-gf2-short-cipherpow` (sign, tier unverified).
+/// `sdith-l5-gf2-short-cipherpow` (sign, tier research).
 pub mod sdith_l5_gf2_short_cipherpow {
     /// Registry id.
     pub const ID: &str = "sdith-l5-gf2-short-cipherpow";
@@ -88999,7 +88999,7 @@ pub mod sdith_l5_gf2_short_cipherpow {
     }
 }
 
-/// `sdith-r1-hypercube-cat1-gf256` (sign, tier unverified).
+/// `sdith-r1-hypercube-cat1-gf256` (sign, tier research).
 pub mod sdith_r1_hypercube_cat1_gf256 {
     /// Registry id.
     pub const ID: &str = "sdith-r1-hypercube-cat1-gf256";
@@ -89030,7 +89030,7 @@ pub mod sdith_r1_hypercube_cat1_gf256 {
     }
 }
 
-/// `sdith-r1-hypercube-cat1-p251` (sign, tier unverified).
+/// `sdith-r1-hypercube-cat1-p251` (sign, tier research).
 pub mod sdith_r1_hypercube_cat1_p251 {
     /// Registry id.
     pub const ID: &str = "sdith-r1-hypercube-cat1-p251";
@@ -89061,7 +89061,7 @@ pub mod sdith_r1_hypercube_cat1_p251 {
     }
 }
 
-/// `sdith-r1-hypercube-cat3-gf256` (sign, tier unverified).
+/// `sdith-r1-hypercube-cat3-gf256` (sign, tier research).
 pub mod sdith_r1_hypercube_cat3_gf256 {
     /// Registry id.
     pub const ID: &str = "sdith-r1-hypercube-cat3-gf256";
@@ -89092,7 +89092,7 @@ pub mod sdith_r1_hypercube_cat3_gf256 {
     }
 }
 
-/// `sdith-r1-hypercube-cat3-p251` (sign, tier unverified).
+/// `sdith-r1-hypercube-cat3-p251` (sign, tier research).
 pub mod sdith_r1_hypercube_cat3_p251 {
     /// Registry id.
     pub const ID: &str = "sdith-r1-hypercube-cat3-p251";
@@ -89123,7 +89123,7 @@ pub mod sdith_r1_hypercube_cat3_p251 {
     }
 }
 
-/// `sdith-r1-hypercube-cat5-gf256` (sign, tier unverified).
+/// `sdith-r1-hypercube-cat5-gf256` (sign, tier research).
 pub mod sdith_r1_hypercube_cat5_gf256 {
     /// Registry id.
     pub const ID: &str = "sdith-r1-hypercube-cat5-gf256";
@@ -89154,7 +89154,7 @@ pub mod sdith_r1_hypercube_cat5_gf256 {
     }
 }
 
-/// `sdith-r1-hypercube-cat5-p251` (sign, tier unverified).
+/// `sdith-r1-hypercube-cat5-p251` (sign, tier research).
 pub mod sdith_r1_hypercube_cat5_p251 {
     /// Registry id.
     pub const ID: &str = "sdith-r1-hypercube-cat5-p251";
@@ -89185,7 +89185,7 @@ pub mod sdith_r1_hypercube_cat5_p251 {
     }
 }
 
-/// `sdith-r1-threshold-cat1-gf256` (sign, tier unverified).
+/// `sdith-r1-threshold-cat1-gf256` (sign, tier research).
 pub mod sdith_r1_threshold_cat1_gf256 {
     /// Registry id.
     pub const ID: &str = "sdith-r1-threshold-cat1-gf256";
@@ -89216,7 +89216,7 @@ pub mod sdith_r1_threshold_cat1_gf256 {
     }
 }
 
-/// `sdith-r1-threshold-cat1-p251` (sign, tier unverified).
+/// `sdith-r1-threshold-cat1-p251` (sign, tier research).
 pub mod sdith_r1_threshold_cat1_p251 {
     /// Registry id.
     pub const ID: &str = "sdith-r1-threshold-cat1-p251";
@@ -89247,7 +89247,7 @@ pub mod sdith_r1_threshold_cat1_p251 {
     }
 }
 
-/// `sdith-r1-threshold-cat3-gf256` (sign, tier unverified).
+/// `sdith-r1-threshold-cat3-gf256` (sign, tier research).
 pub mod sdith_r1_threshold_cat3_gf256 {
     /// Registry id.
     pub const ID: &str = "sdith-r1-threshold-cat3-gf256";
@@ -89278,7 +89278,7 @@ pub mod sdith_r1_threshold_cat3_gf256 {
     }
 }
 
-/// `sdith-r1-threshold-cat3-p251` (sign, tier unverified).
+/// `sdith-r1-threshold-cat3-p251` (sign, tier research).
 pub mod sdith_r1_threshold_cat3_p251 {
     /// Registry id.
     pub const ID: &str = "sdith-r1-threshold-cat3-p251";
@@ -89309,7 +89309,7 @@ pub mod sdith_r1_threshold_cat3_p251 {
     }
 }
 
-/// `sdith-r1-threshold-cat5-gf256` (sign, tier unverified).
+/// `sdith-r1-threshold-cat5-gf256` (sign, tier research).
 pub mod sdith_r1_threshold_cat5_gf256 {
     /// Registry id.
     pub const ID: &str = "sdith-r1-threshold-cat5-gf256";
@@ -89340,7 +89340,7 @@ pub mod sdith_r1_threshold_cat5_gf256 {
     }
 }
 
-/// `sdith-r1-threshold-cat5-p251` (sign, tier unverified).
+/// `sdith-r1-threshold-cat5-p251` (sign, tier research).
 pub mod sdith_r1_threshold_cat5_p251 {
     /// Registry id.
     pub const ID: &str = "sdith-r1-threshold-cat5-p251";
@@ -89371,7 +89371,7 @@ pub mod sdith_r1_threshold_cat5_p251 {
     }
 }
 
-/// `seakeyakv1` (aead, tier unverified).
+/// `seakeyakv1` (aead, tier research).
 pub mod seakeyakv1 {
     /// Registry id.
     pub const ID: &str = "seakeyakv1";
@@ -89428,7 +89428,7 @@ pub mod seakeyakv1 {
     }
 }
 
-/// `seakeyakv2` (aead, tier unverified).
+/// `seakeyakv2` (aead, tier research).
 pub mod seakeyakv2 {
     /// Registry id.
     pub const ID: &str = "seakeyakv2";
@@ -89485,7 +89485,7 @@ pub mod seakeyakv2 {
     }
 }
 
-/// `seal` (streamcipher, tier unverified).
+/// `seal` (streamcipher, tier legacy).
 pub mod seal {
     /// Registry id.
     pub const ID: &str = "seal";
@@ -89509,7 +89509,7 @@ pub mod seal {
     }
 }
 
-/// `seal-2-0` (streamcipher, tier unverified).
+/// `seal-2-0` (streamcipher, tier legacy).
 pub mod seal_2_0 {
     /// Registry id.
     pub const ID: &str = "seal-2-0";
@@ -89533,7 +89533,7 @@ pub mod seal_2_0 {
     }
 }
 
-/// `sealedbox` (pke, tier unverified).
+/// `sealedbox` (pke, tier research).
 pub mod sealedbox {
     /// Registry id.
     pub const ID: &str = "sealedbox";
@@ -89580,7 +89580,7 @@ pub mod sealedbox {
     }
 }
 
-/// `secretstream-xchacha20poly1305` (aead, tier unverified).
+/// `secretstream-xchacha20poly1305` (aead, tier research).
 pub mod secretstream_xchacha20poly1305 {
     /// Registry id.
     pub const ID: &str = "secretstream-xchacha20poly1305";
@@ -89637,7 +89637,7 @@ pub mod secretstream_xchacha20poly1305 {
     }
 }
 
-/// `seed` (blockcipher, tier unverified).
+/// `seed` (blockcipher, tier candidate).
 pub mod seed {
     /// Registry id.
     pub const ID: &str = "seed";
@@ -89777,7 +89777,7 @@ pub mod serpent_256 {
     }
 }
 
-/// `sestatetweaes128v1` (aead, tier unverified).
+/// `sestatetweaes128v1` (aead, tier research).
 pub mod sestatetweaes128v1 {
     /// Registry id.
     pub const ID: &str = "sestatetweaes128v1";
@@ -89834,7 +89834,7 @@ pub mod sestatetweaes128v1 {
     }
 }
 
-/// `sfc32` (prng, tier unverified).
+/// `sfc32` (prng, tier broken).
 pub mod sfc32 {
     /// Registry id.
     pub const ID: &str = "sfc32";
@@ -89853,7 +89853,7 @@ pub mod sfc32 {
     }
 }
 
-/// `sfc64` (prng, tier unverified).
+/// `sfc64` (prng, tier broken).
 pub mod sfc64 {
     /// Registry id.
     pub const ID: &str = "sfc64";
@@ -89872,7 +89872,7 @@ pub mod sfc64 {
     }
 }
 
-/// `sfinks` (streamcipher, tier unverified).
+/// `sfinks` (streamcipher, tier research).
 pub mod sfinks {
     /// Registry id.
     pub const ID: &str = "sfinks";
@@ -89927,7 +89927,7 @@ pub mod sflashv2 {
     }
 }
 
-/// `sgail-224-sha3r1` (hash, tier unverified).
+/// `sgail-224-sha3r1` (hash, tier research).
 pub mod sgail_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "sgail-224-sha3r1";
@@ -89942,7 +89942,7 @@ pub mod sgail_224_sha3r1 {
     }
 }
 
-/// `sgail-256-sha3r1` (hash, tier unverified).
+/// `sgail-256-sha3r1` (hash, tier research).
 pub mod sgail_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "sgail-256-sha3r1";
@@ -89957,7 +89957,7 @@ pub mod sgail_256_sha3r1 {
     }
 }
 
-/// `sgail-384-sha3r1` (hash, tier unverified).
+/// `sgail-384-sha3r1` (hash, tier research).
 pub mod sgail_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "sgail-384-sha3r1";
@@ -89972,7 +89972,7 @@ pub mod sgail_384_sha3r1 {
     }
 }
 
-/// `sgail-512-sha3r1` (hash, tier unverified).
+/// `sgail-512-sha3r1` (hash, tier research).
 pub mod sgail_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "sgail-512-sha3r1";
@@ -89987,7 +89987,7 @@ pub mod sgail_512_sha3r1 {
     }
 }
 
-/// `sha-1dc` (hash, tier unverified).
+/// `sha-1dc` (hash, tier legacy).
 pub mod sha_1dc {
     /// Registry id.
     pub const ID: &str = "sha-1dc";
@@ -90377,7 +90377,7 @@ pub mod shabal {
     }
 }
 
-/// `shabal-224-sha3r1` (hash, tier unverified).
+/// `shabal-224-sha3r1` (hash, tier research).
 pub mod shabal_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "shabal-224-sha3r1";
@@ -90392,7 +90392,7 @@ pub mod shabal_224_sha3r1 {
     }
 }
 
-/// `shabal-256-sha3r1` (hash, tier unverified).
+/// `shabal-256-sha3r1` (hash, tier research).
 pub mod shabal_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "shabal-256-sha3r1";
@@ -90407,7 +90407,7 @@ pub mod shabal_256_sha3r1 {
     }
 }
 
-/// `shabal-384-sha3r1` (hash, tier unverified).
+/// `shabal-384-sha3r1` (hash, tier research).
 pub mod shabal_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "shabal-384-sha3r1";
@@ -90422,7 +90422,7 @@ pub mod shabal_384_sha3r1 {
     }
 }
 
-/// `shabal-512-sha3r1` (hash, tier unverified).
+/// `shabal-512-sha3r1` (hash, tier research).
 pub mod shabal_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "shabal-512-sha3r1";
@@ -90437,7 +90437,7 @@ pub mod shabal_512_sha3r1 {
     }
 }
 
-/// `shabal256` (hash, tier unverified).
+/// `shabal256` (hash, tier research).
 pub mod shabal256 {
     /// Registry id.
     pub const ID: &str = "shabal256";
@@ -90452,7 +90452,7 @@ pub mod shabal256 {
     }
 }
 
-/// `shabal512` (hash, tier unverified).
+/// `shabal512` (hash, tier research).
 pub mod shabal512 {
     /// Registry id.
     pub const ID: &str = "shabal512";
@@ -90467,7 +90467,7 @@ pub mod shabal512 {
     }
 }
 
-/// `shacal2` (blockcipher, tier unverified).
+/// `shacal2` (blockcipher, tier research).
 pub mod shacal2 {
     /// Registry id.
     pub const ID: &str = "shacal2";
@@ -90540,7 +90540,7 @@ pub mod shake256 {
     }
 }
 
-/// `shamashashv1` (hash, tier unverified).
+/// `shamashashv1` (hash, tier research).
 pub mod shamashashv1 {
     /// Registry id.
     pub const ID: &str = "shamashashv1";
@@ -90555,7 +90555,7 @@ pub mod shamashashv1 {
     }
 }
 
-/// `shamashv1` (aead, tier unverified).
+/// `shamashv1` (aead, tier research).
 pub mod shamashv1 {
     /// Registry id.
     pub const ID: &str = "shamashv1";
@@ -90612,7 +90612,7 @@ pub mod shamashv1 {
     }
 }
 
-/// `shamata-224-sha3r1` (hash, tier unverified).
+/// `shamata-224-sha3r1` (hash, tier research).
 pub mod shamata_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "shamata-224-sha3r1";
@@ -90627,7 +90627,7 @@ pub mod shamata_224_sha3r1 {
     }
 }
 
-/// `shamata-256-sha3r1` (hash, tier unverified).
+/// `shamata-256-sha3r1` (hash, tier research).
 pub mod shamata_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "shamata-256-sha3r1";
@@ -90642,7 +90642,7 @@ pub mod shamata_256_sha3r1 {
     }
 }
 
-/// `shamata-384-sha3r1` (hash, tier unverified).
+/// `shamata-384-sha3r1` (hash, tier research).
 pub mod shamata_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "shamata-384-sha3r1";
@@ -90657,7 +90657,7 @@ pub mod shamata_384_sha3r1 {
     }
 }
 
-/// `shamata-512-sha3r1` (hash, tier unverified).
+/// `shamata-512-sha3r1` (hash, tier research).
 pub mod shamata_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "shamata-512-sha3r1";
@@ -90672,7 +90672,7 @@ pub mod shamata_512_sha3r1 {
     }
 }
 
-/// `shamir` (threshold, tier unverified).
+/// `shamir` (threshold, tier research).
 pub mod shamir {
     /// Registry id.
     pub const ID: &str = "shamir";
@@ -90703,7 +90703,7 @@ pub mod shamir {
     }
 }
 
-/// `shark` (blockcipher, tier unverified).
+/// `shark` (blockcipher, tier research).
 pub mod shark {
     /// Registry id.
     pub const ID: &str = "shark";
@@ -90753,7 +90753,7 @@ pub mod shavite3 {
     }
 }
 
-/// `shavite3-224-sha3r1` (hash, tier unverified).
+/// `shavite3-224-sha3r1` (hash, tier research).
 pub mod shavite3_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "shavite3-224-sha3r1";
@@ -90768,7 +90768,7 @@ pub mod shavite3_224_sha3r1 {
     }
 }
 
-/// `shavite3-224-sha3r2` (hash, tier unverified).
+/// `shavite3-224-sha3r2` (hash, tier research).
 pub mod shavite3_224_sha3r2 {
     /// Registry id.
     pub const ID: &str = "shavite3-224-sha3r2";
@@ -90783,7 +90783,7 @@ pub mod shavite3_224_sha3r2 {
     }
 }
 
-/// `shavite3-256-sha3r1` (hash, tier unverified).
+/// `shavite3-256-sha3r1` (hash, tier research).
 pub mod shavite3_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "shavite3-256-sha3r1";
@@ -90798,7 +90798,7 @@ pub mod shavite3_256_sha3r1 {
     }
 }
 
-/// `shavite3-256-sha3r2` (hash, tier unverified).
+/// `shavite3-256-sha3r2` (hash, tier research).
 pub mod shavite3_256_sha3r2 {
     /// Registry id.
     pub const ID: &str = "shavite3-256-sha3r2";
@@ -90813,7 +90813,7 @@ pub mod shavite3_256_sha3r2 {
     }
 }
 
-/// `shavite3-384-sha3r1` (hash, tier unverified).
+/// `shavite3-384-sha3r1` (hash, tier research).
 pub mod shavite3_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "shavite3-384-sha3r1";
@@ -90828,7 +90828,7 @@ pub mod shavite3_384_sha3r1 {
     }
 }
 
-/// `shavite3-384-sha3r2` (hash, tier unverified).
+/// `shavite3-384-sha3r2` (hash, tier research).
 pub mod shavite3_384_sha3r2 {
     /// Registry id.
     pub const ID: &str = "shavite3-384-sha3r2";
@@ -90843,7 +90843,7 @@ pub mod shavite3_384_sha3r2 {
     }
 }
 
-/// `shavite3-512-sha3r1` (hash, tier unverified).
+/// `shavite3-512-sha3r1` (hash, tier research).
 pub mod shavite3_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "shavite3-512-sha3r1";
@@ -90858,7 +90858,7 @@ pub mod shavite3_512_sha3r1 {
     }
 }
 
-/// `shavite3-512-sha3r2` (hash, tier unverified).
+/// `shavite3-512-sha3r2` (hash, tier research).
 pub mod shavite3_512_sha3r2 {
     /// Registry id.
     pub const ID: &str = "shavite3-512-sha3r2";
@@ -90873,7 +90873,7 @@ pub mod shavite3_512_sha3r2 {
     }
 }
 
-/// `shavite3256` (hash, tier unverified).
+/// `shavite3256` (hash, tier research).
 pub mod shavite3256 {
     /// Registry id.
     pub const ID: &str = "shavite3256";
@@ -90888,7 +90888,7 @@ pub mod shavite3256 {
     }
 }
 
-/// `shavite3512` (hash, tier unverified).
+/// `shavite3512` (hash, tier research).
 pub mod shavite3512 {
     /// Registry id.
     pub const ID: &str = "shavite3512";
@@ -90903,7 +90903,7 @@ pub mod shavite3512 {
     }
 }
 
-/// `shell` (aead, tier unverified).
+/// `shell` (aead, tier research).
 #[cfg(feature = "copyleft")]
 pub mod shell {
     /// Registry id.
@@ -90961,7 +90961,7 @@ pub mod shell {
     }
 }
 
-/// `shellaes128v1d4n64` (aead, tier unverified).
+/// `shellaes128v1d4n64` (aead, tier research).
 pub mod shellaes128v1d4n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d4n64";
@@ -91018,7 +91018,7 @@ pub mod shellaes128v1d4n64 {
     }
 }
 
-/// `shellaes128v1d4n80` (aead, tier unverified).
+/// `shellaes128v1d4n80` (aead, tier research).
 pub mod shellaes128v1d4n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d4n80";
@@ -91075,7 +91075,7 @@ pub mod shellaes128v1d4n80 {
     }
 }
 
-/// `shellaes128v1d5n64` (aead, tier unverified).
+/// `shellaes128v1d5n64` (aead, tier research).
 pub mod shellaes128v1d5n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d5n64";
@@ -91132,7 +91132,7 @@ pub mod shellaes128v1d5n64 {
     }
 }
 
-/// `shellaes128v1d5n80` (aead, tier unverified).
+/// `shellaes128v1d5n80` (aead, tier research).
 pub mod shellaes128v1d5n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d5n80";
@@ -91189,7 +91189,7 @@ pub mod shellaes128v1d5n80 {
     }
 }
 
-/// `shellaes128v1d6n64` (aead, tier unverified).
+/// `shellaes128v1d6n64` (aead, tier research).
 pub mod shellaes128v1d6n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d6n64";
@@ -91246,7 +91246,7 @@ pub mod shellaes128v1d6n64 {
     }
 }
 
-/// `shellaes128v1d6n80` (aead, tier unverified).
+/// `shellaes128v1d6n80` (aead, tier research).
 pub mod shellaes128v1d6n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d6n80";
@@ -91303,7 +91303,7 @@ pub mod shellaes128v1d6n80 {
     }
 }
 
-/// `shellaes128v1d7n64` (aead, tier unverified).
+/// `shellaes128v1d7n64` (aead, tier research).
 pub mod shellaes128v1d7n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d7n64";
@@ -91360,7 +91360,7 @@ pub mod shellaes128v1d7n64 {
     }
 }
 
-/// `shellaes128v1d7n80` (aead, tier unverified).
+/// `shellaes128v1d7n80` (aead, tier research).
 pub mod shellaes128v1d7n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d7n80";
@@ -91417,7 +91417,7 @@ pub mod shellaes128v1d7n80 {
     }
 }
 
-/// `shellaes128v1d8n64` (aead, tier unverified).
+/// `shellaes128v1d8n64` (aead, tier research).
 pub mod shellaes128v1d8n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d8n64";
@@ -91474,7 +91474,7 @@ pub mod shellaes128v1d8n64 {
     }
 }
 
-/// `shellaes128v1d8n80` (aead, tier unverified).
+/// `shellaes128v1d8n80` (aead, tier research).
 pub mod shellaes128v1d8n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d8n80";
@@ -91531,7 +91531,7 @@ pub mod shellaes128v1d8n80 {
     }
 }
 
-/// `shellaes128v2d4n64` (aead, tier unverified).
+/// `shellaes128v2d4n64` (aead, tier research).
 pub mod shellaes128v2d4n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d4n64";
@@ -91588,7 +91588,7 @@ pub mod shellaes128v2d4n64 {
     }
 }
 
-/// `shellaes128v2d4n80` (aead, tier unverified).
+/// `shellaes128v2d4n80` (aead, tier research).
 pub mod shellaes128v2d4n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d4n80";
@@ -91645,7 +91645,7 @@ pub mod shellaes128v2d4n80 {
     }
 }
 
-/// `shellaes128v2d5n64` (aead, tier unverified).
+/// `shellaes128v2d5n64` (aead, tier research).
 pub mod shellaes128v2d5n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d5n64";
@@ -91702,7 +91702,7 @@ pub mod shellaes128v2d5n64 {
     }
 }
 
-/// `shellaes128v2d5n80` (aead, tier unverified).
+/// `shellaes128v2d5n80` (aead, tier research).
 pub mod shellaes128v2d5n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d5n80";
@@ -91759,7 +91759,7 @@ pub mod shellaes128v2d5n80 {
     }
 }
 
-/// `shellaes128v2d6n64` (aead, tier unverified).
+/// `shellaes128v2d6n64` (aead, tier research).
 pub mod shellaes128v2d6n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d6n64";
@@ -91816,7 +91816,7 @@ pub mod shellaes128v2d6n64 {
     }
 }
 
-/// `shellaes128v2d6n80` (aead, tier unverified).
+/// `shellaes128v2d6n80` (aead, tier research).
 pub mod shellaes128v2d6n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d6n80";
@@ -91873,7 +91873,7 @@ pub mod shellaes128v2d6n80 {
     }
 }
 
-/// `shellaes128v2d7n64` (aead, tier unverified).
+/// `shellaes128v2d7n64` (aead, tier research).
 pub mod shellaes128v2d7n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d7n64";
@@ -91930,7 +91930,7 @@ pub mod shellaes128v2d7n64 {
     }
 }
 
-/// `shellaes128v2d7n80` (aead, tier unverified).
+/// `shellaes128v2d7n80` (aead, tier research).
 pub mod shellaes128v2d7n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d7n80";
@@ -91987,7 +91987,7 @@ pub mod shellaes128v2d7n80 {
     }
 }
 
-/// `shellaes128v2d8n64` (aead, tier unverified).
+/// `shellaes128v2d8n64` (aead, tier research).
 pub mod shellaes128v2d8n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d8n64";
@@ -92044,7 +92044,7 @@ pub mod shellaes128v2d8n64 {
     }
 }
 
-/// `shellaes128v2d8n80` (aead, tier unverified).
+/// `shellaes128v2d8n80` (aead, tier research).
 pub mod shellaes128v2d8n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d8n80";
@@ -92101,7 +92101,7 @@ pub mod shellaes128v2d8n80 {
     }
 }
 
-/// `shipovnik` (sign, tier unverified).
+/// `shipovnik` (sign, tier research).
 pub mod shipovnik {
     /// Registry id.
     pub const ID: &str = "shipovnik";
@@ -92173,7 +92173,7 @@ pub mod sikep434 {
     }
 }
 
-/// `sikep434comp` (kem, tier unverified).
+/// `sikep434comp` (kem, tier broken).
 pub mod sikep434comp {
     /// Registry id.
     pub const ID: &str = "sikep434comp";
@@ -92255,7 +92255,7 @@ pub mod sikep503 {
     }
 }
 
-/// `sikep503comp` (kem, tier unverified).
+/// `sikep503comp` (kem, tier broken).
 pub mod sikep503comp {
     /// Registry id.
     pub const ID: &str = "sikep503comp";
@@ -92337,7 +92337,7 @@ pub mod sikep610 {
     }
 }
 
-/// `sikep610comp` (kem, tier unverified).
+/// `sikep610comp` (kem, tier broken).
 pub mod sikep610comp {
     /// Registry id.
     pub const ID: &str = "sikep610comp";
@@ -92419,7 +92419,7 @@ pub mod sikep751 {
     }
 }
 
-/// `sikep751comp` (kem, tier unverified).
+/// `sikep751comp` (kem, tier broken).
 pub mod sikep751comp {
     /// Registry id.
     pub const ID: &str = "sikep751comp";
@@ -92460,7 +92460,7 @@ pub mod sikep751comp {
     }
 }
 
-/// `silc` (aead, tier unverified).
+/// `silc` (aead, tier research).
 pub mod silc {
     /// Registry id.
     pub const ID: &str = "silc";
@@ -92517,7 +92517,7 @@ pub mod silc {
     }
 }
 
-/// `silverv1` (aead, tier unverified).
+/// `silverv1` (aead, tier research).
 pub mod silverv1 {
     /// Registry id.
     pub const ID: &str = "silverv1";
@@ -92589,7 +92589,7 @@ pub mod simd {
     }
 }
 
-/// `simd-224-sha3r1` (hash, tier unverified).
+/// `simd-224-sha3r1` (hash, tier research).
 pub mod simd_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "simd-224-sha3r1";
@@ -92604,7 +92604,7 @@ pub mod simd_224_sha3r1 {
     }
 }
 
-/// `simd-224-sha3r2` (hash, tier unverified).
+/// `simd-224-sha3r2` (hash, tier research).
 pub mod simd_224_sha3r2 {
     /// Registry id.
     pub const ID: &str = "simd-224-sha3r2";
@@ -92619,7 +92619,7 @@ pub mod simd_224_sha3r2 {
     }
 }
 
-/// `simd-256-sha3r1` (hash, tier unverified).
+/// `simd-256-sha3r1` (hash, tier research).
 pub mod simd_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "simd-256-sha3r1";
@@ -92634,7 +92634,7 @@ pub mod simd_256_sha3r1 {
     }
 }
 
-/// `simd-256-sha3r2` (hash, tier unverified).
+/// `simd-256-sha3r2` (hash, tier research).
 pub mod simd_256_sha3r2 {
     /// Registry id.
     pub const ID: &str = "simd-256-sha3r2";
@@ -92649,7 +92649,7 @@ pub mod simd_256_sha3r2 {
     }
 }
 
-/// `simd-384-sha3r1` (hash, tier unverified).
+/// `simd-384-sha3r1` (hash, tier research).
 pub mod simd_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "simd-384-sha3r1";
@@ -92664,7 +92664,7 @@ pub mod simd_384_sha3r1 {
     }
 }
 
-/// `simd-384-sha3r2` (hash, tier unverified).
+/// `simd-384-sha3r2` (hash, tier research).
 pub mod simd_384_sha3r2 {
     /// Registry id.
     pub const ID: &str = "simd-384-sha3r2";
@@ -92679,7 +92679,7 @@ pub mod simd_384_sha3r2 {
     }
 }
 
-/// `simd-512-sha3r1` (hash, tier unverified).
+/// `simd-512-sha3r1` (hash, tier research).
 pub mod simd_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "simd-512-sha3r1";
@@ -92694,7 +92694,7 @@ pub mod simd_512_sha3r1 {
     }
 }
 
-/// `simd-512-sha3r2` (hash, tier unverified).
+/// `simd-512-sha3r2` (hash, tier research).
 pub mod simd_512_sha3r2 {
     /// Registry id.
     pub const ID: &str = "simd-512-sha3r2";
@@ -92709,7 +92709,7 @@ pub mod simd_512_sha3r2 {
     }
 }
 
-/// `simd256` (hash, tier unverified).
+/// `simd256` (hash, tier research).
 pub mod simd256 {
     /// Registry id.
     pub const ID: &str = "simd256";
@@ -92724,7 +92724,7 @@ pub mod simd256 {
     }
 }
 
-/// `simd512` (hash, tier unverified).
+/// `simd512` (hash, tier research).
 pub mod simd512 {
     /// Registry id.
     pub const ID: &str = "simd512";
@@ -92739,7 +92739,7 @@ pub mod simd512 {
     }
 }
 
-/// `simeck-32` (blockcipher, tier unverified).
+/// `simeck-32` (blockcipher, tier research).
 pub mod simeck_32 {
     /// Registry id.
     pub const ID: &str = "simeck-32";
@@ -92774,7 +92774,7 @@ pub mod simeck_32 {
     }
 }
 
-/// `simeck-64` (blockcipher, tier unverified).
+/// `simeck-64` (blockcipher, tier research).
 pub mod simeck_64 {
     /// Registry id.
     pub const ID: &str = "simeck-64";
@@ -92809,7 +92809,7 @@ pub mod simeck_64 {
     }
 }
 
-/// `simon-128` (blockcipher, tier unverified).
+/// `simon-128` (blockcipher, tier research).
 pub mod simon_128 {
     /// Registry id.
     pub const ID: &str = "simon-128";
@@ -92844,7 +92844,7 @@ pub mod simon_128 {
     }
 }
 
-/// `simon-32` (blockcipher, tier unverified).
+/// `simon-32` (blockcipher, tier research).
 pub mod simon_32 {
     /// Registry id.
     pub const ID: &str = "simon-32";
@@ -92879,7 +92879,7 @@ pub mod simon_32 {
     }
 }
 
-/// `simon-48` (blockcipher, tier unverified).
+/// `simon-48` (blockcipher, tier research).
 pub mod simon_48 {
     /// Registry id.
     pub const ID: &str = "simon-48";
@@ -92914,7 +92914,7 @@ pub mod simon_48 {
     }
 }
 
-/// `simon-64` (blockcipher, tier unverified).
+/// `simon-64` (blockcipher, tier research).
 pub mod simon_64 {
     /// Registry id.
     pub const ID: &str = "simon-64";
@@ -92949,7 +92949,7 @@ pub mod simon_64 {
     }
 }
 
-/// `simon-96` (blockcipher, tier unverified).
+/// `simon-96` (blockcipher, tier research).
 pub mod simon_96 {
     /// Registry id.
     pub const ID: &str = "simon-96";
@@ -92984,7 +92984,7 @@ pub mod simon_96 {
     }
 }
 
-/// `simonjambu128v2` (aead, tier unverified).
+/// `simonjambu128v2` (aead, tier research).
 pub mod simonjambu128v2 {
     /// Registry id.
     pub const ID: &str = "simonjambu128v2";
@@ -93041,7 +93041,7 @@ pub mod simonjambu128v2 {
     }
 }
 
-/// `simonjambu64v2` (aead, tier unverified).
+/// `simonjambu64v2` (aead, tier research).
 pub mod simonjambu64v2 {
     /// Registry id.
     pub const ID: &str = "simonjambu64v2";
@@ -93098,7 +93098,7 @@ pub mod simonjambu64v2 {
     }
 }
 
-/// `simonjambu96v2` (aead, tier unverified).
+/// `simonjambu96v2` (aead, tier research).
 pub mod simonjambu96v2 {
     /// Registry id.
     pub const ID: &str = "simonjambu96v2";
@@ -93155,7 +93155,7 @@ pub mod simonjambu96v2 {
     }
 }
 
-/// `simple128aes10` (aead, tier unverified).
+/// `simple128aes10` (aead, tier research).
 pub mod simple128aes10 {
     /// Registry id.
     pub const ID: &str = "simple128aes10";
@@ -93212,7 +93212,7 @@ pub mod simple128aes10 {
     }
 }
 
-/// `simple128gift` (aead, tier unverified).
+/// `simple128gift` (aead, tier research).
 pub mod simple128gift {
     /// Registry id.
     pub const ID: &str = "simple128gift";
@@ -93269,7 +93269,7 @@ pub mod simple128gift {
     }
 }
 
-/// `simple128speck` (aead, tier unverified).
+/// `simple128speck` (aead, tier research).
 pub mod simple128speck {
     /// Registry id.
     pub const ID: &str = "simple128speck";
@@ -93326,7 +93326,7 @@ pub mod simple128speck {
     }
 }
 
-/// `simple64gift` (aead, tier unverified).
+/// `simple64gift` (aead, tier research).
 pub mod simple64gift {
     /// Registry id.
     pub const ID: &str = "simple64gift";
@@ -93383,7 +93383,7 @@ pub mod simple64gift {
     }
 }
 
-/// `simple64present` (aead, tier unverified).
+/// `simple64present` (aead, tier research).
 pub mod simple64present {
     /// Registry id.
     pub const ID: &str = "simple64present";
@@ -93440,7 +93440,7 @@ pub mod simple64present {
     }
 }
 
-/// `simple64speck` (aead, tier unverified).
+/// `simple64speck` (aead, tier research).
 pub mod simple64speck {
     /// Registry id.
     pub const ID: &str = "simple64speck";
@@ -93599,7 +93599,7 @@ pub mod siphash_4_8 {
     }
 }
 
-/// `sivrijndael256aead128v1` (aead, tier unverified).
+/// `sivrijndael256aead128v1` (aead, tier research).
 pub mod sivrijndael256aead128v1 {
     /// Registry id.
     pub const ID: &str = "sivrijndael256aead128v1";
@@ -93656,7 +93656,7 @@ pub mod sivrijndael256aead128v1 {
     }
 }
 
-/// `sivrijndael256hash256v1` (hash, tier unverified).
+/// `sivrijndael256hash256v1` (hash, tier research).
 pub mod sivrijndael256hash256v1 {
     /// Registry id.
     pub const ID: &str = "sivrijndael256hash256v1";
@@ -93671,7 +93671,7 @@ pub mod sivrijndael256hash256v1 {
     }
 }
 
-/// `sivtemphotonaeadv1` (aead, tier unverified).
+/// `sivtemphotonaeadv1` (aead, tier research).
 pub mod sivtemphotonaeadv1 {
     /// Registry id.
     pub const ID: &str = "sivtemphotonaeadv1";
@@ -93728,7 +93728,7 @@ pub mod sivtemphotonaeadv1 {
     }
 }
 
-/// `sivtemphotonhashv1` (hash, tier unverified).
+/// `sivtemphotonhashv1` (hash, tier research).
 pub mod sivtemphotonhashv1 {
     /// Registry id.
     pub const ID: &str = "sivtemphotonhashv1";
@@ -93743,7 +93743,7 @@ pub mod sivtemphotonhashv1 {
     }
 }
 
-/// `skein-224-sha3r1` (hash, tier unverified).
+/// `skein-224-sha3r1` (hash, tier research).
 pub mod skein_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "skein-224-sha3r1";
@@ -93758,7 +93758,7 @@ pub mod skein_224_sha3r1 {
     }
 }
 
-/// `skein-224-sha3r2` (hash, tier unverified).
+/// `skein-224-sha3r2` (hash, tier research).
 pub mod skein_224_sha3r2 {
     /// Registry id.
     pub const ID: &str = "skein-224-sha3r2";
@@ -93773,7 +93773,7 @@ pub mod skein_224_sha3r2 {
     }
 }
 
-/// `skein-224-sha3r3` (hash, tier unverified).
+/// `skein-224-sha3r3` (hash, tier research).
 pub mod skein_224_sha3r3 {
     /// Registry id.
     pub const ID: &str = "skein-224-sha3r3";
@@ -93788,7 +93788,7 @@ pub mod skein_224_sha3r3 {
     }
 }
 
-/// `skein-256-sha3r1` (hash, tier unverified).
+/// `skein-256-sha3r1` (hash, tier research).
 pub mod skein_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "skein-256-sha3r1";
@@ -93803,7 +93803,7 @@ pub mod skein_256_sha3r1 {
     }
 }
 
-/// `skein-256-sha3r2` (hash, tier unverified).
+/// `skein-256-sha3r2` (hash, tier research).
 pub mod skein_256_sha3r2 {
     /// Registry id.
     pub const ID: &str = "skein-256-sha3r2";
@@ -93818,7 +93818,7 @@ pub mod skein_256_sha3r2 {
     }
 }
 
-/// `skein-256-sha3r3` (hash, tier unverified).
+/// `skein-256-sha3r3` (hash, tier research).
 pub mod skein_256_sha3r3 {
     /// Registry id.
     pub const ID: &str = "skein-256-sha3r3";
@@ -93833,7 +93833,7 @@ pub mod skein_256_sha3r3 {
     }
 }
 
-/// `skein-384-sha3r1` (hash, tier unverified).
+/// `skein-384-sha3r1` (hash, tier research).
 pub mod skein_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "skein-384-sha3r1";
@@ -93848,7 +93848,7 @@ pub mod skein_384_sha3r1 {
     }
 }
 
-/// `skein-384-sha3r2` (hash, tier unverified).
+/// `skein-384-sha3r2` (hash, tier research).
 pub mod skein_384_sha3r2 {
     /// Registry id.
     pub const ID: &str = "skein-384-sha3r2";
@@ -93863,7 +93863,7 @@ pub mod skein_384_sha3r2 {
     }
 }
 
-/// `skein-384-sha3r3` (hash, tier unverified).
+/// `skein-384-sha3r3` (hash, tier research).
 pub mod skein_384_sha3r3 {
     /// Registry id.
     pub const ID: &str = "skein-384-sha3r3";
@@ -93878,7 +93878,7 @@ pub mod skein_384_sha3r3 {
     }
 }
 
-/// `skein-512-sha3r1` (hash, tier unverified).
+/// `skein-512-sha3r1` (hash, tier research).
 pub mod skein_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "skein-512-sha3r1";
@@ -93893,7 +93893,7 @@ pub mod skein_512_sha3r1 {
     }
 }
 
-/// `skein-512-sha3r2` (hash, tier unverified).
+/// `skein-512-sha3r2` (hash, tier research).
 pub mod skein_512_sha3r2 {
     /// Registry id.
     pub const ID: &str = "skein-512-sha3r2";
@@ -93908,7 +93908,7 @@ pub mod skein_512_sha3r2 {
     }
 }
 
-/// `skein-512-sha3r3` (hash, tier unverified).
+/// `skein-512-sha3r3` (hash, tier research).
 pub mod skein_512_sha3r3 {
     /// Registry id.
     pub const ID: &str = "skein-512-sha3r3";
@@ -93938,7 +93938,7 @@ pub mod skein1024 {
     }
 }
 
-/// `skein10241024` (hash, tier unverified).
+/// `skein10241024` (hash, tier research).
 pub mod skein10241024 {
     /// Registry id.
     pub const ID: &str = "skein10241024";
@@ -93968,7 +93968,7 @@ pub mod skein256 {
     }
 }
 
-/// `skein256256` (hash, tier unverified).
+/// `skein256256` (hash, tier research).
 pub mod skein256256 {
     /// Registry id.
     pub const ID: &str = "skein256256";
@@ -93998,7 +93998,7 @@ pub mod skein512 {
     }
 }
 
-/// `skein512256` (hash, tier unverified).
+/// `skein512256` (hash, tier research).
 pub mod skein512256 {
     /// Registry id.
     pub const ID: &str = "skein512256";
@@ -94013,7 +94013,7 @@ pub mod skein512256 {
     }
 }
 
-/// `skein512512` (hash, tier unverified).
+/// `skein512512` (hash, tier research).
 pub mod skein512512 {
     /// Registry id.
     pub const ID: &str = "skein512512";
@@ -94028,7 +94028,7 @@ pub mod skein512512 {
     }
 }
 
-/// `skinny-aead-m1` (aead, tier unverified).
+/// `skinny-aead-m1` (aead, tier research).
 pub mod skinny_aead_m1 {
     /// Registry id.
     pub const ID: &str = "skinny-aead-m1";
@@ -94085,7 +94085,7 @@ pub mod skinny_aead_m1 {
     }
 }
 
-/// `skinny-aead-m2` (aead, tier unverified).
+/// `skinny-aead-m2` (aead, tier research).
 pub mod skinny_aead_m2 {
     /// Registry id.
     pub const ID: &str = "skinny-aead-m2";
@@ -94142,7 +94142,7 @@ pub mod skinny_aead_m2 {
     }
 }
 
-/// `skinny-aead-m3` (aead, tier unverified).
+/// `skinny-aead-m3` (aead, tier research).
 pub mod skinny_aead_m3 {
     /// Registry id.
     pub const ID: &str = "skinny-aead-m3";
@@ -94199,7 +94199,7 @@ pub mod skinny_aead_m3 {
     }
 }
 
-/// `skinny-aead-m4` (aead, tier unverified).
+/// `skinny-aead-m4` (aead, tier research).
 pub mod skinny_aead_m4 {
     /// Registry id.
     pub const ID: &str = "skinny-aead-m4";
@@ -94256,7 +94256,7 @@ pub mod skinny_aead_m4 {
     }
 }
 
-/// `skinny-aead-m5` (aead, tier unverified).
+/// `skinny-aead-m5` (aead, tier research).
 pub mod skinny_aead_m5 {
     /// Registry id.
     pub const ID: &str = "skinny-aead-m5";
@@ -94313,7 +94313,7 @@ pub mod skinny_aead_m5 {
     }
 }
 
-/// `skinny-aead-m6` (aead, tier unverified).
+/// `skinny-aead-m6` (aead, tier research).
 pub mod skinny_aead_m6 {
     /// Registry id.
     pub const ID: &str = "skinny-aead-m6";
@@ -94370,7 +94370,7 @@ pub mod skinny_aead_m6 {
     }
 }
 
-/// `skinny-tk2-hash` (hash, tier unverified).
+/// `skinny-tk2-hash` (hash, tier research).
 pub mod skinny_tk2_hash {
     /// Registry id.
     pub const ID: &str = "skinny-tk2-hash";
@@ -94385,7 +94385,7 @@ pub mod skinny_tk2_hash {
     }
 }
 
-/// `skinny-tk3-hash` (hash, tier unverified).
+/// `skinny-tk3-hash` (hash, tier research).
 pub mod skinny_tk3_hash {
     /// Registry id.
     pub const ID: &str = "skinny-tk3-hash";
@@ -94400,7 +94400,7 @@ pub mod skinny_tk3_hash {
     }
 }
 
-/// `skinnyaeadtk296128v1` (aead, tier unverified).
+/// `skinnyaeadtk296128v1` (aead, tier research).
 pub mod skinnyaeadtk296128v1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk296128v1";
@@ -94457,7 +94457,7 @@ pub mod skinnyaeadtk296128v1 {
     }
 }
 
-/// `skinnyaeadtk29664v1` (aead, tier unverified).
+/// `skinnyaeadtk29664v1` (aead, tier research).
 pub mod skinnyaeadtk29664v1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk29664v1";
@@ -94514,7 +94514,7 @@ pub mod skinnyaeadtk29664v1 {
     }
 }
 
-/// `skinnyaeadtk3128128plusv1` (aead, tier unverified).
+/// `skinnyaeadtk3128128plusv1` (aead, tier research).
 pub mod skinnyaeadtk3128128plusv1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk3128128plusv1";
@@ -94571,7 +94571,7 @@ pub mod skinnyaeadtk3128128plusv1 {
     }
 }
 
-/// `skinnyaeadtk3128128v1` (aead, tier unverified).
+/// `skinnyaeadtk3128128v1` (aead, tier research).
 pub mod skinnyaeadtk3128128v1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk3128128v1";
@@ -94628,7 +94628,7 @@ pub mod skinnyaeadtk3128128v1 {
     }
 }
 
-/// `skinnyaeadtk312864v1` (aead, tier unverified).
+/// `skinnyaeadtk312864v1` (aead, tier research).
 pub mod skinnyaeadtk312864v1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk312864v1";
@@ -94685,7 +94685,7 @@ pub mod skinnyaeadtk312864v1 {
     }
 }
 
-/// `skinnyaeadtk396128v1` (aead, tier unverified).
+/// `skinnyaeadtk396128v1` (aead, tier research).
 pub mod skinnyaeadtk396128v1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk396128v1";
@@ -94742,7 +94742,7 @@ pub mod skinnyaeadtk396128v1 {
     }
 }
 
-/// `skinnyaeadtk39664v1` (aead, tier unverified).
+/// `skinnyaeadtk39664v1` (aead, tier research).
 pub mod skinnyaeadtk39664v1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk39664v1";
@@ -94799,7 +94799,7 @@ pub mod skinnyaeadtk39664v1 {
     }
 }
 
-/// `skinnyhashtk2` (hash, tier unverified).
+/// `skinnyhashtk2` (hash, tier research).
 pub mod skinnyhashtk2 {
     /// Registry id.
     pub const ID: &str = "skinnyhashtk2";
@@ -94814,7 +94814,7 @@ pub mod skinnyhashtk2 {
     }
 }
 
-/// `skinnyhashtk3` (hash, tier unverified).
+/// `skinnyhashtk3` (hash, tier research).
 pub mod skinnyhashtk3 {
     /// Registry id.
     pub const ID: &str = "skinnyhashtk3";
@@ -95236,7 +95236,7 @@ pub mod slh_dsa_shake_256s {
     }
 }
 
-/// `sm2-kdf` (kdf, tier unverified).
+/// `sm2-kdf` (kdf, tier candidate).
 pub mod sm2_kdf {
     /// Registry id.
     pub const ID: &str = "sm2-kdf";
@@ -95343,7 +95343,7 @@ pub mod sm4 {
     }
 }
 
-/// `sm4-ccm` (aead, tier unverified).
+/// `sm4-ccm` (aead, tier standard).
 pub mod sm4_ccm {
     /// Registry id.
     pub const ID: &str = "sm4-ccm";
@@ -95400,7 +95400,7 @@ pub mod sm4_ccm {
     }
 }
 
-/// `sm4-gcm` (aead, tier unverified).
+/// `sm4-gcm` (aead, tier standard).
 pub mod sm4_gcm {
     /// Registry id.
     pub const ID: &str = "sm4-gcm";
@@ -95457,7 +95457,7 @@ pub mod sm4_gcm {
     }
 }
 
-/// `sm4-xts` (blockmode, tier unverified).
+/// `sm4-xts` (blockmode, tier standard).
 pub mod sm4_xts {
     /// Registry id.
     pub const ID: &str = "sm4-xts";
@@ -95496,7 +95496,7 @@ pub mod sm4_xts {
     }
 }
 
-/// `sm4-xts-gb` (blockmode, tier unverified).
+/// `sm4-xts-gb` (blockmode, tier standard).
 pub mod sm4_xts_gb {
     /// Registry id.
     pub const ID: &str = "sm4-xts-gb";
@@ -95535,7 +95535,7 @@ pub mod sm4_xts_gb {
     }
 }
 
-/// `smaug` (kem, tier unverified).
+/// `smaug` (kem, tier research).
 pub mod smaug {
     /// Registry id.
     pub const ID: &str = "smaug";
@@ -95576,7 +95576,7 @@ pub mod smaug {
     }
 }
 
-/// `smaugt1v5` (kem, tier unverified).
+/// `smaugt1v5` (kem, tier research).
 pub mod smaugt1v5 {
     /// Registry id.
     pub const ID: &str = "smaugt1v5";
@@ -95617,7 +95617,7 @@ pub mod smaugt1v5 {
     }
 }
 
-/// `smaugt3` (kem, tier unverified).
+/// `smaugt3` (kem, tier research).
 pub mod smaugt3 {
     /// Registry id.
     pub const ID: &str = "smaugt3";
@@ -95658,7 +95658,7 @@ pub mod smaugt3 {
     }
 }
 
-/// `smaugt3v5` (kem, tier unverified).
+/// `smaugt3v5` (kem, tier research).
 pub mod smaugt3v5 {
     /// Registry id.
     pub const ID: &str = "smaugt3v5";
@@ -95699,7 +95699,7 @@ pub mod smaugt3v5 {
     }
 }
 
-/// `smaugt5` (kem, tier unverified).
+/// `smaugt5` (kem, tier research).
 pub mod smaugt5 {
     /// Registry id.
     pub const ID: &str = "smaugt5";
@@ -95740,7 +95740,7 @@ pub mod smaugt5 {
     }
 }
 
-/// `smaugt5v5` (kem, tier unverified).
+/// `smaugt5v5` (kem, tier research).
 pub mod smaugt5v5 {
     /// Registry id.
     pub const ID: &str = "smaugt5v5";
@@ -95781,7 +95781,7 @@ pub mod smaugt5v5 {
     }
 }
 
-/// `snefru-2pass-128` (hash, tier unverified).
+/// `snefru-2pass-128` (hash, tier broken).
 pub mod snefru_2pass_128 {
     /// Registry id.
     pub const ID: &str = "snefru-2pass-128";
@@ -95796,7 +95796,7 @@ pub mod snefru_2pass_128 {
     }
 }
 
-/// `snefru-2pass-256` (hash, tier unverified).
+/// `snefru-2pass-256` (hash, tier broken).
 pub mod snefru_2pass_256 {
     /// Registry id.
     pub const ID: &str = "snefru-2pass-256";
@@ -95811,7 +95811,7 @@ pub mod snefru_2pass_256 {
     }
 }
 
-/// `snefru-4pass-128` (hash, tier unverified).
+/// `snefru-4pass-128` (hash, tier broken).
 pub mod snefru_4pass_128 {
     /// Registry id.
     pub const ID: &str = "snefru-4pass-128";
@@ -95826,7 +95826,7 @@ pub mod snefru_4pass_128 {
     }
 }
 
-/// `snefru-4pass-256` (hash, tier unverified).
+/// `snefru-4pass-256` (hash, tier broken).
 pub mod snefru_4pass_256 {
     /// Registry id.
     pub const ID: &str = "snefru-4pass-256";
@@ -95841,7 +95841,7 @@ pub mod snefru_4pass_256 {
     }
 }
 
-/// `snefru-8pass-128` (hash, tier unverified).
+/// `snefru-8pass-128` (hash, tier broken).
 pub mod snefru_8pass_128 {
     /// Registry id.
     pub const ID: &str = "snefru-8pass-128";
@@ -95856,7 +95856,7 @@ pub mod snefru_8pass_128 {
     }
 }
 
-/// `snefru-8pass-256` (hash, tier unverified).
+/// `snefru-8pass-256` (hash, tier broken).
 pub mod snefru_8pass_256 {
     /// Registry id.
     pub const ID: &str = "snefru-8pass-256";
@@ -95871,7 +95871,7 @@ pub mod snefru_8pass_256 {
     }
 }
 
-/// `sneiken128` (aead, tier unverified).
+/// `sneiken128` (aead, tier research).
 pub mod sneiken128 {
     /// Registry id.
     pub const ID: &str = "sneiken128";
@@ -95928,7 +95928,7 @@ pub mod sneiken128 {
     }
 }
 
-/// `sneiken192` (aead, tier unverified).
+/// `sneiken192` (aead, tier research).
 pub mod sneiken192 {
     /// Registry id.
     pub const ID: &str = "sneiken192";
@@ -95985,7 +95985,7 @@ pub mod sneiken192 {
     }
 }
 
-/// `sneiken256` (aead, tier unverified).
+/// `sneiken256` (aead, tier research).
 pub mod sneiken256 {
     /// Registry id.
     pub const ID: &str = "sneiken256";
@@ -96042,7 +96042,7 @@ pub mod sneiken256 {
     }
 }
 
-/// `sneikha256` (hash, tier unverified).
+/// `sneikha256` (hash, tier research).
 pub mod sneikha256 {
     /// Registry id.
     pub const ID: &str = "sneikha256";
@@ -96057,7 +96057,7 @@ pub mod sneikha256 {
     }
 }
 
-/// `sneikha384` (hash, tier unverified).
+/// `sneikha384` (hash, tier research).
 pub mod sneikha384 {
     /// Registry id.
     pub const ID: &str = "sneikha384";
@@ -96072,7 +96072,7 @@ pub mod sneikha384 {
     }
 }
 
-/// `snova-i-b` (sign, tier unverified).
+/// `snova-i-b` (sign, tier research).
 pub mod snova_i_b {
     /// Registry id.
     pub const ID: &str = "snova-i-b";
@@ -96103,7 +96103,7 @@ pub mod snova_i_b {
     }
 }
 
-/// `snova-i-b-aes` (sign, tier unverified).
+/// `snova-i-b-aes` (sign, tier research).
 pub mod snova_i_b_aes {
     /// Registry id.
     pub const ID: &str = "snova-i-b-aes";
@@ -96134,7 +96134,7 @@ pub mod snova_i_b_aes {
     }
 }
 
-/// `snova-i-k` (sign, tier unverified).
+/// `snova-i-k` (sign, tier research).
 pub mod snova_i_k {
     /// Registry id.
     pub const ID: &str = "snova-i-k";
@@ -96165,7 +96165,7 @@ pub mod snova_i_k {
     }
 }
 
-/// `snova-i-k-aes` (sign, tier unverified).
+/// `snova-i-k-aes` (sign, tier research).
 pub mod snova_i_k_aes {
     /// Registry id.
     pub const ID: &str = "snova-i-k-aes";
@@ -96196,7 +96196,7 @@ pub mod snova_i_k_aes {
     }
 }
 
-/// `snova-i-s` (sign, tier unverified).
+/// `snova-i-s` (sign, tier research).
 pub mod snova_i_s {
     /// Registry id.
     pub const ID: &str = "snova-i-s";
@@ -96227,7 +96227,7 @@ pub mod snova_i_s {
     }
 }
 
-/// `snova-i-s-aes` (sign, tier unverified).
+/// `snova-i-s-aes` (sign, tier research).
 pub mod snova_i_s_aes {
     /// Registry id.
     pub const ID: &str = "snova-i-s-aes";
@@ -96258,7 +96258,7 @@ pub mod snova_i_s_aes {
     }
 }
 
-/// `snova-iii-b` (sign, tier unverified).
+/// `snova-iii-b` (sign, tier research).
 pub mod snova_iii_b {
     /// Registry id.
     pub const ID: &str = "snova-iii-b";
@@ -96289,7 +96289,7 @@ pub mod snova_iii_b {
     }
 }
 
-/// `snova-iii-b-aes` (sign, tier unverified).
+/// `snova-iii-b-aes` (sign, tier research).
 pub mod snova_iii_b_aes {
     /// Registry id.
     pub const ID: &str = "snova-iii-b-aes";
@@ -96320,7 +96320,7 @@ pub mod snova_iii_b_aes {
     }
 }
 
-/// `snova-iii-k` (sign, tier unverified).
+/// `snova-iii-k` (sign, tier research).
 pub mod snova_iii_k {
     /// Registry id.
     pub const ID: &str = "snova-iii-k";
@@ -96351,7 +96351,7 @@ pub mod snova_iii_k {
     }
 }
 
-/// `snova-iii-k-aes` (sign, tier unverified).
+/// `snova-iii-k-aes` (sign, tier research).
 pub mod snova_iii_k_aes {
     /// Registry id.
     pub const ID: &str = "snova-iii-k-aes";
@@ -96382,7 +96382,7 @@ pub mod snova_iii_k_aes {
     }
 }
 
-/// `snova-iii-s` (sign, tier unverified).
+/// `snova-iii-s` (sign, tier research).
 pub mod snova_iii_s {
     /// Registry id.
     pub const ID: &str = "snova-iii-s";
@@ -96413,7 +96413,7 @@ pub mod snova_iii_s {
     }
 }
 
-/// `snova-iii-s-aes` (sign, tier unverified).
+/// `snova-iii-s-aes` (sign, tier research).
 pub mod snova_iii_s_aes {
     /// Registry id.
     pub const ID: &str = "snova-iii-s-aes";
@@ -96444,7 +96444,7 @@ pub mod snova_iii_s_aes {
     }
 }
 
-/// `snova-v-b` (sign, tier unverified).
+/// `snova-v-b` (sign, tier research).
 pub mod snova_v_b {
     /// Registry id.
     pub const ID: &str = "snova-v-b";
@@ -96475,7 +96475,7 @@ pub mod snova_v_b {
     }
 }
 
-/// `snova-v-b-aes` (sign, tier unverified).
+/// `snova-v-b-aes` (sign, tier research).
 pub mod snova_v_b_aes {
     /// Registry id.
     pub const ID: &str = "snova-v-b-aes";
@@ -96506,7 +96506,7 @@ pub mod snova_v_b_aes {
     }
 }
 
-/// `snova-v-k` (sign, tier unverified).
+/// `snova-v-k` (sign, tier research).
 pub mod snova_v_k {
     /// Registry id.
     pub const ID: &str = "snova-v-k";
@@ -96537,7 +96537,7 @@ pub mod snova_v_k {
     }
 }
 
-/// `snova-v-k-aes` (sign, tier unverified).
+/// `snova-v-k-aes` (sign, tier research).
 pub mod snova_v_k_aes {
     /// Registry id.
     pub const ID: &str = "snova-v-k-aes";
@@ -96568,7 +96568,7 @@ pub mod snova_v_k_aes {
     }
 }
 
-/// `snova-v-s` (sign, tier unverified).
+/// `snova-v-s` (sign, tier research).
 pub mod snova_v_s {
     /// Registry id.
     pub const ID: &str = "snova-v-s";
@@ -96599,7 +96599,7 @@ pub mod snova_v_s {
     }
 }
 
-/// `snova-v-s-aes` (sign, tier unverified).
+/// `snova-v-s-aes` (sign, tier research).
 pub mod snova_v_s_aes {
     /// Registry id.
     pub const ID: &str = "snova-v-s-aes";
@@ -96630,7 +96630,7 @@ pub mod snova_v_s_aes {
     }
 }
 
-/// `snow-2-0` (streamcipher, tier unverified).
+/// `snow-2-0` (streamcipher, tier candidate).
 pub mod snow_2_0 {
     /// Registry id.
     pub const ID: &str = "snow-2-0";
@@ -96654,7 +96654,7 @@ pub mod snow_2_0 {
     }
 }
 
-/// `snow-3g` (streamcipher, tier unverified).
+/// `snow-3g` (streamcipher, tier standard).
 pub mod snow_3g {
     /// Registry id.
     pub const ID: &str = "snow-3g";
@@ -96678,7 +96678,7 @@ pub mod snow_3g {
     }
 }
 
-/// `snow-v` (streamcipher, tier unverified).
+/// `snow-v` (streamcipher, tier research).
 pub mod snow_v {
     /// Registry id.
     pub const ID: &str = "snow-v";
@@ -96702,7 +96702,7 @@ pub mod snow_v {
     }
 }
 
-/// `sntrup1013` (kem, tier unverified).
+/// `sntrup1013` (kem, tier research).
 pub mod sntrup1013 {
     /// Registry id.
     pub const ID: &str = "sntrup1013";
@@ -96743,7 +96743,7 @@ pub mod sntrup1013 {
     }
 }
 
-/// `sntrup1277` (kem, tier unverified).
+/// `sntrup1277` (kem, tier research).
 pub mod sntrup1277 {
     /// Registry id.
     pub const ID: &str = "sntrup1277";
@@ -96784,7 +96784,7 @@ pub mod sntrup1277 {
     }
 }
 
-/// `sntrup4591761` (kem, tier unverified).
+/// `sntrup4591761` (kem, tier research).
 pub mod sntrup4591761 {
     /// Registry id.
     pub const ID: &str = "sntrup4591761";
@@ -96825,7 +96825,7 @@ pub mod sntrup4591761 {
     }
 }
 
-/// `sntrup653` (kem, tier unverified).
+/// `sntrup653` (kem, tier research).
 pub mod sntrup653 {
     /// Registry id.
     pub const ID: &str = "sntrup653";
@@ -96866,7 +96866,7 @@ pub mod sntrup653 {
     }
 }
 
-/// `sntrup761` (kem, tier unverified).
+/// `sntrup761` (kem, tier research).
 pub mod sntrup761 {
     /// Registry id.
     pub const ID: &str = "sntrup761";
@@ -96907,7 +96907,7 @@ pub mod sntrup761 {
     }
 }
 
-/// `sntrup857` (kem, tier unverified).
+/// `sntrup857` (kem, tier research).
 pub mod sntrup857 {
     /// Registry id.
     pub const ID: &str = "sntrup857";
@@ -96948,7 +96948,7 @@ pub mod sntrup857 {
     }
 }
 
-/// `sntrup953` (kem, tier unverified).
+/// `sntrup953` (kem, tier research).
 pub mod sntrup953 {
     /// Registry id.
     pub const ID: &str = "sntrup953";
@@ -96989,7 +96989,7 @@ pub mod sntrup953 {
     }
 }
 
-/// `sober-128` (streamcipher, tier unverified).
+/// `sober-128` (streamcipher, tier research).
 pub mod sober_128 {
     /// Registry id.
     pub const ID: &str = "sober-128";
@@ -97013,7 +97013,7 @@ pub mod sober_128 {
     }
 }
 
-/// `solmae-1024` (sign, tier unverified).
+/// `solmae-1024` (sign, tier research).
 pub mod solmae_1024 {
     /// Registry id.
     pub const ID: &str = "solmae-1024";
@@ -97044,7 +97044,7 @@ pub mod solmae_1024 {
     }
 }
 
-/// `solmae-512` (sign, tier unverified).
+/// `solmae-512` (sign, tier research).
 pub mod solmae_512 {
     /// Registry id.
     pub const ID: &str = "solmae-512";
@@ -97075,7 +97075,7 @@ pub mod solmae_512 {
     }
 }
 
-/// `sosemanuk` (streamcipher, tier unverified).
+/// `sosemanuk` (streamcipher, tier research).
 pub mod sosemanuk {
     /// Registry id.
     pub const ID: &str = "sosemanuk";
@@ -97099,7 +97099,7 @@ pub mod sosemanuk {
     }
 }
 
-/// `spake2-ed25519` (pake, tier unverified).
+/// `spake2-ed25519` (pake, tier candidate).
 pub mod spake2_ed25519 {
     /// Registry id.
     pub const ID: &str = "spake2-ed25519";
@@ -97182,7 +97182,7 @@ pub mod sparkle_schwaemm {
     }
 }
 
-/// `sparx-128-128` (blockcipher, tier unverified).
+/// `sparx-128-128` (blockcipher, tier research).
 pub mod sparx_128_128 {
     /// Registry id.
     pub const ID: &str = "sparx-128-128";
@@ -97217,7 +97217,7 @@ pub mod sparx_128_128 {
     }
 }
 
-/// `sparx-128-256` (blockcipher, tier unverified).
+/// `sparx-128-256` (blockcipher, tier research).
 pub mod sparx_128_256 {
     /// Registry id.
     pub const ID: &str = "sparx-128-256";
@@ -97252,7 +97252,7 @@ pub mod sparx_128_256 {
     }
 }
 
-/// `sparx-64-128` (blockcipher, tier unverified).
+/// `sparx-64-128` (blockcipher, tier research).
 pub mod sparx_64_128 {
     /// Registry id.
     pub const ID: &str = "sparx-64-128";
@@ -97287,7 +97287,7 @@ pub mod sparx_64_128 {
     }
 }
 
-/// `speck-128` (blockcipher, tier unverified).
+/// `speck-128` (blockcipher, tier research).
 pub mod speck_128 {
     /// Registry id.
     pub const ID: &str = "speck-128";
@@ -97322,7 +97322,7 @@ pub mod speck_128 {
     }
 }
 
-/// `speck-32` (blockcipher, tier unverified).
+/// `speck-32` (blockcipher, tier research).
 pub mod speck_32 {
     /// Registry id.
     pub const ID: &str = "speck-32";
@@ -97357,7 +97357,7 @@ pub mod speck_32 {
     }
 }
 
-/// `speck-48` (blockcipher, tier unverified).
+/// `speck-48` (blockcipher, tier research).
 pub mod speck_48 {
     /// Registry id.
     pub const ID: &str = "speck-48";
@@ -97392,7 +97392,7 @@ pub mod speck_48 {
     }
 }
 
-/// `speck-64` (blockcipher, tier unverified).
+/// `speck-64` (blockcipher, tier research).
 pub mod speck_64 {
     /// Registry id.
     pub const ID: &str = "speck-64";
@@ -97427,7 +97427,7 @@ pub mod speck_64 {
     }
 }
 
-/// `speck-96` (blockcipher, tier unverified).
+/// `speck-96` (blockcipher, tier research).
 pub mod speck_96 {
     /// Registry id.
     pub const ID: &str = "speck-96";
@@ -97462,7 +97462,7 @@ pub mod speck_96 {
     }
 }
 
-/// `speck128128ctr` (streamcipher, tier unverified).
+/// `speck128128ctr` (streamcipher, tier research).
 pub mod speck128128ctr {
     /// Registry id.
     pub const ID: &str = "speck128128ctr";
@@ -97486,7 +97486,7 @@ pub mod speck128128ctr {
     }
 }
 
-/// `speck128192ctr` (streamcipher, tier unverified).
+/// `speck128192ctr` (streamcipher, tier research).
 pub mod speck128192ctr {
     /// Registry id.
     pub const ID: &str = "speck128192ctr";
@@ -97510,7 +97510,7 @@ pub mod speck128192ctr {
     }
 }
 
-/// `speck128256ctr` (streamcipher, tier unverified).
+/// `speck128256ctr` (streamcipher, tier research).
 pub mod speck128256ctr {
     /// Registry id.
     pub const ID: &str = "speck128256ctr";
@@ -97534,7 +97534,7 @@ pub mod speck128256ctr {
     }
 }
 
-/// `speck64128ctr` (streamcipher, tier unverified).
+/// `speck64128ctr` (streamcipher, tier research).
 pub mod speck64128ctr {
     /// Registry id.
     pub const ID: &str = "speck64128ctr";
@@ -97558,7 +97558,7 @@ pub mod speck64128ctr {
     }
 }
 
-/// `speck6496ctr` (streamcipher, tier unverified).
+/// `speck6496ctr` (streamcipher, tier research).
 pub mod speck6496ctr {
     /// Registry id.
     pub const ID: &str = "speck6496ctr";
@@ -97582,7 +97582,7 @@ pub mod speck6496ctr {
     }
 }
 
-/// `spectralhash-224-sha3r1` (hash, tier unverified).
+/// `spectralhash-224-sha3r1` (hash, tier research).
 pub mod spectralhash_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "spectralhash-224-sha3r1";
@@ -97597,7 +97597,7 @@ pub mod spectralhash_224_sha3r1 {
     }
 }
 
-/// `spectralhash-256-sha3r1` (hash, tier unverified).
+/// `spectralhash-256-sha3r1` (hash, tier research).
 pub mod spectralhash_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "spectralhash-256-sha3r1";
@@ -97612,7 +97612,7 @@ pub mod spectralhash_256_sha3r1 {
     }
 }
 
-/// `spectralhash-384-sha3r1` (hash, tier unverified).
+/// `spectralhash-384-sha3r1` (hash, tier research).
 pub mod spectralhash_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "spectralhash-384-sha3r1";
@@ -97627,7 +97627,7 @@ pub mod spectralhash_384_sha3r1 {
     }
 }
 
-/// `spectralhash-512-sha3r1` (hash, tier unverified).
+/// `spectralhash-512-sha3r1` (hash, tier research).
 pub mod spectralhash_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "spectralhash-512-sha3r1";
@@ -97642,7 +97642,7 @@ pub mod spectralhash_512_sha3r1 {
     }
 }
 
-/// `sphincs-a-sha2-128f` (sign, tier unverified).
+/// `sphincs-a-sha2-128f` (sign, tier research).
 pub mod sphincs_a_sha2_128f {
     /// Registry id.
     pub const ID: &str = "sphincs-a-sha2-128f";
@@ -97673,7 +97673,7 @@ pub mod sphincs_a_sha2_128f {
     }
 }
 
-/// `sphincs-a-sha2-128s` (sign, tier unverified).
+/// `sphincs-a-sha2-128s` (sign, tier research).
 pub mod sphincs_a_sha2_128s {
     /// Registry id.
     pub const ID: &str = "sphincs-a-sha2-128s";
@@ -97704,7 +97704,7 @@ pub mod sphincs_a_sha2_128s {
     }
 }
 
-/// `sphincs-a-sha2-192f` (sign, tier unverified).
+/// `sphincs-a-sha2-192f` (sign, tier research).
 pub mod sphincs_a_sha2_192f {
     /// Registry id.
     pub const ID: &str = "sphincs-a-sha2-192f";
@@ -97735,7 +97735,7 @@ pub mod sphincs_a_sha2_192f {
     }
 }
 
-/// `sphincs-a-sha2-192s` (sign, tier unverified).
+/// `sphincs-a-sha2-192s` (sign, tier research).
 pub mod sphincs_a_sha2_192s {
     /// Registry id.
     pub const ID: &str = "sphincs-a-sha2-192s";
@@ -97766,7 +97766,7 @@ pub mod sphincs_a_sha2_192s {
     }
 }
 
-/// `sphincs-a-sha2-256f` (sign, tier unverified).
+/// `sphincs-a-sha2-256f` (sign, tier research).
 pub mod sphincs_a_sha2_256f {
     /// Registry id.
     pub const ID: &str = "sphincs-a-sha2-256f";
@@ -97797,7 +97797,7 @@ pub mod sphincs_a_sha2_256f {
     }
 }
 
-/// `sphincs-a-sha2-256s` (sign, tier unverified).
+/// `sphincs-a-sha2-256s` (sign, tier research).
 pub mod sphincs_a_sha2_256s {
     /// Registry id.
     pub const ID: &str = "sphincs-a-sha2-256s";
@@ -97828,7 +97828,7 @@ pub mod sphincs_a_sha2_256s {
     }
 }
 
-/// `sphincs-a-shake-128f` (sign, tier unverified).
+/// `sphincs-a-shake-128f` (sign, tier research).
 pub mod sphincs_a_shake_128f {
     /// Registry id.
     pub const ID: &str = "sphincs-a-shake-128f";
@@ -97859,7 +97859,7 @@ pub mod sphincs_a_shake_128f {
     }
 }
 
-/// `sphincs-a-shake-128s` (sign, tier unverified).
+/// `sphincs-a-shake-128s` (sign, tier research).
 pub mod sphincs_a_shake_128s {
     /// Registry id.
     pub const ID: &str = "sphincs-a-shake-128s";
@@ -97890,7 +97890,7 @@ pub mod sphincs_a_shake_128s {
     }
 }
 
-/// `sphincs-a-shake-192f` (sign, tier unverified).
+/// `sphincs-a-shake-192f` (sign, tier research).
 pub mod sphincs_a_shake_192f {
     /// Registry id.
     pub const ID: &str = "sphincs-a-shake-192f";
@@ -97921,7 +97921,7 @@ pub mod sphincs_a_shake_192f {
     }
 }
 
-/// `sphincs-a-shake-192s` (sign, tier unverified).
+/// `sphincs-a-shake-192s` (sign, tier research).
 pub mod sphincs_a_shake_192s {
     /// Registry id.
     pub const ID: &str = "sphincs-a-shake-192s";
@@ -97952,7 +97952,7 @@ pub mod sphincs_a_shake_192s {
     }
 }
 
-/// `sphincs-a-shake-256f` (sign, tier unverified).
+/// `sphincs-a-shake-256f` (sign, tier research).
 pub mod sphincs_a_shake_256f {
     /// Registry id.
     pub const ID: &str = "sphincs-a-shake-256f";
@@ -97983,7 +97983,7 @@ pub mod sphincs_a_shake_256f {
     }
 }
 
-/// `sphincs-a-shake-256s` (sign, tier unverified).
+/// `sphincs-a-shake-256s` (sign, tier research).
 pub mod sphincs_a_shake_256s {
     /// Registry id.
     pub const ID: &str = "sphincs-a-shake-256s";
@@ -98014,7 +98014,7 @@ pub mod sphincs_a_shake_256s {
     }
 }
 
-/// `sphincs-haraka-128f-r1` (sign, tier unverified).
+/// `sphincs-haraka-128f-r1` (sign, tier research).
 pub mod sphincs_haraka_128f_r1 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-128f-r1";
@@ -98045,7 +98045,7 @@ pub mod sphincs_haraka_128f_r1 {
     }
 }
 
-/// `sphincs-haraka-128f-robust-r2` (sign, tier unverified).
+/// `sphincs-haraka-128f-robust-r2` (sign, tier research).
 pub mod sphincs_haraka_128f_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-128f-robust-r2";
@@ -98076,7 +98076,7 @@ pub mod sphincs_haraka_128f_robust_r2 {
     }
 }
 
-/// `sphincs-haraka-128f-simple-r2` (sign, tier unverified).
+/// `sphincs-haraka-128f-simple-r2` (sign, tier research).
 pub mod sphincs_haraka_128f_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-128f-simple-r2";
@@ -98107,7 +98107,7 @@ pub mod sphincs_haraka_128f_simple_r2 {
     }
 }
 
-/// `sphincs-haraka-128s-r1` (sign, tier unverified).
+/// `sphincs-haraka-128s-r1` (sign, tier research).
 pub mod sphincs_haraka_128s_r1 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-128s-r1";
@@ -98138,7 +98138,7 @@ pub mod sphincs_haraka_128s_r1 {
     }
 }
 
-/// `sphincs-haraka-128s-robust-r2` (sign, tier unverified).
+/// `sphincs-haraka-128s-robust-r2` (sign, tier research).
 pub mod sphincs_haraka_128s_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-128s-robust-r2";
@@ -98169,7 +98169,7 @@ pub mod sphincs_haraka_128s_robust_r2 {
     }
 }
 
-/// `sphincs-haraka-128s-simple-r2` (sign, tier unverified).
+/// `sphincs-haraka-128s-simple-r2` (sign, tier research).
 pub mod sphincs_haraka_128s_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-128s-simple-r2";
@@ -98200,7 +98200,7 @@ pub mod sphincs_haraka_128s_simple_r2 {
     }
 }
 
-/// `sphincs-haraka-192f-r1` (sign, tier unverified).
+/// `sphincs-haraka-192f-r1` (sign, tier research).
 pub mod sphincs_haraka_192f_r1 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-192f-r1";
@@ -98231,7 +98231,7 @@ pub mod sphincs_haraka_192f_r1 {
     }
 }
 
-/// `sphincs-haraka-192f-robust-r2` (sign, tier unverified).
+/// `sphincs-haraka-192f-robust-r2` (sign, tier research).
 pub mod sphincs_haraka_192f_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-192f-robust-r2";
@@ -98262,7 +98262,7 @@ pub mod sphincs_haraka_192f_robust_r2 {
     }
 }
 
-/// `sphincs-haraka-192f-simple-r2` (sign, tier unverified).
+/// `sphincs-haraka-192f-simple-r2` (sign, tier research).
 pub mod sphincs_haraka_192f_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-192f-simple-r2";
@@ -98293,7 +98293,7 @@ pub mod sphincs_haraka_192f_simple_r2 {
     }
 }
 
-/// `sphincs-haraka-192s-r1` (sign, tier unverified).
+/// `sphincs-haraka-192s-r1` (sign, tier research).
 pub mod sphincs_haraka_192s_r1 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-192s-r1";
@@ -98324,7 +98324,7 @@ pub mod sphincs_haraka_192s_r1 {
     }
 }
 
-/// `sphincs-haraka-192s-robust-r2` (sign, tier unverified).
+/// `sphincs-haraka-192s-robust-r2` (sign, tier research).
 pub mod sphincs_haraka_192s_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-192s-robust-r2";
@@ -98355,7 +98355,7 @@ pub mod sphincs_haraka_192s_robust_r2 {
     }
 }
 
-/// `sphincs-haraka-192s-simple-r2` (sign, tier unverified).
+/// `sphincs-haraka-192s-simple-r2` (sign, tier research).
 pub mod sphincs_haraka_192s_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-192s-simple-r2";
@@ -98386,7 +98386,7 @@ pub mod sphincs_haraka_192s_simple_r2 {
     }
 }
 
-/// `sphincs-haraka-256f-r1` (sign, tier unverified).
+/// `sphincs-haraka-256f-r1` (sign, tier research).
 pub mod sphincs_haraka_256f_r1 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-256f-r1";
@@ -98417,7 +98417,7 @@ pub mod sphincs_haraka_256f_r1 {
     }
 }
 
-/// `sphincs-haraka-256f-robust-r2` (sign, tier unverified).
+/// `sphincs-haraka-256f-robust-r2` (sign, tier research).
 pub mod sphincs_haraka_256f_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-256f-robust-r2";
@@ -98448,7 +98448,7 @@ pub mod sphincs_haraka_256f_robust_r2 {
     }
 }
 
-/// `sphincs-haraka-256f-simple-r2` (sign, tier unverified).
+/// `sphincs-haraka-256f-simple-r2` (sign, tier research).
 pub mod sphincs_haraka_256f_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-256f-simple-r2";
@@ -98479,7 +98479,7 @@ pub mod sphincs_haraka_256f_simple_r2 {
     }
 }
 
-/// `sphincs-haraka-256s-r1` (sign, tier unverified).
+/// `sphincs-haraka-256s-r1` (sign, tier research).
 pub mod sphincs_haraka_256s_r1 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-256s-r1";
@@ -98510,7 +98510,7 @@ pub mod sphincs_haraka_256s_r1 {
     }
 }
 
-/// `sphincs-haraka-256s-robust-r2` (sign, tier unverified).
+/// `sphincs-haraka-256s-robust-r2` (sign, tier research).
 pub mod sphincs_haraka_256s_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-256s-robust-r2";
@@ -98541,7 +98541,7 @@ pub mod sphincs_haraka_256s_robust_r2 {
     }
 }
 
-/// `sphincs-haraka-256s-simple-r2` (sign, tier unverified).
+/// `sphincs-haraka-256s-simple-r2` (sign, tier research).
 pub mod sphincs_haraka_256s_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-haraka-256s-simple-r2";
@@ -98572,7 +98572,7 @@ pub mod sphincs_haraka_256s_simple_r2 {
     }
 }
 
-/// `sphincs-sha2-128f-simple` (sign, tier unverified).
+/// `sphincs-sha2-128f-simple` (sign, tier research).
 pub mod sphincs_sha2_128f_simple {
     /// Registry id.
     pub const ID: &str = "sphincs-sha2-128f-simple";
@@ -98603,7 +98603,7 @@ pub mod sphincs_sha2_128f_simple {
     }
 }
 
-/// `sphincs-sha2-128s-simple` (sign, tier unverified).
+/// `sphincs-sha2-128s-simple` (sign, tier research).
 pub mod sphincs_sha2_128s_simple {
     /// Registry id.
     pub const ID: &str = "sphincs-sha2-128s-simple";
@@ -98634,7 +98634,7 @@ pub mod sphincs_sha2_128s_simple {
     }
 }
 
-/// `sphincs-sha2-192f-simple` (sign, tier unverified).
+/// `sphincs-sha2-192f-simple` (sign, tier research).
 pub mod sphincs_sha2_192f_simple {
     /// Registry id.
     pub const ID: &str = "sphincs-sha2-192f-simple";
@@ -98665,7 +98665,7 @@ pub mod sphincs_sha2_192f_simple {
     }
 }
 
-/// `sphincs-sha2-192s-simple` (sign, tier unverified).
+/// `sphincs-sha2-192s-simple` (sign, tier research).
 pub mod sphincs_sha2_192s_simple {
     /// Registry id.
     pub const ID: &str = "sphincs-sha2-192s-simple";
@@ -98696,7 +98696,7 @@ pub mod sphincs_sha2_192s_simple {
     }
 }
 
-/// `sphincs-sha2-256f-simple` (sign, tier unverified).
+/// `sphincs-sha2-256f-simple` (sign, tier research).
 pub mod sphincs_sha2_256f_simple {
     /// Registry id.
     pub const ID: &str = "sphincs-sha2-256f-simple";
@@ -98727,7 +98727,7 @@ pub mod sphincs_sha2_256f_simple {
     }
 }
 
-/// `sphincs-sha2-256s-simple` (sign, tier unverified).
+/// `sphincs-sha2-256s-simple` (sign, tier research).
 pub mod sphincs_sha2_256s_simple {
     /// Registry id.
     pub const ID: &str = "sphincs-sha2-256s-simple";
@@ -98758,7 +98758,7 @@ pub mod sphincs_sha2_256s_simple {
     }
 }
 
-/// `sphincs-sha256-128f-robust-r2` (sign, tier unverified).
+/// `sphincs-sha256-128f-robust-r2` (sign, tier research).
 pub mod sphincs_sha256_128f_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-sha256-128f-robust-r2";
@@ -98789,7 +98789,7 @@ pub mod sphincs_sha256_128f_robust_r2 {
     }
 }
 
-/// `sphincs-sha256-128f-simple-r2` (sign, tier unverified).
+/// `sphincs-sha256-128f-simple-r2` (sign, tier research).
 pub mod sphincs_sha256_128f_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-sha256-128f-simple-r2";
@@ -98820,7 +98820,7 @@ pub mod sphincs_sha256_128f_simple_r2 {
     }
 }
 
-/// `sphincs-sha256-128s-robust-r2` (sign, tier unverified).
+/// `sphincs-sha256-128s-robust-r2` (sign, tier research).
 pub mod sphincs_sha256_128s_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-sha256-128s-robust-r2";
@@ -98851,7 +98851,7 @@ pub mod sphincs_sha256_128s_robust_r2 {
     }
 }
 
-/// `sphincs-sha256-128s-simple-r2` (sign, tier unverified).
+/// `sphincs-sha256-128s-simple-r2` (sign, tier research).
 pub mod sphincs_sha256_128s_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-sha256-128s-simple-r2";
@@ -98882,7 +98882,7 @@ pub mod sphincs_sha256_128s_simple_r2 {
     }
 }
 
-/// `sphincs-sha256-192f-robust-r2` (sign, tier unverified).
+/// `sphincs-sha256-192f-robust-r2` (sign, tier research).
 pub mod sphincs_sha256_192f_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-sha256-192f-robust-r2";
@@ -98913,7 +98913,7 @@ pub mod sphincs_sha256_192f_robust_r2 {
     }
 }
 
-/// `sphincs-sha256-192f-simple-r2` (sign, tier unverified).
+/// `sphincs-sha256-192f-simple-r2` (sign, tier research).
 pub mod sphincs_sha256_192f_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-sha256-192f-simple-r2";
@@ -98944,7 +98944,7 @@ pub mod sphincs_sha256_192f_simple_r2 {
     }
 }
 
-/// `sphincs-sha256-192s-robust-r2` (sign, tier unverified).
+/// `sphincs-sha256-192s-robust-r2` (sign, tier research).
 pub mod sphincs_sha256_192s_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-sha256-192s-robust-r2";
@@ -98975,7 +98975,7 @@ pub mod sphincs_sha256_192s_robust_r2 {
     }
 }
 
-/// `sphincs-sha256-192s-simple-r2` (sign, tier unverified).
+/// `sphincs-sha256-192s-simple-r2` (sign, tier research).
 pub mod sphincs_sha256_192s_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-sha256-192s-simple-r2";
@@ -99006,7 +99006,7 @@ pub mod sphincs_sha256_192s_simple_r2 {
     }
 }
 
-/// `sphincs-sha256-256f-robust-r2` (sign, tier unverified).
+/// `sphincs-sha256-256f-robust-r2` (sign, tier research).
 pub mod sphincs_sha256_256f_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-sha256-256f-robust-r2";
@@ -99037,7 +99037,7 @@ pub mod sphincs_sha256_256f_robust_r2 {
     }
 }
 
-/// `sphincs-sha256-256f-simple-r2` (sign, tier unverified).
+/// `sphincs-sha256-256f-simple-r2` (sign, tier research).
 pub mod sphincs_sha256_256f_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-sha256-256f-simple-r2";
@@ -99068,7 +99068,7 @@ pub mod sphincs_sha256_256f_simple_r2 {
     }
 }
 
-/// `sphincs-sha256-256s-robust-r2` (sign, tier unverified).
+/// `sphincs-sha256-256s-robust-r2` (sign, tier research).
 pub mod sphincs_sha256_256s_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-sha256-256s-robust-r2";
@@ -99099,7 +99099,7 @@ pub mod sphincs_sha256_256s_robust_r2 {
     }
 }
 
-/// `sphincs-sha256-256s-simple-r2` (sign, tier unverified).
+/// `sphincs-sha256-256s-simple-r2` (sign, tier research).
 pub mod sphincs_sha256_256s_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-sha256-256s-simple-r2";
@@ -99130,7 +99130,7 @@ pub mod sphincs_sha256_256s_simple_r2 {
     }
 }
 
-/// `sphincs-shake-128f-simple` (sign, tier unverified).
+/// `sphincs-shake-128f-simple` (sign, tier research).
 pub mod sphincs_shake_128f_simple {
     /// Registry id.
     pub const ID: &str = "sphincs-shake-128f-simple";
@@ -99161,7 +99161,7 @@ pub mod sphincs_shake_128f_simple {
     }
 }
 
-/// `sphincs-shake-128s-simple` (sign, tier unverified).
+/// `sphincs-shake-128s-simple` (sign, tier research).
 pub mod sphincs_shake_128s_simple {
     /// Registry id.
     pub const ID: &str = "sphincs-shake-128s-simple";
@@ -99192,7 +99192,7 @@ pub mod sphincs_shake_128s_simple {
     }
 }
 
-/// `sphincs-shake-192f-simple` (sign, tier unverified).
+/// `sphincs-shake-192f-simple` (sign, tier research).
 pub mod sphincs_shake_192f_simple {
     /// Registry id.
     pub const ID: &str = "sphincs-shake-192f-simple";
@@ -99223,7 +99223,7 @@ pub mod sphincs_shake_192f_simple {
     }
 }
 
-/// `sphincs-shake-192s-simple` (sign, tier unverified).
+/// `sphincs-shake-192s-simple` (sign, tier research).
 pub mod sphincs_shake_192s_simple {
     /// Registry id.
     pub const ID: &str = "sphincs-shake-192s-simple";
@@ -99254,7 +99254,7 @@ pub mod sphincs_shake_192s_simple {
     }
 }
 
-/// `sphincs-shake-256f-simple` (sign, tier unverified).
+/// `sphincs-shake-256f-simple` (sign, tier research).
 pub mod sphincs_shake_256f_simple {
     /// Registry id.
     pub const ID: &str = "sphincs-shake-256f-simple";
@@ -99285,7 +99285,7 @@ pub mod sphincs_shake_256f_simple {
     }
 }
 
-/// `sphincs-shake-256s-simple` (sign, tier unverified).
+/// `sphincs-shake-256s-simple` (sign, tier research).
 pub mod sphincs_shake_256s_simple {
     /// Registry id.
     pub const ID: &str = "sphincs-shake-256s-simple";
@@ -99316,7 +99316,7 @@ pub mod sphincs_shake_256s_simple {
     }
 }
 
-/// `sphincs-shake256-128f-r1` (sign, tier unverified).
+/// `sphincs-shake256-128f-r1` (sign, tier research).
 pub mod sphincs_shake256_128f_r1 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-128f-r1";
@@ -99347,7 +99347,7 @@ pub mod sphincs_shake256_128f_r1 {
     }
 }
 
-/// `sphincs-shake256-128f-robust-r2` (sign, tier unverified).
+/// `sphincs-shake256-128f-robust-r2` (sign, tier research).
 pub mod sphincs_shake256_128f_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-128f-robust-r2";
@@ -99378,7 +99378,7 @@ pub mod sphincs_shake256_128f_robust_r2 {
     }
 }
 
-/// `sphincs-shake256-128f-simple-r2` (sign, tier unverified).
+/// `sphincs-shake256-128f-simple-r2` (sign, tier research).
 pub mod sphincs_shake256_128f_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-128f-simple-r2";
@@ -99409,7 +99409,7 @@ pub mod sphincs_shake256_128f_simple_r2 {
     }
 }
 
-/// `sphincs-shake256-128s-r1` (sign, tier unverified).
+/// `sphincs-shake256-128s-r1` (sign, tier research).
 pub mod sphincs_shake256_128s_r1 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-128s-r1";
@@ -99440,7 +99440,7 @@ pub mod sphincs_shake256_128s_r1 {
     }
 }
 
-/// `sphincs-shake256-128s-robust-r2` (sign, tier unverified).
+/// `sphincs-shake256-128s-robust-r2` (sign, tier research).
 pub mod sphincs_shake256_128s_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-128s-robust-r2";
@@ -99471,7 +99471,7 @@ pub mod sphincs_shake256_128s_robust_r2 {
     }
 }
 
-/// `sphincs-shake256-128s-simple-r2` (sign, tier unverified).
+/// `sphincs-shake256-128s-simple-r2` (sign, tier research).
 pub mod sphincs_shake256_128s_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-128s-simple-r2";
@@ -99502,7 +99502,7 @@ pub mod sphincs_shake256_128s_simple_r2 {
     }
 }
 
-/// `sphincs-shake256-192f-r1` (sign, tier unverified).
+/// `sphincs-shake256-192f-r1` (sign, tier research).
 pub mod sphincs_shake256_192f_r1 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-192f-r1";
@@ -99533,7 +99533,7 @@ pub mod sphincs_shake256_192f_r1 {
     }
 }
 
-/// `sphincs-shake256-192f-robust-r2` (sign, tier unverified).
+/// `sphincs-shake256-192f-robust-r2` (sign, tier research).
 pub mod sphincs_shake256_192f_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-192f-robust-r2";
@@ -99564,7 +99564,7 @@ pub mod sphincs_shake256_192f_robust_r2 {
     }
 }
 
-/// `sphincs-shake256-192f-simple-r2` (sign, tier unverified).
+/// `sphincs-shake256-192f-simple-r2` (sign, tier research).
 pub mod sphincs_shake256_192f_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-192f-simple-r2";
@@ -99595,7 +99595,7 @@ pub mod sphincs_shake256_192f_simple_r2 {
     }
 }
 
-/// `sphincs-shake256-192s-r1` (sign, tier unverified).
+/// `sphincs-shake256-192s-r1` (sign, tier research).
 pub mod sphincs_shake256_192s_r1 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-192s-r1";
@@ -99626,7 +99626,7 @@ pub mod sphincs_shake256_192s_r1 {
     }
 }
 
-/// `sphincs-shake256-192s-robust-r2` (sign, tier unverified).
+/// `sphincs-shake256-192s-robust-r2` (sign, tier research).
 pub mod sphincs_shake256_192s_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-192s-robust-r2";
@@ -99657,7 +99657,7 @@ pub mod sphincs_shake256_192s_robust_r2 {
     }
 }
 
-/// `sphincs-shake256-192s-simple-r2` (sign, tier unverified).
+/// `sphincs-shake256-192s-simple-r2` (sign, tier research).
 pub mod sphincs_shake256_192s_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-192s-simple-r2";
@@ -99688,7 +99688,7 @@ pub mod sphincs_shake256_192s_simple_r2 {
     }
 }
 
-/// `sphincs-shake256-256f-r1` (sign, tier unverified).
+/// `sphincs-shake256-256f-r1` (sign, tier research).
 pub mod sphincs_shake256_256f_r1 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-256f-r1";
@@ -99719,7 +99719,7 @@ pub mod sphincs_shake256_256f_r1 {
     }
 }
 
-/// `sphincs-shake256-256f-robust-r2` (sign, tier unverified).
+/// `sphincs-shake256-256f-robust-r2` (sign, tier research).
 pub mod sphincs_shake256_256f_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-256f-robust-r2";
@@ -99750,7 +99750,7 @@ pub mod sphincs_shake256_256f_robust_r2 {
     }
 }
 
-/// `sphincs-shake256-256f-simple-r2` (sign, tier unverified).
+/// `sphincs-shake256-256f-simple-r2` (sign, tier research).
 pub mod sphincs_shake256_256f_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-256f-simple-r2";
@@ -99781,7 +99781,7 @@ pub mod sphincs_shake256_256f_simple_r2 {
     }
 }
 
-/// `sphincs-shake256-256s-r1` (sign, tier unverified).
+/// `sphincs-shake256-256s-r1` (sign, tier research).
 pub mod sphincs_shake256_256s_r1 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-256s-r1";
@@ -99812,7 +99812,7 @@ pub mod sphincs_shake256_256s_r1 {
     }
 }
 
-/// `sphincs-shake256-256s-robust-r2` (sign, tier unverified).
+/// `sphincs-shake256-256s-robust-r2` (sign, tier research).
 pub mod sphincs_shake256_256s_robust_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-256s-robust-r2";
@@ -99843,7 +99843,7 @@ pub mod sphincs_shake256_256s_robust_r2 {
     }
 }
 
-/// `sphincs-shake256-256s-simple-r2` (sign, tier unverified).
+/// `sphincs-shake256-256s-simple-r2` (sign, tier research).
 pub mod sphincs_shake256_256s_simple_r2 {
     /// Registry id.
     pub const ID: &str = "sphincs-shake256-256s-simple-r2";
@@ -99874,7 +99874,7 @@ pub mod sphincs_shake256_256s_simple_r2 {
     }
 }
 
-/// `sphincs256` (sign, tier unverified).
+/// `sphincs256` (sign, tier research).
 pub mod sphincs256 {
     /// Registry id.
     pub const ID: &str = "sphincs256";
@@ -99905,7 +99905,7 @@ pub mod sphincs256 {
     }
 }
 
-/// `sphincsf128harakarobust` (sign, tier unverified).
+/// `sphincsf128harakarobust` (sign, tier research).
 pub mod sphincsf128harakarobust {
     /// Registry id.
     pub const ID: &str = "sphincsf128harakarobust";
@@ -99936,7 +99936,7 @@ pub mod sphincsf128harakarobust {
     }
 }
 
-/// `sphincsf128harakasimple` (sign, tier unverified).
+/// `sphincsf128harakasimple` (sign, tier research).
 pub mod sphincsf128harakasimple {
     /// Registry id.
     pub const ID: &str = "sphincsf128harakasimple";
@@ -99967,7 +99967,7 @@ pub mod sphincsf128harakasimple {
     }
 }
 
-/// `sphincsf128sha256robust` (sign, tier unverified).
+/// `sphincsf128sha256robust` (sign, tier research).
 pub mod sphincsf128sha256robust {
     /// Registry id.
     pub const ID: &str = "sphincsf128sha256robust";
@@ -99998,7 +99998,7 @@ pub mod sphincsf128sha256robust {
     }
 }
 
-/// `sphincsf128sha256simple` (sign, tier unverified).
+/// `sphincsf128sha256simple` (sign, tier research).
 pub mod sphincsf128sha256simple {
     /// Registry id.
     pub const ID: &str = "sphincsf128sha256simple";
@@ -100029,7 +100029,7 @@ pub mod sphincsf128sha256simple {
     }
 }
 
-/// `sphincsf128shake256robust` (sign, tier unverified).
+/// `sphincsf128shake256robust` (sign, tier research).
 pub mod sphincsf128shake256robust {
     /// Registry id.
     pub const ID: &str = "sphincsf128shake256robust";
@@ -100060,7 +100060,7 @@ pub mod sphincsf128shake256robust {
     }
 }
 
-/// `sphincsf128shake256simple` (sign, tier unverified).
+/// `sphincsf128shake256simple` (sign, tier research).
 pub mod sphincsf128shake256simple {
     /// Registry id.
     pub const ID: &str = "sphincsf128shake256simple";
@@ -100091,7 +100091,7 @@ pub mod sphincsf128shake256simple {
     }
 }
 
-/// `sphincsf192harakarobust` (sign, tier unverified).
+/// `sphincsf192harakarobust` (sign, tier research).
 pub mod sphincsf192harakarobust {
     /// Registry id.
     pub const ID: &str = "sphincsf192harakarobust";
@@ -100122,7 +100122,7 @@ pub mod sphincsf192harakarobust {
     }
 }
 
-/// `sphincsf192harakasimple` (sign, tier unverified).
+/// `sphincsf192harakasimple` (sign, tier research).
 pub mod sphincsf192harakasimple {
     /// Registry id.
     pub const ID: &str = "sphincsf192harakasimple";
@@ -100153,7 +100153,7 @@ pub mod sphincsf192harakasimple {
     }
 }
 
-/// `sphincsf192sha256robust` (sign, tier unverified).
+/// `sphincsf192sha256robust` (sign, tier research).
 pub mod sphincsf192sha256robust {
     /// Registry id.
     pub const ID: &str = "sphincsf192sha256robust";
@@ -100184,7 +100184,7 @@ pub mod sphincsf192sha256robust {
     }
 }
 
-/// `sphincsf192sha256simple` (sign, tier unverified).
+/// `sphincsf192sha256simple` (sign, tier research).
 pub mod sphincsf192sha256simple {
     /// Registry id.
     pub const ID: &str = "sphincsf192sha256simple";
@@ -100215,7 +100215,7 @@ pub mod sphincsf192sha256simple {
     }
 }
 
-/// `sphincsf192shake256robust` (sign, tier unverified).
+/// `sphincsf192shake256robust` (sign, tier research).
 pub mod sphincsf192shake256robust {
     /// Registry id.
     pub const ID: &str = "sphincsf192shake256robust";
@@ -100246,7 +100246,7 @@ pub mod sphincsf192shake256robust {
     }
 }
 
-/// `sphincsf192shake256simple` (sign, tier unverified).
+/// `sphincsf192shake256simple` (sign, tier research).
 pub mod sphincsf192shake256simple {
     /// Registry id.
     pub const ID: &str = "sphincsf192shake256simple";
@@ -100277,7 +100277,7 @@ pub mod sphincsf192shake256simple {
     }
 }
 
-/// `sphincsf256harakarobust` (sign, tier unverified).
+/// `sphincsf256harakarobust` (sign, tier research).
 pub mod sphincsf256harakarobust {
     /// Registry id.
     pub const ID: &str = "sphincsf256harakarobust";
@@ -100308,7 +100308,7 @@ pub mod sphincsf256harakarobust {
     }
 }
 
-/// `sphincsf256harakasimple` (sign, tier unverified).
+/// `sphincsf256harakasimple` (sign, tier research).
 pub mod sphincsf256harakasimple {
     /// Registry id.
     pub const ID: &str = "sphincsf256harakasimple";
@@ -100339,7 +100339,7 @@ pub mod sphincsf256harakasimple {
     }
 }
 
-/// `sphincsf256sha256robust` (sign, tier unverified).
+/// `sphincsf256sha256robust` (sign, tier research).
 pub mod sphincsf256sha256robust {
     /// Registry id.
     pub const ID: &str = "sphincsf256sha256robust";
@@ -100370,7 +100370,7 @@ pub mod sphincsf256sha256robust {
     }
 }
 
-/// `sphincsf256sha256simple` (sign, tier unverified).
+/// `sphincsf256sha256simple` (sign, tier research).
 pub mod sphincsf256sha256simple {
     /// Registry id.
     pub const ID: &str = "sphincsf256sha256simple";
@@ -100401,7 +100401,7 @@ pub mod sphincsf256sha256simple {
     }
 }
 
-/// `sphincsf256shake256robust` (sign, tier unverified).
+/// `sphincsf256shake256robust` (sign, tier research).
 pub mod sphincsf256shake256robust {
     /// Registry id.
     pub const ID: &str = "sphincsf256shake256robust";
@@ -100432,7 +100432,7 @@ pub mod sphincsf256shake256robust {
     }
 }
 
-/// `sphincsf256shake256simple` (sign, tier unverified).
+/// `sphincsf256shake256simple` (sign, tier research).
 pub mod sphincsf256shake256simple {
     /// Registry id.
     pub const ID: &str = "sphincsf256shake256simple";
@@ -100463,7 +100463,7 @@ pub mod sphincsf256shake256simple {
     }
 }
 
-/// `sphincss128harakarobust` (sign, tier unverified).
+/// `sphincss128harakarobust` (sign, tier research).
 pub mod sphincss128harakarobust {
     /// Registry id.
     pub const ID: &str = "sphincss128harakarobust";
@@ -100494,7 +100494,7 @@ pub mod sphincss128harakarobust {
     }
 }
 
-/// `sphincss128harakasimple` (sign, tier unverified).
+/// `sphincss128harakasimple` (sign, tier research).
 pub mod sphincss128harakasimple {
     /// Registry id.
     pub const ID: &str = "sphincss128harakasimple";
@@ -100525,7 +100525,7 @@ pub mod sphincss128harakasimple {
     }
 }
 
-/// `sphincss128sha256robust` (sign, tier unverified).
+/// `sphincss128sha256robust` (sign, tier research).
 pub mod sphincss128sha256robust {
     /// Registry id.
     pub const ID: &str = "sphincss128sha256robust";
@@ -100556,7 +100556,7 @@ pub mod sphincss128sha256robust {
     }
 }
 
-/// `sphincss128sha256simple` (sign, tier unverified).
+/// `sphincss128sha256simple` (sign, tier research).
 pub mod sphincss128sha256simple {
     /// Registry id.
     pub const ID: &str = "sphincss128sha256simple";
@@ -100587,7 +100587,7 @@ pub mod sphincss128sha256simple {
     }
 }
 
-/// `sphincss128shake256robust` (sign, tier unverified).
+/// `sphincss128shake256robust` (sign, tier research).
 pub mod sphincss128shake256robust {
     /// Registry id.
     pub const ID: &str = "sphincss128shake256robust";
@@ -100618,7 +100618,7 @@ pub mod sphincss128shake256robust {
     }
 }
 
-/// `sphincss128shake256simple` (sign, tier unverified).
+/// `sphincss128shake256simple` (sign, tier research).
 pub mod sphincss128shake256simple {
     /// Registry id.
     pub const ID: &str = "sphincss128shake256simple";
@@ -100649,7 +100649,7 @@ pub mod sphincss128shake256simple {
     }
 }
 
-/// `sphincss192harakarobust` (sign, tier unverified).
+/// `sphincss192harakarobust` (sign, tier research).
 pub mod sphincss192harakarobust {
     /// Registry id.
     pub const ID: &str = "sphincss192harakarobust";
@@ -100680,7 +100680,7 @@ pub mod sphincss192harakarobust {
     }
 }
 
-/// `sphincss192harakasimple` (sign, tier unverified).
+/// `sphincss192harakasimple` (sign, tier research).
 pub mod sphincss192harakasimple {
     /// Registry id.
     pub const ID: &str = "sphincss192harakasimple";
@@ -100711,7 +100711,7 @@ pub mod sphincss192harakasimple {
     }
 }
 
-/// `sphincss192sha256robust` (sign, tier unverified).
+/// `sphincss192sha256robust` (sign, tier research).
 pub mod sphincss192sha256robust {
     /// Registry id.
     pub const ID: &str = "sphincss192sha256robust";
@@ -100742,7 +100742,7 @@ pub mod sphincss192sha256robust {
     }
 }
 
-/// `sphincss192sha256simple` (sign, tier unverified).
+/// `sphincss192sha256simple` (sign, tier research).
 pub mod sphincss192sha256simple {
     /// Registry id.
     pub const ID: &str = "sphincss192sha256simple";
@@ -100773,7 +100773,7 @@ pub mod sphincss192sha256simple {
     }
 }
 
-/// `sphincss192shake256robust` (sign, tier unverified).
+/// `sphincss192shake256robust` (sign, tier research).
 pub mod sphincss192shake256robust {
     /// Registry id.
     pub const ID: &str = "sphincss192shake256robust";
@@ -100804,7 +100804,7 @@ pub mod sphincss192shake256robust {
     }
 }
 
-/// `sphincss192shake256simple` (sign, tier unverified).
+/// `sphincss192shake256simple` (sign, tier research).
 pub mod sphincss192shake256simple {
     /// Registry id.
     pub const ID: &str = "sphincss192shake256simple";
@@ -100835,7 +100835,7 @@ pub mod sphincss192shake256simple {
     }
 }
 
-/// `sphincss256harakarobust` (sign, tier unverified).
+/// `sphincss256harakarobust` (sign, tier research).
 pub mod sphincss256harakarobust {
     /// Registry id.
     pub const ID: &str = "sphincss256harakarobust";
@@ -100866,7 +100866,7 @@ pub mod sphincss256harakarobust {
     }
 }
 
-/// `sphincss256harakasimple` (sign, tier unverified).
+/// `sphincss256harakasimple` (sign, tier research).
 pub mod sphincss256harakasimple {
     /// Registry id.
     pub const ID: &str = "sphincss256harakasimple";
@@ -100897,7 +100897,7 @@ pub mod sphincss256harakasimple {
     }
 }
 
-/// `sphincss256sha256robust` (sign, tier unverified).
+/// `sphincss256sha256robust` (sign, tier research).
 pub mod sphincss256sha256robust {
     /// Registry id.
     pub const ID: &str = "sphincss256sha256robust";
@@ -100928,7 +100928,7 @@ pub mod sphincss256sha256robust {
     }
 }
 
-/// `sphincss256sha256simple` (sign, tier unverified).
+/// `sphincss256sha256simple` (sign, tier research).
 pub mod sphincss256sha256simple {
     /// Registry id.
     pub const ID: &str = "sphincss256sha256simple";
@@ -100959,7 +100959,7 @@ pub mod sphincss256sha256simple {
     }
 }
 
-/// `sphincss256shake256robust` (sign, tier unverified).
+/// `sphincss256shake256robust` (sign, tier research).
 pub mod sphincss256shake256robust {
     /// Registry id.
     pub const ID: &str = "sphincss256shake256robust";
@@ -100990,7 +100990,7 @@ pub mod sphincss256shake256robust {
     }
 }
 
-/// `sphincss256shake256simple` (sign, tier unverified).
+/// `sphincss256shake256simple` (sign, tier research).
 pub mod sphincss256shake256simple {
     /// Registry id.
     pub const ID: &str = "sphincss256shake256simple";
@@ -101078,7 +101078,7 @@ pub mod spix {
     }
 }
 
-/// `spix128v1` (aead, tier unverified).
+/// `spix128v1` (aead, tier research).
 pub mod spix128v1 {
     /// Registry id.
     pub const ID: &str = "spix128v1";
@@ -101135,7 +101135,7 @@ pub mod spix128v1 {
     }
 }
 
-/// `spix128v1-lwc1` (aead, tier unverified).
+/// `spix128v1-lwc1` (aead, tier research).
 pub mod spix128v1_lwc1 {
     /// Registry id.
     pub const ID: &str = "spix128v1-lwc1";
@@ -101192,7 +101192,7 @@ pub mod spix128v1_lwc1 {
     }
 }
 
-/// `splitmix64` (prng, tier unverified).
+/// `splitmix64` (prng, tier broken).
 pub mod splitmix64 {
     /// Registry id.
     pub const ID: &str = "splitmix64";
@@ -101211,7 +101211,7 @@ pub mod splitmix64 {
     }
 }
 
-/// `spoc-128` (aead, tier unverified).
+/// `spoc-128` (aead, tier research).
 pub mod spoc_128 {
     /// Registry id.
     pub const ID: &str = "spoc-128";
@@ -101268,7 +101268,7 @@ pub mod spoc_128 {
     }
 }
 
-/// `spoc-64` (aead, tier unverified).
+/// `spoc-64` (aead, tier research).
 pub mod spoc_64 {
     /// Registry id.
     pub const ID: &str = "spoc-64";
@@ -101325,7 +101325,7 @@ pub mod spoc_64 {
     }
 }
 
-/// `spoc128sliscplight256v1` (aead, tier unverified).
+/// `spoc128sliscplight256v1` (aead, tier research).
 pub mod spoc128sliscplight256v1 {
     /// Registry id.
     pub const ID: &str = "spoc128sliscplight256v1";
@@ -101382,7 +101382,7 @@ pub mod spoc128sliscplight256v1 {
     }
 }
 
-/// `spoc128sliscplight256v1-lwc1` (aead, tier unverified).
+/// `spoc128sliscplight256v1-lwc1` (aead, tier research).
 pub mod spoc128sliscplight256v1_lwc1 {
     /// Registry id.
     pub const ID: &str = "spoc128sliscplight256v1-lwc1";
@@ -101439,7 +101439,7 @@ pub mod spoc128sliscplight256v1_lwc1 {
     }
 }
 
-/// `spoc64sliscplight192v1` (aead, tier unverified).
+/// `spoc64sliscplight192v1` (aead, tier research).
 pub mod spoc64sliscplight192v1 {
     /// Registry id.
     pub const ID: &str = "spoc64sliscplight192v1";
@@ -101496,7 +101496,7 @@ pub mod spoc64sliscplight192v1 {
     }
 }
 
-/// `spoc64sliscplight192v1-lwc1` (aead, tier unverified).
+/// `spoc64sliscplight192v1-lwc1` (aead, tier research).
 pub mod spoc64sliscplight192v1_lwc1 {
     /// Registry id.
     pub const ID: &str = "spoc64sliscplight192v1-lwc1";
@@ -101667,7 +101667,7 @@ pub mod spook_su {
     }
 }
 
-/// `spook128mu384v1` (aead, tier unverified).
+/// `spook128mu384v1` (aead, tier research).
 pub mod spook128mu384v1 {
     /// Registry id.
     pub const ID: &str = "spook128mu384v1";
@@ -101724,7 +101724,7 @@ pub mod spook128mu384v1 {
     }
 }
 
-/// `spook128mu384v1-lwc1` (aead, tier unverified).
+/// `spook128mu384v1-lwc1` (aead, tier research).
 pub mod spook128mu384v1_lwc1 {
     /// Registry id.
     pub const ID: &str = "spook128mu384v1-lwc1";
@@ -101781,7 +101781,7 @@ pub mod spook128mu384v1_lwc1 {
     }
 }
 
-/// `spook128mu384v2` (aead, tier unverified).
+/// `spook128mu384v2` (aead, tier research).
 pub mod spook128mu384v2 {
     /// Registry id.
     pub const ID: &str = "spook128mu384v2";
@@ -101838,7 +101838,7 @@ pub mod spook128mu384v2 {
     }
 }
 
-/// `spook128mu512v1` (aead, tier unverified).
+/// `spook128mu512v1` (aead, tier research).
 pub mod spook128mu512v1 {
     /// Registry id.
     pub const ID: &str = "spook128mu512v1";
@@ -101895,7 +101895,7 @@ pub mod spook128mu512v1 {
     }
 }
 
-/// `spook128mu512v2` (aead, tier unverified).
+/// `spook128mu512v2` (aead, tier research).
 pub mod spook128mu512v2 {
     /// Registry id.
     pub const ID: &str = "spook128mu512v2";
@@ -101952,7 +101952,7 @@ pub mod spook128mu512v2 {
     }
 }
 
-/// `spook128su384v1` (aead, tier unverified).
+/// `spook128su384v1` (aead, tier research).
 pub mod spook128su384v1 {
     /// Registry id.
     pub const ID: &str = "spook128su384v1";
@@ -102009,7 +102009,7 @@ pub mod spook128su384v1 {
     }
 }
 
-/// `spook128su384v1-lwc1` (aead, tier unverified).
+/// `spook128su384v1-lwc1` (aead, tier research).
 pub mod spook128su384v1_lwc1 {
     /// Registry id.
     pub const ID: &str = "spook128su384v1-lwc1";
@@ -102066,7 +102066,7 @@ pub mod spook128su384v1_lwc1 {
     }
 }
 
-/// `spook128su384v2` (aead, tier unverified).
+/// `spook128su384v2` (aead, tier research).
 pub mod spook128su384v2 {
     /// Registry id.
     pub const ID: &str = "spook128su384v2";
@@ -102123,7 +102123,7 @@ pub mod spook128su384v2 {
     }
 }
 
-/// `spook128su512v1` (aead, tier unverified).
+/// `spook128su512v1` (aead, tier research).
 pub mod spook128su512v1 {
     /// Registry id.
     pub const ID: &str = "spook128su512v1";
@@ -102180,7 +102180,7 @@ pub mod spook128su512v1 {
     }
 }
 
-/// `spook128su512v2` (aead, tier unverified).
+/// `spook128su512v2` (aead, tier research).
 pub mod spook128su512v2 {
     /// Registry id.
     pub const ID: &str = "spook128su512v2";
@@ -102237,7 +102237,7 @@ pub mod spook128su512v2 {
     }
 }
 
-/// `spookyhash` (checksum, tier unverified).
+/// `spookyhash` (checksum, tier candidate).
 pub mod spookyhash {
     /// Registry id.
     pub const ID: &str = "spookyhash";
@@ -102252,7 +102252,7 @@ pub mod spookyhash {
     }
 }
 
-/// `spritz` (streamcipher, tier unverified).
+/// `spritz` (streamcipher, tier research).
 pub mod spritz {
     /// Registry id.
     pub const ID: &str = "spritz";
@@ -102276,7 +102276,7 @@ pub mod spritz {
     }
 }
 
-/// `sqisign-lvl1` (sign, tier unverified).
+/// `sqisign-lvl1` (sign, tier research).
 pub mod sqisign_lvl1 {
     /// Registry id.
     pub const ID: &str = "sqisign-lvl1";
@@ -102307,7 +102307,7 @@ pub mod sqisign_lvl1 {
     }
 }
 
-/// `sqisign-lvl3` (sign, tier unverified).
+/// `sqisign-lvl3` (sign, tier research).
 pub mod sqisign_lvl3 {
     /// Registry id.
     pub const ID: &str = "sqisign-lvl3";
@@ -102338,7 +102338,7 @@ pub mod sqisign_lvl3 {
     }
 }
 
-/// `sqisign-lvl5` (sign, tier unverified).
+/// `sqisign-lvl5` (sign, tier research).
 pub mod sqisign_lvl5 {
     /// Registry id.
     pub const ID: &str = "sqisign-lvl5";
@@ -102369,7 +102369,7 @@ pub mod sqisign_lvl5 {
     }
 }
 
-/// `sqisign-p324-3` (sign, tier unverified).
+/// `sqisign-p324-3` (sign, tier research).
 pub mod sqisign_p324_3 {
     /// Registry id.
     pub const ID: &str = "sqisign-p324-3";
@@ -102400,7 +102400,7 @@ pub mod sqisign_p324_3 {
     }
 }
 
-/// `sqisign-p500-27` (sign, tier unverified).
+/// `sqisign-p500-27` (sign, tier research).
 pub mod sqisign_p500_27 {
     /// Registry id.
     pub const ID: &str = "sqisign-p500-27";
@@ -102431,7 +102431,7 @@ pub mod sqisign_p500_27 {
     }
 }
 
-/// `sqisign-p664-17` (sign, tier unverified).
+/// `sqisign-p664-17` (sign, tier research).
 pub mod sqisign_p664_17 {
     /// Registry id.
     pub const ID: &str = "sqisign-p664-17";
@@ -102462,7 +102462,7 @@ pub mod sqisign_p664_17 {
     }
 }
 
-/// `square` (blockcipher, tier unverified).
+/// `square` (blockcipher, tier research).
 pub mod square {
     /// Registry id.
     pub const ID: &str = "square";
@@ -102506,7 +102506,7 @@ pub mod srp_6a_2048_sha256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `srtpi-pke-r1` (pke, tier unverified).
+/// `srtpi-pke-r1` (pke, tier broken).
 pub mod srtpi_pke_r1 {
     /// Registry id.
     pub const ID: &str = "srtpi-pke-r1";
@@ -102610,7 +102610,7 @@ pub mod sss {
     }
 }
 
-/// `streamhash-224-sha3r1` (hash, tier unverified).
+/// `streamhash-224-sha3r1` (hash, tier research).
 pub mod streamhash_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "streamhash-224-sha3r1";
@@ -102625,7 +102625,7 @@ pub mod streamhash_224_sha3r1 {
     }
 }
 
-/// `streamhash-256-sha3r1` (hash, tier unverified).
+/// `streamhash-256-sha3r1` (hash, tier research).
 pub mod streamhash_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "streamhash-256-sha3r1";
@@ -102640,7 +102640,7 @@ pub mod streamhash_256_sha3r1 {
     }
 }
 
-/// `streamhash-384-sha3r1` (hash, tier unverified).
+/// `streamhash-384-sha3r1` (hash, tier research).
 pub mod streamhash_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "streamhash-384-sha3r1";
@@ -102655,7 +102655,7 @@ pub mod streamhash_384_sha3r1 {
     }
 }
 
-/// `streamhash-512-sha3r1` (hash, tier unverified).
+/// `streamhash-512-sha3r1` (hash, tier research).
 pub mod streamhash_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "streamhash-512-sha3r1";
@@ -102700,7 +102700,7 @@ pub mod streebog512 {
     }
 }
 
-/// `stribob` (aead, tier unverified).
+/// `stribob` (aead, tier research).
 pub mod stribob {
     /// Registry id.
     pub const ID: &str = "stribob";
@@ -102757,7 +102757,7 @@ pub mod stribob {
     }
 }
 
-/// `stribob192r1` (aead, tier unverified).
+/// `stribob192r1` (aead, tier research).
 pub mod stribob192r1 {
     /// Registry id.
     pub const ID: &str = "stribob192r1";
@@ -102814,7 +102814,7 @@ pub mod stribob192r1 {
     }
 }
 
-/// `stribob192r2` (aead, tier unverified).
+/// `stribob192r2` (aead, tier research).
 pub mod stribob192r2 {
     /// Registry id.
     pub const ID: &str = "stribob192r2";
@@ -102871,7 +102871,7 @@ pub mod stribob192r2 {
     }
 }
 
-/// `strumok-512` (streamcipher, tier unverified).
+/// `strumok-512` (streamcipher, tier candidate).
 pub mod strumok_512 {
     /// Registry id.
     pub const ID: &str = "strumok-512";
@@ -102952,7 +102952,7 @@ pub mod subterranean {
     }
 }
 
-/// `subterranean-hash` (hash, tier unverified).
+/// `subterranean-hash` (hash, tier research).
 pub mod subterranean_hash {
     /// Registry id.
     pub const ID: &str = "subterranean-hash";
@@ -102967,7 +102967,7 @@ pub mod subterranean_hash {
     }
 }
 
-/// `subterraneanv1` (aead, tier unverified).
+/// `subterraneanv1` (aead, tier research).
 pub mod subterraneanv1 {
     /// Registry id.
     pub const ID: &str = "subterraneanv1";
@@ -103024,7 +103024,7 @@ pub mod subterraneanv1 {
     }
 }
 
-/// `subterraneanv1-hash` (hash, tier unverified).
+/// `subterraneanv1-hash` (hash, tier research).
 pub mod subterraneanv1_hash {
     /// Registry id.
     pub const ID: &str = "subterraneanv1-hash";
@@ -103267,7 +103267,7 @@ pub mod sundae_64 {
     }
 }
 
-/// `sundaegift0v1` (aead, tier unverified).
+/// `sundaegift0v1` (aead, tier research).
 pub mod sundaegift0v1 {
     /// Registry id.
     pub const ID: &str = "sundaegift0v1";
@@ -103324,7 +103324,7 @@ pub mod sundaegift0v1 {
     }
 }
 
-/// `sundaegift128v1` (aead, tier unverified).
+/// `sundaegift128v1` (aead, tier research).
 pub mod sundaegift128v1 {
     /// Registry id.
     pub const ID: &str = "sundaegift128v1";
@@ -103381,7 +103381,7 @@ pub mod sundaegift128v1 {
     }
 }
 
-/// `sundaegift64v1` (aead, tier unverified).
+/// `sundaegift64v1` (aead, tier research).
 pub mod sundaegift64v1 {
     /// Registry id.
     pub const ID: &str = "sundaegift64v1";
@@ -103438,7 +103438,7 @@ pub mod sundaegift64v1 {
     }
 }
 
-/// `sundaegift96v1` (aead, tier unverified).
+/// `sundaegift96v1` (aead, tier research).
 pub mod sundaegift96v1 {
     /// Registry id.
     pub const ID: &str = "sundaegift96v1";
@@ -103495,7 +103495,7 @@ pub mod sundaegift96v1 {
     }
 }
 
-/// `sunmd5` (pwhash, tier unverified).
+/// `sunmd5` (pwhash, tier legacy).
 #[cfg(feature = "copyleft")]
 pub mod sunmd5 {
     /// Registry id.
@@ -103546,7 +103546,7 @@ pub mod sunmd5 {
     }
 }
 
-/// `swifftx-224-sha3r1` (hash, tier unverified).
+/// `swifftx-224-sha3r1` (hash, tier research).
 pub mod swifftx_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "swifftx-224-sha3r1";
@@ -103561,7 +103561,7 @@ pub mod swifftx_224_sha3r1 {
     }
 }
 
-/// `swifftx-256-sha3r1` (hash, tier unverified).
+/// `swifftx-256-sha3r1` (hash, tier research).
 pub mod swifftx_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "swifftx-256-sha3r1";
@@ -103576,7 +103576,7 @@ pub mod swifftx_256_sha3r1 {
     }
 }
 
-/// `swifftx-384-sha3r1` (hash, tier unverified).
+/// `swifftx-384-sha3r1` (hash, tier research).
 pub mod swifftx_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "swifftx-384-sha3r1";
@@ -103591,7 +103591,7 @@ pub mod swifftx_384_sha3r1 {
     }
 }
 
-/// `swifftx-512-sha3r1` (hash, tier unverified).
+/// `swifftx-512-sha3r1` (hash, tier research).
 pub mod swifftx_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "swifftx-512-sha3r1";
@@ -103606,7 +103606,7 @@ pub mod swifftx_512_sha3r1 {
     }
 }
 
-/// `syconaer64128v1` (aead, tier unverified).
+/// `syconaer64128v1` (aead, tier research).
 pub mod syconaer64128v1 {
     /// Registry id.
     pub const ID: &str = "syconaer64128v1";
@@ -103663,7 +103663,7 @@ pub mod syconaer64128v1 {
     }
 }
 
-/// `syconaer96128v1` (aead, tier unverified).
+/// `syconaer96128v1` (aead, tier research).
 pub mod syconaer96128v1 {
     /// Registry id.
     pub const ID: &str = "syconaer96128v1";
@@ -103720,7 +103720,7 @@ pub mod syconaer96128v1 {
     }
 }
 
-/// `syconhash256v1` (hash, tier unverified).
+/// `syconhash256v1` (hash, tier research).
 pub mod syconhash256v1 {
     /// Registry id.
     pub const ID: &str = "syconhash256v1";
@@ -103735,7 +103735,7 @@ pub mod syconhash256v1 {
     }
 }
 
-/// `sysv-sum` (checksum, tier unverified).
+/// `sysv-sum` (checksum, tier candidate).
 #[cfg(feature = "copyleft")]
 pub mod sysv_sum {
     /// Registry id.
@@ -103751,7 +103751,7 @@ pub mod sysv_sum {
     }
 }
 
-/// `t1ha0-32` (checksum, tier unverified).
+/// `t1ha0-32` (checksum, tier candidate).
 pub mod t1ha0_32 {
     /// Registry id.
     pub const ID: &str = "t1ha0-32";
@@ -103766,7 +103766,7 @@ pub mod t1ha0_32 {
     }
 }
 
-/// `t1ha1` (checksum, tier unverified).
+/// `t1ha1` (checksum, tier candidate).
 pub mod t1ha1 {
     /// Registry id.
     pub const ID: &str = "t1ha1";
@@ -103781,7 +103781,7 @@ pub mod t1ha1 {
     }
 }
 
-/// `t1ha2` (checksum, tier unverified).
+/// `t1ha2` (checksum, tier candidate).
 pub mod t1ha2 {
     /// Registry id.
     pub const ID: &str = "t1ha2";
@@ -103796,7 +103796,7 @@ pub mod t1ha2 {
     }
 }
 
-/// `t1ha2-128` (checksum, tier unverified).
+/// `t1ha2-128` (checksum, tier candidate).
 pub mod t1ha2_128 {
     /// Registry id.
     pub const ID: &str = "t1ha2-128";
@@ -103811,7 +103811,7 @@ pub mod t1ha2_128 {
     }
 }
 
-/// `tangle-224-sha3r1` (hash, tier unverified).
+/// `tangle-224-sha3r1` (hash, tier research).
 pub mod tangle_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "tangle-224-sha3r1";
@@ -103826,7 +103826,7 @@ pub mod tangle_224_sha3r1 {
     }
 }
 
-/// `tangle-256-sha3r1` (hash, tier unverified).
+/// `tangle-256-sha3r1` (hash, tier research).
 pub mod tangle_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "tangle-256-sha3r1";
@@ -103841,7 +103841,7 @@ pub mod tangle_256_sha3r1 {
     }
 }
 
-/// `tangle-384-sha3r1` (hash, tier unverified).
+/// `tangle-384-sha3r1` (hash, tier research).
 pub mod tangle_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "tangle-384-sha3r1";
@@ -103856,7 +103856,7 @@ pub mod tangle_384_sha3r1 {
     }
 }
 
-/// `tangle-512-sha3r1` (hash, tier unverified).
+/// `tangle-512-sha3r1` (hash, tier research).
 pub mod tangle_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "tangle-512-sha3r1";
@@ -103871,7 +103871,7 @@ pub mod tangle_512_sha3r1 {
     }
 }
 
-/// `tango642` (streamcipher, tier unverified).
+/// `tango642` (streamcipher, tier research).
 pub mod tango642 {
     /// Registry id.
     pub const ID: &str = "tango642";
@@ -103930,7 +103930,7 @@ pub mod tea {
     }
 }
 
-/// `tetra-hurdle` (blockcipher, tier unverified).
+/// `tetra-hurdle` (blockcipher, tier research).
 pub mod tetra_hurdle {
     /// Registry id.
     pub const ID: &str = "tetra-hurdle";
@@ -103965,7 +103965,7 @@ pub mod tetra_hurdle {
     }
 }
 
-/// `tetra-taa1-ta11` (kdf, tier unverified).
+/// `tetra-taa1-ta11` (kdf, tier research).
 pub mod tetra_taa1_ta11 {
     /// Registry id.
     pub const ID: &str = "tetra-taa1-ta11";
@@ -103991,7 +103991,7 @@ pub mod tetra_taa1_ta11 {
     }
 }
 
-/// `tetra-taa1-ta12` (kdf, tier unverified).
+/// `tetra-taa1-ta12` (kdf, tier research).
 pub mod tetra_taa1_ta12 {
     /// Registry id.
     pub const ID: &str = "tetra-taa1-ta12";
@@ -104017,7 +104017,7 @@ pub mod tetra_taa1_ta12 {
     }
 }
 
-/// `tetra-taa1-ta21` (kdf, tier unverified).
+/// `tetra-taa1-ta21` (kdf, tier research).
 pub mod tetra_taa1_ta21 {
     /// Registry id.
     pub const ID: &str = "tetra-taa1-ta21";
@@ -104115,7 +104115,7 @@ pub mod tetra_tea3 {
     }
 }
 
-/// `tgifm1128v1` (aead, tier unverified).
+/// `tgifm1128v1` (aead, tier research).
 pub mod tgifm1128v1 {
     /// Registry id.
     pub const ID: &str = "tgifm1128v1";
@@ -104172,7 +104172,7 @@ pub mod tgifm1128v1 {
     }
 }
 
-/// `tgifm2128v1` (aead, tier unverified).
+/// `tgifm2128v1` (aead, tier research).
 pub mod tgifm2128v1 {
     /// Registry id.
     pub const ID: &str = "tgifm2128v1";
@@ -104229,7 +104229,7 @@ pub mod tgifm2128v1 {
     }
 }
 
-/// `tgifn1128v1` (aead, tier unverified).
+/// `tgifn1128v1` (aead, tier research).
 pub mod tgifn1128v1 {
     /// Registry id.
     pub const ID: &str = "tgifn1128v1";
@@ -104286,7 +104286,7 @@ pub mod tgifn1128v1 {
     }
 }
 
-/// `tgifn2128v1` (aead, tier unverified).
+/// `tgifn2128v1` (aead, tier research).
 pub mod tgifn2128v1 {
     /// Registry id.
     pub const ID: &str = "tgifn2128v1";
@@ -104343,7 +104343,7 @@ pub mod tgifn2128v1 {
     }
 }
 
-/// `thin-ice` (blockcipher, tier unverified).
+/// `thin-ice` (blockcipher, tier research).
 pub mod thin_ice {
     /// Registry id.
     pub const ID: &str = "thin-ice";
@@ -104378,7 +104378,7 @@ pub mod thin_ice {
     }
 }
 
-/// `threebears-babybear-r1` (kem, tier unverified).
+/// `threebears-babybear-r1` (kem, tier research).
 pub mod threebears_babybear_r1 {
     /// Registry id.
     pub const ID: &str = "threebears-babybear-r1";
@@ -104419,7 +104419,7 @@ pub mod threebears_babybear_r1 {
     }
 }
 
-/// `threebears-babybear-r2` (kem, tier unverified).
+/// `threebears-babybear-r2` (kem, tier research).
 pub mod threebears_babybear_r2 {
     /// Registry id.
     pub const ID: &str = "threebears-babybear-r2";
@@ -104460,7 +104460,7 @@ pub mod threebears_babybear_r2 {
     }
 }
 
-/// `threebears-babybearephem-r1` (kem, tier unverified).
+/// `threebears-babybearephem-r1` (kem, tier research).
 pub mod threebears_babybearephem_r1 {
     /// Registry id.
     pub const ID: &str = "threebears-babybearephem-r1";
@@ -104501,7 +104501,7 @@ pub mod threebears_babybearephem_r1 {
     }
 }
 
-/// `threebears-babybearephem-r2` (kem, tier unverified).
+/// `threebears-babybearephem-r2` (kem, tier research).
 pub mod threebears_babybearephem_r2 {
     /// Registry id.
     pub const ID: &str = "threebears-babybearephem-r2";
@@ -104542,7 +104542,7 @@ pub mod threebears_babybearephem_r2 {
     }
 }
 
-/// `threebears-mamabear-r1` (kem, tier unverified).
+/// `threebears-mamabear-r1` (kem, tier research).
 pub mod threebears_mamabear_r1 {
     /// Registry id.
     pub const ID: &str = "threebears-mamabear-r1";
@@ -104583,7 +104583,7 @@ pub mod threebears_mamabear_r1 {
     }
 }
 
-/// `threebears-mamabear-r2` (kem, tier unverified).
+/// `threebears-mamabear-r2` (kem, tier research).
 pub mod threebears_mamabear_r2 {
     /// Registry id.
     pub const ID: &str = "threebears-mamabear-r2";
@@ -104624,7 +104624,7 @@ pub mod threebears_mamabear_r2 {
     }
 }
 
-/// `threebears-mamabearephem-r1` (kem, tier unverified).
+/// `threebears-mamabearephem-r1` (kem, tier research).
 pub mod threebears_mamabearephem_r1 {
     /// Registry id.
     pub const ID: &str = "threebears-mamabearephem-r1";
@@ -104665,7 +104665,7 @@ pub mod threebears_mamabearephem_r1 {
     }
 }
 
-/// `threebears-mamabearephem-r2` (kem, tier unverified).
+/// `threebears-mamabearephem-r2` (kem, tier research).
 pub mod threebears_mamabearephem_r2 {
     /// Registry id.
     pub const ID: &str = "threebears-mamabearephem-r2";
@@ -104706,7 +104706,7 @@ pub mod threebears_mamabearephem_r2 {
     }
 }
 
-/// `threebears-papabear-r1` (kem, tier unverified).
+/// `threebears-papabear-r1` (kem, tier research).
 pub mod threebears_papabear_r1 {
     /// Registry id.
     pub const ID: &str = "threebears-papabear-r1";
@@ -104747,7 +104747,7 @@ pub mod threebears_papabear_r1 {
     }
 }
 
-/// `threebears-papabear-r2` (kem, tier unverified).
+/// `threebears-papabear-r2` (kem, tier research).
 pub mod threebears_papabear_r2 {
     /// Registry id.
     pub const ID: &str = "threebears-papabear-r2";
@@ -104788,7 +104788,7 @@ pub mod threebears_papabear_r2 {
     }
 }
 
-/// `threebears-papabearephem-r1` (kem, tier unverified).
+/// `threebears-papabearephem-r1` (kem, tier research).
 pub mod threebears_papabearephem_r1 {
     /// Registry id.
     pub const ID: &str = "threebears-papabearephem-r1";
@@ -104829,7 +104829,7 @@ pub mod threebears_papabearephem_r1 {
     }
 }
 
-/// `threebears-papabearephem-r2` (kem, tier unverified).
+/// `threebears-papabearephem-r2` (kem, tier research).
 pub mod threebears_papabearephem_r2 {
     /// Registry id.
     pub const ID: &str = "threebears-papabearephem-r2";
@@ -104870,7 +104870,7 @@ pub mod threebears_papabearephem_r2 {
     }
 }
 
-/// `threebears1248r2cca` (kem, tier unverified).
+/// `threebears1248r2cca` (kem, tier research).
 pub mod threebears1248r2cca {
     /// Registry id.
     pub const ID: &str = "threebears1248r2cca";
@@ -104911,7 +104911,7 @@ pub mod threebears1248r2cca {
     }
 }
 
-/// `threebears1248r2ccax` (kem, tier unverified).
+/// `threebears1248r2ccax` (kem, tier research).
 pub mod threebears1248r2ccax {
     /// Registry id.
     pub const ID: &str = "threebears1248r2ccax";
@@ -104952,7 +104952,7 @@ pub mod threebears1248r2ccax {
     }
 }
 
-/// `threebears1248r2cpa` (kem, tier unverified).
+/// `threebears1248r2cpa` (kem, tier research).
 pub mod threebears1248r2cpa {
     /// Registry id.
     pub const ID: &str = "threebears1248r2cpa";
@@ -104993,7 +104993,7 @@ pub mod threebears1248r2cpa {
     }
 }
 
-/// `threebears1248r2cpax` (kem, tier unverified).
+/// `threebears1248r2cpax` (kem, tier research).
 pub mod threebears1248r2cpax {
     /// Registry id.
     pub const ID: &str = "threebears1248r2cpax";
@@ -105034,7 +105034,7 @@ pub mod threebears1248r2cpax {
     }
 }
 
-/// `threebears624r2cca` (kem, tier unverified).
+/// `threebears624r2cca` (kem, tier research).
 pub mod threebears624r2cca {
     /// Registry id.
     pub const ID: &str = "threebears624r2cca";
@@ -105075,7 +105075,7 @@ pub mod threebears624r2cca {
     }
 }
 
-/// `threebears624r2ccax` (kem, tier unverified).
+/// `threebears624r2ccax` (kem, tier research).
 pub mod threebears624r2ccax {
     /// Registry id.
     pub const ID: &str = "threebears624r2ccax";
@@ -105116,7 +105116,7 @@ pub mod threebears624r2ccax {
     }
 }
 
-/// `threebears624r2cpa` (kem, tier unverified).
+/// `threebears624r2cpa` (kem, tier research).
 pub mod threebears624r2cpa {
     /// Registry id.
     pub const ID: &str = "threebears624r2cpa";
@@ -105157,7 +105157,7 @@ pub mod threebears624r2cpa {
     }
 }
 
-/// `threebears624r2cpax` (kem, tier unverified).
+/// `threebears624r2cpax` (kem, tier research).
 pub mod threebears624r2cpax {
     /// Registry id.
     pub const ID: &str = "threebears624r2cpax";
@@ -105198,7 +105198,7 @@ pub mod threebears624r2cpax {
     }
 }
 
-/// `threebears936r2cca` (kem, tier unverified).
+/// `threebears936r2cca` (kem, tier research).
 pub mod threebears936r2cca {
     /// Registry id.
     pub const ID: &str = "threebears936r2cca";
@@ -105239,7 +105239,7 @@ pub mod threebears936r2cca {
     }
 }
 
-/// `threebears936r2ccax` (kem, tier unverified).
+/// `threebears936r2ccax` (kem, tier research).
 pub mod threebears936r2ccax {
     /// Registry id.
     pub const ID: &str = "threebears936r2ccax";
@@ -105280,7 +105280,7 @@ pub mod threebears936r2ccax {
     }
 }
 
-/// `threebears936r2cpa` (kem, tier unverified).
+/// `threebears936r2cpa` (kem, tier research).
 pub mod threebears936r2cpa {
     /// Registry id.
     pub const ID: &str = "threebears936r2cpa";
@@ -105321,7 +105321,7 @@ pub mod threebears936r2cpa {
     }
 }
 
-/// `threebears936r2cpax` (kem, tier unverified).
+/// `threebears936r2cpax` (kem, tier research).
 pub mod threebears936r2cpax {
     /// Registry id.
     pub const ID: &str = "threebears936r2cpax";
@@ -105397,7 +105397,7 @@ pub mod threefish_1024 {
     }
 }
 
-/// `threefish-1024-skein1-0` (blockcipher, tier unverified).
+/// `threefish-1024-skein1-0` (blockcipher, tier research).
 pub mod threefish_1024_skein1_0 {
     /// Registry id.
     pub const ID: &str = "threefish-1024-skein1-0";
@@ -105432,7 +105432,7 @@ pub mod threefish_1024_skein1_0 {
     }
 }
 
-/// `threefish-1024-skein1-2` (blockcipher, tier unverified).
+/// `threefish-1024-skein1-2` (blockcipher, tier research).
 pub mod threefish_1024_skein1_2 {
     /// Registry id.
     pub const ID: &str = "threefish-1024-skein1-2";
@@ -105502,7 +105502,7 @@ pub mod threefish_256 {
     }
 }
 
-/// `threefish-256-skein1-0` (blockcipher, tier unverified).
+/// `threefish-256-skein1-0` (blockcipher, tier research).
 pub mod threefish_256_skein1_0 {
     /// Registry id.
     pub const ID: &str = "threefish-256-skein1-0";
@@ -105537,7 +105537,7 @@ pub mod threefish_256_skein1_0 {
     }
 }
 
-/// `threefish-256-skein1-2` (blockcipher, tier unverified).
+/// `threefish-256-skein1-2` (blockcipher, tier research).
 pub mod threefish_256_skein1_2 {
     /// Registry id.
     pub const ID: &str = "threefish-256-skein1-2";
@@ -105607,7 +105607,7 @@ pub mod threefish_512 {
     }
 }
 
-/// `threefish-512-skein1-0` (blockcipher, tier unverified).
+/// `threefish-512-skein1-0` (blockcipher, tier research).
 pub mod threefish_512_skein1_0 {
     /// Registry id.
     pub const ID: &str = "threefish-512-skein1-0";
@@ -105642,7 +105642,7 @@ pub mod threefish_512_skein1_0 {
     }
 }
 
-/// `threefish-512-skein1-2` (blockcipher, tier unverified).
+/// `threefish-512-skein1-2` (blockcipher, tier research).
 pub mod threefish_512_skein1_2 {
     /// Registry id.
     pub const ID: &str = "threefish-512-skein1-2";
@@ -105677,7 +105677,7 @@ pub mod threefish_512_skein1_2 {
     }
 }
 
-/// `tiaoxin` (aead, tier unverified).
+/// `tiaoxin` (aead, tier research).
 #[cfg(feature = "copyleft")]
 pub mod tiaoxin {
     /// Registry id.
@@ -105735,7 +105735,7 @@ pub mod tiaoxin {
     }
 }
 
-/// `tiaoxinv2` (aead, tier unverified).
+/// `tiaoxinv2` (aead, tier research).
 pub mod tiaoxinv2 {
     /// Registry id.
     pub const ID: &str = "tiaoxinv2";
@@ -105792,7 +105792,7 @@ pub mod tiaoxinv2 {
     }
 }
 
-/// `tib3-224-sha3r1` (hash, tier unverified).
+/// `tib3-224-sha3r1` (hash, tier research).
 pub mod tib3_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "tib3-224-sha3r1";
@@ -105807,7 +105807,7 @@ pub mod tib3_224_sha3r1 {
     }
 }
 
-/// `tib3-256-sha3r1` (hash, tier unverified).
+/// `tib3-256-sha3r1` (hash, tier research).
 pub mod tib3_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "tib3-256-sha3r1";
@@ -105822,7 +105822,7 @@ pub mod tib3_256_sha3r1 {
     }
 }
 
-/// `tib3-384-sha3r1` (hash, tier unverified).
+/// `tib3-384-sha3r1` (hash, tier research).
 pub mod tib3_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "tib3-384-sha3r1";
@@ -105837,7 +105837,7 @@ pub mod tib3_384_sha3r1 {
     }
 }
 
-/// `tib3-512-sha3r1` (hash, tier unverified).
+/// `tib3-512-sha3r1` (hash, tier research).
 pub mod tib3_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "tib3-512-sha3r1";
@@ -105867,7 +105867,7 @@ pub mod tiger {
     }
 }
 
-/// `tiger-kem-128` (kem, tier unverified).
+/// `tiger-kem-128` (kem, tier research).
 pub mod tiger_kem_128 {
     /// Registry id.
     pub const ID: &str = "tiger-kem-128";
@@ -105908,7 +105908,7 @@ pub mod tiger_kem_128 {
     }
 }
 
-/// `tiger-kem-192` (kem, tier unverified).
+/// `tiger-kem-192` (kem, tier research).
 pub mod tiger_kem_192 {
     /// Registry id.
     pub const ID: &str = "tiger-kem-192";
@@ -105949,7 +105949,7 @@ pub mod tiger_kem_192 {
     }
 }
 
-/// `tiger-kem-256` (kem, tier unverified).
+/// `tiger-kem-256` (kem, tier research).
 pub mod tiger_kem_256 {
     /// Registry id.
     pub const ID: &str = "tiger-kem-256";
@@ -106005,7 +106005,7 @@ pub mod tiger2 {
     }
 }
 
-/// `timer` (kem, tier unverified).
+/// `timer` (kem, tier research).
 pub mod timer {
     /// Registry id.
     pub const ID: &str = "timer";
@@ -106046,7 +106046,7 @@ pub mod timer {
     }
 }
 
-/// `timerv5` (kem, tier unverified).
+/// `timerv5` (kem, tier research).
 pub mod timerv5 {
     /// Registry id.
     pub const ID: &str = "timerv5";
@@ -106258,7 +106258,7 @@ pub mod tinyjambu_256 {
     }
 }
 
-/// `tinyjambu128` (aead, tier unverified).
+/// `tinyjambu128` (aead, tier research).
 pub mod tinyjambu128 {
     /// Registry id.
     pub const ID: &str = "tinyjambu128";
@@ -106315,7 +106315,7 @@ pub mod tinyjambu128 {
     }
 }
 
-/// `tinyjambu128v2` (aead, tier unverified).
+/// `tinyjambu128v2` (aead, tier research).
 pub mod tinyjambu128v2 {
     /// Registry id.
     pub const ID: &str = "tinyjambu128v2";
@@ -106372,7 +106372,7 @@ pub mod tinyjambu128v2 {
     }
 }
 
-/// `tinyjambu192v2` (aead, tier unverified).
+/// `tinyjambu192v2` (aead, tier research).
 pub mod tinyjambu192v2 {
     /// Registry id.
     pub const ID: &str = "tinyjambu192v2";
@@ -106429,7 +106429,7 @@ pub mod tinyjambu192v2 {
     }
 }
 
-/// `tinyjambu256v2` (aead, tier unverified).
+/// `tinyjambu256v2` (aead, tier research).
 pub mod tinyjambu256v2 {
     /// Registry id.
     pub const ID: &str = "tinyjambu256v2";
@@ -106486,7 +106486,7 @@ pub mod tinyjambu256v2 {
     }
 }
 
-/// `titaniumccahi` (kem, tier unverified).
+/// `titaniumccahi` (kem, tier research).
 pub mod titaniumccahi {
     /// Registry id.
     pub const ID: &str = "titaniumccahi";
@@ -106527,7 +106527,7 @@ pub mod titaniumccahi {
     }
 }
 
-/// `titaniumccalite` (kem, tier unverified).
+/// `titaniumccalite` (kem, tier research).
 pub mod titaniumccalite {
     /// Registry id.
     pub const ID: &str = "titaniumccalite";
@@ -106568,7 +106568,7 @@ pub mod titaniumccalite {
     }
 }
 
-/// `titaniumccamed` (kem, tier unverified).
+/// `titaniumccamed` (kem, tier research).
 pub mod titaniumccamed {
     /// Registry id.
     pub const ID: &str = "titaniumccamed";
@@ -106609,7 +106609,7 @@ pub mod titaniumccamed {
     }
 }
 
-/// `titaniumccastd` (kem, tier unverified).
+/// `titaniumccastd` (kem, tier research).
 pub mod titaniumccastd {
     /// Registry id.
     pub const ID: &str = "titaniumccastd";
@@ -106650,7 +106650,7 @@ pub mod titaniumccastd {
     }
 }
 
-/// `titaniumccasuper` (kem, tier unverified).
+/// `titaniumccasuper` (kem, tier research).
 pub mod titaniumccasuper {
     /// Registry id.
     pub const ID: &str = "titaniumccasuper";
@@ -106691,7 +106691,7 @@ pub mod titaniumccasuper {
     }
 }
 
-/// `titaniumccatoy` (kem, tier unverified).
+/// `titaniumccatoy` (kem, tier research).
 pub mod titaniumccatoy {
     /// Registry id.
     pub const ID: &str = "titaniumccatoy";
@@ -106758,7 +106758,7 @@ pub mod tls10_prf {
     }
 }
 
-/// `tls12-prf` (kdf, tier unverified).
+/// `tls12-prf` (kdf, tier candidate).
 pub mod tls12_prf {
     /// Registry id.
     pub const ID: &str = "tls12-prf";
@@ -106784,7 +106784,7 @@ pub mod tls12_prf {
     }
 }
 
-/// `tortuga-phc` (pwhash, tier unverified).
+/// `tortuga-phc` (pwhash, tier research).
 pub mod tortuga_phc {
     /// Registry id.
     pub const ID: &str = "tortuga-phc";
@@ -106834,7 +106834,7 @@ pub mod tortuga_phc {
     }
 }
 
-/// `toy-r1` (sign, tier unverified).
+/// `toy-r1` (sign, tier research).
 pub mod toy_r1 {
     /// Registry id.
     pub const ID: &str = "toy-r1";
@@ -106865,7 +106865,7 @@ pub mod toy_r1 {
     }
 }
 
-/// `tpy` (streamcipher, tier unverified).
+/// `tpy` (streamcipher, tier broken).
 pub mod tpy {
     /// Registry id.
     pub const ID: &str = "tpy";
@@ -106889,7 +106889,7 @@ pub mod tpy {
     }
 }
 
-/// `tpy6` (streamcipher, tier unverified).
+/// `tpy6` (streamcipher, tier broken).
 pub mod tpy6 {
     /// Registry id.
     pub const ID: &str = "tpy6";
@@ -106913,7 +106913,7 @@ pub mod tpy6 {
     }
 }
 
-/// `tpypy` (streamcipher, tier unverified).
+/// `tpypy` (streamcipher, tier broken).
 pub mod tpypy {
     /// Registry id.
     pub const ID: &str = "tpypy";
@@ -106937,7 +106937,7 @@ pub mod tpypy {
     }
 }
 
-/// `triadaev1` (aead, tier unverified).
+/// `triadaev1` (aead, tier research).
 pub mod triadaev1 {
     /// Registry id.
     pub const ID: &str = "triadaev1";
@@ -106994,7 +106994,7 @@ pub mod triadaev1 {
     }
 }
 
-/// `triadhashv1` (hash, tier unverified).
+/// `triadhashv1` (hash, tier research).
 pub mod triadhashv1 {
     /// Registry id.
     pub const ID: &str = "triadhashv1";
@@ -107009,7 +107009,7 @@ pub mod triadhashv1 {
     }
 }
 
-/// `triflev1` (aead, tier unverified).
+/// `triflev1` (aead, tier research).
 pub mod triflev1 {
     /// Registry id.
     pub const ID: &str = "triflev1";
@@ -107066,7 +107066,7 @@ pub mod triflev1 {
     }
 }
 
-/// `trivia0v1` (aead, tier unverified).
+/// `trivia0v1` (aead, tier research).
 pub mod trivia0v1 {
     /// Registry id.
     pub const ID: &str = "trivia0v1";
@@ -107123,7 +107123,7 @@ pub mod trivia0v1 {
     }
 }
 
-/// `trivia0v2` (aead, tier unverified).
+/// `trivia0v2` (aead, tier research).
 pub mod trivia0v2 {
     /// Registry id.
     pub const ID: &str = "trivia0v2";
@@ -107180,7 +107180,7 @@ pub mod trivia0v2 {
     }
 }
 
-/// `trivia128v1` (aead, tier unverified).
+/// `trivia128v1` (aead, tier research).
 pub mod trivia128v1 {
     /// Registry id.
     pub const ID: &str = "trivia128v1";
@@ -107237,7 +107237,7 @@ pub mod trivia128v1 {
     }
 }
 
-/// `trivia128v2` (aead, tier unverified).
+/// `trivia128v2` (aead, tier research).
 pub mod trivia128v2 {
     /// Registry id.
     pub const ID: &str = "trivia128v2";
@@ -107294,7 +107294,7 @@ pub mod trivia128v2 {
     }
 }
 
-/// `trivium` (streamcipher, tier unverified).
+/// `trivium` (streamcipher, tier standard).
 pub mod trivium {
     /// Registry id.
     pub const ID: &str = "trivium";
@@ -107318,7 +107318,7 @@ pub mod trivium {
     }
 }
 
-/// `tsc-3` (streamcipher, tier unverified).
+/// `tsc-3` (streamcipher, tier broken).
 pub mod tsc_3 {
     /// Registry id.
     pub const ID: &str = "tsc-3";
@@ -107342,7 +107342,7 @@ pub mod tsc_3 {
     }
 }
 
-/// `tsc-4` (streamcipher, tier unverified).
+/// `tsc-4` (streamcipher, tier broken).
 pub mod tsc_4 {
     /// Registry id.
     pub const ID: &str = "tsc-4";
@@ -107366,7 +107366,7 @@ pub mod tsc_4 {
     }
 }
 
-/// `ttmac` (mac, tier unverified).
+/// `ttmac` (mac, tier research).
 pub mod ttmac {
     /// Registry id.
     pub const ID: &str = "ttmac";
@@ -107431,7 +107431,7 @@ pub mod tts6440 {
     }
 }
 
-/// `tuak` (kdf, tier unverified).
+/// `tuak` (kdf, tier candidate).
 #[cfg(feature = "copyleft")]
 pub mod tuak {
     /// Registry id.
@@ -107458,7 +107458,7 @@ pub mod tuak {
     }
 }
 
-/// `tuov-iii` (sign, tier unverified).
+/// `tuov-iii` (sign, tier research).
 pub mod tuov_iii {
     /// Registry id.
     pub const ID: &str = "tuov-iii";
@@ -107489,7 +107489,7 @@ pub mod tuov_iii {
     }
 }
 
-/// `tuov-iii-pkc` (sign, tier unverified).
+/// `tuov-iii-pkc` (sign, tier research).
 pub mod tuov_iii_pkc {
     /// Registry id.
     pub const ID: &str = "tuov-iii-pkc";
@@ -107520,7 +107520,7 @@ pub mod tuov_iii_pkc {
     }
 }
 
-/// `tuov-iii-pkc-skc` (sign, tier unverified).
+/// `tuov-iii-pkc-skc` (sign, tier research).
 pub mod tuov_iii_pkc_skc {
     /// Registry id.
     pub const ID: &str = "tuov-iii-pkc-skc";
@@ -107551,7 +107551,7 @@ pub mod tuov_iii_pkc_skc {
     }
 }
 
-/// `tuov-ip` (sign, tier unverified).
+/// `tuov-ip` (sign, tier research).
 pub mod tuov_ip {
     /// Registry id.
     pub const ID: &str = "tuov-ip";
@@ -107582,7 +107582,7 @@ pub mod tuov_ip {
     }
 }
 
-/// `tuov-ip-pkc` (sign, tier unverified).
+/// `tuov-ip-pkc` (sign, tier research).
 pub mod tuov_ip_pkc {
     /// Registry id.
     pub const ID: &str = "tuov-ip-pkc";
@@ -107613,7 +107613,7 @@ pub mod tuov_ip_pkc {
     }
 }
 
-/// `tuov-ip-pkc-skc` (sign, tier unverified).
+/// `tuov-ip-pkc-skc` (sign, tier research).
 pub mod tuov_ip_pkc_skc {
     /// Registry id.
     pub const ID: &str = "tuov-ip-pkc-skc";
@@ -107644,7 +107644,7 @@ pub mod tuov_ip_pkc_skc {
     }
 }
 
-/// `tuov-is` (sign, tier unverified).
+/// `tuov-is` (sign, tier research).
 pub mod tuov_is {
     /// Registry id.
     pub const ID: &str = "tuov-is";
@@ -107675,7 +107675,7 @@ pub mod tuov_is {
     }
 }
 
-/// `tuov-is-pkc` (sign, tier unverified).
+/// `tuov-is-pkc` (sign, tier research).
 pub mod tuov_is_pkc {
     /// Registry id.
     pub const ID: &str = "tuov-is-pkc";
@@ -107706,7 +107706,7 @@ pub mod tuov_is_pkc {
     }
 }
 
-/// `tuov-is-pkc-skc` (sign, tier unverified).
+/// `tuov-is-pkc-skc` (sign, tier research).
 pub mod tuov_is_pkc_skc {
     /// Registry id.
     pub const ID: &str = "tuov-is-pkc-skc";
@@ -107737,7 +107737,7 @@ pub mod tuov_is_pkc_skc {
     }
 }
 
-/// `tuov-v` (sign, tier unverified).
+/// `tuov-v` (sign, tier research).
 pub mod tuov_v {
     /// Registry id.
     pub const ID: &str = "tuov-v";
@@ -107768,7 +107768,7 @@ pub mod tuov_v {
     }
 }
 
-/// `tuov-v-pkc` (sign, tier unverified).
+/// `tuov-v-pkc` (sign, tier research).
 pub mod tuov_v_pkc {
     /// Registry id.
     pub const ID: &str = "tuov-v-pkc";
@@ -107799,7 +107799,7 @@ pub mod tuov_v_pkc {
     }
 }
 
-/// `tuov-v-pkc-skc` (sign, tier unverified).
+/// `tuov-v-pkc-skc` (sign, tier research).
 pub mod tuov_v_pkc_skc {
     /// Registry id.
     pub const ID: &str = "tuov-v-pkc-skc";
@@ -107860,7 +107860,7 @@ pub mod tuplehash256 {
     }
 }
 
-/// `turboshake128` (xof, tier unverified).
+/// `turboshake128` (xof, tier candidate).
 pub mod turboshake128 {
     /// Registry id.
     pub const ID: &str = "turboshake128";
@@ -107879,7 +107879,7 @@ pub mod turboshake128 {
     }
 }
 
-/// `turboshake256` (xof, tier unverified).
+/// `turboshake256` (xof, tier candidate).
 pub mod turboshake256 {
     /// Registry id.
     pub const ID: &str = "turboshake256";
@@ -107898,7 +107898,7 @@ pub mod turboshake256 {
     }
 }
 
-/// `turing` (streamcipher, tier unverified).
+/// `turing` (streamcipher, tier research).
 pub mod turing {
     /// Registry id.
     pub const ID: &str = "turing";
@@ -107922,7 +107922,7 @@ pub mod turing {
     }
 }
 
-/// `twegift64locusaeadv1` (aead, tier unverified).
+/// `twegift64locusaeadv1` (aead, tier research).
 pub mod twegift64locusaeadv1 {
     /// Registry id.
     pub const ID: &str = "twegift64locusaeadv1";
@@ -107979,7 +107979,7 @@ pub mod twegift64locusaeadv1 {
     }
 }
 
-/// `twegift64lotusaeadv1` (aead, tier unverified).
+/// `twegift64lotusaeadv1` (aead, tier research).
 pub mod twegift64lotusaeadv1 {
     /// Registry id.
     pub const ID: &str = "twegift64lotusaeadv1";
@@ -108036,7 +108036,7 @@ pub mod twegift64lotusaeadv1 {
     }
 }
 
-/// `twine-128` (blockcipher, tier unverified).
+/// `twine-128` (blockcipher, tier research).
 pub mod twine_128 {
     /// Registry id.
     pub const ID: &str = "twine-128";
@@ -108071,7 +108071,7 @@ pub mod twine_128 {
     }
 }
 
-/// `twine-80` (blockcipher, tier unverified).
+/// `twine-80` (blockcipher, tier research).
 pub mod twine_80 {
     /// Registry id.
     pub const ID: &str = "twine-80";
@@ -108106,7 +108106,7 @@ pub mod twine_80 {
     }
 }
 
-/// `twine80n6clocv1` (aead, tier unverified).
+/// `twine80n6clocv1` (aead, tier research).
 pub mod twine80n6clocv1 {
     /// Registry id.
     pub const ID: &str = "twine80n6clocv1";
@@ -108163,7 +108163,7 @@ pub mod twine80n6clocv1 {
     }
 }
 
-/// `twine80n6t4clocv2` (aead, tier unverified).
+/// `twine80n6t4clocv2` (aead, tier research).
 pub mod twine80n6t4clocv2 {
     /// Registry id.
     pub const ID: &str = "twine80n6t4clocv2";
@@ -108220,7 +108220,7 @@ pub mod twine80n6t4clocv2 {
     }
 }
 
-/// `twine80n6t4clocv3` (aead, tier unverified).
+/// `twine80n6t4clocv3` (aead, tier research).
 pub mod twine80n6t4clocv3 {
     /// Registry id.
     pub const ID: &str = "twine80n6t4clocv3";
@@ -108337,7 +108337,7 @@ pub mod twister_512 {
     }
 }
 
-/// `twocats` (pwhash, tier unverified).
+/// `twocats` (pwhash, tier research).
 pub mod twocats {
     /// Registry id.
     pub const ID: &str = "twocats";
@@ -108422,7 +108422,7 @@ pub mod twofish {
     }
 }
 
-/// `uround2-kem-n1-fn0-l1-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn0-l1-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn0_l1_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn0-l1-r1";
@@ -108463,7 +108463,7 @@ pub mod uround2_kem_n1_fn0_l1_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn0-l2-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn0-l2-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn0_l2_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn0-l2-r1";
@@ -108504,7 +108504,7 @@ pub mod uround2_kem_n1_fn0_l2_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn0-l3-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn0-l3-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn0_l3_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn0-l3-r1";
@@ -108545,7 +108545,7 @@ pub mod uround2_kem_n1_fn0_l3_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn0-l4-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn0-l4-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn0_l4_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn0-l4-r1";
@@ -108586,7 +108586,7 @@ pub mod uround2_kem_n1_fn0_l4_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn0-l5-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn0-l5-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn0_l5_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn0-l5-r1";
@@ -108627,7 +108627,7 @@ pub mod uround2_kem_n1_fn0_l5_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn1-l1-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn1-l1-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn1_l1_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn1-l1-r1";
@@ -108668,7 +108668,7 @@ pub mod uround2_kem_n1_fn1_l1_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn1-l2-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn1-l2-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn1_l2_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn1-l2-r1";
@@ -108709,7 +108709,7 @@ pub mod uround2_kem_n1_fn1_l2_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn1-l3-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn1-l3-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn1_l3_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn1-l3-r1";
@@ -108750,7 +108750,7 @@ pub mod uround2_kem_n1_fn1_l3_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn1-l4-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn1-l4-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn1_l4_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn1-l4-r1";
@@ -108791,7 +108791,7 @@ pub mod uround2_kem_n1_fn1_l4_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn1-l5-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn1-l5-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn1_l5_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn1-l5-r1";
@@ -108832,7 +108832,7 @@ pub mod uround2_kem_n1_fn1_l5_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn2-l1-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn2-l1-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn2_l1_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn2-l1-r1";
@@ -108873,7 +108873,7 @@ pub mod uround2_kem_n1_fn2_l1_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn2-l2-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn2-l2-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn2_l2_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn2-l2-r1";
@@ -108914,7 +108914,7 @@ pub mod uround2_kem_n1_fn2_l2_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn2-l3-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn2-l3-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn2_l3_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn2-l3-r1";
@@ -108955,7 +108955,7 @@ pub mod uround2_kem_n1_fn2_l3_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn2-l4-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn2-l4-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn2_l4_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn2-l4-r1";
@@ -108996,7 +108996,7 @@ pub mod uround2_kem_n1_fn2_l4_r1 {
     }
 }
 
-/// `uround2-kem-n1-fn2-l5-r1` (kem, tier unverified).
+/// `uround2-kem-n1-fn2-l5-r1` (kem, tier research).
 pub mod uround2_kem_n1_fn2_l5_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-n1-fn2-l5-r1";
@@ -109037,7 +109037,7 @@ pub mod uround2_kem_n1_fn2_l5_r1 {
     }
 }
 
-/// `uround2-kem-nd-l1-r1` (kem, tier unverified).
+/// `uround2-kem-nd-l1-r1` (kem, tier research).
 pub mod uround2_kem_nd_l1_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-nd-l1-r1";
@@ -109078,7 +109078,7 @@ pub mod uround2_kem_nd_l1_r1 {
     }
 }
 
-/// `uround2-kem-nd-l2-r1` (kem, tier unverified).
+/// `uround2-kem-nd-l2-r1` (kem, tier research).
 pub mod uround2_kem_nd_l2_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-nd-l2-r1";
@@ -109119,7 +109119,7 @@ pub mod uround2_kem_nd_l2_r1 {
     }
 }
 
-/// `uround2-kem-nd-l3-r1` (kem, tier unverified).
+/// `uround2-kem-nd-l3-r1` (kem, tier research).
 pub mod uround2_kem_nd_l3_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-nd-l3-r1";
@@ -109160,7 +109160,7 @@ pub mod uround2_kem_nd_l3_r1 {
     }
 }
 
-/// `uround2-kem-nd-l4-r1` (kem, tier unverified).
+/// `uround2-kem-nd-l4-r1` (kem, tier research).
 pub mod uround2_kem_nd_l4_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-nd-l4-r1";
@@ -109201,7 +109201,7 @@ pub mod uround2_kem_nd_l4_r1 {
     }
 }
 
-/// `uround2-kem-nd-l5-r1` (kem, tier unverified).
+/// `uround2-kem-nd-l5-r1` (kem, tier research).
 pub mod uround2_kem_nd_l5_r1 {
     /// Registry id.
     pub const ID: &str = "uround2-kem-nd-l5-r1";
@@ -109242,7 +109242,7 @@ pub mod uround2_kem_nd_l5_r1 {
     }
 }
 
-/// `usaber-90s-r3` (kem, tier unverified).
+/// `usaber-90s-r3` (kem, tier research).
 pub mod usaber_90s_r3 {
     /// Registry id.
     pub const ID: &str = "usaber-90s-r3";
@@ -109283,7 +109283,7 @@ pub mod usaber_90s_r3 {
     }
 }
 
-/// `verhoeff` (checksum, tier unverified).
+/// `verhoeff` (checksum, tier standard).
 pub mod verhoeff {
     /// Registry id.
     pub const ID: &str = "verhoeff";
@@ -109298,7 +109298,7 @@ pub mod verhoeff {
     }
 }
 
-/// `vest` (streamcipher, tier unverified).
+/// `vest` (streamcipher, tier broken).
 pub mod vest {
     /// Registry id.
     pub const ID: &str = "vest";
@@ -109322,7 +109322,7 @@ pub mod vest {
     }
 }
 
-/// `vest-16` (streamcipher, tier unverified).
+/// `vest-16` (streamcipher, tier broken).
 pub mod vest_16 {
     /// Registry id.
     pub const ID: &str = "vest-16";
@@ -109346,7 +109346,7 @@ pub mod vest_16 {
     }
 }
 
-/// `vest-4` (streamcipher, tier unverified).
+/// `vest-4` (streamcipher, tier broken).
 pub mod vest_4 {
     /// Registry id.
     pub const ID: &str = "vest-4";
@@ -109370,7 +109370,7 @@ pub mod vest_4 {
     }
 }
 
-/// `vest-8` (streamcipher, tier unverified).
+/// `vest-8` (streamcipher, tier broken).
 pub mod vest_8 {
     /// Registry id.
     pub const ID: &str = "vest-8";
@@ -109442,7 +109442,7 @@ pub mod vmpc_ksa3 {
     }
 }
 
-/// `vmpc-mac` (aead, tier unverified).
+/// `vmpc-mac` (aead, tier research).
 pub mod vmpc_mac {
     /// Registry id.
     pub const ID: &str = "vmpc-mac";
@@ -109499,7 +109499,7 @@ pub mod vmpc_mac {
     }
 }
 
-/// `vmpc-r` (streamcipher, tier unverified).
+/// `vmpc-r` (streamcipher, tier research).
 pub mod vmpc_r {
     /// Registry id.
     pub const ID: &str = "vmpc-r";
@@ -109523,7 +109523,7 @@ pub mod vmpc_r {
     }
 }
 
-/// `vortex-224-sha3r1` (hash, tier unverified).
+/// `vortex-224-sha3r1` (hash, tier research).
 pub mod vortex_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "vortex-224-sha3r1";
@@ -109538,7 +109538,7 @@ pub mod vortex_224_sha3r1 {
     }
 }
 
-/// `vortex-256-sha3r1` (hash, tier unverified).
+/// `vortex-256-sha3r1` (hash, tier research).
 pub mod vortex_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "vortex-256-sha3r1";
@@ -109553,7 +109553,7 @@ pub mod vortex_256_sha3r1 {
     }
 }
 
-/// `vortex-384-sha3r1` (hash, tier unverified).
+/// `vortex-384-sha3r1` (hash, tier research).
 pub mod vortex_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "vortex-384-sha3r1";
@@ -109568,7 +109568,7 @@ pub mod vortex_384_sha3r1 {
     }
 }
 
-/// `vortex-512-sha3r1` (hash, tier unverified).
+/// `vortex-512-sha3r1` (hash, tier research).
 pub mod vortex_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "vortex-512-sha3r1";
@@ -109583,7 +109583,7 @@ pub mod vortex_512_sha3r1 {
     }
 }
 
-/// `vox128-r1` (sign, tier unverified).
+/// `vox128-r1` (sign, tier broken).
 pub mod vox128_r1 {
     /// Registry id.
     pub const ID: &str = "vox128-r1";
@@ -109614,7 +109614,7 @@ pub mod vox128_r1 {
     }
 }
 
-/// `vox192-r1` (sign, tier unverified).
+/// `vox192-r1` (sign, tier broken).
 pub mod vox192_r1 {
     /// Registry id.
     pub const ID: &str = "vox192-r1";
@@ -109645,7 +109645,7 @@ pub mod vox192_r1 {
     }
 }
 
-/// `vox256-r1` (sign, tier unverified).
+/// `vox256-r1` (sign, tier broken).
 pub mod vox256_r1 {
     /// Registry id.
     pub const ID: &str = "vox256-r1";
@@ -109733,7 +109733,7 @@ pub mod wage {
     }
 }
 
-/// `wageae128v1` (aead, tier unverified).
+/// `wageae128v1` (aead, tier research).
 pub mod wageae128v1 {
     /// Registry id.
     pub const ID: &str = "wageae128v1";
@@ -109790,7 +109790,7 @@ pub mod wageae128v1 {
     }
 }
 
-/// `wageae128v1-lwc1` (aead, tier unverified).
+/// `wageae128v1-lwc1` (aead, tier research).
 pub mod wageae128v1_lwc1 {
     /// Registry id.
     pub const ID: &str = "wageae128v1-lwc1";
@@ -109895,7 +109895,7 @@ pub mod wake_ofb_le {
     }
 }
 
-/// `walnutdsa-128-bkl` (sign, tier unverified).
+/// `walnutdsa-128-bkl` (sign, tier broken).
 pub mod walnutdsa_128_bkl {
     /// Registry id.
     pub const ID: &str = "walnutdsa-128-bkl";
@@ -109926,7 +109926,7 @@ pub mod walnutdsa_128_bkl {
     }
 }
 
-/// `walnutdsa-128-sr` (sign, tier unverified).
+/// `walnutdsa-128-sr` (sign, tier broken).
 pub mod walnutdsa_128_sr {
     /// Registry id.
     pub const ID: &str = "walnutdsa-128-sr";
@@ -109957,7 +109957,7 @@ pub mod walnutdsa_128_sr {
     }
 }
 
-/// `walnutdsa-128-srnd` (sign, tier unverified).
+/// `walnutdsa-128-srnd` (sign, tier broken).
 pub mod walnutdsa_128_srnd {
     /// Registry id.
     pub const ID: &str = "walnutdsa-128-srnd";
@@ -109988,7 +109988,7 @@ pub mod walnutdsa_128_srnd {
     }
 }
 
-/// `walnutdsa-256-bkl` (sign, tier unverified).
+/// `walnutdsa-256-bkl` (sign, tier broken).
 pub mod walnutdsa_256_bkl {
     /// Registry id.
     pub const ID: &str = "walnutdsa-256-bkl";
@@ -110019,7 +110019,7 @@ pub mod walnutdsa_256_bkl {
     }
 }
 
-/// `walnutdsa-256-sr` (sign, tier unverified).
+/// `walnutdsa-256-sr` (sign, tier broken).
 pub mod walnutdsa_256_sr {
     /// Registry id.
     pub const ID: &str = "walnutdsa-256-sr";
@@ -110050,7 +110050,7 @@ pub mod walnutdsa_256_sr {
     }
 }
 
-/// `walnutdsa-256-srnd` (sign, tier unverified).
+/// `walnutdsa-256-srnd` (sign, tier broken).
 pub mod walnutdsa_256_srnd {
     /// Registry id.
     pub const ID: &str = "walnutdsa-256-srnd";
@@ -110081,7 +110081,7 @@ pub mod walnutdsa_256_srnd {
     }
 }
 
-/// `wamm-224-sha3r1` (hash, tier unverified).
+/// `wamm-224-sha3r1` (hash, tier research).
 pub mod wamm_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "wamm-224-sha3r1";
@@ -110096,7 +110096,7 @@ pub mod wamm_224_sha3r1 {
     }
 }
 
-/// `wamm-256-sha3r1` (hash, tier unverified).
+/// `wamm-256-sha3r1` (hash, tier research).
 pub mod wamm_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "wamm-256-sha3r1";
@@ -110111,7 +110111,7 @@ pub mod wamm_256_sha3r1 {
     }
 }
 
-/// `wamm-384-sha3r1` (hash, tier unverified).
+/// `wamm-384-sha3r1` (hash, tier research).
 pub mod wamm_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "wamm-384-sha3r1";
@@ -110126,7 +110126,7 @@ pub mod wamm_384_sha3r1 {
     }
 }
 
-/// `wamm-512-sha3r1` (hash, tier unverified).
+/// `wamm-512-sha3r1` (hash, tier research).
 pub mod wamm_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "wamm-512-sha3r1";
@@ -110141,7 +110141,7 @@ pub mod wamm_512_sha3r1 {
     }
 }
 
-/// `waterfall-224-sha3r1` (hash, tier unverified).
+/// `waterfall-224-sha3r1` (hash, tier research).
 pub mod waterfall_224_sha3r1 {
     /// Registry id.
     pub const ID: &str = "waterfall-224-sha3r1";
@@ -110156,7 +110156,7 @@ pub mod waterfall_224_sha3r1 {
     }
 }
 
-/// `waterfall-256-sha3r1` (hash, tier unverified).
+/// `waterfall-256-sha3r1` (hash, tier research).
 pub mod waterfall_256_sha3r1 {
     /// Registry id.
     pub const ID: &str = "waterfall-256-sha3r1";
@@ -110171,7 +110171,7 @@ pub mod waterfall_256_sha3r1 {
     }
 }
 
-/// `waterfall-384-sha3r1` (hash, tier unverified).
+/// `waterfall-384-sha3r1` (hash, tier research).
 pub mod waterfall_384_sha3r1 {
     /// Registry id.
     pub const ID: &str = "waterfall-384-sha3r1";
@@ -110186,7 +110186,7 @@ pub mod waterfall_384_sha3r1 {
     }
 }
 
-/// `waterfall-512-sha3r1` (hash, tier unverified).
+/// `waterfall-512-sha3r1` (hash, tier research).
 pub mod waterfall_512_sha3r1 {
     /// Registry id.
     pub const ID: &str = "waterfall-512-sha3r1";
@@ -110201,7 +110201,7 @@ pub mod waterfall_512_sha3r1 {
     }
 }
 
-/// `wave1249-r1` (sign, tier unverified).
+/// `wave1249-r1` (sign, tier research).
 pub mod wave1249_r1 {
     /// Registry id.
     pub const ID: &str = "wave1249-r1";
@@ -110232,7 +110232,7 @@ pub mod wave1249_r1 {
     }
 }
 
-/// `wave1644-r1` (sign, tier unverified).
+/// `wave1644-r1` (sign, tier research).
 pub mod wave1644_r1 {
     /// Registry id.
     pub const ID: &str = "wave1644-r1";
@@ -110263,7 +110263,7 @@ pub mod wave1644_r1 {
     }
 }
 
-/// `wave822-r1` (sign, tier unverified).
+/// `wave822-r1` (sign, tier research).
 pub mod wave822_r1 {
     /// Registry id.
     pub const ID: &str = "wave822-r1";
@@ -110294,7 +110294,7 @@ pub mod wave822_r1 {
     }
 }
 
-/// `wg-stream-long-iv` (streamcipher, tier unverified).
+/// `wg-stream-long-iv` (streamcipher, tier research).
 pub mod wg_stream_long_iv {
     /// Registry id.
     pub const ID: &str = "wg-stream-long-iv";
@@ -110318,7 +110318,7 @@ pub mod wg_stream_long_iv {
     }
 }
 
-/// `wg-stream-small-iv` (streamcipher, tier unverified).
+/// `wg-stream-small-iv` (streamcipher, tier research).
 pub mod wg_stream_small_iv {
     /// Registry id.
     pub const ID: &str = "wg-stream-small-iv";
@@ -110342,7 +110342,7 @@ pub mod wg_stream_small_iv {
     }
 }
 
-/// `wheesht` (aead, tier unverified).
+/// `wheesht` (aead, tier research).
 pub mod wheesht {
     /// Registry id.
     pub const ID: &str = "wheesht";
@@ -110399,7 +110399,7 @@ pub mod wheesht {
     }
 }
 
-/// `wheeshtv1mr3fr1t128` (aead, tier unverified).
+/// `wheeshtv1mr3fr1t128` (aead, tier research).
 pub mod wheeshtv1mr3fr1t128 {
     /// Registry id.
     pub const ID: &str = "wheeshtv1mr3fr1t128";
@@ -110456,7 +110456,7 @@ pub mod wheeshtv1mr3fr1t128 {
     }
 }
 
-/// `wheeshtv1mr3fr1t256` (aead, tier unverified).
+/// `wheeshtv1mr3fr1t256` (aead, tier research).
 pub mod wheeshtv1mr3fr1t256 {
     /// Registry id.
     pub const ID: &str = "wheeshtv1mr3fr1t256";
@@ -110513,7 +110513,7 @@ pub mod wheeshtv1mr3fr1t256 {
     }
 }
 
-/// `wheeshtv1mr3fr3t256` (aead, tier unverified).
+/// `wheeshtv1mr3fr3t256` (aead, tier research).
 pub mod wheeshtv1mr3fr3t256 {
     /// Registry id.
     pub const ID: &str = "wheeshtv1mr3fr3t256";
@@ -110570,7 +110570,7 @@ pub mod wheeshtv1mr3fr3t256 {
     }
 }
 
-/// `wheeshtv1mr5fr7t256` (aead, tier unverified).
+/// `wheeshtv1mr5fr7t256` (aead, tier research).
 pub mod wheeshtv1mr5fr7t256 {
     /// Registry id.
     pub const ID: &str = "wheeshtv1mr5fr7t256";
@@ -110642,7 +110642,7 @@ pub mod whirlpool {
     }
 }
 
-/// `whirlpool-0` (hash, tier unverified).
+/// `whirlpool-0` (hash, tier legacy).
 pub mod whirlpool_0 {
     /// Registry id.
     pub const ID: &str = "whirlpool-0";
@@ -110657,7 +110657,7 @@ pub mod whirlpool_0 {
     }
 }
 
-/// `whirlpool-t` (hash, tier unverified).
+/// `whirlpool-t` (hash, tier legacy).
 pub mod whirlpool_t {
     /// Registry id.
     pub const ID: &str = "whirlpool-t";
@@ -110672,7 +110672,7 @@ pub mod whirlpool_t {
     }
 }
 
-/// `wyhash` (checksum, tier unverified).
+/// `wyhash` (checksum, tier candidate).
 pub mod wyhash {
     /// Registry id.
     pub const ID: &str = "wyhash";
@@ -110747,7 +110747,7 @@ pub mod x448 {
     }
 }
 
-/// `x942-kdf` (kdf, tier unverified).
+/// `x942-kdf` (kdf, tier candidate).
 pub mod x942_kdf {
     /// Registry id.
     pub const ID: &str = "x942-kdf";
@@ -110937,7 +110937,7 @@ pub mod xchacha20_poly1305 {
     }
 }
 
-/// `xifrat1-sign-i` (sign, tier unverified).
+/// `xifrat1-sign-i` (sign, tier broken).
 pub mod xifrat1_sign_i {
     /// Registry id.
     pub const ID: &str = "xifrat1-sign-i";
@@ -110968,7 +110968,7 @@ pub mod xifrat1_sign_i {
     }
 }
 
-/// `xmss-sha2-10-192` (statefulsign, tier unverified).
+/// `xmss-sha2-10-192` (statefulsign, tier candidate).
 pub mod xmss_sha2_10_192 {
     /// Registry id.
     pub const ID: &str = "xmss-sha2-10-192";
@@ -110977,7 +110977,7 @@ pub mod xmss_sha2_10_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-sha2-10-256` (statefulsign, tier unverified).
+/// `xmss-sha2-10-256` (statefulsign, tier candidate).
 pub mod xmss_sha2_10_256 {
     /// Registry id.
     pub const ID: &str = "xmss-sha2-10-256";
@@ -110986,7 +110986,7 @@ pub mod xmss_sha2_10_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-sha2-10-512` (statefulsign, tier unverified).
+/// `xmss-sha2-10-512` (statefulsign, tier candidate).
 pub mod xmss_sha2_10_512 {
     /// Registry id.
     pub const ID: &str = "xmss-sha2-10-512";
@@ -110995,7 +110995,7 @@ pub mod xmss_sha2_10_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-sha2-16-192` (statefulsign, tier unverified).
+/// `xmss-sha2-16-192` (statefulsign, tier candidate).
 pub mod xmss_sha2_16_192 {
     /// Registry id.
     pub const ID: &str = "xmss-sha2-16-192";
@@ -111004,7 +111004,7 @@ pub mod xmss_sha2_16_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-sha2-16-256` (statefulsign, tier unverified).
+/// `xmss-sha2-16-256` (statefulsign, tier candidate).
 pub mod xmss_sha2_16_256 {
     /// Registry id.
     pub const ID: &str = "xmss-sha2-16-256";
@@ -111013,7 +111013,7 @@ pub mod xmss_sha2_16_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-sha2-16-512` (statefulsign, tier unverified).
+/// `xmss-sha2-16-512` (statefulsign, tier candidate).
 pub mod xmss_sha2_16_512 {
     /// Registry id.
     pub const ID: &str = "xmss-sha2-16-512";
@@ -111022,7 +111022,7 @@ pub mod xmss_sha2_16_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-sha2-20-192` (statefulsign, tier unverified).
+/// `xmss-sha2-20-192` (statefulsign, tier candidate).
 pub mod xmss_sha2_20_192 {
     /// Registry id.
     pub const ID: &str = "xmss-sha2-20-192";
@@ -111031,7 +111031,7 @@ pub mod xmss_sha2_20_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-sha2-20-256` (statefulsign, tier unverified).
+/// `xmss-sha2-20-256` (statefulsign, tier candidate).
 pub mod xmss_sha2_20_256 {
     /// Registry id.
     pub const ID: &str = "xmss-sha2-20-256";
@@ -111040,7 +111040,7 @@ pub mod xmss_sha2_20_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-sha2-20-512` (statefulsign, tier unverified).
+/// `xmss-sha2-20-512` (statefulsign, tier candidate).
 pub mod xmss_sha2_20_512 {
     /// Registry id.
     pub const ID: &str = "xmss-sha2-20-512";
@@ -111049,7 +111049,7 @@ pub mod xmss_sha2_20_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-shake-10-256` (statefulsign, tier unverified).
+/// `xmss-shake-10-256` (statefulsign, tier candidate).
 pub mod xmss_shake_10_256 {
     /// Registry id.
     pub const ID: &str = "xmss-shake-10-256";
@@ -111058,7 +111058,7 @@ pub mod xmss_shake_10_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-shake-10-512` (statefulsign, tier unverified).
+/// `xmss-shake-10-512` (statefulsign, tier candidate).
 pub mod xmss_shake_10_512 {
     /// Registry id.
     pub const ID: &str = "xmss-shake-10-512";
@@ -111067,7 +111067,7 @@ pub mod xmss_shake_10_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-shake-16-256` (statefulsign, tier unverified).
+/// `xmss-shake-16-256` (statefulsign, tier candidate).
 pub mod xmss_shake_16_256 {
     /// Registry id.
     pub const ID: &str = "xmss-shake-16-256";
@@ -111076,7 +111076,7 @@ pub mod xmss_shake_16_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-shake-16-512` (statefulsign, tier unverified).
+/// `xmss-shake-16-512` (statefulsign, tier candidate).
 pub mod xmss_shake_16_512 {
     /// Registry id.
     pub const ID: &str = "xmss-shake-16-512";
@@ -111085,7 +111085,7 @@ pub mod xmss_shake_16_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-shake-20-256` (statefulsign, tier unverified).
+/// `xmss-shake-20-256` (statefulsign, tier candidate).
 pub mod xmss_shake_20_256 {
     /// Registry id.
     pub const ID: &str = "xmss-shake-20-256";
@@ -111094,7 +111094,7 @@ pub mod xmss_shake_20_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-shake-20-512` (statefulsign, tier unverified).
+/// `xmss-shake-20-512` (statefulsign, tier candidate).
 pub mod xmss_shake_20_512 {
     /// Registry id.
     pub const ID: &str = "xmss-shake-20-512";
@@ -111103,7 +111103,7 @@ pub mod xmss_shake_20_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-shake256-10-192` (statefulsign, tier unverified).
+/// `xmss-shake256-10-192` (statefulsign, tier candidate).
 pub mod xmss_shake256_10_192 {
     /// Registry id.
     pub const ID: &str = "xmss-shake256-10-192";
@@ -111112,7 +111112,7 @@ pub mod xmss_shake256_10_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-shake256-10-256` (statefulsign, tier unverified).
+/// `xmss-shake256-10-256` (statefulsign, tier candidate).
 pub mod xmss_shake256_10_256 {
     /// Registry id.
     pub const ID: &str = "xmss-shake256-10-256";
@@ -111121,7 +111121,7 @@ pub mod xmss_shake256_10_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-shake256-16-192` (statefulsign, tier unverified).
+/// `xmss-shake256-16-192` (statefulsign, tier candidate).
 pub mod xmss_shake256_16_192 {
     /// Registry id.
     pub const ID: &str = "xmss-shake256-16-192";
@@ -111130,7 +111130,7 @@ pub mod xmss_shake256_16_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-shake256-16-256` (statefulsign, tier unverified).
+/// `xmss-shake256-16-256` (statefulsign, tier candidate).
 pub mod xmss_shake256_16_256 {
     /// Registry id.
     pub const ID: &str = "xmss-shake256-16-256";
@@ -111139,7 +111139,7 @@ pub mod xmss_shake256_16_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-shake256-20-192` (statefulsign, tier unverified).
+/// `xmss-shake256-20-192` (statefulsign, tier candidate).
 pub mod xmss_shake256_20_192 {
     /// Registry id.
     pub const ID: &str = "xmss-shake256-20-192";
@@ -111148,7 +111148,7 @@ pub mod xmss_shake256_20_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmss-shake256-20-256` (statefulsign, tier unverified).
+/// `xmss-shake256-20-256` (statefulsign, tier candidate).
 pub mod xmss_shake256_20_256 {
     /// Registry id.
     pub const ID: &str = "xmss-shake256-20-256";
@@ -111157,7 +111157,7 @@ pub mod xmss_shake256_20_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-20-2-192` (statefulsign, tier unverified).
+/// `xmssmt-sha2-20-2-192` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_20_2_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-20-2-192";
@@ -111166,7 +111166,7 @@ pub mod xmssmt_sha2_20_2_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-20-2-256` (statefulsign, tier unverified).
+/// `xmssmt-sha2-20-2-256` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_20_2_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-20-2-256";
@@ -111175,7 +111175,7 @@ pub mod xmssmt_sha2_20_2_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-20-2-512` (statefulsign, tier unverified).
+/// `xmssmt-sha2-20-2-512` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_20_2_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-20-2-512";
@@ -111184,7 +111184,7 @@ pub mod xmssmt_sha2_20_2_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-20-4-192` (statefulsign, tier unverified).
+/// `xmssmt-sha2-20-4-192` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_20_4_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-20-4-192";
@@ -111193,7 +111193,7 @@ pub mod xmssmt_sha2_20_4_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-20-4-256` (statefulsign, tier unverified).
+/// `xmssmt-sha2-20-4-256` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_20_4_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-20-4-256";
@@ -111202,7 +111202,7 @@ pub mod xmssmt_sha2_20_4_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-20-4-512` (statefulsign, tier unverified).
+/// `xmssmt-sha2-20-4-512` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_20_4_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-20-4-512";
@@ -111211,7 +111211,7 @@ pub mod xmssmt_sha2_20_4_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-40-2-192` (statefulsign, tier unverified).
+/// `xmssmt-sha2-40-2-192` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_40_2_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-40-2-192";
@@ -111220,7 +111220,7 @@ pub mod xmssmt_sha2_40_2_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-40-2-256` (statefulsign, tier unverified).
+/// `xmssmt-sha2-40-2-256` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_40_2_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-40-2-256";
@@ -111229,7 +111229,7 @@ pub mod xmssmt_sha2_40_2_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-40-2-512` (statefulsign, tier unverified).
+/// `xmssmt-sha2-40-2-512` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_40_2_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-40-2-512";
@@ -111238,7 +111238,7 @@ pub mod xmssmt_sha2_40_2_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-40-4-192` (statefulsign, tier unverified).
+/// `xmssmt-sha2-40-4-192` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_40_4_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-40-4-192";
@@ -111247,7 +111247,7 @@ pub mod xmssmt_sha2_40_4_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-40-4-256` (statefulsign, tier unverified).
+/// `xmssmt-sha2-40-4-256` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_40_4_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-40-4-256";
@@ -111256,7 +111256,7 @@ pub mod xmssmt_sha2_40_4_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-40-4-512` (statefulsign, tier unverified).
+/// `xmssmt-sha2-40-4-512` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_40_4_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-40-4-512";
@@ -111265,7 +111265,7 @@ pub mod xmssmt_sha2_40_4_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-40-8-192` (statefulsign, tier unverified).
+/// `xmssmt-sha2-40-8-192` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_40_8_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-40-8-192";
@@ -111274,7 +111274,7 @@ pub mod xmssmt_sha2_40_8_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-40-8-256` (statefulsign, tier unverified).
+/// `xmssmt-sha2-40-8-256` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_40_8_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-40-8-256";
@@ -111283,7 +111283,7 @@ pub mod xmssmt_sha2_40_8_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-40-8-512` (statefulsign, tier unverified).
+/// `xmssmt-sha2-40-8-512` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_40_8_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-40-8-512";
@@ -111292,7 +111292,7 @@ pub mod xmssmt_sha2_40_8_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-60-12-192` (statefulsign, tier unverified).
+/// `xmssmt-sha2-60-12-192` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_60_12_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-60-12-192";
@@ -111301,7 +111301,7 @@ pub mod xmssmt_sha2_60_12_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-60-12-256` (statefulsign, tier unverified).
+/// `xmssmt-sha2-60-12-256` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_60_12_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-60-12-256";
@@ -111310,7 +111310,7 @@ pub mod xmssmt_sha2_60_12_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-60-12-512` (statefulsign, tier unverified).
+/// `xmssmt-sha2-60-12-512` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_60_12_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-60-12-512";
@@ -111319,7 +111319,7 @@ pub mod xmssmt_sha2_60_12_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-60-3-192` (statefulsign, tier unverified).
+/// `xmssmt-sha2-60-3-192` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_60_3_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-60-3-192";
@@ -111328,7 +111328,7 @@ pub mod xmssmt_sha2_60_3_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-60-3-256` (statefulsign, tier unverified).
+/// `xmssmt-sha2-60-3-256` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_60_3_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-60-3-256";
@@ -111337,7 +111337,7 @@ pub mod xmssmt_sha2_60_3_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-60-3-512` (statefulsign, tier unverified).
+/// `xmssmt-sha2-60-3-512` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_60_3_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-60-3-512";
@@ -111346,7 +111346,7 @@ pub mod xmssmt_sha2_60_3_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-60-6-192` (statefulsign, tier unverified).
+/// `xmssmt-sha2-60-6-192` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_60_6_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-60-6-192";
@@ -111355,7 +111355,7 @@ pub mod xmssmt_sha2_60_6_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-60-6-256` (statefulsign, tier unverified).
+/// `xmssmt-sha2-60-6-256` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_60_6_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-60-6-256";
@@ -111364,7 +111364,7 @@ pub mod xmssmt_sha2_60_6_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-sha2-60-6-512` (statefulsign, tier unverified).
+/// `xmssmt-sha2-60-6-512` (statefulsign, tier candidate).
 pub mod xmssmt_sha2_60_6_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-sha2-60-6-512";
@@ -111373,7 +111373,7 @@ pub mod xmssmt_sha2_60_6_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-20-2-256` (statefulsign, tier unverified).
+/// `xmssmt-shake-20-2-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake_20_2_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-20-2-256";
@@ -111382,7 +111382,7 @@ pub mod xmssmt_shake_20_2_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-20-2-512` (statefulsign, tier unverified).
+/// `xmssmt-shake-20-2-512` (statefulsign, tier candidate).
 pub mod xmssmt_shake_20_2_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-20-2-512";
@@ -111391,7 +111391,7 @@ pub mod xmssmt_shake_20_2_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-20-4-256` (statefulsign, tier unverified).
+/// `xmssmt-shake-20-4-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake_20_4_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-20-4-256";
@@ -111400,7 +111400,7 @@ pub mod xmssmt_shake_20_4_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-20-4-512` (statefulsign, tier unverified).
+/// `xmssmt-shake-20-4-512` (statefulsign, tier candidate).
 pub mod xmssmt_shake_20_4_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-20-4-512";
@@ -111409,7 +111409,7 @@ pub mod xmssmt_shake_20_4_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-40-2-256` (statefulsign, tier unverified).
+/// `xmssmt-shake-40-2-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake_40_2_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-40-2-256";
@@ -111418,7 +111418,7 @@ pub mod xmssmt_shake_40_2_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-40-2-512` (statefulsign, tier unverified).
+/// `xmssmt-shake-40-2-512` (statefulsign, tier candidate).
 pub mod xmssmt_shake_40_2_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-40-2-512";
@@ -111427,7 +111427,7 @@ pub mod xmssmt_shake_40_2_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-40-4-256` (statefulsign, tier unverified).
+/// `xmssmt-shake-40-4-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake_40_4_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-40-4-256";
@@ -111436,7 +111436,7 @@ pub mod xmssmt_shake_40_4_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-40-4-512` (statefulsign, tier unverified).
+/// `xmssmt-shake-40-4-512` (statefulsign, tier candidate).
 pub mod xmssmt_shake_40_4_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-40-4-512";
@@ -111445,7 +111445,7 @@ pub mod xmssmt_shake_40_4_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-40-8-256` (statefulsign, tier unverified).
+/// `xmssmt-shake-40-8-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake_40_8_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-40-8-256";
@@ -111454,7 +111454,7 @@ pub mod xmssmt_shake_40_8_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-40-8-512` (statefulsign, tier unverified).
+/// `xmssmt-shake-40-8-512` (statefulsign, tier candidate).
 pub mod xmssmt_shake_40_8_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-40-8-512";
@@ -111463,7 +111463,7 @@ pub mod xmssmt_shake_40_8_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-60-12-256` (statefulsign, tier unverified).
+/// `xmssmt-shake-60-12-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake_60_12_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-60-12-256";
@@ -111472,7 +111472,7 @@ pub mod xmssmt_shake_60_12_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-60-12-512` (statefulsign, tier unverified).
+/// `xmssmt-shake-60-12-512` (statefulsign, tier candidate).
 pub mod xmssmt_shake_60_12_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-60-12-512";
@@ -111481,7 +111481,7 @@ pub mod xmssmt_shake_60_12_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-60-3-256` (statefulsign, tier unverified).
+/// `xmssmt-shake-60-3-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake_60_3_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-60-3-256";
@@ -111490,7 +111490,7 @@ pub mod xmssmt_shake_60_3_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-60-3-512` (statefulsign, tier unverified).
+/// `xmssmt-shake-60-3-512` (statefulsign, tier candidate).
 pub mod xmssmt_shake_60_3_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-60-3-512";
@@ -111499,7 +111499,7 @@ pub mod xmssmt_shake_60_3_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-60-6-256` (statefulsign, tier unverified).
+/// `xmssmt-shake-60-6-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake_60_6_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-60-6-256";
@@ -111508,7 +111508,7 @@ pub mod xmssmt_shake_60_6_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake-60-6-512` (statefulsign, tier unverified).
+/// `xmssmt-shake-60-6-512` (statefulsign, tier candidate).
 pub mod xmssmt_shake_60_6_512 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake-60-6-512";
@@ -111517,7 +111517,7 @@ pub mod xmssmt_shake_60_6_512 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-20-2-192` (statefulsign, tier unverified).
+/// `xmssmt-shake256-20-2-192` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_20_2_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-20-2-192";
@@ -111526,7 +111526,7 @@ pub mod xmssmt_shake256_20_2_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-20-2-256` (statefulsign, tier unverified).
+/// `xmssmt-shake256-20-2-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_20_2_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-20-2-256";
@@ -111535,7 +111535,7 @@ pub mod xmssmt_shake256_20_2_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-20-4-192` (statefulsign, tier unverified).
+/// `xmssmt-shake256-20-4-192` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_20_4_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-20-4-192";
@@ -111544,7 +111544,7 @@ pub mod xmssmt_shake256_20_4_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-20-4-256` (statefulsign, tier unverified).
+/// `xmssmt-shake256-20-4-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_20_4_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-20-4-256";
@@ -111553,7 +111553,7 @@ pub mod xmssmt_shake256_20_4_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-40-2-192` (statefulsign, tier unverified).
+/// `xmssmt-shake256-40-2-192` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_40_2_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-40-2-192";
@@ -111562,7 +111562,7 @@ pub mod xmssmt_shake256_40_2_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-40-2-256` (statefulsign, tier unverified).
+/// `xmssmt-shake256-40-2-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_40_2_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-40-2-256";
@@ -111571,7 +111571,7 @@ pub mod xmssmt_shake256_40_2_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-40-4-192` (statefulsign, tier unverified).
+/// `xmssmt-shake256-40-4-192` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_40_4_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-40-4-192";
@@ -111580,7 +111580,7 @@ pub mod xmssmt_shake256_40_4_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-40-4-256` (statefulsign, tier unverified).
+/// `xmssmt-shake256-40-4-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_40_4_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-40-4-256";
@@ -111589,7 +111589,7 @@ pub mod xmssmt_shake256_40_4_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-40-8-192` (statefulsign, tier unverified).
+/// `xmssmt-shake256-40-8-192` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_40_8_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-40-8-192";
@@ -111598,7 +111598,7 @@ pub mod xmssmt_shake256_40_8_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-40-8-256` (statefulsign, tier unverified).
+/// `xmssmt-shake256-40-8-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_40_8_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-40-8-256";
@@ -111607,7 +111607,7 @@ pub mod xmssmt_shake256_40_8_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-60-12-192` (statefulsign, tier unverified).
+/// `xmssmt-shake256-60-12-192` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_60_12_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-60-12-192";
@@ -111616,7 +111616,7 @@ pub mod xmssmt_shake256_60_12_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-60-12-256` (statefulsign, tier unverified).
+/// `xmssmt-shake256-60-12-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_60_12_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-60-12-256";
@@ -111625,7 +111625,7 @@ pub mod xmssmt_shake256_60_12_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-60-3-192` (statefulsign, tier unverified).
+/// `xmssmt-shake256-60-3-192` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_60_3_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-60-3-192";
@@ -111634,7 +111634,7 @@ pub mod xmssmt_shake256_60_3_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-60-3-256` (statefulsign, tier unverified).
+/// `xmssmt-shake256-60-3-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_60_3_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-60-3-256";
@@ -111643,7 +111643,7 @@ pub mod xmssmt_shake256_60_3_256 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-60-6-192` (statefulsign, tier unverified).
+/// `xmssmt-shake256-60-6-192` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_60_6_192 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-60-6-192";
@@ -111652,7 +111652,7 @@ pub mod xmssmt_shake256_60_6_192 {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
-/// `xmssmt-shake256-60-6-256` (statefulsign, tier unverified).
+/// `xmssmt-shake256-60-6-256` (statefulsign, tier candidate).
 pub mod xmssmt_shake256_60_6_256 {
     /// Registry id.
     pub const ID: &str = "xmssmt-shake256-60-6-256";
@@ -111733,7 +111733,7 @@ pub mod xoodyak_hash {
     }
 }
 
-/// `xoodyakround3` (aead, tier unverified).
+/// `xoodyakround3` (aead, tier research).
 pub mod xoodyakround3 {
     /// Registry id.
     pub const ID: &str = "xoodyakround3";
@@ -111790,7 +111790,7 @@ pub mod xoodyakround3 {
     }
 }
 
-/// `xoodyakv1` (aead, tier unverified).
+/// `xoodyakv1` (aead, tier research).
 pub mod xoodyakv1 {
     /// Registry id.
     pub const ID: &str = "xoodyakv1";
@@ -111847,7 +111847,7 @@ pub mod xoodyakv1 {
     }
 }
 
-/// `xoodyakv1-hash` (hash, tier unverified).
+/// `xoodyakv1-hash` (hash, tier research).
 pub mod xoodyakv1_hash {
     /// Registry id.
     pub const ID: &str = "xoodyakv1-hash";
@@ -111862,7 +111862,7 @@ pub mod xoodyakv1_hash {
     }
 }
 
-/// `xoofff` (mac, tier unverified).
+/// `xoofff` (mac, tier research).
 pub mod xoofff {
     /// Registry id.
     pub const ID: &str = "xoofff";
@@ -111896,7 +111896,7 @@ pub mod xoofff {
     }
 }
 
-/// `xoroshiro128-plus` (prng, tier unverified).
+/// `xoroshiro128-plus` (prng, tier broken).
 pub mod xoroshiro128_plus {
     /// Registry id.
     pub const ID: &str = "xoroshiro128-plus";
@@ -111915,7 +111915,7 @@ pub mod xoroshiro128_plus {
     }
 }
 
-/// `xoroshiro128-plus-2016-55-14-36` (prng, tier unverified).
+/// `xoroshiro128-plus-2016-55-14-36` (prng, tier broken).
 pub mod xoroshiro128_plus_2016_55_14_36 {
     /// Registry id.
     pub const ID: &str = "xoroshiro128-plus-2016-55-14-36";
@@ -111934,7 +111934,7 @@ pub mod xoroshiro128_plus_2016_55_14_36 {
     }
 }
 
-/// `xoroshiro128-plusplus` (prng, tier unverified).
+/// `xoroshiro128-plusplus` (prng, tier broken).
 pub mod xoroshiro128_plusplus {
     /// Registry id.
     pub const ID: &str = "xoroshiro128-plusplus";
@@ -111953,7 +111953,7 @@ pub mod xoroshiro128_plusplus {
     }
 }
 
-/// `xoroshiro128-starstar` (prng, tier unverified).
+/// `xoroshiro128-starstar` (prng, tier broken).
 pub mod xoroshiro128_starstar {
     /// Registry id.
     pub const ID: &str = "xoroshiro128-starstar";
@@ -111972,7 +111972,7 @@ pub mod xoroshiro128_starstar {
     }
 }
 
-/// `xoroshiro64-star` (prng, tier unverified).
+/// `xoroshiro64-star` (prng, tier broken).
 pub mod xoroshiro64_star {
     /// Registry id.
     pub const ID: &str = "xoroshiro64-star";
@@ -111991,7 +111991,7 @@ pub mod xoroshiro64_star {
     }
 }
 
-/// `xoroshiro64-starstar` (prng, tier unverified).
+/// `xoroshiro64-starstar` (prng, tier broken).
 pub mod xoroshiro64_starstar {
     /// Registry id.
     pub const ID: &str = "xoroshiro64-starstar";
@@ -112010,7 +112010,7 @@ pub mod xoroshiro64_starstar {
     }
 }
 
-/// `xorshift128` (prng, tier unverified).
+/// `xorshift128` (prng, tier broken).
 pub mod xorshift128 {
     /// Registry id.
     pub const ID: &str = "xorshift128";
@@ -112029,7 +112029,7 @@ pub mod xorshift128 {
     }
 }
 
-/// `xoshiro128-plus` (prng, tier unverified).
+/// `xoshiro128-plus` (prng, tier broken).
 pub mod xoshiro128_plus {
     /// Registry id.
     pub const ID: &str = "xoshiro128-plus";
@@ -112048,7 +112048,7 @@ pub mod xoshiro128_plus {
     }
 }
 
-/// `xoshiro128-plusplus` (prng, tier unverified).
+/// `xoshiro128-plusplus` (prng, tier broken).
 pub mod xoshiro128_plusplus {
     /// Registry id.
     pub const ID: &str = "xoshiro128-plusplus";
@@ -112067,7 +112067,7 @@ pub mod xoshiro128_plusplus {
     }
 }
 
-/// `xoshiro128-starstar` (prng, tier unverified).
+/// `xoshiro128-starstar` (prng, tier broken).
 pub mod xoshiro128_starstar {
     /// Registry id.
     pub const ID: &str = "xoshiro128-starstar";
@@ -112086,7 +112086,7 @@ pub mod xoshiro128_starstar {
     }
 }
 
-/// `xoshiro256-plus` (prng, tier unverified).
+/// `xoshiro256-plus` (prng, tier broken).
 pub mod xoshiro256_plus {
     /// Registry id.
     pub const ID: &str = "xoshiro256-plus";
@@ -112105,7 +112105,7 @@ pub mod xoshiro256_plus {
     }
 }
 
-/// `xoshiro256-plusplus` (prng, tier unverified).
+/// `xoshiro256-plusplus` (prng, tier broken).
 pub mod xoshiro256_plusplus {
     /// Registry id.
     pub const ID: &str = "xoshiro256-plusplus";
@@ -112124,7 +112124,7 @@ pub mod xoshiro256_plusplus {
     }
 }
 
-/// `xoshiro256-starstar` (prng, tier unverified).
+/// `xoshiro256-starstar` (prng, tier broken).
 pub mod xoshiro256_starstar {
     /// Registry id.
     pub const ID: &str = "xoshiro256-starstar";
@@ -112143,7 +112143,7 @@ pub mod xoshiro256_starstar {
     }
 }
 
-/// `xoshiro512-plus` (prng, tier unverified).
+/// `xoshiro512-plus` (prng, tier broken).
 pub mod xoshiro512_plus {
     /// Registry id.
     pub const ID: &str = "xoshiro512-plus";
@@ -112162,7 +112162,7 @@ pub mod xoshiro512_plus {
     }
 }
 
-/// `xoshiro512-plusplus` (prng, tier unverified).
+/// `xoshiro512-plusplus` (prng, tier broken).
 pub mod xoshiro512_plusplus {
     /// Registry id.
     pub const ID: &str = "xoshiro512-plusplus";
@@ -112181,7 +112181,7 @@ pub mod xoshiro512_plusplus {
     }
 }
 
-/// `xoshiro512-starstar` (prng, tier unverified).
+/// `xoshiro512-starstar` (prng, tier broken).
 pub mod xoshiro512_starstar {
     /// Registry id.
     pub const ID: &str = "xoshiro512-starstar";
@@ -112224,7 +112224,7 @@ pub mod xsalsa20 {
     }
 }
 
-/// `xsalsa20poly1305` (aead, tier unverified).
+/// `xsalsa20poly1305` (aead, tier research).
 pub mod xsalsa20poly1305 {
     /// Registry id.
     pub const ID: &str = "xsalsa20poly1305";
@@ -112316,7 +112316,7 @@ pub mod xtea {
     }
 }
 
-/// `xtr-dh-342` (kex, tier unverified).
+/// `xtr-dh-342` (kex, tier research).
 pub mod xtr_dh_342 {
     /// Registry id.
     pub const ID: &str = "xtr-dh-342";
@@ -112346,7 +112346,7 @@ pub mod xtr_dh_342 {
     }
 }
 
-/// `xxh128` (checksum, tier unverified).
+/// `xxh128` (checksum, tier standard).
 pub mod xxh128 {
     /// Registry id.
     pub const ID: &str = "xxh128";
@@ -112441,7 +112441,7 @@ pub mod xxtea {
     }
 }
 
-/// `yaes` (aead, tier unverified).
+/// `yaes` (aead, tier research).
 pub mod yaes {
     /// Registry id.
     pub const ID: &str = "yaes";
@@ -112498,7 +112498,7 @@ pub mod yaes {
     }
 }
 
-/// `yaes128v2` (aead, tier unverified).
+/// `yaes128v2` (aead, tier research).
 pub mod yaes128v2 {
     /// Registry id.
     pub const ID: &str = "yaes128v2";
@@ -112555,7 +112555,7 @@ pub mod yaes128v2 {
     }
 }
 
-/// `yamb-256` (streamcipher, tier unverified).
+/// `yamb-256` (streamcipher, tier research).
 pub mod yamb_256 {
     /// Registry id.
     pub const ID: &str = "yamb-256";
@@ -112579,7 +112579,7 @@ pub mod yamb_256 {
     }
 }
 
-/// `yamb-4` (streamcipher, tier unverified).
+/// `yamb-4` (streamcipher, tier research).
 pub mod yamb_4 {
     /// Registry id.
     pub const ID: &str = "yamb-4";
@@ -112603,7 +112603,7 @@ pub mod yamb_4 {
     }
 }
 
-/// `yarara128v1` (aead, tier unverified).
+/// `yarara128v1` (aead, tier research).
 pub mod yarara128v1 {
     /// Registry id.
     pub const ID: &str = "yarara128v1";
@@ -112660,7 +112660,7 @@ pub mod yarara128v1 {
     }
 }
 
-/// `yarn-phc` (pwhash, tier unverified).
+/// `yarn-phc` (pwhash, tier research).
 pub mod yarn_phc {
     /// Registry id.
     pub const ID: &str = "yarn-phc";
@@ -112760,7 +112760,7 @@ pub mod yescrypt {
     }
 }
 
-/// `yescrypt-phc` (pwhash, tier unverified).
+/// `yescrypt-phc` (pwhash, tier research).
 pub mod yescrypt_phc {
     /// Registry id.
     pub const ID: &str = "yescrypt-phc";
@@ -112810,7 +112810,7 @@ pub mod yescrypt_phc {
     }
 }
 
-/// `z-base-32` (encoding, tier unverified).
+/// `z-base-32` (encoding, tier candidate).
 pub mod z_base_32 {
     /// Registry id.
     pub const ID: &str = "z-base-32";
@@ -112831,7 +112831,7 @@ pub mod z_base_32 {
     }
 }
 
-/// `z85` (encoding, tier unverified).
+/// `z85` (encoding, tier standard).
 pub mod z85 {
     /// Registry id.
     pub const ID: &str = "z85";
@@ -112852,7 +112852,7 @@ pub mod z85 {
     }
 }
 
-/// `zorro` (blockcipher, tier unverified).
+/// `zorro` (blockcipher, tier research).
 pub mod zorro {
     /// Registry id.
     pub const ID: &str = "zorro";
@@ -112911,7 +112911,7 @@ pub mod zuc {
     }
 }
 
-/// `zuc-256` (streamcipher, tier unverified).
+/// `zuc-256` (streamcipher, tier research).
 pub mod zuc_256 {
     /// Registry id.
     pub const ID: &str = "zuc-256";

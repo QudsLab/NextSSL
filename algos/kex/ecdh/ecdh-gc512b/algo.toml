@@ -3,7 +3,7 @@ kind      = "kex"
 category  = "kex"
 family    = "ecdh"
 aliases   = []
-tier      = "unverified"
+tier      = "candidate"
 status    = "active"
 standards = ["RFC 7836 (id-tc26-gost-3410-12-512-paramSetB, TLS GC512B)", "NIST SP 800-56A Rev. 3 (ECC CDH)"]
 fips      = false
@@ -13,7 +13,7 @@ upstream  = { repo = "https://github.com/ANSSI-FR/libecc", commit = "059972c47c0
 # Wired: ECC CDH (src/ecdh/ecccdh.c, NIST SP 800-56A Rev. 3 5.7.1.2) over GOST_R3410_2012_512_PARAMSETB. libecc is built with WITH_LIBECC_CONFIG_OVERRIDE for this
 # curve plus WITH_ECCCDH; SHA-256 and ECFSDSA stay enabled only because libecc's scheme table needs one signature scheme and one hash.
 # libecc's own OS random source (external_deps/rand.c) is not compiled; get_random() is provided by shim.c from the caller's EntropySource.
-# Tier unverified: unreviewed C. pk = SEC 1 uncompressed point (04 || x || y), sk = raw scalar, ss = raw x coordinate (the safe layer would feed it to a KDF).
+# Tier candidate: unreviewed C. pk = SEC 1 uncompressed point (04 || x || y), sk = raw scalar, ss = raw x coordinate (the safe layer would feed it to a KDF).
 [kat]
 files = ["kat/kat.json"]
 

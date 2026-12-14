@@ -1,5 +1,5 @@
 //! Adapter: Rig v2 (PHC entry, reference implementation, BlakeExpand/BlakePerm variant) (verbatim upstream, PHC competition `PHS` entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 1..=8, `m_cost` 1..=10, salt 0..=64 bytes,

@@ -1,5 +1,5 @@
 //! Adapter: Schvrch v0 (PHC entry, header-only implementation) (verbatim upstream, PHC competition `PHS` entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 0..=1024, `m_cost` 0..=1024, salt 0..=64 bytes,

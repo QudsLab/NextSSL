@@ -3,7 +3,7 @@ kind      = "pke"
 category  = "pke"
 family    = "guessagain-r1"
 aliases   = []
-tier      = "unverified"
+tier      = "candidate"
 status    = "active"
 standards = []
 fips      = false
@@ -11,7 +11,7 @@ copyleft  = false
 upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/GuessAgain.zip", sha256 = "3526b07b97a600438a3b3272eba072bb1049b6ef4fb90edc9c7f8d0d6ccdda71", license = "NOASSERTION", files = ["api.h", "encrypt.c", "rng.h", "LICENSE"] }
 
 # Variant wired: . (pke). Other variants not wired: none.
-# no vectors replayed by the build check (untested, tier unverified). No .rsp/.kat file found for this row.
+# no vectors replayed by the build check (untested, tier candidate). No .rsp/.kat file found for this row.
 # NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
 [kat]
 files = ["kat/kat.json"]

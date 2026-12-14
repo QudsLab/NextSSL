@@ -1,5 +1,5 @@
 //! Adapter: Lyra2 v3 (PHC finalist, reference implementation, sequential, Blake2b sponge) (verbatim upstream, PHC competition `PHS` entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 1..=16, `m_cost` 8..=512, salt 8..=64 bytes,

@@ -1,6 +1,6 @@
 //! Adapter: libtomcrypt Pelican MAC (AES-based, 128-bit tag; verbatim C, symbols renamed `nextssl__pelican__*`) -> nextssl `Mac`.
 //! Glue only, no crypto logic. The key is an AES key (16, 24 or 32 bytes: any other length is an error). The C side
-//! (shim.c) sets up and wipes the upstream state per call. Pelican is an early MAC proposal with limited analysis: tier `unverified`.
+//! (shim.c) sets up and wipes the upstream state per call. Pelican is an early MAC proposal with limited analysis: tier `research`.
 
 use nextssl_core::{Error, Len, Mac, Params, Result, Sizes, SymmetricKey};
 

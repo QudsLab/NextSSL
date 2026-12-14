@@ -13,6 +13,7 @@ const NONCE_LEN: usize = 16;
 /// Inputs from this size on are split over threads.
 pub const PARALLEL_MIN: usize = 1 << 20;
 /// Smallest part a thread gets.
+#[cfg(target_arch = "x86_64")]
 const PART_MIN: usize = 256 << 10;
 
 /// `counter += blocks` as a 128-bit big-endian integer (mod 2^128).

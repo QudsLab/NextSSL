@@ -25,6 +25,6 @@ yourself. `copyleft=True` loads the second library that also holds the GPL/LGPL 
 
 Every C function is reachable through `nextssl.call('<name>', ...)`: strings for `const char*` (None for no
 parameters), bytes for inputs, ints for scalars; outputs come back as a tuple. Legacy, broken, research and
-unverified algorithms are only reachable through the `root_*` functions.
+candidate algorithms are only reachable through the `root_*` functions.
 
 > **Early development. Not for production.** No external audit, nothing is FIPS validated, the API may change.

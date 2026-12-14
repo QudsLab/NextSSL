@@ -3,7 +3,7 @@ kind      = "kem"
 category  = "kem"
 family    = "edon-k"
 aliases   = []
-tier      = "unverified"
+tier      = "broken"
 status    = "active"
 standards = []
 fips      = false
@@ -14,7 +14,7 @@ upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", 
 # Shared dependencies: nextssl-ossl-min, nextssl-bignum (staging crates; DEP_*_INCLUDE comes first on the include path). rng.c is not compiled; randombytes is supplied by shim.c.
 # shim.c also feeds the shared random hooks (nextssl_bignum_rand_set) from the caller's EntropySource.
 # NO license file in the SUPERCOP/NIST tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license (NOASSERTION); owner adds the real text. Not compiled or tested at wiring time (owner rule: one build pass at the end).
-# no vectors replayed (untested, tier unverified).
+# no vectors replayed (untested, tier candidate).
 # mpfq 64-bit word on every target (LP64, LLP64 msvc, ILP32 wasm32): upstream.patches + compat/ns_mpfq.h; compat/emmintrin.h is only used where SSE2 is absent
 # (no portable path in mpfq: its multiplication is written with SSE2 / GCC vector types only).
 [kat]

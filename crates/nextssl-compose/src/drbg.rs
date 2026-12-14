@@ -6,7 +6,7 @@
 //! needs digest 0.9; there is no Hash_DRBG crate; `libcrux-hmac-drbg` is SHA-256 only). The state
 //! machines below follow SP 800-90A sections 10.1.2, 10.1.1 and 10.2 line by line; every hash,
 //! HMAC and block-cipher call goes to the upstream generics or the registered AES. They are
-//! therefore tier `unverified` (root API only) until an independent review. KATs: NIST CAVP
+//! therefore tier `candidate` (root API only) until an independent review. KATs: NIST CAVP
 //! `drbgtestvectors` (no-reseed set).
 //!
 //! Limits (explicit errors, nothing truncated): entropy input `strength/8 ..= 1024` bytes,

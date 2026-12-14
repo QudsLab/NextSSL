@@ -3,7 +3,7 @@ kind      = "sign"
 category  = "sign"
 family    = "sphincss192shake256simple"
 aliases   = []
-tier      = "unverified"
+tier      = "research"
 status    = "active"
 standards = []
 fips      = false
@@ -11,7 +11,7 @@ copyleft  = false
 upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/address.c", "ref/address.h", "ref/api.h", "ref/apiorig.h", "ref/fips202.c", "ref/fips202.h", "ref/fors.c", "ref/fors.h", "ref/hash.h", "ref/hash_shake256.c", "ref/params.h", "ref/sign.c", "ref/thash.h", "ref/thash_shake256_simple.c", "ref/utils.c", "ref/utils.h", "ref/wots.c", "ref/wots.h", "LICENSE"] }
 
 # Variant wired: ref (sign). Other variants not wired: none.
-# no vectors replayed (untested, tier unverified). No .rsp/.kat file found for this row.
+# no vectors replayed (untested, tier candidate). No .rsp/.kat file found for this row.
 # License file kept in upstream/. Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
 [kat]
 files = ["kat/kat.json"]

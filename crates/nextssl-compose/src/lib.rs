@@ -10,7 +10,7 @@
 //! - **Slots:** `digest` / `cipher` are type-level (generated from the `digest`, `digests` and
 //!   `cipher` fields of `algo.toml`); the crypto stays in the upstream generic crates.
 //!   `oneshot` is dynamic through the registry (hashcash).
-//! - **Tier:** the worst part wins (`safe > standard > legacy > research > unverified >
+//! - **Tier:** the worst part wins (`safe > standard > legacy > research > candidate >
 //!   broken`). The safe API refuses anything below `standard` with `TierNotAllowed`.
 //! - **Size:** SHA-2, SHA-3 and AES are always compiled in; everything else needs the cargo
 //!   feature `compose-all`, otherwise selecting it is `Error::Unsupported`.
@@ -240,7 +240,7 @@ impl Plan {
 
     /// Worst tier of the constructor and its parts. Constructors that have an upstream generic
     /// crate (`hmac`, `hkdf`, `pbkdf2`, `cmac`, `cbc`, `cfb`) are `standard`; ECB is `legacy`;
-    /// the DRBGs and hashcash are our own state machines (port exception) and `unverified`.
+    /// the DRBGs and hashcash are our own state machines (port exception) and `candidate`.
     fn tier(&self) -> Tier {
         let (own, part) = match self {
             Plan::Hmac(p)
@@ -254,8 +254,8 @@ impl Plan {
             | Plan::Ctr(p)
             | Plan::Cts(p) => (Tier::Standard, p.tier),
             Plan::Ecb(p) => (Tier::Legacy, p.tier),
-            Plan::HmacDrbg(p) | Plan::HashDrbg(p) | Plan::CtrDrbg(p) => (Tier::Unverified, p.tier),
-            Plan::Hashcash(o) => (Tier::Unverified, o.tier),
+            Plan::HmacDrbg(p) | Plan::HashDrbg(p) | Plan::CtrDrbg(p) => (Tier::Candidate, p.tier),
+            Plan::Hashcash(o) => (Tier::Candidate, o.tier),
         };
         worst(&[own, part])
     }

@@ -2,7 +2,7 @@
 //! built on the nextssl component adapters. No primitive is implemented here; this file follows the draft's reference
 //! generator: `M' = Prefix || Label || len(ctx) || ctx || PH(M)`; ML-DSA signs `M'` with context `Label`, the other
 //! half signs `M'`; keys and signatures are the concatenation of both halves. A signature is valid only if both are.
-//! Tier unverified: the draft's test vector has not been replayed.
+//! Tier research: the draft's test vector has not been replayed.
 
 use nextssl_core::{
     EntropySource, Error, Len, Params, PrivateKey, PublicKey, Result, Seed, Sign, Signature, Sizes,

@@ -61,14 +61,14 @@ pub fn oneshot(name: &str) -> Result<OneShot> {
 }
 
 /// Tier order for composites: the worst part wins. `safe > standard > legacy > research >
-/// unverified > broken`. The derived `Ord` of `Tier` is not this order.
+/// candidate > broken`. The derived `Ord` of `Tier` is not this order.
 pub fn rank(t: Tier) -> u8 {
     match t {
         Tier::Safe => 0,
         Tier::Standard => 1,
         Tier::Legacy => 2,
         Tier::Research => 3,
-        Tier::Unverified => 4,
+        Tier::Candidate => 4,
         Tier::Broken => 5,
     }
 }
@@ -89,8 +89,8 @@ mod tests {
     #[test]
     fn worst_tier_order() {
         assert_eq!(worst(&[Tier::Safe, Tier::Standard]), Tier::Standard);
-        assert_eq!(worst(&[Tier::Legacy, Tier::Unverified]), Tier::Unverified);
-        assert_eq!(worst(&[Tier::Unverified, Tier::Broken]), Tier::Broken);
+        assert_eq!(worst(&[Tier::Legacy, Tier::Candidate]), Tier::Candidate);
+        assert_eq!(worst(&[Tier::Candidate, Tier::Broken]), Tier::Broken);
         assert_eq!(worst(&[Tier::Research, Tier::Legacy]), Tier::Research);
         assert_eq!(worst(&[Tier::Safe]), Tier::Safe);
     }

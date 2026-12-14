@@ -15,7 +15,7 @@ NIST ACVP vectors" where the algorithm's KAT files say so.
 | Entry point | Reaches |
 |---|---|
 | `nextssl_<op>` | algorithms of tier `safe` and `standard`, and only kinds that are not root-only |
-| `nextssl_root_<op>` | every tier (`legacy`, `broken`, `research`, `unverified` too) |
+| `nextssl_root_<op>` | every tier (`legacy`, `broken`, `research`, `candidate` too) |
 
 A safe entry point called with an algorithm of another tier returns `NEXTSSL_ERR_TIER_NOT_ALLOWED` (3). It never
 falls back to another algorithm. Calling a function of the wrong kind (a KEM name through `nextssl_hash_with`)

@@ -1,6 +1,6 @@
 //! Adapter: Botan 3.14.1 `OpenPGP-S2K(SHA-1) / OpenPGP-S2K(SHA-256) / OpenPGP-S2K(SHA-512)` (verbatim amalgamation, namespace renamed) -> nextssl `PwHash`.
 //! OpenPGP iterated+salted S2K: `iterations` = number of bytes hashed (Botan from_iterations); `hash_id` 0 = SHA-1, 1 = SHA-256, 2 = SHA-512. OpenPGP itself uses 8-byte salts and encodable counts only.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only. UNTESTED (not yet compiled).
+//! Generated wiring, no crypto logic. Tier `legacy`: root API only. UNTESTED (not yet compiled).
 //! Policy (DoS guard, applied in `new`, `derive` and to a PHC string read by `verify`, before any work):
 //! `hash_id` 0..=2, `iterations` 1..=65011712, salt 1..=64 bytes, password 0..=1024 bytes, output 1..=64 bytes.
 //! PHC form: `$openpgp-s2k$h=<n>,i=<n>$<salt>$<hash>` (NextSSL framing, strict parser in `nextssl_core::phc`).

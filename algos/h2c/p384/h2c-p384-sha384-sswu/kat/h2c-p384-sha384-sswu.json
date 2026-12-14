@@ -1,5 +1,5 @@
 {
  "algorithm": "h2c-p384-sha384-sswu",
  "vectors": [],
- "note": "no vectors wired; never invented. Tier unverified."
+ "note": "no vectors wired; never invented. Tier candidate."
 }

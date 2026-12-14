@@ -1,5 +1,5 @@
 //! Adapter: Sun MD5 crypt (Solaris `$md5`, libxcrypt's clean-room C implementation, verbatim) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only. LGPL-2.1 upstream: `copyleft` feature.
+//! Generated wiring, no crypto logic. Tier `legacy`: root API only. LGPL-2.1 upstream: `copyleft` feature.
 //!
 //! String form `$md5[,rounds=N]$<salt>$$<22 chars>`. `rounds` is the number of rounds ADDED to the fixed 4096 (0 = no `rounds=`
 //! segment, so 4096 in all). Policy, before any work: rounds 0..=1048576, salt 0..=16 characters of `./0-9A-Za-z` (an out-of-alphabet or

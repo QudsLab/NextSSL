@@ -1,5 +1,5 @@
 //! Adapter: M3lcrypt (PHC submission, verbatim C, SHA-256 build, PHS entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 1..=1048576, `m_cost` a power of two in 2..=32768 (32-byte rows on the stack: 1 MiB at the top), salt 0..=128 bytes,

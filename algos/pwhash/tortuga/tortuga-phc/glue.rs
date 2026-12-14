@@ -1,5 +1,5 @@
 //! Adapter: Tortuga v0 (PHC entry) (verbatim upstream, PHC competition `PHS` entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 0..=4096, `m_cost` 0..=16384, salt 0..=256 bytes,

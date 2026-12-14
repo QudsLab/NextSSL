@@ -3,7 +3,7 @@ kind      = "sign"
 category  = "sign"
 family    = "post-quantum-rsa"
 aliases   = []
-tier      = "unverified"
+tier      = "research"
 status    = "active"
 standards = []
 fips      = false
@@ -15,7 +15,7 @@ upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", 
 # Signed-message layout: signature || message.
 # Very large keys (pk 32768, sk 98304 bytes): keygen and the smoke round trip are slow; run them last.
 # NO license file in the SUPERCOP/NIST tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license (NOASSERTION); owner adds the real text. Not compiled or tested at wiring time (owner rule: one build pass at the end).
-# no vectors replayed (untested, tier unverified).
+# no vectors replayed (untested, tier candidate).
 [kat]
 files = ["kat/kat.json"]
 

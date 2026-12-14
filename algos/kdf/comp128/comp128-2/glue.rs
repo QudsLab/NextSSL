@@ -1,6 +1,6 @@
 //! Adapter: libosmocore COMP128 version 2 (GSM A3/A8, GPL-2.0-or-later, verbatim C, symbols renamed `nextssl__comp128_2__*`) -> nextssl `Kdf`.
 //! Glue only, no crypto logic. Shape: ikm = Ki (16 bytes), salt = RAND (16 bytes), no info, output = SRES (4) || Kc (8), exactly 12 bytes.
-//! Tier unverified: the algorithm is a secret operator design known from leaks and reverse engineering.
+//! Tier broken: the algorithm is a secret operator design known from leaks and reverse engineering.
 
 use nextssl_core::{Error, Kdf, Len, Params, Result, Sizes, SymmetricKey};
 

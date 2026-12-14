@@ -179,7 +179,7 @@ mod tests {
         SymmetricKey::from_bytes(bytes, Len::range(0, usize::MAX)).unwrap()
     }
 
-    /// Replays every vector in kat/kat.json (the file may hold none yet: tier unverified).
+    /// Replays every vector in kat/kat.json (the file may hold none yet: tier candidate).
     #[test]
     fn kat_file() {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))

@@ -1,6 +1,6 @@
 //! Adapter: `base91` crate (basE91 by Joachim Henke, alphabet A-Za-z0-9 and !#$%&()*+,./:;<=>?@[]^_`{|}~") -> nextssl `Encoding`.
 //!
-//! UNVERIFIED tier: the crate's decoder is lenient (it silently skips characters outside the
+//! CANDIDATE tier: the crate's decoder is lenient (it silently skips characters outside the
 //! alphabet and accepts non-canonical text). This adapter makes decode strict in Rust: every
 //! character must be in the alphabet, and the decoded bytes must re-encode to exactly the input
 //! text. Input limited to 1 MiB.

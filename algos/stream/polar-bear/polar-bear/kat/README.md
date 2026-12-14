@@ -1,3 +1,3 @@
 # KAT provenance: polar-bear
 
-Empty: no vectors replayed. Tier unverified.
+Empty: no vectors replayed. Tier research.

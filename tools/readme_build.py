@@ -39,7 +39,7 @@ EVIDENCE = [("🟢", "kat", "KAT verified", "published test vectors replayed, al
             ("🔷", "self-tested", "self-tested", "no published vectors replayed; round trip, tamper and size checks pass"),
             ("🟠", "upstream-limited", "upstream limited", "the published code itself is incomplete (kept as published)"),
             ("⚪", "pending", "pending", "in the library, the full check was not run yet (it needs hours or more memory than a CI machine has)")]
-TIERS = ("safe", "standard", "legacy", "broken", "research", "unverified")
+TIERS = ("safe", "standard", "legacy", "broken", "research", "candidate")
 KIND = {"code-exists": "code exists", "spec-only": "specification only", "unknown": "no public code found yet"}
 
 
@@ -155,7 +155,7 @@ def readme(lib, plan):
             "<sub>" + " · ".join("%s %s: %s" % (m, t, x) for m, _, t, x in EVIDENCE) + ". ⚠ = tier broken (kept for "
             "completeness and interoperability, not for new security use).</sub>", "",
             "Tiers: " + " · ".join("`%s` %d" % (t, tier[t]) for t in TIERS) + ". Only `safe` and `standard` are on the "
-            "default API; `unverified` means that the source was found and the checks above pass where shown, but nobody "
+            "default API; `candidate` means that the source was found and the checks above pass where shown, but nobody "
             "independent has reviewed it. %d algorithms are GPL/LGPL and only in the `copyleft` archives." % copyleft, "",
             "One badge per family: the message counts its variants by evidence, the colour is the least proven one. "
             "Click a badge for source, documentation and reference links.", ""]

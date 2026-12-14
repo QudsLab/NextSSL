@@ -16,7 +16,7 @@ evidence. This page explains how the library is meant to be used.
 | `legacy` | old but not broken | root only |
 | `broken` | practical attacks exist | root only |
 | `research` | experimental or unclassified | root only |
-| `unverified` | correctness not independently proven | root only |
+| `candidate` | correctness not independently proven | root only |
 
 The **safe API** (`nextssl_*` in C) reaches only `safe` and `standard` algorithms. The **root API** (`nextssl_root_*`)
 reaches every tier: it will hand you MD5, a research KEM or an unproven port, and using it means you accept the risk of the
@@ -39,7 +39,7 @@ your code --> Rust shell (validation, tiers, zeroizing keys, envelopes, registry
   license. Every change to it is a recorded patch: [UPSTREAM_CHANGES.md](UPSTREAM_CHANGES.md).
 - **Rust is the safe shell.** Untrusted input (parsers, envelopes, parameters, lengths) is handled in Rust.
 - **Ports are labelled.** A core whose only trustworthy source is in another language may be ported line by line to C. A port is always
-  tier `unverified` and must match the original in a differential test.
+  tier `candidate` and must match the original in a differential test.
 - Upstream symbols get a prefix per algorithm, so two cores never collide; every export starts with `nextssl_`.
 
 ## Use it

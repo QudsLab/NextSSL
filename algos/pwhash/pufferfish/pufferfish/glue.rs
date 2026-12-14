@@ -1,5 +1,5 @@
 //! Adapter: Pufferfish (PHC submission, verbatim C, optimized build with its own SHA-512, raw output) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 0..=10 (2^t key-expansion rounds), `m_cost` 0..=8 (four S-boxes of 2^(m+5) 64-bit words, on the stack),

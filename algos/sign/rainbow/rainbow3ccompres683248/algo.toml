@@ -3,7 +3,7 @@ kind      = "sign"
 category  = "sign"
 family    = "rainbow"
 aliases   = []
-tier      = "unverified"
+tier      = "broken"
 status    = "active"
 standards = []
 fips      = false
@@ -12,7 +12,7 @@ upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", 
 
 # Rainbow round-2 IIIc, SUPERCOP crypto_sign/rainbow3ccompres683248, variant wired: ref (plain C, verbatim). Rainbow was broken in 2022 (Beullens, key recovery on the round-3 sets of the same level), so root API only.
 # OpenSSL calls in the reference (SHA-2 and AES-256-ECB for rng.c) are provided by compat/openssl/*.h over liboqs' plain C code, copied verbatim under upstream/liboqs/ (liboqs @ 7bf154f197696f5bf04be2ea4c576db86bb6a238, MIT; upstream/liboqs/ORIGIN.md). The `files` list above names the SUPERCOP files only.
-# no vectors in kat/kat.json: the round-2 KAT in the collection (PQCsignKAT_64.rsp) is for other parameters than this SUPERCOP set (KAT pk/sk/sig = 206744/64/156 bytes, code = 264608/64/164): the code is the round-3 set, the round-3 KAT package (Rainbow-Round3.zip) is not in the collection and was not downloaded (kat/README.md); tier unverified.
+# no vectors in kat/kat.json: the round-2 KAT in the collection (PQCsignKAT_64.rsp) is for other parameters than this SUPERCOP set (KAT pk/sk/sig = 206744/64/156 bytes, code = 264608/64/164): the code is the round-3 set, the round-3 KAT package (Rainbow-Round3.zip) is not in the collection and was not downloaded (kat/README.md); tier candidate.
 # License: the authors' round-2 repo license.txt (CC0 waiver) is kept as upstream/LICENSE (https://github.com/fast-crypto-lab/rainbow-submission-round2 @ 173ada0e077e1b9dbd8e4a78994f87acc0c92263). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng/prng sources use randombytes(), supplied by shim.c.
 [kat]
 files = ["kat/kat.json"]

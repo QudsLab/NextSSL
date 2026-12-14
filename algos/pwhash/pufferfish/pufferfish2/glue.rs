@@ -1,5 +1,5 @@
 //! Adapter: Pufferfish2 (Gosney, verbatim C, HMAC-SHA-512 from OpenSSL) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 0..=10 (2^t+1 key-expansion rounds), `m_cost` 0..=12 (four S-boxes of 2^(m+5) 64-bit words, heap), salt 1..=64 bytes, password 0..=MAX_INPUT_LEN bytes (HMAC key),

@@ -3,14 +3,14 @@ kind      = "pwhash"
 category  = "pwhash"
 family    = "antcrypt"
 aliases   = []
-tier      = "unverified"
+tier      = "research"
 status    = "active"
 standards = ["Password Hashing Competition submission (2014-2015), PHC API PHS()"]
 fips      = false
 copyleft  = false
 upstream  = { url = "https://password-hashing.net/submissions/AntCrypt-v0.tar.gz", sha256 = "c01a6678f0a0accc47adff8aefbb9fb4a865fe5a90597d9e229b154020ca147d", license = "NOASSERTION", files = ["phc.c", "phc.h", "phc_debug.h", "LICENSE"] }
 
-# AntCrypt PHS (phc.c) verbatim; SHA-512 via the OpenSSL compat bundle. Tier unverified, no vectors replayed yet.
+# AntCrypt PHS (phc.c) verbatim; SHA-512 via the OpenSSL compat bundle. Tier candidate, no vectors replayed yet.
 
 [params.t_cost]
 type     = "u32"

@@ -1,7 +1,7 @@
 //! Adapter: RustCrypto `balloon-hash` (Balloon hashing, Boneh/Corrigan-Gibbs/Schechter 2016,
 //! single-core `Algorithm::Balloon`, SHA-256) -> nextssl `PwHash`.
 //!
-//! UNVERIFIED tier: see `algo.toml`. Policy (the DoS guard): `s_cost` (blocks of 32 bytes)
+//! CANDIDATE tier: see `algo.toml`. Policy (the DoS guard): `s_cost` (blocks of 32 bytes)
 //! 1..=1048576 (32 MiB), `t_cost` 1..=64, parallelism fixed at 1, salt 0..=64 bytes (the
 //! published vectors use an empty salt; callers should use 16 bytes or more), output exactly
 //! 32 bytes. The same ranges apply to a PHC string read by `verify`, before any allocation.

@@ -11,48 +11,48 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [128-eea3](128-eea3/) | MIT | research | `algos/stream/zuc-3gpp/128-eea3` | SOURCE.md |
 | [3des](3des/) | MIT OR Apache-2.0 | legacy | `algos/block/des/3des` | SOURCE.md |
 | [3icp](3icp/) | NOASSERTION | broken | `algos/sign/threeic/3icp` | LICENSE, ORIGIN.md |
-| [3way](3way/) | BSL-1.0 | unverified | `algos/block/3way/3way` | LICENSE, ORIGIN.md |
+| [3way](3way/) | BSL-1.0 | legacy | `algos/block/3way/3way` | LICENSE, ORIGIN.md |
 | [4hfe](4hfe/) | NOASSERTION | broken | `algos/pke/hfe/4hfe` | LICENSE, ORIGIN.md |
 | [a5-1](a5-1/) | GPL-2.0-or-later | broken | `algos/stream/a5/a5-1` | LICENSE, ORIGIN.md |
 | [a5-2](a5-2/) | GPL-2.0-or-later | broken | `algos/stream/a5/a5-2` | LICENSE, ORIGIN.md |
 | [a5-3](a5-3/) | GPL-2.0-or-later | legacy | `algos/stream/a5/a5-3` | LICENSE, ORIGIN.md |
 | [a5-4](a5-4/) | GPL-2.0-or-later | legacy | `algos/stream/a5/a5-4` | LICENSE, ORIGIN.md |
-| [abacus-224-sha3r1](abacus-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/abacus-sha3r1/abacus-224-sha3r1` | LICENSE, ORIGIN.md |
-| [abacus-256-sha3r1](abacus-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/abacus-sha3r1/abacus-256-sha3r1` | LICENSE, ORIGIN.md |
-| [abacus-384-sha3r1](abacus-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/abacus-sha3r1/abacus-384-sha3r1` | LICENSE, ORIGIN.md |
-| [abacus-512-sha3r1](abacus-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/abacus-sha3r1/abacus-512-sha3r1` | LICENSE, ORIGIN.md |
-| [abc](abc/) | NOASSERTION | unverified | `algos/stream/abc/abc` | LICENSE, ORIGIN.md |
+| [abacus-224-sha3r1](abacus-224-sha3r1/) | NOASSERTION | research | `algos/hash/abacus-sha3r1/abacus-224-sha3r1` | LICENSE, ORIGIN.md |
+| [abacus-256-sha3r1](abacus-256-sha3r1/) | NOASSERTION | research | `algos/hash/abacus-sha3r1/abacus-256-sha3r1` | LICENSE, ORIGIN.md |
+| [abacus-384-sha3r1](abacus-384-sha3r1/) | NOASSERTION | research | `algos/hash/abacus-sha3r1/abacus-384-sha3r1` | LICENSE, ORIGIN.md |
+| [abacus-512-sha3r1](abacus-512-sha3r1/) | NOASSERTION | research | `algos/hash/abacus-sha3r1/abacus-512-sha3r1` | LICENSE, ORIGIN.md |
+| [abc](abc/) | NOASSERTION | broken | `algos/stream/abc/abc` | LICENSE, ORIGIN.md |
 | [abc-v1](abc-v1/) | NOASSERTION | broken | `algos/stream/abc/abc-v1` | LICENSE, ORIGIN.md |
-| [ace](ace/) | MIT | unverified | `algos/aead/ace/ace` | LICENSE, ORIGIN.md |
-| [aceae128v1](aceae128v1/) | NOASSERTION | unverified | `algos/aead/ace/aceae128v1` | LICENSE, ORIGIN.md |
-| [aceae128v1-lwc1](aceae128v1-lwc1/) | NOASSERTION | unverified | `algos/aead/ace/aceae128v1-lwc1` | LICENSE, ORIGIN.md |
-| [acehash256v1](acehash256v1/) | NOASSERTION | unverified | `algos/hash/ace/acehash256v1` | LICENSE, ORIGIN.md |
-| [acehash256v1-lwc1](acehash256v1-lwc1/) | NOASSERTION | unverified | `algos/hash/ace/acehash256v1-lwc1` | LICENSE, ORIGIN.md |
-| [achterbahn-128](achterbahn-128/) | NOASSERTION | unverified | `algos/stream/achterbahn/achterbahn-128` | LICENSE, ORIGIN.md |
-| [achterbahn-80](achterbahn-80/) | NOASSERTION | unverified | `algos/stream/achterbahn/achterbahn-80` | LICENSE, ORIGIN.md |
-| [achterbahn-v1](achterbahn-v1/) | NOASSERTION | unverified | `algos/stream/achterbahn/achterbahn-v1` | LICENSE, ORIGIN.md |
-| [acorn](acorn/) | NOASSERTION | unverified | `algos/aead/acorn/acorn` | LICENSE, ORIGIN.md |
-| [acorn128v2](acorn128v2/) | NOASSERTION | unverified | `algos/aead/acorn128v2/acorn128v2` | LICENSE, ORIGIN.md |
-| [acorn128v3](acorn128v3/) | NOASSERTION | unverified | `algos/aead/acorn128v3/acorn128v3` | LICENSE, ORIGIN.md |
+| [ace](ace/) | MIT | research | `algos/aead/ace/ace` | LICENSE, ORIGIN.md |
+| [aceae128v1](aceae128v1/) | NOASSERTION | research | `algos/aead/ace/aceae128v1` | LICENSE, ORIGIN.md |
+| [aceae128v1-lwc1](aceae128v1-lwc1/) | NOASSERTION | research | `algos/aead/ace/aceae128v1-lwc1` | LICENSE, ORIGIN.md |
+| [acehash256v1](acehash256v1/) | NOASSERTION | research | `algos/hash/ace/acehash256v1` | LICENSE, ORIGIN.md |
+| [acehash256v1-lwc1](acehash256v1-lwc1/) | NOASSERTION | research | `algos/hash/ace/acehash256v1-lwc1` | LICENSE, ORIGIN.md |
+| [achterbahn-128](achterbahn-128/) | NOASSERTION | broken | `algos/stream/achterbahn/achterbahn-128` | LICENSE, ORIGIN.md |
+| [achterbahn-80](achterbahn-80/) | NOASSERTION | broken | `algos/stream/achterbahn/achterbahn-80` | LICENSE, ORIGIN.md |
+| [achterbahn-v1](achterbahn-v1/) | NOASSERTION | broken | `algos/stream/achterbahn/achterbahn-v1` | LICENSE, ORIGIN.md |
+| [acorn](acorn/) | NOASSERTION | research | `algos/aead/acorn/acorn` | LICENSE, ORIGIN.md |
+| [acorn128v2](acorn128v2/) | NOASSERTION | research | `algos/aead/acorn128v2/acorn128v2` | LICENSE, ORIGIN.md |
+| [acorn128v3](acorn128v3/) | NOASSERTION | research | `algos/aead/acorn128v3/acorn128v3` | LICENSE, ORIGIN.md |
 | [adler32](adler32/) | 0BSD OR MIT OR Apache-2.0 | standard | `algos/checksum/adler/adler32` | SOURCE.md |
-| [aeadaes128ocbtaglen128v1](aeadaes128ocbtaglen128v1/) | NOASSERTION | unverified | `algos/aead/aeadaes128ocbtaglen128v1/aeadaes128ocbtaglen128v1` | LICENSE, ORIGIN.md |
-| [aeadaes128ocbtaglen64v1](aeadaes128ocbtaglen64v1/) | Unlicense | unverified | `algos/aead/ocb/aeadaes128ocbtaglen64v1` | LICENSE, ORIGIN.md |
-| [aeadaes128ocbtaglen96v1](aeadaes128ocbtaglen96v1/) | Unlicense | unverified | `algos/aead/ocb/aeadaes128ocbtaglen96v1` | LICENSE, ORIGIN.md |
-| [aeadaes192ocbtaglen64v1](aeadaes192ocbtaglen64v1/) | Unlicense | unverified | `algos/aead/ocb/aeadaes192ocbtaglen64v1` | LICENSE, ORIGIN.md |
-| [aeadaes192ocbtaglen96v1](aeadaes192ocbtaglen96v1/) | Unlicense | unverified | `algos/aead/ocb/aeadaes192ocbtaglen96v1` | LICENSE, ORIGIN.md |
-| [aeadaes256ocbtaglen128v1](aeadaes256ocbtaglen128v1/) | NOASSERTION | unverified | `algos/aead/aeadaes256ocbtaglen128v1/aeadaes256ocbtaglen128v1` | LICENSE, ORIGIN.md |
-| [aeadaes256ocbtaglen64v1](aeadaes256ocbtaglen64v1/) | Unlicense | unverified | `algos/aead/ocb/aeadaes256ocbtaglen64v1` | LICENSE, ORIGIN.md |
-| [aeadaes256ocbtaglen96v1](aeadaes256ocbtaglen96v1/) | Unlicense | unverified | `algos/aead/ocb/aeadaes256ocbtaglen96v1` | LICENSE, ORIGIN.md |
-| [aegis128](aegis128/) | NOASSERTION | unverified | `algos/aead/aegis/aegis128` | LICENSE, ORIGIN.md |
+| [aeadaes128ocbtaglen128v1](aeadaes128ocbtaglen128v1/) | NOASSERTION | research | `algos/aead/aeadaes128ocbtaglen128v1/aeadaes128ocbtaglen128v1` | LICENSE, ORIGIN.md |
+| [aeadaes128ocbtaglen64v1](aeadaes128ocbtaglen64v1/) | Unlicense | standard | `algos/aead/ocb/aeadaes128ocbtaglen64v1` | LICENSE, ORIGIN.md |
+| [aeadaes128ocbtaglen96v1](aeadaes128ocbtaglen96v1/) | Unlicense | standard | `algos/aead/ocb/aeadaes128ocbtaglen96v1` | LICENSE, ORIGIN.md |
+| [aeadaes192ocbtaglen64v1](aeadaes192ocbtaglen64v1/) | Unlicense | standard | `algos/aead/ocb/aeadaes192ocbtaglen64v1` | LICENSE, ORIGIN.md |
+| [aeadaes192ocbtaglen96v1](aeadaes192ocbtaglen96v1/) | Unlicense | standard | `algos/aead/ocb/aeadaes192ocbtaglen96v1` | LICENSE, ORIGIN.md |
+| [aeadaes256ocbtaglen128v1](aeadaes256ocbtaglen128v1/) | NOASSERTION | research | `algos/aead/aeadaes256ocbtaglen128v1/aeadaes256ocbtaglen128v1` | LICENSE, ORIGIN.md |
+| [aeadaes256ocbtaglen64v1](aeadaes256ocbtaglen64v1/) | Unlicense | standard | `algos/aead/ocb/aeadaes256ocbtaglen64v1` | LICENSE, ORIGIN.md |
+| [aeadaes256ocbtaglen96v1](aeadaes256ocbtaglen96v1/) | Unlicense | standard | `algos/aead/ocb/aeadaes256ocbtaglen96v1` | LICENSE, ORIGIN.md |
+| [aegis128](aegis128/) | NOASSERTION | research | `algos/aead/aegis/aegis128` | LICENSE, ORIGIN.md |
 | [aegis128l](aegis128l/) | MIT | standard | `algos/aead/aegis/aegis128l` | SOURCE.md |
 | [aegis128l-aegisc](aegis128l-aegisc/) | MIT | standard | `algos/aead/aegis/aegis128l-aegisc` | LICENSE, ORIGIN.md |
 | [aegis128l-mac](aegis128l-mac/) | MIT | standard | `algos/mac/misc/aegis128l-mac` | SOURCE.md |
-| [aegis128x2](aegis128x2/) | NOASSERTION | unverified | `algos/aead/aegis128x2/aegis128x2` | LICENSE, ORIGIN.md |
+| [aegis128x2](aegis128x2/) | NOASSERTION | research | `algos/aead/aegis128x2/aegis128x2` | LICENSE, ORIGIN.md |
 | [aegis128x4](aegis128x4/) | MIT | standard | `algos/aead/aegis/aegis128x4` | SOURCE.md |
 | [aegis128x4-aegisc](aegis128x4-aegisc/) | MIT | standard | `algos/aead/aegis/aegis128x4-aegisc` | LICENSE, ORIGIN.md |
 | [aegis256](aegis256/) | MIT | standard | `algos/aead/aegis/aegis256` | SOURCE.md |
 | [aegis256-aegisc](aegis256-aegisc/) | MIT | standard | `algos/aead/aegis/aegis256-aegisc` | LICENSE, ORIGIN.md |
-| [aegis256x2](aegis256x2/) | NOASSERTION | unverified | `algos/aead/aegis256x2/aegis256x2` | LICENSE, ORIGIN.md |
+| [aegis256x2](aegis256x2/) | NOASSERTION | research | `algos/aead/aegis256x2/aegis256x2` | LICENSE, ORIGIN.md |
 | [aegis256x4](aegis256x4/) | MIT | standard | `algos/aead/aegis/aegis256x4` | SOURCE.md |
 | [aegis256x4-aegisc](aegis256x4-aegisc/) | MIT | standard | `algos/aead/aegis/aegis256x4-aegisc` | LICENSE, ORIGIN.md |
 | [aes-128](aes-128/) | MIT OR Apache-2.0 | standard | `algos/block/aes/aes-128` | SOURCE.md |
@@ -67,11 +67,11 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [aes-128-ctr](aes-128-ctr/) | MIT OR Apache-2.0 | standard | `algos/stream/aes-ctr/aes-128-ctr` | SOURCE.md |
 | [aes-128-eax](aes-128-eax/) | Apache-2.0 OR MIT | standard | `algos/aead/aes-eax/aes-128-eax` | SOURCE.md |
 | [aes-128-ecb](aes-128-ecb/) | MIT OR Apache-2.0 | legacy | `algos/mode/aes-ecb/aes-128-ecb` | SOURCE.md |
-| [aes-128-eme2](aes-128-eme2/) | MIT OR Apache-2.0 | unverified | `algos/mode/aes-eme2/aes-128-eme2` | SOURCE.md |
+| [aes-128-eme2](aes-128-eme2/) | MIT OR Apache-2.0 | candidate | `algos/mode/aes-eme2/aes-128-eme2` | SOURCE.md |
 | [aes-128-gcm](aes-128-gcm/) | Apache-2.0 OR MIT | standard | `algos/aead/aes-gcm/aes-128-gcm` | SOURCE.md |
 | [aes-128-gcm-ring](aes-128-gcm-ring/) | Apache-2.0 AND ISC | standard | `algos/aead/aes-gcm/aes-128-gcm-ring` | SOURCE.md |
 | [aes-128-gcm-siv](aes-128-gcm-siv/) | MIT OR Apache-2.0 | standard | `algos/aead/aes-gcm-siv/aes-128-gcm-siv` | SOURCE.md |
-| [aes-128-ocb3](aes-128-ocb3/) | Unlicense | unverified | `algos/aead/ocb3/aes-128-ocb3` | LICENSE, ORIGIN.md |
+| [aes-128-ocb3](aes-128-ocb3/) | Unlicense | research | `algos/aead/ocb3/aes-128-ocb3` | LICENSE, ORIGIN.md |
 | [aes-128-ofb](aes-128-ofb/) | MIT OR Apache-2.0 | standard | `algos/stream/aes-ofb/aes-128-ofb` | SOURCE.md |
 | [aes-128-xts](aes-128-xts/) | MIT | standard | `algos/mode/aes-xts/aes-128-xts` | SOURCE.md |
 | [aes-192](aes-192/) | MIT OR Apache-2.0 | standard | `algos/block/aes/aes-192` | SOURCE.md |
@@ -82,9 +82,9 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [aes-192-ctr](aes-192-ctr/) | MIT OR Apache-2.0 | standard | `algos/stream/aes-ctr/aes-192-ctr` | SOURCE.md |
 | [aes-192-eax](aes-192-eax/) | Apache-2.0 OR MIT | standard | `algos/aead/aes-eax/aes-192-eax` | SOURCE.md |
 | [aes-192-ecb](aes-192-ecb/) | MIT OR Apache-2.0 | legacy | `algos/mode/aes-ecb/aes-192-ecb` | SOURCE.md |
-| [aes-192-eme2](aes-192-eme2/) | MIT OR Apache-2.0 | unverified | `algos/mode/aes-eme2/aes-192-eme2` | SOURCE.md |
+| [aes-192-eme2](aes-192-eme2/) | MIT OR Apache-2.0 | candidate | `algos/mode/aes-eme2/aes-192-eme2` | SOURCE.md |
 | [aes-192-gcm](aes-192-gcm/) | Apache-2.0 OR MIT | standard | `algos/aead/aes-gcm/aes-192-gcm` | SOURCE.md |
-| [aes-192-ocb3](aes-192-ocb3/) | Unlicense | unverified | `algos/aead/ocb3/aes-192-ocb3` | LICENSE, ORIGIN.md |
+| [aes-192-ocb3](aes-192-ocb3/) | Unlicense | research | `algos/aead/ocb3/aes-192-ocb3` | LICENSE, ORIGIN.md |
 | [aes-192-ofb](aes-192-ofb/) | MIT OR Apache-2.0 | standard | `algos/stream/aes-ofb/aes-192-ofb` | SOURCE.md |
 | [aes-256](aes-256/) | MIT OR Apache-2.0 | standard | `algos/block/aes/aes-256` | SOURCE.md |
 | [aes-256-cbc](aes-256-cbc/) | MIT OR Apache-2.0 | standard | `algos/mode/aes-cbc/aes-256-cbc` | SOURCE.md |
@@ -95,20 +95,20 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [aes-256-ctr-ossl](aes-256-ctr-ossl/) | Apache-2.0 | standard | `algos/stream/aes-ctr/aes-256-ctr-ossl` | LICENSE.txt |
 | [aes-256-eax](aes-256-eax/) | Apache-2.0 OR MIT | standard | `algos/aead/aes-eax/aes-256-eax` | SOURCE.md |
 | [aes-256-ecb](aes-256-ecb/) | MIT OR Apache-2.0 | legacy | `algos/mode/aes-ecb/aes-256-ecb` | SOURCE.md |
-| [aes-256-eme2](aes-256-eme2/) | MIT OR Apache-2.0 | unverified | `algos/mode/aes-eme2/aes-256-eme2` | SOURCE.md |
+| [aes-256-eme2](aes-256-eme2/) | MIT OR Apache-2.0 | candidate | `algos/mode/aes-eme2/aes-256-eme2` | SOURCE.md |
 | [aes-256-gcm](aes-256-gcm/) | Apache-2.0 OR MIT | standard | `algos/aead/aes-gcm/aes-256-gcm` | SOURCE.md |
 | [aes-256-gcm-ossl](aes-256-gcm-ossl/) | Apache-2.0 | standard | `algos/aead/aes-gcm/aes-256-gcm-ossl` | LICENSE.txt |
 | [aes-256-gcm-ring](aes-256-gcm-ring/) | Apache-2.0 AND ISC | standard | `algos/aead/aes-gcm/aes-256-gcm-ring` | SOURCE.md |
 | [aes-256-gcm-siv](aes-256-gcm-siv/) | MIT OR Apache-2.0 | standard | `algos/aead/aes-gcm-siv/aes-256-gcm-siv` | SOURCE.md |
-| [aes-256-ocb3](aes-256-ocb3/) | Unlicense | unverified | `algos/aead/ocb3/aes-256-ocb3` | LICENSE, ORIGIN.md |
+| [aes-256-ocb3](aes-256-ocb3/) | Unlicense | research | `algos/aead/ocb3/aes-256-ocb3` | LICENSE, ORIGIN.md |
 | [aes-256-ofb](aes-256-ofb/) | MIT OR Apache-2.0 | standard | `algos/stream/aes-ofb/aes-256-ofb` | SOURCE.md |
 | [aes-256-xts](aes-256-xts/) | MIT | standard | `algos/mode/aes-xts/aes-256-xts` | SOURCE.md |
 | [aes-256-xts-ossl](aes-256-xts-ossl/) | Apache-2.0 | standard | `algos/mode/aes-xts/aes-256-xts-ossl` | LICENSE.txt |
-| [aes-cbc-hmac-sha256](aes-cbc-hmac-sha256/) | MIT OR Apache-2.0 | unverified | `algos/aead/aes-cbc-hmac/aes-cbc-hmac-sha256` | SOURCE.md |
-| [aes-cbc-hmac-sha512](aes-cbc-hmac-sha512/) | MIT OR Apache-2.0 | unverified | `algos/aead/aes-cbc-hmac/aes-cbc-hmac-sha512` | SOURCE.md |
+| [aes-cbc-hmac-sha256](aes-cbc-hmac-sha256/) | MIT OR Apache-2.0 | candidate | `algos/aead/aes-cbc-hmac/aes-cbc-hmac-sha256` | SOURCE.md |
+| [aes-cbc-hmac-sha512](aes-cbc-hmac-sha512/) | MIT OR Apache-2.0 | candidate | `algos/aead/aes-cbc-hmac/aes-cbc-hmac-sha512` | SOURCE.md |
 | [aes-cmac](aes-cmac/) | MIT OR Apache-2.0 | standard | `algos/mac/cmac/aes-cmac` | SOURCE.md |
 | [aes-cmac-prf-128](aes-cmac-prf-128/) | MIT OR Apache-2.0 | standard | `algos/mac/cmac/aes-cmac-prf-128` | SOURCE.md |
-| [aes-copa](aes-copa/) | NOASSERTION | unverified | `algos/aead/aes-copa/aes-copa` | LICENSE, ORIGIN.md |
+| [aes-copa](aes-copa/) | NOASSERTION | research | `algos/aead/aes-copa/aes-copa` | LICENSE, ORIGIN.md |
 | [aes-fpe-ff1](aes-fpe-ff1/) | MIT OR Apache-2.0 | standard | `algos/mode/aes-fpe/aes-fpe-ff1` | SOURCE.md |
 | [aes-gmac](aes-gmac/) | Apache-2.0 OR MIT | standard | `algos/mac/aes-gmac/aes-gmac` | SOURCE.md |
 | [aes-kw](aes-kw/) | MIT OR Apache-2.0 | standard | `algos/mode/aes-kw/aes-kw` | SOURCE.md |
@@ -116,81 +116,81 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [aes-pmac](aes-pmac/) | MIT OR Apache-2.0 | research | `algos/mac/pmac/aes-pmac` | SOURCE.md |
 | [aes-siv-cmac-256](aes-siv-cmac-256/) | Apache-2.0 OR MIT | standard | `algos/aead/aes-siv/aes-siv-cmac-256` | SOURCE.md |
 | [aes-siv-cmac-512](aes-siv-cmac-512/) | Apache-2.0 OR MIT | standard | `algos/aead/aes-siv/aes-siv-cmac-512` | SOURCE.md |
-| [aes-xcbc-mac-96](aes-xcbc-mac-96/) | Unlicense | unverified | `algos/mac/xcbc/aes-xcbc-mac-96` | LICENSE, ORIGIN.md |
-| [aes128avalanchev1](aes128avalanchev1/) | NOASSERTION | unverified | `algos/aead/avalanche/aes128avalanchev1` | LICENSE, ORIGIN.md |
-| [aes128cpfbv1](aes128cpfbv1/) | NOASSERTION | unverified | `algos/aead/aes128cpfb/aes128cpfbv1` | LICENSE, ORIGIN.md |
-| [aes128marble4rv1](aes128marble4rv1/) | NOASSERTION | unverified | `algos/aead/aes128marble4r/aes128marble4rv1` | LICENSE, ORIGIN.md |
-| [aes128n12clocv1](aes128n12clocv1/) | NOASSERTION | unverified | `algos/aead/aes128n12cloc/aes128n12clocv1` | LICENSE, ORIGIN.md |
-| [aes128n12silcv1](aes128n12silcv1/) | NOASSERTION | unverified | `algos/aead/aes128n12silc/aes128n12silcv1` | LICENSE, ORIGIN.md |
-| [aes128n12t8clocv2](aes128n12t8clocv2/) | NOASSERTION | unverified | `algos/aead/aes128n12t8clocv2/aes128n12t8clocv2` | LICENSE, ORIGIN.md |
-| [aes128n12t8clocv3](aes128n12t8clocv3/) | NOASSERTION | unverified | `algos/aead/aes128n12t8cloc/aes128n12t8clocv3` | LICENSE, ORIGIN.md |
-| [aes128n12t8silcv2](aes128n12t8silcv2/) | NOASSERTION | unverified | `algos/aead/aes128n12t8silcv2/aes128n12t8silcv2` | LICENSE, ORIGIN.md |
-| [aes128n12t8silcv3](aes128n12t8silcv3/) | NOASSERTION | unverified | `algos/aead/aes128n12t8silc/aes128n12t8silcv3` | LICENSE, ORIGIN.md |
-| [aes128n8clocv1](aes128n8clocv1/) | NOASSERTION | unverified | `algos/aead/aes128n8cloc/aes128n8clocv1` | LICENSE, ORIGIN.md |
-| [aes128n8silcv1](aes128n8silcv1/) | NOASSERTION | unverified | `algos/aead/aes128n8silc/aes128n8silcv1` | LICENSE, ORIGIN.md |
-| [aes128n8t8clocv2](aes128n8t8clocv2/) | NOASSERTION | unverified | `algos/aead/aes128n8t8cloc/aes128n8t8clocv2` | LICENSE, ORIGIN.md |
-| [aes128n8t8silcv2](aes128n8t8silcv2/) | NOASSERTION | unverified | `algos/aead/aes128n8t8silc/aes128n8t8silcv2` | LICENSE, ORIGIN.md |
-| [aes128otrcv3](aes128otrcv3/) | NOASSERTION | unverified | `algos/aead/aes128otrc/aes128otrcv3` | LICENSE, ORIGIN.md |
-| [aes128otrpv1](aes128otrpv1/) | NOASSERTION | unverified | `algos/aead/aes128otrpv1/aes128otrpv1` | LICENSE, ORIGIN.md |
-| [aes128otrpv2](aes128otrpv2/) | NOASSERTION | unverified | `algos/aead/aes128otrpv2/aes128otrpv2` | LICENSE, ORIGIN.md |
-| [aes128otrpv3](aes128otrpv3/) | NOASSERTION | unverified | `algos/aead/aes128otrp/aes128otrpv3` | LICENSE, ORIGIN.md |
-| [aes128otrsv1](aes128otrsv1/) | NOASSERTION | unverified | `algos/aead/aes128otrsv1/aes128otrsv1` | LICENSE, ORIGIN.md |
-| [aes128otrsv2](aes128otrsv2/) | NOASSERTION | unverified | `algos/aead/aes128otrsv2/aes128otrsv2` | LICENSE, ORIGIN.md |
-| [aes128otrsv3](aes128otrsv3/) | NOASSERTION | unverified | `algos/aead/aes128otrs/aes128otrsv3` | LICENSE, ORIGIN.md |
-| [aes128poetv1aes128](aes128poetv1aes128/) | NOASSERTION | unverified | `algos/aead/aes128poetv1aes128/aes128poetv1aes128` | LICENSE, ORIGIN.md |
-| [aes128poetv1aes4](aes128poetv1aes4/) | NOASSERTION | unverified | `algos/aead/aes128poetv1aes4/aes128poetv1aes4` | LICENSE, ORIGIN.md |
-| [aes128poetv2aes128ni](aes128poetv2aes128ni/) | NOASSERTION | unverified | `algos/aead/aes128poetv2aes128ni/aes128poetv2aes128ni` | LICENSE, ORIGIN.md |
-| [aes128poetv2aes4ni](aes128poetv2aes4ni/) | NOASSERTION | unverified | `algos/aead/aes128poetv2aes4ni/aes128poetv2aes4ni` | LICENSE, ORIGIN.md |
-| [aes192avalanchev1](aes192avalanchev1/) | NOASSERTION | unverified | `algos/aead/avalanche/aes192avalanchev1` | LICENSE, ORIGIN.md |
-| [aes256avalanchev1](aes256avalanchev1/) | NOASSERTION | unverified | `algos/aead/avalanche/aes256avalanchev1` | LICENSE, ORIGIN.md |
-| [aes256cpfbv1](aes256cpfbv1/) | NOASSERTION | unverified | `algos/aead/aes256cpfb/aes256cpfbv1` | LICENSE, ORIGIN.md |
-| [aes256otrcv3](aes256otrcv3/) | NOASSERTION | unverified | `algos/aead/aes256otrc/aes256otrcv3` | LICENSE, ORIGIN.md |
-| [aes256otrpv1](aes256otrpv1/) | NOASSERTION | unverified | `algos/aead/aes256otrpv1/aes256otrpv1` | LICENSE, ORIGIN.md |
-| [aes256otrpv2](aes256otrpv2/) | NOASSERTION | unverified | `algos/aead/aes256otrpv2/aes256otrpv2` | LICENSE, ORIGIN.md |
-| [aes256otrpv3](aes256otrpv3/) | NOASSERTION | unverified | `algos/aead/aes256otrp/aes256otrpv3` | LICENSE, ORIGIN.md |
-| [aes256otrsv1](aes256otrsv1/) | NOASSERTION | unverified | `algos/aead/aes256otrsv1/aes256otrsv1` | LICENSE, ORIGIN.md |
-| [aes256otrsv2](aes256otrsv2/) | NOASSERTION | unverified | `algos/aead/aes256otrsv2/aes256otrsv2` | LICENSE, ORIGIN.md |
-| [aes256otrsv3](aes256otrsv3/) | NOASSERTION | unverified | `algos/aead/aes256otrs/aes256otrsv3` | LICENSE, ORIGIN.md |
-| [aescopav2](aescopav2/) | NOASSERTION | unverified | `algos/aead/aescopav2/aescopav2` | LICENSE, ORIGIN.md |
-| [aesjambuv1](aesjambuv1/) | NOASSERTION | unverified | `algos/aead/aesjambuv1/aesjambuv1` | LICENSE, ORIGIN.md |
-| [aesjambuv2](aesjambuv2/) | NOASSERTION | unverified | `algos/aead/aesjambu/aesjambuv2` | LICENSE, ORIGIN.md |
-| [aezv1](aezv1/) | NOASSERTION | unverified | `algos/aead/aezv1/aezv1` | LICENSE, ORIGIN.md |
-| [aezv3](aezv3/) | NOASSERTION | unverified | `algos/aead/aezv3/aezv3` | LICENSE, ORIGIN.md |
-| [aezv4](aezv4/) | NOASSERTION | unverified | `algos/aead/aezv4/aezv4` | LICENSE, ORIGIN.md |
-| [aezv5](aezv5/) | NOASSERTION | unverified | `algos/aead/aezv5/aezv5` | LICENSE, ORIGIN.md |
-| [aimer-l1-param1-r1](aimer-l1-param1-r1/) | NOASSERTION | unverified | `algos/sign/aimer-r1/aimer-l1-param1-r1` | LICENSE, ORIGIN.md |
-| [aimer-l1-param2-r1](aimer-l1-param2-r1/) | NOASSERTION | unverified | `algos/sign/aimer-r1/aimer-l1-param2-r1` | LICENSE, ORIGIN.md |
-| [aimer-l1-param3-r1](aimer-l1-param3-r1/) | NOASSERTION | unverified | `algos/sign/aimer-r1/aimer-l1-param3-r1` | LICENSE, ORIGIN.md |
-| [aimer-l3-param1-r1](aimer-l3-param1-r1/) | NOASSERTION | unverified | `algos/sign/aimer-r1/aimer-l3-param1-r1` | LICENSE, ORIGIN.md |
-| [aimer-l3-param2-r1](aimer-l3-param2-r1/) | NOASSERTION | unverified | `algos/sign/aimer-r1/aimer-l3-param2-r1` | LICENSE, ORIGIN.md |
-| [aimer-l3-param3-r1](aimer-l3-param3-r1/) | NOASSERTION | unverified | `algos/sign/aimer-r1/aimer-l3-param3-r1` | LICENSE, ORIGIN.md |
-| [aimer-l5-param1-r1](aimer-l5-param1-r1/) | NOASSERTION | unverified | `algos/sign/aimer-r1/aimer-l5-param1-r1` | LICENSE, ORIGIN.md |
-| [aimer-l5-param2-r1](aimer-l5-param2-r1/) | NOASSERTION | unverified | `algos/sign/aimer-r1/aimer-l5-param2-r1` | LICENSE, ORIGIN.md |
-| [aimer-l5-param3-r1](aimer-l5-param3-r1/) | NOASSERTION | unverified | `algos/sign/aimer-r1/aimer-l5-param3-r1` | LICENSE, ORIGIN.md |
-| [aimer128fv3](aimer128fv3/) | NOASSERTION | unverified | `algos/sign/aimer128f/aimer128fv3` | LICENSE, ORIGIN.md |
-| [aimer128fv3new](aimer128fv3new/) | NOASSERTION | unverified | `algos/sign/aimer128fv3new/aimer128fv3new` | LICENSE, ORIGIN.md |
-| [aimer128sv3](aimer128sv3/) | NOASSERTION | unverified | `algos/sign/aimer128s/aimer128sv3` | LICENSE, ORIGIN.md |
-| [aimer128sv3new](aimer128sv3new/) | NOASSERTION | unverified | `algos/sign/aimer128sv3new/aimer128sv3new` | LICENSE, ORIGIN.md |
-| [aimer192fv3](aimer192fv3/) | NOASSERTION | unverified | `algos/sign/aimer192f/aimer192fv3` | LICENSE, ORIGIN.md |
-| [aimer192fv3new](aimer192fv3new/) | NOASSERTION | unverified | `algos/sign/aimer192fv3new/aimer192fv3new` | LICENSE, ORIGIN.md |
-| [aimer192sv3](aimer192sv3/) | NOASSERTION | unverified | `algos/sign/aimer192s/aimer192sv3` | LICENSE, ORIGIN.md |
-| [aimer192sv3new](aimer192sv3new/) | NOASSERTION | unverified | `algos/sign/aimer192sv3new/aimer192sv3new` | LICENSE, ORIGIN.md |
-| [aimer256fv3](aimer256fv3/) | NOASSERTION | unverified | `algos/sign/aimer256f/aimer256fv3` | LICENSE, ORIGIN.md |
-| [aimer256fv3new](aimer256fv3new/) | NOASSERTION | unverified | `algos/sign/aimer256fv3new/aimer256fv3new` | LICENSE, ORIGIN.md |
-| [aimer256sv3](aimer256sv3/) | NOASSERTION | unverified | `algos/sign/aimer256s/aimer256sv3` | LICENSE, ORIGIN.md |
-| [aimer256sv3new](aimer256sv3new/) | NOASSERTION | unverified | `algos/sign/aimer256sv3new/aimer256sv3new` | LICENSE, ORIGIN.md |
+| [aes-xcbc-mac-96](aes-xcbc-mac-96/) | Unlicense | candidate | `algos/mac/xcbc/aes-xcbc-mac-96` | LICENSE, ORIGIN.md |
+| [aes128avalanchev1](aes128avalanchev1/) | NOASSERTION | research | `algos/aead/avalanche/aes128avalanchev1` | LICENSE, ORIGIN.md |
+| [aes128cpfbv1](aes128cpfbv1/) | NOASSERTION | research | `algos/aead/aes128cpfb/aes128cpfbv1` | LICENSE, ORIGIN.md |
+| [aes128marble4rv1](aes128marble4rv1/) | NOASSERTION | research | `algos/aead/aes128marble4r/aes128marble4rv1` | LICENSE, ORIGIN.md |
+| [aes128n12clocv1](aes128n12clocv1/) | NOASSERTION | research | `algos/aead/aes128n12cloc/aes128n12clocv1` | LICENSE, ORIGIN.md |
+| [aes128n12silcv1](aes128n12silcv1/) | NOASSERTION | research | `algos/aead/aes128n12silc/aes128n12silcv1` | LICENSE, ORIGIN.md |
+| [aes128n12t8clocv2](aes128n12t8clocv2/) | NOASSERTION | research | `algos/aead/aes128n12t8clocv2/aes128n12t8clocv2` | LICENSE, ORIGIN.md |
+| [aes128n12t8clocv3](aes128n12t8clocv3/) | NOASSERTION | research | `algos/aead/aes128n12t8cloc/aes128n12t8clocv3` | LICENSE, ORIGIN.md |
+| [aes128n12t8silcv2](aes128n12t8silcv2/) | NOASSERTION | research | `algos/aead/aes128n12t8silcv2/aes128n12t8silcv2` | LICENSE, ORIGIN.md |
+| [aes128n12t8silcv3](aes128n12t8silcv3/) | NOASSERTION | research | `algos/aead/aes128n12t8silc/aes128n12t8silcv3` | LICENSE, ORIGIN.md |
+| [aes128n8clocv1](aes128n8clocv1/) | NOASSERTION | research | `algos/aead/aes128n8cloc/aes128n8clocv1` | LICENSE, ORIGIN.md |
+| [aes128n8silcv1](aes128n8silcv1/) | NOASSERTION | research | `algos/aead/aes128n8silc/aes128n8silcv1` | LICENSE, ORIGIN.md |
+| [aes128n8t8clocv2](aes128n8t8clocv2/) | NOASSERTION | research | `algos/aead/aes128n8t8cloc/aes128n8t8clocv2` | LICENSE, ORIGIN.md |
+| [aes128n8t8silcv2](aes128n8t8silcv2/) | NOASSERTION | research | `algos/aead/aes128n8t8silc/aes128n8t8silcv2` | LICENSE, ORIGIN.md |
+| [aes128otrcv3](aes128otrcv3/) | NOASSERTION | research | `algos/aead/aes128otrc/aes128otrcv3` | LICENSE, ORIGIN.md |
+| [aes128otrpv1](aes128otrpv1/) | NOASSERTION | research | `algos/aead/aes128otrpv1/aes128otrpv1` | LICENSE, ORIGIN.md |
+| [aes128otrpv2](aes128otrpv2/) | NOASSERTION | research | `algos/aead/aes128otrpv2/aes128otrpv2` | LICENSE, ORIGIN.md |
+| [aes128otrpv3](aes128otrpv3/) | NOASSERTION | research | `algos/aead/aes128otrp/aes128otrpv3` | LICENSE, ORIGIN.md |
+| [aes128otrsv1](aes128otrsv1/) | NOASSERTION | research | `algos/aead/aes128otrsv1/aes128otrsv1` | LICENSE, ORIGIN.md |
+| [aes128otrsv2](aes128otrsv2/) | NOASSERTION | research | `algos/aead/aes128otrsv2/aes128otrsv2` | LICENSE, ORIGIN.md |
+| [aes128otrsv3](aes128otrsv3/) | NOASSERTION | research | `algos/aead/aes128otrs/aes128otrsv3` | LICENSE, ORIGIN.md |
+| [aes128poetv1aes128](aes128poetv1aes128/) | NOASSERTION | research | `algos/aead/aes128poetv1aes128/aes128poetv1aes128` | LICENSE, ORIGIN.md |
+| [aes128poetv1aes4](aes128poetv1aes4/) | NOASSERTION | research | `algos/aead/aes128poetv1aes4/aes128poetv1aes4` | LICENSE, ORIGIN.md |
+| [aes128poetv2aes128ni](aes128poetv2aes128ni/) | NOASSERTION | research | `algos/aead/aes128poetv2aes128ni/aes128poetv2aes128ni` | LICENSE, ORIGIN.md |
+| [aes128poetv2aes4ni](aes128poetv2aes4ni/) | NOASSERTION | research | `algos/aead/aes128poetv2aes4ni/aes128poetv2aes4ni` | LICENSE, ORIGIN.md |
+| [aes192avalanchev1](aes192avalanchev1/) | NOASSERTION | research | `algos/aead/avalanche/aes192avalanchev1` | LICENSE, ORIGIN.md |
+| [aes256avalanchev1](aes256avalanchev1/) | NOASSERTION | research | `algos/aead/avalanche/aes256avalanchev1` | LICENSE, ORIGIN.md |
+| [aes256cpfbv1](aes256cpfbv1/) | NOASSERTION | research | `algos/aead/aes256cpfb/aes256cpfbv1` | LICENSE, ORIGIN.md |
+| [aes256otrcv3](aes256otrcv3/) | NOASSERTION | research | `algos/aead/aes256otrc/aes256otrcv3` | LICENSE, ORIGIN.md |
+| [aes256otrpv1](aes256otrpv1/) | NOASSERTION | research | `algos/aead/aes256otrpv1/aes256otrpv1` | LICENSE, ORIGIN.md |
+| [aes256otrpv2](aes256otrpv2/) | NOASSERTION | research | `algos/aead/aes256otrpv2/aes256otrpv2` | LICENSE, ORIGIN.md |
+| [aes256otrpv3](aes256otrpv3/) | NOASSERTION | research | `algos/aead/aes256otrp/aes256otrpv3` | LICENSE, ORIGIN.md |
+| [aes256otrsv1](aes256otrsv1/) | NOASSERTION | research | `algos/aead/aes256otrsv1/aes256otrsv1` | LICENSE, ORIGIN.md |
+| [aes256otrsv2](aes256otrsv2/) | NOASSERTION | research | `algos/aead/aes256otrsv2/aes256otrsv2` | LICENSE, ORIGIN.md |
+| [aes256otrsv3](aes256otrsv3/) | NOASSERTION | research | `algos/aead/aes256otrs/aes256otrsv3` | LICENSE, ORIGIN.md |
+| [aescopav2](aescopav2/) | NOASSERTION | research | `algos/aead/aescopav2/aescopav2` | LICENSE, ORIGIN.md |
+| [aesjambuv1](aesjambuv1/) | NOASSERTION | research | `algos/aead/aesjambuv1/aesjambuv1` | LICENSE, ORIGIN.md |
+| [aesjambuv2](aesjambuv2/) | NOASSERTION | research | `algos/aead/aesjambu/aesjambuv2` | LICENSE, ORIGIN.md |
+| [aezv1](aezv1/) | NOASSERTION | research | `algos/aead/aezv1/aezv1` | LICENSE, ORIGIN.md |
+| [aezv3](aezv3/) | NOASSERTION | research | `algos/aead/aezv3/aezv3` | LICENSE, ORIGIN.md |
+| [aezv4](aezv4/) | NOASSERTION | research | `algos/aead/aezv4/aezv4` | LICENSE, ORIGIN.md |
+| [aezv5](aezv5/) | NOASSERTION | research | `algos/aead/aezv5/aezv5` | LICENSE, ORIGIN.md |
+| [aimer-l1-param1-r1](aimer-l1-param1-r1/) | NOASSERTION | research | `algos/sign/aimer-r1/aimer-l1-param1-r1` | LICENSE, ORIGIN.md |
+| [aimer-l1-param2-r1](aimer-l1-param2-r1/) | NOASSERTION | research | `algos/sign/aimer-r1/aimer-l1-param2-r1` | LICENSE, ORIGIN.md |
+| [aimer-l1-param3-r1](aimer-l1-param3-r1/) | NOASSERTION | research | `algos/sign/aimer-r1/aimer-l1-param3-r1` | LICENSE, ORIGIN.md |
+| [aimer-l3-param1-r1](aimer-l3-param1-r1/) | NOASSERTION | research | `algos/sign/aimer-r1/aimer-l3-param1-r1` | LICENSE, ORIGIN.md |
+| [aimer-l3-param2-r1](aimer-l3-param2-r1/) | NOASSERTION | research | `algos/sign/aimer-r1/aimer-l3-param2-r1` | LICENSE, ORIGIN.md |
+| [aimer-l3-param3-r1](aimer-l3-param3-r1/) | NOASSERTION | research | `algos/sign/aimer-r1/aimer-l3-param3-r1` | LICENSE, ORIGIN.md |
+| [aimer-l5-param1-r1](aimer-l5-param1-r1/) | NOASSERTION | research | `algos/sign/aimer-r1/aimer-l5-param1-r1` | LICENSE, ORIGIN.md |
+| [aimer-l5-param2-r1](aimer-l5-param2-r1/) | NOASSERTION | research | `algos/sign/aimer-r1/aimer-l5-param2-r1` | LICENSE, ORIGIN.md |
+| [aimer-l5-param3-r1](aimer-l5-param3-r1/) | NOASSERTION | research | `algos/sign/aimer-r1/aimer-l5-param3-r1` | LICENSE, ORIGIN.md |
+| [aimer128fv3](aimer128fv3/) | NOASSERTION | research | `algos/sign/aimer128f/aimer128fv3` | LICENSE, ORIGIN.md |
+| [aimer128fv3new](aimer128fv3new/) | NOASSERTION | research | `algos/sign/aimer128fv3new/aimer128fv3new` | LICENSE, ORIGIN.md |
+| [aimer128sv3](aimer128sv3/) | NOASSERTION | research | `algos/sign/aimer128s/aimer128sv3` | LICENSE, ORIGIN.md |
+| [aimer128sv3new](aimer128sv3new/) | NOASSERTION | research | `algos/sign/aimer128sv3new/aimer128sv3new` | LICENSE, ORIGIN.md |
+| [aimer192fv3](aimer192fv3/) | NOASSERTION | research | `algos/sign/aimer192f/aimer192fv3` | LICENSE, ORIGIN.md |
+| [aimer192fv3new](aimer192fv3new/) | NOASSERTION | research | `algos/sign/aimer192fv3new/aimer192fv3new` | LICENSE, ORIGIN.md |
+| [aimer192sv3](aimer192sv3/) | NOASSERTION | research | `algos/sign/aimer192s/aimer192sv3` | LICENSE, ORIGIN.md |
+| [aimer192sv3new](aimer192sv3new/) | NOASSERTION | research | `algos/sign/aimer192sv3new/aimer192sv3new` | LICENSE, ORIGIN.md |
+| [aimer256fv3](aimer256fv3/) | NOASSERTION | research | `algos/sign/aimer256f/aimer256fv3` | LICENSE, ORIGIN.md |
+| [aimer256fv3new](aimer256fv3new/) | NOASSERTION | research | `algos/sign/aimer256fv3new/aimer256fv3new` | LICENSE, ORIGIN.md |
+| [aimer256sv3](aimer256sv3/) | NOASSERTION | research | `algos/sign/aimer256s/aimer256sv3` | LICENSE, ORIGIN.md |
+| [aimer256sv3new](aimer256sv3new/) | NOASSERTION | research | `algos/sign/aimer256sv3new/aimer256sv3new` | LICENSE, ORIGIN.md |
 | [akcn-mlwe-cca-r1](akcn-mlwe-cca-r1/) | NOASSERTION | broken | `algos/pke/kcl/akcn-mlwe-cca-r1` | LICENSE, ORIGIN.md |
-| [alteq-1fe](alteq-1fe/) | NOASSERTION | unverified | `algos/sign/alteq/alteq-1fe` | LICENSE, ORIGIN.md |
-| [alteq-1lp](alteq-1lp/) | NOASSERTION | unverified | `algos/sign/alteq/alteq-1lp` | LICENSE, ORIGIN.md |
-| [alteq-3fe](alteq-3fe/) | NOASSERTION | unverified | `algos/sign/alteq/alteq-3fe` | LICENSE, ORIGIN.md |
-| [alteq-3lp](alteq-3lp/) | NOASSERTION | unverified | `algos/sign/alteq/alteq-3lp` | LICENSE, ORIGIN.md |
-| [alteq-5fe](alteq-5fe/) | NOASSERTION | unverified | `algos/sign/alteq/alteq-5fe` | LICENSE, ORIGIN.md |
-| [alteq-5lp](alteq-5lp/) | NOASSERTION | unverified | `algos/sign/alteq/alteq-5lp` | LICENSE, ORIGIN.md |
-| [amastrid](amastrid/) | NOASSERTION | unverified | `algos/stream/amastrid/amastrid` | LICENSE, ORIGIN.md |
+| [alteq-1fe](alteq-1fe/) | NOASSERTION | research | `algos/sign/alteq/alteq-1fe` | LICENSE, ORIGIN.md |
+| [alteq-1lp](alteq-1lp/) | NOASSERTION | research | `algos/sign/alteq/alteq-1lp` | LICENSE, ORIGIN.md |
+| [alteq-3fe](alteq-3fe/) | NOASSERTION | research | `algos/sign/alteq/alteq-3fe` | LICENSE, ORIGIN.md |
+| [alteq-3lp](alteq-3lp/) | NOASSERTION | research | `algos/sign/alteq/alteq-3lp` | LICENSE, ORIGIN.md |
+| [alteq-5fe](alteq-5fe/) | NOASSERTION | research | `algos/sign/alteq/alteq-5fe` | LICENSE, ORIGIN.md |
+| [alteq-5lp](alteq-5lp/) | NOASSERTION | research | `algos/sign/alteq/alteq-5lp` | LICENSE, ORIGIN.md |
+| [amastrid](amastrid/) | NOASSERTION | research | `algos/stream/amastrid/amastrid` | LICENSE, ORIGIN.md |
 | [ansi-x917-rng-3des](ansi-x917-rng-3des/) | BSL-1.0 | legacy | `algos/drbg/x917/ansi-x917-rng-3des` | LICENSE, ORIGIN.md |
 | [ansi-x919-mac](ansi-x919-mac/) | BSD-2-Clause | legacy | `algos/mac/x919/ansi-x919-mac` | LICENSE, ORIGIN.md |
-| [antcrypt-phc](antcrypt-phc/) | NOASSERTION | unverified | `algos/pwhash/antcrypt/antcrypt-phc` | LICENSE, ORIGIN.md |
-| [anubis](anubis/) | NOASSERTION | unverified | `algos/block/anubis/anubis` | LICENSE, ORIGIN.md |
+| [antcrypt-phc](antcrypt-phc/) | NOASSERTION | research | `algos/pwhash/antcrypt/antcrypt-phc` | LICENSE, ORIGIN.md |
+| [anubis](anubis/) | NOASSERTION | research | `algos/block/anubis/anubis` | LICENSE, ORIGIN.md |
 | [apr1-md5](apr1-md5/) | Apache-2.0 | legacy | `algos/pwhash/apr1/apr1-md5` | LICENSE, ORIGIN.md |
 | [argon2d](argon2d/) | MIT OR Apache-2.0 | standard | `algos/pwhash/argon2/argon2d` | SOURCE.md |
 | [argon2d-v10](argon2d-v10/) | MIT OR Apache-2.0 | legacy | `algos/pwhash/argon2/argon2d-v10` | SOURCE.md |
@@ -198,173 +198,173 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [argon2i-v10](argon2i-v10/) | MIT OR Apache-2.0 | legacy | `algos/pwhash/argon2/argon2i-v10` | SOURCE.md |
 | [argon2id](argon2id/) | MIT OR Apache-2.0 | safe | `algos/pwhash/argon2/argon2id` | SOURCE.md |
 | [aria-128](aria-128/) | MIT OR Apache-2.0 | standard | `algos/block/aria/aria-128` | SOURCE.md |
-| [aria-128-gcm](aria-128-gcm/) | MIT OR Apache-2.0 | unverified | `algos/aead/aria-gcm/aria-128-gcm` | SOURCE.md |
+| [aria-128-gcm](aria-128-gcm/) | MIT OR Apache-2.0 | standard | `algos/aead/aria-gcm/aria-128-gcm` | SOURCE.md |
 | [aria-192](aria-192/) | MIT OR Apache-2.0 | standard | `algos/block/aria/aria-192` | SOURCE.md |
 | [aria-256](aria-256/) | MIT OR Apache-2.0 | standard | `algos/block/aria/aria-256` | SOURCE.md |
-| [arirang-224-sha3r1](arirang-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/arirang-sha3r1/arirang-224-sha3r1` | LICENSE, ORIGIN.md |
-| [arirang-256-sha3r1](arirang-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/arirang-sha3r1/arirang-256-sha3r1` | LICENSE, ORIGIN.md |
-| [arirang-384-sha3r1](arirang-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/arirang-sha3r1/arirang-384-sha3r1` | LICENSE, ORIGIN.md |
-| [arirang-512-sha3r1](arirang-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/arirang-sha3r1/arirang-512-sha3r1` | LICENSE, ORIGIN.md |
-| [artemia128v1](artemia128v1/) | NOASSERTION | unverified | `algos/aead/artemia/artemia128v1` | LICENSE, ORIGIN.md |
-| [artemia128v12](artemia128v12/) | NOASSERTION | unverified | `algos/aead/artemia/artemia128v12` | LICENSE, ORIGIN.md |
-| [artemia256v1](artemia256v1/) | NOASSERTION | unverified | `algos/aead/artemia/artemia256v1` | LICENSE, ORIGIN.md |
-| [artemia256v12](artemia256v12/) | NOASSERTION | unverified | `algos/aead/artemia/artemia256v12` | LICENSE, ORIGIN.md |
-| [ascii85](ascii85/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/ascii85` | SOURCE.md |
-| [ascon-80pq](ascon-80pq/) | MIT | unverified | `algos/aead/ascon/ascon-80pq` | LICENSE, ORIGIN.md |
+| [arirang-224-sha3r1](arirang-224-sha3r1/) | NOASSERTION | research | `algos/hash/arirang-sha3r1/arirang-224-sha3r1` | LICENSE, ORIGIN.md |
+| [arirang-256-sha3r1](arirang-256-sha3r1/) | NOASSERTION | research | `algos/hash/arirang-sha3r1/arirang-256-sha3r1` | LICENSE, ORIGIN.md |
+| [arirang-384-sha3r1](arirang-384-sha3r1/) | NOASSERTION | research | `algos/hash/arirang-sha3r1/arirang-384-sha3r1` | LICENSE, ORIGIN.md |
+| [arirang-512-sha3r1](arirang-512-sha3r1/) | NOASSERTION | research | `algos/hash/arirang-sha3r1/arirang-512-sha3r1` | LICENSE, ORIGIN.md |
+| [artemia128v1](artemia128v1/) | NOASSERTION | research | `algos/aead/artemia/artemia128v1` | LICENSE, ORIGIN.md |
+| [artemia128v12](artemia128v12/) | NOASSERTION | research | `algos/aead/artemia/artemia128v12` | LICENSE, ORIGIN.md |
+| [artemia256v1](artemia256v1/) | NOASSERTION | research | `algos/aead/artemia/artemia256v1` | LICENSE, ORIGIN.md |
+| [artemia256v12](artemia256v12/) | NOASSERTION | research | `algos/aead/artemia/artemia256v12` | LICENSE, ORIGIN.md |
+| [ascii85](ascii85/) | MIT OR Apache-2.0 | candidate | `algos/encoding/base/ascii85` | SOURCE.md |
+| [ascon-80pq](ascon-80pq/) | MIT | research | `algos/aead/ascon/ascon-80pq` | LICENSE, ORIGIN.md |
 | [ascon-aead128](ascon-aead128/) | CC0-1.0 | standard | `algos/aead/ascon/ascon-aead128` | LICENSE |
 | [ascon-aead128a](ascon-aead128a/) | MIT | research | `algos/aead/ascon/ascon-aead128a` | COPYING |
 | [ascon-cxof128](ascon-cxof128/) | CC0-1.0 | standard | `algos/xof/ascon/ascon-cxof128` | LICENSE |
-| [ascon-hash-v12](ascon-hash-v12/) | MIT | unverified | `algos/hash/ascon/ascon-hash-v12` | LICENSE, ORIGIN.md |
+| [ascon-hash-v12](ascon-hash-v12/) | MIT | research | `algos/hash/ascon/ascon-hash-v12` | LICENSE, ORIGIN.md |
 | [ascon-hash256](ascon-hash256/) | CC0-1.0 | standard | `algos/hash/ascon/ascon-hash256` | LICENSE |
 | [ascon-mac](ascon-mac/) | CC0-1.0 | standard | `algos/mac/ascon/ascon-mac` | LICENSE |
 | [ascon-prf](ascon-prf/) | CC0-1.0 | standard | `algos/mac/ascon/ascon-prf` | LICENSE |
-| [ascon-sign](ascon-sign/) | LicenseRef-Public-Domain | unverified | `algos/sign/ascon-sign/ascon-sign` | LICENSE, ORIGIN.md |
-| [ascon128abi32v12](ascon128abi32v12/) | NOASSERTION | unverified | `algos/aead/ascon128abi32/ascon128abi32v12` | LICENSE, ORIGIN.md |
-| [ascon128av11](ascon128av11/) | NOASSERTION | unverified | `algos/aead/ascon128av11/ascon128av11` | LICENSE, ORIGIN.md |
-| [ascon128av12](ascon128av12/) | NOASSERTION | unverified | `algos/aead/ascon128a/ascon128av12` | LICENSE, ORIGIN.md |
-| [ascon128bi32v12](ascon128bi32v12/) | NOASSERTION | unverified | `algos/aead/ascon128bi32/ascon128bi32v12` | LICENSE, ORIGIN.md |
-| [ascon128v1](ascon128v1/) | NOASSERTION | unverified | `algos/aead/ascon128v1/ascon128v1` | LICENSE, ORIGIN.md |
-| [ascon128v11](ascon128v11/) | NOASSERTION | unverified | `algos/aead/ascon128v11/ascon128v11` | LICENSE, ORIGIN.md |
-| [ascon128v12](ascon128v12/) | NOASSERTION | unverified | `algos/aead/ascon128/ascon128v12` | LICENSE, ORIGIN.md |
-| [ascon80pqv12](ascon80pqv12/) | NOASSERTION | unverified | `algos/aead/ascon/ascon80pqv12` | LICENSE, ORIGIN.md |
-| [ascon96v1](ascon96v1/) | NOASSERTION | unverified | `algos/aead/ascon96/ascon96v1` | LICENSE, ORIGIN.md |
-| [asconhashabi32v12](asconhashabi32v12/) | NOASSERTION | unverified | `algos/hash/asconhashabi32/asconhashabi32v12` | LICENSE, ORIGIN.md |
-| [asconhashav12](asconhashav12/) | NOASSERTION | unverified | `algos/hash/asconhasha/asconhashav12` | LICENSE, ORIGIN.md |
-| [asconhashbi32v12](asconhashbi32v12/) | NOASSERTION | unverified | `algos/hash/asconhashbi32/asconhashbi32v12` | LICENSE, ORIGIN.md |
-| [asconxofav12](asconxofav12/) | NOASSERTION | unverified | `algos/hash/asconxofa/asconxofav12` | LICENSE, ORIGIN.md |
-| [asconxofv12](asconxofv12/) | NOASSERTION | unverified | `algos/hash/asconxof/asconxofv12` | LICENSE, ORIGIN.md |
-| [atelopus32](atelopus32/) | NOASSERTION | unverified | `algos/hash/atelopus32/atelopus32` | LICENSE, ORIGIN.md |
-| [atelopus64](atelopus64/) | NOASSERTION | unverified | `algos/hash/atelopus64/atelopus64` | LICENSE, ORIGIN.md |
-| [aurora-224-sha3r1](aurora-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/aurora-sha3r1/aurora-224-sha3r1` | LICENSE, ORIGIN.md |
-| [aurora-256-sha3r1](aurora-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/aurora-sha3r1/aurora-256-sha3r1` | LICENSE, ORIGIN.md |
-| [aurora-384-sha3r1](aurora-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/aurora-sha3r1/aurora-384-sha3r1` | LICENSE, ORIGIN.md |
-| [aurora-512-sha3r1](aurora-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/aurora-sha3r1/aurora-512-sha3r1` | LICENSE, ORIGIN.md |
-| [bake-bpace](bake-bpace/) | Apache-2.0 | unverified | `algos/pake/bake/bake-bpace` | LICENSE, ORIGIN.md |
-| [bake-kdf](bake-kdf/) | Apache-2.0 | unverified | `algos/kdf/bake-kdf/bake-kdf` | LICENSE, ORIGIN.md |
-| [balloon](balloon/) | MIT OR Apache-2.0 | unverified | `algos/pwhash/balloon/balloon` | SOURCE.md |
+| [ascon-sign](ascon-sign/) | LicenseRef-Public-Domain | research | `algos/sign/ascon-sign/ascon-sign` | LICENSE, ORIGIN.md |
+| [ascon128abi32v12](ascon128abi32v12/) | NOASSERTION | research | `algos/aead/ascon128abi32/ascon128abi32v12` | LICENSE, ORIGIN.md |
+| [ascon128av11](ascon128av11/) | NOASSERTION | research | `algos/aead/ascon128av11/ascon128av11` | LICENSE, ORIGIN.md |
+| [ascon128av12](ascon128av12/) | NOASSERTION | research | `algos/aead/ascon128a/ascon128av12` | LICENSE, ORIGIN.md |
+| [ascon128bi32v12](ascon128bi32v12/) | NOASSERTION | research | `algos/aead/ascon128bi32/ascon128bi32v12` | LICENSE, ORIGIN.md |
+| [ascon128v1](ascon128v1/) | NOASSERTION | research | `algos/aead/ascon128v1/ascon128v1` | LICENSE, ORIGIN.md |
+| [ascon128v11](ascon128v11/) | NOASSERTION | research | `algos/aead/ascon128v11/ascon128v11` | LICENSE, ORIGIN.md |
+| [ascon128v12](ascon128v12/) | NOASSERTION | research | `algos/aead/ascon128/ascon128v12` | LICENSE, ORIGIN.md |
+| [ascon80pqv12](ascon80pqv12/) | NOASSERTION | research | `algos/aead/ascon/ascon80pqv12` | LICENSE, ORIGIN.md |
+| [ascon96v1](ascon96v1/) | NOASSERTION | research | `algos/aead/ascon96/ascon96v1` | LICENSE, ORIGIN.md |
+| [asconhashabi32v12](asconhashabi32v12/) | NOASSERTION | research | `algos/hash/asconhashabi32/asconhashabi32v12` | LICENSE, ORIGIN.md |
+| [asconhashav12](asconhashav12/) | NOASSERTION | research | `algos/hash/asconhasha/asconhashav12` | LICENSE, ORIGIN.md |
+| [asconhashbi32v12](asconhashbi32v12/) | NOASSERTION | research | `algos/hash/asconhashbi32/asconhashbi32v12` | LICENSE, ORIGIN.md |
+| [asconxofav12](asconxofav12/) | NOASSERTION | research | `algos/hash/asconxofa/asconxofav12` | LICENSE, ORIGIN.md |
+| [asconxofv12](asconxofv12/) | NOASSERTION | research | `algos/hash/asconxof/asconxofv12` | LICENSE, ORIGIN.md |
+| [atelopus32](atelopus32/) | NOASSERTION | research | `algos/hash/atelopus32/atelopus32` | LICENSE, ORIGIN.md |
+| [atelopus64](atelopus64/) | NOASSERTION | research | `algos/hash/atelopus64/atelopus64` | LICENSE, ORIGIN.md |
+| [aurora-224-sha3r1](aurora-224-sha3r1/) | NOASSERTION | research | `algos/hash/aurora-sha3r1/aurora-224-sha3r1` | LICENSE, ORIGIN.md |
+| [aurora-256-sha3r1](aurora-256-sha3r1/) | NOASSERTION | research | `algos/hash/aurora-sha3r1/aurora-256-sha3r1` | LICENSE, ORIGIN.md |
+| [aurora-384-sha3r1](aurora-384-sha3r1/) | NOASSERTION | research | `algos/hash/aurora-sha3r1/aurora-384-sha3r1` | LICENSE, ORIGIN.md |
+| [aurora-512-sha3r1](aurora-512-sha3r1/) | NOASSERTION | research | `algos/hash/aurora-sha3r1/aurora-512-sha3r1` | LICENSE, ORIGIN.md |
+| [bake-bpace](bake-bpace/) | Apache-2.0 | candidate | `algos/pake/bake/bake-bpace` | LICENSE, ORIGIN.md |
+| [bake-kdf](bake-kdf/) | Apache-2.0 | candidate | `algos/kdf/bake-kdf/bake-kdf` | LICENSE, ORIGIN.md |
+| [balloon](balloon/) | MIT OR Apache-2.0 | research | `algos/pwhash/balloon/balloon` | SOURCE.md |
 | [base16](base16/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/base16` | SOURCE.md |
 | [base32](base32/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/base32` | SOURCE.md |
-| [base32-dnscurve](base32-dnscurve/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/base32-dnscurve` | SOURCE.md |
-| [base32-dnssec](base32-dnssec/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/base32-dnssec` | SOURCE.md |
+| [base32-dnscurve](base32-dnscurve/) | MIT OR Apache-2.0 | candidate | `algos/encoding/base/base32-dnscurve` | SOURCE.md |
+| [base32-dnssec](base32-dnssec/) | MIT OR Apache-2.0 | candidate | `algos/encoding/base/base32-dnssec` | SOURCE.md |
 | [base32hex](base32hex/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/base32hex` | SOURCE.md |
-| [base45](base45/) | MIT | unverified | `algos/encoding/base/base45` | SOURCE.md |
+| [base45](base45/) | MIT | standard | `algos/encoding/base/base45` | SOURCE.md |
 | [base58](base58/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/base58` | SOURCE.md |
-| [base58-flickr](base58-flickr/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/base58-flickr` | SOURCE.md |
-| [base58-ripple](base58-ripple/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/base58-ripple` | SOURCE.md |
+| [base58-flickr](base58-flickr/) | MIT OR Apache-2.0 | candidate | `algos/encoding/base/base58-flickr` | SOURCE.md |
+| [base58-ripple](base58-ripple/) | MIT OR Apache-2.0 | candidate | `algos/encoding/base/base58-ripple` | SOURCE.md |
 | [base58check](base58check/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/base58check` | SOURCE.md |
 | [base64](base64/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/base64` | SOURCE.md |
-| [base64-bcrypt](base64-bcrypt/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/base64-bcrypt` | SOURCE.md |
-| [base64-binhex](base64-binhex/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/base64-binhex` | SOURCE.md |
-| [base64-crypt](base64-crypt/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/base64-crypt` | SOURCE.md |
-| [base64-imap-mutf7](base64-imap-mutf7/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/base64-imap-mutf7` | SOURCE.md |
-| [base64-mime](base64-mime/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/base64-mime` | SOURCE.md |
-| [base64-nopad](base64-nopad/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/base64-nopad` | SOURCE.md |
+| [base64-bcrypt](base64-bcrypt/) | MIT OR Apache-2.0 | candidate | `algos/encoding/base/base64-bcrypt` | SOURCE.md |
+| [base64-binhex](base64-binhex/) | MIT OR Apache-2.0 | candidate | `algos/encoding/base/base64-binhex` | SOURCE.md |
+| [base64-crypt](base64-crypt/) | MIT OR Apache-2.0 | candidate | `algos/encoding/base/base64-crypt` | SOURCE.md |
+| [base64-imap-mutf7](base64-imap-mutf7/) | MIT OR Apache-2.0 | candidate | `algos/encoding/base/base64-imap-mutf7` | SOURCE.md |
+| [base64-mime](base64-mime/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/base64-mime` | SOURCE.md |
+| [base64-nopad](base64-nopad/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/base64-nopad` | SOURCE.md |
 | [base64url](base64url/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/base64url` | SOURCE.md |
-| [base64url-nopad](base64url-nopad/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/base64url-nopad` | SOURCE.md |
-| [base85](base85/) | MPL-2.0-no-copyleft-exception | unverified | `algos/encoding/base/base85` | SOURCE.md |
-| [base91](base91/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/base91` | SOURCE.md |
-| [bash224](bash224/) | BSD-2-Clause | unverified | `algos/hash/bash224/bash224` | LICENSE, ORIGIN.md |
-| [bash256](bash256/) | NOASSERTION | unverified | `algos/hash/bash256/bash256` | LICENSE, ORIGIN.md |
-| [bash384](bash384/) | NOASSERTION | unverified | `algos/hash/bash384/bash384` | LICENSE, ORIGIN.md |
-| [bash512](bash512/) | NOASSERTION | unverified | `algos/hash/bash512/bash512` | LICENSE, ORIGIN.md |
-| [battcrypt-phc](battcrypt-phc/) | MIT | unverified | `algos/pwhash/battcrypt/battcrypt-phc` | LICENSE, ORIGIN.md |
-| [bblake256](bblake256/) | NOASSERTION | unverified | `algos/hash/bblake256/bblake256` | LICENSE, ORIGIN.md |
-| [bblake512](bblake512/) | NOASSERTION | unverified | `algos/hash/bblake512/bblake512` | LICENSE, ORIGIN.md |
+| [base64url-nopad](base64url-nopad/) | MIT OR Apache-2.0 | candidate | `algos/encoding/base/base64url-nopad` | SOURCE.md |
+| [base85](base85/) | MPL-2.0-no-copyleft-exception | standard | `algos/encoding/base/base85` | SOURCE.md |
+| [base91](base91/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/base91` | SOURCE.md |
+| [bash224](bash224/) | BSD-2-Clause | candidate | `algos/hash/bash224/bash224` | LICENSE, ORIGIN.md |
+| [bash256](bash256/) | NOASSERTION | standard | `algos/hash/bash256/bash256` | LICENSE, ORIGIN.md |
+| [bash384](bash384/) | NOASSERTION | standard | `algos/hash/bash384/bash384` | LICENSE, ORIGIN.md |
+| [bash512](bash512/) | NOASSERTION | standard | `algos/hash/bash512/bash512` | LICENSE, ORIGIN.md |
+| [battcrypt-phc](battcrypt-phc/) | MIT | research | `algos/pwhash/battcrypt/battcrypt-phc` | LICENSE, ORIGIN.md |
+| [bblake256](bblake256/) | NOASSERTION | research | `algos/hash/bblake256/bblake256` | LICENSE, ORIGIN.md |
+| [bblake512](bblake512/) | NOASSERTION | research | `algos/hash/bblake512/bblake512` | LICENSE, ORIGIN.md |
 | [bcrypt](bcrypt/) | MIT | legacy | `algos/pwhash/bcrypt/bcrypt` | SOURCE.md |
 | [bcrypt-2x](bcrypt-2x/) | NOASSERTION | broken | `algos/pwhash/bcrypt/bcrypt-2x` | LICENSE, ORIGIN.md |
-| [bcrypt-pbkdf](bcrypt-pbkdf/) | BSD-2-Clause | unverified | `algos/pwhash/bcrypt-pbkdf/bcrypt-pbkdf` | LICENSE, ORIGIN.md |
-| [beamsplitter](beamsplitter/) | NOASSERTION | unverified | `algos/hash/beamsplitter/beamsplitter` | LICENSE, ORIGIN.md |
-| [bebb4185](bebb4185/) | NOASSERTION | unverified | `algos/hash/bebb4185/bebb4185` | LICENSE, ORIGIN.md |
+| [bcrypt-pbkdf](bcrypt-pbkdf/) | BSD-2-Clause | research | `algos/pwhash/bcrypt-pbkdf/bcrypt-pbkdf` | LICENSE, ORIGIN.md |
+| [beamsplitter](beamsplitter/) | NOASSERTION | research | `algos/hash/beamsplitter/beamsplitter` | LICENSE, ORIGIN.md |
+| [bebb4185](bebb4185/) | NOASSERTION | research | `algos/hash/bebb4185/bebb4185` | LICENSE, ORIGIN.md |
 | [bech32](bech32/) | MIT | standard | `algos/encoding/bech32/bech32` | SOURCE.md |
 | [bech32m](bech32m/) | MIT | standard | `algos/encoding/bech32/bech32m` | SOURCE.md |
 | [belt](belt/) | MIT OR Apache-2.0 | standard | `algos/block/belt/belt` | SOURCE.md |
-| [belt-che](belt-che/) | Apache-2.0 | unverified | `algos/aead/belt/belt-che` | LICENSE, ORIGIN.md |
-| [belt-dwp](belt-dwp/) | Apache-2.0 | unverified | `algos/aead/belt/belt-dwp` | LICENSE, ORIGIN.md |
-| [belt-hash](belt-hash/) | MIT OR Apache-2.0 | unverified | `algos/hash/belt/belt-hash` | SOURCE.md |
-| [belt-hmac](belt-hmac/) | MIT OR Apache-2.0 | unverified | `algos/mac/belt/belt-hmac` | SOURCE.md |
+| [belt-che](belt-che/) | Apache-2.0 | standard | `algos/aead/belt/belt-che` | LICENSE, ORIGIN.md |
+| [belt-dwp](belt-dwp/) | Apache-2.0 | standard | `algos/aead/belt/belt-dwp` | LICENSE, ORIGIN.md |
+| [belt-hash](belt-hash/) | MIT OR Apache-2.0 | candidate | `algos/hash/belt/belt-hash` | SOURCE.md |
+| [belt-hmac](belt-hmac/) | MIT OR Apache-2.0 | standard | `algos/mac/belt/belt-hmac` | SOURCE.md |
 | [belt-kwp](belt-kwp/) | MIT OR Apache-2.0 | standard | `algos/mode/belt-kwp/belt-kwp` | SOURCE.md |
-| [belt-mac](belt-mac/) | MIT OR Apache-2.0 | unverified | `algos/mac/belt/belt-mac` | SOURCE.md |
-| [belt-pbkdf](belt-pbkdf/) | Apache-2.0 | unverified | `algos/pwhash/belt/belt-pbkdf` | LICENSE, ORIGIN.md |
-| [bign-keytransport](bign-keytransport/) | Apache-2.0 | unverified | `algos/pke/bign/bign-keytransport` | LICENSE, ORIGIN.md |
-| [bign-keytransport-192](bign-keytransport-192/) | Apache-2.0 | unverified | `algos/pke/bign/bign-keytransport-192` | LICENSE, ORIGIN.md |
-| [bign-keytransport-256](bign-keytransport-256/) | Apache-2.0 | unverified | `algos/pke/bign/bign-keytransport-256` | LICENSE, ORIGIN.md |
-| [bigquake1](bigquake1/) | NOASSERTION | unverified | `algos/kem/bigquake1/bigquake1` | LICENSE, ORIGIN.md |
-| [bigquake3](bigquake3/) | NOASSERTION | unverified | `algos/kem/bigquake3/bigquake3` | LICENSE, ORIGIN.md |
-| [bigquake5](bigquake5/) | NOASSERTION | unverified | `algos/kem/bigquake5/bigquake5` | LICENSE, ORIGIN.md |
-| [bike-l1](bike-l1/) | Apache-2.0 | unverified | `algos/kem/bike/bike-l1` | LICENSE, ORIGIN.md |
-| [bike-l3](bike-l3/) | Apache-2.0 | unverified | `algos/kem/bike/bike-l3` | LICENSE, ORIGIN.md |
-| [bike-l5](bike-l5/) | Apache-2.0 | unverified | `algos/kem/bike/bike-l5` | LICENSE, ORIGIN.md |
-| [bike1-l1-fo-r2](bike1-l1-fo-r2/) | BSD-3-Clause | unverified | `algos/kem/bike-r2/bike1-l1-fo-r2` | LICENSE, ORIGIN.md |
-| [bike1-l1-r2](bike1-l1-r2/) | Apache-2.0 AND OpenSSL | unverified | `algos/kem/bike-r2/bike1-l1-r2` | LICENSE, ORIGIN.md |
-| [bike1-l3-fo-r2](bike1-l3-fo-r2/) | BSD-3-Clause | unverified | `algos/kem/bike-r2/bike1-l3-fo-r2` | LICENSE, ORIGIN.md |
-| [bike2-l1-r2](bike2-l1-r2/) | Apache-2.0 AND OpenSSL | unverified | `algos/kem/bike-r2/bike2-l1-r2` | LICENSE, ORIGIN.md |
-| [bike3-l1-r2](bike3-l1-r2/) | Apache-2.0 AND OpenSSL | unverified | `algos/kem/bike-r2/bike3-l1-r2` | LICENSE, ORIGIN.md |
-| [biscuit-128f-r1](biscuit-128f-r1/) | NOASSERTION | unverified | `algos/sign/biscuit/biscuit-128f-r1` | LICENSE, ORIGIN.md |
-| [biscuit-128s-r1](biscuit-128s-r1/) | NOASSERTION | unverified | `algos/sign/biscuit/biscuit-128s-r1` | LICENSE, ORIGIN.md |
-| [biscuit-192f-r1](biscuit-192f-r1/) | NOASSERTION | unverified | `algos/sign/biscuit/biscuit-192f-r1` | LICENSE, ORIGIN.md |
-| [biscuit-192s-r1](biscuit-192s-r1/) | NOASSERTION | unverified | `algos/sign/biscuit/biscuit-192s-r1` | LICENSE, ORIGIN.md |
-| [biscuit-256f-r1](biscuit-256f-r1/) | NOASSERTION | unverified | `algos/sign/biscuit/biscuit-256f-r1` | LICENSE, ORIGIN.md |
-| [biscuit-256s-r1](biscuit-256s-r1/) | NOASSERTION | unverified | `algos/sign/biscuit/biscuit-256s-r1` | LICENSE, ORIGIN.md |
-| [blake-224-sha3r1](blake-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/blake-sha3r1/blake-224-sha3r1` | LICENSE, ORIGIN.md |
-| [blake-224-sha3r2](blake-224-sha3r2/) | NOASSERTION | unverified | `algos/hash/blake-sha3r2/blake-224-sha3r2` | LICENSE, ORIGIN.md |
-| [blake-224-sha3r3](blake-224-sha3r3/) | NOASSERTION | unverified | `algos/hash/blake-sha3r3/blake-224-sha3r3` | LICENSE, ORIGIN.md |
-| [blake-256-sha3r1](blake-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/blake-sha3r1/blake-256-sha3r1` | LICENSE, ORIGIN.md |
-| [blake-256-sha3r2](blake-256-sha3r2/) | NOASSERTION | unverified | `algos/hash/blake-sha3r2/blake-256-sha3r2` | LICENSE, ORIGIN.md |
-| [blake-256-sha3r3](blake-256-sha3r3/) | NOASSERTION | unverified | `algos/hash/blake-sha3r3/blake-256-sha3r3` | LICENSE, ORIGIN.md |
-| [blake-384-sha3r1](blake-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/blake-sha3r1/blake-384-sha3r1` | LICENSE, ORIGIN.md |
-| [blake-384-sha3r3](blake-384-sha3r3/) | NOASSERTION | unverified | `algos/hash/blake-sha3r3/blake-384-sha3r3` | LICENSE, ORIGIN.md |
-| [blake-512](blake-512/) | NOASSERTION | unverified | `algos/hash/blake-512/blake-512` | LICENSE, ORIGIN.md |
-| [blake-512-sha3r1](blake-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/blake-sha3r1/blake-512-sha3r1` | LICENSE, ORIGIN.md |
-| [blake-512-sha3r3](blake-512-sha3r3/) | NOASSERTION | unverified | `algos/hash/blake-sha3r3/blake-512-sha3r3` | LICENSE, ORIGIN.md |
-| [blake256](blake256/) | NOASSERTION | unverified | `algos/hash/blake256/blake256` | LICENSE, ORIGIN.md |
+| [belt-mac](belt-mac/) | MIT OR Apache-2.0 | standard | `algos/mac/belt/belt-mac` | SOURCE.md |
+| [belt-pbkdf](belt-pbkdf/) | Apache-2.0 | candidate | `algos/pwhash/belt/belt-pbkdf` | LICENSE, ORIGIN.md |
+| [bign-keytransport](bign-keytransport/) | Apache-2.0 | candidate | `algos/pke/bign/bign-keytransport` | LICENSE, ORIGIN.md |
+| [bign-keytransport-192](bign-keytransport-192/) | Apache-2.0 | candidate | `algos/pke/bign/bign-keytransport-192` | LICENSE, ORIGIN.md |
+| [bign-keytransport-256](bign-keytransport-256/) | Apache-2.0 | candidate | `algos/pke/bign/bign-keytransport-256` | LICENSE, ORIGIN.md |
+| [bigquake1](bigquake1/) | NOASSERTION | research | `algos/kem/bigquake1/bigquake1` | LICENSE, ORIGIN.md |
+| [bigquake3](bigquake3/) | NOASSERTION | research | `algos/kem/bigquake3/bigquake3` | LICENSE, ORIGIN.md |
+| [bigquake5](bigquake5/) | NOASSERTION | research | `algos/kem/bigquake5/bigquake5` | LICENSE, ORIGIN.md |
+| [bike-l1](bike-l1/) | Apache-2.0 | research | `algos/kem/bike/bike-l1` | LICENSE, ORIGIN.md |
+| [bike-l3](bike-l3/) | Apache-2.0 | research | `algos/kem/bike/bike-l3` | LICENSE, ORIGIN.md |
+| [bike-l5](bike-l5/) | Apache-2.0 | research | `algos/kem/bike/bike-l5` | LICENSE, ORIGIN.md |
+| [bike1-l1-fo-r2](bike1-l1-fo-r2/) | BSD-3-Clause | research | `algos/kem/bike-r2/bike1-l1-fo-r2` | LICENSE, ORIGIN.md |
+| [bike1-l1-r2](bike1-l1-r2/) | Apache-2.0 AND OpenSSL | research | `algos/kem/bike-r2/bike1-l1-r2` | LICENSE, ORIGIN.md |
+| [bike1-l3-fo-r2](bike1-l3-fo-r2/) | BSD-3-Clause | research | `algos/kem/bike-r2/bike1-l3-fo-r2` | LICENSE, ORIGIN.md |
+| [bike2-l1-r2](bike2-l1-r2/) | Apache-2.0 AND OpenSSL | research | `algos/kem/bike-r2/bike2-l1-r2` | LICENSE, ORIGIN.md |
+| [bike3-l1-r2](bike3-l1-r2/) | Apache-2.0 AND OpenSSL | research | `algos/kem/bike-r2/bike3-l1-r2` | LICENSE, ORIGIN.md |
+| [biscuit-128f-r1](biscuit-128f-r1/) | NOASSERTION | research | `algos/sign/biscuit/biscuit-128f-r1` | LICENSE, ORIGIN.md |
+| [biscuit-128s-r1](biscuit-128s-r1/) | NOASSERTION | research | `algos/sign/biscuit/biscuit-128s-r1` | LICENSE, ORIGIN.md |
+| [biscuit-192f-r1](biscuit-192f-r1/) | NOASSERTION | research | `algos/sign/biscuit/biscuit-192f-r1` | LICENSE, ORIGIN.md |
+| [biscuit-192s-r1](biscuit-192s-r1/) | NOASSERTION | research | `algos/sign/biscuit/biscuit-192s-r1` | LICENSE, ORIGIN.md |
+| [biscuit-256f-r1](biscuit-256f-r1/) | NOASSERTION | research | `algos/sign/biscuit/biscuit-256f-r1` | LICENSE, ORIGIN.md |
+| [biscuit-256s-r1](biscuit-256s-r1/) | NOASSERTION | research | `algos/sign/biscuit/biscuit-256s-r1` | LICENSE, ORIGIN.md |
+| [blake-224-sha3r1](blake-224-sha3r1/) | NOASSERTION | research | `algos/hash/blake-sha3r1/blake-224-sha3r1` | LICENSE, ORIGIN.md |
+| [blake-224-sha3r2](blake-224-sha3r2/) | NOASSERTION | research | `algos/hash/blake-sha3r2/blake-224-sha3r2` | LICENSE, ORIGIN.md |
+| [blake-224-sha3r3](blake-224-sha3r3/) | NOASSERTION | research | `algos/hash/blake-sha3r3/blake-224-sha3r3` | LICENSE, ORIGIN.md |
+| [blake-256-sha3r1](blake-256-sha3r1/) | NOASSERTION | research | `algos/hash/blake-sha3r1/blake-256-sha3r1` | LICENSE, ORIGIN.md |
+| [blake-256-sha3r2](blake-256-sha3r2/) | NOASSERTION | research | `algos/hash/blake-sha3r2/blake-256-sha3r2` | LICENSE, ORIGIN.md |
+| [blake-256-sha3r3](blake-256-sha3r3/) | NOASSERTION | research | `algos/hash/blake-sha3r3/blake-256-sha3r3` | LICENSE, ORIGIN.md |
+| [blake-384-sha3r1](blake-384-sha3r1/) | NOASSERTION | research | `algos/hash/blake-sha3r1/blake-384-sha3r1` | LICENSE, ORIGIN.md |
+| [blake-384-sha3r3](blake-384-sha3r3/) | NOASSERTION | research | `algos/hash/blake-sha3r3/blake-384-sha3r3` | LICENSE, ORIGIN.md |
+| [blake-512](blake-512/) | NOASSERTION | research | `algos/hash/blake-512/blake-512` | LICENSE, ORIGIN.md |
+| [blake-512-sha3r1](blake-512-sha3r1/) | NOASSERTION | research | `algos/hash/blake-sha3r1/blake-512-sha3r1` | LICENSE, ORIGIN.md |
+| [blake-512-sha3r3](blake-512-sha3r3/) | NOASSERTION | research | `algos/hash/blake-sha3r3/blake-512-sha3r3` | LICENSE, ORIGIN.md |
+| [blake256](blake256/) | NOASSERTION | research | `algos/hash/blake256/blake256` | LICENSE, ORIGIN.md |
 | [blake2b-512](blake2b-512/) | CC0-1.0 OR OpenSSL OR Apache-2.0 | standard | `algos/hash/blake2/blake2b-512` | COPYING |
 | [blake2b-mac](blake2b-mac/) | MIT OR Apache-2.0 | standard | `algos/mac/blake2/blake2b-mac` | SOURCE.md |
 | [blake2bp](blake2bp/) | MIT | standard | `algos/hash/blake2/blake2bp` | SOURCE.md |
 | [blake2s](blake2s/) | MIT OR Apache-2.0 | standard | `algos/hash/blake2/blake2s` | SOURCE.md |
 | [blake2s-mac](blake2s-mac/) | MIT OR Apache-2.0 | standard | `algos/mac/blake2/blake2s-mac` | SOURCE.md |
 | [blake2sp](blake2sp/) | MIT | standard | `algos/hash/blake2/blake2sp` | SOURCE.md |
-| [blake2xb](blake2xb/) | CC0-1.0 OR OpenSSL OR Apache-2.0 | unverified | `algos/xof/blake2x/blake2xb` | LICENSE, ORIGIN.md |
-| [blake2xs](blake2xs/) | CC0-1.0 OR OpenSSL OR Apache-2.0 | unverified | `algos/xof/blake2x/blake2xs` | LICENSE, ORIGIN.md |
+| [blake2xb](blake2xb/) | CC0-1.0 OR OpenSSL OR Apache-2.0 | research | `algos/xof/blake2x/blake2xb` | LICENSE, ORIGIN.md |
+| [blake2xs](blake2xs/) | CC0-1.0 OR OpenSSL OR Apache-2.0 | research | `algos/xof/blake2x/blake2xs` | LICENSE, ORIGIN.md |
 | [blake3](blake3/) | CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception | standard | `algos/hash/blake3/blake3` | SOURCE.md |
 | [blake3-mac](blake3-mac/) | CC0-1.0 OR Apache-2.0 | standard | `algos/mac/blake3/blake3-mac` | SOURCE.md |
-| [blake32](blake32/) | NOASSERTION | unverified | `algos/hash/blake32/blake32` | LICENSE, ORIGIN.md |
-| [blake64](blake64/) | NOASSERTION | unverified | `algos/hash/blake64/blake64` | LICENSE, ORIGIN.md |
-| [bleep64](bleep64/) | NOASSERTION | unverified | `algos/aead/bleep64/bleep64` | LICENSE, ORIGIN.md |
-| [blender-224-sha3r1](blender-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/blender-sha3r1/blender-224-sha3r1` | LICENSE, ORIGIN.md |
-| [blender-256-sha3r1](blender-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/blender-sha3r1/blender-256-sha3r1` | LICENSE, ORIGIN.md |
-| [blender-384-sha3r1](blender-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/blender-sha3r1/blender-384-sha3r1` | LICENSE, ORIGIN.md |
-| [blender-512-sha3r1](blender-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/blender-sha3r1/blender-512-sha3r1` | LICENSE, ORIGIN.md |
+| [blake32](blake32/) | NOASSERTION | research | `algos/hash/blake32/blake32` | LICENSE, ORIGIN.md |
+| [blake64](blake64/) | NOASSERTION | research | `algos/hash/blake64/blake64` | LICENSE, ORIGIN.md |
+| [bleep64](bleep64/) | NOASSERTION | research | `algos/aead/bleep64/bleep64` | LICENSE, ORIGIN.md |
+| [blender-224-sha3r1](blender-224-sha3r1/) | NOASSERTION | research | `algos/hash/blender-sha3r1/blender-224-sha3r1` | LICENSE, ORIGIN.md |
+| [blender-256-sha3r1](blender-256-sha3r1/) | NOASSERTION | research | `algos/hash/blender-sha3r1/blender-256-sha3r1` | LICENSE, ORIGIN.md |
+| [blender-384-sha3r1](blender-384-sha3r1/) | NOASSERTION | research | `algos/hash/blender-sha3r1/blender-384-sha3r1` | LICENSE, ORIGIN.md |
+| [blender-512-sha3r1](blender-512-sha3r1/) | NOASSERTION | research | `algos/hash/blender-sha3r1/blender-512-sha3r1` | LICENSE, ORIGIN.md |
 | [block-tea](block-tea/) | NOASSERTION | broken | `algos/block/block-tea/block-tea` | LICENSE, ORIGIN.md |
 | [blowfish](blowfish/) | MIT OR Apache-2.0 | legacy | `algos/block/blowfish/blowfish` | SOURCE.md |
-| [bls12381-sig](bls12381-sig/) | Apache-2.0 | unverified | `algos/sign/bls/bls12381-sig` | LICENSE, ORIGIN.md |
-| [bluegemss128v2](bluegemss128v2/) | NOASSERTION | unverified | `algos/sign/bluegemss128/bluegemss128v2` | LICENSE, ORIGIN.md |
-| [bluegemss192v2](bluegemss192v2/) | NOASSERTION | unverified | `algos/sign/bluegemss192/bluegemss192v2` | LICENSE, ORIGIN.md |
-| [bluegemss256v2](bluegemss256v2/) | NOASSERTION | unverified | `algos/sign/bluegemss256/bluegemss256v2` | LICENSE, ORIGIN.md |
-| [bluemidnightwish-224-sha3r1](bluemidnightwish-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/bluemidnightwish-sha3r1/bluemidnightwish-224-sha3r1` | LICENSE, ORIGIN.md |
-| [bluemidnightwish-224-sha3r2](bluemidnightwish-224-sha3r2/) | NOASSERTION | unverified | `algos/hash/bluemidnightwish-sha3r2/bluemidnightwish-224-sha3r2` | LICENSE, ORIGIN.md |
-| [bluemidnightwish-256-sha3r1](bluemidnightwish-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/bluemidnightwish-sha3r1/bluemidnightwish-256-sha3r1` | LICENSE, ORIGIN.md |
-| [bluemidnightwish-256-sha3r2](bluemidnightwish-256-sha3r2/) | NOASSERTION | unverified | `algos/hash/bluemidnightwish-sha3r2/bluemidnightwish-256-sha3r2` | LICENSE, ORIGIN.md |
-| [bluemidnightwish-384-sha3r1](bluemidnightwish-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/bluemidnightwish-sha3r1/bluemidnightwish-384-sha3r1` | LICENSE, ORIGIN.md |
-| [bluemidnightwish-384-sha3r2](bluemidnightwish-384-sha3r2/) | NOASSERTION | unverified | `algos/hash/bluemidnightwish-sha3r2/bluemidnightwish-384-sha3r2` | LICENSE, ORIGIN.md |
-| [bluemidnightwish-512-sha3r1](bluemidnightwish-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/bluemidnightwish-sha3r1/bluemidnightwish-512-sha3r1` | LICENSE, ORIGIN.md |
-| [bluemidnightwish-512-sha3r2](bluemidnightwish-512-sha3r2/) | NOASSERTION | unverified | `algos/hash/bluemidnightwish-sha3r2/bluemidnightwish-512-sha3r2` | LICENSE, ORIGIN.md |
+| [bls12381-sig](bls12381-sig/) | Apache-2.0 | research | `algos/sign/bls/bls12381-sig` | LICENSE, ORIGIN.md |
+| [bluegemss128v2](bluegemss128v2/) | NOASSERTION | broken | `algos/sign/bluegemss128/bluegemss128v2` | LICENSE, ORIGIN.md |
+| [bluegemss192v2](bluegemss192v2/) | NOASSERTION | broken | `algos/sign/bluegemss192/bluegemss192v2` | LICENSE, ORIGIN.md |
+| [bluegemss256v2](bluegemss256v2/) | NOASSERTION | broken | `algos/sign/bluegemss256/bluegemss256v2` | LICENSE, ORIGIN.md |
+| [bluemidnightwish-224-sha3r1](bluemidnightwish-224-sha3r1/) | NOASSERTION | research | `algos/hash/bluemidnightwish-sha3r1/bluemidnightwish-224-sha3r1` | LICENSE, ORIGIN.md |
+| [bluemidnightwish-224-sha3r2](bluemidnightwish-224-sha3r2/) | NOASSERTION | research | `algos/hash/bluemidnightwish-sha3r2/bluemidnightwish-224-sha3r2` | LICENSE, ORIGIN.md |
+| [bluemidnightwish-256-sha3r1](bluemidnightwish-256-sha3r1/) | NOASSERTION | research | `algos/hash/bluemidnightwish-sha3r1/bluemidnightwish-256-sha3r1` | LICENSE, ORIGIN.md |
+| [bluemidnightwish-256-sha3r2](bluemidnightwish-256-sha3r2/) | NOASSERTION | research | `algos/hash/bluemidnightwish-sha3r2/bluemidnightwish-256-sha3r2` | LICENSE, ORIGIN.md |
+| [bluemidnightwish-384-sha3r1](bluemidnightwish-384-sha3r1/) | NOASSERTION | research | `algos/hash/bluemidnightwish-sha3r1/bluemidnightwish-384-sha3r1` | LICENSE, ORIGIN.md |
+| [bluemidnightwish-384-sha3r2](bluemidnightwish-384-sha3r2/) | NOASSERTION | research | `algos/hash/bluemidnightwish-sha3r2/bluemidnightwish-384-sha3r2` | LICENSE, ORIGIN.md |
+| [bluemidnightwish-512-sha3r1](bluemidnightwish-512-sha3r1/) | NOASSERTION | research | `algos/hash/bluemidnightwish-sha3r1/bluemidnightwish-512-sha3r1` | LICENSE, ORIGIN.md |
+| [bluemidnightwish-512-sha3r2](bluemidnightwish-512-sha3r2/) | NOASSERTION | research | `algos/hash/bluemidnightwish-sha3r2/bluemidnightwish-512-sha3r2` | LICENSE, ORIGIN.md |
 | [bmw](bmw/) | MIT | research | `algos/hash/bmw/bmw` | LICENSE |
-| [bmw256](bmw256/) | NOASSERTION | unverified | `algos/hash/bmw256/bmw256` | LICENSE, ORIGIN.md |
-| [bmw512](bmw512/) | NOASSERTION | unverified | `algos/hash/bmw512/bmw512` | LICENSE, ORIGIN.md |
-| [boole-224-sha3r1](boole-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/boole-sha3r1/boole-224-sha3r1` | LICENSE, ORIGIN.md |
-| [boole-256-sha3r1](boole-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/boole-sha3r1/boole-256-sha3r1` | LICENSE, ORIGIN.md |
-| [boole-384-sha3r1](boole-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/boole-sha3r1/boole-384-sha3r1` | LICENSE, ORIGIN.md |
-| [boole-512-sha3r1](boole-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/boole-sha3r1/boole-512-sha3r1` | LICENSE, ORIGIN.md |
-| [box-curve25519xsalsa20poly1305](box-curve25519xsalsa20poly1305/) | ISC | unverified | `algos/aead/sodium/box-curve25519xsalsa20poly1305` | LICENSE, ORIGIN.md |
-| [brng-ctr](brng-ctr/) | Apache-2.0 | unverified | `algos/drbg/brng/brng-ctr` | LICENSE, ORIGIN.md |
-| [brng-hmac](brng-hmac/) | Apache-2.0 | unverified | `algos/drbg/brng/brng-hmac` | LICENSE, ORIGIN.md |
-| [bsd-sum](bsd-sum/) | GPL-3.0-or-later | unverified | `algos/checksum/sum/bsd-sum` | LICENSE, ORIGIN.md |
+| [bmw256](bmw256/) | NOASSERTION | research | `algos/hash/bmw256/bmw256` | LICENSE, ORIGIN.md |
+| [bmw512](bmw512/) | NOASSERTION | research | `algos/hash/bmw512/bmw512` | LICENSE, ORIGIN.md |
+| [boole-224-sha3r1](boole-224-sha3r1/) | NOASSERTION | research | `algos/hash/boole-sha3r1/boole-224-sha3r1` | LICENSE, ORIGIN.md |
+| [boole-256-sha3r1](boole-256-sha3r1/) | NOASSERTION | research | `algos/hash/boole-sha3r1/boole-256-sha3r1` | LICENSE, ORIGIN.md |
+| [boole-384-sha3r1](boole-384-sha3r1/) | NOASSERTION | research | `algos/hash/boole-sha3r1/boole-384-sha3r1` | LICENSE, ORIGIN.md |
+| [boole-512-sha3r1](boole-512-sha3r1/) | NOASSERTION | research | `algos/hash/boole-sha3r1/boole-512-sha3r1` | LICENSE, ORIGIN.md |
+| [box-curve25519xsalsa20poly1305](box-curve25519xsalsa20poly1305/) | ISC | research | `algos/aead/sodium/box-curve25519xsalsa20poly1305` | LICENSE, ORIGIN.md |
+| [brng-ctr](brng-ctr/) | Apache-2.0 | candidate | `algos/drbg/brng/brng-ctr` | LICENSE, ORIGIN.md |
+| [brng-hmac](brng-hmac/) | Apache-2.0 | candidate | `algos/drbg/brng/brng-hmac` | LICENSE, ORIGIN.md |
+| [bsd-sum](bsd-sum/) | GPL-3.0-or-later | candidate | `algos/checksum/sum/bsd-sum` | LICENSE, ORIGIN.md |
 | [bsdicrypt](bsdicrypt/) | MIT | broken | `algos/pwhash/crypt/bsdicrypt` | SOURCE.md |
-| [bulletproofs-range](bulletproofs-range/) | MIT | unverified | `algos/zk/bulletproofs/bulletproofs-range` | SOURCE.md |
-| [calico](calico/) | NOASSERTION | unverified | `algos/aead/calico/calico` | LICENSE, ORIGIN.md |
+| [bulletproofs-range](bulletproofs-range/) | MIT | research | `algos/zk/bulletproofs/bulletproofs-range` | SOURCE.md |
+| [calico](calico/) | NOASSERTION | research | `algos/aead/calico/calico` | LICENSE, ORIGIN.md |
 | [camellia-128](camellia-128/) | MIT OR Apache-2.0 | standard | `algos/block/camellia/camellia-128` | SOURCE.md |
 | [camellia-128-ctr](camellia-128-ctr/) | MIT OR Apache-2.0 | standard | `algos/stream/camellia-ctr/camellia-128-ctr` | SOURCE.md |
-| [camellia-128-gcm](camellia-128-gcm/) | MIT OR Apache-2.0 | unverified | `algos/aead/camellia-gcm/camellia-128-gcm` | SOURCE.md |
+| [camellia-128-gcm](camellia-128-gcm/) | MIT OR Apache-2.0 | candidate | `algos/aead/camellia-gcm/camellia-128-gcm` | SOURCE.md |
 | [camellia-192](camellia-192/) | MIT OR Apache-2.0 | standard | `algos/block/camellia/camellia-192` | SOURCE.md |
 | [camellia-192-ctr](camellia-192-ctr/) | MIT OR Apache-2.0 | standard | `algos/stream/camellia-ctr/camellia-192-ctr` | SOURCE.md |
 | [camellia-256](camellia-256/) | MIT OR Apache-2.0 | standard | `algos/block/camellia/camellia-256` | SOURCE.md |
@@ -372,25 +372,25 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [camellia-ccm](camellia-ccm/) | Apache-2.0 OR MIT | standard | `algos/aead/camellia-ccm/camellia-ccm` | SOURCE.md |
 | [cast5](cast5/) | MIT OR Apache-2.0 | legacy | `algos/block/cast/cast5` | SOURCE.md |
 | [cast6](cast6/) | MIT OR Apache-2.0 | legacy | `algos/block/cast/cast6` | SOURCE.md |
-| [catena-butterfly-phc](catena-butterfly-phc/) | MIT | unverified | `algos/pwhash/catena/catena-butterfly-phc` | LICENSE, ORIGIN.md |
-| [catena-dragonfly-phc](catena-dragonfly-phc/) | MIT | unverified | `algos/pwhash/catena/catena-dragonfly-phc` | LICENSE, ORIGIN.md |
-| [catfish](catfish/) | NOASSERTION | unverified | `algos/pwhash/catfish/catfish` | LICENSE, ORIGIN.md |
-| [cba1](cba1/) | NOASSERTION | unverified | `algos/aead/cba/cba1` | LICENSE, ORIGIN.md |
-| [cba10](cba10/) | NOASSERTION | unverified | `algos/aead/cba/cba10` | LICENSE, ORIGIN.md |
-| [cba2](cba2/) | NOASSERTION | unverified | `algos/aead/cba/cba2` | LICENSE, ORIGIN.md |
-| [cba3](cba3/) | NOASSERTION | unverified | `algos/aead/cba/cba3` | LICENSE, ORIGIN.md |
-| [cba4](cba4/) | NOASSERTION | unverified | `algos/aead/cba/cba4` | LICENSE, ORIGIN.md |
-| [cba5](cba5/) | NOASSERTION | unverified | `algos/aead/cba/cba5` | LICENSE, ORIGIN.md |
-| [cba6](cba6/) | NOASSERTION | unverified | `algos/aead/cba/cba6` | LICENSE, ORIGIN.md |
-| [cba7](cba7/) | NOASSERTION | unverified | `algos/aead/cba/cba7` | LICENSE, ORIGIN.md |
-| [cba8](cba8/) | NOASSERTION | unverified | `algos/aead/cba/cba8` | LICENSE, ORIGIN.md |
-| [cba9](cba9/) | NOASSERTION | unverified | `algos/aead/cba/cba9` | LICENSE, ORIGIN.md |
+| [catena-butterfly-phc](catena-butterfly-phc/) | MIT | research | `algos/pwhash/catena/catena-butterfly-phc` | LICENSE, ORIGIN.md |
+| [catena-dragonfly-phc](catena-dragonfly-phc/) | MIT | research | `algos/pwhash/catena/catena-dragonfly-phc` | LICENSE, ORIGIN.md |
+| [catfish](catfish/) | NOASSERTION | research | `algos/pwhash/catfish/catfish` | LICENSE, ORIGIN.md |
+| [cba1](cba1/) | NOASSERTION | research | `algos/aead/cba/cba1` | LICENSE, ORIGIN.md |
+| [cba10](cba10/) | NOASSERTION | research | `algos/aead/cba/cba10` | LICENSE, ORIGIN.md |
+| [cba2](cba2/) | NOASSERTION | research | `algos/aead/cba/cba2` | LICENSE, ORIGIN.md |
+| [cba3](cba3/) | NOASSERTION | research | `algos/aead/cba/cba3` | LICENSE, ORIGIN.md |
+| [cba4](cba4/) | NOASSERTION | research | `algos/aead/cba/cba4` | LICENSE, ORIGIN.md |
+| [cba5](cba5/) | NOASSERTION | research | `algos/aead/cba/cba5` | LICENSE, ORIGIN.md |
+| [cba6](cba6/) | NOASSERTION | research | `algos/aead/cba/cba6` | LICENSE, ORIGIN.md |
+| [cba7](cba7/) | NOASSERTION | research | `algos/aead/cba/cba7` | LICENSE, ORIGIN.md |
+| [cba8](cba8/) | NOASSERTION | research | `algos/aead/cba/cba8` | LICENSE, ORIGIN.md |
+| [cba9](cba9/) | NOASSERTION | research | `algos/aead/cba/cba9` | LICENSE, ORIGIN.md |
 | [cbc-mac](cbc-mac/) | MIT OR Apache-2.0 | legacy | `algos/mac/cbc-mac/cbc-mac` | SOURCE.md |
-| [centrifuge-phc](centrifuge-phc/) | NOASSERTION | unverified | `algos/pwhash/centrifuge/centrifuge-phc` | LICENSE, ORIGIN.md |
-| [cfpkm128-r1](cfpkm128-r1/) | NOASSERTION | unverified | `algos/kem/cfpkm/cfpkm128-r1` | LICENSE, ORIGIN.md |
-| [cfpkm182-r1](cfpkm182-r1/) | NOASSERTION | unverified | `algos/kem/cfpkm/cfpkm182-r1` | LICENSE, ORIGIN.md |
+| [centrifuge-phc](centrifuge-phc/) | NOASSERTION | research | `algos/pwhash/centrifuge/centrifuge-phc` | LICENSE, ORIGIN.md |
+| [cfpkm128-r1](cfpkm128-r1/) | NOASSERTION | broken | `algos/kem/cfpkm/cfpkm128-r1` | LICENSE, ORIGIN.md |
+| [cfpkm182-r1](cfpkm182-r1/) | NOASSERTION | broken | `algos/kem/cfpkm/cfpkm182-r1` | LICENSE, ORIGIN.md |
 | [chacha12](chacha12/) | MIT OR Apache-2.0 | standard | `algos/stream/chacha/chacha12` | SOURCE.md |
-| [chacha12-djb](chacha12-djb/) | NOASSERTION | unverified | `algos/stream/chacha/chacha12-djb` | LICENSE, ORIGIN.md |
+| [chacha12-djb](chacha12-djb/) | NOASSERTION | research | `algos/stream/chacha/chacha12-djb` | LICENSE, ORIGIN.md |
 | [chacha20](chacha20/) | MIT OR Apache-2.0 | standard | `algos/stream/chacha/chacha20` | SOURCE.md |
 | [chacha20-djb](chacha20-djb/) | MIT OR Apache-2.0 | legacy | `algos/stream/chacha/chacha20-djb` | SOURCE.md |
 | [chacha20-ossl](chacha20-ossl/) | Apache-2.0 | standard | `algos/stream/chacha/chacha20-ossl` | LICENSE.txt |
@@ -398,357 +398,357 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [chacha20-poly1305-ossl](chacha20-poly1305-ossl/) | Apache-2.0 | standard | `algos/aead/chacha/chacha20-poly1305-ossl` | LICENSE.txt |
 | [chacha20-poly1305-ring](chacha20-poly1305-ring/) | Apache-2.0 AND ISC | standard | `algos/aead/chacha/chacha20-poly1305-ring` | SOURCE.md |
 | [chacha8](chacha8/) | MIT OR Apache-2.0 | research | `algos/stream/chacha/chacha8` | SOURCE.md |
-| [chacha8-djb](chacha8-djb/) | NOASSERTION | unverified | `algos/stream/chacha/chacha8-djb` | LICENSE, ORIGIN.md |
-| [cham-128](cham-128/) | BSL-1.0 | unverified | `algos/block/cham/cham-128` | LICENSE, ORIGIN.md |
-| [cham-64](cham-64/) | BSL-1.0 | unverified | `algos/block/cham/cham-64` | LICENSE, ORIGIN.md |
+| [chacha8-djb](chacha8-djb/) | NOASSERTION | research | `algos/stream/chacha/chacha8-djb` | LICENSE, ORIGIN.md |
+| [cham-128](cham-128/) | BSL-1.0 | research | `algos/block/cham/cham-128` | LICENSE, ORIGIN.md |
+| [cham-64](cham-64/) | BSL-1.0 | research | `algos/block/cham/cham-64` | LICENSE, ORIGIN.md |
 | [chaskey](chaskey/) | CC0-1.0 | standard | `algos/mac/chaskey/chaskey` | LICENSE, ORIGIN.md |
-| [cheetah-224-sha3r1](cheetah-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/cheetah-sha3r1/cheetah-224-sha3r1` | LICENSE, ORIGIN.md |
-| [cheetah-256-sha3r1](cheetah-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/cheetah-sha3r1/cheetah-256-sha3r1` | LICENSE, ORIGIN.md |
-| [cheetah-384-sha3r1](cheetah-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/cheetah-sha3r1/cheetah-384-sha3r1` | LICENSE, ORIGIN.md |
-| [cheetah-512-sha3r1](cheetah-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/cheetah-sha3r1/cheetah-512-sha3r1` | LICENSE, ORIGIN.md |
-| [chi-224-sha3r1](chi-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/chi-sha3r1/chi-224-sha3r1` | LICENSE, ORIGIN.md |
-| [chi-256-sha3r1](chi-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/chi-sha3r1/chi-256-sha3r1` | LICENSE, ORIGIN.md |
-| [chi-384-sha3r1](chi-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/chi-sha3r1/chi-384-sha3r1` | LICENSE, ORIGIN.md |
-| [chi-512-sha3r1](chi-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/chi-sha3r1/chi-512-sha3r1` | LICENSE, ORIGIN.md |
-| [cilipadi128v1extrahot](cilipadi128v1extrahot/) | NOASSERTION | unverified | `algos/aead/cilipadi128v1extrahot/cilipadi128v1extrahot` | LICENSE, ORIGIN.md |
-| [cilipadi128v1hot](cilipadi128v1hot/) | NOASSERTION | unverified | `algos/aead/cilipadi128v1hot/cilipadi128v1hot` | LICENSE, ORIGIN.md |
-| [cilipadi128v1medium](cilipadi128v1medium/) | NOASSERTION | unverified | `algos/aead/cilipadi128v1medium/cilipadi128v1medium` | LICENSE, ORIGIN.md |
-| [cilipadi128v1mild](cilipadi128v1mild/) | NOASSERTION | unverified | `algos/aead/cilipadi128v1mild/cilipadi128v1mild` | LICENSE, ORIGIN.md |
-| [cityhash](cityhash/) | MIT OR Apache-2.0 | unverified | `algos/checksum/cityhash/cityhash` | SOURCE.md |
-| [clae128v1](clae128v1/) | NOASSERTION | unverified | `algos/aead/clae128/clae128v1` | LICENSE, ORIGIN.md |
+| [cheetah-224-sha3r1](cheetah-224-sha3r1/) | NOASSERTION | research | `algos/hash/cheetah-sha3r1/cheetah-224-sha3r1` | LICENSE, ORIGIN.md |
+| [cheetah-256-sha3r1](cheetah-256-sha3r1/) | NOASSERTION | research | `algos/hash/cheetah-sha3r1/cheetah-256-sha3r1` | LICENSE, ORIGIN.md |
+| [cheetah-384-sha3r1](cheetah-384-sha3r1/) | NOASSERTION | research | `algos/hash/cheetah-sha3r1/cheetah-384-sha3r1` | LICENSE, ORIGIN.md |
+| [cheetah-512-sha3r1](cheetah-512-sha3r1/) | NOASSERTION | research | `algos/hash/cheetah-sha3r1/cheetah-512-sha3r1` | LICENSE, ORIGIN.md |
+| [chi-224-sha3r1](chi-224-sha3r1/) | NOASSERTION | research | `algos/hash/chi-sha3r1/chi-224-sha3r1` | LICENSE, ORIGIN.md |
+| [chi-256-sha3r1](chi-256-sha3r1/) | NOASSERTION | research | `algos/hash/chi-sha3r1/chi-256-sha3r1` | LICENSE, ORIGIN.md |
+| [chi-384-sha3r1](chi-384-sha3r1/) | NOASSERTION | research | `algos/hash/chi-sha3r1/chi-384-sha3r1` | LICENSE, ORIGIN.md |
+| [chi-512-sha3r1](chi-512-sha3r1/) | NOASSERTION | research | `algos/hash/chi-sha3r1/chi-512-sha3r1` | LICENSE, ORIGIN.md |
+| [cilipadi128v1extrahot](cilipadi128v1extrahot/) | NOASSERTION | research | `algos/aead/cilipadi128v1extrahot/cilipadi128v1extrahot` | LICENSE, ORIGIN.md |
+| [cilipadi128v1hot](cilipadi128v1hot/) | NOASSERTION | research | `algos/aead/cilipadi128v1hot/cilipadi128v1hot` | LICENSE, ORIGIN.md |
+| [cilipadi128v1medium](cilipadi128v1medium/) | NOASSERTION | research | `algos/aead/cilipadi128v1medium/cilipadi128v1medium` | LICENSE, ORIGIN.md |
+| [cilipadi128v1mild](cilipadi128v1mild/) | NOASSERTION | research | `algos/aead/cilipadi128v1mild/cilipadi128v1mild` | LICENSE, ORIGIN.md |
+| [cityhash](cityhash/) | MIT OR Apache-2.0 | candidate | `algos/checksum/cityhash/cityhash` | SOURCE.md |
+| [clae128v1](clae128v1/) | NOASSERTION | research | `algos/aead/clae128/clae128v1` | LICENSE, ORIGIN.md |
 | [claus](claus/) | BSL-1.0 | legacy | `algos/kex/claus/claus` | LICENSE, ORIGIN.md |
-| [clefia-128](clefia-128/) | NOASSERTION | unverified | `algos/block/clefia/clefia-128` | LICENSE, ORIGIN.md |
-| [clefia-192](clefia-192/) | NOASSERTION | unverified | `algos/block/clefia/clefia-192` | LICENSE, ORIGIN.md |
-| [clefia-256](clefia-256/) | NOASSERTION | unverified | `algos/block/clefia/clefia-256` | LICENSE, ORIGIN.md |
-| [cloc](cloc/) | LicenseRef-Public-Domain | unverified | `algos/aead/cloc/cloc` | LICENSE, ORIGIN.md |
-| [clx128](clx128/) | NOASSERTION | unverified | `algos/aead/clx128/clx128` | LICENSE, ORIGIN.md |
-| [clx128h](clx128h/) | NOASSERTION | unverified | `algos/aead/clx128h/clx128h` | LICENSE, ORIGIN.md |
-| [clx128q](clx128q/) | NOASSERTION | unverified | `algos/aead/clx128q/clx128q` | LICENSE, ORIGIN.md |
-| [clx192h](clx192h/) | NOASSERTION | unverified | `algos/aead/clx192h/clx192h` | LICENSE, ORIGIN.md |
-| [clx192q](clx192q/) | NOASSERTION | unverified | `algos/aead/clx192q/clx192q` | LICENSE, ORIGIN.md |
-| [clx256h](clx256h/) | NOASSERTION | unverified | `algos/aead/clx256h/clx256h` | LICENSE, ORIGIN.md |
-| [clx256q](clx256q/) | NOASSERTION | unverified | `algos/aead/clx256q/clx256q` | LICENSE, ORIGIN.md |
-| [clxhash](clxhash/) | NOASSERTION | unverified | `algos/hash/clxhash/clxhash` | LICENSE, ORIGIN.md |
-| [cmcc22v1](cmcc22v1/) | NOASSERTION | unverified | `algos/aead/cmcc22v1/cmcc22v1` | LICENSE, ORIGIN.md |
-| [cmcc24v1](cmcc24v1/) | NOASSERTION | unverified | `algos/aead/cmcc24v1/cmcc24v1` | LICENSE, ORIGIN.md |
-| [cmcc42v1](cmcc42v1/) | NOASSERTION | unverified | `algos/aead/cmcc42v1/cmcc42v1` | LICENSE, ORIGIN.md |
-| [cmcc44v1](cmcc44v1/) | NOASSERTION | unverified | `algos/aead/cmcc44v1/cmcc44v1` | LICENSE, ORIGIN.md |
-| [cmcc84v1](cmcc84v1/) | NOASSERTION | unverified | `algos/aead/cmcc84v1/cmcc84v1` | LICENSE, ORIGIN.md |
-| [colm0v1](colm0v1/) | NOASSERTION | unverified | `algos/aead/colm0v1/colm0v1` | LICENSE, ORIGIN.md |
-| [colm127v1](colm127v1/) | NOASSERTION | unverified | `algos/aead/colm127v1/colm127v1` | LICENSE, ORIGIN.md |
+| [clefia-128](clefia-128/) | NOASSERTION | candidate | `algos/block/clefia/clefia-128` | LICENSE, ORIGIN.md |
+| [clefia-192](clefia-192/) | NOASSERTION | candidate | `algos/block/clefia/clefia-192` | LICENSE, ORIGIN.md |
+| [clefia-256](clefia-256/) | NOASSERTION | candidate | `algos/block/clefia/clefia-256` | LICENSE, ORIGIN.md |
+| [cloc](cloc/) | LicenseRef-Public-Domain | research | `algos/aead/cloc/cloc` | LICENSE, ORIGIN.md |
+| [clx128](clx128/) | NOASSERTION | research | `algos/aead/clx128/clx128` | LICENSE, ORIGIN.md |
+| [clx128h](clx128h/) | NOASSERTION | research | `algos/aead/clx128h/clx128h` | LICENSE, ORIGIN.md |
+| [clx128q](clx128q/) | NOASSERTION | research | `algos/aead/clx128q/clx128q` | LICENSE, ORIGIN.md |
+| [clx192h](clx192h/) | NOASSERTION | research | `algos/aead/clx192h/clx192h` | LICENSE, ORIGIN.md |
+| [clx192q](clx192q/) | NOASSERTION | research | `algos/aead/clx192q/clx192q` | LICENSE, ORIGIN.md |
+| [clx256h](clx256h/) | NOASSERTION | research | `algos/aead/clx256h/clx256h` | LICENSE, ORIGIN.md |
+| [clx256q](clx256q/) | NOASSERTION | research | `algos/aead/clx256q/clx256q` | LICENSE, ORIGIN.md |
+| [clxhash](clxhash/) | NOASSERTION | research | `algos/hash/clxhash/clxhash` | LICENSE, ORIGIN.md |
+| [cmcc22v1](cmcc22v1/) | NOASSERTION | research | `algos/aead/cmcc22v1/cmcc22v1` | LICENSE, ORIGIN.md |
+| [cmcc24v1](cmcc24v1/) | NOASSERTION | research | `algos/aead/cmcc24v1/cmcc24v1` | LICENSE, ORIGIN.md |
+| [cmcc42v1](cmcc42v1/) | NOASSERTION | research | `algos/aead/cmcc42v1/cmcc42v1` | LICENSE, ORIGIN.md |
+| [cmcc44v1](cmcc44v1/) | NOASSERTION | research | `algos/aead/cmcc44v1/cmcc44v1` | LICENSE, ORIGIN.md |
+| [cmcc84v1](cmcc84v1/) | NOASSERTION | research | `algos/aead/cmcc84v1/cmcc84v1` | LICENSE, ORIGIN.md |
+| [colm0v1](colm0v1/) | NOASSERTION | research | `algos/aead/colm0v1/colm0v1` | LICENSE, ORIGIN.md |
+| [colm127v1](colm127v1/) | NOASSERTION | research | `algos/aead/colm127v1/colm127v1` | LICENSE, ORIGIN.md |
 | [comb4p-sha1-rmd160](comb4p-sha1-rmd160/) | BSD-2-Clause | research | `algos/hash/comb4p/comb4p-sha1-rmd160` | LICENSE, ORIGIN.md |
-| [comet-128-cham](comet-128-cham/) | MIT | unverified | `algos/aead/comet/comet-128-cham` | LICENSE, ORIGIN.md |
-| [comet-64-cham](comet-64-cham/) | MIT | unverified | `algos/aead/comet/comet-64-cham` | LICENSE, ORIGIN.md |
-| [comet-64-speck](comet-64-speck/) | MIT | unverified | `algos/aead/comet/comet-64-speck` | LICENSE, ORIGIN.md |
-| [comet128aesv1](comet128aesv1/) | NOASSERTION | unverified | `algos/aead/comet128aes/comet128aesv1` | LICENSE, ORIGIN.md |
-| [comet128chamv1](comet128chamv1/) | NOASSERTION | unverified | `algos/aead/comet/comet128chamv1` | LICENSE, ORIGIN.md |
-| [comet64chamv1](comet64chamv1/) | NOASSERTION | unverified | `algos/aead/comet/comet64chamv1` | LICENSE, ORIGIN.md |
-| [comet64speckv1](comet64speckv1/) | NOASSERTION | unverified | `algos/aead/comet/comet64speckv1` | LICENSE, ORIGIN.md |
+| [comet-128-cham](comet-128-cham/) | MIT | research | `algos/aead/comet/comet-128-cham` | LICENSE, ORIGIN.md |
+| [comet-64-cham](comet-64-cham/) | MIT | research | `algos/aead/comet/comet-64-cham` | LICENSE, ORIGIN.md |
+| [comet-64-speck](comet-64-speck/) | MIT | research | `algos/aead/comet/comet-64-speck` | LICENSE, ORIGIN.md |
+| [comet128aesv1](comet128aesv1/) | NOASSERTION | research | `algos/aead/comet128aes/comet128aesv1` | LICENSE, ORIGIN.md |
+| [comet128chamv1](comet128chamv1/) | NOASSERTION | research | `algos/aead/comet/comet128chamv1` | LICENSE, ORIGIN.md |
+| [comet64chamv1](comet64chamv1/) | NOASSERTION | research | `algos/aead/comet/comet64chamv1` | LICENSE, ORIGIN.md |
+| [comet64speckv1](comet64speckv1/) | NOASSERTION | research | `algos/aead/comet/comet64speckv1` | LICENSE, ORIGIN.md |
 | [comp128-1](comp128-1/) | GPL-2.0-or-later | broken | `algos/kdf/comp128/comp128-1` | LICENSE, ORIGIN.md |
-| [comp128-2](comp128-2/) | GPL-2.0-or-later | unverified | `algos/kdf/comp128/comp128-2` | LICENSE, ORIGIN.md |
-| [comp128-3](comp128-3/) | GPL-2.0-or-later | unverified | `algos/kdf/comp128/comp128-3` | LICENSE, ORIGIN.md |
-| [compact-lwe-public-key-enc-r1](compact-lwe-public-key-enc-r1/) | NOASSERTION | unverified | `algos/pke/compactlwe-r1/compact-lwe-public-key-enc-r1` | LICENSE, ORIGIN.md |
-| [composite-sig-mldsa44-ecdsa-p256-sha256](composite-sig-mldsa44-ecdsa-p256-sha256/) | Apache-2.0 OR MIT | unverified | `algos/sign/composite/composite-sig-mldsa44-ecdsa-p256-sha256` | SOURCE.md |
-| [composite-sig-mldsa44-ed25519-sha512](composite-sig-mldsa44-ed25519-sha512/) | Apache-2.0 OR MIT | unverified | `algos/sign/composite/composite-sig-mldsa44-ed25519-sha512` | SOURCE.md |
-| [composite-sig-mldsa65-ecdsa-p256-sha512](composite-sig-mldsa65-ecdsa-p256-sha512/) | Apache-2.0 OR MIT | unverified | `algos/sign/composite/composite-sig-mldsa65-ecdsa-p256-sha512` | SOURCE.md |
-| [composite-sig-mldsa65-ecdsa-p384-sha512](composite-sig-mldsa65-ecdsa-p384-sha512/) | Apache-2.0 OR MIT | unverified | `algos/sign/composite/composite-sig-mldsa65-ecdsa-p384-sha512` | SOURCE.md |
-| [composite-sig-mldsa65-ed25519-sha512](composite-sig-mldsa65-ed25519-sha512/) | Apache-2.0 OR MIT | unverified | `algos/sign/composite/composite-sig-mldsa65-ed25519-sha512` | SOURCE.md |
-| [composite-sig-mldsa87-ecdsa-p384-sha512](composite-sig-mldsa87-ecdsa-p384-sha512/) | Apache-2.0 OR MIT | unverified | `algos/sign/composite/composite-sig-mldsa87-ecdsa-p384-sha512` | SOURCE.md |
-| [composite-sig-mldsa87-ecdsa-p521-sha512](composite-sig-mldsa87-ecdsa-p521-sha512/) | Apache-2.0 OR MIT | unverified | `algos/sign/composite/composite-sig-mldsa87-ecdsa-p521-sha512` | SOURCE.md |
-| [composite-sig-mldsa87-ed448-shake256](composite-sig-mldsa87-ed448-shake256/) | Apache-2.0 OR MIT | unverified | `algos/sign/composite/composite-sig-mldsa87-ed448-shake256` | SOURCE.md |
+| [comp128-2](comp128-2/) | GPL-2.0-or-later | broken | `algos/kdf/comp128/comp128-2` | LICENSE, ORIGIN.md |
+| [comp128-3](comp128-3/) | GPL-2.0-or-later | broken | `algos/kdf/comp128/comp128-3` | LICENSE, ORIGIN.md |
+| [compact-lwe-public-key-enc-r1](compact-lwe-public-key-enc-r1/) | NOASSERTION | broken | `algos/pke/compactlwe-r1/compact-lwe-public-key-enc-r1` | LICENSE, ORIGIN.md |
+| [composite-sig-mldsa44-ecdsa-p256-sha256](composite-sig-mldsa44-ecdsa-p256-sha256/) | Apache-2.0 OR MIT | research | `algos/sign/composite/composite-sig-mldsa44-ecdsa-p256-sha256` | SOURCE.md |
+| [composite-sig-mldsa44-ed25519-sha512](composite-sig-mldsa44-ed25519-sha512/) | Apache-2.0 OR MIT | research | `algos/sign/composite/composite-sig-mldsa44-ed25519-sha512` | SOURCE.md |
+| [composite-sig-mldsa65-ecdsa-p256-sha512](composite-sig-mldsa65-ecdsa-p256-sha512/) | Apache-2.0 OR MIT | research | `algos/sign/composite/composite-sig-mldsa65-ecdsa-p256-sha512` | SOURCE.md |
+| [composite-sig-mldsa65-ecdsa-p384-sha512](composite-sig-mldsa65-ecdsa-p384-sha512/) | Apache-2.0 OR MIT | research | `algos/sign/composite/composite-sig-mldsa65-ecdsa-p384-sha512` | SOURCE.md |
+| [composite-sig-mldsa65-ed25519-sha512](composite-sig-mldsa65-ed25519-sha512/) | Apache-2.0 OR MIT | research | `algos/sign/composite/composite-sig-mldsa65-ed25519-sha512` | SOURCE.md |
+| [composite-sig-mldsa87-ecdsa-p384-sha512](composite-sig-mldsa87-ecdsa-p384-sha512/) | Apache-2.0 OR MIT | research | `algos/sign/composite/composite-sig-mldsa87-ecdsa-p384-sha512` | SOURCE.md |
+| [composite-sig-mldsa87-ecdsa-p521-sha512](composite-sig-mldsa87-ecdsa-p521-sha512/) | Apache-2.0 OR MIT | research | `algos/sign/composite/composite-sig-mldsa87-ecdsa-p521-sha512` | SOURCE.md |
+| [composite-sig-mldsa87-ed448-shake256](composite-sig-mldsa87-ed448-shake256/) | Apache-2.0 OR MIT | research | `algos/sign/composite/composite-sig-mldsa87-ed448-shake256` | SOURCE.md |
 | [concat-kdf](concat-kdf/) | MIT OR Apache-2.0 | standard | `algos/kdf/concat/concat-kdf` | SOURCE.md |
-| [coral256v1](coral256v1/) | NOASSERTION | unverified | `algos/hash/coral256/coral256v1` | LICENSE, ORIGIN.md |
-| [crc-10-atm](crc-10-atm/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-10-atm` | SOURCE.md |
-| [crc-10-cdma2000](crc-10-cdma2000/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-10-cdma2000` | SOURCE.md |
-| [crc-10-gsm](crc-10-gsm/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-10-gsm` | SOURCE.md |
-| [crc-11-flexray](crc-11-flexray/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-11-flexray` | SOURCE.md |
-| [crc-11-umts](crc-11-umts/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-11-umts` | SOURCE.md |
-| [crc-12-cdma2000](crc-12-cdma2000/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-12-cdma2000` | SOURCE.md |
-| [crc-12-dect](crc-12-dect/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-12-dect` | SOURCE.md |
-| [crc-12-gsm](crc-12-gsm/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-12-gsm` | SOURCE.md |
-| [crc-12-umts](crc-12-umts/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-12-umts` | SOURCE.md |
-| [crc-13-bbc](crc-13-bbc/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-13-bbc` | SOURCE.md |
-| [crc-14-darc](crc-14-darc/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-14-darc` | SOURCE.md |
-| [crc-14-gsm](crc-14-gsm/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-14-gsm` | SOURCE.md |
-| [crc-15-can](crc-15-can/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-15-can` | SOURCE.md |
-| [crc-15-mpt1327](crc-15-mpt1327/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-15-mpt1327` | SOURCE.md |
-| [crc-16-cdma2000](crc-16-cdma2000/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-cdma2000` | SOURCE.md |
-| [crc-16-cms](crc-16-cms/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-cms` | SOURCE.md |
-| [crc-16-dds-110](crc-16-dds-110/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-dds-110` | SOURCE.md |
-| [crc-16-dect-r](crc-16-dect-r/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-dect-r` | SOURCE.md |
-| [crc-16-dect-x](crc-16-dect-x/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-dect-x` | SOURCE.md |
-| [crc-16-dnp](crc-16-dnp/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-dnp` | SOURCE.md |
-| [crc-16-en-13757](crc-16-en-13757/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-en-13757` | SOURCE.md |
-| [crc-16-genibus](crc-16-genibus/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-genibus` | SOURCE.md |
-| [crc-16-gsm](crc-16-gsm/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-gsm` | SOURCE.md |
-| [crc-16-ibm-3740](crc-16-ibm-3740/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-ibm-3740` | SOURCE.md |
-| [crc-16-ibm-sdlc](crc-16-ibm-sdlc/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-ibm-sdlc` | SOURCE.md |
-| [crc-16-iso-iec-14443-3-a](crc-16-iso-iec-14443-3-a/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-iso-iec-14443-3-a` | SOURCE.md |
-| [crc-16-kermit](crc-16-kermit/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-kermit` | SOURCE.md |
-| [crc-16-lj1200](crc-16-lj1200/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-lj1200` | SOURCE.md |
-| [crc-16-m17](crc-16-m17/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-m17` | SOURCE.md |
-| [crc-16-maxim-dow](crc-16-maxim-dow/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-maxim-dow` | SOURCE.md |
-| [crc-16-mcrf4xx](crc-16-mcrf4xx/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-mcrf4xx` | SOURCE.md |
-| [crc-16-modbus](crc-16-modbus/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-modbus` | SOURCE.md |
-| [crc-16-nrsc-5](crc-16-nrsc-5/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-nrsc-5` | SOURCE.md |
-| [crc-16-opensafety-a](crc-16-opensafety-a/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-opensafety-a` | SOURCE.md |
-| [crc-16-opensafety-b](crc-16-opensafety-b/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-opensafety-b` | SOURCE.md |
-| [crc-16-profibus](crc-16-profibus/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-profibus` | SOURCE.md |
-| [crc-16-riello](crc-16-riello/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-riello` | SOURCE.md |
-| [crc-16-spi-fujitsu](crc-16-spi-fujitsu/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-spi-fujitsu` | SOURCE.md |
-| [crc-16-t10-dif](crc-16-t10-dif/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-t10-dif` | SOURCE.md |
-| [crc-16-teledisk](crc-16-teledisk/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-teledisk` | SOURCE.md |
-| [crc-16-tms37157](crc-16-tms37157/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-tms37157` | SOURCE.md |
-| [crc-16-umts](crc-16-umts/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-umts` | SOURCE.md |
-| [crc-16-usb](crc-16-usb/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-usb` | SOURCE.md |
-| [crc-16-xmodem](crc-16-xmodem/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-16-xmodem` | SOURCE.md |
-| [crc-17-can-fd](crc-17-can-fd/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-17-can-fd` | SOURCE.md |
-| [crc-21-can-fd](crc-21-can-fd/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-21-can-fd` | SOURCE.md |
-| [crc-24-ble](crc-24-ble/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-24-ble` | SOURCE.md |
-| [crc-24-flexray-a](crc-24-flexray-a/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-24-flexray-a` | SOURCE.md |
-| [crc-24-flexray-b](crc-24-flexray-b/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-24-flexray-b` | SOURCE.md |
-| [crc-24-interlaken](crc-24-interlaken/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-24-interlaken` | SOURCE.md |
-| [crc-24-lte-a](crc-24-lte-a/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-24-lte-a` | SOURCE.md |
-| [crc-24-lte-b](crc-24-lte-b/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-24-lte-b` | SOURCE.md |
-| [crc-24-openpgp](crc-24-openpgp/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-24-openpgp` | SOURCE.md |
-| [crc-24-os-9](crc-24-os-9/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-24-os-9` | SOURCE.md |
-| [crc-3-gsm](crc-3-gsm/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-3-gsm` | SOURCE.md |
-| [crc-3-rohc](crc-3-rohc/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-3-rohc` | SOURCE.md |
-| [crc-30-cdma](crc-30-cdma/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-30-cdma` | SOURCE.md |
-| [crc-31-philips](crc-31-philips/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-31-philips` | SOURCE.md |
-| [crc-32-aixm](crc-32-aixm/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-32-aixm` | SOURCE.md |
-| [crc-32-autosar](crc-32-autosar/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-32-autosar` | SOURCE.md |
-| [crc-32-base91-d](crc-32-base91-d/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-32-base91-d` | SOURCE.md |
-| [crc-32-bzip2](crc-32-bzip2/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-32-bzip2` | SOURCE.md |
-| [crc-32-cd-rom-edc](crc-32-cd-rom-edc/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-32-cd-rom-edc` | SOURCE.md |
-| [crc-32-cksum](crc-32-cksum/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-32-cksum` | SOURCE.md |
-| [crc-32-jamcrc](crc-32-jamcrc/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-32-jamcrc` | SOURCE.md |
-| [crc-32-mef](crc-32-mef/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-32-mef` | SOURCE.md |
-| [crc-32-mpeg-2](crc-32-mpeg-2/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-32-mpeg-2` | SOURCE.md |
-| [crc-32-xfer](crc-32-xfer/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-32-xfer` | SOURCE.md |
-| [crc-4-g-704](crc-4-g-704/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-4-g-704` | SOURCE.md |
-| [crc-4-interlaken](crc-4-interlaken/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-4-interlaken` | SOURCE.md |
-| [crc-40-gsm](crc-40-gsm/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-40-gsm` | SOURCE.md |
-| [crc-5-epc-c1g2](crc-5-epc-c1g2/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-5-epc-c1g2` | SOURCE.md |
-| [crc-5-g-704](crc-5-g-704/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-5-g-704` | SOURCE.md |
-| [crc-5-usb](crc-5-usb/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-5-usb` | SOURCE.md |
-| [crc-6-cdma2000-a](crc-6-cdma2000-a/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-6-cdma2000-a` | SOURCE.md |
-| [crc-6-cdma2000-b](crc-6-cdma2000-b/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-6-cdma2000-b` | SOURCE.md |
-| [crc-6-darc](crc-6-darc/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-6-darc` | SOURCE.md |
-| [crc-6-g-704](crc-6-g-704/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-6-g-704` | SOURCE.md |
-| [crc-6-gsm](crc-6-gsm/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-6-gsm` | SOURCE.md |
-| [crc-64-go-iso](crc-64-go-iso/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-64-go-iso` | SOURCE.md |
-| [crc-64-ms](crc-64-ms/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-64-ms` | SOURCE.md |
-| [crc-64-nvme](crc-64-nvme/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-64-nvme` | SOURCE.md |
-| [crc-64-redis](crc-64-redis/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-64-redis` | SOURCE.md |
-| [crc-64-we](crc-64-we/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-64-we` | SOURCE.md |
-| [crc-64-xz](crc-64-xz/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-64-xz` | SOURCE.md |
-| [crc-7-mmc](crc-7-mmc/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-7-mmc` | SOURCE.md |
-| [crc-7-rohc](crc-7-rohc/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-7-rohc` | SOURCE.md |
-| [crc-7-umts](crc-7-umts/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-7-umts` | SOURCE.md |
-| [crc-8-autosar](crc-8-autosar/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-autosar` | SOURCE.md |
-| [crc-8-bluetooth](crc-8-bluetooth/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-bluetooth` | SOURCE.md |
-| [crc-8-cdma2000](crc-8-cdma2000/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-cdma2000` | SOURCE.md |
-| [crc-8-darc](crc-8-darc/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-darc` | SOURCE.md |
-| [crc-8-dvb-s2](crc-8-dvb-s2/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-dvb-s2` | SOURCE.md |
-| [crc-8-gsm-a](crc-8-gsm-a/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-gsm-a` | SOURCE.md |
-| [crc-8-gsm-b](crc-8-gsm-b/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-gsm-b` | SOURCE.md |
-| [crc-8-hitag](crc-8-hitag/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-hitag` | SOURCE.md |
-| [crc-8-i-432-1](crc-8-i-432-1/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-i-432-1` | SOURCE.md |
-| [crc-8-i-code](crc-8-i-code/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-i-code` | SOURCE.md |
-| [crc-8-lte](crc-8-lte/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-lte` | SOURCE.md |
-| [crc-8-maxim-dow](crc-8-maxim-dow/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-maxim-dow` | SOURCE.md |
-| [crc-8-mifare-mad](crc-8-mifare-mad/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-mifare-mad` | SOURCE.md |
-| [crc-8-nrsc-5](crc-8-nrsc-5/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-nrsc-5` | SOURCE.md |
-| [crc-8-opensafety](crc-8-opensafety/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-opensafety` | SOURCE.md |
-| [crc-8-rohc](crc-8-rohc/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-rohc` | SOURCE.md |
-| [crc-8-sae-j1850](crc-8-sae-j1850/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-sae-j1850` | SOURCE.md |
-| [crc-8-tech-3250](crc-8-tech-3250/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-tech-3250` | SOURCE.md |
-| [crc-8-wcdma](crc-8-wcdma/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-8-wcdma` | SOURCE.md |
-| [crc-82-darc](crc-82-darc/) | MIT OR Apache-2.0 | unverified | `algos/checksum/crc/crc-82-darc` | SOURCE.md |
+| [coral256v1](coral256v1/) | NOASSERTION | research | `algos/hash/coral256/coral256v1` | LICENSE, ORIGIN.md |
+| [crc-10-atm](crc-10-atm/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-10-atm` | SOURCE.md |
+| [crc-10-cdma2000](crc-10-cdma2000/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-10-cdma2000` | SOURCE.md |
+| [crc-10-gsm](crc-10-gsm/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-10-gsm` | SOURCE.md |
+| [crc-11-flexray](crc-11-flexray/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-11-flexray` | SOURCE.md |
+| [crc-11-umts](crc-11-umts/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-11-umts` | SOURCE.md |
+| [crc-12-cdma2000](crc-12-cdma2000/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-12-cdma2000` | SOURCE.md |
+| [crc-12-dect](crc-12-dect/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-12-dect` | SOURCE.md |
+| [crc-12-gsm](crc-12-gsm/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-12-gsm` | SOURCE.md |
+| [crc-12-umts](crc-12-umts/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-12-umts` | SOURCE.md |
+| [crc-13-bbc](crc-13-bbc/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-13-bbc` | SOURCE.md |
+| [crc-14-darc](crc-14-darc/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-14-darc` | SOURCE.md |
+| [crc-14-gsm](crc-14-gsm/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-14-gsm` | SOURCE.md |
+| [crc-15-can](crc-15-can/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-15-can` | SOURCE.md |
+| [crc-15-mpt1327](crc-15-mpt1327/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-15-mpt1327` | SOURCE.md |
+| [crc-16-cdma2000](crc-16-cdma2000/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-cdma2000` | SOURCE.md |
+| [crc-16-cms](crc-16-cms/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-cms` | SOURCE.md |
+| [crc-16-dds-110](crc-16-dds-110/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-dds-110` | SOURCE.md |
+| [crc-16-dect-r](crc-16-dect-r/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-dect-r` | SOURCE.md |
+| [crc-16-dect-x](crc-16-dect-x/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-dect-x` | SOURCE.md |
+| [crc-16-dnp](crc-16-dnp/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-dnp` | SOURCE.md |
+| [crc-16-en-13757](crc-16-en-13757/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-en-13757` | SOURCE.md |
+| [crc-16-genibus](crc-16-genibus/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-genibus` | SOURCE.md |
+| [crc-16-gsm](crc-16-gsm/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-gsm` | SOURCE.md |
+| [crc-16-ibm-3740](crc-16-ibm-3740/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-ibm-3740` | SOURCE.md |
+| [crc-16-ibm-sdlc](crc-16-ibm-sdlc/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-ibm-sdlc` | SOURCE.md |
+| [crc-16-iso-iec-14443-3-a](crc-16-iso-iec-14443-3-a/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-iso-iec-14443-3-a` | SOURCE.md |
+| [crc-16-kermit](crc-16-kermit/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-kermit` | SOURCE.md |
+| [crc-16-lj1200](crc-16-lj1200/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-lj1200` | SOURCE.md |
+| [crc-16-m17](crc-16-m17/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-m17` | SOURCE.md |
+| [crc-16-maxim-dow](crc-16-maxim-dow/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-maxim-dow` | SOURCE.md |
+| [crc-16-mcrf4xx](crc-16-mcrf4xx/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-mcrf4xx` | SOURCE.md |
+| [crc-16-modbus](crc-16-modbus/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-modbus` | SOURCE.md |
+| [crc-16-nrsc-5](crc-16-nrsc-5/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-nrsc-5` | SOURCE.md |
+| [crc-16-opensafety-a](crc-16-opensafety-a/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-opensafety-a` | SOURCE.md |
+| [crc-16-opensafety-b](crc-16-opensafety-b/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-opensafety-b` | SOURCE.md |
+| [crc-16-profibus](crc-16-profibus/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-profibus` | SOURCE.md |
+| [crc-16-riello](crc-16-riello/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-riello` | SOURCE.md |
+| [crc-16-spi-fujitsu](crc-16-spi-fujitsu/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-spi-fujitsu` | SOURCE.md |
+| [crc-16-t10-dif](crc-16-t10-dif/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-t10-dif` | SOURCE.md |
+| [crc-16-teledisk](crc-16-teledisk/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-teledisk` | SOURCE.md |
+| [crc-16-tms37157](crc-16-tms37157/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-tms37157` | SOURCE.md |
+| [crc-16-umts](crc-16-umts/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-umts` | SOURCE.md |
+| [crc-16-usb](crc-16-usb/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-usb` | SOURCE.md |
+| [crc-16-xmodem](crc-16-xmodem/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-16-xmodem` | SOURCE.md |
+| [crc-17-can-fd](crc-17-can-fd/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-17-can-fd` | SOURCE.md |
+| [crc-21-can-fd](crc-21-can-fd/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-21-can-fd` | SOURCE.md |
+| [crc-24-ble](crc-24-ble/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-24-ble` | SOURCE.md |
+| [crc-24-flexray-a](crc-24-flexray-a/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-24-flexray-a` | SOURCE.md |
+| [crc-24-flexray-b](crc-24-flexray-b/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-24-flexray-b` | SOURCE.md |
+| [crc-24-interlaken](crc-24-interlaken/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-24-interlaken` | SOURCE.md |
+| [crc-24-lte-a](crc-24-lte-a/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-24-lte-a` | SOURCE.md |
+| [crc-24-lte-b](crc-24-lte-b/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-24-lte-b` | SOURCE.md |
+| [crc-24-openpgp](crc-24-openpgp/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-24-openpgp` | SOURCE.md |
+| [crc-24-os-9](crc-24-os-9/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-24-os-9` | SOURCE.md |
+| [crc-3-gsm](crc-3-gsm/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-3-gsm` | SOURCE.md |
+| [crc-3-rohc](crc-3-rohc/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-3-rohc` | SOURCE.md |
+| [crc-30-cdma](crc-30-cdma/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-30-cdma` | SOURCE.md |
+| [crc-31-philips](crc-31-philips/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-31-philips` | SOURCE.md |
+| [crc-32-aixm](crc-32-aixm/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-32-aixm` | SOURCE.md |
+| [crc-32-autosar](crc-32-autosar/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-32-autosar` | SOURCE.md |
+| [crc-32-base91-d](crc-32-base91-d/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-32-base91-d` | SOURCE.md |
+| [crc-32-bzip2](crc-32-bzip2/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-32-bzip2` | SOURCE.md |
+| [crc-32-cd-rom-edc](crc-32-cd-rom-edc/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-32-cd-rom-edc` | SOURCE.md |
+| [crc-32-cksum](crc-32-cksum/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-32-cksum` | SOURCE.md |
+| [crc-32-jamcrc](crc-32-jamcrc/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-32-jamcrc` | SOURCE.md |
+| [crc-32-mef](crc-32-mef/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-32-mef` | SOURCE.md |
+| [crc-32-mpeg-2](crc-32-mpeg-2/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-32-mpeg-2` | SOURCE.md |
+| [crc-32-xfer](crc-32-xfer/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-32-xfer` | SOURCE.md |
+| [crc-4-g-704](crc-4-g-704/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-4-g-704` | SOURCE.md |
+| [crc-4-interlaken](crc-4-interlaken/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-4-interlaken` | SOURCE.md |
+| [crc-40-gsm](crc-40-gsm/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-40-gsm` | SOURCE.md |
+| [crc-5-epc-c1g2](crc-5-epc-c1g2/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-5-epc-c1g2` | SOURCE.md |
+| [crc-5-g-704](crc-5-g-704/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-5-g-704` | SOURCE.md |
+| [crc-5-usb](crc-5-usb/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-5-usb` | SOURCE.md |
+| [crc-6-cdma2000-a](crc-6-cdma2000-a/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-6-cdma2000-a` | SOURCE.md |
+| [crc-6-cdma2000-b](crc-6-cdma2000-b/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-6-cdma2000-b` | SOURCE.md |
+| [crc-6-darc](crc-6-darc/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-6-darc` | SOURCE.md |
+| [crc-6-g-704](crc-6-g-704/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-6-g-704` | SOURCE.md |
+| [crc-6-gsm](crc-6-gsm/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-6-gsm` | SOURCE.md |
+| [crc-64-go-iso](crc-64-go-iso/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-64-go-iso` | SOURCE.md |
+| [crc-64-ms](crc-64-ms/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-64-ms` | SOURCE.md |
+| [crc-64-nvme](crc-64-nvme/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-64-nvme` | SOURCE.md |
+| [crc-64-redis](crc-64-redis/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-64-redis` | SOURCE.md |
+| [crc-64-we](crc-64-we/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-64-we` | SOURCE.md |
+| [crc-64-xz](crc-64-xz/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-64-xz` | SOURCE.md |
+| [crc-7-mmc](crc-7-mmc/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-7-mmc` | SOURCE.md |
+| [crc-7-rohc](crc-7-rohc/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-7-rohc` | SOURCE.md |
+| [crc-7-umts](crc-7-umts/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-7-umts` | SOURCE.md |
+| [crc-8-autosar](crc-8-autosar/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-autosar` | SOURCE.md |
+| [crc-8-bluetooth](crc-8-bluetooth/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-bluetooth` | SOURCE.md |
+| [crc-8-cdma2000](crc-8-cdma2000/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-cdma2000` | SOURCE.md |
+| [crc-8-darc](crc-8-darc/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-darc` | SOURCE.md |
+| [crc-8-dvb-s2](crc-8-dvb-s2/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-dvb-s2` | SOURCE.md |
+| [crc-8-gsm-a](crc-8-gsm-a/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-gsm-a` | SOURCE.md |
+| [crc-8-gsm-b](crc-8-gsm-b/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-gsm-b` | SOURCE.md |
+| [crc-8-hitag](crc-8-hitag/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-hitag` | SOURCE.md |
+| [crc-8-i-432-1](crc-8-i-432-1/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-i-432-1` | SOURCE.md |
+| [crc-8-i-code](crc-8-i-code/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-i-code` | SOURCE.md |
+| [crc-8-lte](crc-8-lte/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-lte` | SOURCE.md |
+| [crc-8-maxim-dow](crc-8-maxim-dow/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-maxim-dow` | SOURCE.md |
+| [crc-8-mifare-mad](crc-8-mifare-mad/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-mifare-mad` | SOURCE.md |
+| [crc-8-nrsc-5](crc-8-nrsc-5/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-nrsc-5` | SOURCE.md |
+| [crc-8-opensafety](crc-8-opensafety/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-opensafety` | SOURCE.md |
+| [crc-8-rohc](crc-8-rohc/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-rohc` | SOURCE.md |
+| [crc-8-sae-j1850](crc-8-sae-j1850/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-sae-j1850` | SOURCE.md |
+| [crc-8-tech-3250](crc-8-tech-3250/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-tech-3250` | SOURCE.md |
+| [crc-8-wcdma](crc-8-wcdma/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-8-wcdma` | SOURCE.md |
+| [crc-82-darc](crc-82-darc/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc-82-darc` | SOURCE.md |
 | [crc16](crc16/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc16` | SOURCE.md |
 | [crc32](crc32/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc32` | SOURCE.md |
 | [crc32c](crc32c/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc32c` | SOURCE.md |
 | [crc64-ecma](crc64-ecma/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc64-ecma` | SOURCE.md |
 | [crc8](crc8/) | MIT OR Apache-2.0 | standard | `algos/checksum/crc/crc8` | SOURCE.md |
-| [cross-rsdp-128-balanced](cross-rsdp-128-balanced/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdp-128-balanced` | LICENSE, ORIGIN.md |
-| [cross-rsdp-128-fast](cross-rsdp-128-fast/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdp-128-fast` | LICENSE, ORIGIN.md |
-| [cross-rsdp-128-small](cross-rsdp-128-small/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdp-128-small` | LICENSE, ORIGIN.md |
-| [cross-rsdp-192-balanced](cross-rsdp-192-balanced/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdp-192-balanced` | LICENSE, ORIGIN.md |
-| [cross-rsdp-192-fast](cross-rsdp-192-fast/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdp-192-fast` | LICENSE, ORIGIN.md |
-| [cross-rsdp-192-small](cross-rsdp-192-small/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdp-192-small` | LICENSE, ORIGIN.md |
-| [cross-rsdp-256-balanced](cross-rsdp-256-balanced/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdp-256-balanced` | LICENSE, ORIGIN.md |
-| [cross-rsdp-256-fast](cross-rsdp-256-fast/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdp-256-fast` | LICENSE, ORIGIN.md |
-| [cross-rsdp-256-small](cross-rsdp-256-small/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdp-256-small` | LICENSE, ORIGIN.md |
-| [cross-rsdpg-128-balanced](cross-rsdpg-128-balanced/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdpg-128-balanced` | LICENSE, ORIGIN.md |
-| [cross-rsdpg-128-fast](cross-rsdpg-128-fast/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdpg-128-fast` | LICENSE, ORIGIN.md |
-| [cross-rsdpg-128-small](cross-rsdpg-128-small/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdpg-128-small` | LICENSE, ORIGIN.md |
-| [cross-rsdpg-192-balanced](cross-rsdpg-192-balanced/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdpg-192-balanced` | LICENSE, ORIGIN.md |
-| [cross-rsdpg-192-fast](cross-rsdpg-192-fast/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdpg-192-fast` | LICENSE, ORIGIN.md |
-| [cross-rsdpg-192-small](cross-rsdpg-192-small/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdpg-192-small` | LICENSE, ORIGIN.md |
-| [cross-rsdpg-256-balanced](cross-rsdpg-256-balanced/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdpg-256-balanced` | LICENSE, ORIGIN.md |
-| [cross-rsdpg-256-fast](cross-rsdpg-256-fast/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdpg-256-fast` | LICENSE, ORIGIN.md |
-| [cross-rsdpg-256-small](cross-rsdpg-256-small/) | CC0-1.0 | unverified | `algos/sign/cross/cross-rsdpg-256-small` | LICENSE, ORIGIN.md |
-| [crunch-224-sha3r1](crunch-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/crunch-sha3r1/crunch-224-sha3r1` | LICENSE, ORIGIN.md |
-| [crunch-256-sha3r1](crunch-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/crunch-sha3r1/crunch-256-sha3r1` | LICENSE, ORIGIN.md |
-| [crunch-384-sha3r1](crunch-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/crunch-sha3r1/crunch-384-sha3r1` | LICENSE, ORIGIN.md |
-| [crunch-512-sha3r1](crunch-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/crunch-sha3r1/crunch-512-sha3r1` | LICENSE, ORIGIN.md |
-| [cryptmt](cryptmt/) | NOASSERTION | unverified | `algos/stream/cryptmt/cryptmt` | LICENSE, ORIGIN.md |
-| [crypto-kx](crypto-kx/) | ISC | unverified | `algos/kex/sodium/crypto-kx` | LICENSE, ORIGIN.md |
+| [cross-rsdp-128-balanced](cross-rsdp-128-balanced/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdp-128-balanced` | LICENSE, ORIGIN.md |
+| [cross-rsdp-128-fast](cross-rsdp-128-fast/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdp-128-fast` | LICENSE, ORIGIN.md |
+| [cross-rsdp-128-small](cross-rsdp-128-small/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdp-128-small` | LICENSE, ORIGIN.md |
+| [cross-rsdp-192-balanced](cross-rsdp-192-balanced/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdp-192-balanced` | LICENSE, ORIGIN.md |
+| [cross-rsdp-192-fast](cross-rsdp-192-fast/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdp-192-fast` | LICENSE, ORIGIN.md |
+| [cross-rsdp-192-small](cross-rsdp-192-small/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdp-192-small` | LICENSE, ORIGIN.md |
+| [cross-rsdp-256-balanced](cross-rsdp-256-balanced/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdp-256-balanced` | LICENSE, ORIGIN.md |
+| [cross-rsdp-256-fast](cross-rsdp-256-fast/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdp-256-fast` | LICENSE, ORIGIN.md |
+| [cross-rsdp-256-small](cross-rsdp-256-small/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdp-256-small` | LICENSE, ORIGIN.md |
+| [cross-rsdpg-128-balanced](cross-rsdpg-128-balanced/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdpg-128-balanced` | LICENSE, ORIGIN.md |
+| [cross-rsdpg-128-fast](cross-rsdpg-128-fast/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdpg-128-fast` | LICENSE, ORIGIN.md |
+| [cross-rsdpg-128-small](cross-rsdpg-128-small/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdpg-128-small` | LICENSE, ORIGIN.md |
+| [cross-rsdpg-192-balanced](cross-rsdpg-192-balanced/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdpg-192-balanced` | LICENSE, ORIGIN.md |
+| [cross-rsdpg-192-fast](cross-rsdpg-192-fast/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdpg-192-fast` | LICENSE, ORIGIN.md |
+| [cross-rsdpg-192-small](cross-rsdpg-192-small/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdpg-192-small` | LICENSE, ORIGIN.md |
+| [cross-rsdpg-256-balanced](cross-rsdpg-256-balanced/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdpg-256-balanced` | LICENSE, ORIGIN.md |
+| [cross-rsdpg-256-fast](cross-rsdpg-256-fast/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdpg-256-fast` | LICENSE, ORIGIN.md |
+| [cross-rsdpg-256-small](cross-rsdpg-256-small/) | CC0-1.0 | research | `algos/sign/cross/cross-rsdpg-256-small` | LICENSE, ORIGIN.md |
+| [crunch-224-sha3r1](crunch-224-sha3r1/) | NOASSERTION | research | `algos/hash/crunch-sha3r1/crunch-224-sha3r1` | LICENSE, ORIGIN.md |
+| [crunch-256-sha3r1](crunch-256-sha3r1/) | NOASSERTION | research | `algos/hash/crunch-sha3r1/crunch-256-sha3r1` | LICENSE, ORIGIN.md |
+| [crunch-384-sha3r1](crunch-384-sha3r1/) | NOASSERTION | research | `algos/hash/crunch-sha3r1/crunch-384-sha3r1` | LICENSE, ORIGIN.md |
+| [crunch-512-sha3r1](crunch-512-sha3r1/) | NOASSERTION | research | `algos/hash/crunch-sha3r1/crunch-512-sha3r1` | LICENSE, ORIGIN.md |
+| [cryptmt](cryptmt/) | NOASSERTION | research | `algos/stream/cryptmt/cryptmt` | LICENSE, ORIGIN.md |
+| [crypto-kx](crypto-kx/) | ISC | research | `algos/kex/sodium/crypto-kx` | LICENSE, ORIGIN.md |
 | [crypto1](crypto1/) | GPL-2.0-or-later | broken | `algos/stream/crypto1/crypto1` | LICENSE, ORIGIN.md |
-| [crypton](crypton/) | NOASSERTION | unverified | `algos/block/crypton/crypton` | LICENSE, ORIGIN.md |
-| [crypton-v1](crypton-v1/) | NOASSERTION | unverified | `algos/block/crypton/crypton-v1` | LICENSE, ORIGIN.md |
+| [crypton](crypton/) | NOASSERTION | research | `algos/block/crypton/crypton` | LICENSE, ORIGIN.md |
+| [crypton-v1](crypton-v1/) | NOASSERTION | research | `algos/block/crypton/crypton-v1` | LICENSE, ORIGIN.md |
 | [cshake128](cshake128/) | MIT OR Apache-2.0 | standard | `algos/xof/cshake/cshake128` | SOURCE.md |
 | [cshake256](cshake256/) | MIT OR Apache-2.0 | standard | `algos/xof/cshake/cshake256` | SOURCE.md |
 | [ctidh-1024](ctidh-1024/) | LicenseRef-PD-2 | research | `algos/kex/ctidh/ctidh-1024` | LICENSE, ORIGIN.md |
 | [ctidh-2048](ctidh-2048/) | LicenseRef-PD-2 | research | `algos/kex/ctidh/ctidh-2048` | LICENSE, ORIGIN.md |
 | [ctidh-511](ctidh-511/) | LicenseRef-PD-2 | research | `algos/kex/ctidh/ctidh-511` | LICENSE, ORIGIN.md |
 | [ctidh-512](ctidh-512/) | LicenseRef-PD-2 | research | `algos/kex/ctidh/ctidh-512` | LICENSE, ORIGIN.md |
-| [ctr-drbg-aes256](ctr-drbg-aes256/) | Apache-2.0 OR GPL-2.0-or-later | unverified | `algos/drbg/ctr/ctr-drbg-aes256` | LICENSE, ORIGIN.md |
+| [ctr-drbg-aes256](ctr-drbg-aes256/) | Apache-2.0 OR GPL-2.0-or-later | candidate | `algos/drbg/ctr/ctr-drbg-aes256` | LICENSE, ORIGIN.md |
 | [cubehash](cubehash/) | MIT | research | `algos/hash/cubehash/cubehash` | LICENSE |
-| [cubehash-224-sha3r2](cubehash-224-sha3r2/) | NOASSERTION | unverified | `algos/hash/cubehash-sha3r2/cubehash-224-sha3r2` | LICENSE, ORIGIN.md |
-| [cubehash-256-sha3r2](cubehash-256-sha3r2/) | NOASSERTION | unverified | `algos/hash/cubehash-sha3r2/cubehash-256-sha3r2` | LICENSE, ORIGIN.md |
-| [cubehash-384-sha3r2](cubehash-384-sha3r2/) | NOASSERTION | unverified | `algos/hash/cubehash-sha3r2/cubehash-384-sha3r2` | LICENSE, ORIGIN.md |
-| [cubehash-512-sha3r2](cubehash-512-sha3r2/) | NOASSERTION | unverified | `algos/hash/cubehash-sha3r2/cubehash-512-sha3r2` | LICENSE, ORIGIN.md |
-| [cubehash161](cubehash161/) | NOASSERTION | unverified | `algos/hash/cubehash161/cubehash161` | LICENSE, ORIGIN.md |
-| [cubehash1616](cubehash1616/) | NOASSERTION | unverified | `algos/hash/cubehash1616/cubehash1616` | LICENSE, ORIGIN.md |
-| [cubehash162](cubehash162/) | NOASSERTION | unverified | `algos/hash/cubehash162/cubehash162` | LICENSE, ORIGIN.md |
-| [cubehash1632](cubehash1632/) | NOASSERTION | unverified | `algos/hash/cubehash1632/cubehash1632` | LICENSE, ORIGIN.md |
-| [cubehash164](cubehash164/) | NOASSERTION | unverified | `algos/hash/cubehash164/cubehash164` | LICENSE, ORIGIN.md |
-| [cubehash168](cubehash168/) | NOASSERTION | unverified | `algos/hash/cubehash168/cubehash168` | LICENSE, ORIGIN.md |
-| [cubehash512](cubehash512/) | NOASSERTION | unverified | `algos/hash/cubehash512/cubehash512` | LICENSE, ORIGIN.md |
-| [cubehash81](cubehash81/) | NOASSERTION | unverified | `algos/hash/cubehash81/cubehash81` | LICENSE, ORIGIN.md |
-| [cubehash816](cubehash816/) | NOASSERTION | unverified | `algos/hash/cubehash816/cubehash816` | LICENSE, ORIGIN.md |
-| [cubehash82](cubehash82/) | NOASSERTION | unverified | `algos/hash/cubehash82/cubehash82` | LICENSE, ORIGIN.md |
-| [cubehash832](cubehash832/) | NOASSERTION | unverified | `algos/hash/cubehash832/cubehash832` | LICENSE, ORIGIN.md |
-| [cubehash84](cubehash84/) | NOASSERTION | unverified | `algos/hash/cubehash84/cubehash84` | LICENSE, ORIGIN.md |
-| [cubehash88](cubehash88/) | NOASSERTION | unverified | `algos/hash/cubehash88/cubehash88` | LICENSE, ORIGIN.md |
-| [cwc-aes](cwc-aes/) | LicenseRef-Gladman | unverified | `algos/aead/cwc/cwc-aes` | LICENSE, ORIGIN.md |
-| [dags3](dags3/) | NOASSERTION | unverified | `algos/kem/dags/dags3` | LICENSE, ORIGIN.md |
-| [dags5](dags5/) | NOASSERTION | unverified | `algos/kem/dags/dags5` | LICENSE, ORIGIN.md |
-| [damm](damm/) | Unlicense | unverified | `algos/checksum/damm/damm` | SOURCE.md |
-| [dch-224-sha3r1](dch-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/dch-sha3r1/dch-224-sha3r1` | LICENSE, ORIGIN.md |
-| [dch-256-sha3r1](dch-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/dch-sha3r1/dch-256-sha3r1` | LICENSE, ORIGIN.md |
-| [dch-384-sha3r1](dch-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/dch-sha3r1/dch-384-sha3r1` | LICENSE, ORIGIN.md |
-| [dch-512-sha3r1](dch-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/dch-sha3r1/dch-512-sha3r1` | LICENSE, ORIGIN.md |
-| [deal](deal/) | NOASSERTION | unverified | `algos/block/deal/deal` | LICENSE, ORIGIN.md |
-| [decim-128](decim-128/) | NOASSERTION | unverified | `algos/stream/decim/decim-128` | LICENSE, ORIGIN.md |
+| [cubehash-224-sha3r2](cubehash-224-sha3r2/) | NOASSERTION | research | `algos/hash/cubehash-sha3r2/cubehash-224-sha3r2` | LICENSE, ORIGIN.md |
+| [cubehash-256-sha3r2](cubehash-256-sha3r2/) | NOASSERTION | research | `algos/hash/cubehash-sha3r2/cubehash-256-sha3r2` | LICENSE, ORIGIN.md |
+| [cubehash-384-sha3r2](cubehash-384-sha3r2/) | NOASSERTION | research | `algos/hash/cubehash-sha3r2/cubehash-384-sha3r2` | LICENSE, ORIGIN.md |
+| [cubehash-512-sha3r2](cubehash-512-sha3r2/) | NOASSERTION | research | `algos/hash/cubehash-sha3r2/cubehash-512-sha3r2` | LICENSE, ORIGIN.md |
+| [cubehash161](cubehash161/) | NOASSERTION | research | `algos/hash/cubehash161/cubehash161` | LICENSE, ORIGIN.md |
+| [cubehash1616](cubehash1616/) | NOASSERTION | research | `algos/hash/cubehash1616/cubehash1616` | LICENSE, ORIGIN.md |
+| [cubehash162](cubehash162/) | NOASSERTION | research | `algos/hash/cubehash162/cubehash162` | LICENSE, ORIGIN.md |
+| [cubehash1632](cubehash1632/) | NOASSERTION | research | `algos/hash/cubehash1632/cubehash1632` | LICENSE, ORIGIN.md |
+| [cubehash164](cubehash164/) | NOASSERTION | research | `algos/hash/cubehash164/cubehash164` | LICENSE, ORIGIN.md |
+| [cubehash168](cubehash168/) | NOASSERTION | research | `algos/hash/cubehash168/cubehash168` | LICENSE, ORIGIN.md |
+| [cubehash512](cubehash512/) | NOASSERTION | research | `algos/hash/cubehash512/cubehash512` | LICENSE, ORIGIN.md |
+| [cubehash81](cubehash81/) | NOASSERTION | research | `algos/hash/cubehash81/cubehash81` | LICENSE, ORIGIN.md |
+| [cubehash816](cubehash816/) | NOASSERTION | research | `algos/hash/cubehash816/cubehash816` | LICENSE, ORIGIN.md |
+| [cubehash82](cubehash82/) | NOASSERTION | research | `algos/hash/cubehash82/cubehash82` | LICENSE, ORIGIN.md |
+| [cubehash832](cubehash832/) | NOASSERTION | research | `algos/hash/cubehash832/cubehash832` | LICENSE, ORIGIN.md |
+| [cubehash84](cubehash84/) | NOASSERTION | research | `algos/hash/cubehash84/cubehash84` | LICENSE, ORIGIN.md |
+| [cubehash88](cubehash88/) | NOASSERTION | research | `algos/hash/cubehash88/cubehash88` | LICENSE, ORIGIN.md |
+| [cwc-aes](cwc-aes/) | LicenseRef-Gladman | research | `algos/aead/cwc/cwc-aes` | LICENSE, ORIGIN.md |
+| [dags3](dags3/) | NOASSERTION | broken | `algos/kem/dags/dags3` | LICENSE, ORIGIN.md |
+| [dags5](dags5/) | NOASSERTION | broken | `algos/kem/dags/dags5` | LICENSE, ORIGIN.md |
+| [damm](damm/) | Unlicense | standard | `algos/checksum/damm/damm` | SOURCE.md |
+| [dch-224-sha3r1](dch-224-sha3r1/) | NOASSERTION | research | `algos/hash/dch-sha3r1/dch-224-sha3r1` | LICENSE, ORIGIN.md |
+| [dch-256-sha3r1](dch-256-sha3r1/) | NOASSERTION | research | `algos/hash/dch-sha3r1/dch-256-sha3r1` | LICENSE, ORIGIN.md |
+| [dch-384-sha3r1](dch-384-sha3r1/) | NOASSERTION | research | `algos/hash/dch-sha3r1/dch-384-sha3r1` | LICENSE, ORIGIN.md |
+| [dch-512-sha3r1](dch-512-sha3r1/) | NOASSERTION | research | `algos/hash/dch-sha3r1/dch-512-sha3r1` | LICENSE, ORIGIN.md |
+| [deal](deal/) | NOASSERTION | research | `algos/block/deal/deal` | LICENSE, ORIGIN.md |
+| [decim-128](decim-128/) | NOASSERTION | research | `algos/stream/decim/decim-128` | LICENSE, ORIGIN.md |
 | [decim-v1](decim-v1/) | NOASSERTION | broken | `algos/stream/decim/decim-v1` | LICENSE, ORIGIN.md |
-| [decim-v2](decim-v2/) | NOASSERTION | unverified | `algos/stream/decim/decim-v2` | LICENSE, ORIGIN.md |
+| [decim-v2](decim-v2/) | NOASSERTION | research | `algos/stream/decim/decim-v2` | LICENSE, ORIGIN.md |
 | [dect-dsaa](dect-dsaa/) | GPL-2.0-only | broken | `algos/kdf/dect/dect-dsaa` | LICENSE, ORIGIN.md |
 | [dect-dsc](dect-dsc/) | GPL-2.0-only | broken | `algos/stream/dect/dect-dsc` | LICENSE, ORIGIN.md |
-| [deoxys-ii](deoxys-ii/) | LicenseRef-GPL-unspecified | unverified | `algos/aead/deoxys/deoxys-ii` | LICENSE, ORIGIN.md |
-| [deoxyseq128128v1](deoxyseq128128v1/) | NOASSERTION | unverified | `algos/aead/deoxyseq128128v1/deoxyseq128128v1` | LICENSE, ORIGIN.md |
-| [deoxyseq128128v13](deoxyseq128128v13/) | NOASSERTION | unverified | `algos/aead/deoxyseq128128/deoxyseq128128v13` | LICENSE, ORIGIN.md |
-| [deoxyseq256128v1](deoxyseq256128v1/) | NOASSERTION | unverified | `algos/aead/deoxyseq256128v1/deoxyseq256128v1` | LICENSE, ORIGIN.md |
-| [deoxyseq256128v13](deoxyseq256128v13/) | NOASSERTION | unverified | `algos/aead/deoxyseq256128/deoxyseq256128v13` | LICENSE, ORIGIN.md |
-| [deoxysi128v141](deoxysi128v141/) | NOASSERTION | unverified | `algos/aead/deoxysi128/deoxysi128v141` | LICENSE, ORIGIN.md |
-| [deoxysi256v141](deoxysi256v141/) | NOASSERTION | unverified | `algos/aead/deoxysi256/deoxysi256v141` | LICENSE, ORIGIN.md |
-| [deoxysii128v141](deoxysii128v141/) | NOASSERTION | unverified | `algos/aead/deoxysii128/deoxysii128v141` | LICENSE, ORIGIN.md |
-| [deoxysii256v141](deoxysii256v141/) | NOASSERTION | unverified | `algos/aead/deoxysii256v141/deoxysii256v141` | LICENSE, ORIGIN.md |
-| [deoxysneq128128v1](deoxysneq128128v1/) | NOASSERTION | unverified | `algos/aead/deoxysneq128128v1/deoxysneq128128v1` | LICENSE, ORIGIN.md |
-| [deoxysneq128128v13](deoxysneq128128v13/) | NOASSERTION | unverified | `algos/aead/deoxysneq128128/deoxysneq128128v13` | LICENSE, ORIGIN.md |
-| [deoxysneq256128v1](deoxysneq256128v1/) | NOASSERTION | unverified | `algos/aead/deoxysneq256128v1/deoxysneq256128v1` | LICENSE, ORIGIN.md |
-| [deoxysneq256128v13](deoxysneq256128v13/) | NOASSERTION | unverified | `algos/aead/deoxysneq256128/deoxysneq256128v13` | LICENSE, ORIGIN.md |
+| [deoxys-ii](deoxys-ii/) | LicenseRef-GPL-unspecified | research | `algos/aead/deoxys/deoxys-ii` | LICENSE, ORIGIN.md |
+| [deoxyseq128128v1](deoxyseq128128v1/) | NOASSERTION | research | `algos/aead/deoxyseq128128v1/deoxyseq128128v1` | LICENSE, ORIGIN.md |
+| [deoxyseq128128v13](deoxyseq128128v13/) | NOASSERTION | research | `algos/aead/deoxyseq128128/deoxyseq128128v13` | LICENSE, ORIGIN.md |
+| [deoxyseq256128v1](deoxyseq256128v1/) | NOASSERTION | research | `algos/aead/deoxyseq256128v1/deoxyseq256128v1` | LICENSE, ORIGIN.md |
+| [deoxyseq256128v13](deoxyseq256128v13/) | NOASSERTION | research | `algos/aead/deoxyseq256128/deoxyseq256128v13` | LICENSE, ORIGIN.md |
+| [deoxysi128v141](deoxysi128v141/) | NOASSERTION | research | `algos/aead/deoxysi128/deoxysi128v141` | LICENSE, ORIGIN.md |
+| [deoxysi256v141](deoxysi256v141/) | NOASSERTION | research | `algos/aead/deoxysi256/deoxysi256v141` | LICENSE, ORIGIN.md |
+| [deoxysii128v141](deoxysii128v141/) | NOASSERTION | research | `algos/aead/deoxysii128/deoxysii128v141` | LICENSE, ORIGIN.md |
+| [deoxysii256v141](deoxysii256v141/) | NOASSERTION | research | `algos/aead/deoxysii256v141/deoxysii256v141` | LICENSE, ORIGIN.md |
+| [deoxysneq128128v1](deoxysneq128128v1/) | NOASSERTION | research | `algos/aead/deoxysneq128128v1/deoxysneq128128v1` | LICENSE, ORIGIN.md |
+| [deoxysneq128128v13](deoxysneq128128v13/) | NOASSERTION | research | `algos/aead/deoxysneq128128/deoxysneq128128v13` | LICENSE, ORIGIN.md |
+| [deoxysneq256128v1](deoxysneq256128v1/) | NOASSERTION | research | `algos/aead/deoxysneq256128v1/deoxysneq256128v1` | LICENSE, ORIGIN.md |
+| [deoxysneq256128v13](deoxysneq256128v13/) | NOASSERTION | research | `algos/aead/deoxysneq256128/deoxysneq256128v13` | LICENSE, ORIGIN.md |
 | [des](des/) | MIT OR Apache-2.0 | broken | `algos/block/des/des` | SOURCE.md |
 | [des-mac](des-mac/) | MIT OR Apache-2.0 | broken | `algos/mac/cbc-mac/des-mac` | SOURCE.md |
 | [descrypt](descrypt/) | MIT | broken | `algos/pwhash/crypt/descrypt` | SOURCE.md |
 | [desx](desx/) | Apache-2.0 | broken | `algos/block/desx/desx` | LICENSE, ORIGIN.md |
-| [dfc](dfc/) | NOASSERTION | unverified | `algos/block/dfc/dfc` | LICENSE, ORIGIN.md |
-| [dh-ffdhe2048](dh-ffdhe2048/) | BSD-2-Clause | unverified | `algos/kex/dh/dh-ffdhe2048` | LICENSE, ORIGIN.md |
-| [dh-ffdhe3072](dh-ffdhe3072/) | BSD-2-Clause | unverified | `algos/kex/dh/dh-ffdhe3072` | LICENSE, ORIGIN.md |
-| [dh-ffdhe4096](dh-ffdhe4096/) | BSD-2-Clause | unverified | `algos/kex/dh/dh-ffdhe4096` | LICENSE, ORIGIN.md |
-| [dh-ffdhe6144](dh-ffdhe6144/) | BSD-2-Clause | unverified | `algos/kex/dh/dh-ffdhe6144` | LICENSE, ORIGIN.md |
-| [dh-ffdhe8192](dh-ffdhe8192/) | BSD-2-Clause | unverified | `algos/kex/dh/dh-ffdhe8192` | LICENSE, ORIGIN.md |
-| [dh-modp1024](dh-modp1024/) | BSD-2-Clause | unverified | `algos/kex/dh/dh-modp1024` | LICENSE, ORIGIN.md |
-| [dh-modp1536](dh-modp1536/) | BSD-2-Clause | unverified | `algos/kex/dh/dh-modp1536` | LICENSE, ORIGIN.md |
-| [dh-modp2048](dh-modp2048/) | BSD-2-Clause | unverified | `algos/kex/dh/dh-modp2048` | LICENSE, ORIGIN.md |
-| [dh-modp3072](dh-modp3072/) | BSD-2-Clause | unverified | `algos/kex/dh/dh-modp3072` | LICENSE, ORIGIN.md |
-| [dh-modp4096](dh-modp4096/) | BSD-2-Clause | unverified | `algos/kex/dh/dh-modp4096` | LICENSE, ORIGIN.md |
-| [dh-modp6144](dh-modp6144/) | BSD-2-Clause | unverified | `algos/kex/dh/dh-modp6144` | LICENSE, ORIGIN.md |
-| [dh-modp8192](dh-modp8192/) | BSD-2-Clause | unverified | `algos/kex/dh/dh-modp8192` | LICENSE, ORIGIN.md |
-| [dicing](dicing/) | NOASSERTION | unverified | `algos/stream/dicing/dicing` | LICENSE, ORIGIN.md |
-| [dilithium-medium-r1](dilithium-medium-r1/) | NOASSERTION | unverified | `algos/sign/crystalsdilithium-r1/dilithium-medium-r1` | LICENSE, ORIGIN.md |
-| [dilithium-recommended-r1](dilithium-recommended-r1/) | NOASSERTION | unverified | `algos/sign/crystalsdilithium-r1/dilithium-recommended-r1` | LICENSE, ORIGIN.md |
-| [dilithium-very-high-r1](dilithium-very-high-r1/) | NOASSERTION | unverified | `algos/sign/crystalsdilithium-r1/dilithium-very-high-r1` | LICENSE, ORIGIN.md |
-| [dilithium-weak-r1](dilithium-weak-r1/) | NOASSERTION | unverified | `algos/sign/crystalsdilithium-r1/dilithium-weak-r1` | LICENSE, ORIGIN.md |
-| [dilithium1-aes-r2](dilithium1-aes-r2/) | NOASSERTION | unverified | `algos/sign/crystalsdilithium-r2/dilithium1-aes-r2` | LICENSE, ORIGIN.md |
-| [dilithium1-r2](dilithium1-r2/) | NOASSERTION | unverified | `algos/sign/crystalsdilithium-r2/dilithium1-r2` | LICENSE, ORIGIN.md |
-| [dilithium2](dilithium2/) | NOASSERTION | unverified | `algos/sign/dilithium2/dilithium2` | LICENSE, ORIGIN.md |
-| [dilithium2-aes-r-r3](dilithium2-aes-r-r3/) | NOASSERTION | unverified | `algos/sign/dilithium-r3/dilithium2-aes-r-r3` | LICENSE, ORIGIN.md |
-| [dilithium2-aes-r2](dilithium2-aes-r2/) | NOASSERTION | unverified | `algos/sign/crystalsdilithium-r2/dilithium2-aes-r2` | LICENSE, ORIGIN.md |
-| [dilithium2-aes-r3](dilithium2-aes-r3/) | NOASSERTION | unverified | `algos/sign/dilithium-r3/dilithium2-aes-r3` | LICENSE, ORIGIN.md |
-| [dilithium2-r-r3](dilithium2-r-r3/) | NOASSERTION | unverified | `algos/sign/dilithium-r3/dilithium2-r-r3` | LICENSE, ORIGIN.md |
-| [dilithium2-r2](dilithium2-r2/) | NOASSERTION | unverified | `algos/sign/crystalsdilithium-r2/dilithium2-r2` | LICENSE, ORIGIN.md |
-| [dilithium2-r3](dilithium2-r3/) | CC0-1.0 | unverified | `algos/sign/dilithium-r3/dilithium2-r3` | LICENSE, ORIGIN.md |
-| [dilithium2aes](dilithium2aes/) | NOASSERTION | unverified | `algos/sign/dilithium2aes/dilithium2aes` | LICENSE, ORIGIN.md |
-| [dilithium3](dilithium3/) | NOASSERTION | unverified | `algos/sign/dilithium3/dilithium3` | LICENSE, ORIGIN.md |
-| [dilithium3-aes-r-r3](dilithium3-aes-r-r3/) | NOASSERTION | unverified | `algos/sign/dilithium-r3/dilithium3-aes-r-r3` | LICENSE, ORIGIN.md |
-| [dilithium3-aes-r2](dilithium3-aes-r2/) | NOASSERTION | unverified | `algos/sign/crystalsdilithium-r2/dilithium3-aes-r2` | LICENSE, ORIGIN.md |
-| [dilithium3-aes-r3](dilithium3-aes-r3/) | NOASSERTION | unverified | `algos/sign/dilithium-r3/dilithium3-aes-r3` | LICENSE, ORIGIN.md |
-| [dilithium3-r-r3](dilithium3-r-r3/) | NOASSERTION | unverified | `algos/sign/dilithium-r3/dilithium3-r-r3` | LICENSE, ORIGIN.md |
-| [dilithium3-r2](dilithium3-r2/) | NOASSERTION | unverified | `algos/sign/crystalsdilithium-r2/dilithium3-r2` | LICENSE, ORIGIN.md |
-| [dilithium3-r3](dilithium3-r3/) | NOASSERTION | unverified | `algos/sign/dilithium-r3/dilithium3-r3` | LICENSE, ORIGIN.md |
-| [dilithium3aes](dilithium3aes/) | NOASSERTION | unverified | `algos/sign/dilithium3aes/dilithium3aes` | LICENSE, ORIGIN.md |
-| [dilithium4-aes-r2](dilithium4-aes-r2/) | NOASSERTION | unverified | `algos/sign/crystalsdilithium-r2/dilithium4-aes-r2` | LICENSE, ORIGIN.md |
-| [dilithium4-r2](dilithium4-r2/) | NOASSERTION | unverified | `algos/sign/crystalsdilithium-r2/dilithium4-r2` | LICENSE, ORIGIN.md |
-| [dilithium5](dilithium5/) | NOASSERTION | unverified | `algos/sign/dilithium5/dilithium5` | LICENSE, ORIGIN.md |
-| [dilithium5-aes-r-r3](dilithium5-aes-r-r3/) | NOASSERTION | unverified | `algos/sign/dilithium-r3/dilithium5-aes-r-r3` | LICENSE, ORIGIN.md |
-| [dilithium5-aes-r3](dilithium5-aes-r3/) | NOASSERTION | unverified | `algos/sign/dilithium-r3/dilithium5-aes-r3` | LICENSE, ORIGIN.md |
-| [dilithium5-r-r3](dilithium5-r-r3/) | NOASSERTION | unverified | `algos/sign/dilithium-r3/dilithium5-r-r3` | LICENSE, ORIGIN.md |
-| [dilithium5-r3](dilithium5-r3/) | NOASSERTION | unverified | `algos/sign/dilithium-r3/dilithium5-r3` | LICENSE, ORIGIN.md |
-| [dilithium5aes](dilithium5aes/) | NOASSERTION | unverified | `algos/sign/dilithium5aes/dilithium5aes` | LICENSE, ORIGIN.md |
+| [dfc](dfc/) | NOASSERTION | research | `algos/block/dfc/dfc` | LICENSE, ORIGIN.md |
+| [dh-ffdhe2048](dh-ffdhe2048/) | BSD-2-Clause | candidate | `algos/kex/dh/dh-ffdhe2048` | LICENSE, ORIGIN.md |
+| [dh-ffdhe3072](dh-ffdhe3072/) | BSD-2-Clause | candidate | `algos/kex/dh/dh-ffdhe3072` | LICENSE, ORIGIN.md |
+| [dh-ffdhe4096](dh-ffdhe4096/) | BSD-2-Clause | candidate | `algos/kex/dh/dh-ffdhe4096` | LICENSE, ORIGIN.md |
+| [dh-ffdhe6144](dh-ffdhe6144/) | BSD-2-Clause | candidate | `algos/kex/dh/dh-ffdhe6144` | LICENSE, ORIGIN.md |
+| [dh-ffdhe8192](dh-ffdhe8192/) | BSD-2-Clause | candidate | `algos/kex/dh/dh-ffdhe8192` | LICENSE, ORIGIN.md |
+| [dh-modp1024](dh-modp1024/) | BSD-2-Clause | legacy | `algos/kex/dh/dh-modp1024` | LICENSE, ORIGIN.md |
+| [dh-modp1536](dh-modp1536/) | BSD-2-Clause | legacy | `algos/kex/dh/dh-modp1536` | LICENSE, ORIGIN.md |
+| [dh-modp2048](dh-modp2048/) | BSD-2-Clause | candidate | `algos/kex/dh/dh-modp2048` | LICENSE, ORIGIN.md |
+| [dh-modp3072](dh-modp3072/) | BSD-2-Clause | candidate | `algos/kex/dh/dh-modp3072` | LICENSE, ORIGIN.md |
+| [dh-modp4096](dh-modp4096/) | BSD-2-Clause | candidate | `algos/kex/dh/dh-modp4096` | LICENSE, ORIGIN.md |
+| [dh-modp6144](dh-modp6144/) | BSD-2-Clause | candidate | `algos/kex/dh/dh-modp6144` | LICENSE, ORIGIN.md |
+| [dh-modp8192](dh-modp8192/) | BSD-2-Clause | candidate | `algos/kex/dh/dh-modp8192` | LICENSE, ORIGIN.md |
+| [dicing](dicing/) | NOASSERTION | research | `algos/stream/dicing/dicing` | LICENSE, ORIGIN.md |
+| [dilithium-medium-r1](dilithium-medium-r1/) | NOASSERTION | research | `algos/sign/crystalsdilithium-r1/dilithium-medium-r1` | LICENSE, ORIGIN.md |
+| [dilithium-recommended-r1](dilithium-recommended-r1/) | NOASSERTION | research | `algos/sign/crystalsdilithium-r1/dilithium-recommended-r1` | LICENSE, ORIGIN.md |
+| [dilithium-very-high-r1](dilithium-very-high-r1/) | NOASSERTION | research | `algos/sign/crystalsdilithium-r1/dilithium-very-high-r1` | LICENSE, ORIGIN.md |
+| [dilithium-weak-r1](dilithium-weak-r1/) | NOASSERTION | research | `algos/sign/crystalsdilithium-r1/dilithium-weak-r1` | LICENSE, ORIGIN.md |
+| [dilithium1-aes-r2](dilithium1-aes-r2/) | NOASSERTION | research | `algos/sign/crystalsdilithium-r2/dilithium1-aes-r2` | LICENSE, ORIGIN.md |
+| [dilithium1-r2](dilithium1-r2/) | NOASSERTION | research | `algos/sign/crystalsdilithium-r2/dilithium1-r2` | LICENSE, ORIGIN.md |
+| [dilithium2](dilithium2/) | NOASSERTION | research | `algos/sign/dilithium2/dilithium2` | LICENSE, ORIGIN.md |
+| [dilithium2-aes-r-r3](dilithium2-aes-r-r3/) | NOASSERTION | research | `algos/sign/dilithium-r3/dilithium2-aes-r-r3` | LICENSE, ORIGIN.md |
+| [dilithium2-aes-r2](dilithium2-aes-r2/) | NOASSERTION | research | `algos/sign/crystalsdilithium-r2/dilithium2-aes-r2` | LICENSE, ORIGIN.md |
+| [dilithium2-aes-r3](dilithium2-aes-r3/) | NOASSERTION | research | `algos/sign/dilithium-r3/dilithium2-aes-r3` | LICENSE, ORIGIN.md |
+| [dilithium2-r-r3](dilithium2-r-r3/) | NOASSERTION | research | `algos/sign/dilithium-r3/dilithium2-r-r3` | LICENSE, ORIGIN.md |
+| [dilithium2-r2](dilithium2-r2/) | NOASSERTION | research | `algos/sign/crystalsdilithium-r2/dilithium2-r2` | LICENSE, ORIGIN.md |
+| [dilithium2-r3](dilithium2-r3/) | CC0-1.0 | research | `algos/sign/dilithium-r3/dilithium2-r3` | LICENSE, ORIGIN.md |
+| [dilithium2aes](dilithium2aes/) | NOASSERTION | research | `algos/sign/dilithium2aes/dilithium2aes` | LICENSE, ORIGIN.md |
+| [dilithium3](dilithium3/) | NOASSERTION | research | `algos/sign/dilithium3/dilithium3` | LICENSE, ORIGIN.md |
+| [dilithium3-aes-r-r3](dilithium3-aes-r-r3/) | NOASSERTION | research | `algos/sign/dilithium-r3/dilithium3-aes-r-r3` | LICENSE, ORIGIN.md |
+| [dilithium3-aes-r2](dilithium3-aes-r2/) | NOASSERTION | research | `algos/sign/crystalsdilithium-r2/dilithium3-aes-r2` | LICENSE, ORIGIN.md |
+| [dilithium3-aes-r3](dilithium3-aes-r3/) | NOASSERTION | research | `algos/sign/dilithium-r3/dilithium3-aes-r3` | LICENSE, ORIGIN.md |
+| [dilithium3-r-r3](dilithium3-r-r3/) | NOASSERTION | research | `algos/sign/dilithium-r3/dilithium3-r-r3` | LICENSE, ORIGIN.md |
+| [dilithium3-r2](dilithium3-r2/) | NOASSERTION | research | `algos/sign/crystalsdilithium-r2/dilithium3-r2` | LICENSE, ORIGIN.md |
+| [dilithium3-r3](dilithium3-r3/) | NOASSERTION | research | `algos/sign/dilithium-r3/dilithium3-r3` | LICENSE, ORIGIN.md |
+| [dilithium3aes](dilithium3aes/) | NOASSERTION | research | `algos/sign/dilithium3aes/dilithium3aes` | LICENSE, ORIGIN.md |
+| [dilithium4-aes-r2](dilithium4-aes-r2/) | NOASSERTION | research | `algos/sign/crystalsdilithium-r2/dilithium4-aes-r2` | LICENSE, ORIGIN.md |
+| [dilithium4-r2](dilithium4-r2/) | NOASSERTION | research | `algos/sign/crystalsdilithium-r2/dilithium4-r2` | LICENSE, ORIGIN.md |
+| [dilithium5](dilithium5/) | NOASSERTION | research | `algos/sign/dilithium5/dilithium5` | LICENSE, ORIGIN.md |
+| [dilithium5-aes-r-r3](dilithium5-aes-r-r3/) | NOASSERTION | research | `algos/sign/dilithium-r3/dilithium5-aes-r-r3` | LICENSE, ORIGIN.md |
+| [dilithium5-aes-r3](dilithium5-aes-r3/) | NOASSERTION | research | `algos/sign/dilithium-r3/dilithium5-aes-r3` | LICENSE, ORIGIN.md |
+| [dilithium5-r-r3](dilithium5-r-r3/) | NOASSERTION | research | `algos/sign/dilithium-r3/dilithium5-r-r3` | LICENSE, ORIGIN.md |
+| [dilithium5-r3](dilithium5-r3/) | NOASSERTION | research | `algos/sign/dilithium-r3/dilithium5-r3` | LICENSE, ORIGIN.md |
+| [dilithium5aes](dilithium5aes/) | NOASSERTION | research | `algos/sign/dilithium5aes/dilithium5aes` | LICENSE, ORIGIN.md |
 | [ding-key-exchange-r1](ding-key-exchange-r1/) | NOASSERTION AND LGPL-2.1-or-later | broken | `algos/kem/ding/ding-key-exchange-r1` | LICENSE, ORIGIN.md |
 | [dlies-2048-sha256](dlies-2048-sha256/) | BSL-1.0 | legacy | `algos/pke/dlies/dlies-2048-sha256` | LICENSE, ORIGIN.md |
 | [dmac-aes-128](dmac-aes-128/) | BSL-1.0 | legacy | `algos/mac/dmac/dmac-aes-128` | LICENSE, ORIGIN.md |
-| [dme-3rnds-8vars-32bits-sign-r1](dme-3rnds-8vars-32bits-sign-r1/) | NOASSERTION | unverified | `algos/sign/dme-sign-r1/dme-3rnds-8vars-32bits-sign-r1` | LICENSE, ORIGIN.md |
-| [dme-3rnds-8vars-48bits-sign-r1](dme-3rnds-8vars-48bits-sign-r1/) | NOASSERTION | unverified | `algos/sign/dme-sign-r1/dme-3rnds-8vars-48bits-sign-r1` | LICENSE, ORIGIN.md |
-| [dme-sign](dme-sign/) | NOASSERTION | unverified | `algos/sign/dme-sign/dme-sign` | LICENSE, ORIGIN.md |
-| [dragon](dragon/) | CC0-1.0 | unverified | `algos/stream/dragon/dragon` | LICENSE, ORIGIN.md |
-| [dragon-128](dragon-128/) | NOASSERTION | unverified | `algos/stream/dragon/dragon-128` | LICENSE, ORIGIN.md |
-| [drs-r1](drs-r1/) | NOASSERTION | unverified | `algos/sign/drs/drs-r1` | LICENSE, ORIGIN.md |
+| [dme-3rnds-8vars-32bits-sign-r1](dme-3rnds-8vars-32bits-sign-r1/) | NOASSERTION | broken | `algos/sign/dme-sign-r1/dme-3rnds-8vars-32bits-sign-r1` | LICENSE, ORIGIN.md |
+| [dme-3rnds-8vars-48bits-sign-r1](dme-3rnds-8vars-48bits-sign-r1/) | NOASSERTION | broken | `algos/sign/dme-sign-r1/dme-3rnds-8vars-48bits-sign-r1` | LICENSE, ORIGIN.md |
+| [dme-sign](dme-sign/) | NOASSERTION | broken | `algos/sign/dme-sign/dme-sign` | LICENSE, ORIGIN.md |
+| [dragon](dragon/) | CC0-1.0 | research | `algos/stream/dragon/dragon` | LICENSE, ORIGIN.md |
+| [dragon-128](dragon-128/) | NOASSERTION | research | `algos/stream/dragon/dragon-128` | LICENSE, ORIGIN.md |
+| [drs-r1](drs-r1/) | NOASSERTION | broken | `algos/sign/drs/drs-r1` | LICENSE, ORIGIN.md |
 | [drygascon](drygascon/) | MIT | research | `algos/aead/drygascon/drygascon` | COPYING |
-| [drygascon-128-hash](drygascon-128-hash/) | MIT | unverified | `algos/hash/drygascon/drygascon-128-hash` | LICENSE, ORIGIN.md |
-| [drygascon-128-k32](drygascon-128-k32/) | MIT | unverified | `algos/aead/drygascon/drygascon-128-k32` | LICENSE, ORIGIN.md |
-| [drygascon-128-k56](drygascon-128-k56/) | MIT | unverified | `algos/aead/drygascon/drygascon-128-k56` | LICENSE, ORIGIN.md |
+| [drygascon-128-hash](drygascon-128-hash/) | MIT | research | `algos/hash/drygascon/drygascon-128-hash` | LICENSE, ORIGIN.md |
+| [drygascon-128-k32](drygascon-128-k32/) | MIT | research | `algos/aead/drygascon/drygascon-128-k32` | LICENSE, ORIGIN.md |
+| [drygascon-128-k56](drygascon-128-k56/) | MIT | research | `algos/aead/drygascon/drygascon-128-k56` | LICENSE, ORIGIN.md |
 | [drygascon-256](drygascon-256/) | MIT | research | `algos/aead/drygascon/drygascon-256` | COPYING |
-| [drygascon-256-hash](drygascon-256-hash/) | MIT | unverified | `algos/hash/drygascon/drygascon-256-hash` | LICENSE, ORIGIN.md |
-| [drygascon128](drygascon128/) | NOASSERTION | unverified | `algos/hash/drygascon128/drygascon128` | LICENSE, ORIGIN.md |
-| [drygascon128-aead](drygascon128-aead/) | NOASSERTION | unverified | `algos/aead/drygascon/drygascon128-aead` | LICENSE, ORIGIN.md |
-| [drygascon128-aead-lwc1](drygascon128-aead-lwc1/) | NOASSERTION | unverified | `algos/aead/drygascon/drygascon128-aead-lwc1` | LICENSE, ORIGIN.md |
-| [drygascon128k16](drygascon128k16/) | NOASSERTION | unverified | `algos/aead/drygascon128k16/drygascon128k16` | LICENSE, ORIGIN.md |
-| [drygascon256](drygascon256/) | NOASSERTION | unverified | `algos/hash/drygascon/drygascon256` | LICENSE, ORIGIN.md |
-| [drygascon256-lwc1](drygascon256-lwc1/) | NOASSERTION | unverified | `algos/hash/drygascon/drygascon256-lwc1` | LICENSE, ORIGIN.md |
-| [drygascon256k32](drygascon256k32/) | NOASSERTION | unverified | `algos/aead/drygascon256k32/drygascon256k32` | LICENSE, ORIGIN.md |
+| [drygascon-256-hash](drygascon-256-hash/) | MIT | research | `algos/hash/drygascon/drygascon-256-hash` | LICENSE, ORIGIN.md |
+| [drygascon128](drygascon128/) | NOASSERTION | research | `algos/hash/drygascon128/drygascon128` | LICENSE, ORIGIN.md |
+| [drygascon128-aead](drygascon128-aead/) | NOASSERTION | research | `algos/aead/drygascon/drygascon128-aead` | LICENSE, ORIGIN.md |
+| [drygascon128-aead-lwc1](drygascon128-aead-lwc1/) | NOASSERTION | research | `algos/aead/drygascon/drygascon128-aead-lwc1` | LICENSE, ORIGIN.md |
+| [drygascon128k16](drygascon128k16/) | NOASSERTION | research | `algos/aead/drygascon128k16/drygascon128k16` | LICENSE, ORIGIN.md |
+| [drygascon256](drygascon256/) | NOASSERTION | research | `algos/hash/drygascon/drygascon256` | LICENSE, ORIGIN.md |
+| [drygascon256-lwc1](drygascon256-lwc1/) | NOASSERTION | research | `algos/hash/drygascon/drygascon256-lwc1` | LICENSE, ORIGIN.md |
+| [drygascon256k32](drygascon256k32/) | NOASSERTION | research | `algos/aead/drygascon256k32/drygascon256k32` | LICENSE, ORIGIN.md |
 | [dsa-2048-256-sha256](dsa-2048-256-sha256/) | BSL-1.0 | legacy | `algos/sign/dsa/dsa-2048-256-sha256` | LICENSE, ORIGIN.md |
 | [dsa-rfc6979-2048-256-sha256](dsa-rfc6979-2048-256-sha256/) | BSL-1.0 | legacy | `algos/sign/dsa/dsa-rfc6979-2048-256-sha256` | LICENSE, ORIGIN.md |
-| [dstu4145-m163-pb-test](dstu4145-m163-pb-test/) | NOASSERTION | unverified | `algos/sign/dstu4145/dstu4145-m163-pb-test` | LICENSE, ORIGIN.md |
-| [dynamicsha-384-sha3r1](dynamicsha-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/dynamicsha-sha3r1/dynamicsha-384-sha3r1` | LICENSE, ORIGIN.md |
-| [dynamicsha-512-sha3r1](dynamicsha-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/dynamicsha-sha3r1/dynamicsha-512-sha3r1` | LICENSE, ORIGIN.md |
-| [dynamicsha2-384-sha3r1](dynamicsha2-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/dynamicsha2-sha3r1/dynamicsha2-384-sha3r1` | LICENSE, ORIGIN.md |
-| [dynamicsha2-512-sha3r1](dynamicsha2-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/dynamicsha2-sha3r1/dynamicsha2-512-sha3r1` | LICENSE, ORIGIN.md |
-| [e2](e2/) | NOASSERTION | unverified | `algos/block/e2/e2` | LICENSE, ORIGIN.md |
-| [eaglesign3-r1](eaglesign3-r1/) | NOASSERTION | unverified | `algos/sign/eaglesign/eaglesign3-r1` | LICENSE, ORIGIN.md |
-| [eaglesign5-r1](eaglesign5-r1/) | NOASSERTION | unverified | `algos/sign/eaglesign/eaglesign5-r1` | LICENSE, ORIGIN.md |
-| [earworm-phc](earworm-phc/) | CC0-1.0 | unverified | `algos/pwhash/earworm/earworm-phc` | LICENSE, ORIGIN.md |
-| [eccsi](eccsi/) | GPL-3.0-or-later | unverified | `algos/sign/eccsi/eccsi` | LICENSE, ORIGIN.md |
-| [ecdh-bign-curve256v1](ecdh-bign-curve256v1/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-bign-curve256v1` | LICENSE, ORIGIN.md |
-| [ecdh-bign-curve384v1](ecdh-bign-curve384v1/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-bign-curve384v1` | LICENSE, ORIGIN.md |
-| [ecdh-bign-curve512v1](ecdh-bign-curve512v1/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-bign-curve512v1` | LICENSE, ORIGIN.md |
-| [ecdh-brainpoolp224r1](ecdh-brainpoolp224r1/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-brainpoolp224r1` | LICENSE, ORIGIN.md |
-| [ecdh-brainpoolp256r1](ecdh-brainpoolp256r1/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-brainpoolp256r1` | LICENSE, ORIGIN.md |
-| [ecdh-gc256a](ecdh-gc256a/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-gc256a` | LICENSE, ORIGIN.md |
-| [ecdh-gc256c](ecdh-gc256c/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-gc256c` | LICENSE, ORIGIN.md |
-| [ecdh-gc256d](ecdh-gc256d/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-gc256d` | LICENSE, ORIGIN.md |
-| [ecdh-gc512a](ecdh-gc512a/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-gc512a` | LICENSE, ORIGIN.md |
-| [ecdh-gc512b](ecdh-gc512b/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-gc512b` | LICENSE, ORIGIN.md |
-| [ecdh-gc512c](ecdh-gc512c/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-gc512c` | LICENSE, ORIGIN.md |
+| [dstu4145-m163-pb-test](dstu4145-m163-pb-test/) | NOASSERTION | research | `algos/sign/dstu4145/dstu4145-m163-pb-test` | LICENSE, ORIGIN.md |
+| [dynamicsha-384-sha3r1](dynamicsha-384-sha3r1/) | NOASSERTION | research | `algos/hash/dynamicsha-sha3r1/dynamicsha-384-sha3r1` | LICENSE, ORIGIN.md |
+| [dynamicsha-512-sha3r1](dynamicsha-512-sha3r1/) | NOASSERTION | research | `algos/hash/dynamicsha-sha3r1/dynamicsha-512-sha3r1` | LICENSE, ORIGIN.md |
+| [dynamicsha2-384-sha3r1](dynamicsha2-384-sha3r1/) | NOASSERTION | research | `algos/hash/dynamicsha2-sha3r1/dynamicsha2-384-sha3r1` | LICENSE, ORIGIN.md |
+| [dynamicsha2-512-sha3r1](dynamicsha2-512-sha3r1/) | NOASSERTION | research | `algos/hash/dynamicsha2-sha3r1/dynamicsha2-512-sha3r1` | LICENSE, ORIGIN.md |
+| [e2](e2/) | NOASSERTION | research | `algos/block/e2/e2` | LICENSE, ORIGIN.md |
+| [eaglesign3-r1](eaglesign3-r1/) | NOASSERTION | broken | `algos/sign/eaglesign/eaglesign3-r1` | LICENSE, ORIGIN.md |
+| [eaglesign5-r1](eaglesign5-r1/) | NOASSERTION | broken | `algos/sign/eaglesign/eaglesign5-r1` | LICENSE, ORIGIN.md |
+| [earworm-phc](earworm-phc/) | CC0-1.0 | research | `algos/pwhash/earworm/earworm-phc` | LICENSE, ORIGIN.md |
+| [eccsi](eccsi/) | GPL-3.0-or-later | candidate | `algos/sign/eccsi/eccsi` | LICENSE, ORIGIN.md |
+| [ecdh-bign-curve256v1](ecdh-bign-curve256v1/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-bign-curve256v1` | LICENSE, ORIGIN.md |
+| [ecdh-bign-curve384v1](ecdh-bign-curve384v1/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-bign-curve384v1` | LICENSE, ORIGIN.md |
+| [ecdh-bign-curve512v1](ecdh-bign-curve512v1/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-bign-curve512v1` | LICENSE, ORIGIN.md |
+| [ecdh-brainpoolp224r1](ecdh-brainpoolp224r1/) | BSD-2-Clause | standard | `algos/kex/ecdh/ecdh-brainpoolp224r1` | LICENSE, ORIGIN.md |
+| [ecdh-brainpoolp256r1](ecdh-brainpoolp256r1/) | BSD-2-Clause | standard | `algos/kex/ecdh/ecdh-brainpoolp256r1` | LICENSE, ORIGIN.md |
+| [ecdh-gc256a](ecdh-gc256a/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-gc256a` | LICENSE, ORIGIN.md |
+| [ecdh-gc256c](ecdh-gc256c/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-gc256c` | LICENSE, ORIGIN.md |
+| [ecdh-gc256d](ecdh-gc256d/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-gc256d` | LICENSE, ORIGIN.md |
+| [ecdh-gc512a](ecdh-gc512a/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-gc512a` | LICENSE, ORIGIN.md |
+| [ecdh-gc512b](ecdh-gc512b/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-gc512b` | LICENSE, ORIGIN.md |
+| [ecdh-gc512c](ecdh-gc512c/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-gc512c` | LICENSE, ORIGIN.md |
 | [ecdh-p256](ecdh-p256/) | Apache-2.0 OR MIT | standard | `algos/kex/ecdh/ecdh-p256` | SOURCE.md |
 | [ecdh-p384](ecdh-p384/) | Apache-2.0 OR MIT | standard | `algos/kex/ecdh/ecdh-p384` | SOURCE.md |
 | [ecdh-p521](ecdh-p521/) | Apache-2.0 OR MIT | standard | `algos/kex/ecdh/ecdh-p521` | SOURCE.md |
-| [ecdh-secp192k1](ecdh-secp192k1/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-secp192k1` | LICENSE, ORIGIN.md |
-| [ecdh-secp192r1](ecdh-secp192r1/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-secp192r1` | LICENSE, ORIGIN.md |
-| [ecdh-secp224k1](ecdh-secp224k1/) | BSD-2-Clause | unverified | `algos/kex/ecdh/ecdh-secp224k1` | LICENSE, ORIGIN.md |
+| [ecdh-secp192k1](ecdh-secp192k1/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-secp192k1` | LICENSE, ORIGIN.md |
+| [ecdh-secp192r1](ecdh-secp192r1/) | BSD-2-Clause | standard | `algos/kex/ecdh/ecdh-secp192r1` | LICENSE, ORIGIN.md |
+| [ecdh-secp224k1](ecdh-secp224k1/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-secp224k1` | LICENSE, ORIGIN.md |
 | [ecdh-sect163k1](ecdh-sect163k1/) | BSL-1.0 | legacy | `algos/kex/ecdh/ecdh-sect163k1` | LICENSE, ORIGIN.md |
 | [ecdh-sect163r1](ecdh-sect163r1/) | BSL-1.0 | legacy | `algos/kex/ecdh/ecdh-sect163r1` | LICENSE, ORIGIN.md |
 | [ecdh-sect163r2](ecdh-sect163r2/) | BSL-1.0 | legacy | `algos/kex/ecdh/ecdh-sect163r2` | LICENSE, ORIGIN.md |
@@ -785,273 +785,273 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [ecfp256q](ecfp256q/) | NOASSERTION | research | `algos/kex/hisil/ecfp256q` | LICENSE, ORIGIN.md |
 | [ecfp256s](ecfp256s/) | NOASSERTION | research | `algos/kex/hisil/ecfp256s` | LICENSE, ORIGIN.md |
 | [echo](echo/) | MIT | research | `algos/hash/echo/echo` | LICENSE |
-| [echo-224-sha3r1](echo-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/echo-sha3r1/echo-224-sha3r1` | LICENSE, ORIGIN.md |
-| [echo-224-sha3r2](echo-224-sha3r2/) | MIT | unverified | `algos/hash/echo-sha3r2/echo-224-sha3r2` | LICENSE, ORIGIN.md |
-| [echo-256-sha3r1](echo-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/echo-sha3r1/echo-256-sha3r1` | LICENSE, ORIGIN.md |
-| [echo-384-sha3r1](echo-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/echo-sha3r1/echo-384-sha3r1` | LICENSE, ORIGIN.md |
-| [echo-384-sha3r2](echo-384-sha3r2/) | MIT | unverified | `algos/hash/echo-sha3r2/echo-384-sha3r2` | LICENSE, ORIGIN.md |
-| [echo-512-sha3r1](echo-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/echo-sha3r1/echo-512-sha3r1` | LICENSE, ORIGIN.md |
-| [echo256](echo256/) | NOASSERTION | unverified | `algos/hash/echo256/echo256` | LICENSE, ORIGIN.md |
-| [echo512](echo512/) | NOASSERTION | unverified | `algos/hash/echo512/echo512` | LICENSE, ORIGIN.md |
-| [echosp256](echosp256/) | NOASSERTION | unverified | `algos/hash/echosp256/echosp256` | LICENSE, ORIGIN.md |
-| [echosp512](echosp512/) | NOASSERTION | unverified | `algos/hash/echosp512/echosp512` | LICENSE, ORIGIN.md |
+| [echo-224-sha3r1](echo-224-sha3r1/) | NOASSERTION | research | `algos/hash/echo-sha3r1/echo-224-sha3r1` | LICENSE, ORIGIN.md |
+| [echo-224-sha3r2](echo-224-sha3r2/) | MIT | research | `algos/hash/echo-sha3r2/echo-224-sha3r2` | LICENSE, ORIGIN.md |
+| [echo-256-sha3r1](echo-256-sha3r1/) | NOASSERTION | research | `algos/hash/echo-sha3r1/echo-256-sha3r1` | LICENSE, ORIGIN.md |
+| [echo-384-sha3r1](echo-384-sha3r1/) | NOASSERTION | research | `algos/hash/echo-sha3r1/echo-384-sha3r1` | LICENSE, ORIGIN.md |
+| [echo-384-sha3r2](echo-384-sha3r2/) | MIT | research | `algos/hash/echo-sha3r2/echo-384-sha3r2` | LICENSE, ORIGIN.md |
+| [echo-512-sha3r1](echo-512-sha3r1/) | NOASSERTION | research | `algos/hash/echo-sha3r1/echo-512-sha3r1` | LICENSE, ORIGIN.md |
+| [echo256](echo256/) | NOASSERTION | research | `algos/hash/echo256/echo256` | LICENSE, ORIGIN.md |
+| [echo512](echo512/) | NOASSERTION | research | `algos/hash/echo512/echo512` | LICENSE, ORIGIN.md |
+| [echosp256](echosp256/) | NOASSERTION | research | `algos/hash/echosp256/echosp256` | LICENSE, ORIGIN.md |
+| [echosp512](echosp512/) | NOASSERTION | research | `algos/hash/echosp512/echosp512` | LICENSE, ORIGIN.md |
 | [ecies-p256-sha256-cryptopp](ecies-p256-sha256-cryptopp/) | BSL-1.0 | legacy | `algos/pke/ecies/ecies-p256-sha256-cryptopp` | LICENSE, ORIGIN.md |
-| [ecmqv-p256](ecmqv-p256/) | BSL-1.0 | unverified | `algos/kex/ecmqv/ecmqv-p256` | LICENSE, ORIGIN.md |
+| [ecmqv-p256](ecmqv-p256/) | BSL-1.0 | candidate | `algos/kex/ecmqv/ecmqv-p256` | LICENSE, ORIGIN.md |
 | [ecnr-p256-sha256](ecnr-p256-sha256/) | BSL-1.0 | legacy | `algos/sign/nyberg-rueppel/ecnr-p256-sha256` | LICENSE, ORIGIN.md |
-| [ecoh-224-sha3r1](ecoh-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/ecoh-sha3r1/ecoh-224-sha3r1` | LICENSE, ORIGIN.md |
-| [ecoh-256-sha3r1](ecoh-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/ecoh-sha3r1/ecoh-256-sha3r1` | LICENSE, ORIGIN.md |
-| [ecoh-384-sha3r1](ecoh-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/ecoh-sha3r1/ecoh-384-sha3r1` | LICENSE, ORIGIN.md |
-| [ecoh-512-sha3r1](ecoh-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/ecoh-sha3r1/ecoh-512-sha3r1` | LICENSE, ORIGIN.md |
+| [ecoh-224-sha3r1](ecoh-224-sha3r1/) | NOASSERTION | research | `algos/hash/ecoh-sha3r1/ecoh-224-sha3r1` | LICENSE, ORIGIN.md |
+| [ecoh-256-sha3r1](ecoh-256-sha3r1/) | NOASSERTION | research | `algos/hash/ecoh-sha3r1/ecoh-256-sha3r1` | LICENSE, ORIGIN.md |
+| [ecoh-384-sha3r1](ecoh-384-sha3r1/) | NOASSERTION | research | `algos/hash/ecoh-sha3r1/ecoh-384-sha3r1` | LICENSE, ORIGIN.md |
+| [ecoh-512-sha3r1](ecoh-512-sha3r1/) | NOASSERTION | research | `algos/hash/ecoh-sha3r1/ecoh-512-sha3r1` | LICENSE, ORIGIN.md |
 | [ed25519](ed25519/) | BSD-3-Clause | standard | `algos/sign/eddsa/ed25519` | SOURCE.md |
-| [ed25519-to-curve25519](ed25519-to-curve25519/) | ISC | unverified | `algos/kdf/sodium/ed25519-to-curve25519` | LICENSE, ORIGIN.md |
+| [ed25519-to-curve25519](ed25519-to-curve25519/) | ISC | research | `algos/kdf/sodium/ed25519-to-curve25519` | LICENSE, ORIGIN.md |
 | [ed448](ed448/) | Apache-2.0 OR MIT | standard | `algos/sign/eddsa/ed448` | SOURCE.md |
-| [ed448goldilocks](ed448goldilocks/) | NOASSERTION | unverified | `algos/sign/ed448goldilocks/ed448goldilocks` | LICENSE, ORIGIN.md |
-| [ed448ph](ed448ph/) | MIT | unverified | `algos/sign/eddsa/ed448ph` | LICENSE, ORIGIN.md |
-| [ed521gs](ed521gs/) | NOASSERTION | unverified | `algos/kex/ed521gs/ed521gs` | LICENSE, ORIGIN.md |
-| [edon-r](edon-r/) | NOASSERTION | unverified | `algos/hash/edon-r/edon-r` | LICENSE, ORIGIN.md |
-| [edon80](edon80/) | NOASSERTION | unverified | `algos/stream/edon80/edon80` | LICENSE, ORIGIN.md |
-| [edon80-p3source](edon80-p3source/) | NOASSERTION | unverified | `algos/stream/edon80/edon80-p3source` | LICENSE, ORIGIN.md |
-| [edonk128k08n72nu8l8](edonk128k08n72nu8l8/) | NOASSERTION | unverified | `algos/kem/edon-k/edonk128k08n72nu8l8` | LICENSE, ORIGIN.md |
-| [edonk128k16n80nu4l6](edonk128k16n80nu4l6/) | NOASSERTION | unverified | `algos/kem/edon-k/edonk128k16n80nu4l6` | LICENSE, ORIGIN.md |
-| [edonk128k16n80nu8l6](edonk128k16n80nu8l6/) | NOASSERTION | unverified | `algos/kem/edon-k/edonk128k16n80nu8l6` | LICENSE, ORIGIN.md |
-| [edonk128k32n96nu4l4](edonk128k32n96nu4l4/) | NOASSERTION | unverified | `algos/kem/edon-k/edonk128k32n96nu4l4` | LICENSE, ORIGIN.md |
-| [edonk128ref](edonk128ref/) | NOASSERTION | unverified | `algos/kem/edon-k/edonk128ref` | LICENSE, ORIGIN.md |
-| [edonk192k16n112nu4l8](edonk192k16n112nu4l8/) | NOASSERTION | unverified | `algos/kem/edon-k/edonk192k16n112nu4l8` | LICENSE, ORIGIN.md |
-| [edonk192k32n128nu4l6](edonk192k32n128nu4l6/) | NOASSERTION | unverified | `algos/kem/edon-k/edonk192k32n128nu4l6` | LICENSE, ORIGIN.md |
-| [edonk192k48n144nu4l4](edonk192k48n144nu4l4/) | NOASSERTION | unverified | `algos/kem/edon-k/edonk192k48n144nu4l4` | LICENSE, ORIGIN.md |
-| [edonk192ref](edonk192ref/) | NOASSERTION | unverified | `algos/kem/edon-k/edonk192ref` | LICENSE, ORIGIN.md |
-| [edonr-224-sha3r1](edonr-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/edonr-sha3r1/edonr-224-sha3r1` | LICENSE, ORIGIN.md |
-| [edonr-256-sha3r1](edonr-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/edonr-sha3r1/edonr-256-sha3r1` | LICENSE, ORIGIN.md |
-| [edonr-384-sha3r1](edonr-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/edonr-sha3r1/edonr-384-sha3r1` | LICENSE, ORIGIN.md |
-| [edonr-512-sha3r1](edonr-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/edonr-sha3r1/edonr-512-sha3r1` | LICENSE, ORIGIN.md |
-| [edonr256](edonr256/) | NOASSERTION | unverified | `algos/hash/edonr256/edonr256` | LICENSE, ORIGIN.md |
-| [edonr512](edonr512/) | NOASSERTION | unverified | `algos/hash/edon-r/edonr512` | LICENSE, ORIGIN.md |
-| [edons128k08n72nu8l4mu3](edons128k08n72nu8l4mu3/) | NOASSERTION | unverified | `algos/sign/edon-s/edons128k08n72nu8l4mu3` | LICENSE, ORIGIN.md |
-| [edons128ref](edons128ref/) | NOASSERTION | unverified | `algos/sign/edon-s/edons128ref` | LICENSE, ORIGIN.md |
-| [efrodokem1344aes-oqs](efrodokem1344aes-oqs/) | MIT | unverified | `algos/kem/efrodokem-oqs/efrodokem1344aes-oqs` | LICENSE, ORIGIN.md |
-| [efrodokem1344shake-oqs](efrodokem1344shake-oqs/) | MIT | unverified | `algos/kem/efrodokem-oqs/efrodokem1344shake-oqs` | LICENSE, ORIGIN.md |
-| [efrodokem640aes-oqs](efrodokem640aes-oqs/) | MIT | unverified | `algos/kem/efrodokem-oqs/efrodokem640aes-oqs` | LICENSE, ORIGIN.md |
-| [efrodokem640shake-oqs](efrodokem640shake-oqs/) | MIT | unverified | `algos/kem/efrodokem-oqs/efrodokem640shake-oqs` | LICENSE, ORIGIN.md |
-| [efrodokem976aes-oqs](efrodokem976aes-oqs/) | MIT | unverified | `algos/kem/efrodokem-oqs/efrodokem976aes-oqs` | LICENSE, ORIGIN.md |
-| [efrodokem976shake-oqs](efrodokem976shake-oqs/) | MIT | unverified | `algos/kem/efrodokem-oqs/efrodokem976shake-oqs` | LICENSE, ORIGIN.md |
-| [ehtv3](ehtv3/) | NOASSERTION | unverified | `algos/sign/ehtv3/ehtv3` | LICENSE, ORIGIN.md |
-| [ehtv3l1](ehtv3l1/) | NOASSERTION | unverified | `algos/sign/ehtv/ehtv3l1` | LICENSE, ORIGIN.md |
-| [ehtv3l3](ehtv3l3/) | NOASSERTION | unverified | `algos/sign/ehtv/ehtv3l3` | LICENSE, ORIGIN.md |
-| [ehtv3l5](ehtv3l5/) | NOASSERTION | unverified | `algos/sign/ehtv/ehtv3l5` | LICENSE, ORIGIN.md |
-| [ehtv4l1](ehtv4l1/) | NOASSERTION | unverified | `algos/sign/ehtv/ehtv4l1` | LICENSE, ORIGIN.md |
-| [ehtv4l5](ehtv4l5/) | NOASSERTION | unverified | `algos/sign/ehtv/ehtv4l5` | LICENSE, ORIGIN.md |
-| [elephant-delirium](elephant-delirium/) | MIT | unverified | `algos/aead/elephant/elephant-delirium` | LICENSE, ORIGIN.md |
+| [ed448goldilocks](ed448goldilocks/) | NOASSERTION | candidate | `algos/sign/ed448goldilocks/ed448goldilocks` | LICENSE, ORIGIN.md |
+| [ed448ph](ed448ph/) | MIT | candidate | `algos/sign/eddsa/ed448ph` | LICENSE, ORIGIN.md |
+| [ed521gs](ed521gs/) | NOASSERTION | research | `algos/kex/ed521gs/ed521gs` | LICENSE, ORIGIN.md |
+| [edon-r](edon-r/) | NOASSERTION | research | `algos/hash/edon-r/edon-r` | LICENSE, ORIGIN.md |
+| [edon80](edon80/) | NOASSERTION | broken | `algos/stream/edon80/edon80` | LICENSE, ORIGIN.md |
+| [edon80-p3source](edon80-p3source/) | NOASSERTION | broken | `algos/stream/edon80/edon80-p3source` | LICENSE, ORIGIN.md |
+| [edonk128k08n72nu8l8](edonk128k08n72nu8l8/) | NOASSERTION | broken | `algos/kem/edon-k/edonk128k08n72nu8l8` | LICENSE, ORIGIN.md |
+| [edonk128k16n80nu4l6](edonk128k16n80nu4l6/) | NOASSERTION | broken | `algos/kem/edon-k/edonk128k16n80nu4l6` | LICENSE, ORIGIN.md |
+| [edonk128k16n80nu8l6](edonk128k16n80nu8l6/) | NOASSERTION | broken | `algos/kem/edon-k/edonk128k16n80nu8l6` | LICENSE, ORIGIN.md |
+| [edonk128k32n96nu4l4](edonk128k32n96nu4l4/) | NOASSERTION | broken | `algos/kem/edon-k/edonk128k32n96nu4l4` | LICENSE, ORIGIN.md |
+| [edonk128ref](edonk128ref/) | NOASSERTION | broken | `algos/kem/edon-k/edonk128ref` | LICENSE, ORIGIN.md |
+| [edonk192k16n112nu4l8](edonk192k16n112nu4l8/) | NOASSERTION | broken | `algos/kem/edon-k/edonk192k16n112nu4l8` | LICENSE, ORIGIN.md |
+| [edonk192k32n128nu4l6](edonk192k32n128nu4l6/) | NOASSERTION | broken | `algos/kem/edon-k/edonk192k32n128nu4l6` | LICENSE, ORIGIN.md |
+| [edonk192k48n144nu4l4](edonk192k48n144nu4l4/) | NOASSERTION | broken | `algos/kem/edon-k/edonk192k48n144nu4l4` | LICENSE, ORIGIN.md |
+| [edonk192ref](edonk192ref/) | NOASSERTION | broken | `algos/kem/edon-k/edonk192ref` | LICENSE, ORIGIN.md |
+| [edonr-224-sha3r1](edonr-224-sha3r1/) | NOASSERTION | research | `algos/hash/edonr-sha3r1/edonr-224-sha3r1` | LICENSE, ORIGIN.md |
+| [edonr-256-sha3r1](edonr-256-sha3r1/) | NOASSERTION | research | `algos/hash/edonr-sha3r1/edonr-256-sha3r1` | LICENSE, ORIGIN.md |
+| [edonr-384-sha3r1](edonr-384-sha3r1/) | NOASSERTION | research | `algos/hash/edonr-sha3r1/edonr-384-sha3r1` | LICENSE, ORIGIN.md |
+| [edonr-512-sha3r1](edonr-512-sha3r1/) | NOASSERTION | research | `algos/hash/edonr-sha3r1/edonr-512-sha3r1` | LICENSE, ORIGIN.md |
+| [edonr256](edonr256/) | NOASSERTION | research | `algos/hash/edonr256/edonr256` | LICENSE, ORIGIN.md |
+| [edonr512](edonr512/) | NOASSERTION | research | `algos/hash/edon-r/edonr512` | LICENSE, ORIGIN.md |
+| [edons128k08n72nu8l4mu3](edons128k08n72nu8l4mu3/) | NOASSERTION | research | `algos/sign/edon-s/edons128k08n72nu8l4mu3` | LICENSE, ORIGIN.md |
+| [edons128ref](edons128ref/) | NOASSERTION | research | `algos/sign/edon-s/edons128ref` | LICENSE, ORIGIN.md |
+| [efrodokem1344aes-oqs](efrodokem1344aes-oqs/) | MIT | research | `algos/kem/efrodokem-oqs/efrodokem1344aes-oqs` | LICENSE, ORIGIN.md |
+| [efrodokem1344shake-oqs](efrodokem1344shake-oqs/) | MIT | research | `algos/kem/efrodokem-oqs/efrodokem1344shake-oqs` | LICENSE, ORIGIN.md |
+| [efrodokem640aes-oqs](efrodokem640aes-oqs/) | MIT | research | `algos/kem/efrodokem-oqs/efrodokem640aes-oqs` | LICENSE, ORIGIN.md |
+| [efrodokem640shake-oqs](efrodokem640shake-oqs/) | MIT | research | `algos/kem/efrodokem-oqs/efrodokem640shake-oqs` | LICENSE, ORIGIN.md |
+| [efrodokem976aes-oqs](efrodokem976aes-oqs/) | MIT | research | `algos/kem/efrodokem-oqs/efrodokem976aes-oqs` | LICENSE, ORIGIN.md |
+| [efrodokem976shake-oqs](efrodokem976shake-oqs/) | MIT | research | `algos/kem/efrodokem-oqs/efrodokem976shake-oqs` | LICENSE, ORIGIN.md |
+| [ehtv3](ehtv3/) | NOASSERTION | broken | `algos/sign/ehtv3/ehtv3` | LICENSE, ORIGIN.md |
+| [ehtv3l1](ehtv3l1/) | NOASSERTION | broken | `algos/sign/ehtv/ehtv3l1` | LICENSE, ORIGIN.md |
+| [ehtv3l3](ehtv3l3/) | NOASSERTION | broken | `algos/sign/ehtv/ehtv3l3` | LICENSE, ORIGIN.md |
+| [ehtv3l5](ehtv3l5/) | NOASSERTION | broken | `algos/sign/ehtv/ehtv3l5` | LICENSE, ORIGIN.md |
+| [ehtv4l1](ehtv4l1/) | NOASSERTION | broken | `algos/sign/ehtv/ehtv4l1` | LICENSE, ORIGIN.md |
+| [ehtv4l5](ehtv4l5/) | NOASSERTION | broken | `algos/sign/ehtv/ehtv4l5` | LICENSE, ORIGIN.md |
+| [elephant-delirium](elephant-delirium/) | MIT | research | `algos/aead/elephant/elephant-delirium` | LICENSE, ORIGIN.md |
 | [elephant-dumbo](elephant-dumbo/) | MIT | research | `algos/aead/elephant/elephant-dumbo` | COPYING |
 | [elephant-jumbo](elephant-jumbo/) | MIT | research | `algos/aead/elephant/elephant-jumbo` | COPYING |
-| [elephant160v1](elephant160v1/) | NOASSERTION | unverified | `algos/aead/elephant/elephant160v1` | LICENSE, ORIGIN.md |
-| [elephant160v2](elephant160v2/) | NOASSERTION | unverified | `algos/aead/elephant160/elephant160v2` | LICENSE, ORIGIN.md |
-| [elephant176v1](elephant176v1/) | NOASSERTION | unverified | `algos/aead/elephant/elephant176v1` | LICENSE, ORIGIN.md |
-| [elephant176v2](elephant176v2/) | NOASSERTION | unverified | `algos/aead/elephant176/elephant176v2` | LICENSE, ORIGIN.md |
-| [elephant200v1](elephant200v1/) | NOASSERTION | unverified | `algos/aead/elephant/elephant200v1` | LICENSE, ORIGIN.md |
-| [elephant200v2](elephant200v2/) | NOASSERTION | unverified | `algos/aead/elephant200/elephant200v2` | LICENSE, ORIGIN.md |
+| [elephant160v1](elephant160v1/) | NOASSERTION | research | `algos/aead/elephant/elephant160v1` | LICENSE, ORIGIN.md |
+| [elephant160v2](elephant160v2/) | NOASSERTION | research | `algos/aead/elephant160/elephant160v2` | LICENSE, ORIGIN.md |
+| [elephant176v1](elephant176v1/) | NOASSERTION | research | `algos/aead/elephant/elephant176v1` | LICENSE, ORIGIN.md |
+| [elephant176v2](elephant176v2/) | NOASSERTION | research | `algos/aead/elephant176/elephant176v2` | LICENSE, ORIGIN.md |
+| [elephant200v1](elephant200v1/) | NOASSERTION | research | `algos/aead/elephant/elephant200v1` | LICENSE, ORIGIN.md |
+| [elephant200v2](elephant200v2/) | NOASSERTION | research | `algos/aead/elephant200/elephant200v2` | LICENSE, ORIGIN.md |
 | [elgamal-2048](elgamal-2048/) | BSL-1.0 | legacy | `algos/pke/elgamal/elgamal-2048` | LICENSE, ORIGIN.md |
-| [elmd1000v1](elmd1000v1/) | NOASSERTION | unverified | `algos/aead/elmd/elmd1000v1` | LICENSE, ORIGIN.md |
-| [elmd1000v2](elmd1000v2/) | NOASSERTION | unverified | `algos/aead/elmd/elmd1000v2` | LICENSE, ORIGIN.md |
-| [elmd1001v1](elmd1001v1/) | NOASSERTION | unverified | `algos/aead/elmd/elmd1001v1` | LICENSE, ORIGIN.md |
-| [elmd1001v2](elmd1001v2/) | NOASSERTION | unverified | `algos/aead/elmd/elmd1001v2` | LICENSE, ORIGIN.md |
-| [elmd101270v1](elmd101270v1/) | NOASSERTION | unverified | `algos/aead/elmd/elmd101270v1` | LICENSE, ORIGIN.md |
-| [elmd101270v2](elmd101270v2/) | NOASSERTION | unverified | `algos/aead/elmd/elmd101270v2` | LICENSE, ORIGIN.md |
-| [elmd101271v1](elmd101271v1/) | NOASSERTION | unverified | `algos/aead/elmd/elmd101271v1` | LICENSE, ORIGIN.md |
-| [elmd101271v2](elmd101271v2/) | NOASSERTION | unverified | `algos/aead/elmd/elmd101271v2` | LICENSE, ORIGIN.md |
-| [elmd500v1](elmd500v1/) | NOASSERTION | unverified | `algos/aead/elmd/elmd500v1` | LICENSE, ORIGIN.md |
-| [elmd501v1](elmd501v1/) | NOASSERTION | unverified | `algos/aead/elmd/elmd501v1` | LICENSE, ORIGIN.md |
-| [elmd51270v1](elmd51270v1/) | NOASSERTION | unverified | `algos/aead/elmd/elmd51270v1` | LICENSE, ORIGIN.md |
-| [elmd51271v1](elmd51271v1/) | NOASSERTION | unverified | `algos/aead/elmd/elmd51271v1` | LICENSE, ORIGIN.md |
-| [elmd600v2](elmd600v2/) | NOASSERTION | unverified | `algos/aead/elmd/elmd600v2` | LICENSE, ORIGIN.md |
-| [elmd601v2](elmd601v2/) | NOASSERTION | unverified | `algos/aead/elmd/elmd601v2` | LICENSE, ORIGIN.md |
-| [elmd61270v2](elmd61270v2/) | NOASSERTION | unverified | `algos/aead/elmd/elmd61270v2` | LICENSE, ORIGIN.md |
-| [elmd61271v2](elmd61271v2/) | NOASSERTION | unverified | `algos/aead/elmd/elmd61271v2` | LICENSE, ORIGIN.md |
-| [emblem-r1](emblem-r1/) | NOASSERTION | unverified | `algos/kem/emblem/emblem-r1` | LICENSE, ORIGIN.md |
-| [emle-sig-i](emle-sig-i/) | NOASSERTION | unverified | `algos/sign/emle-sig/emle-sig-i` | LICENSE, ORIGIN.md |
-| [emle-sig-iii](emle-sig-iii/) | NOASSERTION | unverified | `algos/sign/emle-sig/emle-sig-iii` | LICENSE, ORIGIN.md |
-| [emle-sig-v](emle-sig-v/) | NOASSERTION | unverified | `algos/sign/emle-sig/emle-sig-v` | LICENSE, ORIGIN.md |
-| [enchilada128v1](enchilada128v1/) | NOASSERTION | unverified | `algos/aead/enchilada128/enchilada128v1` | LICENSE, ORIGIN.md |
-| [enchilada256v1](enchilada256v1/) | NOASSERTION | unverified | `algos/aead/enchilada256/enchilada256v1` | LICENSE, ORIGIN.md |
-| [enhanced-pqsigrm-pqsigrm612-kpqc](enhanced-pqsigrm-pqsigrm612-kpqc/) | NOASSERTION | unverified | `algos/sign/enhanced-pqsigrm/enhanced-pqsigrm-pqsigrm612-kpqc` | LICENSE, ORIGIN.md |
-| [enhanced-pqsigrm-pqsigrm613](enhanced-pqsigrm-pqsigrm613/) | NOASSERTION | unverified | `algos/sign/enhanced-pqsigrm/enhanced-pqsigrm-pqsigrm613` | LICENSE, ORIGIN.md |
+| [elmd1000v1](elmd1000v1/) | NOASSERTION | research | `algos/aead/elmd/elmd1000v1` | LICENSE, ORIGIN.md |
+| [elmd1000v2](elmd1000v2/) | NOASSERTION | research | `algos/aead/elmd/elmd1000v2` | LICENSE, ORIGIN.md |
+| [elmd1001v1](elmd1001v1/) | NOASSERTION | research | `algos/aead/elmd/elmd1001v1` | LICENSE, ORIGIN.md |
+| [elmd1001v2](elmd1001v2/) | NOASSERTION | research | `algos/aead/elmd/elmd1001v2` | LICENSE, ORIGIN.md |
+| [elmd101270v1](elmd101270v1/) | NOASSERTION | research | `algos/aead/elmd/elmd101270v1` | LICENSE, ORIGIN.md |
+| [elmd101270v2](elmd101270v2/) | NOASSERTION | research | `algos/aead/elmd/elmd101270v2` | LICENSE, ORIGIN.md |
+| [elmd101271v1](elmd101271v1/) | NOASSERTION | research | `algos/aead/elmd/elmd101271v1` | LICENSE, ORIGIN.md |
+| [elmd101271v2](elmd101271v2/) | NOASSERTION | research | `algos/aead/elmd/elmd101271v2` | LICENSE, ORIGIN.md |
+| [elmd500v1](elmd500v1/) | NOASSERTION | research | `algos/aead/elmd/elmd500v1` | LICENSE, ORIGIN.md |
+| [elmd501v1](elmd501v1/) | NOASSERTION | research | `algos/aead/elmd/elmd501v1` | LICENSE, ORIGIN.md |
+| [elmd51270v1](elmd51270v1/) | NOASSERTION | research | `algos/aead/elmd/elmd51270v1` | LICENSE, ORIGIN.md |
+| [elmd51271v1](elmd51271v1/) | NOASSERTION | research | `algos/aead/elmd/elmd51271v1` | LICENSE, ORIGIN.md |
+| [elmd600v2](elmd600v2/) | NOASSERTION | research | `algos/aead/elmd/elmd600v2` | LICENSE, ORIGIN.md |
+| [elmd601v2](elmd601v2/) | NOASSERTION | research | `algos/aead/elmd/elmd601v2` | LICENSE, ORIGIN.md |
+| [elmd61270v2](elmd61270v2/) | NOASSERTION | research | `algos/aead/elmd/elmd61270v2` | LICENSE, ORIGIN.md |
+| [elmd61271v2](elmd61271v2/) | NOASSERTION | research | `algos/aead/elmd/elmd61271v2` | LICENSE, ORIGIN.md |
+| [emblem-r1](emblem-r1/) | NOASSERTION | research | `algos/kem/emblem/emblem-r1` | LICENSE, ORIGIN.md |
+| [emle-sig-i](emle-sig-i/) | NOASSERTION | research | `algos/sign/emle-sig/emle-sig-i` | LICENSE, ORIGIN.md |
+| [emle-sig-iii](emle-sig-iii/) | NOASSERTION | research | `algos/sign/emle-sig/emle-sig-iii` | LICENSE, ORIGIN.md |
+| [emle-sig-v](emle-sig-v/) | NOASSERTION | research | `algos/sign/emle-sig/emle-sig-v` | LICENSE, ORIGIN.md |
+| [enchilada128v1](enchilada128v1/) | NOASSERTION | research | `algos/aead/enchilada128/enchilada128v1` | LICENSE, ORIGIN.md |
+| [enchilada256v1](enchilada256v1/) | NOASSERTION | research | `algos/aead/enchilada256/enchilada256v1` | LICENSE, ORIGIN.md |
+| [enhanced-pqsigrm-pqsigrm612-kpqc](enhanced-pqsigrm-pqsigrm612-kpqc/) | NOASSERTION | broken | `algos/sign/enhanced-pqsigrm/enhanced-pqsigrm-pqsigrm612-kpqc` | LICENSE, ORIGIN.md |
+| [enhanced-pqsigrm-pqsigrm613](enhanced-pqsigrm-pqsigrm613/) | NOASSERTION | broken | `algos/sign/enhanced-pqsigrm/enhanced-pqsigrm-pqsigrm613` | LICENSE, ORIGIN.md |
 | [enocoro-128v2](enocoro-128v2/) | MIT | research | `algos/stream/hitachi/enocoro-128v2` | SOURCE.md |
-| [enrupt-224-sha3r1](enrupt-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/enrupt-sha3r1/enrupt-224-sha3r1` | LICENSE, ORIGIN.md |
-| [enrupt-256-sha3r1](enrupt-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/enrupt-sha3r1/enrupt-256-sha3r1` | LICENSE, ORIGIN.md |
-| [enrupt-384-sha3r1](enrupt-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/enrupt-sha3r1/enrupt-384-sha3r1` | LICENSE, ORIGIN.md |
-| [enrupt-512-sha3r1](enrupt-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/enrupt-sha3r1/enrupt-512-sha3r1` | LICENSE, ORIGIN.md |
-| [esch-384](esch-384/) | MIT | unverified | `algos/hash/sparkle/esch-384` | LICENSE, ORIGIN.md |
-| [esch256v1](esch256v1/) | NOASSERTION | unverified | `algos/hash/sparkle/esch256v1` | LICENSE, ORIGIN.md |
-| [esch256v2](esch256v2/) | NOASSERTION | unverified | `algos/hash/esch256/esch256v2` | LICENSE, ORIGIN.md |
-| [esch384v1](esch384v1/) | NOASSERTION | unverified | `algos/hash/sparkle/esch384v1` | LICENSE, ORIGIN.md |
-| [esch384v2](esch384v2/) | NOASSERTION | unverified | `algos/hash/sparkle/esch384v2` | LICENSE, ORIGIN.md |
+| [enrupt-224-sha3r1](enrupt-224-sha3r1/) | NOASSERTION | research | `algos/hash/enrupt-sha3r1/enrupt-224-sha3r1` | LICENSE, ORIGIN.md |
+| [enrupt-256-sha3r1](enrupt-256-sha3r1/) | NOASSERTION | research | `algos/hash/enrupt-sha3r1/enrupt-256-sha3r1` | LICENSE, ORIGIN.md |
+| [enrupt-384-sha3r1](enrupt-384-sha3r1/) | NOASSERTION | research | `algos/hash/enrupt-sha3r1/enrupt-384-sha3r1` | LICENSE, ORIGIN.md |
+| [enrupt-512-sha3r1](enrupt-512-sha3r1/) | NOASSERTION | research | `algos/hash/enrupt-sha3r1/enrupt-512-sha3r1` | LICENSE, ORIGIN.md |
+| [esch-384](esch-384/) | MIT | research | `algos/hash/sparkle/esch-384` | LICENSE, ORIGIN.md |
+| [esch256v1](esch256v1/) | NOASSERTION | research | `algos/hash/sparkle/esch256v1` | LICENSE, ORIGIN.md |
+| [esch256v2](esch256v2/) | NOASSERTION | research | `algos/hash/esch256/esch256v2` | LICENSE, ORIGIN.md |
+| [esch384v1](esch384v1/) | NOASSERTION | research | `algos/hash/sparkle/esch384v1` | LICENSE, ORIGIN.md |
+| [esch384v2](esch384v2/) | NOASSERTION | research | `algos/hash/sparkle/esch384v2` | LICENSE, ORIGIN.md |
 | [esign-1536-sha256](esign-1536-sha256/) | BSL-1.0 | legacy | `algos/sign/esign/esign-1536-sha256` | LICENSE, ORIGIN.md |
-| [essence224](essence224/) | NOASSERTION | unverified | `algos/hash/essence224/essence224` | LICENSE, ORIGIN.md |
-| [essence256](essence256/) | NOASSERTION | unverified | `algos/hash/essence256/essence256` | LICENSE, ORIGIN.md |
-| [essence384](essence384/) | NOASSERTION | unverified | `algos/hash/essence384/essence384` | LICENSE, ORIGIN.md |
-| [essence512](essence512/) | NOASSERTION | unverified | `algos/hash/essence512/essence512` | LICENSE, ORIGIN.md |
-| [estate-twegift](estate-twegift/) | MIT | unverified | `algos/aead/estate/estate-twegift` | LICENSE, ORIGIN.md |
-| [estatetweaes128v1](estatetweaes128v1/) | NOASSERTION | unverified | `algos/aead/estatetweaes128/estatetweaes128v1` | LICENSE, ORIGIN.md |
-| [estatetwegift128v1](estatetwegift128v1/) | NOASSERTION | unverified | `algos/aead/estatetwegift128/estatetwegift128v1` | LICENSE, ORIGIN.md |
-| [expand-message-xmd](expand-message-xmd/) | BSD-2-Clause | unverified | `algos/kdf/xmd/expand-message-xmd` | LICENSE, ORIGIN.md |
-| [f-fcsr-16](f-fcsr-16/) | NOASSERTION | unverified | `algos/stream/f-fcsr/f-fcsr-16` | LICENSE, ORIGIN.md |
+| [essence224](essence224/) | NOASSERTION | research | `algos/hash/essence224/essence224` | LICENSE, ORIGIN.md |
+| [essence256](essence256/) | NOASSERTION | research | `algos/hash/essence256/essence256` | LICENSE, ORIGIN.md |
+| [essence384](essence384/) | NOASSERTION | research | `algos/hash/essence384/essence384` | LICENSE, ORIGIN.md |
+| [essence512](essence512/) | NOASSERTION | research | `algos/hash/essence512/essence512` | LICENSE, ORIGIN.md |
+| [estate-twegift](estate-twegift/) | MIT | research | `algos/aead/estate/estate-twegift` | LICENSE, ORIGIN.md |
+| [estatetweaes128v1](estatetweaes128v1/) | NOASSERTION | research | `algos/aead/estatetweaes128/estatetweaes128v1` | LICENSE, ORIGIN.md |
+| [estatetwegift128v1](estatetwegift128v1/) | NOASSERTION | research | `algos/aead/estatetwegift128/estatetwegift128v1` | LICENSE, ORIGIN.md |
+| [expand-message-xmd](expand-message-xmd/) | BSD-2-Clause | candidate | `algos/kdf/xmd/expand-message-xmd` | LICENSE, ORIGIN.md |
+| [f-fcsr-16](f-fcsr-16/) | NOASSERTION | broken | `algos/stream/f-fcsr/f-fcsr-16` | LICENSE, ORIGIN.md |
 | [f-fcsr-8](f-fcsr-8/) | NOASSERTION | broken | `algos/stream/f-fcsr/f-fcsr-8` | LICENSE, ORIGIN.md |
 | [f-fcsr-h-v1](f-fcsr-h-v1/) | NOASSERTION | broken | `algos/stream/f-fcsr/f-fcsr-h-v1` | LICENSE, ORIGIN.md |
-| [f-fcsr-h-v2](f-fcsr-h-v2/) | NOASSERTION | unverified | `algos/stream/f-fcsr/f-fcsr-h-v2` | LICENSE, ORIGIN.md |
-| [faest-128f-r1](faest-128f-r1/) | NOASSERTION | unverified | `algos/sign/faest-r1/faest-128f-r1` | LICENSE, ORIGIN.md |
-| [faest-128f-r2](faest-128f-r2/) | NOASSERTION | unverified | `algos/sign/faest-r2/faest-128f-r2` | LICENSE, ORIGIN.md |
-| [faest-128s-r1](faest-128s-r1/) | NOASSERTION | unverified | `algos/sign/faest-r1/faest-128s-r1` | LICENSE, ORIGIN.md |
-| [faest-128s-r2](faest-128s-r2/) | NOASSERTION | unverified | `algos/sign/faest-r2/faest-128s-r2` | LICENSE, ORIGIN.md |
-| [faest-192f-r1](faest-192f-r1/) | NOASSERTION | unverified | `algos/sign/faest-r1/faest-192f-r1` | LICENSE, ORIGIN.md |
-| [faest-192f-r2](faest-192f-r2/) | NOASSERTION | unverified | `algos/sign/faest-r2/faest-192f-r2` | LICENSE, ORIGIN.md |
-| [faest-192s-r1](faest-192s-r1/) | NOASSERTION | unverified | `algos/sign/faest-r1/faest-192s-r1` | LICENSE, ORIGIN.md |
-| [faest-192s-r2](faest-192s-r2/) | NOASSERTION | unverified | `algos/sign/faest-r2/faest-192s-r2` | LICENSE, ORIGIN.md |
-| [faest-256f-r1](faest-256f-r1/) | NOASSERTION | unverified | `algos/sign/faest-r1/faest-256f-r1` | LICENSE, ORIGIN.md |
-| [faest-256f-r2](faest-256f-r2/) | NOASSERTION | unverified | `algos/sign/faest-r2/faest-256f-r2` | LICENSE, ORIGIN.md |
-| [faest-256s-r1](faest-256s-r1/) | NOASSERTION | unverified | `algos/sign/faest-r1/faest-256s-r1` | LICENSE, ORIGIN.md |
-| [faest-256s-r2](faest-256s-r2/) | NOASSERTION | unverified | `algos/sign/faest-r2/faest-256s-r2` | LICENSE, ORIGIN.md |
-| [faest-em-128f-r1](faest-em-128f-r1/) | NOASSERTION | unverified | `algos/sign/faest-r1/faest-em-128f-r1` | LICENSE, ORIGIN.md |
-| [faest-em-128f-r2](faest-em-128f-r2/) | NOASSERTION | unverified | `algos/sign/faest-r2/faest-em-128f-r2` | LICENSE, ORIGIN.md |
-| [faest-em-128s-r1](faest-em-128s-r1/) | NOASSERTION | unverified | `algos/sign/faest-r1/faest-em-128s-r1` | LICENSE, ORIGIN.md |
-| [faest-em-128s-r2](faest-em-128s-r2/) | NOASSERTION | unverified | `algos/sign/faest-r2/faest-em-128s-r2` | LICENSE, ORIGIN.md |
-| [faest-em-192f-r1](faest-em-192f-r1/) | NOASSERTION | unverified | `algos/sign/faest-r1/faest-em-192f-r1` | LICENSE, ORIGIN.md |
-| [faest-em-192f-r2](faest-em-192f-r2/) | NOASSERTION | unverified | `algos/sign/faest-r2/faest-em-192f-r2` | LICENSE, ORIGIN.md |
-| [faest-em-192s-r1](faest-em-192s-r1/) | NOASSERTION | unverified | `algos/sign/faest-r1/faest-em-192s-r1` | LICENSE, ORIGIN.md |
-| [faest-em-192s-r2](faest-em-192s-r2/) | NOASSERTION | unverified | `algos/sign/faest-r2/faest-em-192s-r2` | LICENSE, ORIGIN.md |
-| [faest-em-256f-r1](faest-em-256f-r1/) | NOASSERTION | unverified | `algos/sign/faest-r1/faest-em-256f-r1` | LICENSE, ORIGIN.md |
-| [faest-em-256f-r2](faest-em-256f-r2/) | NOASSERTION | unverified | `algos/sign/faest-r2/faest-em-256f-r2` | LICENSE, ORIGIN.md |
-| [faest-em-256s-r1](faest-em-256s-r1/) | NOASSERTION | unverified | `algos/sign/faest-r1/faest-em-256s-r1` | LICENSE, ORIGIN.md |
-| [faest-em-256s-r2](faest-em-256s-r2/) | NOASSERTION | unverified | `algos/sign/faest-r2/faest-em-256s-r2` | LICENSE, ORIGIN.md |
-| [faest128fv3](faest128fv3/) | NOASSERTION | unverified | `algos/sign/faest128f/faest128fv3` | LICENSE, ORIGIN.md |
-| [faest128sv3](faest128sv3/) | NOASSERTION | unverified | `algos/sign/faest128s/faest128sv3` | LICENSE, ORIGIN.md |
-| [faest192fv3](faest192fv3/) | NOASSERTION | unverified | `algos/sign/faest192f/faest192fv3` | LICENSE, ORIGIN.md |
-| [faest192sv3](faest192sv3/) | NOASSERTION | unverified | `algos/sign/faest192s/faest192sv3` | LICENSE, ORIGIN.md |
-| [faest256fv3](faest256fv3/) | NOASSERTION | unverified | `algos/sign/faest256f/faest256fv3` | LICENSE, ORIGIN.md |
-| [faest256sv3](faest256sv3/) | NOASSERTION | unverified | `algos/sign/faest256s/faest256sv3` | LICENSE, ORIGIN.md |
-| [faestem128fv3](faestem128fv3/) | NOASSERTION | unverified | `algos/sign/faestem128f/faestem128fv3` | LICENSE, ORIGIN.md |
-| [faestem128sv3](faestem128sv3/) | NOASSERTION | unverified | `algos/sign/faestem128s/faestem128sv3` | LICENSE, ORIGIN.md |
-| [faestem192fv3](faestem192fv3/) | NOASSERTION | unverified | `algos/sign/faestem192f/faestem192fv3` | LICENSE, ORIGIN.md |
-| [faestem192sv3](faestem192sv3/) | NOASSERTION | unverified | `algos/sign/faestem192s/faestem192sv3` | LICENSE, ORIGIN.md |
-| [faestem256fv3](faestem256fv3/) | NOASSERTION | unverified | `algos/sign/faestem256f/faestem256fv3` | LICENSE, ORIGIN.md |
-| [faestem256sv3](faestem256sv3/) | NOASSERTION | unverified | `algos/sign/faestem256s/faestem256sv3` | LICENSE, ORIGIN.md |
-| [falcon-1024](falcon-1024/) | MIT | unverified | `algos/sign/falcon/falcon-1024` | LICENSE, ORIGIN.md |
-| [falcon-512](falcon-512/) | MIT | unverified | `algos/sign/falcon/falcon-512` | LICENSE, ORIGIN.md |
-| [falcon-padded-1024](falcon-padded-1024/) | MIT | unverified | `algos/sign/falcon/falcon-padded-1024` | LICENSE, ORIGIN.md |
-| [falcon-padded-512](falcon-padded-512/) | MIT | unverified | `algos/sign/falcon/falcon-padded-512` | LICENSE, ORIGIN.md |
-| [falcon1024-r1](falcon1024-r1/) | NOASSERTION | unverified | `algos/sign/falcon-r1/falcon1024-r1` | LICENSE, ORIGIN.md |
-| [falcon1024-r2](falcon1024-r2/) | NOASSERTION | unverified | `algos/sign/falcon-r2/falcon1024-r2` | LICENSE, ORIGIN.md |
-| [falcon1024dyn](falcon1024dyn/) | NOASSERTION | unverified | `algos/sign/falcon1024dyn/falcon1024dyn` | LICENSE, ORIGIN.md |
-| [falcon1024tree](falcon1024tree/) | NOASSERTION | unverified | `algos/sign/falcon1024tree/falcon1024tree` | LICENSE, ORIGIN.md |
-| [falcon512-r2](falcon512-r2/) | NOASSERTION | unverified | `algos/sign/falcon-r2/falcon512-r2` | LICENSE, ORIGIN.md |
-| [falcon512dyn](falcon512dyn/) | NOASSERTION | unverified | `algos/sign/falcon512dyn/falcon512dyn` | LICENSE, ORIGIN.md |
-| [falcon512tree](falcon512tree/) | NOASSERTION | unverified | `algos/sign/falcon512tree/falcon512tree` | LICENSE, ORIGIN.md |
-| [falcon768-r2](falcon768-r2/) | NOASSERTION | unverified | `algos/sign/falcon-r2/falcon768-r2` | LICENSE, ORIGIN.md |
-| [feal](feal/) | NOASSERTION | unverified | `algos/block/feal/feal` | LICENSE, ORIGIN.md |
+| [f-fcsr-h-v2](f-fcsr-h-v2/) | NOASSERTION | broken | `algos/stream/f-fcsr/f-fcsr-h-v2` | LICENSE, ORIGIN.md |
+| [faest-128f-r1](faest-128f-r1/) | NOASSERTION | research | `algos/sign/faest-r1/faest-128f-r1` | LICENSE, ORIGIN.md |
+| [faest-128f-r2](faest-128f-r2/) | NOASSERTION | research | `algos/sign/faest-r2/faest-128f-r2` | LICENSE, ORIGIN.md |
+| [faest-128s-r1](faest-128s-r1/) | NOASSERTION | research | `algos/sign/faest-r1/faest-128s-r1` | LICENSE, ORIGIN.md |
+| [faest-128s-r2](faest-128s-r2/) | NOASSERTION | research | `algos/sign/faest-r2/faest-128s-r2` | LICENSE, ORIGIN.md |
+| [faest-192f-r1](faest-192f-r1/) | NOASSERTION | research | `algos/sign/faest-r1/faest-192f-r1` | LICENSE, ORIGIN.md |
+| [faest-192f-r2](faest-192f-r2/) | NOASSERTION | research | `algos/sign/faest-r2/faest-192f-r2` | LICENSE, ORIGIN.md |
+| [faest-192s-r1](faest-192s-r1/) | NOASSERTION | research | `algos/sign/faest-r1/faest-192s-r1` | LICENSE, ORIGIN.md |
+| [faest-192s-r2](faest-192s-r2/) | NOASSERTION | research | `algos/sign/faest-r2/faest-192s-r2` | LICENSE, ORIGIN.md |
+| [faest-256f-r1](faest-256f-r1/) | NOASSERTION | research | `algos/sign/faest-r1/faest-256f-r1` | LICENSE, ORIGIN.md |
+| [faest-256f-r2](faest-256f-r2/) | NOASSERTION | research | `algos/sign/faest-r2/faest-256f-r2` | LICENSE, ORIGIN.md |
+| [faest-256s-r1](faest-256s-r1/) | NOASSERTION | research | `algos/sign/faest-r1/faest-256s-r1` | LICENSE, ORIGIN.md |
+| [faest-256s-r2](faest-256s-r2/) | NOASSERTION | research | `algos/sign/faest-r2/faest-256s-r2` | LICENSE, ORIGIN.md |
+| [faest-em-128f-r1](faest-em-128f-r1/) | NOASSERTION | research | `algos/sign/faest-r1/faest-em-128f-r1` | LICENSE, ORIGIN.md |
+| [faest-em-128f-r2](faest-em-128f-r2/) | NOASSERTION | research | `algos/sign/faest-r2/faest-em-128f-r2` | LICENSE, ORIGIN.md |
+| [faest-em-128s-r1](faest-em-128s-r1/) | NOASSERTION | research | `algos/sign/faest-r1/faest-em-128s-r1` | LICENSE, ORIGIN.md |
+| [faest-em-128s-r2](faest-em-128s-r2/) | NOASSERTION | research | `algos/sign/faest-r2/faest-em-128s-r2` | LICENSE, ORIGIN.md |
+| [faest-em-192f-r1](faest-em-192f-r1/) | NOASSERTION | research | `algos/sign/faest-r1/faest-em-192f-r1` | LICENSE, ORIGIN.md |
+| [faest-em-192f-r2](faest-em-192f-r2/) | NOASSERTION | research | `algos/sign/faest-r2/faest-em-192f-r2` | LICENSE, ORIGIN.md |
+| [faest-em-192s-r1](faest-em-192s-r1/) | NOASSERTION | research | `algos/sign/faest-r1/faest-em-192s-r1` | LICENSE, ORIGIN.md |
+| [faest-em-192s-r2](faest-em-192s-r2/) | NOASSERTION | research | `algos/sign/faest-r2/faest-em-192s-r2` | LICENSE, ORIGIN.md |
+| [faest-em-256f-r1](faest-em-256f-r1/) | NOASSERTION | research | `algos/sign/faest-r1/faest-em-256f-r1` | LICENSE, ORIGIN.md |
+| [faest-em-256f-r2](faest-em-256f-r2/) | NOASSERTION | research | `algos/sign/faest-r2/faest-em-256f-r2` | LICENSE, ORIGIN.md |
+| [faest-em-256s-r1](faest-em-256s-r1/) | NOASSERTION | research | `algos/sign/faest-r1/faest-em-256s-r1` | LICENSE, ORIGIN.md |
+| [faest-em-256s-r2](faest-em-256s-r2/) | NOASSERTION | research | `algos/sign/faest-r2/faest-em-256s-r2` | LICENSE, ORIGIN.md |
+| [faest128fv3](faest128fv3/) | NOASSERTION | research | `algos/sign/faest128f/faest128fv3` | LICENSE, ORIGIN.md |
+| [faest128sv3](faest128sv3/) | NOASSERTION | research | `algos/sign/faest128s/faest128sv3` | LICENSE, ORIGIN.md |
+| [faest192fv3](faest192fv3/) | NOASSERTION | research | `algos/sign/faest192f/faest192fv3` | LICENSE, ORIGIN.md |
+| [faest192sv3](faest192sv3/) | NOASSERTION | research | `algos/sign/faest192s/faest192sv3` | LICENSE, ORIGIN.md |
+| [faest256fv3](faest256fv3/) | NOASSERTION | research | `algos/sign/faest256f/faest256fv3` | LICENSE, ORIGIN.md |
+| [faest256sv3](faest256sv3/) | NOASSERTION | research | `algos/sign/faest256s/faest256sv3` | LICENSE, ORIGIN.md |
+| [faestem128fv3](faestem128fv3/) | NOASSERTION | research | `algos/sign/faestem128f/faestem128fv3` | LICENSE, ORIGIN.md |
+| [faestem128sv3](faestem128sv3/) | NOASSERTION | research | `algos/sign/faestem128s/faestem128sv3` | LICENSE, ORIGIN.md |
+| [faestem192fv3](faestem192fv3/) | NOASSERTION | research | `algos/sign/faestem192f/faestem192fv3` | LICENSE, ORIGIN.md |
+| [faestem192sv3](faestem192sv3/) | NOASSERTION | research | `algos/sign/faestem192s/faestem192sv3` | LICENSE, ORIGIN.md |
+| [faestem256fv3](faestem256fv3/) | NOASSERTION | research | `algos/sign/faestem256f/faestem256fv3` | LICENSE, ORIGIN.md |
+| [faestem256sv3](faestem256sv3/) | NOASSERTION | research | `algos/sign/faestem256s/faestem256sv3` | LICENSE, ORIGIN.md |
+| [falcon-1024](falcon-1024/) | MIT | research | `algos/sign/falcon/falcon-1024` | LICENSE, ORIGIN.md |
+| [falcon-512](falcon-512/) | MIT | research | `algos/sign/falcon/falcon-512` | LICENSE, ORIGIN.md |
+| [falcon-padded-1024](falcon-padded-1024/) | MIT | research | `algos/sign/falcon/falcon-padded-1024` | LICENSE, ORIGIN.md |
+| [falcon-padded-512](falcon-padded-512/) | MIT | research | `algos/sign/falcon/falcon-padded-512` | LICENSE, ORIGIN.md |
+| [falcon1024-r1](falcon1024-r1/) | NOASSERTION | research | `algos/sign/falcon-r1/falcon1024-r1` | LICENSE, ORIGIN.md |
+| [falcon1024-r2](falcon1024-r2/) | NOASSERTION | research | `algos/sign/falcon-r2/falcon1024-r2` | LICENSE, ORIGIN.md |
+| [falcon1024dyn](falcon1024dyn/) | NOASSERTION | research | `algos/sign/falcon1024dyn/falcon1024dyn` | LICENSE, ORIGIN.md |
+| [falcon1024tree](falcon1024tree/) | NOASSERTION | research | `algos/sign/falcon1024tree/falcon1024tree` | LICENSE, ORIGIN.md |
+| [falcon512-r2](falcon512-r2/) | NOASSERTION | research | `algos/sign/falcon-r2/falcon512-r2` | LICENSE, ORIGIN.md |
+| [falcon512dyn](falcon512dyn/) | NOASSERTION | research | `algos/sign/falcon512dyn/falcon512dyn` | LICENSE, ORIGIN.md |
+| [falcon512tree](falcon512tree/) | NOASSERTION | research | `algos/sign/falcon512tree/falcon512tree` | LICENSE, ORIGIN.md |
+| [falcon768-r2](falcon768-r2/) | NOASSERTION | research | `algos/sign/falcon-r2/falcon768-r2` | LICENSE, ORIGIN.md |
+| [feal](feal/) | NOASSERTION | broken | `algos/block/feal/feal` | LICENSE, ORIGIN.md |
 | [feal8](feal8/) | NOASSERTION | broken | `algos/block/feal/feal8` | LICENSE, ORIGIN.md |
-| [fealnx](fealnx/) | NOASSERTION | unverified | `algos/block/feal/fealnx` | LICENSE, ORIGIN.md |
-| [ff70](ff70/) | CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception | unverified | `algos/encoding/ff70/ff70` | ORIGIN.md, SOURCE.md |
-| [fhmqv-p256-sha256](fhmqv-p256-sha256/) | BSL-1.0 | unverified | `algos/kex/fhmqv/fhmqv-p256-sha256` | LICENSE, ORIGIN.md |
-| [fibs](fibs/) | NOASSERTION | unverified | `algos/sign/fibs/fibs` | LICENSE, ORIGIN.md |
-| [fire-saber-r1](fire-saber-r1/) | NOASSERTION | unverified | `algos/kem/saber-r1/fire-saber-r1` | LICENSE, ORIGIN.md |
-| [firesaber-r3](firesaber-r3/) | NOASSERTION | unverified | `algos/kem/saber-r3/firesaber-r3` | LICENSE, ORIGIN.md |
-| [firesaber2](firesaber2/) | NOASSERTION | unverified | `algos/kem/firesaber2/firesaber2` | LICENSE, ORIGIN.md |
+| [fealnx](fealnx/) | NOASSERTION | broken | `algos/block/feal/fealnx` | LICENSE, ORIGIN.md |
+| [ff70](ff70/) | CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception | standard | `algos/encoding/ff70/ff70` | ORIGIN.md, SOURCE.md |
+| [fhmqv-p256-sha256](fhmqv-p256-sha256/) | BSL-1.0 | research | `algos/kex/fhmqv/fhmqv-p256-sha256` | LICENSE, ORIGIN.md |
+| [fibs](fibs/) | NOASSERTION | candidate | `algos/sign/fibs/fibs` | LICENSE, ORIGIN.md |
+| [fire-saber-r1](fire-saber-r1/) | NOASSERTION | research | `algos/kem/saber-r1/fire-saber-r1` | LICENSE, ORIGIN.md |
+| [firesaber-r3](firesaber-r3/) | NOASSERTION | research | `algos/kem/saber-r3/firesaber-r3` | LICENSE, ORIGIN.md |
+| [firesaber2](firesaber2/) | NOASSERTION | research | `algos/kem/firesaber2/firesaber2` | LICENSE, ORIGIN.md |
 | [fletcher16](fletcher16/) | MIT | standard | `algos/checksum/fletcher/fletcher16` | SOURCE.md |
 | [fletcher32](fletcher32/) | MIT | standard | `algos/checksum/fletcher/fletcher32` | SOURCE.md |
-| [flexaead128b064v1](flexaead128b064v1/) | NOASSERTION | unverified | `algos/aead/flexaead/flexaead128b064v1` | LICENSE, ORIGIN.md |
-| [flexaead128b064v12](flexaead128b064v12/) | NOASSERTION | unverified | `algos/aead/flexaead128b064/flexaead128b064v12` | LICENSE, ORIGIN.md |
-| [flexaead128b128v1](flexaead128b128v1/) | NOASSERTION | unverified | `algos/aead/flexaead/flexaead128b128v1` | LICENSE, ORIGIN.md |
-| [flexaead128b128v12](flexaead128b128v12/) | NOASSERTION | unverified | `algos/aead/flexaead128b128/flexaead128b128v12` | LICENSE, ORIGIN.md |
-| [flexaead256b128v12](flexaead256b128v12/) | NOASSERTION | unverified | `algos/aead/flexaead256b128/flexaead256b128v12` | LICENSE, ORIGIN.md |
-| [flexaead256b256v1](flexaead256b256v1/) | NOASSERTION | unverified | `algos/aead/flexaead/flexaead256b256v1` | LICENSE, ORIGIN.md |
-| [flexaead256b256v12](flexaead256b256v12/) | NOASSERTION | unverified | `algos/aead/flexaead256b256/flexaead256b256v12` | LICENSE, ORIGIN.md |
-| [floppsy](floppsy/) | NOASSERTION | unverified | `algos/hash/floppsy/floppsy` | LICENSE, ORIGIN.md |
-| [fn-dsa-1024](fn-dsa-1024/) | MIT | unverified | `algos/sign/fn-dsa/fn-dsa-1024` | SOURCE.md |
-| [fn-dsa-512](fn-dsa-512/) | MIT | unverified | `algos/sign/fn-dsa/fn-dsa-512` | LICENSE, ORIGIN.md |
-| [fnv-1](fnv-1/) | MIT OR Apache-2.0 | unverified | `algos/checksum/fnv/fnv-1` | SOURCE.md |
-| [fnv-1a](fnv-1a/) | MIT OR Apache-2.0 | unverified | `algos/checksum/fnv/fnv-1a` | SOURCE.md |
-| [forkae-paef-128-192](forkae-paef-128-192/) | MIT | unverified | `algos/aead/forkae/forkae-paef-128-192` | COPYING, LICENSE, ORIGIN.md |
-| [forkae-paef-128-256](forkae-paef-128-256/) | MIT | unverified | `algos/aead/forkae/forkae-paef-128-256` | COPYING, LICENSE, ORIGIN.md |
-| [forkae-paef-128-288](forkae-paef-128-288/) | MIT | unverified | `algos/aead/forkae/forkae-paef-128-288` | COPYING, LICENSE, ORIGIN.md |
-| [forkae-paef-64-192](forkae-paef-64-192/) | MIT | unverified | `algos/aead/forkae/forkae-paef-64-192` | COPYING, LICENSE, ORIGIN.md |
-| [forkae-saef-128-192](forkae-saef-128-192/) | MIT | unverified | `algos/aead/forkae/forkae-saef-128-192` | COPYING, LICENSE, ORIGIN.md |
-| [forkae-saef-128-256](forkae-saef-128-256/) | MIT | unverified | `algos/aead/forkae/forkae-saef-128-256` | COPYING, LICENSE, ORIGIN.md |
-| [fountain](fountain/) | NOASSERTION | unverified | `algos/aead/fountain/fountain` | LICENSE, ORIGIN.md |
-| [fountain128v1](fountain128v1/) | NOASSERTION | unverified | `algos/aead/fountain128/fountain128v1` | LICENSE, ORIGIN.md |
-| [frodokem1344aes](frodokem1344aes/) | NOASSERTION | unverified | `algos/kem/frodokem1344aes/frodokem1344aes` | LICENSE, ORIGIN.md |
-| [frodokem1344aes-oqs](frodokem1344aes-oqs/) | MIT | unverified | `algos/kem/frodokem-oqs/frodokem1344aes-oqs` | LICENSE, ORIGIN.md |
-| [frodokem1344shake](frodokem1344shake/) | NOASSERTION | unverified | `algos/kem/frodokem1344shake/frodokem1344shake` | LICENSE, ORIGIN.md |
-| [frodokem1344shake-oqs](frodokem1344shake-oqs/) | MIT | unverified | `algos/kem/frodokem-oqs/frodokem1344shake-oqs` | LICENSE, ORIGIN.md |
-| [frodokem640](frodokem640/) | NOASSERTION | unverified | `algos/kem/frodokem640/frodokem640` | LICENSE, ORIGIN.md |
-| [frodokem640aes](frodokem640aes/) | NOASSERTION | unverified | `algos/kem/frodokem640aes/frodokem640aes` | LICENSE, ORIGIN.md |
-| [frodokem640aes-oqs](frodokem640aes-oqs/) | MIT | unverified | `algos/kem/frodokem-oqs/frodokem640aes-oqs` | LICENSE, ORIGIN.md |
-| [frodokem640shake](frodokem640shake/) | NOASSERTION | unverified | `algos/kem/frodokem640shake/frodokem640shake` | LICENSE, ORIGIN.md |
-| [frodokem640shake-oqs](frodokem640shake-oqs/) | MIT | unverified | `algos/kem/frodokem-oqs/frodokem640shake-oqs` | LICENSE, ORIGIN.md |
-| [frodokem976](frodokem976/) | NOASSERTION | unverified | `algos/kem/frodokem976/frodokem976` | LICENSE, ORIGIN.md |
-| [frodokem976aes](frodokem976aes/) | NOASSERTION | unverified | `algos/kem/frodokem976aes/frodokem976aes` | LICENSE, ORIGIN.md |
-| [frodokem976aes-oqs](frodokem976aes-oqs/) | MIT | unverified | `algos/kem/frodokem-oqs/frodokem976aes-oqs` | LICENSE, ORIGIN.md |
-| [frodokem976shake](frodokem976shake/) | NOASSERTION | unverified | `algos/kem/frodokem976shake/frodokem976shake` | LICENSE, ORIGIN.md |
-| [frodokem976shake-oqs](frodokem976shake-oqs/) | MIT | unverified | `algos/kem/frodokem-oqs/frodokem976shake-oqs` | LICENSE, ORIGIN.md |
-| [frog](frog/) | NOASSERTION | unverified | `algos/block/frog/frog` | LICENSE, ORIGIN.md |
-| [frogbit](frogbit/) | NOASSERTION | unverified | `algos/aead/frogbit/frogbit` | LICENSE, ORIGIN.md |
-| [fsb-160](fsb-160/) | MIT OR Apache-2.0 | unverified | `algos/hash/fsb/fsb-160` | SOURCE.md |
-| [fsb-224](fsb-224/) | MIT OR Apache-2.0 | unverified | `algos/hash/fsb/fsb-224` | SOURCE.md |
-| [fsb-224-sha3r1](fsb-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/fsb-sha3r1/fsb-224-sha3r1` | LICENSE, ORIGIN.md |
-| [fsb-256](fsb-256/) | MIT OR Apache-2.0 | unverified | `algos/hash/fsb/fsb-256` | SOURCE.md |
-| [fsb-256-sha3r1](fsb-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/fsb-sha3r1/fsb-256-sha3r1` | LICENSE, ORIGIN.md |
-| [fsb-384](fsb-384/) | MIT OR Apache-2.0 | unverified | `algos/hash/fsb/fsb-384` | SOURCE.md |
-| [fsb-384-sha3r1](fsb-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/fsb-sha3r1/fsb-384-sha3r1` | LICENSE, ORIGIN.md |
-| [fsb-512](fsb-512/) | MIT OR Apache-2.0 | unverified | `algos/hash/fsb/fsb-512` | SOURCE.md |
-| [fsb-512-sha3r1](fsb-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/fsb-sha3r1/fsb-512-sha3r1` | LICENSE, ORIGIN.md |
-| [fslwe25](fslwe25/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/sign/fslwe/fslwe25` | LICENSE, ORIGIN.md |
-| [fslwe37](fslwe37/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/sign/fslwe/fslwe37` | LICENSE, ORIGIN.md |
-| [fslwe47](fslwe47/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/sign/fslwe/fslwe47` | LICENSE, ORIGIN.md |
-| [fslwe69](fslwe69/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/sign/fslwe/fslwe69` | LICENSE, ORIGIN.md |
-| [fubuki](fubuki/) | NOASSERTION | unverified | `algos/stream/estream/fubuki` | LICENSE, ORIGIN.md |
+| [flexaead128b064v1](flexaead128b064v1/) | NOASSERTION | research | `algos/aead/flexaead/flexaead128b064v1` | LICENSE, ORIGIN.md |
+| [flexaead128b064v12](flexaead128b064v12/) | NOASSERTION | research | `algos/aead/flexaead128b064/flexaead128b064v12` | LICENSE, ORIGIN.md |
+| [flexaead128b128v1](flexaead128b128v1/) | NOASSERTION | research | `algos/aead/flexaead/flexaead128b128v1` | LICENSE, ORIGIN.md |
+| [flexaead128b128v12](flexaead128b128v12/) | NOASSERTION | research | `algos/aead/flexaead128b128/flexaead128b128v12` | LICENSE, ORIGIN.md |
+| [flexaead256b128v12](flexaead256b128v12/) | NOASSERTION | research | `algos/aead/flexaead256b128/flexaead256b128v12` | LICENSE, ORIGIN.md |
+| [flexaead256b256v1](flexaead256b256v1/) | NOASSERTION | research | `algos/aead/flexaead/flexaead256b256v1` | LICENSE, ORIGIN.md |
+| [flexaead256b256v12](flexaead256b256v12/) | NOASSERTION | research | `algos/aead/flexaead256b256/flexaead256b256v12` | LICENSE, ORIGIN.md |
+| [floppsy](floppsy/) | NOASSERTION | research | `algos/hash/floppsy/floppsy` | LICENSE, ORIGIN.md |
+| [fn-dsa-1024](fn-dsa-1024/) | MIT | research | `algos/sign/fn-dsa/fn-dsa-1024` | SOURCE.md |
+| [fn-dsa-512](fn-dsa-512/) | MIT | research | `algos/sign/fn-dsa/fn-dsa-512` | LICENSE, ORIGIN.md |
+| [fnv-1](fnv-1/) | MIT OR Apache-2.0 | candidate | `algos/checksum/fnv/fnv-1` | SOURCE.md |
+| [fnv-1a](fnv-1a/) | MIT OR Apache-2.0 | candidate | `algos/checksum/fnv/fnv-1a` | SOURCE.md |
+| [forkae-paef-128-192](forkae-paef-128-192/) | MIT | research | `algos/aead/forkae/forkae-paef-128-192` | COPYING, LICENSE, ORIGIN.md |
+| [forkae-paef-128-256](forkae-paef-128-256/) | MIT | research | `algos/aead/forkae/forkae-paef-128-256` | COPYING, LICENSE, ORIGIN.md |
+| [forkae-paef-128-288](forkae-paef-128-288/) | MIT | research | `algos/aead/forkae/forkae-paef-128-288` | COPYING, LICENSE, ORIGIN.md |
+| [forkae-paef-64-192](forkae-paef-64-192/) | MIT | research | `algos/aead/forkae/forkae-paef-64-192` | COPYING, LICENSE, ORIGIN.md |
+| [forkae-saef-128-192](forkae-saef-128-192/) | MIT | research | `algos/aead/forkae/forkae-saef-128-192` | COPYING, LICENSE, ORIGIN.md |
+| [forkae-saef-128-256](forkae-saef-128-256/) | MIT | research | `algos/aead/forkae/forkae-saef-128-256` | COPYING, LICENSE, ORIGIN.md |
+| [fountain](fountain/) | NOASSERTION | research | `algos/aead/fountain/fountain` | LICENSE, ORIGIN.md |
+| [fountain128v1](fountain128v1/) | NOASSERTION | research | `algos/aead/fountain128/fountain128v1` | LICENSE, ORIGIN.md |
+| [frodokem1344aes](frodokem1344aes/) | NOASSERTION | research | `algos/kem/frodokem1344aes/frodokem1344aes` | LICENSE, ORIGIN.md |
+| [frodokem1344aes-oqs](frodokem1344aes-oqs/) | MIT | research | `algos/kem/frodokem-oqs/frodokem1344aes-oqs` | LICENSE, ORIGIN.md |
+| [frodokem1344shake](frodokem1344shake/) | NOASSERTION | research | `algos/kem/frodokem1344shake/frodokem1344shake` | LICENSE, ORIGIN.md |
+| [frodokem1344shake-oqs](frodokem1344shake-oqs/) | MIT | research | `algos/kem/frodokem-oqs/frodokem1344shake-oqs` | LICENSE, ORIGIN.md |
+| [frodokem640](frodokem640/) | NOASSERTION | research | `algos/kem/frodokem640/frodokem640` | LICENSE, ORIGIN.md |
+| [frodokem640aes](frodokem640aes/) | NOASSERTION | research | `algos/kem/frodokem640aes/frodokem640aes` | LICENSE, ORIGIN.md |
+| [frodokem640aes-oqs](frodokem640aes-oqs/) | MIT | research | `algos/kem/frodokem-oqs/frodokem640aes-oqs` | LICENSE, ORIGIN.md |
+| [frodokem640shake](frodokem640shake/) | NOASSERTION | research | `algos/kem/frodokem640shake/frodokem640shake` | LICENSE, ORIGIN.md |
+| [frodokem640shake-oqs](frodokem640shake-oqs/) | MIT | research | `algos/kem/frodokem-oqs/frodokem640shake-oqs` | LICENSE, ORIGIN.md |
+| [frodokem976](frodokem976/) | NOASSERTION | research | `algos/kem/frodokem976/frodokem976` | LICENSE, ORIGIN.md |
+| [frodokem976aes](frodokem976aes/) | NOASSERTION | research | `algos/kem/frodokem976aes/frodokem976aes` | LICENSE, ORIGIN.md |
+| [frodokem976aes-oqs](frodokem976aes-oqs/) | MIT | research | `algos/kem/frodokem-oqs/frodokem976aes-oqs` | LICENSE, ORIGIN.md |
+| [frodokem976shake](frodokem976shake/) | NOASSERTION | research | `algos/kem/frodokem976shake/frodokem976shake` | LICENSE, ORIGIN.md |
+| [frodokem976shake-oqs](frodokem976shake-oqs/) | MIT | research | `algos/kem/frodokem-oqs/frodokem976shake-oqs` | LICENSE, ORIGIN.md |
+| [frog](frog/) | NOASSERTION | research | `algos/block/frog/frog` | LICENSE, ORIGIN.md |
+| [frogbit](frogbit/) | NOASSERTION | research | `algos/aead/frogbit/frogbit` | LICENSE, ORIGIN.md |
+| [fsb-160](fsb-160/) | MIT OR Apache-2.0 | research | `algos/hash/fsb/fsb-160` | SOURCE.md |
+| [fsb-224](fsb-224/) | MIT OR Apache-2.0 | research | `algos/hash/fsb/fsb-224` | SOURCE.md |
+| [fsb-224-sha3r1](fsb-224-sha3r1/) | NOASSERTION | research | `algos/hash/fsb-sha3r1/fsb-224-sha3r1` | LICENSE, ORIGIN.md |
+| [fsb-256](fsb-256/) | MIT OR Apache-2.0 | research | `algos/hash/fsb/fsb-256` | SOURCE.md |
+| [fsb-256-sha3r1](fsb-256-sha3r1/) | NOASSERTION | research | `algos/hash/fsb-sha3r1/fsb-256-sha3r1` | LICENSE, ORIGIN.md |
+| [fsb-384](fsb-384/) | MIT OR Apache-2.0 | research | `algos/hash/fsb/fsb-384` | SOURCE.md |
+| [fsb-384-sha3r1](fsb-384-sha3r1/) | NOASSERTION | research | `algos/hash/fsb-sha3r1/fsb-384-sha3r1` | LICENSE, ORIGIN.md |
+| [fsb-512](fsb-512/) | MIT OR Apache-2.0 | research | `algos/hash/fsb/fsb-512` | SOURCE.md |
+| [fsb-512-sha3r1](fsb-512-sha3r1/) | NOASSERTION | research | `algos/hash/fsb-sha3r1/fsb-512-sha3r1` | LICENSE, ORIGIN.md |
+| [fslwe25](fslwe25/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/sign/fslwe/fslwe25` | LICENSE, ORIGIN.md |
+| [fslwe37](fslwe37/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/sign/fslwe/fslwe37` | LICENSE, ORIGIN.md |
+| [fslwe47](fslwe47/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/sign/fslwe/fslwe47` | LICENSE, ORIGIN.md |
+| [fslwe69](fslwe69/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/sign/fslwe/fslwe69` | LICENSE, ORIGIN.md |
+| [fubuki](fubuki/) | NOASSERTION | research | `algos/stream/estream/fubuki` | LICENSE, ORIGIN.md |
 | [fugue](fugue/) | MIT | research | `algos/hash/fugue/fugue` | LICENSE |
-| [fugue-224-sha3r2](fugue-224-sha3r2/) | NOASSERTION | unverified | `algos/hash/fugue-sha3r2/fugue-224-sha3r2` | LICENSE, ORIGIN.md |
-| [fugue-256-sha3r2](fugue-256-sha3r2/) | NOASSERTION | unverified | `algos/hash/fugue-sha3r2/fugue-256-sha3r2` | LICENSE, ORIGIN.md |
-| [fugue-384-sha3r2](fugue-384-sha3r2/) | NOASSERTION | unverified | `algos/hash/fugue-sha3r2/fugue-384-sha3r2` | LICENSE, ORIGIN.md |
-| [fugue-512-sha3r2](fugue-512-sha3r2/) | NOASSERTION | unverified | `algos/hash/fugue-sha3r2/fugue-512-sha3r2` | LICENSE, ORIGIN.md |
-| [fugue2](fugue2/) | NOASSERTION | unverified | `algos/hash/fugue2/fugue2` | LICENSE, ORIGIN.md |
-| [fugue256](fugue256/) | NOASSERTION | unverified | `algos/hash/fugue256/fugue256` | LICENSE, ORIGIN.md |
-| [fugue512](fugue512/) | NOASSERTION | unverified | `algos/hash/fugue512/fugue512` | LICENSE, ORIGIN.md |
-| [fuleeca1](fuleeca1/) | NOASSERTION | unverified | `algos/sign/fuleeca/fuleeca1` | LICENSE, ORIGIN.md |
-| [fuleeca3](fuleeca3/) | NOASSERTION | unverified | `algos/sign/fuleeca/fuleeca3` | LICENSE, ORIGIN.md |
-| [fuleeca5](fuleeca5/) | NOASSERTION | unverified | `algos/sign/fuleeca/fuleeca5` | LICENSE, ORIGIN.md |
-| [gage1h256c224r008](gage1h256c224r008/) | NOASSERTION | unverified | `algos/hash/gage1h256c224r008/gage1h256c224r008` | LICENSE, ORIGIN.md |
-| [gage1h256c224r016](gage1h256c224r016/) | NOASSERTION | unverified | `algos/hash/gage1h256c224r016/gage1h256c224r016` | LICENSE, ORIGIN.md |
-| [gage1h256c224r032](gage1h256c224r032/) | NOASSERTION | unverified | `algos/hash/gage1h256c224r032/gage1h256c224r032` | LICENSE, ORIGIN.md |
-| [gage1h256c224r064](gage1h256c224r064/) | NOASSERTION | unverified | `algos/hash/gage1h256c224r064/gage1h256c224r064` | LICENSE, ORIGIN.md |
-| [gage1h256c256r016](gage1h256c256r016/) | NOASSERTION | unverified | `algos/hash/gage1h256c256r016/gage1h256c256r016` | LICENSE, ORIGIN.md |
-| [gage1h256c256r032](gage1h256c256r032/) | NOASSERTION | unverified | `algos/hash/gage1h256c256r032/gage1h256c256r032` | LICENSE, ORIGIN.md |
-| [gage1h256c256r064](gage1h256c256r064/) | NOASSERTION | unverified | `algos/hash/gage1h256c256r064/gage1h256c256r064` | LICENSE, ORIGIN.md |
-| [gage1h256c256r128](gage1h256c256r128/) | NOASSERTION | unverified | `algos/hash/gage1h256c256r128/gage1h256c256r128` | LICENSE, ORIGIN.md |
-| [gage1h256c512r032](gage1h256c512r032/) | NOASSERTION | unverified | `algos/hash/gage1h256c512r032/gage1h256c512r032` | LICENSE, ORIGIN.md |
-| [gage1h256c512r064](gage1h256c512r064/) | NOASSERTION | unverified | `algos/hash/gage1h256c512r064/gage1h256c512r064` | LICENSE, ORIGIN.md |
-| [gambit-phc](gambit-phc/) | NOASSERTION | unverified | `algos/pwhash/gambit/gambit-phc` | LICENSE, ORIGIN.md |
-| [gcksign-ii](gcksign-ii/) | NOASSERTION | unverified | `algos/sign/gcksign/gcksign-ii` | LICENSE, ORIGIN.md |
-| [gcksign-iii](gcksign-iii/) | NOASSERTION | unverified | `algos/sign/gcksign/gcksign-iii` | LICENSE, ORIGIN.md |
-| [gcksign-v](gcksign-v/) | NOASSERTION | unverified | `algos/sign/gcksign/gcksign-v` | LICENSE, ORIGIN.md |
-| [ge-mss](ge-mss/) | NOASSERTION | unverified | `algos/sign/gemss/ge-mss` | LICENSE, ORIGIN.md |
+| [fugue-224-sha3r2](fugue-224-sha3r2/) | NOASSERTION | research | `algos/hash/fugue-sha3r2/fugue-224-sha3r2` | LICENSE, ORIGIN.md |
+| [fugue-256-sha3r2](fugue-256-sha3r2/) | NOASSERTION | research | `algos/hash/fugue-sha3r2/fugue-256-sha3r2` | LICENSE, ORIGIN.md |
+| [fugue-384-sha3r2](fugue-384-sha3r2/) | NOASSERTION | research | `algos/hash/fugue-sha3r2/fugue-384-sha3r2` | LICENSE, ORIGIN.md |
+| [fugue-512-sha3r2](fugue-512-sha3r2/) | NOASSERTION | research | `algos/hash/fugue-sha3r2/fugue-512-sha3r2` | LICENSE, ORIGIN.md |
+| [fugue2](fugue2/) | NOASSERTION | research | `algos/hash/fugue2/fugue2` | LICENSE, ORIGIN.md |
+| [fugue256](fugue256/) | NOASSERTION | research | `algos/hash/fugue256/fugue256` | LICENSE, ORIGIN.md |
+| [fugue512](fugue512/) | NOASSERTION | research | `algos/hash/fugue512/fugue512` | LICENSE, ORIGIN.md |
+| [fuleeca1](fuleeca1/) | NOASSERTION | broken | `algos/sign/fuleeca/fuleeca1` | LICENSE, ORIGIN.md |
+| [fuleeca3](fuleeca3/) | NOASSERTION | broken | `algos/sign/fuleeca/fuleeca3` | LICENSE, ORIGIN.md |
+| [fuleeca5](fuleeca5/) | NOASSERTION | broken | `algos/sign/fuleeca/fuleeca5` | LICENSE, ORIGIN.md |
+| [gage1h256c224r008](gage1h256c224r008/) | NOASSERTION | research | `algos/hash/gage1h256c224r008/gage1h256c224r008` | LICENSE, ORIGIN.md |
+| [gage1h256c224r016](gage1h256c224r016/) | NOASSERTION | research | `algos/hash/gage1h256c224r016/gage1h256c224r016` | LICENSE, ORIGIN.md |
+| [gage1h256c224r032](gage1h256c224r032/) | NOASSERTION | research | `algos/hash/gage1h256c224r032/gage1h256c224r032` | LICENSE, ORIGIN.md |
+| [gage1h256c224r064](gage1h256c224r064/) | NOASSERTION | research | `algos/hash/gage1h256c224r064/gage1h256c224r064` | LICENSE, ORIGIN.md |
+| [gage1h256c256r016](gage1h256c256r016/) | NOASSERTION | research | `algos/hash/gage1h256c256r016/gage1h256c256r016` | LICENSE, ORIGIN.md |
+| [gage1h256c256r032](gage1h256c256r032/) | NOASSERTION | research | `algos/hash/gage1h256c256r032/gage1h256c256r032` | LICENSE, ORIGIN.md |
+| [gage1h256c256r064](gage1h256c256r064/) | NOASSERTION | research | `algos/hash/gage1h256c256r064/gage1h256c256r064` | LICENSE, ORIGIN.md |
+| [gage1h256c256r128](gage1h256c256r128/) | NOASSERTION | research | `algos/hash/gage1h256c256r128/gage1h256c256r128` | LICENSE, ORIGIN.md |
+| [gage1h256c512r032](gage1h256c512r032/) | NOASSERTION | research | `algos/hash/gage1h256c512r032/gage1h256c512r032` | LICENSE, ORIGIN.md |
+| [gage1h256c512r064](gage1h256c512r064/) | NOASSERTION | research | `algos/hash/gage1h256c512r064/gage1h256c512r064` | LICENSE, ORIGIN.md |
+| [gambit-phc](gambit-phc/) | NOASSERTION | research | `algos/pwhash/gambit/gambit-phc` | LICENSE, ORIGIN.md |
+| [gcksign-ii](gcksign-ii/) | NOASSERTION | research | `algos/sign/gcksign/gcksign-ii` | LICENSE, ORIGIN.md |
+| [gcksign-iii](gcksign-iii/) | NOASSERTION | research | `algos/sign/gcksign/gcksign-iii` | LICENSE, ORIGIN.md |
+| [gcksign-v](gcksign-v/) | NOASSERTION | research | `algos/sign/gcksign/gcksign-v` | LICENSE, ORIGIN.md |
+| [ge-mss](ge-mss/) | NOASSERTION | broken | `algos/sign/gemss/ge-mss` | LICENSE, ORIGIN.md |
 | [gea1](gea1/) | AGPL-3.0-or-later | broken | `algos/stream/gea/gea1` | LICENSE, ORIGIN.md |
-| [gea2](gea2/) | AGPL-3.0-or-later | unverified | `algos/stream/gea/gea2` | LICENSE, ORIGIN.md |
+| [gea2](gea2/) | AGPL-3.0-or-later | broken | `algos/stream/gea/gea2` | LICENSE, ORIGIN.md |
 | [gea3](gea3/) | GPL-2.0-or-later | legacy | `algos/stream/gea/gea3` | LICENSE, ORIGIN.md |
 | [gea4](gea4/) | GPL-2.0-or-later | legacy | `algos/stream/gea/gea4` | LICENSE, ORIGIN.md |
-| [gemss128v2](gemss128v2/) | NOASSERTION | unverified | `algos/sign/gemss128/gemss128v2` | LICENSE, ORIGIN.md |
-| [gemss192v2](gemss192v2/) | NOASSERTION | unverified | `algos/sign/gemss192/gemss192v2` | LICENSE, ORIGIN.md |
-| [gemss256v2](gemss256v2/) | NOASSERTION | unverified | `algos/sign/gemss256/gemss256v2` | LICENSE, ORIGIN.md |
+| [gemss128v2](gemss128v2/) | NOASSERTION | broken | `algos/sign/gemss128/gemss128v2` | LICENSE, ORIGIN.md |
+| [gemss192v2](gemss192v2/) | NOASSERTION | broken | `algos/sign/gemss192/gemss192v2` | LICENSE, ORIGIN.md |
+| [gemss256v2](gemss256v2/) | NOASSERTION | broken | `algos/sign/gemss256/gemss256v2` | LICENSE, ORIGIN.md |
 | [ghash](ghash/) | Apache-2.0 OR MIT | research | `algos/mac/ghash/ghash` | SOURCE.md |
-| [gift-128-128](gift-128-128/) | MIT | unverified | `algos/block/gift/gift-128-128` | LICENSE, ORIGIN.md |
-| [gift-64-128](gift-64-128/) | MIT | unverified | `algos/block/gift/gift-64-128` | LICENSE, ORIGIN.md |
+| [gift-128-128](gift-128-128/) | MIT | research | `algos/block/gift/gift-128-128` | LICENSE, ORIGIN.md |
+| [gift-64-128](gift-64-128/) | MIT | research | `algos/block/gift/gift-64-128` | LICENSE, ORIGIN.md |
 | [gift-cofb](gift-cofb/) | MIT | research | `algos/aead/gift-cofb/gift-cofb` | COPYING |
-| [giftcofb128v1](giftcofb128v1/) | NOASSERTION | unverified | `algos/aead/giftcofb128/giftcofb128v1` | LICENSE, ORIGIN.md |
-| [gimli](gimli/) | MIT | unverified | `algos/aead/gimli/gimli` | LICENSE, ORIGIN.md |
-| [gimli24-hash](gimli24-hash/) | MIT | unverified | `algos/hash/gimli/gimli24-hash` | LICENSE, ORIGIN.md |
-| [gimli24v1](gimli24v1/) | NOASSERTION | unverified | `algos/hash/gimli24/gimli24v1` | LICENSE, ORIGIN.md |
-| [gimli24v1-aead](gimli24v1-aead/) | NOASSERTION | unverified | `algos/aead/gimli/gimli24v1-aead` | LICENSE, ORIGIN.md |
-| [giophantus-iec1134-pke-r1](giophantus-iec1134-pke-r1/) | NOASSERTION | unverified | `algos/pke/giophantus-r1/giophantus-iec1134-pke-r1` | LICENSE, ORIGIN.md |
-| [giophantus-iec602-pke-r1](giophantus-iec602-pke-r1/) | NOASSERTION | unverified | `algos/pke/giophantus-r1/giophantus-iec602-pke-r1` | LICENSE, ORIGIN.md |
-| [giophantus-iec868-pke-r1](giophantus-iec868-pke-r1/) | NOASSERTION | unverified | `algos/pke/giophantus-r1/giophantus-iec868-pke-r1` | LICENSE, ORIGIN.md |
-| [gls254](gls254/) | NOASSERTION | unverified | `algos/kex/gls254/gls254` | LICENSE, ORIGIN.md |
+| [giftcofb128v1](giftcofb128v1/) | NOASSERTION | research | `algos/aead/giftcofb128/giftcofb128v1` | LICENSE, ORIGIN.md |
+| [gimli](gimli/) | MIT | research | `algos/aead/gimli/gimli` | LICENSE, ORIGIN.md |
+| [gimli24-hash](gimli24-hash/) | MIT | research | `algos/hash/gimli/gimli24-hash` | LICENSE, ORIGIN.md |
+| [gimli24v1](gimli24v1/) | NOASSERTION | research | `algos/hash/gimli24/gimli24v1` | LICENSE, ORIGIN.md |
+| [gimli24v1-aead](gimli24v1-aead/) | NOASSERTION | research | `algos/aead/gimli/gimli24v1-aead` | LICENSE, ORIGIN.md |
+| [giophantus-iec1134-pke-r1](giophantus-iec1134-pke-r1/) | NOASSERTION | broken | `algos/pke/giophantus-r1/giophantus-iec1134-pke-r1` | LICENSE, ORIGIN.md |
+| [giophantus-iec602-pke-r1](giophantus-iec602-pke-r1/) | NOASSERTION | broken | `algos/pke/giophantus-r1/giophantus-iec602-pke-r1` | LICENSE, ORIGIN.md |
+| [giophantus-iec868-pke-r1](giophantus-iec868-pke-r1/) | NOASSERTION | broken | `algos/pke/giophantus-r1/giophantus-iec868-pke-r1` | LICENSE, ORIGIN.md |
+| [gls254](gls254/) | NOASSERTION | research | `algos/kex/gls254/gls254` | LICENSE, ORIGIN.md |
 | [gost-r-34-11-94](gost-r-34-11-94/) | MIT OR Apache-2.0 | legacy | `algos/hash/gost-r-34-11-94/gost-r-34-11-94` | SOURCE.md |
 | [gost28147-89-cryptopro-a](gost28147-89-cryptopro-a/) | Apache-2.0 | legacy | `algos/block/gost28147/gost28147-89-cryptopro-a` | LICENSE, ORIGIN.md |
 | [gost28147-89-cryptopro-b](gost28147-89-cryptopro-b/) | Apache-2.0 | legacy | `algos/block/gost28147/gost28147-89-cryptopro-b` | LICENSE, ORIGIN.md |
@@ -1065,61 +1065,61 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [gost28147-89-mac-test](gost28147-89-mac-test/) | Apache-2.0 | legacy | `algos/mac/gost28147/gost28147-89-mac-test` | LICENSE, ORIGIN.md |
 | [gost28147-89-tc26-z](gost28147-89-tc26-z/) | Apache-2.0 | legacy | `algos/block/gost28147/gost28147-89-tc26-z` | LICENSE, ORIGIN.md |
 | [gost28147-89-test](gost28147-89-test/) | Apache-2.0 | legacy | `algos/block/gost28147/gost28147-89-test` | LICENSE, ORIGIN.md |
-| [grain-128](grain-128/) | NOASSERTION | unverified | `algos/stream/grain-128/grain-128` | LICENSE, ORIGIN.md |
+| [grain-128](grain-128/) | NOASSERTION | research | `algos/stream/grain-128/grain-128` | LICENSE, ORIGIN.md |
 | [grain-128aead](grain-128aead/) | MIT | research | `algos/aead/grain/grain-128aead` | COPYING |
-| [grain-v1](grain-v1/) | NOASSERTION | unverified | `algos/stream/grain/grain-v1` | LICENSE, ORIGIN.md |
-| [grain128aeadv2](grain128aeadv2/) | NOASSERTION | unverified | `algos/aead/grain-128aead/grain128aeadv2` | LICENSE, ORIGIN.md |
-| [gravitysphincsl](gravitysphincsl/) | Apache-2.0 / CC0-1.0 / MIT per file | unverified | `algos/sign/gravitysphincs/gravitysphincsl` | LICENSE, ORIGIN.md |
-| [gravitysphincsm](gravitysphincsm/) | Apache-2.0 / CC0-1.0 / MIT per file | unverified | `algos/sign/gravitysphincs/gravitysphincsm` | LICENSE, ORIGIN.md |
-| [gravitysphincss](gravitysphincss/) | Apache-2.0 / CC0-1.0 / MIT per file | unverified | `algos/sign/gravitysphincs/gravitysphincss` | LICENSE, ORIGIN.md |
+| [grain-v1](grain-v1/) | NOASSERTION | research | `algos/stream/grain/grain-v1` | LICENSE, ORIGIN.md |
+| [grain128aeadv2](grain128aeadv2/) | NOASSERTION | research | `algos/aead/grain-128aead/grain128aeadv2` | LICENSE, ORIGIN.md |
+| [gravitysphincsl](gravitysphincsl/) | Apache-2.0 / CC0-1.0 / MIT per file | research | `algos/sign/gravitysphincs/gravitysphincsl` | LICENSE, ORIGIN.md |
+| [gravitysphincsm](gravitysphincsm/) | Apache-2.0 / CC0-1.0 / MIT per file | research | `algos/sign/gravitysphincs/gravitysphincsm` | LICENSE, ORIGIN.md |
+| [gravitysphincss](gravitysphincss/) | Apache-2.0 / CC0-1.0 / MIT per file | research | `algos/sign/gravitysphincs/gravitysphincss` | LICENSE, ORIGIN.md |
 | [grindahl-256](grindahl-256/) | MPL-2.0 | broken | `algos/hash/grindahl/grindahl-256` | LICENSE, ORIGIN.md |
 | [grindahl-512](grindahl-512/) | MPL-2.0 | broken | `algos/hash/grindahl/grindahl-512` | LICENSE, ORIGIN.md |
 | [groestl](groestl/) | MIT OR Apache-2.0 | legacy | `algos/hash/groestl/groestl` | SOURCE.md |
-| [groestl-224-sha3r3](groestl-224-sha3r3/) | NOASSERTION | unverified | `algos/hash/groestl-sha3r3/groestl-224-sha3r3` | LICENSE, ORIGIN.md |
-| [groestl-256-sha3r3](groestl-256-sha3r3/) | NOASSERTION | unverified | `algos/hash/groestl-sha3r3/groestl-256-sha3r3` | LICENSE, ORIGIN.md |
-| [groestl-384-sha3r3](groestl-384-sha3r3/) | NOASSERTION | unverified | `algos/hash/groestl-sha3r3/groestl-384-sha3r3` | LICENSE, ORIGIN.md |
-| [groestl-512-sha3r3](groestl-512-sha3r3/) | NOASSERTION | unverified | `algos/hash/groestl-sha3r3/groestl-512-sha3r3` | LICENSE, ORIGIN.md |
-| [groestl256](groestl256/) | NOASSERTION | unverified | `algos/hash/groestl256/groestl256` | LICENSE, ORIGIN.md |
-| [groestl512](groestl512/) | NOASSERTION | unverified | `algos/hash/groestl512/groestl512` | LICENSE, ORIGIN.md |
-| [grostl-224-sha3r1](grostl-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/grostl-sha3r1/grostl-224-sha3r1` | LICENSE, ORIGIN.md |
-| [grostl-256-sha3r1](grostl-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/grostl-sha3r1/grostl-256-sha3r1` | LICENSE, ORIGIN.md |
-| [grostl-384-sha3r1](grostl-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/grostl-sha3r1/grostl-384-sha3r1` | LICENSE, ORIGIN.md |
-| [grostl-512-sha3r1](grostl-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/grostl-sha3r1/grostl-512-sha3r1` | LICENSE, ORIGIN.md |
-| [guessagain-pke-r1](guessagain-pke-r1/) | NOASSERTION | unverified | `algos/pke/guessagain-r1/guessagain-pke-r1` | LICENSE, ORIGIN.md |
-| [gui-184](gui-184/) | NOASSERTION | unverified | `algos/sign/gui/gui-184` | LICENSE, ORIGIN.md |
-| [gui-312](gui-312/) | NOASSERTION | unverified | `algos/sign/gui/gui-312` | LICENSE, ORIGIN.md |
-| [gui-448](gui-448/) | NOASSERTION | unverified | `algos/sign/gui/gui-448` | LICENSE, ORIGIN.md |
-| [h2c-bls12381g1-sha256-sswu](h2c-bls12381g1-sha256-sswu/) | Apache-2.0 | unverified | `algos/h2c/bls12381g1/h2c-bls12381g1-sha256-sswu` | LICENSE, ORIGIN.md |
-| [h2c-bls12381g2-sha256-sswu](h2c-bls12381g2-sha256-sswu/) | Apache-2.0 | unverified | `algos/h2c/bls12381g2/h2c-bls12381g2-sha256-sswu` | LICENSE, ORIGIN.md |
-| [h2c-edwards25519-sha512-ell2](h2c-edwards25519-sha512-ell2/) | BSD-3-Clause | unverified | `algos/h2c/edwards25519/h2c-edwards25519-sha512-ell2` | SOURCE.md |
-| [h2c-edwards448-shake256-ell2](h2c-edwards448-shake256-ell2/) | Apache-2.0 OR MIT | unverified | `algos/h2c/edwards448/h2c-edwards448-shake256-ell2` | SOURCE.md |
-| [h2c-p256-sha256-sswu](h2c-p256-sha256-sswu/) | Apache-2.0 OR MIT | unverified | `algos/h2c/p256/h2c-p256-sha256-sswu` | SOURCE.md |
-| [h2c-p384-sha384-sswu](h2c-p384-sha384-sswu/) | Apache-2.0 OR MIT | unverified | `algos/h2c/p384/h2c-p384-sha384-sswu` | SOURCE.md |
-| [h2c-p521-sha512-sswu](h2c-p521-sha512-sswu/) | Apache-2.0 OR MIT | unverified | `algos/h2c/p521/h2c-p521-sha512-sswu` | SOURCE.md |
-| [h2c-secp256k1-sha256-sswu](h2c-secp256k1-sha256-sswu/) | Apache-2.0 OR MIT | unverified | `algos/h2c/secp256k1/h2c-secp256k1-sha256-sswu` | SOURCE.md |
-| [haetae2](haetae2/) | NOASSERTION | unverified | `algos/sign/haetae/haetae2` | LICENSE, ORIGIN.md |
-| [haetae2v4](haetae2v4/) | NOASSERTION | unverified | `algos/sign/haetae2v4/haetae2v4` | LICENSE, ORIGIN.md |
-| [haetae2v5](haetae2v5/) | NOASSERTION | unverified | `algos/sign/haetae2/haetae2v5` | LICENSE, ORIGIN.md |
-| [haetae3](haetae3/) | NOASSERTION | unverified | `algos/sign/haetae/haetae3` | LICENSE, ORIGIN.md |
-| [haetae3v4](haetae3v4/) | NOASSERTION | unverified | `algos/sign/haetae/haetae3v4` | LICENSE, ORIGIN.md |
-| [haetae3v5](haetae3v5/) | NOASSERTION | unverified | `algos/sign/haetae3/haetae3v5` | LICENSE, ORIGIN.md |
-| [haetae5](haetae5/) | NOASSERTION | unverified | `algos/sign/haetae/haetae5` | LICENSE, ORIGIN.md |
-| [haetae5v4](haetae5v4/) | NOASSERTION | unverified | `algos/sign/haetae/haetae5v4` | LICENSE, ORIGIN.md |
-| [haetae5v5](haetae5v5/) | NOASSERTION | unverified | `algos/sign/haetae5/haetae5v5` | LICENSE, ORIGIN.md |
+| [groestl-224-sha3r3](groestl-224-sha3r3/) | NOASSERTION | research | `algos/hash/groestl-sha3r3/groestl-224-sha3r3` | LICENSE, ORIGIN.md |
+| [groestl-256-sha3r3](groestl-256-sha3r3/) | NOASSERTION | research | `algos/hash/groestl-sha3r3/groestl-256-sha3r3` | LICENSE, ORIGIN.md |
+| [groestl-384-sha3r3](groestl-384-sha3r3/) | NOASSERTION | research | `algos/hash/groestl-sha3r3/groestl-384-sha3r3` | LICENSE, ORIGIN.md |
+| [groestl-512-sha3r3](groestl-512-sha3r3/) | NOASSERTION | research | `algos/hash/groestl-sha3r3/groestl-512-sha3r3` | LICENSE, ORIGIN.md |
+| [groestl256](groestl256/) | NOASSERTION | research | `algos/hash/groestl256/groestl256` | LICENSE, ORIGIN.md |
+| [groestl512](groestl512/) | NOASSERTION | research | `algos/hash/groestl512/groestl512` | LICENSE, ORIGIN.md |
+| [grostl-224-sha3r1](grostl-224-sha3r1/) | NOASSERTION | research | `algos/hash/grostl-sha3r1/grostl-224-sha3r1` | LICENSE, ORIGIN.md |
+| [grostl-256-sha3r1](grostl-256-sha3r1/) | NOASSERTION | research | `algos/hash/grostl-sha3r1/grostl-256-sha3r1` | LICENSE, ORIGIN.md |
+| [grostl-384-sha3r1](grostl-384-sha3r1/) | NOASSERTION | research | `algos/hash/grostl-sha3r1/grostl-384-sha3r1` | LICENSE, ORIGIN.md |
+| [grostl-512-sha3r1](grostl-512-sha3r1/) | NOASSERTION | research | `algos/hash/grostl-sha3r1/grostl-512-sha3r1` | LICENSE, ORIGIN.md |
+| [guessagain-pke-r1](guessagain-pke-r1/) | NOASSERTION | candidate | `algos/pke/guessagain-r1/guessagain-pke-r1` | LICENSE, ORIGIN.md |
+| [gui-184](gui-184/) | NOASSERTION | research | `algos/sign/gui/gui-184` | LICENSE, ORIGIN.md |
+| [gui-312](gui-312/) | NOASSERTION | research | `algos/sign/gui/gui-312` | LICENSE, ORIGIN.md |
+| [gui-448](gui-448/) | NOASSERTION | research | `algos/sign/gui/gui-448` | LICENSE, ORIGIN.md |
+| [h2c-bls12381g1-sha256-sswu](h2c-bls12381g1-sha256-sswu/) | Apache-2.0 | candidate | `algos/h2c/bls12381g1/h2c-bls12381g1-sha256-sswu` | LICENSE, ORIGIN.md |
+| [h2c-bls12381g2-sha256-sswu](h2c-bls12381g2-sha256-sswu/) | Apache-2.0 | candidate | `algos/h2c/bls12381g2/h2c-bls12381g2-sha256-sswu` | LICENSE, ORIGIN.md |
+| [h2c-edwards25519-sha512-ell2](h2c-edwards25519-sha512-ell2/) | BSD-3-Clause | standard | `algos/h2c/edwards25519/h2c-edwards25519-sha512-ell2` | SOURCE.md |
+| [h2c-edwards448-shake256-ell2](h2c-edwards448-shake256-ell2/) | Apache-2.0 OR MIT | standard | `algos/h2c/edwards448/h2c-edwards448-shake256-ell2` | SOURCE.md |
+| [h2c-p256-sha256-sswu](h2c-p256-sha256-sswu/) | Apache-2.0 OR MIT | candidate | `algos/h2c/p256/h2c-p256-sha256-sswu` | SOURCE.md |
+| [h2c-p384-sha384-sswu](h2c-p384-sha384-sswu/) | Apache-2.0 OR MIT | candidate | `algos/h2c/p384/h2c-p384-sha384-sswu` | SOURCE.md |
+| [h2c-p521-sha512-sswu](h2c-p521-sha512-sswu/) | Apache-2.0 OR MIT | candidate | `algos/h2c/p521/h2c-p521-sha512-sswu` | SOURCE.md |
+| [h2c-secp256k1-sha256-sswu](h2c-secp256k1-sha256-sswu/) | Apache-2.0 OR MIT | candidate | `algos/h2c/secp256k1/h2c-secp256k1-sha256-sswu` | SOURCE.md |
+| [haetae2](haetae2/) | NOASSERTION | research | `algos/sign/haetae/haetae2` | LICENSE, ORIGIN.md |
+| [haetae2v4](haetae2v4/) | NOASSERTION | research | `algos/sign/haetae2v4/haetae2v4` | LICENSE, ORIGIN.md |
+| [haetae2v5](haetae2v5/) | NOASSERTION | research | `algos/sign/haetae2/haetae2v5` | LICENSE, ORIGIN.md |
+| [haetae3](haetae3/) | NOASSERTION | research | `algos/sign/haetae/haetae3` | LICENSE, ORIGIN.md |
+| [haetae3v4](haetae3v4/) | NOASSERTION | research | `algos/sign/haetae/haetae3v4` | LICENSE, ORIGIN.md |
+| [haetae3v5](haetae3v5/) | NOASSERTION | research | `algos/sign/haetae3/haetae3v5` | LICENSE, ORIGIN.md |
+| [haetae5](haetae5/) | NOASSERTION | research | `algos/sign/haetae/haetae5` | LICENSE, ORIGIN.md |
+| [haetae5v4](haetae5v4/) | NOASSERTION | research | `algos/sign/haetae/haetae5v4` | LICENSE, ORIGIN.md |
+| [haetae5v5](haetae5v5/) | NOASSERTION | research | `algos/sign/haetae5/haetae5v5` | LICENSE, ORIGIN.md |
 | [halfsiphash](halfsiphash/) | CC0-1.0 | legacy | `algos/mac/misc/halfsiphash` | LICENSE |
 | [hamsi](hamsi/) | MIT | research | `algos/hash/hamsi/hamsi` | LICENSE |
-| [hamsi-224-sha3r1](hamsi-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/hamsi-sha3r1/hamsi-224-sha3r1` | LICENSE, ORIGIN.md |
-| [hamsi-224-sha3r2](hamsi-224-sha3r2/) | NOASSERTION | unverified | `algos/hash/hamsi-sha3r2/hamsi-224-sha3r2` | LICENSE, ORIGIN.md |
-| [hamsi-256-sha3r1](hamsi-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/hamsi-sha3r1/hamsi-256-sha3r1` | LICENSE, ORIGIN.md |
-| [hamsi-256-sha3r2](hamsi-256-sha3r2/) | NOASSERTION | unverified | `algos/hash/hamsi-sha3r2/hamsi-256-sha3r2` | LICENSE, ORIGIN.md |
-| [hamsi-384-sha3r1](hamsi-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/hamsi-sha3r1/hamsi-384-sha3r1` | LICENSE, ORIGIN.md |
-| [hamsi-384-sha3r2](hamsi-384-sha3r2/) | NOASSERTION | unverified | `algos/hash/hamsi-sha3r2/hamsi-384-sha3r2` | LICENSE, ORIGIN.md |
-| [hamsi-512-sha3r1](hamsi-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/hamsi-sha3r1/hamsi-512-sha3r1` | LICENSE, ORIGIN.md |
-| [hamsi-512-sha3r2](hamsi-512-sha3r2/) | NOASSERTION | unverified | `algos/hash/hamsi-sha3r2/hamsi-512-sha3r2` | LICENSE, ORIGIN.md |
-| [hanmre](hanmre/) | NOASSERTION | unverified | `algos/aead/hanmre/hanmre` | LICENSE, ORIGIN.md |
+| [hamsi-224-sha3r1](hamsi-224-sha3r1/) | NOASSERTION | research | `algos/hash/hamsi-sha3r1/hamsi-224-sha3r1` | LICENSE, ORIGIN.md |
+| [hamsi-224-sha3r2](hamsi-224-sha3r2/) | NOASSERTION | research | `algos/hash/hamsi-sha3r2/hamsi-224-sha3r2` | LICENSE, ORIGIN.md |
+| [hamsi-256-sha3r1](hamsi-256-sha3r1/) | NOASSERTION | research | `algos/hash/hamsi-sha3r1/hamsi-256-sha3r1` | LICENSE, ORIGIN.md |
+| [hamsi-256-sha3r2](hamsi-256-sha3r2/) | NOASSERTION | research | `algos/hash/hamsi-sha3r2/hamsi-256-sha3r2` | LICENSE, ORIGIN.md |
+| [hamsi-384-sha3r1](hamsi-384-sha3r1/) | NOASSERTION | research | `algos/hash/hamsi-sha3r1/hamsi-384-sha3r1` | LICENSE, ORIGIN.md |
+| [hamsi-384-sha3r2](hamsi-384-sha3r2/) | NOASSERTION | research | `algos/hash/hamsi-sha3r2/hamsi-384-sha3r2` | LICENSE, ORIGIN.md |
+| [hamsi-512-sha3r1](hamsi-512-sha3r1/) | NOASSERTION | research | `algos/hash/hamsi-sha3r1/hamsi-512-sha3r1` | LICENSE, ORIGIN.md |
+| [hamsi-512-sha3r2](hamsi-512-sha3r2/) | NOASSERTION | research | `algos/hash/hamsi-sha3r2/hamsi-512-sha3r2` | LICENSE, ORIGIN.md |
+| [hanmre](hanmre/) | NOASSERTION | research | `algos/aead/hanmre/hanmre` | LICENSE, ORIGIN.md |
 | [has160](has160/) | 0BSD | legacy | `algos/hash/has160/has160` | COPYING |
-| [hash-drbg-sha256](hash-drbg-sha256/) | BSL-1.0 | unverified | `algos/drbg/hash/hash-drbg-sha256` | LICENSE, ORIGIN.md |
-| [hash-drbg-sha512](hash-drbg-sha512/) | BSL-1.0 | unverified | `algos/drbg/hash/hash-drbg-sha512` | LICENSE, ORIGIN.md |
+| [hash-drbg-sha256](hash-drbg-sha256/) | BSL-1.0 | candidate | `algos/drbg/hash/hash-drbg-sha256` | LICENSE, ORIGIN.md |
+| [hash-drbg-sha512](hash-drbg-sha512/) | BSL-1.0 | candidate | `algos/drbg/hash/hash-drbg-sha512` | LICENSE, ORIGIN.md |
 | [haval-3-128](haval-3-128/) | BSD-3-Clause | broken | `algos/hash/haval/haval-3-128` | LICENSE, ORIGIN.md |
 | [haval-3-160](haval-3-160/) | BSD-3-Clause | broken | `algos/hash/haval/haval-3-160` | LICENSE, ORIGIN.md |
 | [haval-3-192](haval-3-192/) | BSD-3-Clause | broken | `algos/hash/haval/haval-3-192` | LICENSE, ORIGIN.md |
@@ -1135,11 +1135,11 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [haval-5-192](haval-5-192/) | BSD-3-Clause | legacy | `algos/hash/haval/haval-5-192` | LICENSE, ORIGIN.md |
 | [haval-5-224](haval-5-224/) | BSD-3-Clause | legacy | `algos/hash/haval/haval-5-224` | LICENSE, ORIGIN.md |
 | [haval-5-256](haval-5-256/) | BSD-3-Clause | legacy | `algos/hash/haval/haval-5-256` | LICENSE, ORIGIN.md |
-| [hawk1024-r2](hawk1024-r2/) | NOASSERTION | unverified | `algos/sign/hawk-r2/hawk1024-r2` | LICENSE, ORIGIN.md |
-| [hawk256-r2](hawk256-r2/) | NOASSERTION | unverified | `algos/sign/hawk-r2/hawk256-r2` | LICENSE, ORIGIN.md |
-| [hawk512-r2](hawk512-r2/) | NOASSERTION | unverified | `algos/sign/hawk-r2/hawk512-r2` | LICENSE, ORIGIN.md |
-| [hc128](hc128/) | BSL-1.0 | unverified | `algos/stream/hc/hc128` | LICENSE, ORIGIN.md |
-| [hc256](hc256/) | MIT OR Apache-2.0 | unverified | `algos/stream/hc/hc256` | SOURCE.md |
+| [hawk1024-r2](hawk1024-r2/) | NOASSERTION | research | `algos/sign/hawk-r2/hawk1024-r2` | LICENSE, ORIGIN.md |
+| [hawk256-r2](hawk256-r2/) | NOASSERTION | research | `algos/sign/hawk-r2/hawk256-r2` | LICENSE, ORIGIN.md |
+| [hawk512-r2](hawk512-r2/) | NOASSERTION | research | `algos/sign/hawk-r2/hawk512-r2` | LICENSE, ORIGIN.md |
+| [hc128](hc128/) | BSL-1.0 | research | `algos/stream/hc/hc128` | LICENSE, ORIGIN.md |
+| [hc256](hc256/) | MIT OR Apache-2.0 | research | `algos/stream/hc/hc256` | SOURCE.md |
 | [hchacha20](hchacha20/) | MIT OR Apache-2.0 | research | `algos/stream/misc/hchacha20` | SOURCE.md |
 | [hecfp127i](hecfp127i/) | NOASSERTION | research | `algos/kex/hisil/hecfp127i` | LICENSE, ORIGIN.md |
 | [hecfp128bk](hecfp128bk/) | NOASSERTION | research | `algos/kex/hisil/hecfp128bk` | LICENSE, ORIGIN.md |
@@ -1149,35 +1149,35 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [hecfp61e2i](hecfp61e2i/) | NOASSERTION | research | `algos/kex/hisil/hecfp61e2i` | LICENSE, ORIGIN.md |
 | [hecfp64e2bk](hecfp64e2bk/) | NOASSERTION | research | `algos/kex/hisil/hecfp64e2bk` | LICENSE, ORIGIN.md |
 | [hecfp64e2i](hecfp64e2i/) | NOASSERTION | research | `algos/kex/hisil/hecfp64e2i` | LICENSE, ORIGIN.md |
-| [hermes8-128](hermes8-128/) | NOASSERTION | unverified | `algos/stream/hermes8/hermes8-128` | LICENSE, ORIGIN.md |
-| [hermes8-80](hermes8-80/) | NOASSERTION | unverified | `algos/stream/hermes8/hermes8-80` | LICENSE, ORIGIN.md |
-| [hern128v1](hern128v1/) | NOASSERTION | unverified | `algos/aead/hern128/hern128v1` | LICENSE, ORIGIN.md |
-| [heron256v1](heron256v1/) | NOASSERTION | unverified | `algos/hash/heron256/heron256v1` | LICENSE, ORIGIN.md |
-| [hex](hex/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/hex` | SOURCE.md |
-| [hierocrypt-3](hierocrypt-3/) | NOASSERTION | unverified | `algos/block/hierocrypt/hierocrypt-3` | LICENSE, ORIGIN.md |
-| [hierocrypt-l1](hierocrypt-l1/) | NOASSERTION | unverified | `algos/block/hierocrypt/hierocrypt-l1` | LICENSE, ORIGIN.md |
-| [hight](hight/) | BSL-1.0 | unverified | `algos/block/hight/hight` | LICENSE, ORIGIN.md |
+| [hermes8-128](hermes8-128/) | NOASSERTION | broken | `algos/stream/hermes8/hermes8-128` | LICENSE, ORIGIN.md |
+| [hermes8-80](hermes8-80/) | NOASSERTION | broken | `algos/stream/hermes8/hermes8-80` | LICENSE, ORIGIN.md |
+| [hern128v1](hern128v1/) | NOASSERTION | research | `algos/aead/hern128/hern128v1` | LICENSE, ORIGIN.md |
+| [heron256v1](heron256v1/) | NOASSERTION | research | `algos/hash/heron256/heron256v1` | LICENSE, ORIGIN.md |
+| [hex](hex/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/hex` | SOURCE.md |
+| [hierocrypt-3](hierocrypt-3/) | NOASSERTION | research | `algos/block/hierocrypt/hierocrypt-3` | LICENSE, ORIGIN.md |
+| [hierocrypt-l1](hierocrypt-l1/) | NOASSERTION | research | `algos/block/hierocrypt/hierocrypt-l1` | LICENSE, ORIGIN.md |
+| [hight](hight/) | BSL-1.0 | standard | `algos/block/hight/hight` | LICENSE, ORIGIN.md |
 | [highwayhash-128](highwayhash-128/) | Apache-2.0 | research | `algos/mac/highwayhash/highwayhash-128` | LICENSE, ORIGIN.md |
 | [highwayhash-256](highwayhash-256/) | Apache-2.0 | research | `algos/mac/highwayhash/highwayhash-256` | LICENSE, ORIGIN.md |
 | [highwayhash-64](highwayhash-64/) | Apache-2.0 | research | `algos/mac/highwayhash/highwayhash-64` | LICENSE, ORIGIN.md |
-| [hila5](hila5/) | NOASSERTION | unverified | `algos/kem/hila5/hila5` | LICENSE, ORIGIN.md |
-| [hila5-r1](hila5-r1/) | NOASSERTION | unverified | `algos/kem/hila5-r1/hila5-r1` | LICENSE, ORIGIN.md |
-| [himq-3](himq-3/) | NOASSERTION | unverified | `algos/sign/himq-3/himq-3` | LICENSE, ORIGIN.md |
-| [himq-3f](himq-3f/) | NOASSERTION | unverified | `algos/sign/himq-3/himq-3f` | LICENSE, ORIGIN.md |
-| [hitag2](hitag2/) | NOASSERTION | unverified | `algos/stream/hitag2/hitag2` | LICENSE, ORIGIN.md |
-| [hk17-implementation-16bit](hk17-implementation-16bit/) | NOASSERTION | unverified | `algos/kem/hk17/hk17-implementation-16bit` | LICENSE, ORIGIN.md |
-| [hk17-implementation-8bit](hk17-implementation-8bit/) | NOASSERTION | unverified | `algos/kem/hk17/hk17-implementation-8bit` | LICENSE, ORIGIN.md |
+| [hila5](hila5/) | NOASSERTION | broken | `algos/kem/hila5/hila5` | LICENSE, ORIGIN.md |
+| [hila5-r1](hila5-r1/) | NOASSERTION | broken | `algos/kem/hila5-r1/hila5-r1` | LICENSE, ORIGIN.md |
+| [himq-3](himq-3/) | NOASSERTION | broken | `algos/sign/himq-3/himq-3` | LICENSE, ORIGIN.md |
+| [himq-3f](himq-3f/) | NOASSERTION | broken | `algos/sign/himq-3/himq-3f` | LICENSE, ORIGIN.md |
+| [hitag2](hitag2/) | NOASSERTION | broken | `algos/stream/hitag2/hitag2` | LICENSE, ORIGIN.md |
+| [hk17-implementation-16bit](hk17-implementation-16bit/) | NOASSERTION | broken | `algos/kem/hk17/hk17-implementation-16bit` | LICENSE, ORIGIN.md |
+| [hk17-implementation-8bit](hk17-implementation-8bit/) | NOASSERTION | broken | `algos/kem/hk17/hk17-implementation-8bit` | LICENSE, ORIGIN.md |
 | [hkdf](hkdf/) | MIT OR Apache-2.0 | standard | `algos/kdf/hkdf/hkdf` | SOURCE.md |
 | [hkdf-expand](hkdf-expand/) | MIT OR Apache-2.0 | standard | `algos/kdf/hkdf/hkdf-expand` | SOURCE.md |
-| [hkdf-expand-label](hkdf-expand-label/) | GPL-3.0-or-later | unverified | `algos/kdf/hkdf/hkdf-expand-label` | LICENSE, ORIGIN.md |
+| [hkdf-expand-label](hkdf-expand-label/) | GPL-3.0-or-later | candidate | `algos/kdf/hkdf/hkdf-expand-label` | LICENSE, ORIGIN.md |
 | [hkdf-extract](hkdf-extract/) | MIT OR Apache-2.0 | standard | `algos/kdf/hkdf/hkdf-extract` | SOURCE.md |
 | [hkdf-sha256](hkdf-sha256/) | MIT OR Apache-2.0 | standard | `algos/kdf/hkdf/hkdf-sha256` | SOURCE.md |
 | [hmac](hmac/) | MIT OR Apache-2.0 | standard | `algos/mac/hmac/hmac` | SOURCE.md |
-| [hmac-blake2b](hmac-blake2b/) | MIT OR Apache-2.0 | unverified | `algos/mac/hmac/hmac-blake2b` | SOURCE.md |
-| [hmac-blake2s](hmac-blake2s/) | MIT OR Apache-2.0 | unverified | `algos/mac/hmac/hmac-blake2s` | SOURCE.md |
+| [hmac-blake2b](hmac-blake2b/) | MIT OR Apache-2.0 | candidate | `algos/mac/hmac/hmac-blake2b` | SOURCE.md |
+| [hmac-blake2s](hmac-blake2s/) | MIT OR Apache-2.0 | candidate | `algos/mac/hmac/hmac-blake2s` | SOURCE.md |
 | [hmac-drbg-sha256](hmac-drbg-sha256/) | Apache-2.0 | standard | `algos/drbg/hmac/hmac-drbg-sha256` | SOURCE.md |
-| [hmac-gostr3411-2012-256](hmac-gostr3411-2012-256/) | MIT OR Apache-2.0 | unverified | `algos/mac/hmac/hmac-gostr3411-2012-256` | SOURCE.md |
-| [hmac-gostr3411-2012-512](hmac-gostr3411-2012-512/) | MIT OR Apache-2.0 | unverified | `algos/mac/hmac/hmac-gostr3411-2012-512` | SOURCE.md |
+| [hmac-gostr3411-2012-256](hmac-gostr3411-2012-256/) | MIT OR Apache-2.0 | candidate | `algos/mac/hmac/hmac-gostr3411-2012-256` | SOURCE.md |
+| [hmac-gostr3411-2012-512](hmac-gostr3411-2012-512/) | MIT OR Apache-2.0 | candidate | `algos/mac/hmac/hmac-gostr3411-2012-512` | SOURCE.md |
 | [hmac-md5](hmac-md5/) | MIT OR Apache-2.0 | legacy | `algos/mac/hmac/hmac-md5` | SOURCE.md |
 | [hmac-sha1](hmac-sha1/) | MIT OR Apache-2.0 | legacy | `algos/mac/hmac/hmac-sha1` | SOURCE.md |
 | [hmac-sha256](hmac-sha256/) | MIT OR Apache-2.0 | standard | `algos/mac/hmac/hmac-sha256` | SOURCE.md |
@@ -1185,517 +1185,517 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [hmac-sha3-384](hmac-sha3-384/) | MIT OR Apache-2.0 | safe | `algos/mac/hmac/hmac-sha3-384` | SOURCE.md |
 | [hmac-sha3-512](hmac-sha3-512/) | MIT OR Apache-2.0 | safe | `algos/mac/hmac/hmac-sha3-512` | SOURCE.md |
 | [hmac-sha512](hmac-sha512/) | MIT OR Apache-2.0 | safe | `algos/mac/hmac/hmac-sha512` | SOURCE.md |
-| [hmacsha512256](hmacsha512256/) | NOASSERTION | unverified | `algos/mac/hmacsha512256/hmacsha512256` | LICENSE, ORIGIN.md |
-| [hmqv-p256-sha256](hmqv-p256-sha256/) | BSL-1.0 | unverified | `algos/kex/hmqv/hmqv-p256-sha256` | LICENSE, ORIGIN.md |
-| [hpc](hpc/) | NOASSERTION | unverified | `algos/block/hpc/hpc` | LICENSE, ORIGIN.md |
-| [hpke-p256-sha256-aes128gcm](hpke-p256-sha256-aes128gcm/) | MIT/Apache-2.0 | unverified | `algos/pke/hpke/hpke-p256-sha256-aes128gcm` | SOURCE.md |
-| [hpke-p256-sha256-chacha20poly1305](hpke-p256-sha256-chacha20poly1305/) | MIT/Apache-2.0 | unverified | `algos/pke/hpke/hpke-p256-sha256-chacha20poly1305` | SOURCE.md |
-| [hpke-p384-sha384-aes256gcm](hpke-p384-sha384-aes256gcm/) | MIT/Apache-2.0 | unverified | `algos/pke/hpke/hpke-p384-sha384-aes256gcm` | SOURCE.md |
-| [hpke-p521-sha512-aes256gcm](hpke-p521-sha512-aes256gcm/) | MIT/Apache-2.0 | unverified | `algos/pke/hpke/hpke-p521-sha512-aes256gcm` | SOURCE.md |
-| [hpke-x25519-sha256-aes128gcm](hpke-x25519-sha256-aes128gcm/) | MIT/Apache-2.0 | unverified | `algos/pke/hpke/hpke-x25519-sha256-aes128gcm` | SOURCE.md |
-| [hpke-x25519-sha256-aes256gcm](hpke-x25519-sha256-aes256gcm/) | MIT/Apache-2.0 | unverified | `algos/pke/hpke/hpke-x25519-sha256-aes256gcm` | SOURCE.md |
-| [hpke-x25519-sha256-chacha20poly1305](hpke-x25519-sha256-chacha20poly1305/) | MIT/Apache-2.0 | unverified | `algos/pke/hpke/hpke-x25519-sha256-chacha20poly1305` | SOURCE.md |
-| [hqc-128](hqc-128/) | LicenseRef-Public-Domain | unverified | `algos/kem/hqc/hqc-128` | LICENSE, ORIGIN.md |
-| [hqc-128-oqs](hqc-128-oqs/) | LicenseRef-Public-Domain | unverified | `algos/kem/hqc-oqs/hqc-128-oqs` | LICENSE, ORIGIN.md |
-| [hqc-128-r3](hqc-128-r3/) | NOASSERTION | unverified | `algos/kem/hqc/hqc-128-r3` | LICENSE, ORIGIN.md |
-| [hqc-128-v5](hqc-128-v5/) | LicenseRef-Public-Domain | unverified | `algos/kem/hqc/hqc-128-v5` | LICENSE, ORIGIN.md |
-| [hqc-192](hqc-192/) | LicenseRef-Public-Domain | unverified | `algos/kem/hqc/hqc-192` | LICENSE, ORIGIN.md |
-| [hqc-192-oqs](hqc-192-oqs/) | LicenseRef-Public-Domain | unverified | `algos/kem/hqc-oqs/hqc-192-oqs` | LICENSE, ORIGIN.md |
-| [hqc-192-r3](hqc-192-r3/) | NOASSERTION | unverified | `algos/kem/hqc/hqc-192-r3` | LICENSE, ORIGIN.md |
-| [hqc-192-v5](hqc-192-v5/) | LicenseRef-Public-Domain | unverified | `algos/kem/hqc/hqc-192-v5` | LICENSE, ORIGIN.md |
-| [hqc-256](hqc-256/) | LicenseRef-Public-Domain | unverified | `algos/kem/hqc/hqc-256` | LICENSE, ORIGIN.md |
-| [hqc-256-oqs](hqc-256-oqs/) | LicenseRef-Public-Domain | unverified | `algos/kem/hqc-oqs/hqc-256-oqs` | LICENSE, ORIGIN.md |
-| [hqc-256-r3](hqc-256-r3/) | NOASSERTION | unverified | `algos/kem/hqc/hqc-256-r3` | LICENSE, ORIGIN.md |
-| [hqc-256-v5](hqc-256-v5/) | LicenseRef-Public-Domain | unverified | `algos/kem/hqc/hqc-256-v5` | LICENSE, ORIGIN.md |
-| [hqc-rmrs-128](hqc-rmrs-128/) | NOASSERTION | unverified | `algos/kem/hqc/hqc-rmrs-128` | LICENSE, ORIGIN.md |
-| [hqc-rmrs-192](hqc-rmrs-192/) | NOASSERTION | unverified | `algos/kem/hqc/hqc-rmrs-192` | LICENSE, ORIGIN.md |
-| [hqc-rmrs-256](hqc-rmrs-256/) | NOASSERTION | unverified | `algos/kem/hqc/hqc-rmrs-256` | LICENSE, ORIGIN.md |
-| [hqc1281](hqc1281/) | NOASSERTION | unverified | `algos/kem/hqc/hqc1281` | LICENSE, ORIGIN.md |
-| [hqc1921](hqc1921/) | NOASSERTION | unverified | `algos/kem/hqc/hqc1921` | LICENSE, ORIGIN.md |
-| [hqc1922](hqc1922/) | NOASSERTION | unverified | `algos/kem/hqc/hqc1922` | LICENSE, ORIGIN.md |
-| [hqc2561](hqc2561/) | NOASSERTION | unverified | `algos/kem/hqc/hqc2561` | LICENSE, ORIGIN.md |
-| [hqc2562](hqc2562/) | NOASSERTION | unverified | `algos/kem/hqc/hqc2562` | LICENSE, ORIGIN.md |
-| [hqc2563](hqc2563/) | NOASSERTION | unverified | `algos/kem/hqc/hqc2563` | LICENSE, ORIGIN.md |
-| [hs1-siv](hs1-siv/) | CC0-1.0 | unverified | `algos/aead/hs1-siv/hs1-siv` | LICENSE, ORIGIN.md |
-| [hs1sivhiv1](hs1sivhiv1/) | NOASSERTION | unverified | `algos/aead/hs1sivhiv1/hs1sivhiv1` | LICENSE, ORIGIN.md |
-| [hs1sivhiv2](hs1sivhiv2/) | NOASSERTION | unverified | `algos/aead/hs1sivhi/hs1sivhiv2` | LICENSE, ORIGIN.md |
-| [hs1sivlov1](hs1sivlov1/) | NOASSERTION | unverified | `algos/aead/hs1sivlov1/hs1sivlov1` | LICENSE, ORIGIN.md |
-| [hs1sivlov2](hs1sivlov2/) | NOASSERTION | unverified | `algos/aead/hs1sivlo/hs1sivlov2` | LICENSE, ORIGIN.md |
-| [hs1sivv2](hs1sivv2/) | NOASSERTION | unverified | `algos/aead/hs1sivv2/hs1sivv2` | LICENSE, ORIGIN.md |
+| [hmacsha512256](hmacsha512256/) | NOASSERTION | research | `algos/mac/hmacsha512256/hmacsha512256` | LICENSE, ORIGIN.md |
+| [hmqv-p256-sha256](hmqv-p256-sha256/) | BSL-1.0 | research | `algos/kex/hmqv/hmqv-p256-sha256` | LICENSE, ORIGIN.md |
+| [hpc](hpc/) | NOASSERTION | research | `algos/block/hpc/hpc` | LICENSE, ORIGIN.md |
+| [hpke-p256-sha256-aes128gcm](hpke-p256-sha256-aes128gcm/) | MIT/Apache-2.0 | candidate | `algos/pke/hpke/hpke-p256-sha256-aes128gcm` | SOURCE.md |
+| [hpke-p256-sha256-chacha20poly1305](hpke-p256-sha256-chacha20poly1305/) | MIT/Apache-2.0 | candidate | `algos/pke/hpke/hpke-p256-sha256-chacha20poly1305` | SOURCE.md |
+| [hpke-p384-sha384-aes256gcm](hpke-p384-sha384-aes256gcm/) | MIT/Apache-2.0 | candidate | `algos/pke/hpke/hpke-p384-sha384-aes256gcm` | SOURCE.md |
+| [hpke-p521-sha512-aes256gcm](hpke-p521-sha512-aes256gcm/) | MIT/Apache-2.0 | candidate | `algos/pke/hpke/hpke-p521-sha512-aes256gcm` | SOURCE.md |
+| [hpke-x25519-sha256-aes128gcm](hpke-x25519-sha256-aes128gcm/) | MIT/Apache-2.0 | candidate | `algos/pke/hpke/hpke-x25519-sha256-aes128gcm` | SOURCE.md |
+| [hpke-x25519-sha256-aes256gcm](hpke-x25519-sha256-aes256gcm/) | MIT/Apache-2.0 | candidate | `algos/pke/hpke/hpke-x25519-sha256-aes256gcm` | SOURCE.md |
+| [hpke-x25519-sha256-chacha20poly1305](hpke-x25519-sha256-chacha20poly1305/) | MIT/Apache-2.0 | candidate | `algos/pke/hpke/hpke-x25519-sha256-chacha20poly1305` | SOURCE.md |
+| [hqc-128](hqc-128/) | LicenseRef-Public-Domain | research | `algos/kem/hqc/hqc-128` | LICENSE, ORIGIN.md |
+| [hqc-128-oqs](hqc-128-oqs/) | LicenseRef-Public-Domain | research | `algos/kem/hqc-oqs/hqc-128-oqs` | LICENSE, ORIGIN.md |
+| [hqc-128-r3](hqc-128-r3/) | NOASSERTION | research | `algos/kem/hqc/hqc-128-r3` | LICENSE, ORIGIN.md |
+| [hqc-128-v5](hqc-128-v5/) | LicenseRef-Public-Domain | research | `algos/kem/hqc/hqc-128-v5` | LICENSE, ORIGIN.md |
+| [hqc-192](hqc-192/) | LicenseRef-Public-Domain | research | `algos/kem/hqc/hqc-192` | LICENSE, ORIGIN.md |
+| [hqc-192-oqs](hqc-192-oqs/) | LicenseRef-Public-Domain | research | `algos/kem/hqc-oqs/hqc-192-oqs` | LICENSE, ORIGIN.md |
+| [hqc-192-r3](hqc-192-r3/) | NOASSERTION | research | `algos/kem/hqc/hqc-192-r3` | LICENSE, ORIGIN.md |
+| [hqc-192-v5](hqc-192-v5/) | LicenseRef-Public-Domain | research | `algos/kem/hqc/hqc-192-v5` | LICENSE, ORIGIN.md |
+| [hqc-256](hqc-256/) | LicenseRef-Public-Domain | research | `algos/kem/hqc/hqc-256` | LICENSE, ORIGIN.md |
+| [hqc-256-oqs](hqc-256-oqs/) | LicenseRef-Public-Domain | research | `algos/kem/hqc-oqs/hqc-256-oqs` | LICENSE, ORIGIN.md |
+| [hqc-256-r3](hqc-256-r3/) | NOASSERTION | research | `algos/kem/hqc/hqc-256-r3` | LICENSE, ORIGIN.md |
+| [hqc-256-v5](hqc-256-v5/) | LicenseRef-Public-Domain | research | `algos/kem/hqc/hqc-256-v5` | LICENSE, ORIGIN.md |
+| [hqc-rmrs-128](hqc-rmrs-128/) | NOASSERTION | research | `algos/kem/hqc/hqc-rmrs-128` | LICENSE, ORIGIN.md |
+| [hqc-rmrs-192](hqc-rmrs-192/) | NOASSERTION | research | `algos/kem/hqc/hqc-rmrs-192` | LICENSE, ORIGIN.md |
+| [hqc-rmrs-256](hqc-rmrs-256/) | NOASSERTION | research | `algos/kem/hqc/hqc-rmrs-256` | LICENSE, ORIGIN.md |
+| [hqc1281](hqc1281/) | NOASSERTION | research | `algos/kem/hqc/hqc1281` | LICENSE, ORIGIN.md |
+| [hqc1921](hqc1921/) | NOASSERTION | research | `algos/kem/hqc/hqc1921` | LICENSE, ORIGIN.md |
+| [hqc1922](hqc1922/) | NOASSERTION | research | `algos/kem/hqc/hqc1922` | LICENSE, ORIGIN.md |
+| [hqc2561](hqc2561/) | NOASSERTION | research | `algos/kem/hqc/hqc2561` | LICENSE, ORIGIN.md |
+| [hqc2562](hqc2562/) | NOASSERTION | research | `algos/kem/hqc/hqc2562` | LICENSE, ORIGIN.md |
+| [hqc2563](hqc2563/) | NOASSERTION | research | `algos/kem/hqc/hqc2563` | LICENSE, ORIGIN.md |
+| [hs1-siv](hs1-siv/) | CC0-1.0 | research | `algos/aead/hs1-siv/hs1-siv` | LICENSE, ORIGIN.md |
+| [hs1sivhiv1](hs1sivhiv1/) | NOASSERTION | research | `algos/aead/hs1sivhiv1/hs1sivhiv1` | LICENSE, ORIGIN.md |
+| [hs1sivhiv2](hs1sivhiv2/) | NOASSERTION | research | `algos/aead/hs1sivhi/hs1sivhiv2` | LICENSE, ORIGIN.md |
+| [hs1sivlov1](hs1sivlov1/) | NOASSERTION | research | `algos/aead/hs1sivlov1/hs1sivlov1` | LICENSE, ORIGIN.md |
+| [hs1sivlov2](hs1sivlov2/) | NOASSERTION | research | `algos/aead/hs1sivlo/hs1sivlov2` | LICENSE, ORIGIN.md |
+| [hs1sivv2](hs1sivv2/) | NOASSERTION | research | `algos/aead/hs1sivv2/hs1sivv2` | LICENSE, ORIGIN.md |
 | [hsalsa20](hsalsa20/) | MIT OR Apache-2.0 | research | `algos/stream/misc/hsalsa20` | SOURCE.md |
-| [hss-sha256-h10-h10-w4](hss-sha256-h10-h10-w4/) | Apache-2.0 | unverified | `algos/sign/hss/hss-sha256-h10-h10-w4` | SOURCE.md |
-| [hss-sha256-h15-h15-w8](hss-sha256-h15-h15-w8/) | Apache-2.0 | unverified | `algos/sign/hss/hss-sha256-h15-h15-w8` | SOURCE.md |
-| [hss-sha256-h5-h5-w4](hss-sha256-h5-h5-w4/) | Apache-2.0 | unverified | `algos/sign/hss/hss-sha256-h5-h5-w4` | SOURCE.md |
-| [hufu](hufu/) | MIT | unverified | `algos/sign/hufu/hufu` | LICENSE, ORIGIN.md |
-| [hyena-v1](hyena-v1/) | MIT | unverified | `algos/aead/hyena/hyena-v1` | LICENSE, ORIGIN.md |
-| [hyena-v2](hyena-v2/) | MIT | unverified | `algos/aead/hyena/hyena-v2` | LICENSE, ORIGIN.md |
-| [ice](ice/) | LicenseRef-Public-Domain | unverified | `algos/block/ice/ice` | LICENSE, ORIGIN.md |
-| [ice-2](ice-2/) | LicenseRef-Public-Domain | unverified | `algos/block/ice/ice-2` | LICENSE, ORIGIN.md |
-| [icepole128av1](icepole128av1/) | NOASSERTION | unverified | `algos/aead/icepole128av1/icepole128av1` | LICENSE, ORIGIN.md |
-| [icepole128av2](icepole128av2/) | NOASSERTION | unverified | `algos/aead/icepole128av2/icepole128av2` | LICENSE, ORIGIN.md |
-| [icepole128v1](icepole128v1/) | NOASSERTION | unverified | `algos/aead/icepole/icepole128v1` | LICENSE, ORIGIN.md |
-| [icepole128v2](icepole128v2/) | NOASSERTION | unverified | `algos/aead/icepole/icepole128v2` | LICENSE, ORIGIN.md |
-| [icepole256av1](icepole256av1/) | NOASSERTION | unverified | `algos/aead/icepole256av1/icepole256av1` | LICENSE, ORIGIN.md |
-| [icepole256av2](icepole256av2/) | NOASSERTION | unverified | `algos/aead/icepole256av2/icepole256av2` | LICENSE, ORIGIN.md |
+| [hss-sha256-h10-h10-w4](hss-sha256-h10-h10-w4/) | Apache-2.0 | candidate | `algos/sign/hss/hss-sha256-h10-h10-w4` | SOURCE.md |
+| [hss-sha256-h15-h15-w8](hss-sha256-h15-h15-w8/) | Apache-2.0 | candidate | `algos/sign/hss/hss-sha256-h15-h15-w8` | SOURCE.md |
+| [hss-sha256-h5-h5-w4](hss-sha256-h5-h5-w4/) | Apache-2.0 | candidate | `algos/sign/hss/hss-sha256-h5-h5-w4` | SOURCE.md |
+| [hufu](hufu/) | MIT | research | `algos/sign/hufu/hufu` | LICENSE, ORIGIN.md |
+| [hyena-v1](hyena-v1/) | MIT | research | `algos/aead/hyena/hyena-v1` | LICENSE, ORIGIN.md |
+| [hyena-v2](hyena-v2/) | MIT | research | `algos/aead/hyena/hyena-v2` | LICENSE, ORIGIN.md |
+| [ice](ice/) | LicenseRef-Public-Domain | research | `algos/block/ice/ice` | LICENSE, ORIGIN.md |
+| [ice-2](ice-2/) | LicenseRef-Public-Domain | research | `algos/block/ice/ice-2` | LICENSE, ORIGIN.md |
+| [icepole128av1](icepole128av1/) | NOASSERTION | research | `algos/aead/icepole128av1/icepole128av1` | LICENSE, ORIGIN.md |
+| [icepole128av2](icepole128av2/) | NOASSERTION | research | `algos/aead/icepole128av2/icepole128av2` | LICENSE, ORIGIN.md |
+| [icepole128v1](icepole128v1/) | NOASSERTION | research | `algos/aead/icepole/icepole128v1` | LICENSE, ORIGIN.md |
+| [icepole128v2](icepole128v2/) | NOASSERTION | research | `algos/aead/icepole/icepole128v2` | LICENSE, ORIGIN.md |
+| [icepole256av1](icepole256av1/) | NOASSERTION | research | `algos/aead/icepole256av1/icepole256av1` | LICENSE, ORIGIN.md |
+| [icepole256av2](icepole256av2/) | NOASSERTION | research | `algos/aead/icepole256av2/icepole256av2` | LICENSE, ORIGIN.md |
 | [idea](idea/) | MIT OR Apache-2.0 | legacy | `algos/block/idea/idea` | SOURCE.md |
-| [idea-nxt-128](idea-nxt-128/) | BSD-3-Clause | unverified | `algos/block/idea-nxt/idea-nxt-128` | LICENSE, ORIGIN.md |
-| [idea-nxt-64](idea-nxt-64/) | BSD-3-Clause | unverified | `algos/block/idea-nxt/idea-nxt-64` | LICENSE, ORIGIN.md |
-| [ifeed](ifeed/) | NOASSERTION | unverified | `algos/aead/ifeed/ifeed` | LICENSE, ORIGIN.md |
-| [ifeedaes128n104v1](ifeedaes128n104v1/) | NOASSERTION | unverified | `algos/aead/ifeedaes128n104v1/ifeedaes128n104v1` | LICENSE, ORIGIN.md |
-| [ifeedaes128n96v1](ifeedaes128n96v1/) | NOASSERTION | unverified | `algos/aead/ifeedaes128n96/ifeedaes128n96v1` | LICENSE, ORIGIN.md |
-| [ingage1k128n096c224r008](ingage1k128n096c224r008/) | NOASSERTION | unverified | `algos/aead/ingage1k128n096c224r008/ingage1k128n096c224r008` | LICENSE, ORIGIN.md |
-| [ingage1k128n096c224r016](ingage1k128n096c224r016/) | NOASSERTION | unverified | `algos/aead/ingage1k128n096c224r016/ingage1k128n096c224r016` | LICENSE, ORIGIN.md |
-| [ingage1k128n096c224r032](ingage1k128n096c224r032/) | NOASSERTION | unverified | `algos/aead/ingage1k128n096c224r032/ingage1k128n096c224r032` | LICENSE, ORIGIN.md |
-| [ingage1k128n128c256r064](ingage1k128n128c256r064/) | NOASSERTION | unverified | `algos/aead/ingage1k128n128c256r064/ingage1k128n128c256r064` | LICENSE, ORIGIN.md |
-| [ingage1k256n096c448r064](ingage1k256n096c448r064/) | NOASSERTION | unverified | `algos/aead/ingage1k256n096c448r064/ingage1k256n096c448r064` | LICENSE, ORIGIN.md |
-| [ingage1k256n128c448r064](ingage1k256n128c448r064/) | NOASSERTION | unverified | `algos/aead/ingage1k256n128c448r064/ingage1k256n128c448r064` | LICENSE, ORIGIN.md |
-| [internet-checksum](internet-checksum/) | BSD-3-Clause | unverified | `algos/checksum/internet-checksum/internet-checksum` | SOURCE.md |
-| [isaac](isaac/) | MIT OR Apache-2.0 | unverified | `algos/prng/isaac/isaac` | SOURCE.md |
-| [isaac64](isaac64/) | MIT OR Apache-2.0 | unverified | `algos/prng/isaac/isaac64` | SOURCE.md |
+| [idea-nxt-128](idea-nxt-128/) | BSD-3-Clause | research | `algos/block/idea-nxt/idea-nxt-128` | LICENSE, ORIGIN.md |
+| [idea-nxt-64](idea-nxt-64/) | BSD-3-Clause | research | `algos/block/idea-nxt/idea-nxt-64` | LICENSE, ORIGIN.md |
+| [ifeed](ifeed/) | NOASSERTION | research | `algos/aead/ifeed/ifeed` | LICENSE, ORIGIN.md |
+| [ifeedaes128n104v1](ifeedaes128n104v1/) | NOASSERTION | research | `algos/aead/ifeedaes128n104v1/ifeedaes128n104v1` | LICENSE, ORIGIN.md |
+| [ifeedaes128n96v1](ifeedaes128n96v1/) | NOASSERTION | research | `algos/aead/ifeedaes128n96/ifeedaes128n96v1` | LICENSE, ORIGIN.md |
+| [ingage1k128n096c224r008](ingage1k128n096c224r008/) | NOASSERTION | research | `algos/aead/ingage1k128n096c224r008/ingage1k128n096c224r008` | LICENSE, ORIGIN.md |
+| [ingage1k128n096c224r016](ingage1k128n096c224r016/) | NOASSERTION | research | `algos/aead/ingage1k128n096c224r016/ingage1k128n096c224r016` | LICENSE, ORIGIN.md |
+| [ingage1k128n096c224r032](ingage1k128n096c224r032/) | NOASSERTION | research | `algos/aead/ingage1k128n096c224r032/ingage1k128n096c224r032` | LICENSE, ORIGIN.md |
+| [ingage1k128n128c256r064](ingage1k128n128c256r064/) | NOASSERTION | research | `algos/aead/ingage1k128n128c256r064/ingage1k128n128c256r064` | LICENSE, ORIGIN.md |
+| [ingage1k256n096c448r064](ingage1k256n096c448r064/) | NOASSERTION | research | `algos/aead/ingage1k256n096c448r064/ingage1k256n096c448r064` | LICENSE, ORIGIN.md |
+| [ingage1k256n128c448r064](ingage1k256n128c448r064/) | NOASSERTION | research | `algos/aead/ingage1k256n128c448r064/ingage1k256n128c448r064` | LICENSE, ORIGIN.md |
+| [internet-checksum](internet-checksum/) | BSD-3-Clause | candidate | `algos/checksum/internet-checksum/internet-checksum` | SOURCE.md |
+| [isaac](isaac/) | MIT OR Apache-2.0 | research | `algos/prng/isaac/isaac` | SOURCE.md |
+| [isaac64](isaac64/) | MIT OR Apache-2.0 | research | `algos/prng/isaac/isaac64` | SOURCE.md |
 | [isap-a-128a](isap-a-128a/) | MIT | research | `algos/aead/isap/isap-a-128a` | COPYING |
 | [isap-k-128a](isap-k-128a/) | MIT | research | `algos/aead/isap/isap-k-128a` | COPYING |
-| [isapa128av20](isapa128av20/) | CC0-1.0 | unverified | `algos/aead/isap/isapa128av20` | LICENSE, ORIGIN.md |
-| [isapa128av20-lwc3](isapa128av20-lwc3/) | NOASSERTION | unverified | `algos/aead/isap/isapa128av20-lwc3` | LICENSE, ORIGIN.md |
-| [isapa128v20](isapa128v20/) | NOASSERTION | unverified | `algos/aead/isapa128/isapa128v20` | LICENSE, ORIGIN.md |
-| [isapk128av20](isapk128av20/) | CC0-1.0 | unverified | `algos/aead/isap/isapk128av20` | LICENSE, ORIGIN.md |
-| [isapk128av20-lwc3](isapk128av20-lwc3/) | NOASSERTION | unverified | `algos/aead/isap/isapk128av20-lwc3` | LICENSE, ORIGIN.md |
-| [isapk128v20](isapk128v20/) | NOASSERTION | unverified | `algos/aead/isapk128/isapk128v20` | LICENSE, ORIGIN.md |
-| [isapxv20](isapxv20/) | NOASSERTION | unverified | `algos/aead/isapxv20/isapxv20` | LICENSE, ORIGIN.md |
-| [iscream](iscream/) | CC0-1.0 | unverified | `algos/aead/iscream/iscream` | LICENSE, ORIGIN.md |
-| [iscream12v2](iscream12v2/) | NOASSERTION | unverified | `algos/aead/iscream12/iscream12v2` | LICENSE, ORIGIN.md |
-| [iscream14](iscream14/) | CC0-1.0 | unverified | `algos/aead/iscream/iscream14` | LICENSE, ORIGIN.md |
-| [iscream14v1](iscream14v1/) | NOASSERTION | unverified | `algos/aead/iscream14v1/iscream14v1` | LICENSE, ORIGIN.md |
-| [iscream14v2](iscream14v2/) | NOASSERTION | unverified | `algos/aead/iscream14v2/iscream14v2` | LICENSE, ORIGIN.md |
+| [isapa128av20](isapa128av20/) | CC0-1.0 | research | `algos/aead/isap/isapa128av20` | LICENSE, ORIGIN.md |
+| [isapa128av20-lwc3](isapa128av20-lwc3/) | NOASSERTION | research | `algos/aead/isap/isapa128av20-lwc3` | LICENSE, ORIGIN.md |
+| [isapa128v20](isapa128v20/) | NOASSERTION | research | `algos/aead/isapa128/isapa128v20` | LICENSE, ORIGIN.md |
+| [isapk128av20](isapk128av20/) | CC0-1.0 | research | `algos/aead/isap/isapk128av20` | LICENSE, ORIGIN.md |
+| [isapk128av20-lwc3](isapk128av20-lwc3/) | NOASSERTION | research | `algos/aead/isap/isapk128av20-lwc3` | LICENSE, ORIGIN.md |
+| [isapk128v20](isapk128v20/) | NOASSERTION | research | `algos/aead/isapk128/isapk128v20` | LICENSE, ORIGIN.md |
+| [isapxv20](isapxv20/) | NOASSERTION | research | `algos/aead/isapxv20/isapxv20` | LICENSE, ORIGIN.md |
+| [iscream](iscream/) | CC0-1.0 | research | `algos/aead/iscream/iscream` | LICENSE, ORIGIN.md |
+| [iscream12v2](iscream12v2/) | NOASSERTION | research | `algos/aead/iscream12/iscream12v2` | LICENSE, ORIGIN.md |
+| [iscream14](iscream14/) | CC0-1.0 | research | `algos/aead/iscream/iscream14` | LICENSE, ORIGIN.md |
+| [iscream14v1](iscream14v1/) | NOASSERTION | research | `algos/aead/iscream14v1/iscream14v1` | LICENSE, ORIGIN.md |
+| [iscream14v2](iscream14v2/) | NOASSERTION | research | `algos/aead/iscream14v2/iscream14v2` | LICENSE, ORIGIN.md |
 | [jacfp127i](jacfp127i/) | NOASSERTION | research | `algos/kex/hisil/jacfp127i` | LICENSE, ORIGIN.md |
 | [jacfp128bk](jacfp128bk/) | NOASSERTION | research | `algos/kex/hisil/jacfp128bk` | LICENSE, ORIGIN.md |
-| [jambu](jambu/) | NOASSERTION | unverified | `algos/aead/jambu/jambu` | LICENSE, ORIGIN.md |
-| [jambuaes128v2](jambuaes128v2/) | NOASSERTION | unverified | `algos/aead/jambuaes128/jambuaes128v2` | LICENSE, ORIGIN.md |
-| [jambusimon128v2](jambusimon128v2/) | NOASSERTION | unverified | `algos/aead/jambusimon128/jambusimon128v2` | LICENSE, ORIGIN.md |
-| [jambusimon64v2](jambusimon64v2/) | NOASSERTION | unverified | `algos/aead/jambusimon64/jambusimon64v2` | LICENSE, ORIGIN.md |
-| [jambusimon96v2](jambusimon96v2/) | NOASSERTION | unverified | `algos/aead/jambusimon96/jambusimon96v2` | LICENSE, ORIGIN.md |
-| [jenkins-lookup3](jenkins-lookup3/) | LicenseRef-Public-Domain | unverified | `algos/checksum/jenkins/jenkins-lookup3` | LICENSE, ORIGIN.md |
+| [jambu](jambu/) | NOASSERTION | research | `algos/aead/jambu/jambu` | LICENSE, ORIGIN.md |
+| [jambuaes128v2](jambuaes128v2/) | NOASSERTION | research | `algos/aead/jambuaes128/jambuaes128v2` | LICENSE, ORIGIN.md |
+| [jambusimon128v2](jambusimon128v2/) | NOASSERTION | research | `algos/aead/jambusimon128/jambusimon128v2` | LICENSE, ORIGIN.md |
+| [jambusimon64v2](jambusimon64v2/) | NOASSERTION | research | `algos/aead/jambusimon64/jambusimon64v2` | LICENSE, ORIGIN.md |
+| [jambusimon96v2](jambusimon96v2/) | NOASSERTION | research | `algos/aead/jambusimon96/jambusimon96v2` | LICENSE, ORIGIN.md |
+| [jenkins-lookup3](jenkins-lookup3/) | LicenseRef-Public-Domain | candidate | `algos/checksum/jenkins/jenkins-lookup3` | LICENSE, ORIGIN.md |
 | [jh](jh/) | MIT OR Apache-2.0 | legacy | `algos/hash/jh/jh` | SOURCE.md |
-| [jh-224-sha3r1](jh-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/jh-sha3r1/jh-224-sha3r1` | LICENSE, ORIGIN.md |
-| [jh-224-sha3r3](jh-224-sha3r3/) | NOASSERTION | unverified | `algos/hash/jh-sha3r3/jh-224-sha3r3` | LICENSE, ORIGIN.md |
-| [jh-256-sha3r1](jh-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/jh-sha3r1/jh-256-sha3r1` | LICENSE, ORIGIN.md |
-| [jh-256-sha3r3](jh-256-sha3r3/) | NOASSERTION | unverified | `algos/hash/jh-sha3r3/jh-256-sha3r3` | LICENSE, ORIGIN.md |
-| [jh-384-sha3r1](jh-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/jh-sha3r1/jh-384-sha3r1` | LICENSE, ORIGIN.md |
-| [jh-384-sha3r3](jh-384-sha3r3/) | NOASSERTION | unverified | `algos/hash/jh-sha3r3/jh-384-sha3r3` | LICENSE, ORIGIN.md |
-| [jh-512-sha3r1](jh-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/jh-sha3r1/jh-512-sha3r1` | LICENSE, ORIGIN.md |
-| [jh-512-sha3r3](jh-512-sha3r3/) | NOASSERTION | unverified | `algos/hash/jh-sha3r3/jh-512-sha3r3` | LICENSE, ORIGIN.md |
-| [jh224](jh224/) | NOASSERTION | unverified | `algos/hash/jh224/jh224` | LICENSE, ORIGIN.md |
-| [jh256](jh256/) | NOASSERTION | unverified | `algos/hash/jh256/jh256` | LICENSE, ORIGIN.md |
-| [jh384](jh384/) | NOASSERTION | unverified | `algos/hash/jh384/jh384` | LICENSE, ORIGIN.md |
-| [jh512](jh512/) | NOASSERTION | unverified | `algos/hash/jh512/jh512` | LICENSE, ORIGIN.md |
-| [joltik](joltik/) | LicenseRef-GPL-unspecified | unverified | `algos/aead/joltik/joltik` | LICENSE, ORIGIN.md |
-| [joltikeq12864v1](joltikeq12864v1/) | NOASSERTION | unverified | `algos/aead/joltikeq12864v1/joltikeq12864v1` | LICENSE, ORIGIN.md |
-| [joltikeq12864v13](joltikeq12864v13/) | NOASSERTION | unverified | `algos/aead/joltikeq12864/joltikeq12864v13` | LICENSE, ORIGIN.md |
-| [joltikeq6464v13](joltikeq6464v13/) | NOASSERTION | unverified | `algos/aead/joltikeq6464/joltikeq6464v13` | LICENSE, ORIGIN.md |
-| [joltikeq80112v13](joltikeq80112v13/) | NOASSERTION | unverified | `algos/aead/joltikeq80112/joltikeq80112v13` | LICENSE, ORIGIN.md |
-| [joltikeq8048v1](joltikeq8048v1/) | NOASSERTION | unverified | `algos/aead/joltikeq8048/joltikeq8048v1` | LICENSE, ORIGIN.md |
-| [joltikeq9696v1](joltikeq9696v1/) | NOASSERTION | unverified | `algos/aead/joltikeq9696v1/joltikeq9696v1` | LICENSE, ORIGIN.md |
-| [joltikeq9696v13](joltikeq9696v13/) | NOASSERTION | unverified | `algos/aead/joltikeq9696/joltikeq9696v13` | LICENSE, ORIGIN.md |
-| [joltikneq12864v1](joltikneq12864v1/) | NOASSERTION | unverified | `algos/aead/joltikneq12864v1/joltikneq12864v1` | LICENSE, ORIGIN.md |
-| [joltikneq12864v13](joltikneq12864v13/) | NOASSERTION | unverified | `algos/aead/joltikneq12864/joltikneq12864v13` | LICENSE, ORIGIN.md |
-| [joltikneq6464v1](joltikneq6464v1/) | NOASSERTION | unverified | `algos/aead/joltikneq6464v1/joltikneq6464v1` | LICENSE, ORIGIN.md |
-| [joltikneq6464v13](joltikneq6464v13/) | NOASSERTION | unverified | `algos/aead/joltikneq6464/joltikneq6464v13` | LICENSE, ORIGIN.md |
-| [joltikneq80112v13](joltikneq80112v13/) | NOASSERTION | unverified | `algos/aead/joltikneq80112/joltikneq80112v13` | LICENSE, ORIGIN.md |
-| [joltikneq8048v1](joltikneq8048v1/) | NOASSERTION | unverified | `algos/aead/joltikneq8048/joltikneq8048v1` | LICENSE, ORIGIN.md |
-| [joltikneq9696v1](joltikneq9696v1/) | NOASSERTION | unverified | `algos/aead/joltikneq9696v1/joltikneq9696v1` | LICENSE, ORIGIN.md |
-| [joltikneq9696v13](joltikneq9696v13/) | NOASSERTION | unverified | `algos/aead/joltikneq9696/joltikneq9696v13` | LICENSE, ORIGIN.md |
-| [julius](julius/) | NOASSERTION | unverified | `algos/aead/julius/julius` | LICENSE, ORIGIN.md |
-| [juliusv1draft](juliusv1draft/) | NOASSERTION | unverified | `algos/aead/juliusv1draft/juliusv1draft` | LICENSE, ORIGIN.md |
-| [k277mon](k277mon/) | NOASSERTION | unverified | `algos/kex/k277mon/k277mon` | LICENSE, ORIGIN.md |
-| [k277taa](k277taa/) | NOASSERTION | unverified | `algos/kex/k277taa/k277taa` | LICENSE, ORIGIN.md |
-| [k298](k298/) | NOASSERTION | unverified | `algos/kex/k298/k298` | LICENSE, ORIGIN.md |
-| [kalyna](kalyna/) | BSD-3-Clause | unverified | `algos/block/kalyna/kalyna` | LICENSE |
-| [kalyna-128-256](kalyna-128-256/) | BSD-3-Clause | unverified | `algos/block/kalyna/kalyna-128-256` | LICENSE |
-| [kalyna-256-256](kalyna-256-256/) | BSD-3-Clause | unverified | `algos/block/kalyna/kalyna-256-256` | LICENSE |
-| [kalyna-256-512](kalyna-256-512/) | BSD-3-Clause | unverified | `algos/block/kalyna/kalyna-256-512` | LICENSE |
-| [kalyna-512-512](kalyna-512-512/) | BSD-3-Clause | unverified | `algos/block/kalyna/kalyna-512-512` | LICENSE |
+| [jh-224-sha3r1](jh-224-sha3r1/) | NOASSERTION | research | `algos/hash/jh-sha3r1/jh-224-sha3r1` | LICENSE, ORIGIN.md |
+| [jh-224-sha3r3](jh-224-sha3r3/) | NOASSERTION | research | `algos/hash/jh-sha3r3/jh-224-sha3r3` | LICENSE, ORIGIN.md |
+| [jh-256-sha3r1](jh-256-sha3r1/) | NOASSERTION | research | `algos/hash/jh-sha3r1/jh-256-sha3r1` | LICENSE, ORIGIN.md |
+| [jh-256-sha3r3](jh-256-sha3r3/) | NOASSERTION | research | `algos/hash/jh-sha3r3/jh-256-sha3r3` | LICENSE, ORIGIN.md |
+| [jh-384-sha3r1](jh-384-sha3r1/) | NOASSERTION | research | `algos/hash/jh-sha3r1/jh-384-sha3r1` | LICENSE, ORIGIN.md |
+| [jh-384-sha3r3](jh-384-sha3r3/) | NOASSERTION | research | `algos/hash/jh-sha3r3/jh-384-sha3r3` | LICENSE, ORIGIN.md |
+| [jh-512-sha3r1](jh-512-sha3r1/) | NOASSERTION | research | `algos/hash/jh-sha3r1/jh-512-sha3r1` | LICENSE, ORIGIN.md |
+| [jh-512-sha3r3](jh-512-sha3r3/) | NOASSERTION | research | `algos/hash/jh-sha3r3/jh-512-sha3r3` | LICENSE, ORIGIN.md |
+| [jh224](jh224/) | NOASSERTION | research | `algos/hash/jh224/jh224` | LICENSE, ORIGIN.md |
+| [jh256](jh256/) | NOASSERTION | research | `algos/hash/jh256/jh256` | LICENSE, ORIGIN.md |
+| [jh384](jh384/) | NOASSERTION | research | `algos/hash/jh384/jh384` | LICENSE, ORIGIN.md |
+| [jh512](jh512/) | NOASSERTION | research | `algos/hash/jh512/jh512` | LICENSE, ORIGIN.md |
+| [joltik](joltik/) | LicenseRef-GPL-unspecified | research | `algos/aead/joltik/joltik` | LICENSE, ORIGIN.md |
+| [joltikeq12864v1](joltikeq12864v1/) | NOASSERTION | research | `algos/aead/joltikeq12864v1/joltikeq12864v1` | LICENSE, ORIGIN.md |
+| [joltikeq12864v13](joltikeq12864v13/) | NOASSERTION | research | `algos/aead/joltikeq12864/joltikeq12864v13` | LICENSE, ORIGIN.md |
+| [joltikeq6464v13](joltikeq6464v13/) | NOASSERTION | research | `algos/aead/joltikeq6464/joltikeq6464v13` | LICENSE, ORIGIN.md |
+| [joltikeq80112v13](joltikeq80112v13/) | NOASSERTION | research | `algos/aead/joltikeq80112/joltikeq80112v13` | LICENSE, ORIGIN.md |
+| [joltikeq8048v1](joltikeq8048v1/) | NOASSERTION | research | `algos/aead/joltikeq8048/joltikeq8048v1` | LICENSE, ORIGIN.md |
+| [joltikeq9696v1](joltikeq9696v1/) | NOASSERTION | research | `algos/aead/joltikeq9696v1/joltikeq9696v1` | LICENSE, ORIGIN.md |
+| [joltikeq9696v13](joltikeq9696v13/) | NOASSERTION | research | `algos/aead/joltikeq9696/joltikeq9696v13` | LICENSE, ORIGIN.md |
+| [joltikneq12864v1](joltikneq12864v1/) | NOASSERTION | research | `algos/aead/joltikneq12864v1/joltikneq12864v1` | LICENSE, ORIGIN.md |
+| [joltikneq12864v13](joltikneq12864v13/) | NOASSERTION | research | `algos/aead/joltikneq12864/joltikneq12864v13` | LICENSE, ORIGIN.md |
+| [joltikneq6464v1](joltikneq6464v1/) | NOASSERTION | research | `algos/aead/joltikneq6464v1/joltikneq6464v1` | LICENSE, ORIGIN.md |
+| [joltikneq6464v13](joltikneq6464v13/) | NOASSERTION | research | `algos/aead/joltikneq6464/joltikneq6464v13` | LICENSE, ORIGIN.md |
+| [joltikneq80112v13](joltikneq80112v13/) | NOASSERTION | research | `algos/aead/joltikneq80112/joltikneq80112v13` | LICENSE, ORIGIN.md |
+| [joltikneq8048v1](joltikneq8048v1/) | NOASSERTION | research | `algos/aead/joltikneq8048/joltikneq8048v1` | LICENSE, ORIGIN.md |
+| [joltikneq9696v1](joltikneq9696v1/) | NOASSERTION | research | `algos/aead/joltikneq9696v1/joltikneq9696v1` | LICENSE, ORIGIN.md |
+| [joltikneq9696v13](joltikneq9696v13/) | NOASSERTION | research | `algos/aead/joltikneq9696/joltikneq9696v13` | LICENSE, ORIGIN.md |
+| [julius](julius/) | NOASSERTION | candidate | `algos/aead/julius/julius` | LICENSE, ORIGIN.md |
+| [juliusv1draft](juliusv1draft/) | NOASSERTION | candidate | `algos/aead/juliusv1draft/juliusv1draft` | LICENSE, ORIGIN.md |
+| [k277mon](k277mon/) | NOASSERTION | research | `algos/kex/k277mon/k277mon` | LICENSE, ORIGIN.md |
+| [k277taa](k277taa/) | NOASSERTION | research | `algos/kex/k277taa/k277taa` | LICENSE, ORIGIN.md |
+| [k298](k298/) | NOASSERTION | research | `algos/kex/k298/k298` | LICENSE, ORIGIN.md |
+| [kalyna](kalyna/) | BSD-3-Clause | standard | `algos/block/kalyna/kalyna` | LICENSE |
+| [kalyna-128-256](kalyna-128-256/) | BSD-3-Clause | standard | `algos/block/kalyna/kalyna-128-256` | LICENSE |
+| [kalyna-256-256](kalyna-256-256/) | BSD-3-Clause | standard | `algos/block/kalyna/kalyna-256-256` | LICENSE |
+| [kalyna-256-512](kalyna-256-512/) | BSD-3-Clause | standard | `algos/block/kalyna/kalyna-256-512` | LICENSE |
+| [kalyna-512-512](kalyna-512-512/) | BSD-3-Clause | standard | `algos/block/kalyna/kalyna-512-512` | LICENSE |
 | [kangarootwelve](kangarootwelve/) | CC0-1.0 | standard | `algos/xof/k12/kangarootwelve` | SOURCE.md |
-| [kasumi](kasumi/) | NOASSERTION | unverified | `algos/block/kasumi/kasumi` | LICENSE, ORIGIN.md |
-| [kaz-sign](kaz-sign/) | LicenseRef-Public-Domain AND LicenseRef-GPL-unspecified AND LicenseRef-LGPL-unspecified | unverified | `algos/sign/kaz-sign/kaz-sign` | LICENSE, ORIGIN.md |
-| [kbkdf-counter](kbkdf-counter/) | BSD-2-Clause | unverified | `algos/kdf/kbkdf/kbkdf-counter` | LICENSE, ORIGIN.md |
-| [kbkdf-double-pipeline](kbkdf-double-pipeline/) | BSD-2-Clause | unverified | `algos/kdf/kbkdf/kbkdf-double-pipeline` | LICENSE, ORIGIN.md |
-| [kbkdf-feedback](kbkdf-feedback/) | BSD-2-Clause | unverified | `algos/kdf/kbkdf/kbkdf-feedback` | LICENSE, ORIGIN.md |
-| [kbkdf-kmac128](kbkdf-kmac128/) | CC0-1.0 | unverified | `algos/kdf/kbkdf/kbkdf-kmac128` | SOURCE.md |
-| [kbkdf-kmac256](kbkdf-kmac256/) | CC0-1.0 | unverified | `algos/kdf/kbkdf/kbkdf-kmac256` | SOURCE.md |
+| [kasumi](kasumi/) | NOASSERTION | legacy | `algos/block/kasumi/kasumi` | LICENSE, ORIGIN.md |
+| [kaz-sign](kaz-sign/) | LicenseRef-Public-Domain AND LicenseRef-GPL-unspecified AND LicenseRef-LGPL-unspecified | broken | `algos/sign/kaz-sign/kaz-sign` | LICENSE, ORIGIN.md |
+| [kbkdf-counter](kbkdf-counter/) | BSD-2-Clause | candidate | `algos/kdf/kbkdf/kbkdf-counter` | LICENSE, ORIGIN.md |
+| [kbkdf-double-pipeline](kbkdf-double-pipeline/) | BSD-2-Clause | candidate | `algos/kdf/kbkdf/kbkdf-double-pipeline` | LICENSE, ORIGIN.md |
+| [kbkdf-feedback](kbkdf-feedback/) | BSD-2-Clause | candidate | `algos/kdf/kbkdf/kbkdf-feedback` | LICENSE, ORIGIN.md |
+| [kbkdf-kmac128](kbkdf-kmac128/) | CC0-1.0 | candidate | `algos/kdf/kbkdf/kbkdf-kmac128` | SOURCE.md |
+| [kbkdf-kmac256](kbkdf-kmac256/) | CC0-1.0 | candidate | `algos/kdf/kbkdf/kbkdf-kmac256` | SOURCE.md |
 | [kcipher-2](kcipher-2/) | Apache-2.0 OR MIT | research | `algos/stream/kddi/kcipher-2` | SOURCE.md |
-| [kcl-akcn-mlwe](kcl-akcn-mlwe/) | NOASSERTION | unverified | `algos/kem/kcl/kcl-akcn-mlwe` | LICENSE, ORIGIN.md |
-| [kcl-akcn-sec](kcl-akcn-sec/) | NOASSERTION | unverified | `algos/kem/kcl/kcl-akcn-sec` | LICENSE, ORIGIN.md |
-| [kdf-gostr3411-2012-256](kdf-gostr3411-2012-256/) | MIT OR Apache-2.0 | unverified | `algos/kdf/gost/kdf-gostr3411-2012-256` | SOURCE.md |
-| [kdf-ssh](kdf-ssh/) | GPL-3.0-or-later | unverified | `algos/kdf/ssh/kdf-ssh` | LICENSE, ORIGIN.md |
-| [kdf1](kdf1/) | BSD-2-Clause | unverified | `algos/kdf/kdf1/kdf1` | LICENSE, ORIGIN.md |
-| [kdf1-iso18033](kdf1-iso18033/) | BSD-2-Clause | unverified | `algos/kdf/kdf1/kdf1-iso18033` | LICENSE, ORIGIN.md |
-| [kdf2](kdf2/) | BSD-2-Clause | unverified | `algos/kdf/kdf2/kdf2` | LICENSE, ORIGIN.md |
-| [keccak](keccak/) | NOASSERTION | unverified | `algos/hash/keccak/keccak` | LICENSE, ORIGIN.md |
-| [keccak-224-sha3r1](keccak-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/keccak-sha3r1/keccak-224-sha3r1` | LICENSE, ORIGIN.md |
-| [keccak-224-sha3r2](keccak-224-sha3r2/) | NOASSERTION | unverified | `algos/hash/keccak-sha3r2/keccak-224-sha3r2` | LICENSE, ORIGIN.md |
-| [keccak-224-sha3r3](keccak-224-sha3r3/) | NOASSERTION | unverified | `algos/hash/keccak-sha3r3/keccak-224-sha3r3` | LICENSE, ORIGIN.md |
-| [keccak-256-sha3r1](keccak-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/keccak-sha3r1/keccak-256-sha3r1` | LICENSE, ORIGIN.md |
-| [keccak-256-sha3r2](keccak-256-sha3r2/) | NOASSERTION | unverified | `algos/hash/keccak-sha3r2/keccak-256-sha3r2` | LICENSE, ORIGIN.md |
-| [keccak-256-sha3r3](keccak-256-sha3r3/) | NOASSERTION | unverified | `algos/hash/keccak-sha3r3/keccak-256-sha3r3` | LICENSE, ORIGIN.md |
-| [keccak-384-sha3r1](keccak-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/keccak-sha3r1/keccak-384-sha3r1` | LICENSE, ORIGIN.md |
-| [keccak-384-sha3r2](keccak-384-sha3r2/) | NOASSERTION | unverified | `algos/hash/keccak-sha3r2/keccak-384-sha3r2` | LICENSE, ORIGIN.md |
-| [keccak-384-sha3r3](keccak-384-sha3r3/) | NOASSERTION | unverified | `algos/hash/keccak-sha3r3/keccak-384-sha3r3` | LICENSE, ORIGIN.md |
-| [keccak-512-sha3r1](keccak-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/keccak-sha3r1/keccak-512-sha3r1` | LICENSE, ORIGIN.md |
-| [keccak-512-sha3r2](keccak-512-sha3r2/) | NOASSERTION | unverified | `algos/hash/keccak-sha3r2/keccak-512-sha3r2` | LICENSE, ORIGIN.md |
-| [keccak-512-sha3r3](keccak-512-sha3r3/) | NOASSERTION | unverified | `algos/hash/keccak-sha3r3/keccak-512-sha3r3` | LICENSE, ORIGIN.md |
+| [kcl-akcn-mlwe](kcl-akcn-mlwe/) | NOASSERTION | research | `algos/kem/kcl/kcl-akcn-mlwe` | LICENSE, ORIGIN.md |
+| [kcl-akcn-sec](kcl-akcn-sec/) | NOASSERTION | research | `algos/kem/kcl/kcl-akcn-sec` | LICENSE, ORIGIN.md |
+| [kdf-gostr3411-2012-256](kdf-gostr3411-2012-256/) | MIT OR Apache-2.0 | candidate | `algos/kdf/gost/kdf-gostr3411-2012-256` | SOURCE.md |
+| [kdf-ssh](kdf-ssh/) | GPL-3.0-or-later | candidate | `algos/kdf/ssh/kdf-ssh` | LICENSE, ORIGIN.md |
+| [kdf1](kdf1/) | BSD-2-Clause | candidate | `algos/kdf/kdf1/kdf1` | LICENSE, ORIGIN.md |
+| [kdf1-iso18033](kdf1-iso18033/) | BSD-2-Clause | candidate | `algos/kdf/kdf1/kdf1-iso18033` | LICENSE, ORIGIN.md |
+| [kdf2](kdf2/) | BSD-2-Clause | candidate | `algos/kdf/kdf2/kdf2` | LICENSE, ORIGIN.md |
+| [keccak](keccak/) | NOASSERTION | research | `algos/hash/keccak/keccak` | LICENSE, ORIGIN.md |
+| [keccak-224-sha3r1](keccak-224-sha3r1/) | NOASSERTION | research | `algos/hash/keccak-sha3r1/keccak-224-sha3r1` | LICENSE, ORIGIN.md |
+| [keccak-224-sha3r2](keccak-224-sha3r2/) | NOASSERTION | research | `algos/hash/keccak-sha3r2/keccak-224-sha3r2` | LICENSE, ORIGIN.md |
+| [keccak-224-sha3r3](keccak-224-sha3r3/) | NOASSERTION | research | `algos/hash/keccak-sha3r3/keccak-224-sha3r3` | LICENSE, ORIGIN.md |
+| [keccak-256-sha3r1](keccak-256-sha3r1/) | NOASSERTION | research | `algos/hash/keccak-sha3r1/keccak-256-sha3r1` | LICENSE, ORIGIN.md |
+| [keccak-256-sha3r2](keccak-256-sha3r2/) | NOASSERTION | research | `algos/hash/keccak-sha3r2/keccak-256-sha3r2` | LICENSE, ORIGIN.md |
+| [keccak-256-sha3r3](keccak-256-sha3r3/) | NOASSERTION | research | `algos/hash/keccak-sha3r3/keccak-256-sha3r3` | LICENSE, ORIGIN.md |
+| [keccak-384-sha3r1](keccak-384-sha3r1/) | NOASSERTION | research | `algos/hash/keccak-sha3r1/keccak-384-sha3r1` | LICENSE, ORIGIN.md |
+| [keccak-384-sha3r2](keccak-384-sha3r2/) | NOASSERTION | research | `algos/hash/keccak-sha3r2/keccak-384-sha3r2` | LICENSE, ORIGIN.md |
+| [keccak-384-sha3r3](keccak-384-sha3r3/) | NOASSERTION | research | `algos/hash/keccak-sha3r3/keccak-384-sha3r3` | LICENSE, ORIGIN.md |
+| [keccak-512-sha3r1](keccak-512-sha3r1/) | NOASSERTION | research | `algos/hash/keccak-sha3r1/keccak-512-sha3r1` | LICENSE, ORIGIN.md |
+| [keccak-512-sha3r2](keccak-512-sha3r2/) | NOASSERTION | research | `algos/hash/keccak-sha3r2/keccak-512-sha3r2` | LICENSE, ORIGIN.md |
+| [keccak-512-sha3r3](keccak-512-sha3r3/) | NOASSERTION | research | `algos/hash/keccak-sha3r3/keccak-512-sha3r3` | LICENSE, ORIGIN.md |
 | [keccak256](keccak256/) | MIT OR Apache-2.0 | legacy | `algos/hash/sha3/keccak256` | SOURCE.md |
 | [keccak512](keccak512/) | MIT OR Apache-2.0 | legacy | `algos/hash/sha3/keccak512` | SOURCE.md |
-| [keccakc1024](keccakc1024/) | NOASSERTION | unverified | `algos/hash/keccakc1024/keccakc1024` | LICENSE, ORIGIN.md |
-| [keccakc256](keccakc256/) | NOASSERTION | unverified | `algos/hash/keccakc256/keccakc256` | LICENSE, ORIGIN.md |
-| [keccakc256treed2](keccakc256treed2/) | NOASSERTION | unverified | `algos/hash/keccakc256treed2/keccakc256treed2` | LICENSE, ORIGIN.md |
-| [keccakc448](keccakc448/) | NOASSERTION | unverified | `algos/hash/keccakc448/keccakc448` | LICENSE, ORIGIN.md |
-| [keccakc512](keccakc512/) | NOASSERTION | unverified | `algos/hash/keccakc512/keccakc512` | LICENSE, ORIGIN.md |
-| [keccakc512treed2](keccakc512treed2/) | NOASSERTION | unverified | `algos/hash/keccakc512treed2/keccakc512treed2` | LICENSE, ORIGIN.md |
-| [keccakc768](keccakc768/) | NOASSERTION | unverified | `algos/hash/keccakc768/keccakc768` | LICENSE, ORIGIN.md |
-| [keeloq](keeloq/) | GPL-3.0-or-later | unverified | `algos/block/keeloq/keeloq` | LICENSE, ORIGIN.md |
-| [ketje](ketje/) | NOASSERTION | unverified | `algos/aead/ketje/ketje` | LICENSE, ORIGIN.md |
-| [ketjejrv1](ketjejrv1/) | NOASSERTION | unverified | `algos/aead/ketjejrv1/ketjejrv1` | LICENSE, ORIGIN.md |
-| [ketjejrv2](ketjejrv2/) | CC0-1.0 | unverified | `algos/aead/ketje-v2/ketjejrv2` | LICENSE, ORIGIN.md |
-| [ketjemajor](ketjemajor/) | NOASSERTION | unverified | `algos/aead/ketje/ketjemajor` | LICENSE, ORIGIN.md |
-| [ketjeminor](ketjeminor/) | NOASSERTION | unverified | `algos/aead/ketje/ketjeminor` | LICENSE, ORIGIN.md |
-| [ketjesr](ketjesr/) | NOASSERTION | unverified | `algos/aead/ketje/ketjesr` | LICENSE, ORIGIN.md |
-| [ketjesrv1](ketjesrv1/) | NOASSERTION | unverified | `algos/aead/ketjesrv1/ketjesrv1` | LICENSE, ORIGIN.md |
-| [keyak](keyak/) | NOASSERTION | unverified | `algos/aead/keyak/keyak` | LICENSE, ORIGIN.md |
-| [khazad](khazad/) | NOASSERTION | unverified | `algos/block/khazad/khazad` | LICENSE, ORIGIN.md |
-| [khichidi1-224-sha3r1](khichidi1-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/khichidi1-sha3r1/khichidi1-224-sha3r1` | LICENSE, ORIGIN.md |
-| [khichidi1-256-sha3r1](khichidi1-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/khichidi1-sha3r1/khichidi1-256-sha3r1` | LICENSE, ORIGIN.md |
-| [khichidi1-384-sha3r1](khichidi1-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/khichidi1-sha3r1/khichidi1-384-sha3r1` | LICENSE, ORIGIN.md |
-| [khichidi1-512-sha3r1](khichidi1-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/khichidi1-sha3r1/khichidi1-512-sha3r1` | LICENSE, ORIGIN.md |
-| [kiasu](kiasu/) | LicenseRef-GPL-unspecified | unverified | `algos/aead/kiasu/kiasu` | LICENSE, ORIGIN.md |
-| [kiasueq128v1](kiasueq128v1/) | NOASSERTION | unverified | `algos/aead/kiasueq128/kiasueq128v1` | LICENSE, ORIGIN.md |
-| [kiasuneq128](kiasuneq128/) | LicenseRef-GPL-unspecified | unverified | `algos/aead/kiasu/kiasuneq128` | LICENSE, ORIGIN.md |
-| [kiasuneq128v1](kiasuneq128v1/) | NOASSERTION | unverified | `algos/aead/kiasuneq128v1/kiasuneq128v1` | LICENSE, ORIGIN.md |
-| [kindi-256-3-4-2-pke-r1](kindi-256-3-4-2-pke-r1/) | NOASSERTION | unverified | `algos/pke/kindi-r1/kindi-256-3-4-2-pke-r1` | LICENSE, ORIGIN.md |
-| [kindi-256-5-2-2-pke-r1](kindi-256-5-2-2-pke-r1/) | NOASSERTION | unverified | `algos/pke/kindi-r1/kindi-256-5-2-2-pke-r1` | LICENSE, ORIGIN.md |
-| [kindi-512-2-2-2-pke-r1](kindi-512-2-2-2-pke-r1/) | NOASSERTION | unverified | `algos/pke/kindi-r1/kindi-512-2-2-2-pke-r1` | LICENSE, ORIGIN.md |
-| [kindi-512-2-4-1-pke-r1](kindi-512-2-4-1-pke-r1/) | NOASSERTION | unverified | `algos/pke/kindi-r1/kindi-512-2-4-1-pke-r1` | LICENSE, ORIGIN.md |
-| [kindi-512-3-2-1-pke-r1](kindi-512-3-2-1-pke-r1/) | NOASSERTION | unverified | `algos/pke/kindi-r1/kindi-512-3-2-1-pke-r1` | LICENSE, ORIGIN.md |
-| [kindi256342](kindi256342/) | NOASSERTION | unverified | `algos/kem/kindi256342/kindi256342` | LICENSE, ORIGIN.md |
-| [kindi256522](kindi256522/) | NOASSERTION | unverified | `algos/kem/kindi256522/kindi256522` | LICENSE, ORIGIN.md |
-| [kindi512222](kindi512222/) | NOASSERTION | unverified | `algos/kem/kindi512222/kindi512222` | LICENSE, ORIGIN.md |
-| [kindi512241](kindi512241/) | NOASSERTION | unverified | `algos/kem/kindi512241/kindi512241` | LICENSE, ORIGIN.md |
-| [kindi512321](kindi512321/) | NOASSERTION | unverified | `algos/kem/kindi512321/kindi512321` | LICENSE, ORIGIN.md |
+| [keccakc1024](keccakc1024/) | NOASSERTION | research | `algos/hash/keccakc1024/keccakc1024` | LICENSE, ORIGIN.md |
+| [keccakc256](keccakc256/) | NOASSERTION | research | `algos/hash/keccakc256/keccakc256` | LICENSE, ORIGIN.md |
+| [keccakc256treed2](keccakc256treed2/) | NOASSERTION | research | `algos/hash/keccakc256treed2/keccakc256treed2` | LICENSE, ORIGIN.md |
+| [keccakc448](keccakc448/) | NOASSERTION | research | `algos/hash/keccakc448/keccakc448` | LICENSE, ORIGIN.md |
+| [keccakc512](keccakc512/) | NOASSERTION | research | `algos/hash/keccakc512/keccakc512` | LICENSE, ORIGIN.md |
+| [keccakc512treed2](keccakc512treed2/) | NOASSERTION | research | `algos/hash/keccakc512treed2/keccakc512treed2` | LICENSE, ORIGIN.md |
+| [keccakc768](keccakc768/) | NOASSERTION | research | `algos/hash/keccakc768/keccakc768` | LICENSE, ORIGIN.md |
+| [keeloq](keeloq/) | GPL-3.0-or-later | broken | `algos/block/keeloq/keeloq` | LICENSE, ORIGIN.md |
+| [ketje](ketje/) | NOASSERTION | research | `algos/aead/ketje/ketje` | LICENSE, ORIGIN.md |
+| [ketjejrv1](ketjejrv1/) | NOASSERTION | research | `algos/aead/ketjejrv1/ketjejrv1` | LICENSE, ORIGIN.md |
+| [ketjejrv2](ketjejrv2/) | CC0-1.0 | research | `algos/aead/ketje-v2/ketjejrv2` | LICENSE, ORIGIN.md |
+| [ketjemajor](ketjemajor/) | NOASSERTION | research | `algos/aead/ketje/ketjemajor` | LICENSE, ORIGIN.md |
+| [ketjeminor](ketjeminor/) | NOASSERTION | research | `algos/aead/ketje/ketjeminor` | LICENSE, ORIGIN.md |
+| [ketjesr](ketjesr/) | NOASSERTION | research | `algos/aead/ketje/ketjesr` | LICENSE, ORIGIN.md |
+| [ketjesrv1](ketjesrv1/) | NOASSERTION | research | `algos/aead/ketjesrv1/ketjesrv1` | LICENSE, ORIGIN.md |
+| [keyak](keyak/) | NOASSERTION | research | `algos/aead/keyak/keyak` | LICENSE, ORIGIN.md |
+| [khazad](khazad/) | NOASSERTION | research | `algos/block/khazad/khazad` | LICENSE, ORIGIN.md |
+| [khichidi1-224-sha3r1](khichidi1-224-sha3r1/) | NOASSERTION | research | `algos/hash/khichidi1-sha3r1/khichidi1-224-sha3r1` | LICENSE, ORIGIN.md |
+| [khichidi1-256-sha3r1](khichidi1-256-sha3r1/) | NOASSERTION | research | `algos/hash/khichidi1-sha3r1/khichidi1-256-sha3r1` | LICENSE, ORIGIN.md |
+| [khichidi1-384-sha3r1](khichidi1-384-sha3r1/) | NOASSERTION | research | `algos/hash/khichidi1-sha3r1/khichidi1-384-sha3r1` | LICENSE, ORIGIN.md |
+| [khichidi1-512-sha3r1](khichidi1-512-sha3r1/) | NOASSERTION | research | `algos/hash/khichidi1-sha3r1/khichidi1-512-sha3r1` | LICENSE, ORIGIN.md |
+| [kiasu](kiasu/) | LicenseRef-GPL-unspecified | research | `algos/aead/kiasu/kiasu` | LICENSE, ORIGIN.md |
+| [kiasueq128v1](kiasueq128v1/) | NOASSERTION | research | `algos/aead/kiasueq128/kiasueq128v1` | LICENSE, ORIGIN.md |
+| [kiasuneq128](kiasuneq128/) | LicenseRef-GPL-unspecified | research | `algos/aead/kiasu/kiasuneq128` | LICENSE, ORIGIN.md |
+| [kiasuneq128v1](kiasuneq128v1/) | NOASSERTION | research | `algos/aead/kiasuneq128v1/kiasuneq128v1` | LICENSE, ORIGIN.md |
+| [kindi-256-3-4-2-pke-r1](kindi-256-3-4-2-pke-r1/) | NOASSERTION | research | `algos/pke/kindi-r1/kindi-256-3-4-2-pke-r1` | LICENSE, ORIGIN.md |
+| [kindi-256-5-2-2-pke-r1](kindi-256-5-2-2-pke-r1/) | NOASSERTION | research | `algos/pke/kindi-r1/kindi-256-5-2-2-pke-r1` | LICENSE, ORIGIN.md |
+| [kindi-512-2-2-2-pke-r1](kindi-512-2-2-2-pke-r1/) | NOASSERTION | research | `algos/pke/kindi-r1/kindi-512-2-2-2-pke-r1` | LICENSE, ORIGIN.md |
+| [kindi-512-2-4-1-pke-r1](kindi-512-2-4-1-pke-r1/) | NOASSERTION | research | `algos/pke/kindi-r1/kindi-512-2-4-1-pke-r1` | LICENSE, ORIGIN.md |
+| [kindi-512-3-2-1-pke-r1](kindi-512-3-2-1-pke-r1/) | NOASSERTION | research | `algos/pke/kindi-r1/kindi-512-3-2-1-pke-r1` | LICENSE, ORIGIN.md |
+| [kindi256342](kindi256342/) | NOASSERTION | research | `algos/kem/kindi256342/kindi256342` | LICENSE, ORIGIN.md |
+| [kindi256522](kindi256522/) | NOASSERTION | research | `algos/kem/kindi256522/kindi256522` | LICENSE, ORIGIN.md |
+| [kindi512222](kindi512222/) | NOASSERTION | research | `algos/kem/kindi512222/kindi512222` | LICENSE, ORIGIN.md |
+| [kindi512241](kindi512241/) | NOASSERTION | research | `algos/kem/kindi512241/kindi512241` | LICENSE, ORIGIN.md |
+| [kindi512321](kindi512321/) | NOASSERTION | research | `algos/kem/kindi512321/kindi512321` | LICENSE, ORIGIN.md |
 | [kmac128](kmac128/) | CC0-1.0 | standard | `algos/mac/kmac/kmac128` | SOURCE.md |
 | [kmac256](kmac256/) | CC0-1.0 | standard | `algos/mac/kmac/kmac256` | SOURCE.md |
 | [kmacxof128](kmacxof128/) | CC0-1.0 | standard | `algos/mac/kmac/kmacxof128` | SOURCE.md |
 | [kmacxof256](kmacxof256/) | CC0-1.0 | standard | `algos/mac/kmac/kmacxof256` | SOURCE.md |
-| [knot-aead-128-256](knot-aead-128-256/) | MIT | unverified | `algos/aead/knot/knot-aead-128-256` | COPYING, LICENSE, ORIGIN.md |
-| [knot-aead-128-384](knot-aead-128-384/) | MIT | unverified | `algos/aead/knot/knot-aead-128-384` | COPYING, LICENSE, ORIGIN.md |
-| [knot-aead-192-384](knot-aead-192-384/) | MIT | unverified | `algos/aead/knot/knot-aead-192-384` | COPYING, LICENSE, ORIGIN.md |
-| [knot-aead-256-512](knot-aead-256-512/) | MIT | unverified | `algos/aead/knot/knot-aead-256-512` | COPYING, LICENSE, ORIGIN.md |
-| [knot-hash-256-256](knot-hash-256-256/) | MIT | unverified | `algos/hash/knot/knot-hash-256-256` | COPYING, LICENSE, ORIGIN.md |
-| [knot-hash-256-384](knot-hash-256-384/) | MIT | unverified | `algos/hash/knot/knot-hash-256-384` | COPYING, LICENSE, ORIGIN.md |
-| [knot-hash-384-384](knot-hash-384-384/) | MIT | unverified | `algos/hash/knot/knot-hash-384-384` | COPYING, LICENSE, ORIGIN.md |
-| [knot-hash-512-512](knot-hash-512-512/) | MIT | unverified | `algos/hash/knot/knot-hash-512-512` | COPYING, LICENSE, ORIGIN.md |
-| [knot128v1](knot128v1/) | NOASSERTION | unverified | `algos/aead/knot/knot128v1` | LICENSE, ORIGIN.md |
-| [knot128v1-lwc1](knot128v1-lwc1/) | NOASSERTION | unverified | `algos/aead/knot/knot128v1-lwc1` | LICENSE, ORIGIN.md |
-| [knot128v2](knot128v2/) | NOASSERTION | unverified | `algos/aead/knot128/knot128v2` | LICENSE, ORIGIN.md |
-| [knot192](knot192/) | NOASSERTION | unverified | `algos/aead/knot192/knot192` | LICENSE, ORIGIN.md |
-| [knot256](knot256/) | NOASSERTION | unverified | `algos/aead/knot256/knot256` | LICENSE, ORIGIN.md |
-| [knot256v1](knot256v1/) | NOASSERTION | unverified | `algos/hash/knot/knot256v1` | LICENSE, ORIGIN.md |
-| [knot256v1-lwc1](knot256v1-lwc1/) | NOASSERTION | unverified | `algos/hash/knot/knot256v1-lwc1` | LICENSE, ORIGIN.md |
-| [knot256v2](knot256v2/) | NOASSERTION | unverified | `algos/hash/knot256/knot256v2` | LICENSE, ORIGIN.md |
-| [knot384](knot384/) | NOASSERTION | unverified | `algos/hash/knot384/knot384` | LICENSE, ORIGIN.md |
-| [knot512](knot512/) | NOASSERTION | unverified | `algos/hash/knot512/knot512` | LICENSE, ORIGIN.md |
-| [komihash](komihash/) | NOASSERTION | unverified | `algos/hash/komihash/komihash` | LICENSE, ORIGIN.md |
-| [krb5kdf-hmac-sha2](krb5kdf-hmac-sha2/) | MIT OR Apache-2.0 | unverified | `algos/kdf/krb5kdf/krb5kdf-hmac-sha2` | SOURCE.md |
+| [knot-aead-128-256](knot-aead-128-256/) | MIT | research | `algos/aead/knot/knot-aead-128-256` | COPYING, LICENSE, ORIGIN.md |
+| [knot-aead-128-384](knot-aead-128-384/) | MIT | research | `algos/aead/knot/knot-aead-128-384` | COPYING, LICENSE, ORIGIN.md |
+| [knot-aead-192-384](knot-aead-192-384/) | MIT | research | `algos/aead/knot/knot-aead-192-384` | COPYING, LICENSE, ORIGIN.md |
+| [knot-aead-256-512](knot-aead-256-512/) | MIT | research | `algos/aead/knot/knot-aead-256-512` | COPYING, LICENSE, ORIGIN.md |
+| [knot-hash-256-256](knot-hash-256-256/) | MIT | research | `algos/hash/knot/knot-hash-256-256` | COPYING, LICENSE, ORIGIN.md |
+| [knot-hash-256-384](knot-hash-256-384/) | MIT | research | `algos/hash/knot/knot-hash-256-384` | COPYING, LICENSE, ORIGIN.md |
+| [knot-hash-384-384](knot-hash-384-384/) | MIT | research | `algos/hash/knot/knot-hash-384-384` | COPYING, LICENSE, ORIGIN.md |
+| [knot-hash-512-512](knot-hash-512-512/) | MIT | research | `algos/hash/knot/knot-hash-512-512` | COPYING, LICENSE, ORIGIN.md |
+| [knot128v1](knot128v1/) | NOASSERTION | research | `algos/aead/knot/knot128v1` | LICENSE, ORIGIN.md |
+| [knot128v1-lwc1](knot128v1-lwc1/) | NOASSERTION | research | `algos/aead/knot/knot128v1-lwc1` | LICENSE, ORIGIN.md |
+| [knot128v2](knot128v2/) | NOASSERTION | research | `algos/aead/knot128/knot128v2` | LICENSE, ORIGIN.md |
+| [knot192](knot192/) | NOASSERTION | research | `algos/aead/knot192/knot192` | LICENSE, ORIGIN.md |
+| [knot256](knot256/) | NOASSERTION | research | `algos/aead/knot256/knot256` | LICENSE, ORIGIN.md |
+| [knot256v1](knot256v1/) | NOASSERTION | research | `algos/hash/knot/knot256v1` | LICENSE, ORIGIN.md |
+| [knot256v1-lwc1](knot256v1-lwc1/) | NOASSERTION | research | `algos/hash/knot/knot256v1-lwc1` | LICENSE, ORIGIN.md |
+| [knot256v2](knot256v2/) | NOASSERTION | research | `algos/hash/knot256/knot256v2` | LICENSE, ORIGIN.md |
+| [knot384](knot384/) | NOASSERTION | research | `algos/hash/knot384/knot384` | LICENSE, ORIGIN.md |
+| [knot512](knot512/) | NOASSERTION | research | `algos/hash/knot512/knot512` | LICENSE, ORIGIN.md |
+| [komihash](komihash/) | NOASSERTION | research | `algos/hash/komihash/komihash` | LICENSE, ORIGIN.md |
+| [krb5kdf-hmac-sha2](krb5kdf-hmac-sha2/) | MIT OR Apache-2.0 | candidate | `algos/kdf/krb5kdf/krb5kdf-hmac-sha2` | SOURCE.md |
 | [kt256](kt256/) | Apache-2.0 OR MIT | standard | `algos/xof/k12/kt256` | SOURCE.md |
 | [kumfp127g](kumfp127g/) | NOASSERTION | research | `algos/kex/hisil/kumfp127g` | LICENSE, ORIGIN.md |
 | [kumfp128g](kumfp128g/) | NOASSERTION | research | `algos/kex/hisil/kumfp128g` | LICENSE, ORIGIN.md |
 | [kumfp61e2g](kumfp61e2g/) | NOASSERTION | research | `algos/kex/hisil/kumfp61e2g` | LICENSE, ORIGIN.md |
 | [kumfp64e2g](kumfp64e2g/) | NOASSERTION | research | `algos/kex/hisil/kumfp64e2g` | LICENSE, ORIGIN.md |
 | [kumjacfp127g](kumjacfp127g/) | NOASSERTION | research | `algos/kex/hisil/kumjacfp127g` | LICENSE, ORIGIN.md |
-| [kupyna](kupyna/) | MIT OR Apache-2.0 | unverified | `algos/hash/kupyna/kupyna` | SOURCE.md |
+| [kupyna](kupyna/) | MIT OR Apache-2.0 | candidate | `algos/hash/kupyna/kupyna` | SOURCE.md |
 | [kuznyechik](kuznyechik/) | MIT OR Apache-2.0 | standard | `algos/block/kuznyechik/kuznyechik` | SOURCE.md |
-| [kyber](kyber/) | LicenseRef-Public-Domain AND MIT | unverified | `algos/kem/kyber/kyber` | LICENSE, ORIGIN.md |
-| [kyber1024](kyber1024/) | NOASSERTION | unverified | `algos/kem/kyber1024/kyber1024` | LICENSE, ORIGIN.md |
-| [kyber1024-90s-r2](kyber1024-90s-r2/) | NOASSERTION | unverified | `algos/kem/crystalskyber-r2/kyber1024-90s-r2` | LICENSE, ORIGIN.md |
-| [kyber1024-90s-r3](kyber1024-90s-r3/) | CC0-1.0 | unverified | `algos/kem/kyber-r3/kyber1024-90s-r3` | LICENSE, ORIGIN.md |
-| [kyber1024-r1](kyber1024-r1/) | NOASSERTION | unverified | `algos/kem/crystalskyber-r1/kyber1024-r1` | LICENSE, ORIGIN.md |
-| [kyber1024-r2](kyber1024-r2/) | NOASSERTION | unverified | `algos/kem/crystalskyber-r2/kyber1024-r2` | LICENSE, ORIGIN.md |
-| [kyber1024-r3](kyber1024-r3/) | CC0-1.0 | unverified | `algos/kem/kyber-r3/kyber1024-r3` | LICENSE, ORIGIN.md |
-| [kyber512](kyber512/) | NOASSERTION | unverified | `algos/kem/kyber512/kyber512` | LICENSE, ORIGIN.md |
-| [kyber512-90s-r2](kyber512-90s-r2/) | NOASSERTION | unverified | `algos/kem/crystalskyber-r2/kyber512-90s-r2` | LICENSE, ORIGIN.md |
-| [kyber512-90s-r3](kyber512-90s-r3/) | CC0-1.0 | unverified | `algos/kem/kyber-r3/kyber512-90s-r3` | LICENSE, ORIGIN.md |
-| [kyber512-r1](kyber512-r1/) | NOASSERTION | unverified | `algos/kem/crystalskyber-r1/kyber512-r1` | LICENSE, ORIGIN.md |
-| [kyber512-r2](kyber512-r2/) | NOASSERTION | unverified | `algos/kem/crystalskyber-r2/kyber512-r2` | LICENSE, ORIGIN.md |
-| [kyber512-r3](kyber512-r3/) | CC0-1.0 | unverified | `algos/kem/kyber-r3/kyber512-r3` | LICENSE, ORIGIN.md |
-| [kyber768](kyber768/) | NOASSERTION | unverified | `algos/kem/kyber768/kyber768` | LICENSE, ORIGIN.md |
-| [kyber768-90s-r2](kyber768-90s-r2/) | NOASSERTION | unverified | `algos/kem/crystalskyber-r2/kyber768-90s-r2` | LICENSE, ORIGIN.md |
-| [kyber768-90s-r3](kyber768-90s-r3/) | CC0-1.0 | unverified | `algos/kem/kyber-r3/kyber768-90s-r3` | LICENSE, ORIGIN.md |
-| [kyber768-r1](kyber768-r1/) | NOASSERTION | unverified | `algos/kem/crystalskyber-r1/kyber768-r1` | LICENSE, ORIGIN.md |
-| [kyber768-r2](kyber768-r2/) | NOASSERTION | unverified | `algos/kem/crystalskyber-r2/kyber768-r2` | LICENSE, ORIGIN.md |
-| [kyber768-r3](kyber768-r3/) | CC0-1.0 | unverified | `algos/kem/kyber-r3/kyber768-r3` | LICENSE, ORIGIN.md |
-| [kyber90s1024](kyber90s1024/) | NOASSERTION | unverified | `algos/kem/kyber90s1024/kyber90s1024` | LICENSE, ORIGIN.md |
-| [kyber90s512](kyber90s512/) | NOASSERTION | unverified | `algos/kem/kyber90s512/kyber90s512` | LICENSE, ORIGIN.md |
-| [kyber90s768](kyber90s768/) | NOASSERTION | unverified | `algos/kem/kyber90s768/kyber90s768` | LICENSE, ORIGIN.md |
-| [lac-lac](lac-lac/) | NOASSERTION | unverified | `algos/kem/lac/lac-lac` | LICENSE, ORIGIN.md |
-| [lac-light-r1](lac-light-r1/) | NOASSERTION | unverified | `algos/kem/lac/lac-light-r1` | LICENSE, ORIGIN.md |
-| [lac128](lac128/) | NOASSERTION | unverified | `algos/kem/lac/lac128` | LICENSE, ORIGIN.md |
-| [lac192](lac192/) | NOASSERTION | unverified | `algos/kem/lac/lac192` | LICENSE, ORIGIN.md |
-| [lac256](lac256/) | NOASSERTION | unverified | `algos/kem/lac/lac256` | LICENSE, ORIGIN.md |
-| [lacv1](lacv1/) | NOASSERTION | unverified | `algos/aead/lacv1/lacv1` | LICENSE, ORIGIN.md |
-| [laemsimon128v1](laemsimon128v1/) | NOASSERTION | unverified | `algos/aead/laemsimon128/laemsimon128v1` | LICENSE, ORIGIN.md |
-| [laemsimon192v1](laemsimon192v1/) | NOASSERTION | unverified | `algos/aead/laemsimon192/laemsimon192v1` | LICENSE, ORIGIN.md |
-| [laemsimon256v1](laemsimon256v1/) | NOASSERTION | unverified | `algos/aead/laemsimon256/laemsimon256v1` | LICENSE, ORIGIN.md |
-| [lake-i-r1](lake-i-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/lake/lake-i-r1` | LICENSE, ORIGIN.md |
-| [lake-ii-r1](lake-ii-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/lake/lake-ii-r1` | LICENSE, ORIGIN.md |
-| [lake-iii-r1](lake-iii-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/lake/lake-iii-r1` | LICENSE, ORIGIN.md |
-| [lakekeyakv1](lakekeyakv1/) | NOASSERTION | unverified | `algos/aead/lakekeyakv1/lakekeyakv1` | LICENSE, ORIGIN.md |
-| [lakekeyakv2](lakekeyakv2/) | CC0-1.0 | unverified | `algos/aead/keyakv2/lakekeyakv2` | LICENSE, ORIGIN.md |
-| [lanarea-phc](lanarea-phc/) | CC0-1.0 | unverified | `algos/pwhash/lanarea/lanarea-phc` | LICENSE, ORIGIN.md |
-| [lane](lane/) | NOASSERTION | unverified | `algos/hash/lane/lane` | LICENSE, ORIGIN.md |
-| [lane-224-sha3r1](lane-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/lane-sha3r1/lane-224-sha3r1` | LICENSE, ORIGIN.md |
-| [lane-256-sha3r1](lane-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/lane-sha3r1/lane-256-sha3r1` | LICENSE, ORIGIN.md |
-| [lane-384-sha3r1](lane-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/lane-sha3r1/lane-384-sha3r1` | LICENSE, ORIGIN.md |
-| [lane-512-sha3r1](lane-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/lane-sha3r1/lane-512-sha3r1` | LICENSE, ORIGIN.md |
-| [lane256](lane256/) | NOASSERTION | unverified | `algos/hash/lane256/lane256` | LICENSE, ORIGIN.md |
-| [lane512](lane512/) | NOASSERTION | unverified | `algos/hash/lane512/lane512` | LICENSE, ORIGIN.md |
-| [lattisigns512](lattisigns512/) | NOASSERTION | unverified | `algos/sign/lattisigns/lattisigns512` | LICENSE, ORIGIN.md |
-| [lea-128](lea-128/) | MIT | unverified | `algos/block/lea/lea-128` | SOURCE.md |
-| [lea-128-gcm](lea-128-gcm/) | BSL-1.0 | unverified | `algos/aead/lea-gcm/lea-128-gcm` | LICENSE, ORIGIN.md |
-| [lea-192](lea-192/) | MIT | unverified | `algos/block/lea/lea-192` | SOURCE.md |
-| [lea-192-gcm](lea-192-gcm/) | BSL-1.0 | unverified | `algos/aead/lea-gcm/lea-192-gcm` | LICENSE, ORIGIN.md |
-| [lea-256](lea-256/) | MIT | unverified | `algos/block/lea/lea-256` | SOURCE.md |
-| [lea-256-gcm](lea-256-gcm/) | BSL-1.0 | unverified | `algos/aead/lea-gcm/lea-256-gcm` | LICENSE, ORIGIN.md |
-| [led80n6silcv1](led80n6silcv1/) | NOASSERTION | unverified | `algos/aead/led80n6silc/led80n6silcv1` | LICENSE, ORIGIN.md |
-| [led80n6t4silcv2](led80n6t4silcv2/) | NOASSERTION | unverified | `algos/aead/led80n6t4silcv2/led80n6t4silcv2` | LICENSE, ORIGIN.md |
-| [led80n6t4silcv3](led80n6t4silcv3/) | NOASSERTION | unverified | `algos/aead/led80n6t4silc/led80n6t4silcv3` | LICENSE, ORIGIN.md |
-| [ledacrypt-kem-cpa-sl1-n0-2](ledacrypt-kem-cpa-sl1-n0-2/) | NOASSERTION | unverified | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl1-n0-2` | LICENSE, ORIGIN.md |
-| [ledacrypt-kem-cpa-sl1-n0-3](ledacrypt-kem-cpa-sl1-n0-3/) | NOASSERTION | unverified | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl1-n0-3` | LICENSE, ORIGIN.md |
-| [ledacrypt-kem-cpa-sl1-n0-4](ledacrypt-kem-cpa-sl1-n0-4/) | NOASSERTION | unverified | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl1-n0-4` | LICENSE, ORIGIN.md |
-| [ledacrypt-kem-cpa-sl3-n0-2](ledacrypt-kem-cpa-sl3-n0-2/) | NOASSERTION | unverified | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl3-n0-2` | LICENSE, ORIGIN.md |
-| [ledacrypt-kem-cpa-sl3-n0-3](ledacrypt-kem-cpa-sl3-n0-3/) | NOASSERTION | unverified | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl3-n0-3` | LICENSE, ORIGIN.md |
-| [ledacrypt-kem-cpa-sl3-n0-4](ledacrypt-kem-cpa-sl3-n0-4/) | NOASSERTION | unverified | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl3-n0-4` | LICENSE, ORIGIN.md |
-| [ledacrypt-kem-cpa-sl5-n0-2](ledacrypt-kem-cpa-sl5-n0-2/) | NOASSERTION | unverified | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl5-n0-2` | LICENSE, ORIGIN.md |
-| [ledacrypt-kem-cpa-sl5-n0-3](ledacrypt-kem-cpa-sl5-n0-3/) | NOASSERTION | unverified | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl5-n0-3` | LICENSE, ORIGIN.md |
-| [ledacrypt-kem-cpa-sl5-n0-4](ledacrypt-kem-cpa-sl5-n0-4/) | NOASSERTION | unverified | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl5-n0-4` | LICENSE, ORIGIN.md |
-| [ledacrypt-kem-lt-sl1-n0-2](ledacrypt-kem-lt-sl1-n0-2/) | NOASSERTION | unverified | `algos/kem/ledacrypt-kem-lt/ledacrypt-kem-lt-sl1-n0-2` | LICENSE, ORIGIN.md |
-| [ledacrypt-kem-lt-sl3-n0-2](ledacrypt-kem-lt-sl3-n0-2/) | NOASSERTION | unverified | `algos/kem/ledacrypt-kem-lt/ledacrypt-kem-lt-sl3-n0-2` | LICENSE, ORIGIN.md |
-| [ledacrypt-kem-lt-sl5-n0-2](ledacrypt-kem-lt-sl5-n0-2/) | NOASSERTION | unverified | `algos/kem/ledacrypt-kem-lt/ledacrypt-kem-lt-sl5-n0-2` | LICENSE, ORIGIN.md |
-| [ledacrypt-pkc-sl1-n0-2](ledacrypt-pkc-sl1-n0-2/) | NOASSERTION | unverified | `algos/pke/ledacrypt-pkc/ledacrypt-pkc-sl1-n0-2` | LICENSE, ORIGIN.md |
-| [ledacrypt-pkc-sl3-n0-2](ledacrypt-pkc-sl3-n0-2/) | NOASSERTION | unverified | `algos/pke/ledacrypt-pkc/ledacrypt-pkc-sl3-n0-2` | LICENSE, ORIGIN.md |
-| [ledacrypt-pkc-sl5-n0-2](ledacrypt-pkc-sl5-n0-2/) | NOASSERTION | unverified | `algos/pke/ledacrypt-pkc/ledacrypt-pkc-sl5-n0-2` | LICENSE, ORIGIN.md |
-| [ledakem-sl1-n0-2](ledakem-sl1-n0-2/) | NOASSERTION | unverified | `algos/kem/ledakem/ledakem-sl1-n0-2` | LICENSE, ORIGIN.md |
-| [ledakem-sl1-n0-3](ledakem-sl1-n0-3/) | NOASSERTION | unverified | `algos/kem/ledakem/ledakem-sl1-n0-3` | LICENSE, ORIGIN.md |
-| [ledakem-sl1-n0-4](ledakem-sl1-n0-4/) | NOASSERTION | unverified | `algos/kem/ledakem/ledakem-sl1-n0-4` | LICENSE, ORIGIN.md |
-| [ledakem-sl3-n0-2](ledakem-sl3-n0-2/) | NOASSERTION | unverified | `algos/kem/ledakem/ledakem-sl3-n0-2` | LICENSE, ORIGIN.md |
-| [ledakem-sl3-n0-3](ledakem-sl3-n0-3/) | NOASSERTION | unverified | `algos/kem/ledakem/ledakem-sl3-n0-3` | LICENSE, ORIGIN.md |
-| [ledakem-sl3-n0-4](ledakem-sl3-n0-4/) | NOASSERTION | unverified | `algos/kem/ledakem/ledakem-sl3-n0-4` | LICENSE, ORIGIN.md |
-| [ledakem-sl5-n0-2](ledakem-sl5-n0-2/) | NOASSERTION | unverified | `algos/kem/ledakem/ledakem-sl5-n0-2` | LICENSE, ORIGIN.md |
-| [ledakem-sl5-n0-3](ledakem-sl5-n0-3/) | NOASSERTION | unverified | `algos/kem/ledakem/ledakem-sl5-n0-3` | LICENSE, ORIGIN.md |
-| [ledakem-sl5-n0-4](ledakem-sl5-n0-4/) | NOASSERTION | unverified | `algos/kem/ledakem/ledakem-sl5-n0-4` | LICENSE, ORIGIN.md |
-| [ledapkc-sl1-n0-2](ledapkc-sl1-n0-2/) | NOASSERTION | unverified | `algos/pke/ledapkc/ledapkc-sl1-n0-2` | LICENSE, ORIGIN.md |
-| [ledapkc-sl1-n0-3](ledapkc-sl1-n0-3/) | NOASSERTION | unverified | `algos/pke/ledapkc/ledapkc-sl1-n0-3` | LICENSE, ORIGIN.md |
-| [ledapkc-sl1-n0-4](ledapkc-sl1-n0-4/) | NOASSERTION | unverified | `algos/pke/ledapkc/ledapkc-sl1-n0-4` | LICENSE, ORIGIN.md |
-| [ledapkc-sl3-n0-2](ledapkc-sl3-n0-2/) | NOASSERTION | unverified | `algos/pke/ledapkc/ledapkc-sl3-n0-2` | LICENSE, ORIGIN.md |
-| [ledapkc-sl3-n0-3](ledapkc-sl3-n0-3/) | NOASSERTION | unverified | `algos/pke/ledapkc/ledapkc-sl3-n0-3` | LICENSE, ORIGIN.md |
-| [ledapkc-sl3-n0-4](ledapkc-sl3-n0-4/) | NOASSERTION | unverified | `algos/pke/ledapkc/ledapkc-sl3-n0-4` | LICENSE, ORIGIN.md |
-| [ledapkc-sl5-n0-2](ledapkc-sl5-n0-2/) | NOASSERTION | unverified | `algos/pke/ledapkc/ledapkc-sl5-n0-2` | LICENSE, ORIGIN.md |
-| [ledapkc-sl5-n0-3](ledapkc-sl5-n0-3/) | NOASSERTION | unverified | `algos/pke/ledapkc/ledapkc-sl5-n0-3` | LICENSE, ORIGIN.md |
-| [ledapkc-sl5-n0-4](ledapkc-sl5-n0-4/) | NOASSERTION | unverified | `algos/pke/ledapkc/ledapkc-sl5-n0-4` | LICENSE, ORIGIN.md |
-| [lepton](lepton/) | NOASSERTION | unverified | `algos/kem/lepton/lepton` | LICENSE, ORIGIN.md |
-| [lesamnta-224-sha3r1](lesamnta-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/lesamnta-sha3r1/lesamnta-224-sha3r1` | LICENSE, ORIGIN.md |
-| [lesamnta-256-sha3r1](lesamnta-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/lesamnta-sha3r1/lesamnta-256-sha3r1` | LICENSE, ORIGIN.md |
-| [lesamnta-384-sha3r1](lesamnta-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/lesamnta-sha3r1/lesamnta-384-sha3r1` | LICENSE, ORIGIN.md |
-| [lesamnta-512-sha3r1](lesamnta-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/lesamnta-sha3r1/lesamnta-512-sha3r1` | LICENSE, ORIGIN.md |
-| [lesamnta-lw](lesamnta-lw/) | MIT | unverified | `algos/hash/lesamnta-lw/lesamnta-lw` | LICENSE, ORIGIN.md |
-| [less-1b-r1](less-1b-r1/) | NOASSERTION | unverified | `algos/sign/less/less-1b-r1` | LICENSE, ORIGIN.md |
-| [less-1i-r1](less-1i-r1/) | NOASSERTION | unverified | `algos/sign/less/less-1i-r1` | LICENSE, ORIGIN.md |
-| [less-1s-r1](less-1s-r1/) | NOASSERTION | unverified | `algos/sign/less/less-1s-r1` | LICENSE, ORIGIN.md |
-| [less-252-192-r2](less-252-192-r2/) | NOASSERTION | unverified | `algos/sign/less/less-252-192-r2` | LICENSE, ORIGIN.md |
-| [less-252-45-r2](less-252-45-r2/) | NOASSERTION | unverified | `algos/sign/less/less-252-45-r2` | LICENSE, ORIGIN.md |
-| [less-252-68-r2](less-252-68-r2/) | NOASSERTION | unverified | `algos/sign/less/less-252-68-r2` | LICENSE, ORIGIN.md |
-| [less-3b-r1](less-3b-r1/) | NOASSERTION | unverified | `algos/sign/less/less-3b-r1` | LICENSE, ORIGIN.md |
-| [less-3s-r1](less-3s-r1/) | NOASSERTION | unverified | `algos/sign/less/less-3s-r1` | LICENSE, ORIGIN.md |
-| [less-400-102-r2](less-400-102-r2/) | NOASSERTION | unverified | `algos/sign/less/less-400-102-r2` | LICENSE, ORIGIN.md |
-| [less-400-220-r2](less-400-220-r2/) | NOASSERTION | unverified | `algos/sign/less/less-400-220-r2` | LICENSE, ORIGIN.md |
-| [less-548-137-r2](less-548-137-r2/) | NOASSERTION | unverified | `algos/sign/less/less-548-137-r2` | LICENSE, ORIGIN.md |
-| [less-548-345-r2](less-548-345-r2/) | NOASSERTION | unverified | `algos/sign/less/less-548-345-r2` | LICENSE, ORIGIN.md |
-| [less-5b-r1](less-5b-r1/) | NOASSERTION | unverified | `algos/sign/less/less-5b-r1` | LICENSE, ORIGIN.md |
-| [less-5s-r1](less-5s-r1/) | NOASSERTION | unverified | `algos/sign/less/less-5s-r1` | LICENSE, ORIGIN.md |
-| [lex](lex/) | LicenseRef-Public-Domain | unverified | `algos/stream/lex/lex` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-brainpoolp256r1-sha256](libecc-decdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-brainpoolp320r1-sha384](libecc-decdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-brainpoolp384r1-sha384](libecc-decdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-brainpoolp512r1-sha512](libecc-decdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-frp256v1-sha256](libecc-decdsa-frp256v1-sha256/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-gost2001-cryptopro-a-streebog256](libecc-decdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-gost256-streebog256](libecc-decdsa-gost256-streebog256/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-gost512-streebog512](libecc-decdsa-gost512-streebog512/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-secp224r1-sha256](libecc-decdsa-secp224r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-secp256k1-sha256](libecc-decdsa-secp256k1-sha256/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-secp256k1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-secp256r1-sha256](libecc-decdsa-secp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-secp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-secp384r1-sha384](libecc-decdsa-secp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-secp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-decdsa-secp521r1-sha512](libecc-decdsa-secp521r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/decdsa/libecc-decdsa-secp521r1-sha512` | LICENSE, ORIGIN.md |
-| [libecc-ecdsa-brainpoolp256r1-sha256](libecc-ecdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecdsa/libecc-ecdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecdsa-brainpoolp320r1-sha384](libecc-ecdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecdsa/libecc-ecdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecdsa-brainpoolp384r1-sha384](libecc-ecdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecdsa/libecc-ecdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecdsa-brainpoolp512r1-sha512](libecc-ecdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/ecdsa/libecc-ecdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
-| [libecc-ecdsa-frp256v1-sha256](libecc-ecdsa-frp256v1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecdsa/libecc-ecdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecdsa-gost2001-cryptopro-a-streebog256](libecc-ecdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | unverified | `algos/sign/ecdsa/libecc-ecdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-ecdsa-gost256-streebog256](libecc-ecdsa-gost256-streebog256/) | BSD-2-Clause | unverified | `algos/sign/ecdsa/libecc-ecdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-ecdsa-gost512-streebog512](libecc-ecdsa-gost512-streebog512/) | BSD-2-Clause | unverified | `algos/sign/ecdsa/libecc-ecdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
-| [libecc-ecdsa-secp224r1-sha256](libecc-ecdsa-secp224r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecdsa/libecc-ecdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-brainpoolp256r1-sha256](libecc-ecfsdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-brainpoolp320r1-sha384](libecc-ecfsdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-brainpoolp384r1-sha384](libecc-ecfsdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-brainpoolp512r1-sha512](libecc-ecfsdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-frp256v1-sha256](libecc-ecfsdsa-frp256v1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-gost2001-cryptopro-a-streebog256](libecc-ecfsdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-gost256-streebog256](libecc-ecfsdsa-gost256-streebog256/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-gost512-streebog512](libecc-ecfsdsa-gost512-streebog512/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-secp224r1-sha256](libecc-ecfsdsa-secp224r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-secp256k1-sha256](libecc-ecfsdsa-secp256k1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-secp256k1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-secp256r1-sha256](libecc-ecfsdsa-secp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-secp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-secp384r1-sha384](libecc-ecfsdsa-secp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-secp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecfsdsa-secp521r1-sha512](libecc-ecfsdsa-secp521r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/ecfsdsa/libecc-ecfsdsa-secp521r1-sha512` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-brainpoolp256r1-sha256](libecc-ecgdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-brainpoolp320r1-sha384](libecc-ecgdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-brainpoolp384r1-sha384](libecc-ecgdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-brainpoolp512r1-sha512](libecc-ecgdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-frp256v1-sha256](libecc-ecgdsa-frp256v1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-gost2001-cryptopro-a-streebog256](libecc-ecgdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-gost256-streebog256](libecc-ecgdsa-gost256-streebog256/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-gost512-streebog512](libecc-ecgdsa-gost512-streebog512/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-secp224r1-sha256](libecc-ecgdsa-secp224r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-secp256k1-sha256](libecc-ecgdsa-secp256k1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-secp256k1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-secp256r1-sha256](libecc-ecgdsa-secp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-secp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-secp384r1-sha384](libecc-ecgdsa-secp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-secp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecgdsa-secp521r1-sha512](libecc-ecgdsa-secp521r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/ecgdsa/libecc-ecgdsa-secp521r1-sha512` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-brainpoolp256r1-sha256](libecc-eckcdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-brainpoolp320r1-sha384](libecc-eckcdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-brainpoolp384r1-sha384](libecc-eckcdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-brainpoolp512r1-sha512](libecc-eckcdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-frp256v1-sha256](libecc-eckcdsa-frp256v1-sha256/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-gost2001-cryptopro-a-streebog256](libecc-eckcdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-gost256-streebog256](libecc-eckcdsa-gost256-streebog256/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-gost512-streebog512](libecc-eckcdsa-gost512-streebog512/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-secp224r1-sha256](libecc-eckcdsa-secp224r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-secp256k1-sha256](libecc-eckcdsa-secp256k1-sha256/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-secp256k1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-secp256r1-sha256](libecc-eckcdsa-secp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-secp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-secp384r1-sha384](libecc-eckcdsa-secp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-secp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-eckcdsa-secp521r1-sha512](libecc-eckcdsa-secp521r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/eckcdsa/libecc-eckcdsa-secp521r1-sha512` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-brainpoolp256r1-sha256](libecc-ecosdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-brainpoolp320r1-sha384](libecc-ecosdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-brainpoolp384r1-sha384](libecc-ecosdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-brainpoolp512r1-sha512](libecc-ecosdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-frp256v1-sha256](libecc-ecosdsa-frp256v1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-gost2001-cryptopro-a-streebog256](libecc-ecosdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-gost256-streebog256](libecc-ecosdsa-gost256-streebog256/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-gost512-streebog512](libecc-ecosdsa-gost512-streebog512/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-secp224r1-sha256](libecc-ecosdsa-secp224r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-secp256k1-sha256](libecc-ecosdsa-secp256k1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-secp256k1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-secp256r1-sha256](libecc-ecosdsa-secp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-secp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-secp384r1-sha384](libecc-ecosdsa-secp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-secp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecosdsa-secp521r1-sha512](libecc-ecosdsa-secp521r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/ecosdsa/libecc-ecosdsa-secp521r1-sha512` | LICENSE, ORIGIN.md |
-| [libecc-ecrdsa-gost2001-cryptopro-a-streebog256](libecc-ecrdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | unverified | `algos/sign/ecrdsa/libecc-ecrdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-ecrdsa-gost256-streebog256](libecc-ecrdsa-gost256-streebog256/) | BSD-2-Clause | unverified | `algos/sign/ecrdsa/libecc-ecrdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-ecrdsa-gost512-streebog512](libecc-ecrdsa-gost512-streebog512/) | BSD-2-Clause | unverified | `algos/sign/ecrdsa/libecc-ecrdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-brainpoolp256r1-sha256](libecc-ecsdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-brainpoolp320r1-sha384](libecc-ecsdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-brainpoolp384r1-sha384](libecc-ecsdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-brainpoolp512r1-sha512](libecc-ecsdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-frp256v1-sha256](libecc-ecsdsa-frp256v1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-gost2001-cryptopro-a-streebog256](libecc-ecsdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-gost256-streebog256](libecc-ecsdsa-gost256-streebog256/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-gost512-streebog512](libecc-ecsdsa-gost512-streebog512/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-secp224r1-sha256](libecc-ecsdsa-secp224r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-secp256k1-sha256](libecc-ecsdsa-secp256k1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-secp256k1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-secp256r1-sha256](libecc-ecsdsa-secp256r1-sha256/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-secp256r1-sha256` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-secp384r1-sha384](libecc-ecsdsa-secp384r1-sha384/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-secp384r1-sha384` | LICENSE, ORIGIN.md |
-| [libecc-ecsdsa-secp521r1-sha512](libecc-ecsdsa-secp521r1-sha512/) | BSD-2-Clause | unverified | `algos/sign/ecsdsa/libecc-ecsdsa-secp521r1-sha512` | LICENSE, ORIGIN.md |
-| [light-saber-r1](light-saber-r1/) | NOASSERTION | unverified | `algos/kem/saber-r1/light-saber-r1` | LICENSE, ORIGIN.md |
-| [lightsaber-r3](lightsaber-r3/) | NOASSERTION | unverified | `algos/kem/saber-r3/lightsaber-r3` | LICENSE, ORIGIN.md |
-| [lightsaber2](lightsaber2/) | NOASSERTION | unverified | `algos/kem/lightsaber2/lightsaber2` | LICENSE, ORIGIN.md |
-| [lilliputaei128v1](lilliputaei128v1/) | NOASSERTION | unverified | `algos/aead/lilliputae/lilliputaei128v1` | LICENSE, ORIGIN.md |
-| [lilliputaei128v11](lilliputaei128v11/) | NOASSERTION | unverified | `algos/aead/lilliputaei128/lilliputaei128v11` | LICENSE, ORIGIN.md |
-| [lilliputaei192v1](lilliputaei192v1/) | NOASSERTION | unverified | `algos/aead/lilliputae/lilliputaei192v1` | LICENSE, ORIGIN.md |
-| [lilliputaei192v11](lilliputaei192v11/) | NOASSERTION | unverified | `algos/aead/lilliputaei192/lilliputaei192v11` | LICENSE, ORIGIN.md |
-| [lilliputaei256v1](lilliputaei256v1/) | NOASSERTION | unverified | `algos/aead/lilliputae/lilliputaei256v1` | LICENSE, ORIGIN.md |
-| [lilliputaei256v11](lilliputaei256v11/) | NOASSERTION | unverified | `algos/aead/lilliputaei256/lilliputaei256v11` | LICENSE, ORIGIN.md |
-| [lilliputaeii128v1](lilliputaeii128v1/) | NOASSERTION | unverified | `algos/aead/lilliputae/lilliputaeii128v1` | LICENSE, ORIGIN.md |
-| [lilliputaeii128v11](lilliputaeii128v11/) | NOASSERTION | unverified | `algos/aead/lilliputaeii128/lilliputaeii128v11` | LICENSE, ORIGIN.md |
-| [lilliputaeii192v1](lilliputaeii192v1/) | NOASSERTION | unverified | `algos/aead/lilliputae/lilliputaeii192v1` | LICENSE, ORIGIN.md |
-| [lilliputaeii192v11](lilliputaeii192v11/) | NOASSERTION | unverified | `algos/aead/lilliputaeii192/lilliputaeii192v11` | LICENSE, ORIGIN.md |
-| [lilliputaeii256v1](lilliputaeii256v1/) | NOASSERTION | unverified | `algos/aead/lilliputae/lilliputaeii256v1` | LICENSE, ORIGIN.md |
-| [lilliputaeii256v11](lilliputaeii256v11/) | NOASSERTION | unverified | `algos/aead/lilliputaeii256/lilliputaeii256v11` | LICENSE, ORIGIN.md |
-| [lima-encapcca](lima-encapcca/) | NOASSERTION | unverified | `algos/kem/lima/lima-encapcca` | LICENSE, ORIGIN.md |
-| [lima-encapcpa](lima-encapcpa/) | NOASSERTION | unverified | `algos/kem/lima/lima-encapcpa` | LICENSE, ORIGIN.md |
-| [lima2p1024cca](lima2p1024cca/) | NOASSERTION | unverified | `algos/kem/lima2p1024cca/lima2p1024cca` | LICENSE, ORIGIN.md |
-| [lima2p2048cca](lima2p2048cca/) | NOASSERTION | unverified | `algos/kem/lima2p2048cca/lima2p2048cca` | LICENSE, ORIGIN.md |
-| [limasp1018cca](limasp1018cca/) | NOASSERTION | unverified | `algos/kem/limasp1018cca/limasp1018cca` | LICENSE, ORIGIN.md |
-| [limasp1306cca](limasp1306cca/) | NOASSERTION | unverified | `algos/kem/limasp1306cca/limasp1306cca` | LICENSE, ORIGIN.md |
-| [limasp1822cca](limasp1822cca/) | NOASSERTION | unverified | `algos/kem/limasp1822cca/limasp1822cca` | LICENSE, ORIGIN.md |
-| [limasp2062cca](limasp2062cca/) | NOASSERTION | unverified | `algos/kem/limasp2062cca/limasp2062cca` | LICENSE, ORIGIN.md |
-| [limdolen128v1](limdolen128v1/) | NOASSERTION | unverified | `algos/aead/limdolen128/limdolen128v1` | LICENSE, ORIGIN.md |
-| [limdolen256v1](limdolen256v1/) | NOASSERTION | unverified | `algos/aead/limdolen256/limdolen256v1` | LICENSE, ORIGIN.md |
+| [kyber](kyber/) | LicenseRef-Public-Domain AND MIT | research | `algos/kem/kyber/kyber` | LICENSE, ORIGIN.md |
+| [kyber1024](kyber1024/) | NOASSERTION | research | `algos/kem/kyber1024/kyber1024` | LICENSE, ORIGIN.md |
+| [kyber1024-90s-r2](kyber1024-90s-r2/) | NOASSERTION | research | `algos/kem/crystalskyber-r2/kyber1024-90s-r2` | LICENSE, ORIGIN.md |
+| [kyber1024-90s-r3](kyber1024-90s-r3/) | CC0-1.0 | research | `algos/kem/kyber-r3/kyber1024-90s-r3` | LICENSE, ORIGIN.md |
+| [kyber1024-r1](kyber1024-r1/) | NOASSERTION | research | `algos/kem/crystalskyber-r1/kyber1024-r1` | LICENSE, ORIGIN.md |
+| [kyber1024-r2](kyber1024-r2/) | NOASSERTION | research | `algos/kem/crystalskyber-r2/kyber1024-r2` | LICENSE, ORIGIN.md |
+| [kyber1024-r3](kyber1024-r3/) | CC0-1.0 | research | `algos/kem/kyber-r3/kyber1024-r3` | LICENSE, ORIGIN.md |
+| [kyber512](kyber512/) | NOASSERTION | research | `algos/kem/kyber512/kyber512` | LICENSE, ORIGIN.md |
+| [kyber512-90s-r2](kyber512-90s-r2/) | NOASSERTION | research | `algos/kem/crystalskyber-r2/kyber512-90s-r2` | LICENSE, ORIGIN.md |
+| [kyber512-90s-r3](kyber512-90s-r3/) | CC0-1.0 | research | `algos/kem/kyber-r3/kyber512-90s-r3` | LICENSE, ORIGIN.md |
+| [kyber512-r1](kyber512-r1/) | NOASSERTION | research | `algos/kem/crystalskyber-r1/kyber512-r1` | LICENSE, ORIGIN.md |
+| [kyber512-r2](kyber512-r2/) | NOASSERTION | research | `algos/kem/crystalskyber-r2/kyber512-r2` | LICENSE, ORIGIN.md |
+| [kyber512-r3](kyber512-r3/) | CC0-1.0 | research | `algos/kem/kyber-r3/kyber512-r3` | LICENSE, ORIGIN.md |
+| [kyber768](kyber768/) | NOASSERTION | research | `algos/kem/kyber768/kyber768` | LICENSE, ORIGIN.md |
+| [kyber768-90s-r2](kyber768-90s-r2/) | NOASSERTION | research | `algos/kem/crystalskyber-r2/kyber768-90s-r2` | LICENSE, ORIGIN.md |
+| [kyber768-90s-r3](kyber768-90s-r3/) | CC0-1.0 | research | `algos/kem/kyber-r3/kyber768-90s-r3` | LICENSE, ORIGIN.md |
+| [kyber768-r1](kyber768-r1/) | NOASSERTION | research | `algos/kem/crystalskyber-r1/kyber768-r1` | LICENSE, ORIGIN.md |
+| [kyber768-r2](kyber768-r2/) | NOASSERTION | research | `algos/kem/crystalskyber-r2/kyber768-r2` | LICENSE, ORIGIN.md |
+| [kyber768-r3](kyber768-r3/) | CC0-1.0 | research | `algos/kem/kyber-r3/kyber768-r3` | LICENSE, ORIGIN.md |
+| [kyber90s1024](kyber90s1024/) | NOASSERTION | research | `algos/kem/kyber90s1024/kyber90s1024` | LICENSE, ORIGIN.md |
+| [kyber90s512](kyber90s512/) | NOASSERTION | research | `algos/kem/kyber90s512/kyber90s512` | LICENSE, ORIGIN.md |
+| [kyber90s768](kyber90s768/) | NOASSERTION | research | `algos/kem/kyber90s768/kyber90s768` | LICENSE, ORIGIN.md |
+| [lac-lac](lac-lac/) | NOASSERTION | research | `algos/kem/lac/lac-lac` | LICENSE, ORIGIN.md |
+| [lac-light-r1](lac-light-r1/) | NOASSERTION | research | `algos/kem/lac/lac-light-r1` | LICENSE, ORIGIN.md |
+| [lac128](lac128/) | NOASSERTION | research | `algos/kem/lac/lac128` | LICENSE, ORIGIN.md |
+| [lac192](lac192/) | NOASSERTION | research | `algos/kem/lac/lac192` | LICENSE, ORIGIN.md |
+| [lac256](lac256/) | NOASSERTION | research | `algos/kem/lac/lac256` | LICENSE, ORIGIN.md |
+| [lacv1](lacv1/) | NOASSERTION | research | `algos/aead/lacv1/lacv1` | LICENSE, ORIGIN.md |
+| [laemsimon128v1](laemsimon128v1/) | NOASSERTION | research | `algos/aead/laemsimon128/laemsimon128v1` | LICENSE, ORIGIN.md |
+| [laemsimon192v1](laemsimon192v1/) | NOASSERTION | research | `algos/aead/laemsimon192/laemsimon192v1` | LICENSE, ORIGIN.md |
+| [laemsimon256v1](laemsimon256v1/) | NOASSERTION | research | `algos/aead/laemsimon256/laemsimon256v1` | LICENSE, ORIGIN.md |
+| [lake-i-r1](lake-i-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/lake/lake-i-r1` | LICENSE, ORIGIN.md |
+| [lake-ii-r1](lake-ii-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/lake/lake-ii-r1` | LICENSE, ORIGIN.md |
+| [lake-iii-r1](lake-iii-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/lake/lake-iii-r1` | LICENSE, ORIGIN.md |
+| [lakekeyakv1](lakekeyakv1/) | NOASSERTION | research | `algos/aead/lakekeyakv1/lakekeyakv1` | LICENSE, ORIGIN.md |
+| [lakekeyakv2](lakekeyakv2/) | CC0-1.0 | research | `algos/aead/keyakv2/lakekeyakv2` | LICENSE, ORIGIN.md |
+| [lanarea-phc](lanarea-phc/) | CC0-1.0 | research | `algos/pwhash/lanarea/lanarea-phc` | LICENSE, ORIGIN.md |
+| [lane](lane/) | NOASSERTION | research | `algos/hash/lane/lane` | LICENSE, ORIGIN.md |
+| [lane-224-sha3r1](lane-224-sha3r1/) | NOASSERTION | research | `algos/hash/lane-sha3r1/lane-224-sha3r1` | LICENSE, ORIGIN.md |
+| [lane-256-sha3r1](lane-256-sha3r1/) | NOASSERTION | research | `algos/hash/lane-sha3r1/lane-256-sha3r1` | LICENSE, ORIGIN.md |
+| [lane-384-sha3r1](lane-384-sha3r1/) | NOASSERTION | research | `algos/hash/lane-sha3r1/lane-384-sha3r1` | LICENSE, ORIGIN.md |
+| [lane-512-sha3r1](lane-512-sha3r1/) | NOASSERTION | research | `algos/hash/lane-sha3r1/lane-512-sha3r1` | LICENSE, ORIGIN.md |
+| [lane256](lane256/) | NOASSERTION | research | `algos/hash/lane256/lane256` | LICENSE, ORIGIN.md |
+| [lane512](lane512/) | NOASSERTION | research | `algos/hash/lane512/lane512` | LICENSE, ORIGIN.md |
+| [lattisigns512](lattisigns512/) | NOASSERTION | research | `algos/sign/lattisigns/lattisigns512` | LICENSE, ORIGIN.md |
+| [lea-128](lea-128/) | MIT | candidate | `algos/block/lea/lea-128` | SOURCE.md |
+| [lea-128-gcm](lea-128-gcm/) | BSL-1.0 | candidate | `algos/aead/lea-gcm/lea-128-gcm` | LICENSE, ORIGIN.md |
+| [lea-192](lea-192/) | MIT | candidate | `algos/block/lea/lea-192` | SOURCE.md |
+| [lea-192-gcm](lea-192-gcm/) | BSL-1.0 | candidate | `algos/aead/lea-gcm/lea-192-gcm` | LICENSE, ORIGIN.md |
+| [lea-256](lea-256/) | MIT | candidate | `algos/block/lea/lea-256` | SOURCE.md |
+| [lea-256-gcm](lea-256-gcm/) | BSL-1.0 | candidate | `algos/aead/lea-gcm/lea-256-gcm` | LICENSE, ORIGIN.md |
+| [led80n6silcv1](led80n6silcv1/) | NOASSERTION | research | `algos/aead/led80n6silc/led80n6silcv1` | LICENSE, ORIGIN.md |
+| [led80n6t4silcv2](led80n6t4silcv2/) | NOASSERTION | research | `algos/aead/led80n6t4silcv2/led80n6t4silcv2` | LICENSE, ORIGIN.md |
+| [led80n6t4silcv3](led80n6t4silcv3/) | NOASSERTION | research | `algos/aead/led80n6t4silc/led80n6t4silcv3` | LICENSE, ORIGIN.md |
+| [ledacrypt-kem-cpa-sl1-n0-2](ledacrypt-kem-cpa-sl1-n0-2/) | NOASSERTION | research | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl1-n0-2` | LICENSE, ORIGIN.md |
+| [ledacrypt-kem-cpa-sl1-n0-3](ledacrypt-kem-cpa-sl1-n0-3/) | NOASSERTION | research | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl1-n0-3` | LICENSE, ORIGIN.md |
+| [ledacrypt-kem-cpa-sl1-n0-4](ledacrypt-kem-cpa-sl1-n0-4/) | NOASSERTION | research | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl1-n0-4` | LICENSE, ORIGIN.md |
+| [ledacrypt-kem-cpa-sl3-n0-2](ledacrypt-kem-cpa-sl3-n0-2/) | NOASSERTION | research | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl3-n0-2` | LICENSE, ORIGIN.md |
+| [ledacrypt-kem-cpa-sl3-n0-3](ledacrypt-kem-cpa-sl3-n0-3/) | NOASSERTION | research | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl3-n0-3` | LICENSE, ORIGIN.md |
+| [ledacrypt-kem-cpa-sl3-n0-4](ledacrypt-kem-cpa-sl3-n0-4/) | NOASSERTION | research | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl3-n0-4` | LICENSE, ORIGIN.md |
+| [ledacrypt-kem-cpa-sl5-n0-2](ledacrypt-kem-cpa-sl5-n0-2/) | NOASSERTION | research | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl5-n0-2` | LICENSE, ORIGIN.md |
+| [ledacrypt-kem-cpa-sl5-n0-3](ledacrypt-kem-cpa-sl5-n0-3/) | NOASSERTION | research | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl5-n0-3` | LICENSE, ORIGIN.md |
+| [ledacrypt-kem-cpa-sl5-n0-4](ledacrypt-kem-cpa-sl5-n0-4/) | NOASSERTION | research | `algos/kem/ledacrypt-kem-cpa/ledacrypt-kem-cpa-sl5-n0-4` | LICENSE, ORIGIN.md |
+| [ledacrypt-kem-lt-sl1-n0-2](ledacrypt-kem-lt-sl1-n0-2/) | NOASSERTION | research | `algos/kem/ledacrypt-kem-lt/ledacrypt-kem-lt-sl1-n0-2` | LICENSE, ORIGIN.md |
+| [ledacrypt-kem-lt-sl3-n0-2](ledacrypt-kem-lt-sl3-n0-2/) | NOASSERTION | research | `algos/kem/ledacrypt-kem-lt/ledacrypt-kem-lt-sl3-n0-2` | LICENSE, ORIGIN.md |
+| [ledacrypt-kem-lt-sl5-n0-2](ledacrypt-kem-lt-sl5-n0-2/) | NOASSERTION | research | `algos/kem/ledacrypt-kem-lt/ledacrypt-kem-lt-sl5-n0-2` | LICENSE, ORIGIN.md |
+| [ledacrypt-pkc-sl1-n0-2](ledacrypt-pkc-sl1-n0-2/) | NOASSERTION | research | `algos/pke/ledacrypt-pkc/ledacrypt-pkc-sl1-n0-2` | LICENSE, ORIGIN.md |
+| [ledacrypt-pkc-sl3-n0-2](ledacrypt-pkc-sl3-n0-2/) | NOASSERTION | research | `algos/pke/ledacrypt-pkc/ledacrypt-pkc-sl3-n0-2` | LICENSE, ORIGIN.md |
+| [ledacrypt-pkc-sl5-n0-2](ledacrypt-pkc-sl5-n0-2/) | NOASSERTION | research | `algos/pke/ledacrypt-pkc/ledacrypt-pkc-sl5-n0-2` | LICENSE, ORIGIN.md |
+| [ledakem-sl1-n0-2](ledakem-sl1-n0-2/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl1-n0-2` | LICENSE, ORIGIN.md |
+| [ledakem-sl1-n0-3](ledakem-sl1-n0-3/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl1-n0-3` | LICENSE, ORIGIN.md |
+| [ledakem-sl1-n0-4](ledakem-sl1-n0-4/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl1-n0-4` | LICENSE, ORIGIN.md |
+| [ledakem-sl3-n0-2](ledakem-sl3-n0-2/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl3-n0-2` | LICENSE, ORIGIN.md |
+| [ledakem-sl3-n0-3](ledakem-sl3-n0-3/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl3-n0-3` | LICENSE, ORIGIN.md |
+| [ledakem-sl3-n0-4](ledakem-sl3-n0-4/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl3-n0-4` | LICENSE, ORIGIN.md |
+| [ledakem-sl5-n0-2](ledakem-sl5-n0-2/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl5-n0-2` | LICENSE, ORIGIN.md |
+| [ledakem-sl5-n0-3](ledakem-sl5-n0-3/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl5-n0-3` | LICENSE, ORIGIN.md |
+| [ledakem-sl5-n0-4](ledakem-sl5-n0-4/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl5-n0-4` | LICENSE, ORIGIN.md |
+| [ledapkc-sl1-n0-2](ledapkc-sl1-n0-2/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl1-n0-2` | LICENSE, ORIGIN.md |
+| [ledapkc-sl1-n0-3](ledapkc-sl1-n0-3/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl1-n0-3` | LICENSE, ORIGIN.md |
+| [ledapkc-sl1-n0-4](ledapkc-sl1-n0-4/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl1-n0-4` | LICENSE, ORIGIN.md |
+| [ledapkc-sl3-n0-2](ledapkc-sl3-n0-2/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl3-n0-2` | LICENSE, ORIGIN.md |
+| [ledapkc-sl3-n0-3](ledapkc-sl3-n0-3/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl3-n0-3` | LICENSE, ORIGIN.md |
+| [ledapkc-sl3-n0-4](ledapkc-sl3-n0-4/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl3-n0-4` | LICENSE, ORIGIN.md |
+| [ledapkc-sl5-n0-2](ledapkc-sl5-n0-2/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl5-n0-2` | LICENSE, ORIGIN.md |
+| [ledapkc-sl5-n0-3](ledapkc-sl5-n0-3/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl5-n0-3` | LICENSE, ORIGIN.md |
+| [ledapkc-sl5-n0-4](ledapkc-sl5-n0-4/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl5-n0-4` | LICENSE, ORIGIN.md |
+| [lepton](lepton/) | NOASSERTION | research | `algos/kem/lepton/lepton` | LICENSE, ORIGIN.md |
+| [lesamnta-224-sha3r1](lesamnta-224-sha3r1/) | NOASSERTION | research | `algos/hash/lesamnta-sha3r1/lesamnta-224-sha3r1` | LICENSE, ORIGIN.md |
+| [lesamnta-256-sha3r1](lesamnta-256-sha3r1/) | NOASSERTION | research | `algos/hash/lesamnta-sha3r1/lesamnta-256-sha3r1` | LICENSE, ORIGIN.md |
+| [lesamnta-384-sha3r1](lesamnta-384-sha3r1/) | NOASSERTION | research | `algos/hash/lesamnta-sha3r1/lesamnta-384-sha3r1` | LICENSE, ORIGIN.md |
+| [lesamnta-512-sha3r1](lesamnta-512-sha3r1/) | NOASSERTION | research | `algos/hash/lesamnta-sha3r1/lesamnta-512-sha3r1` | LICENSE, ORIGIN.md |
+| [lesamnta-lw](lesamnta-lw/) | MIT | standard | `algos/hash/lesamnta-lw/lesamnta-lw` | LICENSE, ORIGIN.md |
+| [less-1b-r1](less-1b-r1/) | NOASSERTION | research | `algos/sign/less/less-1b-r1` | LICENSE, ORIGIN.md |
+| [less-1i-r1](less-1i-r1/) | NOASSERTION | research | `algos/sign/less/less-1i-r1` | LICENSE, ORIGIN.md |
+| [less-1s-r1](less-1s-r1/) | NOASSERTION | research | `algos/sign/less/less-1s-r1` | LICENSE, ORIGIN.md |
+| [less-252-192-r2](less-252-192-r2/) | NOASSERTION | research | `algos/sign/less/less-252-192-r2` | LICENSE, ORIGIN.md |
+| [less-252-45-r2](less-252-45-r2/) | NOASSERTION | research | `algos/sign/less/less-252-45-r2` | LICENSE, ORIGIN.md |
+| [less-252-68-r2](less-252-68-r2/) | NOASSERTION | research | `algos/sign/less/less-252-68-r2` | LICENSE, ORIGIN.md |
+| [less-3b-r1](less-3b-r1/) | NOASSERTION | research | `algos/sign/less/less-3b-r1` | LICENSE, ORIGIN.md |
+| [less-3s-r1](less-3s-r1/) | NOASSERTION | research | `algos/sign/less/less-3s-r1` | LICENSE, ORIGIN.md |
+| [less-400-102-r2](less-400-102-r2/) | NOASSERTION | research | `algos/sign/less/less-400-102-r2` | LICENSE, ORIGIN.md |
+| [less-400-220-r2](less-400-220-r2/) | NOASSERTION | research | `algos/sign/less/less-400-220-r2` | LICENSE, ORIGIN.md |
+| [less-548-137-r2](less-548-137-r2/) | NOASSERTION | research | `algos/sign/less/less-548-137-r2` | LICENSE, ORIGIN.md |
+| [less-548-345-r2](less-548-345-r2/) | NOASSERTION | research | `algos/sign/less/less-548-345-r2` | LICENSE, ORIGIN.md |
+| [less-5b-r1](less-5b-r1/) | NOASSERTION | research | `algos/sign/less/less-5b-r1` | LICENSE, ORIGIN.md |
+| [less-5s-r1](less-5s-r1/) | NOASSERTION | research | `algos/sign/less/less-5s-r1` | LICENSE, ORIGIN.md |
+| [lex](lex/) | LicenseRef-Public-Domain | broken | `algos/stream/lex/lex` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-brainpoolp256r1-sha256](libecc-decdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | standard | `algos/sign/decdsa/libecc-decdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-brainpoolp320r1-sha384](libecc-decdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | standard | `algos/sign/decdsa/libecc-decdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-brainpoolp384r1-sha384](libecc-decdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | standard | `algos/sign/decdsa/libecc-decdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-brainpoolp512r1-sha512](libecc-decdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | standard | `algos/sign/decdsa/libecc-decdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-frp256v1-sha256](libecc-decdsa-frp256v1-sha256/) | BSD-2-Clause | candidate | `algos/sign/decdsa/libecc-decdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-gost2001-cryptopro-a-streebog256](libecc-decdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | candidate | `algos/sign/decdsa/libecc-decdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-gost256-streebog256](libecc-decdsa-gost256-streebog256/) | BSD-2-Clause | candidate | `algos/sign/decdsa/libecc-decdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-gost512-streebog512](libecc-decdsa-gost512-streebog512/) | BSD-2-Clause | candidate | `algos/sign/decdsa/libecc-decdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-secp224r1-sha256](libecc-decdsa-secp224r1-sha256/) | BSD-2-Clause | standard | `algos/sign/decdsa/libecc-decdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-secp256k1-sha256](libecc-decdsa-secp256k1-sha256/) | BSD-2-Clause | standard | `algos/sign/decdsa/libecc-decdsa-secp256k1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-secp256r1-sha256](libecc-decdsa-secp256r1-sha256/) | BSD-2-Clause | standard | `algos/sign/decdsa/libecc-decdsa-secp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-secp384r1-sha384](libecc-decdsa-secp384r1-sha384/) | BSD-2-Clause | standard | `algos/sign/decdsa/libecc-decdsa-secp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-decdsa-secp521r1-sha512](libecc-decdsa-secp521r1-sha512/) | BSD-2-Clause | standard | `algos/sign/decdsa/libecc-decdsa-secp521r1-sha512` | LICENSE, ORIGIN.md |
+| [libecc-ecdsa-brainpoolp256r1-sha256](libecc-ecdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecdsa/libecc-ecdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecdsa-brainpoolp320r1-sha384](libecc-ecdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | standard | `algos/sign/ecdsa/libecc-ecdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecdsa-brainpoolp384r1-sha384](libecc-ecdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | standard | `algos/sign/ecdsa/libecc-ecdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecdsa-brainpoolp512r1-sha512](libecc-ecdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | standard | `algos/sign/ecdsa/libecc-ecdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
+| [libecc-ecdsa-frp256v1-sha256](libecc-ecdsa-frp256v1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecdsa/libecc-ecdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecdsa-gost2001-cryptopro-a-streebog256](libecc-ecdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | candidate | `algos/sign/ecdsa/libecc-ecdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-ecdsa-gost256-streebog256](libecc-ecdsa-gost256-streebog256/) | BSD-2-Clause | candidate | `algos/sign/ecdsa/libecc-ecdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-ecdsa-gost512-streebog512](libecc-ecdsa-gost512-streebog512/) | BSD-2-Clause | candidate | `algos/sign/ecdsa/libecc-ecdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
+| [libecc-ecdsa-secp224r1-sha256](libecc-ecdsa-secp224r1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecdsa/libecc-ecdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-brainpoolp256r1-sha256](libecc-ecfsdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecfsdsa/libecc-ecfsdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-brainpoolp320r1-sha384](libecc-ecfsdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | candidate | `algos/sign/ecfsdsa/libecc-ecfsdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-brainpoolp384r1-sha384](libecc-ecfsdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | standard | `algos/sign/ecfsdsa/libecc-ecfsdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-brainpoolp512r1-sha512](libecc-ecfsdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | standard | `algos/sign/ecfsdsa/libecc-ecfsdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-frp256v1-sha256](libecc-ecfsdsa-frp256v1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecfsdsa/libecc-ecfsdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-gost2001-cryptopro-a-streebog256](libecc-ecfsdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | candidate | `algos/sign/ecfsdsa/libecc-ecfsdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-gost256-streebog256](libecc-ecfsdsa-gost256-streebog256/) | BSD-2-Clause | candidate | `algos/sign/ecfsdsa/libecc-ecfsdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-gost512-streebog512](libecc-ecfsdsa-gost512-streebog512/) | BSD-2-Clause | candidate | `algos/sign/ecfsdsa/libecc-ecfsdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-secp224r1-sha256](libecc-ecfsdsa-secp224r1-sha256/) | BSD-2-Clause | candidate | `algos/sign/ecfsdsa/libecc-ecfsdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-secp256k1-sha256](libecc-ecfsdsa-secp256k1-sha256/) | BSD-2-Clause | candidate | `algos/sign/ecfsdsa/libecc-ecfsdsa-secp256k1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-secp256r1-sha256](libecc-ecfsdsa-secp256r1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecfsdsa/libecc-ecfsdsa-secp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-secp384r1-sha384](libecc-ecfsdsa-secp384r1-sha384/) | BSD-2-Clause | standard | `algos/sign/ecfsdsa/libecc-ecfsdsa-secp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecfsdsa-secp521r1-sha512](libecc-ecfsdsa-secp521r1-sha512/) | BSD-2-Clause | standard | `algos/sign/ecfsdsa/libecc-ecfsdsa-secp521r1-sha512` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-brainpoolp256r1-sha256](libecc-ecgdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecgdsa/libecc-ecgdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-brainpoolp320r1-sha384](libecc-ecgdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | candidate | `algos/sign/ecgdsa/libecc-ecgdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-brainpoolp384r1-sha384](libecc-ecgdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | standard | `algos/sign/ecgdsa/libecc-ecgdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-brainpoolp512r1-sha512](libecc-ecgdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | candidate | `algos/sign/ecgdsa/libecc-ecgdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-frp256v1-sha256](libecc-ecgdsa-frp256v1-sha256/) | BSD-2-Clause | candidate | `algos/sign/ecgdsa/libecc-ecgdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-gost2001-cryptopro-a-streebog256](libecc-ecgdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | candidate | `algos/sign/ecgdsa/libecc-ecgdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-gost256-streebog256](libecc-ecgdsa-gost256-streebog256/) | BSD-2-Clause | candidate | `algos/sign/ecgdsa/libecc-ecgdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-gost512-streebog512](libecc-ecgdsa-gost512-streebog512/) | BSD-2-Clause | candidate | `algos/sign/ecgdsa/libecc-ecgdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-secp224r1-sha256](libecc-ecgdsa-secp224r1-sha256/) | BSD-2-Clause | candidate | `algos/sign/ecgdsa/libecc-ecgdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-secp256k1-sha256](libecc-ecgdsa-secp256k1-sha256/) | BSD-2-Clause | candidate | `algos/sign/ecgdsa/libecc-ecgdsa-secp256k1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-secp256r1-sha256](libecc-ecgdsa-secp256r1-sha256/) | BSD-2-Clause | candidate | `algos/sign/ecgdsa/libecc-ecgdsa-secp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-secp384r1-sha384](libecc-ecgdsa-secp384r1-sha384/) | BSD-2-Clause | candidate | `algos/sign/ecgdsa/libecc-ecgdsa-secp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecgdsa-secp521r1-sha512](libecc-ecgdsa-secp521r1-sha512/) | BSD-2-Clause | candidate | `algos/sign/ecgdsa/libecc-ecgdsa-secp521r1-sha512` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-brainpoolp256r1-sha256](libecc-eckcdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | standard | `algos/sign/eckcdsa/libecc-eckcdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-brainpoolp320r1-sha384](libecc-eckcdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | candidate | `algos/sign/eckcdsa/libecc-eckcdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-brainpoolp384r1-sha384](libecc-eckcdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | standard | `algos/sign/eckcdsa/libecc-eckcdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-brainpoolp512r1-sha512](libecc-eckcdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | standard | `algos/sign/eckcdsa/libecc-eckcdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-frp256v1-sha256](libecc-eckcdsa-frp256v1-sha256/) | BSD-2-Clause | standard | `algos/sign/eckcdsa/libecc-eckcdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-gost2001-cryptopro-a-streebog256](libecc-eckcdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | candidate | `algos/sign/eckcdsa/libecc-eckcdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-gost256-streebog256](libecc-eckcdsa-gost256-streebog256/) | BSD-2-Clause | candidate | `algos/sign/eckcdsa/libecc-eckcdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-gost512-streebog512](libecc-eckcdsa-gost512-streebog512/) | BSD-2-Clause | candidate | `algos/sign/eckcdsa/libecc-eckcdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-secp224r1-sha256](libecc-eckcdsa-secp224r1-sha256/) | BSD-2-Clause | standard | `algos/sign/eckcdsa/libecc-eckcdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-secp256k1-sha256](libecc-eckcdsa-secp256k1-sha256/) | BSD-2-Clause | candidate | `algos/sign/eckcdsa/libecc-eckcdsa-secp256k1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-secp256r1-sha256](libecc-eckcdsa-secp256r1-sha256/) | BSD-2-Clause | standard | `algos/sign/eckcdsa/libecc-eckcdsa-secp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-secp384r1-sha384](libecc-eckcdsa-secp384r1-sha384/) | BSD-2-Clause | standard | `algos/sign/eckcdsa/libecc-eckcdsa-secp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-eckcdsa-secp521r1-sha512](libecc-eckcdsa-secp521r1-sha512/) | BSD-2-Clause | standard | `algos/sign/eckcdsa/libecc-eckcdsa-secp521r1-sha512` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-brainpoolp256r1-sha256](libecc-ecosdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecosdsa/libecc-ecosdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-brainpoolp320r1-sha384](libecc-ecosdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | candidate | `algos/sign/ecosdsa/libecc-ecosdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-brainpoolp384r1-sha384](libecc-ecosdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | standard | `algos/sign/ecosdsa/libecc-ecosdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-brainpoolp512r1-sha512](libecc-ecosdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | standard | `algos/sign/ecosdsa/libecc-ecosdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-frp256v1-sha256](libecc-ecosdsa-frp256v1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecosdsa/libecc-ecosdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-gost2001-cryptopro-a-streebog256](libecc-ecosdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | candidate | `algos/sign/ecosdsa/libecc-ecosdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-gost256-streebog256](libecc-ecosdsa-gost256-streebog256/) | BSD-2-Clause | candidate | `algos/sign/ecosdsa/libecc-ecosdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-gost512-streebog512](libecc-ecosdsa-gost512-streebog512/) | BSD-2-Clause | candidate | `algos/sign/ecosdsa/libecc-ecosdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-secp224r1-sha256](libecc-ecosdsa-secp224r1-sha256/) | BSD-2-Clause | candidate | `algos/sign/ecosdsa/libecc-ecosdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-secp256k1-sha256](libecc-ecosdsa-secp256k1-sha256/) | BSD-2-Clause | candidate | `algos/sign/ecosdsa/libecc-ecosdsa-secp256k1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-secp256r1-sha256](libecc-ecosdsa-secp256r1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecosdsa/libecc-ecosdsa-secp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-secp384r1-sha384](libecc-ecosdsa-secp384r1-sha384/) | BSD-2-Clause | standard | `algos/sign/ecosdsa/libecc-ecosdsa-secp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecosdsa-secp521r1-sha512](libecc-ecosdsa-secp521r1-sha512/) | BSD-2-Clause | standard | `algos/sign/ecosdsa/libecc-ecosdsa-secp521r1-sha512` | LICENSE, ORIGIN.md |
+| [libecc-ecrdsa-gost2001-cryptopro-a-streebog256](libecc-ecrdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | candidate | `algos/sign/ecrdsa/libecc-ecrdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-ecrdsa-gost256-streebog256](libecc-ecrdsa-gost256-streebog256/) | BSD-2-Clause | candidate | `algos/sign/ecrdsa/libecc-ecrdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-ecrdsa-gost512-streebog512](libecc-ecrdsa-gost512-streebog512/) | BSD-2-Clause | candidate | `algos/sign/ecrdsa/libecc-ecrdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-brainpoolp256r1-sha256](libecc-ecsdsa-brainpoolp256r1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecsdsa/libecc-ecsdsa-brainpoolp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-brainpoolp320r1-sha384](libecc-ecsdsa-brainpoolp320r1-sha384/) | BSD-2-Clause | candidate | `algos/sign/ecsdsa/libecc-ecsdsa-brainpoolp320r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-brainpoolp384r1-sha384](libecc-ecsdsa-brainpoolp384r1-sha384/) | BSD-2-Clause | standard | `algos/sign/ecsdsa/libecc-ecsdsa-brainpoolp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-brainpoolp512r1-sha512](libecc-ecsdsa-brainpoolp512r1-sha512/) | BSD-2-Clause | standard | `algos/sign/ecsdsa/libecc-ecsdsa-brainpoolp512r1-sha512` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-frp256v1-sha256](libecc-ecsdsa-frp256v1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecsdsa/libecc-ecsdsa-frp256v1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-gost2001-cryptopro-a-streebog256](libecc-ecsdsa-gost2001-cryptopro-a-streebog256/) | BSD-2-Clause | candidate | `algos/sign/ecsdsa/libecc-ecsdsa-gost2001-cryptopro-a-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-gost256-streebog256](libecc-ecsdsa-gost256-streebog256/) | BSD-2-Clause | candidate | `algos/sign/ecsdsa/libecc-ecsdsa-gost256-streebog256` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-gost512-streebog512](libecc-ecsdsa-gost512-streebog512/) | BSD-2-Clause | candidate | `algos/sign/ecsdsa/libecc-ecsdsa-gost512-streebog512` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-secp224r1-sha256](libecc-ecsdsa-secp224r1-sha256/) | BSD-2-Clause | candidate | `algos/sign/ecsdsa/libecc-ecsdsa-secp224r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-secp256k1-sha256](libecc-ecsdsa-secp256k1-sha256/) | BSD-2-Clause | candidate | `algos/sign/ecsdsa/libecc-ecsdsa-secp256k1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-secp256r1-sha256](libecc-ecsdsa-secp256r1-sha256/) | BSD-2-Clause | standard | `algos/sign/ecsdsa/libecc-ecsdsa-secp256r1-sha256` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-secp384r1-sha384](libecc-ecsdsa-secp384r1-sha384/) | BSD-2-Clause | standard | `algos/sign/ecsdsa/libecc-ecsdsa-secp384r1-sha384` | LICENSE, ORIGIN.md |
+| [libecc-ecsdsa-secp521r1-sha512](libecc-ecsdsa-secp521r1-sha512/) | BSD-2-Clause | standard | `algos/sign/ecsdsa/libecc-ecsdsa-secp521r1-sha512` | LICENSE, ORIGIN.md |
+| [light-saber-r1](light-saber-r1/) | NOASSERTION | research | `algos/kem/saber-r1/light-saber-r1` | LICENSE, ORIGIN.md |
+| [lightsaber-r3](lightsaber-r3/) | NOASSERTION | research | `algos/kem/saber-r3/lightsaber-r3` | LICENSE, ORIGIN.md |
+| [lightsaber2](lightsaber2/) | NOASSERTION | research | `algos/kem/lightsaber2/lightsaber2` | LICENSE, ORIGIN.md |
+| [lilliputaei128v1](lilliputaei128v1/) | NOASSERTION | research | `algos/aead/lilliputae/lilliputaei128v1` | LICENSE, ORIGIN.md |
+| [lilliputaei128v11](lilliputaei128v11/) | NOASSERTION | research | `algos/aead/lilliputaei128/lilliputaei128v11` | LICENSE, ORIGIN.md |
+| [lilliputaei192v1](lilliputaei192v1/) | NOASSERTION | research | `algos/aead/lilliputae/lilliputaei192v1` | LICENSE, ORIGIN.md |
+| [lilliputaei192v11](lilliputaei192v11/) | NOASSERTION | research | `algos/aead/lilliputaei192/lilliputaei192v11` | LICENSE, ORIGIN.md |
+| [lilliputaei256v1](lilliputaei256v1/) | NOASSERTION | research | `algos/aead/lilliputae/lilliputaei256v1` | LICENSE, ORIGIN.md |
+| [lilliputaei256v11](lilliputaei256v11/) | NOASSERTION | research | `algos/aead/lilliputaei256/lilliputaei256v11` | LICENSE, ORIGIN.md |
+| [lilliputaeii128v1](lilliputaeii128v1/) | NOASSERTION | research | `algos/aead/lilliputae/lilliputaeii128v1` | LICENSE, ORIGIN.md |
+| [lilliputaeii128v11](lilliputaeii128v11/) | NOASSERTION | research | `algos/aead/lilliputaeii128/lilliputaeii128v11` | LICENSE, ORIGIN.md |
+| [lilliputaeii192v1](lilliputaeii192v1/) | NOASSERTION | research | `algos/aead/lilliputae/lilliputaeii192v1` | LICENSE, ORIGIN.md |
+| [lilliputaeii192v11](lilliputaeii192v11/) | NOASSERTION | research | `algos/aead/lilliputaeii192/lilliputaeii192v11` | LICENSE, ORIGIN.md |
+| [lilliputaeii256v1](lilliputaeii256v1/) | NOASSERTION | research | `algos/aead/lilliputae/lilliputaeii256v1` | LICENSE, ORIGIN.md |
+| [lilliputaeii256v11](lilliputaeii256v11/) | NOASSERTION | research | `algos/aead/lilliputaeii256/lilliputaeii256v11` | LICENSE, ORIGIN.md |
+| [lima-encapcca](lima-encapcca/) | NOASSERTION | research | `algos/kem/lima/lima-encapcca` | LICENSE, ORIGIN.md |
+| [lima-encapcpa](lima-encapcpa/) | NOASSERTION | research | `algos/kem/lima/lima-encapcpa` | LICENSE, ORIGIN.md |
+| [lima2p1024cca](lima2p1024cca/) | NOASSERTION | research | `algos/kem/lima2p1024cca/lima2p1024cca` | LICENSE, ORIGIN.md |
+| [lima2p2048cca](lima2p2048cca/) | NOASSERTION | research | `algos/kem/lima2p2048cca/lima2p2048cca` | LICENSE, ORIGIN.md |
+| [limasp1018cca](limasp1018cca/) | NOASSERTION | research | `algos/kem/limasp1018cca/limasp1018cca` | LICENSE, ORIGIN.md |
+| [limasp1306cca](limasp1306cca/) | NOASSERTION | research | `algos/kem/limasp1306cca/limasp1306cca` | LICENSE, ORIGIN.md |
+| [limasp1822cca](limasp1822cca/) | NOASSERTION | research | `algos/kem/limasp1822cca/limasp1822cca` | LICENSE, ORIGIN.md |
+| [limasp2062cca](limasp2062cca/) | NOASSERTION | research | `algos/kem/limasp2062cca/limasp2062cca` | LICENSE, ORIGIN.md |
+| [limdolen128v1](limdolen128v1/) | NOASSERTION | research | `algos/aead/limdolen128/limdolen128v1` | LICENSE, ORIGIN.md |
+| [limdolen256v1](limdolen256v1/) | NOASSERTION | research | `algos/aead/limdolen256/limdolen256v1` | LICENSE, ORIGIN.md |
 | [lm-hash](lm-hash/) | MIT OR Apache-2.0 | broken | `algos/hash/lm/lm-hash` | SOURCE.md |
-| [lms-sha256-h10-w1](lms-sha256-h10-w1/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h10-w1` | SOURCE.md |
-| [lms-sha256-h10-w2](lms-sha256-h10-w2/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h10-w2` | SOURCE.md |
-| [lms-sha256-h10-w4](lms-sha256-h10-w4/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h10-w4` | SOURCE.md |
-| [lms-sha256-h10-w8](lms-sha256-h10-w8/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h10-w8` | SOURCE.md |
-| [lms-sha256-h15-w1](lms-sha256-h15-w1/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h15-w1` | SOURCE.md |
-| [lms-sha256-h15-w2](lms-sha256-h15-w2/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h15-w2` | SOURCE.md |
-| [lms-sha256-h15-w4](lms-sha256-h15-w4/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h15-w4` | SOURCE.md |
-| [lms-sha256-h15-w8](lms-sha256-h15-w8/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h15-w8` | SOURCE.md |
-| [lms-sha256-h20-w1](lms-sha256-h20-w1/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h20-w1` | SOURCE.md |
-| [lms-sha256-h20-w2](lms-sha256-h20-w2/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h20-w2` | SOURCE.md |
-| [lms-sha256-h20-w4](lms-sha256-h20-w4/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h20-w4` | SOURCE.md |
-| [lms-sha256-h20-w8](lms-sha256-h20-w8/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h20-w8` | SOURCE.md |
-| [lms-sha256-h25-w1](lms-sha256-h25-w1/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h25-w1` | SOURCE.md |
-| [lms-sha256-h25-w2](lms-sha256-h25-w2/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h25-w2` | SOURCE.md |
-| [lms-sha256-h25-w4](lms-sha256-h25-w4/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h25-w4` | SOURCE.md |
-| [lms-sha256-h25-w8](lms-sha256-h25-w8/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h25-w8` | SOURCE.md |
-| [lms-sha256-h5-w1](lms-sha256-h5-w1/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h5-w1` | SOURCE.md |
-| [lms-sha256-h5-w2](lms-sha256-h5-w2/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h5-w2` | SOURCE.md |
-| [lms-sha256-h5-w4](lms-sha256-h5-w4/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h5-w4` | SOURCE.md |
-| [lms-sha256-h5-w8](lms-sha256-h5-w8/) | Apache-2.0 | unverified | `algos/sign/lms/lms-sha256-h5-w8` | SOURCE.md |
-| [lms-sha256-m24-h10-w8](lms-sha256-m24-h10-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-sha256-m24-h10-w8` | LICENSE, ORIGIN.md |
-| [lms-sha256-m24-h15-w8](lms-sha256-m24-h15-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-sha256-m24-h15-w8` | LICENSE, ORIGIN.md |
-| [lms-sha256-m24-h20-w8](lms-sha256-m24-h20-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-sha256-m24-h20-w8` | LICENSE, ORIGIN.md |
-| [lms-sha256-m24-h25-w8](lms-sha256-m24-h25-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-sha256-m24-h25-w8` | LICENSE, ORIGIN.md |
-| [lms-sha256-m24-h5-w8](lms-sha256-m24-h5-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-sha256-m24-h5-w8` | LICENSE, ORIGIN.md |
-| [lms-shake256-m24-h10-w8](lms-shake256-m24-h10-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-shake256-m24-h10-w8` | LICENSE, ORIGIN.md |
-| [lms-shake256-m24-h15-w8](lms-shake256-m24-h15-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-shake256-m24-h15-w8` | LICENSE, ORIGIN.md |
-| [lms-shake256-m24-h20-w8](lms-shake256-m24-h20-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-shake256-m24-h20-w8` | LICENSE, ORIGIN.md |
-| [lms-shake256-m24-h25-w8](lms-shake256-m24-h25-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-shake256-m24-h25-w8` | LICENSE, ORIGIN.md |
-| [lms-shake256-m24-h5-w8](lms-shake256-m24-h5-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-shake256-m24-h5-w8` | LICENSE, ORIGIN.md |
-| [lms-shake256-m32-h10-w8](lms-shake256-m32-h10-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-shake256-m32-h10-w8` | LICENSE, ORIGIN.md |
-| [lms-shake256-m32-h15-w8](lms-shake256-m32-h15-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-shake256-m32-h15-w8` | LICENSE, ORIGIN.md |
-| [lms-shake256-m32-h20-w8](lms-shake256-m32-h20-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-shake256-m32-h20-w8` | LICENSE, ORIGIN.md |
-| [lms-shake256-m32-h25-w8](lms-shake256-m32-h25-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-shake256-m32-h25-w8` | LICENSE, ORIGIN.md |
-| [lms-shake256-m32-h5-w8](lms-shake256-m32-h5-w8/) | BSD-2-Clause | unverified | `algos/sign/lms/lms-shake256-m32-h5-w8` | LICENSE, ORIGIN.md |
-| [locker-i-r1](locker-i-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/locker/locker-i-r1` | LICENSE, ORIGIN.md |
-| [locker-ii-r1](locker-ii-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/locker/locker-ii-r1` | LICENSE, ORIGIN.md |
-| [locker-iii-r1](locker-iii-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/locker/locker-iii-r1` | LICENSE, ORIGIN.md |
-| [locker-iv-r1](locker-iv-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/locker/locker-iv-r1` | LICENSE, ORIGIN.md |
-| [locker-ix-r1](locker-ix-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/locker/locker-ix-r1` | LICENSE, ORIGIN.md |
-| [locker-v-r1](locker-v-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/locker/locker-v-r1` | LICENSE, ORIGIN.md |
-| [locker-vi-r1](locker-vi-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/locker/locker-vi-r1` | LICENSE, ORIGIN.md |
-| [locker-vii-r1](locker-vii-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/locker/locker-vii-r1` | LICENSE, ORIGIN.md |
-| [locker-viii-r1](locker-viii-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/locker/locker-viii-r1` | LICENSE, ORIGIN.md |
+| [lms-sha256-h10-w1](lms-sha256-h10-w1/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h10-w1` | SOURCE.md |
+| [lms-sha256-h10-w2](lms-sha256-h10-w2/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h10-w2` | SOURCE.md |
+| [lms-sha256-h10-w4](lms-sha256-h10-w4/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h10-w4` | SOURCE.md |
+| [lms-sha256-h10-w8](lms-sha256-h10-w8/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h10-w8` | SOURCE.md |
+| [lms-sha256-h15-w1](lms-sha256-h15-w1/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h15-w1` | SOURCE.md |
+| [lms-sha256-h15-w2](lms-sha256-h15-w2/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h15-w2` | SOURCE.md |
+| [lms-sha256-h15-w4](lms-sha256-h15-w4/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h15-w4` | SOURCE.md |
+| [lms-sha256-h15-w8](lms-sha256-h15-w8/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h15-w8` | SOURCE.md |
+| [lms-sha256-h20-w1](lms-sha256-h20-w1/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h20-w1` | SOURCE.md |
+| [lms-sha256-h20-w2](lms-sha256-h20-w2/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h20-w2` | SOURCE.md |
+| [lms-sha256-h20-w4](lms-sha256-h20-w4/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h20-w4` | SOURCE.md |
+| [lms-sha256-h20-w8](lms-sha256-h20-w8/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h20-w8` | SOURCE.md |
+| [lms-sha256-h25-w1](lms-sha256-h25-w1/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h25-w1` | SOURCE.md |
+| [lms-sha256-h25-w2](lms-sha256-h25-w2/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h25-w2` | SOURCE.md |
+| [lms-sha256-h25-w4](lms-sha256-h25-w4/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h25-w4` | SOURCE.md |
+| [lms-sha256-h25-w8](lms-sha256-h25-w8/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h25-w8` | SOURCE.md |
+| [lms-sha256-h5-w1](lms-sha256-h5-w1/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h5-w1` | SOURCE.md |
+| [lms-sha256-h5-w2](lms-sha256-h5-w2/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h5-w2` | SOURCE.md |
+| [lms-sha256-h5-w4](lms-sha256-h5-w4/) | Apache-2.0 | candidate | `algos/sign/lms/lms-sha256-h5-w4` | SOURCE.md |
+| [lms-sha256-h5-w8](lms-sha256-h5-w8/) | Apache-2.0 | standard | `algos/sign/lms/lms-sha256-h5-w8` | SOURCE.md |
+| [lms-sha256-m24-h10-w8](lms-sha256-m24-h10-w8/) | BSD-2-Clause | candidate | `algos/sign/lms/lms-sha256-m24-h10-w8` | LICENSE, ORIGIN.md |
+| [lms-sha256-m24-h15-w8](lms-sha256-m24-h15-w8/) | BSD-2-Clause | candidate | `algos/sign/lms/lms-sha256-m24-h15-w8` | LICENSE, ORIGIN.md |
+| [lms-sha256-m24-h20-w8](lms-sha256-m24-h20-w8/) | BSD-2-Clause | candidate | `algos/sign/lms/lms-sha256-m24-h20-w8` | LICENSE, ORIGIN.md |
+| [lms-sha256-m24-h25-w8](lms-sha256-m24-h25-w8/) | BSD-2-Clause | candidate | `algos/sign/lms/lms-sha256-m24-h25-w8` | LICENSE, ORIGIN.md |
+| [lms-sha256-m24-h5-w8](lms-sha256-m24-h5-w8/) | BSD-2-Clause | standard | `algos/sign/lms/lms-sha256-m24-h5-w8` | LICENSE, ORIGIN.md |
+| [lms-shake256-m24-h10-w8](lms-shake256-m24-h10-w8/) | BSD-2-Clause | candidate | `algos/sign/lms/lms-shake256-m24-h10-w8` | LICENSE, ORIGIN.md |
+| [lms-shake256-m24-h15-w8](lms-shake256-m24-h15-w8/) | BSD-2-Clause | candidate | `algos/sign/lms/lms-shake256-m24-h15-w8` | LICENSE, ORIGIN.md |
+| [lms-shake256-m24-h20-w8](lms-shake256-m24-h20-w8/) | BSD-2-Clause | candidate | `algos/sign/lms/lms-shake256-m24-h20-w8` | LICENSE, ORIGIN.md |
+| [lms-shake256-m24-h25-w8](lms-shake256-m24-h25-w8/) | BSD-2-Clause | candidate | `algos/sign/lms/lms-shake256-m24-h25-w8` | LICENSE, ORIGIN.md |
+| [lms-shake256-m24-h5-w8](lms-shake256-m24-h5-w8/) | BSD-2-Clause | standard | `algos/sign/lms/lms-shake256-m24-h5-w8` | LICENSE, ORIGIN.md |
+| [lms-shake256-m32-h10-w8](lms-shake256-m32-h10-w8/) | BSD-2-Clause | candidate | `algos/sign/lms/lms-shake256-m32-h10-w8` | LICENSE, ORIGIN.md |
+| [lms-shake256-m32-h15-w8](lms-shake256-m32-h15-w8/) | BSD-2-Clause | candidate | `algos/sign/lms/lms-shake256-m32-h15-w8` | LICENSE, ORIGIN.md |
+| [lms-shake256-m32-h20-w8](lms-shake256-m32-h20-w8/) | BSD-2-Clause | candidate | `algos/sign/lms/lms-shake256-m32-h20-w8` | LICENSE, ORIGIN.md |
+| [lms-shake256-m32-h25-w8](lms-shake256-m32-h25-w8/) | BSD-2-Clause | candidate | `algos/sign/lms/lms-shake256-m32-h25-w8` | LICENSE, ORIGIN.md |
+| [lms-shake256-m32-h5-w8](lms-shake256-m32-h5-w8/) | BSD-2-Clause | standard | `algos/sign/lms/lms-shake256-m32-h5-w8` | LICENSE, ORIGIN.md |
+| [locker-i-r1](locker-i-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/locker/locker-i-r1` | LICENSE, ORIGIN.md |
+| [locker-ii-r1](locker-ii-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/locker/locker-ii-r1` | LICENSE, ORIGIN.md |
+| [locker-iii-r1](locker-iii-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/locker/locker-iii-r1` | LICENSE, ORIGIN.md |
+| [locker-iv-r1](locker-iv-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/locker/locker-iv-r1` | LICENSE, ORIGIN.md |
+| [locker-ix-r1](locker-ix-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/locker/locker-ix-r1` | LICENSE, ORIGIN.md |
+| [locker-v-r1](locker-v-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/locker/locker-v-r1` | LICENSE, ORIGIN.md |
+| [locker-vi-r1](locker-vi-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/locker/locker-vi-r1` | LICENSE, ORIGIN.md |
+| [locker-vii-r1](locker-vii-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/locker/locker-vii-r1` | LICENSE, ORIGIN.md |
+| [locker-viii-r1](locker-viii-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/locker/locker-viii-r1` | LICENSE, ORIGIN.md |
 | [locus](locus/) | MIT | research | `algos/aead/locus/locus` | COPYING |
 | [loki89](loki89/) | NOASSERTION | legacy | `algos/block/loki/loki89` | LICENSE, ORIGIN.md |
 | [loki91](loki91/) | NOASSERTION | legacy | `algos/block/loki/loki91` | LICENSE, ORIGIN.md |
 | [loki97](loki97/) | NOASSERTION | legacy | `algos/block/loki/loki97` | LICENSE, ORIGIN.md |
 | [lotus](lotus/) | MIT | research | `algos/aead/lotus/lotus` | COPYING |
-| [lotus128](lotus128/) | NOASSERTION | unverified | `algos/kem/lotus128/lotus128` | LICENSE, ORIGIN.md |
-| [lotus128-pke](lotus128-pke/) | NOASSERTION | unverified | `algos/pke/lotus128-pke/lotus128-pke` | LICENSE, ORIGIN.md |
-| [lotus192](lotus192/) | NOASSERTION | unverified | `algos/kem/lotus192/lotus192` | LICENSE, ORIGIN.md |
-| [lotus192-pke](lotus192-pke/) | NOASSERTION | unverified | `algos/pke/lotus192-pke/lotus192-pke` | LICENSE, ORIGIN.md |
-| [lotus256](lotus256/) | NOASSERTION | unverified | `algos/kem/lotus256/lotus256` | LICENSE, ORIGIN.md |
-| [lotus256-pke](lotus256-pke/) | NOASSERTION | unverified | `algos/pke/lotus256-pke/lotus256-pke` | LICENSE, ORIGIN.md |
+| [lotus128](lotus128/) | NOASSERTION | research | `algos/kem/lotus128/lotus128` | LICENSE, ORIGIN.md |
+| [lotus128-pke](lotus128-pke/) | NOASSERTION | research | `algos/pke/lotus128-pke/lotus128-pke` | LICENSE, ORIGIN.md |
+| [lotus192](lotus192/) | NOASSERTION | research | `algos/kem/lotus192/lotus192` | LICENSE, ORIGIN.md |
+| [lotus192-pke](lotus192-pke/) | NOASSERTION | research | `algos/pke/lotus192-pke/lotus192-pke` | LICENSE, ORIGIN.md |
+| [lotus256](lotus256/) | NOASSERTION | research | `algos/kem/lotus256/lotus256` | LICENSE, ORIGIN.md |
+| [lotus256-pke](lotus256-pke/) | NOASSERTION | research | `algos/pke/lotus256-pke/lotus256-pke` | LICENSE, ORIGIN.md |
 | [lsh-256-224](lsh-256-224/) | MIT | standard | `algos/hash/lsh/lsh-256-224` | LICENSE, ORIGIN.md |
-| [lsh-512-224](lsh-512-224/) | MIT | unverified | `algos/hash/lsh/lsh-512-224` | LICENSE, ORIGIN.md |
+| [lsh-512-224](lsh-512-224/) | MIT | candidate | `algos/hash/lsh/lsh-512-224` | LICENSE, ORIGIN.md |
 | [lsh-512-256](lsh-512-256/) | MIT | standard | `algos/hash/lsh/lsh-512-256` | LICENSE, ORIGIN.md |
 | [lsh-512-384](lsh-512-384/) | MIT | standard | `algos/hash/lsh/lsh-512-384` | LICENSE, ORIGIN.md |
-| [lsh256](lsh256/) | NOASSERTION | unverified | `algos/hash/lsh256/lsh256` | LICENSE, ORIGIN.md |
-| [lsh512](lsh512/) | NOASSERTION | unverified | `algos/hash/lsh512/lsh512` | LICENSE, ORIGIN.md |
+| [lsh256](lsh256/) | NOASSERTION | research | `algos/hash/lsh256/lsh256` | LICENSE, ORIGIN.md |
+| [lsh512](lsh512/) | NOASSERTION | research | `algos/hash/lsh512/lsh512` | LICENSE, ORIGIN.md |
 | [luc-hmp-1024-sha256](luc-hmp-1024-sha256/) | BSL-1.0 | research | `algos/sign/luc/luc-hmp-1024-sha256` | LICENSE, ORIGIN.md |
 | [luc-ies-1024-sha256](luc-ies-1024-sha256/) | BSL-1.0 | research | `algos/pke/luc/luc-ies-1024-sha256` | LICENSE, ORIGIN.md |
 | [luc-oaep-2048-sha256](luc-oaep-2048-sha256/) | BSL-1.0 | research | `algos/pke/luc/luc-oaep-2048-sha256` | LICENSE, ORIGIN.md |
@@ -1703,188 +1703,188 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [lucdif-1024](lucdif-1024/) | BSL-1.0 | legacy | `algos/kex/lucdif/lucdif-1024` | LICENSE, ORIGIN.md |
 | [lucifer-sorkin](lucifer-sorkin/) | NOASSERTION | broken | `algos/block/lucifer/lucifer-sorkin` | LICENSE, ORIGIN.md |
 | [luffa](luffa/) | MIT | research | `algos/hash/luffa/luffa` | LICENSE |
-| [luffa-224-sha3r1](luffa-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/luffa-sha3r1/luffa-224-sha3r1` | LICENSE, ORIGIN.md |
-| [luffa-224-sha3r2](luffa-224-sha3r2/) | NOASSERTION | unverified | `algos/hash/luffa-sha3r2/luffa-224-sha3r2` | LICENSE, ORIGIN.md |
-| [luffa-256-sha3r1](luffa-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/luffa-sha3r1/luffa-256-sha3r1` | LICENSE, ORIGIN.md |
-| [luffa-256-sha3r2](luffa-256-sha3r2/) | NOASSERTION | unverified | `algos/hash/luffa-sha3r2/luffa-256-sha3r2` | LICENSE, ORIGIN.md |
-| [luffa-384-sha3r1](luffa-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/luffa-sha3r1/luffa-384-sha3r1` | LICENSE, ORIGIN.md |
-| [luffa-384-sha3r2](luffa-384-sha3r2/) | NOASSERTION | unverified | `algos/hash/luffa-sha3r2/luffa-384-sha3r2` | LICENSE, ORIGIN.md |
-| [luffa-512-sha3r1](luffa-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/luffa-sha3r1/luffa-512-sha3r1` | LICENSE, ORIGIN.md |
-| [luffa-512-sha3r2](luffa-512-sha3r2/) | NOASSERTION | unverified | `algos/hash/luffa-sha3r2/luffa-512-sha3r2` | LICENSE, ORIGIN.md |
-| [luffa256](luffa256/) | NOASSERTION | unverified | `algos/hash/luffa256/luffa256` | LICENSE, ORIGIN.md |
-| [luffa384](luffa384/) | NOASSERTION | unverified | `algos/hash/luffa384/luffa384` | LICENSE, ORIGIN.md |
-| [luffa512](luffa512/) | NOASSERTION | unverified | `algos/hash/luffa512/luffa512` | LICENSE, ORIGIN.md |
-| [luhn](luhn/) | MIT | unverified | `algos/checksum/luhn/luhn` | SOURCE.md |
-| [lunarkeyakv2](lunarkeyakv2/) | CC0-1.0 | unverified | `algos/aead/keyakv2/lunarkeyakv2` | LICENSE, ORIGIN.md |
-| [luov47-42-182](luov47-42-182/) | NOASSERTION | unverified | `algos/sign/luov/luov47-42-182` | LICENSE, ORIGIN.md |
-| [luov4849242](luov4849242/) | NOASSERTION | unverified | `algos/sign/luov/luov4849242` | LICENSE, ORIGIN.md |
-| [luov61-60-261](luov61-60-261/) | NOASSERTION | unverified | `algos/sign/luov/luov61-60-261` | LICENSE, ORIGIN.md |
-| [luov6468330](luov6468330/) | NOASSERTION | unverified | `algos/sign/luov/luov6468330` | LICENSE, ORIGIN.md |
-| [luov7-110-374](luov7-110-374/) | NOASSERTION | unverified | `algos/sign/luov/luov7-110-374` | LICENSE, ORIGIN.md |
-| [luov7-57-197](luov7-57-197/) | NOASSERTION | unverified | `algos/sign/luov/luov7-57-197` | LICENSE, ORIGIN.md |
-| [luov7-83-283](luov7-83-283/) | NOASSERTION | unverified | `algos/sign/luov/luov7-83-283` | LICENSE, ORIGIN.md |
-| [luov79-76-341](luov79-76-341/) | NOASSERTION | unverified | `algos/sign/luov/luov79-76-341` | LICENSE, ORIGIN.md |
-| [luov8086399](luov8086399/) | NOASSERTION | unverified | `algos/sign/luov/luov8086399` | LICENSE, ORIGIN.md |
-| [luov8117404](luov8117404/) | NOASSERTION | unverified | `algos/sign/luo/luov8117404` | LICENSE, ORIGIN.md |
-| [luov863256](luov863256/) | NOASSERTION | unverified | `algos/sign/luov/luov863256` | LICENSE, ORIGIN.md |
-| [luov890351](luov890351/) | NOASSERTION | unverified | `algos/sign/luov/luov890351` | LICENSE, ORIGIN.md |
-| [lux-224-sha3r1](lux-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/lux-sha3r1/lux-224-sha3r1` | LICENSE, ORIGIN.md |
-| [lux-256-sha3r1](lux-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/lux-sha3r1/lux-256-sha3r1` | LICENSE, ORIGIN.md |
-| [lux-384-sha3r1](lux-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/lux-sha3r1/lux-384-sha3r1` | LICENSE, ORIGIN.md |
-| [lux-512-sha3r1](lux-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/lux-sha3r1/lux-512-sha3r1` | LICENSE, ORIGIN.md |
-| [lyra2-phc](lyra2-phc/) | LicenseRef-PD | unverified | `algos/pwhash/lyra2/lyra2-phc` | LICENSE, ORIGIN.md |
-| [m3lcrypt](m3lcrypt/) | NOASSERTION | unverified | `algos/pwhash/m3lcrypt/m3lcrypt` | LICENSE, ORIGIN.md |
-| [macguffin](macguffin/) | NOASSERTION | unverified | `algos/block/macguffin/macguffin` | LICENSE, ORIGIN.md |
+| [luffa-224-sha3r1](luffa-224-sha3r1/) | NOASSERTION | research | `algos/hash/luffa-sha3r1/luffa-224-sha3r1` | LICENSE, ORIGIN.md |
+| [luffa-224-sha3r2](luffa-224-sha3r2/) | NOASSERTION | research | `algos/hash/luffa-sha3r2/luffa-224-sha3r2` | LICENSE, ORIGIN.md |
+| [luffa-256-sha3r1](luffa-256-sha3r1/) | NOASSERTION | research | `algos/hash/luffa-sha3r1/luffa-256-sha3r1` | LICENSE, ORIGIN.md |
+| [luffa-256-sha3r2](luffa-256-sha3r2/) | NOASSERTION | research | `algos/hash/luffa-sha3r2/luffa-256-sha3r2` | LICENSE, ORIGIN.md |
+| [luffa-384-sha3r1](luffa-384-sha3r1/) | NOASSERTION | research | `algos/hash/luffa-sha3r1/luffa-384-sha3r1` | LICENSE, ORIGIN.md |
+| [luffa-384-sha3r2](luffa-384-sha3r2/) | NOASSERTION | research | `algos/hash/luffa-sha3r2/luffa-384-sha3r2` | LICENSE, ORIGIN.md |
+| [luffa-512-sha3r1](luffa-512-sha3r1/) | NOASSERTION | research | `algos/hash/luffa-sha3r1/luffa-512-sha3r1` | LICENSE, ORIGIN.md |
+| [luffa-512-sha3r2](luffa-512-sha3r2/) | NOASSERTION | research | `algos/hash/luffa-sha3r2/luffa-512-sha3r2` | LICENSE, ORIGIN.md |
+| [luffa256](luffa256/) | NOASSERTION | research | `algos/hash/luffa256/luffa256` | LICENSE, ORIGIN.md |
+| [luffa384](luffa384/) | NOASSERTION | research | `algos/hash/luffa384/luffa384` | LICENSE, ORIGIN.md |
+| [luffa512](luffa512/) | NOASSERTION | research | `algos/hash/luffa512/luffa512` | LICENSE, ORIGIN.md |
+| [luhn](luhn/) | MIT | standard | `algos/checksum/luhn/luhn` | SOURCE.md |
+| [lunarkeyakv2](lunarkeyakv2/) | CC0-1.0 | research | `algos/aead/keyakv2/lunarkeyakv2` | LICENSE, ORIGIN.md |
+| [luov47-42-182](luov47-42-182/) | NOASSERTION | broken | `algos/sign/luov/luov47-42-182` | LICENSE, ORIGIN.md |
+| [luov4849242](luov4849242/) | NOASSERTION | broken | `algos/sign/luov/luov4849242` | LICENSE, ORIGIN.md |
+| [luov61-60-261](luov61-60-261/) | NOASSERTION | broken | `algos/sign/luov/luov61-60-261` | LICENSE, ORIGIN.md |
+| [luov6468330](luov6468330/) | NOASSERTION | broken | `algos/sign/luov/luov6468330` | LICENSE, ORIGIN.md |
+| [luov7-110-374](luov7-110-374/) | NOASSERTION | broken | `algos/sign/luov/luov7-110-374` | LICENSE, ORIGIN.md |
+| [luov7-57-197](luov7-57-197/) | NOASSERTION | broken | `algos/sign/luov/luov7-57-197` | LICENSE, ORIGIN.md |
+| [luov7-83-283](luov7-83-283/) | NOASSERTION | broken | `algos/sign/luov/luov7-83-283` | LICENSE, ORIGIN.md |
+| [luov79-76-341](luov79-76-341/) | NOASSERTION | broken | `algos/sign/luov/luov79-76-341` | LICENSE, ORIGIN.md |
+| [luov8086399](luov8086399/) | NOASSERTION | broken | `algos/sign/luov/luov8086399` | LICENSE, ORIGIN.md |
+| [luov8117404](luov8117404/) | NOASSERTION | research | `algos/sign/luo/luov8117404` | LICENSE, ORIGIN.md |
+| [luov863256](luov863256/) | NOASSERTION | broken | `algos/sign/luov/luov863256` | LICENSE, ORIGIN.md |
+| [luov890351](luov890351/) | NOASSERTION | broken | `algos/sign/luov/luov890351` | LICENSE, ORIGIN.md |
+| [lux-224-sha3r1](lux-224-sha3r1/) | NOASSERTION | research | `algos/hash/lux-sha3r1/lux-224-sha3r1` | LICENSE, ORIGIN.md |
+| [lux-256-sha3r1](lux-256-sha3r1/) | NOASSERTION | research | `algos/hash/lux-sha3r1/lux-256-sha3r1` | LICENSE, ORIGIN.md |
+| [lux-384-sha3r1](lux-384-sha3r1/) | NOASSERTION | research | `algos/hash/lux-sha3r1/lux-384-sha3r1` | LICENSE, ORIGIN.md |
+| [lux-512-sha3r1](lux-512-sha3r1/) | NOASSERTION | research | `algos/hash/lux-sha3r1/lux-512-sha3r1` | LICENSE, ORIGIN.md |
+| [lyra2-phc](lyra2-phc/) | LicenseRef-PD | research | `algos/pwhash/lyra2/lyra2-phc` | LICENSE, ORIGIN.md |
+| [m3lcrypt](m3lcrypt/) | NOASSERTION | research | `algos/pwhash/m3lcrypt/m3lcrypt` | LICENSE, ORIGIN.md |
+| [macguffin](macguffin/) | NOASSERTION | broken | `algos/block/macguffin/macguffin` | LICENSE, ORIGIN.md |
 | [magenta](magenta/) | NOASSERTION | broken | `algos/block/magenta/magenta` | LICENSE, ORIGIN.md |
 | [magma](magma/) | MIT OR Apache-2.0 | standard | `algos/block/magma/magma` | SOURCE.md |
-| [makwa](makwa/) | NOASSERTION | unverified | `algos/pwhash/makwa/makwa` | LICENSE, ORIGIN.md |
-| [maraca-1024-sha3r1](maraca-1024-sha3r1/) | NOASSERTION | unverified | `algos/hash/maraca-sha3r1/maraca-1024-sha3r1` | LICENSE, ORIGIN.md |
-| [maraca-224-sha3r1](maraca-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/maraca-sha3r1/maraca-224-sha3r1` | LICENSE, ORIGIN.md |
-| [maraca-256-sha3r1](maraca-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/maraca-sha3r1/maraca-256-sha3r1` | LICENSE, ORIGIN.md |
-| [maraca-384-sha3r1](maraca-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/maraca-sha3r1/maraca-384-sha3r1` | LICENSE, ORIGIN.md |
-| [maraca-512-sha3r1](maraca-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/maraca-sha3r1/maraca-512-sha3r1` | LICENSE, ORIGIN.md |
-| [mars](mars/) | BSL-1.0 | unverified | `algos/block/mars/mars` | LICENSE, ORIGIN.md |
-| [mayo](mayo/) | Apache-2.0 | unverified | `algos/sign/mayo/mayo` | LICENSE, ORIGIN.md |
-| [mayo-1](mayo-1/) | Apache-2.0 | unverified | `algos/sign/mayo/mayo-1` | LICENSE, ORIGIN.md |
-| [mayo-1-r2](mayo-1-r2/) | NOASSERTION | unverified | `algos/sign/mayo-r2/mayo-1-r2` | LICENSE, ORIGIN.md |
-| [mayo-2](mayo-2/) | Apache-2.0 | unverified | `algos/sign/mayo/mayo-2` | LICENSE, ORIGIN.md |
-| [mayo-2-r2](mayo-2-r2/) | NOASSERTION | unverified | `algos/sign/mayo-r2/mayo-2-r2` | LICENSE, ORIGIN.md |
-| [mayo-3](mayo-3/) | Apache-2.0 | unverified | `algos/sign/mayo/mayo-3` | LICENSE, ORIGIN.md |
-| [mayo-3-r2](mayo-3-r2/) | NOASSERTION | unverified | `algos/sign/mayo-r2/mayo-3-r2` | LICENSE, ORIGIN.md |
-| [mayo-5](mayo-5/) | Apache-2.0 | unverified | `algos/sign/mayo/mayo-5` | LICENSE, ORIGIN.md |
-| [mayo-5-r2](mayo-5-r2/) | NOASSERTION | unverified | `algos/sign/mayo-r2/mayo-5-r2` | LICENSE, ORIGIN.md |
-| [mayo1-r3](mayo1-r3/) | Apache-2.0 | unverified | `algos/sign/mayo-r3/mayo1-r3` | LICENSE, NOTICE, ORIGIN.md |
-| [mayo2-r3](mayo2-r3/) | Apache-2.0 | unverified | `algos/sign/mayo-r3/mayo2-r3` | LICENSE, NOTICE, ORIGIN.md |
-| [mayo3-r3](mayo3-r3/) | Apache-2.0 | unverified | `algos/sign/mayo-r3/mayo3-r3` | LICENSE, NOTICE, ORIGIN.md |
-| [mayo5-r3](mayo5-r3/) | Apache-2.0 | unverified | `algos/sign/mayo-r3/mayo5-r3` | LICENSE, NOTICE, ORIGIN.md |
-| [mceliece-348864](mceliece-348864/) | LicenseRef-Public-Domain | unverified | `algos/kem/classic-mceliece/mceliece-348864` | LICENSE, ORIGIN.md |
-| [mceliece-348864f](mceliece-348864f/) | LicenseRef-Public-Domain | unverified | `algos/kem/classic-mceliece/mceliece-348864f` | LICENSE, ORIGIN.md |
-| [mceliece-460896](mceliece-460896/) | LicenseRef-Public-Domain | unverified | `algos/kem/classic-mceliece/mceliece-460896` | LICENSE, ORIGIN.md |
-| [mceliece-460896f](mceliece-460896f/) | LicenseRef-Public-Domain | unverified | `algos/kem/classic-mceliece/mceliece-460896f` | LICENSE, ORIGIN.md |
-| [mceliece-6688128](mceliece-6688128/) | LicenseRef-Public-Domain | unverified | `algos/kem/classic-mceliece/mceliece-6688128` | LICENSE, ORIGIN.md |
-| [mceliece-6688128f](mceliece-6688128f/) | LicenseRef-Public-Domain | unverified | `algos/kem/classic-mceliece/mceliece-6688128f` | LICENSE, ORIGIN.md |
-| [mceliece-6960119](mceliece-6960119/) | LicenseRef-Public-Domain | unverified | `algos/kem/classic-mceliece/mceliece-6960119` | LICENSE, ORIGIN.md |
-| [mceliece-6960119f](mceliece-6960119f/) | LicenseRef-Public-Domain | unverified | `algos/kem/classic-mceliece/mceliece-6960119f` | LICENSE, ORIGIN.md |
-| [mceliece-8192128](mceliece-8192128/) | LicenseRef-Public-Domain | unverified | `algos/kem/classic-mceliece/mceliece-8192128` | LICENSE, ORIGIN.md |
-| [mceliece-8192128f](mceliece-8192128f/) | LicenseRef-Public-Domain | unverified | `algos/kem/classic-mceliece/mceliece-8192128f` | LICENSE, ORIGIN.md |
-| [mceliece-pke](mceliece-pke/) | NOASSERTION | unverified | `algos/pke/mceliece-pke/mceliece-pke` | LICENSE, ORIGIN.md |
-| [mceliece348864pc](mceliece348864pc/) | NOASSERTION | unverified | `algos/kem/mceliece348864pc/mceliece348864pc` | LICENSE, ORIGIN.md |
-| [mceliece348864pcf](mceliece348864pcf/) | NOASSERTION | unverified | `algos/kem/mceliece348864pcf/mceliece348864pcf` | LICENSE, ORIGIN.md |
-| [mceliece460896pc](mceliece460896pc/) | NOASSERTION | unverified | `algos/kem/mceliece460896pc/mceliece460896pc` | LICENSE, ORIGIN.md |
-| [mceliece460896pcf](mceliece460896pcf/) | NOASSERTION | unverified | `algos/kem/mceliece460896pcf/mceliece460896pcf` | LICENSE, ORIGIN.md |
-| [mceliece6688128pc](mceliece6688128pc/) | NOASSERTION | unverified | `algos/kem/mceliece6688128pc/mceliece6688128pc` | LICENSE, ORIGIN.md |
-| [mceliece6688128pcf](mceliece6688128pcf/) | NOASSERTION | unverified | `algos/kem/mceliece6688128pcf/mceliece6688128pcf` | LICENSE, ORIGIN.md |
-| [mceliece6960119pc](mceliece6960119pc/) | NOASSERTION | unverified | `algos/kem/mceliece6960119pc/mceliece6960119pc` | LICENSE, ORIGIN.md |
-| [mceliece6960119pcf](mceliece6960119pcf/) | NOASSERTION | unverified | `algos/kem/mceliece6960119pcf/mceliece6960119pcf` | LICENSE, ORIGIN.md |
-| [mceliece8192128pc](mceliece8192128pc/) | NOASSERTION | unverified | `algos/kem/mceliece8192128pc/mceliece8192128pc` | LICENSE, ORIGIN.md |
-| [mceliece8192128pcf](mceliece8192128pcf/) | NOASSERTION | unverified | `algos/kem/mceliece8192128pcf/mceliece8192128pcf` | LICENSE, ORIGIN.md |
-| [mcnie3q1281](mcnie3q1281/) | NOASSERTION | unverified | `algos/pke/mcnie3q1281/mcnie3q1281` | LICENSE, ORIGIN.md |
-| [mcnie3q1282](mcnie3q1282/) | NOASSERTION | unverified | `algos/pke/mcnie3q1282/mcnie3q1282` | LICENSE, ORIGIN.md |
-| [mcnie3q1921](mcnie3q1921/) | NOASSERTION | unverified | `algos/pke/mcnie3q1921/mcnie3q1921` | LICENSE, ORIGIN.md |
-| [mcnie3q1922](mcnie3q1922/) | NOASSERTION | unverified | `algos/pke/mcnie3q1922/mcnie3q1922` | LICENSE, ORIGIN.md |
-| [mcnie3q2561](mcnie3q2561/) | NOASSERTION | unverified | `algos/pke/mcnie3q2561/mcnie3q2561` | LICENSE, ORIGIN.md |
-| [mcnie3q2562](mcnie3q2562/) | NOASSERTION | unverified | `algos/pke/mcnie3q2562/mcnie3q2562` | LICENSE, ORIGIN.md |
-| [mcnie4q1281](mcnie4q1281/) | NOASSERTION | unverified | `algos/pke/mcnie4q1281/mcnie4q1281` | LICENSE, ORIGIN.md |
-| [mcnie4q1282](mcnie4q1282/) | NOASSERTION | unverified | `algos/pke/mcnie4q1282/mcnie4q1282` | LICENSE, ORIGIN.md |
-| [mcnie4q1921](mcnie4q1921/) | NOASSERTION | unverified | `algos/pke/mcnie4q1921/mcnie4q1921` | LICENSE, ORIGIN.md |
-| [mcnie4q1922](mcnie4q1922/) | NOASSERTION | unverified | `algos/pke/mcnie4q1922/mcnie4q1922` | LICENSE, ORIGIN.md |
-| [mcnie4q2561](mcnie4q2561/) | NOASSERTION | unverified | `algos/pke/mcnie4q2561/mcnie4q2561` | LICENSE, ORIGIN.md |
-| [mcnie4q2562](mcnie4q2562/) | NOASSERTION | unverified | `algos/pke/mcnie4q2562/mcnie4q2562` | LICENSE, ORIGIN.md |
-| [mcs-phs](mcs-phs/) | NOASSERTION | unverified | `algos/pwhash/mcs-phs/mcs-phs` | LICENSE, ORIGIN.md |
-| [mcssha3-224-sha3r1](mcssha3-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/mcssha3-sha3r1/mcssha3-224-sha3r1` | LICENSE, ORIGIN.md |
-| [mcssha3-256-sha3r1](mcssha3-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/mcssha3-sha3r1/mcssha3-256-sha3r1` | LICENSE, ORIGIN.md |
-| [mcssha3-384-sha3r1](mcssha3-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/mcssha3-sha3r1/mcssha3-384-sha3r1` | LICENSE, ORIGIN.md |
-| [mcssha3-512-sha3r1](mcssha3-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/mcssha3-sha3r1/mcssha3-512-sha3r1` | LICENSE, ORIGIN.md |
-| [mcssha4](mcssha4/) | NOASSERTION | unverified | `algos/hash/mcssha4/mcssha4` | LICENSE, ORIGIN.md |
-| [mcssha5](mcssha5/) | NOASSERTION | unverified | `algos/hash/mcssha5/mcssha5` | LICENSE, ORIGIN.md |
-| [mcssha6](mcssha6/) | NOASSERTION | unverified | `algos/hash/mcssha6/mcssha6` | LICENSE, ORIGIN.md |
+| [makwa](makwa/) | NOASSERTION | research | `algos/pwhash/makwa/makwa` | LICENSE, ORIGIN.md |
+| [maraca-1024-sha3r1](maraca-1024-sha3r1/) | NOASSERTION | research | `algos/hash/maraca-sha3r1/maraca-1024-sha3r1` | LICENSE, ORIGIN.md |
+| [maraca-224-sha3r1](maraca-224-sha3r1/) | NOASSERTION | research | `algos/hash/maraca-sha3r1/maraca-224-sha3r1` | LICENSE, ORIGIN.md |
+| [maraca-256-sha3r1](maraca-256-sha3r1/) | NOASSERTION | research | `algos/hash/maraca-sha3r1/maraca-256-sha3r1` | LICENSE, ORIGIN.md |
+| [maraca-384-sha3r1](maraca-384-sha3r1/) | NOASSERTION | research | `algos/hash/maraca-sha3r1/maraca-384-sha3r1` | LICENSE, ORIGIN.md |
+| [maraca-512-sha3r1](maraca-512-sha3r1/) | NOASSERTION | research | `algos/hash/maraca-sha3r1/maraca-512-sha3r1` | LICENSE, ORIGIN.md |
+| [mars](mars/) | BSL-1.0 | research | `algos/block/mars/mars` | LICENSE, ORIGIN.md |
+| [mayo](mayo/) | Apache-2.0 | research | `algos/sign/mayo/mayo` | LICENSE, ORIGIN.md |
+| [mayo-1](mayo-1/) | Apache-2.0 | research | `algos/sign/mayo/mayo-1` | LICENSE, ORIGIN.md |
+| [mayo-1-r2](mayo-1-r2/) | NOASSERTION | research | `algos/sign/mayo-r2/mayo-1-r2` | LICENSE, ORIGIN.md |
+| [mayo-2](mayo-2/) | Apache-2.0 | research | `algos/sign/mayo/mayo-2` | LICENSE, ORIGIN.md |
+| [mayo-2-r2](mayo-2-r2/) | NOASSERTION | research | `algos/sign/mayo-r2/mayo-2-r2` | LICENSE, ORIGIN.md |
+| [mayo-3](mayo-3/) | Apache-2.0 | research | `algos/sign/mayo/mayo-3` | LICENSE, ORIGIN.md |
+| [mayo-3-r2](mayo-3-r2/) | NOASSERTION | research | `algos/sign/mayo-r2/mayo-3-r2` | LICENSE, ORIGIN.md |
+| [mayo-5](mayo-5/) | Apache-2.0 | research | `algos/sign/mayo/mayo-5` | LICENSE, ORIGIN.md |
+| [mayo-5-r2](mayo-5-r2/) | NOASSERTION | research | `algos/sign/mayo-r2/mayo-5-r2` | LICENSE, ORIGIN.md |
+| [mayo1-r3](mayo1-r3/) | Apache-2.0 | research | `algos/sign/mayo-r3/mayo1-r3` | LICENSE, NOTICE, ORIGIN.md |
+| [mayo2-r3](mayo2-r3/) | Apache-2.0 | research | `algos/sign/mayo-r3/mayo2-r3` | LICENSE, NOTICE, ORIGIN.md |
+| [mayo3-r3](mayo3-r3/) | Apache-2.0 | research | `algos/sign/mayo-r3/mayo3-r3` | LICENSE, NOTICE, ORIGIN.md |
+| [mayo5-r3](mayo5-r3/) | Apache-2.0 | research | `algos/sign/mayo-r3/mayo5-r3` | LICENSE, NOTICE, ORIGIN.md |
+| [mceliece-348864](mceliece-348864/) | LicenseRef-Public-Domain | research | `algos/kem/classic-mceliece/mceliece-348864` | LICENSE, ORIGIN.md |
+| [mceliece-348864f](mceliece-348864f/) | LicenseRef-Public-Domain | research | `algos/kem/classic-mceliece/mceliece-348864f` | LICENSE, ORIGIN.md |
+| [mceliece-460896](mceliece-460896/) | LicenseRef-Public-Domain | research | `algos/kem/classic-mceliece/mceliece-460896` | LICENSE, ORIGIN.md |
+| [mceliece-460896f](mceliece-460896f/) | LicenseRef-Public-Domain | research | `algos/kem/classic-mceliece/mceliece-460896f` | LICENSE, ORIGIN.md |
+| [mceliece-6688128](mceliece-6688128/) | LicenseRef-Public-Domain | research | `algos/kem/classic-mceliece/mceliece-6688128` | LICENSE, ORIGIN.md |
+| [mceliece-6688128f](mceliece-6688128f/) | LicenseRef-Public-Domain | research | `algos/kem/classic-mceliece/mceliece-6688128f` | LICENSE, ORIGIN.md |
+| [mceliece-6960119](mceliece-6960119/) | LicenseRef-Public-Domain | research | `algos/kem/classic-mceliece/mceliece-6960119` | LICENSE, ORIGIN.md |
+| [mceliece-6960119f](mceliece-6960119f/) | LicenseRef-Public-Domain | research | `algos/kem/classic-mceliece/mceliece-6960119f` | LICENSE, ORIGIN.md |
+| [mceliece-8192128](mceliece-8192128/) | LicenseRef-Public-Domain | research | `algos/kem/classic-mceliece/mceliece-8192128` | LICENSE, ORIGIN.md |
+| [mceliece-8192128f](mceliece-8192128f/) | LicenseRef-Public-Domain | research | `algos/kem/classic-mceliece/mceliece-8192128f` | LICENSE, ORIGIN.md |
+| [mceliece-pke](mceliece-pke/) | NOASSERTION | research | `algos/pke/mceliece-pke/mceliece-pke` | LICENSE, ORIGIN.md |
+| [mceliece348864pc](mceliece348864pc/) | NOASSERTION | research | `algos/kem/mceliece348864pc/mceliece348864pc` | LICENSE, ORIGIN.md |
+| [mceliece348864pcf](mceliece348864pcf/) | NOASSERTION | research | `algos/kem/mceliece348864pcf/mceliece348864pcf` | LICENSE, ORIGIN.md |
+| [mceliece460896pc](mceliece460896pc/) | NOASSERTION | research | `algos/kem/mceliece460896pc/mceliece460896pc` | LICENSE, ORIGIN.md |
+| [mceliece460896pcf](mceliece460896pcf/) | NOASSERTION | research | `algos/kem/mceliece460896pcf/mceliece460896pcf` | LICENSE, ORIGIN.md |
+| [mceliece6688128pc](mceliece6688128pc/) | NOASSERTION | research | `algos/kem/mceliece6688128pc/mceliece6688128pc` | LICENSE, ORIGIN.md |
+| [mceliece6688128pcf](mceliece6688128pcf/) | NOASSERTION | research | `algos/kem/mceliece6688128pcf/mceliece6688128pcf` | LICENSE, ORIGIN.md |
+| [mceliece6960119pc](mceliece6960119pc/) | NOASSERTION | research | `algos/kem/mceliece6960119pc/mceliece6960119pc` | LICENSE, ORIGIN.md |
+| [mceliece6960119pcf](mceliece6960119pcf/) | NOASSERTION | research | `algos/kem/mceliece6960119pcf/mceliece6960119pcf` | LICENSE, ORIGIN.md |
+| [mceliece8192128pc](mceliece8192128pc/) | NOASSERTION | research | `algos/kem/mceliece8192128pc/mceliece8192128pc` | LICENSE, ORIGIN.md |
+| [mceliece8192128pcf](mceliece8192128pcf/) | NOASSERTION | research | `algos/kem/mceliece8192128pcf/mceliece8192128pcf` | LICENSE, ORIGIN.md |
+| [mcnie3q1281](mcnie3q1281/) | NOASSERTION | broken | `algos/pke/mcnie3q1281/mcnie3q1281` | LICENSE, ORIGIN.md |
+| [mcnie3q1282](mcnie3q1282/) | NOASSERTION | broken | `algos/pke/mcnie3q1282/mcnie3q1282` | LICENSE, ORIGIN.md |
+| [mcnie3q1921](mcnie3q1921/) | NOASSERTION | broken | `algos/pke/mcnie3q1921/mcnie3q1921` | LICENSE, ORIGIN.md |
+| [mcnie3q1922](mcnie3q1922/) | NOASSERTION | broken | `algos/pke/mcnie3q1922/mcnie3q1922` | LICENSE, ORIGIN.md |
+| [mcnie3q2561](mcnie3q2561/) | NOASSERTION | broken | `algos/pke/mcnie3q2561/mcnie3q2561` | LICENSE, ORIGIN.md |
+| [mcnie3q2562](mcnie3q2562/) | NOASSERTION | broken | `algos/pke/mcnie3q2562/mcnie3q2562` | LICENSE, ORIGIN.md |
+| [mcnie4q1281](mcnie4q1281/) | NOASSERTION | broken | `algos/pke/mcnie4q1281/mcnie4q1281` | LICENSE, ORIGIN.md |
+| [mcnie4q1282](mcnie4q1282/) | NOASSERTION | broken | `algos/pke/mcnie4q1282/mcnie4q1282` | LICENSE, ORIGIN.md |
+| [mcnie4q1921](mcnie4q1921/) | NOASSERTION | broken | `algos/pke/mcnie4q1921/mcnie4q1921` | LICENSE, ORIGIN.md |
+| [mcnie4q1922](mcnie4q1922/) | NOASSERTION | broken | `algos/pke/mcnie4q1922/mcnie4q1922` | LICENSE, ORIGIN.md |
+| [mcnie4q2561](mcnie4q2561/) | NOASSERTION | broken | `algos/pke/mcnie4q2561/mcnie4q2561` | LICENSE, ORIGIN.md |
+| [mcnie4q2562](mcnie4q2562/) | NOASSERTION | broken | `algos/pke/mcnie4q2562/mcnie4q2562` | LICENSE, ORIGIN.md |
+| [mcs-phs](mcs-phs/) | NOASSERTION | research | `algos/pwhash/mcs-phs/mcs-phs` | LICENSE, ORIGIN.md |
+| [mcssha3-224-sha3r1](mcssha3-224-sha3r1/) | NOASSERTION | research | `algos/hash/mcssha3-sha3r1/mcssha3-224-sha3r1` | LICENSE, ORIGIN.md |
+| [mcssha3-256-sha3r1](mcssha3-256-sha3r1/) | NOASSERTION | research | `algos/hash/mcssha3-sha3r1/mcssha3-256-sha3r1` | LICENSE, ORIGIN.md |
+| [mcssha3-384-sha3r1](mcssha3-384-sha3r1/) | NOASSERTION | research | `algos/hash/mcssha3-sha3r1/mcssha3-384-sha3r1` | LICENSE, ORIGIN.md |
+| [mcssha3-512-sha3r1](mcssha3-512-sha3r1/) | NOASSERTION | research | `algos/hash/mcssha3-sha3r1/mcssha3-512-sha3r1` | LICENSE, ORIGIN.md |
+| [mcssha4](mcssha4/) | NOASSERTION | research | `algos/hash/mcssha4/mcssha4` | LICENSE, ORIGIN.md |
+| [mcssha5](mcssha5/) | NOASSERTION | research | `algos/hash/mcssha5/mcssha5` | LICENSE, ORIGIN.md |
+| [mcssha6](mcssha6/) | NOASSERTION | research | `algos/hash/mcssha6/mcssha6` | LICENSE, ORIGIN.md |
 | [md2](md2/) | MIT OR Apache-2.0 | broken | `algos/hash/md/md2` | SOURCE.md |
 | [md4](md4/) | MIT OR Apache-2.0 | broken | `algos/hash/md/md4` | SOURCE.md |
 | [md5](md5/) | MIT OR Apache-2.0 | broken | `algos/hash/md/md5` | SOURCE.md |
 | [md5crypt](md5crypt/) | MIT | broken | `algos/pwhash/crypt/md5crypt` | SOURCE.md |
-| [md6](md6/) | MIT | unverified | `algos/hash/md6/md6` | LICENSE, ORIGIN.md |
-| [md6-224-sha3r1](md6-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/md6-sha3r1/md6-224-sha3r1` | LICENSE, ORIGIN.md |
-| [md6-256-sha3r1](md6-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/md6-sha3r1/md6-256-sha3r1` | LICENSE, ORIGIN.md |
-| [md6-384-sha3r1](md6-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/md6-sha3r1/md6-384-sha3r1` | LICENSE, ORIGIN.md |
-| [md6-512-sha3r1](md6-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/md6-sha3r1/md6-512-sha3r1` | LICENSE, ORIGIN.md |
-| [md6d224](md6d224/) | NOASSERTION | unverified | `algos/hash/md6d224/md6d224` | LICENSE, ORIGIN.md |
-| [md6d256](md6d256/) | NOASSERTION | unverified | `algos/hash/md6d256/md6d256` | LICENSE, ORIGIN.md |
-| [md6d384](md6d384/) | NOASSERTION | unverified | `algos/hash/md6d384/md6d384` | LICENSE, ORIGIN.md |
-| [md6d512](md6d512/) | NOASSERTION | unverified | `algos/hash/md6d512/md6d512` | LICENSE, ORIGIN.md |
+| [md6](md6/) | MIT | research | `algos/hash/md6/md6` | LICENSE, ORIGIN.md |
+| [md6-224-sha3r1](md6-224-sha3r1/) | NOASSERTION | research | `algos/hash/md6-sha3r1/md6-224-sha3r1` | LICENSE, ORIGIN.md |
+| [md6-256-sha3r1](md6-256-sha3r1/) | NOASSERTION | research | `algos/hash/md6-sha3r1/md6-256-sha3r1` | LICENSE, ORIGIN.md |
+| [md6-384-sha3r1](md6-384-sha3r1/) | NOASSERTION | research | `algos/hash/md6-sha3r1/md6-384-sha3r1` | LICENSE, ORIGIN.md |
+| [md6-512-sha3r1](md6-512-sha3r1/) | NOASSERTION | research | `algos/hash/md6-sha3r1/md6-512-sha3r1` | LICENSE, ORIGIN.md |
+| [md6d224](md6d224/) | NOASSERTION | research | `algos/hash/md6d224/md6d224` | LICENSE, ORIGIN.md |
+| [md6d256](md6d256/) | NOASSERTION | research | `algos/hash/md6d256/md6d256` | LICENSE, ORIGIN.md |
+| [md6d384](md6d384/) | NOASSERTION | research | `algos/hash/md6d384/md6d384` | LICENSE, ORIGIN.md |
+| [md6d512](md6d512/) | NOASSERTION | research | `algos/hash/md6d512/md6d512` | LICENSE, ORIGIN.md |
 | [mdc-2](mdc-2/) | Apache-2.0 | legacy | `algos/hash/mdc-2/mdc-2` | LICENSE, ORIGIN.md |
-| [meds13220-r1](meds13220-r1/) | NOASSERTION | unverified | `algos/sign/meds-r1/meds13220-r1` | LICENSE, ORIGIN.md |
-| [meds134180-r1](meds134180-r1/) | NOASSERTION | unverified | `algos/sign/meds-r1/meds134180-r1` | LICENSE, ORIGIN.md |
-| [meds167717-r1](meds167717-r1/) | NOASSERTION | unverified | `algos/sign/meds-r1/meds167717-r1` | LICENSE, ORIGIN.md |
-| [meds41711-r1](meds41711-r1/) | NOASSERTION | unverified | `algos/sign/meds-r1/meds41711-r1` | LICENSE, ORIGIN.md |
-| [meds55604-r1](meds55604-r1/) | NOASSERTION | unverified | `algos/sign/meds-r1/meds55604-r1` | LICENSE, ORIGIN.md |
-| [meds9923-r1](meds9923-r1/) | NOASSERTION | unverified | `algos/sign/meds-r1/meds9923-r1` | LICENSE, ORIGIN.md |
-| [mercy-6](mercy-6/) | LicenseRef-Public-Domain | unverified | `algos/mode/mercy/mercy-6` | LICENSE, ORIGIN.md |
-| [mersenne-756839](mersenne-756839/) | NOASSERTION | unverified | `algos/kem/mersenne-756839/mersenne-756839` | LICENSE, ORIGIN.md |
-| [meshhash-224-sha3r1](meshhash-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/meshhash-sha3r1/meshhash-224-sha3r1` | LICENSE, ORIGIN.md |
-| [meshhash-256-sha3r1](meshhash-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/meshhash-sha3r1/meshhash-256-sha3r1` | LICENSE, ORIGIN.md |
-| [meshhash-384-sha3r1](meshhash-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/meshhash-sha3r1/meshhash-384-sha3r1` | LICENSE, ORIGIN.md |
-| [meshhash-512-sha3r1](meshhash-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/meshhash-sha3r1/meshhash-512-sha3r1` | LICENSE, ORIGIN.md |
-| [metrohash](metrohash/) | MIT | unverified | `algos/checksum/metrohash/metrohash` | SOURCE.md |
-| [mgm-kuznyechik](mgm-kuznyechik/) | MIT OR Apache-2.0 | unverified | `algos/aead/mgm/mgm-kuznyechik` | SOURCE.md |
-| [mgm-magma](mgm-magma/) | MIT OR Apache-2.0 | unverified | `algos/aead/mgm/mgm-magma` | SOURCE.md |
-| [mgrostl256](mgrostl256/) | NOASSERTION | unverified | `algos/hash/mgrostl256/mgrostl256` | LICENSE, ORIGIN.md |
+| [meds13220-r1](meds13220-r1/) | NOASSERTION | research | `algos/sign/meds-r1/meds13220-r1` | LICENSE, ORIGIN.md |
+| [meds134180-r1](meds134180-r1/) | NOASSERTION | research | `algos/sign/meds-r1/meds134180-r1` | LICENSE, ORIGIN.md |
+| [meds167717-r1](meds167717-r1/) | NOASSERTION | research | `algos/sign/meds-r1/meds167717-r1` | LICENSE, ORIGIN.md |
+| [meds41711-r1](meds41711-r1/) | NOASSERTION | research | `algos/sign/meds-r1/meds41711-r1` | LICENSE, ORIGIN.md |
+| [meds55604-r1](meds55604-r1/) | NOASSERTION | research | `algos/sign/meds-r1/meds55604-r1` | LICENSE, ORIGIN.md |
+| [meds9923-r1](meds9923-r1/) | NOASSERTION | research | `algos/sign/meds-r1/meds9923-r1` | LICENSE, ORIGIN.md |
+| [mercy-6](mercy-6/) | LicenseRef-Public-Domain | research | `algos/mode/mercy/mercy-6` | LICENSE, ORIGIN.md |
+| [mersenne-756839](mersenne-756839/) | NOASSERTION | research | `algos/kem/mersenne-756839/mersenne-756839` | LICENSE, ORIGIN.md |
+| [meshhash-224-sha3r1](meshhash-224-sha3r1/) | NOASSERTION | research | `algos/hash/meshhash-sha3r1/meshhash-224-sha3r1` | LICENSE, ORIGIN.md |
+| [meshhash-256-sha3r1](meshhash-256-sha3r1/) | NOASSERTION | research | `algos/hash/meshhash-sha3r1/meshhash-256-sha3r1` | LICENSE, ORIGIN.md |
+| [meshhash-384-sha3r1](meshhash-384-sha3r1/) | NOASSERTION | research | `algos/hash/meshhash-sha3r1/meshhash-384-sha3r1` | LICENSE, ORIGIN.md |
+| [meshhash-512-sha3r1](meshhash-512-sha3r1/) | NOASSERTION | research | `algos/hash/meshhash-sha3r1/meshhash-512-sha3r1` | LICENSE, ORIGIN.md |
+| [metrohash](metrohash/) | MIT | candidate | `algos/checksum/metrohash/metrohash` | SOURCE.md |
+| [mgm-kuznyechik](mgm-kuznyechik/) | MIT OR Apache-2.0 | candidate | `algos/aead/mgm/mgm-kuznyechik` | SOURCE.md |
+| [mgm-magma](mgm-magma/) | MIT OR Apache-2.0 | candidate | `algos/aead/mgm/mgm-magma` | SOURCE.md |
+| [mgrostl256](mgrostl256/) | NOASSERTION | research | `algos/hash/mgrostl256/mgrostl256` | LICENSE, ORIGIN.md |
 | [michael-mic](michael-mic/) | GPL-2.0-only | broken | `algos/mac/misc/michael-mic` | LICENSE, ORIGIN.md |
-| [mickey-128-v2](mickey-128-v2/) | NOASSERTION | unverified | `algos/stream/mickey/mickey-128-v2` | LICENSE, ORIGIN.md |
-| [mickey-v2-80](mickey-v2-80/) | NOASSERTION | unverified | `algos/stream/mickey/mickey-v2-80` | LICENSE, ORIGIN.md |
-| [milenage](milenage/) | GPL-2.0-or-later | unverified | `algos/kdf/milenage/milenage` | LICENSE, ORIGIN.md |
-| [minalpher](minalpher/) | LicenseRef-BSD-unspecified | unverified | `algos/aead/minalpher/minalpher` | LICENSE, ORIGIN.md |
-| [minalpherv11](minalpherv11/) | NOASSERTION | unverified | `algos/aead/minalpher/minalpherv11` | LICENSE, ORIGIN.md |
-| [mir-1](mir-1/) | NOASSERTION | unverified | `algos/stream/mir-1/mir-1` | LICENSE, ORIGIN.md |
-| [mira-128f](mira-128f/) | NOASSERTION | unverified | `algos/sign/mira/mira-128f` | LICENSE, ORIGIN.md |
-| [mira-128s](mira-128s/) | NOASSERTION | unverified | `algos/sign/mira/mira-128s` | LICENSE, ORIGIN.md |
-| [mira-192f](mira-192f/) | NOASSERTION | unverified | `algos/sign/mira/mira-192f` | LICENSE, ORIGIN.md |
-| [mira-192s](mira-192s/) | NOASSERTION | unverified | `algos/sign/mira/mira-192s` | LICENSE, ORIGIN.md |
-| [mira-256f](mira-256f/) | NOASSERTION | unverified | `algos/sign/mira/mira-256f` | LICENSE, ORIGIN.md |
-| [mira-256s](mira-256s/) | NOASSERTION | unverified | `algos/sign/mira/mira-256s` | LICENSE, ORIGIN.md |
-| [mirath-tcith-1a-fast-r2](mirath-tcith-1a-fast-r2/) | NOASSERTION | unverified | `algos/sign/mirath-r2/mirath-tcith-1a-fast-r2` | LICENSE, ORIGIN.md |
-| [mirath-tcith-1a-short-r2](mirath-tcith-1a-short-r2/) | NOASSERTION | unverified | `algos/sign/mirath-r2/mirath-tcith-1a-short-r2` | LICENSE, ORIGIN.md |
-| [mirath-tcith-1b-fast-r2](mirath-tcith-1b-fast-r2/) | NOASSERTION | unverified | `algos/sign/mirath-r2/mirath-tcith-1b-fast-r2` | LICENSE, ORIGIN.md |
-| [mirath-tcith-1b-short-r2](mirath-tcith-1b-short-r2/) | NOASSERTION | unverified | `algos/sign/mirath-r2/mirath-tcith-1b-short-r2` | LICENSE, ORIGIN.md |
-| [mirath-tcith-3a-fast-r2](mirath-tcith-3a-fast-r2/) | NOASSERTION | unverified | `algos/sign/mirath-r2/mirath-tcith-3a-fast-r2` | LICENSE, ORIGIN.md |
-| [mirath-tcith-3a-short-r2](mirath-tcith-3a-short-r2/) | NOASSERTION | unverified | `algos/sign/mirath-r2/mirath-tcith-3a-short-r2` | LICENSE, ORIGIN.md |
-| [mirath-tcith-3b-fast-r2](mirath-tcith-3b-fast-r2/) | NOASSERTION | unverified | `algos/sign/mirath-r2/mirath-tcith-3b-fast-r2` | LICENSE, ORIGIN.md |
-| [mirath-tcith-3b-short-r2](mirath-tcith-3b-short-r2/) | NOASSERTION | unverified | `algos/sign/mirath-r2/mirath-tcith-3b-short-r2` | LICENSE, ORIGIN.md |
-| [mirath-tcith-5a-fast-r2](mirath-tcith-5a-fast-r2/) | NOASSERTION | unverified | `algos/sign/mirath-r2/mirath-tcith-5a-fast-r2` | LICENSE, ORIGIN.md |
-| [mirath-tcith-5a-short-r2](mirath-tcith-5a-short-r2/) | NOASSERTION | unverified | `algos/sign/mirath-r2/mirath-tcith-5a-short-r2` | LICENSE, ORIGIN.md |
-| [mirath-tcith-5b-fast-r2](mirath-tcith-5b-fast-r2/) | NOASSERTION | unverified | `algos/sign/mirath-r2/mirath-tcith-5b-fast-r2` | LICENSE, ORIGIN.md |
-| [mirath-tcith-5b-short-r2](mirath-tcith-5b-short-r2/) | NOASSERTION | unverified | `algos/sign/mirath-r2/mirath-tcith-5b-short-r2` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-ia-fast](mirith-hypercube-ia-fast/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-ia-fast` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-ia-short](mirith-hypercube-ia-short/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-ia-short` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-ia-shorter](mirith-hypercube-ia-shorter/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-ia-shorter` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-ib-fast](mirith-hypercube-ib-fast/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-ib-fast` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-ib-short](mirith-hypercube-ib-short/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-ib-short` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-ib-shorter](mirith-hypercube-ib-shorter/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-ib-shorter` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-iiia-fast](mirith-hypercube-iiia-fast/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-iiia-fast` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-iiia-short](mirith-hypercube-iiia-short/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-iiia-short` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-iiia-shorter](mirith-hypercube-iiia-shorter/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-iiia-shorter` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-iiib-fast](mirith-hypercube-iiib-fast/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-iiib-fast` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-iiib-short](mirith-hypercube-iiib-short/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-iiib-short` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-iiib-shorter](mirith-hypercube-iiib-shorter/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-iiib-shorter` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-va-fast](mirith-hypercube-va-fast/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-va-fast` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-va-short](mirith-hypercube-va-short/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-va-short` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-va-shorter](mirith-hypercube-va-shorter/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-va-shorter` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-vb-fast](mirith-hypercube-vb-fast/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-vb-fast` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-vb-short](mirith-hypercube-vb-short/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-vb-short` | LICENSE, ORIGIN.md |
-| [mirith-hypercube-vb-shorter](mirith-hypercube-vb-shorter/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-hypercube-vb-shorter` | LICENSE, ORIGIN.md |
-| [mirith-ia-fast](mirith-ia-fast/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-ia-fast` | LICENSE, ORIGIN.md |
-| [mirith-ia-short](mirith-ia-short/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-ia-short` | LICENSE, ORIGIN.md |
-| [mirith-ib-fast](mirith-ib-fast/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-ib-fast` | LICENSE, ORIGIN.md |
-| [mirith-ib-short](mirith-ib-short/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-ib-short` | LICENSE, ORIGIN.md |
-| [mirith-iiia-fast](mirith-iiia-fast/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-iiia-fast` | LICENSE, ORIGIN.md |
-| [mirith-iiia-short](mirith-iiia-short/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-iiia-short` | LICENSE, ORIGIN.md |
-| [mirith-iiib-fast](mirith-iiib-fast/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-iiib-fast` | LICENSE, ORIGIN.md |
-| [mirith-iiib-short](mirith-iiib-short/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-iiib-short` | LICENSE, ORIGIN.md |
-| [mirith-va-fast](mirith-va-fast/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-va-fast` | LICENSE, ORIGIN.md |
-| [mirith-va-short](mirith-va-short/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-va-short` | LICENSE, ORIGIN.md |
-| [mirith-vb-fast](mirith-vb-fast/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-vb-fast` | LICENSE, ORIGIN.md |
-| [mirith-vb-short](mirith-vb-short/) | NOASSERTION | unverified | `algos/sign/mirith/mirith-vb-short` | LICENSE, ORIGIN.md |
+| [mickey-128-v2](mickey-128-v2/) | NOASSERTION | research | `algos/stream/mickey/mickey-128-v2` | LICENSE, ORIGIN.md |
+| [mickey-v2-80](mickey-v2-80/) | NOASSERTION | research | `algos/stream/mickey/mickey-v2-80` | LICENSE, ORIGIN.md |
+| [milenage](milenage/) | GPL-2.0-or-later | candidate | `algos/kdf/milenage/milenage` | LICENSE, ORIGIN.md |
+| [minalpher](minalpher/) | LicenseRef-BSD-unspecified | research | `algos/aead/minalpher/minalpher` | LICENSE, ORIGIN.md |
+| [minalpherv11](minalpherv11/) | NOASSERTION | research | `algos/aead/minalpher/minalpherv11` | LICENSE, ORIGIN.md |
+| [mir-1](mir-1/) | NOASSERTION | broken | `algos/stream/mir-1/mir-1` | LICENSE, ORIGIN.md |
+| [mira-128f](mira-128f/) | NOASSERTION | research | `algos/sign/mira/mira-128f` | LICENSE, ORIGIN.md |
+| [mira-128s](mira-128s/) | NOASSERTION | research | `algos/sign/mira/mira-128s` | LICENSE, ORIGIN.md |
+| [mira-192f](mira-192f/) | NOASSERTION | research | `algos/sign/mira/mira-192f` | LICENSE, ORIGIN.md |
+| [mira-192s](mira-192s/) | NOASSERTION | research | `algos/sign/mira/mira-192s` | LICENSE, ORIGIN.md |
+| [mira-256f](mira-256f/) | NOASSERTION | research | `algos/sign/mira/mira-256f` | LICENSE, ORIGIN.md |
+| [mira-256s](mira-256s/) | NOASSERTION | research | `algos/sign/mira/mira-256s` | LICENSE, ORIGIN.md |
+| [mirath-tcith-1a-fast-r2](mirath-tcith-1a-fast-r2/) | NOASSERTION | research | `algos/sign/mirath-r2/mirath-tcith-1a-fast-r2` | LICENSE, ORIGIN.md |
+| [mirath-tcith-1a-short-r2](mirath-tcith-1a-short-r2/) | NOASSERTION | research | `algos/sign/mirath-r2/mirath-tcith-1a-short-r2` | LICENSE, ORIGIN.md |
+| [mirath-tcith-1b-fast-r2](mirath-tcith-1b-fast-r2/) | NOASSERTION | research | `algos/sign/mirath-r2/mirath-tcith-1b-fast-r2` | LICENSE, ORIGIN.md |
+| [mirath-tcith-1b-short-r2](mirath-tcith-1b-short-r2/) | NOASSERTION | research | `algos/sign/mirath-r2/mirath-tcith-1b-short-r2` | LICENSE, ORIGIN.md |
+| [mirath-tcith-3a-fast-r2](mirath-tcith-3a-fast-r2/) | NOASSERTION | research | `algos/sign/mirath-r2/mirath-tcith-3a-fast-r2` | LICENSE, ORIGIN.md |
+| [mirath-tcith-3a-short-r2](mirath-tcith-3a-short-r2/) | NOASSERTION | research | `algos/sign/mirath-r2/mirath-tcith-3a-short-r2` | LICENSE, ORIGIN.md |
+| [mirath-tcith-3b-fast-r2](mirath-tcith-3b-fast-r2/) | NOASSERTION | research | `algos/sign/mirath-r2/mirath-tcith-3b-fast-r2` | LICENSE, ORIGIN.md |
+| [mirath-tcith-3b-short-r2](mirath-tcith-3b-short-r2/) | NOASSERTION | research | `algos/sign/mirath-r2/mirath-tcith-3b-short-r2` | LICENSE, ORIGIN.md |
+| [mirath-tcith-5a-fast-r2](mirath-tcith-5a-fast-r2/) | NOASSERTION | research | `algos/sign/mirath-r2/mirath-tcith-5a-fast-r2` | LICENSE, ORIGIN.md |
+| [mirath-tcith-5a-short-r2](mirath-tcith-5a-short-r2/) | NOASSERTION | research | `algos/sign/mirath-r2/mirath-tcith-5a-short-r2` | LICENSE, ORIGIN.md |
+| [mirath-tcith-5b-fast-r2](mirath-tcith-5b-fast-r2/) | NOASSERTION | research | `algos/sign/mirath-r2/mirath-tcith-5b-fast-r2` | LICENSE, ORIGIN.md |
+| [mirath-tcith-5b-short-r2](mirath-tcith-5b-short-r2/) | NOASSERTION | research | `algos/sign/mirath-r2/mirath-tcith-5b-short-r2` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-ia-fast](mirith-hypercube-ia-fast/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-ia-fast` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-ia-short](mirith-hypercube-ia-short/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-ia-short` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-ia-shorter](mirith-hypercube-ia-shorter/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-ia-shorter` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-ib-fast](mirith-hypercube-ib-fast/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-ib-fast` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-ib-short](mirith-hypercube-ib-short/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-ib-short` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-ib-shorter](mirith-hypercube-ib-shorter/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-ib-shorter` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-iiia-fast](mirith-hypercube-iiia-fast/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-iiia-fast` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-iiia-short](mirith-hypercube-iiia-short/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-iiia-short` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-iiia-shorter](mirith-hypercube-iiia-shorter/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-iiia-shorter` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-iiib-fast](mirith-hypercube-iiib-fast/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-iiib-fast` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-iiib-short](mirith-hypercube-iiib-short/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-iiib-short` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-iiib-shorter](mirith-hypercube-iiib-shorter/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-iiib-shorter` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-va-fast](mirith-hypercube-va-fast/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-va-fast` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-va-short](mirith-hypercube-va-short/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-va-short` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-va-shorter](mirith-hypercube-va-shorter/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-va-shorter` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-vb-fast](mirith-hypercube-vb-fast/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-vb-fast` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-vb-short](mirith-hypercube-vb-short/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-vb-short` | LICENSE, ORIGIN.md |
+| [mirith-hypercube-vb-shorter](mirith-hypercube-vb-shorter/) | NOASSERTION | research | `algos/sign/mirith/mirith-hypercube-vb-shorter` | LICENSE, ORIGIN.md |
+| [mirith-ia-fast](mirith-ia-fast/) | NOASSERTION | research | `algos/sign/mirith/mirith-ia-fast` | LICENSE, ORIGIN.md |
+| [mirith-ia-short](mirith-ia-short/) | NOASSERTION | research | `algos/sign/mirith/mirith-ia-short` | LICENSE, ORIGIN.md |
+| [mirith-ib-fast](mirith-ib-fast/) | NOASSERTION | research | `algos/sign/mirith/mirith-ib-fast` | LICENSE, ORIGIN.md |
+| [mirith-ib-short](mirith-ib-short/) | NOASSERTION | research | `algos/sign/mirith/mirith-ib-short` | LICENSE, ORIGIN.md |
+| [mirith-iiia-fast](mirith-iiia-fast/) | NOASSERTION | research | `algos/sign/mirith/mirith-iiia-fast` | LICENSE, ORIGIN.md |
+| [mirith-iiia-short](mirith-iiia-short/) | NOASSERTION | research | `algos/sign/mirith/mirith-iiia-short` | LICENSE, ORIGIN.md |
+| [mirith-iiib-fast](mirith-iiib-fast/) | NOASSERTION | research | `algos/sign/mirith/mirith-iiib-fast` | LICENSE, ORIGIN.md |
+| [mirith-iiib-short](mirith-iiib-short/) | NOASSERTION | research | `algos/sign/mirith/mirith-iiib-short` | LICENSE, ORIGIN.md |
+| [mirith-va-fast](mirith-va-fast/) | NOASSERTION | research | `algos/sign/mirith/mirith-va-fast` | LICENSE, ORIGIN.md |
+| [mirith-va-short](mirith-va-short/) | NOASSERTION | research | `algos/sign/mirith/mirith-va-short` | LICENSE, ORIGIN.md |
+| [mirith-vb-fast](mirith-vb-fast/) | NOASSERTION | research | `algos/sign/mirith/mirith-vb-fast` | LICENSE, ORIGIN.md |
+| [mirith-vb-short](mirith-vb-short/) | NOASSERTION | research | `algos/sign/mirith/mirith-vb-short` | LICENSE, ORIGIN.md |
 | [misty1](misty1/) | BSD-2-Clause | legacy | `algos/block/misty1/misty1` | LICENSE, ORIGIN.md |
-| [mixfeed](mixfeed/) | NOASSERTION | unverified | `algos/aead/mixfeed/mixfeed` | LICENSE, ORIGIN.md |
+| [mixfeed](mixfeed/) | NOASSERTION | research | `algos/aead/mixfeed/mixfeed` | LICENSE, ORIGIN.md |
 | [ml-dsa-44](ml-dsa-44/) | Apache-2.0 OR MIT | safe | `algos/sign/ml-dsa/ml-dsa-44` | SOURCE.md |
 | [ml-dsa-44-libcrux](ml-dsa-44-libcrux/) | Apache-2.0 | safe | `algos/sign/ml-dsa/ml-dsa-44-libcrux` | SOURCE.md |
 | [ml-dsa-65](ml-dsa-65/) | Apache-2.0 OR MIT | safe | `algos/sign/ml-dsa/ml-dsa-65` | SOURCE.md |
@@ -1897,636 +1897,636 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [ml-kem-512-libcrux](ml-kem-512-libcrux/) | Apache-2.0 | safe | `algos/kem/ml-kem/ml-kem-512-libcrux` | SOURCE.md |
 | [ml-kem-768](ml-kem-768/) | Apache-2.0 OR MIT | safe | `algos/kem/ml-kem/ml-kem-768` | SOURCE.md |
 | [ml-kem-768-libcrux](ml-kem-768-libcrux/) | Apache-2.0 | safe | `algos/kem/ml-kem/ml-kem-768-libcrux` | SOURCE.md |
-| [mmb](mmb/) | LicenseRef-PD | unverified | `algos/block/mmb/mmb` | LICENSE, ORIGIN.md |
-| [morus](morus/) | NOASSERTION | unverified | `algos/aead/morus/morus` | LICENSE, ORIGIN.md |
-| [morus1280128v1](morus1280128v1/) | NOASSERTION | unverified | `algos/aead/morus1280128v1/morus1280128v1` | LICENSE, ORIGIN.md |
-| [morus1280128v2](morus1280128v2/) | NOASSERTION | unverified | `algos/aead/morus1280128v2/morus1280128v2` | LICENSE, ORIGIN.md |
-| [morus1280256v1](morus1280256v1/) | NOASSERTION | unverified | `algos/aead/morus/morus1280256v1` | LICENSE, ORIGIN.md |
-| [morus1280256v2](morus1280256v2/) | NOASSERTION | unverified | `algos/aead/morus1280256v2/morus1280256v2` | LICENSE, ORIGIN.md |
-| [morus640128v2](morus640128v2/) | NOASSERTION | unverified | `algos/aead/morus640128/morus640128v2` | LICENSE, ORIGIN.md |
-| [mqdss-48-r2](mqdss-48-r2/) | NOASSERTION | unverified | `algos/sign/mqdss-r2/mqdss-48-r2` | LICENSE, ORIGIN.md |
-| [mqdss-64-r2](mqdss-64-r2/) | NOASSERTION | unverified | `algos/sign/mqdss-r2/mqdss-64-r2` | LICENSE, ORIGIN.md |
-| [mqdss48](mqdss48/) | NOASSERTION | unverified | `algos/sign/mqdss48/mqdss48` | LICENSE, ORIGIN.md |
-| [mqdss64](mqdss64/) | NOASSERTION | unverified | `algos/sign/mqdss64/mqdss64` | LICENSE, ORIGIN.md |
-| [mqom2-cat1-gf2-fast-r3-r2](mqom2-cat1-gf2-fast-r3-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat1-gf2-fast-r3-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat1-gf2-fast-r5-r2](mqom2-cat1-gf2-fast-r5-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat1-gf2-fast-r5-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat1-gf2-short-r3-r2](mqom2-cat1-gf2-short-r3-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat1-gf2-short-r3-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat1-gf2-short-r5-r2](mqom2-cat1-gf2-short-r5-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat1-gf2-short-r5-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat1-gf256-fast-r3-r2](mqom2-cat1-gf256-fast-r3-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat1-gf256-fast-r3-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat1-gf256-fast-r5-r2](mqom2-cat1-gf256-fast-r5-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat1-gf256-fast-r5-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat1-gf256-short-r3-r2](mqom2-cat1-gf256-short-r3-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat1-gf256-short-r3-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat1-gf256-short-r5-r2](mqom2-cat1-gf256-short-r5-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat1-gf256-short-r5-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat3-gf2-fast-r3-r2](mqom2-cat3-gf2-fast-r3-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat3-gf2-fast-r3-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat3-gf2-fast-r5-r2](mqom2-cat3-gf2-fast-r5-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat3-gf2-fast-r5-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat3-gf2-short-r3-r2](mqom2-cat3-gf2-short-r3-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat3-gf2-short-r3-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat3-gf2-short-r5-r2](mqom2-cat3-gf2-short-r5-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat3-gf2-short-r5-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat3-gf256-fast-r3-r2](mqom2-cat3-gf256-fast-r3-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat3-gf256-fast-r3-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat3-gf256-fast-r5-r2](mqom2-cat3-gf256-fast-r5-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat3-gf256-fast-r5-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat3-gf256-short-r3-r2](mqom2-cat3-gf256-short-r3-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat3-gf256-short-r3-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat3-gf256-short-r5-r2](mqom2-cat3-gf256-short-r5-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat3-gf256-short-r5-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat5-gf2-fast-r3-r2](mqom2-cat5-gf2-fast-r3-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat5-gf2-fast-r3-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat5-gf2-fast-r5-r2](mqom2-cat5-gf2-fast-r5-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat5-gf2-fast-r5-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat5-gf2-short-r3-r2](mqom2-cat5-gf2-short-r3-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat5-gf2-short-r3-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat5-gf2-short-r5-r2](mqom2-cat5-gf2-short-r5-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat5-gf2-short-r5-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat5-gf256-fast-r3-r2](mqom2-cat5-gf256-fast-r3-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat5-gf256-fast-r3-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat5-gf256-fast-r5-r2](mqom2-cat5-gf256-fast-r5-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat5-gf256-fast-r5-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat5-gf256-short-r3-r2](mqom2-cat5-gf256-short-r3-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat5-gf256-short-r3-r2` | LICENSE, ORIGIN.md |
-| [mqom2-cat5-gf256-short-r5-r2](mqom2-cat5-gf256-short-r5-r2/) | NOASSERTION | unverified | `algos/sign/mqom-r2/mqom2-cat5-gf256-short-r5-r2` | LICENSE, ORIGIN.md |
-| [mqom2cat1gf16fastr3](mqom2cat1gf16fastr3/) | NOASSERTION | unverified | `algos/sign/mqom/mqom2cat1gf16fastr3` | LICENSE, ORIGIN.md |
-| [mqom2cat1gf16fastr5](mqom2cat1gf16fastr5/) | NOASSERTION | unverified | `algos/sign/mqom/mqom2cat1gf16fastr5` | LICENSE, ORIGIN.md |
-| [mqom2cat1gf16shortr3](mqom2cat1gf16shortr3/) | NOASSERTION | unverified | `algos/sign/mqom/mqom2cat1gf16shortr3` | LICENSE, ORIGIN.md |
-| [mqom2cat1gf16shortr5](mqom2cat1gf16shortr5/) | NOASSERTION | unverified | `algos/sign/mqom/mqom2cat1gf16shortr5` | LICENSE, ORIGIN.md |
-| [mqom2cat3gf16fastr3](mqom2cat3gf16fastr3/) | NOASSERTION | unverified | `algos/sign/mqom/mqom2cat3gf16fastr3` | LICENSE, ORIGIN.md |
-| [mqom2cat3gf16fastr5](mqom2cat3gf16fastr5/) | NOASSERTION | unverified | `algos/sign/mqom/mqom2cat3gf16fastr5` | LICENSE, ORIGIN.md |
-| [mqom2cat3gf16shortr3](mqom2cat3gf16shortr3/) | NOASSERTION | unverified | `algos/sign/mqom/mqom2cat3gf16shortr3` | LICENSE, ORIGIN.md |
-| [mqom2cat3gf16shortr5](mqom2cat3gf16shortr5/) | NOASSERTION | unverified | `algos/sign/mqom/mqom2cat3gf16shortr5` | LICENSE, ORIGIN.md |
-| [mqom2cat5gf16fastr3](mqom2cat5gf16fastr3/) | NOASSERTION | unverified | `algos/sign/mqom/mqom2cat5gf16fastr3` | LICENSE, ORIGIN.md |
-| [mqom2cat5gf16fastr5](mqom2cat5gf16fastr5/) | NOASSERTION | unverified | `algos/sign/mqom/mqom2cat5gf16fastr5` | LICENSE, ORIGIN.md |
-| [mqom2cat5gf16shortr3](mqom2cat5gf16shortr3/) | NOASSERTION | unverified | `algos/sign/mqom/mqom2cat5gf16shortr3` | LICENSE, ORIGIN.md |
-| [mqom2cat5gf16shortr5](mqom2cat5gf16shortr5/) | NOASSERTION | unverified | `algos/sign/mqom/mqom2cat5gf16shortr5` | LICENSE, ORIGIN.md |
-| [mqom3cat1gf16fastct](mqom3cat1gf16fastct/) | NOASSERTION | unverified | `algos/sign/mqom3cat1gf16fastct/mqom3cat1gf16fastct` | LICENSE, ORIGIN.md |
-| [mqom3cat1gf16fastot](mqom3cat1gf16fastot/) | NOASSERTION | unverified | `algos/sign/mqom3cat1gf16fastot/mqom3cat1gf16fastot` | LICENSE, ORIGIN.md |
-| [mqom3cat1gf16shortct](mqom3cat1gf16shortct/) | NOASSERTION | unverified | `algos/sign/mqom3cat1gf16shortct/mqom3cat1gf16shortct` | LICENSE, ORIGIN.md |
-| [mqom3cat1gf16shortot](mqom3cat1gf16shortot/) | NOASSERTION | unverified | `algos/sign/mqom3cat1gf16shortot/mqom3cat1gf16shortot` | LICENSE, ORIGIN.md |
-| [mqom3cat1gf2shorterct](mqom3cat1gf2shorterct/) | NOASSERTION | unverified | `algos/sign/mqom3cat1gf2shorterct/mqom3cat1gf2shorterct` | LICENSE, ORIGIN.md |
-| [mqom3cat1gf2shorterot](mqom3cat1gf2shorterot/) | NOASSERTION | unverified | `algos/sign/mqom3cat1gf2shorterot/mqom3cat1gf2shorterot` | LICENSE, ORIGIN.md |
-| [mqom3cat3gf16fastct](mqom3cat3gf16fastct/) | NOASSERTION | unverified | `algos/sign/mqom3cat3gf16fastct/mqom3cat3gf16fastct` | LICENSE, ORIGIN.md |
-| [mqom3cat3gf16fastot](mqom3cat3gf16fastot/) | NOASSERTION | unverified | `algos/sign/mqom3cat3gf16fastot/mqom3cat3gf16fastot` | LICENSE, ORIGIN.md |
-| [mqom3cat3gf16shortct](mqom3cat3gf16shortct/) | NOASSERTION | unverified | `algos/sign/mqom3cat3gf16shortct/mqom3cat3gf16shortct` | LICENSE, ORIGIN.md |
-| [mqom3cat3gf16shortot](mqom3cat3gf16shortot/) | NOASSERTION | unverified | `algos/sign/mqom3cat3gf16shortot/mqom3cat3gf16shortot` | LICENSE, ORIGIN.md |
-| [mqom3cat3gf2shorterct](mqom3cat3gf2shorterct/) | NOASSERTION | unverified | `algos/sign/mqom3cat3gf2shorterct/mqom3cat3gf2shorterct` | LICENSE, ORIGIN.md |
-| [mqom3cat3gf2shorterot](mqom3cat3gf2shorterot/) | NOASSERTION | unverified | `algos/sign/mqom3cat3gf2shorterot/mqom3cat3gf2shorterot` | LICENSE, ORIGIN.md |
-| [mqom3cat5gf16fastct](mqom3cat5gf16fastct/) | NOASSERTION | unverified | `algos/sign/mqom3cat5gf16fastct/mqom3cat5gf16fastct` | LICENSE, ORIGIN.md |
-| [mqom3cat5gf16fastot](mqom3cat5gf16fastot/) | NOASSERTION | unverified | `algos/sign/mqom3cat5gf16fastot/mqom3cat5gf16fastot` | LICENSE, ORIGIN.md |
-| [mqom3cat5gf16shortct](mqom3cat5gf16shortct/) | NOASSERTION | unverified | `algos/sign/mqom3cat5gf16shortct/mqom3cat5gf16shortct` | LICENSE, ORIGIN.md |
-| [mqom3cat5gf16shortot](mqom3cat5gf16shortot/) | NOASSERTION | unverified | `algos/sign/mqom3cat5gf16shortot/mqom3cat5gf16shortot` | LICENSE, ORIGIN.md |
-| [mqom3cat5gf2shorterct](mqom3cat5gf2shorterct/) | NOASSERTION | unverified | `algos/sign/mqom3cat5gf2shorterct/mqom3cat5gf2shorterct` | LICENSE, ORIGIN.md |
-| [mqom3cat5gf2shorterot](mqom3cat5gf2shorterot/) | NOASSERTION | unverified | `algos/sign/mqom3cat5gf2shorterot/mqom3cat5gf2shorterot` | LICENSE, ORIGIN.md |
-| [mqqsig160](mqqsig160/) | NOASSERTION | unverified | `algos/sign/mqqsig/mqqsig160` | LICENSE, ORIGIN.md |
-| [mqqsig192](mqqsig192/) | NOASSERTION | unverified | `algos/sign/mqqsig192/mqqsig192` | LICENSE, ORIGIN.md |
-| [mqqsig224](mqqsig224/) | NOASSERTION | unverified | `algos/sign/mqqsig224/mqqsig224` | LICENSE, ORIGIN.md |
-| [mqqsig256](mqqsig256/) | NOASSERTION | unverified | `algos/sign/mqqsig256/mqqsig256` | LICENSE, ORIGIN.md |
-| [mqsignlr25611272](mqsignlr25611272/) | NOASSERTION | unverified | `algos/sign/mqsignlr25611272/mqsignlr25611272` | LICENSE, ORIGIN.md |
-| [mqsignlr25614896](mqsignlr25614896/) | NOASSERTION | unverified | `algos/sign/mqsignlr25614896/mqsignlr25614896` | LICENSE, ORIGIN.md |
-| [mqsignlr2567246](mqsignlr2567246/) | NOASSERTION | unverified | `algos/sign/mqsignlr2567246/mqsignlr2567246` | LICENSE, ORIGIN.md |
-| [mqsignrr25611272](mqsignrr25611272/) | NOASSERTION | unverified | `algos/sign/mqsignrr25611272/mqsignrr25611272` | LICENSE, ORIGIN.md |
-| [mqsignrr25614896](mqsignrr25614896/) | NOASSERTION | unverified | `algos/sign/mqsignrr25614896/mqsignrr25614896` | LICENSE, ORIGIN.md |
-| [mqsignrr2567246](mqsignrr2567246/) | NOASSERTION | unverified | `algos/sign/mqsignrr2567246/mqsignrr2567246` | LICENSE, ORIGIN.md |
+| [mmb](mmb/) | LicenseRef-PD | research | `algos/block/mmb/mmb` | LICENSE, ORIGIN.md |
+| [morus](morus/) | NOASSERTION | research | `algos/aead/morus/morus` | LICENSE, ORIGIN.md |
+| [morus1280128v1](morus1280128v1/) | NOASSERTION | research | `algos/aead/morus1280128v1/morus1280128v1` | LICENSE, ORIGIN.md |
+| [morus1280128v2](morus1280128v2/) | NOASSERTION | research | `algos/aead/morus1280128v2/morus1280128v2` | LICENSE, ORIGIN.md |
+| [morus1280256v1](morus1280256v1/) | NOASSERTION | research | `algos/aead/morus/morus1280256v1` | LICENSE, ORIGIN.md |
+| [morus1280256v2](morus1280256v2/) | NOASSERTION | research | `algos/aead/morus1280256v2/morus1280256v2` | LICENSE, ORIGIN.md |
+| [morus640128v2](morus640128v2/) | NOASSERTION | research | `algos/aead/morus640128/morus640128v2` | LICENSE, ORIGIN.md |
+| [mqdss-48-r2](mqdss-48-r2/) | NOASSERTION | research | `algos/sign/mqdss-r2/mqdss-48-r2` | LICENSE, ORIGIN.md |
+| [mqdss-64-r2](mqdss-64-r2/) | NOASSERTION | research | `algos/sign/mqdss-r2/mqdss-64-r2` | LICENSE, ORIGIN.md |
+| [mqdss48](mqdss48/) | NOASSERTION | research | `algos/sign/mqdss48/mqdss48` | LICENSE, ORIGIN.md |
+| [mqdss64](mqdss64/) | NOASSERTION | research | `algos/sign/mqdss64/mqdss64` | LICENSE, ORIGIN.md |
+| [mqom2-cat1-gf2-fast-r3-r2](mqom2-cat1-gf2-fast-r3-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat1-gf2-fast-r3-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat1-gf2-fast-r5-r2](mqom2-cat1-gf2-fast-r5-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat1-gf2-fast-r5-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat1-gf2-short-r3-r2](mqom2-cat1-gf2-short-r3-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat1-gf2-short-r3-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat1-gf2-short-r5-r2](mqom2-cat1-gf2-short-r5-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat1-gf2-short-r5-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat1-gf256-fast-r3-r2](mqom2-cat1-gf256-fast-r3-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat1-gf256-fast-r3-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat1-gf256-fast-r5-r2](mqom2-cat1-gf256-fast-r5-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat1-gf256-fast-r5-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat1-gf256-short-r3-r2](mqom2-cat1-gf256-short-r3-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat1-gf256-short-r3-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat1-gf256-short-r5-r2](mqom2-cat1-gf256-short-r5-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat1-gf256-short-r5-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat3-gf2-fast-r3-r2](mqom2-cat3-gf2-fast-r3-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat3-gf2-fast-r3-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat3-gf2-fast-r5-r2](mqom2-cat3-gf2-fast-r5-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat3-gf2-fast-r5-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat3-gf2-short-r3-r2](mqom2-cat3-gf2-short-r3-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat3-gf2-short-r3-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat3-gf2-short-r5-r2](mqom2-cat3-gf2-short-r5-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat3-gf2-short-r5-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat3-gf256-fast-r3-r2](mqom2-cat3-gf256-fast-r3-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat3-gf256-fast-r3-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat3-gf256-fast-r5-r2](mqom2-cat3-gf256-fast-r5-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat3-gf256-fast-r5-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat3-gf256-short-r3-r2](mqom2-cat3-gf256-short-r3-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat3-gf256-short-r3-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat3-gf256-short-r5-r2](mqom2-cat3-gf256-short-r5-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat3-gf256-short-r5-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat5-gf2-fast-r3-r2](mqom2-cat5-gf2-fast-r3-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat5-gf2-fast-r3-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat5-gf2-fast-r5-r2](mqom2-cat5-gf2-fast-r5-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat5-gf2-fast-r5-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat5-gf2-short-r3-r2](mqom2-cat5-gf2-short-r3-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat5-gf2-short-r3-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat5-gf2-short-r5-r2](mqom2-cat5-gf2-short-r5-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat5-gf2-short-r5-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat5-gf256-fast-r3-r2](mqom2-cat5-gf256-fast-r3-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat5-gf256-fast-r3-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat5-gf256-fast-r5-r2](mqom2-cat5-gf256-fast-r5-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat5-gf256-fast-r5-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat5-gf256-short-r3-r2](mqom2-cat5-gf256-short-r3-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat5-gf256-short-r3-r2` | LICENSE, ORIGIN.md |
+| [mqom2-cat5-gf256-short-r5-r2](mqom2-cat5-gf256-short-r5-r2/) | NOASSERTION | research | `algos/sign/mqom-r2/mqom2-cat5-gf256-short-r5-r2` | LICENSE, ORIGIN.md |
+| [mqom2cat1gf16fastr3](mqom2cat1gf16fastr3/) | NOASSERTION | research | `algos/sign/mqom/mqom2cat1gf16fastr3` | LICENSE, ORIGIN.md |
+| [mqom2cat1gf16fastr5](mqom2cat1gf16fastr5/) | NOASSERTION | research | `algos/sign/mqom/mqom2cat1gf16fastr5` | LICENSE, ORIGIN.md |
+| [mqom2cat1gf16shortr3](mqom2cat1gf16shortr3/) | NOASSERTION | research | `algos/sign/mqom/mqom2cat1gf16shortr3` | LICENSE, ORIGIN.md |
+| [mqom2cat1gf16shortr5](mqom2cat1gf16shortr5/) | NOASSERTION | research | `algos/sign/mqom/mqom2cat1gf16shortr5` | LICENSE, ORIGIN.md |
+| [mqom2cat3gf16fastr3](mqom2cat3gf16fastr3/) | NOASSERTION | research | `algos/sign/mqom/mqom2cat3gf16fastr3` | LICENSE, ORIGIN.md |
+| [mqom2cat3gf16fastr5](mqom2cat3gf16fastr5/) | NOASSERTION | research | `algos/sign/mqom/mqom2cat3gf16fastr5` | LICENSE, ORIGIN.md |
+| [mqom2cat3gf16shortr3](mqom2cat3gf16shortr3/) | NOASSERTION | research | `algos/sign/mqom/mqom2cat3gf16shortr3` | LICENSE, ORIGIN.md |
+| [mqom2cat3gf16shortr5](mqom2cat3gf16shortr5/) | NOASSERTION | research | `algos/sign/mqom/mqom2cat3gf16shortr5` | LICENSE, ORIGIN.md |
+| [mqom2cat5gf16fastr3](mqom2cat5gf16fastr3/) | NOASSERTION | research | `algos/sign/mqom/mqom2cat5gf16fastr3` | LICENSE, ORIGIN.md |
+| [mqom2cat5gf16fastr5](mqom2cat5gf16fastr5/) | NOASSERTION | research | `algos/sign/mqom/mqom2cat5gf16fastr5` | LICENSE, ORIGIN.md |
+| [mqom2cat5gf16shortr3](mqom2cat5gf16shortr3/) | NOASSERTION | research | `algos/sign/mqom/mqom2cat5gf16shortr3` | LICENSE, ORIGIN.md |
+| [mqom2cat5gf16shortr5](mqom2cat5gf16shortr5/) | NOASSERTION | research | `algos/sign/mqom/mqom2cat5gf16shortr5` | LICENSE, ORIGIN.md |
+| [mqom3cat1gf16fastct](mqom3cat1gf16fastct/) | NOASSERTION | research | `algos/sign/mqom3cat1gf16fastct/mqom3cat1gf16fastct` | LICENSE, ORIGIN.md |
+| [mqom3cat1gf16fastot](mqom3cat1gf16fastot/) | NOASSERTION | research | `algos/sign/mqom3cat1gf16fastot/mqom3cat1gf16fastot` | LICENSE, ORIGIN.md |
+| [mqom3cat1gf16shortct](mqom3cat1gf16shortct/) | NOASSERTION | research | `algos/sign/mqom3cat1gf16shortct/mqom3cat1gf16shortct` | LICENSE, ORIGIN.md |
+| [mqom3cat1gf16shortot](mqom3cat1gf16shortot/) | NOASSERTION | research | `algos/sign/mqom3cat1gf16shortot/mqom3cat1gf16shortot` | LICENSE, ORIGIN.md |
+| [mqom3cat1gf2shorterct](mqom3cat1gf2shorterct/) | NOASSERTION | research | `algos/sign/mqom3cat1gf2shorterct/mqom3cat1gf2shorterct` | LICENSE, ORIGIN.md |
+| [mqom3cat1gf2shorterot](mqom3cat1gf2shorterot/) | NOASSERTION | research | `algos/sign/mqom3cat1gf2shorterot/mqom3cat1gf2shorterot` | LICENSE, ORIGIN.md |
+| [mqom3cat3gf16fastct](mqom3cat3gf16fastct/) | NOASSERTION | research | `algos/sign/mqom3cat3gf16fastct/mqom3cat3gf16fastct` | LICENSE, ORIGIN.md |
+| [mqom3cat3gf16fastot](mqom3cat3gf16fastot/) | NOASSERTION | research | `algos/sign/mqom3cat3gf16fastot/mqom3cat3gf16fastot` | LICENSE, ORIGIN.md |
+| [mqom3cat3gf16shortct](mqom3cat3gf16shortct/) | NOASSERTION | research | `algos/sign/mqom3cat3gf16shortct/mqom3cat3gf16shortct` | LICENSE, ORIGIN.md |
+| [mqom3cat3gf16shortot](mqom3cat3gf16shortot/) | NOASSERTION | research | `algos/sign/mqom3cat3gf16shortot/mqom3cat3gf16shortot` | LICENSE, ORIGIN.md |
+| [mqom3cat3gf2shorterct](mqom3cat3gf2shorterct/) | NOASSERTION | research | `algos/sign/mqom3cat3gf2shorterct/mqom3cat3gf2shorterct` | LICENSE, ORIGIN.md |
+| [mqom3cat3gf2shorterot](mqom3cat3gf2shorterot/) | NOASSERTION | research | `algos/sign/mqom3cat3gf2shorterot/mqom3cat3gf2shorterot` | LICENSE, ORIGIN.md |
+| [mqom3cat5gf16fastct](mqom3cat5gf16fastct/) | NOASSERTION | research | `algos/sign/mqom3cat5gf16fastct/mqom3cat5gf16fastct` | LICENSE, ORIGIN.md |
+| [mqom3cat5gf16fastot](mqom3cat5gf16fastot/) | NOASSERTION | research | `algos/sign/mqom3cat5gf16fastot/mqom3cat5gf16fastot` | LICENSE, ORIGIN.md |
+| [mqom3cat5gf16shortct](mqom3cat5gf16shortct/) | NOASSERTION | research | `algos/sign/mqom3cat5gf16shortct/mqom3cat5gf16shortct` | LICENSE, ORIGIN.md |
+| [mqom3cat5gf16shortot](mqom3cat5gf16shortot/) | NOASSERTION | research | `algos/sign/mqom3cat5gf16shortot/mqom3cat5gf16shortot` | LICENSE, ORIGIN.md |
+| [mqom3cat5gf2shorterct](mqom3cat5gf2shorterct/) | NOASSERTION | research | `algos/sign/mqom3cat5gf2shorterct/mqom3cat5gf2shorterct` | LICENSE, ORIGIN.md |
+| [mqom3cat5gf2shorterot](mqom3cat5gf2shorterot/) | NOASSERTION | research | `algos/sign/mqom3cat5gf2shorterot/mqom3cat5gf2shorterot` | LICENSE, ORIGIN.md |
+| [mqqsig160](mqqsig160/) | NOASSERTION | broken | `algos/sign/mqqsig/mqqsig160` | LICENSE, ORIGIN.md |
+| [mqqsig192](mqqsig192/) | NOASSERTION | broken | `algos/sign/mqqsig192/mqqsig192` | LICENSE, ORIGIN.md |
+| [mqqsig224](mqqsig224/) | NOASSERTION | broken | `algos/sign/mqqsig224/mqqsig224` | LICENSE, ORIGIN.md |
+| [mqqsig256](mqqsig256/) | NOASSERTION | broken | `algos/sign/mqqsig256/mqqsig256` | LICENSE, ORIGIN.md |
+| [mqsignlr25611272](mqsignlr25611272/) | NOASSERTION | research | `algos/sign/mqsignlr25611272/mqsignlr25611272` | LICENSE, ORIGIN.md |
+| [mqsignlr25614896](mqsignlr25614896/) | NOASSERTION | research | `algos/sign/mqsignlr25614896/mqsignlr25614896` | LICENSE, ORIGIN.md |
+| [mqsignlr2567246](mqsignlr2567246/) | NOASSERTION | research | `algos/sign/mqsignlr2567246/mqsignlr2567246` | LICENSE, ORIGIN.md |
+| [mqsignrr25611272](mqsignrr25611272/) | NOASSERTION | research | `algos/sign/mqsignrr25611272/mqsignrr25611272` | LICENSE, ORIGIN.md |
+| [mqsignrr25614896](mqsignrr25614896/) | NOASSERTION | research | `algos/sign/mqsignrr25614896/mqsignrr25614896` | LICENSE, ORIGIN.md |
+| [mqsignrr2567246](mqsignrr2567246/) | NOASSERTION | research | `algos/sign/mqsignrr2567246/mqsignrr2567246` | LICENSE, ORIGIN.md |
 | [mqv-modp1024](mqv-modp1024/) | BSL-1.0 | legacy | `algos/kex/mqv/mqv-modp1024` | LICENSE, ORIGIN.md |
-| [mt19937](mt19937/) | MIT OR Apache-2.0 | unverified | `algos/prng/mersenne-twister/mt19937` | SOURCE.md |
-| [mt19937-64](mt19937-64/) | MIT OR Apache-2.0 | unverified | `algos/prng/mersenne-twister/mt19937-64` | SOURCE.md |
-| [multi2](multi2/) | Unlicense | unverified | `algos/block/multi2/multi2` | LICENSE, ORIGIN.md |
-| [murmurhash3](murmurhash3/) | MIT | unverified | `algos/checksum/murmurhash/murmurhash3` | SOURCE.md |
-| [nasha-224-sha3r1](nasha-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/nasha-sha3r1/nasha-224-sha3r1` | LICENSE, ORIGIN.md |
-| [nasha-256-sha3r1](nasha-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/nasha-sha3r1/nasha-256-sha3r1` | LICENSE, ORIGIN.md |
-| [nasha-384-sha3r1](nasha-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/nasha-sha3r1/nasha-384-sha3r1` | LICENSE, ORIGIN.md |
-| [nasha-512-sha3r1](nasha-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/nasha-sha3r1/nasha-512-sha3r1` | LICENSE, ORIGIN.md |
-| [nasha256](nasha256/) | NOASSERTION | unverified | `algos/hash/nasha256/nasha256` | LICENSE, ORIGIN.md |
-| [nasha512](nasha512/) | NOASSERTION | unverified | `algos/hash/nasha512/nasha512` | LICENSE, ORIGIN.md |
-| [ncc-sign](ncc-sign/) | MIT | unverified | `algos/sign/ncc-sign/ncc-sign` | LICENSE, ORIGIN.md |
-| [nccsign1](nccsign1/) | NOASSERTION | unverified | `algos/sign/nccsign1/nccsign1` | LICENSE, ORIGIN.md |
-| [nccsign1aes](nccsign1aes/) | NOASSERTION | unverified | `algos/sign/nccsign1aes/nccsign1aes` | LICENSE, ORIGIN.md |
-| [nccsign3](nccsign3/) | NOASSERTION | unverified | `algos/sign/nccsign3/nccsign3` | LICENSE, ORIGIN.md |
-| [nccsign3aes](nccsign3aes/) | NOASSERTION | unverified | `algos/sign/nccsign3aes/nccsign3aes` | LICENSE, ORIGIN.md |
-| [nccsign5](nccsign5/) | NOASSERTION | unverified | `algos/sign/nccsign5/nccsign5` | LICENSE, ORIGIN.md |
-| [nccsign5aes](nccsign5aes/) | NOASSERTION | unverified | `algos/sign/nccsign5aes/nccsign5aes` | LICENSE, ORIGIN.md |
+| [mt19937](mt19937/) | MIT OR Apache-2.0 | broken | `algos/prng/mersenne-twister/mt19937` | SOURCE.md |
+| [mt19937-64](mt19937-64/) | MIT OR Apache-2.0 | broken | `algos/prng/mersenne-twister/mt19937-64` | SOURCE.md |
+| [multi2](multi2/) | Unlicense | legacy | `algos/block/multi2/multi2` | LICENSE, ORIGIN.md |
+| [murmurhash3](murmurhash3/) | MIT | candidate | `algos/checksum/murmurhash/murmurhash3` | SOURCE.md |
+| [nasha-224-sha3r1](nasha-224-sha3r1/) | NOASSERTION | research | `algos/hash/nasha-sha3r1/nasha-224-sha3r1` | LICENSE, ORIGIN.md |
+| [nasha-256-sha3r1](nasha-256-sha3r1/) | NOASSERTION | research | `algos/hash/nasha-sha3r1/nasha-256-sha3r1` | LICENSE, ORIGIN.md |
+| [nasha-384-sha3r1](nasha-384-sha3r1/) | NOASSERTION | research | `algos/hash/nasha-sha3r1/nasha-384-sha3r1` | LICENSE, ORIGIN.md |
+| [nasha-512-sha3r1](nasha-512-sha3r1/) | NOASSERTION | research | `algos/hash/nasha-sha3r1/nasha-512-sha3r1` | LICENSE, ORIGIN.md |
+| [nasha256](nasha256/) | NOASSERTION | research | `algos/hash/nasha256/nasha256` | LICENSE, ORIGIN.md |
+| [nasha512](nasha512/) | NOASSERTION | research | `algos/hash/nasha512/nasha512` | LICENSE, ORIGIN.md |
+| [ncc-sign](ncc-sign/) | MIT | research | `algos/sign/ncc-sign/ncc-sign` | LICENSE, ORIGIN.md |
+| [nccsign1](nccsign1/) | NOASSERTION | research | `algos/sign/nccsign1/nccsign1` | LICENSE, ORIGIN.md |
+| [nccsign1aes](nccsign1aes/) | NOASSERTION | research | `algos/sign/nccsign1aes/nccsign1aes` | LICENSE, ORIGIN.md |
+| [nccsign3](nccsign3/) | NOASSERTION | research | `algos/sign/nccsign3/nccsign3` | LICENSE, ORIGIN.md |
+| [nccsign3aes](nccsign3aes/) | NOASSERTION | research | `algos/sign/nccsign3aes/nccsign3aes` | LICENSE, ORIGIN.md |
+| [nccsign5](nccsign5/) | NOASSERTION | research | `algos/sign/nccsign5/nccsign5` | LICENSE, ORIGIN.md |
+| [nccsign5aes](nccsign5aes/) | NOASSERTION | research | `algos/sign/nccsign5aes/nccsign5aes` | LICENSE, ORIGIN.md |
 | [newdes](newdes/) | NOASSERTION | legacy | `algos/block/newdes/newdes` | LICENSE, ORIGIN.md |
-| [newdes-scott-1996](newdes-scott-1996/) | NOASSERTION | unverified | `algos/block/newdes/newdes-scott-1996` | LICENSE, ORIGIN.md |
-| [newhope](newhope/) | LicenseRef-Public-Domain | unverified | `algos/kem/newhope/newhope` | LICENSE, ORIGIN.md |
-| [newhope1024cca](newhope1024cca/) | NOASSERTION | unverified | `algos/kem/newhope1024cca/newhope1024cca` | LICENSE, ORIGIN.md |
-| [newhope1024cca-r2](newhope1024cca-r2/) | NOASSERTION | unverified | `algos/kem/newhope-r2/newhope1024cca-r2` | LICENSE, ORIGIN.md |
-| [newhope1024cpa-r1](newhope1024cpa-r1/) | NOASSERTION | unverified | `algos/kem/newhope-r1/newhope1024cpa-r1` | LICENSE, ORIGIN.md |
-| [newhope1024cpa-r2](newhope1024cpa-r2/) | NOASSERTION | unverified | `algos/kem/newhope-r2/newhope1024cpa-r2` | LICENSE, ORIGIN.md |
-| [newhope512cca](newhope512cca/) | NOASSERTION | unverified | `algos/kem/newhope512cca/newhope512cca` | LICENSE, ORIGIN.md |
-| [newhope512cca-r2](newhope512cca-r2/) | NOASSERTION | unverified | `algos/kem/newhope-r2/newhope512cca-r2` | LICENSE, ORIGIN.md |
-| [newhope512cpa-r1](newhope512cpa-r1/) | NOASSERTION | unverified | `algos/kem/newhope-r1/newhope512cpa-r1` | LICENSE, ORIGIN.md |
-| [newhope512cpa-r2](newhope512cpa-r2/) | NOASSERTION | unverified | `algos/kem/newhope-r2/newhope512cpa-r2` | LICENSE, ORIGIN.md |
-| [nist521gs](nist521gs/) | NOASSERTION | unverified | `algos/kex/nist521gs/nist521gs` | LICENSE, ORIGIN.md |
-| [nls](nls/) | NOASSERTION | unverified | `algos/stream/estream-nls/nls` | LICENSE, ORIGIN.md |
-| [noekeon](noekeon/) | NOASSERTION | unverified | `algos/block/noekeon/noekeon` | LICENSE, ORIGIN.md |
-| [norx](norx/) | CC0-1.0 | unverified | `algos/aead/norx/norx` | LICENSE |
-| [norx3241v1](norx3241v1/) | NOASSERTION | unverified | `algos/aead/norx3241v1/norx3241v1` | LICENSE, ORIGIN.md |
-| [norx3241v2](norx3241v2/) | NOASSERTION | unverified | `algos/aead/norx/norx3241v2` | LICENSE, ORIGIN.md |
-| [norx3241v3](norx3241v3/) | NOASSERTION | unverified | `algos/aead/norx3241/norx3241v3` | LICENSE, ORIGIN.md |
-| [norx3261v1](norx3261v1/) | NOASSERTION | unverified | `algos/aead/norx3261v1/norx3261v1` | LICENSE, ORIGIN.md |
-| [norx3261v2](norx3261v2/) | NOASSERTION | unverified | `algos/aead/norx/norx3261v2` | LICENSE, ORIGIN.md |
-| [norx3261v3](norx3261v3/) | NOASSERTION | unverified | `algos/aead/norx3261/norx3261v3` | LICENSE, ORIGIN.md |
-| [norx6441v1](norx6441v1/) | NOASSERTION | unverified | `algos/aead/norx6441v1/norx6441v1` | LICENSE, ORIGIN.md |
-| [norx6441v2](norx6441v2/) | NOASSERTION | unverified | `algos/aead/norx6441v2/norx6441v2` | LICENSE, ORIGIN.md |
-| [norx6441v3](norx6441v3/) | NOASSERTION | unverified | `algos/aead/norx6441/norx6441v3` | LICENSE, ORIGIN.md |
-| [norx6444v1](norx6444v1/) | NOASSERTION | unverified | `algos/aead/norx6444v1/norx6444v1` | LICENSE, ORIGIN.md |
-| [norx6444v2](norx6444v2/) | NOASSERTION | unverified | `algos/aead/norx6444v2/norx6444v2` | LICENSE, ORIGIN.md |
-| [norx6444v3](norx6444v3/) | NOASSERTION | unverified | `algos/aead/norx6444/norx6444v3` | LICENSE, ORIGIN.md |
-| [norx6461v1](norx6461v1/) | NOASSERTION | unverified | `algos/aead/norx6461v1/norx6461v1` | LICENSE, ORIGIN.md |
-| [norx6461v2](norx6461v2/) | NOASSERTION | unverified | `algos/aead/norx6461v2/norx6461v2` | LICENSE, ORIGIN.md |
-| [norx6461v3](norx6461v3/) | NOASSERTION | unverified | `algos/aead/norx6461/norx6461v3` | LICENSE, ORIGIN.md |
+| [newdes-scott-1996](newdes-scott-1996/) | NOASSERTION | broken | `algos/block/newdes/newdes-scott-1996` | LICENSE, ORIGIN.md |
+| [newhope](newhope/) | LicenseRef-Public-Domain | research | `algos/kem/newhope/newhope` | LICENSE, ORIGIN.md |
+| [newhope1024cca](newhope1024cca/) | NOASSERTION | research | `algos/kem/newhope1024cca/newhope1024cca` | LICENSE, ORIGIN.md |
+| [newhope1024cca-r2](newhope1024cca-r2/) | NOASSERTION | research | `algos/kem/newhope-r2/newhope1024cca-r2` | LICENSE, ORIGIN.md |
+| [newhope1024cpa-r1](newhope1024cpa-r1/) | NOASSERTION | research | `algos/kem/newhope-r1/newhope1024cpa-r1` | LICENSE, ORIGIN.md |
+| [newhope1024cpa-r2](newhope1024cpa-r2/) | NOASSERTION | research | `algos/kem/newhope-r2/newhope1024cpa-r2` | LICENSE, ORIGIN.md |
+| [newhope512cca](newhope512cca/) | NOASSERTION | research | `algos/kem/newhope512cca/newhope512cca` | LICENSE, ORIGIN.md |
+| [newhope512cca-r2](newhope512cca-r2/) | NOASSERTION | research | `algos/kem/newhope-r2/newhope512cca-r2` | LICENSE, ORIGIN.md |
+| [newhope512cpa-r1](newhope512cpa-r1/) | NOASSERTION | research | `algos/kem/newhope-r1/newhope512cpa-r1` | LICENSE, ORIGIN.md |
+| [newhope512cpa-r2](newhope512cpa-r2/) | NOASSERTION | research | `algos/kem/newhope-r2/newhope512cpa-r2` | LICENSE, ORIGIN.md |
+| [nist521gs](nist521gs/) | NOASSERTION | research | `algos/kex/nist521gs/nist521gs` | LICENSE, ORIGIN.md |
+| [nls](nls/) | NOASSERTION | research | `algos/stream/estream-nls/nls` | LICENSE, ORIGIN.md |
+| [noekeon](noekeon/) | NOASSERTION | research | `algos/block/noekeon/noekeon` | LICENSE, ORIGIN.md |
+| [norx](norx/) | CC0-1.0 | research | `algos/aead/norx/norx` | LICENSE |
+| [norx3241v1](norx3241v1/) | NOASSERTION | research | `algos/aead/norx3241v1/norx3241v1` | LICENSE, ORIGIN.md |
+| [norx3241v2](norx3241v2/) | NOASSERTION | research | `algos/aead/norx/norx3241v2` | LICENSE, ORIGIN.md |
+| [norx3241v3](norx3241v3/) | NOASSERTION | research | `algos/aead/norx3241/norx3241v3` | LICENSE, ORIGIN.md |
+| [norx3261v1](norx3261v1/) | NOASSERTION | research | `algos/aead/norx3261v1/norx3261v1` | LICENSE, ORIGIN.md |
+| [norx3261v2](norx3261v2/) | NOASSERTION | research | `algos/aead/norx/norx3261v2` | LICENSE, ORIGIN.md |
+| [norx3261v3](norx3261v3/) | NOASSERTION | research | `algos/aead/norx3261/norx3261v3` | LICENSE, ORIGIN.md |
+| [norx6441v1](norx6441v1/) | NOASSERTION | research | `algos/aead/norx6441v1/norx6441v1` | LICENSE, ORIGIN.md |
+| [norx6441v2](norx6441v2/) | NOASSERTION | research | `algos/aead/norx6441v2/norx6441v2` | LICENSE, ORIGIN.md |
+| [norx6441v3](norx6441v3/) | NOASSERTION | research | `algos/aead/norx6441/norx6441v3` | LICENSE, ORIGIN.md |
+| [norx6444v1](norx6444v1/) | NOASSERTION | research | `algos/aead/norx6444v1/norx6444v1` | LICENSE, ORIGIN.md |
+| [norx6444v2](norx6444v2/) | NOASSERTION | research | `algos/aead/norx6444v2/norx6444v2` | LICENSE, ORIGIN.md |
+| [norx6444v3](norx6444v3/) | NOASSERTION | research | `algos/aead/norx6444/norx6444v3` | LICENSE, ORIGIN.md |
+| [norx6461v1](norx6461v1/) | NOASSERTION | research | `algos/aead/norx6461v1/norx6461v1` | LICENSE, ORIGIN.md |
+| [norx6461v2](norx6461v2/) | NOASSERTION | research | `algos/aead/norx6461v2/norx6461v2` | LICENSE, ORIGIN.md |
+| [norx6461v3](norx6461v3/) | NOASSERTION | research | `algos/aead/norx6461/norx6461v3` | LICENSE, ORIGIN.md |
 | [nr-2048-sha256](nr-2048-sha256/) | BSL-1.0 | legacy | `algos/sign/nyberg-rueppel/nr-2048-sha256` | LICENSE, ORIGIN.md |
-| [nround2-kem-nd-l1-r1](nround2-kem-nd-l1-r1/) | NOASSERTION | unverified | `algos/kem/round2/nround2-kem-nd-l1-r1` | LICENSE, ORIGIN.md |
-| [nround2-kem-nd-l2-r1](nround2-kem-nd-l2-r1/) | NOASSERTION | unverified | `algos/kem/round2/nround2-kem-nd-l2-r1` | LICENSE, ORIGIN.md |
-| [nround2-kem-nd-l3-r1](nround2-kem-nd-l3-r1/) | NOASSERTION | unverified | `algos/kem/round2/nround2-kem-nd-l3-r1` | LICENSE, ORIGIN.md |
-| [nround2-kem-nd-l4-r1](nround2-kem-nd-l4-r1/) | NOASSERTION | unverified | `algos/kem/round2/nround2-kem-nd-l4-r1` | LICENSE, ORIGIN.md |
-| [nround2-kem-nd-l5-r1](nround2-kem-nd-l5-r1/) | NOASSERTION | unverified | `algos/kem/round2/nround2-kem-nd-l5-r1` | LICENSE, ORIGIN.md |
+| [nround2-kem-nd-l1-r1](nround2-kem-nd-l1-r1/) | NOASSERTION | research | `algos/kem/round2/nround2-kem-nd-l1-r1` | LICENSE, ORIGIN.md |
+| [nround2-kem-nd-l2-r1](nround2-kem-nd-l2-r1/) | NOASSERTION | research | `algos/kem/round2/nround2-kem-nd-l2-r1` | LICENSE, ORIGIN.md |
+| [nround2-kem-nd-l3-r1](nround2-kem-nd-l3-r1/) | NOASSERTION | research | `algos/kem/round2/nround2-kem-nd-l3-r1` | LICENSE, ORIGIN.md |
+| [nround2-kem-nd-l4-r1](nround2-kem-nd-l4-r1/) | NOASSERTION | research | `algos/kem/round2/nround2-kem-nd-l4-r1` | LICENSE, ORIGIN.md |
+| [nround2-kem-nd-l5-r1](nround2-kem-nd-l5-r1/) | NOASSERTION | research | `algos/kem/round2/nround2-kem-nd-l5-r1` | LICENSE, ORIGIN.md |
 | [nt-hash](nt-hash/) | MIT OR Apache-2.0 | broken | `algos/hash/nt/nt-hash` | SOURCE.md |
-| [ntru-hps2048509-r2](ntru-hps2048509-r2/) | NOASSERTION | unverified | `algos/kem/ntru-r2/ntru-hps2048509-r2` | LICENSE, ORIGIN.md |
-| [ntru-hps2048677-r2](ntru-hps2048677-r2/) | NOASSERTION | unverified | `algos/kem/ntru-r2/ntru-hps2048677-r2` | LICENSE, ORIGIN.md |
-| [ntru-hps4096821-r2](ntru-hps4096821-r2/) | NOASSERTION | unverified | `algos/kem/ntru-r2/ntru-hps4096821-r2` | LICENSE, ORIGIN.md |
-| [ntru-hrss701-r2](ntru-hrss701-r2/) | NOASSERTION | unverified | `algos/kem/ntru-r2/ntru-hrss701-r2` | LICENSE, ORIGIN.md |
-| [ntru-plus](ntru-plus/) | LicenseRef-Public-Domain | unverified | `algos/kem/ntru-plus/ntru-plus` | LICENSE, ORIGIN.md |
-| [ntruees1087ep1](ntruees1087ep1/) | CC0-1.0 | unverified | `algos/pke/ntruees/ntruees1087ep1` | LICENSE, ORIGIN.md |
-| [ntruees1499ep1](ntruees1499ep1/) | CC0-1.0 | unverified | `algos/pke/ntruees/ntruees1499ep1` | LICENSE, ORIGIN.md |
-| [ntruees401ep2](ntruees401ep2/) | GPL-2.0-or-later | unverified | `algos/pke/ntruees/ntruees401ep2` | LICENSE, ORIGIN.md |
-| [ntruees439ep1](ntruees439ep1/) | GPL-2.0-or-later | unverified | `algos/pke/ntruees/ntruees439ep1` | LICENSE, ORIGIN.md |
-| [ntruees593ep1](ntruees593ep1/) | GPL-2.0-or-later | unverified | `algos/pke/ntruees/ntruees593ep1` | LICENSE, ORIGIN.md |
-| [ntruees743ep1](ntruees743ep1/) | GPL-2.0-or-later | unverified | `algos/pke/ntruees/ntruees743ep1` | LICENSE, ORIGIN.md |
-| [ntruees787ep1](ntruees787ep1/) | NOASSERTION | unverified | `algos/pke/ntruees787ep1/ntruees787ep1` | LICENSE, ORIGIN.md |
-| [ntruhps2048509](ntruhps2048509/) | LicenseRef-Public-Domain | unverified | `algos/kem/ntru/ntruhps2048509` | LICENSE, ORIGIN.md |
-| [ntruhps2048677](ntruhps2048677/) | LicenseRef-Public-Domain | unverified | `algos/kem/ntru/ntruhps2048677` | LICENSE, ORIGIN.md |
-| [ntruhps40961229](ntruhps40961229/) | LicenseRef-Public-Domain | unverified | `algos/kem/ntru/ntruhps40961229` | LICENSE, ORIGIN.md |
-| [ntruhps4096821](ntruhps4096821/) | LicenseRef-Public-Domain | unverified | `algos/kem/ntru/ntruhps4096821` | LICENSE, ORIGIN.md |
-| [ntruhrss1373](ntruhrss1373/) | LicenseRef-Public-Domain | unverified | `algos/kem/ntru/ntruhrss1373` | LICENSE, ORIGIN.md |
-| [ntruhrss701](ntruhrss701/) | LicenseRef-Public-Domain | unverified | `algos/kem/ntru/ntruhrss701` | LICENSE, ORIGIN.md |
-| [ntruhrss701-r1](ntruhrss701-r1/) | NOASSERTION | unverified | `algos/kem/ntruhrsskem-r1/ntruhrss701-r1` | LICENSE, ORIGIN.md |
-| [ntrukem443](ntrukem443/) | NOASSERTION | unverified | `algos/kem/ntrukem443/ntrukem443` | LICENSE, ORIGIN.md |
-| [ntrukem743](ntrukem743/) | NOASSERTION | unverified | `algos/kem/ntrukem743/ntrukem743` | LICENSE, ORIGIN.md |
-| [ntrulpr1013](ntrulpr1013/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT | unverified | `algos/kem/ntruprime/ntrulpr1013` | LICENSE, ORIGIN.md |
-| [ntrulpr1277](ntrulpr1277/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT | unverified | `algos/kem/ntruprime/ntrulpr1277` | LICENSE, ORIGIN.md |
-| [ntrulpr4591761](ntrulpr4591761/) | NOASSERTION | unverified | `algos/kem/ntrulpr/ntrulpr4591761` | LICENSE, ORIGIN.md |
-| [ntrulpr653](ntrulpr653/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT | unverified | `algos/kem/ntruprime/ntrulpr653` | LICENSE, ORIGIN.md |
-| [ntrulpr761](ntrulpr761/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT | unverified | `algos/kem/ntruprime/ntrulpr761` | LICENSE, ORIGIN.md |
-| [ntrulpr857](ntrulpr857/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT | unverified | `algos/kem/ntruprime/ntrulpr857` | LICENSE, ORIGIN.md |
-| [ntrulpr953](ntrulpr953/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT | unverified | `algos/kem/ntruprime/ntrulpr953` | LICENSE, ORIGIN.md |
-| [ntrumls401x](ntrumls401x/) | NOASSERTION | unverified | `algos/sign/ntrumls401x/ntrumls401x` | LICENSE, ORIGIN.md |
-| [ntrumls439x](ntrumls439x/) | NOASSERTION | unverified | `algos/sign/ntrumls439x/ntrumls439x` | LICENSE, ORIGIN.md |
-| [ntrumls593x](ntrumls593x/) | NOASSERTION | unverified | `algos/sign/ntrumls593x/ntrumls593x` | LICENSE, ORIGIN.md |
-| [ntrumls743x](ntrumls743x/) | NOASSERTION | unverified | `algos/sign/ntrumls743x/ntrumls743x` | LICENSE, ORIGIN.md |
-| [ntruplus1152](ntruplus1152/) | NOASSERTION | unverified | `algos/kem/ntruplus1152/ntruplus1152` | LICENSE, ORIGIN.md |
-| [ntruplus576](ntruplus576/) | NOASSERTION | unverified | `algos/kem/ntruplus576/ntruplus576` | LICENSE, ORIGIN.md |
-| [ntruplus768](ntruplus768/) | NOASSERTION | unverified | `algos/kem/ntruplus768/ntruplus768` | LICENSE, ORIGIN.md |
-| [ntruplus864](ntruplus864/) | NOASSERTION | unverified | `algos/kem/ntruplus864/ntruplus864` | LICENSE, ORIGIN.md |
-| [nts-kem-12-64](nts-kem-12-64/) | MIT | unverified | `algos/kem/nts-kem/nts-kem-12-64` | LICENSE, ORIGIN.md |
-| [nts-kem-13-136](nts-kem-13-136/) | MIT | unverified | `algos/kem/nts-kem/nts-kem-13-136` | LICENSE, ORIGIN.md |
-| [nts-kem-13-80](nts-kem-13-80/) | MIT | unverified | `algos/kem/nts-kem/nts-kem-13-80` | LICENSE, ORIGIN.md |
-| [ocb1](ocb1/) | LicenseRef-OCB-Reference-v0.9 | unverified | `algos/aead/ocb/ocb1` | LICENSE, ORIGIN.md |
+| [ntru-hps2048509-r2](ntru-hps2048509-r2/) | NOASSERTION | research | `algos/kem/ntru-r2/ntru-hps2048509-r2` | LICENSE, ORIGIN.md |
+| [ntru-hps2048677-r2](ntru-hps2048677-r2/) | NOASSERTION | research | `algos/kem/ntru-r2/ntru-hps2048677-r2` | LICENSE, ORIGIN.md |
+| [ntru-hps4096821-r2](ntru-hps4096821-r2/) | NOASSERTION | research | `algos/kem/ntru-r2/ntru-hps4096821-r2` | LICENSE, ORIGIN.md |
+| [ntru-hrss701-r2](ntru-hrss701-r2/) | NOASSERTION | research | `algos/kem/ntru-r2/ntru-hrss701-r2` | LICENSE, ORIGIN.md |
+| [ntru-plus](ntru-plus/) | LicenseRef-Public-Domain | research | `algos/kem/ntru-plus/ntru-plus` | LICENSE, ORIGIN.md |
+| [ntruees1087ep1](ntruees1087ep1/) | CC0-1.0 | research | `algos/pke/ntruees/ntruees1087ep1` | LICENSE, ORIGIN.md |
+| [ntruees1499ep1](ntruees1499ep1/) | CC0-1.0 | research | `algos/pke/ntruees/ntruees1499ep1` | LICENSE, ORIGIN.md |
+| [ntruees401ep2](ntruees401ep2/) | GPL-2.0-or-later | research | `algos/pke/ntruees/ntruees401ep2` | LICENSE, ORIGIN.md |
+| [ntruees439ep1](ntruees439ep1/) | GPL-2.0-or-later | research | `algos/pke/ntruees/ntruees439ep1` | LICENSE, ORIGIN.md |
+| [ntruees593ep1](ntruees593ep1/) | GPL-2.0-or-later | research | `algos/pke/ntruees/ntruees593ep1` | LICENSE, ORIGIN.md |
+| [ntruees743ep1](ntruees743ep1/) | GPL-2.0-or-later | research | `algos/pke/ntruees/ntruees743ep1` | LICENSE, ORIGIN.md |
+| [ntruees787ep1](ntruees787ep1/) | NOASSERTION | research | `algos/pke/ntruees787ep1/ntruees787ep1` | LICENSE, ORIGIN.md |
+| [ntruhps2048509](ntruhps2048509/) | LicenseRef-Public-Domain | research | `algos/kem/ntru/ntruhps2048509` | LICENSE, ORIGIN.md |
+| [ntruhps2048677](ntruhps2048677/) | LicenseRef-Public-Domain | research | `algos/kem/ntru/ntruhps2048677` | LICENSE, ORIGIN.md |
+| [ntruhps40961229](ntruhps40961229/) | LicenseRef-Public-Domain | research | `algos/kem/ntru/ntruhps40961229` | LICENSE, ORIGIN.md |
+| [ntruhps4096821](ntruhps4096821/) | LicenseRef-Public-Domain | research | `algos/kem/ntru/ntruhps4096821` | LICENSE, ORIGIN.md |
+| [ntruhrss1373](ntruhrss1373/) | LicenseRef-Public-Domain | research | `algos/kem/ntru/ntruhrss1373` | LICENSE, ORIGIN.md |
+| [ntruhrss701](ntruhrss701/) | LicenseRef-Public-Domain | research | `algos/kem/ntru/ntruhrss701` | LICENSE, ORIGIN.md |
+| [ntruhrss701-r1](ntruhrss701-r1/) | NOASSERTION | research | `algos/kem/ntruhrsskem-r1/ntruhrss701-r1` | LICENSE, ORIGIN.md |
+| [ntrukem443](ntrukem443/) | NOASSERTION | research | `algos/kem/ntrukem443/ntrukem443` | LICENSE, ORIGIN.md |
+| [ntrukem743](ntrukem743/) | NOASSERTION | research | `algos/kem/ntrukem743/ntrukem743` | LICENSE, ORIGIN.md |
+| [ntrulpr1013](ntrulpr1013/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT | research | `algos/kem/ntruprime/ntrulpr1013` | LICENSE, ORIGIN.md |
+| [ntrulpr1277](ntrulpr1277/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT | research | `algos/kem/ntruprime/ntrulpr1277` | LICENSE, ORIGIN.md |
+| [ntrulpr4591761](ntrulpr4591761/) | NOASSERTION | research | `algos/kem/ntrulpr/ntrulpr4591761` | LICENSE, ORIGIN.md |
+| [ntrulpr653](ntrulpr653/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT | research | `algos/kem/ntruprime/ntrulpr653` | LICENSE, ORIGIN.md |
+| [ntrulpr761](ntrulpr761/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT | research | `algos/kem/ntruprime/ntrulpr761` | LICENSE, ORIGIN.md |
+| [ntrulpr857](ntrulpr857/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT | research | `algos/kem/ntruprime/ntrulpr857` | LICENSE, ORIGIN.md |
+| [ntrulpr953](ntrulpr953/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) AND MIT | research | `algos/kem/ntruprime/ntrulpr953` | LICENSE, ORIGIN.md |
+| [ntrumls401x](ntrumls401x/) | NOASSERTION | research | `algos/sign/ntrumls401x/ntrumls401x` | LICENSE, ORIGIN.md |
+| [ntrumls439x](ntrumls439x/) | NOASSERTION | research | `algos/sign/ntrumls439x/ntrumls439x` | LICENSE, ORIGIN.md |
+| [ntrumls593x](ntrumls593x/) | NOASSERTION | research | `algos/sign/ntrumls593x/ntrumls593x` | LICENSE, ORIGIN.md |
+| [ntrumls743x](ntrumls743x/) | NOASSERTION | research | `algos/sign/ntrumls743x/ntrumls743x` | LICENSE, ORIGIN.md |
+| [ntruplus1152](ntruplus1152/) | NOASSERTION | research | `algos/kem/ntruplus1152/ntruplus1152` | LICENSE, ORIGIN.md |
+| [ntruplus576](ntruplus576/) | NOASSERTION | research | `algos/kem/ntruplus576/ntruplus576` | LICENSE, ORIGIN.md |
+| [ntruplus768](ntruplus768/) | NOASSERTION | research | `algos/kem/ntruplus768/ntruplus768` | LICENSE, ORIGIN.md |
+| [ntruplus864](ntruplus864/) | NOASSERTION | research | `algos/kem/ntruplus864/ntruplus864` | LICENSE, ORIGIN.md |
+| [nts-kem-12-64](nts-kem-12-64/) | MIT | research | `algos/kem/nts-kem/nts-kem-12-64` | LICENSE, ORIGIN.md |
+| [nts-kem-13-136](nts-kem-13-136/) | MIT | research | `algos/kem/nts-kem/nts-kem-13-136` | LICENSE, ORIGIN.md |
+| [nts-kem-13-80](nts-kem-13-80/) | MIT | research | `algos/kem/nts-kem/nts-kem-13-80` | LICENSE, ORIGIN.md |
+| [ocb1](ocb1/) | LicenseRef-OCB-Reference-v0.9 | candidate | `algos/aead/ocb/ocb1` | LICENSE, ORIGIN.md |
 | [ocb2-aes128](ocb2-aes128/) | BSD-3-Clause | broken | `algos/aead/ocb2/ocb2-aes128` | LICENSE, ORIGIN.md |
-| [oceankeyakv1](oceankeyakv1/) | NOASSERTION | unverified | `algos/aead/oceankeyakv1/oceankeyakv1` | LICENSE, ORIGIN.md |
-| [oceankeyakv2](oceankeyakv2/) | CC0-1.0 | unverified | `algos/aead/keyakv2/oceankeyakv2` | LICENSE, ORIGIN.md |
-| [ocelot1](ocelot1/) | NOASSERTION | unverified | `algos/stream/ocelot1/ocelot1` | LICENSE, ORIGIN.md |
-| [ocelot2](ocelot2/) | NOASSERTION | unverified | `algos/stream/ocelot2/ocelot2` | LICENSE, ORIGIN.md |
-| [oddmanhattan128](oddmanhattan128/) | NOASSERTION | unverified | `algos/kem/odd-manhattan/oddmanhattan128` | LICENSE, ORIGIN.md |
-| [oddmanhattan192](oddmanhattan192/) | NOASSERTION | unverified | `algos/kem/odd-manhattan/oddmanhattan192` | LICENSE, ORIGIN.md |
-| [oddmanhattan256](oddmanhattan256/) | NOASSERTION | unverified | `algos/kem/odd-manhattan/oddmanhattan256` | LICENSE, ORIGIN.md |
-| [okcn-mlwe](okcn-mlwe/) | NOASSERTION | unverified | `algos/kem/kcl/okcn-mlwe` | LICENSE, ORIGIN.md |
-| [okcn-sec](okcn-sec/) | NOASSERTION | unverified | `algos/kem/kcl/okcn-sec` | LICENSE, ORIGIN.md |
-| [omdsha256k128n96tau128v1](omdsha256k128n96tau128v1/) | NOASSERTION | unverified | `algos/aead/omdsha256k128n96tau128v1/omdsha256k128n96tau128v1` | LICENSE, ORIGIN.md |
-| [omdsha256k128n96tau128v2](omdsha256k128n96tau128v2/) | NOASSERTION | unverified | `algos/aead/omdsha256k128n96tau128v2/omdsha256k128n96tau128v2` | LICENSE, ORIGIN.md |
-| [omdsha256k128n96tau64v1](omdsha256k128n96tau64v1/) | NOASSERTION | unverified | `algos/aead/omdsha256k128n96tau64v1/omdsha256k128n96tau64v1` | LICENSE, ORIGIN.md |
-| [omdsha256k128n96tau64v2](omdsha256k128n96tau64v2/) | NOASSERTION | unverified | `algos/aead/omdsha256k128n96tau64v2/omdsha256k128n96tau64v2` | LICENSE, ORIGIN.md |
-| [omdsha256k128n96tau96v1](omdsha256k128n96tau96v1/) | NOASSERTION | unverified | `algos/aead/omdsha256k128n96tau96v1/omdsha256k128n96tau96v1` | LICENSE, ORIGIN.md |
-| [omdsha256k128n96tau96v2](omdsha256k128n96tau96v2/) | NOASSERTION | unverified | `algos/aead/omdsha256k128n96tau96v2/omdsha256k128n96tau96v2` | LICENSE, ORIGIN.md |
-| [omdsha256k192n104tau128v1](omdsha256k192n104tau128v1/) | NOASSERTION | unverified | `algos/aead/omdsha256k192n104tau128v1/omdsha256k192n104tau128v1` | LICENSE, ORIGIN.md |
-| [omdsha256k192n104tau128v2](omdsha256k192n104tau128v2/) | NOASSERTION | unverified | `algos/aead/omdsha256k192n104tau128v2/omdsha256k192n104tau128v2` | LICENSE, ORIGIN.md |
-| [omdsha256k256n104tau160v1](omdsha256k256n104tau160v1/) | NOASSERTION | unverified | `algos/aead/omdsha256k256n104tau160v1/omdsha256k256n104tau160v1` | LICENSE, ORIGIN.md |
-| [omdsha256k256n104tau160v2](omdsha256k256n104tau160v2/) | NOASSERTION | unverified | `algos/aead/omdsha256k256n104tau160v2/omdsha256k256n104tau160v2` | LICENSE, ORIGIN.md |
-| [omdsha256k256n248tau256v1](omdsha256k256n248tau256v1/) | NOASSERTION | unverified | `algos/aead/omdsha256k256n248tau256v1/omdsha256k256n248tau256v1` | LICENSE, ORIGIN.md |
-| [omdsha256k256n248tau256v2](omdsha256k256n248tau256v2/) | NOASSERTION | unverified | `algos/aead/omdsha256k256n248tau256v2/omdsha256k256n248tau256v2` | LICENSE, ORIGIN.md |
-| [omdsha512k128n128tau128v1](omdsha512k128n128tau128v1/) | NOASSERTION | unverified | `algos/aead/omdsha512k128n128tau128v1/omdsha512k128n128tau128v1` | LICENSE, ORIGIN.md |
-| [omdsha512k128n128tau128v2](omdsha512k128n128tau128v2/) | NOASSERTION | unverified | `algos/aead/omdsha512k128n128tau128v2/omdsha512k128n128tau128v2` | LICENSE, ORIGIN.md |
-| [omdsha512k256n256tau256v1](omdsha512k256n256tau256v1/) | NOASSERTION | unverified | `algos/aead/omdsha512k256n256tau256v1/omdsha512k256n256tau256v1` | LICENSE, ORIGIN.md |
-| [omdsha512k256n256tau256v2](omdsha512k256n256tau256v2/) | NOASSERTION | unverified | `algos/aead/omdsha512k256n256tau256v2/omdsha512k256n256tau256v2` | LICENSE, ORIGIN.md |
-| [omdsha512k512n256tau256v1](omdsha512k512n256tau256v1/) | NOASSERTION | unverified | `algos/aead/omdsha512k512n256tau256v1/omdsha512k512n256tau256v1` | LICENSE, ORIGIN.md |
-| [omdsha512k512n256tau256v2](omdsha512k512n256tau256v2/) | NOASSERTION | unverified | `algos/aead/omdsha512k512n256tau256v2/omdsha512k512n256tau256v2` | LICENSE, ORIGIN.md |
-| [omegacrypt-phc](omegacrypt-phc/) | LGPL-2.1-or-later | unverified | `algos/pwhash/omegacrypt/omegacrypt-phc` | LICENSE, ORIGIN.md |
-| [opaque-p256-sha256](opaque-p256-sha256/) | Apache-2.0 OR MIT | unverified | `algos/pake/opaque/opaque-p256-sha256` | SOURCE.md |
-| [opaque-p384-sha384](opaque-p384-sha384/) | Apache-2.0 OR MIT | unverified | `algos/pake/opaque/opaque-p384-sha384` | SOURCE.md |
-| [opaque-p521-sha512](opaque-p521-sha512/) | Apache-2.0 OR MIT | unverified | `algos/pake/opaque/opaque-p521-sha512` | SOURCE.md |
-| [opaque-ristretto255-sha512](opaque-ristretto255-sha512/) | Apache-2.0 OR MIT | unverified | `algos/pake/opaque/opaque-ristretto255-sha512` | SOURCE.md |
-| [openpgp-s2k](openpgp-s2k/) | BSD-2-Clause | unverified | `algos/pwhash/openpgp-s2k/openpgp-s2k` | LICENSE, ORIGIN.md |
-| [oprf-p256-sha256](oprf-p256-sha256/) | MIT OR Apache-2.0 | unverified | `algos/oprf/oprf/oprf-p256-sha256` | SOURCE.md |
-| [oprf-p384-sha384](oprf-p384-sha384/) | MIT OR Apache-2.0 | unverified | `algos/oprf/oprf/oprf-p384-sha384` | SOURCE.md |
-| [oprf-p521-sha512](oprf-p521-sha512/) | MIT OR Apache-2.0 | unverified | `algos/oprf/oprf/oprf-p521-sha512` | SOURCE.md |
-| [oprf-ristretto255-sha512](oprf-ristretto255-sha512/) | MIT OR Apache-2.0 | unverified | `algos/oprf/oprf/oprf-ristretto255-sha512` | SOURCE.md |
-| [orange](orange/) | MIT | unverified | `algos/aead/orange/orange` | LICENSE, ORIGIN.md |
-| [orangezestv1](orangezestv1/) | NOASSERTION | unverified | `algos/aead/orangezest/orangezestv1` | LICENSE, ORIGIN.md |
-| [orangish-hash](orangish-hash/) | MIT | unverified | `algos/hash/orange/orangish-hash` | LICENSE, ORIGIN.md |
-| [orangishv1](orangishv1/) | NOASSERTION | unverified | `algos/hash/orangish/orangishv1` | LICENSE, ORIGIN.md |
-| [oribatida-192](oribatida-192/) | MIT | unverified | `algos/aead/oribatida/oribatida-192` | LICENSE, ORIGIN.md |
-| [oribatida-256](oribatida-256/) | MIT | unverified | `algos/aead/oribatida/oribatida-256` | LICENSE, ORIGIN.md |
-| [oribatida192v12](oribatida192v12/) | NOASSERTION | unverified | `algos/aead/oribatida/oribatida192v12` | LICENSE, ORIGIN.md |
-| [oribatida256v12](oribatida256v12/) | NOASSERTION | unverified | `algos/aead/oribatida/oribatida256v12` | LICENSE, ORIGIN.md |
+| [oceankeyakv1](oceankeyakv1/) | NOASSERTION | research | `algos/aead/oceankeyakv1/oceankeyakv1` | LICENSE, ORIGIN.md |
+| [oceankeyakv2](oceankeyakv2/) | CC0-1.0 | research | `algos/aead/keyakv2/oceankeyakv2` | LICENSE, ORIGIN.md |
+| [ocelot1](ocelot1/) | NOASSERTION | research | `algos/stream/ocelot1/ocelot1` | LICENSE, ORIGIN.md |
+| [ocelot2](ocelot2/) | NOASSERTION | research | `algos/stream/ocelot2/ocelot2` | LICENSE, ORIGIN.md |
+| [oddmanhattan128](oddmanhattan128/) | NOASSERTION | research | `algos/kem/odd-manhattan/oddmanhattan128` | LICENSE, ORIGIN.md |
+| [oddmanhattan192](oddmanhattan192/) | NOASSERTION | research | `algos/kem/odd-manhattan/oddmanhattan192` | LICENSE, ORIGIN.md |
+| [oddmanhattan256](oddmanhattan256/) | NOASSERTION | research | `algos/kem/odd-manhattan/oddmanhattan256` | LICENSE, ORIGIN.md |
+| [okcn-mlwe](okcn-mlwe/) | NOASSERTION | research | `algos/kem/kcl/okcn-mlwe` | LICENSE, ORIGIN.md |
+| [okcn-sec](okcn-sec/) | NOASSERTION | research | `algos/kem/kcl/okcn-sec` | LICENSE, ORIGIN.md |
+| [omdsha256k128n96tau128v1](omdsha256k128n96tau128v1/) | NOASSERTION | research | `algos/aead/omdsha256k128n96tau128v1/omdsha256k128n96tau128v1` | LICENSE, ORIGIN.md |
+| [omdsha256k128n96tau128v2](omdsha256k128n96tau128v2/) | NOASSERTION | research | `algos/aead/omdsha256k128n96tau128v2/omdsha256k128n96tau128v2` | LICENSE, ORIGIN.md |
+| [omdsha256k128n96tau64v1](omdsha256k128n96tau64v1/) | NOASSERTION | research | `algos/aead/omdsha256k128n96tau64v1/omdsha256k128n96tau64v1` | LICENSE, ORIGIN.md |
+| [omdsha256k128n96tau64v2](omdsha256k128n96tau64v2/) | NOASSERTION | research | `algos/aead/omdsha256k128n96tau64v2/omdsha256k128n96tau64v2` | LICENSE, ORIGIN.md |
+| [omdsha256k128n96tau96v1](omdsha256k128n96tau96v1/) | NOASSERTION | research | `algos/aead/omdsha256k128n96tau96v1/omdsha256k128n96tau96v1` | LICENSE, ORIGIN.md |
+| [omdsha256k128n96tau96v2](omdsha256k128n96tau96v2/) | NOASSERTION | research | `algos/aead/omdsha256k128n96tau96v2/omdsha256k128n96tau96v2` | LICENSE, ORIGIN.md |
+| [omdsha256k192n104tau128v1](omdsha256k192n104tau128v1/) | NOASSERTION | research | `algos/aead/omdsha256k192n104tau128v1/omdsha256k192n104tau128v1` | LICENSE, ORIGIN.md |
+| [omdsha256k192n104tau128v2](omdsha256k192n104tau128v2/) | NOASSERTION | research | `algos/aead/omdsha256k192n104tau128v2/omdsha256k192n104tau128v2` | LICENSE, ORIGIN.md |
+| [omdsha256k256n104tau160v1](omdsha256k256n104tau160v1/) | NOASSERTION | research | `algos/aead/omdsha256k256n104tau160v1/omdsha256k256n104tau160v1` | LICENSE, ORIGIN.md |
+| [omdsha256k256n104tau160v2](omdsha256k256n104tau160v2/) | NOASSERTION | research | `algos/aead/omdsha256k256n104tau160v2/omdsha256k256n104tau160v2` | LICENSE, ORIGIN.md |
+| [omdsha256k256n248tau256v1](omdsha256k256n248tau256v1/) | NOASSERTION | research | `algos/aead/omdsha256k256n248tau256v1/omdsha256k256n248tau256v1` | LICENSE, ORIGIN.md |
+| [omdsha256k256n248tau256v2](omdsha256k256n248tau256v2/) | NOASSERTION | research | `algos/aead/omdsha256k256n248tau256v2/omdsha256k256n248tau256v2` | LICENSE, ORIGIN.md |
+| [omdsha512k128n128tau128v1](omdsha512k128n128tau128v1/) | NOASSERTION | research | `algos/aead/omdsha512k128n128tau128v1/omdsha512k128n128tau128v1` | LICENSE, ORIGIN.md |
+| [omdsha512k128n128tau128v2](omdsha512k128n128tau128v2/) | NOASSERTION | research | `algos/aead/omdsha512k128n128tau128v2/omdsha512k128n128tau128v2` | LICENSE, ORIGIN.md |
+| [omdsha512k256n256tau256v1](omdsha512k256n256tau256v1/) | NOASSERTION | research | `algos/aead/omdsha512k256n256tau256v1/omdsha512k256n256tau256v1` | LICENSE, ORIGIN.md |
+| [omdsha512k256n256tau256v2](omdsha512k256n256tau256v2/) | NOASSERTION | research | `algos/aead/omdsha512k256n256tau256v2/omdsha512k256n256tau256v2` | LICENSE, ORIGIN.md |
+| [omdsha512k512n256tau256v1](omdsha512k512n256tau256v1/) | NOASSERTION | research | `algos/aead/omdsha512k512n256tau256v1/omdsha512k512n256tau256v1` | LICENSE, ORIGIN.md |
+| [omdsha512k512n256tau256v2](omdsha512k512n256tau256v2/) | NOASSERTION | research | `algos/aead/omdsha512k512n256tau256v2/omdsha512k512n256tau256v2` | LICENSE, ORIGIN.md |
+| [omegacrypt-phc](omegacrypt-phc/) | LGPL-2.1-or-later | research | `algos/pwhash/omegacrypt/omegacrypt-phc` | LICENSE, ORIGIN.md |
+| [opaque-p256-sha256](opaque-p256-sha256/) | Apache-2.0 OR MIT | candidate | `algos/pake/opaque/opaque-p256-sha256` | SOURCE.md |
+| [opaque-p384-sha384](opaque-p384-sha384/) | Apache-2.0 OR MIT | candidate | `algos/pake/opaque/opaque-p384-sha384` | SOURCE.md |
+| [opaque-p521-sha512](opaque-p521-sha512/) | Apache-2.0 OR MIT | candidate | `algos/pake/opaque/opaque-p521-sha512` | SOURCE.md |
+| [opaque-ristretto255-sha512](opaque-ristretto255-sha512/) | Apache-2.0 OR MIT | candidate | `algos/pake/opaque/opaque-ristretto255-sha512` | SOURCE.md |
+| [openpgp-s2k](openpgp-s2k/) | BSD-2-Clause | legacy | `algos/pwhash/openpgp-s2k/openpgp-s2k` | LICENSE, ORIGIN.md |
+| [oprf-p256-sha256](oprf-p256-sha256/) | MIT OR Apache-2.0 | candidate | `algos/oprf/oprf/oprf-p256-sha256` | SOURCE.md |
+| [oprf-p384-sha384](oprf-p384-sha384/) | MIT OR Apache-2.0 | candidate | `algos/oprf/oprf/oprf-p384-sha384` | SOURCE.md |
+| [oprf-p521-sha512](oprf-p521-sha512/) | MIT OR Apache-2.0 | candidate | `algos/oprf/oprf/oprf-p521-sha512` | SOURCE.md |
+| [oprf-ristretto255-sha512](oprf-ristretto255-sha512/) | MIT OR Apache-2.0 | candidate | `algos/oprf/oprf/oprf-ristretto255-sha512` | SOURCE.md |
+| [orange](orange/) | MIT | research | `algos/aead/orange/orange` | LICENSE, ORIGIN.md |
+| [orangezestv1](orangezestv1/) | NOASSERTION | research | `algos/aead/orangezest/orangezestv1` | LICENSE, ORIGIN.md |
+| [orangish-hash](orangish-hash/) | MIT | research | `algos/hash/orange/orangish-hash` | LICENSE, ORIGIN.md |
+| [orangishv1](orangishv1/) | NOASSERTION | research | `algos/hash/orangish/orangishv1` | LICENSE, ORIGIN.md |
+| [oribatida-192](oribatida-192/) | MIT | research | `algos/aead/oribatida/oribatida-192` | LICENSE, ORIGIN.md |
+| [oribatida-256](oribatida-256/) | MIT | research | `algos/aead/oribatida/oribatida-256` | LICENSE, ORIGIN.md |
+| [oribatida192v12](oribatida192v12/) | NOASSERTION | research | `algos/aead/oribatida/oribatida192v12` | LICENSE, ORIGIN.md |
+| [oribatida256v12](oribatida256v12/) | NOASSERTION | research | `algos/aead/oribatida/oribatida256v12` | LICENSE, ORIGIN.md |
 | [os-entropy](os-entropy/) | MIT OR Apache-2.0 | safe | `algos/rng/os/os-entropy` | SOURCE.md |
-| [ouroboros-r-128-r1](ouroboros-r-128-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/ouroboros-r/ouroboros-r-128-r1` | LICENSE, ORIGIN.md |
-| [ouroboros-r-192-r1](ouroboros-r-192-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/ouroboros-r/ouroboros-r-192-r1` | LICENSE, ORIGIN.md |
-| [ouroboros-r-256-r1](ouroboros-r-256-r1/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/ouroboros-r/ouroboros-r-256-r1` | LICENSE, ORIGIN.md |
-| [ov-iii](ov-iii/) | Apache-2.0 | unverified | `algos/sign/uov/ov-iii` | LICENSE, ORIGIN.md |
-| [ov-iii-pkc](ov-iii-pkc/) | Apache-2.0 | unverified | `algos/sign/uov/ov-iii-pkc` | LICENSE, ORIGIN.md |
-| [ov-iii-pkc-skc](ov-iii-pkc-skc/) | Apache-2.0 | unverified | `algos/sign/uov/ov-iii-pkc-skc` | LICENSE, ORIGIN.md |
-| [ov-ip](ov-ip/) | Apache-2.0 | unverified | `algos/sign/uov/ov-ip` | LICENSE, ORIGIN.md |
-| [ov-ip-pkc](ov-ip-pkc/) | Apache-2.0 | unverified | `algos/sign/uov/ov-ip-pkc` | LICENSE, ORIGIN.md |
-| [ov-ip-pkc-skc](ov-ip-pkc-skc/) | Apache-2.0 | unverified | `algos/sign/uov/ov-ip-pkc-skc` | LICENSE, ORIGIN.md |
-| [ov-is](ov-is/) | Apache-2.0 | unverified | `algos/sign/uov/ov-is` | LICENSE, ORIGIN.md |
-| [ov-is-pkc](ov-is-pkc/) | Apache-2.0 | unverified | `algos/sign/uov/ov-is-pkc` | LICENSE, ORIGIN.md |
-| [ov-is-pkc-skc](ov-is-pkc-skc/) | Apache-2.0 | unverified | `algos/sign/uov/ov-is-pkc-skc` | LICENSE, ORIGIN.md |
-| [ov-v](ov-v/) | Apache-2.0 | unverified | `algos/sign/uov/ov-v` | LICENSE, ORIGIN.md |
-| [ov-v-pkc](ov-v-pkc/) | Apache-2.0 | unverified | `algos/sign/uov/ov-v-pkc` | LICENSE, ORIGIN.md |
-| [ov-v-pkc-skc](ov-v-pkc-skc/) | Apache-2.0 | unverified | `algos/sign/uov/ov-v-pkc-skc` | LICENSE, ORIGIN.md |
-| [paefforkskinnyb128t192n48v1](paefforkskinnyb128t192n48v1/) | NOASSERTION | unverified | `algos/aead/forkae/paefforkskinnyb128t192n48v1` | LICENSE, ORIGIN.md |
-| [paefforkskinnyb128t256n112v1](paefforkskinnyb128t256n112v1/) | NOASSERTION | unverified | `algos/aead/forkae/paefforkskinnyb128t256n112v1` | LICENSE, ORIGIN.md |
-| [paefforkskinnyb128t288n104v1](paefforkskinnyb128t288n104v1/) | NOASSERTION | unverified | `algos/aead/forkae/paefforkskinnyb128t288n104v1` | LICENSE, ORIGIN.md |
-| [paefforkskinnyb64t192n48v1](paefforkskinnyb64t192n48v1/) | NOASSERTION | unverified | `algos/aead/forkae/paefforkskinnyb64t192n48v1` | LICENSE, ORIGIN.md |
-| [paeq](paeq/) | CC0-1.0 | unverified | `algos/aead/paeq/paeq` | LICENSE, ORIGIN.md |
-| [paeq128](paeq128/) | NOASSERTION | unverified | `algos/aead/paeq128/paeq128` | LICENSE, ORIGIN.md |
-| [paeq128t](paeq128t/) | NOASSERTION | unverified | `algos/aead/paeq128t/paeq128t` | LICENSE, ORIGIN.md |
-| [paeq128tnm](paeq128tnm/) | NOASSERTION | unverified | `algos/aead/paeq128tnm/paeq128tnm` | LICENSE, ORIGIN.md |
-| [paeq160](paeq160/) | NOASSERTION | unverified | `algos/aead/paeq160/paeq160` | LICENSE, ORIGIN.md |
-| [paeq80](paeq80/) | NOASSERTION | unverified | `algos/aead/paeq80/paeq80` | LICENSE, ORIGIN.md |
-| [paloma128](paloma128/) | NOASSERTION | unverified | `algos/kem/paloma/paloma128` | LICENSE, ORIGIN.md |
-| [paloma192](paloma192/) | NOASSERTION | unverified | `algos/kem/paloma/paloma192` | LICENSE, ORIGIN.md |
-| [paloma256](paloma256/) | NOASSERTION | unverified | `algos/kem/paloma/paloma256` | LICENSE, ORIGIN.md |
+| [ouroboros-r-128-r1](ouroboros-r-128-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/ouroboros-r/ouroboros-r-128-r1` | LICENSE, ORIGIN.md |
+| [ouroboros-r-192-r1](ouroboros-r-192-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/ouroboros-r/ouroboros-r-192-r1` | LICENSE, ORIGIN.md |
+| [ouroboros-r-256-r1](ouroboros-r-256-r1/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/ouroboros-r/ouroboros-r-256-r1` | LICENSE, ORIGIN.md |
+| [ov-iii](ov-iii/) | Apache-2.0 | research | `algos/sign/uov/ov-iii` | LICENSE, ORIGIN.md |
+| [ov-iii-pkc](ov-iii-pkc/) | Apache-2.0 | research | `algos/sign/uov/ov-iii-pkc` | LICENSE, ORIGIN.md |
+| [ov-iii-pkc-skc](ov-iii-pkc-skc/) | Apache-2.0 | research | `algos/sign/uov/ov-iii-pkc-skc` | LICENSE, ORIGIN.md |
+| [ov-ip](ov-ip/) | Apache-2.0 | research | `algos/sign/uov/ov-ip` | LICENSE, ORIGIN.md |
+| [ov-ip-pkc](ov-ip-pkc/) | Apache-2.0 | research | `algos/sign/uov/ov-ip-pkc` | LICENSE, ORIGIN.md |
+| [ov-ip-pkc-skc](ov-ip-pkc-skc/) | Apache-2.0 | research | `algos/sign/uov/ov-ip-pkc-skc` | LICENSE, ORIGIN.md |
+| [ov-is](ov-is/) | Apache-2.0 | research | `algos/sign/uov/ov-is` | LICENSE, ORIGIN.md |
+| [ov-is-pkc](ov-is-pkc/) | Apache-2.0 | research | `algos/sign/uov/ov-is-pkc` | LICENSE, ORIGIN.md |
+| [ov-is-pkc-skc](ov-is-pkc-skc/) | Apache-2.0 | research | `algos/sign/uov/ov-is-pkc-skc` | LICENSE, ORIGIN.md |
+| [ov-v](ov-v/) | Apache-2.0 | research | `algos/sign/uov/ov-v` | LICENSE, ORIGIN.md |
+| [ov-v-pkc](ov-v-pkc/) | Apache-2.0 | research | `algos/sign/uov/ov-v-pkc` | LICENSE, ORIGIN.md |
+| [ov-v-pkc-skc](ov-v-pkc-skc/) | Apache-2.0 | research | `algos/sign/uov/ov-v-pkc-skc` | LICENSE, ORIGIN.md |
+| [paefforkskinnyb128t192n48v1](paefforkskinnyb128t192n48v1/) | NOASSERTION | research | `algos/aead/forkae/paefforkskinnyb128t192n48v1` | LICENSE, ORIGIN.md |
+| [paefforkskinnyb128t256n112v1](paefforkskinnyb128t256n112v1/) | NOASSERTION | research | `algos/aead/forkae/paefforkskinnyb128t256n112v1` | LICENSE, ORIGIN.md |
+| [paefforkskinnyb128t288n104v1](paefforkskinnyb128t288n104v1/) | NOASSERTION | research | `algos/aead/forkae/paefforkskinnyb128t288n104v1` | LICENSE, ORIGIN.md |
+| [paefforkskinnyb64t192n48v1](paefforkskinnyb64t192n48v1/) | NOASSERTION | research | `algos/aead/forkae/paefforkskinnyb64t192n48v1` | LICENSE, ORIGIN.md |
+| [paeq](paeq/) | CC0-1.0 | research | `algos/aead/paeq/paeq` | LICENSE, ORIGIN.md |
+| [paeq128](paeq128/) | NOASSERTION | research | `algos/aead/paeq128/paeq128` | LICENSE, ORIGIN.md |
+| [paeq128t](paeq128t/) | NOASSERTION | research | `algos/aead/paeq128t/paeq128t` | LICENSE, ORIGIN.md |
+| [paeq128tnm](paeq128tnm/) | NOASSERTION | research | `algos/aead/paeq128tnm/paeq128tnm` | LICENSE, ORIGIN.md |
+| [paeq160](paeq160/) | NOASSERTION | research | `algos/aead/paeq160/paeq160` | LICENSE, ORIGIN.md |
+| [paeq80](paeq80/) | NOASSERTION | research | `algos/aead/paeq80/paeq80` | LICENSE, ORIGIN.md |
+| [paloma128](paloma128/) | NOASSERTION | research | `algos/kem/paloma/paloma128` | LICENSE, ORIGIN.md |
+| [paloma192](paloma192/) | NOASSERTION | research | `algos/kem/paloma/paloma192` | LICENSE, ORIGIN.md |
+| [paloma256](paloma256/) | NOASSERTION | research | `algos/kem/paloma/paloma256` | LICENSE, ORIGIN.md |
 | [panama-be](panama-be/) | BSL-1.0 | broken | `algos/hash/panama/panama-be` | LICENSE, ORIGIN.md |
 | [panama-cipher-be](panama-cipher-be/) | BSL-1.0 | broken | `algos/stream/panama/panama-cipher-be` | LICENSE, ORIGIN.md |
 | [panama-cipher-le](panama-cipher-le/) | BSL-1.0 | broken | `algos/stream/panama/panama-cipher-le` | LICENSE, ORIGIN.md |
 | [panama-le](panama-le/) | BSL-1.0 | broken | `algos/hash/panama/panama-le` | LICENSE, ORIGIN.md |
-| [parallel-phc](parallel-phc/) | MIT | unverified | `algos/pwhash/parallel/parallel-phc` | LICENSE, ORIGIN.md |
+| [parallel-phc](parallel-phc/) | MIT | research | `algos/pwhash/parallel/parallel-phc` | LICENSE, ORIGIN.md |
 | [parallelhash128](parallelhash128/) | CC0-1.0 | standard | `algos/hash/parallelhash/parallelhash128` | SOURCE.md |
 | [parallelhash256](parallelhash256/) | CC0-1.0 | standard | `algos/hash/parallelhash/parallelhash256` | SOURCE.md |
-| [pass769](pass769/) | NOASSERTION | unverified | `algos/sign/pass769/pass769` | LICENSE, ORIGIN.md |
-| [pass863](pass863/) | NOASSERTION | unverified | `algos/sign/pass863/pass863` | LICENSE, ORIGIN.md |
+| [pass769](pass769/) | NOASSERTION | research | `algos/sign/pass769/pass769` | LICENSE, ORIGIN.md |
+| [pass863](pass863/) | NOASSERTION | research | `algos/sign/pass863/pass863` | LICENSE, ORIGIN.md |
 | [pbkdf1-sha1](pbkdf1-sha1/) | BSD-2-Clause | legacy | `algos/kdf/pbkdf1/pbkdf1-sha1` | LICENSE, ORIGIN.md |
 | [pbkdf2](pbkdf2/) | MIT OR Apache-2.0 | standard | `algos/pwhash/pbkdf2/pbkdf2` | SOURCE.md |
 | [pbkdf2-hmac-sha1](pbkdf2-hmac-sha1/) | MIT OR Apache-2.0 | legacy | `algos/pwhash/pbkdf2/pbkdf2-hmac-sha1` | SOURCE.md |
 | [pbkdf2-hmac-sha256](pbkdf2-hmac-sha256/) | MIT OR Apache-2.0 | standard | `algos/pwhash/pbkdf2/pbkdf2-hmac-sha256` | SOURCE.md |
 | [pbkdf2-hmac-sha512](pbkdf2-hmac-sha512/) | MIT OR Apache-2.0 | standard | `algos/pwhash/pbkdf2/pbkdf2-hmac-sha512` | SOURCE.md |
-| [pc1-128](pc1-128/) | LicenseRef-PC1-Pukall-Free | unverified | `algos/mode/pc1/pc1-128` | LICENSE, ORIGIN.md |
-| [pc1-256](pc1-256/) | LicenseRef-PC1-Pukall-Free | unverified | `algos/mode/pc1/pc1-256` | LICENSE, ORIGIN.md |
-| [pcg32](pcg32/) | MIT OR Apache-2.0 | unverified | `algos/prng/pcg/pcg32` | SOURCE.md |
-| [pcg64](pcg64/) | MIT OR Apache-2.0 | unverified | `algos/prng/pcg/pcg64` | SOURCE.md |
-| [pcg64-dxsm](pcg64-dxsm/) | MIT OR Apache-2.0 | unverified | `algos/prng/pcg/pcg64-dxsm` | SOURCE.md |
-| [pcg64-mcg](pcg64-mcg/) | MIT OR Apache-2.0 | unverified | `algos/prng/pcg/pcg64-mcg` | SOURCE.md |
-| [pelican](pelican/) | Unlicense | unverified | `algos/mac/pelican/pelican` | LICENSE, ORIGIN.md |
-| [peregrine-1024](peregrine-1024/) | NOASSERTION | unverified | `algos/sign/peregrine/peregrine-1024` | LICENSE, ORIGIN.md |
-| [peregrine-512](peregrine-512/) | NOASSERTION | unverified | `algos/sign/peregrine/peregrine-512` | LICENSE, ORIGIN.md |
-| [perk-128-fast-3-r1](perk-128-fast-3-r1/) | NOASSERTION | unverified | `algos/sign/perk-r1/perk-128-fast-3-r1` | LICENSE, ORIGIN.md |
-| [perk-128-fast-3-r2](perk-128-fast-3-r2/) | NOASSERTION | unverified | `algos/sign/perk-r2/perk-128-fast-3-r2` | LICENSE, ORIGIN.md |
-| [perk-128-fast-5-r1](perk-128-fast-5-r1/) | NOASSERTION | unverified | `algos/sign/perk-r1/perk-128-fast-5-r1` | LICENSE, ORIGIN.md |
-| [perk-128-fast-5-r2](perk-128-fast-5-r2/) | NOASSERTION | unverified | `algos/sign/perk-r2/perk-128-fast-5-r2` | LICENSE, ORIGIN.md |
-| [perk-128-short-3-r1](perk-128-short-3-r1/) | NOASSERTION | unverified | `algos/sign/perk-r1/perk-128-short-3-r1` | LICENSE, ORIGIN.md |
-| [perk-128-short-5-r1](perk-128-short-5-r1/) | NOASSERTION | unverified | `algos/sign/perk-r1/perk-128-short-5-r1` | LICENSE, ORIGIN.md |
-| [perk-192-fast-3-r1](perk-192-fast-3-r1/) | NOASSERTION | unverified | `algos/sign/perk-r1/perk-192-fast-3-r1` | LICENSE, ORIGIN.md |
-| [perk-192-fast-3-r2](perk-192-fast-3-r2/) | NOASSERTION | unverified | `algos/sign/perk-r2/perk-192-fast-3-r2` | LICENSE, ORIGIN.md |
-| [perk-192-fast-5-r1](perk-192-fast-5-r1/) | NOASSERTION | unverified | `algos/sign/perk-r1/perk-192-fast-5-r1` | LICENSE, ORIGIN.md |
-| [perk-192-fast-5-r2](perk-192-fast-5-r2/) | NOASSERTION | unverified | `algos/sign/perk-r2/perk-192-fast-5-r2` | LICENSE, ORIGIN.md |
-| [perk-192-short-3-r1](perk-192-short-3-r1/) | NOASSERTION | unverified | `algos/sign/perk-r1/perk-192-short-3-r1` | LICENSE, ORIGIN.md |
-| [perk-192-short-5-r1](perk-192-short-5-r1/) | NOASSERTION | unverified | `algos/sign/perk-r1/perk-192-short-5-r1` | LICENSE, ORIGIN.md |
-| [perk-256-fast-3-r1](perk-256-fast-3-r1/) | NOASSERTION | unverified | `algos/sign/perk-r1/perk-256-fast-3-r1` | LICENSE, ORIGIN.md |
-| [perk-256-fast-3-r2](perk-256-fast-3-r2/) | NOASSERTION | unverified | `algos/sign/perk-r2/perk-256-fast-3-r2` | LICENSE, ORIGIN.md |
-| [perk-256-fast-5-r1](perk-256-fast-5-r1/) | NOASSERTION | unverified | `algos/sign/perk-r1/perk-256-fast-5-r1` | LICENSE, ORIGIN.md |
-| [perk-256-fast-5-r2](perk-256-fast-5-r2/) | NOASSERTION | unverified | `algos/sign/perk-r2/perk-256-fast-5-r2` | LICENSE, ORIGIN.md |
-| [perk-256-short-3-r1](perk-256-short-3-r1/) | NOASSERTION | unverified | `algos/sign/perk-r1/perk-256-short-3-r1` | LICENSE, ORIGIN.md |
-| [perk-256-short-5-r1](perk-256-short-5-r1/) | NOASSERTION | unverified | `algos/sign/perk-r1/perk-256-short-5-r1` | LICENSE, ORIGIN.md |
-| [pflash1](pflash1/) | NOASSERTION | unverified | `algos/sign/pflash1/pflash1` | LICENSE, ORIGIN.md |
+| [pc1-128](pc1-128/) | LicenseRef-PC1-Pukall-Free | research | `algos/mode/pc1/pc1-128` | LICENSE, ORIGIN.md |
+| [pc1-256](pc1-256/) | LicenseRef-PC1-Pukall-Free | research | `algos/mode/pc1/pc1-256` | LICENSE, ORIGIN.md |
+| [pcg32](pcg32/) | MIT OR Apache-2.0 | broken | `algos/prng/pcg/pcg32` | SOURCE.md |
+| [pcg64](pcg64/) | MIT OR Apache-2.0 | broken | `algos/prng/pcg/pcg64` | SOURCE.md |
+| [pcg64-dxsm](pcg64-dxsm/) | MIT OR Apache-2.0 | broken | `algos/prng/pcg/pcg64-dxsm` | SOURCE.md |
+| [pcg64-mcg](pcg64-mcg/) | MIT OR Apache-2.0 | broken | `algos/prng/pcg/pcg64-mcg` | SOURCE.md |
+| [pelican](pelican/) | Unlicense | research | `algos/mac/pelican/pelican` | LICENSE, ORIGIN.md |
+| [peregrine-1024](peregrine-1024/) | NOASSERTION | research | `algos/sign/peregrine/peregrine-1024` | LICENSE, ORIGIN.md |
+| [peregrine-512](peregrine-512/) | NOASSERTION | research | `algos/sign/peregrine/peregrine-512` | LICENSE, ORIGIN.md |
+| [perk-128-fast-3-r1](perk-128-fast-3-r1/) | NOASSERTION | research | `algos/sign/perk-r1/perk-128-fast-3-r1` | LICENSE, ORIGIN.md |
+| [perk-128-fast-3-r2](perk-128-fast-3-r2/) | NOASSERTION | research | `algos/sign/perk-r2/perk-128-fast-3-r2` | LICENSE, ORIGIN.md |
+| [perk-128-fast-5-r1](perk-128-fast-5-r1/) | NOASSERTION | research | `algos/sign/perk-r1/perk-128-fast-5-r1` | LICENSE, ORIGIN.md |
+| [perk-128-fast-5-r2](perk-128-fast-5-r2/) | NOASSERTION | research | `algos/sign/perk-r2/perk-128-fast-5-r2` | LICENSE, ORIGIN.md |
+| [perk-128-short-3-r1](perk-128-short-3-r1/) | NOASSERTION | research | `algos/sign/perk-r1/perk-128-short-3-r1` | LICENSE, ORIGIN.md |
+| [perk-128-short-5-r1](perk-128-short-5-r1/) | NOASSERTION | research | `algos/sign/perk-r1/perk-128-short-5-r1` | LICENSE, ORIGIN.md |
+| [perk-192-fast-3-r1](perk-192-fast-3-r1/) | NOASSERTION | research | `algos/sign/perk-r1/perk-192-fast-3-r1` | LICENSE, ORIGIN.md |
+| [perk-192-fast-3-r2](perk-192-fast-3-r2/) | NOASSERTION | research | `algos/sign/perk-r2/perk-192-fast-3-r2` | LICENSE, ORIGIN.md |
+| [perk-192-fast-5-r1](perk-192-fast-5-r1/) | NOASSERTION | research | `algos/sign/perk-r1/perk-192-fast-5-r1` | LICENSE, ORIGIN.md |
+| [perk-192-fast-5-r2](perk-192-fast-5-r2/) | NOASSERTION | research | `algos/sign/perk-r2/perk-192-fast-5-r2` | LICENSE, ORIGIN.md |
+| [perk-192-short-3-r1](perk-192-short-3-r1/) | NOASSERTION | research | `algos/sign/perk-r1/perk-192-short-3-r1` | LICENSE, ORIGIN.md |
+| [perk-192-short-5-r1](perk-192-short-5-r1/) | NOASSERTION | research | `algos/sign/perk-r1/perk-192-short-5-r1` | LICENSE, ORIGIN.md |
+| [perk-256-fast-3-r1](perk-256-fast-3-r1/) | NOASSERTION | research | `algos/sign/perk-r1/perk-256-fast-3-r1` | LICENSE, ORIGIN.md |
+| [perk-256-fast-3-r2](perk-256-fast-3-r2/) | NOASSERTION | research | `algos/sign/perk-r2/perk-256-fast-3-r2` | LICENSE, ORIGIN.md |
+| [perk-256-fast-5-r1](perk-256-fast-5-r1/) | NOASSERTION | research | `algos/sign/perk-r1/perk-256-fast-5-r1` | LICENSE, ORIGIN.md |
+| [perk-256-fast-5-r2](perk-256-fast-5-r2/) | NOASSERTION | research | `algos/sign/perk-r2/perk-256-fast-5-r2` | LICENSE, ORIGIN.md |
+| [perk-256-short-3-r1](perk-256-short-3-r1/) | NOASSERTION | research | `algos/sign/perk-r1/perk-256-short-3-r1` | LICENSE, ORIGIN.md |
+| [perk-256-short-5-r1](perk-256-short-5-r1/) | NOASSERTION | research | `algos/sign/perk-r1/perk-256-short-5-r1` | LICENSE, ORIGIN.md |
+| [pflash1](pflash1/) | NOASSERTION | research | `algos/sign/pflash1/pflash1` | LICENSE, ORIGIN.md |
 | [phelix](phelix/) | NOASSERTION | broken | `algos/aead/phelix/phelix` | LICENSE, ORIGIN.md |
 | [photon-beetle](photon-beetle/) | MIT | research | `algos/aead/photon-beetle/photon-beetle` | COPYING |
 | [photon-beetle-hash](photon-beetle-hash/) | MIT | research | `algos/hash/photon-beetle/photon-beetle-hash` | COPYING |
-| [photon-hash-128](photon-hash-128/) | NOASSERTION | unverified | `algos/hash/photon/photon-hash-128` | LICENSE, ORIGIN.md |
-| [photon-hash-160](photon-hash-160/) | NOASSERTION | unverified | `algos/hash/photon/photon-hash-160` | LICENSE, ORIGIN.md |
-| [photon-hash-192](photon-hash-192/) | NOASSERTION | unverified | `algos/hash/photon/photon-hash-192` | LICENSE, ORIGIN.md |
-| [photon-hash-224](photon-hash-224/) | NOASSERTION | unverified | `algos/hash/photon/photon-hash-224` | LICENSE, ORIGIN.md |
-| [photon-hash-256](photon-hash-256/) | NOASSERTION | unverified | `algos/hash/photon/photon-hash-256` | LICENSE, ORIGIN.md |
-| [photon-hash-80](photon-hash-80/) | NOASSERTION | unverified | `algos/hash/photon/photon-hash-80` | LICENSE, ORIGIN.md |
-| [photonbeetleaead128rate128v1](photonbeetleaead128rate128v1/) | NOASSERTION | unverified | `algos/aead/photonbeetle/photonbeetleaead128rate128v1` | LICENSE, ORIGIN.md |
-| [photonbeetleaead128rate128v1-lwc3](photonbeetleaead128rate128v1-lwc3/) | NOASSERTION | unverified | `algos/aead/photon-beetle/photonbeetleaead128rate128v1-lwc3` | LICENSE, ORIGIN.md |
-| [photonbeetleaead128rate32v1](photonbeetleaead128rate32v1/) | NOASSERTION | unverified | `algos/aead/photonbeetle/photonbeetleaead128rate32v1` | LICENSE, ORIGIN.md |
-| [photonbeetleaead128rate32v1-lwc3](photonbeetleaead128rate32v1-lwc3/) | NOASSERTION | unverified | `algos/aead/photon-beetle/photonbeetleaead128rate32v1-lwc3` | LICENSE, ORIGIN.md |
-| [photonbeetlehash256rate32v1](photonbeetlehash256rate32v1/) | NOASSERTION | unverified | `algos/hash/photonbeetlehash256rate32/photonbeetlehash256rate32v1` | LICENSE, ORIGIN.md |
+| [photon-hash-128](photon-hash-128/) | NOASSERTION | candidate | `algos/hash/photon/photon-hash-128` | LICENSE, ORIGIN.md |
+| [photon-hash-160](photon-hash-160/) | NOASSERTION | candidate | `algos/hash/photon/photon-hash-160` | LICENSE, ORIGIN.md |
+| [photon-hash-192](photon-hash-192/) | NOASSERTION | candidate | `algos/hash/photon/photon-hash-192` | LICENSE, ORIGIN.md |
+| [photon-hash-224](photon-hash-224/) | NOASSERTION | candidate | `algos/hash/photon/photon-hash-224` | LICENSE, ORIGIN.md |
+| [photon-hash-256](photon-hash-256/) | NOASSERTION | candidate | `algos/hash/photon/photon-hash-256` | LICENSE, ORIGIN.md |
+| [photon-hash-80](photon-hash-80/) | NOASSERTION | candidate | `algos/hash/photon/photon-hash-80` | LICENSE, ORIGIN.md |
+| [photonbeetleaead128rate128v1](photonbeetleaead128rate128v1/) | NOASSERTION | research | `algos/aead/photonbeetle/photonbeetleaead128rate128v1` | LICENSE, ORIGIN.md |
+| [photonbeetleaead128rate128v1-lwc3](photonbeetleaead128rate128v1-lwc3/) | NOASSERTION | research | `algos/aead/photon-beetle/photonbeetleaead128rate128v1-lwc3` | LICENSE, ORIGIN.md |
+| [photonbeetleaead128rate32v1](photonbeetleaead128rate32v1/) | NOASSERTION | research | `algos/aead/photonbeetle/photonbeetleaead128rate32v1` | LICENSE, ORIGIN.md |
+| [photonbeetleaead128rate32v1-lwc3](photonbeetleaead128rate32v1-lwc3/) | NOASSERTION | research | `algos/aead/photon-beetle/photonbeetleaead128rate32v1-lwc3` | LICENSE, ORIGIN.md |
+| [photonbeetlehash256rate32v1](photonbeetlehash256rate32v1/) | NOASSERTION | research | `algos/hash/photonbeetlehash256rate32/photonbeetlehash256rate32v1` | LICENSE, ORIGIN.md |
 | [phpass](phpass/) | LicenseRef-Public-Domain | legacy | `algos/pwhash/phpass/phpass` | LICENSE, ORIGIN.md |
-| [pi16cipher096v1](pi16cipher096v1/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi16cipher096v1` | LICENSE, ORIGIN.md |
-| [pi16cipher096v2](pi16cipher096v2/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi16cipher096v2` | LICENSE, ORIGIN.md |
-| [pi16cipher128v1](pi16cipher128v1/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi16cipher128v1` | LICENSE, ORIGIN.md |
-| [pi16cipher128v2](pi16cipher128v2/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi16cipher128v2` | LICENSE, ORIGIN.md |
-| [pi32cipher128v1](pi32cipher128v1/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi32cipher128v1` | LICENSE, ORIGIN.md |
-| [pi32cipher128v2](pi32cipher128v2/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi32cipher128v2` | LICENSE, ORIGIN.md |
-| [pi32cipher256v1](pi32cipher256v1/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi32cipher256v1` | LICENSE, ORIGIN.md |
-| [pi32cipher256v2](pi32cipher256v2/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi32cipher256v2` | LICENSE, ORIGIN.md |
-| [pi64cipher128v1](pi64cipher128v1/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi64cipher128v1` | LICENSE, ORIGIN.md |
-| [pi64cipher128v2](pi64cipher128v2/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi64cipher128v2` | LICENSE, ORIGIN.md |
-| [pi64cipher256v1](pi64cipher256v1/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi64cipher256v1` | LICENSE, ORIGIN.md |
-| [pi64cipher256v2](pi64cipher256v2/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi64cipher256v2` | LICENSE, ORIGIN.md |
-| [pi64cipher256v2wideblock16kb](pi64cipher256v2wideblock16kb/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi64cipher256v2wideblock16kb` | LICENSE, ORIGIN.md |
-| [pi64cipher256v2wideblock2kb](pi64cipher256v2wideblock2kb/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi64cipher256v2wideblock2kb` | LICENSE, ORIGIN.md |
-| [pi64cipher256v2wideblock4kb](pi64cipher256v2wideblock4kb/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi64cipher256v2wideblock4kb` | LICENSE, ORIGIN.md |
-| [pi64cipher256v2wideblock512b](pi64cipher256v2wideblock512b/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi64cipher256v2wideblock512b` | LICENSE, ORIGIN.md |
-| [pi64cipher256v2wideblock8kb](pi64cipher256v2wideblock8kb/) | NOASSERTION | unverified | `algos/aead/pi-cipher/pi64cipher256v2wideblock8kb` | LICENSE, ORIGIN.md |
-| [picnic2l1fs](picnic2l1fs/) | NOASSERTION | unverified | `algos/sign/picnic2l1fs/picnic2l1fs` | LICENSE, ORIGIN.md |
-| [picnic2l3fs](picnic2l3fs/) | NOASSERTION | unverified | `algos/sign/picnic2l3fs/picnic2l3fs` | LICENSE, ORIGIN.md |
-| [picnic2l5fs](picnic2l5fs/) | NOASSERTION | unverified | `algos/sign/picnic2l5fs/picnic2l5fs` | LICENSE, ORIGIN.md |
-| [picnic3l1](picnic3l1/) | NOASSERTION | unverified | `algos/sign/picnic3l1/picnic3l1` | LICENSE, ORIGIN.md |
-| [picnic3l1-r3](picnic3l1-r3/) | NOASSERTION | unverified | `algos/sign/picnic-r3/picnic3l1-r3` | LICENSE, ORIGIN.md |
-| [picnic3l3](picnic3l3/) | NOASSERTION | unverified | `algos/sign/picnic3l3/picnic3l3` | LICENSE, ORIGIN.md |
-| [picnic3l3-r3](picnic3l3-r3/) | NOASSERTION | unverified | `algos/sign/picnic-r3/picnic3l3-r3` | LICENSE, ORIGIN.md |
-| [picnic3l5](picnic3l5/) | NOASSERTION | unverified | `algos/sign/picnic3l5/picnic3l5` | LICENSE, ORIGIN.md |
-| [picnic3l5-r3](picnic3l5-r3/) | NOASSERTION | unverified | `algos/sign/picnic-r3/picnic3l5-r3` | LICENSE, ORIGIN.md |
-| [picnicl1fs](picnicl1fs/) | NOASSERTION | unverified | `algos/sign/picnicl1fs/picnicl1fs` | LICENSE, ORIGIN.md |
-| [picnicl1fs-r3](picnicl1fs-r3/) | NOASSERTION | unverified | `algos/sign/picnic-r3/picnicl1fs-r3` | LICENSE, ORIGIN.md |
-| [picnicl1full](picnicl1full/) | NOASSERTION | unverified | `algos/sign/picnicl1full/picnicl1full` | LICENSE, ORIGIN.md |
-| [picnicl1full-r3](picnicl1full-r3/) | NOASSERTION | unverified | `algos/sign/picnic-r3/picnicl1full-r3` | LICENSE, ORIGIN.md |
-| [picnicl1ur](picnicl1ur/) | NOASSERTION | unverified | `algos/sign/picnicl1ur/picnicl1ur` | LICENSE, ORIGIN.md |
-| [picnicl1ur-r3](picnicl1ur-r3/) | NOASSERTION | unverified | `algos/sign/picnic-r3/picnicl1ur-r3` | LICENSE, ORIGIN.md |
-| [picnicl3fs](picnicl3fs/) | NOASSERTION | unverified | `algos/sign/picnicl3fs/picnicl3fs` | LICENSE, ORIGIN.md |
-| [picnicl3fs-r3](picnicl3fs-r3/) | NOASSERTION | unverified | `algos/sign/picnic-r3/picnicl3fs-r3` | LICENSE, ORIGIN.md |
-| [picnicl3full](picnicl3full/) | NOASSERTION | unverified | `algos/sign/picnicl3full/picnicl3full` | LICENSE, ORIGIN.md |
-| [picnicl3full-r3](picnicl3full-r3/) | NOASSERTION | unverified | `algos/sign/picnic-r3/picnicl3full-r3` | LICENSE, ORIGIN.md |
-| [picnicl3ur](picnicl3ur/) | NOASSERTION | unverified | `algos/sign/picnicl3ur/picnicl3ur` | LICENSE, ORIGIN.md |
-| [picnicl3ur-r3](picnicl3ur-r3/) | NOASSERTION | unverified | `algos/sign/picnic-r3/picnicl3ur-r3` | LICENSE, ORIGIN.md |
-| [picnicl5fs](picnicl5fs/) | NOASSERTION | unverified | `algos/sign/picnicl5fs/picnicl5fs` | LICENSE, ORIGIN.md |
-| [picnicl5fs-r3](picnicl5fs-r3/) | NOASSERTION | unverified | `algos/sign/picnic-r3/picnicl5fs-r3` | LICENSE, ORIGIN.md |
-| [picnicl5full](picnicl5full/) | NOASSERTION | unverified | `algos/sign/picnicl5full/picnicl5full` | LICENSE, ORIGIN.md |
-| [picnicl5full-r3](picnicl5full-r3/) | NOASSERTION | unverified | `algos/sign/picnic-r3/picnicl5full-r3` | LICENSE, ORIGIN.md |
-| [picnicl5ur](picnicl5ur/) | NOASSERTION | unverified | `algos/sign/picnicl5ur/picnicl5ur` | LICENSE, ORIGIN.md |
-| [picnicl5ur-r3](picnicl5ur-r3/) | NOASSERTION | unverified | `algos/sign/picnic-r3/picnicl5ur-r3` | LICENSE, ORIGIN.md |
-| [pkcs12-kdf](pkcs12-kdf/) | BSD-2-Clause | unverified | `algos/pwhash/pkcs12kdf/pkcs12-kdf` | LICENSE, ORIGIN.md |
-| [polar-bear](polar-bear/) | NOASSERTION | unverified | `algos/stream/polar-bear/polar-bear` | LICENSE, ORIGIN.md |
+| [pi16cipher096v1](pi16cipher096v1/) | NOASSERTION | research | `algos/aead/pi-cipher/pi16cipher096v1` | LICENSE, ORIGIN.md |
+| [pi16cipher096v2](pi16cipher096v2/) | NOASSERTION | research | `algos/aead/pi-cipher/pi16cipher096v2` | LICENSE, ORIGIN.md |
+| [pi16cipher128v1](pi16cipher128v1/) | NOASSERTION | research | `algos/aead/pi-cipher/pi16cipher128v1` | LICENSE, ORIGIN.md |
+| [pi16cipher128v2](pi16cipher128v2/) | NOASSERTION | research | `algos/aead/pi-cipher/pi16cipher128v2` | LICENSE, ORIGIN.md |
+| [pi32cipher128v1](pi32cipher128v1/) | NOASSERTION | research | `algos/aead/pi-cipher/pi32cipher128v1` | LICENSE, ORIGIN.md |
+| [pi32cipher128v2](pi32cipher128v2/) | NOASSERTION | research | `algos/aead/pi-cipher/pi32cipher128v2` | LICENSE, ORIGIN.md |
+| [pi32cipher256v1](pi32cipher256v1/) | NOASSERTION | research | `algos/aead/pi-cipher/pi32cipher256v1` | LICENSE, ORIGIN.md |
+| [pi32cipher256v2](pi32cipher256v2/) | NOASSERTION | research | `algos/aead/pi-cipher/pi32cipher256v2` | LICENSE, ORIGIN.md |
+| [pi64cipher128v1](pi64cipher128v1/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher128v1` | LICENSE, ORIGIN.md |
+| [pi64cipher128v2](pi64cipher128v2/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher128v2` | LICENSE, ORIGIN.md |
+| [pi64cipher256v1](pi64cipher256v1/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher256v1` | LICENSE, ORIGIN.md |
+| [pi64cipher256v2](pi64cipher256v2/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher256v2` | LICENSE, ORIGIN.md |
+| [pi64cipher256v2wideblock16kb](pi64cipher256v2wideblock16kb/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher256v2wideblock16kb` | LICENSE, ORIGIN.md |
+| [pi64cipher256v2wideblock2kb](pi64cipher256v2wideblock2kb/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher256v2wideblock2kb` | LICENSE, ORIGIN.md |
+| [pi64cipher256v2wideblock4kb](pi64cipher256v2wideblock4kb/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher256v2wideblock4kb` | LICENSE, ORIGIN.md |
+| [pi64cipher256v2wideblock512b](pi64cipher256v2wideblock512b/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher256v2wideblock512b` | LICENSE, ORIGIN.md |
+| [pi64cipher256v2wideblock8kb](pi64cipher256v2wideblock8kb/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher256v2wideblock8kb` | LICENSE, ORIGIN.md |
+| [picnic2l1fs](picnic2l1fs/) | NOASSERTION | research | `algos/sign/picnic2l1fs/picnic2l1fs` | LICENSE, ORIGIN.md |
+| [picnic2l3fs](picnic2l3fs/) | NOASSERTION | research | `algos/sign/picnic2l3fs/picnic2l3fs` | LICENSE, ORIGIN.md |
+| [picnic2l5fs](picnic2l5fs/) | NOASSERTION | research | `algos/sign/picnic2l5fs/picnic2l5fs` | LICENSE, ORIGIN.md |
+| [picnic3l1](picnic3l1/) | NOASSERTION | research | `algos/sign/picnic3l1/picnic3l1` | LICENSE, ORIGIN.md |
+| [picnic3l1-r3](picnic3l1-r3/) | NOASSERTION | research | `algos/sign/picnic-r3/picnic3l1-r3` | LICENSE, ORIGIN.md |
+| [picnic3l3](picnic3l3/) | NOASSERTION | research | `algos/sign/picnic3l3/picnic3l3` | LICENSE, ORIGIN.md |
+| [picnic3l3-r3](picnic3l3-r3/) | NOASSERTION | research | `algos/sign/picnic-r3/picnic3l3-r3` | LICENSE, ORIGIN.md |
+| [picnic3l5](picnic3l5/) | NOASSERTION | research | `algos/sign/picnic3l5/picnic3l5` | LICENSE, ORIGIN.md |
+| [picnic3l5-r3](picnic3l5-r3/) | NOASSERTION | research | `algos/sign/picnic-r3/picnic3l5-r3` | LICENSE, ORIGIN.md |
+| [picnicl1fs](picnicl1fs/) | NOASSERTION | research | `algos/sign/picnicl1fs/picnicl1fs` | LICENSE, ORIGIN.md |
+| [picnicl1fs-r3](picnicl1fs-r3/) | NOASSERTION | research | `algos/sign/picnic-r3/picnicl1fs-r3` | LICENSE, ORIGIN.md |
+| [picnicl1full](picnicl1full/) | NOASSERTION | research | `algos/sign/picnicl1full/picnicl1full` | LICENSE, ORIGIN.md |
+| [picnicl1full-r3](picnicl1full-r3/) | NOASSERTION | research | `algos/sign/picnic-r3/picnicl1full-r3` | LICENSE, ORIGIN.md |
+| [picnicl1ur](picnicl1ur/) | NOASSERTION | research | `algos/sign/picnicl1ur/picnicl1ur` | LICENSE, ORIGIN.md |
+| [picnicl1ur-r3](picnicl1ur-r3/) | NOASSERTION | research | `algos/sign/picnic-r3/picnicl1ur-r3` | LICENSE, ORIGIN.md |
+| [picnicl3fs](picnicl3fs/) | NOASSERTION | research | `algos/sign/picnicl3fs/picnicl3fs` | LICENSE, ORIGIN.md |
+| [picnicl3fs-r3](picnicl3fs-r3/) | NOASSERTION | research | `algos/sign/picnic-r3/picnicl3fs-r3` | LICENSE, ORIGIN.md |
+| [picnicl3full](picnicl3full/) | NOASSERTION | research | `algos/sign/picnicl3full/picnicl3full` | LICENSE, ORIGIN.md |
+| [picnicl3full-r3](picnicl3full-r3/) | NOASSERTION | research | `algos/sign/picnic-r3/picnicl3full-r3` | LICENSE, ORIGIN.md |
+| [picnicl3ur](picnicl3ur/) | NOASSERTION | research | `algos/sign/picnicl3ur/picnicl3ur` | LICENSE, ORIGIN.md |
+| [picnicl3ur-r3](picnicl3ur-r3/) | NOASSERTION | research | `algos/sign/picnic-r3/picnicl3ur-r3` | LICENSE, ORIGIN.md |
+| [picnicl5fs](picnicl5fs/) | NOASSERTION | research | `algos/sign/picnicl5fs/picnicl5fs` | LICENSE, ORIGIN.md |
+| [picnicl5fs-r3](picnicl5fs-r3/) | NOASSERTION | research | `algos/sign/picnic-r3/picnicl5fs-r3` | LICENSE, ORIGIN.md |
+| [picnicl5full](picnicl5full/) | NOASSERTION | research | `algos/sign/picnicl5full/picnicl5full` | LICENSE, ORIGIN.md |
+| [picnicl5full-r3](picnicl5full-r3/) | NOASSERTION | research | `algos/sign/picnic-r3/picnicl5full-r3` | LICENSE, ORIGIN.md |
+| [picnicl5ur](picnicl5ur/) | NOASSERTION | research | `algos/sign/picnicl5ur/picnicl5ur` | LICENSE, ORIGIN.md |
+| [picnicl5ur-r3](picnicl5ur-r3/) | NOASSERTION | research | `algos/sign/picnic-r3/picnicl5ur-r3` | LICENSE, ORIGIN.md |
+| [pkcs12-kdf](pkcs12-kdf/) | BSD-2-Clause | legacy | `algos/pwhash/pkcs12kdf/pkcs12-kdf` | LICENSE, ORIGIN.md |
+| [polar-bear](polar-bear/) | NOASSERTION | research | `algos/stream/polar-bear/polar-bear` | LICENSE, ORIGIN.md |
 | [poly1305](poly1305/) | MIT OR Apache-2.0 | standard | `algos/mac/poly1305/poly1305` | SOURCE.md |
 | [pomaranch](pomaranch/) | NOASSERTION | broken | `algos/stream/pomaranch/pomaranch` | LICENSE, ORIGIN.md |
-| [pomelo-phc](pomelo-phc/) | NOASSERTION | unverified | `algos/pwhash/pomelo/pomelo-phc` | LICENSE, ORIGIN.md |
-| [ppaev11](ppaev11/) | NOASSERTION | unverified | `algos/aead/ppaev11/ppaev11` | LICENSE, ORIGIN.md |
-| [pqntrusign-gaussian-1024](pqntrusign-gaussian-1024/) | NOASSERTION | unverified | `algos/sign/pqntrusign/pqntrusign-gaussian-1024` | LICENSE, ORIGIN.md |
-| [pqntrusign-uniform-1024](pqntrusign-uniform-1024/) | NOASSERTION | unverified | `algos/sign/pqntrusign/pqntrusign-uniform-1024` | LICENSE, ORIGIN.md |
-| [pqrsa15enc](pqrsa15enc/) | NOASSERTION | unverified | `algos/pke/post-quantum-rsa/pqrsa15enc` | LICENSE, ORIGIN.md |
-| [pqrsa15kem](pqrsa15kem/) | NOASSERTION | unverified | `algos/kem/post-quantum-rsa/pqrsa15kem` | LICENSE, ORIGIN.md |
-| [pqrsa15sign](pqrsa15sign/) | NOASSERTION | unverified | `algos/sign/post-quantum-rsa/pqrsa15sign` | LICENSE, ORIGIN.md |
-| [pqrsa20enc](pqrsa20enc/) | NOASSERTION | unverified | `algos/pke/post-quantum-rsa/pqrsa20enc` | LICENSE, ORIGIN.md |
-| [pqrsa20kem](pqrsa20kem/) | NOASSERTION | unverified | `algos/kem/post-quantum-rsa/pqrsa20kem` | LICENSE, ORIGIN.md |
-| [pqrsa25enc](pqrsa25enc/) | NOASSERTION | unverified | `algos/pke/post-quantum-rsa/pqrsa25enc` | LICENSE, ORIGIN.md |
-| [pqrsa25kem](pqrsa25kem/) | NOASSERTION | unverified | `algos/kem/post-quantum-rsa/pqrsa25kem` | LICENSE, ORIGIN.md |
-| [preon128a](preon128a/) | NOASSERTION | unverified | `algos/sign/preon/preon128a` | LICENSE, ORIGIN.md |
-| [preon128b](preon128b/) | NOASSERTION | unverified | `algos/sign/preon/preon128b` | LICENSE, ORIGIN.md |
-| [preon128c](preon128c/) | NOASSERTION | unverified | `algos/sign/preon/preon128c` | LICENSE, ORIGIN.md |
-| [preon192a](preon192a/) | NOASSERTION | unverified | `algos/sign/preon/preon192a` | LICENSE, ORIGIN.md |
-| [preon192b](preon192b/) | NOASSERTION | unverified | `algos/sign/preon/preon192b` | LICENSE, ORIGIN.md |
-| [preon192c](preon192c/) | NOASSERTION | unverified | `algos/sign/preon/preon192c` | LICENSE, ORIGIN.md |
-| [preon256a](preon256a/) | NOASSERTION | unverified | `algos/sign/preon/preon256a` | LICENSE, ORIGIN.md |
-| [preon256b](preon256b/) | NOASSERTION | unverified | `algos/sign/preon/preon256b` | LICENSE, ORIGIN.md |
-| [preon256c](preon256c/) | NOASSERTION | unverified | `algos/sign/preon/preon256c` | LICENSE, ORIGIN.md |
-| [present-128](present-128/) | MIT | unverified | `algos/block/present/present-128` | LICENSE, ORIGIN.md |
-| [present80n6silcv1](present80n6silcv1/) | NOASSERTION | unverified | `algos/aead/present80n6silc/present80n6silcv1` | LICENSE, ORIGIN.md |
-| [present80n6t4silcv2](present80n6t4silcv2/) | NOASSERTION | unverified | `algos/aead/present80n6t4silcv2/present80n6t4silcv2` | LICENSE, ORIGIN.md |
-| [present80n6t4silcv3](present80n6t4silcv3/) | NOASSERTION | unverified | `algos/aead/present80n6t4silc/present80n6t4silcv3` | LICENSE, ORIGIN.md |
-| [prf-aes128-xcbc](prf-aes128-xcbc/) | Unlicense | unverified | `algos/mac/xcbc/prf-aes128-xcbc` | LICENSE, ORIGIN.md |
-| [prh42s1024](prh42s1024/) | NOASSERTION | unverified | `algos/hash/prh42s1024/prh42s1024` | LICENSE, ORIGIN.md |
-| [prh42s256](prh42s256/) | NOASSERTION | unverified | `algos/hash/prh42s256/prh42s256` | LICENSE, ORIGIN.md |
-| [prh42s512](prh42s512/) | NOASSERTION | unverified | `algos/hash/prh42s512/prh42s512` | LICENSE, ORIGIN.md |
-| [prh64s1024](prh64s1024/) | NOASSERTION | unverified | `algos/hash/prh64s1024/prh64s1024` | LICENSE, ORIGIN.md |
-| [prh64s256](prh64s256/) | NOASSERTION | unverified | `algos/hash/prh64s256/prh64s256` | LICENSE, ORIGIN.md |
-| [prh64s512](prh64s512/) | NOASSERTION | unverified | `algos/hash/prh64s512/prh64s512` | LICENSE, ORIGIN.md |
-| [pride](pride/) | LGPL-3.0-or-later | unverified | `algos/block/pride/pride` | LICENSE, ORIGIN.md |
-| [primates](primates/) | NOASSERTION | unverified | `algos/aead/primates/primates` | LICENSE, ORIGIN.md |
-| [primatesv1ape120](primatesv1ape120/) | NOASSERTION | unverified | `algos/aead/primatesv1ape120/primatesv1ape120` | LICENSE, ORIGIN.md |
-| [primatesv1gibbon120](primatesv1gibbon120/) | NOASSERTION | unverified | `algos/aead/primatesv1gibbon120/primatesv1gibbon120` | LICENSE, ORIGIN.md |
-| [primatesv1gibbon80](primatesv1gibbon80/) | NOASSERTION | unverified | `algos/aead/primatesv1gibbon80/primatesv1gibbon80` | LICENSE, ORIGIN.md |
-| [primatesv1hanuman120](primatesv1hanuman120/) | NOASSERTION | unverified | `algos/aead/primatesv1hanuman120/primatesv1hanuman120` | LICENSE, ORIGIN.md |
-| [primatesv1hanuman80](primatesv1hanuman80/) | NOASSERTION | unverified | `algos/aead/primatesv1hanuman80/primatesv1hanuman80` | LICENSE, ORIGIN.md |
-| [prince](prince/) | Apache-2.0 | unverified | `algos/block/prince/prince` | LICENSE, ORIGIN.md |
+| [pomelo-phc](pomelo-phc/) | NOASSERTION | research | `algos/pwhash/pomelo/pomelo-phc` | LICENSE, ORIGIN.md |
+| [ppaev11](ppaev11/) | NOASSERTION | research | `algos/aead/ppaev11/ppaev11` | LICENSE, ORIGIN.md |
+| [pqntrusign-gaussian-1024](pqntrusign-gaussian-1024/) | NOASSERTION | research | `algos/sign/pqntrusign/pqntrusign-gaussian-1024` | LICENSE, ORIGIN.md |
+| [pqntrusign-uniform-1024](pqntrusign-uniform-1024/) | NOASSERTION | research | `algos/sign/pqntrusign/pqntrusign-uniform-1024` | LICENSE, ORIGIN.md |
+| [pqrsa15enc](pqrsa15enc/) | NOASSERTION | research | `algos/pke/post-quantum-rsa/pqrsa15enc` | LICENSE, ORIGIN.md |
+| [pqrsa15kem](pqrsa15kem/) | NOASSERTION | research | `algos/kem/post-quantum-rsa/pqrsa15kem` | LICENSE, ORIGIN.md |
+| [pqrsa15sign](pqrsa15sign/) | NOASSERTION | research | `algos/sign/post-quantum-rsa/pqrsa15sign` | LICENSE, ORIGIN.md |
+| [pqrsa20enc](pqrsa20enc/) | NOASSERTION | research | `algos/pke/post-quantum-rsa/pqrsa20enc` | LICENSE, ORIGIN.md |
+| [pqrsa20kem](pqrsa20kem/) | NOASSERTION | research | `algos/kem/post-quantum-rsa/pqrsa20kem` | LICENSE, ORIGIN.md |
+| [pqrsa25enc](pqrsa25enc/) | NOASSERTION | research | `algos/pke/post-quantum-rsa/pqrsa25enc` | LICENSE, ORIGIN.md |
+| [pqrsa25kem](pqrsa25kem/) | NOASSERTION | research | `algos/kem/post-quantum-rsa/pqrsa25kem` | LICENSE, ORIGIN.md |
+| [preon128a](preon128a/) | NOASSERTION | research | `algos/sign/preon/preon128a` | LICENSE, ORIGIN.md |
+| [preon128b](preon128b/) | NOASSERTION | research | `algos/sign/preon/preon128b` | LICENSE, ORIGIN.md |
+| [preon128c](preon128c/) | NOASSERTION | research | `algos/sign/preon/preon128c` | LICENSE, ORIGIN.md |
+| [preon192a](preon192a/) | NOASSERTION | research | `algos/sign/preon/preon192a` | LICENSE, ORIGIN.md |
+| [preon192b](preon192b/) | NOASSERTION | research | `algos/sign/preon/preon192b` | LICENSE, ORIGIN.md |
+| [preon192c](preon192c/) | NOASSERTION | research | `algos/sign/preon/preon192c` | LICENSE, ORIGIN.md |
+| [preon256a](preon256a/) | NOASSERTION | research | `algos/sign/preon/preon256a` | LICENSE, ORIGIN.md |
+| [preon256b](preon256b/) | NOASSERTION | research | `algos/sign/preon/preon256b` | LICENSE, ORIGIN.md |
+| [preon256c](preon256c/) | NOASSERTION | research | `algos/sign/preon/preon256c` | LICENSE, ORIGIN.md |
+| [present-128](present-128/) | MIT | candidate | `algos/block/present/present-128` | LICENSE, ORIGIN.md |
+| [present80n6silcv1](present80n6silcv1/) | NOASSERTION | research | `algos/aead/present80n6silc/present80n6silcv1` | LICENSE, ORIGIN.md |
+| [present80n6t4silcv2](present80n6t4silcv2/) | NOASSERTION | research | `algos/aead/present80n6t4silcv2/present80n6t4silcv2` | LICENSE, ORIGIN.md |
+| [present80n6t4silcv3](present80n6t4silcv3/) | NOASSERTION | research | `algos/aead/present80n6t4silc/present80n6t4silcv3` | LICENSE, ORIGIN.md |
+| [prf-aes128-xcbc](prf-aes128-xcbc/) | Unlicense | candidate | `algos/mac/xcbc/prf-aes128-xcbc` | LICENSE, ORIGIN.md |
+| [prh42s1024](prh42s1024/) | NOASSERTION | research | `algos/hash/prh42s1024/prh42s1024` | LICENSE, ORIGIN.md |
+| [prh42s256](prh42s256/) | NOASSERTION | research | `algos/hash/prh42s256/prh42s256` | LICENSE, ORIGIN.md |
+| [prh42s512](prh42s512/) | NOASSERTION | research | `algos/hash/prh42s512/prh42s512` | LICENSE, ORIGIN.md |
+| [prh64s1024](prh64s1024/) | NOASSERTION | research | `algos/hash/prh64s1024/prh64s1024` | LICENSE, ORIGIN.md |
+| [prh64s256](prh64s256/) | NOASSERTION | research | `algos/hash/prh64s256/prh64s256` | LICENSE, ORIGIN.md |
+| [prh64s512](prh64s512/) | NOASSERTION | research | `algos/hash/prh64s512/prh64s512` | LICENSE, ORIGIN.md |
+| [pride](pride/) | LGPL-3.0-or-later | research | `algos/block/pride/pride` | LICENSE, ORIGIN.md |
+| [primates](primates/) | NOASSERTION | research | `algos/aead/primates/primates` | LICENSE, ORIGIN.md |
+| [primatesv1ape120](primatesv1ape120/) | NOASSERTION | research | `algos/aead/primatesv1ape120/primatesv1ape120` | LICENSE, ORIGIN.md |
+| [primatesv1gibbon120](primatesv1gibbon120/) | NOASSERTION | research | `algos/aead/primatesv1gibbon120/primatesv1gibbon120` | LICENSE, ORIGIN.md |
+| [primatesv1gibbon80](primatesv1gibbon80/) | NOASSERTION | research | `algos/aead/primatesv1gibbon80/primatesv1gibbon80` | LICENSE, ORIGIN.md |
+| [primatesv1hanuman120](primatesv1hanuman120/) | NOASSERTION | research | `algos/aead/primatesv1hanuman120/primatesv1hanuman120` | LICENSE, ORIGIN.md |
+| [primatesv1hanuman80](primatesv1hanuman80/) | NOASSERTION | research | `algos/aead/primatesv1hanuman80/primatesv1hanuman80` | LICENSE, ORIGIN.md |
+| [prince](prince/) | Apache-2.0 | research | `algos/block/prince/prince` | LICENSE, ORIGIN.md |
 | [prjfp127i](prjfp127i/) | NOASSERTION | research | `algos/kex/hisil/prjfp127i` | LICENSE, ORIGIN.md |
 | [prjfp128bk](prjfp128bk/) | NOASSERTION | research | `algos/kex/hisil/prjfp128bk` | LICENSE, ORIGIN.md |
-| [proest128apev1](proest128apev1/) | NOASSERTION | unverified | `algos/aead/proest128ape/proest128apev1` | LICENSE, ORIGIN.md |
-| [proest128copav1](proest128copav1/) | NOASSERTION | unverified | `algos/aead/proest128copav1/proest128copav1` | LICENSE, ORIGIN.md |
-| [proest128otrv1](proest128otrv1/) | NOASSERTION | unverified | `algos/aead/proest128otrv1/proest128otrv1` | LICENSE, ORIGIN.md |
-| [proest256apev1](proest256apev1/) | NOASSERTION | unverified | `algos/aead/proest256ape/proest256apev1` | LICENSE, ORIGIN.md |
-| [proest256copav1](proest256copav1/) | NOASSERTION | unverified | `algos/aead/proest256copav1/proest256copav1` | LICENSE, ORIGIN.md |
-| [proest256otrv1](proest256otrv1/) | NOASSERTION | unverified | `algos/aead/proest256otrv1/proest256otrv1` | LICENSE, ORIGIN.md |
-| [prov1-r1](prov1-r1/) | MIT | unverified | `algos/sign/prov-r1/prov1-r1` | LICENSE, ORIGIN.md |
-| [prov2-r1](prov2-r1/) | MIT | unverified | `algos/sign/prov-r1/prov2-r1` | LICENSE, ORIGIN.md |
-| [prov3-r1](prov3-r1/) | MIT | unverified | `algos/sign/prov-r1/prov3-r1` | LICENSE, ORIGIN.md |
-| [pufferfish](pufferfish/) | NOASSERTION | unverified | `algos/pwhash/pufferfish/pufferfish` | LICENSE, ORIGIN.md |
-| [pufferfish2](pufferfish2/) | MIT | unverified | `algos/pwhash/pufferfish/pufferfish2` | LICENSE, ORIGIN.md |
+| [proest128apev1](proest128apev1/) | NOASSERTION | research | `algos/aead/proest128ape/proest128apev1` | LICENSE, ORIGIN.md |
+| [proest128copav1](proest128copav1/) | NOASSERTION | research | `algos/aead/proest128copav1/proest128copav1` | LICENSE, ORIGIN.md |
+| [proest128otrv1](proest128otrv1/) | NOASSERTION | research | `algos/aead/proest128otrv1/proest128otrv1` | LICENSE, ORIGIN.md |
+| [proest256apev1](proest256apev1/) | NOASSERTION | research | `algos/aead/proest256ape/proest256apev1` | LICENSE, ORIGIN.md |
+| [proest256copav1](proest256copav1/) | NOASSERTION | research | `algos/aead/proest256copav1/proest256copav1` | LICENSE, ORIGIN.md |
+| [proest256otrv1](proest256otrv1/) | NOASSERTION | research | `algos/aead/proest256otrv1/proest256otrv1` | LICENSE, ORIGIN.md |
+| [prov1-r1](prov1-r1/) | MIT | research | `algos/sign/prov-r1/prov1-r1` | LICENSE, ORIGIN.md |
+| [prov2-r1](prov2-r1/) | MIT | research | `algos/sign/prov-r1/prov2-r1` | LICENSE, ORIGIN.md |
+| [prov3-r1](prov3-r1/) | MIT | research | `algos/sign/prov-r1/prov3-r1` | LICENSE, ORIGIN.md |
+| [pufferfish](pufferfish/) | NOASSERTION | research | `algos/pwhash/pufferfish/pufferfish` | LICENSE, ORIGIN.md |
+| [pufferfish2](pufferfish2/) | MIT | research | `algos/pwhash/pufferfish/pufferfish2` | LICENSE, ORIGIN.md |
 | [pvkkdf](pvkkdf/) | MIT OR Apache-2.0 | legacy | `algos/kdf/pvkkdf/pvkkdf` | SOURCE.md |
-| [py](py/) | NOASSERTION | unverified | `algos/stream/py/py` | LICENSE, ORIGIN.md |
-| [py6](py6/) | NOASSERTION | unverified | `algos/stream/py/py6` | LICENSE, ORIGIN.md |
+| [py](py/) | NOASSERTION | broken | `algos/stream/py/py` | LICENSE, ORIGIN.md |
+| [py6](py6/) | NOASSERTION | broken | `algos/stream/py/py6` | LICENSE, ORIGIN.md |
 | [pyjamask](pyjamask/) | MIT | research | `algos/aead/pyjamask/pyjamask` | COPYING |
 | [pyjamask-96](pyjamask-96/) | MIT | research | `algos/aead/pyjamask/pyjamask-96` | COPYING |
-| [pyjamask128aeadv1](pyjamask128aeadv1/) | NOASSERTION | unverified | `algos/aead/pyjamask128aead/pyjamask128aeadv1` | LICENSE, ORIGIN.md |
-| [pyjamask96aeadv1](pyjamask96aeadv1/) | NOASSERTION | unverified | `algos/aead/pyjamask96aead/pyjamask96aeadv1` | LICENSE, ORIGIN.md |
-| [pypy](pypy/) | NOASSERTION | unverified | `algos/stream/py/pypy` | LICENSE, ORIGIN.md |
-| [pyrhash](pyrhash/) | NOASSERTION | unverified | `algos/mac/pyrhash/pyrhash` | LICENSE, ORIGIN.md |
-| [qameleon128128128tcgpv1](qameleon128128128tcgpv1/) | NOASSERTION | unverified | `algos/aead/qameleon128128128tcgp/qameleon128128128tcgpv1` | LICENSE, ORIGIN.md |
-| [qameleon12812864gpv1](qameleon12812864gpv1/) | NOASSERTION | unverified | `algos/aead/qameleon12812864gp/qameleon12812864gpv1` | LICENSE, ORIGIN.md |
-| [qameleon12812896gpv1](qameleon12812896gpv1/) | NOASSERTION | unverified | `algos/aead/qameleon12812896gp/qameleon12812896gpv1` | LICENSE, ORIGIN.md |
-| [qameleon1286464mev1](qameleon1286464mev1/) | NOASSERTION | unverified | `algos/aead/qameleon1286464me/qameleon1286464mev1` | LICENSE, ORIGIN.md |
-| [qameleon6464nnmev1](qameleon6464nnmev1/) | NOASSERTION | unverified | `algos/aead/qameleon6464nnme/qameleon6464nnmev1` | LICENSE, ORIGIN.md |
-| [qameleon6464tcmev1](qameleon6464tcmev1/) | NOASSERTION | unverified | `algos/aead/qameleon6464tcme/qameleon6464tcmev1` | LICENSE, ORIGIN.md |
-| [qarma64](qarma64/) | MIT | unverified | `algos/block/qarma/qarma64` | LICENSE, ORIGIN.md |
-| [qc-mdpc-mdpc](qc-mdpc-mdpc/) | NOASSERTION | unverified | `algos/kem/qc-mdpc/qc-mdpc-mdpc` | LICENSE, ORIGIN.md |
-| [qruov-1q127l10aes](qruov-1q127l10aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-1q127l10aes` | LICENSE, ORIGIN.md |
-| [qruov-1q127l10shake](qruov-1q127l10shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-1q127l10shake` | LICENSE, ORIGIN.md |
-| [qruov-1q127l3aes](qruov-1q127l3aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-1q127l3aes` | LICENSE, ORIGIN.md |
-| [qruov-1q127l3shake](qruov-1q127l3shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-1q127l3shake` | LICENSE, ORIGIN.md |
-| [qruov-1q31l10aes](qruov-1q31l10aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-1q31l10aes` | LICENSE, ORIGIN.md |
-| [qruov-1q31l10shake](qruov-1q31l10shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-1q31l10shake` | LICENSE, ORIGIN.md |
-| [qruov-1q31l3aes](qruov-1q31l3aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-1q31l3aes` | LICENSE, ORIGIN.md |
-| [qruov-1q31l3shake](qruov-1q31l3shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-1q31l3shake` | LICENSE, ORIGIN.md |
-| [qruov-1q7l10aes](qruov-1q7l10aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-1q7l10aes` | LICENSE, ORIGIN.md |
-| [qruov-1q7l10shake](qruov-1q7l10shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-1q7l10shake` | LICENSE, ORIGIN.md |
-| [qruov-3q127l10aes](qruov-3q127l10aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-3q127l10aes` | LICENSE, ORIGIN.md |
-| [qruov-3q127l10shake](qruov-3q127l10shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-3q127l10shake` | LICENSE, ORIGIN.md |
-| [qruov-3q127l3aes](qruov-3q127l3aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-3q127l3aes` | LICENSE, ORIGIN.md |
-| [qruov-3q127l3shake](qruov-3q127l3shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-3q127l3shake` | LICENSE, ORIGIN.md |
-| [qruov-3q31l10aes](qruov-3q31l10aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-3q31l10aes` | LICENSE, ORIGIN.md |
-| [qruov-3q31l10shake](qruov-3q31l10shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-3q31l10shake` | LICENSE, ORIGIN.md |
-| [qruov-3q31l3aes](qruov-3q31l3aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-3q31l3aes` | LICENSE, ORIGIN.md |
-| [qruov-3q31l3shake](qruov-3q31l3shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-3q31l3shake` | LICENSE, ORIGIN.md |
-| [qruov-3q7l10aes](qruov-3q7l10aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-3q7l10aes` | LICENSE, ORIGIN.md |
-| [qruov-3q7l10shake](qruov-3q7l10shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-3q7l10shake` | LICENSE, ORIGIN.md |
-| [qruov-5q127l10aes](qruov-5q127l10aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-5q127l10aes` | LICENSE, ORIGIN.md |
-| [qruov-5q127l10shake](qruov-5q127l10shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-5q127l10shake` | LICENSE, ORIGIN.md |
-| [qruov-5q127l3aes](qruov-5q127l3aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-5q127l3aes` | LICENSE, ORIGIN.md |
-| [qruov-5q127l3shake](qruov-5q127l3shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-5q127l3shake` | LICENSE, ORIGIN.md |
-| [qruov-5q31l10aes](qruov-5q31l10aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-5q31l10aes` | LICENSE, ORIGIN.md |
-| [qruov-5q31l10shake](qruov-5q31l10shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-5q31l10shake` | LICENSE, ORIGIN.md |
-| [qruov-5q31l3aes](qruov-5q31l3aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-5q31l3aes` | LICENSE, ORIGIN.md |
-| [qruov-5q31l3shake](qruov-5q31l3shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-5q31l3shake` | LICENSE, ORIGIN.md |
-| [qruov-5q7l10aes](qruov-5q7l10aes/) | 0BSD | unverified | `algos/sign/qruov/qruov-5q7l10aes` | LICENSE, ORIGIN.md |
-| [qruov-5q7l10shake](qruov-5q7l10shake/) | 0BSD | unverified | `algos/sign/qruov/qruov-5q7l10shake` | LICENSE, ORIGIN.md |
-| [qruov-r1-qruov1q127l3v156m54aes](qruov-r1-qruov1q127l3v156m54aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r1-qruov1q127l3v156m54aes` | LICENSE, ORIGIN.md |
-| [qruov-r1-qruov1q31l10v600m70aes](qruov-r1-qruov1q31l10v600m70aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r1-qruov1q31l10v600m70aes` | LICENSE, ORIGIN.md |
-| [qruov-r1-qruov1q31l3v165m60aes](qruov-r1-qruov1q31l3v165m60aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r1-qruov1q31l3v165m60aes` | LICENSE, ORIGIN.md |
-| [qruov-r1-qruov1q7l10v740m100aes](qruov-r1-qruov1q7l10v740m100aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r1-qruov1q7l10v740m100aes` | LICENSE, ORIGIN.md |
-| [qruov-r1-qruov3q127l3v228m78aes](qruov-r1-qruov3q127l3v228m78aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r1-qruov3q127l3v228m78aes` | LICENSE, ORIGIN.md |
-| [qruov-r1-qruov3q31l10v890m100aes](qruov-r1-qruov3q31l10v890m100aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r1-qruov3q31l10v890m100aes` | LICENSE, ORIGIN.md |
-| [qruov-r1-qruov3q31l3v246m87aes](qruov-r1-qruov3q31l3v246m87aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r1-qruov3q31l3v246m87aes` | LICENSE, ORIGIN.md |
-| [qruov-r1-qruov3q7l10v1100m140aes](qruov-r1-qruov3q7l10v1100m140aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r1-qruov3q7l10v1100m140aes` | LICENSE, ORIGIN.md |
-| [qruov-r1-qruov5q127l3v306m105aes](qruov-r1-qruov5q127l3v306m105aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r1-qruov5q127l3v306m105aes` | LICENSE, ORIGIN.md |
-| [qruov-r1-qruov5q31l10v1120m120aes](qruov-r1-qruov5q31l10v1120m120aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r1-qruov5q31l10v1120m120aes` | LICENSE, ORIGIN.md |
-| [qruov-r1-qruov5q31l3v324m114aes](qruov-r1-qruov5q31l3v324m114aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r1-qruov5q31l3v324m114aes` | LICENSE, ORIGIN.md |
-| [qruov-r1-qruov5q7l10v1490m190aes](qruov-r1-qruov5q7l10v1490m190aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r1-qruov5q7l10v1490m190aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov1q127l3v156m54aes](qruov-r2-qruov1q127l3v156m54aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov1q127l3v156m54aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov1q127l3v156m54shake](qruov-r2-qruov1q127l3v156m54shake/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov1q127l3v156m54shake` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov1q31l10v600m70aes](qruov-r2-qruov1q31l10v600m70aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov1q31l10v600m70aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov1q31l10v600m70shake](qruov-r2-qruov1q31l10v600m70shake/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov1q31l10v600m70shake` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov1q31l3v165m60aes](qruov-r2-qruov1q31l3v165m60aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov1q31l3v165m60aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov1q31l3v165m60shake](qruov-r2-qruov1q31l3v165m60shake/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov1q31l3v165m60shake` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov1q7l10v740m100aes](qruov-r2-qruov1q7l10v740m100aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov1q7l10v740m100aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov1q7l10v740m100shake](qruov-r2-qruov1q7l10v740m100shake/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov1q7l10v740m100shake` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov3q127l3v228m78aes](qruov-r2-qruov3q127l3v228m78aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov3q127l3v228m78aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov3q127l3v228m78shake](qruov-r2-qruov3q127l3v228m78shake/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov3q127l3v228m78shake` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov3q31l10v890m100aes](qruov-r2-qruov3q31l10v890m100aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov3q31l10v890m100aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov3q31l10v890m100shake](qruov-r2-qruov3q31l10v890m100shake/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov3q31l10v890m100shake` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov3q31l3v246m87aes](qruov-r2-qruov3q31l3v246m87aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov3q31l3v246m87aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov3q31l3v246m87shake](qruov-r2-qruov3q31l3v246m87shake/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov3q31l3v246m87shake` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov3q7l10v1100m140aes](qruov-r2-qruov3q7l10v1100m140aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov3q7l10v1100m140aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov3q7l10v1100m140shake](qruov-r2-qruov3q7l10v1100m140shake/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov3q7l10v1100m140shake` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov5q127l3v306m105aes](qruov-r2-qruov5q127l3v306m105aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov5q127l3v306m105aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov5q127l3v306m105shake](qruov-r2-qruov5q127l3v306m105shake/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov5q127l3v306m105shake` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov5q31l10v1120m120aes](qruov-r2-qruov5q31l10v1120m120aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov5q31l10v1120m120aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov5q31l10v1120m120shake](qruov-r2-qruov5q31l10v1120m120shake/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov5q31l10v1120m120shake` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov5q31l3v324m114aes](qruov-r2-qruov5q31l3v324m114aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov5q31l3v324m114aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov5q31l3v324m114shake](qruov-r2-qruov5q31l3v324m114shake/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov5q31l3v324m114shake` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov5q7l10v1490m190aes](qruov-r2-qruov5q7l10v1490m190aes/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov5q7l10v1490m190aes` | LICENSE, ORIGIN.md |
-| [qruov-r2-qruov5q7l10v1490m190shake](qruov-r2-qruov5q7l10v1490m190shake/) | NOASSERTION | unverified | `algos/sign/qruov/qruov-r2-qruov5q7l10v1490m190shake` | LICENSE, ORIGIN.md |
-| [qtesla-i-r2](qtesla-i-r2/) | NOASSERTION | unverified | `algos/sign/qtesla-r2/qtesla-i-r2` | LICENSE, ORIGIN.md |
-| [qtesla-i-s-r2](qtesla-i-s-r2/) | NOASSERTION | unverified | `algos/sign/qtesla-r2/qtesla-i-s-r2` | LICENSE, ORIGIN.md |
-| [qtesla-iii-r2](qtesla-iii-r2/) | NOASSERTION | unverified | `algos/sign/qtesla-r2/qtesla-iii-r2` | LICENSE, ORIGIN.md |
-| [qtesla-iii-s-r2](qtesla-iii-s-r2/) | NOASSERTION | unverified | `algos/sign/qtesla-r2/qtesla-iii-s-r2` | LICENSE, ORIGIN.md |
-| [qtesla-v-r2](qtesla-v-r2/) | NOASSERTION | unverified | `algos/sign/qtesla-r2/qtesla-v-r2` | LICENSE, ORIGIN.md |
-| [qtesla-v-s-r2](qtesla-v-s-r2/) | NOASSERTION | unverified | `algos/sign/qtesla-r2/qtesla-v-s-r2` | LICENSE, ORIGIN.md |
-| [qtesla1](qtesla1/) | NOASSERTION | unverified | `algos/sign/qtesla1/qtesla1` | LICENSE, ORIGIN.md |
-| [qtesla128](qtesla128/) | NOASSERTION | unverified | `algos/sign/qtesla128/qtesla128` | LICENSE, ORIGIN.md |
-| [qtesla192](qtesla192/) | NOASSERTION | unverified | `algos/sign/qtesla192/qtesla192` | LICENSE, ORIGIN.md |
-| [qtesla1p](qtesla1p/) | NOASSERTION | unverified | `algos/sign/qtesla1p/qtesla1p` | LICENSE, ORIGIN.md |
-| [qtesla256](qtesla256/) | NOASSERTION | unverified | `algos/sign/qtesla256/qtesla256` | LICENSE, ORIGIN.md |
-| [qtesla3f](qtesla3f/) | NOASSERTION | unverified | `algos/sign/qtesla3f/qtesla3f` | LICENSE, ORIGIN.md |
-| [qtesla3p](qtesla3p/) | NOASSERTION | unverified | `algos/sign/qtesla3p/qtesla3p` | LICENSE, ORIGIN.md |
-| [qtesla3s](qtesla3s/) | NOASSERTION | unverified | `algos/sign/qtesla3s/qtesla3s` | LICENSE, ORIGIN.md |
-| [quartet128v1](quartet128v1/) | NOASSERTION | unverified | `algos/aead/quartet128/quartet128v1` | LICENSE, ORIGIN.md |
-| [r-emblem-r1](r-emblem-r1/) | NOASSERTION | unverified | `algos/kem/emblem/r-emblem-r1` | LICENSE, ORIGIN.md |
-| [r-emblem1056](r-emblem1056/) | NOASSERTION | unverified | `algos/kem/r-emblem/r-emblem1056` | LICENSE, ORIGIN.md |
-| [r-emblem928](r-emblem928/) | NOASSERTION | unverified | `algos/kem/r-emblem/r-emblem928` | LICENSE, ORIGIN.md |
-| [r5n11pke0d](r5n11pke0d/) | NOASSERTION | unverified | `algos/pke/round5/r5n11pke0d` | LICENSE, ORIGIN.md |
-| [r5n13kem0d](r5n13kem0d/) | NOASSERTION | unverified | `algos/kem/round5/r5n13kem0d` | LICENSE, ORIGIN.md |
-| [r5n13pke0d](r5n13pke0d/) | NOASSERTION | unverified | `algos/pke/round5/r5n13pke0d` | LICENSE, ORIGIN.md |
-| [r5n13pke0smallct](r5n13pke0smallct/) | NOASSERTION | unverified | `algos/pke/round5/r5n13pke0smallct` | LICENSE, ORIGIN.md |
-| [r5n15kem0d](r5n15kem0d/) | NOASSERTION | unverified | `algos/kem/round5/r5n15kem0d` | LICENSE, ORIGIN.md |
-| [r5n15pke0d](r5n15pke0d/) | NOASSERTION | unverified | `algos/pke/round5/r5n15pke0d` | LICENSE, ORIGIN.md |
-| [r5nd0kem2iot](r5nd0kem2iot/) | NOASSERTION | unverified | `algos/kem/round5/r5nd0kem2iot` | LICENSE, ORIGIN.md |
-| [r5nd1kem4longkey](r5nd1kem4longkey/) | NOASSERTION | unverified | `algos/kem/round5/r5nd1kem4longkey` | LICENSE, ORIGIN.md |
-| [r5nd1kem5d](r5nd1kem5d/) | NOASSERTION | unverified | `algos/kem/round5/r5nd1kem5d` | LICENSE, ORIGIN.md |
-| [r5nd1pke5d](r5nd1pke5d/) | NOASSERTION | unverified | `algos/pke/round5/r5nd1pke5d` | LICENSE, ORIGIN.md |
-| [r5nd3kem5d](r5nd3kem5d/) | NOASSERTION | unverified | `algos/kem/round5/r5nd3kem5d` | LICENSE, ORIGIN.md |
-| [r5nd3pke0d](r5nd3pke0d/) | NOASSERTION | unverified | `algos/pke/round5/r5nd3pke0d` | LICENSE, ORIGIN.md |
-| [r5nd3pke5d](r5nd3pke5d/) | NOASSERTION | unverified | `algos/pke/round5/r5nd3pke5d` | LICENSE, ORIGIN.md |
-| [r5nd5kem5d](r5nd5kem5d/) | NOASSERTION | unverified | `algos/kem/round5/r5nd5kem5d` | LICENSE, ORIGIN.md |
-| [r5nd5pke0d](r5nd5pke0d/) | NOASSERTION | unverified | `algos/pke/round5/r5nd5pke0d` | LICENSE, ORIGIN.md |
-| [r5nd5pke5d](r5nd5pke5d/) | NOASSERTION | unverified | `algos/pke/round5/r5nd5pke5d` | LICENSE, ORIGIN.md |
+| [pyjamask128aeadv1](pyjamask128aeadv1/) | NOASSERTION | research | `algos/aead/pyjamask128aead/pyjamask128aeadv1` | LICENSE, ORIGIN.md |
+| [pyjamask96aeadv1](pyjamask96aeadv1/) | NOASSERTION | research | `algos/aead/pyjamask96aead/pyjamask96aeadv1` | LICENSE, ORIGIN.md |
+| [pypy](pypy/) | NOASSERTION | broken | `algos/stream/py/pypy` | LICENSE, ORIGIN.md |
+| [pyrhash](pyrhash/) | NOASSERTION | research | `algos/mac/pyrhash/pyrhash` | LICENSE, ORIGIN.md |
+| [qameleon128128128tcgpv1](qameleon128128128tcgpv1/) | NOASSERTION | research | `algos/aead/qameleon128128128tcgp/qameleon128128128tcgpv1` | LICENSE, ORIGIN.md |
+| [qameleon12812864gpv1](qameleon12812864gpv1/) | NOASSERTION | research | `algos/aead/qameleon12812864gp/qameleon12812864gpv1` | LICENSE, ORIGIN.md |
+| [qameleon12812896gpv1](qameleon12812896gpv1/) | NOASSERTION | research | `algos/aead/qameleon12812896gp/qameleon12812896gpv1` | LICENSE, ORIGIN.md |
+| [qameleon1286464mev1](qameleon1286464mev1/) | NOASSERTION | research | `algos/aead/qameleon1286464me/qameleon1286464mev1` | LICENSE, ORIGIN.md |
+| [qameleon6464nnmev1](qameleon6464nnmev1/) | NOASSERTION | research | `algos/aead/qameleon6464nnme/qameleon6464nnmev1` | LICENSE, ORIGIN.md |
+| [qameleon6464tcmev1](qameleon6464tcmev1/) | NOASSERTION | research | `algos/aead/qameleon6464tcme/qameleon6464tcmev1` | LICENSE, ORIGIN.md |
+| [qarma64](qarma64/) | MIT | research | `algos/block/qarma/qarma64` | LICENSE, ORIGIN.md |
+| [qc-mdpc-mdpc](qc-mdpc-mdpc/) | NOASSERTION | research | `algos/kem/qc-mdpc/qc-mdpc-mdpc` | LICENSE, ORIGIN.md |
+| [qruov-1q127l10aes](qruov-1q127l10aes/) | 0BSD | research | `algos/sign/qruov/qruov-1q127l10aes` | LICENSE, ORIGIN.md |
+| [qruov-1q127l10shake](qruov-1q127l10shake/) | 0BSD | research | `algos/sign/qruov/qruov-1q127l10shake` | LICENSE, ORIGIN.md |
+| [qruov-1q127l3aes](qruov-1q127l3aes/) | 0BSD | research | `algos/sign/qruov/qruov-1q127l3aes` | LICENSE, ORIGIN.md |
+| [qruov-1q127l3shake](qruov-1q127l3shake/) | 0BSD | research | `algos/sign/qruov/qruov-1q127l3shake` | LICENSE, ORIGIN.md |
+| [qruov-1q31l10aes](qruov-1q31l10aes/) | 0BSD | research | `algos/sign/qruov/qruov-1q31l10aes` | LICENSE, ORIGIN.md |
+| [qruov-1q31l10shake](qruov-1q31l10shake/) | 0BSD | research | `algos/sign/qruov/qruov-1q31l10shake` | LICENSE, ORIGIN.md |
+| [qruov-1q31l3aes](qruov-1q31l3aes/) | 0BSD | research | `algos/sign/qruov/qruov-1q31l3aes` | LICENSE, ORIGIN.md |
+| [qruov-1q31l3shake](qruov-1q31l3shake/) | 0BSD | research | `algos/sign/qruov/qruov-1q31l3shake` | LICENSE, ORIGIN.md |
+| [qruov-1q7l10aes](qruov-1q7l10aes/) | 0BSD | research | `algos/sign/qruov/qruov-1q7l10aes` | LICENSE, ORIGIN.md |
+| [qruov-1q7l10shake](qruov-1q7l10shake/) | 0BSD | research | `algos/sign/qruov/qruov-1q7l10shake` | LICENSE, ORIGIN.md |
+| [qruov-3q127l10aes](qruov-3q127l10aes/) | 0BSD | research | `algos/sign/qruov/qruov-3q127l10aes` | LICENSE, ORIGIN.md |
+| [qruov-3q127l10shake](qruov-3q127l10shake/) | 0BSD | research | `algos/sign/qruov/qruov-3q127l10shake` | LICENSE, ORIGIN.md |
+| [qruov-3q127l3aes](qruov-3q127l3aes/) | 0BSD | research | `algos/sign/qruov/qruov-3q127l3aes` | LICENSE, ORIGIN.md |
+| [qruov-3q127l3shake](qruov-3q127l3shake/) | 0BSD | research | `algos/sign/qruov/qruov-3q127l3shake` | LICENSE, ORIGIN.md |
+| [qruov-3q31l10aes](qruov-3q31l10aes/) | 0BSD | research | `algos/sign/qruov/qruov-3q31l10aes` | LICENSE, ORIGIN.md |
+| [qruov-3q31l10shake](qruov-3q31l10shake/) | 0BSD | research | `algos/sign/qruov/qruov-3q31l10shake` | LICENSE, ORIGIN.md |
+| [qruov-3q31l3aes](qruov-3q31l3aes/) | 0BSD | research | `algos/sign/qruov/qruov-3q31l3aes` | LICENSE, ORIGIN.md |
+| [qruov-3q31l3shake](qruov-3q31l3shake/) | 0BSD | research | `algos/sign/qruov/qruov-3q31l3shake` | LICENSE, ORIGIN.md |
+| [qruov-3q7l10aes](qruov-3q7l10aes/) | 0BSD | research | `algos/sign/qruov/qruov-3q7l10aes` | LICENSE, ORIGIN.md |
+| [qruov-3q7l10shake](qruov-3q7l10shake/) | 0BSD | research | `algos/sign/qruov/qruov-3q7l10shake` | LICENSE, ORIGIN.md |
+| [qruov-5q127l10aes](qruov-5q127l10aes/) | 0BSD | research | `algos/sign/qruov/qruov-5q127l10aes` | LICENSE, ORIGIN.md |
+| [qruov-5q127l10shake](qruov-5q127l10shake/) | 0BSD | research | `algos/sign/qruov/qruov-5q127l10shake` | LICENSE, ORIGIN.md |
+| [qruov-5q127l3aes](qruov-5q127l3aes/) | 0BSD | research | `algos/sign/qruov/qruov-5q127l3aes` | LICENSE, ORIGIN.md |
+| [qruov-5q127l3shake](qruov-5q127l3shake/) | 0BSD | research | `algos/sign/qruov/qruov-5q127l3shake` | LICENSE, ORIGIN.md |
+| [qruov-5q31l10aes](qruov-5q31l10aes/) | 0BSD | research | `algos/sign/qruov/qruov-5q31l10aes` | LICENSE, ORIGIN.md |
+| [qruov-5q31l10shake](qruov-5q31l10shake/) | 0BSD | research | `algos/sign/qruov/qruov-5q31l10shake` | LICENSE, ORIGIN.md |
+| [qruov-5q31l3aes](qruov-5q31l3aes/) | 0BSD | research | `algos/sign/qruov/qruov-5q31l3aes` | LICENSE, ORIGIN.md |
+| [qruov-5q31l3shake](qruov-5q31l3shake/) | 0BSD | research | `algos/sign/qruov/qruov-5q31l3shake` | LICENSE, ORIGIN.md |
+| [qruov-5q7l10aes](qruov-5q7l10aes/) | 0BSD | research | `algos/sign/qruov/qruov-5q7l10aes` | LICENSE, ORIGIN.md |
+| [qruov-5q7l10shake](qruov-5q7l10shake/) | 0BSD | research | `algos/sign/qruov/qruov-5q7l10shake` | LICENSE, ORIGIN.md |
+| [qruov-r1-qruov1q127l3v156m54aes](qruov-r1-qruov1q127l3v156m54aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r1-qruov1q127l3v156m54aes` | LICENSE, ORIGIN.md |
+| [qruov-r1-qruov1q31l10v600m70aes](qruov-r1-qruov1q31l10v600m70aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r1-qruov1q31l10v600m70aes` | LICENSE, ORIGIN.md |
+| [qruov-r1-qruov1q31l3v165m60aes](qruov-r1-qruov1q31l3v165m60aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r1-qruov1q31l3v165m60aes` | LICENSE, ORIGIN.md |
+| [qruov-r1-qruov1q7l10v740m100aes](qruov-r1-qruov1q7l10v740m100aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r1-qruov1q7l10v740m100aes` | LICENSE, ORIGIN.md |
+| [qruov-r1-qruov3q127l3v228m78aes](qruov-r1-qruov3q127l3v228m78aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r1-qruov3q127l3v228m78aes` | LICENSE, ORIGIN.md |
+| [qruov-r1-qruov3q31l10v890m100aes](qruov-r1-qruov3q31l10v890m100aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r1-qruov3q31l10v890m100aes` | LICENSE, ORIGIN.md |
+| [qruov-r1-qruov3q31l3v246m87aes](qruov-r1-qruov3q31l3v246m87aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r1-qruov3q31l3v246m87aes` | LICENSE, ORIGIN.md |
+| [qruov-r1-qruov3q7l10v1100m140aes](qruov-r1-qruov3q7l10v1100m140aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r1-qruov3q7l10v1100m140aes` | LICENSE, ORIGIN.md |
+| [qruov-r1-qruov5q127l3v306m105aes](qruov-r1-qruov5q127l3v306m105aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r1-qruov5q127l3v306m105aes` | LICENSE, ORIGIN.md |
+| [qruov-r1-qruov5q31l10v1120m120aes](qruov-r1-qruov5q31l10v1120m120aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r1-qruov5q31l10v1120m120aes` | LICENSE, ORIGIN.md |
+| [qruov-r1-qruov5q31l3v324m114aes](qruov-r1-qruov5q31l3v324m114aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r1-qruov5q31l3v324m114aes` | LICENSE, ORIGIN.md |
+| [qruov-r1-qruov5q7l10v1490m190aes](qruov-r1-qruov5q7l10v1490m190aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r1-qruov5q7l10v1490m190aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov1q127l3v156m54aes](qruov-r2-qruov1q127l3v156m54aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov1q127l3v156m54aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov1q127l3v156m54shake](qruov-r2-qruov1q127l3v156m54shake/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov1q127l3v156m54shake` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov1q31l10v600m70aes](qruov-r2-qruov1q31l10v600m70aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov1q31l10v600m70aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov1q31l10v600m70shake](qruov-r2-qruov1q31l10v600m70shake/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov1q31l10v600m70shake` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov1q31l3v165m60aes](qruov-r2-qruov1q31l3v165m60aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov1q31l3v165m60aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov1q31l3v165m60shake](qruov-r2-qruov1q31l3v165m60shake/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov1q31l3v165m60shake` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov1q7l10v740m100aes](qruov-r2-qruov1q7l10v740m100aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov1q7l10v740m100aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov1q7l10v740m100shake](qruov-r2-qruov1q7l10v740m100shake/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov1q7l10v740m100shake` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov3q127l3v228m78aes](qruov-r2-qruov3q127l3v228m78aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov3q127l3v228m78aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov3q127l3v228m78shake](qruov-r2-qruov3q127l3v228m78shake/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov3q127l3v228m78shake` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov3q31l10v890m100aes](qruov-r2-qruov3q31l10v890m100aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov3q31l10v890m100aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov3q31l10v890m100shake](qruov-r2-qruov3q31l10v890m100shake/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov3q31l10v890m100shake` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov3q31l3v246m87aes](qruov-r2-qruov3q31l3v246m87aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov3q31l3v246m87aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov3q31l3v246m87shake](qruov-r2-qruov3q31l3v246m87shake/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov3q31l3v246m87shake` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov3q7l10v1100m140aes](qruov-r2-qruov3q7l10v1100m140aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov3q7l10v1100m140aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov3q7l10v1100m140shake](qruov-r2-qruov3q7l10v1100m140shake/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov3q7l10v1100m140shake` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov5q127l3v306m105aes](qruov-r2-qruov5q127l3v306m105aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov5q127l3v306m105aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov5q127l3v306m105shake](qruov-r2-qruov5q127l3v306m105shake/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov5q127l3v306m105shake` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov5q31l10v1120m120aes](qruov-r2-qruov5q31l10v1120m120aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov5q31l10v1120m120aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov5q31l10v1120m120shake](qruov-r2-qruov5q31l10v1120m120shake/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov5q31l10v1120m120shake` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov5q31l3v324m114aes](qruov-r2-qruov5q31l3v324m114aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov5q31l3v324m114aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov5q31l3v324m114shake](qruov-r2-qruov5q31l3v324m114shake/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov5q31l3v324m114shake` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov5q7l10v1490m190aes](qruov-r2-qruov5q7l10v1490m190aes/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov5q7l10v1490m190aes` | LICENSE, ORIGIN.md |
+| [qruov-r2-qruov5q7l10v1490m190shake](qruov-r2-qruov5q7l10v1490m190shake/) | NOASSERTION | research | `algos/sign/qruov/qruov-r2-qruov5q7l10v1490m190shake` | LICENSE, ORIGIN.md |
+| [qtesla-i-r2](qtesla-i-r2/) | NOASSERTION | research | `algos/sign/qtesla-r2/qtesla-i-r2` | LICENSE, ORIGIN.md |
+| [qtesla-i-s-r2](qtesla-i-s-r2/) | NOASSERTION | research | `algos/sign/qtesla-r2/qtesla-i-s-r2` | LICENSE, ORIGIN.md |
+| [qtesla-iii-r2](qtesla-iii-r2/) | NOASSERTION | research | `algos/sign/qtesla-r2/qtesla-iii-r2` | LICENSE, ORIGIN.md |
+| [qtesla-iii-s-r2](qtesla-iii-s-r2/) | NOASSERTION | research | `algos/sign/qtesla-r2/qtesla-iii-s-r2` | LICENSE, ORIGIN.md |
+| [qtesla-v-r2](qtesla-v-r2/) | NOASSERTION | research | `algos/sign/qtesla-r2/qtesla-v-r2` | LICENSE, ORIGIN.md |
+| [qtesla-v-s-r2](qtesla-v-s-r2/) | NOASSERTION | research | `algos/sign/qtesla-r2/qtesla-v-s-r2` | LICENSE, ORIGIN.md |
+| [qtesla1](qtesla1/) | NOASSERTION | research | `algos/sign/qtesla1/qtesla1` | LICENSE, ORIGIN.md |
+| [qtesla128](qtesla128/) | NOASSERTION | research | `algos/sign/qtesla128/qtesla128` | LICENSE, ORIGIN.md |
+| [qtesla192](qtesla192/) | NOASSERTION | research | `algos/sign/qtesla192/qtesla192` | LICENSE, ORIGIN.md |
+| [qtesla1p](qtesla1p/) | NOASSERTION | research | `algos/sign/qtesla1p/qtesla1p` | LICENSE, ORIGIN.md |
+| [qtesla256](qtesla256/) | NOASSERTION | research | `algos/sign/qtesla256/qtesla256` | LICENSE, ORIGIN.md |
+| [qtesla3f](qtesla3f/) | NOASSERTION | research | `algos/sign/qtesla3f/qtesla3f` | LICENSE, ORIGIN.md |
+| [qtesla3p](qtesla3p/) | NOASSERTION | research | `algos/sign/qtesla3p/qtesla3p` | LICENSE, ORIGIN.md |
+| [qtesla3s](qtesla3s/) | NOASSERTION | research | `algos/sign/qtesla3s/qtesla3s` | LICENSE, ORIGIN.md |
+| [quartet128v1](quartet128v1/) | NOASSERTION | research | `algos/aead/quartet128/quartet128v1` | LICENSE, ORIGIN.md |
+| [r-emblem-r1](r-emblem-r1/) | NOASSERTION | research | `algos/kem/emblem/r-emblem-r1` | LICENSE, ORIGIN.md |
+| [r-emblem1056](r-emblem1056/) | NOASSERTION | research | `algos/kem/r-emblem/r-emblem1056` | LICENSE, ORIGIN.md |
+| [r-emblem928](r-emblem928/) | NOASSERTION | research | `algos/kem/r-emblem/r-emblem928` | LICENSE, ORIGIN.md |
+| [r5n11pke0d](r5n11pke0d/) | NOASSERTION | research | `algos/pke/round5/r5n11pke0d` | LICENSE, ORIGIN.md |
+| [r5n13kem0d](r5n13kem0d/) | NOASSERTION | research | `algos/kem/round5/r5n13kem0d` | LICENSE, ORIGIN.md |
+| [r5n13pke0d](r5n13pke0d/) | NOASSERTION | research | `algos/pke/round5/r5n13pke0d` | LICENSE, ORIGIN.md |
+| [r5n13pke0smallct](r5n13pke0smallct/) | NOASSERTION | research | `algos/pke/round5/r5n13pke0smallct` | LICENSE, ORIGIN.md |
+| [r5n15kem0d](r5n15kem0d/) | NOASSERTION | research | `algos/kem/round5/r5n15kem0d` | LICENSE, ORIGIN.md |
+| [r5n15pke0d](r5n15pke0d/) | NOASSERTION | research | `algos/pke/round5/r5n15pke0d` | LICENSE, ORIGIN.md |
+| [r5nd0kem2iot](r5nd0kem2iot/) | NOASSERTION | research | `algos/kem/round5/r5nd0kem2iot` | LICENSE, ORIGIN.md |
+| [r5nd1kem4longkey](r5nd1kem4longkey/) | NOASSERTION | research | `algos/kem/round5/r5nd1kem4longkey` | LICENSE, ORIGIN.md |
+| [r5nd1kem5d](r5nd1kem5d/) | NOASSERTION | research | `algos/kem/round5/r5nd1kem5d` | LICENSE, ORIGIN.md |
+| [r5nd1pke5d](r5nd1pke5d/) | NOASSERTION | research | `algos/pke/round5/r5nd1pke5d` | LICENSE, ORIGIN.md |
+| [r5nd3kem5d](r5nd3kem5d/) | NOASSERTION | research | `algos/kem/round5/r5nd3kem5d` | LICENSE, ORIGIN.md |
+| [r5nd3pke0d](r5nd3pke0d/) | NOASSERTION | research | `algos/pke/round5/r5nd3pke0d` | LICENSE, ORIGIN.md |
+| [r5nd3pke5d](r5nd3pke5d/) | NOASSERTION | research | `algos/pke/round5/r5nd3pke5d` | LICENSE, ORIGIN.md |
+| [r5nd5kem5d](r5nd5kem5d/) | NOASSERTION | research | `algos/kem/round5/r5nd5kem5d` | LICENSE, ORIGIN.md |
+| [r5nd5pke0d](r5nd5pke0d/) | NOASSERTION | research | `algos/pke/round5/r5nd5pke0d` | LICENSE, ORIGIN.md |
+| [r5nd5pke5d](r5nd5pke5d/) | NOASSERTION | research | `algos/pke/round5/r5nd5pke5d` | LICENSE, ORIGIN.md |
 | [rabbit](rabbit/) | MIT OR Apache-2.0 | standard | `algos/stream/rabbit/rabbit` | SOURCE.md |
-| [raccoon](raccoon/) | MIT | unverified | `algos/sign/raccoon/raccoon` | LICENSE, ORIGIN.md |
-| [raccoon-128-16-r1](raccoon-128-16-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-128-16-r1` | LICENSE, ORIGIN.md |
-| [raccoon-128-2-r1](raccoon-128-2-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-128-2-r1` | LICENSE, ORIGIN.md |
-| [raccoon-128-32-r1](raccoon-128-32-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-128-32-r1` | LICENSE, ORIGIN.md |
-| [raccoon-128-4-r1](raccoon-128-4-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-128-4-r1` | LICENSE, ORIGIN.md |
-| [raccoon-128-8-r1](raccoon-128-8-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-128-8-r1` | LICENSE, ORIGIN.md |
-| [raccoon-192-1-r1](raccoon-192-1-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-192-1-r1` | LICENSE, ORIGIN.md |
-| [raccoon-192-16-r1](raccoon-192-16-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-192-16-r1` | LICENSE, ORIGIN.md |
-| [raccoon-192-2-r1](raccoon-192-2-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-192-2-r1` | LICENSE, ORIGIN.md |
-| [raccoon-192-32-r1](raccoon-192-32-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-192-32-r1` | LICENSE, ORIGIN.md |
-| [raccoon-192-4-r1](raccoon-192-4-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-192-4-r1` | LICENSE, ORIGIN.md |
-| [raccoon-192-8-r1](raccoon-192-8-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-192-8-r1` | LICENSE, ORIGIN.md |
-| [raccoon-256-1-r1](raccoon-256-1-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-256-1-r1` | LICENSE, ORIGIN.md |
-| [raccoon-256-16-r1](raccoon-256-16-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-256-16-r1` | LICENSE, ORIGIN.md |
-| [raccoon-256-2-r1](raccoon-256-2-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-256-2-r1` | LICENSE, ORIGIN.md |
-| [raccoon-256-32-r1](raccoon-256-32-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-256-32-r1` | LICENSE, ORIGIN.md |
-| [raccoon-256-4-r1](raccoon-256-4-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-256-4-r1` | LICENSE, ORIGIN.md |
-| [raccoon-256-8-r1](raccoon-256-8-r1/) | MIT | unverified | `algos/sign/raccoon-r1/raccoon-256-8-r1` | LICENSE, ORIGIN.md |
-| [racoss-r1](racoss-r1/) | NOASSERTION | unverified | `algos/sign/racoss-r1/racoss-r1` | LICENSE, ORIGIN.md |
-| [radiogatun32](radiogatun32/) | LicenseRef-Public-Domain | unverified | `algos/xof/radiogatun/radiogatun32` | LICENSE, ORIGIN.md |
+| [raccoon](raccoon/) | MIT | research | `algos/sign/raccoon/raccoon` | LICENSE, ORIGIN.md |
+| [raccoon-128-16-r1](raccoon-128-16-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-128-16-r1` | LICENSE, ORIGIN.md |
+| [raccoon-128-2-r1](raccoon-128-2-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-128-2-r1` | LICENSE, ORIGIN.md |
+| [raccoon-128-32-r1](raccoon-128-32-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-128-32-r1` | LICENSE, ORIGIN.md |
+| [raccoon-128-4-r1](raccoon-128-4-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-128-4-r1` | LICENSE, ORIGIN.md |
+| [raccoon-128-8-r1](raccoon-128-8-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-128-8-r1` | LICENSE, ORIGIN.md |
+| [raccoon-192-1-r1](raccoon-192-1-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-192-1-r1` | LICENSE, ORIGIN.md |
+| [raccoon-192-16-r1](raccoon-192-16-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-192-16-r1` | LICENSE, ORIGIN.md |
+| [raccoon-192-2-r1](raccoon-192-2-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-192-2-r1` | LICENSE, ORIGIN.md |
+| [raccoon-192-32-r1](raccoon-192-32-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-192-32-r1` | LICENSE, ORIGIN.md |
+| [raccoon-192-4-r1](raccoon-192-4-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-192-4-r1` | LICENSE, ORIGIN.md |
+| [raccoon-192-8-r1](raccoon-192-8-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-192-8-r1` | LICENSE, ORIGIN.md |
+| [raccoon-256-1-r1](raccoon-256-1-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-256-1-r1` | LICENSE, ORIGIN.md |
+| [raccoon-256-16-r1](raccoon-256-16-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-256-16-r1` | LICENSE, ORIGIN.md |
+| [raccoon-256-2-r1](raccoon-256-2-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-256-2-r1` | LICENSE, ORIGIN.md |
+| [raccoon-256-32-r1](raccoon-256-32-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-256-32-r1` | LICENSE, ORIGIN.md |
+| [raccoon-256-4-r1](raccoon-256-4-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-256-4-r1` | LICENSE, ORIGIN.md |
+| [raccoon-256-8-r1](raccoon-256-8-r1/) | MIT | research | `algos/sign/raccoon-r1/raccoon-256-8-r1` | LICENSE, ORIGIN.md |
+| [racoss-r1](racoss-r1/) | NOASSERTION | broken | `algos/sign/racoss-r1/racoss-r1` | LICENSE, ORIGIN.md |
+| [radiogatun32](radiogatun32/) | LicenseRef-Public-Domain | research | `algos/xof/radiogatun/radiogatun32` | LICENSE, ORIGIN.md |
 | [rainbow1a](rainbow1a/) | NOASSERTION | broken | `algos/sign/rainbow/rainbow1a` | LICENSE, ORIGIN.md |
-| [rainbow1aclassic363232](rainbow1aclassic363232/) | CC0-1.0 | unverified | `algos/sign/rainbow/rainbow1aclassic363232` | LICENSE, ORIGIN.md |
-| [rainbow1acompres363232](rainbow1acompres363232/) | CC0-1.0 | unverified | `algos/sign/rainbow/rainbow1acompres363232` | LICENSE, ORIGIN.md |
-| [rainbow1acyclicc363232](rainbow1acyclicc363232/) | CC0-1.0 | unverified | `algos/sign/rainbow/rainbow1acyclicc363232` | LICENSE, ORIGIN.md |
+| [rainbow1aclassic363232](rainbow1aclassic363232/) | CC0-1.0 | broken | `algos/sign/rainbow/rainbow1aclassic363232` | LICENSE, ORIGIN.md |
+| [rainbow1acompres363232](rainbow1acompres363232/) | CC0-1.0 | broken | `algos/sign/rainbow/rainbow1acompres363232` | LICENSE, ORIGIN.md |
+| [rainbow1acyclicc363232](rainbow1acyclicc363232/) | CC0-1.0 | broken | `algos/sign/rainbow/rainbow1acyclicc363232` | LICENSE, ORIGIN.md |
 | [rainbow1b](rainbow1b/) | NOASSERTION | broken | `algos/sign/rainbow/rainbow1b` | LICENSE, ORIGIN.md |
 | [rainbow1c](rainbow1c/) | NOASSERTION | broken | `algos/sign/rainbow/rainbow1c` | LICENSE, ORIGIN.md |
 | [rainbow3b](rainbow3b/) | NOASSERTION | broken | `algos/sign/rainbow/rainbow3b` | LICENSE, ORIGIN.md |
 | [rainbow3c](rainbow3c/) | NOASSERTION | broken | `algos/sign/rainbow/rainbow3c` | LICENSE, ORIGIN.md |
-| [rainbow3cclassic683248](rainbow3cclassic683248/) | CC0-1.0 | unverified | `algos/sign/rainbow/rainbow3cclassic683248` | LICENSE, ORIGIN.md |
-| [rainbow3ccompres683248](rainbow3ccompres683248/) | CC0-1.0 | unverified | `algos/sign/rainbow/rainbow3ccompres683248` | LICENSE, ORIGIN.md |
-| [rainbow3ccyclicc683248](rainbow3ccyclicc683248/) | CC0-1.0 | unverified | `algos/sign/rainbow/rainbow3ccyclicc683248` | LICENSE, ORIGIN.md |
+| [rainbow3cclassic683248](rainbow3cclassic683248/) | CC0-1.0 | broken | `algos/sign/rainbow/rainbow3cclassic683248` | LICENSE, ORIGIN.md |
+| [rainbow3ccompres683248](rainbow3ccompres683248/) | CC0-1.0 | broken | `algos/sign/rainbow/rainbow3ccompres683248` | LICENSE, ORIGIN.md |
+| [rainbow3ccyclicc683248](rainbow3ccyclicc683248/) | CC0-1.0 | broken | `algos/sign/rainbow/rainbow3ccyclicc683248` | LICENSE, ORIGIN.md |
 | [rainbow4a](rainbow4a/) | NOASSERTION | broken | `algos/sign/rainbow/rainbow4a` | LICENSE, ORIGIN.md |
 | [rainbow5640](rainbow5640/) | NOASSERTION | broken | `algos/sign/rainbow/rainbow5640` | LICENSE, ORIGIN.md |
 | [rainbow5c](rainbow5c/) | NOASSERTION | broken | `algos/sign/rainbow/rainbow5c` | LICENSE, ORIGIN.md |
-| [rainbow5cclassic963664](rainbow5cclassic963664/) | CC0-1.0 | unverified | `algos/sign/rainbow/rainbow5cclassic963664` | LICENSE, ORIGIN.md |
-| [rainbow5ccompres963664](rainbow5ccompres963664/) | CC0-1.0 | unverified | `algos/sign/rainbow/rainbow5ccompres963664` | LICENSE, ORIGIN.md |
-| [rainbow5ccyclicc963664](rainbow5ccyclicc963664/) | CC0-1.0 | unverified | `algos/sign/rainbow/rainbow5ccyclicc963664` | LICENSE, ORIGIN.md |
+| [rainbow5cclassic963664](rainbow5cclassic963664/) | CC0-1.0 | broken | `algos/sign/rainbow/rainbow5cclassic963664` | LICENSE, ORIGIN.md |
+| [rainbow5ccompres963664](rainbow5ccompres963664/) | CC0-1.0 | broken | `algos/sign/rainbow/rainbow5ccompres963664` | LICENSE, ORIGIN.md |
+| [rainbow5ccyclicc963664](rainbow5ccyclicc963664/) | CC0-1.0 | broken | `algos/sign/rainbow/rainbow5ccyclicc963664` | LICENSE, ORIGIN.md |
 | [rainbow6440](rainbow6440/) | NOASSERTION | broken | `algos/sign/rainbow/rainbow6440` | LICENSE, ORIGIN.md |
 | [rainbow6a](rainbow6a/) | NOASSERTION | broken | `algos/sign/rainbow/rainbow6a` | LICENSE, ORIGIN.md |
-| [rainbow6b](rainbow6b/) | NOASSERTION | unverified | `algos/sign/rainbow/rainbow6b` | LICENSE, ORIGIN.md |
+| [rainbow6b](rainbow6b/) | NOASSERTION | broken | `algos/sign/rainbow/rainbow6b` | LICENSE, ORIGIN.md |
 | [rainbowbinary16242020](rainbowbinary16242020/) | NOASSERTION | broken | `algos/sign/rainbow/rainbowbinary16242020` | LICENSE, ORIGIN.md |
 | [rainbowbinary256181212](rainbowbinary256181212/) | NOASSERTION | broken | `algos/sign/rainbow/rainbowbinary256181212` | LICENSE, ORIGIN.md |
-| [ramstakers216091](ramstakers216091/) | NOASSERTION | unverified | `algos/kem/ramstakers216091/ramstakers216091` | LICENSE, ORIGIN.md |
-| [ramstakers756839](ramstakers756839/) | NOASSERTION | unverified | `algos/kem/ramstakers756839/ramstakers756839` | LICENSE, ORIGIN.md |
-| [rapidhash](rapidhash/) | MIT OR Apache-2.0 | unverified | `algos/checksum/rapidhash/rapidhash` | SOURCE.md |
-| [raviyoyla](raviyoyla/) | NOASSERTION | unverified | `algos/aead/raviyoyla/raviyoyla` | LICENSE, ORIGIN.md |
+| [ramstakers216091](ramstakers216091/) | NOASSERTION | research | `algos/kem/ramstakers216091/ramstakers216091` | LICENSE, ORIGIN.md |
+| [ramstakers756839](ramstakers756839/) | NOASSERTION | research | `algos/kem/ramstakers756839/ramstakers756839` | LICENSE, ORIGIN.md |
+| [rapidhash](rapidhash/) | MIT OR Apache-2.0 | candidate | `algos/checksum/rapidhash/rapidhash` | SOURCE.md |
+| [raviyoyla](raviyoyla/) | NOASSERTION | research | `algos/aead/raviyoyla/raviyoyla` | LICENSE, ORIGIN.md |
 | [rc2](rc2/) | MIT OR Apache-2.0 | broken | `algos/block/rc/rc2` | SOURCE.md |
 | [rc4](rc4/) | MIT OR Apache-2.0 | broken | `algos/stream/rc4/rc4` | SOURCE.md |
 | [rc5](rc5/) | MIT OR Apache-2.0 | legacy | `algos/block/rc/rc5` | SOURCE.md |
 | [rc6](rc6/) | NOASSERTION | research | `algos/block/rc/rc6` | LICENSE, ORIGIN.md |
-| [red-pike](red-pike/) | MIT | unverified | `algos/block/redpike/red-pike` | LICENSE, ORIGIN.md |
+| [red-pike](red-pike/) | MIT | research | `algos/block/redpike/red-pike` | LICENSE, ORIGIN.md |
 | [redgemss128](redgemss128/) | NOASSERTION AND LGPL-2.1-or-later AND CC0-1.0 | broken | `algos/sign/redgemss128/redgemss128` | LICENSE, ORIGIN.md |
-| [redgemss128v2](redgemss128v2/) | NOASSERTION | unverified | `algos/sign/redgemss128/redgemss128v2` | LICENSE, ORIGIN.md |
+| [redgemss128v2](redgemss128v2/) | NOASSERTION | broken | `algos/sign/redgemss128/redgemss128v2` | LICENSE, ORIGIN.md |
 | [redgemss192](redgemss192/) | NOASSERTION AND LGPL-2.1-or-later AND CC0-1.0 | broken | `algos/sign/redgemss192/redgemss192` | LICENSE, ORIGIN.md |
-| [redgemss192v2](redgemss192v2/) | NOASSERTION | unverified | `algos/sign/redgemss192/redgemss192v2` | LICENSE, ORIGIN.md |
+| [redgemss192v2](redgemss192v2/) | NOASSERTION | broken | `algos/sign/redgemss192/redgemss192v2` | LICENSE, ORIGIN.md |
 | [redgemss256](redgemss256/) | NOASSERTION AND LGPL-2.1-or-later AND CC0-1.0 | broken | `algos/sign/redgemss256/redgemss256` | LICENSE, ORIGIN.md |
-| [redgemss256v2](redgemss256v2/) | NOASSERTION | unverified | `algos/sign/redgemss256/redgemss256v2` | LICENSE, ORIGIN.md |
-| [remusm1v1](remusm1v1/) | NOASSERTION | unverified | `algos/aead/remusm1/remusm1v1` | LICENSE, ORIGIN.md |
-| [remusm2v1](remusm2v1/) | NOASSERTION | unverified | `algos/aead/remusm2/remusm2v1` | LICENSE, ORIGIN.md |
-| [remusn1v1](remusn1v1/) | NOASSERTION | unverified | `algos/aead/remusn1/remusn1v1` | LICENSE, ORIGIN.md |
-| [remusn2v1](remusn2v1/) | NOASSERTION | unverified | `algos/aead/remusn2/remusn2v1` | LICENSE, ORIGIN.md |
-| [remusn3v1](remusn3v1/) | NOASSERTION | unverified | `algos/aead/remusn3/remusn3v1` | LICENSE, ORIGIN.md |
-| [rfsb509](rfsb509/) | NOASSERTION | unverified | `algos/hash/rfsb509/rfsb509` | LICENSE, ORIGIN.md |
-| [rig-phc](rig-phc/) | MIT | unverified | `algos/pwhash/rig/rig-phc` | LICENSE, ORIGIN.md |
-| [rig-v1-0-phc](rig-v1-0-phc/) | NOASSERTION | unverified | `algos/pwhash/rig/rig-v1-0-phc` | LICENSE, ORIGIN.md |
-| [rijndael-192-block](rijndael-192-block/) | LGPL-2.1-or-later | unverified | `algos/block/rijndael/rijndael-192-block` | LICENSE, ORIGIN.md |
-| [rijndael-256-block](rijndael-256-block/) | LGPL-2.1-or-later | unverified | `algos/block/rijndael/rijndael-256-block` | LICENSE, ORIGIN.md |
+| [redgemss256v2](redgemss256v2/) | NOASSERTION | broken | `algos/sign/redgemss256/redgemss256v2` | LICENSE, ORIGIN.md |
+| [remusm1v1](remusm1v1/) | NOASSERTION | research | `algos/aead/remusm1/remusm1v1` | LICENSE, ORIGIN.md |
+| [remusm2v1](remusm2v1/) | NOASSERTION | research | `algos/aead/remusm2/remusm2v1` | LICENSE, ORIGIN.md |
+| [remusn1v1](remusn1v1/) | NOASSERTION | research | `algos/aead/remusn1/remusn1v1` | LICENSE, ORIGIN.md |
+| [remusn2v1](remusn2v1/) | NOASSERTION | research | `algos/aead/remusn2/remusn2v1` | LICENSE, ORIGIN.md |
+| [remusn3v1](remusn3v1/) | NOASSERTION | research | `algos/aead/remusn3/remusn3v1` | LICENSE, ORIGIN.md |
+| [rfsb509](rfsb509/) | NOASSERTION | research | `algos/hash/rfsb509/rfsb509` | LICENSE, ORIGIN.md |
+| [rig-phc](rig-phc/) | MIT | research | `algos/pwhash/rig/rig-phc` | LICENSE, ORIGIN.md |
+| [rig-v1-0-phc](rig-v1-0-phc/) | NOASSERTION | research | `algos/pwhash/rig/rig-v1-0-phc` | LICENSE, ORIGIN.md |
+| [rijndael-192-block](rijndael-192-block/) | LGPL-2.1-or-later | research | `algos/block/rijndael/rijndael-192-block` | LICENSE, ORIGIN.md |
+| [rijndael-256-block](rijndael-256-block/) | LGPL-2.1-or-later | research | `algos/block/rijndael/rijndael-256-block` | LICENSE, ORIGIN.md |
 | [ripemd128](ripemd128/) | MIT OR Apache-2.0 | legacy | `algos/hash/ripemd/ripemd128` | SOURCE.md |
 | [ripemd160](ripemd160/) | MIT OR Apache-2.0 | legacy | `algos/hash/ripemd/ripemd160` | SOURCE.md |
 | [ripemd256](ripemd256/) | MIT OR Apache-2.0 | legacy | `algos/hash/ripemd/ripemd256` | SOURCE.md |
 | [ripemd320](ripemd320/) | MIT OR Apache-2.0 | legacy | `algos/hash/ripemd/ripemd320` | SOURCE.md |
-| [riverkeyakv1](riverkeyakv1/) | NOASSERTION | unverified | `algos/aead/riverkeyakv1/riverkeyakv1` | LICENSE, ORIGIN.md |
-| [rlce-kem-128a-r1](rlce-kem-128a-r1/) | NOASSERTION | unverified | `algos/kem/rlce-r1/rlce-kem-128a-r1` | LICENSE, ORIGIN.md |
-| [rlce-kem-128b-r1](rlce-kem-128b-r1/) | NOASSERTION | unverified | `algos/kem/rlce-r1/rlce-kem-128b-r1` | LICENSE, ORIGIN.md |
-| [rlce-kem-192a-r1](rlce-kem-192a-r1/) | NOASSERTION | unverified | `algos/kem/rlce-r1/rlce-kem-192a-r1` | LICENSE, ORIGIN.md |
-| [rlce-kem-192b-r1](rlce-kem-192b-r1/) | NOASSERTION | unverified | `algos/kem/rlce-r1/rlce-kem-192b-r1` | LICENSE, ORIGIN.md |
-| [rlce-kem-256a-r1](rlce-kem-256a-r1/) | NOASSERTION | unverified | `algos/kem/rlce-r1/rlce-kem-256a-r1` | LICENSE, ORIGIN.md |
-| [rlce-kem-256b-r1](rlce-kem-256b-r1/) | NOASSERTION | unverified | `algos/kem/rlce-r1/rlce-kem-256b-r1` | LICENSE, ORIGIN.md |
-| [rollo-i-128](rollo-i-128/) | NOASSERTION | unverified | `algos/kem/rollo/rollo-i-128` | LICENSE, ORIGIN.md |
-| [rollo-i-192](rollo-i-192/) | NOASSERTION | unverified | `algos/kem/rollo/rollo-i-192` | LICENSE, ORIGIN.md |
-| [rollo-i-256](rollo-i-256/) | NOASSERTION | unverified | `algos/kem/rollo/rollo-i-256` | LICENSE, ORIGIN.md |
-| [rollo-ii-128](rollo-ii-128/) | NOASSERTION | unverified | `algos/kem/rollo/rollo-ii-128` | LICENSE, ORIGIN.md |
-| [rollo-ii-192](rollo-ii-192/) | NOASSERTION | unverified | `algos/kem/rollo/rollo-ii-192` | LICENSE, ORIGIN.md |
-| [rollo-ii-256](rollo-ii-256/) | NOASSERTION | unverified | `algos/kem/rollo/rollo-ii-256` | LICENSE, ORIGIN.md |
-| [rollo-iii-128](rollo-iii-128/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/rollo/rollo-iii-128` | LICENSE, ORIGIN.md |
-| [rollo-iii-192](rollo-iii-192/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/rollo/rollo-iii-192` | LICENSE, ORIGIN.md |
-| [rollo-iii-256](rollo-iii-256/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/rollo/rollo-iii-256` | LICENSE, ORIGIN.md |
+| [riverkeyakv1](riverkeyakv1/) | NOASSERTION | research | `algos/aead/riverkeyakv1/riverkeyakv1` | LICENSE, ORIGIN.md |
+| [rlce-kem-128a-r1](rlce-kem-128a-r1/) | NOASSERTION | research | `algos/kem/rlce-r1/rlce-kem-128a-r1` | LICENSE, ORIGIN.md |
+| [rlce-kem-128b-r1](rlce-kem-128b-r1/) | NOASSERTION | research | `algos/kem/rlce-r1/rlce-kem-128b-r1` | LICENSE, ORIGIN.md |
+| [rlce-kem-192a-r1](rlce-kem-192a-r1/) | NOASSERTION | research | `algos/kem/rlce-r1/rlce-kem-192a-r1` | LICENSE, ORIGIN.md |
+| [rlce-kem-192b-r1](rlce-kem-192b-r1/) | NOASSERTION | research | `algos/kem/rlce-r1/rlce-kem-192b-r1` | LICENSE, ORIGIN.md |
+| [rlce-kem-256a-r1](rlce-kem-256a-r1/) | NOASSERTION | research | `algos/kem/rlce-r1/rlce-kem-256a-r1` | LICENSE, ORIGIN.md |
+| [rlce-kem-256b-r1](rlce-kem-256b-r1/) | NOASSERTION | research | `algos/kem/rlce-r1/rlce-kem-256b-r1` | LICENSE, ORIGIN.md |
+| [rollo-i-128](rollo-i-128/) | NOASSERTION | research | `algos/kem/rollo/rollo-i-128` | LICENSE, ORIGIN.md |
+| [rollo-i-192](rollo-i-192/) | NOASSERTION | research | `algos/kem/rollo/rollo-i-192` | LICENSE, ORIGIN.md |
+| [rollo-i-256](rollo-i-256/) | NOASSERTION | research | `algos/kem/rollo/rollo-i-256` | LICENSE, ORIGIN.md |
+| [rollo-ii-128](rollo-ii-128/) | NOASSERTION | research | `algos/kem/rollo/rollo-ii-128` | LICENSE, ORIGIN.md |
+| [rollo-ii-192](rollo-ii-192/) | NOASSERTION | research | `algos/kem/rollo/rollo-ii-192` | LICENSE, ORIGIN.md |
+| [rollo-ii-256](rollo-ii-256/) | NOASSERTION | research | `algos/kem/rollo/rollo-ii-256` | LICENSE, ORIGIN.md |
+| [rollo-iii-128](rollo-iii-128/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/rollo/rollo-iii-128` | LICENSE, ORIGIN.md |
+| [rollo-iii-192](rollo-iii-192/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/rollo/rollo-iii-192` | LICENSE, ORIGIN.md |
+| [rollo-iii-256](rollo-iii-256/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/rollo/rollo-iii-256` | LICENSE, ORIGIN.md |
 | [romulus](romulus/) | MIT | research | `algos/aead/romulus/romulus` | LICENSE |
 | [romulus-hash](romulus-hash/) | MIT | research | `algos/hash/romulus/romulus-hash` | LICENSE |
-| [romulus-m1](romulus-m1/) | MIT | unverified | `algos/aead/romulus/romulus-m1` | LICENSE, ORIGIN.md |
-| [romulus-m2](romulus-m2/) | MIT | unverified | `algos/aead/romulus/romulus-m2` | LICENSE, ORIGIN.md |
-| [romulus-m3](romulus-m3/) | MIT | unverified | `algos/aead/romulus/romulus-m3` | LICENSE, ORIGIN.md |
-| [romulus-n2](romulus-n2/) | MIT | unverified | `algos/aead/romulus/romulus-n2` | LICENSE, ORIGIN.md |
-| [romulus-n3](romulus-n3/) | MIT | unverified | `algos/aead/romulus/romulus-n3` | LICENSE, ORIGIN.md |
-| [romulush](romulush/) | NOASSERTION | unverified | `algos/hash/romulush/romulush` | LICENSE, ORIGIN.md |
-| [romulusm](romulusm/) | NOASSERTION | unverified | `algos/aead/romulusm/romulusm` | LICENSE, ORIGIN.md |
-| [romulusm1plusv13](romulusm1plusv13/) | NOASSERTION | unverified | `algos/aead/romulus/romulusm1plusv13` | LICENSE, ORIGIN.md |
-| [romulusm1v12](romulusm1v12/) | NOASSERTION | unverified | `algos/aead/romulus/romulusm1v12` | LICENSE, ORIGIN.md |
-| [romulusm2v1](romulusm2v1/) | NOASSERTION | unverified | `algos/aead/romulus/romulusm2v1` | LICENSE, ORIGIN.md |
-| [romulusm2v12](romulusm2v12/) | NOASSERTION | unverified | `algos/aead/romulus/romulusm2v12` | LICENSE, ORIGIN.md |
-| [romulusm3v1](romulusm3v1/) | NOASSERTION | unverified | `algos/aead/romulus/romulusm3v1` | LICENSE, ORIGIN.md |
-| [romulusm3v12](romulusm3v12/) | NOASSERTION | unverified | `algos/aead/romulus/romulusm3v12` | LICENSE, ORIGIN.md |
-| [romulusn](romulusn/) | NOASSERTION | unverified | `algos/aead/romulusn/romulusn` | LICENSE, ORIGIN.md |
-| [romulusn1plusv13](romulusn1plusv13/) | NOASSERTION | unverified | `algos/aead/romulus/romulusn1plusv13` | LICENSE, ORIGIN.md |
-| [romulusn1v12](romulusn1v12/) | NOASSERTION | unverified | `algos/aead/romulus/romulusn1v12` | LICENSE, ORIGIN.md |
-| [romulusn2v1](romulusn2v1/) | NOASSERTION | unverified | `algos/aead/romulus/romulusn2v1` | LICENSE, ORIGIN.md |
-| [romulusn2v12](romulusn2v12/) | NOASSERTION | unverified | `algos/aead/romulus/romulusn2v12` | LICENSE, ORIGIN.md |
-| [romulusn3v1](romulusn3v1/) | NOASSERTION | unverified | `algos/aead/romulus/romulusn3v1` | LICENSE, ORIGIN.md |
-| [romulusn3v12](romulusn3v12/) | NOASSERTION | unverified | `algos/aead/romulus/romulusn3v12` | LICENSE, ORIGIN.md |
-| [romulust](romulust/) | NOASSERTION | unverified | `algos/aead/romulust/romulust` | LICENSE, ORIGIN.md |
+| [romulus-m1](romulus-m1/) | MIT | research | `algos/aead/romulus/romulus-m1` | LICENSE, ORIGIN.md |
+| [romulus-m2](romulus-m2/) | MIT | research | `algos/aead/romulus/romulus-m2` | LICENSE, ORIGIN.md |
+| [romulus-m3](romulus-m3/) | MIT | research | `algos/aead/romulus/romulus-m3` | LICENSE, ORIGIN.md |
+| [romulus-n2](romulus-n2/) | MIT | research | `algos/aead/romulus/romulus-n2` | LICENSE, ORIGIN.md |
+| [romulus-n3](romulus-n3/) | MIT | research | `algos/aead/romulus/romulus-n3` | LICENSE, ORIGIN.md |
+| [romulush](romulush/) | NOASSERTION | research | `algos/hash/romulush/romulush` | LICENSE, ORIGIN.md |
+| [romulusm](romulusm/) | NOASSERTION | research | `algos/aead/romulusm/romulusm` | LICENSE, ORIGIN.md |
+| [romulusm1plusv13](romulusm1plusv13/) | NOASSERTION | research | `algos/aead/romulus/romulusm1plusv13` | LICENSE, ORIGIN.md |
+| [romulusm1v12](romulusm1v12/) | NOASSERTION | research | `algos/aead/romulus/romulusm1v12` | LICENSE, ORIGIN.md |
+| [romulusm2v1](romulusm2v1/) | NOASSERTION | research | `algos/aead/romulus/romulusm2v1` | LICENSE, ORIGIN.md |
+| [romulusm2v12](romulusm2v12/) | NOASSERTION | research | `algos/aead/romulus/romulusm2v12` | LICENSE, ORIGIN.md |
+| [romulusm3v1](romulusm3v1/) | NOASSERTION | research | `algos/aead/romulus/romulusm3v1` | LICENSE, ORIGIN.md |
+| [romulusm3v12](romulusm3v12/) | NOASSERTION | research | `algos/aead/romulus/romulusm3v12` | LICENSE, ORIGIN.md |
+| [romulusn](romulusn/) | NOASSERTION | research | `algos/aead/romulusn/romulusn` | LICENSE, ORIGIN.md |
+| [romulusn1plusv13](romulusn1plusv13/) | NOASSERTION | research | `algos/aead/romulus/romulusn1plusv13` | LICENSE, ORIGIN.md |
+| [romulusn1v12](romulusn1v12/) | NOASSERTION | research | `algos/aead/romulus/romulusn1v12` | LICENSE, ORIGIN.md |
+| [romulusn2v1](romulusn2v1/) | NOASSERTION | research | `algos/aead/romulus/romulusn2v1` | LICENSE, ORIGIN.md |
+| [romulusn2v12](romulusn2v12/) | NOASSERTION | research | `algos/aead/romulus/romulusn2v12` | LICENSE, ORIGIN.md |
+| [romulusn3v1](romulusn3v1/) | NOASSERTION | research | `algos/aead/romulus/romulusn3v1` | LICENSE, ORIGIN.md |
+| [romulusn3v12](romulusn3v12/) | NOASSERTION | research | `algos/aead/romulus/romulusn3v12` | LICENSE, ORIGIN.md |
+| [romulust](romulust/) | NOASSERTION | research | `algos/aead/romulust/romulust` | LICENSE, ORIGIN.md |
 | [ronald1024](ronald1024/) | NOASSERTION AND OpenSSL | broken | `algos/sign/ronald/ronald1024` | LICENSE, ORIGIN.md |
 | [ronald1536](ronald1536/) | NOASSERTION AND OpenSSL | broken | `algos/sign/ronald/ronald1536` | LICENSE, ORIGIN.md |
 | [ronald2048](ronald2048/) | NOASSERTION AND OpenSSL | legacy | `algos/sign/ronald/ronald2048` | LICENSE, ORIGIN.md |
@@ -2534,19 +2534,19 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [ronald4096](ronald4096/) | NOASSERTION AND OpenSSL | legacy | `algos/sign/ronald/ronald4096` | LICENSE, ORIGIN.md |
 | [ronald512](ronald512/) | NOASSERTION AND OpenSSL | broken | `algos/sign/ronald/ronald512` | LICENSE, ORIGIN.md |
 | [ronald768](ronald768/) | NOASSERTION AND OpenSSL | broken | `algos/sign/ronald/ronald768` | LICENSE, ORIGIN.md |
-| [round3jh256](round3jh256/) | NOASSERTION | unverified | `algos/hash/round3jh256/round3jh256` | LICENSE, ORIGIN.md |
-| [round3jh512](round3jh512/) | NOASSERTION | unverified | `algos/hash/round3jh512/round3jh512` | LICENSE, ORIGIN.md |
-| [round5-r5n1-1kem-0d](round5-r5n1-1kem-0d/) | NOASSERTION | unverified | `algos/kem/round5/round5-r5n1-1kem-0d` | LICENSE, ORIGIN.md |
-| [round5-r5nd-1kem-0d](round5-r5nd-1kem-0d/) | NOASSERTION | unverified | `algos/kem/round5/round5-r5nd-1kem-0d` | LICENSE, ORIGIN.md |
-| [round5-r5nd-1pke-0d](round5-r5nd-1pke-0d/) | NOASSERTION | unverified | `algos/pke/round5/round5-r5nd-1pke-0d` | LICENSE, ORIGIN.md |
-| [round5-r5nd-3kem-0d](round5-r5nd-3kem-0d/) | NOASSERTION | unverified | `algos/kem/round5/round5-r5nd-3kem-0d` | LICENSE, ORIGIN.md |
-| [round5-r5nd-5kem-0d](round5-r5nd-5kem-0d/) | NOASSERTION | unverified | `algos/kem/round5/round5-r5nd-5kem-0d` | LICENSE, ORIGIN.md |
-| [rqc-128](rqc-128/) | NOASSERTION | unverified | `algos/kem/rqc/rqc-128` | LICENSE, ORIGIN.md |
-| [rqc-128-r2-2019](rqc-128-r2-2019/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/rqc-r2/rqc-128-r2-2019` | LICENSE, ORIGIN.md |
-| [rqc-192](rqc-192/) | NOASSERTION | unverified | `algos/kem/rqc/rqc-192` | LICENSE, ORIGIN.md |
-| [rqc-192-r2-2019](rqc-192-r2-2019/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/rqc-r2/rqc-192-r2-2019` | LICENSE, ORIGIN.md |
-| [rqc-256](rqc-256/) | NOASSERTION | unverified | `algos/kem/rqc/rqc-256` | LICENSE, ORIGIN.md |
-| [rqc-256-r2-2019](rqc-256-r2-2019/) | NOASSERTION AND LGPL-2.1-or-later | unverified | `algos/kem/rqc-r2/rqc-256-r2-2019` | LICENSE, ORIGIN.md |
+| [round3jh256](round3jh256/) | NOASSERTION | research | `algos/hash/round3jh256/round3jh256` | LICENSE, ORIGIN.md |
+| [round3jh512](round3jh512/) | NOASSERTION | research | `algos/hash/round3jh512/round3jh512` | LICENSE, ORIGIN.md |
+| [round5-r5n1-1kem-0d](round5-r5n1-1kem-0d/) | NOASSERTION | research | `algos/kem/round5/round5-r5n1-1kem-0d` | LICENSE, ORIGIN.md |
+| [round5-r5nd-1kem-0d](round5-r5nd-1kem-0d/) | NOASSERTION | research | `algos/kem/round5/round5-r5nd-1kem-0d` | LICENSE, ORIGIN.md |
+| [round5-r5nd-1pke-0d](round5-r5nd-1pke-0d/) | NOASSERTION | research | `algos/pke/round5/round5-r5nd-1pke-0d` | LICENSE, ORIGIN.md |
+| [round5-r5nd-3kem-0d](round5-r5nd-3kem-0d/) | NOASSERTION | research | `algos/kem/round5/round5-r5nd-3kem-0d` | LICENSE, ORIGIN.md |
+| [round5-r5nd-5kem-0d](round5-r5nd-5kem-0d/) | NOASSERTION | research | `algos/kem/round5/round5-r5nd-5kem-0d` | LICENSE, ORIGIN.md |
+| [rqc-128](rqc-128/) | NOASSERTION | research | `algos/kem/rqc/rqc-128` | LICENSE, ORIGIN.md |
+| [rqc-128-r2-2019](rqc-128-r2-2019/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/rqc-r2/rqc-128-r2-2019` | LICENSE, ORIGIN.md |
+| [rqc-192](rqc-192/) | NOASSERTION | research | `algos/kem/rqc/rqc-192` | LICENSE, ORIGIN.md |
+| [rqc-192-r2-2019](rqc-192-r2-2019/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/rqc-r2/rqc-192-r2-2019` | LICENSE, ORIGIN.md |
+| [rqc-256](rqc-256/) | NOASSERTION | research | `algos/kem/rqc/rqc-256` | LICENSE, ORIGIN.md |
+| [rqc-256-r2-2019](rqc-256-r2-2019/) | NOASSERTION AND LGPL-2.1-or-later | research | `algos/kem/rqc-r2/rqc-256-r2-2019` | LICENSE, ORIGIN.md |
 | [rsa-oaep-2048](rsa-oaep-2048/) | MIT OR Apache-2.0 | legacy | `algos/pke/rsa-oaep/rsa-oaep-2048` | SOURCE.md |
 | [rsa-oaep-3072](rsa-oaep-3072/) | MIT OR Apache-2.0 | legacy | `algos/pke/rsa-oaep/rsa-oaep-3072` | SOURCE.md |
 | [rsa-oaep-4096](rsa-oaep-4096/) | MIT OR Apache-2.0 | legacy | `algos/pke/rsa-oaep/rsa-oaep-4096` | SOURCE.md |
@@ -2560,127 +2560,127 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [rsassa-pkcs1v15-3072-sha256](rsassa-pkcs1v15-3072-sha256/) | MIT OR Apache-2.0 | legacy | `algos/sign/rsassa-pkcs1v15/rsassa-pkcs1v15-3072-sha256` | SOURCE.md |
 | [rsassa-pkcs1v15-4096-sha256](rsassa-pkcs1v15-4096-sha256/) | MIT OR Apache-2.0 | legacy | `algos/sign/rsassa-pkcs1v15/rsassa-pkcs1v15-4096-sha256` | SOURCE.md |
 | [rw-2048-sha256](rw-2048-sha256/) | BSL-1.0 | legacy | `algos/sign/rabin-williams/rw-2048-sha256` | LICENSE, ORIGIN.md |
-| [rwb0fuz1024](rwb0fuz1024/) | NOASSERTION | unverified | `algos/sign/rwb0fuz1024/rwb0fuz1024` | LICENSE, ORIGIN.md |
-| [ryde1f-r1](ryde1f-r1/) | NOASSERTION | unverified | `algos/sign/ryde-r1/ryde1f-r1` | LICENSE, ORIGIN.md |
-| [ryde1f-r2](ryde1f-r2/) | NOASSERTION | unverified | `algos/sign/ryde-r2/ryde1f-r2` | LICENSE, ORIGIN.md |
-| [ryde1s-r1](ryde1s-r1/) | NOASSERTION | unverified | `algos/sign/ryde-r1/ryde1s-r1` | LICENSE, ORIGIN.md |
-| [ryde1s-r2](ryde1s-r2/) | NOASSERTION | unverified | `algos/sign/ryde-r2/ryde1s-r2` | LICENSE, ORIGIN.md |
-| [ryde3f-r1](ryde3f-r1/) | NOASSERTION | unverified | `algos/sign/ryde-r1/ryde3f-r1` | LICENSE, ORIGIN.md |
-| [ryde3f-r2](ryde3f-r2/) | NOASSERTION | unverified | `algos/sign/ryde-r2/ryde3f-r2` | LICENSE, ORIGIN.md |
-| [ryde3s-r1](ryde3s-r1/) | NOASSERTION | unverified | `algos/sign/ryde-r1/ryde3s-r1` | LICENSE, ORIGIN.md |
-| [ryde3s-r2](ryde3s-r2/) | NOASSERTION | unverified | `algos/sign/ryde-r2/ryde3s-r2` | LICENSE, ORIGIN.md |
-| [ryde5f-r1](ryde5f-r1/) | NOASSERTION | unverified | `algos/sign/ryde-r1/ryde5f-r1` | LICENSE, ORIGIN.md |
-| [ryde5f-r2](ryde5f-r2/) | NOASSERTION | unverified | `algos/sign/ryde-r2/ryde5f-r2` | LICENSE, ORIGIN.md |
-| [ryde5s-r1](ryde5s-r1/) | NOASSERTION | unverified | `algos/sign/ryde-r1/ryde5s-r1` | LICENSE, ORIGIN.md |
-| [ryde5s-r2](ryde5s-r2/) | NOASSERTION | unverified | `algos/sign/ryde-r2/ryde5s-r2` | LICENSE, ORIGIN.md |
-| [saber-r1](saber-r1/) | NOASSERTION | unverified | `algos/kem/saber-r1/saber-r1` | LICENSE, ORIGIN.md |
-| [saber-r3](saber-r3/) | NOASSERTION | unverified | `algos/kem/saber-r3/saber-r3` | LICENSE, ORIGIN.md |
-| [saber2](saber2/) | NOASSERTION | unverified | `algos/kem/saber2/saber2` | LICENSE, ORIGIN.md |
-| [sablier](sablier/) | NOASSERTION | unverified | `algos/aead/sablier/sablier` | LICENSE, ORIGIN.md |
-| [saeaes](saeaes/) | NOASSERTION | unverified | `algos/aead/saeaes/saeaes` | LICENSE, ORIGIN.md |
-| [saeaes128a120t128v1](saeaes128a120t128v1/) | NOASSERTION | unverified | `algos/aead/saeaes128a120t128v1/saeaes128a120t128v1` | LICENSE, ORIGIN.md |
-| [saeaes128a120t64v1](saeaes128a120t64v1/) | NOASSERTION | unverified | `algos/aead/saeaes128a120t64v1/saeaes128a120t64v1` | LICENSE, ORIGIN.md |
-| [saeaes128a64t128v1](saeaes128a64t128v1/) | NOASSERTION | unverified | `algos/aead/saeaes128a64t128v1/saeaes128a64t128v1` | LICENSE, ORIGIN.md |
-| [saeaes128a64t64v1](saeaes128a64t64v1/) | NOASSERTION | unverified | `algos/aead/saeaes128a64t64/saeaes128a64t64v1` | LICENSE, ORIGIN.md |
-| [saeaes192a120t128v1](saeaes192a120t128v1/) | NOASSERTION | unverified | `algos/aead/saeaes192a120t128v1/saeaes192a120t128v1` | LICENSE, ORIGIN.md |
-| [saeaes192a64t128v1](saeaes192a64t128v1/) | NOASSERTION | unverified | `algos/aead/saeaes192a64t128v1/saeaes192a64t128v1` | LICENSE, ORIGIN.md |
-| [saeaes192a64t64v1](saeaes192a64t64v1/) | NOASSERTION | unverified | `algos/aead/saeaes192a64t64v1/saeaes192a64t64v1` | LICENSE, ORIGIN.md |
-| [saeaes256a120t128v1](saeaes256a120t128v1/) | NOASSERTION | unverified | `algos/aead/saeaes256a120t128v1/saeaes256a120t128v1` | LICENSE, ORIGIN.md |
-| [saeaes256a64t128v1](saeaes256a64t128v1/) | NOASSERTION | unverified | `algos/aead/saeaes256a64t128v1/saeaes256a64t128v1` | LICENSE, ORIGIN.md |
-| [saeaes256a64t64v1](saeaes256a64t64v1/) | NOASSERTION | unverified | `algos/aead/saeaes256a64t64v1/saeaes256a64t64v1` | LICENSE, ORIGIN.md |
-| [saefforkskinnyb128t192n56v1](saefforkskinnyb128t192n56v1/) | NOASSERTION | unverified | `algos/aead/forkae/saefforkskinnyb128t192n56v1` | LICENSE, ORIGIN.md |
-| [saefforkskinnyb128t256n120v1](saefforkskinnyb128t256n120v1/) | NOASSERTION | unverified | `algos/aead/forkae/saefforkskinnyb128t256n120v1` | LICENSE, ORIGIN.md |
-| [safer-k128](safer-k128/) | Unlicense | unverified | `algos/block/safer/safer-k128` | LICENSE, ORIGIN.md |
-| [safer-k64](safer-k64/) | Unlicense | unverified | `algos/block/safer/safer-k64` | LICENSE, ORIGIN.md |
-| [safer-plus](safer-plus/) | NOASSERTION | unverified | `algos/block/safer/safer-plus` | LICENSE, ORIGIN.md |
-| [safer-sk128](safer-sk128/) | Unlicense | unverified | `algos/block/safer/safer-sk128` | LICENSE, ORIGIN.md |
-| [safer-sk64](safer-sk64/) | Unlicense | unverified | `algos/block/safer/safer-sk64` | LICENSE, ORIGIN.md |
-| [sakke](sakke/) | GPL-3.0-or-later | unverified | `algos/pke/sakke/sakke` | LICENSE, ORIGIN.md |
+| [rwb0fuz1024](rwb0fuz1024/) | NOASSERTION | research | `algos/sign/rwb0fuz1024/rwb0fuz1024` | LICENSE, ORIGIN.md |
+| [ryde1f-r1](ryde1f-r1/) | NOASSERTION | research | `algos/sign/ryde-r1/ryde1f-r1` | LICENSE, ORIGIN.md |
+| [ryde1f-r2](ryde1f-r2/) | NOASSERTION | research | `algos/sign/ryde-r2/ryde1f-r2` | LICENSE, ORIGIN.md |
+| [ryde1s-r1](ryde1s-r1/) | NOASSERTION | research | `algos/sign/ryde-r1/ryde1s-r1` | LICENSE, ORIGIN.md |
+| [ryde1s-r2](ryde1s-r2/) | NOASSERTION | research | `algos/sign/ryde-r2/ryde1s-r2` | LICENSE, ORIGIN.md |
+| [ryde3f-r1](ryde3f-r1/) | NOASSERTION | research | `algos/sign/ryde-r1/ryde3f-r1` | LICENSE, ORIGIN.md |
+| [ryde3f-r2](ryde3f-r2/) | NOASSERTION | research | `algos/sign/ryde-r2/ryde3f-r2` | LICENSE, ORIGIN.md |
+| [ryde3s-r1](ryde3s-r1/) | NOASSERTION | research | `algos/sign/ryde-r1/ryde3s-r1` | LICENSE, ORIGIN.md |
+| [ryde3s-r2](ryde3s-r2/) | NOASSERTION | research | `algos/sign/ryde-r2/ryde3s-r2` | LICENSE, ORIGIN.md |
+| [ryde5f-r1](ryde5f-r1/) | NOASSERTION | research | `algos/sign/ryde-r1/ryde5f-r1` | LICENSE, ORIGIN.md |
+| [ryde5f-r2](ryde5f-r2/) | NOASSERTION | research | `algos/sign/ryde-r2/ryde5f-r2` | LICENSE, ORIGIN.md |
+| [ryde5s-r1](ryde5s-r1/) | NOASSERTION | research | `algos/sign/ryde-r1/ryde5s-r1` | LICENSE, ORIGIN.md |
+| [ryde5s-r2](ryde5s-r2/) | NOASSERTION | research | `algos/sign/ryde-r2/ryde5s-r2` | LICENSE, ORIGIN.md |
+| [saber-r1](saber-r1/) | NOASSERTION | research | `algos/kem/saber-r1/saber-r1` | LICENSE, ORIGIN.md |
+| [saber-r3](saber-r3/) | NOASSERTION | research | `algos/kem/saber-r3/saber-r3` | LICENSE, ORIGIN.md |
+| [saber2](saber2/) | NOASSERTION | research | `algos/kem/saber2/saber2` | LICENSE, ORIGIN.md |
+| [sablier](sablier/) | NOASSERTION | research | `algos/aead/sablier/sablier` | LICENSE, ORIGIN.md |
+| [saeaes](saeaes/) | NOASSERTION | research | `algos/aead/saeaes/saeaes` | LICENSE, ORIGIN.md |
+| [saeaes128a120t128v1](saeaes128a120t128v1/) | NOASSERTION | research | `algos/aead/saeaes128a120t128v1/saeaes128a120t128v1` | LICENSE, ORIGIN.md |
+| [saeaes128a120t64v1](saeaes128a120t64v1/) | NOASSERTION | research | `algos/aead/saeaes128a120t64v1/saeaes128a120t64v1` | LICENSE, ORIGIN.md |
+| [saeaes128a64t128v1](saeaes128a64t128v1/) | NOASSERTION | research | `algos/aead/saeaes128a64t128v1/saeaes128a64t128v1` | LICENSE, ORIGIN.md |
+| [saeaes128a64t64v1](saeaes128a64t64v1/) | NOASSERTION | research | `algos/aead/saeaes128a64t64/saeaes128a64t64v1` | LICENSE, ORIGIN.md |
+| [saeaes192a120t128v1](saeaes192a120t128v1/) | NOASSERTION | research | `algos/aead/saeaes192a120t128v1/saeaes192a120t128v1` | LICENSE, ORIGIN.md |
+| [saeaes192a64t128v1](saeaes192a64t128v1/) | NOASSERTION | research | `algos/aead/saeaes192a64t128v1/saeaes192a64t128v1` | LICENSE, ORIGIN.md |
+| [saeaes192a64t64v1](saeaes192a64t64v1/) | NOASSERTION | research | `algos/aead/saeaes192a64t64v1/saeaes192a64t64v1` | LICENSE, ORIGIN.md |
+| [saeaes256a120t128v1](saeaes256a120t128v1/) | NOASSERTION | research | `algos/aead/saeaes256a120t128v1/saeaes256a120t128v1` | LICENSE, ORIGIN.md |
+| [saeaes256a64t128v1](saeaes256a64t128v1/) | NOASSERTION | research | `algos/aead/saeaes256a64t128v1/saeaes256a64t128v1` | LICENSE, ORIGIN.md |
+| [saeaes256a64t64v1](saeaes256a64t64v1/) | NOASSERTION | research | `algos/aead/saeaes256a64t64v1/saeaes256a64t64v1` | LICENSE, ORIGIN.md |
+| [saefforkskinnyb128t192n56v1](saefforkskinnyb128t192n56v1/) | NOASSERTION | research | `algos/aead/forkae/saefforkskinnyb128t192n56v1` | LICENSE, ORIGIN.md |
+| [saefforkskinnyb128t256n120v1](saefforkskinnyb128t256n120v1/) | NOASSERTION | research | `algos/aead/forkae/saefforkskinnyb128t256n120v1` | LICENSE, ORIGIN.md |
+| [safer-k128](safer-k128/) | Unlicense | research | `algos/block/safer/safer-k128` | LICENSE, ORIGIN.md |
+| [safer-k64](safer-k64/) | Unlicense | research | `algos/block/safer/safer-k64` | LICENSE, ORIGIN.md |
+| [safer-plus](safer-plus/) | NOASSERTION | research | `algos/block/safer/safer-plus` | LICENSE, ORIGIN.md |
+| [safer-sk128](safer-sk128/) | Unlicense | research | `algos/block/safer/safer-sk128` | LICENSE, ORIGIN.md |
+| [safer-sk64](safer-sk64/) | Unlicense | research | `algos/block/safer/safer-sk64` | LICENSE, ORIGIN.md |
+| [sakke](sakke/) | GPL-3.0-or-later | candidate | `algos/pke/sakke/sakke` | LICENSE, ORIGIN.md |
 | [salsa20](salsa20/) | MIT OR Apache-2.0 | standard | `algos/stream/salsa/salsa20` | SOURCE.md |
 | [salsa20-12](salsa20-12/) | MIT OR Apache-2.0 | standard | `algos/stream/salsa/salsa20-12` | SOURCE.md |
 | [salsa20-8](salsa20-8/) | MIT OR Apache-2.0 | research | `algos/stream/salsa/salsa20-8` | SOURCE.md |
-| [sandstorm-224-sha3r1](sandstorm-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/sandstorm-sha3r1/sandstorm-224-sha3r1` | LICENSE, ORIGIN.md |
-| [sandstorm-256-sha3r1](sandstorm-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/sandstorm-sha3r1/sandstorm-256-sha3r1` | LICENSE, ORIGIN.md |
-| [sandstorm-384-sha3r1](sandstorm-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/sandstorm-sha3r1/sandstorm-384-sha3r1` | LICENSE, ORIGIN.md |
-| [sandstorm-512-sha3r1](sandstorm-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/sandstorm-sha3r1/sandstorm-512-sha3r1` | LICENSE, ORIGIN.md |
-| [sarmal-224-sha3r1](sarmal-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/sarmal-sha3r1/sarmal-224-sha3r1` | LICENSE, ORIGIN.md |
-| [sarmal-256-sha3r1](sarmal-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/sarmal-sha3r1/sarmal-256-sha3r1` | LICENSE, ORIGIN.md |
-| [sarmal-384-sha3r1](sarmal-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/sarmal-sha3r1/sarmal-384-sha3r1` | LICENSE, ORIGIN.md |
-| [sarmal-512-sha3r1](sarmal-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/sarmal-sha3r1/sarmal-512-sha3r1` | LICENSE, ORIGIN.md |
-| [sarmal256](sarmal256/) | NOASSERTION | unverified | `algos/hash/sarmal256/sarmal256` | LICENSE, ORIGIN.md |
-| [sarmal512](sarmal512/) | NOASSERTION | unverified | `algos/hash/sarmal512/sarmal512` | LICENSE, ORIGIN.md |
-| [saturnin](saturnin/) | MIT | unverified | `algos/aead/saturnin/saturnin` | LICENSE, ORIGIN.md |
-| [saturnin-hash](saturnin-hash/) | MIT | unverified | `algos/hash/saturnin/saturnin-hash` | LICENSE, ORIGIN.md |
-| [saturninctrcascadev2](saturninctrcascadev2/) | NOASSERTION | unverified | `algos/aead/saturninctrcascade/saturninctrcascadev2` | LICENSE, ORIGIN.md |
-| [saturninhashv2](saturninhashv2/) | NOASSERTION | unverified | `algos/hash/saturnin/saturninhashv2` | LICENSE, ORIGIN.md |
-| [scalarmult-ed25519](scalarmult-ed25519/) | ISC | unverified | `algos/kex/sodium/scalarmult-ed25519` | LICENSE, ORIGIN.md |
+| [sandstorm-224-sha3r1](sandstorm-224-sha3r1/) | NOASSERTION | research | `algos/hash/sandstorm-sha3r1/sandstorm-224-sha3r1` | LICENSE, ORIGIN.md |
+| [sandstorm-256-sha3r1](sandstorm-256-sha3r1/) | NOASSERTION | research | `algos/hash/sandstorm-sha3r1/sandstorm-256-sha3r1` | LICENSE, ORIGIN.md |
+| [sandstorm-384-sha3r1](sandstorm-384-sha3r1/) | NOASSERTION | research | `algos/hash/sandstorm-sha3r1/sandstorm-384-sha3r1` | LICENSE, ORIGIN.md |
+| [sandstorm-512-sha3r1](sandstorm-512-sha3r1/) | NOASSERTION | research | `algos/hash/sandstorm-sha3r1/sandstorm-512-sha3r1` | LICENSE, ORIGIN.md |
+| [sarmal-224-sha3r1](sarmal-224-sha3r1/) | NOASSERTION | research | `algos/hash/sarmal-sha3r1/sarmal-224-sha3r1` | LICENSE, ORIGIN.md |
+| [sarmal-256-sha3r1](sarmal-256-sha3r1/) | NOASSERTION | research | `algos/hash/sarmal-sha3r1/sarmal-256-sha3r1` | LICENSE, ORIGIN.md |
+| [sarmal-384-sha3r1](sarmal-384-sha3r1/) | NOASSERTION | research | `algos/hash/sarmal-sha3r1/sarmal-384-sha3r1` | LICENSE, ORIGIN.md |
+| [sarmal-512-sha3r1](sarmal-512-sha3r1/) | NOASSERTION | research | `algos/hash/sarmal-sha3r1/sarmal-512-sha3r1` | LICENSE, ORIGIN.md |
+| [sarmal256](sarmal256/) | NOASSERTION | research | `algos/hash/sarmal256/sarmal256` | LICENSE, ORIGIN.md |
+| [sarmal512](sarmal512/) | NOASSERTION | research | `algos/hash/sarmal512/sarmal512` | LICENSE, ORIGIN.md |
+| [saturnin](saturnin/) | MIT | research | `algos/aead/saturnin/saturnin` | LICENSE, ORIGIN.md |
+| [saturnin-hash](saturnin-hash/) | MIT | research | `algos/hash/saturnin/saturnin-hash` | LICENSE, ORIGIN.md |
+| [saturninctrcascadev2](saturninctrcascadev2/) | NOASSERTION | research | `algos/aead/saturninctrcascade/saturninctrcascadev2` | LICENSE, ORIGIN.md |
+| [saturninhashv2](saturninhashv2/) | NOASSERTION | research | `algos/hash/saturnin/saturninhashv2` | LICENSE, ORIGIN.md |
+| [scalarmult-ed25519](scalarmult-ed25519/) | ISC | research | `algos/kex/sodium/scalarmult-ed25519` | LICENSE, ORIGIN.md |
 | [schnorr-bip340](schnorr-bip340/) | Apache-2.0 OR MIT | standard | `algos/sign/schnorr/schnorr-bip340` | SOURCE.md |
-| [schvrch-phc](schvrch-phc/) | NOASSERTION | unverified | `algos/pwhash/schvrch/schvrch-phc` | LICENSE, ORIGIN.md |
-| [schwaemm-128-128](schwaemm-128-128/) | MIT | unverified | `algos/aead/sparkle/schwaemm-128-128` | LICENSE, ORIGIN.md |
-| [schwaemm-192-192](schwaemm-192-192/) | MIT | unverified | `algos/aead/sparkle/schwaemm-192-192` | LICENSE, ORIGIN.md |
-| [schwaemm-256-256](schwaemm-256-256/) | MIT | unverified | `algos/aead/sparkle/schwaemm-256-256` | LICENSE, ORIGIN.md |
-| [schwaemm128128v1](schwaemm128128v1/) | NOASSERTION | unverified | `algos/aead/sparkle/schwaemm128128v1` | LICENSE, ORIGIN.md |
-| [schwaemm128128v2](schwaemm128128v2/) | NOASSERTION | unverified | `algos/aead/sparkle/schwaemm128128v2` | LICENSE, ORIGIN.md |
-| [schwaemm192192v1](schwaemm192192v1/) | NOASSERTION | unverified | `algos/aead/sparkle/schwaemm192192v1` | LICENSE, ORIGIN.md |
-| [schwaemm192192v2](schwaemm192192v2/) | NOASSERTION | unverified | `algos/aead/sparkle/schwaemm192192v2` | LICENSE, ORIGIN.md |
-| [schwaemm256128v1](schwaemm256128v1/) | NOASSERTION | unverified | `algos/aead/sparkle/schwaemm256128v1` | LICENSE, ORIGIN.md |
-| [schwaemm256128v2](schwaemm256128v2/) | NOASSERTION | unverified | `algos/aead/schwaemm256128/schwaemm256128v2` | LICENSE, ORIGIN.md |
-| [schwaemm256256v1](schwaemm256256v1/) | NOASSERTION | unverified | `algos/aead/sparkle/schwaemm256256v1` | LICENSE, ORIGIN.md |
-| [schwaemm256256v2](schwaemm256256v2/) | NOASSERTION | unverified | `algos/aead/sparkle/schwaemm256256v2` | LICENSE, ORIGIN.md |
+| [schvrch-phc](schvrch-phc/) | NOASSERTION | research | `algos/pwhash/schvrch/schvrch-phc` | LICENSE, ORIGIN.md |
+| [schwaemm-128-128](schwaemm-128-128/) | MIT | research | `algos/aead/sparkle/schwaemm-128-128` | LICENSE, ORIGIN.md |
+| [schwaemm-192-192](schwaemm-192-192/) | MIT | research | `algos/aead/sparkle/schwaemm-192-192` | LICENSE, ORIGIN.md |
+| [schwaemm-256-256](schwaemm-256-256/) | MIT | research | `algos/aead/sparkle/schwaemm-256-256` | LICENSE, ORIGIN.md |
+| [schwaemm128128v1](schwaemm128128v1/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm128128v1` | LICENSE, ORIGIN.md |
+| [schwaemm128128v2](schwaemm128128v2/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm128128v2` | LICENSE, ORIGIN.md |
+| [schwaemm192192v1](schwaemm192192v1/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm192192v1` | LICENSE, ORIGIN.md |
+| [schwaemm192192v2](schwaemm192192v2/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm192192v2` | LICENSE, ORIGIN.md |
+| [schwaemm256128v1](schwaemm256128v1/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm256128v1` | LICENSE, ORIGIN.md |
+| [schwaemm256128v2](schwaemm256128v2/) | NOASSERTION | research | `algos/aead/schwaemm256128/schwaemm256128v2` | LICENSE, ORIGIN.md |
+| [schwaemm256256v1](schwaemm256256v1/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm256256v1` | LICENSE, ORIGIN.md |
+| [schwaemm256256v2](schwaemm256256v2/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm256256v2` | LICENSE, ORIGIN.md |
 | [sclaus1024](sclaus1024/) | BSL-1.0 | legacy | `algos/kex/claus/sclaus1024` | LICENSE, ORIGIN.md |
 | [sclaus2048](sclaus2048/) | BSL-1.0 | legacy | `algos/kex/claus/sclaus2048` | LICENSE, ORIGIN.md |
-| [scream](scream/) | NOASSERTION | unverified | `algos/aead/scream/scream` | LICENSE, ORIGIN.md |
-| [scream10v2](scream10v2/) | NOASSERTION | unverified | `algos/aead/scream10v2/scream10v2` | LICENSE, ORIGIN.md |
-| [scream10v3](scream10v3/) | NOASSERTION | unverified | `algos/aead/scream10/scream10v3` | LICENSE, ORIGIN.md |
-| [scream12](scream12/) | NOASSERTION | unverified | `algos/aead/scream/scream12` | LICENSE, ORIGIN.md |
-| [scream12v1](scream12v1/) | NOASSERTION | unverified | `algos/aead/scream12v1/scream12v1` | LICENSE, ORIGIN.md |
-| [scream12v2](scream12v2/) | NOASSERTION | unverified | `algos/aead/scream12v2/scream12v2` | LICENSE, ORIGIN.md |
-| [scream12v3](scream12v3/) | NOASSERTION | unverified | `algos/aead/scream12v3/scream12v3` | LICENSE, ORIGIN.md |
+| [scream](scream/) | NOASSERTION | research | `algos/aead/scream/scream` | LICENSE, ORIGIN.md |
+| [scream10v2](scream10v2/) | NOASSERTION | research | `algos/aead/scream10v2/scream10v2` | LICENSE, ORIGIN.md |
+| [scream10v3](scream10v3/) | NOASSERTION | research | `algos/aead/scream10/scream10v3` | LICENSE, ORIGIN.md |
+| [scream12](scream12/) | NOASSERTION | research | `algos/aead/scream/scream12` | LICENSE, ORIGIN.md |
+| [scream12v1](scream12v1/) | NOASSERTION | research | `algos/aead/scream12v1/scream12v1` | LICENSE, ORIGIN.md |
+| [scream12v2](scream12v2/) | NOASSERTION | research | `algos/aead/scream12v2/scream12v2` | LICENSE, ORIGIN.md |
+| [scream12v3](scream12v3/) | NOASSERTION | research | `algos/aead/scream12v3/scream12v3` | LICENSE, ORIGIN.md |
 | [scrypt](scrypt/) | MIT OR Apache-2.0 | standard | `algos/pwhash/scrypt/scrypt` | SOURCE.md |
-| [sdith-l1-gf2-fast](sdith-l1-gf2-fast/) | Apache-2.0 | unverified | `algos/sign/sdith/sdith-l1-gf2-fast` | LICENSE, ORIGIN.md |
-| [sdith-l1-gf2-fast-cipherpow](sdith-l1-gf2-fast-cipherpow/) | Apache-2.0 | unverified | `algos/sign/sdith/sdith-l1-gf2-fast-cipherpow` | LICENSE, ORIGIN.md |
-| [sdith-l1-gf2-short](sdith-l1-gf2-short/) | Apache-2.0 | unverified | `algos/sign/sdith/sdith-l1-gf2-short` | LICENSE, ORIGIN.md |
-| [sdith-l1-gf2-short-cipherpow](sdith-l1-gf2-short-cipherpow/) | Apache-2.0 | unverified | `algos/sign/sdith/sdith-l1-gf2-short-cipherpow` | LICENSE, ORIGIN.md |
-| [sdith-l3-gf2-fast](sdith-l3-gf2-fast/) | Apache-2.0 | unverified | `algos/sign/sdith/sdith-l3-gf2-fast` | LICENSE, ORIGIN.md |
-| [sdith-l3-gf2-fast-cipherpow](sdith-l3-gf2-fast-cipherpow/) | Apache-2.0 | unverified | `algos/sign/sdith/sdith-l3-gf2-fast-cipherpow` | LICENSE, ORIGIN.md |
-| [sdith-l3-gf2-short](sdith-l3-gf2-short/) | Apache-2.0 | unverified | `algos/sign/sdith/sdith-l3-gf2-short` | LICENSE, ORIGIN.md |
-| [sdith-l3-gf2-short-cipherpow](sdith-l3-gf2-short-cipherpow/) | Apache-2.0 | unverified | `algos/sign/sdith/sdith-l3-gf2-short-cipherpow` | LICENSE, ORIGIN.md |
-| [sdith-l5-gf2-fast](sdith-l5-gf2-fast/) | Apache-2.0 | unverified | `algos/sign/sdith/sdith-l5-gf2-fast` | LICENSE, ORIGIN.md |
-| [sdith-l5-gf2-fast-cipherpow](sdith-l5-gf2-fast-cipherpow/) | Apache-2.0 | unverified | `algos/sign/sdith/sdith-l5-gf2-fast-cipherpow` | LICENSE, ORIGIN.md |
-| [sdith-l5-gf2-short](sdith-l5-gf2-short/) | Apache-2.0 | unverified | `algos/sign/sdith/sdith-l5-gf2-short` | LICENSE, ORIGIN.md |
-| [sdith-l5-gf2-short-cipherpow](sdith-l5-gf2-short-cipherpow/) | Apache-2.0 | unverified | `algos/sign/sdith/sdith-l5-gf2-short-cipherpow` | LICENSE, ORIGIN.md |
-| [sdith-r1-hypercube-cat1-gf256](sdith-r1-hypercube-cat1-gf256/) | NOASSERTION | unverified | `algos/sign/sdith/sdith-r1-hypercube-cat1-gf256` | LICENSE, ORIGIN.md |
-| [sdith-r1-hypercube-cat1-p251](sdith-r1-hypercube-cat1-p251/) | NOASSERTION | unverified | `algos/sign/sdith/sdith-r1-hypercube-cat1-p251` | LICENSE, ORIGIN.md |
-| [sdith-r1-hypercube-cat3-gf256](sdith-r1-hypercube-cat3-gf256/) | NOASSERTION | unverified | `algos/sign/sdith/sdith-r1-hypercube-cat3-gf256` | LICENSE, ORIGIN.md |
-| [sdith-r1-hypercube-cat3-p251](sdith-r1-hypercube-cat3-p251/) | NOASSERTION | unverified | `algos/sign/sdith/sdith-r1-hypercube-cat3-p251` | LICENSE, ORIGIN.md |
-| [sdith-r1-hypercube-cat5-gf256](sdith-r1-hypercube-cat5-gf256/) | NOASSERTION | unverified | `algos/sign/sdith/sdith-r1-hypercube-cat5-gf256` | LICENSE, ORIGIN.md |
-| [sdith-r1-hypercube-cat5-p251](sdith-r1-hypercube-cat5-p251/) | NOASSERTION | unverified | `algos/sign/sdith/sdith-r1-hypercube-cat5-p251` | LICENSE, ORIGIN.md |
-| [sdith-r1-threshold-cat1-gf256](sdith-r1-threshold-cat1-gf256/) | NOASSERTION | unverified | `algos/sign/sdith/sdith-r1-threshold-cat1-gf256` | LICENSE, ORIGIN.md |
-| [sdith-r1-threshold-cat1-p251](sdith-r1-threshold-cat1-p251/) | NOASSERTION | unverified | `algos/sign/sdith/sdith-r1-threshold-cat1-p251` | LICENSE, ORIGIN.md |
-| [sdith-r1-threshold-cat3-gf256](sdith-r1-threshold-cat3-gf256/) | NOASSERTION | unverified | `algos/sign/sdith/sdith-r1-threshold-cat3-gf256` | LICENSE, ORIGIN.md |
-| [sdith-r1-threshold-cat3-p251](sdith-r1-threshold-cat3-p251/) | NOASSERTION | unverified | `algos/sign/sdith/sdith-r1-threshold-cat3-p251` | LICENSE, ORIGIN.md |
-| [sdith-r1-threshold-cat5-gf256](sdith-r1-threshold-cat5-gf256/) | NOASSERTION | unverified | `algos/sign/sdith/sdith-r1-threshold-cat5-gf256` | LICENSE, ORIGIN.md |
-| [sdith-r1-threshold-cat5-p251](sdith-r1-threshold-cat5-p251/) | NOASSERTION | unverified | `algos/sign/sdith/sdith-r1-threshold-cat5-p251` | LICENSE, ORIGIN.md |
-| [seakeyakv1](seakeyakv1/) | NOASSERTION | unverified | `algos/aead/seakeyakv1/seakeyakv1` | LICENSE, ORIGIN.md |
-| [seakeyakv2](seakeyakv2/) | CC0-1.0 | unverified | `algos/aead/keyakv2/seakeyakv2` | LICENSE, ORIGIN.md |
-| [seal](seal/) | NOASSERTION | unverified | `algos/stream/seal/seal` | LICENSE, ORIGIN.md |
-| [seal-2-0](seal-2-0/) | NOASSERTION | unverified | `algos/stream/seal/seal-2-0` | LICENSE, ORIGIN.md |
-| [sealedbox](sealedbox/) | ISC | unverified | `algos/pke/sodium/sealedbox` | LICENSE, ORIGIN.md |
-| [secretstream-xchacha20poly1305](secretstream-xchacha20poly1305/) | ISC | unverified | `algos/aead/sodium/secretstream-xchacha20poly1305` | LICENSE, ORIGIN.md |
-| [seed](seed/) | Unlicense | unverified | `algos/block/seed/seed` | LICENSE, ORIGIN.md |
+| [sdith-l1-gf2-fast](sdith-l1-gf2-fast/) | Apache-2.0 | research | `algos/sign/sdith/sdith-l1-gf2-fast` | LICENSE, ORIGIN.md |
+| [sdith-l1-gf2-fast-cipherpow](sdith-l1-gf2-fast-cipherpow/) | Apache-2.0 | research | `algos/sign/sdith/sdith-l1-gf2-fast-cipherpow` | LICENSE, ORIGIN.md |
+| [sdith-l1-gf2-short](sdith-l1-gf2-short/) | Apache-2.0 | research | `algos/sign/sdith/sdith-l1-gf2-short` | LICENSE, ORIGIN.md |
+| [sdith-l1-gf2-short-cipherpow](sdith-l1-gf2-short-cipherpow/) | Apache-2.0 | research | `algos/sign/sdith/sdith-l1-gf2-short-cipherpow` | LICENSE, ORIGIN.md |
+| [sdith-l3-gf2-fast](sdith-l3-gf2-fast/) | Apache-2.0 | research | `algos/sign/sdith/sdith-l3-gf2-fast` | LICENSE, ORIGIN.md |
+| [sdith-l3-gf2-fast-cipherpow](sdith-l3-gf2-fast-cipherpow/) | Apache-2.0 | research | `algos/sign/sdith/sdith-l3-gf2-fast-cipherpow` | LICENSE, ORIGIN.md |
+| [sdith-l3-gf2-short](sdith-l3-gf2-short/) | Apache-2.0 | research | `algos/sign/sdith/sdith-l3-gf2-short` | LICENSE, ORIGIN.md |
+| [sdith-l3-gf2-short-cipherpow](sdith-l3-gf2-short-cipherpow/) | Apache-2.0 | research | `algos/sign/sdith/sdith-l3-gf2-short-cipherpow` | LICENSE, ORIGIN.md |
+| [sdith-l5-gf2-fast](sdith-l5-gf2-fast/) | Apache-2.0 | research | `algos/sign/sdith/sdith-l5-gf2-fast` | LICENSE, ORIGIN.md |
+| [sdith-l5-gf2-fast-cipherpow](sdith-l5-gf2-fast-cipherpow/) | Apache-2.0 | research | `algos/sign/sdith/sdith-l5-gf2-fast-cipherpow` | LICENSE, ORIGIN.md |
+| [sdith-l5-gf2-short](sdith-l5-gf2-short/) | Apache-2.0 | research | `algos/sign/sdith/sdith-l5-gf2-short` | LICENSE, ORIGIN.md |
+| [sdith-l5-gf2-short-cipherpow](sdith-l5-gf2-short-cipherpow/) | Apache-2.0 | research | `algos/sign/sdith/sdith-l5-gf2-short-cipherpow` | LICENSE, ORIGIN.md |
+| [sdith-r1-hypercube-cat1-gf256](sdith-r1-hypercube-cat1-gf256/) | NOASSERTION | research | `algos/sign/sdith/sdith-r1-hypercube-cat1-gf256` | LICENSE, ORIGIN.md |
+| [sdith-r1-hypercube-cat1-p251](sdith-r1-hypercube-cat1-p251/) | NOASSERTION | research | `algos/sign/sdith/sdith-r1-hypercube-cat1-p251` | LICENSE, ORIGIN.md |
+| [sdith-r1-hypercube-cat3-gf256](sdith-r1-hypercube-cat3-gf256/) | NOASSERTION | research | `algos/sign/sdith/sdith-r1-hypercube-cat3-gf256` | LICENSE, ORIGIN.md |
+| [sdith-r1-hypercube-cat3-p251](sdith-r1-hypercube-cat3-p251/) | NOASSERTION | research | `algos/sign/sdith/sdith-r1-hypercube-cat3-p251` | LICENSE, ORIGIN.md |
+| [sdith-r1-hypercube-cat5-gf256](sdith-r1-hypercube-cat5-gf256/) | NOASSERTION | research | `algos/sign/sdith/sdith-r1-hypercube-cat5-gf256` | LICENSE, ORIGIN.md |
+| [sdith-r1-hypercube-cat5-p251](sdith-r1-hypercube-cat5-p251/) | NOASSERTION | research | `algos/sign/sdith/sdith-r1-hypercube-cat5-p251` | LICENSE, ORIGIN.md |
+| [sdith-r1-threshold-cat1-gf256](sdith-r1-threshold-cat1-gf256/) | NOASSERTION | research | `algos/sign/sdith/sdith-r1-threshold-cat1-gf256` | LICENSE, ORIGIN.md |
+| [sdith-r1-threshold-cat1-p251](sdith-r1-threshold-cat1-p251/) | NOASSERTION | research | `algos/sign/sdith/sdith-r1-threshold-cat1-p251` | LICENSE, ORIGIN.md |
+| [sdith-r1-threshold-cat3-gf256](sdith-r1-threshold-cat3-gf256/) | NOASSERTION | research | `algos/sign/sdith/sdith-r1-threshold-cat3-gf256` | LICENSE, ORIGIN.md |
+| [sdith-r1-threshold-cat3-p251](sdith-r1-threshold-cat3-p251/) | NOASSERTION | research | `algos/sign/sdith/sdith-r1-threshold-cat3-p251` | LICENSE, ORIGIN.md |
+| [sdith-r1-threshold-cat5-gf256](sdith-r1-threshold-cat5-gf256/) | NOASSERTION | research | `algos/sign/sdith/sdith-r1-threshold-cat5-gf256` | LICENSE, ORIGIN.md |
+| [sdith-r1-threshold-cat5-p251](sdith-r1-threshold-cat5-p251/) | NOASSERTION | research | `algos/sign/sdith/sdith-r1-threshold-cat5-p251` | LICENSE, ORIGIN.md |
+| [seakeyakv1](seakeyakv1/) | NOASSERTION | research | `algos/aead/seakeyakv1/seakeyakv1` | LICENSE, ORIGIN.md |
+| [seakeyakv2](seakeyakv2/) | CC0-1.0 | research | `algos/aead/keyakv2/seakeyakv2` | LICENSE, ORIGIN.md |
+| [seal](seal/) | NOASSERTION | legacy | `algos/stream/seal/seal` | LICENSE, ORIGIN.md |
+| [seal-2-0](seal-2-0/) | NOASSERTION | legacy | `algos/stream/seal/seal-2-0` | LICENSE, ORIGIN.md |
+| [sealedbox](sealedbox/) | ISC | research | `algos/pke/sodium/sealedbox` | LICENSE, ORIGIN.md |
+| [secretstream-xchacha20poly1305](secretstream-xchacha20poly1305/) | ISC | research | `algos/aead/sodium/secretstream-xchacha20poly1305` | LICENSE, ORIGIN.md |
+| [seed](seed/) | Unlicense | candidate | `algos/block/seed/seed` | LICENSE, ORIGIN.md |
 | [serpent-128](serpent-128/) | MIT OR Apache-2.0 | standard | `algos/block/serpent/serpent-128` | SOURCE.md |
 | [serpent-192](serpent-192/) | MIT OR Apache-2.0 | standard | `algos/block/serpent/serpent-192` | SOURCE.md |
 | [serpent-256](serpent-256/) | MIT OR Apache-2.0 | standard | `algos/block/serpent/serpent-256` | SOURCE.md |
-| [sestatetweaes128v1](sestatetweaes128v1/) | NOASSERTION | unverified | `algos/aead/sestatetweaes128/sestatetweaes128v1` | LICENSE, ORIGIN.md |
-| [sfc32](sfc32/) | MIT OR Apache-2.0 | unverified | `algos/prng/sfc/sfc32` | SOURCE.md |
-| [sfc64](sfc64/) | MIT OR Apache-2.0 | unverified | `algos/prng/sfc/sfc64` | SOURCE.md |
-| [sfinks](sfinks/) | NOASSERTION | unverified | `algos/stream/estream/sfinks` | LICENSE, ORIGIN.md |
+| [sestatetweaes128v1](sestatetweaes128v1/) | NOASSERTION | research | `algos/aead/sestatetweaes128/sestatetweaes128v1` | LICENSE, ORIGIN.md |
+| [sfc32](sfc32/) | MIT OR Apache-2.0 | broken | `algos/prng/sfc/sfc32` | SOURCE.md |
+| [sfc64](sfc64/) | MIT OR Apache-2.0 | broken | `algos/prng/sfc/sfc64` | SOURCE.md |
+| [sfinks](sfinks/) | NOASSERTION | research | `algos/stream/estream/sfinks` | LICENSE, ORIGIN.md |
 | [sflashv2](sflashv2/) | NOASSERTION | broken | `algos/sign/sflash/sflashv2` | LICENSE, ORIGIN.md |
-| [sgail-224-sha3r1](sgail-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/sgail-sha3r1/sgail-224-sha3r1` | LICENSE, ORIGIN.md |
-| [sgail-256-sha3r1](sgail-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/sgail-sha3r1/sgail-256-sha3r1` | LICENSE, ORIGIN.md |
-| [sgail-384-sha3r1](sgail-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/sgail-sha3r1/sgail-384-sha3r1` | LICENSE, ORIGIN.md |
-| [sgail-512-sha3r1](sgail-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/sgail-sha3r1/sgail-512-sha3r1` | LICENSE, ORIGIN.md |
-| [sha-1dc](sha-1dc/) | MIT | unverified | `algos/hash/sha1/sha-1dc` | LICENSE, ORIGIN.md |
+| [sgail-224-sha3r1](sgail-224-sha3r1/) | NOASSERTION | research | `algos/hash/sgail-sha3r1/sgail-224-sha3r1` | LICENSE, ORIGIN.md |
+| [sgail-256-sha3r1](sgail-256-sha3r1/) | NOASSERTION | research | `algos/hash/sgail-sha3r1/sgail-256-sha3r1` | LICENSE, ORIGIN.md |
+| [sgail-384-sha3r1](sgail-384-sha3r1/) | NOASSERTION | research | `algos/hash/sgail-sha3r1/sgail-384-sha3r1` | LICENSE, ORIGIN.md |
+| [sgail-512-sha3r1](sgail-512-sha3r1/) | NOASSERTION | research | `algos/hash/sgail-sha3r1/sgail-512-sha3r1` | LICENSE, ORIGIN.md |
+| [sha-1dc](sha-1dc/) | MIT | legacy | `algos/hash/sha1/sha-1dc` | LICENSE, ORIGIN.md |
 | [sha0](sha0/) | MIT | broken | `algos/hash/sha1/sha0` | LICENSE |
 | [sha1](sha1/) | MIT OR Apache-2.0 | broken | `algos/hash/sha1/sha1` | SOURCE.md |
 | [sha1crypt](sha1crypt/) | MIT | legacy | `algos/pwhash/crypt/sha1crypt` | SOURCE.md |
@@ -2699,136 +2699,136 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [sha512-ossl](sha512-ossl/) | Apache-2.0 | safe | `algos/hash/sha2/sha512-ossl` | LICENSE.txt |
 | [sha512crypt](sha512crypt/) | MIT OR Apache-2.0 | legacy | `algos/pwhash/crypt/sha512crypt` | SOURCE.md |
 | [shabal](shabal/) | MIT | research | `algos/hash/shabal/shabal` | LICENSE |
-| [shabal-224-sha3r1](shabal-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/shabal-sha3r1/shabal-224-sha3r1` | LICENSE, ORIGIN.md |
-| [shabal-256-sha3r1](shabal-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/shabal-sha3r1/shabal-256-sha3r1` | LICENSE, ORIGIN.md |
-| [shabal-384-sha3r1](shabal-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/shabal-sha3r1/shabal-384-sha3r1` | LICENSE, ORIGIN.md |
-| [shabal-512-sha3r1](shabal-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/shabal-sha3r1/shabal-512-sha3r1` | LICENSE, ORIGIN.md |
-| [shabal256](shabal256/) | NOASSERTION | unverified | `algos/hash/shabal256/shabal256` | LICENSE, ORIGIN.md |
-| [shabal512](shabal512/) | NOASSERTION | unverified | `algos/hash/shabal512/shabal512` | LICENSE, ORIGIN.md |
-| [shacal2](shacal2/) | BSL-1.0 | unverified | `algos/block/shacal2/shacal2` | LICENSE, ORIGIN.md |
+| [shabal-224-sha3r1](shabal-224-sha3r1/) | NOASSERTION | research | `algos/hash/shabal-sha3r1/shabal-224-sha3r1` | LICENSE, ORIGIN.md |
+| [shabal-256-sha3r1](shabal-256-sha3r1/) | NOASSERTION | research | `algos/hash/shabal-sha3r1/shabal-256-sha3r1` | LICENSE, ORIGIN.md |
+| [shabal-384-sha3r1](shabal-384-sha3r1/) | NOASSERTION | research | `algos/hash/shabal-sha3r1/shabal-384-sha3r1` | LICENSE, ORIGIN.md |
+| [shabal-512-sha3r1](shabal-512-sha3r1/) | NOASSERTION | research | `algos/hash/shabal-sha3r1/shabal-512-sha3r1` | LICENSE, ORIGIN.md |
+| [shabal256](shabal256/) | NOASSERTION | research | `algos/hash/shabal256/shabal256` | LICENSE, ORIGIN.md |
+| [shabal512](shabal512/) | NOASSERTION | research | `algos/hash/shabal512/shabal512` | LICENSE, ORIGIN.md |
+| [shacal2](shacal2/) | BSL-1.0 | research | `algos/block/shacal2/shacal2` | LICENSE, ORIGIN.md |
 | [shake128](shake128/) | MIT OR Apache-2.0 | standard | `algos/xof/shake/shake128` | SOURCE.md |
 | [shake256](shake256/) | MIT OR Apache-2.0 | standard | `algos/xof/sha3/shake256` | SOURCE.md |
-| [shamashashv1](shamashashv1/) | NOASSERTION | unverified | `algos/hash/shamashshamashash/shamashashv1` | LICENSE, ORIGIN.md |
-| [shamashv1](shamashv1/) | NOASSERTION | unverified | `algos/aead/shamash/shamashv1` | LICENSE, ORIGIN.md |
-| [shamata-224-sha3r1](shamata-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/shamata-sha3r1/shamata-224-sha3r1` | LICENSE, ORIGIN.md |
-| [shamata-256-sha3r1](shamata-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/shamata-sha3r1/shamata-256-sha3r1` | LICENSE, ORIGIN.md |
-| [shamata-384-sha3r1](shamata-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/shamata-sha3r1/shamata-384-sha3r1` | LICENSE, ORIGIN.md |
-| [shamata-512-sha3r1](shamata-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/shamata-sha3r1/shamata-512-sha3r1` | LICENSE, ORIGIN.md |
-| [shamir](shamir/) | MIT | unverified | `algos/threshold/shamir/shamir` | SOURCE.md |
-| [shark](shark/) | BSL-1.0 | unverified | `algos/block/shark/shark` | LICENSE, ORIGIN.md |
+| [shamashashv1](shamashashv1/) | NOASSERTION | research | `algos/hash/shamashshamashash/shamashashv1` | LICENSE, ORIGIN.md |
+| [shamashv1](shamashv1/) | NOASSERTION | research | `algos/aead/shamash/shamashv1` | LICENSE, ORIGIN.md |
+| [shamata-224-sha3r1](shamata-224-sha3r1/) | NOASSERTION | research | `algos/hash/shamata-sha3r1/shamata-224-sha3r1` | LICENSE, ORIGIN.md |
+| [shamata-256-sha3r1](shamata-256-sha3r1/) | NOASSERTION | research | `algos/hash/shamata-sha3r1/shamata-256-sha3r1` | LICENSE, ORIGIN.md |
+| [shamata-384-sha3r1](shamata-384-sha3r1/) | NOASSERTION | research | `algos/hash/shamata-sha3r1/shamata-384-sha3r1` | LICENSE, ORIGIN.md |
+| [shamata-512-sha3r1](shamata-512-sha3r1/) | NOASSERTION | research | `algos/hash/shamata-sha3r1/shamata-512-sha3r1` | LICENSE, ORIGIN.md |
+| [shamir](shamir/) | MIT | research | `algos/threshold/shamir/shamir` | SOURCE.md |
+| [shark](shark/) | BSL-1.0 | research | `algos/block/shark/shark` | LICENSE, ORIGIN.md |
 | [shavite3](shavite3/) | MIT | research | `algos/hash/shavite3/shavite3` | LICENSE |
-| [shavite3-224-sha3r1](shavite3-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/shavite3-sha3r1/shavite3-224-sha3r1` | LICENSE, ORIGIN.md |
-| [shavite3-224-sha3r2](shavite3-224-sha3r2/) | NOASSERTION | unverified | `algos/hash/shavite3-sha3r2/shavite3-224-sha3r2` | LICENSE, ORIGIN.md |
-| [shavite3-256-sha3r1](shavite3-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/shavite3-sha3r1/shavite3-256-sha3r1` | LICENSE, ORIGIN.md |
-| [shavite3-256-sha3r2](shavite3-256-sha3r2/) | NOASSERTION | unverified | `algos/hash/shavite3-sha3r2/shavite3-256-sha3r2` | LICENSE, ORIGIN.md |
-| [shavite3-384-sha3r1](shavite3-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/shavite3-sha3r1/shavite3-384-sha3r1` | LICENSE, ORIGIN.md |
-| [shavite3-384-sha3r2](shavite3-384-sha3r2/) | NOASSERTION | unverified | `algos/hash/shavite3-sha3r2/shavite3-384-sha3r2` | LICENSE, ORIGIN.md |
-| [shavite3-512-sha3r1](shavite3-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/shavite3-sha3r1/shavite3-512-sha3r1` | LICENSE, ORIGIN.md |
-| [shavite3-512-sha3r2](shavite3-512-sha3r2/) | NOASSERTION | unverified | `algos/hash/shavite3-sha3r2/shavite3-512-sha3r2` | LICENSE, ORIGIN.md |
-| [shavite3256](shavite3256/) | NOASSERTION | unverified | `algos/hash/shavite3256/shavite3256` | LICENSE, ORIGIN.md |
-| [shavite3512](shavite3512/) | NOASSERTION | unverified | `algos/hash/shavite3512/shavite3512` | LICENSE, ORIGIN.md |
-| [shell](shell/) | LicenseRef-GPL-unspecified AND LicenseRef-Public-Domain | unverified | `algos/aead/shell/shell` | LICENSE, ORIGIN.md |
-| [shellaes128v1d4n64](shellaes128v1d4n64/) | NOASSERTION | unverified | `algos/aead/shellaes128v1d4n64/shellaes128v1d4n64` | LICENSE, ORIGIN.md |
-| [shellaes128v1d4n80](shellaes128v1d4n80/) | NOASSERTION | unverified | `algos/aead/shellaes128v1d4n80/shellaes128v1d4n80` | LICENSE, ORIGIN.md |
-| [shellaes128v1d5n64](shellaes128v1d5n64/) | NOASSERTION | unverified | `algos/aead/shellaes128v1d5n64/shellaes128v1d5n64` | LICENSE, ORIGIN.md |
-| [shellaes128v1d5n80](shellaes128v1d5n80/) | NOASSERTION | unverified | `algos/aead/shellaes128v1d5n80/shellaes128v1d5n80` | LICENSE, ORIGIN.md |
-| [shellaes128v1d6n64](shellaes128v1d6n64/) | NOASSERTION | unverified | `algos/aead/shellaes128v1d6n64/shellaes128v1d6n64` | LICENSE, ORIGIN.md |
-| [shellaes128v1d6n80](shellaes128v1d6n80/) | NOASSERTION | unverified | `algos/aead/shellaes128v1d6n80/shellaes128v1d6n80` | LICENSE, ORIGIN.md |
-| [shellaes128v1d7n64](shellaes128v1d7n64/) | NOASSERTION | unverified | `algos/aead/shellaes128v1d7n64/shellaes128v1d7n64` | LICENSE, ORIGIN.md |
-| [shellaes128v1d7n80](shellaes128v1d7n80/) | NOASSERTION | unverified | `algos/aead/shellaes128v1d7n80/shellaes128v1d7n80` | LICENSE, ORIGIN.md |
-| [shellaes128v1d8n64](shellaes128v1d8n64/) | NOASSERTION | unverified | `algos/aead/shellaes128v1d8n64/shellaes128v1d8n64` | LICENSE, ORIGIN.md |
-| [shellaes128v1d8n80](shellaes128v1d8n80/) | NOASSERTION | unverified | `algos/aead/shellaes128v1d8n80/shellaes128v1d8n80` | LICENSE, ORIGIN.md |
-| [shellaes128v2d4n64](shellaes128v2d4n64/) | NOASSERTION | unverified | `algos/aead/shellaes128v2d4n64/shellaes128v2d4n64` | LICENSE, ORIGIN.md |
-| [shellaes128v2d4n80](shellaes128v2d4n80/) | NOASSERTION | unverified | `algos/aead/shellaes128v2d4n80/shellaes128v2d4n80` | LICENSE, ORIGIN.md |
-| [shellaes128v2d5n64](shellaes128v2d5n64/) | NOASSERTION | unverified | `algos/aead/shellaes128v2d5n64/shellaes128v2d5n64` | LICENSE, ORIGIN.md |
-| [shellaes128v2d5n80](shellaes128v2d5n80/) | NOASSERTION | unverified | `algos/aead/shellaes128v2d5n80/shellaes128v2d5n80` | LICENSE, ORIGIN.md |
-| [shellaes128v2d6n64](shellaes128v2d6n64/) | NOASSERTION | unverified | `algos/aead/shellaes128v2d6n64/shellaes128v2d6n64` | LICENSE, ORIGIN.md |
-| [shellaes128v2d6n80](shellaes128v2d6n80/) | NOASSERTION | unverified | `algos/aead/shellaes128v2d6n80/shellaes128v2d6n80` | LICENSE, ORIGIN.md |
-| [shellaes128v2d7n64](shellaes128v2d7n64/) | NOASSERTION | unverified | `algos/aead/shellaes128v2d7n64/shellaes128v2d7n64` | LICENSE, ORIGIN.md |
-| [shellaes128v2d7n80](shellaes128v2d7n80/) | NOASSERTION | unverified | `algos/aead/shellaes128v2d7n80/shellaes128v2d7n80` | LICENSE, ORIGIN.md |
-| [shellaes128v2d8n64](shellaes128v2d8n64/) | NOASSERTION | unverified | `algos/aead/shellaes128v2d8n64/shellaes128v2d8n64` | LICENSE, ORIGIN.md |
-| [shellaes128v2d8n80](shellaes128v2d8n80/) | NOASSERTION | unverified | `algos/aead/shellaes128v2d8n80/shellaes128v2d8n80` | LICENSE, ORIGIN.md |
-| [shipovnik](shipovnik/) | BSD-2-Clause | unverified | `algos/sign/shipovnik/shipovnik` | LICENSE, ORIGIN.md |
+| [shavite3-224-sha3r1](shavite3-224-sha3r1/) | NOASSERTION | research | `algos/hash/shavite3-sha3r1/shavite3-224-sha3r1` | LICENSE, ORIGIN.md |
+| [shavite3-224-sha3r2](shavite3-224-sha3r2/) | NOASSERTION | research | `algos/hash/shavite3-sha3r2/shavite3-224-sha3r2` | LICENSE, ORIGIN.md |
+| [shavite3-256-sha3r1](shavite3-256-sha3r1/) | NOASSERTION | research | `algos/hash/shavite3-sha3r1/shavite3-256-sha3r1` | LICENSE, ORIGIN.md |
+| [shavite3-256-sha3r2](shavite3-256-sha3r2/) | NOASSERTION | research | `algos/hash/shavite3-sha3r2/shavite3-256-sha3r2` | LICENSE, ORIGIN.md |
+| [shavite3-384-sha3r1](shavite3-384-sha3r1/) | NOASSERTION | research | `algos/hash/shavite3-sha3r1/shavite3-384-sha3r1` | LICENSE, ORIGIN.md |
+| [shavite3-384-sha3r2](shavite3-384-sha3r2/) | NOASSERTION | research | `algos/hash/shavite3-sha3r2/shavite3-384-sha3r2` | LICENSE, ORIGIN.md |
+| [shavite3-512-sha3r1](shavite3-512-sha3r1/) | NOASSERTION | research | `algos/hash/shavite3-sha3r1/shavite3-512-sha3r1` | LICENSE, ORIGIN.md |
+| [shavite3-512-sha3r2](shavite3-512-sha3r2/) | NOASSERTION | research | `algos/hash/shavite3-sha3r2/shavite3-512-sha3r2` | LICENSE, ORIGIN.md |
+| [shavite3256](shavite3256/) | NOASSERTION | research | `algos/hash/shavite3256/shavite3256` | LICENSE, ORIGIN.md |
+| [shavite3512](shavite3512/) | NOASSERTION | research | `algos/hash/shavite3512/shavite3512` | LICENSE, ORIGIN.md |
+| [shell](shell/) | LicenseRef-GPL-unspecified AND LicenseRef-Public-Domain | research | `algos/aead/shell/shell` | LICENSE, ORIGIN.md |
+| [shellaes128v1d4n64](shellaes128v1d4n64/) | NOASSERTION | research | `algos/aead/shellaes128v1d4n64/shellaes128v1d4n64` | LICENSE, ORIGIN.md |
+| [shellaes128v1d4n80](shellaes128v1d4n80/) | NOASSERTION | research | `algos/aead/shellaes128v1d4n80/shellaes128v1d4n80` | LICENSE, ORIGIN.md |
+| [shellaes128v1d5n64](shellaes128v1d5n64/) | NOASSERTION | research | `algos/aead/shellaes128v1d5n64/shellaes128v1d5n64` | LICENSE, ORIGIN.md |
+| [shellaes128v1d5n80](shellaes128v1d5n80/) | NOASSERTION | research | `algos/aead/shellaes128v1d5n80/shellaes128v1d5n80` | LICENSE, ORIGIN.md |
+| [shellaes128v1d6n64](shellaes128v1d6n64/) | NOASSERTION | research | `algos/aead/shellaes128v1d6n64/shellaes128v1d6n64` | LICENSE, ORIGIN.md |
+| [shellaes128v1d6n80](shellaes128v1d6n80/) | NOASSERTION | research | `algos/aead/shellaes128v1d6n80/shellaes128v1d6n80` | LICENSE, ORIGIN.md |
+| [shellaes128v1d7n64](shellaes128v1d7n64/) | NOASSERTION | research | `algos/aead/shellaes128v1d7n64/shellaes128v1d7n64` | LICENSE, ORIGIN.md |
+| [shellaes128v1d7n80](shellaes128v1d7n80/) | NOASSERTION | research | `algos/aead/shellaes128v1d7n80/shellaes128v1d7n80` | LICENSE, ORIGIN.md |
+| [shellaes128v1d8n64](shellaes128v1d8n64/) | NOASSERTION | research | `algos/aead/shellaes128v1d8n64/shellaes128v1d8n64` | LICENSE, ORIGIN.md |
+| [shellaes128v1d8n80](shellaes128v1d8n80/) | NOASSERTION | research | `algos/aead/shellaes128v1d8n80/shellaes128v1d8n80` | LICENSE, ORIGIN.md |
+| [shellaes128v2d4n64](shellaes128v2d4n64/) | NOASSERTION | research | `algos/aead/shellaes128v2d4n64/shellaes128v2d4n64` | LICENSE, ORIGIN.md |
+| [shellaes128v2d4n80](shellaes128v2d4n80/) | NOASSERTION | research | `algos/aead/shellaes128v2d4n80/shellaes128v2d4n80` | LICENSE, ORIGIN.md |
+| [shellaes128v2d5n64](shellaes128v2d5n64/) | NOASSERTION | research | `algos/aead/shellaes128v2d5n64/shellaes128v2d5n64` | LICENSE, ORIGIN.md |
+| [shellaes128v2d5n80](shellaes128v2d5n80/) | NOASSERTION | research | `algos/aead/shellaes128v2d5n80/shellaes128v2d5n80` | LICENSE, ORIGIN.md |
+| [shellaes128v2d6n64](shellaes128v2d6n64/) | NOASSERTION | research | `algos/aead/shellaes128v2d6n64/shellaes128v2d6n64` | LICENSE, ORIGIN.md |
+| [shellaes128v2d6n80](shellaes128v2d6n80/) | NOASSERTION | research | `algos/aead/shellaes128v2d6n80/shellaes128v2d6n80` | LICENSE, ORIGIN.md |
+| [shellaes128v2d7n64](shellaes128v2d7n64/) | NOASSERTION | research | `algos/aead/shellaes128v2d7n64/shellaes128v2d7n64` | LICENSE, ORIGIN.md |
+| [shellaes128v2d7n80](shellaes128v2d7n80/) | NOASSERTION | research | `algos/aead/shellaes128v2d7n80/shellaes128v2d7n80` | LICENSE, ORIGIN.md |
+| [shellaes128v2d8n64](shellaes128v2d8n64/) | NOASSERTION | research | `algos/aead/shellaes128v2d8n64/shellaes128v2d8n64` | LICENSE, ORIGIN.md |
+| [shellaes128v2d8n80](shellaes128v2d8n80/) | NOASSERTION | research | `algos/aead/shellaes128v2d8n80/shellaes128v2d8n80` | LICENSE, ORIGIN.md |
+| [shipovnik](shipovnik/) | BSD-2-Clause | research | `algos/sign/shipovnik/shipovnik` | LICENSE, ORIGIN.md |
 | [sikep434](sikep434/) | MIT | broken | `algos/kem/sike/sikep434` | LICENSE, ORIGIN.md |
-| [sikep434comp](sikep434comp/) | NOASSERTION | unverified | `algos/kem/sikep434comp/sikep434comp` | LICENSE, ORIGIN.md |
+| [sikep434comp](sikep434comp/) | NOASSERTION | broken | `algos/kem/sikep434comp/sikep434comp` | LICENSE, ORIGIN.md |
 | [sikep503](sikep503/) | MIT | broken | `algos/kem/sike/sikep503` | LICENSE, ORIGIN.md |
-| [sikep503comp](sikep503comp/) | NOASSERTION | unverified | `algos/kem/sikep503comp/sikep503comp` | LICENSE, ORIGIN.md |
+| [sikep503comp](sikep503comp/) | NOASSERTION | broken | `algos/kem/sikep503comp/sikep503comp` | LICENSE, ORIGIN.md |
 | [sikep610](sikep610/) | MIT | broken | `algos/kem/sike/sikep610` | LICENSE, ORIGIN.md |
-| [sikep610comp](sikep610comp/) | NOASSERTION | unverified | `algos/kem/sikep610comp/sikep610comp` | LICENSE, ORIGIN.md |
+| [sikep610comp](sikep610comp/) | NOASSERTION | broken | `algos/kem/sikep610comp/sikep610comp` | LICENSE, ORIGIN.md |
 | [sikep751](sikep751/) | MIT | broken | `algos/kem/sike/sikep751` | LICENSE, ORIGIN.md |
-| [sikep751comp](sikep751comp/) | NOASSERTION | unverified | `algos/kem/sikep751comp/sikep751comp` | LICENSE, ORIGIN.md |
-| [silc](silc/) | NOASSERTION | unverified | `algos/aead/silc/silc` | LICENSE, ORIGIN.md |
-| [silverv1](silverv1/) | NOASSERTION | unverified | `algos/aead/silver/silverv1` | LICENSE, ORIGIN.md |
+| [sikep751comp](sikep751comp/) | NOASSERTION | broken | `algos/kem/sikep751comp/sikep751comp` | LICENSE, ORIGIN.md |
+| [silc](silc/) | NOASSERTION | research | `algos/aead/silc/silc` | LICENSE, ORIGIN.md |
+| [silverv1](silverv1/) | NOASSERTION | research | `algos/aead/silver/silverv1` | LICENSE, ORIGIN.md |
 | [simd](simd/) | MIT | research | `algos/hash/simd/simd` | LICENSE |
-| [simd-224-sha3r1](simd-224-sha3r1/) | MIT | unverified | `algos/hash/simd-sha3r1/simd-224-sha3r1` | LICENSE, ORIGIN.md |
-| [simd-224-sha3r2](simd-224-sha3r2/) | NOASSERTION | unverified | `algos/hash/simd-sha3r2/simd-224-sha3r2` | LICENSE, ORIGIN.md |
-| [simd-256-sha3r1](simd-256-sha3r1/) | MIT | unverified | `algos/hash/simd-sha3r1/simd-256-sha3r1` | LICENSE, ORIGIN.md |
-| [simd-256-sha3r2](simd-256-sha3r2/) | NOASSERTION | unverified | `algos/hash/simd-sha3r2/simd-256-sha3r2` | LICENSE, ORIGIN.md |
-| [simd-384-sha3r1](simd-384-sha3r1/) | MIT | unverified | `algos/hash/simd-sha3r1/simd-384-sha3r1` | LICENSE, ORIGIN.md |
-| [simd-384-sha3r2](simd-384-sha3r2/) | NOASSERTION | unverified | `algos/hash/simd-sha3r2/simd-384-sha3r2` | LICENSE, ORIGIN.md |
-| [simd-512-sha3r1](simd-512-sha3r1/) | MIT | unverified | `algos/hash/simd-sha3r1/simd-512-sha3r1` | LICENSE, ORIGIN.md |
-| [simd-512-sha3r2](simd-512-sha3r2/) | NOASSERTION | unverified | `algos/hash/simd-sha3r2/simd-512-sha3r2` | LICENSE, ORIGIN.md |
-| [simd256](simd256/) | NOASSERTION | unverified | `algos/hash/simd256/simd256` | LICENSE, ORIGIN.md |
-| [simd512](simd512/) | NOASSERTION | unverified | `algos/hash/simd512/simd512` | LICENSE, ORIGIN.md |
-| [simeck-32](simeck-32/) | BSL-1.0 | unverified | `algos/block/simeck/simeck-32` | LICENSE, ORIGIN.md |
-| [simeck-64](simeck-64/) | BSL-1.0 | unverified | `algos/block/simeck/simeck-64` | LICENSE, ORIGIN.md |
-| [simon-128](simon-128/) | BSL-1.0 | unverified | `algos/block/simon/simon-128` | LICENSE, ORIGIN.md |
-| [simon-32](simon-32/) | MIT | unverified | `algos/block/simon/simon-32` | LICENSE, ORIGIN.md |
-| [simon-48](simon-48/) | MIT | unverified | `algos/block/simon/simon-48` | LICENSE, ORIGIN.md |
-| [simon-64](simon-64/) | BSL-1.0 | unverified | `algos/block/simon/simon-64` | LICENSE, ORIGIN.md |
-| [simon-96](simon-96/) | MIT | unverified | `algos/block/simon/simon-96` | LICENSE, ORIGIN.md |
-| [simonjambu128v2](simonjambu128v2/) | NOASSERTION | unverified | `algos/aead/simonjambu128/simonjambu128v2` | LICENSE, ORIGIN.md |
-| [simonjambu64v2](simonjambu64v2/) | NOASSERTION | unverified | `algos/aead/simonjambu64/simonjambu64v2` | LICENSE, ORIGIN.md |
-| [simonjambu96v2](simonjambu96v2/) | NOASSERTION | unverified | `algos/aead/simonjambu96/simonjambu96v2` | LICENSE, ORIGIN.md |
-| [simple128aes10](simple128aes10/) | NOASSERTION | unverified | `algos/aead/simple128aes10/simple128aes10` | LICENSE, ORIGIN.md |
-| [simple128gift](simple128gift/) | NOASSERTION | unverified | `algos/aead/simple128gift/simple128gift` | LICENSE, ORIGIN.md |
-| [simple128speck](simple128speck/) | NOASSERTION | unverified | `algos/aead/simple128speck/simple128speck` | LICENSE, ORIGIN.md |
-| [simple64gift](simple64gift/) | NOASSERTION | unverified | `algos/aead/simple64gift/simple64gift` | LICENSE, ORIGIN.md |
-| [simple64present](simple64present/) | NOASSERTION | unverified | `algos/aead/simple64present/simple64present` | LICENSE, ORIGIN.md |
-| [simple64speck](simple64speck/) | NOASSERTION | unverified | `algos/aead/simple64speck/simple64speck` | LICENSE, ORIGIN.md |
+| [simd-224-sha3r1](simd-224-sha3r1/) | MIT | research | `algos/hash/simd-sha3r1/simd-224-sha3r1` | LICENSE, ORIGIN.md |
+| [simd-224-sha3r2](simd-224-sha3r2/) | NOASSERTION | research | `algos/hash/simd-sha3r2/simd-224-sha3r2` | LICENSE, ORIGIN.md |
+| [simd-256-sha3r1](simd-256-sha3r1/) | MIT | research | `algos/hash/simd-sha3r1/simd-256-sha3r1` | LICENSE, ORIGIN.md |
+| [simd-256-sha3r2](simd-256-sha3r2/) | NOASSERTION | research | `algos/hash/simd-sha3r2/simd-256-sha3r2` | LICENSE, ORIGIN.md |
+| [simd-384-sha3r1](simd-384-sha3r1/) | MIT | research | `algos/hash/simd-sha3r1/simd-384-sha3r1` | LICENSE, ORIGIN.md |
+| [simd-384-sha3r2](simd-384-sha3r2/) | NOASSERTION | research | `algos/hash/simd-sha3r2/simd-384-sha3r2` | LICENSE, ORIGIN.md |
+| [simd-512-sha3r1](simd-512-sha3r1/) | MIT | research | `algos/hash/simd-sha3r1/simd-512-sha3r1` | LICENSE, ORIGIN.md |
+| [simd-512-sha3r2](simd-512-sha3r2/) | NOASSERTION | research | `algos/hash/simd-sha3r2/simd-512-sha3r2` | LICENSE, ORIGIN.md |
+| [simd256](simd256/) | NOASSERTION | research | `algos/hash/simd256/simd256` | LICENSE, ORIGIN.md |
+| [simd512](simd512/) | NOASSERTION | research | `algos/hash/simd512/simd512` | LICENSE, ORIGIN.md |
+| [simeck-32](simeck-32/) | BSL-1.0 | research | `algos/block/simeck/simeck-32` | LICENSE, ORIGIN.md |
+| [simeck-64](simeck-64/) | BSL-1.0 | research | `algos/block/simeck/simeck-64` | LICENSE, ORIGIN.md |
+| [simon-128](simon-128/) | BSL-1.0 | research | `algos/block/simon/simon-128` | LICENSE, ORIGIN.md |
+| [simon-32](simon-32/) | MIT | research | `algos/block/simon/simon-32` | LICENSE, ORIGIN.md |
+| [simon-48](simon-48/) | MIT | research | `algos/block/simon/simon-48` | LICENSE, ORIGIN.md |
+| [simon-64](simon-64/) | BSL-1.0 | research | `algos/block/simon/simon-64` | LICENSE, ORIGIN.md |
+| [simon-96](simon-96/) | MIT | research | `algos/block/simon/simon-96` | LICENSE, ORIGIN.md |
+| [simonjambu128v2](simonjambu128v2/) | NOASSERTION | research | `algos/aead/simonjambu128/simonjambu128v2` | LICENSE, ORIGIN.md |
+| [simonjambu64v2](simonjambu64v2/) | NOASSERTION | research | `algos/aead/simonjambu64/simonjambu64v2` | LICENSE, ORIGIN.md |
+| [simonjambu96v2](simonjambu96v2/) | NOASSERTION | research | `algos/aead/simonjambu96/simonjambu96v2` | LICENSE, ORIGIN.md |
+| [simple128aes10](simple128aes10/) | NOASSERTION | research | `algos/aead/simple128aes10/simple128aes10` | LICENSE, ORIGIN.md |
+| [simple128gift](simple128gift/) | NOASSERTION | research | `algos/aead/simple128gift/simple128gift` | LICENSE, ORIGIN.md |
+| [simple128speck](simple128speck/) | NOASSERTION | research | `algos/aead/simple128speck/simple128speck` | LICENSE, ORIGIN.md |
+| [simple64gift](simple64gift/) | NOASSERTION | research | `algos/aead/simple64gift/simple64gift` | LICENSE, ORIGIN.md |
+| [simple64present](simple64present/) | NOASSERTION | research | `algos/aead/simple64present/simple64present` | LICENSE, ORIGIN.md |
+| [simple64speck](simple64speck/) | NOASSERTION | research | `algos/aead/simple64speck/simple64speck` | LICENSE, ORIGIN.md |
 | [siphash-1-3](siphash-1-3/) | CC0-1.0 | legacy | `algos/mac/misc/siphash-1-3` | LICENSE |
 | [siphash-2-4](siphash-2-4/) | CC0-1.0 | standard | `algos/mac/siphash/siphash-2-4` | LICENSE |
 | [siphash-4-8](siphash-4-8/) | CC0-1.0 | standard | `algos/mac/siphash/siphash-4-8` | LICENSE |
-| [sivrijndael256aead128v1](sivrijndael256aead128v1/) | NOASSERTION | unverified | `algos/aead/sivrijndael256/sivrijndael256aead128v1` | LICENSE, ORIGIN.md |
-| [sivrijndael256hash256v1](sivrijndael256hash256v1/) | NOASSERTION | unverified | `algos/hash/sivrijndael256/sivrijndael256hash256v1` | LICENSE, ORIGIN.md |
-| [sivtemphotonaeadv1](sivtemphotonaeadv1/) | NOASSERTION | unverified | `algos/aead/sivtemphoton/sivtemphotonaeadv1` | LICENSE, ORIGIN.md |
-| [sivtemphotonhashv1](sivtemphotonhashv1/) | NOASSERTION | unverified | `algos/hash/sivtemphoton/sivtemphotonhashv1` | LICENSE, ORIGIN.md |
-| [skein-224-sha3r1](skein-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/skein-sha3r1/skein-224-sha3r1` | LICENSE, ORIGIN.md |
-| [skein-224-sha3r2](skein-224-sha3r2/) | NOASSERTION | unverified | `algos/hash/skein-sha3r2/skein-224-sha3r2` | LICENSE, ORIGIN.md |
-| [skein-224-sha3r3](skein-224-sha3r3/) | NOASSERTION | unverified | `algos/hash/skein-sha3r3/skein-224-sha3r3` | LICENSE, ORIGIN.md |
-| [skein-256-sha3r1](skein-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/skein-sha3r1/skein-256-sha3r1` | LICENSE, ORIGIN.md |
-| [skein-256-sha3r2](skein-256-sha3r2/) | NOASSERTION | unverified | `algos/hash/skein-sha3r2/skein-256-sha3r2` | LICENSE, ORIGIN.md |
-| [skein-256-sha3r3](skein-256-sha3r3/) | NOASSERTION | unverified | `algos/hash/skein-sha3r3/skein-256-sha3r3` | LICENSE, ORIGIN.md |
-| [skein-384-sha3r1](skein-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/skein-sha3r1/skein-384-sha3r1` | LICENSE, ORIGIN.md |
-| [skein-384-sha3r2](skein-384-sha3r2/) | NOASSERTION | unverified | `algos/hash/skein-sha3r2/skein-384-sha3r2` | LICENSE, ORIGIN.md |
-| [skein-384-sha3r3](skein-384-sha3r3/) | NOASSERTION | unverified | `algos/hash/skein-sha3r3/skein-384-sha3r3` | LICENSE, ORIGIN.md |
-| [skein-512-sha3r1](skein-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/skein-sha3r1/skein-512-sha3r1` | LICENSE, ORIGIN.md |
-| [skein-512-sha3r2](skein-512-sha3r2/) | NOASSERTION | unverified | `algos/hash/skein-sha3r2/skein-512-sha3r2` | LICENSE, ORIGIN.md |
-| [skein-512-sha3r3](skein-512-sha3r3/) | NOASSERTION | unverified | `algos/hash/skein-sha3r3/skein-512-sha3r3` | LICENSE, ORIGIN.md |
+| [sivrijndael256aead128v1](sivrijndael256aead128v1/) | NOASSERTION | research | `algos/aead/sivrijndael256/sivrijndael256aead128v1` | LICENSE, ORIGIN.md |
+| [sivrijndael256hash256v1](sivrijndael256hash256v1/) | NOASSERTION | research | `algos/hash/sivrijndael256/sivrijndael256hash256v1` | LICENSE, ORIGIN.md |
+| [sivtemphotonaeadv1](sivtemphotonaeadv1/) | NOASSERTION | research | `algos/aead/sivtemphoton/sivtemphotonaeadv1` | LICENSE, ORIGIN.md |
+| [sivtemphotonhashv1](sivtemphotonhashv1/) | NOASSERTION | research | `algos/hash/sivtemphoton/sivtemphotonhashv1` | LICENSE, ORIGIN.md |
+| [skein-224-sha3r1](skein-224-sha3r1/) | NOASSERTION | research | `algos/hash/skein-sha3r1/skein-224-sha3r1` | LICENSE, ORIGIN.md |
+| [skein-224-sha3r2](skein-224-sha3r2/) | NOASSERTION | research | `algos/hash/skein-sha3r2/skein-224-sha3r2` | LICENSE, ORIGIN.md |
+| [skein-224-sha3r3](skein-224-sha3r3/) | NOASSERTION | research | `algos/hash/skein-sha3r3/skein-224-sha3r3` | LICENSE, ORIGIN.md |
+| [skein-256-sha3r1](skein-256-sha3r1/) | NOASSERTION | research | `algos/hash/skein-sha3r1/skein-256-sha3r1` | LICENSE, ORIGIN.md |
+| [skein-256-sha3r2](skein-256-sha3r2/) | NOASSERTION | research | `algos/hash/skein-sha3r2/skein-256-sha3r2` | LICENSE, ORIGIN.md |
+| [skein-256-sha3r3](skein-256-sha3r3/) | NOASSERTION | research | `algos/hash/skein-sha3r3/skein-256-sha3r3` | LICENSE, ORIGIN.md |
+| [skein-384-sha3r1](skein-384-sha3r1/) | NOASSERTION | research | `algos/hash/skein-sha3r1/skein-384-sha3r1` | LICENSE, ORIGIN.md |
+| [skein-384-sha3r2](skein-384-sha3r2/) | NOASSERTION | research | `algos/hash/skein-sha3r2/skein-384-sha3r2` | LICENSE, ORIGIN.md |
+| [skein-384-sha3r3](skein-384-sha3r3/) | NOASSERTION | research | `algos/hash/skein-sha3r3/skein-384-sha3r3` | LICENSE, ORIGIN.md |
+| [skein-512-sha3r1](skein-512-sha3r1/) | NOASSERTION | research | `algos/hash/skein-sha3r1/skein-512-sha3r1` | LICENSE, ORIGIN.md |
+| [skein-512-sha3r2](skein-512-sha3r2/) | NOASSERTION | research | `algos/hash/skein-sha3r2/skein-512-sha3r2` | LICENSE, ORIGIN.md |
+| [skein-512-sha3r3](skein-512-sha3r3/) | NOASSERTION | research | `algos/hash/skein-sha3r3/skein-512-sha3r3` | LICENSE, ORIGIN.md |
 | [skein1024](skein1024/) | MIT OR Apache-2.0 | legacy | `algos/hash/skein/skein1024` | SOURCE.md |
-| [skein10241024](skein10241024/) | NOASSERTION | unverified | `algos/hash/skein10241024/skein10241024` | LICENSE, ORIGIN.md |
+| [skein10241024](skein10241024/) | NOASSERTION | research | `algos/hash/skein10241024/skein10241024` | LICENSE, ORIGIN.md |
 | [skein256](skein256/) | MIT OR Apache-2.0 | legacy | `algos/hash/skein/skein256` | SOURCE.md |
-| [skein256256](skein256256/) | NOASSERTION | unverified | `algos/hash/skein256256/skein256256` | LICENSE, ORIGIN.md |
+| [skein256256](skein256256/) | NOASSERTION | research | `algos/hash/skein256256/skein256256` | LICENSE, ORIGIN.md |
 | [skein512](skein512/) | MIT OR Apache-2.0 | legacy | `algos/hash/skein/skein512` | SOURCE.md |
-| [skein512256](skein512256/) | NOASSERTION | unverified | `algos/hash/skein512256/skein512256` | LICENSE, ORIGIN.md |
-| [skein512512](skein512512/) | NOASSERTION | unverified | `algos/hash/skein512512/skein512512` | LICENSE, ORIGIN.md |
-| [skinny-aead-m1](skinny-aead-m1/) | MIT | unverified | `algos/aead/skinny-aead/skinny-aead-m1` | COPYING, LICENSE, ORIGIN.md |
-| [skinny-aead-m2](skinny-aead-m2/) | MIT | unverified | `algos/aead/skinny-aead/skinny-aead-m2` | COPYING, LICENSE, ORIGIN.md |
-| [skinny-aead-m3](skinny-aead-m3/) | MIT | unverified | `algos/aead/skinny-aead/skinny-aead-m3` | COPYING, LICENSE, ORIGIN.md |
-| [skinny-aead-m4](skinny-aead-m4/) | MIT | unverified | `algos/aead/skinny-aead/skinny-aead-m4` | COPYING, LICENSE, ORIGIN.md |
-| [skinny-aead-m5](skinny-aead-m5/) | MIT | unverified | `algos/aead/skinny-aead/skinny-aead-m5` | COPYING, LICENSE, ORIGIN.md |
-| [skinny-aead-m6](skinny-aead-m6/) | MIT | unverified | `algos/aead/skinny-aead/skinny-aead-m6` | COPYING, LICENSE, ORIGIN.md |
-| [skinny-tk2-hash](skinny-tk2-hash/) | MIT | unverified | `algos/hash/skinny-aead/skinny-tk2-hash` | COPYING, LICENSE, ORIGIN.md |
-| [skinny-tk3-hash](skinny-tk3-hash/) | MIT | unverified | `algos/hash/skinny-aead/skinny-tk3-hash` | COPYING, LICENSE, ORIGIN.md |
-| [skinnyaeadtk296128v1](skinnyaeadtk296128v1/) | NOASSERTION | unverified | `algos/aead/skinnyaeadtk296128/skinnyaeadtk296128v1` | LICENSE, ORIGIN.md |
-| [skinnyaeadtk29664v1](skinnyaeadtk29664v1/) | NOASSERTION | unverified | `algos/aead/skinnyaeadtk29664/skinnyaeadtk29664v1` | LICENSE, ORIGIN.md |
-| [skinnyaeadtk3128128plusv1](skinnyaeadtk3128128plusv1/) | NOASSERTION | unverified | `algos/aead/skinny-aead/skinnyaeadtk3128128plusv1` | LICENSE, ORIGIN.md |
-| [skinnyaeadtk3128128v1](skinnyaeadtk3128128v1/) | NOASSERTION | unverified | `algos/aead/skinnyaeadtk3128128/skinnyaeadtk3128128v1` | LICENSE, ORIGIN.md |
-| [skinnyaeadtk312864v1](skinnyaeadtk312864v1/) | NOASSERTION | unverified | `algos/aead/skinnyaeadtk312864/skinnyaeadtk312864v1` | LICENSE, ORIGIN.md |
-| [skinnyaeadtk396128v1](skinnyaeadtk396128v1/) | NOASSERTION | unverified | `algos/aead/skinnyaeadtk396128/skinnyaeadtk396128v1` | LICENSE, ORIGIN.md |
-| [skinnyaeadtk39664v1](skinnyaeadtk39664v1/) | NOASSERTION | unverified | `algos/aead/skinnyaeadtk39664/skinnyaeadtk39664v1` | LICENSE, ORIGIN.md |
-| [skinnyhashtk2](skinnyhashtk2/) | NOASSERTION | unverified | `algos/hash/skinnyhashtk2/skinnyhashtk2` | LICENSE, ORIGIN.md |
-| [skinnyhashtk3](skinnyhashtk3/) | NOASSERTION | unverified | `algos/hash/skinnyhashtk3/skinnyhashtk3` | LICENSE, ORIGIN.md |
+| [skein512256](skein512256/) | NOASSERTION | research | `algos/hash/skein512256/skein512256` | LICENSE, ORIGIN.md |
+| [skein512512](skein512512/) | NOASSERTION | research | `algos/hash/skein512512/skein512512` | LICENSE, ORIGIN.md |
+| [skinny-aead-m1](skinny-aead-m1/) | MIT | research | `algos/aead/skinny-aead/skinny-aead-m1` | COPYING, LICENSE, ORIGIN.md |
+| [skinny-aead-m2](skinny-aead-m2/) | MIT | research | `algos/aead/skinny-aead/skinny-aead-m2` | COPYING, LICENSE, ORIGIN.md |
+| [skinny-aead-m3](skinny-aead-m3/) | MIT | research | `algos/aead/skinny-aead/skinny-aead-m3` | COPYING, LICENSE, ORIGIN.md |
+| [skinny-aead-m4](skinny-aead-m4/) | MIT | research | `algos/aead/skinny-aead/skinny-aead-m4` | COPYING, LICENSE, ORIGIN.md |
+| [skinny-aead-m5](skinny-aead-m5/) | MIT | research | `algos/aead/skinny-aead/skinny-aead-m5` | COPYING, LICENSE, ORIGIN.md |
+| [skinny-aead-m6](skinny-aead-m6/) | MIT | research | `algos/aead/skinny-aead/skinny-aead-m6` | COPYING, LICENSE, ORIGIN.md |
+| [skinny-tk2-hash](skinny-tk2-hash/) | MIT | research | `algos/hash/skinny-aead/skinny-tk2-hash` | COPYING, LICENSE, ORIGIN.md |
+| [skinny-tk3-hash](skinny-tk3-hash/) | MIT | research | `algos/hash/skinny-aead/skinny-tk3-hash` | COPYING, LICENSE, ORIGIN.md |
+| [skinnyaeadtk296128v1](skinnyaeadtk296128v1/) | NOASSERTION | research | `algos/aead/skinnyaeadtk296128/skinnyaeadtk296128v1` | LICENSE, ORIGIN.md |
+| [skinnyaeadtk29664v1](skinnyaeadtk29664v1/) | NOASSERTION | research | `algos/aead/skinnyaeadtk29664/skinnyaeadtk29664v1` | LICENSE, ORIGIN.md |
+| [skinnyaeadtk3128128plusv1](skinnyaeadtk3128128plusv1/) | NOASSERTION | research | `algos/aead/skinny-aead/skinnyaeadtk3128128plusv1` | LICENSE, ORIGIN.md |
+| [skinnyaeadtk3128128v1](skinnyaeadtk3128128v1/) | NOASSERTION | research | `algos/aead/skinnyaeadtk3128128/skinnyaeadtk3128128v1` | LICENSE, ORIGIN.md |
+| [skinnyaeadtk312864v1](skinnyaeadtk312864v1/) | NOASSERTION | research | `algos/aead/skinnyaeadtk312864/skinnyaeadtk312864v1` | LICENSE, ORIGIN.md |
+| [skinnyaeadtk396128v1](skinnyaeadtk396128v1/) | NOASSERTION | research | `algos/aead/skinnyaeadtk396128/skinnyaeadtk396128v1` | LICENSE, ORIGIN.md |
+| [skinnyaeadtk39664v1](skinnyaeadtk39664v1/) | NOASSERTION | research | `algos/aead/skinnyaeadtk39664/skinnyaeadtk39664v1` | LICENSE, ORIGIN.md |
+| [skinnyhashtk2](skinnyhashtk2/) | NOASSERTION | research | `algos/hash/skinnyhashtk2/skinnyhashtk2` | LICENSE, ORIGIN.md |
+| [skinnyhashtk3](skinnyhashtk3/) | NOASSERTION | research | `algos/hash/skinnyhashtk3/skinnyhashtk3` | LICENSE, ORIGIN.md |
 | [skipjack](skipjack/) | NOASSERTION | research | `algos/block/skipjack/skipjack` | LICENSE, ORIGIN.md |
 | [slh-dsa-sha2-128f](slh-dsa-sha2-128f/) | Apache-2.0 OR MIT | safe | `algos/sign/slh-dsa/slh-dsa-sha2-128f` | SOURCE.md |
 | [slh-dsa-sha2-128s](slh-dsa-sha2-128s/) | Apache-2.0 OR MIT | safe | `algos/sign/slh-dsa/slh-dsa-sha2-128s` | SOURCE.md |
@@ -2842,584 +2842,584 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [slh-dsa-shake-192s](slh-dsa-shake-192s/) | Apache-2.0 OR MIT | safe | `algos/sign/slh-dsa/slh-dsa-shake-192s` | SOURCE.md |
 | [slh-dsa-shake-256f](slh-dsa-shake-256f/) | Apache-2.0 OR MIT | safe | `algos/sign/slh-dsa/slh-dsa-shake-256f` | SOURCE.md |
 | [slh-dsa-shake-256s](slh-dsa-shake-256s/) | Apache-2.0 OR MIT | safe | `algos/sign/slh-dsa/slh-dsa-shake-256s` | SOURCE.md |
-| [sm2-kdf](sm2-kdf/) | BSD-2-Clause | unverified | `algos/kdf/sm2kdf/sm2-kdf` | LICENSE, ORIGIN.md |
+| [sm2-kdf](sm2-kdf/) | BSD-2-Clause | candidate | `algos/kdf/sm2kdf/sm2-kdf` | LICENSE, ORIGIN.md |
 | [sm2-sign](sm2-sign/) | Apache-2.0 OR MIT | research | `algos/sign/sm2/sm2-sign` | SOURCE.md |
 | [sm3](sm3/) | MIT OR Apache-2.0 | standard | `algos/hash/sm3/sm3` | SOURCE.md |
 | [sm4](sm4/) | MIT OR Apache-2.0 | standard | `algos/block/sm4/sm4` | SOURCE.md |
-| [sm4-ccm](sm4-ccm/) | MIT OR Apache-2.0 | unverified | `algos/aead/sm4-ccm/sm4-ccm` | SOURCE.md |
-| [sm4-gcm](sm4-gcm/) | MIT OR Apache-2.0 | unverified | `algos/aead/sm4-gcm/sm4-gcm` | SOURCE.md |
-| [sm4-xts](sm4-xts/) | Apache-2.0 | unverified | `algos/mode/sm4-xts/sm4-xts` | LICENSE, ORIGIN.md |
-| [sm4-xts-gb](sm4-xts-gb/) | Apache-2.0 | unverified | `algos/mode/sm4-xts/sm4-xts-gb` | LICENSE, ORIGIN.md |
-| [smaug](smaug/) | NOASSERTION | unverified | `algos/kem/smaug/smaug` | LICENSE, ORIGIN.md |
-| [smaugt1v5](smaugt1v5/) | NOASSERTION | unverified | `algos/kem/smaugt1/smaugt1v5` | LICENSE, ORIGIN.md |
-| [smaugt3](smaugt3/) | NOASSERTION | unverified | `algos/kem/smaugt3/smaugt3` | LICENSE, ORIGIN.md |
-| [smaugt3v5](smaugt3v5/) | NOASSERTION | unverified | `algos/kem/smaugt3/smaugt3v5` | LICENSE, ORIGIN.md |
-| [smaugt5](smaugt5/) | NOASSERTION | unverified | `algos/kem/smaugt5/smaugt5` | LICENSE, ORIGIN.md |
-| [smaugt5v5](smaugt5v5/) | NOASSERTION | unverified | `algos/kem/smaugt5/smaugt5v5` | LICENSE, ORIGIN.md |
-| [snefru-2pass-128](snefru-2pass-128/) | NOASSERTION | unverified | `algos/hash/snefru/snefru-2pass-128` | LICENSE, ORIGIN.md |
-| [snefru-2pass-256](snefru-2pass-256/) | NOASSERTION | unverified | `algos/hash/snefru/snefru-2pass-256` | LICENSE, ORIGIN.md |
-| [snefru-4pass-128](snefru-4pass-128/) | NOASSERTION | unverified | `algos/hash/snefru/snefru-4pass-128` | LICENSE, ORIGIN.md |
-| [snefru-4pass-256](snefru-4pass-256/) | NOASSERTION | unverified | `algos/hash/snefru/snefru-4pass-256` | LICENSE, ORIGIN.md |
-| [snefru-8pass-128](snefru-8pass-128/) | NOASSERTION | unverified | `algos/hash/snefru/snefru-8pass-128` | LICENSE, ORIGIN.md |
-| [snefru-8pass-256](snefru-8pass-256/) | NOASSERTION | unverified | `algos/hash/snefru/snefru-8pass-256` | LICENSE, ORIGIN.md |
-| [sneiken128](sneiken128/) | NOASSERTION | unverified | `algos/aead/sneiken128/sneiken128` | LICENSE, ORIGIN.md |
-| [sneiken192](sneiken192/) | NOASSERTION | unverified | `algos/aead/sneiken192/sneiken192` | LICENSE, ORIGIN.md |
-| [sneiken256](sneiken256/) | NOASSERTION | unverified | `algos/aead/sneiken256/sneiken256` | LICENSE, ORIGIN.md |
-| [sneikha256](sneikha256/) | NOASSERTION | unverified | `algos/hash/sneikha256/sneikha256` | LICENSE, ORIGIN.md |
-| [sneikha384](sneikha384/) | NOASSERTION | unverified | `algos/hash/sneikha384/sneikha384` | LICENSE, ORIGIN.md |
-| [snova-i-b](snova-i-b/) | MIT | unverified | `algos/sign/snova/snova-i-b` | LICENSE, ORIGIN.md |
-| [snova-i-b-aes](snova-i-b-aes/) | MIT | unverified | `algos/sign/snova/snova-i-b-aes` | LICENSE, ORIGIN.md |
-| [snova-i-k](snova-i-k/) | MIT | unverified | `algos/sign/snova/snova-i-k` | LICENSE, ORIGIN.md |
-| [snova-i-k-aes](snova-i-k-aes/) | MIT | unverified | `algos/sign/snova/snova-i-k-aes` | LICENSE, ORIGIN.md |
-| [snova-i-s](snova-i-s/) | MIT | unverified | `algos/sign/snova/snova-i-s` | LICENSE, ORIGIN.md |
-| [snova-i-s-aes](snova-i-s-aes/) | MIT | unverified | `algos/sign/snova/snova-i-s-aes` | LICENSE, ORIGIN.md |
-| [snova-iii-b](snova-iii-b/) | MIT | unverified | `algos/sign/snova/snova-iii-b` | LICENSE, ORIGIN.md |
-| [snova-iii-b-aes](snova-iii-b-aes/) | MIT | unverified | `algos/sign/snova/snova-iii-b-aes` | LICENSE, ORIGIN.md |
-| [snova-iii-k](snova-iii-k/) | MIT | unverified | `algos/sign/snova/snova-iii-k` | LICENSE, ORIGIN.md |
-| [snova-iii-k-aes](snova-iii-k-aes/) | MIT | unverified | `algos/sign/snova/snova-iii-k-aes` | LICENSE, ORIGIN.md |
-| [snova-iii-s](snova-iii-s/) | MIT | unverified | `algos/sign/snova/snova-iii-s` | LICENSE, ORIGIN.md |
-| [snova-iii-s-aes](snova-iii-s-aes/) | MIT | unverified | `algos/sign/snova/snova-iii-s-aes` | LICENSE, ORIGIN.md |
-| [snova-v-b](snova-v-b/) | MIT | unverified | `algos/sign/snova/snova-v-b` | LICENSE, ORIGIN.md |
-| [snova-v-b-aes](snova-v-b-aes/) | MIT | unverified | `algos/sign/snova/snova-v-b-aes` | LICENSE, ORIGIN.md |
-| [snova-v-k](snova-v-k/) | MIT | unverified | `algos/sign/snova/snova-v-k` | LICENSE, ORIGIN.md |
-| [snova-v-k-aes](snova-v-k-aes/) | MIT | unverified | `algos/sign/snova/snova-v-k-aes` | LICENSE, ORIGIN.md |
-| [snova-v-s](snova-v-s/) | MIT | unverified | `algos/sign/snova/snova-v-s` | LICENSE, ORIGIN.md |
-| [snova-v-s-aes](snova-v-s-aes/) | MIT | unverified | `algos/sign/snova/snova-v-s-aes` | LICENSE, ORIGIN.md |
-| [snow-2-0](snow-2-0/) | CC0-1.0 | unverified | `algos/stream/snow/snow-2-0` | LICENSE, ORIGIN.md |
-| [snow-3g](snow-3g/) | NOASSERTION | unverified | `algos/stream/snow/snow-3g` | LICENSE, ORIGIN.md |
-| [snow-v](snow-v/) | CC-BY-4.0 | unverified | `algos/stream/snow/snow-v` | LICENSE, ORIGIN.md |
-| [sntrup1013](sntrup1013/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) | unverified | `algos/kem/ntruprime/sntrup1013` | LICENSE, ORIGIN.md |
-| [sntrup1277](sntrup1277/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) | unverified | `algos/kem/ntruprime/sntrup1277` | LICENSE, ORIGIN.md |
-| [sntrup4591761](sntrup4591761/) | NOASSERTION | unverified | `algos/kem/sntrup4591761/sntrup4591761` | LICENSE, ORIGIN.md |
-| [sntrup653](sntrup653/) | NOASSERTION | unverified | `algos/kem/sntrup653/sntrup653` | LICENSE, ORIGIN.md |
-| [sntrup761](sntrup761/) | LicenseRef-Public-Domain | unverified | `algos/kem/ntruprime/sntrup761` | LICENSE, ORIGIN.md |
-| [sntrup857](sntrup857/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) | unverified | `algos/kem/ntruprime/sntrup857` | LICENSE, ORIGIN.md |
-| [sntrup953](sntrup953/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) | unverified | `algos/kem/ntruprime/sntrup953` | LICENSE, ORIGIN.md |
-| [sober-128](sober-128/) | LicenseRef-Public-Domain | unverified | `algos/stream/sober/sober-128` | LICENSE, ORIGIN.md |
-| [solmae-1024](solmae-1024/) | NOASSERTION | unverified | `algos/sign/solmae/solmae-1024` | LICENSE, ORIGIN.md |
-| [solmae-512](solmae-512/) | NOASSERTION | unverified | `algos/sign/solmae/solmae-512` | LICENSE, ORIGIN.md |
-| [sosemanuk](sosemanuk/) | Unlicense | unverified | `algos/stream/sosemanuk/sosemanuk` | LICENSE, ORIGIN.md |
-| [spake2-ed25519](spake2-ed25519/) | MIT OR Apache-2.0 | unverified | `algos/pake/spake2/spake2-ed25519` | SOURCE.md |
+| [sm4-ccm](sm4-ccm/) | MIT OR Apache-2.0 | standard | `algos/aead/sm4-ccm/sm4-ccm` | SOURCE.md |
+| [sm4-gcm](sm4-gcm/) | MIT OR Apache-2.0 | standard | `algos/aead/sm4-gcm/sm4-gcm` | SOURCE.md |
+| [sm4-xts](sm4-xts/) | Apache-2.0 | standard | `algos/mode/sm4-xts/sm4-xts` | LICENSE, ORIGIN.md |
+| [sm4-xts-gb](sm4-xts-gb/) | Apache-2.0 | standard | `algos/mode/sm4-xts/sm4-xts-gb` | LICENSE, ORIGIN.md |
+| [smaug](smaug/) | NOASSERTION | research | `algos/kem/smaug/smaug` | LICENSE, ORIGIN.md |
+| [smaugt1v5](smaugt1v5/) | NOASSERTION | research | `algos/kem/smaugt1/smaugt1v5` | LICENSE, ORIGIN.md |
+| [smaugt3](smaugt3/) | NOASSERTION | research | `algos/kem/smaugt3/smaugt3` | LICENSE, ORIGIN.md |
+| [smaugt3v5](smaugt3v5/) | NOASSERTION | research | `algos/kem/smaugt3/smaugt3v5` | LICENSE, ORIGIN.md |
+| [smaugt5](smaugt5/) | NOASSERTION | research | `algos/kem/smaugt5/smaugt5` | LICENSE, ORIGIN.md |
+| [smaugt5v5](smaugt5v5/) | NOASSERTION | research | `algos/kem/smaugt5/smaugt5v5` | LICENSE, ORIGIN.md |
+| [snefru-2pass-128](snefru-2pass-128/) | NOASSERTION | broken | `algos/hash/snefru/snefru-2pass-128` | LICENSE, ORIGIN.md |
+| [snefru-2pass-256](snefru-2pass-256/) | NOASSERTION | broken | `algos/hash/snefru/snefru-2pass-256` | LICENSE, ORIGIN.md |
+| [snefru-4pass-128](snefru-4pass-128/) | NOASSERTION | broken | `algos/hash/snefru/snefru-4pass-128` | LICENSE, ORIGIN.md |
+| [snefru-4pass-256](snefru-4pass-256/) | NOASSERTION | broken | `algos/hash/snefru/snefru-4pass-256` | LICENSE, ORIGIN.md |
+| [snefru-8pass-128](snefru-8pass-128/) | NOASSERTION | broken | `algos/hash/snefru/snefru-8pass-128` | LICENSE, ORIGIN.md |
+| [snefru-8pass-256](snefru-8pass-256/) | NOASSERTION | broken | `algos/hash/snefru/snefru-8pass-256` | LICENSE, ORIGIN.md |
+| [sneiken128](sneiken128/) | NOASSERTION | research | `algos/aead/sneiken128/sneiken128` | LICENSE, ORIGIN.md |
+| [sneiken192](sneiken192/) | NOASSERTION | research | `algos/aead/sneiken192/sneiken192` | LICENSE, ORIGIN.md |
+| [sneiken256](sneiken256/) | NOASSERTION | research | `algos/aead/sneiken256/sneiken256` | LICENSE, ORIGIN.md |
+| [sneikha256](sneikha256/) | NOASSERTION | research | `algos/hash/sneikha256/sneikha256` | LICENSE, ORIGIN.md |
+| [sneikha384](sneikha384/) | NOASSERTION | research | `algos/hash/sneikha384/sneikha384` | LICENSE, ORIGIN.md |
+| [snova-i-b](snova-i-b/) | MIT | research | `algos/sign/snova/snova-i-b` | LICENSE, ORIGIN.md |
+| [snova-i-b-aes](snova-i-b-aes/) | MIT | research | `algos/sign/snova/snova-i-b-aes` | LICENSE, ORIGIN.md |
+| [snova-i-k](snova-i-k/) | MIT | research | `algos/sign/snova/snova-i-k` | LICENSE, ORIGIN.md |
+| [snova-i-k-aes](snova-i-k-aes/) | MIT | research | `algos/sign/snova/snova-i-k-aes` | LICENSE, ORIGIN.md |
+| [snova-i-s](snova-i-s/) | MIT | research | `algos/sign/snova/snova-i-s` | LICENSE, ORIGIN.md |
+| [snova-i-s-aes](snova-i-s-aes/) | MIT | research | `algos/sign/snova/snova-i-s-aes` | LICENSE, ORIGIN.md |
+| [snova-iii-b](snova-iii-b/) | MIT | research | `algos/sign/snova/snova-iii-b` | LICENSE, ORIGIN.md |
+| [snova-iii-b-aes](snova-iii-b-aes/) | MIT | research | `algos/sign/snova/snova-iii-b-aes` | LICENSE, ORIGIN.md |
+| [snova-iii-k](snova-iii-k/) | MIT | research | `algos/sign/snova/snova-iii-k` | LICENSE, ORIGIN.md |
+| [snova-iii-k-aes](snova-iii-k-aes/) | MIT | research | `algos/sign/snova/snova-iii-k-aes` | LICENSE, ORIGIN.md |
+| [snova-iii-s](snova-iii-s/) | MIT | research | `algos/sign/snova/snova-iii-s` | LICENSE, ORIGIN.md |
+| [snova-iii-s-aes](snova-iii-s-aes/) | MIT | research | `algos/sign/snova/snova-iii-s-aes` | LICENSE, ORIGIN.md |
+| [snova-v-b](snova-v-b/) | MIT | research | `algos/sign/snova/snova-v-b` | LICENSE, ORIGIN.md |
+| [snova-v-b-aes](snova-v-b-aes/) | MIT | research | `algos/sign/snova/snova-v-b-aes` | LICENSE, ORIGIN.md |
+| [snova-v-k](snova-v-k/) | MIT | research | `algos/sign/snova/snova-v-k` | LICENSE, ORIGIN.md |
+| [snova-v-k-aes](snova-v-k-aes/) | MIT | research | `algos/sign/snova/snova-v-k-aes` | LICENSE, ORIGIN.md |
+| [snova-v-s](snova-v-s/) | MIT | research | `algos/sign/snova/snova-v-s` | LICENSE, ORIGIN.md |
+| [snova-v-s-aes](snova-v-s-aes/) | MIT | research | `algos/sign/snova/snova-v-s-aes` | LICENSE, ORIGIN.md |
+| [snow-2-0](snow-2-0/) | CC0-1.0 | candidate | `algos/stream/snow/snow-2-0` | LICENSE, ORIGIN.md |
+| [snow-3g](snow-3g/) | NOASSERTION | standard | `algos/stream/snow/snow-3g` | LICENSE, ORIGIN.md |
+| [snow-v](snow-v/) | CC-BY-4.0 | research | `algos/stream/snow/snow-v` | LICENSE, ORIGIN.md |
+| [sntrup1013](sntrup1013/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) | research | `algos/kem/ntruprime/sntrup1013` | LICENSE, ORIGIN.md |
+| [sntrup1277](sntrup1277/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) | research | `algos/kem/ntruprime/sntrup1277` | LICENSE, ORIGIN.md |
+| [sntrup4591761](sntrup4591761/) | NOASSERTION | research | `algos/kem/sntrup4591761/sntrup4591761` | LICENSE, ORIGIN.md |
+| [sntrup653](sntrup653/) | NOASSERTION | research | `algos/kem/sntrup653/sntrup653` | LICENSE, ORIGIN.md |
+| [sntrup761](sntrup761/) | LicenseRef-Public-Domain | research | `algos/kem/ntruprime/sntrup761` | LICENSE, ORIGIN.md |
+| [sntrup857](sntrup857/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) | research | `algos/kem/ntruprime/sntrup857` | LICENSE, ORIGIN.md |
+| [sntrup953](sntrup953/) | (LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT) | research | `algos/kem/ntruprime/sntrup953` | LICENSE, ORIGIN.md |
+| [sober-128](sober-128/) | LicenseRef-Public-Domain | research | `algos/stream/sober/sober-128` | LICENSE, ORIGIN.md |
+| [solmae-1024](solmae-1024/) | NOASSERTION | research | `algos/sign/solmae/solmae-1024` | LICENSE, ORIGIN.md |
+| [solmae-512](solmae-512/) | NOASSERTION | research | `algos/sign/solmae/solmae-512` | LICENSE, ORIGIN.md |
+| [sosemanuk](sosemanuk/) | Unlicense | research | `algos/stream/sosemanuk/sosemanuk` | LICENSE, ORIGIN.md |
+| [spake2-ed25519](spake2-ed25519/) | MIT OR Apache-2.0 | candidate | `algos/pake/spake2/spake2-ed25519` | SOURCE.md |
 | [sparkle-esch](sparkle-esch/) | GPL-3.0 | research | `algos/hash/sparkle/sparkle-esch` | LICENSE |
 | [sparkle-schwaemm](sparkle-schwaemm/) | GPL-3.0 | research | `algos/aead/sparkle/sparkle-schwaemm` | LICENSE |
-| [sparx-128-128](sparx-128-128/) | CC0-1.0 | unverified | `algos/block/sparx/sparx-128-128` | LICENSE, ORIGIN.md |
-| [sparx-128-256](sparx-128-256/) | CC0-1.0 | unverified | `algos/block/sparx/sparx-128-256` | LICENSE, ORIGIN.md |
-| [sparx-64-128](sparx-64-128/) | CC0-1.0 | unverified | `algos/block/sparx/sparx-64-128` | LICENSE, ORIGIN.md |
-| [speck-128](speck-128/) | BSL-1.0 | unverified | `algos/block/speck/speck-128` | LICENSE, ORIGIN.md |
-| [speck-32](speck-32/) | MIT | unverified | `algos/block/speck/speck-32` | LICENSE, ORIGIN.md |
-| [speck-48](speck-48/) | MIT | unverified | `algos/block/speck/speck-48` | LICENSE, ORIGIN.md |
-| [speck-64](speck-64/) | BSL-1.0 | unverified | `algos/block/speck/speck-64` | LICENSE, ORIGIN.md |
-| [speck-96](speck-96/) | MIT | unverified | `algos/block/speck/speck-96` | LICENSE, ORIGIN.md |
-| [speck128128ctr](speck128128ctr/) | NOASSERTION | unverified | `algos/stream/speck-ctr/speck128128ctr` | LICENSE, ORIGIN.md |
-| [speck128192ctr](speck128192ctr/) | NOASSERTION | unverified | `algos/stream/speck-ctr/speck128192ctr` | LICENSE, ORIGIN.md |
-| [speck128256ctr](speck128256ctr/) | NOASSERTION | unverified | `algos/stream/speck-ctr/speck128256ctr` | LICENSE, ORIGIN.md |
-| [speck64128ctr](speck64128ctr/) | NOASSERTION | unverified | `algos/stream/speck-ctr/speck64128ctr` | LICENSE, ORIGIN.md |
-| [speck6496ctr](speck6496ctr/) | NOASSERTION | unverified | `algos/stream/speck-ctr/speck6496ctr` | LICENSE, ORIGIN.md |
-| [spectralhash-224-sha3r1](spectralhash-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/spectralhash-sha3r1/spectralhash-224-sha3r1` | LICENSE, ORIGIN.md |
-| [spectralhash-256-sha3r1](spectralhash-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/spectralhash-sha3r1/spectralhash-256-sha3r1` | LICENSE, ORIGIN.md |
-| [spectralhash-384-sha3r1](spectralhash-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/spectralhash-sha3r1/spectralhash-384-sha3r1` | LICENSE, ORIGIN.md |
-| [spectralhash-512-sha3r1](spectralhash-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/spectralhash-sha3r1/spectralhash-512-sha3r1` | LICENSE, ORIGIN.md |
-| [sphincs-a-sha2-128f](sphincs-a-sha2-128f/) | NOASSERTION | unverified | `algos/sign/sphincs-alpha/sphincs-a-sha2-128f` | LICENSE, ORIGIN.md |
-| [sphincs-a-sha2-128s](sphincs-a-sha2-128s/) | NOASSERTION | unverified | `algos/sign/sphincs-alpha/sphincs-a-sha2-128s` | LICENSE, ORIGIN.md |
-| [sphincs-a-sha2-192f](sphincs-a-sha2-192f/) | NOASSERTION | unverified | `algos/sign/sphincs-alpha/sphincs-a-sha2-192f` | LICENSE, ORIGIN.md |
-| [sphincs-a-sha2-192s](sphincs-a-sha2-192s/) | NOASSERTION | unverified | `algos/sign/sphincs-alpha/sphincs-a-sha2-192s` | LICENSE, ORIGIN.md |
-| [sphincs-a-sha2-256f](sphincs-a-sha2-256f/) | NOASSERTION | unverified | `algos/sign/sphincs-alpha/sphincs-a-sha2-256f` | LICENSE, ORIGIN.md |
-| [sphincs-a-sha2-256s](sphincs-a-sha2-256s/) | NOASSERTION | unverified | `algos/sign/sphincs-alpha/sphincs-a-sha2-256s` | LICENSE, ORIGIN.md |
-| [sphincs-a-shake-128f](sphincs-a-shake-128f/) | NOASSERTION | unverified | `algos/sign/sphincs-alpha/sphincs-a-shake-128f` | LICENSE, ORIGIN.md |
-| [sphincs-a-shake-128s](sphincs-a-shake-128s/) | NOASSERTION | unverified | `algos/sign/sphincs-alpha/sphincs-a-shake-128s` | LICENSE, ORIGIN.md |
-| [sphincs-a-shake-192f](sphincs-a-shake-192f/) | NOASSERTION | unverified | `algos/sign/sphincs-alpha/sphincs-a-shake-192f` | LICENSE, ORIGIN.md |
-| [sphincs-a-shake-192s](sphincs-a-shake-192s/) | NOASSERTION | unverified | `algos/sign/sphincs-alpha/sphincs-a-shake-192s` | LICENSE, ORIGIN.md |
-| [sphincs-a-shake-256f](sphincs-a-shake-256f/) | NOASSERTION | unverified | `algos/sign/sphincs-alpha/sphincs-a-shake-256f` | LICENSE, ORIGIN.md |
-| [sphincs-a-shake-256s](sphincs-a-shake-256s/) | NOASSERTION | unverified | `algos/sign/sphincs-alpha/sphincs-a-shake-256s` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-128f-r1](sphincs-haraka-128f-r1/) | NOASSERTION | unverified | `algos/sign/sphincsplus-r1/sphincs-haraka-128f-r1` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-128f-robust-r2](sphincs-haraka-128f-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-haraka-128f-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-128f-simple-r2](sphincs-haraka-128f-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-haraka-128f-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-128s-r1](sphincs-haraka-128s-r1/) | NOASSERTION | unverified | `algos/sign/sphincsplus-r1/sphincs-haraka-128s-r1` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-128s-robust-r2](sphincs-haraka-128s-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-haraka-128s-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-128s-simple-r2](sphincs-haraka-128s-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-haraka-128s-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-192f-r1](sphincs-haraka-192f-r1/) | NOASSERTION | unverified | `algos/sign/sphincsplus-r1/sphincs-haraka-192f-r1` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-192f-robust-r2](sphincs-haraka-192f-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-haraka-192f-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-192f-simple-r2](sphincs-haraka-192f-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-haraka-192f-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-192s-r1](sphincs-haraka-192s-r1/) | NOASSERTION | unverified | `algos/sign/sphincsplus-r1/sphincs-haraka-192s-r1` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-192s-robust-r2](sphincs-haraka-192s-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-haraka-192s-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-192s-simple-r2](sphincs-haraka-192s-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-haraka-192s-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-256f-r1](sphincs-haraka-256f-r1/) | NOASSERTION | unverified | `algos/sign/sphincsplus-r1/sphincs-haraka-256f-r1` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-256f-robust-r2](sphincs-haraka-256f-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-haraka-256f-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-256f-simple-r2](sphincs-haraka-256f-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-haraka-256f-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-256s-r1](sphincs-haraka-256s-r1/) | NOASSERTION | unverified | `algos/sign/sphincsplus-r1/sphincs-haraka-256s-r1` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-256s-robust-r2](sphincs-haraka-256s-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-haraka-256s-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-haraka-256s-simple-r2](sphincs-haraka-256s-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-haraka-256s-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-sha2-128f-simple](sphincs-sha2-128f-simple/) | CC0-1.0 | unverified | `algos/sign/sphincs-plus/sphincs-sha2-128f-simple` | LICENSE, ORIGIN.md |
-| [sphincs-sha2-128s-simple](sphincs-sha2-128s-simple/) | CC0-1.0 | unverified | `algos/sign/sphincs-plus/sphincs-sha2-128s-simple` | LICENSE, ORIGIN.md |
-| [sphincs-sha2-192f-simple](sphincs-sha2-192f-simple/) | CC0-1.0 | unverified | `algos/sign/sphincs-plus/sphincs-sha2-192f-simple` | LICENSE, ORIGIN.md |
-| [sphincs-sha2-192s-simple](sphincs-sha2-192s-simple/) | CC0-1.0 | unverified | `algos/sign/sphincs-plus/sphincs-sha2-192s-simple` | LICENSE, ORIGIN.md |
-| [sphincs-sha2-256f-simple](sphincs-sha2-256f-simple/) | CC0-1.0 | unverified | `algos/sign/sphincs-plus/sphincs-sha2-256f-simple` | LICENSE, ORIGIN.md |
-| [sphincs-sha2-256s-simple](sphincs-sha2-256s-simple/) | CC0-1.0 | unverified | `algos/sign/sphincs-plus/sphincs-sha2-256s-simple` | LICENSE, ORIGIN.md |
-| [sphincs-sha256-128f-robust-r2](sphincs-sha256-128f-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-sha256-128f-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-sha256-128f-simple-r2](sphincs-sha256-128f-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-sha256-128f-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-sha256-128s-robust-r2](sphincs-sha256-128s-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-sha256-128s-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-sha256-128s-simple-r2](sphincs-sha256-128s-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-sha256-128s-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-sha256-192f-robust-r2](sphincs-sha256-192f-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-sha256-192f-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-sha256-192f-simple-r2](sphincs-sha256-192f-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-sha256-192f-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-sha256-192s-robust-r2](sphincs-sha256-192s-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-sha256-192s-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-sha256-192s-simple-r2](sphincs-sha256-192s-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-sha256-192s-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-sha256-256f-robust-r2](sphincs-sha256-256f-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-sha256-256f-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-sha256-256f-simple-r2](sphincs-sha256-256f-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-sha256-256f-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-sha256-256s-robust-r2](sphincs-sha256-256s-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-sha256-256s-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-sha256-256s-simple-r2](sphincs-sha256-256s-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-sha256-256s-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-shake-128f-simple](sphincs-shake-128f-simple/) | CC0-1.0 | unverified | `algos/sign/sphincs-plus/sphincs-shake-128f-simple` | LICENSE, ORIGIN.md |
-| [sphincs-shake-128s-simple](sphincs-shake-128s-simple/) | CC0-1.0 | unverified | `algos/sign/sphincs-plus/sphincs-shake-128s-simple` | LICENSE, ORIGIN.md |
-| [sphincs-shake-192f-simple](sphincs-shake-192f-simple/) | CC0-1.0 | unverified | `algos/sign/sphincs-plus/sphincs-shake-192f-simple` | LICENSE, ORIGIN.md |
-| [sphincs-shake-192s-simple](sphincs-shake-192s-simple/) | CC0-1.0 | unverified | `algos/sign/sphincs-plus/sphincs-shake-192s-simple` | LICENSE, ORIGIN.md |
-| [sphincs-shake-256f-simple](sphincs-shake-256f-simple/) | CC0-1.0 | unverified | `algos/sign/sphincs-plus/sphincs-shake-256f-simple` | LICENSE, ORIGIN.md |
-| [sphincs-shake-256s-simple](sphincs-shake-256s-simple/) | CC0-1.0 | unverified | `algos/sign/sphincs-plus/sphincs-shake-256s-simple` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-128f-r1](sphincs-shake256-128f-r1/) | NOASSERTION | unverified | `algos/sign/sphincsplus-r1/sphincs-shake256-128f-r1` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-128f-robust-r2](sphincs-shake256-128f-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-shake256-128f-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-128f-simple-r2](sphincs-shake256-128f-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-shake256-128f-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-128s-r1](sphincs-shake256-128s-r1/) | NOASSERTION | unverified | `algos/sign/sphincsplus-r1/sphincs-shake256-128s-r1` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-128s-robust-r2](sphincs-shake256-128s-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-shake256-128s-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-128s-simple-r2](sphincs-shake256-128s-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-shake256-128s-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-192f-r1](sphincs-shake256-192f-r1/) | NOASSERTION | unverified | `algos/sign/sphincsplus-r1/sphincs-shake256-192f-r1` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-192f-robust-r2](sphincs-shake256-192f-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-shake256-192f-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-192f-simple-r2](sphincs-shake256-192f-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-shake256-192f-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-192s-r1](sphincs-shake256-192s-r1/) | NOASSERTION | unverified | `algos/sign/sphincsplus-r1/sphincs-shake256-192s-r1` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-192s-robust-r2](sphincs-shake256-192s-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-shake256-192s-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-192s-simple-r2](sphincs-shake256-192s-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-shake256-192s-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-256f-r1](sphincs-shake256-256f-r1/) | NOASSERTION | unverified | `algos/sign/sphincsplus-r1/sphincs-shake256-256f-r1` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-256f-robust-r2](sphincs-shake256-256f-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-shake256-256f-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-256f-simple-r2](sphincs-shake256-256f-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-shake256-256f-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-256s-r1](sphincs-shake256-256s-r1/) | NOASSERTION | unverified | `algos/sign/sphincsplus-r1/sphincs-shake256-256s-r1` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-256s-robust-r2](sphincs-shake256-256s-robust-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-shake256-256s-robust-r2` | LICENSE, ORIGIN.md |
-| [sphincs-shake256-256s-simple-r2](sphincs-shake256-256s-simple-r2/) | NOASSERTION | unverified | `algos/sign/sphincs-r2/sphincs-shake256-256s-simple-r2` | LICENSE, ORIGIN.md |
-| [sphincs256](sphincs256/) | NOASSERTION | unverified | `algos/sign/sphincs256/sphincs256` | LICENSE, ORIGIN.md |
-| [sphincsf128harakarobust](sphincsf128harakarobust/) | NOASSERTION | unverified | `algos/sign/sphincsf128harakarobust/sphincsf128harakarobust` | LICENSE, ORIGIN.md |
-| [sphincsf128harakasimple](sphincsf128harakasimple/) | NOASSERTION | unverified | `algos/sign/sphincsf128harakasimple/sphincsf128harakasimple` | LICENSE, ORIGIN.md |
-| [sphincsf128sha256robust](sphincsf128sha256robust/) | NOASSERTION | unverified | `algos/sign/sphincsf128sha256robust/sphincsf128sha256robust` | LICENSE, ORIGIN.md |
-| [sphincsf128sha256simple](sphincsf128sha256simple/) | NOASSERTION | unverified | `algos/sign/sphincsf128sha256simple/sphincsf128sha256simple` | LICENSE, ORIGIN.md |
-| [sphincsf128shake256robust](sphincsf128shake256robust/) | NOASSERTION | unverified | `algos/sign/sphincsf128shake256robust/sphincsf128shake256robust` | LICENSE, ORIGIN.md |
-| [sphincsf128shake256simple](sphincsf128shake256simple/) | NOASSERTION | unverified | `algos/sign/sphincsf128shake256simple/sphincsf128shake256simple` | LICENSE, ORIGIN.md |
-| [sphincsf192harakarobust](sphincsf192harakarobust/) | NOASSERTION | unverified | `algos/sign/sphincsf192harakarobust/sphincsf192harakarobust` | LICENSE, ORIGIN.md |
-| [sphincsf192harakasimple](sphincsf192harakasimple/) | NOASSERTION | unverified | `algos/sign/sphincsf192harakasimple/sphincsf192harakasimple` | LICENSE, ORIGIN.md |
-| [sphincsf192sha256robust](sphincsf192sha256robust/) | NOASSERTION | unverified | `algos/sign/sphincsf192sha256robust/sphincsf192sha256robust` | LICENSE, ORIGIN.md |
-| [sphincsf192sha256simple](sphincsf192sha256simple/) | NOASSERTION | unverified | `algos/sign/sphincsf192sha256simple/sphincsf192sha256simple` | LICENSE, ORIGIN.md |
-| [sphincsf192shake256robust](sphincsf192shake256robust/) | NOASSERTION | unverified | `algos/sign/sphincsf192shake256robust/sphincsf192shake256robust` | LICENSE, ORIGIN.md |
-| [sphincsf192shake256simple](sphincsf192shake256simple/) | NOASSERTION | unverified | `algos/sign/sphincsf192shake256simple/sphincsf192shake256simple` | LICENSE, ORIGIN.md |
-| [sphincsf256harakarobust](sphincsf256harakarobust/) | NOASSERTION | unverified | `algos/sign/sphincsf256harakarobust/sphincsf256harakarobust` | LICENSE, ORIGIN.md |
-| [sphincsf256harakasimple](sphincsf256harakasimple/) | NOASSERTION | unverified | `algos/sign/sphincsf256harakasimple/sphincsf256harakasimple` | LICENSE, ORIGIN.md |
-| [sphincsf256sha256robust](sphincsf256sha256robust/) | NOASSERTION | unverified | `algos/sign/sphincsf256sha256robust/sphincsf256sha256robust` | LICENSE, ORIGIN.md |
-| [sphincsf256sha256simple](sphincsf256sha256simple/) | NOASSERTION | unverified | `algos/sign/sphincsf256sha256simple/sphincsf256sha256simple` | LICENSE, ORIGIN.md |
-| [sphincsf256shake256robust](sphincsf256shake256robust/) | NOASSERTION | unverified | `algos/sign/sphincsf256shake256robust/sphincsf256shake256robust` | LICENSE, ORIGIN.md |
-| [sphincsf256shake256simple](sphincsf256shake256simple/) | NOASSERTION | unverified | `algos/sign/sphincsf256shake256simple/sphincsf256shake256simple` | LICENSE, ORIGIN.md |
-| [sphincss128harakarobust](sphincss128harakarobust/) | NOASSERTION | unverified | `algos/sign/sphincss128harakarobust/sphincss128harakarobust` | LICENSE, ORIGIN.md |
-| [sphincss128harakasimple](sphincss128harakasimple/) | NOASSERTION | unverified | `algos/sign/sphincss128harakasimple/sphincss128harakasimple` | LICENSE, ORIGIN.md |
-| [sphincss128sha256robust](sphincss128sha256robust/) | NOASSERTION | unverified | `algos/sign/sphincss128sha256robust/sphincss128sha256robust` | LICENSE, ORIGIN.md |
-| [sphincss128sha256simple](sphincss128sha256simple/) | NOASSERTION | unverified | `algos/sign/sphincss128sha256simple/sphincss128sha256simple` | LICENSE, ORIGIN.md |
-| [sphincss128shake256robust](sphincss128shake256robust/) | NOASSERTION | unverified | `algos/sign/sphincss128shake256robust/sphincss128shake256robust` | LICENSE, ORIGIN.md |
-| [sphincss128shake256simple](sphincss128shake256simple/) | NOASSERTION | unverified | `algos/sign/sphincss128shake256simple/sphincss128shake256simple` | LICENSE, ORIGIN.md |
-| [sphincss192harakarobust](sphincss192harakarobust/) | NOASSERTION | unverified | `algos/sign/sphincss192harakarobust/sphincss192harakarobust` | LICENSE, ORIGIN.md |
-| [sphincss192harakasimple](sphincss192harakasimple/) | NOASSERTION | unverified | `algos/sign/sphincss192harakasimple/sphincss192harakasimple` | LICENSE, ORIGIN.md |
-| [sphincss192sha256robust](sphincss192sha256robust/) | NOASSERTION | unverified | `algos/sign/sphincss192sha256robust/sphincss192sha256robust` | LICENSE, ORIGIN.md |
-| [sphincss192sha256simple](sphincss192sha256simple/) | NOASSERTION | unverified | `algos/sign/sphincss192sha256simple/sphincss192sha256simple` | LICENSE, ORIGIN.md |
-| [sphincss192shake256robust](sphincss192shake256robust/) | NOASSERTION | unverified | `algos/sign/sphincss192shake256robust/sphincss192shake256robust` | LICENSE, ORIGIN.md |
-| [sphincss192shake256simple](sphincss192shake256simple/) | NOASSERTION | unverified | `algos/sign/sphincss192shake256simple/sphincss192shake256simple` | LICENSE, ORIGIN.md |
-| [sphincss256harakarobust](sphincss256harakarobust/) | NOASSERTION | unverified | `algos/sign/sphincss256harakarobust/sphincss256harakarobust` | LICENSE, ORIGIN.md |
-| [sphincss256harakasimple](sphincss256harakasimple/) | NOASSERTION | unverified | `algos/sign/sphincss256harakasimple/sphincss256harakasimple` | LICENSE, ORIGIN.md |
-| [sphincss256sha256robust](sphincss256sha256robust/) | NOASSERTION | unverified | `algos/sign/sphincss256sha256robust/sphincss256sha256robust` | LICENSE, ORIGIN.md |
-| [sphincss256sha256simple](sphincss256sha256simple/) | NOASSERTION | unverified | `algos/sign/sphincss256sha256simple/sphincss256sha256simple` | LICENSE, ORIGIN.md |
-| [sphincss256shake256robust](sphincss256shake256robust/) | NOASSERTION | unverified | `algos/sign/sphincss256shake256robust/sphincss256shake256robust` | LICENSE, ORIGIN.md |
-| [sphincss256shake256simple](sphincss256shake256simple/) | NOASSERTION | unverified | `algos/sign/sphincss256shake256simple/sphincss256shake256simple` | LICENSE, ORIGIN.md |
+| [sparx-128-128](sparx-128-128/) | CC0-1.0 | research | `algos/block/sparx/sparx-128-128` | LICENSE, ORIGIN.md |
+| [sparx-128-256](sparx-128-256/) | CC0-1.0 | research | `algos/block/sparx/sparx-128-256` | LICENSE, ORIGIN.md |
+| [sparx-64-128](sparx-64-128/) | CC0-1.0 | research | `algos/block/sparx/sparx-64-128` | LICENSE, ORIGIN.md |
+| [speck-128](speck-128/) | BSL-1.0 | research | `algos/block/speck/speck-128` | LICENSE, ORIGIN.md |
+| [speck-32](speck-32/) | MIT | research | `algos/block/speck/speck-32` | LICENSE, ORIGIN.md |
+| [speck-48](speck-48/) | MIT | research | `algos/block/speck/speck-48` | LICENSE, ORIGIN.md |
+| [speck-64](speck-64/) | BSL-1.0 | research | `algos/block/speck/speck-64` | LICENSE, ORIGIN.md |
+| [speck-96](speck-96/) | MIT | research | `algos/block/speck/speck-96` | LICENSE, ORIGIN.md |
+| [speck128128ctr](speck128128ctr/) | NOASSERTION | research | `algos/stream/speck-ctr/speck128128ctr` | LICENSE, ORIGIN.md |
+| [speck128192ctr](speck128192ctr/) | NOASSERTION | research | `algos/stream/speck-ctr/speck128192ctr` | LICENSE, ORIGIN.md |
+| [speck128256ctr](speck128256ctr/) | NOASSERTION | research | `algos/stream/speck-ctr/speck128256ctr` | LICENSE, ORIGIN.md |
+| [speck64128ctr](speck64128ctr/) | NOASSERTION | research | `algos/stream/speck-ctr/speck64128ctr` | LICENSE, ORIGIN.md |
+| [speck6496ctr](speck6496ctr/) | NOASSERTION | research | `algos/stream/speck-ctr/speck6496ctr` | LICENSE, ORIGIN.md |
+| [spectralhash-224-sha3r1](spectralhash-224-sha3r1/) | NOASSERTION | research | `algos/hash/spectralhash-sha3r1/spectralhash-224-sha3r1` | LICENSE, ORIGIN.md |
+| [spectralhash-256-sha3r1](spectralhash-256-sha3r1/) | NOASSERTION | research | `algos/hash/spectralhash-sha3r1/spectralhash-256-sha3r1` | LICENSE, ORIGIN.md |
+| [spectralhash-384-sha3r1](spectralhash-384-sha3r1/) | NOASSERTION | research | `algos/hash/spectralhash-sha3r1/spectralhash-384-sha3r1` | LICENSE, ORIGIN.md |
+| [spectralhash-512-sha3r1](spectralhash-512-sha3r1/) | NOASSERTION | research | `algos/hash/spectralhash-sha3r1/spectralhash-512-sha3r1` | LICENSE, ORIGIN.md |
+| [sphincs-a-sha2-128f](sphincs-a-sha2-128f/) | NOASSERTION | research | `algos/sign/sphincs-alpha/sphincs-a-sha2-128f` | LICENSE, ORIGIN.md |
+| [sphincs-a-sha2-128s](sphincs-a-sha2-128s/) | NOASSERTION | research | `algos/sign/sphincs-alpha/sphincs-a-sha2-128s` | LICENSE, ORIGIN.md |
+| [sphincs-a-sha2-192f](sphincs-a-sha2-192f/) | NOASSERTION | research | `algos/sign/sphincs-alpha/sphincs-a-sha2-192f` | LICENSE, ORIGIN.md |
+| [sphincs-a-sha2-192s](sphincs-a-sha2-192s/) | NOASSERTION | research | `algos/sign/sphincs-alpha/sphincs-a-sha2-192s` | LICENSE, ORIGIN.md |
+| [sphincs-a-sha2-256f](sphincs-a-sha2-256f/) | NOASSERTION | research | `algos/sign/sphincs-alpha/sphincs-a-sha2-256f` | LICENSE, ORIGIN.md |
+| [sphincs-a-sha2-256s](sphincs-a-sha2-256s/) | NOASSERTION | research | `algos/sign/sphincs-alpha/sphincs-a-sha2-256s` | LICENSE, ORIGIN.md |
+| [sphincs-a-shake-128f](sphincs-a-shake-128f/) | NOASSERTION | research | `algos/sign/sphincs-alpha/sphincs-a-shake-128f` | LICENSE, ORIGIN.md |
+| [sphincs-a-shake-128s](sphincs-a-shake-128s/) | NOASSERTION | research | `algos/sign/sphincs-alpha/sphincs-a-shake-128s` | LICENSE, ORIGIN.md |
+| [sphincs-a-shake-192f](sphincs-a-shake-192f/) | NOASSERTION | research | `algos/sign/sphincs-alpha/sphincs-a-shake-192f` | LICENSE, ORIGIN.md |
+| [sphincs-a-shake-192s](sphincs-a-shake-192s/) | NOASSERTION | research | `algos/sign/sphincs-alpha/sphincs-a-shake-192s` | LICENSE, ORIGIN.md |
+| [sphincs-a-shake-256f](sphincs-a-shake-256f/) | NOASSERTION | research | `algos/sign/sphincs-alpha/sphincs-a-shake-256f` | LICENSE, ORIGIN.md |
+| [sphincs-a-shake-256s](sphincs-a-shake-256s/) | NOASSERTION | research | `algos/sign/sphincs-alpha/sphincs-a-shake-256s` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-128f-r1](sphincs-haraka-128f-r1/) | NOASSERTION | research | `algos/sign/sphincsplus-r1/sphincs-haraka-128f-r1` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-128f-robust-r2](sphincs-haraka-128f-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-haraka-128f-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-128f-simple-r2](sphincs-haraka-128f-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-haraka-128f-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-128s-r1](sphincs-haraka-128s-r1/) | NOASSERTION | research | `algos/sign/sphincsplus-r1/sphincs-haraka-128s-r1` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-128s-robust-r2](sphincs-haraka-128s-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-haraka-128s-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-128s-simple-r2](sphincs-haraka-128s-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-haraka-128s-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-192f-r1](sphincs-haraka-192f-r1/) | NOASSERTION | research | `algos/sign/sphincsplus-r1/sphincs-haraka-192f-r1` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-192f-robust-r2](sphincs-haraka-192f-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-haraka-192f-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-192f-simple-r2](sphincs-haraka-192f-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-haraka-192f-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-192s-r1](sphincs-haraka-192s-r1/) | NOASSERTION | research | `algos/sign/sphincsplus-r1/sphincs-haraka-192s-r1` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-192s-robust-r2](sphincs-haraka-192s-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-haraka-192s-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-192s-simple-r2](sphincs-haraka-192s-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-haraka-192s-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-256f-r1](sphincs-haraka-256f-r1/) | NOASSERTION | research | `algos/sign/sphincsplus-r1/sphincs-haraka-256f-r1` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-256f-robust-r2](sphincs-haraka-256f-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-haraka-256f-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-256f-simple-r2](sphincs-haraka-256f-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-haraka-256f-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-256s-r1](sphincs-haraka-256s-r1/) | NOASSERTION | research | `algos/sign/sphincsplus-r1/sphincs-haraka-256s-r1` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-256s-robust-r2](sphincs-haraka-256s-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-haraka-256s-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-haraka-256s-simple-r2](sphincs-haraka-256s-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-haraka-256s-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-sha2-128f-simple](sphincs-sha2-128f-simple/) | CC0-1.0 | research | `algos/sign/sphincs-plus/sphincs-sha2-128f-simple` | LICENSE, ORIGIN.md |
+| [sphincs-sha2-128s-simple](sphincs-sha2-128s-simple/) | CC0-1.0 | research | `algos/sign/sphincs-plus/sphincs-sha2-128s-simple` | LICENSE, ORIGIN.md |
+| [sphincs-sha2-192f-simple](sphincs-sha2-192f-simple/) | CC0-1.0 | research | `algos/sign/sphincs-plus/sphincs-sha2-192f-simple` | LICENSE, ORIGIN.md |
+| [sphincs-sha2-192s-simple](sphincs-sha2-192s-simple/) | CC0-1.0 | research | `algos/sign/sphincs-plus/sphincs-sha2-192s-simple` | LICENSE, ORIGIN.md |
+| [sphincs-sha2-256f-simple](sphincs-sha2-256f-simple/) | CC0-1.0 | research | `algos/sign/sphincs-plus/sphincs-sha2-256f-simple` | LICENSE, ORIGIN.md |
+| [sphincs-sha2-256s-simple](sphincs-sha2-256s-simple/) | CC0-1.0 | research | `algos/sign/sphincs-plus/sphincs-sha2-256s-simple` | LICENSE, ORIGIN.md |
+| [sphincs-sha256-128f-robust-r2](sphincs-sha256-128f-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-sha256-128f-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-sha256-128f-simple-r2](sphincs-sha256-128f-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-sha256-128f-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-sha256-128s-robust-r2](sphincs-sha256-128s-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-sha256-128s-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-sha256-128s-simple-r2](sphincs-sha256-128s-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-sha256-128s-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-sha256-192f-robust-r2](sphincs-sha256-192f-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-sha256-192f-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-sha256-192f-simple-r2](sphincs-sha256-192f-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-sha256-192f-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-sha256-192s-robust-r2](sphincs-sha256-192s-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-sha256-192s-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-sha256-192s-simple-r2](sphincs-sha256-192s-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-sha256-192s-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-sha256-256f-robust-r2](sphincs-sha256-256f-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-sha256-256f-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-sha256-256f-simple-r2](sphincs-sha256-256f-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-sha256-256f-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-sha256-256s-robust-r2](sphincs-sha256-256s-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-sha256-256s-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-sha256-256s-simple-r2](sphincs-sha256-256s-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-sha256-256s-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-shake-128f-simple](sphincs-shake-128f-simple/) | CC0-1.0 | research | `algos/sign/sphincs-plus/sphincs-shake-128f-simple` | LICENSE, ORIGIN.md |
+| [sphincs-shake-128s-simple](sphincs-shake-128s-simple/) | CC0-1.0 | research | `algos/sign/sphincs-plus/sphincs-shake-128s-simple` | LICENSE, ORIGIN.md |
+| [sphincs-shake-192f-simple](sphincs-shake-192f-simple/) | CC0-1.0 | research | `algos/sign/sphincs-plus/sphincs-shake-192f-simple` | LICENSE, ORIGIN.md |
+| [sphincs-shake-192s-simple](sphincs-shake-192s-simple/) | CC0-1.0 | research | `algos/sign/sphincs-plus/sphincs-shake-192s-simple` | LICENSE, ORIGIN.md |
+| [sphincs-shake-256f-simple](sphincs-shake-256f-simple/) | CC0-1.0 | research | `algos/sign/sphincs-plus/sphincs-shake-256f-simple` | LICENSE, ORIGIN.md |
+| [sphincs-shake-256s-simple](sphincs-shake-256s-simple/) | CC0-1.0 | research | `algos/sign/sphincs-plus/sphincs-shake-256s-simple` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-128f-r1](sphincs-shake256-128f-r1/) | NOASSERTION | research | `algos/sign/sphincsplus-r1/sphincs-shake256-128f-r1` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-128f-robust-r2](sphincs-shake256-128f-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-128f-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-128f-simple-r2](sphincs-shake256-128f-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-128f-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-128s-r1](sphincs-shake256-128s-r1/) | NOASSERTION | research | `algos/sign/sphincsplus-r1/sphincs-shake256-128s-r1` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-128s-robust-r2](sphincs-shake256-128s-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-128s-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-128s-simple-r2](sphincs-shake256-128s-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-128s-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-192f-r1](sphincs-shake256-192f-r1/) | NOASSERTION | research | `algos/sign/sphincsplus-r1/sphincs-shake256-192f-r1` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-192f-robust-r2](sphincs-shake256-192f-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-192f-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-192f-simple-r2](sphincs-shake256-192f-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-192f-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-192s-r1](sphincs-shake256-192s-r1/) | NOASSERTION | research | `algos/sign/sphincsplus-r1/sphincs-shake256-192s-r1` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-192s-robust-r2](sphincs-shake256-192s-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-192s-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-192s-simple-r2](sphincs-shake256-192s-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-192s-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-256f-r1](sphincs-shake256-256f-r1/) | NOASSERTION | research | `algos/sign/sphincsplus-r1/sphincs-shake256-256f-r1` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-256f-robust-r2](sphincs-shake256-256f-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-256f-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-256f-simple-r2](sphincs-shake256-256f-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-256f-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-256s-r1](sphincs-shake256-256s-r1/) | NOASSERTION | research | `algos/sign/sphincsplus-r1/sphincs-shake256-256s-r1` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-256s-robust-r2](sphincs-shake256-256s-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-256s-robust-r2` | LICENSE, ORIGIN.md |
+| [sphincs-shake256-256s-simple-r2](sphincs-shake256-256s-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-256s-simple-r2` | LICENSE, ORIGIN.md |
+| [sphincs256](sphincs256/) | NOASSERTION | research | `algos/sign/sphincs256/sphincs256` | LICENSE, ORIGIN.md |
+| [sphincsf128harakarobust](sphincsf128harakarobust/) | NOASSERTION | research | `algos/sign/sphincsf128harakarobust/sphincsf128harakarobust` | LICENSE, ORIGIN.md |
+| [sphincsf128harakasimple](sphincsf128harakasimple/) | NOASSERTION | research | `algos/sign/sphincsf128harakasimple/sphincsf128harakasimple` | LICENSE, ORIGIN.md |
+| [sphincsf128sha256robust](sphincsf128sha256robust/) | NOASSERTION | research | `algos/sign/sphincsf128sha256robust/sphincsf128sha256robust` | LICENSE, ORIGIN.md |
+| [sphincsf128sha256simple](sphincsf128sha256simple/) | NOASSERTION | research | `algos/sign/sphincsf128sha256simple/sphincsf128sha256simple` | LICENSE, ORIGIN.md |
+| [sphincsf128shake256robust](sphincsf128shake256robust/) | NOASSERTION | research | `algos/sign/sphincsf128shake256robust/sphincsf128shake256robust` | LICENSE, ORIGIN.md |
+| [sphincsf128shake256simple](sphincsf128shake256simple/) | NOASSERTION | research | `algos/sign/sphincsf128shake256simple/sphincsf128shake256simple` | LICENSE, ORIGIN.md |
+| [sphincsf192harakarobust](sphincsf192harakarobust/) | NOASSERTION | research | `algos/sign/sphincsf192harakarobust/sphincsf192harakarobust` | LICENSE, ORIGIN.md |
+| [sphincsf192harakasimple](sphincsf192harakasimple/) | NOASSERTION | research | `algos/sign/sphincsf192harakasimple/sphincsf192harakasimple` | LICENSE, ORIGIN.md |
+| [sphincsf192sha256robust](sphincsf192sha256robust/) | NOASSERTION | research | `algos/sign/sphincsf192sha256robust/sphincsf192sha256robust` | LICENSE, ORIGIN.md |
+| [sphincsf192sha256simple](sphincsf192sha256simple/) | NOASSERTION | research | `algos/sign/sphincsf192sha256simple/sphincsf192sha256simple` | LICENSE, ORIGIN.md |
+| [sphincsf192shake256robust](sphincsf192shake256robust/) | NOASSERTION | research | `algos/sign/sphincsf192shake256robust/sphincsf192shake256robust` | LICENSE, ORIGIN.md |
+| [sphincsf192shake256simple](sphincsf192shake256simple/) | NOASSERTION | research | `algos/sign/sphincsf192shake256simple/sphincsf192shake256simple` | LICENSE, ORIGIN.md |
+| [sphincsf256harakarobust](sphincsf256harakarobust/) | NOASSERTION | research | `algos/sign/sphincsf256harakarobust/sphincsf256harakarobust` | LICENSE, ORIGIN.md |
+| [sphincsf256harakasimple](sphincsf256harakasimple/) | NOASSERTION | research | `algos/sign/sphincsf256harakasimple/sphincsf256harakasimple` | LICENSE, ORIGIN.md |
+| [sphincsf256sha256robust](sphincsf256sha256robust/) | NOASSERTION | research | `algos/sign/sphincsf256sha256robust/sphincsf256sha256robust` | LICENSE, ORIGIN.md |
+| [sphincsf256sha256simple](sphincsf256sha256simple/) | NOASSERTION | research | `algos/sign/sphincsf256sha256simple/sphincsf256sha256simple` | LICENSE, ORIGIN.md |
+| [sphincsf256shake256robust](sphincsf256shake256robust/) | NOASSERTION | research | `algos/sign/sphincsf256shake256robust/sphincsf256shake256robust` | LICENSE, ORIGIN.md |
+| [sphincsf256shake256simple](sphincsf256shake256simple/) | NOASSERTION | research | `algos/sign/sphincsf256shake256simple/sphincsf256shake256simple` | LICENSE, ORIGIN.md |
+| [sphincss128harakarobust](sphincss128harakarobust/) | NOASSERTION | research | `algos/sign/sphincss128harakarobust/sphincss128harakarobust` | LICENSE, ORIGIN.md |
+| [sphincss128harakasimple](sphincss128harakasimple/) | NOASSERTION | research | `algos/sign/sphincss128harakasimple/sphincss128harakasimple` | LICENSE, ORIGIN.md |
+| [sphincss128sha256robust](sphincss128sha256robust/) | NOASSERTION | research | `algos/sign/sphincss128sha256robust/sphincss128sha256robust` | LICENSE, ORIGIN.md |
+| [sphincss128sha256simple](sphincss128sha256simple/) | NOASSERTION | research | `algos/sign/sphincss128sha256simple/sphincss128sha256simple` | LICENSE, ORIGIN.md |
+| [sphincss128shake256robust](sphincss128shake256robust/) | NOASSERTION | research | `algos/sign/sphincss128shake256robust/sphincss128shake256robust` | LICENSE, ORIGIN.md |
+| [sphincss128shake256simple](sphincss128shake256simple/) | NOASSERTION | research | `algos/sign/sphincss128shake256simple/sphincss128shake256simple` | LICENSE, ORIGIN.md |
+| [sphincss192harakarobust](sphincss192harakarobust/) | NOASSERTION | research | `algos/sign/sphincss192harakarobust/sphincss192harakarobust` | LICENSE, ORIGIN.md |
+| [sphincss192harakasimple](sphincss192harakasimple/) | NOASSERTION | research | `algos/sign/sphincss192harakasimple/sphincss192harakasimple` | LICENSE, ORIGIN.md |
+| [sphincss192sha256robust](sphincss192sha256robust/) | NOASSERTION | research | `algos/sign/sphincss192sha256robust/sphincss192sha256robust` | LICENSE, ORIGIN.md |
+| [sphincss192sha256simple](sphincss192sha256simple/) | NOASSERTION | research | `algos/sign/sphincss192sha256simple/sphincss192sha256simple` | LICENSE, ORIGIN.md |
+| [sphincss192shake256robust](sphincss192shake256robust/) | NOASSERTION | research | `algos/sign/sphincss192shake256robust/sphincss192shake256robust` | LICENSE, ORIGIN.md |
+| [sphincss192shake256simple](sphincss192shake256simple/) | NOASSERTION | research | `algos/sign/sphincss192shake256simple/sphincss192shake256simple` | LICENSE, ORIGIN.md |
+| [sphincss256harakarobust](sphincss256harakarobust/) | NOASSERTION | research | `algos/sign/sphincss256harakarobust/sphincss256harakarobust` | LICENSE, ORIGIN.md |
+| [sphincss256harakasimple](sphincss256harakasimple/) | NOASSERTION | research | `algos/sign/sphincss256harakasimple/sphincss256harakasimple` | LICENSE, ORIGIN.md |
+| [sphincss256sha256robust](sphincss256sha256robust/) | NOASSERTION | research | `algos/sign/sphincss256sha256robust/sphincss256sha256robust` | LICENSE, ORIGIN.md |
+| [sphincss256sha256simple](sphincss256sha256simple/) | NOASSERTION | research | `algos/sign/sphincss256sha256simple/sphincss256sha256simple` | LICENSE, ORIGIN.md |
+| [sphincss256shake256robust](sphincss256shake256robust/) | NOASSERTION | research | `algos/sign/sphincss256shake256robust/sphincss256shake256robust` | LICENSE, ORIGIN.md |
+| [sphincss256shake256simple](sphincss256shake256simple/) | NOASSERTION | research | `algos/sign/sphincss256shake256simple/sphincss256shake256simple` | LICENSE, ORIGIN.md |
 | [spix](spix/) | MIT | research | `algos/aead/spix/spix` | COPYING |
-| [spix128v1](spix128v1/) | NOASSERTION | unverified | `algos/aead/spix/spix128v1` | LICENSE, ORIGIN.md |
-| [spix128v1-lwc1](spix128v1-lwc1/) | NOASSERTION | unverified | `algos/aead/spix/spix128v1-lwc1` | LICENSE, ORIGIN.md |
-| [splitmix64](splitmix64/) | MIT OR Apache-2.0 | unverified | `algos/prng/splitmix/splitmix64` | SOURCE.md |
-| [spoc-128](spoc-128/) | MIT | unverified | `algos/aead/spoc/spoc-128` | LICENSE, ORIGIN.md |
-| [spoc-64](spoc-64/) | MIT | unverified | `algos/aead/spoc/spoc-64` | LICENSE, ORIGIN.md |
-| [spoc128sliscplight256v1](spoc128sliscplight256v1/) | NOASSERTION | unverified | `algos/aead/spoc/spoc128sliscplight256v1` | LICENSE, ORIGIN.md |
-| [spoc128sliscplight256v1-lwc1](spoc128sliscplight256v1-lwc1/) | NOASSERTION | unverified | `algos/aead/spoc/spoc128sliscplight256v1-lwc1` | LICENSE, ORIGIN.md |
-| [spoc64sliscplight192v1](spoc64sliscplight192v1/) | NOASSERTION | unverified | `algos/aead/spoc/spoc64sliscplight192v1` | LICENSE, ORIGIN.md |
-| [spoc64sliscplight192v1-lwc1](spoc64sliscplight192v1-lwc1/) | NOASSERTION | unverified | `algos/aead/spoc/spoc64sliscplight192v1-lwc1` | LICENSE, ORIGIN.md |
+| [spix128v1](spix128v1/) | NOASSERTION | research | `algos/aead/spix/spix128v1` | LICENSE, ORIGIN.md |
+| [spix128v1-lwc1](spix128v1-lwc1/) | NOASSERTION | research | `algos/aead/spix/spix128v1-lwc1` | LICENSE, ORIGIN.md |
+| [splitmix64](splitmix64/) | MIT OR Apache-2.0 | broken | `algos/prng/splitmix/splitmix64` | SOURCE.md |
+| [spoc-128](spoc-128/) | MIT | research | `algos/aead/spoc/spoc-128` | LICENSE, ORIGIN.md |
+| [spoc-64](spoc-64/) | MIT | research | `algos/aead/spoc/spoc-64` | LICENSE, ORIGIN.md |
+| [spoc128sliscplight256v1](spoc128sliscplight256v1/) | NOASSERTION | research | `algos/aead/spoc/spoc128sliscplight256v1` | LICENSE, ORIGIN.md |
+| [spoc128sliscplight256v1-lwc1](spoc128sliscplight256v1-lwc1/) | NOASSERTION | research | `algos/aead/spoc/spoc128sliscplight256v1-lwc1` | LICENSE, ORIGIN.md |
+| [spoc64sliscplight192v1](spoc64sliscplight192v1/) | NOASSERTION | research | `algos/aead/spoc/spoc64sliscplight192v1` | LICENSE, ORIGIN.md |
+| [spoc64sliscplight192v1-lwc1](spoc64sliscplight192v1-lwc1/) | NOASSERTION | research | `algos/aead/spoc/spoc64sliscplight192v1-lwc1` | LICENSE, ORIGIN.md |
 | [spook](spook/) | MIT | research | `algos/aead/spook/spook` | COPYING |
 | [spook-su](spook-su/) | MIT | research | `algos/aead/spook/spook-su` | COPYING |
-| [spook128mu384v1](spook128mu384v1/) | NOASSERTION | unverified | `algos/aead/spook/spook128mu384v1` | LICENSE, ORIGIN.md |
-| [spook128mu384v1-lwc1](spook128mu384v1-lwc1/) | NOASSERTION | unverified | `algos/aead/spook/spook128mu384v1-lwc1` | LICENSE, ORIGIN.md |
-| [spook128mu384v2](spook128mu384v2/) | NOASSERTION | unverified | `algos/aead/spook128mu384/spook128mu384v2` | LICENSE, ORIGIN.md |
-| [spook128mu512v1](spook128mu512v1/) | NOASSERTION | unverified | `algos/aead/spook/spook128mu512v1` | LICENSE, ORIGIN.md |
-| [spook128mu512v2](spook128mu512v2/) | NOASSERTION | unverified | `algos/aead/spook128mu512/spook128mu512v2` | LICENSE, ORIGIN.md |
-| [spook128su384v1](spook128su384v1/) | NOASSERTION | unverified | `algos/aead/spook/spook128su384v1` | LICENSE, ORIGIN.md |
-| [spook128su384v1-lwc1](spook128su384v1-lwc1/) | NOASSERTION | unverified | `algos/aead/spook/spook128su384v1-lwc1` | LICENSE, ORIGIN.md |
-| [spook128su384v2](spook128su384v2/) | NOASSERTION | unverified | `algos/aead/spook128su384/spook128su384v2` | LICENSE, ORIGIN.md |
-| [spook128su512v1](spook128su512v1/) | NOASSERTION | unverified | `algos/aead/spook/spook128su512v1` | LICENSE, ORIGIN.md |
-| [spook128su512v2](spook128su512v2/) | NOASSERTION | unverified | `algos/aead/spook128su512/spook128su512v2` | LICENSE, ORIGIN.md |
-| [spookyhash](spookyhash/) | CC0-1.0 | unverified | `algos/checksum/spookyhash/spookyhash` | COPYING, LICENSE, ORIGIN.md |
-| [spritz](spritz/) | ISC | unverified | `algos/stream/spritz/spritz` | LICENSE, ORIGIN.md |
-| [sqisign-lvl1](sqisign-lvl1/) | NOASSERTION | unverified | `algos/sign/sqisign/sqisign-lvl1` | LICENSE, ORIGIN.md |
-| [sqisign-lvl3](sqisign-lvl3/) | NOASSERTION | unverified | `algos/sign/sqisign/sqisign-lvl3` | LICENSE, ORIGIN.md |
-| [sqisign-lvl5](sqisign-lvl5/) | NOASSERTION | unverified | `algos/sign/sqisign/sqisign-lvl5` | LICENSE, ORIGIN.md |
-| [sqisign-p324-3](sqisign-p324-3/) | Apache-2.0 | unverified | `algos/sign/sqisign/sqisign-p324-3` | LICENSE, ORIGIN.md |
-| [sqisign-p500-27](sqisign-p500-27/) | Apache-2.0 | unverified | `algos/sign/sqisign/sqisign-p500-27` | LICENSE, ORIGIN.md |
-| [sqisign-p664-17](sqisign-p664-17/) | Apache-2.0 | unverified | `algos/sign/sqisign/sqisign-p664-17` | LICENSE, ORIGIN.md |
-| [square](square/) | BSL-1.0 | unverified | `algos/block/square/square` | LICENSE, ORIGIN.md |
+| [spook128mu384v1](spook128mu384v1/) | NOASSERTION | research | `algos/aead/spook/spook128mu384v1` | LICENSE, ORIGIN.md |
+| [spook128mu384v1-lwc1](spook128mu384v1-lwc1/) | NOASSERTION | research | `algos/aead/spook/spook128mu384v1-lwc1` | LICENSE, ORIGIN.md |
+| [spook128mu384v2](spook128mu384v2/) | NOASSERTION | research | `algos/aead/spook128mu384/spook128mu384v2` | LICENSE, ORIGIN.md |
+| [spook128mu512v1](spook128mu512v1/) | NOASSERTION | research | `algos/aead/spook/spook128mu512v1` | LICENSE, ORIGIN.md |
+| [spook128mu512v2](spook128mu512v2/) | NOASSERTION | research | `algos/aead/spook128mu512/spook128mu512v2` | LICENSE, ORIGIN.md |
+| [spook128su384v1](spook128su384v1/) | NOASSERTION | research | `algos/aead/spook/spook128su384v1` | LICENSE, ORIGIN.md |
+| [spook128su384v1-lwc1](spook128su384v1-lwc1/) | NOASSERTION | research | `algos/aead/spook/spook128su384v1-lwc1` | LICENSE, ORIGIN.md |
+| [spook128su384v2](spook128su384v2/) | NOASSERTION | research | `algos/aead/spook128su384/spook128su384v2` | LICENSE, ORIGIN.md |
+| [spook128su512v1](spook128su512v1/) | NOASSERTION | research | `algos/aead/spook/spook128su512v1` | LICENSE, ORIGIN.md |
+| [spook128su512v2](spook128su512v2/) | NOASSERTION | research | `algos/aead/spook128su512/spook128su512v2` | LICENSE, ORIGIN.md |
+| [spookyhash](spookyhash/) | CC0-1.0 | candidate | `algos/checksum/spookyhash/spookyhash` | COPYING, LICENSE, ORIGIN.md |
+| [spritz](spritz/) | ISC | research | `algos/stream/spritz/spritz` | LICENSE, ORIGIN.md |
+| [sqisign-lvl1](sqisign-lvl1/) | NOASSERTION | research | `algos/sign/sqisign/sqisign-lvl1` | LICENSE, ORIGIN.md |
+| [sqisign-lvl3](sqisign-lvl3/) | NOASSERTION | research | `algos/sign/sqisign/sqisign-lvl3` | LICENSE, ORIGIN.md |
+| [sqisign-lvl5](sqisign-lvl5/) | NOASSERTION | research | `algos/sign/sqisign/sqisign-lvl5` | LICENSE, ORIGIN.md |
+| [sqisign-p324-3](sqisign-p324-3/) | Apache-2.0 | research | `algos/sign/sqisign/sqisign-p324-3` | LICENSE, ORIGIN.md |
+| [sqisign-p500-27](sqisign-p500-27/) | Apache-2.0 | research | `algos/sign/sqisign/sqisign-p500-27` | LICENSE, ORIGIN.md |
+| [sqisign-p664-17](sqisign-p664-17/) | Apache-2.0 | research | `algos/sign/sqisign/sqisign-p664-17` | LICENSE, ORIGIN.md |
+| [square](square/) | BSL-1.0 | research | `algos/block/square/square` | LICENSE, ORIGIN.md |
 | [srp-6a-2048-sha256](srp-6a-2048-sha256/) | MIT OR Apache-2.0 | legacy | `algos/pake/srp/srp-6a-2048-sha256` | SOURCE.md |
-| [srtpi-pke-r1](srtpi-pke-r1/) | NOASSERTION | unverified | `algos/pke/srtpi-r1/srtpi-pke-r1` | LICENSE, ORIGIN.md |
+| [srtpi-pke-r1](srtpi-pke-r1/) | NOASSERTION | broken | `algos/pke/srtpi-r1/srtpi-pke-r1` | LICENSE, ORIGIN.md |
 | [sss](sss/) | NOASSERTION | broken | `algos/aead/sss/sss` | LICENSE, ORIGIN.md |
-| [streamhash-224-sha3r1](streamhash-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/streamhash-sha3r1/streamhash-224-sha3r1` | LICENSE, ORIGIN.md |
-| [streamhash-256-sha3r1](streamhash-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/streamhash-sha3r1/streamhash-256-sha3r1` | LICENSE, ORIGIN.md |
-| [streamhash-384-sha3r1](streamhash-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/streamhash-sha3r1/streamhash-384-sha3r1` | LICENSE, ORIGIN.md |
-| [streamhash-512-sha3r1](streamhash-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/streamhash-sha3r1/streamhash-512-sha3r1` | LICENSE, ORIGIN.md |
+| [streamhash-224-sha3r1](streamhash-224-sha3r1/) | NOASSERTION | research | `algos/hash/streamhash-sha3r1/streamhash-224-sha3r1` | LICENSE, ORIGIN.md |
+| [streamhash-256-sha3r1](streamhash-256-sha3r1/) | NOASSERTION | research | `algos/hash/streamhash-sha3r1/streamhash-256-sha3r1` | LICENSE, ORIGIN.md |
+| [streamhash-384-sha3r1](streamhash-384-sha3r1/) | NOASSERTION | research | `algos/hash/streamhash-sha3r1/streamhash-384-sha3r1` | LICENSE, ORIGIN.md |
+| [streamhash-512-sha3r1](streamhash-512-sha3r1/) | NOASSERTION | research | `algos/hash/streamhash-sha3r1/streamhash-512-sha3r1` | LICENSE, ORIGIN.md |
 | [streebog256](streebog256/) | MIT OR Apache-2.0 | standard | `algos/hash/streebog/streebog256` | SOURCE.md |
 | [streebog512](streebog512/) | MIT OR Apache-2.0 | standard | `algos/hash/streebog/streebog512` | SOURCE.md |
-| [stribob](stribob/) | NOASSERTION | unverified | `algos/aead/stribob/stribob` | LICENSE, ORIGIN.md |
-| [stribob192r1](stribob192r1/) | NOASSERTION | unverified | `algos/aead/stribob192r1/stribob192r1` | LICENSE, ORIGIN.md |
-| [stribob192r2](stribob192r2/) | NOASSERTION | unverified | `algos/aead/stribob192r2/stribob192r2` | LICENSE, ORIGIN.md |
-| [strumok-512](strumok-512/) | BSD-2-Clause | unverified | `algos/stream/strumok/strumok-512` | LICENSE, ORIGIN.md |
+| [stribob](stribob/) | NOASSERTION | research | `algos/aead/stribob/stribob` | LICENSE, ORIGIN.md |
+| [stribob192r1](stribob192r1/) | NOASSERTION | research | `algos/aead/stribob192r1/stribob192r1` | LICENSE, ORIGIN.md |
+| [stribob192r2](stribob192r2/) | NOASSERTION | research | `algos/aead/stribob192r2/stribob192r2` | LICENSE, ORIGIN.md |
+| [strumok-512](strumok-512/) | BSD-2-Clause | candidate | `algos/stream/strumok/strumok-512` | LICENSE, ORIGIN.md |
 | [subterranean](subterranean/) | MIT | research | `algos/aead/subterranean/subterranean` | COPYING |
-| [subterranean-hash](subterranean-hash/) | MIT | unverified | `algos/hash/subterranean/subterranean-hash` | LICENSE, ORIGIN.md |
-| [subterraneanv1](subterraneanv1/) | NOASSERTION | unverified | `algos/aead/subterranean/subterraneanv1` | LICENSE, ORIGIN.md |
-| [subterraneanv1-hash](subterraneanv1-hash/) | NOASSERTION | unverified | `algos/hash/subterranean/subterraneanv1-hash` | LICENSE, ORIGIN.md |
+| [subterranean-hash](subterranean-hash/) | MIT | research | `algos/hash/subterranean/subterranean-hash` | LICENSE, ORIGIN.md |
+| [subterraneanv1](subterraneanv1/) | NOASSERTION | research | `algos/aead/subterranean/subterraneanv1` | LICENSE, ORIGIN.md |
+| [subterraneanv1-hash](subterraneanv1-hash/) | NOASSERTION | research | `algos/hash/subterranean/subterraneanv1-hash` | LICENSE, ORIGIN.md |
 | [sundae](sundae/) | MIT | research | `algos/aead/sundae/sundae` | COPYING |
 | [sundae-0](sundae-0/) | MIT | research | `algos/aead/sundae/sundae-0` | COPYING |
 | [sundae-128](sundae-128/) | MIT | research | `algos/aead/sundae/sundae-128` | COPYING |
 | [sundae-64](sundae-64/) | MIT | research | `algos/aead/sundae/sundae-64` | COPYING |
-| [sundaegift0v1](sundaegift0v1/) | NOASSERTION | unverified | `algos/aead/sundaegift0/sundaegift0v1` | LICENSE, ORIGIN.md |
-| [sundaegift128v1](sundaegift128v1/) | NOASSERTION | unverified | `algos/aead/sundaegift128/sundaegift128v1` | LICENSE, ORIGIN.md |
-| [sundaegift64v1](sundaegift64v1/) | NOASSERTION | unverified | `algos/aead/sundaegift64/sundaegift64v1` | LICENSE, ORIGIN.md |
-| [sundaegift96v1](sundaegift96v1/) | NOASSERTION | unverified | `algos/aead/sundaegift96/sundaegift96v1` | LICENSE, ORIGIN.md |
-| [sunmd5](sunmd5/) | LGPL-2.1-or-later | unverified | `algos/pwhash/sunmd5/sunmd5` | LICENSE, ORIGIN.md |
-| [swifftx-224-sha3r1](swifftx-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/swifftx-sha3r1/swifftx-224-sha3r1` | LICENSE, ORIGIN.md |
-| [swifftx-256-sha3r1](swifftx-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/swifftx-sha3r1/swifftx-256-sha3r1` | LICENSE, ORIGIN.md |
-| [swifftx-384-sha3r1](swifftx-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/swifftx-sha3r1/swifftx-384-sha3r1` | LICENSE, ORIGIN.md |
-| [swifftx-512-sha3r1](swifftx-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/swifftx-sha3r1/swifftx-512-sha3r1` | LICENSE, ORIGIN.md |
-| [syconaer64128v1](syconaer64128v1/) | NOASSERTION | unverified | `algos/aead/sycon/syconaer64128v1` | LICENSE, ORIGIN.md |
-| [syconaer96128v1](syconaer96128v1/) | NOASSERTION | unverified | `algos/aead/sycon/syconaer96128v1` | LICENSE, ORIGIN.md |
-| [syconhash256v1](syconhash256v1/) | NOASSERTION | unverified | `algos/hash/sycon/syconhash256v1` | LICENSE, ORIGIN.md |
-| [sysv-sum](sysv-sum/) | GPL-3.0-or-later | unverified | `algos/checksum/sum/sysv-sum` | LICENSE, ORIGIN.md |
-| [t1ha0-32](t1ha0-32/) | Zlib | unverified | `algos/checksum/t1ha/t1ha0-32` | SOURCE.md |
-| [t1ha1](t1ha1/) | Zlib | unverified | `algos/checksum/t1ha/t1ha1` | SOURCE.md |
-| [t1ha2](t1ha2/) | Zlib | unverified | `algos/checksum/t1ha/t1ha2` | SOURCE.md |
-| [t1ha2-128](t1ha2-128/) | Zlib | unverified | `algos/checksum/t1ha/t1ha2-128` | SOURCE.md |
-| [tangle-224-sha3r1](tangle-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/tangle-sha3r1/tangle-224-sha3r1` | LICENSE, ORIGIN.md |
-| [tangle-256-sha3r1](tangle-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/tangle-sha3r1/tangle-256-sha3r1` | LICENSE, ORIGIN.md |
-| [tangle-384-sha3r1](tangle-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/tangle-sha3r1/tangle-384-sha3r1` | LICENSE, ORIGIN.md |
-| [tangle-512-sha3r1](tangle-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/tangle-sha3r1/tangle-512-sha3r1` | LICENSE, ORIGIN.md |
-| [tango642](tango642/) | NOASSERTION | unverified | `algos/stream/tango642/tango642` | LICENSE, ORIGIN.md |
+| [sundaegift0v1](sundaegift0v1/) | NOASSERTION | research | `algos/aead/sundaegift0/sundaegift0v1` | LICENSE, ORIGIN.md |
+| [sundaegift128v1](sundaegift128v1/) | NOASSERTION | research | `algos/aead/sundaegift128/sundaegift128v1` | LICENSE, ORIGIN.md |
+| [sundaegift64v1](sundaegift64v1/) | NOASSERTION | research | `algos/aead/sundaegift64/sundaegift64v1` | LICENSE, ORIGIN.md |
+| [sundaegift96v1](sundaegift96v1/) | NOASSERTION | research | `algos/aead/sundaegift96/sundaegift96v1` | LICENSE, ORIGIN.md |
+| [sunmd5](sunmd5/) | LGPL-2.1-or-later | legacy | `algos/pwhash/sunmd5/sunmd5` | LICENSE, ORIGIN.md |
+| [swifftx-224-sha3r1](swifftx-224-sha3r1/) | NOASSERTION | research | `algos/hash/swifftx-sha3r1/swifftx-224-sha3r1` | LICENSE, ORIGIN.md |
+| [swifftx-256-sha3r1](swifftx-256-sha3r1/) | NOASSERTION | research | `algos/hash/swifftx-sha3r1/swifftx-256-sha3r1` | LICENSE, ORIGIN.md |
+| [swifftx-384-sha3r1](swifftx-384-sha3r1/) | NOASSERTION | research | `algos/hash/swifftx-sha3r1/swifftx-384-sha3r1` | LICENSE, ORIGIN.md |
+| [swifftx-512-sha3r1](swifftx-512-sha3r1/) | NOASSERTION | research | `algos/hash/swifftx-sha3r1/swifftx-512-sha3r1` | LICENSE, ORIGIN.md |
+| [syconaer64128v1](syconaer64128v1/) | NOASSERTION | research | `algos/aead/sycon/syconaer64128v1` | LICENSE, ORIGIN.md |
+| [syconaer96128v1](syconaer96128v1/) | NOASSERTION | research | `algos/aead/sycon/syconaer96128v1` | LICENSE, ORIGIN.md |
+| [syconhash256v1](syconhash256v1/) | NOASSERTION | research | `algos/hash/sycon/syconhash256v1` | LICENSE, ORIGIN.md |
+| [sysv-sum](sysv-sum/) | GPL-3.0-or-later | candidate | `algos/checksum/sum/sysv-sum` | LICENSE, ORIGIN.md |
+| [t1ha0-32](t1ha0-32/) | Zlib | candidate | `algos/checksum/t1ha/t1ha0-32` | SOURCE.md |
+| [t1ha1](t1ha1/) | Zlib | candidate | `algos/checksum/t1ha/t1ha1` | SOURCE.md |
+| [t1ha2](t1ha2/) | Zlib | candidate | `algos/checksum/t1ha/t1ha2` | SOURCE.md |
+| [t1ha2-128](t1ha2-128/) | Zlib | candidate | `algos/checksum/t1ha/t1ha2-128` | SOURCE.md |
+| [tangle-224-sha3r1](tangle-224-sha3r1/) | NOASSERTION | research | `algos/hash/tangle-sha3r1/tangle-224-sha3r1` | LICENSE, ORIGIN.md |
+| [tangle-256-sha3r1](tangle-256-sha3r1/) | NOASSERTION | research | `algos/hash/tangle-sha3r1/tangle-256-sha3r1` | LICENSE, ORIGIN.md |
+| [tangle-384-sha3r1](tangle-384-sha3r1/) | NOASSERTION | research | `algos/hash/tangle-sha3r1/tangle-384-sha3r1` | LICENSE, ORIGIN.md |
+| [tangle-512-sha3r1](tangle-512-sha3r1/) | NOASSERTION | research | `algos/hash/tangle-sha3r1/tangle-512-sha3r1` | LICENSE, ORIGIN.md |
+| [tango642](tango642/) | NOASSERTION | research | `algos/stream/tango642/tango642` | LICENSE, ORIGIN.md |
 | [tea](tea/) | NOASSERTION | research | `algos/block/tea/tea` | LICENSE, ORIGIN.md |
-| [tetra-hurdle](tetra-hurdle/) | Apache-2.0 | unverified | `algos/block/tetra/tetra-hurdle` | LICENSE, ORIGIN.md |
-| [tetra-taa1-ta11](tetra-taa1-ta11/) | Apache-2.0 | unverified | `algos/kdf/tetra-taa1/tetra-taa1-ta11` | LICENSE, ORIGIN.md |
-| [tetra-taa1-ta12](tetra-taa1-ta12/) | Apache-2.0 | unverified | `algos/kdf/tetra-taa1/tetra-taa1-ta12` | LICENSE, ORIGIN.md |
-| [tetra-taa1-ta21](tetra-taa1-ta21/) | Apache-2.0 | unverified | `algos/kdf/tetra-taa1/tetra-taa1-ta21` | LICENSE, ORIGIN.md |
+| [tetra-hurdle](tetra-hurdle/) | Apache-2.0 | research | `algos/block/tetra/tetra-hurdle` | LICENSE, ORIGIN.md |
+| [tetra-taa1-ta11](tetra-taa1-ta11/) | Apache-2.0 | research | `algos/kdf/tetra-taa1/tetra-taa1-ta11` | LICENSE, ORIGIN.md |
+| [tetra-taa1-ta12](tetra-taa1-ta12/) | Apache-2.0 | research | `algos/kdf/tetra-taa1/tetra-taa1-ta12` | LICENSE, ORIGIN.md |
+| [tetra-taa1-ta21](tetra-taa1-ta21/) | Apache-2.0 | research | `algos/kdf/tetra-taa1/tetra-taa1-ta21` | LICENSE, ORIGIN.md |
 | [tetra-tea1](tetra-tea1/) | Apache-2.0 | broken | `algos/stream/tetra/tetra-tea1` | LICENSE, ORIGIN.md |
 | [tetra-tea2](tetra-tea2/) | Apache-2.0 | legacy | `algos/stream/tetra/tetra-tea2` | LICENSE, ORIGIN.md |
 | [tetra-tea3](tetra-tea3/) | Apache-2.0 | legacy | `algos/stream/tetra/tetra-tea3` | LICENSE, ORIGIN.md |
-| [tgifm1128v1](tgifm1128v1/) | NOASSERTION | unverified | `algos/aead/tgifm1128/tgifm1128v1` | LICENSE, ORIGIN.md |
-| [tgifm2128v1](tgifm2128v1/) | NOASSERTION | unverified | `algos/aead/tgifm2128/tgifm2128v1` | LICENSE, ORIGIN.md |
-| [tgifn1128v1](tgifn1128v1/) | NOASSERTION | unverified | `algos/aead/tgifn1128/tgifn1128v1` | LICENSE, ORIGIN.md |
-| [tgifn2128v1](tgifn2128v1/) | NOASSERTION | unverified | `algos/aead/tgifn2128/tgifn2128v1` | LICENSE, ORIGIN.md |
-| [thin-ice](thin-ice/) | LicenseRef-Public-Domain | unverified | `algos/block/ice/thin-ice` | LICENSE, ORIGIN.md |
-| [threebears-babybear-r1](threebears-babybear-r1/) | NOASSERTION | unverified | `algos/kem/threebears-r1/threebears-babybear-r1` | LICENSE, ORIGIN.md |
-| [threebears-babybear-r2](threebears-babybear-r2/) | NOASSERTION | unverified | `algos/kem/threebears-r2/threebears-babybear-r2` | LICENSE, ORIGIN.md |
-| [threebears-babybearephem-r1](threebears-babybearephem-r1/) | NOASSERTION | unverified | `algos/kem/threebears-r1/threebears-babybearephem-r1` | LICENSE, ORIGIN.md |
-| [threebears-babybearephem-r2](threebears-babybearephem-r2/) | NOASSERTION | unverified | `algos/kem/threebears-r2/threebears-babybearephem-r2` | LICENSE, ORIGIN.md |
-| [threebears-mamabear-r1](threebears-mamabear-r1/) | NOASSERTION | unverified | `algos/kem/threebears-r1/threebears-mamabear-r1` | LICENSE, ORIGIN.md |
-| [threebears-mamabear-r2](threebears-mamabear-r2/) | NOASSERTION | unverified | `algos/kem/threebears-r2/threebears-mamabear-r2` | LICENSE, ORIGIN.md |
-| [threebears-mamabearephem-r1](threebears-mamabearephem-r1/) | NOASSERTION | unverified | `algos/kem/threebears-r1/threebears-mamabearephem-r1` | LICENSE, ORIGIN.md |
-| [threebears-mamabearephem-r2](threebears-mamabearephem-r2/) | NOASSERTION | unverified | `algos/kem/threebears-r2/threebears-mamabearephem-r2` | LICENSE, ORIGIN.md |
-| [threebears-papabear-r1](threebears-papabear-r1/) | NOASSERTION | unverified | `algos/kem/threebears-r1/threebears-papabear-r1` | LICENSE, ORIGIN.md |
-| [threebears-papabear-r2](threebears-papabear-r2/) | NOASSERTION | unverified | `algos/kem/threebears-r2/threebears-papabear-r2` | LICENSE, ORIGIN.md |
-| [threebears-papabearephem-r1](threebears-papabearephem-r1/) | NOASSERTION | unverified | `algos/kem/threebears-r1/threebears-papabearephem-r1` | LICENSE, ORIGIN.md |
-| [threebears-papabearephem-r2](threebears-papabearephem-r2/) | NOASSERTION | unverified | `algos/kem/threebears-r2/threebears-papabearephem-r2` | LICENSE, ORIGIN.md |
-| [threebears1248r2cca](threebears1248r2cca/) | NOASSERTION | unverified | `algos/kem/threebears1248r2cca/threebears1248r2cca` | LICENSE, ORIGIN.md |
-| [threebears1248r2ccax](threebears1248r2ccax/) | NOASSERTION | unverified | `algos/kem/threebears1248r2ccax/threebears1248r2ccax` | LICENSE, ORIGIN.md |
-| [threebears1248r2cpa](threebears1248r2cpa/) | NOASSERTION | unverified | `algos/kem/threebears1248r2cpa/threebears1248r2cpa` | LICENSE, ORIGIN.md |
-| [threebears1248r2cpax](threebears1248r2cpax/) | NOASSERTION | unverified | `algos/kem/threebears1248r2cpax/threebears1248r2cpax` | LICENSE, ORIGIN.md |
-| [threebears624r2cca](threebears624r2cca/) | NOASSERTION | unverified | `algos/kem/threebears624r2cca/threebears624r2cca` | LICENSE, ORIGIN.md |
-| [threebears624r2ccax](threebears624r2ccax/) | NOASSERTION | unverified | `algos/kem/threebears624r2ccax/threebears624r2ccax` | LICENSE, ORIGIN.md |
-| [threebears624r2cpa](threebears624r2cpa/) | NOASSERTION | unverified | `algos/kem/threebears624r2cpa/threebears624r2cpa` | LICENSE, ORIGIN.md |
-| [threebears624r2cpax](threebears624r2cpax/) | NOASSERTION | unverified | `algos/kem/threebears624r2cpax/threebears624r2cpax` | LICENSE, ORIGIN.md |
-| [threebears936r2cca](threebears936r2cca/) | NOASSERTION | unverified | `algos/kem/threebears936r2cca/threebears936r2cca` | LICENSE, ORIGIN.md |
-| [threebears936r2ccax](threebears936r2ccax/) | NOASSERTION | unverified | `algos/kem/threebears936r2ccax/threebears936r2ccax` | LICENSE, ORIGIN.md |
-| [threebears936r2cpa](threebears936r2cpa/) | NOASSERTION | unverified | `algos/kem/threebears936r2cpa/threebears936r2cpa` | LICENSE, ORIGIN.md |
-| [threebears936r2cpax](threebears936r2cpax/) | NOASSERTION | unverified | `algos/kem/threebears936r2cpax/threebears936r2cpax` | LICENSE, ORIGIN.md |
+| [tgifm1128v1](tgifm1128v1/) | NOASSERTION | research | `algos/aead/tgifm1128/tgifm1128v1` | LICENSE, ORIGIN.md |
+| [tgifm2128v1](tgifm2128v1/) | NOASSERTION | research | `algos/aead/tgifm2128/tgifm2128v1` | LICENSE, ORIGIN.md |
+| [tgifn1128v1](tgifn1128v1/) | NOASSERTION | research | `algos/aead/tgifn1128/tgifn1128v1` | LICENSE, ORIGIN.md |
+| [tgifn2128v1](tgifn2128v1/) | NOASSERTION | research | `algos/aead/tgifn2128/tgifn2128v1` | LICENSE, ORIGIN.md |
+| [thin-ice](thin-ice/) | LicenseRef-Public-Domain | research | `algos/block/ice/thin-ice` | LICENSE, ORIGIN.md |
+| [threebears-babybear-r1](threebears-babybear-r1/) | NOASSERTION | research | `algos/kem/threebears-r1/threebears-babybear-r1` | LICENSE, ORIGIN.md |
+| [threebears-babybear-r2](threebears-babybear-r2/) | NOASSERTION | research | `algos/kem/threebears-r2/threebears-babybear-r2` | LICENSE, ORIGIN.md |
+| [threebears-babybearephem-r1](threebears-babybearephem-r1/) | NOASSERTION | research | `algos/kem/threebears-r1/threebears-babybearephem-r1` | LICENSE, ORIGIN.md |
+| [threebears-babybearephem-r2](threebears-babybearephem-r2/) | NOASSERTION | research | `algos/kem/threebears-r2/threebears-babybearephem-r2` | LICENSE, ORIGIN.md |
+| [threebears-mamabear-r1](threebears-mamabear-r1/) | NOASSERTION | research | `algos/kem/threebears-r1/threebears-mamabear-r1` | LICENSE, ORIGIN.md |
+| [threebears-mamabear-r2](threebears-mamabear-r2/) | NOASSERTION | research | `algos/kem/threebears-r2/threebears-mamabear-r2` | LICENSE, ORIGIN.md |
+| [threebears-mamabearephem-r1](threebears-mamabearephem-r1/) | NOASSERTION | research | `algos/kem/threebears-r1/threebears-mamabearephem-r1` | LICENSE, ORIGIN.md |
+| [threebears-mamabearephem-r2](threebears-mamabearephem-r2/) | NOASSERTION | research | `algos/kem/threebears-r2/threebears-mamabearephem-r2` | LICENSE, ORIGIN.md |
+| [threebears-papabear-r1](threebears-papabear-r1/) | NOASSERTION | research | `algos/kem/threebears-r1/threebears-papabear-r1` | LICENSE, ORIGIN.md |
+| [threebears-papabear-r2](threebears-papabear-r2/) | NOASSERTION | research | `algos/kem/threebears-r2/threebears-papabear-r2` | LICENSE, ORIGIN.md |
+| [threebears-papabearephem-r1](threebears-papabearephem-r1/) | NOASSERTION | research | `algos/kem/threebears-r1/threebears-papabearephem-r1` | LICENSE, ORIGIN.md |
+| [threebears-papabearephem-r2](threebears-papabearephem-r2/) | NOASSERTION | research | `algos/kem/threebears-r2/threebears-papabearephem-r2` | LICENSE, ORIGIN.md |
+| [threebears1248r2cca](threebears1248r2cca/) | NOASSERTION | research | `algos/kem/threebears1248r2cca/threebears1248r2cca` | LICENSE, ORIGIN.md |
+| [threebears1248r2ccax](threebears1248r2ccax/) | NOASSERTION | research | `algos/kem/threebears1248r2ccax/threebears1248r2ccax` | LICENSE, ORIGIN.md |
+| [threebears1248r2cpa](threebears1248r2cpa/) | NOASSERTION | research | `algos/kem/threebears1248r2cpa/threebears1248r2cpa` | LICENSE, ORIGIN.md |
+| [threebears1248r2cpax](threebears1248r2cpax/) | NOASSERTION | research | `algos/kem/threebears1248r2cpax/threebears1248r2cpax` | LICENSE, ORIGIN.md |
+| [threebears624r2cca](threebears624r2cca/) | NOASSERTION | research | `algos/kem/threebears624r2cca/threebears624r2cca` | LICENSE, ORIGIN.md |
+| [threebears624r2ccax](threebears624r2ccax/) | NOASSERTION | research | `algos/kem/threebears624r2ccax/threebears624r2ccax` | LICENSE, ORIGIN.md |
+| [threebears624r2cpa](threebears624r2cpa/) | NOASSERTION | research | `algos/kem/threebears624r2cpa/threebears624r2cpa` | LICENSE, ORIGIN.md |
+| [threebears624r2cpax](threebears624r2cpax/) | NOASSERTION | research | `algos/kem/threebears624r2cpax/threebears624r2cpax` | LICENSE, ORIGIN.md |
+| [threebears936r2cca](threebears936r2cca/) | NOASSERTION | research | `algos/kem/threebears936r2cca/threebears936r2cca` | LICENSE, ORIGIN.md |
+| [threebears936r2ccax](threebears936r2ccax/) | NOASSERTION | research | `algos/kem/threebears936r2ccax/threebears936r2ccax` | LICENSE, ORIGIN.md |
+| [threebears936r2cpa](threebears936r2cpa/) | NOASSERTION | research | `algos/kem/threebears936r2cpa/threebears936r2cpa` | LICENSE, ORIGIN.md |
+| [threebears936r2cpax](threebears936r2cpax/) | NOASSERTION | research | `algos/kem/threebears936r2cpax/threebears936r2cpax` | LICENSE, ORIGIN.md |
 | [threefish-1024](threefish-1024/) | MIT OR Apache-2.0 | standard | `algos/block/threefish/threefish-1024` | SOURCE.md |
-| [threefish-1024-skein1-0](threefish-1024-skein1-0/) | NOASSERTION | unverified | `algos/block/threefish-skein/threefish-1024-skein1-0` | LICENSE, ORIGIN.md |
-| [threefish-1024-skein1-2](threefish-1024-skein1-2/) | NOASSERTION | unverified | `algos/block/threefish-skein/threefish-1024-skein1-2` | LICENSE, ORIGIN.md |
+| [threefish-1024-skein1-0](threefish-1024-skein1-0/) | NOASSERTION | research | `algos/block/threefish-skein/threefish-1024-skein1-0` | LICENSE, ORIGIN.md |
+| [threefish-1024-skein1-2](threefish-1024-skein1-2/) | NOASSERTION | research | `algos/block/threefish-skein/threefish-1024-skein1-2` | LICENSE, ORIGIN.md |
 | [threefish-256](threefish-256/) | MIT OR Apache-2.0 | standard | `algos/block/threefish/threefish-256` | SOURCE.md |
-| [threefish-256-skein1-0](threefish-256-skein1-0/) | NOASSERTION | unverified | `algos/block/threefish-skein/threefish-256-skein1-0` | LICENSE, ORIGIN.md |
-| [threefish-256-skein1-2](threefish-256-skein1-2/) | NOASSERTION | unverified | `algos/block/threefish-skein/threefish-256-skein1-2` | LICENSE, ORIGIN.md |
+| [threefish-256-skein1-0](threefish-256-skein1-0/) | NOASSERTION | research | `algos/block/threefish-skein/threefish-256-skein1-0` | LICENSE, ORIGIN.md |
+| [threefish-256-skein1-2](threefish-256-skein1-2/) | NOASSERTION | research | `algos/block/threefish-skein/threefish-256-skein1-2` | LICENSE, ORIGIN.md |
 | [threefish-512](threefish-512/) | MIT OR Apache-2.0 | standard | `algos/block/threefish/threefish-512` | SOURCE.md |
-| [threefish-512-skein1-0](threefish-512-skein1-0/) | NOASSERTION | unverified | `algos/block/threefish-skein/threefish-512-skein1-0` | LICENSE, ORIGIN.md |
-| [threefish-512-skein1-2](threefish-512-skein1-2/) | NOASSERTION | unverified | `algos/block/threefish-skein/threefish-512-skein1-2` | LICENSE, ORIGIN.md |
-| [tiaoxin](tiaoxin/) | LicenseRef-GPL-unspecified AND NOASSERTION | unverified | `algos/aead/tiaoxin/tiaoxin` | LICENSE, ORIGIN.md |
-| [tiaoxinv2](tiaoxinv2/) | NOASSERTION | unverified | `algos/aead/tiaoxinv2/tiaoxinv2` | LICENSE, ORIGIN.md |
-| [tib3-224-sha3r1](tib3-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/tib3-sha3r1/tib3-224-sha3r1` | LICENSE, ORIGIN.md |
-| [tib3-256-sha3r1](tib3-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/tib3-sha3r1/tib3-256-sha3r1` | LICENSE, ORIGIN.md |
-| [tib3-384-sha3r1](tib3-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/tib3-sha3r1/tib3-384-sha3r1` | LICENSE, ORIGIN.md |
-| [tib3-512-sha3r1](tib3-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/tib3-sha3r1/tib3-512-sha3r1` | LICENSE, ORIGIN.md |
+| [threefish-512-skein1-0](threefish-512-skein1-0/) | NOASSERTION | research | `algos/block/threefish-skein/threefish-512-skein1-0` | LICENSE, ORIGIN.md |
+| [threefish-512-skein1-2](threefish-512-skein1-2/) | NOASSERTION | research | `algos/block/threefish-skein/threefish-512-skein1-2` | LICENSE, ORIGIN.md |
+| [tiaoxin](tiaoxin/) | LicenseRef-GPL-unspecified AND NOASSERTION | research | `algos/aead/tiaoxin/tiaoxin` | LICENSE, ORIGIN.md |
+| [tiaoxinv2](tiaoxinv2/) | NOASSERTION | research | `algos/aead/tiaoxinv2/tiaoxinv2` | LICENSE, ORIGIN.md |
+| [tib3-224-sha3r1](tib3-224-sha3r1/) | NOASSERTION | research | `algos/hash/tib3-sha3r1/tib3-224-sha3r1` | LICENSE, ORIGIN.md |
+| [tib3-256-sha3r1](tib3-256-sha3r1/) | NOASSERTION | research | `algos/hash/tib3-sha3r1/tib3-256-sha3r1` | LICENSE, ORIGIN.md |
+| [tib3-384-sha3r1](tib3-384-sha3r1/) | NOASSERTION | research | `algos/hash/tib3-sha3r1/tib3-384-sha3r1` | LICENSE, ORIGIN.md |
+| [tib3-512-sha3r1](tib3-512-sha3r1/) | NOASSERTION | research | `algos/hash/tib3-sha3r1/tib3-512-sha3r1` | LICENSE, ORIGIN.md |
 | [tiger](tiger/) | MIT OR Apache-2.0 | legacy | `algos/hash/tiger/tiger` | SOURCE.md |
-| [tiger-kem-128](tiger-kem-128/) | NOASSERTION | unverified | `algos/kem/tiger-kem/tiger-kem-128` | LICENSE, ORIGIN.md |
-| [tiger-kem-192](tiger-kem-192/) | NOASSERTION | unverified | `algos/kem/tiger-kem/tiger-kem-192` | LICENSE, ORIGIN.md |
-| [tiger-kem-256](tiger-kem-256/) | NOASSERTION | unverified | `algos/kem/tiger-kem/tiger-kem-256` | LICENSE, ORIGIN.md |
+| [tiger-kem-128](tiger-kem-128/) | NOASSERTION | research | `algos/kem/tiger-kem/tiger-kem-128` | LICENSE, ORIGIN.md |
+| [tiger-kem-192](tiger-kem-192/) | NOASSERTION | research | `algos/kem/tiger-kem/tiger-kem-192` | LICENSE, ORIGIN.md |
+| [tiger-kem-256](tiger-kem-256/) | NOASSERTION | research | `algos/kem/tiger-kem/tiger-kem-256` | LICENSE, ORIGIN.md |
 | [tiger2](tiger2/) | MIT OR Apache-2.0 | legacy | `algos/hash/tiger/tiger2` | SOURCE.md |
-| [timer](timer/) | NOASSERTION | unverified | `algos/kem/timer/timer` | LICENSE, ORIGIN.md |
-| [timerv5](timerv5/) | NOASSERTION | unverified | `algos/kem/timer/timerv5` | LICENSE, ORIGIN.md |
+| [timer](timer/) | NOASSERTION | research | `algos/kem/timer/timer` | LICENSE, ORIGIN.md |
+| [timerv5](timerv5/) | NOASSERTION | research | `algos/kem/timer/timerv5` | LICENSE, ORIGIN.md |
 | [tinyjambu](tinyjambu/) | MIT | broken | `algos/aead/tinyjambu/tinyjambu` | COPYING |
 | [tinyjambu-192](tinyjambu-192/) | MIT | broken | `algos/aead/tinyjambu/tinyjambu-192` | COPYING |
 | [tinyjambu-256](tinyjambu-256/) | MIT | broken | `algos/aead/tinyjambu/tinyjambu-256` | COPYING |
-| [tinyjambu128](tinyjambu128/) | NOASSERTION | unverified | `algos/aead/tinyjambu/tinyjambu128` | LICENSE, ORIGIN.md |
-| [tinyjambu128v2](tinyjambu128v2/) | NOASSERTION | unverified | `algos/aead/tinyjambu128/tinyjambu128v2` | LICENSE, ORIGIN.md |
-| [tinyjambu192v2](tinyjambu192v2/) | NOASSERTION | unverified | `algos/aead/tinyjambu/tinyjambu192v2` | LICENSE, ORIGIN.md |
-| [tinyjambu256v2](tinyjambu256v2/) | NOASSERTION | unverified | `algos/aead/tinyjambu/tinyjambu256v2` | LICENSE, ORIGIN.md |
-| [titaniumccahi](titaniumccahi/) | NOASSERTION | unverified | `algos/kem/titanium/titaniumccahi` | LICENSE, ORIGIN.md |
-| [titaniumccalite](titaniumccalite/) | NOASSERTION | unverified | `algos/kem/titanium/titaniumccalite` | LICENSE, ORIGIN.md |
-| [titaniumccamed](titaniumccamed/) | NOASSERTION | unverified | `algos/kem/titanium/titaniumccamed` | LICENSE, ORIGIN.md |
-| [titaniumccastd](titaniumccastd/) | NOASSERTION | unverified | `algos/kem/titanium/titaniumccastd` | LICENSE, ORIGIN.md |
-| [titaniumccasuper](titaniumccasuper/) | NOASSERTION | unverified | `algos/kem/titanium/titaniumccasuper` | LICENSE, ORIGIN.md |
-| [titaniumccatoy](titaniumccatoy/) | NOASSERTION | unverified | `algos/kem/titaniumccatoy/titaniumccatoy` | LICENSE, ORIGIN.md |
+| [tinyjambu128](tinyjambu128/) | NOASSERTION | research | `algos/aead/tinyjambu/tinyjambu128` | LICENSE, ORIGIN.md |
+| [tinyjambu128v2](tinyjambu128v2/) | NOASSERTION | research | `algos/aead/tinyjambu128/tinyjambu128v2` | LICENSE, ORIGIN.md |
+| [tinyjambu192v2](tinyjambu192v2/) | NOASSERTION | research | `algos/aead/tinyjambu/tinyjambu192v2` | LICENSE, ORIGIN.md |
+| [tinyjambu256v2](tinyjambu256v2/) | NOASSERTION | research | `algos/aead/tinyjambu/tinyjambu256v2` | LICENSE, ORIGIN.md |
+| [titaniumccahi](titaniumccahi/) | NOASSERTION | research | `algos/kem/titanium/titaniumccahi` | LICENSE, ORIGIN.md |
+| [titaniumccalite](titaniumccalite/) | NOASSERTION | research | `algos/kem/titanium/titaniumccalite` | LICENSE, ORIGIN.md |
+| [titaniumccamed](titaniumccamed/) | NOASSERTION | research | `algos/kem/titanium/titaniumccamed` | LICENSE, ORIGIN.md |
+| [titaniumccastd](titaniumccastd/) | NOASSERTION | research | `algos/kem/titanium/titaniumccastd` | LICENSE, ORIGIN.md |
+| [titaniumccasuper](titaniumccasuper/) | NOASSERTION | research | `algos/kem/titanium/titaniumccasuper` | LICENSE, ORIGIN.md |
+| [titaniumccatoy](titaniumccatoy/) | NOASSERTION | research | `algos/kem/titaniumccatoy/titaniumccatoy` | LICENSE, ORIGIN.md |
 | [tls10-prf](tls10-prf/) | BSD-2-Clause | legacy | `algos/kdf/tls-prf/tls10-prf` | LICENSE, ORIGIN.md |
-| [tls12-prf](tls12-prf/) | BSD-2-Clause | unverified | `algos/kdf/tls-prf/tls12-prf` | LICENSE, ORIGIN.md |
-| [tortuga-phc](tortuga-phc/) | NOASSERTION | unverified | `algos/pwhash/tortuga/tortuga-phc` | LICENSE, ORIGIN.md |
-| [toy-r1](toy-r1/) | NOASSERTION | unverified | `algos/sign/meds-r1/toy-r1` | LICENSE, ORIGIN.md |
-| [tpy](tpy/) | NOASSERTION | unverified | `algos/stream/py/tpy` | LICENSE, ORIGIN.md |
-| [tpy6](tpy6/) | NOASSERTION | unverified | `algos/stream/py/tpy6` | LICENSE, ORIGIN.md |
-| [tpypy](tpypy/) | NOASSERTION | unverified | `algos/stream/py/tpypy` | LICENSE, ORIGIN.md |
-| [triadaev1](triadaev1/) | NOASSERTION | unverified | `algos/aead/triadae/triadaev1` | LICENSE, ORIGIN.md |
-| [triadhashv1](triadhashv1/) | NOASSERTION | unverified | `algos/hash/triadhash/triadhashv1` | LICENSE, ORIGIN.md |
-| [triflev1](triflev1/) | NOASSERTION | unverified | `algos/aead/trifle/triflev1` | LICENSE, ORIGIN.md |
-| [trivia0v1](trivia0v1/) | NOASSERTION | unverified | `algos/aead/trivia0v1/trivia0v1` | LICENSE, ORIGIN.md |
-| [trivia0v2](trivia0v2/) | NOASSERTION | unverified | `algos/aead/trivia0/trivia0v2` | LICENSE, ORIGIN.md |
-| [trivia128v1](trivia128v1/) | NOASSERTION | unverified | `algos/aead/trivia128/trivia128v1` | LICENSE, ORIGIN.md |
-| [trivia128v2](trivia128v2/) | NOASSERTION | unverified | `algos/aead/trivia128/trivia128v2` | LICENSE, ORIGIN.md |
-| [trivium](trivium/) | NOASSERTION | unverified | `algos/stream/trivium/trivium` | LICENSE, ORIGIN.md |
-| [tsc-3](tsc-3/) | NOASSERTION | unverified | `algos/stream/tsc/tsc-3` | LICENSE, ORIGIN.md |
-| [tsc-4](tsc-4/) | NOASSERTION | unverified | `algos/stream/tsc/tsc-4` | LICENSE, ORIGIN.md |
-| [ttmac](ttmac/) | BSL-1.0 | unverified | `algos/mac/ttmac/ttmac` | LICENSE, ORIGIN.md |
+| [tls12-prf](tls12-prf/) | BSD-2-Clause | candidate | `algos/kdf/tls-prf/tls12-prf` | LICENSE, ORIGIN.md |
+| [tortuga-phc](tortuga-phc/) | NOASSERTION | research | `algos/pwhash/tortuga/tortuga-phc` | LICENSE, ORIGIN.md |
+| [toy-r1](toy-r1/) | NOASSERTION | research | `algos/sign/meds-r1/toy-r1` | LICENSE, ORIGIN.md |
+| [tpy](tpy/) | NOASSERTION | broken | `algos/stream/py/tpy` | LICENSE, ORIGIN.md |
+| [tpy6](tpy6/) | NOASSERTION | broken | `algos/stream/py/tpy6` | LICENSE, ORIGIN.md |
+| [tpypy](tpypy/) | NOASSERTION | broken | `algos/stream/py/tpypy` | LICENSE, ORIGIN.md |
+| [triadaev1](triadaev1/) | NOASSERTION | research | `algos/aead/triadae/triadaev1` | LICENSE, ORIGIN.md |
+| [triadhashv1](triadhashv1/) | NOASSERTION | research | `algos/hash/triadhash/triadhashv1` | LICENSE, ORIGIN.md |
+| [triflev1](triflev1/) | NOASSERTION | research | `algos/aead/trifle/triflev1` | LICENSE, ORIGIN.md |
+| [trivia0v1](trivia0v1/) | NOASSERTION | research | `algos/aead/trivia0v1/trivia0v1` | LICENSE, ORIGIN.md |
+| [trivia0v2](trivia0v2/) | NOASSERTION | research | `algos/aead/trivia0/trivia0v2` | LICENSE, ORIGIN.md |
+| [trivia128v1](trivia128v1/) | NOASSERTION | research | `algos/aead/trivia128/trivia128v1` | LICENSE, ORIGIN.md |
+| [trivia128v2](trivia128v2/) | NOASSERTION | research | `algos/aead/trivia128/trivia128v2` | LICENSE, ORIGIN.md |
+| [trivium](trivium/) | NOASSERTION | standard | `algos/stream/trivium/trivium` | LICENSE, ORIGIN.md |
+| [tsc-3](tsc-3/) | NOASSERTION | broken | `algos/stream/tsc/tsc-3` | LICENSE, ORIGIN.md |
+| [tsc-4](tsc-4/) | NOASSERTION | broken | `algos/stream/tsc/tsc-4` | LICENSE, ORIGIN.md |
+| [ttmac](ttmac/) | BSL-1.0 | research | `algos/mac/ttmac/ttmac` | LICENSE, ORIGIN.md |
 | [tts6440](tts6440/) | NOASSERTION | broken | `algos/sign/tts/tts6440` | LICENSE, ORIGIN.md |
-| [tuak](tuak/) | GPL-2.0-or-later | unverified | `algos/kdf/tuak/tuak` | LICENSE, ORIGIN.md |
-| [tuov-iii](tuov-iii/) | NOASSERTION | unverified | `algos/sign/tuov/tuov-iii` | LICENSE, ORIGIN.md |
-| [tuov-iii-pkc](tuov-iii-pkc/) | NOASSERTION | unverified | `algos/sign/tuov/tuov-iii-pkc` | LICENSE, ORIGIN.md |
-| [tuov-iii-pkc-skc](tuov-iii-pkc-skc/) | NOASSERTION | unverified | `algos/sign/tuov/tuov-iii-pkc-skc` | LICENSE, ORIGIN.md |
-| [tuov-ip](tuov-ip/) | NOASSERTION | unverified | `algos/sign/tuov/tuov-ip` | LICENSE, ORIGIN.md |
-| [tuov-ip-pkc](tuov-ip-pkc/) | NOASSERTION | unverified | `algos/sign/tuov/tuov-ip-pkc` | LICENSE, ORIGIN.md |
-| [tuov-ip-pkc-skc](tuov-ip-pkc-skc/) | NOASSERTION | unverified | `algos/sign/tuov/tuov-ip-pkc-skc` | LICENSE, ORIGIN.md |
-| [tuov-is](tuov-is/) | NOASSERTION | unverified | `algos/sign/tuov/tuov-is` | LICENSE, ORIGIN.md |
-| [tuov-is-pkc](tuov-is-pkc/) | NOASSERTION | unverified | `algos/sign/tuov/tuov-is-pkc` | LICENSE, ORIGIN.md |
-| [tuov-is-pkc-skc](tuov-is-pkc-skc/) | NOASSERTION | unverified | `algos/sign/tuov/tuov-is-pkc-skc` | LICENSE, ORIGIN.md |
-| [tuov-v](tuov-v/) | NOASSERTION | unverified | `algos/sign/tuov/tuov-v` | LICENSE, ORIGIN.md |
-| [tuov-v-pkc](tuov-v-pkc/) | NOASSERTION | unverified | `algos/sign/tuov/tuov-v-pkc` | LICENSE, ORIGIN.md |
-| [tuov-v-pkc-skc](tuov-v-pkc-skc/) | NOASSERTION | unverified | `algos/sign/tuov/tuov-v-pkc-skc` | LICENSE, ORIGIN.md |
+| [tuak](tuak/) | GPL-2.0-or-later | candidate | `algos/kdf/tuak/tuak` | LICENSE, ORIGIN.md |
+| [tuov-iii](tuov-iii/) | NOASSERTION | research | `algos/sign/tuov/tuov-iii` | LICENSE, ORIGIN.md |
+| [tuov-iii-pkc](tuov-iii-pkc/) | NOASSERTION | research | `algos/sign/tuov/tuov-iii-pkc` | LICENSE, ORIGIN.md |
+| [tuov-iii-pkc-skc](tuov-iii-pkc-skc/) | NOASSERTION | research | `algos/sign/tuov/tuov-iii-pkc-skc` | LICENSE, ORIGIN.md |
+| [tuov-ip](tuov-ip/) | NOASSERTION | research | `algos/sign/tuov/tuov-ip` | LICENSE, ORIGIN.md |
+| [tuov-ip-pkc](tuov-ip-pkc/) | NOASSERTION | research | `algos/sign/tuov/tuov-ip-pkc` | LICENSE, ORIGIN.md |
+| [tuov-ip-pkc-skc](tuov-ip-pkc-skc/) | NOASSERTION | research | `algos/sign/tuov/tuov-ip-pkc-skc` | LICENSE, ORIGIN.md |
+| [tuov-is](tuov-is/) | NOASSERTION | research | `algos/sign/tuov/tuov-is` | LICENSE, ORIGIN.md |
+| [tuov-is-pkc](tuov-is-pkc/) | NOASSERTION | research | `algos/sign/tuov/tuov-is-pkc` | LICENSE, ORIGIN.md |
+| [tuov-is-pkc-skc](tuov-is-pkc-skc/) | NOASSERTION | research | `algos/sign/tuov/tuov-is-pkc-skc` | LICENSE, ORIGIN.md |
+| [tuov-v](tuov-v/) | NOASSERTION | research | `algos/sign/tuov/tuov-v` | LICENSE, ORIGIN.md |
+| [tuov-v-pkc](tuov-v-pkc/) | NOASSERTION | research | `algos/sign/tuov/tuov-v-pkc` | LICENSE, ORIGIN.md |
+| [tuov-v-pkc-skc](tuov-v-pkc-skc/) | NOASSERTION | research | `algos/sign/tuov/tuov-v-pkc-skc` | LICENSE, ORIGIN.md |
 | [tuplehash128](tuplehash128/) | CC0-1.0 | standard | `algos/hash/tuplehash/tuplehash128` | SOURCE.md |
 | [tuplehash256](tuplehash256/) | CC0-1.0 | standard | `algos/hash/tuplehash/tuplehash256` | SOURCE.md |
-| [turboshake128](turboshake128/) | MIT | unverified | `algos/xof/turboshake/turboshake128` | LICENSE, ORIGIN.md |
-| [turboshake256](turboshake256/) | MIT | unverified | `algos/xof/turboshake/turboshake256` | SOURCE.md |
-| [turing](turing/) | LicenseRef-Qualcomm-Turing | unverified | `algos/stream/turing/turing` | LICENSE, ORIGIN.md |
-| [twegift64locusaeadv1](twegift64locusaeadv1/) | NOASSERTION | unverified | `algos/aead/twegift64locusaead/twegift64locusaeadv1` | LICENSE, ORIGIN.md |
-| [twegift64lotusaeadv1](twegift64lotusaeadv1/) | NOASSERTION | unverified | `algos/aead/twegift64lotusaead/twegift64lotusaeadv1` | LICENSE, ORIGIN.md |
-| [twine-128](twine-128/) | MIT | unverified | `algos/block/twine/twine-128` | LICENSE, ORIGIN.md |
-| [twine-80](twine-80/) | MIT | unverified | `algos/block/twine/twine-80` | LICENSE, ORIGIN.md |
-| [twine80n6clocv1](twine80n6clocv1/) | NOASSERTION | unverified | `algos/aead/twine80n6cloc/twine80n6clocv1` | LICENSE, ORIGIN.md |
-| [twine80n6t4clocv2](twine80n6t4clocv2/) | NOASSERTION | unverified | `algos/aead/twine80n6t4clocv2/twine80n6t4clocv2` | LICENSE, ORIGIN.md |
-| [twine80n6t4clocv3](twine80n6t4clocv3/) | NOASSERTION | unverified | `algos/aead/twine80n6t4cloc/twine80n6t4clocv3` | LICENSE, ORIGIN.md |
+| [turboshake128](turboshake128/) | MIT | candidate | `algos/xof/turboshake/turboshake128` | LICENSE, ORIGIN.md |
+| [turboshake256](turboshake256/) | MIT | candidate | `algos/xof/turboshake/turboshake256` | SOURCE.md |
+| [turing](turing/) | LicenseRef-Qualcomm-Turing | research | `algos/stream/turing/turing` | LICENSE, ORIGIN.md |
+| [twegift64locusaeadv1](twegift64locusaeadv1/) | NOASSERTION | research | `algos/aead/twegift64locusaead/twegift64locusaeadv1` | LICENSE, ORIGIN.md |
+| [twegift64lotusaeadv1](twegift64lotusaeadv1/) | NOASSERTION | research | `algos/aead/twegift64lotusaead/twegift64lotusaeadv1` | LICENSE, ORIGIN.md |
+| [twine-128](twine-128/) | MIT | research | `algos/block/twine/twine-128` | LICENSE, ORIGIN.md |
+| [twine-80](twine-80/) | MIT | research | `algos/block/twine/twine-80` | LICENSE, ORIGIN.md |
+| [twine80n6clocv1](twine80n6clocv1/) | NOASSERTION | research | `algos/aead/twine80n6cloc/twine80n6clocv1` | LICENSE, ORIGIN.md |
+| [twine80n6t4clocv2](twine80n6t4clocv2/) | NOASSERTION | research | `algos/aead/twine80n6t4clocv2/twine80n6t4clocv2` | LICENSE, ORIGIN.md |
+| [twine80n6t4clocv3](twine80n6t4clocv3/) | NOASSERTION | research | `algos/aead/twine80n6t4cloc/twine80n6t4clocv3` | LICENSE, ORIGIN.md |
 | [twister-224](twister-224/) | NOASSERTION | broken | `algos/hash/twister/twister-224` | LICENSE, ORIGIN.md |
 | [twister-256](twister-256/) | NOASSERTION | broken | `algos/hash/twister/twister-256` | LICENSE, ORIGIN.md |
 | [twister-384](twister-384/) | NOASSERTION | broken | `algos/hash/twister/twister-384` | LICENSE, ORIGIN.md |
 | [twister-512](twister-512/) | NOASSERTION | broken | `algos/hash/twister/twister-512` | LICENSE, ORIGIN.md |
-| [twocats](twocats/) | CC0-1.0 | unverified | `algos/pwhash/twocats/twocats` | LICENSE, ORIGIN.md |
+| [twocats](twocats/) | CC0-1.0 | research | `algos/pwhash/twocats/twocats` | LICENSE, ORIGIN.md |
 | [twofish](twofish/) | MIT OR Apache-2.0 | standard | `algos/block/twofish/twofish` | SOURCE.md |
-| [uround2-kem-n1-fn0-l1-r1](uround2-kem-n1-fn0-l1-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn0-l1-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn0-l2-r1](uround2-kem-n1-fn0-l2-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn0-l2-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn0-l3-r1](uround2-kem-n1-fn0-l3-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn0-l3-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn0-l4-r1](uround2-kem-n1-fn0-l4-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn0-l4-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn0-l5-r1](uround2-kem-n1-fn0-l5-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn0-l5-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn1-l1-r1](uround2-kem-n1-fn1-l1-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn1-l1-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn1-l2-r1](uround2-kem-n1-fn1-l2-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn1-l2-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn1-l3-r1](uround2-kem-n1-fn1-l3-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn1-l3-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn1-l4-r1](uround2-kem-n1-fn1-l4-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn1-l4-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn1-l5-r1](uround2-kem-n1-fn1-l5-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn1-l5-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn2-l1-r1](uround2-kem-n1-fn2-l1-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn2-l1-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn2-l2-r1](uround2-kem-n1-fn2-l2-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn2-l2-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn2-l3-r1](uround2-kem-n1-fn2-l3-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn2-l3-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn2-l4-r1](uround2-kem-n1-fn2-l4-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn2-l4-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-n1-fn2-l5-r1](uround2-kem-n1-fn2-l5-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-n1-fn2-l5-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-nd-l1-r1](uround2-kem-nd-l1-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-nd-l1-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-nd-l2-r1](uround2-kem-nd-l2-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-nd-l2-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-nd-l3-r1](uround2-kem-nd-l3-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-nd-l3-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-nd-l4-r1](uround2-kem-nd-l4-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-nd-l4-r1` | LICENSE, ORIGIN.md |
-| [uround2-kem-nd-l5-r1](uround2-kem-nd-l5-r1/) | NOASSERTION | unverified | `algos/kem/round2/uround2-kem-nd-l5-r1` | LICENSE, ORIGIN.md |
-| [usaber-90s-r3](usaber-90s-r3/) | NOASSERTION | unverified | `algos/kem/saber-r3/usaber-90s-r3` | LICENSE, ORIGIN.md |
-| [verhoeff](verhoeff/) | BlueOak-1.0.0 OR MIT OR Apache-2.0 | unverified | `algos/checksum/verhoeff/verhoeff` | SOURCE.md |
-| [vest](vest/) | NOASSERTION | unverified | `algos/stream/vest/vest` | LICENSE, ORIGIN.md |
-| [vest-16](vest-16/) | NOASSERTION | unverified | `algos/stream/vest/vest-16` | LICENSE, ORIGIN.md |
-| [vest-4](vest-4/) | NOASSERTION | unverified | `algos/stream/vest/vest-4` | LICENSE, ORIGIN.md |
-| [vest-8](vest-8/) | NOASSERTION | unverified | `algos/stream/vest/vest-8` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn0-l1-r1](uround2-kem-n1-fn0-l1-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn0-l1-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn0-l2-r1](uround2-kem-n1-fn0-l2-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn0-l2-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn0-l3-r1](uround2-kem-n1-fn0-l3-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn0-l3-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn0-l4-r1](uround2-kem-n1-fn0-l4-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn0-l4-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn0-l5-r1](uround2-kem-n1-fn0-l5-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn0-l5-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn1-l1-r1](uround2-kem-n1-fn1-l1-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn1-l1-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn1-l2-r1](uround2-kem-n1-fn1-l2-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn1-l2-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn1-l3-r1](uround2-kem-n1-fn1-l3-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn1-l3-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn1-l4-r1](uround2-kem-n1-fn1-l4-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn1-l4-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn1-l5-r1](uround2-kem-n1-fn1-l5-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn1-l5-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn2-l1-r1](uround2-kem-n1-fn2-l1-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn2-l1-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn2-l2-r1](uround2-kem-n1-fn2-l2-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn2-l2-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn2-l3-r1](uround2-kem-n1-fn2-l3-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn2-l3-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn2-l4-r1](uround2-kem-n1-fn2-l4-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn2-l4-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-n1-fn2-l5-r1](uround2-kem-n1-fn2-l5-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn2-l5-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-nd-l1-r1](uround2-kem-nd-l1-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-nd-l1-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-nd-l2-r1](uround2-kem-nd-l2-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-nd-l2-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-nd-l3-r1](uround2-kem-nd-l3-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-nd-l3-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-nd-l4-r1](uround2-kem-nd-l4-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-nd-l4-r1` | LICENSE, ORIGIN.md |
+| [uround2-kem-nd-l5-r1](uround2-kem-nd-l5-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-nd-l5-r1` | LICENSE, ORIGIN.md |
+| [usaber-90s-r3](usaber-90s-r3/) | NOASSERTION | research | `algos/kem/saber-r3/usaber-90s-r3` | LICENSE, ORIGIN.md |
+| [verhoeff](verhoeff/) | BlueOak-1.0.0 OR MIT OR Apache-2.0 | standard | `algos/checksum/verhoeff/verhoeff` | SOURCE.md |
+| [vest](vest/) | NOASSERTION | broken | `algos/stream/vest/vest` | LICENSE, ORIGIN.md |
+| [vest-16](vest-16/) | NOASSERTION | broken | `algos/stream/vest/vest-16` | LICENSE, ORIGIN.md |
+| [vest-4](vest-4/) | NOASSERTION | broken | `algos/stream/vest/vest-4` | LICENSE, ORIGIN.md |
+| [vest-8](vest-8/) | NOASSERTION | broken | `algos/stream/vest/vest-8` | LICENSE, ORIGIN.md |
 | [vmpc](vmpc/) | NOASSERTION | broken | `algos/stream/vmpc/vmpc` | LICENSE, ORIGIN.md |
 | [vmpc-ksa3](vmpc-ksa3/) | NOASSERTION | broken | `algos/stream/vmpc/vmpc-ksa3` | LICENSE, ORIGIN.md |
-| [vmpc-mac](vmpc-mac/) | NOASSERTION | unverified | `algos/aead/vmpc/vmpc-mac` | LICENSE, ORIGIN.md |
-| [vmpc-r](vmpc-r/) | NOASSERTION | unverified | `algos/stream/vmpc/vmpc-r` | LICENSE, ORIGIN.md |
-| [vortex-224-sha3r1](vortex-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/vortex-sha3r1/vortex-224-sha3r1` | LICENSE, ORIGIN.md |
-| [vortex-256-sha3r1](vortex-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/vortex-sha3r1/vortex-256-sha3r1` | LICENSE, ORIGIN.md |
-| [vortex-384-sha3r1](vortex-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/vortex-sha3r1/vortex-384-sha3r1` | LICENSE, ORIGIN.md |
-| [vortex-512-sha3r1](vortex-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/vortex-sha3r1/vortex-512-sha3r1` | LICENSE, ORIGIN.md |
-| [vox128-r1](vox128-r1/) | MIT | unverified | `algos/sign/vox-r1/vox128-r1` | LICENSE, ORIGIN.md |
-| [vox192-r1](vox192-r1/) | MIT | unverified | `algos/sign/vox-r1/vox192-r1` | LICENSE, ORIGIN.md |
-| [vox256-r1](vox256-r1/) | MIT | unverified | `algos/sign/vox-r1/vox256-r1` | LICENSE, ORIGIN.md |
+| [vmpc-mac](vmpc-mac/) | NOASSERTION | research | `algos/aead/vmpc/vmpc-mac` | LICENSE, ORIGIN.md |
+| [vmpc-r](vmpc-r/) | NOASSERTION | research | `algos/stream/vmpc/vmpc-r` | LICENSE, ORIGIN.md |
+| [vortex-224-sha3r1](vortex-224-sha3r1/) | NOASSERTION | research | `algos/hash/vortex-sha3r1/vortex-224-sha3r1` | LICENSE, ORIGIN.md |
+| [vortex-256-sha3r1](vortex-256-sha3r1/) | NOASSERTION | research | `algos/hash/vortex-sha3r1/vortex-256-sha3r1` | LICENSE, ORIGIN.md |
+| [vortex-384-sha3r1](vortex-384-sha3r1/) | NOASSERTION | research | `algos/hash/vortex-sha3r1/vortex-384-sha3r1` | LICENSE, ORIGIN.md |
+| [vortex-512-sha3r1](vortex-512-sha3r1/) | NOASSERTION | research | `algos/hash/vortex-sha3r1/vortex-512-sha3r1` | LICENSE, ORIGIN.md |
+| [vox128-r1](vox128-r1/) | MIT | broken | `algos/sign/vox-r1/vox128-r1` | LICENSE, ORIGIN.md |
+| [vox192-r1](vox192-r1/) | MIT | broken | `algos/sign/vox-r1/vox192-r1` | LICENSE, ORIGIN.md |
+| [vox256-r1](vox256-r1/) | MIT | broken | `algos/sign/vox-r1/vox256-r1` | LICENSE, ORIGIN.md |
 | [wage](wage/) | MIT | research | `algos/aead/wage/wage` | COPYING |
-| [wageae128v1](wageae128v1/) | NOASSERTION | unverified | `algos/aead/wage/wageae128v1` | LICENSE, ORIGIN.md |
-| [wageae128v1-lwc1](wageae128v1-lwc1/) | NOASSERTION | unverified | `algos/aead/wage/wageae128v1-lwc1` | LICENSE, ORIGIN.md |
+| [wageae128v1](wageae128v1/) | NOASSERTION | research | `algos/aead/wage/wageae128v1` | LICENSE, ORIGIN.md |
+| [wageae128v1-lwc1](wageae128v1-lwc1/) | NOASSERTION | research | `algos/aead/wage/wageae128v1-lwc1` | LICENSE, ORIGIN.md |
 | [wake-ofb-be](wake-ofb-be/) | BSL-1.0 | broken | `algos/stream/wake/wake-ofb-be` | LICENSE, ORIGIN.md |
 | [wake-ofb-le](wake-ofb-le/) | BSL-1.0 | broken | `algos/stream/wake/wake-ofb-le` | LICENSE, ORIGIN.md |
-| [walnutdsa-128-bkl](walnutdsa-128-bkl/) | NOASSERTION | unverified | `algos/sign/walnutdsa/walnutdsa-128-bkl` | LICENSE, ORIGIN.md |
-| [walnutdsa-128-sr](walnutdsa-128-sr/) | NOASSERTION | unverified | `algos/sign/walnutdsa/walnutdsa-128-sr` | LICENSE, ORIGIN.md |
-| [walnutdsa-128-srnd](walnutdsa-128-srnd/) | NOASSERTION | unverified | `algos/sign/walnutdsa/walnutdsa-128-srnd` | LICENSE, ORIGIN.md |
-| [walnutdsa-256-bkl](walnutdsa-256-bkl/) | NOASSERTION | unverified | `algos/sign/walnutdsa/walnutdsa-256-bkl` | LICENSE, ORIGIN.md |
-| [walnutdsa-256-sr](walnutdsa-256-sr/) | NOASSERTION | unverified | `algos/sign/walnutdsa/walnutdsa-256-sr` | LICENSE, ORIGIN.md |
-| [walnutdsa-256-srnd](walnutdsa-256-srnd/) | NOASSERTION | unverified | `algos/sign/walnutdsa/walnutdsa-256-srnd` | LICENSE, ORIGIN.md |
-| [wamm-224-sha3r1](wamm-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/wamm-sha3r1/wamm-224-sha3r1` | LICENSE, ORIGIN.md |
-| [wamm-256-sha3r1](wamm-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/wamm-sha3r1/wamm-256-sha3r1` | LICENSE, ORIGIN.md |
-| [wamm-384-sha3r1](wamm-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/wamm-sha3r1/wamm-384-sha3r1` | LICENSE, ORIGIN.md |
-| [wamm-512-sha3r1](wamm-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/wamm-sha3r1/wamm-512-sha3r1` | LICENSE, ORIGIN.md |
-| [waterfall-224-sha3r1](waterfall-224-sha3r1/) | NOASSERTION | unverified | `algos/hash/waterfall-sha3r1/waterfall-224-sha3r1` | LICENSE, ORIGIN.md |
-| [waterfall-256-sha3r1](waterfall-256-sha3r1/) | NOASSERTION | unverified | `algos/hash/waterfall-sha3r1/waterfall-256-sha3r1` | LICENSE, ORIGIN.md |
-| [waterfall-384-sha3r1](waterfall-384-sha3r1/) | NOASSERTION | unverified | `algos/hash/waterfall-sha3r1/waterfall-384-sha3r1` | LICENSE, ORIGIN.md |
-| [waterfall-512-sha3r1](waterfall-512-sha3r1/) | NOASSERTION | unverified | `algos/hash/waterfall-sha3r1/waterfall-512-sha3r1` | LICENSE, ORIGIN.md |
-| [wave1249-r1](wave1249-r1/) | MIT | unverified | `algos/sign/wave-r1/wave1249-r1` | LICENSE, ORIGIN.md |
-| [wave1644-r1](wave1644-r1/) | MIT | unverified | `algos/sign/wave-r1/wave1644-r1` | LICENSE, ORIGIN.md |
-| [wave822-r1](wave822-r1/) | MIT | unverified | `algos/sign/wave-r1/wave822-r1` | LICENSE, ORIGIN.md |
-| [wg-stream-long-iv](wg-stream-long-iv/) | NOASSERTION | unverified | `algos/stream/wg-stream/wg-stream-long-iv` | LICENSE, ORIGIN.md |
-| [wg-stream-small-iv](wg-stream-small-iv/) | NOASSERTION | unverified | `algos/stream/wg-stream/wg-stream-small-iv` | LICENSE, ORIGIN.md |
-| [wheesht](wheesht/) | NOASSERTION | unverified | `algos/aead/wheesht/wheesht` | LICENSE, ORIGIN.md |
-| [wheeshtv1mr3fr1t128](wheeshtv1mr3fr1t128/) | NOASSERTION | unverified | `algos/aead/wheeshtv1mr3fr1t128/wheeshtv1mr3fr1t128` | LICENSE, ORIGIN.md |
-| [wheeshtv1mr3fr1t256](wheeshtv1mr3fr1t256/) | NOASSERTION | unverified | `algos/aead/wheesht/wheeshtv1mr3fr1t256` | LICENSE, ORIGIN.md |
-| [wheeshtv1mr3fr3t256](wheeshtv1mr3fr3t256/) | NOASSERTION | unverified | `algos/aead/wheesht/wheeshtv1mr3fr3t256` | LICENSE, ORIGIN.md |
-| [wheeshtv1mr5fr7t256](wheeshtv1mr5fr7t256/) | NOASSERTION | unverified | `algos/aead/wheesht/wheeshtv1mr5fr7t256` | LICENSE, ORIGIN.md |
+| [walnutdsa-128-bkl](walnutdsa-128-bkl/) | NOASSERTION | broken | `algos/sign/walnutdsa/walnutdsa-128-bkl` | LICENSE, ORIGIN.md |
+| [walnutdsa-128-sr](walnutdsa-128-sr/) | NOASSERTION | broken | `algos/sign/walnutdsa/walnutdsa-128-sr` | LICENSE, ORIGIN.md |
+| [walnutdsa-128-srnd](walnutdsa-128-srnd/) | NOASSERTION | broken | `algos/sign/walnutdsa/walnutdsa-128-srnd` | LICENSE, ORIGIN.md |
+| [walnutdsa-256-bkl](walnutdsa-256-bkl/) | NOASSERTION | broken | `algos/sign/walnutdsa/walnutdsa-256-bkl` | LICENSE, ORIGIN.md |
+| [walnutdsa-256-sr](walnutdsa-256-sr/) | NOASSERTION | broken | `algos/sign/walnutdsa/walnutdsa-256-sr` | LICENSE, ORIGIN.md |
+| [walnutdsa-256-srnd](walnutdsa-256-srnd/) | NOASSERTION | broken | `algos/sign/walnutdsa/walnutdsa-256-srnd` | LICENSE, ORIGIN.md |
+| [wamm-224-sha3r1](wamm-224-sha3r1/) | NOASSERTION | research | `algos/hash/wamm-sha3r1/wamm-224-sha3r1` | LICENSE, ORIGIN.md |
+| [wamm-256-sha3r1](wamm-256-sha3r1/) | NOASSERTION | research | `algos/hash/wamm-sha3r1/wamm-256-sha3r1` | LICENSE, ORIGIN.md |
+| [wamm-384-sha3r1](wamm-384-sha3r1/) | NOASSERTION | research | `algos/hash/wamm-sha3r1/wamm-384-sha3r1` | LICENSE, ORIGIN.md |
+| [wamm-512-sha3r1](wamm-512-sha3r1/) | NOASSERTION | research | `algos/hash/wamm-sha3r1/wamm-512-sha3r1` | LICENSE, ORIGIN.md |
+| [waterfall-224-sha3r1](waterfall-224-sha3r1/) | NOASSERTION | research | `algos/hash/waterfall-sha3r1/waterfall-224-sha3r1` | LICENSE, ORIGIN.md |
+| [waterfall-256-sha3r1](waterfall-256-sha3r1/) | NOASSERTION | research | `algos/hash/waterfall-sha3r1/waterfall-256-sha3r1` | LICENSE, ORIGIN.md |
+| [waterfall-384-sha3r1](waterfall-384-sha3r1/) | NOASSERTION | research | `algos/hash/waterfall-sha3r1/waterfall-384-sha3r1` | LICENSE, ORIGIN.md |
+| [waterfall-512-sha3r1](waterfall-512-sha3r1/) | NOASSERTION | research | `algos/hash/waterfall-sha3r1/waterfall-512-sha3r1` | LICENSE, ORIGIN.md |
+| [wave1249-r1](wave1249-r1/) | MIT | research | `algos/sign/wave-r1/wave1249-r1` | LICENSE, ORIGIN.md |
+| [wave1644-r1](wave1644-r1/) | MIT | research | `algos/sign/wave-r1/wave1644-r1` | LICENSE, ORIGIN.md |
+| [wave822-r1](wave822-r1/) | MIT | research | `algos/sign/wave-r1/wave822-r1` | LICENSE, ORIGIN.md |
+| [wg-stream-long-iv](wg-stream-long-iv/) | NOASSERTION | research | `algos/stream/wg-stream/wg-stream-long-iv` | LICENSE, ORIGIN.md |
+| [wg-stream-small-iv](wg-stream-small-iv/) | NOASSERTION | research | `algos/stream/wg-stream/wg-stream-small-iv` | LICENSE, ORIGIN.md |
+| [wheesht](wheesht/) | NOASSERTION | research | `algos/aead/wheesht/wheesht` | LICENSE, ORIGIN.md |
+| [wheeshtv1mr3fr1t128](wheeshtv1mr3fr1t128/) | NOASSERTION | research | `algos/aead/wheeshtv1mr3fr1t128/wheeshtv1mr3fr1t128` | LICENSE, ORIGIN.md |
+| [wheeshtv1mr3fr1t256](wheeshtv1mr3fr1t256/) | NOASSERTION | research | `algos/aead/wheesht/wheeshtv1mr3fr1t256` | LICENSE, ORIGIN.md |
+| [wheeshtv1mr3fr3t256](wheeshtv1mr3fr3t256/) | NOASSERTION | research | `algos/aead/wheesht/wheeshtv1mr3fr3t256` | LICENSE, ORIGIN.md |
+| [wheeshtv1mr5fr7t256](wheeshtv1mr5fr7t256/) | NOASSERTION | research | `algos/aead/wheesht/wheeshtv1mr5fr7t256` | LICENSE, ORIGIN.md |
 | [whirlpool](whirlpool/) | MIT OR Apache-2.0 | legacy | `algos/hash/whirlpool/whirlpool` | SOURCE.md |
-| [whirlpool-0](whirlpool-0/) | MIT | unverified | `algos/hash/whirlpool/whirlpool-0` | LICENSE, ORIGIN.md |
-| [whirlpool-t](whirlpool-t/) | MIT | unverified | `algos/hash/whirlpool/whirlpool-t` | LICENSE, ORIGIN.md |
-| [wyhash](wyhash/) | MIT OR Apache-2.0 | unverified | `algos/checksum/wyhash/wyhash` | SOURCE.md |
+| [whirlpool-0](whirlpool-0/) | MIT | legacy | `algos/hash/whirlpool/whirlpool-0` | LICENSE, ORIGIN.md |
+| [whirlpool-t](whirlpool-t/) | MIT | legacy | `algos/hash/whirlpool/whirlpool-t` | LICENSE, ORIGIN.md |
+| [wyhash](wyhash/) | MIT OR Apache-2.0 | candidate | `algos/checksum/wyhash/wyhash` | SOURCE.md |
 | [x25519](x25519/) | BSD-3-Clause | standard | `algos/kex/ecdh/x25519` | SOURCE.md |
 | [x448](x448/) | Apache-2.0 OR MIT | standard | `algos/kex/ecdh/x448` | SOURCE.md |
-| [x942-kdf](x942-kdf/) | BSD-2-Clause | unverified | `algos/kdf/x942kdf/x942-kdf` | LICENSE, ORIGIN.md |
+| [x942-kdf](x942-kdf/) | BSD-2-Clause | candidate | `algos/kdf/x942kdf/x942-kdf` | LICENSE, ORIGIN.md |
 | [x963-kdf](x963-kdf/) | MIT OR Apache-2.0 | standard | `algos/kdf/x963kdf/x963-kdf` | SOURCE.md |
 | [xaes-256-gcm](xaes-256-gcm/) | Apache-2.0 OR MIT | standard | `algos/aead/misc/xaes-256-gcm` | SOURCE.md |
 | [xchacha20](xchacha20/) | MIT OR Apache-2.0 | standard | `algos/stream/chacha/xchacha20` | SOURCE.md |
 | [xchacha20-poly1305](xchacha20-poly1305/) | Apache-2.0 OR MIT | safe | `algos/aead/chacha/xchacha20-poly1305` | SOURCE.md |
-| [xifrat1-sign-i](xifrat1-sign-i/) | NOASSERTION | unverified | `algos/sign/xifrat1-sign-i/xifrat1-sign-i` | LICENSE, ORIGIN.md |
-| [xmss-sha2-10-192](xmss-sha2-10-192/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-sha2-10-192` | LICENSE, ORIGIN.md |
-| [xmss-sha2-10-256](xmss-sha2-10-256/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-sha2-10-256` | LICENSE, ORIGIN.md |
-| [xmss-sha2-10-512](xmss-sha2-10-512/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-sha2-10-512` | LICENSE, ORIGIN.md |
-| [xmss-sha2-16-192](xmss-sha2-16-192/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-sha2-16-192` | LICENSE, ORIGIN.md |
-| [xmss-sha2-16-256](xmss-sha2-16-256/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-sha2-16-256` | LICENSE, ORIGIN.md |
-| [xmss-sha2-16-512](xmss-sha2-16-512/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-sha2-16-512` | LICENSE, ORIGIN.md |
-| [xmss-sha2-20-192](xmss-sha2-20-192/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-sha2-20-192` | LICENSE, ORIGIN.md |
-| [xmss-sha2-20-256](xmss-sha2-20-256/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-sha2-20-256` | LICENSE, ORIGIN.md |
-| [xmss-sha2-20-512](xmss-sha2-20-512/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-sha2-20-512` | LICENSE, ORIGIN.md |
-| [xmss-shake-10-256](xmss-shake-10-256/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-shake-10-256` | LICENSE, ORIGIN.md |
-| [xmss-shake-10-512](xmss-shake-10-512/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-shake-10-512` | LICENSE, ORIGIN.md |
-| [xmss-shake-16-256](xmss-shake-16-256/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-shake-16-256` | LICENSE, ORIGIN.md |
-| [xmss-shake-16-512](xmss-shake-16-512/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-shake-16-512` | LICENSE, ORIGIN.md |
-| [xmss-shake-20-256](xmss-shake-20-256/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-shake-20-256` | LICENSE, ORIGIN.md |
-| [xmss-shake-20-512](xmss-shake-20-512/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-shake-20-512` | LICENSE, ORIGIN.md |
-| [xmss-shake256-10-192](xmss-shake256-10-192/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-shake256-10-192` | LICENSE, ORIGIN.md |
-| [xmss-shake256-10-256](xmss-shake256-10-256/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-shake256-10-256` | LICENSE, ORIGIN.md |
-| [xmss-shake256-16-192](xmss-shake256-16-192/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-shake256-16-192` | LICENSE, ORIGIN.md |
-| [xmss-shake256-16-256](xmss-shake256-16-256/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-shake256-16-256` | LICENSE, ORIGIN.md |
-| [xmss-shake256-20-192](xmss-shake256-20-192/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-shake256-20-192` | LICENSE, ORIGIN.md |
-| [xmss-shake256-20-256](xmss-shake256-20-256/) | CC0-1.0 | unverified | `algos/sign/xmss/xmss-shake256-20-256` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-20-2-192](xmssmt-sha2-20-2-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-20-2-192` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-20-2-256](xmssmt-sha2-20-2-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-20-2-256` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-20-2-512](xmssmt-sha2-20-2-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-20-2-512` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-20-4-192](xmssmt-sha2-20-4-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-20-4-192` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-20-4-256](xmssmt-sha2-20-4-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-20-4-256` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-20-4-512](xmssmt-sha2-20-4-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-20-4-512` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-40-2-192](xmssmt-sha2-40-2-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-40-2-192` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-40-2-256](xmssmt-sha2-40-2-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-40-2-256` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-40-2-512](xmssmt-sha2-40-2-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-40-2-512` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-40-4-192](xmssmt-sha2-40-4-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-40-4-192` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-40-4-256](xmssmt-sha2-40-4-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-40-4-256` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-40-4-512](xmssmt-sha2-40-4-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-40-4-512` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-40-8-192](xmssmt-sha2-40-8-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-40-8-192` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-40-8-256](xmssmt-sha2-40-8-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-40-8-256` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-40-8-512](xmssmt-sha2-40-8-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-40-8-512` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-60-12-192](xmssmt-sha2-60-12-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-60-12-192` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-60-12-256](xmssmt-sha2-60-12-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-60-12-256` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-60-12-512](xmssmt-sha2-60-12-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-60-12-512` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-60-3-192](xmssmt-sha2-60-3-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-60-3-192` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-60-3-256](xmssmt-sha2-60-3-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-60-3-256` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-60-3-512](xmssmt-sha2-60-3-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-60-3-512` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-60-6-192](xmssmt-sha2-60-6-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-60-6-192` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-60-6-256](xmssmt-sha2-60-6-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-60-6-256` | LICENSE, ORIGIN.md |
-| [xmssmt-sha2-60-6-512](xmssmt-sha2-60-6-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-sha2-60-6-512` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-20-2-256](xmssmt-shake-20-2-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-20-2-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-20-2-512](xmssmt-shake-20-2-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-20-2-512` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-20-4-256](xmssmt-shake-20-4-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-20-4-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-20-4-512](xmssmt-shake-20-4-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-20-4-512` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-40-2-256](xmssmt-shake-40-2-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-40-2-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-40-2-512](xmssmt-shake-40-2-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-40-2-512` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-40-4-256](xmssmt-shake-40-4-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-40-4-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-40-4-512](xmssmt-shake-40-4-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-40-4-512` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-40-8-256](xmssmt-shake-40-8-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-40-8-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-40-8-512](xmssmt-shake-40-8-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-40-8-512` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-60-12-256](xmssmt-shake-60-12-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-60-12-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-60-12-512](xmssmt-shake-60-12-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-60-12-512` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-60-3-256](xmssmt-shake-60-3-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-60-3-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-60-3-512](xmssmt-shake-60-3-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-60-3-512` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-60-6-256](xmssmt-shake-60-6-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-60-6-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake-60-6-512](xmssmt-shake-60-6-512/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake-60-6-512` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-20-2-192](xmssmt-shake256-20-2-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-20-2-192` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-20-2-256](xmssmt-shake256-20-2-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-20-2-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-20-4-192](xmssmt-shake256-20-4-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-20-4-192` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-20-4-256](xmssmt-shake256-20-4-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-20-4-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-40-2-192](xmssmt-shake256-40-2-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-40-2-192` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-40-2-256](xmssmt-shake256-40-2-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-40-2-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-40-4-192](xmssmt-shake256-40-4-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-40-4-192` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-40-4-256](xmssmt-shake256-40-4-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-40-4-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-40-8-192](xmssmt-shake256-40-8-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-40-8-192` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-40-8-256](xmssmt-shake256-40-8-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-40-8-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-60-12-192](xmssmt-shake256-60-12-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-60-12-192` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-60-12-256](xmssmt-shake256-60-12-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-60-12-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-60-3-192](xmssmt-shake256-60-3-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-60-3-192` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-60-3-256](xmssmt-shake256-60-3-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-60-3-256` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-60-6-192](xmssmt-shake256-60-6-192/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-60-6-192` | LICENSE, ORIGIN.md |
-| [xmssmt-shake256-60-6-256](xmssmt-shake256-60-6-256/) | CC0-1.0 | unverified | `algos/sign/xmssmt/xmssmt-shake256-60-6-256` | LICENSE, ORIGIN.md |
+| [xifrat1-sign-i](xifrat1-sign-i/) | NOASSERTION | broken | `algos/sign/xifrat1-sign-i/xifrat1-sign-i` | LICENSE, ORIGIN.md |
+| [xmss-sha2-10-192](xmss-sha2-10-192/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-sha2-10-192` | LICENSE, ORIGIN.md |
+| [xmss-sha2-10-256](xmss-sha2-10-256/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-sha2-10-256` | LICENSE, ORIGIN.md |
+| [xmss-sha2-10-512](xmss-sha2-10-512/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-sha2-10-512` | LICENSE, ORIGIN.md |
+| [xmss-sha2-16-192](xmss-sha2-16-192/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-sha2-16-192` | LICENSE, ORIGIN.md |
+| [xmss-sha2-16-256](xmss-sha2-16-256/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-sha2-16-256` | LICENSE, ORIGIN.md |
+| [xmss-sha2-16-512](xmss-sha2-16-512/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-sha2-16-512` | LICENSE, ORIGIN.md |
+| [xmss-sha2-20-192](xmss-sha2-20-192/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-sha2-20-192` | LICENSE, ORIGIN.md |
+| [xmss-sha2-20-256](xmss-sha2-20-256/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-sha2-20-256` | LICENSE, ORIGIN.md |
+| [xmss-sha2-20-512](xmss-sha2-20-512/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-sha2-20-512` | LICENSE, ORIGIN.md |
+| [xmss-shake-10-256](xmss-shake-10-256/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-shake-10-256` | LICENSE, ORIGIN.md |
+| [xmss-shake-10-512](xmss-shake-10-512/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-shake-10-512` | LICENSE, ORIGIN.md |
+| [xmss-shake-16-256](xmss-shake-16-256/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-shake-16-256` | LICENSE, ORIGIN.md |
+| [xmss-shake-16-512](xmss-shake-16-512/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-shake-16-512` | LICENSE, ORIGIN.md |
+| [xmss-shake-20-256](xmss-shake-20-256/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-shake-20-256` | LICENSE, ORIGIN.md |
+| [xmss-shake-20-512](xmss-shake-20-512/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-shake-20-512` | LICENSE, ORIGIN.md |
+| [xmss-shake256-10-192](xmss-shake256-10-192/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-shake256-10-192` | LICENSE, ORIGIN.md |
+| [xmss-shake256-10-256](xmss-shake256-10-256/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-shake256-10-256` | LICENSE, ORIGIN.md |
+| [xmss-shake256-16-192](xmss-shake256-16-192/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-shake256-16-192` | LICENSE, ORIGIN.md |
+| [xmss-shake256-16-256](xmss-shake256-16-256/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-shake256-16-256` | LICENSE, ORIGIN.md |
+| [xmss-shake256-20-192](xmss-shake256-20-192/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-shake256-20-192` | LICENSE, ORIGIN.md |
+| [xmss-shake256-20-256](xmss-shake256-20-256/) | CC0-1.0 | candidate | `algos/sign/xmss/xmss-shake256-20-256` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-20-2-192](xmssmt-sha2-20-2-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-20-2-192` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-20-2-256](xmssmt-sha2-20-2-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-20-2-256` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-20-2-512](xmssmt-sha2-20-2-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-20-2-512` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-20-4-192](xmssmt-sha2-20-4-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-20-4-192` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-20-4-256](xmssmt-sha2-20-4-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-20-4-256` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-20-4-512](xmssmt-sha2-20-4-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-20-4-512` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-40-2-192](xmssmt-sha2-40-2-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-40-2-192` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-40-2-256](xmssmt-sha2-40-2-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-40-2-256` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-40-2-512](xmssmt-sha2-40-2-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-40-2-512` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-40-4-192](xmssmt-sha2-40-4-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-40-4-192` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-40-4-256](xmssmt-sha2-40-4-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-40-4-256` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-40-4-512](xmssmt-sha2-40-4-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-40-4-512` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-40-8-192](xmssmt-sha2-40-8-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-40-8-192` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-40-8-256](xmssmt-sha2-40-8-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-40-8-256` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-40-8-512](xmssmt-sha2-40-8-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-40-8-512` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-60-12-192](xmssmt-sha2-60-12-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-60-12-192` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-60-12-256](xmssmt-sha2-60-12-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-60-12-256` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-60-12-512](xmssmt-sha2-60-12-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-60-12-512` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-60-3-192](xmssmt-sha2-60-3-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-60-3-192` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-60-3-256](xmssmt-sha2-60-3-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-60-3-256` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-60-3-512](xmssmt-sha2-60-3-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-60-3-512` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-60-6-192](xmssmt-sha2-60-6-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-60-6-192` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-60-6-256](xmssmt-sha2-60-6-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-60-6-256` | LICENSE, ORIGIN.md |
+| [xmssmt-sha2-60-6-512](xmssmt-sha2-60-6-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-sha2-60-6-512` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-20-2-256](xmssmt-shake-20-2-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-20-2-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-20-2-512](xmssmt-shake-20-2-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-20-2-512` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-20-4-256](xmssmt-shake-20-4-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-20-4-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-20-4-512](xmssmt-shake-20-4-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-20-4-512` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-40-2-256](xmssmt-shake-40-2-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-40-2-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-40-2-512](xmssmt-shake-40-2-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-40-2-512` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-40-4-256](xmssmt-shake-40-4-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-40-4-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-40-4-512](xmssmt-shake-40-4-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-40-4-512` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-40-8-256](xmssmt-shake-40-8-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-40-8-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-40-8-512](xmssmt-shake-40-8-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-40-8-512` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-60-12-256](xmssmt-shake-60-12-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-60-12-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-60-12-512](xmssmt-shake-60-12-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-60-12-512` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-60-3-256](xmssmt-shake-60-3-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-60-3-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-60-3-512](xmssmt-shake-60-3-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-60-3-512` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-60-6-256](xmssmt-shake-60-6-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-60-6-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake-60-6-512](xmssmt-shake-60-6-512/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake-60-6-512` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-20-2-192](xmssmt-shake256-20-2-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-20-2-192` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-20-2-256](xmssmt-shake256-20-2-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-20-2-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-20-4-192](xmssmt-shake256-20-4-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-20-4-192` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-20-4-256](xmssmt-shake256-20-4-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-20-4-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-40-2-192](xmssmt-shake256-40-2-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-40-2-192` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-40-2-256](xmssmt-shake256-40-2-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-40-2-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-40-4-192](xmssmt-shake256-40-4-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-40-4-192` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-40-4-256](xmssmt-shake256-40-4-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-40-4-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-40-8-192](xmssmt-shake256-40-8-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-40-8-192` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-40-8-256](xmssmt-shake256-40-8-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-40-8-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-60-12-192](xmssmt-shake256-60-12-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-60-12-192` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-60-12-256](xmssmt-shake256-60-12-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-60-12-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-60-3-192](xmssmt-shake256-60-3-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-60-3-192` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-60-3-256](xmssmt-shake256-60-3-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-60-3-256` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-60-6-192](xmssmt-shake256-60-6-192/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-60-6-192` | LICENSE, ORIGIN.md |
+| [xmssmt-shake256-60-6-256](xmssmt-shake256-60-6-256/) | CC0-1.0 | candidate | `algos/sign/xmssmt/xmssmt-shake256-60-6-256` | LICENSE, ORIGIN.md |
 | [xoodyak](xoodyak/) | MIT | research | `algos/aead/xoodyak/xoodyak` | COPYING |
 | [xoodyak-hash](xoodyak-hash/) | MIT | research | `algos/hash/xoodyak/xoodyak-hash` | COPYING |
-| [xoodyakround3](xoodyakround3/) | NOASSERTION | unverified | `algos/aead/xoodyakround3/xoodyakround3` | LICENSE, ORIGIN.md |
-| [xoodyakv1](xoodyakv1/) | NOASSERTION | unverified | `algos/aead/xoodyak/xoodyakv1` | LICENSE, ORIGIN.md |
-| [xoodyakv1-hash](xoodyakv1-hash/) | NOASSERTION | unverified | `algos/hash/xoodyak/xoodyakv1-hash` | LICENSE, ORIGIN.md |
-| [xoofff](xoofff/) | CC0-1.0 | unverified | `algos/mac/xoofff/xoofff` | LICENSE, ORIGIN.md |
-| [xoroshiro128-plus](xoroshiro128-plus/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoroshiro128-plus` | SOURCE.md |
-| [xoroshiro128-plus-2016-55-14-36](xoroshiro128-plus-2016-55-14-36/) | CC0-1.0 | unverified | `algos/prng/xoshiro/xoroshiro128-plus-2016-55-14-36` | LICENSE, ORIGIN.md |
-| [xoroshiro128-plusplus](xoroshiro128-plusplus/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoroshiro128-plusplus` | SOURCE.md |
-| [xoroshiro128-starstar](xoroshiro128-starstar/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoroshiro128-starstar` | SOURCE.md |
-| [xoroshiro64-star](xoroshiro64-star/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoroshiro64-star` | SOURCE.md |
-| [xoroshiro64-starstar](xoroshiro64-starstar/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoroshiro64-starstar` | SOURCE.md |
-| [xorshift128](xorshift128/) | MIT OR Apache-2.0 | unverified | `algos/prng/xorshift/xorshift128` | SOURCE.md |
-| [xoshiro128-plus](xoshiro128-plus/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoshiro128-plus` | SOURCE.md |
-| [xoshiro128-plusplus](xoshiro128-plusplus/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoshiro128-plusplus` | SOURCE.md |
-| [xoshiro128-starstar](xoshiro128-starstar/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoshiro128-starstar` | SOURCE.md |
-| [xoshiro256-plus](xoshiro256-plus/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoshiro256-plus` | SOURCE.md |
-| [xoshiro256-plusplus](xoshiro256-plusplus/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoshiro256-plusplus` | SOURCE.md |
-| [xoshiro256-starstar](xoshiro256-starstar/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoshiro256-starstar` | SOURCE.md |
-| [xoshiro512-plus](xoshiro512-plus/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoshiro512-plus` | SOURCE.md |
-| [xoshiro512-plusplus](xoshiro512-plusplus/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoshiro512-plusplus` | SOURCE.md |
-| [xoshiro512-starstar](xoshiro512-starstar/) | MIT OR Apache-2.0 | unverified | `algos/prng/xoshiro/xoshiro512-starstar` | SOURCE.md |
+| [xoodyakround3](xoodyakround3/) | NOASSERTION | research | `algos/aead/xoodyakround3/xoodyakround3` | LICENSE, ORIGIN.md |
+| [xoodyakv1](xoodyakv1/) | NOASSERTION | research | `algos/aead/xoodyak/xoodyakv1` | LICENSE, ORIGIN.md |
+| [xoodyakv1-hash](xoodyakv1-hash/) | NOASSERTION | research | `algos/hash/xoodyak/xoodyakv1-hash` | LICENSE, ORIGIN.md |
+| [xoofff](xoofff/) | CC0-1.0 | research | `algos/mac/xoofff/xoofff` | LICENSE, ORIGIN.md |
+| [xoroshiro128-plus](xoroshiro128-plus/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoroshiro128-plus` | SOURCE.md |
+| [xoroshiro128-plus-2016-55-14-36](xoroshiro128-plus-2016-55-14-36/) | CC0-1.0 | broken | `algos/prng/xoshiro/xoroshiro128-plus-2016-55-14-36` | LICENSE, ORIGIN.md |
+| [xoroshiro128-plusplus](xoroshiro128-plusplus/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoroshiro128-plusplus` | SOURCE.md |
+| [xoroshiro128-starstar](xoroshiro128-starstar/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoroshiro128-starstar` | SOURCE.md |
+| [xoroshiro64-star](xoroshiro64-star/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoroshiro64-star` | SOURCE.md |
+| [xoroshiro64-starstar](xoroshiro64-starstar/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoroshiro64-starstar` | SOURCE.md |
+| [xorshift128](xorshift128/) | MIT OR Apache-2.0 | broken | `algos/prng/xorshift/xorshift128` | SOURCE.md |
+| [xoshiro128-plus](xoshiro128-plus/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoshiro128-plus` | SOURCE.md |
+| [xoshiro128-plusplus](xoshiro128-plusplus/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoshiro128-plusplus` | SOURCE.md |
+| [xoshiro128-starstar](xoshiro128-starstar/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoshiro128-starstar` | SOURCE.md |
+| [xoshiro256-plus](xoshiro256-plus/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoshiro256-plus` | SOURCE.md |
+| [xoshiro256-plusplus](xoshiro256-plusplus/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoshiro256-plusplus` | SOURCE.md |
+| [xoshiro256-starstar](xoshiro256-starstar/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoshiro256-starstar` | SOURCE.md |
+| [xoshiro512-plus](xoshiro512-plus/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoshiro512-plus` | SOURCE.md |
+| [xoshiro512-plusplus](xoshiro512-plusplus/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoshiro512-plusplus` | SOURCE.md |
+| [xoshiro512-starstar](xoshiro512-starstar/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoshiro512-starstar` | SOURCE.md |
 | [xsalsa20](xsalsa20/) | MIT OR Apache-2.0 | standard | `algos/stream/salsa/xsalsa20` | SOURCE.md |
-| [xsalsa20poly1305](xsalsa20poly1305/) | NOASSERTION | unverified | `algos/aead/xsalsa20poly1305/xsalsa20poly1305` | LICENSE, ORIGIN.md |
+| [xsalsa20poly1305](xsalsa20poly1305/) | NOASSERTION | research | `algos/aead/xsalsa20poly1305/xsalsa20poly1305` | LICENSE, ORIGIN.md |
 | [xtea](xtea/) | NOASSERTION | research | `algos/block/xtea/xtea` | LICENSE, ORIGIN.md |
-| [xtr-dh-342](xtr-dh-342/) | BSL-1.0 | unverified | `algos/kex/xtr/xtr-dh-342` | LICENSE, ORIGIN.md |
-| [xxh128](xxh128/) | BSD-2-Clause | unverified | `algos/checksum/xxhash/xxh128` | LICENSE |
+| [xtr-dh-342](xtr-dh-342/) | BSL-1.0 | research | `algos/kex/xtr/xtr-dh-342` | LICENSE, ORIGIN.md |
+| [xxh128](xxh128/) | BSD-2-Clause | standard | `algos/checksum/xxhash/xxh128` | LICENSE |
 | [xxh3](xxh3/) | BSD-2-Clause | standard | `algos/checksum/xxhash/xxh3` | LICENSE |
 | [xxhash32](xxhash32/) | BSD-2-Clause | standard | `algos/checksum/xxhash/xxhash32` | LICENSE |
 | [xxhash64](xxhash64/) | BSD-2-Clause | standard | `algos/checksum/xxhash/xxhash64` | LICENSE |
 | [xxtea](xxtea/) | NOASSERTION | broken | `algos/block/xxtea/xxtea` | LICENSE, ORIGIN.md |
-| [yaes](yaes/) | LicenseRef-Public-Domain | unverified | `algos/aead/yaes/yaes` | LICENSE, ORIGIN.md |
-| [yaes128v2](yaes128v2/) | NOASSERTION | unverified | `algos/aead/yaes128/yaes128v2` | LICENSE, ORIGIN.md |
-| [yamb-256](yamb-256/) | NOASSERTION | unverified | `algos/stream/yamb/yamb-256` | LICENSE, ORIGIN.md |
-| [yamb-4](yamb-4/) | NOASSERTION | unverified | `algos/stream/yamb/yamb-4` | LICENSE, ORIGIN.md |
-| [yarara128v1](yarara128v1/) | NOASSERTION | unverified | `algos/aead/yarara128/yarara128v1` | LICENSE, ORIGIN.md |
-| [yarn-phc](yarn-phc/) | NOASSERTION | unverified | `algos/pwhash/yarn/yarn-phc` | LICENSE, ORIGIN.md |
+| [yaes](yaes/) | LicenseRef-Public-Domain | research | `algos/aead/yaes/yaes` | LICENSE, ORIGIN.md |
+| [yaes128v2](yaes128v2/) | NOASSERTION | research | `algos/aead/yaes128/yaes128v2` | LICENSE, ORIGIN.md |
+| [yamb-256](yamb-256/) | NOASSERTION | research | `algos/stream/yamb/yamb-256` | LICENSE, ORIGIN.md |
+| [yamb-4](yamb-4/) | NOASSERTION | research | `algos/stream/yamb/yamb-4` | LICENSE, ORIGIN.md |
+| [yarara128v1](yarara128v1/) | NOASSERTION | research | `algos/aead/yarara128/yarara128v1` | LICENSE, ORIGIN.md |
+| [yarn-phc](yarn-phc/) | NOASSERTION | research | `algos/pwhash/yarn/yarn-phc` | LICENSE, ORIGIN.md |
 | [yescrypt](yescrypt/) | BSD-2-Clause | standard | `algos/pwhash/yescrypt/yescrypt` | LICENSE |
-| [yescrypt-phc](yescrypt-phc/) | NOASSERTION | unverified | `algos/pwhash/yescrypt/yescrypt-phc` | LICENSE, ORIGIN.md |
-| [z-base-32](z-base-32/) | MIT | unverified | `algos/encoding/base/z-base-32` | SOURCE.md |
-| [z85](z85/) | MIT OR Apache-2.0 | unverified | `algos/encoding/base/z85` | SOURCE.md |
-| [zorro](zorro/) | MIT | unverified | `algos/block/zorro/zorro` | LICENSE, ORIGIN.md |
+| [yescrypt-phc](yescrypt-phc/) | NOASSERTION | research | `algos/pwhash/yescrypt/yescrypt-phc` | LICENSE, ORIGIN.md |
+| [z-base-32](z-base-32/) | MIT | candidate | `algos/encoding/base/z-base-32` | SOURCE.md |
+| [z85](z85/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/z85` | SOURCE.md |
+| [zorro](zorro/) | MIT | research | `algos/block/zorro/zorro` | LICENSE, ORIGIN.md |
 | [zuc](zuc/) | MIT | research | `algos/stream/zuc/zuc` | SOURCE.md |
-| [zuc-256](zuc-256/) | MIT | unverified | `algos/stream/zuc/zuc-256` | LICENSE, ORIGIN.md |
+| [zuc-256](zuc-256/) | MIT | research | `algos/stream/zuc/zuc-256` | LICENSE, ORIGIN.md |

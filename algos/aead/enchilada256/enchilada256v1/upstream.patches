@@ -15,7 +15,7 @@ why: aes_enc_blk returns aes_bad without encrypting unless bit 0 of n_blk is set
 why: and with BLOCK_SIZE fixed n_blk carries only these flags. enchilada256.c set it to RD_RKEYS * RD_BYTES = 480 (even), so with
 why: the layout fixed every block would be left unencrypted (the return value is ignored). The setup builds 15 round keys of 8
 why: words and sets n_rnd = 14, i.e. it means Rijndael-256 with 14 rounds; n_blk is now RD_BYTES | 1 (32-byte block, encryption
-why: ready). No KATs exist, so this is a NextSSL reading of the evident intent (tier stays unverified).
+why: ready). No KATs exist, so this is a NextSSL reading of the evident intent (tier research).
 file: upstream/ref/enchilada256.c
 count: 1
 find: 	rd_context.n_blk = RD_RKEYS * RD_BYTES ;

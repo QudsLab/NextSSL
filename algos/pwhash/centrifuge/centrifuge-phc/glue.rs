@@ -1,5 +1,5 @@
 //! Adapter: Centrifuge (PHC submission, verbatim C, AES-256-CFB and SHA-512 from OpenSSL, PHS entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 0..=10 (sequence length 2^t bytes), `m_cost` 0..=16 (2^m table rows of `out_len` bytes), salt 0..=64 bytes, password 0..=MAX_INPUT_LEN bytes, output 16..=128 bytes.

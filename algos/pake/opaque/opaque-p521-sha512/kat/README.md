@@ -13,4 +13,4 @@ Published vectors, kept for a later replay:
 Why they are not replayed: the RFC vectors use KSF Identity (no stretching) and fix every random draw (blinds, nonces,
 key-share seeds), while this adapter uses Argon2 and draws its randomness from one seeded ChaCha20 stream. A replay
 needs a test-only cipher suite with the Identity KSF and an RNG that yields the draws in opaque-ke's order. Until that
-exists the algorithm stays tier `unverified` (same as opaque-ristretto255-sha512).
+exists the algorithm stays tier `candidate` (same as opaque-ristretto255-sha512).

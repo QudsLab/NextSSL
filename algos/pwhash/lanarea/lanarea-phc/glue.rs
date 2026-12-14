@@ -1,5 +1,5 @@
 //! Adapter: Lanarea DF v0 (PHC entry, libb2 BLAKE2b reference) (verbatim upstream, PHC competition `PHS` entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 1..=8, `m_cost` 1..=64, salt 1..=64 bytes,

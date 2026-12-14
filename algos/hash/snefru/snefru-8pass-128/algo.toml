@@ -3,7 +3,7 @@ kind      = "hash"
 category  = "hash"
 family    = "snefru"
 aliases   = ["snefru"]
-tier      = "unverified"
+tier      = "broken"
 status    = "active"
 standards = ["Snefru (Merkle, CRYPTO 1989), version 2.5a: 8 passes, 128-bit output"]
 fips      = false
@@ -13,7 +13,7 @@ upstream  = { url = "https://ftp.nluug.nl/security/coast/crypto/snefru/snefru.c"
 # Output 16 bytes, the words printed big endian as in the upstream. Input length is limited so the 64-bit bit counter cannot overflow (the upstream aborts there; this crate returns an error instead).
 # `long` is defined away in compat/pre.h so that the upstream `word32` (unsigned long int) is 32 bit on LP64 targets; the upstream file is unchanged.
 # License: Xerox 1989 notice (use and derivative works allowed if identified as "Xerox Secure Hash Function" / "derived from ..."): NOASSERTION, owner must review (see upstream/LICENSE, ORIGIN.md). The upstream also mentions a Stanford patent on tree-structured use of one-way hashes (not used here).
-# KAT: 8-pass: the ten header vectors of snefru.c, replay not yet run (no cargo). Tier unverified.
+# KAT: 8-pass: the ten header vectors of snefru.c, replay not yet run (no cargo). Tier candidate.
 
 [kat]
 files = ["kat/kat.json"]

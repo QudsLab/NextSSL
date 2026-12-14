@@ -1,6 +1,6 @@
 //! Adapter: bee2 beltPBKDF2 (verbatim C, symbols renamed) -> nextssl `PwHash`.
 //! PBKDF2 (PKCS#5) with HMAC[belt-hash] per STB 34.101.45 annex Y; output fixed 32 bytes.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only. UNTESTED (not yet compiled).
+//! Generated wiring, no crypto logic. Tier `candidate`: root API only. UNTESTED (not yet compiled).
 //! Policy (DoS guard, applied in `new`, `derive` and to a PHC string read by `verify`, before any work):
 //! `iterations` 1..=1000000, salt 0..=64 bytes, password 0..=1024 bytes, output 32 bytes.
 //! PHC form: `$belt-pbkdf$i=<n>$<salt>$<hash>` (NextSSL framing, strict parser in `nextssl_core::phc`).

@@ -1,5 +1,5 @@
 //! Adapter: Makwa (PHC submission, verbatim C, PHS entry point with the PHC test modulus and SHA-256) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` is the Makwa work factor 0..=262144 (squarings modulo the fixed 2048-bit PHC modulus, linear cost), `m_cost` must be 0 (Makwa has no memory parameter),

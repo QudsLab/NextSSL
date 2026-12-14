@@ -1,5 +1,5 @@
 //! Adapter: yescrypt v2 / 0.8.1 (PHC finalist, reference core, PHC entry point) (verbatim upstream, PHC competition `PHS` entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 0..=4, `m_cost` 0..=12, salt 0..=64 bytes,

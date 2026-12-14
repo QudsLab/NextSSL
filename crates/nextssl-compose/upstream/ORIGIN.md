@@ -19,7 +19,7 @@ Hash_DRBG crate, `libcrux-hmac-drbg` is SHA-256 only, and `drbg` 2.0 is a differ
 state machines written from NIST SP 800-90A Rev. 1 (sections 10.1.2 HMAC_DRBG, 10.1.1 Hash_DRBG, 10.2.1
 CTR_DRBG with Block_Cipher_df) and hashcash.org v1; every hash, HMAC and AES call goes to the upstream
 generics or to the registered AES. This is a **Rust** port, not the C port the exception names, so it is tier
-`unverified` (root only) and needs an independent review before it can leave `unverified`.
+`candidate` (root only) and needs an independent review before it can leave `candidate`.
 The OpenSSL (Apache-2.0) DRBG sources collected in `collection/drbg/` are the cross-check reference.
 
 Tests: NIST CAVP `drbgtestvectors.zip` (no-reseed set, subset rule in `kat/README.md`), byte-for-byte equality

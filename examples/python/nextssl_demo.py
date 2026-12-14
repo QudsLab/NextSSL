@@ -4,7 +4,7 @@
     python nextssl_demo.py                    list all algorithms
     python nextssl_demo.py --list kem         list one kind
     python nextssl_demo.py sha256             run the demo for an algorithm (safe API)
-    python nextssl_demo.py --root md5         legacy/broken/research/unverified tiers need --root
+    python nextssl_demo.py --root md5         legacy/broken/research/candidate tiers need --root
     python nextssl_demo.py --info ml-kem-768  show the registry entry as JSON
     python nextssl_demo.py --all [kind]       run every algorithm's demo (root API) and summarize
 

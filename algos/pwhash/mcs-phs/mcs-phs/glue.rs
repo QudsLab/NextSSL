@@ -1,5 +1,5 @@
 //! Adapter: MCS_PHS (PHC submission MCS_PSW over MCSSHA-8, verbatim C++, `PHS` entry point) -> nextssl `PwHash`.
-//! Generated wiring, no crypto logic. Tier `unverified`: root API only.
+//! Generated wiring, no crypto logic. Tier `research`: root API only.
 //!
 //! Policy (the DoS guard, applied to `new`, `derive` and to a PHC string read by `verify`, before
 //! any work or allocation): `t_cost` 0..=1000000 (extra hash rounds), `m_cost` 16..=16777216 (working memory in BYTES; must be at least salt+password+2),

@@ -3,7 +3,7 @@ kind      = "blockmode"
 category  = "mode"
 family    = "pc1"
 aliases   = []
-tier      = "unverified"
+tier      = "research"
 status    = "active"
 standards = []
 fips      = false
@@ -13,7 +13,7 @@ upstream  = { url = "https://alexpukall.github.io/pc1/pc1-256.zip", sha256 = "42
 # PC1 256-bit stream cipher with retroaction (Alexander Pukall, 1991), archive pc1-256.zip. Wired as blockmode (encrypt and decrypt differ): key exactly 32 bytes, no nonce, block 1.
 # Entry points: assemble() and fin() of pc1cod.c via shim.c (state is global, so glue.rs holds a mutex); the author's file tool main() is removed from the build by upstream.patches, and its per-byte feedback loop is written out in shim.c.
 # K&R implicit-int / implicit-declaration code is accepted with the repo's usual -Wno-error flags in build.rs. Not compiled or tested at wiring time.
-# License: "free code no restriction to use, please include the name of the Author"; the PC1 cipher is an unreviewed 1991 design, tier unverified.
+# License: "free code no restriction to use, please include the name of the Author"; the PC1 cipher is an unreviewed 1991 design, tier candidate.
 [kat]
 files = ["kat/kat.json"]
 
