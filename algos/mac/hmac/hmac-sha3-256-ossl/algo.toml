@@ -1,0 +1,25 @@
+id        = "hmac-sha3-256-ossl"
+kind      = "mac"
+category  = "mac"
+family    = "hmac"
+aliases   = []
+tier      = "safe"
+status    = "active"
+standards = ["RFC 2104", "FIPS 198-1", "NIST SP 800-224 (HMAC-SHA3)"]
+oid       = ""
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/hmac/hmac.c", "crypto/hmac/hmac_local.h", "crypto/perlasm/x86_64-xlate.pl", "crypto/sha/asm/keccak1600-x86_64.pl", "crypto/sha/sha3.c", "crypto/x86_64cpuid.pl", "include/internal/sha3.h"] }
+# Fast variant of hmac-sha3-256: OpenSSL 3.5.6 HMAC (crypto/hmac/hmac.c) over its SHA-3 driver (crypto/sha/sha3.c)
+# and x86_64 Keccak-f[1600] assembly, driven like OpenSSL's HMAC provider (key set once, each message on a
+# copy of the keyed context; shim.c). Targets other than x86_64 use the hmac-sha3-256 crate. Same sizes and KAT files
+# as hmac-sha3-256; a differential test checks it equals hmac-sha3-256 (one-shot, streamed, keyed).
+# Also depends on RustCrypto `sha3` =0.11.0 (MIT OR Apache-2.0).
+
+[kat]
+files = ["kat/py-hmac.json", "kat/wycheproof_hmac_sha3_256_test.json"]
+# Wycheproof (C2SP/wycheproof @ d17cc89fa5c8f4f4d378b5385ebf75da5d0926c9, testvectors_v1/hmac_sha3_256_test.json) copied verbatim.
+
+[sizes]
+key = { min = 1, max = 268435456 }
+tag = { min = 16, max = 32 }

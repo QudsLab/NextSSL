@@ -182,6 +182,14 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             Algo::Aead(nextssl_algo_aegis256_aegisc::new(&p).expect("aegis256-aegisc")),
         ),
         (
+            "aes-256-cbc-ossl",
+            Algo::Mode(nextssl_algo_aes_256_cbc_ossl::new(&p).expect("aes-256-cbc-ossl")),
+        ),
+        (
+            "aes-256-ccm-ossl",
+            Algo::Aead(nextssl_algo_aes_256_ccm_ossl::new(&p).expect("aes-256-ccm-ossl")),
+        ),
+        (
             "aes-256-ctr-ossl",
             Algo::Stream(nextssl_algo_aes_256_ctr_ossl::new(&p).expect("aes-256-ctr-ossl")),
         ),
@@ -196,6 +204,10 @@ pub fn all() -> Vec<(&'static str, Algo)> {
         (
             "aes-256-xts-ossl",
             Algo::Mode(nextssl_algo_aes_256_xts_ossl::new(&p).expect("aes-256-xts-ossl")),
+        ),
+        (
+            "blake2b-512-sodium",
+            Algo::Hash(nextssl_algo_blake2b_512_sodium::new(&p).expect("blake2b-512-sodium")),
         ),
         (
             "chacha20-ossl",
@@ -214,6 +226,22 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             ),
         ),
         (
+            "hmac-sha3-256-ossl",
+            Algo::Mac(nextssl_algo_hmac_sha3_256_ossl::new(&p).expect("hmac-sha3-256-ossl")),
+        ),
+        (
+            "hmac-sha3-384-ossl",
+            Algo::Mac(nextssl_algo_hmac_sha3_384_ossl::new(&p).expect("hmac-sha3-384-ossl")),
+        ),
+        (
+            "hmac-sha3-512-ossl",
+            Algo::Mac(nextssl_algo_hmac_sha3_512_ossl::new(&p).expect("hmac-sha3-512-ossl")),
+        ),
+        (
+            "hmac-sha512-ossl",
+            Algo::Mac(nextssl_algo_hmac_sha512_ossl::new(&p).expect("hmac-sha512-ossl")),
+        ),
+        (
             "ml-dsa-65-libcrux",
             Algo::Sign(nextssl_algo_ml_dsa_65_libcrux::new(&p).expect("ml-dsa-65-libcrux")),
         ),
@@ -230,12 +258,24 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             Algo::Kem(nextssl_algo_ml_kem_768_libcrux::new(&p).expect("ml-kem-768-libcrux")),
         ),
         (
+            "sha3-384-ossl",
+            Algo::Hash(nextssl_algo_sha3_384_ossl::new(&p).expect("sha3-384-ossl")),
+        ),
+        (
+            "sha3-512-ossl",
+            Algo::Hash(nextssl_algo_sha3_512_ossl::new(&p).expect("sha3-512-ossl")),
+        ),
+        (
             "sha384-ossl",
             Algo::Hash(nextssl_algo_sha384_ossl::new(&p).expect("sha384-ossl")),
         ),
         (
             "sha512-ossl",
             Algo::Hash(nextssl_algo_sha512_ossl::new(&p).expect("sha512-ossl")),
+        ),
+        (
+            "shake256-ossl",
+            Algo::Xof(nextssl_algo_shake256_ossl::new(&p).expect("shake256-ossl")),
         ),
         (
             "aegis128l",
@@ -284,6 +324,22 @@ pub fn all() -> Vec<(&'static str, Algo)> {
         (
             "ml-kem-512-libcrux",
             Algo::Kem(nextssl_algo_ml_kem_512_libcrux::new(&p).expect("ml-kem-512-libcrux")),
+        ),
+        (
+            "sha3-256",
+            Algo::Hash(nextssl_algo_sha3_256::new(&p).expect("sha3-256")),
+        ),
+        (
+            "sha3-256-ossl",
+            Algo::Hash(nextssl_algo_sha3_256_ossl::new(&p).expect("sha3-256-ossl")),
+        ),
+        (
+            "shake128",
+            Algo::Xof(nextssl_algo_shake128::new(&p).expect("shake128")),
+        ),
+        (
+            "shake128-ossl",
+            Algo::Xof(nextssl_algo_shake128_ossl::new(&p).expect("shake128-ossl")),
         ),
     ]
 }

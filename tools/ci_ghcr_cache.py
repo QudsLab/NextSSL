@@ -161,8 +161,15 @@ def cmd_push(a):
         else:
             tar_out = sink
         size = 0
+        late = False
         with tarfile.open(fileobj=tar_out, mode='w|', format=tarfile.PAX_FORMAT) as tar:
             for dirpath, names in walk_cache(a.dir):
+                # Packing counts against --max-seconds too: on a slow runner packing alone ran past the step
+                # limit (CI run 49355825445, windows-arm64 and asan), which cancels the job though its tests
+                # passed. Past the deadline nothing is pushed: a cache miss next time, never a wrong result.
+                if time.time() > PUSH_DEADLINE[0]:
+                    late = True
+                    break
                 for n in names:
                     p = os.path.join(dirpath, n)
                     if os.path.islink(p) or not os.path.isfile(p):
@@ -180,6 +187,9 @@ def cmd_push(a):
                 log('zstd failed: not pushed')
                 return 0
         sink.close()
+        if late:
+            log(f'time limit reached while packing ({time.time() - t0:.0f} s): {a.ref} not updated')
+            return 0
         packed = sum(os.path.getsize(p) for p in sink.paths)
         log(f'packed {size >> 20} MB into {len(sink.paths)} part(s), {packed >> 20} MB, {time.time() - t0:.0f} s')
         err = push_parts(a.ref, work, sink.paths)

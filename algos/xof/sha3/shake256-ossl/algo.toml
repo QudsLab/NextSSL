@@ -1,0 +1,18 @@
+id        = "shake256-ossl"
+kind      = "xof"
+category  = "xof"
+family    = "sha3"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["FIPS 202"]
+oid       = ""
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/sha/sha3.c", "crypto/sha/asm/keccak1600-x86_64.pl", "crypto/perlasm/x86_64-xlate.pl", "include/internal/sha3.h"] }
+# Fast variant of shake256: OpenSSL 3.5.6 SHA-3 driver (crypto/sha/sha3.c) over its x86_64 Keccak-f[1600]
+# assembly (keccak1600-x86_64.pl). Targets other than x86_64 use the shake256 crate. Same output and KAT
+# files as shake256; a differential test checks it equals shake256 (one-shot, unaligned, streamed).
+
+[kat]
+files = ["kat/cavp-shake256.json"]

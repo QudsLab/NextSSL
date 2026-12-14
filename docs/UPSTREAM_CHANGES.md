@@ -26507,7 +26507,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 
 | line | crates |
 |---|---|
-| `#define __attribute__(x)` | 1915 |
+| `#define __attribute__(x)` | 1926 |
 | `#define weak selectany` | 31 |
 | `#define SUPERCOP 1` | 27 |
 | `#define RIJNDAEL_CONSTANT_TIME_REF` | 24 |
@@ -26663,18 +26663,19 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `WITH_CURVE_GOST256` | 8 |
 | `WITH_CURVE_GOST512` | 8 |
 | `WITH_CURVE_GOST_R3410_2001_CRYPTOPRO_A_PARAMSET` | 8 |
+| `CONFIGURED=1` | 7 |
 | `LTC_NO_ACCEL` | 7 |
 | `NS_CURVE=BRAINPOOLP320R1` | 7 |
 | `NS_CURVE=BRAINPOOLP384R1` | 7 |
 | `NS_CURVE=BRAINPOOLP512R1` | 7 |
 | `NS_CURVE=FRP256V1` | 7 |
 | `NS_CURVE=SECP224R1` | 7 |
+| `SODIUM_STATIC=1` | 7 |
 | `WITH_CURVE_BRAINPOOLP320R1` | 7 |
 | `WITH_CURVE_BRAINPOOLP384R1` | 7 |
 | `WITH_CURVE_BRAINPOOLP512R1` | 7 |
 | `WITH_CURVE_FRP256V1` | 7 |
 | `WITH_CURVE_SECP224R1` | 7 |
-| `CONFIGURED=1` | 6 |
 | `NS_CURVE=SECP256K1` | 6 |
 | `NS_CURVE=SECP256R1` | 6 |
 | `NS_CURVE=SECP384R1` | 6 |
@@ -26687,7 +26688,6 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `SNOVA_r=8` | 6 |
 | `SNOVA_v=38` | 6 |
 | `SNOVA_v=40` | 6 |
-| `SODIUM_STATIC=1` | 6 |
 | `WITH_CURVE_SECP256K1` | 6 |
 | `WITH_CURVE_SECP256R1` | 6 |
 | `WITH_CURVE_SECP384R1` | 6 |

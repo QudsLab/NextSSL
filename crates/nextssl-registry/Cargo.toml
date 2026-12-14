@@ -90,7 +90,9 @@ nextssl-algo-aes-192-ocb3 = { path = "../../algos/aead/ocb3/aes-192-ocb3" }
 nextssl-algo-aes-192-ofb = { path = "../../algos/stream/aes-ofb/aes-192-ofb" }
 nextssl-algo-aes-256 = { path = "../../algos/block/aes/aes-256" }
 nextssl-algo-aes-256-cbc = { path = "../../algos/mode/aes-cbc/aes-256-cbc" }
+nextssl-algo-aes-256-cbc-ossl = { path = "../../algos/mode/aes-cbc/aes-256-cbc-ossl" }
 nextssl-algo-aes-256-ccm = { path = "../../algos/aead/aes-ccm/aes-256-ccm" }
+nextssl-algo-aes-256-ccm-ossl = { path = "../../algos/aead/aes-ccm/aes-256-ccm-ossl" }
 nextssl-algo-aes-256-cfb = { path = "../../algos/mode/aes-cfb/aes-256-cfb" }
 nextssl-algo-aes-256-cfb8 = { path = "../../algos/mode/aes-cfb/aes-256-cfb8" }
 nextssl-algo-aes-256-ctr = { path = "../../algos/stream/aes-ctr/aes-256-ctr" }
@@ -320,6 +322,7 @@ nextssl-algo-blake-512-sha3r1 = { path = "../../algos/hash/blake-sha3r1/blake-51
 nextssl-algo-blake-512-sha3r3 = { path = "../../algos/hash/blake-sha3r3/blake-512-sha3r3" }
 nextssl-algo-blake256 = { path = "../../algos/hash/blake256/blake256" }
 nextssl-algo-blake2b-512 = { path = "../../algos/hash/blake2/blake2b-512" }
+nextssl-algo-blake2b-512-sodium = { path = "../../algos/hash/blake2/blake2b-512-sodium" }
 nextssl-algo-blake2b-mac = { path = "../../algos/mac/blake2/blake2b-mac" }
 nextssl-algo-blake2bp = { path = "../../algos/hash/blake2/blake2bp" }
 nextssl-algo-blake2s = { path = "../../algos/hash/blake2/blake2s" }
@@ -1184,9 +1187,13 @@ nextssl-algo-hmac-md5 = { path = "../../algos/mac/hmac/hmac-md5" }
 nextssl-algo-hmac-sha1 = { path = "../../algos/mac/hmac/hmac-sha1" }
 nextssl-algo-hmac-sha256 = { path = "../../algos/mac/hmac/hmac-sha256" }
 nextssl-algo-hmac-sha3-256 = { path = "../../algos/mac/hmac/hmac-sha3-256" }
+nextssl-algo-hmac-sha3-256-ossl = { path = "../../algos/mac/hmac/hmac-sha3-256-ossl" }
 nextssl-algo-hmac-sha3-384 = { path = "../../algos/mac/hmac/hmac-sha3-384" }
+nextssl-algo-hmac-sha3-384-ossl = { path = "../../algos/mac/hmac/hmac-sha3-384-ossl" }
 nextssl-algo-hmac-sha3-512 = { path = "../../algos/mac/hmac/hmac-sha3-512" }
+nextssl-algo-hmac-sha3-512-ossl = { path = "../../algos/mac/hmac/hmac-sha3-512-ossl" }
 nextssl-algo-hmac-sha512 = { path = "../../algos/mac/hmac/hmac-sha512" }
+nextssl-algo-hmac-sha512-ossl = { path = "../../algos/mac/hmac/hmac-sha512-ossl" }
 nextssl-algo-hmacsha512256 = { path = "../../algos/mac/hmacsha512256/hmacsha512256" }
 nextssl-algo-hmqv-p256-sha256 = { path = "../../algos/kex/hmqv/hmqv-p256-sha256" }
 nextssl-algo-hpc = { path = "../../algos/block/hpc/hpc" }
@@ -2691,8 +2698,11 @@ nextssl-algo-sha256 = { path = "../../algos/hash/sha2/sha256" }
 nextssl-algo-sha256crypt = { path = "../../algos/pwhash/crypt/sha256crypt" }
 nextssl-algo-sha3-224 = { path = "../../algos/hash/sha3/sha3-224" }
 nextssl-algo-sha3-256 = { path = "../../algos/hash/sha3/sha3-256" }
+nextssl-algo-sha3-256-ossl = { path = "../../algos/hash/sha3/sha3-256-ossl" }
 nextssl-algo-sha3-384 = { path = "../../algos/hash/sha3/sha3-384" }
+nextssl-algo-sha3-384-ossl = { path = "../../algos/hash/sha3/sha3-384-ossl" }
 nextssl-algo-sha3-512 = { path = "../../algos/hash/sha3/sha3-512" }
+nextssl-algo-sha3-512-ossl = { path = "../../algos/hash/sha3/sha3-512-ossl" }
 nextssl-algo-sha384 = { path = "../../algos/hash/sha2/sha384" }
 nextssl-algo-sha384-ossl = { path = "../../algos/hash/sha2/sha384-ossl" }
 nextssl-algo-sha512 = { path = "../../algos/hash/sha2/sha512" }
@@ -2709,7 +2719,9 @@ nextssl-algo-shabal256 = { path = "../../algos/hash/shabal256/shabal256" }
 nextssl-algo-shabal512 = { path = "../../algos/hash/shabal512/shabal512" }
 nextssl-algo-shacal2 = { path = "../../algos/block/shacal2/shacal2" }
 nextssl-algo-shake128 = { path = "../../algos/xof/shake/shake128" }
+nextssl-algo-shake128-ossl = { path = "../../algos/xof/shake/shake128-ossl" }
 nextssl-algo-shake256 = { path = "../../algos/xof/sha3/shake256" }
+nextssl-algo-shake256-ossl = { path = "../../algos/xof/sha3/shake256-ossl" }
 nextssl-algo-shamashashv1 = { path = "../../algos/hash/shamashshamashash/shamashashv1" }
 nextssl-algo-shamashv1 = { path = "../../algos/aead/shamash/shamashv1" }
 nextssl-algo-shamata-224-sha3r1 = { path = "../../algos/hash/shamata-sha3r1/shamata-224-sha3r1" }

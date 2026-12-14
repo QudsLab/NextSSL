@@ -123,11 +123,11 @@ fn main() {
                             )
                             .unwrap();
                             let t = pick(s.tag.or(s.out), 32);
-                            mbps(
-                                id,
-                                size,
-                                rate(|| m.tag(&key, &data, &mut out[..t]).unwrap()),
-                            );
+                            // key prepared once, as `openssl speed -hmac` does (EVP_MAC_init with a NULL key)
+                            mbps(id, size, {
+                                let kd = m.with_key(&key).unwrap();
+                                rate(|| kd.tag(&data, &mut out[..t]).unwrap())
+                            });
                         }
                         Algo::Aead(a) => {
                             let s = a.sizes();

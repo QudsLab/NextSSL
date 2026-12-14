@@ -1,7 +1,7 @@
 {
  "generated_by": "tools/evidence.py",
  "counts": {
-  "kat": 2073,
+  "kat": 2085,
   "pending": 20,
   "self-tested": 1318,
   "upstream-limited": 4
@@ -487,7 +487,19 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "aes-256-cbc-ossl": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "aes-256-ccm": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-256-ccm-ossl": {
    "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "safe API",
@@ -1862,6 +1874,12 @@
    "tier": "research"
   },
   "blake2b-512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "blake2b-512-sodium": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
    "api": "safe API",
@@ -7053,7 +7071,19 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "hmac-sha3-256-ossl": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "hmac-sha3-384": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "safe"
+  },
+  "hmac-sha3-384-ossl": {
    "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "safe API",
@@ -7065,7 +7095,19 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "hmac-sha3-512-ossl": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "hmac-sha512": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "safe"
+  },
+  "hmac-sha512-ossl": {
    "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "safe API",
@@ -16106,13 +16148,31 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "sha3-256-ossl": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "sha3-384": {
    "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "safe API",
    "tier": "safe"
   },
+  "sha3-384-ossl": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "sha3-512": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "safe"
+  },
+  "sha3-512-ossl": {
    "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "safe API",
@@ -16214,7 +16274,19 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "shake128-ossl": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "shake256": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "shake256-ossl": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",

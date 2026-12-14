@@ -1,0 +1,27 @@
+id        = "aes-256-ccm-ossl"
+kind      = "aead"
+category  = "aead"
+family    = "aes-ccm"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38C", "RFC 3610"]
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/aes/asm/aesni-x86_64.pl", "crypto/modes/ccm128.c", "crypto/perlasm/x86_64-xlate.pl", "crypto/x86_64cpuid.pl"] }
+# Fast variant of aes-256-ccm: OpenSSL 3.5.6 CCM driver (crypto/modes/ccm128.c) over aesni_encrypt and
+# aesni_ccm64_{en,de}crypt_blocks (aesni-x86_64.pl), driven as OpenSSL's AES-NI CCM provider does (shim.c).
+# Targets other than x86_64 and CPUs without AES-NI use the aes-256-ccm crate. Same sizes and KAT files as
+# aes-256-ccm; a differential test checks it equals aes-256-ccm (one-shot, keyed, in place, length limit).
+# CCM with a 12-byte nonce and a 16-byte tag. Other nonce lengths (7..13) and tag lengths (4..16) are NOT
+# offered: the Aead sizes are fixed per algorithm id. Message length must stay below 2^24 bytes with a 12-byte
+# nonce (the crate returns an error above that).
+# Also depends on RustCrypto aes 0.9.4.
+
+[kat]
+files = ["kat/wycheproof.json"]
+
+[sizes]
+key = 32
+nonce = 12
+tag = 16

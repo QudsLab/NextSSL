@@ -56,7 +56,7 @@ def main():
     exe = Path(env['CARGO_TARGET_DIR']) / 'release' / ('nextssl-bench.exe' if os.name == 'nt' else 'nextssl-bench')
     ours = {}
     only = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else []
-    bases = {re.sub(r'-(libcrux|aegisc|ring|ossl|asm)$', '', i) for i in only}  # OpenSSL side of a fast variant
+    bases = {re.sub(r'-(libcrux|aegisc|ring|ossl|asm|sodium)$', '', i) for i in only}  # OpenSSL side of a fast variant
     for line in subprocess.run([str(exe)] + only, capture_output=True, text=True, check=True).stdout.splitlines():
         d = json.loads(line)
         ours[(d['id'], d['op'])] = d['value']
@@ -79,7 +79,7 @@ def main():
                 theirs[(i, op)] = float(v)
     rows = []
     for (i, op), v in sorted(ours.items()):
-        base = re.sub(r'-(libcrux|aegisc|ring|ossl|asm)$', '', i)
+        base = re.sub(r'-(libcrux|aegisc|ring|ossl|asm|sodium)$', '', i)
         t = theirs.get((base, op))
         rows.append({'id': i, 'op': op, 'nextssl': v, 'openssl': t,
                      'ratio': round(v / t, 2) if t else None,

@@ -1,0 +1,28 @@
+id        = "aes-256-cbc-ossl"
+kind      = "blockmode"
+category  = "mode"
+family    = "aes-cbc"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38A"]
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/aes/asm/aesni-x86_64.pl", "crypto/perlasm/x86_64-xlate.pl", "crypto/x86_64cpuid.pl"] }
+# Fast variant of aes-256-cbc: OpenSSL 3.5.6 aesni_cbc_encrypt and AES-NI key schedules (aesni-x86_64.pl);
+# PKCS#7 padding from RustCrypto block-padding 0.4.2 (MIT OR Apache-2.0), as in aes-256-cbc. Targets other than
+# x86_64 and CPUs without AES-NI use the aes-256-cbc crate. Same parameters and KAT files as aes-256-cbc; a
+# differential test checks it equals aes-256-cbc for both paddings.
+
+[params.padding]
+type = "enum"
+values = ["none", "pkcs7"]
+default = "none"
+
+[kat]
+files = ["kat/acvp-cbc.json"]
+
+[sizes]
+key = 32
+nonce = 16
+block = 16

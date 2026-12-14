@@ -8,7 +8,7 @@ KIND = {'hash': 'Hash', 'xof': 'Xof', 'mac': 'Mac', 'aead': 'Aead', 'streamciphe
 prof = tomllib.loads((ROOT / 'profiles/commonssl.toml').read_text(encoding='utf-8'))
 ids = [i for v in prof['core'].values() for i in v]
 idx = {}
-FAST = ('-libcrux', '-aegisc', '-ring', '-ossl', '-asm')  # fast variants of a profile id are measured next to it
+FAST = ('-libcrux', '-aegisc', '-ring', '-ossl', '-asm', '-sodium')  # fast variants of a profile id are measured next to it
 for f in ROOT.glob('algos/*/*/*/algo.toml'):
     d = tomllib.loads(f.read_text(encoding='utf-8'))
     idx[d['id']] = (d['kind'], f.parent)

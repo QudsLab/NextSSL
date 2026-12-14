@@ -1,0 +1,24 @@
+id        = "hmac-sha512-ossl"
+kind      = "mac"
+category  = "mac"
+family    = "hmac"
+aliases   = []
+tier      = "safe"
+status    = "active"
+standards = ["RFC 2104", "FIPS 198-1", "RFC 4231"]
+oid       = ""
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/hmac/hmac.c", "crypto/hmac/hmac_local.h", "crypto/perlasm/x86_64-xlate.pl", "crypto/sha/asm/sha512-x86_64.pl", "crypto/sha/sha512.c", "crypto/x86_64cpuid.pl", "include/crypto/sha.h"] }
+# Fast variant of hmac-sha512: OpenSSL 3.5.6's HMAC (crypto/hmac/hmac.c) over its SHA-512 C driver and x86_64
+# assembly, driven like OpenSSL's HMAC provider (key set once, each message on a copy of the keyed context; shim.c).
+# Targets other than x86_64 use the hmac-sha512 crate. Same sizes and KAT files as hmac-sha512; a differential test
+# checks it equals hmac-sha512 (one-shot, streamed, keyed).
+
+[kat]
+files = ["kat/rfc4231.json", "kat/wycheproof_hmac_sha512_test.json"]
+# Wycheproof (C2SP/wycheproof @ d17cc89fa5c8f4f4d378b5385ebf75da5d0926c9, testvectors_v1/hmac_sha512_test.json) copied verbatim.
+
+[sizes]
+key = { min = 1, max = 268435456 }
+tag = { min = 16, max = 64 }

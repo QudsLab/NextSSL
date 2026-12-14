@@ -124,6 +124,32 @@ pub trait Mac: Send + Sync {
     fn start(&self, _key: &SymmetricKey) -> Result<Box<dyn Stream>> {
         Err(Error::Unsupported)
     }
+
+    /// Checks the key and prepares it once (HMAC: the padded inner and outer states); the returned
+    /// object tags under that key with output identical to `tag`. Implementations with a costly key
+    /// set-up override this; the default keeps a copy of the key and calls `tag`, so it is correct
+    /// for every MAC but no faster.
+    fn with_key<'a>(&'a self, key: &SymmetricKey) -> Result<Box<dyn MacKeyed + 'a>> {
+        check_key_len(self.sizes().key, key)?;
+        Ok(Box::new(Rekeyed {
+            alg: self,
+            key: copy_key(key)?,
+        }))
+    }
+}
+
+/// A [`Mac`] bound to one key (`Mac::with_key`).
+pub trait MacKeyed: Send + Sync {
+    /// Same as [`Mac::tag`] under the bound key.
+    fn tag(&self, data: &[u8], out: &mut [u8]) -> Result<()>;
+
+    /// Same as [`Mac::verify`] under the bound key: a tag of an undeclared length is `Err` (from
+    /// `tag`), a wrong tag is `Ok(false)`; the comparison is constant time.
+    fn verify(&self, data: &[u8], tag: &[u8]) -> Result<bool> {
+        let mut mine = Zeroizing::new(vec![0u8; tag.len()]);
+        self.tag(data, &mut mine)?;
+        Ok(crate::ct_eq(&mine, tag))
+    }
 }
 
 /// Key derivation from existing key material (HKDF, KBKDF, X9.63, ...). Password hashing is
@@ -231,6 +257,12 @@ impl<A: Aead + ?Sized> AeadKeyed for Rekeyed<'_, A> {
 
     fn open(&self, nonce: &[u8], aad: &[u8], ct: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
         self.alg.open(&self.key, nonce, aad, ct)
+    }
+}
+
+impl<A: Mac + ?Sized> MacKeyed for Rekeyed<'_, A> {
+    fn tag(&self, data: &[u8], out: &mut [u8]) -> Result<()> {
+        self.alg.tag(&self.key, data, out)
     }
 }
 

@@ -458,7 +458,7 @@ jobs:
         shell: bash
         run: python tools/ci_ghcr_cache.py push "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP" --max-seconds 420
       # Pushes to main and manual runs, whenever the test step ran (also failed or cancelled). Skipped when
-      # nothing below target/ changed since the restore. Capped at 10 minutes so the job ends inside its limit and
+      # nothing below target/ changed since the restore. Capped at 9 minutes (packing and upload) so the job ends inside its limit and
       # the report and cache-delta steps still run; a push cut there is a cache miss next time, never a wrong result.
       - name: Store the build directory (ghcr)
         timeout-minutes: 11
@@ -466,7 +466,7 @@ jobs:
         # not when the plan skipped the restore: target/ then holds little and would replace the stored one
         if: always() && steps.plan.outputs.restore != 'false' && steps.plan.outputs.target != 'false' && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         shell: bash
-        run: python tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" target --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP" --max-seconds 600
+        run: python tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" target --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP" --max-seconds 540
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

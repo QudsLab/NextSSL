@@ -1,0 +1,31 @@
+[package]
+name = "nextssl-algo-shake256-ossl"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+# The same algorithm, used where this crate has no assembly (not x86_64), and by the differential test.
+nextssl-algo-shake256 = { path = "../shake256" }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+
+[build-dependencies]
+nextssl-cbuild.workspace = true
+cc = { version = "1", features = ["parallel"] }
+object = { version = "0.37", default-features = false, features = ["read_core", "std", "coff", "elf", "macho", "wasm"] }
+
+# Per-algo C wrapper: the only place besides nextssl-ffi allowed to use unsafe.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

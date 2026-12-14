@@ -3759,6 +3759,58 @@
       }
     },
     {
+      "id": "aes-256-cbc-ossl",
+      "kind": "blockmode",
+      "category": "mode",
+      "family": "aes-cbc",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "NIST SP 800-38A"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "key": 32,
+        "nonce": 16,
+        "block": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/aes/asm/aesni-x86_64.pl",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/x86_64cpuid.pl"
+        ]
+      },
+      "params": {
+        "padding": {
+          "type": "enum",
+          "min": 0,
+          "required": false,
+          "default": "none",
+          "values": [
+            "none",
+            "pkcs7"
+          ]
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-cbc.json"
+        ]
+      },
+      "dir": "mode/aes-cbc/aes-256-cbc-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
+      }
+    },
+    {
       "id": "aes-256-ccm",
       "kind": "aead",
       "category": "aead",
@@ -3792,6 +3844,49 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "aes-256-ccm-ossl",
+      "kind": "aead",
+      "category": "aead",
+      "family": "aes-ccm",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "NIST SP 800-38C",
+        "RFC 3610"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "key": 32,
+        "nonce": 12,
+        "tag": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/aes/asm/aesni-x86_64.pl",
+          "crypto/modes/ccm128.c",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/x86_64cpuid.pl"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/wycheproof.json"
+        ]
+      },
+      "dir": "aead/aes-ccm/aes-256-ccm-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
       }
     },
     {
@@ -16263,6 +16358,152 @@
       "source": {
         "tag": "designer",
         "label": "designers' reference (BLAKE2)"
+      }
+    },
+    {
+      "id": "blake2b-512-sodium",
+      "kind": "hash",
+      "category": "hash",
+      "family": "blake2",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "RFC 7693"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 64
+      },
+      "upstream": {
+        "repo": "https://github.com/jedisct1/libsodium",
+        "commit": "8524e1f3129409416e66cb27c921d44fb70b4c87",
+        "license": "ISC",
+        "files": [
+          "LICENSE",
+          "src/libsodium/crypto_generichash/blake2b/ref/blake2.h",
+          "src/libsodium/crypto_generichash/blake2b/ref/blake2b-compress-avx2.c",
+          "src/libsodium/crypto_generichash/blake2b/ref/blake2b-compress-avx2.h",
+          "src/libsodium/crypto_generichash/blake2b/ref/blake2b-compress-ref.c",
+          "src/libsodium/crypto_generichash/blake2b/ref/blake2b-compress-sse41.c",
+          "src/libsodium/crypto_generichash/blake2b/ref/blake2b-compress-sse41.h",
+          "src/libsodium/crypto_generichash/blake2b/ref/blake2b-compress-ssse3.c",
+          "src/libsodium/crypto_generichash/blake2b/ref/blake2b-compress-ssse3.h",
+          "src/libsodium/crypto_generichash/blake2b/ref/blake2b-load-avx2.h",
+          "src/libsodium/crypto_generichash/blake2b/ref/blake2b-load-sse2.h",
+          "src/libsodium/crypto_generichash/blake2b/ref/blake2b-load-sse41.h",
+          "src/libsodium/crypto_generichash/blake2b/ref/blake2b-ref.c",
+          "src/libsodium/include/sodium.h",
+          "src/libsodium/include/sodium/core.h",
+          "src/libsodium/include/sodium/crypto_aead_aegis128l.h",
+          "src/libsodium/include/sodium/crypto_aead_aegis256.h",
+          "src/libsodium/include/sodium/crypto_aead_aes256gcm.h",
+          "src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h",
+          "src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h",
+          "src/libsodium/include/sodium/crypto_auth.h",
+          "src/libsodium/include/sodium/crypto_auth_hmacsha256.h",
+          "src/libsodium/include/sodium/crypto_auth_hmacsha512.h",
+          "src/libsodium/include/sodium/crypto_auth_hmacsha512256.h",
+          "src/libsodium/include/sodium/crypto_box.h",
+          "src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h",
+          "src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h",
+          "src/libsodium/include/sodium/crypto_core_ed25519.h",
+          "src/libsodium/include/sodium/crypto_core_hchacha20.h",
+          "src/libsodium/include/sodium/crypto_core_hsalsa20.h",
+          "src/libsodium/include/sodium/crypto_core_keccak1600.h",
+          "src/libsodium/include/sodium/crypto_core_ristretto255.h",
+          "src/libsodium/include/sodium/crypto_core_salsa20.h",
+          "src/libsodium/include/sodium/crypto_core_salsa2012.h",
+          "src/libsodium/include/sodium/crypto_core_salsa208.h",
+          "src/libsodium/include/sodium/crypto_generichash.h",
+          "src/libsodium/include/sodium/crypto_generichash_blake2b.h",
+          "src/libsodium/include/sodium/crypto_hash.h",
+          "src/libsodium/include/sodium/crypto_hash_sha256.h",
+          "src/libsodium/include/sodium/crypto_hash_sha3.h",
+          "src/libsodium/include/sodium/crypto_hash_sha512.h",
+          "src/libsodium/include/sodium/crypto_ipcrypt.h",
+          "src/libsodium/include/sodium/crypto_kdf.h",
+          "src/libsodium/include/sodium/crypto_kdf_blake2b.h",
+          "src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h",
+          "src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h",
+          "src/libsodium/include/sodium/crypto_kem.h",
+          "src/libsodium/include/sodium/crypto_kem_mlkem768.h",
+          "src/libsodium/include/sodium/crypto_kem_xwing.h",
+          "src/libsodium/include/sodium/crypto_kx.h",
+          "src/libsodium/include/sodium/crypto_onetimeauth.h",
+          "src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h",
+          "src/libsodium/include/sodium/crypto_pwhash.h",
+          "src/libsodium/include/sodium/crypto_pwhash_argon2i.h",
+          "src/libsodium/include/sodium/crypto_pwhash_argon2id.h",
+          "src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h",
+          "src/libsodium/include/sodium/crypto_scalarmult.h",
+          "src/libsodium/include/sodium/crypto_scalarmult_curve25519.h",
+          "src/libsodium/include/sodium/crypto_scalarmult_ed25519.h",
+          "src/libsodium/include/sodium/crypto_scalarmult_ristretto255.h",
+          "src/libsodium/include/sodium/crypto_secretbox.h",
+          "src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h",
+          "src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h",
+          "src/libsodium/include/sodium/crypto_secretstream_xchacha20poly1305.h",
+          "src/libsodium/include/sodium/crypto_shorthash.h",
+          "src/libsodium/include/sodium/crypto_shorthash_siphash24.h",
+          "src/libsodium/include/sodium/crypto_sign.h",
+          "src/libsodium/include/sodium/crypto_sign_ed25519.h",
+          "src/libsodium/include/sodium/crypto_sign_mldsa44.h",
+          "src/libsodium/include/sodium/crypto_stream.h",
+          "src/libsodium/include/sodium/crypto_stream_chacha20.h",
+          "src/libsodium/include/sodium/crypto_stream_salsa20.h",
+          "src/libsodium/include/sodium/crypto_stream_salsa2012.h",
+          "src/libsodium/include/sodium/crypto_stream_salsa208.h",
+          "src/libsodium/include/sodium/crypto_stream_xchacha20.h",
+          "src/libsodium/include/sodium/crypto_stream_xsalsa20.h",
+          "src/libsodium/include/sodium/crypto_verify_16.h",
+          "src/libsodium/include/sodium/crypto_verify_32.h",
+          "src/libsodium/include/sodium/crypto_verify_64.h",
+          "src/libsodium/include/sodium/crypto_xof_shake128.h",
+          "src/libsodium/include/sodium/crypto_xof_shake256.h",
+          "src/libsodium/include/sodium/crypto_xof_turboshake128.h",
+          "src/libsodium/include/sodium/crypto_xof_turboshake256.h",
+          "src/libsodium/include/sodium/export.h",
+          "src/libsodium/include/sodium/private/asm_cet.h",
+          "src/libsodium/include/sodium/private/chacha20_ietf_ext.h",
+          "src/libsodium/include/sodium/private/common.h",
+          "src/libsodium/include/sodium/private/ed25519_ref10.h",
+          "src/libsodium/include/sodium/private/ed25519_ref10_fe_25_5.h",
+          "src/libsodium/include/sodium/private/ed25519_ref10_fe_51.h",
+          "src/libsodium/include/sodium/private/implementations.h",
+          "src/libsodium/include/sodium/private/mutex.h",
+          "src/libsodium/include/sodium/private/quirks.h",
+          "src/libsodium/include/sodium/private/softaes.h",
+          "src/libsodium/include/sodium/private/sse2_64_32.h",
+          "src/libsodium/include/sodium/randombytes.h",
+          "src/libsodium/include/sodium/randombytes_internal_random.h",
+          "src/libsodium/include/sodium/randombytes_sysrandom.h",
+          "src/libsodium/include/sodium/runtime.h",
+          "src/libsodium/include/sodium/utils.h",
+          "src/libsodium/include/sodium/version.h",
+          "src/libsodium/sodium/runtime.c",
+          "src/libsodium/sodium/utils.c"
+        ]
+      },
+      "params": {
+        "key": {
+          "type": "bytes",
+          "min": 0,
+          "max": 64,
+          "required": false
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/blake2b-kat.json",
+          "kat/blake2b-unkeyed.json"
+        ]
+      },
+      "dir": "hash/blake2/blake2b-512-sodium",
+      "source": {
+        "tag": "library",
+        "label": "library (libsodium)"
       }
     },
     {
@@ -67711,6 +67952,59 @@
       }
     },
     {
+      "id": "hmac-sha3-256-ossl",
+      "kind": "mac",
+      "category": "mac",
+      "family": "hmac",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "RFC 2104",
+        "FIPS 198-1",
+        "NIST SP 800-224 (HMAC-SHA3)"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "key": {
+          "min": 1,
+          "max": 268435456
+        },
+        "tag": {
+          "min": 16,
+          "max": 32
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/hmac/hmac.c",
+          "crypto/hmac/hmac_local.h",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/sha/asm/keccak1600-x86_64.pl",
+          "crypto/sha/sha3.c",
+          "crypto/x86_64cpuid.pl",
+          "include/internal/sha3.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/py-hmac.json",
+          "kat/wycheproof_hmac_sha3_256_test.json"
+        ]
+      },
+      "dir": "mac/hmac/hmac-sha3-256-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
+      }
+    },
+    {
       "id": "hmac-sha3-384",
       "kind": "mac",
       "category": "mac",
@@ -67752,6 +68046,59 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "hmac-sha3-384-ossl",
+      "kind": "mac",
+      "category": "mac",
+      "family": "hmac",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "RFC 2104",
+        "FIPS 198-1",
+        "NIST SP 800-224 (HMAC-SHA3)"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "key": {
+          "min": 1,
+          "max": 268435456
+        },
+        "tag": {
+          "min": 16,
+          "max": 48
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/hmac/hmac.c",
+          "crypto/hmac/hmac_local.h",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/sha/asm/keccak1600-x86_64.pl",
+          "crypto/sha/sha3.c",
+          "crypto/x86_64cpuid.pl",
+          "include/internal/sha3.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/py-hmac.json",
+          "kat/wycheproof_hmac_sha3_384_test.json"
+        ]
+      },
+      "dir": "mac/hmac/hmac-sha3-384-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
       }
     },
     {
@@ -67799,6 +68146,59 @@
       }
     },
     {
+      "id": "hmac-sha3-512-ossl",
+      "kind": "mac",
+      "category": "mac",
+      "family": "hmac",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "RFC 2104",
+        "FIPS 198-1",
+        "NIST SP 800-224 (HMAC-SHA3)"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "key": {
+          "min": 1,
+          "max": 268435456
+        },
+        "tag": {
+          "min": 16,
+          "max": 64
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/hmac/hmac.c",
+          "crypto/hmac/hmac_local.h",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/sha/asm/keccak1600-x86_64.pl",
+          "crypto/sha/sha3.c",
+          "crypto/x86_64cpuid.pl",
+          "include/internal/sha3.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/py-hmac.json",
+          "kat/wycheproof_hmac_sha3_512_test.json"
+        ]
+      },
+      "dir": "mac/hmac/hmac-sha3-512-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
+      }
+    },
+    {
       "id": "hmac-sha512",
       "kind": "mac",
       "category": "mac",
@@ -67841,6 +68241,59 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "hmac-sha512-ossl",
+      "kind": "mac",
+      "category": "mac",
+      "family": "hmac",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "RFC 2104",
+        "FIPS 198-1",
+        "RFC 4231"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "key": {
+          "min": 1,
+          "max": 268435456
+        },
+        "tag": {
+          "min": 16,
+          "max": 64
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/hmac/hmac.c",
+          "crypto/hmac/hmac_local.h",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/sha/asm/sha512-x86_64.pl",
+          "crypto/sha/sha512.c",
+          "crypto/x86_64cpuid.pl",
+          "include/crypto/sha.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/rfc4231.json",
+          "kat/wycheproof_hmac_sha512_test.json"
+        ]
+      },
+      "dir": "mac/hmac/hmac-sha512-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
       }
     },
     {
@@ -175569,6 +176022,46 @@
       }
     },
     {
+      "id": "sha3-256-ossl",
+      "kind": "hash",
+      "category": "hash",
+      "family": "sha3",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 202"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "out": 32
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/sha/sha3.c",
+          "crypto/sha/asm/keccak1600-x86_64.pl",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "include/internal/sha3.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/sha3-256.json"
+        ]
+      },
+      "dir": "hash/sha3/sha3-256-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
+      }
+    },
+    {
       "id": "sha3-384",
       "kind": "hash",
       "category": "hash",
@@ -175607,6 +176100,46 @@
       }
     },
     {
+      "id": "sha3-384-ossl",
+      "kind": "hash",
+      "category": "hash",
+      "family": "sha3",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 202"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "out": 48
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/sha/sha3.c",
+          "crypto/sha/asm/keccak1600-x86_64.pl",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "include/internal/sha3.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/sha3-384.json"
+        ]
+      },
+      "dir": "hash/sha3/sha3-384-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
+      }
+    },
+    {
       "id": "sha3-512",
       "kind": "hash",
       "category": "hash",
@@ -175642,6 +176175,46 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "sha3-512-ossl",
+      "kind": "hash",
+      "category": "hash",
+      "family": "sha3",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 202"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "out": 64
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/sha/sha3.c",
+          "crypto/sha/asm/keccak1600-x86_64.pl",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "include/internal/sha3.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/sha3-512.json"
+        ]
+      },
+      "dir": "hash/sha3/sha3-512-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
       }
     },
     {
@@ -176338,6 +176911,43 @@
       }
     },
     {
+      "id": "shake128-ossl",
+      "kind": "xof",
+      "category": "xof",
+      "family": "shake",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "FIPS 202"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/sha/sha3.c",
+          "crypto/sha/asm/keccak1600-x86_64.pl",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "include/internal/sha3.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/shake128.json"
+        ]
+      },
+      "dir": "xof/shake/shake128-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
+      }
+    },
+    {
       "id": "shake256",
       "kind": "xof",
       "category": "xof",
@@ -176369,6 +176979,43 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "shake256-ossl",
+      "kind": "xof",
+      "category": "xof",
+      "family": "sha3",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "FIPS 202"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/sha/sha3.c",
+          "crypto/sha/asm/keccak1600-x86_64.pl",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "include/internal/sha3.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/cavp-shake256.json"
+        ]
+      },
+      "dir": "xof/sha3/shake256-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
       }
     },
     {

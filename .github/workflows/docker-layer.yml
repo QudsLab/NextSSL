@@ -260,14 +260,14 @@ jobs:
         run: |
           sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/target" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results"
           python3 tools/ci_ghcr_cache.py push "$GHCR:results-$CKEY" "$RUNNER_TEMP/results" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP" --max-seconds 420
-      # Whenever the run step ran (also failed or cancelled), pushes to main and manual runs. Capped at 10 minutes
+      # Whenever the run step ran (also failed or cancelled), pushes to main and manual runs. Capped at 7 minutes
       # so the job ends inside its limit and the report and cache-delta steps below still run; a push cut there is
       # a cache miss next time, never a wrong result.
       - name: Store the build directory (ghcr)
-        timeout-minutes: 11
+        timeout-minutes: 8
         continue-on-error: true
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
-        run: python3 tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" "$RUNNER_TEMP/target" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP" --max-seconds 600
+        run: python3 tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" "$RUNNER_TEMP/target" --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP" --max-seconds 420
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

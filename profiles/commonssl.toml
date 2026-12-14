@@ -76,7 +76,8 @@ kdf = ["kbkdf-kmac256"]
 "ml-dsa-87" = "ml-dsa-87-libcrux"
 "aegis256" = "aegis256-aegisc"
 # OpenSSL's own assembly: AES-GCM AVX-512 and ChaCha20-Poly1305 from 4-8 KiB (ring below), SHA-384/512,
-# ChaCha20 and AES-CTR (multi-core from 1 MiB), AES-XTS.
+# ChaCha20 and AES-CTR (multi-core from 1 MiB), AES-XTS, AES-CBC, AES-CCM, HMAC-SHA-512 (OpenSSL hmac.c),
+# SHA3-384/512, SHAKE256 and HMAC-SHA3 (keccak1600 assembly).
 "aes-256-gcm" = "aes-256-gcm-ossl"
 "chacha20-poly1305" = "chacha20-poly1305-ossl"
 "sha384" = "sha384-ossl"
@@ -84,3 +85,14 @@ kdf = ["kbkdf-kmac256"]
 "chacha20" = "chacha20-ossl"
 "aes-256-ctr" = "aes-256-ctr-ossl"
 "aes-256-xts" = "aes-256-xts-ossl"
+"aes-256-cbc" = "aes-256-cbc-ossl"
+"aes-256-ccm" = "aes-256-ccm-ossl"
+"hmac-sha512" = "hmac-sha512-ossl"
+"sha3-384" = "sha3-384-ossl"
+"sha3-512" = "sha3-512-ossl"
+"shake256" = "shake256-ossl"
+"hmac-sha3-256" = "hmac-sha3-256-ossl"
+"hmac-sha3-384" = "hmac-sha3-384-ossl"
+"hmac-sha3-512" = "hmac-sha3-512-ossl"
+# libsodium BLAKE2b (SSSE3 / SSE4.1 / AVX2, picked at run time).
+"blake2b-512" = "blake2b-512-sodium"
