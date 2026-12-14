@@ -119,6 +119,15 @@ struct Impl {
     idx: usize,
 }
 
+/// A zero-filled buffer, or an explicit error when the allocation fails (no abort).
+fn zeroed(n: usize) -> Result<Vec<u8>> {
+    let mut v = Vec::new();
+    v.try_reserve_exact(n)
+        .map_err(|_| Error::Backend("allocation failed"))?;
+    v.resize(n, 0);
+    Ok(v)
+}
+
 impl Impl {
     fn v(&self) -> &'static Variant {
         &VARIANTS[self.idx]
@@ -143,7 +152,8 @@ impl Aead for Impl {
 
     fn seal(&self, key: &SymmetricKey, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
         self.check(key, nonce)?;
-        let mut out = vec![0u8; pt.len() + self.v().tag];
+        Len::range(0, nextssl_core::MAX_INPUT_LEN).check("plaintext", pt.len())?;
+        let mut out = zeroed(pt.len() + self.v().tag)?;
         match ffi::seal_raw(self.idx, &mut out, pt, aad, nonce, key.as_bytes()) {
             Some(n) if n == out.len() => Ok(out),
             Some(_) => Err(Error::Backend("ascon-aead128: unexpected output length")),
@@ -161,7 +171,8 @@ impl Aead for Impl {
         self.check(key, nonce)?;
         let tag = self.v().tag;
         Len::range(tag, usize::MAX).check("ciphertext", ct.len())?;
-        let mut out = Zeroizing::new(vec![0u8; ct.len()]);
+        Len::range(0, nextssl_core::MAX_INPUT_LEN + tag).check("ciphertext", ct.len())?;
+        let mut out = Zeroizing::new(zeroed(ct.len())?);
         let (rc, n) = ffi::open_raw(self.idx, &mut out, ct, aad, nonce, key.as_bytes());
         if rc == -1 {
             return Err(Error::AuthenticationFailed);

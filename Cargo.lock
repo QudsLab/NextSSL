@@ -2370,9 +2370,12 @@ version = "0.0.2"
 dependencies = [
  "base64ct",
  "coset",
+ "der 0.8.3",
  "nextssl-compose",
  "nextssl-core",
  "nextssl-registry",
+ "pkcs8",
+ "spki",
  "zeroize",
 ]
 

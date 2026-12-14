@@ -1566,7 +1566,7 @@ fn pke_pake_threshold_vdf_he_contracts() {
         party,
         t: 2,
         n: 3,
-        input: vec![],
+        input: Zeroizing::new(vec![]),
     };
     assert!(matches!(
         th.start(&sess(0), &mut rng),

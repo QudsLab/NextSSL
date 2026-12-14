@@ -120,7 +120,7 @@ impl PwHash for Impl {
 
 /// Registry constructor. Param `rounds` (1..=1048575, default 24680).
 pub fn new(params: &Params) -> Result<Box<dyn PwHash>> {
-    let rounds = params.get_u64("rounds").unwrap_or(ROUNDS_DEFAULT);
+    let rounds = params.opt_u64("rounds")?.unwrap_or(ROUNDS_DEFAULT);
     if rounds == 0 || rounds > ROUNDS_MAX {
         return Err(Error::ParamOutOfRange("rounds"));
     }

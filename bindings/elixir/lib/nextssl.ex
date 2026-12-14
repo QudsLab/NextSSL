@@ -18,6 +18,9 @@ defmodule NextSSL do
   alias NextSSL.{ABI, Error, Native, Nif}
 
   @err_bad_output_len 10
+  # A session step consumes its handle on the C side: 1 MiB up front, never retried.
+  @session_out_cap 1_048_576
+  @no_retry ["root_pake_start", "root_pake_step", "root_threshold_start", "root_threshold_step"]
   @outputs ~w(O P64 P32 PZ)
   @limits %{"U64" => 0xFFFFFFFFFFFFFFFF, "Z" => 0xFFFFFFFFFFFFFFFF, "U32" => 0xFFFFFFFF, "U16" => 0xFFFF}
 
@@ -65,7 +68,7 @@ defmodule NextSSL do
       {0, _text, outs} ->
         {:ok, outs}
 
-      {@err_bad_output_len, _text, outs} when caps == nil ->
+      {@err_bad_output_len, _text, outs} when caps == nil and name not in @no_retry ->
         kinds = Enum.filter(codes, &(&1 in @outputs))
         attempt(lib, name, codes, args, for({"O", len} <- Enum.zip(kinds, outs), do: max(len, 4096)))
 
@@ -77,7 +80,7 @@ defmodule NextSSL do
   defp slots(_name, [], [], _caps), do: []
 
   defp slots(name, ["O" | codes], args, caps) do
-    {cap, caps} = List.pop_at(caps, 0, 4096)
+    {cap, caps} = List.pop_at(caps, 0, if(name in @no_retry, do: @session_out_cap, else: 4096))
     [{:o, cap} | slots(name, codes, args, caps)]
   end
 

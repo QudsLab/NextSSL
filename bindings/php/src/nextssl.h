@@ -70,6 +70,10 @@ int32_t nextssl_checksum(const char *alg,
                          const char *params,
                          const struct nextssl_in *data,
                          struct nextssl_out *out);
+int32_t nextssl_ctx_final(uint64_t handle, size_t want, struct nextssl_out *out);
+int32_t nextssl_ctx_free(uint64_t handle);
+int32_t nextssl_ctx_update(uint64_t handle, const struct nextssl_in *data);
+int32_t nextssl_ctx_verify(uint64_t handle, const struct nextssl_in *tag);
 int32_t nextssl_decode(const char *alg,
                        const uint8_t *data,
                        size_t data_len,
@@ -130,6 +134,9 @@ int32_t nextssl_hash(const char *alg,
                      uint8_t *out,
                      size_t out_cap,
                      size_t *out_len);
+int32_t nextssl_hash_start(const char *alg,
+                           const char *params,
+                           uint64_t *handle);
 int32_t nextssl_hash_with(const char *alg,
                           const char *params,
                           const struct nextssl_in *data,
@@ -164,12 +171,26 @@ int32_t nextssl_kex_keygen(const char *alg,
                            const char *params,
                            struct nextssl_out *pk,
                            struct nextssl_out *sk);
+int32_t nextssl_key_export(const char *alg,
+                           uint32_t which,
+                           const struct nextssl_in *key,
+                           uint32_t format,
+                           struct nextssl_out *out);
+int32_t nextssl_key_import(const struct nextssl_in *data,
+                           uint32_t which,
+                           struct nextssl_out *alg,
+                           struct nextssl_out *key);
 int32_t nextssl_mac(const char *alg,
                     const char *params,
                     const struct nextssl_in *key,
                     const struct nextssl_in *data,
                     size_t tag_len,
                     struct nextssl_out *out);
+int32_t nextssl_mac_start(const char *alg,
+                          const char *params,
+                          const struct nextssl_in *key,
+                          size_t tag_len,
+                          uint64_t *handle);
 int32_t nextssl_mac_verify(const char *alg,
                            const char *params,
                            const struct nextssl_in *key,
@@ -321,6 +342,7 @@ int32_t nextssl_root_hash(const char *alg,
                           uint8_t *out,
                           size_t out_cap,
                           size_t *out_len);
+int32_t nextssl_root_hash_start(const char *alg, const char *params, uint64_t *handle);
 int32_t nextssl_root_hash_with(const char *alg,
                                const char *params,
                                const struct nextssl_in *data,
@@ -377,12 +399,26 @@ int32_t nextssl_root_kex_keygen(const char *alg,
                                 const char *params,
                                 struct nextssl_out *pk,
                                 struct nextssl_out *sk);
+int32_t nextssl_root_key_export(const char *alg,
+                                uint32_t which,
+                                const struct nextssl_in *key,
+                                uint32_t format,
+                                struct nextssl_out *out);
+int32_t nextssl_root_key_import(const struct nextssl_in *data,
+                                uint32_t which,
+                                struct nextssl_out *alg,
+                                struct nextssl_out *key);
 int32_t nextssl_root_mac(const char *alg,
                          const char *params,
                          const struct nextssl_in *key,
                          const struct nextssl_in *data,
                          size_t tag_len,
                          struct nextssl_out *out);
+int32_t nextssl_root_mac_start(const char *alg,
+                               const char *params,
+                               const struct nextssl_in *key,
+                               size_t tag_len,
+                               uint64_t *handle);
 int32_t nextssl_root_mac_verify(const char *alg,
                                 const char *params,
                                 const struct nextssl_in *key,
@@ -581,6 +617,7 @@ int32_t nextssl_root_xof(const char *alg,
                          const struct nextssl_in *data,
                          size_t want,
                          struct nextssl_out *out);
+int32_t nextssl_root_xof_start(const char *alg, const char *params, uint64_t *handle);
 int32_t nextssl_root_zk_prove(const char *alg,
                               const char *params,
                               const struct nextssl_in *setup,
@@ -644,3 +681,4 @@ int32_t nextssl_xof(const char *alg,
                     const struct nextssl_in *data,
                     size_t want,
                     struct nextssl_out *out);
+int32_t nextssl_xof_start(const char *alg, const char *params, uint64_t *handle);

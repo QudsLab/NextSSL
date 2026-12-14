@@ -18,13 +18,24 @@ pub enum ParamType {
     Enum(&'static [&'static str]),
 }
 
-/// Parameter value.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// Parameter value. `Bytes` can be key material, so `Debug` prints only its length.
+#[derive(Clone, PartialEq, Eq)]
 pub enum Value {
     U32(u32),
     U64(u64),
     Bytes(Vec<u8>),
     Str(String),
+}
+
+impl core::fmt::Debug for Value {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Value::U32(v) => f.debug_tuple("U32").field(v).finish(),
+            Value::U64(v) => f.debug_tuple("U64").field(v).finish(),
+            Value::Bytes(b) => write!(f, "Bytes(<{} bytes>)", b.len()),
+            Value::Str(v) => f.debug_tuple("Str").field(v).finish(),
+        }
+    }
 }
 
 /// Schema entry for one parameter (generated from `algo.toml`).
@@ -103,6 +114,43 @@ impl Params {
         }
     }
 
+    /// Like [`Params::get_u32`], but a value of another type is `Error::ParamType` instead of
+    /// `None`, so a caller's default never silently replaces a mistyped value.
+    pub fn opt_u32(&self, name: &'static str) -> Result<Option<u32>> {
+        match self.0.get(name) {
+            None => Ok(None),
+            Some(Value::U32(v)) => Ok(Some(*v)),
+            Some(_) => Err(Error::ParamType(name)),
+        }
+    }
+
+    /// Typed [`Params::get_u64`]; see [`Params::opt_u32`].
+    pub fn opt_u64(&self, name: &'static str) -> Result<Option<u64>> {
+        match self.0.get(name) {
+            None => Ok(None),
+            Some(Value::U64(v)) => Ok(Some(*v)),
+            Some(_) => Err(Error::ParamType(name)),
+        }
+    }
+
+    /// Typed [`Params::get_bytes`]; see [`Params::opt_u32`].
+    pub fn opt_bytes(&self, name: &'static str) -> Result<Option<&[u8]>> {
+        match self.0.get(name) {
+            None => Ok(None),
+            Some(Value::Bytes(v)) => Ok(Some(v)),
+            Some(_) => Err(Error::ParamType(name)),
+        }
+    }
+
+    /// Typed [`Params::get_str`]; see [`Params::opt_u32`].
+    pub fn opt_str(&self, name: &'static str) -> Result<Option<&str>> {
+        match self.0.get(name) {
+            None => Ok(None),
+            Some(Value::Str(v)) => Ok(Some(v)),
+            Some(_) => Err(Error::ParamType(name)),
+        }
+    }
+
     pub fn len(&self) -> usize {
         self.0.len()
     }
@@ -178,7 +226,25 @@ fn check_value(spec: &ParamSpec, v: &Value) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::format;
     use alloc::vec;
+
+    #[test]
+    fn typed_getters_reject_wrong_type_and_debug_hides_bytes() {
+        let p = Params::new()
+            .with("n", Value::U64(1))
+            .with("key", Value::Bytes(vec![0xAB; 3]));
+        assert_eq!(p.opt_u32("absent"), Ok(None));
+        assert_eq!(p.opt_u64("n"), Ok(Some(1)));
+        assert_eq!(p.opt_u32("n"), Err(Error::ParamType("n")));
+        assert_eq!(p.opt_str("key"), Err(Error::ParamType("key")));
+        assert_eq!(p.opt_bytes("key"), Ok(Some(&[0xAB_u8; 3][..])));
+        let shown = format!("{p:?}");
+        assert!(
+            shown.contains("<3 bytes>") && !shown.contains("171"),
+            "{shown}"
+        );
+    }
 
     const SPECS: &[ParamSpec] = &[
         ParamSpec {

@@ -35,11 +35,14 @@ fn check_entropy(entropy: &[u8]) -> Result<()> {
 
 impl HmacDrbg256 {
     /// Overwrites the live state in place with a public constant state, then drops it.
+    /// The constant inputs are distinct bytes (0, 1, 2, ...), not all zeros, so the blank
+    /// instance also builds when upstream's `health-tests` feature is on (its startup test
+    /// rejects constant entropy); with lengths fixed at the minimum, `new` has no other error.
     fn wipe(&mut self) {
         if let Some(mut s) = self.state.take() {
-            if let Ok(blank) =
-                HmacDrbgSha256::new(&[0u8; MIN_ENTROPY_BYTES], &[0u8; NONCE_MIN], &[])
-            {
+            let entropy: [u8; MIN_ENTROPY_BYTES] = core::array::from_fn(|i| i as u8);
+            let nonce: [u8; NONCE_MIN] = core::array::from_fn(|i| i as u8);
+            if let Ok(blank) = HmacDrbgSha256::new(&entropy, &nonce, &[]) {
                 *s = blank;
             }
             compiler_fence(Ordering::SeqCst);

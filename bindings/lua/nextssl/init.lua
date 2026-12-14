@@ -19,6 +19,12 @@ local abi = require "nextssl.abi"
 local M = { version = abi.version }
 local unpack = table.unpack or unpack
 local ERR_BAD_OUTPUT_LEN = 10
+-- A session step consumes its handle on the C side: 1 MiB up front, never retried.
+local SESSION_OUT_CAP = 1048576
+local NO_RETRY = {
+   root_pake_start = true, root_pake_step = true,
+   root_threshold_start = true, root_threshold_step = true,
+}
 local WORDS = { P64 = "uint64_t[1]", P32 = "uint32_t[1]", PZ = "size_t[1]" }
 local LIMIT = { U64 = 2 ^ 53, Z = 2 ^ 53, U32 = 2 ^ 32, U16 = 2 ^ 16 }
 local windows = ffi.os == "Windows"
@@ -179,7 +185,7 @@ local function attempt(name, lib, codes, args, caps)
    for i, code in ipairs(codes) do
       if code == "O" then
          buffers = buffers + 1
-         local cap = caps and caps[buffers] or 4096
+         local cap = caps and caps[buffers] or (NO_RETRY[name] and SESSION_OUT_CAP) or 4096
          local buf, out = ffi.new("uint8_t[?]", cap), ffi.new "nextssl_out[1]"
          keep[#keep + 1] = { buf, cap }
          out[0].ptr, out[0].cap, out[0].len = buf, cap, 0
@@ -226,7 +232,7 @@ local function invoke(copyleft, name, ...)
       for _, m in ipairs(keep) do ffi.fill(m[1], m[2]) end
       if name == "abi_version" then return rc end
       if rc == 0 then return unpack(res, 1, #outs) end
-      if rc ~= ERR_BAD_OUTPUT_LEN or caps then
+      if rc ~= ERR_BAD_OUTPUT_LEN or caps or NO_RETRY[name] then
          local text = ffi.string(lib.nextssl_error_message(rc))
          error(setmetatable({ code = rc, message = text }, {
             __tostring = function(e) return "nextssl error " .. e.code .. ": " .. e.message end,

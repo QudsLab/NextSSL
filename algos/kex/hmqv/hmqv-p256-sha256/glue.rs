@@ -109,7 +109,7 @@ impl Kex for Impl {
 
 /// Registry constructor. Optional parameter `role` ("client" or "server", default "client").
 pub fn new(params: &Params) -> Result<Box<dyn Kex>> {
-    let role: c_int = match params.get_str("role").unwrap_or("client") {
+    let role: c_int = match params.opt_str("role")?.unwrap_or("client") {
         "client" => 0,
         "server" => 1,
         _ => return Err(Error::ParamOutOfRange("role")),

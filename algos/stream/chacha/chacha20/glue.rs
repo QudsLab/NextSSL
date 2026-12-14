@@ -52,7 +52,7 @@ impl StreamCipher for ChaCha20Cipher {
 
 /// Registry constructor. Optional param `initial_counter` (u32, default 0).
 pub fn new(params: &Params) -> Result<Box<dyn StreamCipher>> {
-    let initial_counter = params.get_u32("initial_counter").unwrap_or(0);
+    let initial_counter = params.opt_u32("initial_counter")?.unwrap_or(0);
     Ok(Box::new(ChaCha20Cipher { initial_counter }))
 }
 

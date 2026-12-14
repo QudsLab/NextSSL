@@ -67,7 +67,7 @@ impl Mac for Impl {
 
 /// Registry constructor. Optional parameter `out_len` (default 8).
 pub fn new(params: &Params) -> Result<Box<dyn Mac>> {
-    let n = params.get_u64("out_len").unwrap_or(8);
+    let n = params.opt_u64("out_len")?.unwrap_or(8);
     if !ALLOWED_TAG.contains(&n) {
         return Err(Error::ParamOutOfRange("out_len"));
     }

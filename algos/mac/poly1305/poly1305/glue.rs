@@ -21,9 +21,10 @@ impl Mac for Impl {
     fn tag(&self, key: &SymmetricKey, data: &[u8], out: &mut [u8]) -> Result<()> {
         Len::fixed(32).check("key", key.len())?;
         Len::fixed(16).check("tag", out.len())?;
-        let k = poly1305::Key::try_from(key.as_bytes())
+        let mut k = poly1305::Key::try_from(key.as_bytes())
             .map_err(|_| Error::Backend("poly1305 key setup"))?;
         let mut tag = Poly1305::new(&k).compute_unpadded(data);
+        k.as_mut_slice().zeroize();
         out.copy_from_slice(tag.as_slice());
         tag.as_mut_slice().zeroize();
         Ok(())

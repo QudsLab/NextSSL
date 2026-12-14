@@ -57,7 +57,7 @@ impl Kdf for Impl {
 
 /// Registry constructor. Optional enum parameter `input`.
 pub fn new(params: &Params) -> Result<Box<dyn Kdf>> {
-    let public = match params.get_str("input") {
+    let public = match params.opt_str("input")? {
         None | Some("secret") => false,
         Some("public") => true,
         Some(_) => return Err(Error::ParamOutOfRange("input")),

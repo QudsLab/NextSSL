@@ -96,7 +96,7 @@ impl BlockMode for Mode {
 
 /// Registry constructor.
 pub fn new(params: &Params) -> Result<Box<dyn BlockMode>> {
-    let padding = match params.get_str("padding") {
+    let padding = match params.opt_str("padding")? {
         None | Some("none") => Padding::None,
         Some("pkcs7") => Padding::Pkcs7,
         Some(_) => return Err(Error::ParamOutOfRange("padding")),

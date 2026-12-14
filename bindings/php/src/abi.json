@@ -97,6 +97,22 @@
    "I",
    "O"
   ],
+  "ctx_final": [
+   "U64",
+   "Z",
+   "O"
+  ],
+  "ctx_free": [
+   "U64"
+  ],
+  "ctx_update": [
+   "U64",
+   "I"
+  ],
+  "ctx_verify": [
+   "U64",
+   "I"
+  ],
   "decode_with": [
    "S",
    "S",
@@ -133,6 +149,11 @@
   ],
   "error_message": [
    "I32"
+  ],
+  "hash_start": [
+   "S",
+   "S",
+   "P64"
   ],
   "hash_with": [
    "S",
@@ -182,6 +203,19 @@
    "O",
    "O"
   ],
+  "key_export": [
+   "S",
+   "U32",
+   "I",
+   "U32",
+   "O"
+  ],
+  "key_import": [
+   "I",
+   "U32",
+   "O",
+   "O"
+  ],
   "mac": [
    "S",
    "S",
@@ -189,6 +223,13 @@
    "I",
    "Z",
    "O"
+  ],
+  "mac_start": [
+   "S",
+   "S",
+   "I",
+   "Z",
+   "P64"
   ],
   "mac_verify": [
    "S",
@@ -378,6 +419,11 @@
    "I",
    "O"
   ],
+  "root_hash_start": [
+   "S",
+   "S",
+   "P64"
+  ],
   "root_hash_with": [
    "S",
    "S",
@@ -456,6 +502,19 @@
    "O",
    "O"
   ],
+  "root_key_export": [
+   "S",
+   "U32",
+   "I",
+   "U32",
+   "O"
+  ],
+  "root_key_import": [
+   "I",
+   "U32",
+   "O",
+   "O"
+  ],
   "root_mac": [
    "S",
    "S",
@@ -463,6 +522,13 @@
    "I",
    "Z",
    "O"
+  ],
+  "root_mac_start": [
+   "S",
+   "S",
+   "I",
+   "Z",
+   "P64"
   ],
   "root_mac_verify": [
    "S",
@@ -736,6 +802,11 @@
    "Z",
    "O"
   ],
+  "root_xof_start": [
+   "S",
+   "S",
+   "P64"
+  ],
   "root_zk_prove": [
    "S",
    "S",
@@ -793,6 +864,11 @@
    "I",
    "Z",
    "O"
+  ],
+  "xof_start": [
+   "S",
+   "S",
+   "P64"
   ]
  },
  "version": "0.0.3"

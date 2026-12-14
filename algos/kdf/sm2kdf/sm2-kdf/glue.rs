@@ -93,7 +93,7 @@ impl Kdf for Impl {
 
 /// Registry constructor. Param `hash` (enum, only `sm3`).
 pub fn new(params: &Params) -> Result<Box<dyn Kdf>> {
-    let want = params.get_str("hash").unwrap_or("sm3");
+    let want = params.opt_str("hash")?.unwrap_or("sm3");
     let (_, spec, dlen) = TABLE
         .iter()
         .find(|(n, _, _)| *n == want)

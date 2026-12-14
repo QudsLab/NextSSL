@@ -22,6 +22,9 @@ use FFI;
 final class NextSSL
 {
     private const ERR_BAD_OUTPUT_LEN = 10;
+    /** A session step consumes its handle on the C side: 1 MiB up front, never retried. */
+    private const SESSION_OUT_CAP = 1 << 20;
+    private const NO_RETRY = ['root_pake_start', 'root_pake_step', 'root_threshold_start', 'root_threshold_step'];
 
     /** @var array{version:string,release_url:string,signatures:array<string,list<string>>}|null */
     private static ?array $abi = null;
@@ -249,7 +252,7 @@ final class NextSSL
                         $argv[] = FFI::addr($in);
                         break;
                     case 'O':
-                        $cap = $caps[$oi] ?? 4096;
+                        $cap = $caps[$oi] ?? (in_array($name, self::NO_RETRY, true) ? self::SESSION_OUT_CAP : 4096);
                         $oi++;
                         $buf = $ffi->new('uint8_t[' . max($cap, 1) . ']', false);
                         $out = $ffi->new('struct nextssl_out');
@@ -281,7 +284,7 @@ final class NextSSL
                 self::free($keep);
                 return [(int) $rc];
             }
-            if ($rc === self::ERR_BAD_OUTPUT_LEN && $caps === null) {
+            if ($rc === self::ERR_BAD_OUTPUT_LEN && $caps === null && !in_array($name, self::NO_RETRY, true)) {
                 $caps = [];
                 foreach ($outs as [$k, $o]) {
                     if ($k === 'O') {

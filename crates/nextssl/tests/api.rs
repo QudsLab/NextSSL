@@ -124,6 +124,7 @@ fn password_envelope_wrong_password_and_confusion() {
         kdf: nextssl::KdfCaps {
             max_m_kib: 4,
             max_t: 1,
+            max_p: 1,
         },
         ..Limits::default()
     };

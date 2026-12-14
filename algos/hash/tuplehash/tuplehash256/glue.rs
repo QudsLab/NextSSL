@@ -63,13 +63,13 @@ impl Hash for Impl {
 
 /// Registry constructor. Optional parameters `out_len`, `custom`, `lens`.
 pub fn new(params: &Params) -> Result<Box<dyn Hash>> {
-    let n = params.get_u64("out_len").unwrap_or(DEFAULT_OUT as u64);
+    let n = params.opt_u64("out_len")?.unwrap_or(DEFAULT_OUT as u64);
     if n == 0 || n > MAX_OUT as u64 {
         return Err(Error::ParamOutOfRange("out_len"));
     }
-    let custom = params.get_bytes("custom").unwrap_or(&[]);
+    let custom = params.opt_bytes("custom")?.unwrap_or(&[]);
     nextssl_core::check_len("custom", custom.len(), 0, MAX_CUSTOM)?;
-    let lens = match params.get_bytes("lens") {
+    let lens = match params.opt_bytes("lens")? {
         None => None,
         Some(raw) => {
             nextssl_core::check_len("lens", raw.len(), 0, MAX_LENS)?;

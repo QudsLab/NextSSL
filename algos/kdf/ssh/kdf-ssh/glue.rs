@@ -80,14 +80,14 @@ impl Kdf for Impl {
 
 /// Registry constructor. Optional enum parameters `hash` and `key_id`.
 pub fn new(params: &Params) -> Result<Box<dyn Kdf>> {
-    let hash = match params.get_str("hash") {
+    let hash = match params.opt_str("hash")? {
         None => 1,
         Some(h) => ["sha1", "sha256", "sha384", "sha512"]
             .iter()
             .position(|v| *v == h)
             .ok_or(Error::ParamOutOfRange("hash"))? as i32,
     };
-    let second = match params.get_str("key_id") {
+    let second = match params.opt_str("key_id")? {
         None => 0,
         Some(k) => ["A", "B", "C", "D", "E", "F"]
             .iter()

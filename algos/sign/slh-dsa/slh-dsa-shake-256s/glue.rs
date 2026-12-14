@@ -80,10 +80,10 @@ impl Sign for SlhDsa {
             key.try_sign_with_context(msg, ctx, None)
         } else {
             let mut r = [0u8; N];
-            rng.fill(&mut r)?;
-            let s = key.try_sign_with_context(msg, ctx, Some(&r));
+            let filled = rng.fill(&mut r);
+            let s = filled.map(|()| key.try_sign_with_context(msg, ctx, Some(&r)));
             r.zeroize();
-            s
+            s?
         }
         .map_err(|_| Error::Backend("slh-dsa sign failed"))?;
         NxSignature::from_bytes(sig.to_bytes().as_slice(), Len::fixed(SIG))
@@ -103,7 +103,7 @@ impl Sign for SlhDsa {
 
 /// Registry constructor. Parameter `deterministic` (0 = hedged, default; 1 = deterministic).
 pub fn new(params: &Params) -> Result<Box<dyn Sign>> {
-    let deterministic = match params.get_u32("deterministic") {
+    let deterministic = match params.opt_u32("deterministic")? {
         None | Some(0) => false,
         Some(1) => true,
         Some(_) => return Err(Error::ParamOutOfRange("deterministic")),

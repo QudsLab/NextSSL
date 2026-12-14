@@ -80,19 +80,48 @@ public sealed class Nextssl
         return Marshal.PtrToStringUTF8(f(code)) ?? "";
     }
 
+    const int SessionOutCap = 1 << 20;
+    static readonly HashSet<string> NoRetry = ["root_pake_start", "root_pake_step", "root_threshold_start", "root_threshold_step"];
+
+    /// <summary>An integer argument, range-checked against its C type (no silent wrap, no rounding).</summary>
+    static nint Scalar(string name, string code, object? v)
+    {
+        if (v is null) throw new ArgumentException($"nextssl_{name}: integer argument is null");
+        System.Numerics.BigInteger n = v switch
+        {
+            sbyte or short or int or long => Convert.ToInt64(v),
+            byte or ushort or uint or ulong => Convert.ToUInt64(v),
+            nint x => (long)x,
+            nuint x => (ulong)x,
+            _ => throw new ArgumentException($"nextssl_{name}: expected an integer, got {v.GetType().Name}"),
+        };
+        (System.Numerics.BigInteger lo, System.Numerics.BigInteger hi) = code switch
+        {
+            "I32" => (int.MinValue, int.MaxValue),
+            "U16" => (0, ushort.MaxValue),
+            "U32" => (0, uint.MaxValue),
+            _ => (0, nuint.MaxValue),
+        };
+        if (n < lo || n > hi) throw new ArgumentOutOfRangeException(nameof(v), $"nextssl_{name}: {v} out of range for {code}");
+        return code == "I32" ? (nint)(long)n : unchecked((nint)(ulong)n);
+    }
+
     /// <summary>Call nextssl_&lt;name&gt; on this library.</summary>
     public object[] Invoke(string name, params object?[] args)
     {
         if (!Abi.Signatures.TryGetValue(name, out var codes)) throw new ArgumentException($"nextssl: unknown function nextssl_{name}");
         nint f = Sym(name);
         int[]? caps = null;
+        // A session step consumes its handle on the C side, so it is never retried with a
+        // bigger buffer: it gets 1 MiB up front and too small is an error.
+        bool oneShot = NoRetry.Contains(name);
         for (int attempt = 0; attempt < 2; attempt++)
         {
-            var allocs = new List<nint>();
+            var allocs = new List<(nint Ptr, int Size)>();
             var outs = new List<(string Kind, nint Ptr)>();
             var argv = new nint[codes.Length];
             int ai = 0, oi = 0;
-            nint Alloc(int n) { var p = Marshal.AllocHGlobal(Math.Max(n, 1)); allocs.Add(p); return p; }
+            nint Alloc(int n) { n = Math.Max(n, 1); var p = Marshal.AllocHGlobal(n); allocs.Add((p, n)); return p; }
             object? Next() => ai < args.Length ? args[ai++] : throw new ArgumentException($"nextssl_{name}: too few arguments");
             try
             {
@@ -104,7 +133,9 @@ public sealed class Nextssl
                             {
                                 var v = Next();
                                 if (v is null) { argv[i] = 0; break; }
-                                var b = Encoding.UTF8.GetBytes((string)v);
+                                if (v is not string str) throw new ArgumentException($"nextssl_{name}: expected string or null");
+                                if (str.Contains('\0')) throw new ArgumentException($"nextssl_{name}: string argument contains a NUL character");
+                                var b = Encoding.UTF8.GetBytes(str);
                                 var p = Alloc(b.Length + 1);
                                 Marshal.Copy(b, 0, p, b.Length);
                                 Marshal.WriteByte(p, b.Length, 0);
@@ -123,7 +154,7 @@ public sealed class Nextssl
                             }
                         case "O":
                             {
-                                int cap = caps is null ? 4096 : caps[oi];
+                                int cap = caps is not null ? caps[oi] : oneShot ? SessionOutCap : 4096;
                                 oi++;
                                 var p = Alloc(cap);
                                 var s = Alloc(Marshal.SizeOf<COut>());
@@ -141,14 +172,14 @@ public sealed class Nextssl
                                 break;
                             }
                         default:
-                            argv[i] = unchecked((nint)Convert.ToUInt64(Next()));
+                            argv[i] = Scalar(name, codes[i], Next());
                             break;
                     }
                 }
                 if (ai != args.Length) throw new ArgumentException($"nextssl_{name}: {args.Length} argument(s) given, {ai} used");
                 int rc = QudsLab.NextSSL.Invoke.Call(f, argv);
                 if (name == "abi_version") return [(ulong)(uint)rc];
-                if (rc == ErrBadOutputLen && caps is null)
+                if (rc == ErrBadOutputLen && caps is null && !oneShot)
                 {
                     caps = outs.Where(o => o.Kind == "O").Select(o => { var c = Marshal.PtrToStructure<COut>(o.Ptr); return (int)Math.Max(c.Len, c.Cap); }).ToArray();
                     continue;
@@ -171,7 +202,12 @@ public sealed class Nextssl
             }
             finally
             {
-                foreach (var p in allocs) Marshal.FreeHGlobal(p);
+                // Inputs and outputs can be keys or shared secrets: wipe before release.
+                foreach (var (p, n) in allocs)
+                {
+                    unsafe { new Span<byte>((void*)p, n).Clear(); }
+                    Marshal.FreeHGlobal(p);
+                }
             }
         }
         throw new NextsslException(ErrBadOutputLen, ErrorMessage(ErrBadOutputLen));

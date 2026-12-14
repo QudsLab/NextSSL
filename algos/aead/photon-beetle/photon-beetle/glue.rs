@@ -184,7 +184,7 @@ impl Aead for Impl {
 
 /// Registry constructor. Optional enum parameter `variant`.
 pub fn new(params: &Params) -> Result<Box<dyn Aead>> {
-    let idx = match params.get_str("variant") {
+    let idx = match params.opt_str("variant")? {
         None => 0,
         Some(name) => VARIANTS
             .iter()

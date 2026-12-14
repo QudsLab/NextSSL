@@ -15,6 +15,10 @@ pub(crate) unsafe fn invoke(f: *const c_void, shape: &str, a: &[u64]) -> Option<
         "" => unsafe { std::mem::transmute::<*const c_void, unsafe extern "C" fn() -> i32>(f)() },
         // SAFETY: the caller guarantees the shape "L" of `f` and the validity of every argument.
         "L" => unsafe { std::mem::transmute::<*const c_void, unsafe extern "C" fn(u64) -> i32>(f)(a[0]) },
+        // SAFETY: the caller guarantees the shape "LLP" of `f` and the validity of every argument.
+        "LLP" => unsafe { std::mem::transmute::<*const c_void, unsafe extern "C" fn(u64, u64, *mut c_void) -> i32>(f)(a[0], a[1], a[2] as *mut c_void) },
+        // SAFETY: the caller guarantees the shape "LP" of `f` and the validity of every argument.
+        "LP" => unsafe { std::mem::transmute::<*const c_void, unsafe extern "C" fn(u64, *mut c_void) -> i32>(f)(a[0], a[1] as *mut c_void) },
         // SAFETY: the caller guarantees the shape "LPLP" of `f` and the validity of every argument.
         "LPLP" => unsafe { std::mem::transmute::<*const c_void, unsafe extern "C" fn(u64, *mut c_void, u64, *mut c_void) -> i32>(f)(a[0], a[1] as *mut c_void, a[2], a[3] as *mut c_void) },
         // SAFETY: the caller guarantees the shape "LPP" of `f` and the validity of every argument.
@@ -57,6 +61,10 @@ pub(crate) unsafe fn invoke(f: *const c_void, shape: &str, a: &[u64]) -> Option<
         "PPWHHHPPP" => unsafe { std::mem::transmute::<*const c_void, unsafe extern "C" fn(*mut c_void, *mut c_void, u32, u16, u16, u16, *mut c_void, *mut c_void, *mut c_void) -> i32>(f)(a[0] as *mut c_void, a[1] as *mut c_void, a[2] as u32, a[3] as u16, a[4] as u16, a[5] as u16, a[6] as *mut c_void, a[7] as *mut c_void, a[8] as *mut c_void) },
         // SAFETY: the caller guarantees the shape "PPWPPPP" of `f` and the validity of every argument.
         "PPWPPPP" => unsafe { std::mem::transmute::<*const c_void, unsafe extern "C" fn(*mut c_void, *mut c_void, u32, *mut c_void, *mut c_void, *mut c_void, *mut c_void) -> i32>(f)(a[0] as *mut c_void, a[1] as *mut c_void, a[2] as u32, a[3] as *mut c_void, a[4] as *mut c_void, a[5] as *mut c_void, a[6] as *mut c_void) },
+        // SAFETY: the caller guarantees the shape "PWPP" of `f` and the validity of every argument.
+        "PWPP" => unsafe { std::mem::transmute::<*const c_void, unsafe extern "C" fn(*mut c_void, u32, *mut c_void, *mut c_void) -> i32>(f)(a[0] as *mut c_void, a[1] as u32, a[2] as *mut c_void, a[3] as *mut c_void) },
+        // SAFETY: the caller guarantees the shape "PWPWP" of `f` and the validity of every argument.
+        "PWPWP" => unsafe { std::mem::transmute::<*const c_void, unsafe extern "C" fn(*mut c_void, u32, *mut c_void, u32, *mut c_void) -> i32>(f)(a[0] as *mut c_void, a[1] as u32, a[2] as *mut c_void, a[3] as u32, a[4] as *mut c_void) },
         _ => return None,
     })
 }

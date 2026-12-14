@@ -1,10 +1,11 @@
-//! Table of live objects behind opaque `u64` handles (DRBG, PAKE and threshold sessions).
+//! Table of live objects behind opaque `u64` handles (DRBG, PAKE and threshold sessions, and
+//! incremental hash / XOF / MAC streams).
 //!
 //! A handle is a counter value, never a pointer, and is never reused, so a stale or forged
 //! handle is `NEXTSSL_ERR_BAD_HANDLE` instead of memory corruption. The table is bounded.
 
 use crate::ops::Fail;
-use nextssl_core::{Drbg, Error, PakeState, ThresholdState};
+use nextssl_core::{Drbg, Error, PakeState, Stream, ThresholdState};
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, MutexGuard, PoisonError};
@@ -16,6 +17,17 @@ pub enum Obj {
     Drbg(Box<dyn Drbg>),
     Pake(Box<dyn PakeState>),
     Threshold(Box<dyn ThresholdState>),
+    Stream(StreamObj),
+}
+
+/// An open hash / XOF / MAC stream and the output it must produce.
+pub struct StreamObj {
+    pub s: Box<dyn Stream>,
+    /// `Some(n)`: hash digest or MAC tag of exactly `n` bytes (fixed at start); `None`: XOF,
+    /// the caller picks the length at final.
+    pub out: Option<usize>,
+    /// MAC streams may end with a constant-time verify instead of returning the tag.
+    pub mac: bool,
 }
 
 static TABLE: Mutex<BTreeMap<u64, Obj>> = Mutex::new(BTreeMap::new());
@@ -36,8 +48,14 @@ pub fn insert(obj: Obj) -> Result<u64, Fail> {
 }
 
 /// Puts an object back under an id it was taken from (state machines advance by value).
+/// The bound still holds: if other handles filled the table meanwhile, the session ends with
+/// an explicit error (its state is dropped and wiped) instead of exceeding the limit.
 pub fn restore(id: u64, obj: Obj) -> Result<(), Fail> {
-    table().insert(id, obj);
+    let mut t = table();
+    if t.len() >= NEXTSSL_MAX_HANDLES {
+        return Err(Error::Backend("too many open handles").into());
+    }
+    t.insert(id, obj);
     Ok(())
 }
 
@@ -63,6 +81,24 @@ pub fn remove_pake(id: u64) -> Result<Obj, Fail> {
 
 pub fn remove_threshold(id: u64) -> Result<Obj, Fail> {
     remove_if(id, |o| matches!(o, Obj::Threshold(_)))
+}
+
+/// Takes a stream out of the table (it is put back with [`restore`] after an update), so a long
+/// update does not hold the table lock. Using one handle from two threads at once is a caller
+/// error and shows up as `NEXTSSL_ERR_BAD_HANDLE`, never as shared state.
+pub fn remove_stream(id: u64) -> Result<StreamObj, Fail> {
+    match remove_if(id, |o| matches!(o, Obj::Stream(_)))? {
+        Obj::Stream(s) => Ok(s),
+        _ => Err(Fail::BadHandle),
+    }
+}
+
+/// Reads the output rule of a stream without taking it: `(out, mac)`.
+pub fn stream_shape(id: u64) -> Result<(Option<usize>, bool), Fail> {
+    match table().get(&id) {
+        Some(Obj::Stream(s)) => Ok((s.out, s.mac)),
+        _ => Err(Fail::BadHandle),
+    }
 }
 
 /// Runs `f` on the DRBG behind `id`.

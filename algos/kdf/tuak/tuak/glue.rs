@@ -88,10 +88,10 @@ impl Kdf for Impl {
 
 /// Registry constructor.
 pub fn new(params: &Params) -> Result<Box<dyn Kdf>> {
-    let res_len = params.get_u32("res_len").unwrap_or(4) as usize;
-    let ck_len = params.get_u32("ck_len").unwrap_or(16) as usize;
-    let ik_len = params.get_u32("ik_len").unwrap_or(16) as usize;
-    let iters = params.get_u32("keccak_iterations").unwrap_or(1);
+    let res_len = params.opt_u32("res_len")?.unwrap_or(4) as usize;
+    let ck_len = params.opt_u32("ck_len")?.unwrap_or(16) as usize;
+    let ik_len = params.opt_u32("ik_len")?.unwrap_or(16) as usize;
+    let iters = params.opt_u32("keccak_iterations")?.unwrap_or(1);
     if !matches!(res_len, 4 | 8 | 16 | 32) {
         return Err(Error::ParamOutOfRange("res_len"));
     }

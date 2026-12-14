@@ -7,6 +7,8 @@ use nextssl_core::{Aead, Error, Len, Params, Result, Sizes, SymmetricKey, Zeroiz
 const KEY: usize = 32;
 const NONCE: usize = 8;
 const TAG: usize = 39;
+/// What the upstream appends after the ciphertext blocks: a 16-byte tag and the 8-byte big-endian message length.
+const TRAILER: usize = 16 + 8;
 
 mod ffi {
     #![allow(unsafe_code)]
@@ -95,7 +97,18 @@ impl Aead for A {
         ct: &[u8],
     ) -> Result<Zeroizing<Vec<u8>>> {
         self.check(key, nonce)?;
-        Len::range(0, usize::MAX).check("ciphertext", ct.len())?;
+        Len::range(TRAILER, usize::MAX).check("ciphertext", ct.len())?;
+        // The upstream decrypt takes the message length from the last 8 bytes of the ciphertext and writes that many
+        // plaintext bytes before it checks the tag: a forged length reads past its 16-byte stack block and writes past
+        // the output (AddressSanitizer stack-buffer-overflow under SUPERCOP's own test). Only a ciphertext whose block
+        // part is exactly what that length encrypts to (16 * ceil(len / 16) bytes) reaches the C code.
+        let body = ct.len() - TRAILER;
+        let mut field = [0u8; 8];
+        field.copy_from_slice(&ct[ct.len() - 8..]);
+        let claimed = u64::from_be_bytes(field);
+        if claimed.div_ceil(16).checked_mul(16) != Some(body as u64) {
+            return Err(Error::AuthenticationFailed);
+        }
         let mut out = Zeroizing::new(vec![0u8; ct.len() + TAG]);
         let mut mlen: core::ffi::c_ulonglong = 0;
         // SAFETY: out holds ct.len() bytes, more than the callee writes (ct.len() - TAG); the other

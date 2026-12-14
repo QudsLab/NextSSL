@@ -53,7 +53,7 @@ impl Hash for Impl {
 
 /// Registry constructor. Optional parameter `out_len` (only 48).
 pub fn new(params: &Params) -> Result<Box<dyn Hash>> {
-    let n = params.get_u64("out_len").unwrap_or(48);
+    let n = params.opt_u64("out_len")?.unwrap_or(48);
     if !ALLOWED.contains(&n) {
         return Err(Error::ParamOutOfRange("out_len"));
     }

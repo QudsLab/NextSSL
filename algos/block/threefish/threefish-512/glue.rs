@@ -89,7 +89,7 @@ impl BlockCipher for Cipher {
 
 /// Registry constructor.
 pub fn new(params: &Params) -> Result<Box<dyn BlockCipher>> {
-    let tweak = match params.get_bytes("tweak") {
+    let tweak = match params.opt_bytes("tweak")? {
         None => None,
         Some(t) => Some(<[u8; 16]>::try_from(t).map_err(|_| Error::ParamOutOfRange("tweak"))?),
     };

@@ -70,7 +70,7 @@ impl Hash for Blake2b512 {
 
 /// Registry constructor. Optional parameter `key` (0..=64 bytes) selects keyed mode.
 pub fn new(params: &Params) -> Result<Box<dyn Hash>> {
-    let key = params.get_bytes("key").unwrap_or(&[]);
+    let key = params.opt_bytes("key")?.unwrap_or(&[]);
     nextssl_core::check_len("key", key.len(), 0, KEY_MAX)?;
     Ok(Box::new(Blake2b512 {
         key: Zeroizing::new(key.to_vec()),

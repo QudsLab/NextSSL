@@ -42,12 +42,31 @@ fn draw_seed(rng: &mut dyn EntropySource, len: Option<crate::Len>) -> Result<See
 // Keyless primitives
 // ---------------------------------------------------------------------------------------
 
-/// Cryptographic hash, one-shot. (Incremental hashing may be added later as a defaulted
-/// method.) Optional keyed modes (BLAKE2/3 `key`) are params, not a separate kind.
+/// Incremental (init / update / final) state of a [`Hash`], [`Xof`] or [`Mac`], for inputs that
+/// do not fit in memory at once. Created by the `start` method of those traits.
+///
+/// The result over any split of the input into `update` calls equals the one-shot call over
+/// the joined input. `finish` follows the one-shot output rule of the trait that created the
+/// stream (hash: exactly `output_len()`; MAC: a declared tag length; XOF: any non-zero length).
+/// Dropping a stream without `finish` is allowed; keyed state is wiped where the upstream allows.
+pub trait Stream: Send {
+    /// Absorbs `data`. Each call is limited to [`MAX_INPUT_LEN`]; the total is not limited by
+    /// the shell (the algorithm may have its own maximum message length and returns an error).
+    fn update(&mut self, data: &[u8]) -> Result<()>;
+    /// Ends the stream and writes the result into `out`.
+    fn finish(self: Box<Self>, out: &mut [u8]) -> Result<()>;
+}
+
+/// Cryptographic hash. Optional keyed modes (BLAKE2/3 `key`) are params, not a separate kind.
 pub trait Hash: Send + Sync {
     fn output_len(&self) -> usize;
     /// `out.len()` must equal `output_len()`.
     fn digest(&self, data: &[u8], out: &mut [u8]) -> Result<()>;
+    /// Incremental hashing. `Error::Unsupported` when the glue has no incremental path yet
+    /// (never emulated by buffering).
+    fn start(&self) -> Result<Box<dyn Stream>> {
+        Err(Error::Unsupported)
+    }
 }
 
 /// Extendable-output function (SHAKE, BLAKE3 XOF, KangarooTwelve, ...).
@@ -55,6 +74,10 @@ pub trait Hash: Send + Sync {
 pub trait Xof: Send + Sync {
     /// Fills all of `out`. `out` must be non-empty.
     fn squeeze(&self, data: &[u8], out: &mut [u8]) -> Result<()>;
+    /// Incremental absorb; `finish` squeezes `out.len()` bytes. Same rules as [`Hash::start`].
+    fn start(&self) -> Result<Box<dyn Stream>> {
+        Err(Error::Unsupported)
+    }
 }
 
 /// Non-cryptographic checksum (CRC, Adler, xxHash, ...). A separate kind from [`Hash`] so no
@@ -94,6 +117,12 @@ pub trait Mac: Send + Sync {
         let mut mine = Zeroizing::new(vec![0u8; tag.len()]);
         self.tag(key, data, &mut mine)?;
         Ok(crate::ct_eq(&mine, tag))
+    }
+
+    /// Incremental MAC under `key` (checked like in `tag`); `finish` writes a tag of
+    /// `out.len()` bytes, which must be a declared tag length. Same rules as [`Hash::start`].
+    fn start(&self, _key: &SymmetricKey) -> Result<Box<dyn Stream>> {
+        Err(Error::Unsupported)
     }
 }
 
@@ -590,8 +619,8 @@ pub enum ThresholdOp {
     Sign,
 }
 
-/// Parameters of one party's interactive session.
-#[derive(Debug, Clone)]
+/// Parameters of one party's interactive session. `input` may be a key share, so it is wiped
+/// on drop, the type is not `Clone`, and `Debug` prints only its length.
 pub struct ThresholdSession {
     pub op: ThresholdOp,
     /// This party's id, `1..=n`.
@@ -599,7 +628,19 @@ pub struct ThresholdSession {
     pub t: u16,
     pub n: u16,
     /// Message to sign, or the party's key share for `Sign`.
-    pub input: Vec<u8>,
+    pub input: Zeroizing<Vec<u8>>,
+}
+
+impl core::fmt::Debug for ThresholdSession {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.debug_struct("ThresholdSession")
+            .field("op", &self.op)
+            .field("party", &self.party)
+            .field("t", &self.t)
+            .field("n", &self.n)
+            .field("input_len", &self.input.len())
+            .finish()
+    }
 }
 
 /// One step result of an interactive threshold session.

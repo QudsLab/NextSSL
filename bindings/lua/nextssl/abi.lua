@@ -16,12 +16,17 @@ return {
     blockmode_decrypt = {"S", "S", "I", "I", "I", "O"},
     blockmode_encrypt = {"S", "S", "I", "I", "I", "O"},
     checksum = {"S", "S", "I", "O"},
+    ctx_final = {"U64", "Z", "O"},
+    ctx_free = {"U64"},
+    ctx_update = {"U64", "I"},
+    ctx_verify = {"U64", "I"},
     decode_with = {"S", "S", "I", "O"},
     drbg_free = {"U64"},
     drbg_generate = {"U64", "I", "Z", "O"},
     drbg_new = {"S", "S", "I", "I", "I", "P64"},
     drbg_reseed = {"U64", "I", "I"},
     encode_with = {"S", "S", "I", "O"},
+    hash_start = {"S", "S", "P64"},
     hash_with = {"S", "S", "I", "O"},
     kdf = {"S", "S", "I", "I", "I", "Z", "O"},
     kem_decaps = {"S", "S", "I", "I", "O"},
@@ -29,7 +34,10 @@ return {
     kem_keygen = {"S", "S", "O", "O"},
     kex_agree = {"S", "S", "I", "I", "O"},
     kex_keygen = {"S", "S", "O", "O"},
+    key_export = {"S", "U32", "I", "U32", "O"},
+    key_import = {"I", "U32", "O", "O"},
     mac = {"S", "S", "I", "I", "Z", "O"},
+    mac_start = {"S", "S", "I", "Z", "P64"},
     mac_verify = {"S", "S", "I", "I", "I"},
     mode_decrypt = {"S", "S", "S", "S", "I", "I", "I", "O"},
     mode_encrypt = {"S", "S", "S", "S", "I", "I", "I", "O"},
@@ -55,6 +63,7 @@ return {
     root_encode_with = {"S", "S", "I", "O"},
     root_h2c_encode = {"S", "S", "I", "I", "O"},
     root_h2c_hash = {"S", "S", "I", "I", "O"},
+    root_hash_start = {"S", "S", "P64"},
     root_hash_with = {"S", "S", "I", "O"},
     root_he_decrypt = {"S", "S", "I", "I", "O"},
     root_he_encrypt = {"S", "S", "I", "I", "O"},
@@ -66,7 +75,10 @@ return {
     root_kem_keygen = {"S", "S", "O", "O"},
     root_kex_agree = {"S", "S", "I", "I", "O"},
     root_kex_keygen = {"S", "S", "O", "O"},
+    root_key_export = {"S", "U32", "I", "U32", "O"},
+    root_key_import = {"I", "U32", "O", "O"},
     root_mac = {"S", "S", "I", "I", "Z", "O"},
+    root_mac_start = {"S", "S", "I", "Z", "P64"},
     root_mac_verify = {"S", "S", "I", "I", "I"},
     root_mode_decrypt = {"S", "S", "S", "S", "I", "I", "I", "O"},
     root_mode_encrypt = {"S", "S", "S", "S", "I", "I", "I", "O"},
@@ -104,6 +116,7 @@ return {
     root_vdf_verify = {"S", "S", "I", "U64", "I", "I"},
     root_verify_detached = {"S", "S", "I", "I", "I", "I"},
     root_xof = {"S", "S", "I", "Z", "O"},
+    root_xof_start = {"S", "S", "P64"},
     root_zk_prove = {"S", "S", "I", "I", "I", "O"},
     root_zk_setup = {"S", "S", "I", "O"},
     root_zk_verify = {"S", "S", "I", "I", "I"},
@@ -112,6 +125,7 @@ return {
     stream_apply = {"S", "S", "I", "I", "I", "O"},
     verify_detached = {"S", "S", "I", "I", "I", "I"},
     xof = {"S", "S", "I", "Z", "O"},
+    xof_start = {"S", "S", "P64"},
   },
   cdef = [[
 typedef struct nextssl_in {
@@ -185,6 +199,10 @@ int32_t nextssl_checksum(const char *alg,
                          const char *params,
                          const struct nextssl_in *data,
                          struct nextssl_out *out);
+int32_t nextssl_ctx_final(uint64_t handle, size_t want, struct nextssl_out *out);
+int32_t nextssl_ctx_free(uint64_t handle);
+int32_t nextssl_ctx_update(uint64_t handle, const struct nextssl_in *data);
+int32_t nextssl_ctx_verify(uint64_t handle, const struct nextssl_in *tag);
 int32_t nextssl_decode(const char *alg,
                        const uint8_t *data,
                        size_t data_len,
@@ -245,6 +263,9 @@ int32_t nextssl_hash(const char *alg,
                      uint8_t *out,
                      size_t out_cap,
                      size_t *out_len);
+int32_t nextssl_hash_start(const char *alg,
+                           const char *params,
+                           uint64_t *handle);
 int32_t nextssl_hash_with(const char *alg,
                           const char *params,
                           const struct nextssl_in *data,
@@ -279,12 +300,26 @@ int32_t nextssl_kex_keygen(const char *alg,
                            const char *params,
                            struct nextssl_out *pk,
                            struct nextssl_out *sk);
+int32_t nextssl_key_export(const char *alg,
+                           uint32_t which,
+                           const struct nextssl_in *key,
+                           uint32_t format,
+                           struct nextssl_out *out);
+int32_t nextssl_key_import(const struct nextssl_in *data,
+                           uint32_t which,
+                           struct nextssl_out *alg,
+                           struct nextssl_out *key);
 int32_t nextssl_mac(const char *alg,
                     const char *params,
                     const struct nextssl_in *key,
                     const struct nextssl_in *data,
                     size_t tag_len,
                     struct nextssl_out *out);
+int32_t nextssl_mac_start(const char *alg,
+                          const char *params,
+                          const struct nextssl_in *key,
+                          size_t tag_len,
+                          uint64_t *handle);
 int32_t nextssl_mac_verify(const char *alg,
                            const char *params,
                            const struct nextssl_in *key,
@@ -436,6 +471,7 @@ int32_t nextssl_root_hash(const char *alg,
                           uint8_t *out,
                           size_t out_cap,
                           size_t *out_len);
+int32_t nextssl_root_hash_start(const char *alg, const char *params, uint64_t *handle);
 int32_t nextssl_root_hash_with(const char *alg,
                                const char *params,
                                const struct nextssl_in *data,
@@ -492,12 +528,26 @@ int32_t nextssl_root_kex_keygen(const char *alg,
                                 const char *params,
                                 struct nextssl_out *pk,
                                 struct nextssl_out *sk);
+int32_t nextssl_root_key_export(const char *alg,
+                                uint32_t which,
+                                const struct nextssl_in *key,
+                                uint32_t format,
+                                struct nextssl_out *out);
+int32_t nextssl_root_key_import(const struct nextssl_in *data,
+                                uint32_t which,
+                                struct nextssl_out *alg,
+                                struct nextssl_out *key);
 int32_t nextssl_root_mac(const char *alg,
                          const char *params,
                          const struct nextssl_in *key,
                          const struct nextssl_in *data,
                          size_t tag_len,
                          struct nextssl_out *out);
+int32_t nextssl_root_mac_start(const char *alg,
+                               const char *params,
+                               const struct nextssl_in *key,
+                               size_t tag_len,
+                               uint64_t *handle);
 int32_t nextssl_root_mac_verify(const char *alg,
                                 const char *params,
                                 const struct nextssl_in *key,
@@ -696,6 +746,7 @@ int32_t nextssl_root_xof(const char *alg,
                          const struct nextssl_in *data,
                          size_t want,
                          struct nextssl_out *out);
+int32_t nextssl_root_xof_start(const char *alg, const char *params, uint64_t *handle);
 int32_t nextssl_root_zk_prove(const char *alg,
                               const char *params,
                               const struct nextssl_in *setup,
@@ -759,5 +810,6 @@ int32_t nextssl_xof(const char *alg,
                     const struct nextssl_in *data,
                     size_t want,
                     struct nextssl_out *out);
+int32_t nextssl_xof_start(const char *alg, const char *params, uint64_t *handle);
 ]],
 }

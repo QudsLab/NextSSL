@@ -20,6 +20,10 @@ nextssl-compose.workspace = true
 coset = "=0.4.2"
 base64ct.workspace = true
 zeroize.workspace = true
+# Key containers (SubjectPublicKeyInfo, PKCS#8, PEM): RustCrypto, already pinned in Cargo.lock.
+der = { version = "=0.8.3", default-features = false, features = ["alloc", "oid", "pem", "zeroize"] }
+spki = { version = "=0.8.1", default-features = false, features = ["alloc"] }
+pkcs8 = { version = "=0.11.0", default-features = false, features = ["alloc"] }
 
 [dev-dependencies]
 nextssl-core = { workspace = true, features = ["testing"] }

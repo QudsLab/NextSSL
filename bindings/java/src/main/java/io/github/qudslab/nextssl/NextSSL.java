@@ -27,6 +27,10 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class NextSSL {
     private static final int ERR_BAD_OUTPUT_LEN = 10;
+    /** A session step consumes its handle on the C side: 1 MiB up front, never retried. */
+    private static final long SESSION_OUT_CAP = 1L << 20;
+    private static final java.util.Set<String> NO_RETRY = java.util.Set.of(
+            "root_pake_start", "root_pake_step", "root_threshold_start", "root_threshold_step");
     private static final AddressLayout PTR = ValueLayout.ADDRESS;
     private static final Map<String, MemoryLayout> SCALARS = Map.of("U64", ValueLayout.JAVA_LONG, "Z", ValueLayout.JAVA_LONG,
             "U32", ValueLayout.JAVA_INT, "U16", ValueLayout.JAVA_SHORT);
@@ -135,7 +139,7 @@ public final class NextSSL {
                     if (rc == 0) {
                         return results(codes, outs);
                     }
-                    if (rc != ERR_BAD_OUTPUT_LEN || caps != null) {
+                    if (rc != ERR_BAD_OUTPUT_LEN || caps != null || NO_RETRY.contains(name)) {
                         throw new NextSSLException(rc, message(rc));
                     }
                     caps = outs.stream().filter(o -> o[1] != null)
@@ -187,7 +191,7 @@ public final class NextSSL {
                 case "S" -> argv.add(string(name, args[next++], memory));
                 case "I" -> argv.add(input(name, args[next++], memory));
                 case "O" -> {
-                    long cap = caps == null ? 4096 : caps[buffers];
+                    long cap = caps != null ? caps[buffers] : NO_RETRY.contains(name) ? SESSION_OUT_CAP : 4096;
                     buffers++;
                     MemorySegment buf = memory.of(cap);
                     MemorySegment out = memory.of(24);

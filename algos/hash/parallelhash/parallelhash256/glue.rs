@@ -37,15 +37,15 @@ impl Hash for Impl {
 
 /// Registry constructor; validates every parameter.
 pub fn new(params: &Params) -> Result<Box<dyn Hash>> {
-    let block_size = params.get_u64("block_size").unwrap_or(8192);
+    let block_size = params.opt_u64("block_size")?.unwrap_or(8192);
     if block_size == 0 || block_size > MAX_BLOCK {
         return Err(Error::ParamOutOfRange("block_size"));
     }
-    let out_len = params.get_u64("out_len").unwrap_or(64);
+    let out_len = params.opt_u64("out_len")?.unwrap_or(64);
     if out_len == 0 || out_len > MAX_OUT as u64 {
         return Err(Error::ParamOutOfRange("out_len"));
     }
-    let custom = params.get_bytes("custom").unwrap_or(&[]);
+    let custom = params.opt_bytes("custom")?.unwrap_or(&[]);
     nextssl_core::check_len("custom", custom.len(), 0, MAX_CUSTOM)?;
     Ok(Box::new(Impl {
         block_size: block_size as usize,

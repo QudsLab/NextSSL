@@ -14,12 +14,17 @@ fn blockcipher_encrypt S S I I O
 fn blockmode_decrypt S S I I I O
 fn blockmode_encrypt S S I I I O
 fn checksum S S I O
+fn ctx_final U64 Z O
+fn ctx_free U64
+fn ctx_update U64 I
+fn ctx_verify U64 I
 fn decode_with S S I O
 fn drbg_free U64
 fn drbg_generate U64 I Z O
 fn drbg_new S S I I I P64
 fn drbg_reseed U64 I I
 fn encode_with S S I O
+fn hash_start S S P64
 fn hash_with S S I O
 fn kdf S S I I I Z O
 fn kem_decaps S S I I O
@@ -27,7 +32,10 @@ fn kem_encaps S S I O O
 fn kem_keygen S S O O
 fn kex_agree S S I I O
 fn kex_keygen S S O O
+fn key_export S U32 I U32 O
+fn key_import I U32 O O
 fn mac S S I I Z O
+fn mac_start S S I Z P64
 fn mac_verify S S I I I
 fn mode_decrypt S S S S I I I O
 fn mode_encrypt S S S S I I I O
@@ -53,6 +61,7 @@ fn root_drbg_new S S I I I P64
 fn root_encode_with S S I O
 fn root_h2c_encode S S I I O
 fn root_h2c_hash S S I I O
+fn root_hash_start S S P64
 fn root_hash_with S S I O
 fn root_he_decrypt S S I I O
 fn root_he_encrypt S S I I O
@@ -64,7 +73,10 @@ fn root_kem_encaps S S I O O
 fn root_kem_keygen S S O O
 fn root_kex_agree S S I I O
 fn root_kex_keygen S S O O
+fn root_key_export S U32 I U32 O
+fn root_key_import I U32 O O
 fn root_mac S S I I Z O
+fn root_mac_start S S I Z P64
 fn root_mac_verify S S I I I
 fn root_mode_decrypt S S S S I I I O
 fn root_mode_encrypt S S S S I I I O
@@ -102,6 +114,7 @@ fn root_vdf_eval S S I U64 O O
 fn root_vdf_verify S S I U64 I I
 fn root_verify_detached S S I I I I
 fn root_xof S S I Z O
+fn root_xof_start S S P64
 fn root_zk_prove S S I I I O
 fn root_zk_setup S S I O
 fn root_zk_verify S S I I I
@@ -110,3 +123,4 @@ fn sign_keygen S S O O
 fn stream_apply S S I I I O
 fn verify_detached S S I I I I
 fn xof S S I Z O
+fn xof_start S S P64

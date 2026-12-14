@@ -5,7 +5,7 @@
 //! for a declared shorter length. Verification is constant time (trait default over `ct_eq`).
 //! Digest crate: `sha2` =0.11.1.
 use hmac::{Hmac, KeyInit, Mac as _};
-use nextssl_core::{Error, Len, Mac, Params, Result, Sizes, SymmetricKey, Zeroize};
+use nextssl_core::{Error, Len, Mac, Params, Result, Sizes, Stream, SymmetricKey, Zeroize};
 use sha2::Sha512;
 
 const KEY_MIN: usize = 1;
@@ -31,6 +31,31 @@ impl Mac for Impl {
             .map_err(|_| Error::Backend("hmac-sha512 key setup"))?;
         mac.update(data);
         let mut full = mac.finalize().into_bytes();
+        out.copy_from_slice(&full.as_slice()[..out.len()]);
+        full.as_mut_slice().zeroize();
+        Ok(())
+    }
+
+    fn start(&self, key: &SymmetricKey) -> Result<Box<dyn Stream>> {
+        Len::range(KEY_MIN, KEY_MAX).check("key", key.len())?;
+        let mac = <Hmac<Sha512> as KeyInit>::new_from_slice(key.as_bytes())
+            .map_err(|_| Error::Backend("hmac-sha512 key setup"))?;
+        Ok(Box::new(St(mac)))
+    }
+}
+
+/// Incremental state: the upstream's own `update` / `finalize`.
+struct St(Hmac<Sha512>);
+
+impl Stream for St {
+    fn update(&mut self, data: &[u8]) -> Result<()> {
+        self.0.update(data);
+        Ok(())
+    }
+
+    fn finish(self: Box<Self>, out: &mut [u8]) -> Result<()> {
+        Len::range(TAG_MIN, TAG_MAX).check("tag", out.len())?;
+        let mut full = self.0.finalize().into_bytes();
         out.copy_from_slice(&full.as_slice()[..out.len()]);
         full.as_mut_slice().zeroize();
         Ok(())

@@ -40,7 +40,7 @@ impl Mac for Impl {
 
 /// Registry constructor. Optional parameter `custom` (0..=65536 bytes).
 pub fn new(params: &Params) -> Result<Box<dyn Mac>> {
-    let custom = params.get_bytes("custom").unwrap_or(&[]);
+    let custom = params.opt_bytes("custom")?.unwrap_or(&[]);
     nextssl_core::check_len("custom", custom.len(), 0, MAX_CUSTOM)?;
     Ok(Box::new(Impl {
         custom: custom.to_vec(),

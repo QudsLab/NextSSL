@@ -6,7 +6,7 @@
 
 use blake2::digest::{KeyInit, Mac as _};
 use blake2::Blake2bMac512;
-use nextssl_core::{Error, Len, Mac, Params, Result, Sizes, SymmetricKey, Zeroize};
+use nextssl_core::{Error, Len, Mac, Params, Result, Sizes, Stream, SymmetricKey, Zeroize};
 
 struct Impl;
 
@@ -26,6 +26,31 @@ impl Mac for Impl {
             .map_err(|_| Error::Backend("BLAKE2b-MAC key setup"))?;
         mac.update(data);
         let mut full = mac.finalize().into_bytes();
+        out.copy_from_slice(full.as_slice());
+        full.as_mut_slice().zeroize();
+        Ok(())
+    }
+
+    fn start(&self, key: &SymmetricKey) -> Result<Box<dyn Stream>> {
+        Len::range(1, 64).check("key", key.len())?;
+        let mac = <Blake2bMac512 as KeyInit>::new_from_slice(key.as_bytes())
+            .map_err(|_| Error::Backend("BLAKE2b-MAC key setup"))?;
+        Ok(Box::new(St(mac)))
+    }
+}
+
+/// Incremental state: the upstream's own `update` / `finalize`.
+struct St(Blake2bMac512);
+
+impl Stream for St {
+    fn update(&mut self, data: &[u8]) -> Result<()> {
+        self.0.update(data);
+        Ok(())
+    }
+
+    fn finish(self: Box<Self>, out: &mut [u8]) -> Result<()> {
+        Len::fixed(64).check("tag", out.len())?;
+        let mut full = self.0.finalize().into_bytes();
         out.copy_from_slice(full.as_slice());
         full.as_mut_slice().zeroize();
         Ok(())

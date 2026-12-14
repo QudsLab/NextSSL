@@ -31,6 +31,9 @@ mod abi {
         {
             return NEXTSSL_ERR_NULL_POINTER;
         }
+        if data_len > isize::MAX as usize {
+            return NEXTSSL_ERR_INVALID_LENGTH;
+        }
         let r = catch_unwind(AssertUnwindSafe(|| {
             // SAFETY: `alg` is non-null and, per the documented contract, points to a
             // NUL-terminated string that stays valid for the duration of the call.
@@ -40,8 +43,8 @@ mod abi {
             let input: &[u8] = if data_len == 0 {
                 &[]
             } else {
-                // SAFETY: `data` is non-null (checked) and the caller guarantees it points to
-                // `data_len` readable bytes that are not mutated during the call.
+                // SAFETY: `data` is non-null and `data_len <= isize::MAX` (both checked), and the
+                // caller guarantees it points to `data_len` readable bytes not mutated during the call.
                 unsafe { core::slice::from_raw_parts(data, data_len) }
             };
             op(alg, input)
@@ -74,10 +77,11 @@ mod abi {
     pub(super) unsafe fn slice<'a>(p: *const u8, len: usize) -> Option<&'a [u8]> {
         if len == 0 {
             Some(&[])
-        } else if p.is_null() {
+        } else if p.is_null() || len > isize::MAX as usize {
             None
         } else {
-            // SAFETY: non-null and the caller guarantees `len` readable, unmutated bytes.
+            // SAFETY: non-null, `len <= isize::MAX` (both checked), and the caller guarantees
+            // `len` readable, unmutated bytes.
             Some(unsafe { core::slice::from_raw_parts(p, len) })
         }
     }
@@ -289,6 +293,12 @@ fn alg_str(a: &CStr) -> nextssl_core::Result<&str> {
 /// Reads the (alg, key, aad, data) inputs shared by the envelope functions.
 macro_rules! envelope_inputs {
     ($alg:expr, $key:expr, $key_len:expr, $aad:expr, $aad_len:expr, $data:expr, $data_len:expr) => {{
+        if [$key_len, $aad_len, $data_len]
+            .iter()
+            .any(|&l| l > isize::MAX as usize)
+        {
+            return NEXTSSL_ERR_INVALID_LENGTH;
+        }
         // SAFETY: forwarded under the contract documented on the exported functions.
         let parts = unsafe {
             (
@@ -357,6 +367,12 @@ pub unsafe extern "C" fn nextssl_decrypt(
     out_cap: usize,
     out_len: *mut usize,
 ) -> i32 {
+    if [key_len, aad_len, envelope_len]
+        .iter()
+        .any(|&l| l > isize::MAX as usize)
+    {
+        return NEXTSSL_ERR_INVALID_LENGTH;
+    }
     // SAFETY: forwarded under the contract documented above.
     let parts = unsafe {
         (

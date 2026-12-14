@@ -29,7 +29,7 @@ pub use tier::{Kind, Status, Tier};
 pub use traits::{
     check_party, check_threshold, Aead, AeadNsec, BlockCipher, BlockMode, Checksum, Drbg, Encoding,
     EntropySource, Hash, HashToCurve, He, HeKeys, HeOp, Kdf, Kem, Kex, KeyedBlockCipher, Mac, Mode,
-    Oprf, Pake, PakeRole, PakeState, PakeStep, Pke, Pow, Prng, PwHash, Sign, StatefulSign,
+    Oprf, Pake, PakeRole, PakeState, PakeStep, Pke, Pow, Prng, PwHash, Sign, StatefulSign, Stream,
     StreamCipher, Threshold, ThresholdOp, ThresholdSession, ThresholdState, ThresholdStep, Vdf,
     Xof, Zk, MAX_INPUT_LEN,
 };

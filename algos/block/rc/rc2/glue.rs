@@ -86,7 +86,7 @@ impl BlockCipher for Cipher {
 
 /// Registry constructor.
 pub fn new(params: &Params) -> Result<Box<dyn BlockCipher>> {
-    let effective_bits = params.get_u64("effective_bits").unwrap_or(0);
+    let effective_bits = params.opt_u64("effective_bits")?.unwrap_or(0);
     Ok(Box::new(Cipher { effective_bits }))
 }
 

@@ -95,7 +95,7 @@ pub fn from_text(text: &str, limits: &Limits) -> Result<Vec<u8>> {
     let body = text
         .strip_prefix(TEXT_PREFIX)
         .ok_or_else(|| malformed("missing nxs1. prefix"))?;
-    let max_text = limits.max_input / 3 * 4 + 4;
+    let max_text = (limits.max_input / 3).saturating_mul(4).saturating_add(4);
     if body.len() > max_text {
         return Err(Error::InvalidLength {
             what: "envelope text",

@@ -33,6 +33,14 @@ use std::sync::OnceLock;
 use zeroize::Zeroize;
 
 const ERR_BAD_OUTPUT_LEN: i32 = 10;
+/// A session step consumes its handle on the C side: 1 MiB up front, never retried.
+const SESSION_OUT_CAP: usize = 1 << 20;
+const NO_RETRY: [&str; 4] = [
+    "root_pake_start",
+    "root_pake_step",
+    "root_threshold_start",
+    "root_threshold_step",
+];
 
 struct Abi {
     version: &'static str,
@@ -274,7 +282,7 @@ impl NextSsl {
             if rc == 0 {
                 return slots.iter().filter_map(|s| output(name, s)).collect();
             }
-            if rc != ERR_BAD_OUTPUT_LEN || caps.is_some() {
+            if rc != ERR_BAD_OUTPUT_LEN || caps.is_some() || NO_RETRY.contains(&name) {
                 return Err(Error::Code(rc, self.message(rc)));
             }
             caps = Some(
@@ -323,7 +331,14 @@ fn build(name: &str, codes: &[&'static str], args: &[Arg<'_>], caps: Option<&[us
     for &code in codes {
         slots.push(match code {
             "O" => {
-                let cap = caps.map_or(4096, |c| c[buffers]);
+                let cap = caps.map_or(
+                    if NO_RETRY.contains(&name) {
+                        SESSION_OUT_CAP
+                    } else {
+                        4096
+                    },
+                    |c| c[buffers],
+                );
                 buffers += 1;
                 let mut buf = vec![0u8; cap.max(1)];
                 let ptr = buf.as_mut_ptr();

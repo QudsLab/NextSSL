@@ -19,7 +19,8 @@
 #![allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
 
 use crate::boundary::{
-    buf_alloc, buf_free, input, name, opt_text, put, run, run_unit, tr, NextsslIn, NextsslOut,
+    buf_alloc, buf_free, input, name, opt_text, put, reserve, run, run_unit, tr, NextsslIn,
+    NextsslOut,
 };
 use crate::{handles, json, ops, NEXTSSL_ERR_BAD_HANDLE, NEXTSSL_ERR_BAD_OUTPUT_LEN};
 use crate::{NEXTSSL_ERR_NULL_POINTER, NEXTSSL_OK};
@@ -376,6 +377,23 @@ mod imp {
         let (a, p, e, nc, ps) = (n!(alg), t!(params), i!(entropy), i!(nonce), i!(pers));
         run_unit(|| {
             let h = ops::drbg_new(pol, a, p, e, nc, ps)?;
+            // SAFETY: `handle` was checked non-null and written above under the caller's contract.
+            unsafe { put(handle, h) };
+            Ok(())
+        })
+    }
+
+    /// Writes 0 to `handle`, runs `start`, then writes the new handle.
+    pub unsafe fn stream_start(
+        handle: *mut u64,
+        start: impl FnOnce() -> Result<u64, ops::Fail>,
+    ) -> i32 {
+        // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+        if !unsafe { put(handle, 0) } {
+            return NEXTSSL_ERR_NULL_POINTER;
+        }
+        run_unit(|| {
+            let h = start()?;
             // SAFETY: `handle` was checked non-null and written above under the caller's contract.
             unsafe { put(handle, h) };
             Ok(())
@@ -1253,6 +1271,194 @@ pub unsafe extern "C" fn nextssl_drbg_free(handle: u64) -> i32 {
     run_unit(|| ops::drbg_free(handle))
 }
 
+// ---- streams: incremental hash / XOF / MAC (init / update / final) --------------------------------
+
+/// Open an incremental hash (safe/standard). `*handle` receives the stream (0 on error); feed it
+/// with `nextssl_ctx_update` and close it with `nextssl_ctx_final` or `nextssl_ctx_free`.
+/// `NEXTSSL_ERR_UNSUPPORTED` when this algorithm has no incremental path yet (use the one-shot call).
+/// A handle must not be used from two threads at once.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_hash_start(
+    alg: *const c_char,
+    params: *const c_char,
+    handle: *mut u64,
+) -> i32 {
+    let (a, p) = (n!(alg), t!(params));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::stream_start(handle, || ops::hash_start(Policy::Safe, a, p)) }
+}
+
+/// Open an incremental hash of any tier.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_root_hash_start(
+    alg: *const c_char,
+    params: *const c_char,
+    handle: *mut u64,
+) -> i32 {
+    let (a, p) = (n!(alg), t!(params));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::stream_start(handle, || ops::hash_start(Policy::Any, a, p)) }
+}
+
+/// Open an incremental XOF (safe/standard); the output length is chosen at `nextssl_ctx_final`.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_xof_start(
+    alg: *const c_char,
+    params: *const c_char,
+    handle: *mut u64,
+) -> i32 {
+    let (a, p) = (n!(alg), t!(params));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::stream_start(handle, || ops::xof_start(Policy::Safe, a, p)) }
+}
+
+/// Open an incremental XOF of any tier.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_root_xof_start(
+    alg: *const c_char,
+    params: *const c_char,
+    handle: *mut u64,
+) -> i32 {
+    let (a, p) = (n!(alg), t!(params));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::stream_start(handle, || ops::xof_start(Policy::Any, a, p)) }
+}
+
+/// Open an incremental MAC under `key` (safe/standard). `tag_len` 0 selects the longest declared
+/// tag; any other value must be declared. The tag length is fixed here; close the stream with
+/// `nextssl_ctx_final` (returns the tag) or `nextssl_ctx_verify` (constant-time check).
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_mac_start(
+    alg: *const c_char,
+    params: *const c_char,
+    key: *const NextsslIn,
+    tag_len: usize,
+    handle: *mut u64,
+) -> i32 {
+    let (a, p, k) = (n!(alg), t!(params), i!(key));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::stream_start(handle, || ops::mac_start(Policy::Safe, a, p, k, tag_len)) }
+}
+
+/// Open an incremental MAC of any tier.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_root_mac_start(
+    alg: *const c_char,
+    params: *const c_char,
+    key: *const NextsslIn,
+    tag_len: usize,
+    handle: *mut u64,
+) -> i32 {
+    let (a, p, k) = (n!(alg), t!(params), i!(key));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::stream_start(handle, || ops::mac_start(Policy::Any, a, p, k, tag_len)) }
+}
+
+/// Feed `data` (up to 256 MiB per call) into a stream. An input-length error leaves the stream
+/// valid; an algorithm error ends it (the handle becomes invalid).
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_ctx_update(handle: u64, data: *const NextsslIn) -> i32 {
+    let d = i!(data);
+    run_unit(|| ops::stream_update(handle, d))
+}
+
+/// Close a stream and write its result into `out`. `want` 0 (or the fixed length) for a hash or
+/// MAC; for an XOF the number of bytes wanted (1..=16 MiB). When `out` is too small nothing is
+/// consumed: `out->len` gets the needed size, the result is `NEXTSSL_ERR_BAD_OUTPUT_LEN` and the
+/// stream stays open, so the call can be repeated with a bigger buffer. Otherwise the handle is
+/// released, on success and on error.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_ctx_final(handle: u64, want: usize, out: *mut NextsslOut) -> i32 {
+    let n = tr!(ops::stream_out_len(handle, want).map_err(|e| e.code()));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    tr!(unsafe { reserve(out, n) });
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { run(&[out], || ops::stream_final(handle, want)) }
+}
+
+/// Close a MAC stream with a constant-time check of `tag` (its length must be the one fixed at
+/// start). `NEXTSSL_OK` = valid, `AUTHENTICATION_FAILED` = wrong tag. A wrong tag length or a
+/// non-MAC stream leaves the stream open; otherwise the handle is released.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_ctx_verify(handle: u64, tag: *const NextsslIn) -> i32 {
+    let tg = i!(tag);
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { run(&[], || ops::stream_verify(handle, tg)) }
+}
+
+/// Release a stream without a result (its state is dropped and wiped where the upstream allows).
+/// A second free is `NEXTSSL_ERR_BAD_HANDLE`.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_ctx_free(handle: u64) -> i32 {
+    run_unit(|| ops::stream_free(handle))
+}
+
+// ---- key containers: SubjectPublicKeyInfo / PKCS#8 as DER or PEM (OpenSSL compatible) -------------
+
+/// Wrap a raw key in its standard container (safe/standard). `which` 0 = public key
+/// (SubjectPublicKeyInfo), 1 = private key (PKCS#8 v1); `format` 0 = DER, 1 = PEM. Supported:
+/// ML-KEM, ML-DSA, SLH-DSA, Ed25519, Ed448, X25519, X448 (others: `NEXTSSL_ERR_UNSUPPORTED`).
+/// The output is byte-identical to OpenSSL 3.5 for the same key and form.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_key_export(
+    alg: *const c_char,
+    which: u32,
+    key: *const NextsslIn,
+    format: u32,
+    out: *mut NextsslOut,
+) -> i32 {
+    let (a, k) = (n!(alg), i!(key));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe {
+        run(&[out], || {
+            ops::key_export(Policy::Safe, a, which, k, format)
+        })
+    }
+}
+
+/// Wrap a raw key in its standard container, any tier.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_root_key_export(
+    alg: *const c_char,
+    which: u32,
+    key: *const NextsslIn,
+    format: u32,
+    out: *mut NextsslOut,
+) -> i32 {
+    let (a, k) = (n!(alg), i!(key));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { run(&[out], || ops::key_export(Policy::Any, a, which, k, format)) }
+}
+
+/// Read a standard key container, DER or PEM (safe/standard). `which` 0 = public, 1 = private.
+/// `alg` receives the algorithm id (from the OID, no terminating NUL), `key` the raw key in
+/// NextSSL's form (ML-DSA: 32-byte seed; ML-KEM: expanded key). OpenSSL's default "seed and
+/// expanded key" form is accepted and checked for consistency.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_key_import(
+    data: *const NextsslIn,
+    which: u32,
+    alg: *mut NextsslOut,
+    key: *mut NextsslOut,
+) -> i32 {
+    let d = i!(data);
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { run(&[alg, key], || ops::key_import(Policy::Safe, which, d)) }
+}
+
+/// Read a standard key container, any tier.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_root_key_import(
+    data: *const NextsslIn,
+    which: u32,
+    alg: *mut NextsslOut,
+    key: *mut NextsslOut,
+) -> i32 {
+    let d = i!(data);
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { run(&[alg, key], || ops::key_import(Policy::Any, which, d)) }
+}
+
 // ---- KEM, key exchange, signatures -------------------------------------------------------------------------
 
 /// KEM key pair (safe/standard) from the OS entropy source: `pk` and `sk`.
@@ -1993,8 +2199,10 @@ pub unsafe extern "C" fn nextssl_root_pake_start(
 
 /// One PAKE step (root only). `msg_out` is the message for the peer; `ss` is empty until
 /// `*done` is 1, when it holds the shared secret and the session is closed. A step consumes the
-/// session: after any error, including `BAD_OUTPUT_LEN`, the handle is invalid. Use buffers of
-/// at least 64 KiB, or retry from `nextssl_root_pake_start` with the size the error reports.
+/// session: once the step has run, any error (including `BAD_OUTPUT_LEN`) leaves the handle
+/// invalid; an argument error found before the step (null pointer, bad buffer) leaves it valid.
+/// Use buffers of at least 64 KiB, or retry from `nextssl_root_pake_start` with the size the
+/// error reports.
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_root_pake_step(
     handle: u64,

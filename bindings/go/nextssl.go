@@ -14,7 +14,9 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"math"
 	"runtime"
+	"strings"
 	"sync"
 	"unsafe"
 
@@ -40,6 +42,15 @@ func init() {
 func Version() string { return abi.Version }
 
 const errBadOutputLen = 10
+
+// sessionOutCap is the output buffer for calls in noRetry (1 MiB).
+const sessionOutCap = 1 << 20
+
+// noRetry lists calls whose state is consumed even when the output buffer is too small.
+var noRetry = map[string]bool{
+	"root_pake_start": true, "root_pake_step": true,
+	"root_threshold_start": true, "root_threshold_step": true,
+}
 
 // Error is a non-zero return code of a NextSSL call.
 type Error struct {
@@ -130,26 +141,50 @@ func (l *Library) ErrorMessage(code int32) string {
 	return string(b)
 }
 
-func toUintptr(v any) (uintptr, error) {
+func toUintptr(v any, code string) (uintptr, error) {
+	var n uint64
+	neg := false
 	switch x := v.(type) {
 	case int:
-		return uintptr(x), nil
+		n, neg = uint64(x), x < 0
 	case int32:
-		return uintptr(uint32(x)), nil
+		n, neg = uint64(x), x < 0
 	case int64:
-		return uintptr(x), nil
+		n, neg = uint64(x), x < 0
 	case uint:
-		return uintptr(x), nil
+		n = uint64(x)
 	case uint16:
-		return uintptr(x), nil
+		n = uint64(x)
 	case uint32:
-		return uintptr(x), nil
+		n = uint64(x)
 	case uint64:
-		return uintptr(x), nil
+		n = x
 	case uintptr:
-		return x, nil
+		n = uint64(x)
+	default:
+		return 0, fmt.Errorf("nextssl: expected an integer, got %T", v)
 	}
-	return 0, fmt.Errorf("nextssl: expected an integer, got %T", v)
+	// Range-check against the C parameter type, so a value never wraps silently.
+	switch code {
+	case "I32":
+		if x := int64(n); x < math.MinInt32 || x > math.MaxInt32 {
+			return 0, fmt.Errorf("nextssl: %v out of range for int32", v)
+		}
+		return uintptr(uint32(int32(int64(n)))), nil
+	case "U16":
+		if neg || n > math.MaxUint16 {
+			return 0, fmt.Errorf("nextssl: %v out of range for uint16", v)
+		}
+	case "U32":
+		if neg || n > math.MaxUint32 {
+			return 0, fmt.Errorf("nextssl: %v out of range for uint32", v)
+		}
+	default:
+		if neg || uint64(uintptr(n)) != n {
+			return 0, fmt.Errorf("nextssl: %v out of range for %s", v, code)
+		}
+	}
+	return uintptr(n), nil
 }
 
 // Call calls nextssl_<name> (see the package documentation for the argument and result conventions).
@@ -163,6 +198,9 @@ func (l *Library) Call(name string, args ...any) ([]any, error) {
 		return nil, err
 	}
 	var caps []uintptr
+	// A session step consumes its handle on the C side, so it cannot be retried with a
+	// bigger buffer: it gets a large buffer up front and too small is an error.
+	oneShot := noRetry[name]
 	for attempt := 0; attempt < 2; attempt++ {
 		var (
 			argv []uintptr
@@ -193,6 +231,9 @@ func (l *Library) Call(name string, args ...any) ([]any, error) {
 				if !ok {
 					return nil, fmt.Errorf("nextssl_%s: expected string or nil, got %T", name, v)
 				}
+				if strings.IndexByte(s, 0) >= 0 {
+					return nil, fmt.Errorf("nextssl_%s: string argument contains a NUL byte", name)
+				}
 				b := append([]byte(s), 0)
 				keep = append(keep, b)
 				argv = append(argv, uintptr(unsafe.Pointer(&b[0])))
@@ -215,6 +256,9 @@ func (l *Library) Call(name string, args ...any) ([]any, error) {
 				argv = append(argv, uintptr(unsafe.Pointer(in)))
 			case "O":
 				cp := uintptr(4096)
+				if oneShot {
+					cp = sessionOutCap
+				}
 				if caps != nil {
 					cp = caps[oi]
 				}
@@ -233,7 +277,7 @@ func (l *Library) Call(name string, args ...any) ([]any, error) {
 				if err != nil {
 					return nil, err
 				}
-				u, err := toUintptr(v)
+				u, err := toUintptr(v, c)
 				if err != nil {
 					return nil, err
 				}
@@ -245,19 +289,29 @@ func (l *Library) Call(name string, args ...any) ([]any, error) {
 		}
 		r1, _, _ := purego.SyscallN(f, argv...)
 		runtime.KeepAlive(keep)
+		// Outputs can be keys or shared secrets: the C-visible buffers are wiped once copied.
+		wipe := func() {
+			for _, o := range outs {
+				if x, ok := o.(*cOut); ok {
+					clear(unsafe.Slice((*byte)(x.ptr), x.cap+1))
+				}
+			}
+		}
 		if name == "abi_version" {
 			return []any{uint64(uint32(r1))}, nil
 		}
 		rc := int32(uint32(r1))
-		if rc == errBadOutputLen && caps == nil {
+		if rc == errBadOutputLen && caps == nil && !oneShot {
 			for _, o := range outs {
 				if b, ok := o.(*cOut); ok {
 					caps = append(caps, max(b.len, b.cap))
 				}
 			}
+			wipe()
 			continue
 		}
 		if rc != 0 {
+			wipe()
 			return nil, &Error{rc, l.ErrorMessage(rc)}
 		}
 		res := make([]any, 0, len(outs))
@@ -269,6 +323,7 @@ func (l *Library) Call(name string, args ...any) ([]any, error) {
 				res = append(res, *x)
 			}
 		}
+		wipe()
 		runtime.KeepAlive(outs)
 		return res, nil
 	}

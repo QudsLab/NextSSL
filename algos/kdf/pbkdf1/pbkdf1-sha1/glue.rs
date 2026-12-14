@@ -67,13 +67,11 @@ impl Kdf for Impl {
 
 /// Registry constructor. Parameter `iterations` (default 1000).
 pub fn new(params: &Params) -> Result<Box<dyn Kdf>> {
-    let iterations = params.get_u64("iterations").unwrap_or(1000);
+    let iterations = params.opt_u32("iterations")?.unwrap_or(1000);
     if !(1..=10_000_000).contains(&iterations) {
         return Err(Error::ParamOutOfRange("iterations"));
     }
-    Ok(Box::new(Impl {
-        iterations: iterations as u32,
-    }))
+    Ok(Box::new(Impl { iterations }))
 }
 
 #[cfg(test)]
@@ -123,10 +121,7 @@ mod tests {
         ];
         for (secret, salt, iterations, output) in doc {
             let mut p = Params::new();
-            p.set(
-                "iterations",
-                nextssl_core::Value::U64(u64::from(*iterations)),
-            );
+            p.set("iterations", nextssl_core::Value::U32(*iterations));
             let k = new(&p).unwrap();
             let secret = unhex(secret);
             let key = SymmetricKey::from_bytes(&secret, Len::range(1, IKM_MAX)).unwrap();

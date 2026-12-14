@@ -76,7 +76,7 @@ impl Kex for Impl {
 
 /// Registry constructor. Optional enum parameter `role`.
 pub fn new(params: &Params) -> Result<Box<dyn Kex>> {
-    let server = match params.get_str("role") {
+    let server = match params.opt_str("role")? {
         None | Some("client") => false,
         Some("server") => true,
         Some(_) => return Err(Error::ParamOutOfRange("role")),

@@ -159,7 +159,7 @@ impl Sign for MlDsa44Sign {
 
 /// Registry constructor. Parameter `deterministic` (0 = hedged, default; 1 = deterministic).
 pub fn new(params: &Params) -> Result<Box<dyn Sign>> {
-    let deterministic = match params.get_u32("deterministic") {
+    let deterministic = match params.opt_u32("deterministic")? {
         None | Some(0) => false,
         Some(1) => true,
         Some(_) => return Err(Error::ParamOutOfRange("deterministic")),

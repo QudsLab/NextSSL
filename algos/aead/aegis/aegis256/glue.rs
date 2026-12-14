@@ -29,7 +29,9 @@ impl Aead for Cipher {
 
     fn seal(&self, key: &SymmetricKey, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
         Self::check(key, nonce)?;
-        let k = <[u8; 32]>::try_from(key.as_bytes()).map_err(|_| Error::Backend("key"))?;
+        let k = Zeroizing::new(
+            <[u8; 32]>::try_from(key.as_bytes()).map_err(|_| Error::Backend("key"))?,
+        );
         let n = <[u8; 32]>::try_from(nonce).map_err(|_| Error::Backend("nonce"))?;
         let (mut c, tag) = Aegis256::<TAG_LEN>::new(&k, &n).encrypt(pt, aad);
         c.extend_from_slice(&tag);
@@ -45,7 +47,9 @@ impl Aead for Cipher {
     ) -> Result<Zeroizing<Vec<u8>>> {
         Self::check(key, nonce)?;
         Len::range(TAG_LEN, usize::MAX).check("ciphertext", ct.len())?;
-        let k = <[u8; 32]>::try_from(key.as_bytes()).map_err(|_| Error::Backend("key"))?;
+        let k = Zeroizing::new(
+            <[u8; 32]>::try_from(key.as_bytes()).map_err(|_| Error::Backend("key"))?,
+        );
         let n = <[u8; 32]>::try_from(nonce).map_err(|_| Error::Backend("nonce"))?;
         let (body, tag) = ct.split_at(ct.len() - TAG_LEN);
         let tag = <[u8; TAG_LEN]>::try_from(tag).map_err(|_| Error::Backend("tag"))?;

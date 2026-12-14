@@ -27,6 +27,8 @@ pub struct KdfCaps {
     pub max_m_kib: u32,
     /// Maximum passes (default 64).
     pub max_t: u32,
+    /// Maximum lanes / parallelism (default 16).
+    pub max_p: u32,
 }
 
 impl Default for KdfCaps {
@@ -34,6 +36,7 @@ impl Default for KdfCaps {
         KdfCaps {
             max_m_kib: 1 << 20,
             max_t: 64,
+            max_p: 16,
         }
     }
 }
@@ -72,6 +75,9 @@ fn check_caps(p: &Params, caps: &KdfCaps) -> Result<()> {
     }
     if p.get_u32("t").is_some_and(|t| t > caps.max_t) {
         return Err(Error::ParamOutOfRange("t"));
+    }
+    if p.get_u32("p").is_some_and(|l| l > caps.max_p) {
+        return Err(Error::ParamOutOfRange("p"));
     }
     Ok(())
 }
@@ -236,6 +242,7 @@ mod tests {
         let caps = KdfCaps {
             max_m_kib: 64,
             max_t: 2,
+            max_p: 4,
         };
         let go = |p: &Params, rng: &mut FixedEntropy, caps: &KdfCaps| {
             derive_key_in(

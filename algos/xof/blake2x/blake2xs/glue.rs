@@ -62,7 +62,7 @@ impl Xof for Impl {
 
 /// Registry constructor. Optional parameter `key` (0..=32 bytes) selects keyed mode.
 pub fn new(params: &Params) -> Result<Box<dyn Xof>> {
-    let key = params.get_bytes("key").unwrap_or(&[]);
+    let key = params.opt_bytes("key")?.unwrap_or(&[]);
     Len::range(0, KEY_MAX).check("key", key.len())?;
     Ok(Box::new(Impl {
         key: Zeroizing::new(key.to_vec()),

@@ -70,7 +70,7 @@ impl Kdf for Impl {
 
 /// Registry constructor. Param `hash` (enum, default `sha256`).
 pub fn new(params: &Params) -> Result<Box<dyn Kdf>> {
-    let hash = match params.get_str("hash").unwrap_or("sha256") {
+    let hash = match params.opt_str("hash")?.unwrap_or("sha256") {
         "sha256" => Hash::Sha256,
         "sha384" => Hash::Sha384,
         _ => return Err(Error::ParamOutOfRange("hash")),

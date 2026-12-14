@@ -35,7 +35,7 @@ impl Hash for Impl {
 
 /// Registry constructor. Optional parameter `out_len` (default 32).
 pub fn new(params: &Params) -> Result<Box<dyn Hash>> {
-    let n = params.get_u64("out_len").unwrap_or(32);
+    let n = params.opt_u64("out_len")?.unwrap_or(32);
     let out_len = match n {
         16 | 24 | 28 | 32 => n as usize,
         _ => return Err(Error::ParamOutOfRange("out_len")),

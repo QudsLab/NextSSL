@@ -513,18 +513,24 @@ pub fn drbg_new(
     nonce: &[u8],
     personalization: &[u8],
 ) -> Result<u64, Fail> {
+    chk(entropy)?;
+    chk(nonce)?;
+    chk(personalization)?;
     let mut d = make!(new_drbg_in, Kind::Drbg, policy, alg, params);
     d.instantiate(entropy, nonce, personalization)?;
     handles::insert(Obj::Drbg(d))
 }
 
 pub fn drbg_generate(handle: u64, additional: &[u8], want: usize) -> R {
+    chk(additional)?;
     let mut out = z(vec![0u8; want_len("out", want)?]);
     handles::with_drbg(handle, |d| d.generate(additional, &mut out))?;
     Ok(vec![out])
 }
 
 pub fn drbg_reseed(handle: u64, entropy: &[u8], additional: &[u8]) -> Result<(), Fail> {
+    chk(entropy)?;
+    chk(additional)?;
     handles::with_drbg(handle, |d| d.reseed(entropy, additional))
 }
 
@@ -534,6 +540,147 @@ pub fn drbg_free(handle: u64) -> Result<(), Fail> {
     };
     d.uninstantiate();
     Ok(())
+}
+
+// ---- streams (init / update / final) -------------------------------------------------------
+//
+// A stream is opened by `*_start`, fed by `stream_update` and closed by `stream_final`,
+// `stream_verify` (MAC only) or `stream_free`. Policy and parameters are checked at start.
+// Argument errors found before the algorithm runs (bad length, wrong stream kind, buffer too
+// small) leave the handle valid; once the algorithm ran, the handle is gone either way.
+
+fn stream_open(
+    s: Box<dyn nextssl_core::Stream>,
+    out: Option<usize>,
+    mac: bool,
+) -> Result<u64, Fail> {
+    handles::insert(Obj::Stream(handles::StreamObj { s, out, mac }))
+}
+
+pub fn hash_start(policy: Policy, alg: &str, params: Option<&str>) -> Result<u64, Fail> {
+    let h = make!(new_hash_in, Kind::Hash, policy, alg, params);
+    stream_open(h.start()?, Some(h.output_len()), false)
+}
+
+pub fn xof_start(policy: Policy, alg: &str, params: Option<&str>) -> Result<u64, Fail> {
+    let x = make!(new_xof_in, Kind::Xof, policy, alg, params);
+    stream_open(x.start()?, None, false)
+}
+
+/// `tag_len == 0` selects the longest tag the MAC declares, as in [`mac`].
+pub fn mac_start(
+    policy: Policy,
+    alg: &str,
+    params: Option<&str>,
+    key: &[u8],
+    tag_len: usize,
+) -> Result<u64, Fail> {
+    let m = make!(new_mac_in, Kind::Mac, policy, alg, params);
+    let allowed = m.sizes().tag.ok_or(Error::Unsupported)?;
+    let n = if tag_len == 0 { allowed.max() } else { tag_len };
+    allowed.check("tag", n)?;
+    stream_open(m.start(&skey(key)?)?, Some(n), true)
+}
+
+pub fn stream_update(handle: u64, data: &[u8]) -> Result<(), Fail> {
+    chk(data)?;
+    let mut st = handles::remove_stream(handle)?;
+    // On an algorithm error the stream is dropped (wiped where the upstream allows): its state
+    // may be half-updated, so it must not be continued.
+    st.s.update(data)?;
+    handles::restore(handle, Obj::Stream(st))
+}
+
+/// Length `stream_final` will write: the fixed length (`want` 0 or equal to it) or, for an
+/// XOF, `want` (1..=16 MiB). Does not touch the stream.
+pub fn stream_out_len(handle: u64, want: usize) -> Result<usize, Fail> {
+    match handles::stream_shape(handle)?.0 {
+        Some(n) if want == 0 || want == n => Ok(n),
+        Some(n) => Err(Error::BadOutputLen {
+            expected: n,
+            got: want,
+        }
+        .into()),
+        None => Ok(want_len("out", want)?),
+    }
+}
+
+pub fn stream_final(handle: u64, want: usize) -> R {
+    let n = stream_out_len(handle, want)?;
+    let st = handles::remove_stream(handle)?;
+    let mut out = z(vec![0u8; n]);
+    st.s.finish(&mut out)?;
+    Ok(vec![out])
+}
+
+/// Constant-time check of a MAC stream against `tag` (its length must be the one fixed at start).
+pub fn stream_verify(handle: u64, tag: &[u8]) -> R {
+    let (out, mac) = handles::stream_shape(handle)?;
+    let n = out.ok_or(Error::WrongKind)?;
+    if !mac {
+        return Err(Error::WrongKind.into());
+    }
+    check_len("tag", tag.len(), n, n)?;
+    let st = handles::remove_stream(handle)?;
+    let mut mine = z(vec![0u8; n]);
+    st.s.finish(&mut mine)?;
+    flag(nextssl_core::ct_eq(&mine, tag))
+}
+
+pub fn stream_free(handle: u64) -> Result<(), Fail> {
+    handles::remove_stream(handle).map(drop)
+}
+
+// ---- key containers (SubjectPublicKeyInfo / PKCS#8, DER / PEM) ------------------------------
+
+/// `which`: 0 = public key, 1 = private key.
+const KEY_PUBLIC: u32 = 0;
+const KEY_PRIVATE: u32 = 1;
+
+fn key_format(format: u32) -> E<nextssl::KeyFormat> {
+    match format {
+        0 => Ok(nextssl::KeyFormat::Der),
+        1 => Ok(nextssl::KeyFormat::Pem),
+        _ => Err(Error::InvalidInput("format must be 0 (DER) or 1 (PEM)")),
+    }
+}
+
+/// Raw key (NextSSL form) to its standard container.
+pub fn key_export(policy: Policy, alg: &str, which: u32, key: &[u8], format: u32) -> R {
+    chk(key)?;
+    let f = key_format(format)?;
+    match which {
+        KEY_PUBLIC => one(nextssl::keyfmt::export_public_in(
+            policy,
+            alg,
+            &pubkey(key)?,
+            f,
+        )?),
+        KEY_PRIVATE => Ok(vec![nextssl::keyfmt::export_private_in(
+            policy,
+            alg,
+            &privkey(key)?,
+            f,
+        )?]),
+        _ => Err(Error::InvalidInput("which must be 0 (public) or 1 (private)").into()),
+    }
+}
+
+/// Standard container (DER or PEM) to `[algorithm id, raw key]`.
+pub fn key_import(policy: Policy, which: u32, data: &[u8]) -> R {
+    chk(data)?;
+    let (id, key) = match which {
+        KEY_PUBLIC => {
+            let (id, pk) = nextssl::keyfmt::import_public_in(policy, data)?;
+            (id, pk.as_bytes().to_vec())
+        }
+        KEY_PRIVATE => {
+            let (id, sk) = nextssl::keyfmt::import_private_in(policy, data)?;
+            (id, sk.as_bytes().to_vec())
+        }
+        _ => return Err(Error::InvalidInput("which must be 0 (public) or 1 (private)").into()),
+    };
+    Ok(vec![z(id.as_bytes().to_vec()), z(key)])
 }
 
 // ---- asymmetric ----------------------------------------------------------------------------
@@ -981,11 +1128,9 @@ pub fn threshold_start(
         party,
         t,
         n,
-        input: input.to_vec(),
+        input: Zeroizing::new(input.to_vec()),
     };
-    let r = th.start(&session, &mut *rng(Policy::Any)?);
-    let _wipe = Zeroizing::new(session.input);
-    let (state, msg) = r?;
+    let (state, msg) = th.start(&session, &mut *rng(Policy::Any)?)?;
     Ok((handles::insert(Obj::Threshold(state))?, z(msg)))
 }
 

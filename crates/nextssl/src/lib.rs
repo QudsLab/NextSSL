@@ -8,9 +8,12 @@ use nextssl_registry::{
 };
 
 pub mod envelope;
+pub mod keyfmt;
 pub mod keygen;
+pub mod stream;
 
 pub use envelope::{from_text, to_text, Limits};
+pub use keyfmt::KeyFormat;
 pub use keygen::password::{KdfCaps, KdfRecord};
 pub use keygen::seed::{Expander, SeedMode};
 pub use nextssl_core::{
@@ -18,6 +21,7 @@ pub use nextssl_core::{
     Tier, Value,
 };
 pub use nextssl_registry::all as algorithms;
+pub use stream::{Hasher, MacStream, XofStream};
 
 /// Hash `data` with the named algorithm and default parameters.
 pub fn hash(alg: &str, data: &[u8]) -> Result<Vec<u8>> {
@@ -283,6 +287,7 @@ pub fn kdf(
     out_len: usize,
 ) -> Result<Zeroizing<Vec<u8>>> {
     let k = new_kdf_in(all(), Policy::Safe, alg, &Params::new())?;
+    nextssl_core::check_len("out", out_len, 0, nextssl_core::MAX_INPUT_LEN)?;
     let mut out = Zeroizing::new(vec![0u8; out_len]);
     k.derive(ikm, salt, info, &mut out)?;
     Ok(out)

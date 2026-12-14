@@ -33,6 +33,9 @@ module NextSSL
   end
 
   ERR_BAD_OUTPUT_LEN = 10
+  # A session step consumes its handle on the C side: 1 MiB up front, never retried.
+  SESSION_OUT_CAP = 1 << 20
+  NO_RETRY = %w[root_pake_start root_pake_step root_threshold_start root_threshold_step].freeze
   PLATFORMS = %w[linux-x64 linux-arm64 windows-x64 windows-arm64 macos-arm64].freeze
   OUTPUTS = %w[O P64 P32 PZ].freeze
   TYPES = {
@@ -41,7 +44,8 @@ module NextSSL
   BITS = { 'U64' => 64, 'Z' => 64, 'U32' => 32, 'U16' => 16 }.freeze
   SIGNATURES = {}
   LOCK = Mutex.new
-  private_constant :OUTPUTS, :TYPES, :BITS, :SIGNATURES, :LOCK, :PLATFORMS, :ERR_BAD_OUTPUT_LEN
+  private_constant :OUTPUTS, :TYPES, :BITS, :SIGNATURES, :LOCK, :PLATFORMS, :ERR_BAD_OUTPUT_LEN,
+                   :SESSION_OUT_CAP, :NO_RETRY
 
   File.foreach(File.join(__dir__, 'nextssl', 'abi.txt'), chomp: true) do |line|
     word, name, *codes = line.split
@@ -198,7 +202,7 @@ module NextSSL
           return [rc] if name == 'abi_version'
           return outs.map { |kind, ptr, buf| result(kind, ptr, buf) } if rc.zero?
 
-          if rc != ERR_BAD_OUTPUT_LEN || caps
+          if rc != ERR_BAD_OUTPUT_LEN || caps || NO_RETRY.include?(name)
             text = function(copyleft, 'error_message', [Fiddle::TYPE_INT], Fiddle::TYPE_VOIDP).call(rc)
             raise Error.new(rc, text.null? ? 'unknown' : text.to_s)
           end
@@ -219,7 +223,10 @@ module NextSSL
         when 'S' then string(name, rest.shift, keep)
         when 'I' then input(name, rest.shift, keep)
         when 'O'
-          cap = caps ? caps[outs.count { |kind,| kind == 'O' }] : 4096
+          cap = if caps then caps[outs.count { |kind,| kind == 'O' }]
+                elsif NO_RETRY.include?(name) then SESSION_OUT_CAP
+                else 4096
+                end
           keep << (buf = memory(cap)) << (out = memory(24))
           out[0, 24] = [buf.to_i, cap, 0].pack('J3')
           outs << [code, out, buf]

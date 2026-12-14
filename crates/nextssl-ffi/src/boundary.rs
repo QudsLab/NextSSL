@@ -6,7 +6,9 @@
 //! - Inputs are `nextssl_in { ptr, len }` passed by pointer. `len == 0` accepts a null `ptr`.
 //! - Outputs are `nextssl_out { ptr, cap, len }` passed by pointer. On return `len` is the number
 //!   of bytes written, or the required size when the result is `NEXTSSL_ERR_BAD_OUTPUT_LEN`
-//!   (nothing is written then), or 0 for any other error.
+//!   (nothing is written then), or 0 for any other error raised while running. An argument
+//!   error found before running (null or malformed pointer) returns at once and leaves `len`
+//!   as the caller set it, so read `len` only on `NEXTSSL_OK` or `NEXTSSL_ERR_BAD_OUTPUT_LEN`.
 //! - A call with several outputs is all or nothing: if any buffer is too small, none is written
 //!   and every `len` reports its required size.
 
@@ -186,6 +188,24 @@ pub unsafe fn run(outs: &[*mut NextsslOut], f: impl FnOnce() -> Result<Outs, Fai
     NEXTSSL_OK
 }
 
+/// Checks `out` and that it can take `n` bytes, before an operation that cannot be repeated
+/// runs. When it is too small, `out.len` is set to `n` and the result is
+/// `NEXTSSL_ERR_BAD_OUTPUT_LEN`, so the caller can retry with a bigger buffer.
+///
+/// # Safety
+/// `o` must be null or point to a readable and writable `NextsslOut`.
+pub unsafe fn reserve(o: *mut NextsslOut, n: usize) -> Result<(), i32> {
+    // SAFETY: forwarded under the contract above.
+    unsafe { check_out(o) }?;
+    // SAFETY: validated non-null and readable by `check_out`.
+    if unsafe { (*o).cap } < n {
+        // SAFETY: validated non-null and writable by `check_out`.
+        unsafe { (*o).len = n };
+        return Err(NEXTSSL_ERR_BAD_OUTPUT_LEN);
+    }
+    Ok(())
+}
+
 /// Runs `f` for calls whose result is a status only (no buffers).
 pub fn run_unit(f: impl FnOnce() -> Result<(), Fail>) -> i32 {
     match catch_unwind(AssertUnwindSafe(f)) {
@@ -214,7 +234,8 @@ pub fn buf_alloc(size: usize) -> *mut u8 {
 /// `ptr` must be null or come from [`buf_alloc`] called with exactly `size`, and not be freed
 /// twice. The bytes are wiped before release.
 pub unsafe fn buf_free(ptr: *mut u8, size: usize) {
-    if ptr.is_null() || size == 0 {
+    if ptr.is_null() || size == 0 || size > nextssl_core::MAX_INPUT_LEN {
+        // `buf_alloc` never hands out a buffer of that size, so it cannot be one of ours.
         return;
     }
     // SAFETY: per the contract `ptr`/`size` describe a live `Box<[u8]>` made by `buf_alloc`.

@@ -100,7 +100,7 @@ impl Kdf for Impl {
 
 /// Registry constructor. Param `hash` (enum, default `sha256`).
 pub fn new(params: &Params) -> Result<Box<dyn Kdf>> {
-    let want = params.get_str("hash").unwrap_or("sha256");
+    let want = params.opt_str("hash")?.unwrap_or("sha256");
     let (_, spec, dlen) = TABLE
         .iter()
         .find(|(n, _, _)| *n == want)

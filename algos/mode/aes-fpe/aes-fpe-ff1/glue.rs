@@ -101,8 +101,13 @@ impl BlockMode for Mode {
 
 /// Registry constructor.
 pub fn new(params: &Params) -> Result<Box<dyn BlockMode>> {
-    let radix = u32::try_from(params.get_u64("radix").unwrap_or(10))
+    let radix = u32::try_from(params.opt_u64("radix")?.unwrap_or(10))
         .map_err(|_| Error::ParamOutOfRange("radix"))?;
+    // Digits are carried as bytes, so a radix above 256 could not be represented (algo.toml
+    // bounds it to 2..=256; checked here too for direct calls).
+    if !(2..=256).contains(&radix) {
+        return Err(Error::ParamOutOfRange("radix"));
+    }
     Ok(Box::new(Mode { radix }))
 }
 

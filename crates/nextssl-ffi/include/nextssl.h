@@ -184,6 +184,26 @@ int32_t nextssl_checksum(const char *alg,
                          const struct nextssl_in *data,
                          struct nextssl_out *out);
 
+// Close a stream and write its result into `out`. `want` 0 (or the fixed length) for a hash or
+// MAC; for an XOF the number of bytes wanted (1..=16 MiB). When `out` is too small nothing is
+// consumed: `out->len` gets the needed size, the result is `NEXTSSL_ERR_BAD_OUTPUT_LEN` and the
+// stream stays open, so the call can be repeated with a bigger buffer. Otherwise the handle is
+// released, on success and on error.
+int32_t nextssl_ctx_final(uint64_t handle, size_t want, struct nextssl_out *out);
+
+// Release a stream without a result (its state is dropped and wiped where the upstream allows).
+// A second free is `NEXTSSL_ERR_BAD_HANDLE`.
+int32_t nextssl_ctx_free(uint64_t handle);
+
+// Feed `data` (up to 256 MiB per call) into a stream. An input-length error leaves the stream
+// valid; an algorithm error ends it (the handle becomes invalid).
+int32_t nextssl_ctx_update(uint64_t handle, const struct nextssl_in *data);
+
+// Close a MAC stream with a constant-time check of `tag` (its length must be the one fixed at
+// start). `NEXTSSL_OK` = valid, `AUTHENTICATION_FAILED` = wrong tag. A wrong tag length or a
+// non-MAC stream leaves the stream open; otherwise the handle is released.
+int32_t nextssl_ctx_verify(uint64_t handle, const struct nextssl_in *tag);
+
 // Strictly decode `data` (safe/standard tier).
 //
 // # Safety
@@ -296,6 +316,14 @@ int32_t nextssl_hash(const char *alg,
                      size_t out_cap,
                      size_t *out_len);
 
+// Open an incremental hash (safe/standard). `*handle` receives the stream (0 on error); feed it
+// with `nextssl_ctx_update` and close it with `nextssl_ctx_final` or `nextssl_ctx_free`.
+// `NEXTSSL_ERR_UNSUPPORTED` when this algorithm has no incremental path yet (use the one-shot call).
+// A handle must not be used from two threads at once.
+int32_t nextssl_hash_start(const char *alg,
+                           const char *params,
+                           uint64_t *handle);
+
 // Hash `data` with a safe/standard algorithm, with parameters. `out` receives the digest.
 int32_t nextssl_hash_with(const char *alg,
                           const char *params,
@@ -347,6 +375,25 @@ int32_t nextssl_kex_keygen(const char *alg,
                            struct nextssl_out *pk,
                            struct nextssl_out *sk);
 
+// Wrap a raw key in its standard container (safe/standard). `which` 0 = public key
+// (SubjectPublicKeyInfo), 1 = private key (PKCS#8 v1); `format` 0 = DER, 1 = PEM. Supported:
+// ML-KEM, ML-DSA, SLH-DSA, Ed25519, Ed448, X25519, X448 (others: `NEXTSSL_ERR_UNSUPPORTED`).
+// The output is byte-identical to OpenSSL 3.5 for the same key and form.
+int32_t nextssl_key_export(const char *alg,
+                           uint32_t which,
+                           const struct nextssl_in *key,
+                           uint32_t format,
+                           struct nextssl_out *out);
+
+// Read a standard key container, DER or PEM (safe/standard). `which` 0 = public, 1 = private.
+// `alg` receives the algorithm id (from the OID, no terminating NUL), `key` the raw key in
+// NextSSL's form (ML-DSA: 32-byte seed; ML-KEM: expanded key). OpenSSL's default "seed and
+// expanded key" form is accepted and checked for consistency.
+int32_t nextssl_key_import(const struct nextssl_in *data,
+                           uint32_t which,
+                           struct nextssl_out *alg,
+                           struct nextssl_out *key);
+
 // MAC tag (safe/standard). `tag_len` 0 selects the longest tag the MAC declares; any other
 // value must be a declared tag length.
 int32_t nextssl_mac(const char *alg,
@@ -355,6 +402,15 @@ int32_t nextssl_mac(const char *alg,
                     const struct nextssl_in *data,
                     size_t tag_len,
                     struct nextssl_out *out);
+
+// Open an incremental MAC under `key` (safe/standard). `tag_len` 0 selects the longest declared
+// tag; any other value must be declared. The tag length is fixed here; close the stream with
+// `nextssl_ctx_final` (returns the tag) or `nextssl_ctx_verify` (constant-time check).
+int32_t nextssl_mac_start(const char *alg,
+                          const char *params,
+                          const struct nextssl_in *key,
+                          size_t tag_len,
+                          uint64_t *handle);
 
 // Constant-time MAC check (safe/standard). `NEXTSSL_OK` = valid, `AUTHENTICATION_FAILED` = wrong tag.
 int32_t nextssl_mac_verify(const char *alg,
@@ -579,6 +635,9 @@ int32_t nextssl_root_hash(const char *alg,
                           size_t out_cap,
                           size_t *out_len);
 
+// Open an incremental hash of any tier.
+int32_t nextssl_root_hash_start(const char *alg, const char *params, uint64_t *handle);
+
 // Hash `data` with an algorithm of any tier, with parameters.
 int32_t nextssl_root_hash_with(const char *alg,
                                const char *params,
@@ -658,6 +717,19 @@ int32_t nextssl_root_kex_keygen(const char *alg,
                                 struct nextssl_out *pk,
                                 struct nextssl_out *sk);
 
+// Wrap a raw key in its standard container, any tier.
+int32_t nextssl_root_key_export(const char *alg,
+                                uint32_t which,
+                                const struct nextssl_in *key,
+                                uint32_t format,
+                                struct nextssl_out *out);
+
+// Read a standard key container, any tier.
+int32_t nextssl_root_key_import(const struct nextssl_in *data,
+                                uint32_t which,
+                                struct nextssl_out *alg,
+                                struct nextssl_out *key);
+
 // MAC tag, any tier.
 int32_t nextssl_root_mac(const char *alg,
                          const char *params,
@@ -665,6 +737,13 @@ int32_t nextssl_root_mac(const char *alg,
                          const struct nextssl_in *data,
                          size_t tag_len,
                          struct nextssl_out *out);
+
+// Open an incremental MAC of any tier.
+int32_t nextssl_root_mac_start(const char *alg,
+                               const char *params,
+                               const struct nextssl_in *key,
+                               size_t tag_len,
+                               uint64_t *handle);
 
 // Constant-time MAC check, any tier.
 int32_t nextssl_root_mac_verify(const char *alg,
@@ -741,8 +820,10 @@ int32_t nextssl_root_pake_start(const char *alg,
 
 // One PAKE step (root only). `msg_out` is the message for the peer; `ss` is empty until
 // `*done` is 1, when it holds the shared secret and the session is closed. A step consumes the
-// session: after any error, including `BAD_OUTPUT_LEN`, the handle is invalid. Use buffers of
-// at least 64 KiB, or retry from `nextssl_root_pake_start` with the size the error reports.
+// session: once the step has run, any error (including `BAD_OUTPUT_LEN`) leaves the handle
+// invalid; an argument error found before the step (null pointer, bad buffer) leaves it valid.
+// Use buffers of at least 64 KiB, or retry from `nextssl_root_pake_start` with the size the
+// error reports.
 int32_t nextssl_root_pake_step(uint64_t handle,
                                const struct nextssl_in *msg_in,
                                struct nextssl_out *msg_out,
@@ -948,6 +1029,9 @@ int32_t nextssl_root_xof(const char *alg,
                          size_t want,
                          struct nextssl_out *out);
 
+// Open an incremental XOF of any tier.
+int32_t nextssl_root_xof_start(const char *alg, const char *params, uint64_t *handle);
+
 // Zero-knowledge proof (root only).
 int32_t nextssl_root_zk_prove(const char *alg,
                               const char *params,
@@ -1046,6 +1130,9 @@ int32_t nextssl_xof(const char *alg,
                     const struct nextssl_in *data,
                     size_t want,
                     struct nextssl_out *out);
+
+// Open an incremental XOF (safe/standard); the output length is chosen at `nextssl_ctx_final`.
+int32_t nextssl_xof_start(const char *alg, const char *params, uint64_t *handle);
 
 #ifdef __cplusplus
 }  // extern "C"

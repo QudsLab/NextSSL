@@ -114,7 +114,7 @@ impl BlockCipher for Cipher {
 
 /// Registry constructor. Param `rounds` (even, 4..=64, default 32).
 pub fn new(params: &Params) -> Result<Box<dyn BlockCipher>> {
-    let rounds = params.get_u32("rounds").unwrap_or(32);
+    let rounds = params.opt_u32("rounds")?.unwrap_or(32);
     if !(4..=64).contains(&rounds) || rounds % 2 != 0 {
         return Err(Error::ParamOutOfRange("rounds"));
     }

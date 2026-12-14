@@ -15,6 +15,10 @@ import 'src/native.dart';
 
 const int _errBadOutputLen = 10;
 
+/// A session step consumes its handle on the C side: 1 MiB up front, never retried.
+const int _sessionOutCap = 1 << 20;
+const Set<String> _noRetry = {'root_pake_start', 'root_pake_step', 'root_threshold_start', 'root_threshold_step'};
+
 final class _In extends Struct {
   external Pointer<Uint8> ptr;
   @Size()
@@ -110,7 +114,7 @@ class NextSsl {
         if (rc == 0) {
           return [for (final o in outs) _result(o)];
         }
-        if (rc != _errBadOutputLen || caps != null) {
+        if (rc != _errBadOutputLen || caps != null || _noRetry.contains(name)) {
           throw NextSslException(rc, _message(rc));
         }
         caps = [
@@ -135,7 +139,11 @@ class NextSsl {
     for (final code in codes) {
       switch (code) {
         case 'O':
-          final cap = caps == null ? 4096 : caps[buffers];
+          final cap = caps != null
+              ? caps[buffers]
+              : _noRetry.contains(name)
+                  ? _sessionOutCap
+                  : 4096;
           buffers++;
           final buf = memory.bytes(cap);
           final out = memory.bytes(sizeOf<_Out>()).cast<_Out>();

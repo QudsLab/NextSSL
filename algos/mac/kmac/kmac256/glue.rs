@@ -6,7 +6,7 @@
 //! Upstream keeps its sponge state in a plain array and does not zeroize it on drop; this is a
 //! known limitation of the pinned crate (rule 9 gap, recorded for the owner).
 
-use nextssl_core::{Len, Mac, Params, Result, Sizes, SymmetricKey};
+use nextssl_core::{Len, Mac, Params, Result, Sizes, Stream, SymmetricKey};
 use tiny_keccak::{Hasher, Kmac};
 
 const KEY_MIN: usize = 1;
@@ -36,11 +36,32 @@ impl Mac for Impl {
         k.finalize(out);
         Ok(())
     }
+
+    fn start(&self, key: &SymmetricKey) -> Result<Box<dyn Stream>> {
+        Len::range(KEY_MIN, KEY_MAX).check("key", key.len())?;
+        Ok(Box::new(St(Kmac::v256(key.as_bytes(), &self.custom))))
+    }
+}
+
+/// Incremental state: the upstream's own `update` / `finalize` (L = tag length, as in `tag`).
+struct St(Kmac);
+
+impl Stream for St {
+    fn update(&mut self, data: &[u8]) -> Result<()> {
+        self.0.update(data);
+        Ok(())
+    }
+
+    fn finish(self: Box<Self>, out: &mut [u8]) -> Result<()> {
+        Len::range(TAG_MIN, TAG_MAX).check("tag", out.len())?;
+        self.0.finalize(out);
+        Ok(())
+    }
 }
 
 /// Registry constructor. Optional parameter `custom` (0..=65536 bytes).
 pub fn new(params: &Params) -> Result<Box<dyn Mac>> {
-    let custom = params.get_bytes("custom").unwrap_or(&[]);
+    let custom = params.opt_bytes("custom")?.unwrap_or(&[]);
     nextssl_core::check_len("custom", custom.len(), 0, MAX_CUSTOM)?;
     Ok(Box::new(Impl {
         custom: custom.to_vec(),

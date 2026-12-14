@@ -5,7 +5,7 @@
 
 use cshake::digest::{ExtendableOutput, Update, XofReader};
 use cshake::CShake256;
-use nextssl_core::{Len, Params, Result, Xof};
+use nextssl_core::{Len, Params, Result, Stream, Xof};
 
 const MAX_CUSTOM: usize = 65536;
 
@@ -21,11 +21,34 @@ impl Xof for Impl {
         hasher.finalize_xof().read(out);
         Ok(())
     }
+
+    fn start(&self) -> Result<Box<dyn Stream>> {
+        Ok(Box::new(St(CShake256::new_with_function_name(
+            b"",
+            &self.custom,
+        ))))
+    }
+}
+
+/// Incremental state: the upstream's own `update` / `finalize_xof`.
+struct St(CShake256);
+
+impl Stream for St {
+    fn update(&mut self, data: &[u8]) -> Result<()> {
+        Update::update(&mut self.0, data);
+        Ok(())
+    }
+
+    fn finish(self: Box<Self>, out: &mut [u8]) -> Result<()> {
+        Len::range(1, usize::MAX).check("out", out.len())?;
+        self.0.finalize_xof().read(out);
+        Ok(())
+    }
 }
 
 /// Registry constructor. Optional parameter `custom` (0..=65536 bytes).
 pub fn new(params: &Params) -> Result<Box<dyn Xof>> {
-    let custom = params.get_bytes("custom").unwrap_or(&[]);
+    let custom = params.opt_bytes("custom")?.unwrap_or(&[]);
     nextssl_core::check_len("custom", custom.len(), 0, MAX_CUSTOM)?;
     Ok(Box::new(Impl {
         custom: custom.to_vec(),

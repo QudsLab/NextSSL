@@ -98,7 +98,7 @@ impl Kdf for Impl {
 
 /// Registry constructor. Param `kek` (enum, default `3des`).
 pub fn new(params: &Params) -> Result<Box<dyn Kdf>> {
-    let want = params.get_str("kek").unwrap_or("3des");
+    let want = params.opt_str("kek")?.unwrap_or("3des");
     let (_, spec, dlen) = TABLE
         .iter()
         .find(|(n, _, _)| *n == want)

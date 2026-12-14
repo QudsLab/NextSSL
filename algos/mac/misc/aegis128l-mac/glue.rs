@@ -46,12 +46,12 @@ impl Mac for Impl {
 
 /// Registry constructor. Optional parameters `tag_len` (16 | 32, default 16) and `nonce` (16 bytes).
 pub fn new(params: &Params) -> Result<Box<dyn Mac>> {
-    let n = params.get_u64("tag_len").unwrap_or(16);
+    let n = params.opt_u64("tag_len")?.unwrap_or(16);
     if n != 16 && n != 32 {
         return Err(Error::ParamOutOfRange("tag_len"));
     }
     let mut nonce = Zeroizing::new([0u8; NONCE_LEN]);
-    if let Some(b) = params.get_bytes("nonce") {
+    if let Some(b) = params.opt_bytes("nonce")? {
         Len::fixed(NONCE_LEN).check("nonce", b.len())?;
         nonce.copy_from_slice(b);
     }

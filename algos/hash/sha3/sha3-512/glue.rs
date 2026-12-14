@@ -1,6 +1,6 @@
 //! Adapter: sha3 `Sha3_512` -> nextssl `Hash` (fixed 64-byte output, no parameters).
 
-use nextssl_core::{Error, Hash, Params, Result};
+use nextssl_core::{Error, Hash, Params, Result, Stream};
 use sha3::{Digest, Sha3_512};
 
 const OUT_LEN: usize = 64;
@@ -20,6 +20,31 @@ impl Hash for Impl {
             });
         }
         out.copy_from_slice(Sha3_512::digest(data).as_slice());
+        Ok(())
+    }
+
+    fn start(&self) -> Result<Box<dyn Stream>> {
+        Ok(Box::new(St(<Sha3_512 as Digest>::new())))
+    }
+}
+
+/// Incremental state: the upstream's own `update` / `finalize`.
+struct St(Sha3_512);
+
+impl Stream for St {
+    fn update(&mut self, data: &[u8]) -> Result<()> {
+        Digest::update(&mut self.0, data);
+        Ok(())
+    }
+
+    fn finish(self: Box<Self>, out: &mut [u8]) -> Result<()> {
+        if out.len() != OUT_LEN {
+            return Err(Error::BadOutputLen {
+                expected: OUT_LEN,
+                got: out.len(),
+            });
+        }
+        out.copy_from_slice(Digest::finalize(self.0).as_slice());
         Ok(())
     }
 }

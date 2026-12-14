@@ -84,11 +84,13 @@ fn signing_key(bytes: &[u8], what: &'static str) -> Result<SigningKey> {
 
 fn pack(key: &SigningKey) -> Result<(PublicKey, PrivateKey)> {
     let point = key.verifying_key().to_sec1_point(false);
-    let sk = key.to_bytes();
-    Ok((
-        PublicKey::from_bytes(point.as_bytes(), Len::fixed(PK))?,
-        PrivateKey::from_bytes(sk.as_slice(), Len::fixed(SK))?,
-    ))
+    let mut sk = key.to_bytes();
+    let out = (
+        PublicKey::from_bytes(point.as_bytes(), Len::fixed(PK)),
+        PrivateKey::from_bytes(sk.as_slice(), Len::fixed(SK)),
+    );
+    zeroize::Zeroize::zeroize(sk.as_mut_slice());
+    Ok((out.0?, out.1?))
 }
 
 impl Sign for Ecdsa {
@@ -170,7 +172,7 @@ impl Sign for Ecdsa {
 
 /// Registry constructor. Parameter `deterministic` (0 = hedged RFC 6979, default; 1 = RFC 6979).
 pub fn new(params: &Params) -> Result<Box<dyn Sign>> {
-    let deterministic = match params.get_u32("deterministic") {
+    let deterministic = match params.opt_u32("deterministic")? {
         None | Some(0) => false,
         Some(1) => true,
         Some(_) => return Err(Error::ParamOutOfRange("deterministic")),

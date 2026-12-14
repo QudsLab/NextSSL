@@ -33,6 +33,8 @@ mod ffi {
         pub fn rng_set(f: Option<FillFn>, ctx: *mut c_void);
         #[link_name = "nextssl__rlce_kem_192a_r1__rng_failed"]
         pub fn rng_failed() -> c_int;
+        #[link_name = "nextssl__rlce_kem_192a_r1__GF_init_logexp_table"]
+        pub fn gf_init_logexp_table(m: c_int) -> c_int;
     }
 
     /// Trampoline called by the C `randombytes`; fills `out[..n]` from the active EntropySource.
@@ -105,6 +107,7 @@ impl Kem for K {
     }
 
     fn keygen(&self, rng: &mut dyn EntropySource) -> Result<(PublicKey, PrivateKey)> {
+        gf_tables()?;
         let mut pk = vec![0u8; PK];
         let mut sk = Zeroizing::new(vec![0u8; SK]);
         // SAFETY: pk/sk are valid for PK/SK bytes, the exact sizes of the upstream API.
@@ -134,6 +137,7 @@ impl Kem for K {
         pk: &PublicKey,
         rng: &mut dyn EntropySource,
     ) -> Result<(Ciphertext, SharedSecret)> {
+        gf_tables()?;
         if pk.len() != PK {
             return Err(len_err("pk", pk.len(), PK, PK));
         }
@@ -156,6 +160,7 @@ impl Kem for K {
     }
 
     fn decaps(&self, sk: &PrivateKey, ct: &Ciphertext) -> Result<SharedSecret> {
+        gf_tables()?;
         if sk.len() != SK {
             return Err(len_err("sk", sk.len(), SK, SK));
         }
@@ -176,6 +181,26 @@ impl Kem for K {
             return Err(Error::Backend("decapsulation failed"));
         }
         SharedSecret::from_bytes(&ss, Len::fixed(SS))
+    }
+}
+
+/// The upstream builds its GF(2^m) log/exp tables lazily, inside some operations only: a decapsulation in a
+/// process that has not run keygen or encaps read a NULL table (AddressSanitizer: access violation in
+/// GF_mulAinv, decrypting the published KAT), and two threads doing their first call at once would race on the
+/// global tables. They are built here once, under a `Once`, before any call into the C code (RLCE uses
+/// GF(2^10) and GF(2^11)).
+#[allow(unsafe_code)]
+fn gf_tables() -> Result<()> {
+    static ONCE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    // SAFETY: GF_init_logexp_table only allocates and fills the static tables for `m`; the OnceLock makes this the
+    // only call that can run before the tables exist, so no other thread reads them meanwhile.
+    let ok = *ONCE.get_or_init(|| unsafe {
+        ffi::gf_init_logexp_table(10) == 0 && ffi::gf_init_logexp_table(11) == 0
+    });
+    if ok {
+        Ok(())
+    } else {
+        Err(Error::Backend("GF table allocation failed"))
     }
 }
 

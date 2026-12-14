@@ -227,6 +227,7 @@ pub fn kdf_with(
     check_input(salt)?;
     check_input(info)?;
     let k = new_kdf_in(reg(), Policy::Any, alg, params)?;
+    nextssl_core::check_len("out", out_len, 0, MAX_INPUT_LEN)?;
     let mut out = Zeroizing::new(vec![0u8; out_len]);
     k.derive(ikm, salt, info, &mut out)?;
     Ok(out)
@@ -297,6 +298,7 @@ pub fn password_derive_with(
 ) -> Result<Zeroizing<Vec<u8>>> {
     check_input(password)?;
     let h = new_pwhash_in(reg(), Policy::Any, alg, params)?;
+    nextssl_core::check_len("out", out_len, 0, MAX_INPUT_LEN)?;
     let mut out = Zeroizing::new(vec![0u8; out_len]);
     h.derive(password, salt, &mut out)?;
     Ok(out)

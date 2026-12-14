@@ -688,3 +688,156 @@ fn threshold_split_and_combine_through_packed_lists() {
     });
     assert_ne!(rc, NEXTSSL_OK);
 }
+
+/// Streams through the C ABI: the result equals the one-shot call, a too-small buffer at final
+/// keeps the stream open, verify is constant-time and ends the stream, handles are single-use.
+/// sha256 / hmac-sha256 are pure Rust, so this also runs under Miri.
+#[test]
+fn streams_match_one_shot_and_keep_handle_rules() {
+    let data: Vec<u8> = (0..300u32).map(|i| (i * 7 + 3) as u8).collect();
+    let a = cs("sha256");
+    let mut h = 0u64;
+    // SAFETY: all pointers refer to live locals with matching lengths.
+    unsafe {
+        assert_eq!(nextssl_hash_start(a.as_ptr(), null(), &mut h), NEXTSSL_OK);
+        for part in [
+            &data[..0],
+            &data[..1],
+            &data[1..64],
+            &data[64..65],
+            &data[65..],
+        ] {
+            let d = inp(part);
+            assert_eq!(nextssl_ctx_update(h, &d), NEXTSSL_OK);
+        }
+        // too small: nothing consumed, needed size reported
+        let mut small = [0u8; 8];
+        let mut o = outp(&mut small);
+        assert_eq!(nextssl_ctx_final(h, 0, &mut o), NEXTSSL_ERR_BAD_OUTPUT_LEN);
+        assert_eq!(o.len, 32);
+        // wrong fixed length: stream still open
+        let mut big = [0u8; 64];
+        let mut o = outp(&mut big);
+        assert_ne!(nextssl_ctx_final(h, 31, &mut o), NEXTSSL_OK);
+        let mut o = outp(&mut big);
+        assert_eq!(nextssl_ctx_final(h, 0, &mut o), NEXTSSL_OK);
+        assert_eq!(&big[..o.len], &hash(false, "sha256", &data).1[..]);
+        // the handle is gone after final
+        let d = inp(b"x");
+        assert_eq!(nextssl_ctx_update(h, &d), NEXTSSL_ERR_BAD_HANDLE);
+        assert_eq!(nextssl_ctx_free(h), NEXTSSL_ERR_BAD_HANDLE);
+        // a stream handle is not a DRBG handle and the other way round
+        assert_eq!(nextssl_hash_start(a.as_ptr(), null(), &mut h), NEXTSSL_OK);
+        assert_eq!(nextssl_drbg_free(h), NEXTSSL_ERR_BAD_HANDLE);
+        assert_eq!(nextssl_ctx_free(h), NEXTSSL_OK);
+        assert_eq!(nextssl_ctx_free(h), NEXTSSL_ERR_BAD_HANDLE);
+        // null handle pointer
+        assert_eq!(
+            nextssl_hash_start(a.as_ptr(), null(), null_mut()),
+            NEXTSSL_ERR_NULL_POINTER
+        );
+
+        // MAC: final gives the one-shot tag, verify checks it
+        let m = cs("hmac-sha256");
+        let key = [0x0bu8; 32];
+        let k = inp(&key);
+        let d = inp(&data);
+        let mut one = [0u8; 32];
+        let mut o = outp(&mut one);
+        assert_eq!(
+            nextssl_mac(m.as_ptr(), null(), &k, &d, 0, &mut o),
+            NEXTSSL_OK
+        );
+        assert_eq!(
+            nextssl_mac_start(m.as_ptr(), null(), &k, 0, &mut h),
+            NEXTSSL_OK
+        );
+        assert_eq!(nextssl_ctx_update(h, &d), NEXTSSL_OK);
+        let mut tag = [0u8; 32];
+        let mut o = outp(&mut tag);
+        assert_eq!(nextssl_ctx_final(h, 0, &mut o), NEXTSSL_OK);
+        assert_eq!(tag, one);
+        for (good, want) in [
+            (true, NEXTSSL_OK),
+            (false, NEXTSSL_ERR_AUTHENTICATION_FAILED),
+        ] {
+            assert_eq!(
+                nextssl_mac_start(m.as_ptr(), null(), &k, 0, &mut h),
+                NEXTSSL_OK
+            );
+            assert_eq!(nextssl_ctx_update(h, &d), NEXTSSL_OK);
+            let mut t = one;
+            if !good {
+                t[0] ^= 1;
+            }
+            // wrong tag length: refused, stream stays open
+            let short = inp(&t[..16]);
+            assert_ne!(nextssl_ctx_verify(h, &short), NEXTSSL_OK);
+            let ti = inp(&t);
+            assert_eq!(nextssl_ctx_verify(h, &ti), want);
+            assert_eq!(nextssl_ctx_free(h), NEXTSSL_ERR_BAD_HANDLE);
+        }
+        // verify on a hash stream is refused and keeps the stream
+        assert_eq!(nextssl_hash_start(a.as_ptr(), null(), &mut h), NEXTSSL_OK);
+        let ti = inp(&one);
+        assert_ne!(nextssl_ctx_verify(h, &ti), NEXTSSL_OK);
+        assert_eq!(nextssl_ctx_free(h), NEXTSSL_OK);
+        // undeclared tag length at start
+        assert_ne!(
+            nextssl_mac_start(m.as_ptr(), null(), &k, 7, &mut h),
+            NEXTSSL_OK
+        );
+        assert_eq!(h, 0);
+    }
+}
+
+/// Key containers through the C ABI: export -> import round trip, safe policy, argument errors.
+/// Not under Miri: ML-KEM key generation is too slow there; the pointer rules are covered above.
+#[cfg(not(miri))]
+#[test]
+fn key_containers_round_trip() {
+    let a = cs("ml-kem-768");
+    let mut pk = vec![0u8; 1184];
+    let mut sk = vec![0u8; 2400];
+    let (mut po, mut so) = (outp(&mut pk), outp(&mut sk));
+    // SAFETY: all pointers refer to live locals with matching lengths.
+    unsafe {
+        assert_eq!(
+            nextssl_kem_keygen(a.as_ptr(), null(), &mut po, &mut so),
+            NEXTSSL_OK
+        );
+        for (which, raw) in [(0u32, &pk), (1u32, &sk)] {
+            for format in [0u32, 1] {
+                let r = inp(raw);
+                let (rc, doc) = grow(|o| nextssl_key_export(a.as_ptr(), which, &r, format, o));
+                assert_eq!(rc, NEXTSSL_OK);
+                let d = inp(&doc);
+                let mut id = vec![0u8; 64];
+                let mut key = vec![0u8; 4096];
+                let (mut io, mut ko) = (outp(&mut id), outp(&mut key));
+                assert_eq!(nextssl_key_import(&d, which, &mut io, &mut ko), NEXTSSL_OK);
+                assert_eq!(&id[..io.len], b"ml-kem-768");
+                assert_eq!(&key[..ko.len], &raw[..]);
+                // public where private is expected and the other way round
+                let (mut io, mut ko) = (outp(&mut id), outp(&mut key));
+                assert_ne!(
+                    nextssl_key_import(&d, 1 - which, &mut io, &mut ko),
+                    NEXTSSL_OK
+                );
+            }
+        }
+        let r = inp(&pk);
+        let mut buf = [0u8; 8];
+        let mut o = outp(&mut buf);
+        assert_eq!(
+            nextssl_key_export(a.as_ptr(), 2, &r, 0, &mut o),
+            NEXTSSL_ERR_INVALID_INPUT
+        );
+        assert_eq!(
+            nextssl_key_export(a.as_ptr(), 0, &r, 2, &mut o),
+            NEXTSSL_ERR_INVALID_INPUT
+        );
+        let h = cs("sha256");
+        assert_ne!(nextssl_key_export(h.as_ptr(), 0, &r, 0, &mut o), NEXTSSL_OK);
+    }
+}

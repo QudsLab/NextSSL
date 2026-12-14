@@ -19,12 +19,17 @@ const Map<String, List<String>> abiSignatures = {
   'blockmode_decrypt': ['S', 'S', 'I', 'I', 'I', 'O'],
   'blockmode_encrypt': ['S', 'S', 'I', 'I', 'I', 'O'],
   'checksum': ['S', 'S', 'I', 'O'],
+  'ctx_final': ['U64', 'Z', 'O'],
+  'ctx_free': ['U64'],
+  'ctx_update': ['U64', 'I'],
+  'ctx_verify': ['U64', 'I'],
   'decode_with': ['S', 'S', 'I', 'O'],
   'drbg_free': ['U64'],
   'drbg_generate': ['U64', 'I', 'Z', 'O'],
   'drbg_new': ['S', 'S', 'I', 'I', 'I', 'P64'],
   'drbg_reseed': ['U64', 'I', 'I'],
   'encode_with': ['S', 'S', 'I', 'O'],
+  'hash_start': ['S', 'S', 'P64'],
   'hash_with': ['S', 'S', 'I', 'O'],
   'kdf': ['S', 'S', 'I', 'I', 'I', 'Z', 'O'],
   'kem_decaps': ['S', 'S', 'I', 'I', 'O'],
@@ -32,7 +37,10 @@ const Map<String, List<String>> abiSignatures = {
   'kem_keygen': ['S', 'S', 'O', 'O'],
   'kex_agree': ['S', 'S', 'I', 'I', 'O'],
   'kex_keygen': ['S', 'S', 'O', 'O'],
+  'key_export': ['S', 'U32', 'I', 'U32', 'O'],
+  'key_import': ['I', 'U32', 'O', 'O'],
   'mac': ['S', 'S', 'I', 'I', 'Z', 'O'],
+  'mac_start': ['S', 'S', 'I', 'Z', 'P64'],
   'mac_verify': ['S', 'S', 'I', 'I', 'I'],
   'mode_decrypt': ['S', 'S', 'S', 'S', 'I', 'I', 'I', 'O'],
   'mode_encrypt': ['S', 'S', 'S', 'S', 'I', 'I', 'I', 'O'],
@@ -58,6 +66,7 @@ const Map<String, List<String>> abiSignatures = {
   'root_encode_with': ['S', 'S', 'I', 'O'],
   'root_h2c_encode': ['S', 'S', 'I', 'I', 'O'],
   'root_h2c_hash': ['S', 'S', 'I', 'I', 'O'],
+  'root_hash_start': ['S', 'S', 'P64'],
   'root_hash_with': ['S', 'S', 'I', 'O'],
   'root_he_decrypt': ['S', 'S', 'I', 'I', 'O'],
   'root_he_encrypt': ['S', 'S', 'I', 'I', 'O'],
@@ -69,7 +78,10 @@ const Map<String, List<String>> abiSignatures = {
   'root_kem_keygen': ['S', 'S', 'O', 'O'],
   'root_kex_agree': ['S', 'S', 'I', 'I', 'O'],
   'root_kex_keygen': ['S', 'S', 'O', 'O'],
+  'root_key_export': ['S', 'U32', 'I', 'U32', 'O'],
+  'root_key_import': ['I', 'U32', 'O', 'O'],
   'root_mac': ['S', 'S', 'I', 'I', 'Z', 'O'],
+  'root_mac_start': ['S', 'S', 'I', 'Z', 'P64'],
   'root_mac_verify': ['S', 'S', 'I', 'I', 'I'],
   'root_mode_decrypt': ['S', 'S', 'S', 'S', 'I', 'I', 'I', 'O'],
   'root_mode_encrypt': ['S', 'S', 'S', 'S', 'I', 'I', 'I', 'O'],
@@ -107,6 +119,7 @@ const Map<String, List<String>> abiSignatures = {
   'root_vdf_verify': ['S', 'S', 'I', 'U64', 'I', 'I'],
   'root_verify_detached': ['S', 'S', 'I', 'I', 'I', 'I'],
   'root_xof': ['S', 'S', 'I', 'Z', 'O'],
+  'root_xof_start': ['S', 'S', 'P64'],
   'root_zk_prove': ['S', 'S', 'I', 'I', 'I', 'O'],
   'root_zk_setup': ['S', 'S', 'I', 'O'],
   'root_zk_verify': ['S', 'S', 'I', 'I', 'I'],
@@ -115,6 +128,7 @@ const Map<String, List<String>> abiSignatures = {
   'stream_apply': ['S', 'S', 'I', 'I', 'I', 'O'],
   'verify_detached': ['S', 'S', 'I', 'I', 'I', 'I'],
   'xof': ['S', 'S', 'I', 'Z', 'O'],
+  'xof_start': ['S', 'S', 'P64'],
 };
 
 /// Machine class of each argument code.
@@ -126,6 +140,10 @@ int abiInvoke(DynamicLibrary lib, String symbol, String shape, List<int> a) {
       return lib.lookupFunction<Int32 Function(), int Function()>(symbol)();
     case 'L':
       return lib.lookupFunction<Int32 Function(Uint64), int Function(int)>(symbol)(a[0]);
+    case 'LLP':
+      return lib.lookupFunction<Int32 Function(Uint64, Uint64, Pointer<Void>), int Function(int, int, Pointer<Void>)>(symbol)(a[0], a[1], Pointer<Void>.fromAddress(a[2]));
+    case 'LP':
+      return lib.lookupFunction<Int32 Function(Uint64, Pointer<Void>), int Function(int, Pointer<Void>)>(symbol)(a[0], Pointer<Void>.fromAddress(a[1]));
     case 'LPLP':
       return lib.lookupFunction<Int32 Function(Uint64, Pointer<Void>, Uint64, Pointer<Void>), int Function(int, Pointer<Void>, int, Pointer<Void>)>(symbol)(a[0], Pointer<Void>.fromAddress(a[1]), a[2], Pointer<Void>.fromAddress(a[3]));
     case 'LPP':
@@ -168,6 +186,10 @@ int abiInvoke(DynamicLibrary lib, String symbol, String shape, List<int> a) {
       return lib.lookupFunction<Int32 Function(Pointer<Void>, Pointer<Void>, Uint32, Uint16, Uint16, Uint16, Pointer<Void>, Pointer<Void>, Pointer<Void>), int Function(Pointer<Void>, Pointer<Void>, int, int, int, int, Pointer<Void>, Pointer<Void>, Pointer<Void>)>(symbol)(Pointer<Void>.fromAddress(a[0]), Pointer<Void>.fromAddress(a[1]), a[2], a[3], a[4], a[5], Pointer<Void>.fromAddress(a[6]), Pointer<Void>.fromAddress(a[7]), Pointer<Void>.fromAddress(a[8]));
     case 'PPWPPPP':
       return lib.lookupFunction<Int32 Function(Pointer<Void>, Pointer<Void>, Uint32, Pointer<Void>, Pointer<Void>, Pointer<Void>, Pointer<Void>), int Function(Pointer<Void>, Pointer<Void>, int, Pointer<Void>, Pointer<Void>, Pointer<Void>, Pointer<Void>)>(symbol)(Pointer<Void>.fromAddress(a[0]), Pointer<Void>.fromAddress(a[1]), a[2], Pointer<Void>.fromAddress(a[3]), Pointer<Void>.fromAddress(a[4]), Pointer<Void>.fromAddress(a[5]), Pointer<Void>.fromAddress(a[6]));
+    case 'PWPP':
+      return lib.lookupFunction<Int32 Function(Pointer<Void>, Uint32, Pointer<Void>, Pointer<Void>), int Function(Pointer<Void>, int, Pointer<Void>, Pointer<Void>)>(symbol)(Pointer<Void>.fromAddress(a[0]), a[1], Pointer<Void>.fromAddress(a[2]), Pointer<Void>.fromAddress(a[3]));
+    case 'PWPWP':
+      return lib.lookupFunction<Int32 Function(Pointer<Void>, Uint32, Pointer<Void>, Uint32, Pointer<Void>), int Function(Pointer<Void>, int, Pointer<Void>, int, Pointer<Void>)>(symbol)(Pointer<Void>.fromAddress(a[0]), a[1], Pointer<Void>.fromAddress(a[2]), a[3], Pointer<Void>.fromAddress(a[4]));
     default:
       throw StateError('nextssl: no call table for $shape');
   }
