@@ -1,0 +1,86 @@
+"""NextSSL (CommonSSL core ids) vs `openssl speed` on this machine.
+
+  python tools/bench/run.py [--out DIR] [--skip-build]
+
+Builds tools/bench in release (target dir under D:/Dev/nextssl-cache/bench-target), runs it,
+runs the matching `openssl speed` commands, and writes DIR/bench.md and DIR/bench.json.
+Bulk numbers are MB/s over 16384-byte one-shot calls; public-key numbers are operations/s.
+"""
+import json, os, re, subprocess, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BULK = {  # our id -> openssl speed args
+    'sha384': ['-evp', 'sha384'], 'sha512': ['-evp', 'sha512'], 'sha3-384': ['-evp', 'sha3-384'],
+    'sha3-512': ['-evp', 'sha3-512'], 'blake2b-512': ['-evp', 'blake2b512'],
+    'shake256': ['-evp', 'shake256'],
+    'hmac-sha256': ['-hmac', 'sha256'], 'hmac-sha512': ['-hmac', 'sha512'],
+    'hmac-sha3-256': ['-hmac', 'sha3-256'], 'hmac-sha3-384': ['-hmac', 'sha3-384'],
+    'hmac-sha3-512': ['-hmac', 'sha3-512'],
+    'aes-256-cbc': ['-evp', 'aes-256-cbc'], 'aes-256-ctr': ['-evp', 'aes-256-ctr'],
+    'aes-256-cfb': ['-evp', 'aes-256-cfb'], 'aes-256-cfb8': ['-evp', 'aes-256-cfb8'],
+    'aes-256-ofb': ['-evp', 'aes-256-ofb'], 'aes-256-xts': ['-evp', 'aes-256-xts'],
+    'chacha20': ['-evp', 'chacha20'],
+    'aes-256-gcm': ['-evp', 'aes-256-gcm'], 'aes-256-ccm': ['-evp', 'aes-256-ccm'],
+    'aes-256-gcm-siv': ['-evp', 'aes-256-gcm-siv'], 'chacha20-poly1305': ['-evp', 'chacha20-poly1305'],
+}
+PK = {'ml-kem-768': 'ML-KEM-768', 'ml-kem-1024': 'ML-KEM-1024', 'ml-dsa-65': 'ML-DSA-65',
+      'ml-dsa-87': 'ML-DSA-87'}
+for v in ('sha2', 'shake'):
+    for n in ('192s', '192f', '256s', '256f'):
+        PK[f'slh-dsa-{v}-{n}'] = f'SLH-DSA-{v.upper()}-{n}'
+
+
+def ossl(args):
+    r = subprocess.run(['openssl', 'speed', '-seconds', '1'] + args, capture_output=True, text=True)
+    return r.stdout
+
+
+def main():
+    out = Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else Path('D:/Dev/nextssl-cache/bench')
+    out.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, CARGO_TARGET_DIR='D:/Dev/nextssl-cache/bench-target')
+    if '--skip-build' not in sys.argv:
+        subprocess.run([sys.executable, str(ROOT / 'tools/bench/gen.py')], check=True)
+        subprocess.run(['cargo', 'build', '--release', '--offline', '--manifest-path',
+                        str(ROOT / 'tools/bench/Cargo.toml')], check=True, env=env)
+    exe = Path(env['CARGO_TARGET_DIR']) / 'release' / ('nextssl-bench.exe' if os.name == 'nt' else 'nextssl-bench')
+    ours = {}
+    for line in subprocess.run([str(exe)], capture_output=True, text=True, check=True).stdout.splitlines():
+        d = json.loads(line)
+        ours[(d['id'], d['op'])] = d['value']
+    theirs = {}
+    for i, a in BULK.items():
+        m = re.search(r'^\S+\s+([0-9.]+)k\s*$', ossl(['-bytes', '16384'] + a), re.M)
+        if m:
+            theirs[(i, 'bulk')] = float(m.group(1)) * 1000 / 1e6
+    for i, n in PK.items():
+        txt = ossl([n])
+        m = re.search(r'^\s*' + re.escape(n) + r'\s+\S+s\s+\S+s\s+\S+s\s+([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)', txt, re.M)
+        if m:
+            ops = ('keygen', 'encaps', 'decaps') if 'KEM' in n else ('keygen', 'sign', 'verify')
+            for op, v in zip(ops, m.groups()):
+                theirs[(i, op)] = float(v)
+    rows = []
+    for (i, op), v in sorted(ours.items()):
+        t = theirs.get((i, op))
+        rows.append({'id': i, 'op': op, 'nextssl': v, 'openssl': t,
+                     'ratio': round(v / t, 2) if t else None,
+                     'unit': 'MB/s' if op == 'bulk' else 'ops/s'})
+    (out / 'bench.json').write_text(json.dumps(rows, indent=1), encoding='utf-8')
+    ver = subprocess.run(['openssl', 'version'], capture_output=True, text=True).stdout.strip()
+    md = [f'# NextSSL vs {ver} (this machine)', '',
+          '| id | op | NextSSL | OpenSSL | NextSSL / OpenSSL |', '|---|---|---:|---:|---:|']
+    for r in rows:
+        md.append(f"| {r['id']} | {r['op']} | {r['nextssl']:.1f} {r['unit']} | "
+                  + (f"{r['openssl']:.1f}" if r['openssl'] else '—') + ' | '
+                  + (f"{r['ratio']:.2f}x" if r['ratio'] else 'no OpenSSL equivalent') + ' |')
+    (out / 'bench.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
+    faster = sum(1 for r in rows if r['ratio'] and r['ratio'] >= 1)
+    compared = sum(1 for r in rows if r['ratio'])
+    print(f'{len(rows)} measurements, {compared} with an OpenSSL equivalent, NextSSL faster in {faster}')
+    print((out / 'bench.md').read_text(encoding='utf-8'))
+
+
+if __name__ == '__main__':
+    main()

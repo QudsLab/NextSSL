@@ -1,6 +1,6 @@
 [package]
 name = "nextssl-compose"
-description = "NextSSL composition engine: constructors (hmac, hkdf, pbkdf2, cmac, cbc, drbgs, hashcash) over any registered digest or cipher"
+description = "NextSSL composition engine: constructors (hmac, hkdf, pbkdf2, cmac, block modes, drbgs, hashcash) over any registered digest or cipher"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -24,6 +24,10 @@ cmac = { version = "=0.8.0", default-features = false, features = ["zeroize"] }
 cbc = { version = "=0.2.1", default-features = false, features = ["alloc", "block-padding", "zeroize"] }
 ecb = { version = "=0.2.1", default-features = false, features = ["alloc", "block-padding", "zeroize"] }
 cfb-mode = { version = "=0.9.1", default-features = false, features = ["zeroize"] }
+cfb8 = { version = "=0.9.1", default-features = false, features = ["zeroize"] }
+ofb = { version = "=0.7.1", default-features = false, features = ["zeroize"] }
+ctr = { version = "=0.10.1", default-features = false, features = ["zeroize"] }
+cts = { version = "=0.7.0", default-features = false }
 # BEGIN GENERATED DEPENDENCIES (cargo xtask gen)
 aes = { version = "=0.9.4", default-features = false, features = ["zeroize"] }
 aria = { version = "=0.2.0", default-features = false, features = ["zeroize"], optional = true }

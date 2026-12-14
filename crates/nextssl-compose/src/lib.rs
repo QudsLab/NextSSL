@@ -3,7 +3,7 @@
 //! One engine builds composite algorithms from a constructor plus slots, instead of importing
 //! each combination: `hmac(sha3-256)`, `pbkdf2(hmac(sm3))`, `hkdf(whirlpool)`,
 //! `hmac-drbg(sha512)`, `hash-drbg(sha256)`, `ctr-drbg(aes-256)`, `cmac(aria-256)`,
-//! `cbc(camellia-128)`, `hashcash(sha256)`.
+//! `cbc(camellia-128)`, `ctr(aria-256)`, `ofb(sm4)`, `cts(camellia-256)`, `hashcash(sha256)`.
 //!
 //! - **Grammar:** strict (see [`grammar`]). Names must be canonical or a registered alias; every
 //!   id must resolve; a name in the wrong slot kind is an explicit error. No fallback.
@@ -149,6 +149,10 @@ enum Plan {
     Cbc(&'static Part),
     Ecb(&'static Part),
     Cfb(&'static Part),
+    Cfb8(&'static Part),
+    Ofb(&'static Part),
+    Ctr(&'static Part),
+    Cts(&'static Part),
     HmacDrbg(&'static Part),
     HashDrbg(&'static Part),
     CtrDrbg(&'static Part),
@@ -192,6 +196,10 @@ fn plan(node: &Node) -> Result<Plan> {
         "cbc" => Plan::Cbc(parts::cipher(leaf_arg(args)?)?),
         "ecb" => Plan::Ecb(parts::cipher(leaf_arg(args)?)?),
         "cfb" => Plan::Cfb(parts::cipher(leaf_arg(args)?)?),
+        "cfb8" => Plan::Cfb8(parts::cipher(leaf_arg(args)?)?),
+        "ofb" => Plan::Ofb(parts::cipher(leaf_arg(args)?)?),
+        "ctr" => Plan::Ctr(parts::cipher(leaf_arg(args)?)?),
+        "cts" => Plan::Cts(parts::cipher(leaf_arg(args)?)?),
         "ctr-drbg" => Plan::CtrDrbg(parts::cipher(leaf_arg(args)?)?),
         "hashcash" => Plan::Hashcash(parts::oneshot(leaf_arg(args)?)?),
         "pbkdf2" => match args.as_slice() {
@@ -219,6 +227,10 @@ impl Plan {
             Plan::Cbc(p) => format!("cbc({})", p.name),
             Plan::Ecb(p) => format!("ecb({})", p.name),
             Plan::Cfb(p) => format!("cfb({})", p.name),
+            Plan::Cfb8(p) => format!("cfb8({})", p.name),
+            Plan::Ofb(p) => format!("ofb({})", p.name),
+            Plan::Ctr(p) => format!("ctr({})", p.name),
+            Plan::Cts(p) => format!("cts({})", p.name),
             Plan::HmacDrbg(p) => format!("hmac-drbg({})", p.name),
             Plan::HashDrbg(p) => format!("hash-drbg({})", p.name),
             Plan::CtrDrbg(p) => format!("ctr-drbg({})", p.name),
@@ -236,7 +248,11 @@ impl Plan {
             | Plan::Hkdf(p)
             | Plan::Pbkdf2(p)
             | Plan::Cbc(p)
-            | Plan::Cfb(p) => (Tier::Standard, p.tier),
+            | Plan::Cfb(p)
+            | Plan::Cfb8(p)
+            | Plan::Ofb(p)
+            | Plan::Ctr(p)
+            | Plan::Cts(p) => (Tier::Standard, p.tier),
             Plan::Ecb(p) => (Tier::Legacy, p.tier),
             Plan::HmacDrbg(p) | Plan::HashDrbg(p) | Plan::CtrDrbg(p) => (Tier::Unverified, p.tier),
             Plan::Hashcash(o) => (Tier::Unverified, o.tier),
@@ -272,6 +288,26 @@ impl Plan {
             )?)),
             Plan::Cfb(p) => Built::BlockMode(Box::new(modes::CipherMode::new(
                 modes::Which::Cfb,
+                p.name,
+                params,
+            )?)),
+            Plan::Cfb8(p) => Built::BlockMode(Box::new(modes::CipherMode::new(
+                modes::Which::Cfb8,
+                p.name,
+                params,
+            )?)),
+            Plan::Ofb(p) => Built::BlockMode(Box::new(modes::CipherMode::new(
+                modes::Which::Ofb,
+                p.name,
+                params,
+            )?)),
+            Plan::Ctr(p) => Built::BlockMode(Box::new(modes::CipherMode::new(
+                modes::Which::Ctr,
+                p.name,
+                params,
+            )?)),
+            Plan::Cts(p) => Built::BlockMode(Box::new(modes::CipherMode::new(
+                modes::Which::Cts,
                 p.name,
                 params,
             )?)),
@@ -314,7 +350,7 @@ pub fn compose(spec: &str, policy: Policy) -> Result<Composed> {
 }
 
 /// Builds a composition. `params` are validated against the constructor's schema
-/// (`pbkdf2`: `iterations`, `out_len`; `cbc`/`ecb`: `padding`; `ctr-drbg`: `df`).
+/// (`pbkdf2`: `iterations`, `out_len`; `cbc`/`ecb`: `padding`; `cts`: `variant`; `ctr-drbg`: `df`).
 /// `Policy::Safe` refuses an effective tier below `standard` with `TierNotAllowed`.
 pub fn compose_with(spec: &str, params: &Params, policy: Policy) -> Result<Composed> {
     let plan = plan(&parse(spec)?)?;

@@ -847,6 +847,18 @@ fn key_containers_round_trip() {
 #[cfg(not(miri))]
 #[test]
 fn stateful_signature_is_sealed_until_released() {
+    // hbs-lms keeps its private key on the stack: more than the 2 MiB of a test thread
+    // (stack overflow on linux-arm64, SEGV under ASan). Same 64 MiB as the KAT workers.
+    std::thread::Builder::new()
+        .stack_size(64 << 20)
+        .spawn(sealed_body)
+        .expect("spawn")
+        .join()
+        .expect("sealed stateful signature test");
+}
+
+#[cfg(not(miri))]
+fn sealed_body() {
     // small trees, quick key generation; whichever this build has
     let Some(id) = ["lms-sha256-h5-w8", "xmss-sha2-10-256"]
         .into_iter()

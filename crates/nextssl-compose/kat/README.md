@@ -15,3 +15,8 @@ prediction-resistance sets, reseed vectors.
 Other vectors are inline in `tests/engine.rs`: RFC 4231 case 1, RFC 5869 case 1, RFC 7914 PBKDF2-HMAC-SHA-256,
 RFC 4493 AES-CMAC (empty message), NIST SP 800-38A F.2.1 AES-128-CBC and the hashcash.org stamp
 `1:20:060408:adam@cypherspace.org::1QTjaYd7niiQA/sc:ePa`.
+
+`openssl-modes.json` (245 vectors) comes from OpenSSL 3.5.6 (`openssl enc -e -<cipher> -nopad -nosalt -K .. -iv ..`,
+default + legacy provider) for every block mode OpenSSL has over the compose ciphers: CBC, ECB, CFB, CFB8, OFB,
+CTR, CBC-CTS (CS1). Keys, IVs and plaintexts are SHA-256 of fixed labels; CTR also uses the IVs 00..00ff..ff and
+ff..ff so the full-block counter carry is checked. Generator: `python tools/openssl_modes_gen.py crates/nextssl-compose/kat/openssl-modes.json`.

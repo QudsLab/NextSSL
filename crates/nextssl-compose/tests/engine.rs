@@ -124,6 +124,65 @@ fn cbc_sp800_38a_f21_first_block() {
     assert!(c.blockmode().unwrap().encrypt(&k, &iv, &pt[..15]).is_err());
 }
 
+/// Every block mode against OpenSSL 3.5.6 (`kat/openssl-modes.json`, 245 vectors): CBC, ECB,
+/// CFB, CFB8, OFB, CTR (including counter carry past the low 64 bits and past all-ones) and
+/// CBC-CTS (CS1) over AES, ARIA, Camellia, SM4, 3DES, DES and IDEA, both directions.
+#[test]
+fn block_modes_match_openssl() {
+    let doc = load("openssl-modes.json");
+    let mut n = 0;
+    for v in doc["vectors"].as_array().unwrap() {
+        let spec = v["spec"].as_str().unwrap();
+        if !spec.contains("(aes-") && !has_all() {
+            continue;
+        }
+        let c = compose(spec, Policy::Any).unwrap_or_else(|e| panic!("{spec}: {e:?}"));
+        let m = c.blockmode().unwrap();
+        let k = key(&unhex(v["key"].as_str().unwrap()));
+        let iv = unhex(v["iv"].as_str().unwrap_or(""));
+        let (pt, ct) = (
+            unhex(v["pt"].as_str().unwrap()),
+            unhex(v["ct"].as_str().unwrap()),
+        );
+        assert_eq!(m.encrypt(&k, &iv, &pt).unwrap(), ct, "{spec} encrypt");
+        assert_eq!(
+            &m.decrypt(&k, &iv, &ct).unwrap()[..],
+            &pt[..],
+            "{spec} decrypt"
+        );
+        n += 1;
+    }
+    assert!(
+        n >= if has_all() { 245 } else { 40 },
+        "only {n} vectors replayed"
+    );
+}
+
+#[test]
+fn cts_refuses_short_input_and_bad_variant() {
+    let c = compose("cts(aes-128)", Policy::Safe).unwrap();
+    let k = key(&[7; 16]);
+    assert!(c
+        .blockmode()
+        .unwrap()
+        .encrypt(&k, &[0; 16], &[1; 15])
+        .is_err());
+    assert!(c
+        .blockmode()
+        .unwrap()
+        .decrypt(&k, &[0; 16], &[1; 15])
+        .is_err());
+    let mut p = Params::new();
+    p.set("variant", s("cs9"));
+    assert!(compose_with("cts(aes-128)", &p, Policy::Safe).is_err());
+    let mut p = Params::new();
+    p.set("padding", s("pkcs7"));
+    assert!(
+        compose_with("ctr(aes-128)", &p, Policy::Safe).is_err(),
+        "ctr takes no params"
+    );
+}
+
 #[test]
 fn hashcash_published_stamp() {
     // sha1 is outside the default set, but the dynamic slot works through the registry.
@@ -387,7 +446,7 @@ fn every_selectable_part_builds() {
         let _ = compose(&spec, Policy::Any); // dynamic slot: only id-backed digests resolve
     }
     for p in CIPHERS.iter().filter(|p| p.compiled) {
-        for ctor in ["cmac", "cbc", "ecb", "cfb"] {
+        for ctor in ["cmac", "cbc", "ecb", "cfb", "cfb8", "ofb", "ctr", "cts"] {
             let spec = format!("{ctor}({})", p.name);
             assert!(compose(&spec, Policy::Any).is_ok(), "{spec}");
         }
