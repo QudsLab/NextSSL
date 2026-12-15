@@ -14926,6 +14926,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-hmac-sha256-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-hmac-sha256",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+]
+
+[[package]]
 name = "nextssl-algo-hmac-sha3-256"
 version = "0.0.2"
 dependencies = [
@@ -40569,6 +40581,7 @@ dependencies = [
  "nextssl-algo-hmac-md5",
  "nextssl-algo-hmac-sha1",
  "nextssl-algo-hmac-sha256",
+ "nextssl-algo-hmac-sha256-ossl",
  "nextssl-algo-hmac-sha3-256",
  "nextssl-algo-hmac-sha3-256-ossl",
  "nextssl-algo-hmac-sha3-384",

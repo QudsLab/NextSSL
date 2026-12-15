@@ -38028,6 +38028,41 @@ pub mod hmac_sha256 {
     }
 }
 
+/// `hmac-sha256-ossl` (mac, tier safe).
+#[cfg(feature = "full")]
+pub mod hmac_sha256_ossl {
+    /// Registry id.
+    pub const ID: &str = "hmac-sha256-ossl";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn tag(key: &::nextssl_core::SymmetricKey, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::mac(ID, key, data)
+    }
+    pub fn tag_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::mac_with(ID, params, key, data)
+    }
+    pub fn verify(
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify(ID, key, data, tag)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify_with(ID, params, key, data, tag)
+    }
+}
+
 /// `hmac-sha3-256` (mac, tier safe).
 #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod hmac_sha3_256 {
@@ -119369,6 +119404,8 @@ mod generated_module_list {
             ("hmac-sha1", crate::hmac_sha1::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("hmac-sha256", crate::hmac_sha256::INFO.id),
+            #[cfg(feature = "full")]
+            ("hmac-sha256-ossl", crate::hmac_sha256_ossl::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("hmac-sha3-256", crate::hmac_sha3_256::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]

@@ -1178,6 +1178,7 @@
 "hmac-md5" = ["https://crates.io/crates/hmac/0.13.0", "https://docs.rs/hmac/0.13.0", "https://www.rfc-editor.org/rfc/rfc2104", "https://www.rfc-editor.org/rfc/rfc2202", "https://www.rfc-editor.org/rfc/rfc2202.txt"]
 "hmac-sha1" = ["https://crates.io/crates/hmac/0.13.0", "https://docs.rs/hmac/0.13.0", "https://www.rfc-editor.org/rfc/rfc2104", "https://www.rfc-editor.org/rfc/rfc2202", "https://www.rfc-editor.org/rfc/rfc2202.txt"]
 "hmac-sha256" = ["https://crates.io/crates/hmac/0.13.0", "https://docs.rs/hmac/0.13.0", "https://www.rfc-editor.org/rfc/rfc2104", "https://www.rfc-editor.org/rfc/rfc4231"]
+"hmac-sha256-ossl" = ["https://github.com/openssl/openssl/tree/286ddeaac037533bbdce65b3c689e3f7ffebf0f6", "https://www.rfc-editor.org/rfc/rfc2104", "https://www.rfc-editor.org/rfc/rfc4231"]
 "hmac-sha3-256" = ["https://crates.io/crates/hmac/0.13.0", "https://docs.rs/hmac/0.13.0", "https://www.rfc-editor.org/rfc/rfc2104"]
 "hmac-sha3-256-ossl" = ["https://github.com/openssl/openssl/tree/286ddeaac037533bbdce65b3c689e3f7ffebf0f6", "https://www.rfc-editor.org/rfc/rfc2104"]
 "hmac-sha3-384" = ["https://crates.io/crates/hmac/0.13.0", "https://docs.rs/hmac/0.13.0", "https://www.rfc-editor.org/rfc/rfc2104"]

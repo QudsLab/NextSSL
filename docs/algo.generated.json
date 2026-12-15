@@ -67993,6 +67993,60 @@
       }
     },
     {
+      "id": "hmac-sha256-ossl",
+      "kind": "mac",
+      "category": "mac",
+      "family": "hmac",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "RFC 2104",
+        "FIPS 198-1",
+        "RFC 4231"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "key": {
+          "min": 1,
+          "max": 268435456
+        },
+        "tag": {
+          "min": 16,
+          "max": 32
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/hmac/hmac.c",
+          "crypto/hmac/hmac_local.h",
+          "crypto/perlasm/x86_64-xlate.pl",
+          "crypto/sha/asm/sha512-x86_64.pl",
+          "crypto/sha/sha256.c",
+          "crypto/x86_64cpuid.pl",
+          "include/crypto/md32_common.h",
+          "include/crypto/sha.h",
+          "include/internal/endian.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/rfc4231.json"
+        ]
+      },
+      "dir": "mac/hmac/hmac-sha256-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
+      }
+    },
+    {
       "id": "hmac-sha3-256",
       "kind": "mac",
       "category": "mac",

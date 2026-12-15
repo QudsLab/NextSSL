@@ -3431,3 +3431,4 @@
 00111c ecdcea154741905d x25519-mlkem768
 00111d 966a6ce1b5bf9437 aes-256-cfb-ossl
 00111e b0d139e3712c7abc aes-256-ofb-ossl
+00111f 8ba674c7b2db75af hmac-sha256-ossl

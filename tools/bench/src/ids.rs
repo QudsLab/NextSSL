@@ -282,6 +282,10 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             ),
         ),
         (
+            "hmac-sha256-ossl",
+            Algo::Mac(nextssl_algo_hmac_sha256_ossl::new(&p).expect("hmac-sha256-ossl")),
+        ),
+        (
             "hmac-sha3-256-ossl",
             Algo::Mac(nextssl_algo_hmac_sha3_256_ossl::new(&p).expect("hmac-sha3-256-ossl")),
         ),

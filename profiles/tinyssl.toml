@@ -73,6 +73,7 @@ hash = "sha3-512"
 "blake2b-512" = "blake2b-512-sodium"
 "hmac-sha3-512" = "hmac-sha3-512-ossl"
 "hmac-sha512" = "hmac-sha512-ossl"
+"hmac-sha256" = "hmac-sha256-ossl"
 "sha3-512" = "sha3-512-ossl"
 "shake256" = "shake256-ossl"
 

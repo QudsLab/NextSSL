@@ -82,6 +82,7 @@ nextssl-algo-blake2b-512-sodium = { path = "../../algos/hash/blake2/blake2b-512-
 nextssl-algo-chacha20-ossl = { path = "../../algos/stream/chacha/chacha20-ossl" }
 nextssl-algo-chacha20-poly1305-ossl = { path = "../../algos/aead/chacha/chacha20-poly1305-ossl" }
 nextssl-algo-chacha20-poly1305-ring = { path = "../../algos/aead/chacha/chacha20-poly1305-ring" }
+nextssl-algo-hmac-sha256-ossl = { path = "../../algos/mac/hmac/hmac-sha256-ossl" }
 nextssl-algo-hmac-sha3-256-ossl = { path = "../../algos/mac/hmac/hmac-sha3-256-ossl" }
 nextssl-algo-hmac-sha3-384-ossl = { path = "../../algos/mac/hmac/hmac-sha3-384-ossl" }
 nextssl-algo-hmac-sha3-512-ossl = { path = "../../algos/mac/hmac/hmac-sha3-512-ossl" }

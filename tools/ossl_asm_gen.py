@@ -19,6 +19,9 @@ import sys
 import tempfile
 
 
+SCRIPT_OF = {'sha256-x86_64': 'sha512-x86_64'}
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -37,7 +40,8 @@ def main():
     with tempfile.TemporaryDirectory(dir=os.environ.get('NEXTSSL_TMP')) as tmp:
         for out in outs:
             base, flavour = out.stem.rsplit('-', 1)
-            pls = list((crate / 'upstream').rglob(f'{base}.pl'))
+            # OpenSSL's crypto/sha/build.info writes sha256-x86_64.s with sha512-x86_64.pl (the output name picks SHA-256).
+            pls = list((crate / 'upstream').rglob(f'{SCRIPT_OF.get(base, base)}.pl'))
             if len(pls) != 1:
                 sys.exit(f'{out.name}: expected one upstream/**/{base}.pl, found {len(pls)}')
             fresh = pathlib.Path(tmp) / out.name

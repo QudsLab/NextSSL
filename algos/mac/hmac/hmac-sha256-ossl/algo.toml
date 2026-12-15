@@ -1,0 +1,27 @@
+id        = "hmac-sha256-ossl"
+kind      = "mac"
+category  = "mac"
+family    = "hmac"
+aliases   = []
+tier      = "safe"
+status    = "active"
+standards = ["RFC 2104", "FIPS 198-1", "RFC 4231"]
+oid       = ""
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/hmac/hmac.c", "crypto/hmac/hmac_local.h", "crypto/perlasm/x86_64-xlate.pl", "crypto/sha/asm/sha512-x86_64.pl", "crypto/sha/sha256.c", "crypto/x86_64cpuid.pl", "include/crypto/md32_common.h", "include/crypto/sha.h", "include/internal/endian.h"] }
+# Fast variant of hmac-sha256: OpenSSL 3.5.6's HMAC (crypto/hmac/hmac.c) over its SHA-256 C driver and x86_64
+# assembly (sha256-x86_64.S is what sha512-x86_64.pl writes for an output name with "256": SHA-NI, AVX2, AVX, SSSE3
+# paths), driven like OpenSSL's HMAC provider (key set once, each message on a copy of the keyed context; shim.c).
+# Targets other than x86_64 use the hmac-sha256 crate. Same sizes and KAT files as hmac-sha256; a differential test
+# checks it equals hmac-sha256 (one-shot, streamed, keyed).
+
+[kat]
+files = ["kat/rfc4231.json"]
+# Wycheproof (C2SP/wycheproof, commit in kat/WYCHEPROOF_COMMIT.txt) is run by the crate's own test:
+# kat/wycheproof_hmac_sha256_test.json
+
+# Key: 1..=2^28 bytes (empty key rejected). Tag: 16..=32 bytes (truncation below 128 bits is refused).
+[sizes]
+key = { min = 1, max = 268435456 }
+tag = { min = 16, max = 32 }
