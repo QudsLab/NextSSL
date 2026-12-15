@@ -13,6 +13,8 @@ path = "glue.rs"
 nextssl-core.workspace = true
 tiny-keccak = { version = "=2.0.2", default-features = false, features = ["kmac"] }
 
+[dev-dependencies]
+serde_json.workspace = true
 
 [lints]
 workspace = true

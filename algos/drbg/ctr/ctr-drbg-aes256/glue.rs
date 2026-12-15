@@ -220,4 +220,37 @@ mod tests {
             assert_eq!(g.generate(&[], &mut out), Err(Error::NotInstantiated));
         }
     }
+
+    /// NIST ACVP-Server sample vectors (kat/acvp.json, see its "source" and "procedure"), every test case.
+    #[test]
+    #[cfg_attr(miri, ignore)]
+    fn acvp_vectors() {
+        let doc: serde_json::Value = serde_json::from_str(include_str!("kat/acvp.json")).unwrap();
+        let h = |v: &serde_json::Value, k: &str| hex(v[k].as_str().unwrap());
+        let mut n = 0;
+        for v in doc["vectors"].as_array().unwrap() {
+            let pr = v["pred_resistance"].as_bool().unwrap();
+            let mut g = new(&Params::new()).unwrap();
+            g.instantiate(&h(v, "entropy_hex"), &h(v, "nonce_hex"), &h(v, "pers_hex"))
+                .unwrap();
+            let mut out = vec![0u8; v["out_len"].as_u64().unwrap() as usize];
+            for s in v["steps"].as_array().unwrap() {
+                let (e, a) = (h(s, "entropy_hex"), h(s, "add_hex"));
+                match s["use"].as_str().unwrap() {
+                    "reSeed" => g.reseed(&e, &a).unwrap(),
+                    "generate" if pr => {
+                        // SP 800-90A 9.3.1: a prediction-resistance request reseeds with the additional
+                        // input, which then is not used again by the generate call.
+                        g.reseed(&e, &a).unwrap();
+                        g.generate(&[], &mut out).unwrap();
+                    }
+                    "generate" => g.generate(&a, &mut out).unwrap(),
+                    u => panic!("step {u}"),
+                }
+            }
+            assert_eq!(out, h(v, "want_hex"), "tcId {}", v["tcId"]);
+            n += 1;
+        }
+        assert_eq!(n, 60, "ACVP vector count");
+    }
 }

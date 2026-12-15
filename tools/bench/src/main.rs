@@ -81,6 +81,15 @@ fn emit(id: &str, op: &str, value: f64, unit: &str) {
     println!("{{\"id\":\"{id}\",\"op\":\"{op}\",\"value\":{value:.1},\"unit\":\"{unit}\"}}");
 }
 
+/// AEAD modes that `openssl speed` runs through EVP_Update_loop_aead_enc (apps/speed.c: GCM, CCM, OCB, SIV,
+/// GCM-SIV), which sets the key again for every message. Other AEADs (chacha20-poly1305) go through
+/// EVP_Update_loop there: one context, key set once.
+fn rekeys(id: &str) -> bool {
+    ["-gcm", "-ccm", "-ocb", "-siv"]
+        .iter()
+        .any(|m| id.contains(m))
+}
+
 /// op "bulk" is 16 KiB (the earlier tables); smaller sizes are "bulk<N>".
 fn mbps(id: &str, size: usize, ops: f64) {
     let op = if size == 16384 {
@@ -137,11 +146,20 @@ fn main() {
                             )
                             .unwrap();
                             let nonce = vec![1u8; pick(s.nonce, 12)];
+                            // in place, as `openssl speed` does: the buffer is encrypted again each round
+                            let mut buf = data.clone();
                             mbps(id, size, {
-                                let kd = a.with_key(&key).unwrap();
-                                {
-                                    // in place, as `openssl speed` does: the buffer is encrypted again each round
-                                    let mut buf = data.clone();
+                                if rekeys(id) {
+                                    // GCM, CCM, OCB, SIV, GCM-SIV: `openssl speed` (EVP_Update_loop_aead_enc)
+                                    // sets key and IV again for every message, so the key schedule is
+                                    // timed per message here too.
+                                    rate(|| {
+                                        let kd = a.with_key(&key).unwrap();
+                                        buf.truncate(size);
+                                        kd.seal_in_place(&nonce, &[], &mut buf).unwrap()
+                                    })
+                                } else {
+                                    let kd = a.with_key(&key).unwrap();
                                     rate(|| {
                                         buf.truncate(size);
                                         kd.seal_in_place(&nonce, &[], &mut buf).unwrap()
@@ -221,7 +239,8 @@ fn main() {
                     "ops/s",
                 );
                 let (pk, sk) = s.keygen(&mut r).unwrap();
-                let msg = [3u8; 64];
+                // `openssl speed` signs and verifies a 32-byte message (SIG_sign_loop: a SHA-256-sized md)
+                let msg = [3u8; 32];
                 emit(
                     id,
                     "sign",

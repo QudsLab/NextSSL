@@ -872,6 +872,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
 
 [[package]]
+name = "commonssl"
+version = "0.0.2"
+dependencies = [
+ "nextssl-ffi",
+]
+
+[[package]]
 name = "concat-kdf"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8604,6 +8611,7 @@ dependencies = [
  "nextssl-cbuild",
  "nextssl-core",
  "object 0.37.3",
+ "serde_json",
  "zeroize",
 ]
 
@@ -16418,6 +16426,7 @@ name = "nextssl-algo-kbkdf-kmac256"
 version = "0.0.2"
 dependencies = [
  "nextssl-core",
+ "serde_json",
  "tiny-keccak",
 ]
 
@@ -31037,6 +31046,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-secp384r1-mlkem1024"
+version = "0.0.2"
+dependencies = [
+ "libcrux-ml-kem",
+ "nextssl-algo-ecdh-p384",
+ "nextssl-algo-ml-kem-1024-libcrux",
+ "nextssl-core",
+ "serde_json",
+]
+
+[[package]]
 name = "nextssl-algo-secretstream-xchacha20poly1305"
 version = "0.0.2"
 dependencies = [
@@ -37883,6 +37903,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-x25519-mlkem768"
+version = "0.0.2"
+dependencies = [
+ "libcrux-ml-kem",
+ "nextssl-algo-ml-kem-768-libcrux",
+ "nextssl-algo-x25519",
+ "nextssl-core",
+ "serde_json",
+]
+
+[[package]]
 name = "nextssl-algo-x448"
 version = "0.0.2"
 dependencies = [
@@ -39313,6 +39344,7 @@ dependencies = [
  "nextssl-core",
  "nextssl-registry",
  "nextssl-root",
+ "nextssl-tls",
 ]
 
 [[package]]
@@ -41998,6 +42030,7 @@ dependencies = [
  "nextssl-algo-seal",
  "nextssl-algo-seal-2-0",
  "nextssl-algo-sealedbox",
+ "nextssl-algo-secp384r1-mlkem1024",
  "nextssl-algo-secretstream-xchacha20poly1305",
  "nextssl-algo-seed",
  "nextssl-algo-serpent-128",
@@ -42632,6 +42665,7 @@ dependencies = [
  "nextssl-algo-whirlpool-t",
  "nextssl-algo-wyhash",
  "nextssl-algo-x25519",
+ "nextssl-algo-x25519-mlkem768",
  "nextssl-algo-x448",
  "nextssl-algo-x942-kdf",
  "nextssl-algo-x963-kdf",
@@ -42773,6 +42807,28 @@ dependencies = [
  "nextssl-compose",
  "nextssl-core",
  "nextssl-registry",
+]
+
+[[package]]
+name = "nextssl-tls"
+version = "0.0.2"
+dependencies = [
+ "nextssl-algo-aes-256-gcm-ossl",
+ "nextssl-algo-chacha20-poly1305-ossl",
+ "nextssl-algo-hmac",
+ "nextssl-algo-ml-dsa-65-libcrux",
+ "nextssl-algo-ml-dsa-87-libcrux",
+ "nextssl-algo-ml-kem-1024-libcrux",
+ "nextssl-algo-ml-kem-768-libcrux",
+ "nextssl-algo-os-entropy",
+ "nextssl-algo-secp384r1-mlkem1024",
+ "nextssl-algo-sha256",
+ "nextssl-algo-sha384-ossl",
+ "nextssl-algo-x25519-mlkem768",
+ "nextssl-core",
+ "pkcs8",
+ "rustls",
+ "toml 1.2.1+spec-1.1.0",
 ]
 
 [[package]]
@@ -43510,6 +43566,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "rustls"
+version = "0.23.49"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
+dependencies = [
+ "once_cell",
+ "rustls-pki-types",
+ "rustls-webpki",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "rustls-pki-types"
+version = "1.16.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "102f35f7de7b06d8c61f1cff6592f5253e0dea431c74867aad5dfd70f44663fb"
+dependencies = [
+ "zeroize",
+]
+
+[[package]]
+name = "rustls-webpki"
+version = "0.103.17"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
+dependencies = [
+ "ring",
+ "rustls-pki-types",
+ "untrusted",
+]
+
+[[package]]
 name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -44088,6 +44177,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2c9d3793400a45f954c52e73d068316d76b6f4e36977e3fcebb13a2721e80237"
 dependencies = [
  "crunchy",
+]
+
+[[package]]
+name = "tinyssl"
+version = "0.0.2"
+dependencies = [
+ "nextssl-ffi",
 ]
 
 [[package]]

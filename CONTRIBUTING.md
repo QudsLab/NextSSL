@@ -85,6 +85,25 @@ Binding rules:
    entries make shards cold.
 6. **Measure, then claim.** Report hit rates (sccache/ccache stats, `[testrun] result cache: N unchanged`)
    when a run is slower than expected; a low hit rate is a bug to fix, not noise.
+7. **Local cache budget (owner, 2026-12-15): all caches together <= 70 GB** (owner's range 40-80 GB). Every
+   cache lives in its own known directory with a size limit and an age limit; outdated caches are deleted,
+   never stacked. `python tools/cache_gc.py` measures them (table with the sum), `--apply` prunes:
+
+   | Cache | Directory | Limit | Max age |
+   |---|---|---|---|
+   | cargo target (msvc host) | `target/debug` | 30 GB | - |
+   | cargo target (release) | `target/release` | 5 GB | 14 days |
+   | cargo target (other) | other dirs under `target/` | 3 GB | 14 days |
+   | C object cache | `D:/Dev/nextssl-cache/msvc` | 5-10 GB | 14 days |
+   | test result cache | `D:/Dev/nextssl-cache/results` | 1 GB | 30 days |
+   | scratch | `D:/Dev/nextssl-cache/tmp` | 2 GB | 7 days |
+   | source collection | `collection/` | 15 GB | (reported, pruned by hand) |
+   | Docker images + volumes + build cache | `docker system df` | 25 GB | (reported, pruned with the owner's OK) |
+
+   After every run: `python tools/cache_gc.py --apply` (fasttest.py does it in its end-of-run cleanup), and
+   `docker system df` when Docker was used. Over budget = clean before the next run. When `Cargo.lock`, the
+   toolchain or the build flags change, wipe the old target instead of keeping both. cache_gc never touches
+   a target dir while cargo/rustc runs and never starts Docker or deletes a Docker volume.
 
 ## Before every push
 

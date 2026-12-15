@@ -206,6 +206,29 @@ pub unsafe fn reserve(o: *mut NextsslOut, n: usize) -> Result<(), i32> {
     Ok(())
 }
 
+/// The writable bytes of `out` for a stream-style output (`nextssl_tls_pull`, `nextssl_tls_read`):
+/// `out.len` is set to 0 here and to the count written by the caller. Unlike [`run`], a small
+/// buffer is not an error: what does not fit stays queued for the next call, nothing is dropped.
+///
+/// # Safety
+/// `o` must be null or point to a readable and writable `NextsslOut` whose `ptr` references `cap`
+/// writable bytes that do not overlap any input of the call and stay valid for the call.
+pub unsafe fn out_bytes<'a>(o: *mut NextsslOut) -> Result<&'a mut [u8], i32> {
+    // SAFETY: forwarded under the contract above.
+    unsafe { check_out(o) }?;
+    // SAFETY: validated non-null, readable and writable by `check_out`.
+    let (ptr, cap) = unsafe {
+        (*o).len = 0;
+        ((*o).ptr, (*o).cap)
+    };
+    if cap == 0 {
+        return Ok(&mut []);
+    }
+    // SAFETY: `ptr` is non-null (check_out rejects null with cap != 0), `cap <= isize::MAX`
+    // (check_out), and the caller guarantees `cap` writable, non-overlapping bytes for the call.
+    Ok(unsafe { core::slice::from_raw_parts_mut(ptr, cap) })
+}
+
 /// Runs `f` for calls whose result is a status only (no buffers).
 pub fn run_unit(f: impl FnOnce() -> Result<(), Fail>) -> i32 {
     match catch_unwind(AssertUnwindSafe(f)) {

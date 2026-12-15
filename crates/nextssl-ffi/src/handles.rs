@@ -1,5 +1,5 @@
-//! Table of live objects behind opaque `u64` handles (DRBG, PAKE and threshold sessions, and
-//! incremental hash / XOF / MAC streams).
+//! Table of live objects behind opaque `u64` handles (DRBG, PAKE and threshold sessions,
+//! incremental hash / XOF / MAC streams, TLS configurations and connections).
 //!
 //! A handle is a counter value, never a pointer, and is never reused, so a stale or forged
 //! handle is `NEXTSSL_ERR_BAD_HANDLE` instead of memory corruption. The table is bounded.
@@ -8,7 +8,12 @@ use crate::ops::Fail;
 use nextssl_core::{Drbg, Error, PakeState, Stream, ThresholdState};
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+
+use nextssl_tls::rustls::{ClientConfig, ServerConfig};
+use nextssl_tls::Profile;
+
+use crate::tls::TlsConn;
 
 /// Most live handles at once.
 pub const NEXTSSL_MAX_HANDLES: usize = 4096;
@@ -18,6 +23,9 @@ pub enum Obj {
     Pake(Box<dyn PakeState>),
     Threshold(Box<dyn ThresholdState>),
     Stream(StreamObj),
+    TlsClient(Arc<ClientConfig>, Profile),
+    TlsServer(Arc<ServerConfig>, Profile),
+    Tls(Box<TlsConn>),
 }
 
 /// An open hash / XOF / MAC stream and the output it must produce.
@@ -99,6 +107,35 @@ pub fn stream_shape(id: u64) -> Result<(Option<usize>, bool), Fail> {
         Some(Obj::Stream(s)) => Ok((s.out, s.mac)),
         _ => Err(Fail::BadHandle),
     }
+}
+
+/// A TLS client configuration (shared, the handle stays in the table).
+pub fn tls_client(id: u64) -> Result<(Arc<ClientConfig>, Profile), Fail> {
+    match table().get(&id) {
+        Some(Obj::TlsClient(c, p)) => Ok((c.clone(), *p)),
+        _ => Err(Fail::BadHandle),
+    }
+}
+
+/// A TLS server configuration (shared, the handle stays in the table).
+pub fn tls_server(id: u64) -> Result<(Arc<ServerConfig>, Profile), Fail> {
+    match table().get(&id) {
+        Some(Obj::TlsServer(c, p)) => Ok((c.clone(), *p)),
+        _ => Err(Fail::BadHandle),
+    }
+}
+
+/// Takes a TLS connection out (put back with [`restore`]), like [`remove_stream`].
+pub fn remove_tls(id: u64) -> Result<Box<TlsConn>, Fail> {
+    match remove_if(id, |o| matches!(o, Obj::Tls(_)))? {
+        Obj::Tls(c) => Ok(c),
+        _ => Err(Fail::BadHandle),
+    }
+}
+
+/// Removes a TLS configuration; connections made from it keep working.
+pub fn remove_tls_config(id: u64) -> Result<(), Fail> {
+    remove_if(id, |o| matches!(o, Obj::TlsClient(..) | Obj::TlsServer(..))).map(drop)
 }
 
 /// Runs `f` on the DRBG behind `id`.

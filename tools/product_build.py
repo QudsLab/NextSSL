@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Build one product library (CommonSSL or TinySSL) for this machine and report its size.
+
+    python tools/product_build.py commonssl [--target TRIPLE] [--json OUT.json]
+
+A product is the NextSSL C ABI built with only its profile (profiles/<product>.toml `[core]` ids and their
+fast crates, through the generated `<product>` cargo feature) plus TLS 1.3 (crates/nextssl-tls). The crate
+crates/<product> is built alone, never inside a workspace-wide build (cargo would unify features and pull
+in `full`). Output: target/products/dist/<product>/<platform>/ with the libraries, nextssl.h and SIZES.json.
+
+Builds go to target/products (shared by both products; the algorithm crates are built once).
+"""
+import argparse
+import json
+import os
+import pathlib
+import platform
+import shutil
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PRODUCTS = ('commonssl', 'tinyssl')
+
+
+def host_platform(target):
+    if target:
+        return target
+    m = platform.machine().lower()
+    arch = {'amd64': 'x64', 'x86_64': 'x64', 'arm64': 'arm64', 'aarch64': 'arm64'}.get(m, m)
+    osn = {'win32': 'windows', 'linux': 'linux', 'darwin': 'macos'}.get(sys.platform, sys.platform)
+    return f'{osn}-{arch}'
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('product', choices=PRODUCTS)
+    ap.add_argument('--target', help='rustc target triple (default: host)')
+    ap.add_argument('--json', help='also write the sizes here')
+    a = ap.parse_args()
+
+    tdir = ROOT / 'target' / 'products'
+    cmd = ['cargo', 'build', '-p', a.product, '--release', '--locked', '--target-dir', str(tdir)]
+    if a.target:
+        cmd += ['--target', a.target]
+    # Products are size-sensitive: whole-program LTO and one codegen unit (only for this build; panics stay
+    # unwinding, the C ABI turns them into NEXTSSL_ERR_PANIC).
+    env = dict(os.environ, CARGO_PROFILE_RELEASE_LTO='fat', CARGO_PROFILE_RELEASE_CODEGEN_UNITS='1')
+    print('+', ' '.join(cmd), '(release with LTO)', flush=True)
+    r = subprocess.run(cmd, cwd=ROOT, env=env)
+    if r.returncode != 0:
+        return r.returncode
+
+    rel = tdir / (a.target or '') / 'release'
+    p = a.product
+    names = [f'{p}.dll', f'{p}.dll.lib', f'{p}.lib', f'lib{p}.so', f'lib{p}.dylib', f'lib{p}.a']
+    out = tdir / 'dist' / p / host_platform(a.target)
+    if out.exists():
+        shutil.rmtree(out)
+    (out / 'lib').mkdir(parents=True)
+    (out / 'include').mkdir()
+    sizes = {}
+    for n in names:
+        f = rel / n
+        if f.is_file():
+            shutil.copy2(f, out / 'lib' / n)
+            sizes[n] = f.stat().st_size
+    if not sizes:
+        print(f'product_build: no {p} library in {rel}', file=sys.stderr)
+        return 1
+    shutil.copy2(ROOT / 'crates/nextssl-ffi/include/nextssl.h', out / 'include' / 'nextssl.h')
+    doc = {'product': p, 'platform': host_platform(a.target), 'bytes': sizes}
+    (out / 'SIZES.json').write_text(json.dumps(doc, indent=2) + '\n', encoding='utf-8')
+    if a.json:
+        pathlib.Path(a.json).write_text(json.dumps(doc, indent=2) + '\n', encoding='utf-8')
+    for n, b in sizes.items():
+        print(f'{n:24} {b:>12,} bytes  ({b / 1048576:.2f} MiB)')
+    print(f'sum {sum(sizes.values()):,} bytes in {out.relative_to(ROOT)}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

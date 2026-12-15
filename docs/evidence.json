@@ -1,9 +1,9 @@
 {
  "generated_by": "tools/evidence.py",
  "counts": {
-  "kat": 2085,
+  "kat": 2090,
   "pending": 20,
-  "self-tested": 1318,
+  "self-tested": 1315,
   "upstream-limited": 4
  },
  "algorithms": {
@@ -3602,10 +3602,10 @@
    "tier": "research"
   },
   "ctr-drbg-aes256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "cubehash": {
    "evidence": "kat",
@@ -6694,10 +6694,10 @@
    "tier": "candidate"
   },
   "hash-drbg-sha512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "haval-3-128": {
    "evidence": "kat",
@@ -7927,10 +7927,10 @@
    "tier": "candidate"
   },
   "kbkdf-kmac256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "kcipher-2": {
    "evidence": "kat",
@@ -16010,6 +16010,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "secp384r1-mlkem1024": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "secretstream-xchacha20poly1305": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -19813,6 +19819,12 @@
    "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
+  },
+  "x25519-mlkem768": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "x448": {
    "evidence": "kat",

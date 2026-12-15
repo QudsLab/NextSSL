@@ -1,0 +1,25 @@
+[package]
+name = "nextssl-algo-secp384r1-mlkem1024"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+# the pin named in algo.toml (the ML-KEM half is used through the adapter below)
+libcrux-ml-kem = { version = "=0.0.13", default-features = false, features = ["mlkem1024"] }
+# the halves: the existing adapters (the pin named in algo.toml is libcrux-ml-kem, through nextssl-algo-ml-kem-1024-libcrux)
+nextssl-algo-ml-kem-1024-libcrux = { path = "../../ml-kem/ml-kem-1024-libcrux" }
+nextssl-algo-ecdh-p384 = { path = "../../../kex/ecdh/ecdh-p384" }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

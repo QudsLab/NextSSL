@@ -913,8 +913,105 @@ pub(crate) fn target_gate(a: &Algo) -> Option<String> {
     }
 }
 
+/// Products: one per `profiles/<name>.toml` (CommonSSL, TinySSL). A product build is the registry
+/// with feature `<name>` instead of `full`: the profile's `[core]` ids and their fast crates
+/// (`FAST_IMPL`, the crates the safe API really constructs), nothing else.
+#[derive(Default)]
+pub(crate) struct Products {
+    /// Product names, sorted.
+    names: Vec<String>,
+    /// Id -> products that contain it.
+    of: BTreeMap<String, Vec<String>>,
+}
+
+/// Set once per `gen` run ([`init_products`]); unset (unit tests) means no products.
+static PRODUCTS: std::sync::OnceLock<Products> = std::sync::OnceLock::new();
+
+fn products() -> &'static Products {
+    static NONE: std::sync::OnceLock<Products> = std::sync::OnceLock::new();
+    PRODUCTS
+        .get()
+        .unwrap_or_else(|| NONE.get_or_init(Products::default))
+}
+
+/// Feature names a product may not take (they mean something else in the generated Cargo files).
+const RESERVED_FEATURES: &[&str] = &[
+    "default",
+    "full",
+    "copyleft",
+    "all-heavy",
+    "compose-all",
+    "testing",
+];
+
+/// Reads the products from `profiles/*.toml` for the algorithms being generated. A profile id that
+/// is not among `algos` is skipped (tools/profile_check.py reports it); a product may not contain a
+/// copyleft or heavy algorithm, which only its own feature can enable.
+fn init_products(algos: &[Algo]) -> Res<()> {
+    let fast: BTreeMap<String, String> = fast_impl(algos)?.into_iter().collect();
+    let by_id: BTreeMap<&str, &Algo> = algos.iter().map(|a| (a.id.as_str(), a)).collect();
+    let heavy = heavy_features(algos);
+    let mut p = Products::default();
+    let mut files: Vec<PathBuf> = std::fs::read_dir(root().join("profiles"))
+        .map_err(|e| format!("profiles/: {e}"))?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|f| f.extension().is_some_and(|x| x == "toml"))
+        .collect();
+    files.sort();
+    for f in files {
+        let name = f
+            .file_stem()
+            .and_then(|s| s.to_str())
+            .ok_or_else(|| format!("{}: bad file name", f.display()))?
+            .to_string();
+        if RESERVED_FEATURES.contains(&name.as_str()) || heavy.contains_key(&name) {
+            return Err(format!(
+                "profiles/{name}.toml: `{name}` is a reserved feature name"
+            ));
+        }
+        let t: toml::Table = std::fs::read_to_string(&f)
+            .map_err(|e| format!("{}: {e}", f.display()))?
+            .parse()
+            .map_err(|e| format!("{}: {e}", f.display()))?;
+        let core = t
+            .get("core")
+            .and_then(|v| v.as_table())
+            .ok_or_else(|| format!("profiles/{name}.toml: no [core]"))?;
+        let mut ids: BTreeSet<String> = BTreeSet::new();
+        for (role, list) in core {
+            let list = list
+                .as_array()
+                .ok_or_else(|| format!("profiles/{name}.toml: core.{role} is not a list"))?;
+            for v in list {
+                let id = v
+                    .as_str()
+                    .ok_or_else(|| format!("profiles/{name}.toml: core.{role} has a non-string"))?;
+                if by_id.contains_key(id) {
+                    ids.insert(id.to_string());
+                    if let Some(fid) = fast.get(id) {
+                        ids.insert(fid.clone());
+                    }
+                }
+            }
+        }
+        for id in &ids {
+            let a = by_id[id.as_str()];
+            if a.copyleft || a.feature.is_some() {
+                return Err(format!(
+                    "profiles/{name}.toml: {id} is copyleft or heavy; a product cannot contain it"
+                ));
+            }
+            p.of.entry(id.clone()).or_default().push(name.clone());
+        }
+        p.names.push(name);
+    }
+    let _ = PRODUCTS.set(p);
+    Ok(())
+}
+
 /// `cfg(..)` predicate that gates an algorithm: `copyleft`, its heavy `feature`, its excluded
-/// targets, or a combination.
+/// targets, or a combination. Every other algorithm is in `full` (the default) and in the products
+/// that contain it.
 pub(crate) fn cfg_gate(a: &Algo) -> Option<String> {
     let mut parts: Vec<String> = Vec::new();
     if a.copyleft {
@@ -922,6 +1019,15 @@ pub(crate) fn cfg_gate(a: &Algo) -> Option<String> {
     }
     if let Some(f) = &a.feature {
         parts.push(format!("feature = {f:?}"));
+    }
+    if !a.copyleft && a.feature.is_none() {
+        match products().of.get(&a.id) {
+            Some(ps) => {
+                let fs: Vec<String> = ps.iter().map(|p| format!("feature = {p:?}")).collect();
+                parts.push(format!("any(feature = \"full\", {})", fs.join(", ")));
+            }
+            None => parts.push("feature = \"full\"".into()),
+        }
     }
     if let Some(t) = target_gate(a) {
         parts.push(t);
@@ -944,30 +1050,80 @@ fn heavy_features(algos: &[Algo]) -> BTreeMap<String, Vec<String>> {
     m
 }
 
-/// The generated `[features]` block of `nextssl-root`: every heavy feature forwards to the
-/// registry; `all-heavy` turns them all on.
-fn root_feature_block(algos: &[Algo]) -> String {
-    let heavy = heavy_features(algos);
-    let mut s = String::new();
-    for f in heavy.keys() {
-        let _ = writeln!(s, "{f} = [\"nextssl-registry/{f}\"]");
+/// The generated `[features]` block of a crate above the registry: `default = ["full"]`, and `full`
+/// and every product forward to `forward` (the crates below it that have them); with `heavy`, every
+/// heavy feature forwards to the registry and `all-heavy` turns them all on.
+fn root_feature_block(
+    algos: &[Algo],
+    forward: &[&str],
+    heavy_too: bool,
+    extra: &[(&str, &str)],
+) -> String {
+    let mut s = String::from("default = [\"full\"]\n");
+    for f in std::iter::once("full").chain(products().names.iter().map(|n| n.as_str())) {
+        let mut to: Vec<String> = forward.iter().map(|c| format!("\"{c}/{f}\"")).collect();
+        to.extend(
+            extra
+                .iter()
+                .filter(|(k, _)| *k == f)
+                .map(|(_, v)| format!("{v:?}")),
+        );
+        let _ = writeln!(s, "{f} = [{}]", to.join(", "));
     }
-    let all: Vec<String> = heavy.keys().map(|f| format!("{f:?}")).collect();
-    let _ = writeln!(s, "all-heavy = [{}]", all.join(", "));
+    if heavy_too {
+        let heavy = heavy_features(algos);
+        for f in heavy.keys() {
+            let _ = writeln!(s, "{f} = [\"nextssl-registry/{f}\"]");
+        }
+        let all: Vec<String> = heavy.keys().map(|f| format!("{f:?}")).collect();
+        let _ = writeln!(s, "all-heavy = [{}]", all.join(", "));
+    }
     s
 }
 
+fn gen_nextssl_cargo(algos: &[Algo]) -> Res<String> {
+    gen_feature_cargo(
+        "crates/nextssl/Cargo.toml",
+        algos,
+        &["nextssl-registry"],
+        false,
+        &[],
+    )
+}
+
 fn gen_root_cargo(algos: &[Algo]) -> Res<String> {
-    gen_feature_cargo("crates/nextssl-root/Cargo.toml", algos)
+    gen_feature_cargo(
+        "crates/nextssl-root/Cargo.toml",
+        algos,
+        &["nextssl-registry", "nextssl"],
+        true,
+        &[],
+    )
 }
 
 /// Same generated feature block for `nextssl-ffi`, so the C ABI can be built with every heavy
-/// algorithm without hand-listing the features.
+/// algorithm, or as one product, without hand-listing the features.
 fn gen_ffi_cargo(algos: &[Algo]) -> Res<String> {
-    gen_feature_cargo("crates/nextssl-ffi/Cargo.toml", algos)
+    gen_feature_cargo(
+        "crates/nextssl-ffi/Cargo.toml",
+        algos,
+        &["nextssl-registry", "nextssl", "nextssl-root"],
+        true,
+        // TLS: the CommonSSL-only algorithms of nextssl-tls (TinySSL builds leave them out).
+        &[
+            ("full", "nextssl-tls/commonssl"),
+            ("commonssl", "nextssl-tls/commonssl"),
+        ],
+    )
 }
 
-fn gen_feature_cargo(rel: &str, algos: &[Algo]) -> Res<String> {
+fn gen_feature_cargo(
+    rel: &str,
+    algos: &[Algo],
+    forward: &[&str],
+    heavy_too: bool,
+    extra: &[(&str, &str)],
+) -> Res<String> {
     let path = root().join(rel);
     let cur = std::fs::read_to_string(&path)
         .map_err(|e| e.to_string())?
@@ -983,7 +1139,7 @@ fn gen_feature_cargo(rel: &str, algos: &[Algo]) -> Res<String> {
     Ok(format!(
         "{}{}{}",
         &cur[..b + begin.len()],
-        root_feature_block(algos),
+        root_feature_block(algos, forward, heavy_too, extra),
         &cur[e..]
     ))
 }
@@ -995,27 +1151,38 @@ fn splice_registry_cargo(cur: &str, algos: &[Algo]) -> Res<String> {
     let mut out = cur.clone();
     let mut deps = String::new();
     let mut feat: Vec<String> = Vec::new();
+    let mut full: Vec<String> = Vec::new();
+    let mut prod: BTreeMap<&str, Vec<String>> = products()
+        .names
+        .iter()
+        .map(|n| (n.as_str(), Vec::new()))
+        .collect();
+    // Every algorithm is optional: `full` (the default) has all but copyleft and heavy ones, a product
+    // only its own.
     for a in algos {
-        if a.copyleft || a.feature.is_some() {
-            let _ = writeln!(
-                deps,
-                "{} = {{ path = \"../../algos/{}\", optional = true }}",
-                crate_name(&a.id),
-                a.dir
-            );
-            if a.copyleft {
-                feat.push(format!("\"dep:{}\"", crate_name(&a.id)));
+        let _ = writeln!(
+            deps,
+            "{} = {{ path = \"../../algos/{}\", optional = true }}",
+            crate_name(&a.id),
+            a.dir
+        );
+        let dep = format!("\"dep:{}\"", crate_name(&a.id));
+        if a.copyleft {
+            feat.push(dep);
+        } else if a.feature.is_none() {
+            for p in products().of.get(&a.id).into_iter().flatten() {
+                if let Some(v) = prod.get_mut(p.as_str()) {
+                    v.push(dep.clone());
+                }
             }
-        } else {
-            let _ = writeln!(
-                deps,
-                "{} = {{ path = \"../../algos/{}\" }}",
-                crate_name(&a.id),
-                a.dir
-            );
+            full.push(dep);
         }
     }
-    let mut feats = format!("copyleft = [{}]\n", feat.join(", "));
+    let mut feats = format!("full = [{}]\n", full.join(", "));
+    for (p, v) in &prod {
+        let _ = writeln!(feats, "{p} = [{}]", v.join(", "));
+    }
+    let _ = writeln!(feats, "copyleft = [{}]", feat.join(", "));
     let heavy = heavy_features(algos);
     for (f, crates) in &heavy {
         let deps: Vec<String> = crates.iter().map(|c| format!("\"dep:{c}\"")).collect();
@@ -1093,6 +1260,7 @@ fn run_gen_only(list: &str) -> Res<()> {
         .into_iter()
         .filter(|a| want.contains(a.id.as_str()))
         .collect();
+    init_products(&algos)?;
     let r = root();
     let root_lib = std::fs::read_to_string(r.join("crates/nextssl-root/src/lib.rs"))
         .map_err(|e| format!("nextssl-root lib.rs: {e}"))?
@@ -1105,6 +1273,10 @@ fn run_gen_only(list: &str) -> Res<()> {
         (
             r.join("crates/nextssl-registry/Cargo.toml"),
             gen_registry_cargo(&algos)?,
+        ),
+        (
+            r.join("crates/nextssl/Cargo.toml"),
+            gen_nextssl_cargo(&algos)?,
         ),
         (
             r.join("crates/nextssl-root/Cargo.toml"),
@@ -1132,6 +1304,7 @@ fn run_gen_only(list: &str) -> Res<()> {
 
 fn run_gen(check: bool) -> Res<()> {
     let algos = load()?;
+    init_products(&algos)?;
     let r = root();
     let root_lib = std::fs::read_to_string(r.join("crates/nextssl-root/src/lib.rs"))
         .map_err(|e| format!("nextssl-root lib.rs: {e}"))?
@@ -1144,6 +1317,10 @@ fn run_gen(check: bool) -> Res<()> {
         (
             r.join("crates/nextssl-registry/Cargo.toml"),
             gen_registry_cargo(&algos)?,
+        ),
+        (
+            r.join("crates/nextssl/Cargo.toml"),
+            gen_nextssl_cargo(&algos)?,
         ),
         (
             r.join("crates/nextssl-root/Cargo.toml"),
@@ -1250,11 +1427,11 @@ mod tests {
         let code = gen_registry(&[free, gpl]).unwrap();
         assert!(code
             .contains("#[cfg(feature = \"copyleft\")]\n    AlgoInfo {\n        id: \"gpl-thing\""));
-        assert_eq!(
-            code.matches("#[cfg(feature").count(),
-            1,
-            "only the copyleft entry is gated"
+        assert!(
+            code.contains("#[cfg(feature = \"full\")]\n    AlgoInfo {\n        id: \"free\""),
+            "every other entry is in `full`"
         );
+        assert_eq!(code.matches("#[cfg(feature").count(), 2);
         assert!(code.contains("cose_alg: Some(-7)") && code.contains("oid: \"1.2.3\""));
         assert!(code.contains("Ctor::Pow(nextssl_algo_gpl_thing::new)"));
 
@@ -1265,7 +1442,10 @@ mod tests {
         gpl.dir = "c/f/gpl-thing".into();
         let cur = "[dependencies]\n# BEGIN GENERATED DEPENDENCIES (cargo xtask gen)\n# END GENERATED DEPENDENCIES\n[features]\n# BEGIN GENERATED FEATURES (cargo xtask gen)\n# END GENERATED FEATURES\n";
         let out = splice_registry_cargo(cur, &[free, gpl]).unwrap();
-        assert!(out.contains("nextssl-algo-free = { path = \"../../algos/c/f/x\" }"));
+        assert!(
+            out.contains("nextssl-algo-free = { path = \"../../algos/c/f/x\", optional = true }")
+        );
+        assert!(out.contains("full = [\"dep:nextssl-algo-free\"]"));
         assert!(out.contains(
             "nextssl-algo-gpl-thing = { path = \"../../algos/c/f/gpl-thing\", optional = true }"
         ));

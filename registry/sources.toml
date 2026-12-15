@@ -93,7 +93,7 @@
 "https://crates.io/crates/lea" = ["lea-128", "lea-192", "lea-256"]
 "https://crates.io/crates/libcrux-hmac-drbg" = ["hmac-drbg-sha256"]
 "https://crates.io/crates/libcrux-ml-dsa" = ["ml-dsa-44-libcrux", "ml-dsa-65-libcrux", "ml-dsa-87-libcrux"]
-"https://crates.io/crates/libcrux-ml-kem" = ["ml-kem-1024-libcrux", "ml-kem-512-libcrux", "ml-kem-768-libcrux"]
+"https://crates.io/crates/libcrux-ml-kem" = ["ml-kem-1024-libcrux", "ml-kem-512-libcrux", "ml-kem-768-libcrux", "secp384r1-mlkem1024", "x25519-mlkem768"]
 "https://crates.io/crates/luhn" = ["luhn"]
 "https://crates.io/crates/magma" = ["magma"]
 "https://crates.io/crates/md-5" = ["md5"]

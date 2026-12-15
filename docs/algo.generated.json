@@ -29410,7 +29410,7 @@
       "aliases": [
         "ctr_drbg"
       ],
-      "tier": "candidate",
+      "tier": "standard",
       "status": "active",
       "standards": [
         "NIST SP 800-90A Rev. 1 section 10.2 (CTR_DRBG, AES-256, derivation function)"
@@ -29542,7 +29542,8 @@
       "params": {},
       "kat": {
         "files": [
-          "kat/kat.json"
+          "kat/kat.json",
+          "kat/acvp.json"
         ]
       },
       "dir": "drbg/ctr/ctr-drbg-aes256",
@@ -64405,7 +64406,7 @@
       "category": "drbg",
       "family": "hash",
       "aliases": [],
-      "tier": "candidate",
+      "tier": "standard",
       "status": "active",
       "standards": [
         "NIST SP 800-90A Rev. 1 section 10.1.1 (Hash_DRBG, SHA-512)"
@@ -64415,7 +64416,7 @@
       "sizes": {
         "seed": {
           "min": 32,
-          "max": 256
+          "max": 1024
         }
       },
       "upstream": {
@@ -64575,7 +64576,8 @@
       "params": {},
       "kat": {
         "files": [
-          "kat/kat.json"
+          "kat/kat.json",
+          "kat/acvp.json"
         ]
       },
       "dir": "drbg/hash/hash-drbg-sha512",
@@ -74819,7 +74821,7 @@
       "category": "kdf",
       "family": "kbkdf",
       "aliases": [],
-      "tier": "candidate",
+      "tier": "standard",
       "status": "active",
       "standards": [
         "NIST SP 800-108r1 section 4.4"
@@ -74852,7 +74854,8 @@
       "params": {},
       "kat": {
         "files": [
-          "kat/kat.json"
+          "kat/kat.json",
+          "kat/acvp.json"
         ]
       },
       "dir": "kdf/kbkdf/kbkdf-kmac256",
@@ -174877,6 +174880,46 @@
       }
     },
     {
+      "id": "secp384r1-mlkem1024",
+      "kind": "kem",
+      "category": "kem",
+      "family": "hybrid-kem",
+      "aliases": [
+        "SecP384r1MLKEM1024"
+      ],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "draft-ietf-tls-ecdhe-mlkem"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "pk": 1665,
+        "sk": 3216,
+        "ct": 1665,
+        "ss": 80,
+        "seed": 112,
+        "coins": 80
+      },
+      "upstream": {
+        "crate": "libcrux-ml-kem",
+        "version": "=0.0.13",
+        "license": "Apache-2.0"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/openssl.json"
+        ]
+      },
+      "dir": "kem/hybrid-kem/secp384r1-mlkem1024",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
       "id": "secretstream-xchacha20poly1305",
       "kind": "aead",
       "category": "aead",
@@ -208480,6 +208523,46 @@
         ]
       },
       "dir": "kex/ecdh/x25519",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "x25519-mlkem768",
+      "kind": "kem",
+      "category": "kem",
+      "family": "hybrid-kem",
+      "aliases": [
+        "X25519MLKEM768"
+      ],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "draft-ietf-tls-ecdhe-mlkem"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "pk": 1216,
+        "sk": 2432,
+        "ct": 1120,
+        "ss": 64,
+        "seed": 96,
+        "coins": 64
+      },
+      "upstream": {
+        "crate": "libcrux-ml-kem",
+        "version": "=0.0.13",
+        "license": "Apache-2.0"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/openssl.json"
+        ]
+      },
+      "dir": "kem/hybrid-kem/x25519-mlkem768",
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"

@@ -108,6 +108,22 @@ def main():
             elif e["evidence"] != "kat":
                 print(f"  impl {i} -> {impl}: not used yet (evidence {e['evidence']}; the next full run decides)")
         pend = ids(p.get("pending", {}))
+        tls = p.get("tls")
+        if tls is not None:
+            known = core_ids | {i for _, i in pend}
+            for key in ("groups", "strict_groups", "signatures", "strict_signatures"):
+                for i in tls.get(key, []):
+                    if i not in known:
+                        print(f"{n}: tls.{key} {i} is neither core nor pending"); bad += 1
+            for small, big in (("strict_groups", "groups"), ("strict_signatures", "signatures")):
+                for i in sorted(set(tls.get(small, [])) - set(tls.get(big, []))):
+                    print(f"{n}: tls.{small} {i} is not in tls.{big}"); bad += 1
+            for i in tls.get("uses", []):
+                e = ev.get(i)
+                if e is None or e["tier"] not in ALLOWED or e["evidence"] != "kat":
+                    print(f"{n}: tls.uses {i}: {'not in the library' if e is None else e['tier'] + '/' + e['evidence']}"); bad += 1
+            print(f"{n}: tls {len(tls.get('suites', []))} suites, groups {', '.join(tls.get('groups', []))}, "
+                  f"signatures {', '.join(tls.get('signatures', []))}")
         lvl = p.get("level") or f"core {len(core)} / strict {len(core_ids - ns)}"
         print(f"{n}: core {len(core)} ids ({lvl}), pending {len(pend)}")
         for role, i in pend:

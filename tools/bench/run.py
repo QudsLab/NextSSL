@@ -1,6 +1,9 @@
 """NextSSL (CommonSSL core ids) vs `openssl speed` on this machine.
 
-  python tools/bench/run.py [--out DIR] [--skip-build]
+  python tools/bench/run.py [--out DIR] [--skip-build] [--publish]
+
+--publish also writes docs/bench.json (machine, method, rows, the README rows), which tools/readme_build.py turns
+into docs/bench.md and the speed table of README.md.
 
 Builds tools/bench in release (target dir under D:/Dev/nextssl-cache/bench-target), runs it,
 runs the matching `openssl speed` commands, and writes DIR/bench.md and DIR/bench.json.
@@ -25,10 +28,17 @@ BULK = {  # our id -> openssl speed args
     'aes-256-gcm': ['-evp', 'aes-256-gcm'], 'aes-256-ccm': ['-evp', 'aes-256-ccm'],
     'aes-256-gcm-siv': ['-evp', 'aes-256-gcm-siv'], 'chacha20-poly1305': ['-evp', 'chacha20-poly1305'],
 }
-# Rows where `openssl speed` measures streaming EVP_EncryptUpdate on one context (apps/speed.c EVP_Update_loop):
-# key and IV are set once, no per-message set-up and, for chacha20-poly1305, no Poly1305 key, padding or tag.
-# Our bulk calls are whole messages (new nonce, and the tag for AEADs), so at small sizes these OpenSSL figures
-# are not like for like. Only GCM, CCM and GCM-SIV (EVP_Update_loop_aead_enc), digests and HMAC are per message.
+# How `openssl speed` measures (apps/speed.c, OpenSSL 3.5.6), and how tools/bench matches it (owner rule
+# 2026-12-15: a speed claim needs the exact same measurement):
+# - digests: EVP_Digest one-shot per message; SHAKE: init + update + 64-byte squeeze. Ours: the same.
+# - HMAC: key set once (EVP_MAC_init with a NULL key), update + final per message. Ours: with_key once.
+# - GCM, CCM, GCM-SIV (EVP_Update_loop_aead_enc): key AND IV set again for every message, in place, tag
+#   computed, no AAD. Ours: with_key + seal_in_place per message (bench rekeys()), no AAD.
+# - signatures: a 32-byte message. Ours: the same.
+# - STREAMING rows below (EVP_Update_loop): one context, key and IV set once, EVP_EncryptUpdate only, so no
+#   per-message IV set-up and, for chacha20-poly1305, no Poly1305 key and no tag. We have no streaming cipher
+#   API, so ours are whole messages (new IV, and the tag): ours do MORE work, the ratio can only be against
+#   us (a win there is a real win). Such rows are marked (s).
 STREAMING = {'aes-256-cbc', 'aes-256-ctr', 'aes-256-cfb', 'aes-256-cfb8', 'aes-256-ofb', 'aes-256-xts',
              'chacha20', 'chacha20-poly1305'}
 PK = {'ml-kem-768': 'ML-KEM-768', 'ml-kem-1024': 'ML-KEM-1024', 'ml-dsa-65': 'ML-DSA-65',
@@ -88,8 +98,9 @@ def main():
     (out / 'bench.json').write_text(json.dumps(rows, indent=1), encoding='utf-8')
     ver = subprocess.run(['openssl', 'version'], capture_output=True, text=True).stdout.strip()
     md = [f'# NextSSL vs {ver} (this machine)', '',
-          '(s) = OpenSSL figure is streaming EVP_EncryptUpdate on one context (no per-message nonce set-up or tag);'
-          ' ours are whole messages, so small sizes are not like for like.', '',
+          'Measured as `openssl speed` measures (tools/bench/run.py header): same sizes, same per-message work.'
+          ' (s) = OpenSSL streams on one context (no per-message IV, no tag); ours are whole messages, so ours do'
+          ' more work there and the ratio is a lower bound for us.', '',
           '| id | op | NextSSL | OpenSSL | NextSSL / OpenSSL |', '|---|---|---:|---:|---:|']
     for r in rows:
         md.append(f"| {r['id']} | {r['op']} | {r['nextssl']:.1f} {r['unit']} | "
@@ -97,10 +108,44 @@ def main():
                   + (f"{r['ratio']:.2f}x" if r['ratio'] else 'no OpenSSL equivalent')
                   + (' (s)' if r['openssl_streaming'] and r['ratio'] else '') + ' |')
     (out / 'bench.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
-    faster = sum(1 for r in rows if r['ratio'] and r['ratio'] >= 1)
+    faster = sum(1 for r in rows if r['ratio'] and r['ratio'] >= 1)  # (s) rows: ours do more work
     compared = sum(1 for r in rows if r['ratio'])
     print(f'{len(rows)} measurements, {compared} with an OpenSSL equivalent, NextSSL faster in {faster}')
     print((out / 'bench.md').read_text(encoding='utf-8'))
+    if '--publish' in sys.argv:
+        publish(rows, ver)
+
+
+# The rows of the README speed table (the TLS 1.3 / CommonSSL operations), the rest are in docs/bench.md.
+README_ROWS = ['aes-256-gcm', 'chacha20-poly1305', 'sha384', 'hmac-sha256', 'ml-kem-768', 'ml-kem-1024',
+               'ml-dsa-65', 'ml-dsa-87']
+
+
+def cpu_name():
+    if sys.platform == 'win32':
+        r = subprocess.run(['powershell', '-NoProfile', '-Command',
+                            '(Get-CimInstance Win32_Processor | Select-Object -First 1).Name'],
+                           capture_output=True, text=True)
+        return r.stdout.strip() or 'unknown CPU'
+    for line in open('/proc/cpuinfo', encoding='utf-8'):
+        if line.startswith('model name'):
+            return line.split(':', 1)[1].strip()
+    return 'unknown CPU'
+
+
+def publish(rows, ver):
+    pick = []
+    for want in README_ROWS:  # the fastest NextSSL variant of each, as the default API picks it
+        cands = [r for r in rows if r['openssl'] and re.sub(r'-(libcrux|aegisc|ring|ossl|asm|sodium)$', '', r['id']) == want]
+        for op in sorted({r['op'] for r in cands if r['op'] == 'bulk' or not r['op'].startswith('bulk')}):
+            best = max((r for r in cands if r['op'] == op), key=lambda r: r['nextssl'])
+            pick.append(best['id'] + '/' + op)
+    doc = {'machine': f'{cpu_name()}, {sys.platform}, {ver}',
+           'method': 'Bulk: MB/s over 16 KiB messages with the key set once, AEADs re-keyed per message as '
+                     '`openssl speed` does; public key: operations per second, 32-byte messages for signatures.',
+           'readme': pick, 'rows': rows}
+    (ROOT / 'docs' / 'bench.json').write_text(json.dumps(doc, indent=1) + '\n', encoding='utf-8')
+    print('wrote docs/bench.json')
 
 
 if __name__ == '__main__':

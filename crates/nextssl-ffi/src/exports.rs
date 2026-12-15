@@ -19,10 +19,10 @@
 #![allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
 
 use crate::boundary::{
-    buf_alloc, buf_free, input, name, opt_text, put, reserve, run, run_unit, tr, NextsslIn,
-    NextsslOut,
+    buf_alloc, buf_free, input, name, opt_text, out_bytes, put, reserve, run, run_unit, tr,
+    NextsslIn, NextsslOut,
 };
-use crate::{handles, json, ops, NEXTSSL_ERR_BAD_HANDLE, NEXTSSL_ERR_BAD_OUTPUT_LEN};
+use crate::{handles, json, ops, tls, NEXTSSL_ERR_BAD_HANDLE, NEXTSSL_ERR_BAD_OUTPUT_LEN};
 use crate::{NEXTSSL_ERR_NULL_POINTER, NEXTSSL_OK};
 use core::ffi::c_char;
 use nextssl_registry::Policy;
@@ -2407,6 +2407,186 @@ pub extern "C" fn nextssl_buf_alloc(size: usize) -> *mut u8 {
 pub unsafe extern "C" fn nextssl_buf_free(ptr: *mut u8, size: usize) {
     // SAFETY: forwarded under the contract of this function.
     unsafe { buf_free(ptr, size) }
+}
+
+// ---- TLS 1.3 (CommonSSL / TinySSL profiles) ----------------------------------------------------
+//
+// Sans-I/O connections: the caller moves bytes between its socket and the connection
+// (`nextssl_tls_push` what arrived, `nextssl_tls_pull` what to send) and plaintext with
+// `nextssl_tls_write` / `nextssl_tls_read`; `nextssl_tls_state` says what to do next. Nothing here
+// blocks or touches a socket. Pull and read fill up to `out.cap` and set `out.len`; bytes that do not
+// fit stay queued for the next call (never truncated). Protocol failures are
+// `NEXTSSL_ERR_PROTOCOL_ABORTED`; the reason is in `nextssl_tls_info_json`.
+
+/// Writes 0 to `handle`, runs `make`, then writes the new handle.
+unsafe fn tls_new(handle: *mut u64, make: impl FnOnce() -> Result<u64, ops::Fail>) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on the calling function.
+    if !unsafe { put(handle, 0) } {
+        return NEXTSSL_ERR_NULL_POINTER;
+    }
+    run_unit(|| {
+        let h = make()?;
+        // SAFETY: `handle` was checked non-null and written above under the caller's contract.
+        unsafe { put(handle, h) };
+        Ok(())
+    })
+}
+
+/// Writes 0 to `count`, runs `f`, then writes its count.
+unsafe fn tls_count(count: *mut usize, f: impl FnOnce() -> Result<usize, ops::Fail>) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on the calling function.
+    if !unsafe { put(count, 0) } {
+        return NEXTSSL_ERR_NULL_POINTER;
+    }
+    run_unit(|| {
+        let n = f()?;
+        // SAFETY: `count` was checked non-null and written above under the caller's contract.
+        unsafe { put(count, n) };
+        Ok(())
+    })
+}
+
+/// New TLS 1.3 client configuration. `profile`: "commonssl", "commonssl-strict" or "tinyssl" (the
+/// product's algorithms: post-quantum key exchange, ML-DSA certificates). `roots_pem`: the trusted CA
+/// certificates, PEM. Share one configuration between connections; free it with
+/// `nextssl_tls_config_free`.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_tls_client_config_new(
+    profile: *const c_char,
+    roots_pem: *const NextsslIn,
+    handle: *mut u64,
+) -> i32 {
+    let (p, r) = (n!(profile), i!(roots_pem));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { tls_new(handle, || tls::client_config(p, r)) }
+}
+
+/// New TLS 1.3 server configuration: `chain_pem` is the certificate chain (leaf first), `key_pem` the
+/// leaf's PKCS#8 private key (ML-DSA, seed form). A key outside the profile or not matching the
+/// certificate is `NEXTSSL_ERR_INVALID_INPUT`.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_tls_server_config_new(
+    profile: *const c_char,
+    chain_pem: *const NextsslIn,
+    key_pem: *const NextsslIn,
+    handle: *mut u64,
+) -> i32 {
+    let (p, c, k) = (n!(profile), i!(chain_pem), i!(key_pem));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { tls_new(handle, || tls::server_config(p, c, k)) }
+}
+
+/// Free a TLS configuration. Connections already made from it keep working.
+#[no_mangle]
+pub extern "C" fn nextssl_tls_config_free(handle: u64) -> i32 {
+    run_unit(|| handles::remove_tls_config(handle))
+}
+
+/// Start a client connection to `server_name` (DNS name or IP address, checked against the server's
+/// certificate). Then pull the ClientHello and send it.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_tls_connect(
+    config: u64,
+    server_name: *const c_char,
+    handle: *mut u64,
+) -> i32 {
+    let s = n!(server_name);
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { tls_new(handle, || tls::connect(config, s)) }
+}
+
+/// Start a server connection for one accepted socket.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_tls_accept(config: u64, handle: *mut u64) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { tls_new(handle, || tls::accept(config)) }
+}
+
+/// Feed bytes received from the peer. `*consumed` is how many were taken; fewer than given only when
+/// 16 KiB of plaintext is waiting (read it, then push the rest).
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_tls_push(
+    handle: u64,
+    data: *const NextsslIn,
+    consumed: *mut usize,
+) -> i32 {
+    let d = i!(data);
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { tls_count(consumed, || tls::push(handle, d)) }
+}
+
+/// Bytes to send to the peer, up to `out.cap` (`out.len` = count, 0 = nothing to send).
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_tls_pull(handle: u64, out: *mut NextsslOut) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    let buf = tr!(unsafe { out_bytes(out) });
+    run_unit(|| {
+        let n = tls::pull(handle, buf)?;
+        // SAFETY: `out` was validated by `out_bytes` and `n <= cap`.
+        unsafe { (*out).len = n };
+        Ok(())
+    })
+}
+
+/// Queue plaintext for the peer (sent once the handshake is done). `*written` is how much was taken:
+/// at most 64 KiB waits unsent, pull and retry the rest.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_tls_write(
+    handle: u64,
+    data: *const NextsslIn,
+    written: *mut usize,
+) -> i32 {
+    let d = i!(data);
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { tls_count(written, || tls::write(handle, d)) }
+}
+
+/// Plaintext from the peer, up to `out.cap` (`out.len` = count; 0 = none waiting). A peer that closed
+/// the transport without close_notify is `NEXTSSL_ERR_PROTOCOL_ABORTED`, never a clean end.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_tls_read(handle: u64, out: *mut NextsslOut) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    let buf = tr!(unsafe { out_bytes(out) });
+    run_unit(|| {
+        let n = tls::read(handle, buf)?;
+        // SAFETY: `out` was validated by `out_bytes` and `n <= cap`.
+        unsafe { (*out).len = n };
+        Ok(())
+    })
+}
+
+/// Queue close_notify (then pull and send it).
+#[no_mangle]
+pub extern "C" fn nextssl_tls_close(handle: u64) -> i32 {
+    run_unit(|| tls::close(handle))
+}
+
+/// `*flags` = `NEXTSSL_TLS_*` bits: handshaking, wants write, readable, peer closed, wants read, failed.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_tls_state(handle: u64, flags: *mut u32) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    if !unsafe { put(flags, 0) } {
+        return NEXTSSL_ERR_NULL_POINTER;
+    }
+    run_unit(|| {
+        let f = tls::state(handle)?;
+        // SAFETY: `flags` was checked non-null and written above.
+        unsafe { put(flags, f) };
+        Ok(())
+    })
+}
+
+/// JSON `{"profile","version","suite","group","handshaking","error"}` (null where not known yet).
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_tls_info_json(handle: u64, out: *mut NextsslOut) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { run(&[out], || Ok(vec![tls::info_json(handle)?.into()])) }
+}
+
+/// Free a TLS connection (its keys are wiped).
+#[no_mangle]
+pub extern "C" fn nextssl_tls_free(handle: u64) -> i32 {
+    run_unit(|| handles::remove_tls(handle).map(drop))
 }
 
 // Handle-range errors share the constant so a binding can tell a stale handle from bad input.

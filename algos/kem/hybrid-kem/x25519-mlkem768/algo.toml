@@ -1,0 +1,27 @@
+id        = "x25519-mlkem768"
+kind      = "kem"
+category  = "kem"
+family    = "hybrid-kem"
+aliases   = ["X25519MLKEM768"]
+tier      = "research"
+status    = "active"
+standards = ["draft-ietf-tls-ecdhe-mlkem"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "libcrux-ml-kem", version = "=0.0.13", license = "Apache-2.0" }
+# Construction source: draft-ietf-tls-ecdhe-mlkem (TLS group 0x11EC); the same split/concatenation as OpenSSL 3.5.6
+# providers/implementations/kem/mlx_kem.c (commit 286ddeaac037533bbdce65b3c689e3f7ffebf0f6, Apache-2.0) and rustls 0.23.49
+# src/crypto/aws_lc_rs/pq/hybrid.rs. Combiner of the existing ml-kem-768-libcrux and x25519 adapters (our code: split and
+# concatenation only, like the composite signatures). Tier research until the draft is an RFC.
+# Evidence: differential against OpenSSL 3.5.6 libcrypto in both directions (kat/openssl.json).
+
+[kat]
+files = ["kat/openssl.json"]
+
+[sizes]
+pk = 1216
+sk = 2432
+ct = 1120
+ss = 64
+seed = 96
+coins = 64

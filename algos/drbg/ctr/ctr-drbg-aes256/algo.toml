@@ -3,7 +3,7 @@ kind      = "drbg"
 category  = "drbg"
 family    = "ctr"
 aliases   = ["ctr_drbg"]
-tier      = "candidate"
+tier      = "standard"
 status    = "active"
 standards = ["NIST SP 800-90A Rev. 1 section 10.2 (CTR_DRBG, AES-256, derivation function)"]
 fips      = false
@@ -12,7 +12,7 @@ upstream  = { repo = "https://github.com/Mbed-TLS/mbedtls", commit = "874c151fe1
 # mbed TLS compiled verbatim (default configuration); shim.c is ours (calls only). Unit test: vectors of tests/suites/test_suite_ctr_drbg.data.
 
 [kat]
-files = ["kat/kat.json"]
+files = ["kat/kat.json", "kat/acvp.json"]
 
 [sizes]
 seed = { min = 32, max = 256 }

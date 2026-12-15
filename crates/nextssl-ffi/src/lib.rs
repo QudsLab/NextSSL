@@ -19,9 +19,25 @@ mod exports;
 mod handles;
 mod json;
 pub mod ops;
+mod tls;
 
 pub use boundary::{NextsslIn, NextsslOut};
 pub use exports::*;
+
+/// `nextssl_tls_state` flags.
+/// The handshake has not finished.
+pub const NEXTSSL_TLS_HANDSHAKING: u32 = 1;
+/// `nextssl_tls_pull` has bytes for the peer.
+pub const NEXTSSL_TLS_WANTS_WRITE: u32 = 2;
+/// Plaintext is waiting for `nextssl_tls_read`.
+pub const NEXTSSL_TLS_READABLE: u32 = 4;
+/// The peer sent close_notify: no more plaintext will come.
+pub const NEXTSSL_TLS_PEER_CLOSED: u32 = 8;
+/// The connection can take more bytes from the peer (`nextssl_tls_push`).
+pub const NEXTSSL_TLS_WANTS_READ: u32 = 16;
+/// A fatal error ended the connection (`nextssl_tls_info_json` says which); pull once more to
+/// send the alert, then free it.
+pub const NEXTSSL_TLS_FAILED: u32 = 32;
 
 /// Version of the C ABI; bumped on any incompatible change.
 pub const NEXTSSL_ABI_VERSION: u32 = 1;

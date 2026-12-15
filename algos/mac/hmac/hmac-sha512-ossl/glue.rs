@@ -8,8 +8,8 @@
 //! outer states computed once), as OpenSSL's HMAC provider does. Targets other than x86_64: the hmac-sha512 crate.
 
 #[cfg(target_arch = "x86_64")]
-use nextssl_core::Error;
-use nextssl_core::{Len, Mac, MacKeyed, Params, Result, Sizes, Stream, SymmetricKey, Zeroize};
+use nextssl_core::{Error, Zeroize};
+use nextssl_core::{Len, Mac, MacKeyed, Params, Result, Sizes, Stream, SymmetricKey};
 
 const KEY_MIN: usize = 1;
 const KEY_MAX: usize = 268435456;

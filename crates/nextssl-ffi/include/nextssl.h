@@ -6,6 +6,26 @@
 #include <stddef.h>
 #include <stdint.h>
 
+// `nextssl_tls_state` flags.
+// The handshake has not finished.
+#define NEXTSSL_TLS_HANDSHAKING 1
+
+// `nextssl_tls_pull` has bytes for the peer.
+#define NEXTSSL_TLS_WANTS_WRITE 2
+
+// Plaintext is waiting for `nextssl_tls_read`.
+#define NEXTSSL_TLS_READABLE 4
+
+// The peer sent close_notify: no more plaintext will come.
+#define NEXTSSL_TLS_PEER_CLOSED 8
+
+// The connection can take more bytes from the peer (`nextssl_tls_push`).
+#define NEXTSSL_TLS_WANTS_READ 16
+
+// A fatal error ended the connection (`nextssl_tls_info_json` says which); pull once more to
+// send the alert, then free it.
+#define NEXTSSL_TLS_FAILED 32
+
 // Version of the C ABI; bumped on any incompatible change.
 #define NEXTSSL_ABI_VERSION 1
 
@@ -1105,6 +1125,61 @@ int32_t nextssl_stream_apply(const char *alg,
                              const struct nextssl_in *nonce,
                              const struct nextssl_in *data,
                              struct nextssl_out *out);
+
+// Start a server connection for one accepted socket.
+int32_t nextssl_tls_accept(uint64_t config, uint64_t *handle);
+
+// New TLS 1.3 client configuration. `profile`: "commonssl", "commonssl-strict" or "tinyssl" (the
+// product's algorithms: post-quantum key exchange, ML-DSA certificates). `roots_pem`: the trusted CA
+// certificates, PEM. Share one configuration between connections; free it with
+// `nextssl_tls_config_free`.
+int32_t nextssl_tls_client_config_new(const char *profile,
+                                      const struct nextssl_in *roots_pem,
+                                      uint64_t *handle);
+
+// Queue close_notify (then pull and send it).
+int32_t nextssl_tls_close(uint64_t handle);
+
+// Free a TLS configuration. Connections already made from it keep working.
+int32_t nextssl_tls_config_free(uint64_t handle);
+
+// Start a client connection to `server_name` (DNS name or IP address, checked against the server's
+// certificate). Then pull the ClientHello and send it.
+int32_t nextssl_tls_connect(uint64_t config, const char *server_name, uint64_t *handle);
+
+// Free a TLS connection (its keys are wiped).
+int32_t nextssl_tls_free(uint64_t handle);
+
+// JSON `{"profile","version","suite","group","handshaking","error"}` (null where not known yet).
+int32_t nextssl_tls_info_json(uint64_t handle, struct nextssl_out *out);
+
+// Bytes to send to the peer, up to `out.cap` (`out.len` = count, 0 = nothing to send).
+int32_t nextssl_tls_pull(uint64_t handle, struct nextssl_out *out);
+
+// Feed bytes received from the peer. `*consumed` is how many were taken; fewer than given only when
+// 16 KiB of plaintext is waiting (read it, then push the rest).
+int32_t nextssl_tls_push(uint64_t handle, const struct nextssl_in *data, size_t *consumed);
+
+// Plaintext from the peer, up to `out.cap` (`out.len` = count; 0 = none waiting). A peer that closed
+// the transport without close_notify is `NEXTSSL_ERR_PROTOCOL_ABORTED`, never a clean end.
+int32_t nextssl_tls_read(uint64_t handle,
+                         struct nextssl_out *out);
+
+// New TLS 1.3 server configuration: `chain_pem` is the certificate chain (leaf first), `key_pem` the
+// leaf's PKCS#8 private key (ML-DSA, seed form). A key outside the profile or not matching the
+// certificate is `NEXTSSL_ERR_INVALID_INPUT`.
+int32_t nextssl_tls_server_config_new(const char *profile,
+                                      const struct nextssl_in *chain_pem,
+                                      const struct nextssl_in *key_pem,
+                                      uint64_t *handle);
+
+// `*flags` = `NEXTSSL_TLS_*` bits: handshaking, wants write, readable, peer closed, wants read, failed.
+int32_t nextssl_tls_state(uint64_t handle,
+                          uint32_t *flags);
+
+// Queue plaintext for the peer (sent once the handshake is done). `*written` is how much was taken:
+// at most 64 KiB waits unsent, pull and retry the rest.
+int32_t nextssl_tls_write(uint64_t handle, const struct nextssl_in *data, size_t *written);
 
 // Verifies a COSE_Sign1 envelope and writes its payload to `out`. The envelope must name
 // exactly `alg`. A bad signature is `NEXTSSL_ERR_AUTHENTICATION_FAILED`.

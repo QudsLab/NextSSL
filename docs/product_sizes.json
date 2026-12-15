@@ -1,0 +1,12 @@
+{
+ "platform": "windows-x64",
+ "note": "tools/product_build.py (release, LTO), shared library alone",
+ "commonssl": {
+  "library": 6824960,
+  "static": 60806782
+ },
+ "tinyssl": {
+  "library": 4490752,
+  "static": 45859916
+ }
+}

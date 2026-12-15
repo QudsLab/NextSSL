@@ -1,0 +1,47 @@
+[package]
+name = "nextssl-tls"
+description = "TLS 1.3 for CommonSSL and TinySSL: rustls (pinned, unmodified) with a CryptoProvider built from NextSSL algorithm crates."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+nextssl-core.workspace = true
+# The protocol engine. No ring, no aws-lc: every primitive below comes from a NextSSL crate. TLS 1.2 is off
+# (no post-quantum key exchange exists for it).
+rustls = { version = "=0.23.49", default-features = false, features = ["std", "custom-provider"] }
+# PKCS#8 / SPKI DER for ML-DSA keys (RFC 9881); RustCrypto, already in Cargo.lock.
+pkcs8 = { version = "0.11", default-features = false, features = ["alloc"] }
+# The algorithm crates (implementations picked as in profiles/*.toml [impl]).
+nextssl-algo-sha256 = { path = "../../algos/hash/sha2/sha256", optional = true }
+nextssl-algo-sha384-ossl = { path = "../../algos/hash/sha2/sha384-ossl" }
+nextssl-algo-hmac = { path = "../../algos/mac/hmac/hmac" }
+nextssl-algo-aes-256-gcm-ossl = { path = "../../algos/aead/aes-gcm/aes-256-gcm-ossl" }
+nextssl-algo-chacha20-poly1305-ossl = { path = "../../algos/aead/chacha/chacha20-poly1305-ossl", optional = true }
+nextssl-algo-ml-kem-768-libcrux = { path = "../../algos/kem/ml-kem/ml-kem-768-libcrux", optional = true }
+nextssl-algo-ml-kem-1024-libcrux = { path = "../../algos/kem/ml-kem/ml-kem-1024-libcrux" }
+nextssl-algo-x25519-mlkem768 = { path = "../../algos/kem/hybrid-kem/x25519-mlkem768", optional = true }
+nextssl-algo-secp384r1-mlkem1024 = { path = "../../algos/kem/hybrid-kem/secp384r1-mlkem1024" }
+nextssl-algo-ml-dsa-65-libcrux = { path = "../../algos/sign/ml-dsa/ml-dsa-65-libcrux", optional = true }
+nextssl-algo-ml-dsa-87-libcrux = { path = "../../algos/sign/ml-dsa/ml-dsa-87-libcrux" }
+nextssl-algo-os-entropy = { path = "../../algos/rng/os/os-entropy" }
+
+[features]
+# The algorithms only CommonSSL uses (ChaCha20-Poly1305 with SHA-256, X25519MLKEM768, MLKEM768, ML-DSA-65).
+# TinySSL builds turn it off, so those crates are not in the TinySSL library.
+default = ["commonssl"]
+commonssl = [
+    "dep:nextssl-algo-sha256",
+    "dep:nextssl-algo-chacha20-poly1305-ossl",
+    "dep:nextssl-algo-ml-kem-768-libcrux",
+    "dep:nextssl-algo-x25519-mlkem768",
+    "dep:nextssl-algo-ml-dsa-65-libcrux",
+]
+
+[dev-dependencies]
+toml = "1"

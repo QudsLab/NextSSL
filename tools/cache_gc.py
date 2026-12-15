@@ -59,6 +59,42 @@ def rmtree(path):
         shutil.rmtree(path, ignore_errors=True)
 
 
+DOCKER_BUDGET_GB = 25
+UNITS = {"B": 1, "KB": 1e3, "MB": 1e6, "GB": 1e9, "TB": 1e12, "kB": 1e3}
+
+
+def docker_bytes(text):
+    """'28.5GB' -> bytes (docker prints decimal units)."""
+    text = text.strip().split(" ")[0]
+    for u in sorted(UNITS, key=len, reverse=True):
+        if text.endswith(u):
+            try:
+                return int(float(text[: -len(u)]) * UNITS[u])
+            except ValueError:
+                return 0
+    return 0
+
+
+def docker_rows():
+    """Docker images, volumes (one row each) and build cache, measured only when the engine already runs: this
+    never starts Docker, and never deletes a volume (the gate volumes nsl-target / nsl-wasm-target are pruned
+    by hand, with the owner's OK). Returns [(name, bytes)] or None when Docker is not running."""
+    import json
+    try:
+        r = subprocess.run(["docker", "system", "df", "-v", "--format", "{{json .}}"], capture_output=True,
+                           text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if r.returncode != 0 or not r.stdout.strip():
+        return None
+    d = json.loads(r.stdout)
+    rows = [("docker images", sum(docker_bytes(i.get("Size", "0B")) for i in d.get("Images") or []))]
+    for v in d.get("Volumes") or []:
+        rows.append((f"docker volume {v.get('Name', '?')[:12]}", docker_bytes(v.get("Size", "0B"))))
+    rows.append(("docker build cache", sum(docker_bytes(c.get("Size", "0B")) for c in d.get("BuildCache") or [])))
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true", help="delete what is over budget")
@@ -110,9 +146,25 @@ def main():
                         n += 1
                 action = f"pruned {n} items"
         rows.append((name, s, max_gb, action))
+    dk = docker_rows()
+    if dk is None:
+        rows.append(("docker (not running)", 0, DOCKER_BUDGET_GB, "not measured"))
+    else:
+        dsum = sum(b for _, b in dk)
+        total += dsum
+        for name, b in dk:
+            rows.append((name, b, "", ""))
+        rows.append(("docker total", dsum, DOCKER_BUDGET_GB,
+                     "over limit (manual: docker system df, prune with the owner's OK)" if dsum > DOCKER_BUDGET_GB * GB
+                     else "ok"))
     print(f"{'cache':26}{'size GB':>10}{'limit GB':>10}  action")
     for name, s, lim, act in rows:
+        if name == "docker total":
+            continue  # its parts are rows of their own; the total is printed below
         print(f"{name:26}{s / GB:>10.1f}{lim:>10}  {act}")
+    for name, s, lim, act in rows:
+        if name == "docker total":
+            print(f"{'  (docker total)':26}{s / GB:>10.1f}{lim:>10}  {act}")
     print(f"{'SUM':26}{total / GB:>10.1f}{TOTAL_BUDGET_GB:>10}")
     if total > TOTAL_BUDGET_GB * GB:
         print(f"WARNING: caches use {total / GB:.1f} GB, over the {TOTAL_BUDGET_GB} GB budget")

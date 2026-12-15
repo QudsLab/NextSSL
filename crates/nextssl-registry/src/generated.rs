@@ -5,6 +5,7 @@ use crate::{AlgoInfo, Ctor};
 use nextssl_core::{Kind, Len, ParamSpec, ParamType, Sizes, Status, Tier};
 
 pub static ALGORITHMS: &[AlgoInfo] = &[
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "128-eea3",
         kind: Kind::StreamCipher,
@@ -28,6 +29,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_128_eea3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "3des",
         kind: Kind::BlockCipher,
@@ -51,6 +53,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_3des::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "3icp",
         kind: Kind::Sign,
@@ -74,6 +77,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_3icp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "3way",
         kind: Kind::BlockCipher,
@@ -97,6 +101,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_3way::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "4hfe",
         kind: Kind::Pke,
@@ -216,6 +221,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_a5_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "abacus-224-sha3r1",
         kind: Kind::Hash,
@@ -239,6 +245,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_abacus_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "abacus-256-sha3r1",
         kind: Kind::Hash,
@@ -262,6 +269,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_abacus_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "abacus-384-sha3r1",
         kind: Kind::Hash,
@@ -285,6 +293,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_abacus_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "abacus-512-sha3r1",
         kind: Kind::Hash,
@@ -308,6 +317,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_abacus_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "abc",
         kind: Kind::StreamCipher,
@@ -331,6 +341,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_abc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "abc-v1",
         kind: Kind::StreamCipher,
@@ -354,6 +365,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_abc_v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ace",
         kind: Kind::Aead,
@@ -377,6 +389,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ace::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aceae128v1",
         kind: Kind::Aead,
@@ -400,6 +413,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aceae128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aceae128v1-lwc1",
         kind: Kind::Aead,
@@ -423,6 +437,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aceae128v1_lwc1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "acehash256v1",
         kind: Kind::Hash,
@@ -446,6 +461,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_acehash256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "acehash256v1-lwc1",
         kind: Kind::Hash,
@@ -469,6 +485,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_acehash256v1_lwc1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "achterbahn-128",
         kind: Kind::StreamCipher,
@@ -492,6 +509,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_achterbahn_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "achterbahn-80",
         kind: Kind::StreamCipher,
@@ -515,6 +533,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_achterbahn_80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "achterbahn-v1",
         kind: Kind::StreamCipher,
@@ -538,6 +557,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_achterbahn_v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "acorn",
         kind: Kind::Aead,
@@ -561,6 +581,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_acorn::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "acorn128v2",
         kind: Kind::Aead,
@@ -584,6 +605,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_acorn128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "acorn128v3",
         kind: Kind::Aead,
@@ -607,6 +629,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_acorn128v3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "adler32",
         kind: Kind::Checksum,
@@ -630,6 +653,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_adler32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aeadaes128ocbtaglen128v1",
         kind: Kind::Aead,
@@ -653,6 +677,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aeadaes128ocbtaglen128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aeadaes128ocbtaglen64v1",
         kind: Kind::Aead,
@@ -676,6 +701,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aeadaes128ocbtaglen64v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aeadaes128ocbtaglen96v1",
         kind: Kind::Aead,
@@ -699,6 +725,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aeadaes128ocbtaglen96v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aeadaes192ocbtaglen64v1",
         kind: Kind::Aead,
@@ -722,6 +749,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aeadaes192ocbtaglen64v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aeadaes192ocbtaglen96v1",
         kind: Kind::Aead,
@@ -745,6 +773,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aeadaes192ocbtaglen96v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aeadaes256ocbtaglen128v1",
         kind: Kind::Aead,
@@ -768,6 +797,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aeadaes256ocbtaglen128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aeadaes256ocbtaglen64v1",
         kind: Kind::Aead,
@@ -791,6 +821,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aeadaes256ocbtaglen64v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aeadaes256ocbtaglen96v1",
         kind: Kind::Aead,
@@ -814,6 +845,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aeadaes256ocbtaglen96v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aegis128",
         kind: Kind::Aead,
@@ -837,6 +869,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aegis128l",
         kind: Kind::Aead,
@@ -860,6 +893,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis128l::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aegis128l-aegisc",
         kind: Kind::Aead,
@@ -883,6 +917,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis128l_aegisc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aegis128l-mac",
         kind: Kind::Mac,
@@ -909,6 +944,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_aegis128l_mac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aegis128x2",
         kind: Kind::Aead,
@@ -932,6 +968,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis128x2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aegis128x4",
         kind: Kind::Aead,
@@ -955,6 +992,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis128x4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aegis128x4-aegisc",
         kind: Kind::Aead,
@@ -978,6 +1016,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis128x4_aegisc::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aegis256",
         kind: Kind::Aead,
@@ -1001,6 +1040,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis256::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aegis256-aegisc",
         kind: Kind::Aead,
@@ -1024,6 +1064,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis256_aegisc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aegis256x2",
         kind: Kind::Aead,
@@ -1047,6 +1088,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis256x2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aegis256x4",
         kind: Kind::Aead,
@@ -1070,6 +1112,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis256x4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aegis256x4-aegisc",
         kind: Kind::Aead,
@@ -1093,6 +1136,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis256x4_aegisc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128",
         kind: Kind::BlockCipher,
@@ -1116,6 +1160,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_aes_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-cbc",
         kind: Kind::BlockMode,
@@ -1141,6 +1186,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_128_cbc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-cbc-cs1",
         kind: Kind::BlockMode,
@@ -1164,6 +1210,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_128_cbc_cs1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-cbc-cs2",
         kind: Kind::BlockMode,
@@ -1187,6 +1234,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_128_cbc_cs2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-cbc-cs3",
         kind: Kind::BlockMode,
@@ -1210,6 +1258,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_128_cbc_cs3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-ccm",
         kind: Kind::Aead,
@@ -1233,6 +1282,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_128_ccm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-ccm-8",
         kind: Kind::Aead,
@@ -1256,6 +1306,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_128_ccm_8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-cfb",
         kind: Kind::BlockMode,
@@ -1279,6 +1330,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_128_cfb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-cfb8",
         kind: Kind::BlockMode,
@@ -1302,6 +1354,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_128_cfb8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-ctr",
         kind: Kind::StreamCipher,
@@ -1325,6 +1378,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_aes_128_ctr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-eax",
         kind: Kind::Aead,
@@ -1348,6 +1402,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_128_eax::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-ecb",
         kind: Kind::BlockMode,
@@ -1373,6 +1428,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_128_ecb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-eme2",
         kind: Kind::BlockMode,
@@ -1396,6 +1452,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_128_eme2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-gcm",
         kind: Kind::Aead,
@@ -1419,6 +1476,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_128_gcm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-gcm-ring",
         kind: Kind::Aead,
@@ -1442,6 +1500,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_128_gcm_ring::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-gcm-siv",
         kind: Kind::Aead,
@@ -1465,6 +1524,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_128_gcm_siv::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-ocb3",
         kind: Kind::Aead,
@@ -1488,6 +1548,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_128_ocb3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-ofb",
         kind: Kind::StreamCipher,
@@ -1511,6 +1572,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_aes_128_ofb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-128-xts",
         kind: Kind::BlockMode,
@@ -1534,6 +1596,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_128_xts::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-192",
         kind: Kind::BlockCipher,
@@ -1557,6 +1620,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_aes_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-192-cbc",
         kind: Kind::BlockMode,
@@ -1582,6 +1646,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_192_cbc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-192-ccm",
         kind: Kind::Aead,
@@ -1605,6 +1670,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_192_ccm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-192-cfb",
         kind: Kind::BlockMode,
@@ -1628,6 +1694,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_192_cfb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-192-cfb8",
         kind: Kind::BlockMode,
@@ -1651,6 +1718,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_192_cfb8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-192-ctr",
         kind: Kind::StreamCipher,
@@ -1674,6 +1742,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_aes_192_ctr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-192-eax",
         kind: Kind::Aead,
@@ -1697,6 +1766,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_192_eax::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-192-ecb",
         kind: Kind::BlockMode,
@@ -1722,6 +1792,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_192_ecb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-192-eme2",
         kind: Kind::BlockMode,
@@ -1745,6 +1816,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_192_eme2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-192-gcm",
         kind: Kind::Aead,
@@ -1768,6 +1840,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_192_gcm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-192-ocb3",
         kind: Kind::Aead,
@@ -1791,6 +1864,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_192_ocb3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-192-ofb",
         kind: Kind::StreamCipher,
@@ -1814,6 +1888,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_aes_192_ofb::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256",
         kind: Kind::BlockCipher,
@@ -1837,6 +1912,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_aes_256::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-cbc",
         kind: Kind::BlockMode,
@@ -1862,6 +1938,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_256_cbc::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-cbc-ossl",
         kind: Kind::BlockMode,
@@ -1887,6 +1964,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_256_cbc_ossl::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-ccm",
         kind: Kind::Aead,
@@ -1910,6 +1988,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_256_ccm::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-ccm-ossl",
         kind: Kind::Aead,
@@ -1933,6 +2012,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_256_ccm_ossl::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-cfb",
         kind: Kind::BlockMode,
@@ -1956,6 +2036,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_256_cfb::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-cfb8",
         kind: Kind::BlockMode,
@@ -1979,6 +2060,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_256_cfb8::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-ctr",
         kind: Kind::StreamCipher,
@@ -2002,6 +2084,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_aes_256_ctr::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-ctr-ossl",
         kind: Kind::StreamCipher,
@@ -2025,6 +2108,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_aes_256_ctr_ossl::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-eax",
         kind: Kind::Aead,
@@ -2048,6 +2132,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_256_eax::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-256-ecb",
         kind: Kind::BlockMode,
@@ -2073,6 +2158,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_256_ecb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-256-eme2",
         kind: Kind::BlockMode,
@@ -2096,6 +2182,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_256_eme2::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "aes-256-gcm",
         kind: Kind::Aead,
@@ -2119,6 +2206,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_256_gcm::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "aes-256-gcm-ossl",
         kind: Kind::Aead,
@@ -2142,6 +2230,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_256_gcm_ossl::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-256-gcm-ring",
         kind: Kind::Aead,
@@ -2165,6 +2254,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_256_gcm_ring::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-gcm-siv",
         kind: Kind::Aead,
@@ -2188,6 +2278,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_256_gcm_siv::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-256-ocb3",
         kind: Kind::Aead,
@@ -2211,6 +2302,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_256_ocb3::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-ofb",
         kind: Kind::StreamCipher,
@@ -2234,6 +2326,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_aes_256_ofb::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-xts",
         kind: Kind::BlockMode,
@@ -2257,6 +2350,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_256_xts::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-256-xts-ossl",
         kind: Kind::BlockMode,
@@ -2280,6 +2374,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_256_xts_ossl::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-cbc-hmac-sha256",
         kind: Kind::Aead,
@@ -2303,6 +2398,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_cbc_hmac_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-cbc-hmac-sha512",
         kind: Kind::Aead,
@@ -2326,6 +2422,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_cbc_hmac_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-cmac",
         kind: Kind::Mac,
@@ -2349,6 +2446,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_aes_cmac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-cmac-prf-128",
         kind: Kind::Mac,
@@ -2372,6 +2470,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_aes_cmac_prf_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-copa",
         kind: Kind::Aead,
@@ -2395,6 +2494,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_copa::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-fpe-ff1",
         kind: Kind::BlockMode,
@@ -2420,6 +2520,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_fpe_ff1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-gmac",
         kind: Kind::Mac,
@@ -2443,6 +2544,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_aes_gmac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-kw",
         kind: Kind::BlockMode,
@@ -2466,6 +2568,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_kw::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-kwp",
         kind: Kind::BlockMode,
@@ -2489,6 +2592,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_aes_kwp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-pmac",
         kind: Kind::Mac,
@@ -2512,6 +2616,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_aes_pmac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-siv-cmac-256",
         kind: Kind::Aead,
@@ -2535,6 +2640,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_siv_cmac_256::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aes-siv-cmac-512",
         kind: Kind::Aead,
@@ -2558,6 +2664,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_siv_cmac_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes-xcbc-mac-96",
         kind: Kind::Mac,
@@ -2581,6 +2688,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_aes_xcbc_mac_96::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128avalanchev1",
         kind: Kind::Aead,
@@ -2604,6 +2712,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128avalanchev1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128cpfbv1",
         kind: Kind::Aead,
@@ -2627,6 +2736,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128cpfbv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128marble4rv1",
         kind: Kind::Aead,
@@ -2650,6 +2760,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128marble4rv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128n12clocv1",
         kind: Kind::Aead,
@@ -2673,6 +2784,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128n12clocv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128n12silcv1",
         kind: Kind::Aead,
@@ -2696,6 +2808,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128n12silcv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128n12t8clocv2",
         kind: Kind::Aead,
@@ -2719,6 +2832,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128n12t8clocv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128n12t8clocv3",
         kind: Kind::Aead,
@@ -2742,6 +2856,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128n12t8clocv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128n12t8silcv2",
         kind: Kind::Aead,
@@ -2765,6 +2880,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128n12t8silcv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128n12t8silcv3",
         kind: Kind::Aead,
@@ -2788,6 +2904,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128n12t8silcv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128n8clocv1",
         kind: Kind::Aead,
@@ -2811,6 +2928,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128n8clocv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128n8silcv1",
         kind: Kind::Aead,
@@ -2834,6 +2952,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128n8silcv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128n8t8clocv2",
         kind: Kind::Aead,
@@ -2857,6 +2976,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128n8t8clocv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128n8t8silcv2",
         kind: Kind::Aead,
@@ -2880,6 +3000,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128n8t8silcv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128otrcv3",
         kind: Kind::Aead,
@@ -2903,6 +3024,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128otrcv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128otrpv1",
         kind: Kind::Aead,
@@ -2926,6 +3048,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128otrpv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128otrpv2",
         kind: Kind::Aead,
@@ -2949,6 +3072,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128otrpv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128otrpv3",
         kind: Kind::Aead,
@@ -2972,6 +3096,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128otrpv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128otrsv1",
         kind: Kind::Aead,
@@ -2995,6 +3120,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128otrsv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128otrsv2",
         kind: Kind::Aead,
@@ -3018,6 +3144,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128otrsv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128otrsv3",
         kind: Kind::Aead,
@@ -3041,6 +3168,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128otrsv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128poetv1aes128",
         kind: Kind::Aead,
@@ -3064,6 +3192,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128poetv1aes128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128poetv1aes4",
         kind: Kind::Aead,
@@ -3087,6 +3216,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128poetv1aes4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128poetv2aes128ni",
         kind: Kind::Aead,
@@ -3110,6 +3240,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128poetv2aes128ni::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes128poetv2aes4ni",
         kind: Kind::Aead,
@@ -3133,6 +3264,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes128poetv2aes4ni::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes192avalanchev1",
         kind: Kind::Aead,
@@ -3156,6 +3288,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes192avalanchev1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes256avalanchev1",
         kind: Kind::Aead,
@@ -3179,6 +3312,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes256avalanchev1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes256cpfbv1",
         kind: Kind::Aead,
@@ -3202,6 +3336,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes256cpfbv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes256otrcv3",
         kind: Kind::Aead,
@@ -3225,6 +3360,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes256otrcv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes256otrpv1",
         kind: Kind::Aead,
@@ -3248,6 +3384,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes256otrpv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes256otrpv2",
         kind: Kind::Aead,
@@ -3271,6 +3408,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes256otrpv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes256otrpv3",
         kind: Kind::Aead,
@@ -3294,6 +3432,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes256otrpv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes256otrsv1",
         kind: Kind::Aead,
@@ -3317,6 +3456,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes256otrsv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes256otrsv2",
         kind: Kind::Aead,
@@ -3340,6 +3480,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes256otrsv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aes256otrsv3",
         kind: Kind::Aead,
@@ -3363,6 +3504,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes256otrsv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aescopav2",
         kind: Kind::Aead,
@@ -3386,6 +3528,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aescopav2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aesjambuv1",
         kind: Kind::Aead,
@@ -3409,6 +3552,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aesjambuv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aesjambuv2",
         kind: Kind::Aead,
@@ -3432,6 +3576,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aesjambuv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aezv1",
         kind: Kind::Aead,
@@ -3455,6 +3600,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aezv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aezv3",
         kind: Kind::Aead,
@@ -3478,6 +3624,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aezv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aezv4",
         kind: Kind::Aead,
@@ -3501,6 +3648,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aezv4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aezv5",
         kind: Kind::Aead,
@@ -3524,6 +3672,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aezv5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer-l1-param1-r1",
         kind: Kind::Sign,
@@ -3547,6 +3696,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer_l1_param1_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer-l1-param2-r1",
         kind: Kind::Sign,
@@ -3570,6 +3720,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer_l1_param2_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer-l1-param3-r1",
         kind: Kind::Sign,
@@ -3593,6 +3744,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer_l1_param3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer-l3-param1-r1",
         kind: Kind::Sign,
@@ -3616,6 +3768,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer_l3_param1_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer-l3-param2-r1",
         kind: Kind::Sign,
@@ -3639,6 +3792,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer_l3_param2_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer-l3-param3-r1",
         kind: Kind::Sign,
@@ -3662,6 +3816,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer_l3_param3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer-l5-param1-r1",
         kind: Kind::Sign,
@@ -3685,6 +3840,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer_l5_param1_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer-l5-param2-r1",
         kind: Kind::Sign,
@@ -3708,6 +3864,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer_l5_param2_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer-l5-param3-r1",
         kind: Kind::Sign,
@@ -3731,6 +3888,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer_l5_param3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer128fv3",
         kind: Kind::Sign,
@@ -3754,6 +3912,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer128fv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer128fv3new",
         kind: Kind::Sign,
@@ -3777,6 +3936,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer128fv3new::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer128sv3",
         kind: Kind::Sign,
@@ -3800,6 +3960,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer128sv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer128sv3new",
         kind: Kind::Sign,
@@ -3823,6 +3984,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer128sv3new::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer192fv3",
         kind: Kind::Sign,
@@ -3846,6 +4008,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer192fv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer192fv3new",
         kind: Kind::Sign,
@@ -3869,6 +4032,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer192fv3new::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer192sv3",
         kind: Kind::Sign,
@@ -3892,6 +4056,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer192sv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer192sv3new",
         kind: Kind::Sign,
@@ -3915,6 +4080,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer192sv3new::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer256fv3",
         kind: Kind::Sign,
@@ -3938,6 +4104,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer256fv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer256fv3new",
         kind: Kind::Sign,
@@ -3961,6 +4128,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer256fv3new::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer256sv3",
         kind: Kind::Sign,
@@ -3984,6 +4152,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer256sv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aimer256sv3new",
         kind: Kind::Sign,
@@ -4007,6 +4176,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_aimer256sv3new::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "akcn-mlwe-cca-r1",
         kind: Kind::Pke,
@@ -4030,6 +4200,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_akcn_mlwe_cca_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "alteq-1fe",
         kind: Kind::Sign,
@@ -4053,6 +4224,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_alteq_1fe::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "alteq-1lp",
         kind: Kind::Sign,
@@ -4076,6 +4248,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_alteq_1lp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "alteq-3fe",
         kind: Kind::Sign,
@@ -4099,6 +4272,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_alteq_3fe::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "alteq-3lp",
         kind: Kind::Sign,
@@ -4122,6 +4296,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_alteq_3lp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "alteq-5fe",
         kind: Kind::Sign,
@@ -4145,6 +4320,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_alteq_5fe::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "alteq-5lp",
         kind: Kind::Sign,
@@ -4168,6 +4344,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_alteq_5lp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "amastrid",
         kind: Kind::StreamCipher,
@@ -4191,6 +4368,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_amastrid::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ansi-x917-rng-3des",
         kind: Kind::Drbg,
@@ -4214,6 +4392,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Drbg(nextssl_algo_ansi_x917_rng_3des::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ansi-x919-mac",
         kind: Kind::Mac,
@@ -4237,6 +4416,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_ansi_x919_mac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "antcrypt-phc",
         kind: Kind::PwHash,
@@ -4264,6 +4444,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_antcrypt_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "anubis",
         kind: Kind::BlockCipher,
@@ -4287,6 +4468,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_anubis::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "apr1-md5",
         kind: Kind::PwHash,
@@ -4310,6 +4492,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_apr1_md5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "argon2d",
         kind: Kind::PwHash,
@@ -4338,6 +4521,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_argon2d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "argon2d-v10",
         kind: Kind::PwHash,
@@ -4366,6 +4550,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_argon2d_v10::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "argon2i",
         kind: Kind::PwHash,
@@ -4394,6 +4579,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_argon2i::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "argon2i-v10",
         kind: Kind::PwHash,
@@ -4422,6 +4608,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_argon2i_v10::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "argon2id",
         kind: Kind::PwHash,
@@ -4450,6 +4637,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_argon2id::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aria-128",
         kind: Kind::BlockCipher,
@@ -4473,6 +4661,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_aria_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aria-128-gcm",
         kind: Kind::Aead,
@@ -4496,6 +4685,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aria_128_gcm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aria-192",
         kind: Kind::BlockCipher,
@@ -4519,6 +4709,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_aria_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aria-256",
         kind: Kind::BlockCipher,
@@ -4542,6 +4733,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_aria_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "arirang-224-sha3r1",
         kind: Kind::Hash,
@@ -4565,6 +4757,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_arirang_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "arirang-256-sha3r1",
         kind: Kind::Hash,
@@ -4588,6 +4781,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_arirang_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "arirang-384-sha3r1",
         kind: Kind::Hash,
@@ -4611,6 +4805,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_arirang_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "arirang-512-sha3r1",
         kind: Kind::Hash,
@@ -4634,6 +4829,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_arirang_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "artemia128v1",
         kind: Kind::Aead,
@@ -4657,6 +4853,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_artemia128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "artemia128v12",
         kind: Kind::Aead,
@@ -4680,6 +4877,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_artemia128v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "artemia256v1",
         kind: Kind::Aead,
@@ -4703,6 +4901,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_artemia256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "artemia256v12",
         kind: Kind::Aead,
@@ -4726,6 +4925,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_artemia256v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascii85",
         kind: Kind::Encoding,
@@ -4749,6 +4949,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_ascii85::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon-80pq",
         kind: Kind::Aead,
@@ -4772,6 +4973,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ascon_80pq::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon-aead128",
         kind: Kind::Aead,
@@ -4795,6 +4997,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ascon_aead128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon-aead128a",
         kind: Kind::Aead,
@@ -4818,6 +5021,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ascon_aead128a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon-cxof128",
         kind: Kind::Xof,
@@ -4843,6 +5047,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_ascon_cxof128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon-hash-v12",
         kind: Kind::Hash,
@@ -4866,6 +5071,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_ascon_hash_v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon-hash256",
         kind: Kind::Hash,
@@ -4889,6 +5095,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_ascon_hash256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon-mac",
         kind: Kind::Mac,
@@ -4912,6 +5119,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_ascon_mac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon-prf",
         kind: Kind::Mac,
@@ -4937,6 +5145,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_ascon_prf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon-sign",
         kind: Kind::Sign,
@@ -4960,6 +5169,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ascon_sign::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon128abi32v12",
         kind: Kind::Aead,
@@ -4983,6 +5193,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ascon128abi32v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon128av11",
         kind: Kind::Aead,
@@ -5006,6 +5217,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ascon128av11::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon128av12",
         kind: Kind::Aead,
@@ -5029,6 +5241,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ascon128av12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon128bi32v12",
         kind: Kind::Aead,
@@ -5052,6 +5265,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ascon128bi32v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon128v1",
         kind: Kind::Aead,
@@ -5075,6 +5289,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ascon128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon128v11",
         kind: Kind::Aead,
@@ -5098,6 +5313,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ascon128v11::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon128v12",
         kind: Kind::Aead,
@@ -5121,6 +5337,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ascon128v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon80pqv12",
         kind: Kind::Aead,
@@ -5144,6 +5361,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ascon80pqv12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ascon96v1",
         kind: Kind::Aead,
@@ -5167,6 +5385,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ascon96v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "asconhashabi32v12",
         kind: Kind::Hash,
@@ -5190,6 +5409,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_asconhashabi32v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "asconhashav12",
         kind: Kind::Hash,
@@ -5213,6 +5433,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_asconhashav12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "asconhashbi32v12",
         kind: Kind::Hash,
@@ -5236,6 +5457,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_asconhashbi32v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "asconxofav12",
         kind: Kind::Hash,
@@ -5259,6 +5481,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_asconxofav12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "asconxofv12",
         kind: Kind::Hash,
@@ -5282,6 +5505,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_asconxofv12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "atelopus32",
         kind: Kind::Hash,
@@ -5305,6 +5529,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_atelopus32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "atelopus64",
         kind: Kind::Hash,
@@ -5328,6 +5553,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_atelopus64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aurora-224-sha3r1",
         kind: Kind::Hash,
@@ -5351,6 +5577,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_aurora_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aurora-256-sha3r1",
         kind: Kind::Hash,
@@ -5374,6 +5601,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_aurora_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aurora-384-sha3r1",
         kind: Kind::Hash,
@@ -5397,6 +5625,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_aurora_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "aurora-512-sha3r1",
         kind: Kind::Hash,
@@ -5420,6 +5649,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_aurora_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bake-bpace",
         kind: Kind::Pake,
@@ -5443,6 +5673,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pake(nextssl_algo_bake_bpace::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bake-kdf",
         kind: Kind::Kdf,
@@ -5468,6 +5699,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_bake_kdf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "balloon",
         kind: Kind::PwHash,
@@ -5494,6 +5726,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_balloon::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "base16",
         kind: Kind::Encoding,
@@ -5517,6 +5750,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base16::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "base32",
         kind: Kind::Encoding,
@@ -5540,6 +5774,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base32-dnscurve",
         kind: Kind::Encoding,
@@ -5563,6 +5798,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base32_dnscurve::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base32-dnssec",
         kind: Kind::Encoding,
@@ -5586,6 +5822,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base32_dnssec::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "base32hex",
         kind: Kind::Encoding,
@@ -5609,6 +5846,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base32hex::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base45",
         kind: Kind::Encoding,
@@ -5632,6 +5870,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base45::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base58",
         kind: Kind::Encoding,
@@ -5655,6 +5894,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base58::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base58-flickr",
         kind: Kind::Encoding,
@@ -5678,6 +5918,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base58_flickr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base58-ripple",
         kind: Kind::Encoding,
@@ -5701,6 +5942,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base58_ripple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base58check",
         kind: Kind::Encoding,
@@ -5724,6 +5966,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base58check::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "base64",
         kind: Kind::Encoding,
@@ -5747,6 +5990,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base64-bcrypt",
         kind: Kind::Encoding,
@@ -5770,6 +6014,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base64_bcrypt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base64-binhex",
         kind: Kind::Encoding,
@@ -5793,6 +6038,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base64_binhex::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base64-crypt",
         kind: Kind::Encoding,
@@ -5816,6 +6062,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base64_crypt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base64-imap-mutf7",
         kind: Kind::Encoding,
@@ -5839,6 +6086,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base64_imap_mutf7::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base64-mime",
         kind: Kind::Encoding,
@@ -5862,6 +6110,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base64_mime::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base64-nopad",
         kind: Kind::Encoding,
@@ -5885,6 +6134,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base64_nopad::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "base64url",
         kind: Kind::Encoding,
@@ -5908,6 +6158,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base64url::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base64url-nopad",
         kind: Kind::Encoding,
@@ -5931,6 +6182,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base64url_nopad::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base85",
         kind: Kind::Encoding,
@@ -5954,6 +6206,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base85::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "base91",
         kind: Kind::Encoding,
@@ -5977,6 +6230,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base91::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bash224",
         kind: Kind::Hash,
@@ -6000,6 +6254,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bash224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bash256",
         kind: Kind::Hash,
@@ -6023,6 +6278,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bash256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bash384",
         kind: Kind::Hash,
@@ -6046,6 +6302,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bash384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bash512",
         kind: Kind::Hash,
@@ -6069,6 +6326,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bash512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "battcrypt-phc",
         kind: Kind::PwHash,
@@ -6096,6 +6354,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_battcrypt_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bblake256",
         kind: Kind::Hash,
@@ -6119,6 +6378,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bblake256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bblake512",
         kind: Kind::Hash,
@@ -6142,6 +6402,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bblake512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bcrypt",
         kind: Kind::PwHash,
@@ -6167,6 +6428,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_bcrypt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bcrypt-2x",
         kind: Kind::PwHash,
@@ -6192,6 +6454,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_bcrypt_2x::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bcrypt-pbkdf",
         kind: Kind::PwHash,
@@ -6218,6 +6481,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_bcrypt_pbkdf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "beamsplitter",
         kind: Kind::Hash,
@@ -6241,6 +6505,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_beamsplitter::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bebb4185",
         kind: Kind::Hash,
@@ -6264,6 +6529,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bebb4185::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bech32",
         kind: Kind::Encoding,
@@ -6289,6 +6555,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_bech32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bech32m",
         kind: Kind::Encoding,
@@ -6314,6 +6581,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_bech32m::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "belt",
         kind: Kind::BlockCipher,
@@ -6337,6 +6605,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_belt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "belt-che",
         kind: Kind::Aead,
@@ -6360,6 +6629,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_belt_che::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "belt-dwp",
         kind: Kind::Aead,
@@ -6383,6 +6653,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_belt_dwp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "belt-hash",
         kind: Kind::Hash,
@@ -6406,6 +6677,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_belt_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "belt-hmac",
         kind: Kind::Mac,
@@ -6429,6 +6701,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_belt_hmac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "belt-kwp",
         kind: Kind::BlockMode,
@@ -6452,6 +6725,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_belt_kwp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "belt-mac",
         kind: Kind::Mac,
@@ -6475,6 +6749,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_belt_mac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "belt-pbkdf",
         kind: Kind::PwHash,
@@ -6501,6 +6776,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_belt_pbkdf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bign-keytransport",
         kind: Kind::Pke,
@@ -6524,6 +6800,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_bign_keytransport::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bign-keytransport-192",
         kind: Kind::Pke,
@@ -6547,6 +6824,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_bign_keytransport_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bign-keytransport-256",
         kind: Kind::Pke,
@@ -6570,6 +6848,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_bign_keytransport_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bigquake1",
         kind: Kind::Kem,
@@ -6593,6 +6872,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_bigquake1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bigquake3",
         kind: Kind::Kem,
@@ -6616,6 +6896,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_bigquake3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bigquake5",
         kind: Kind::Kem,
@@ -6639,6 +6920,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_bigquake5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bike-l1",
         kind: Kind::Kem,
@@ -6662,6 +6944,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_bike_l1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bike-l3",
         kind: Kind::Kem,
@@ -6685,6 +6968,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_bike_l3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bike-l5",
         kind: Kind::Kem,
@@ -6708,6 +6992,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_bike_l5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bike1-l1-fo-r2",
         kind: Kind::Kem,
@@ -6731,6 +7016,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_bike1_l1_fo_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bike1-l1-r2",
         kind: Kind::Kem,
@@ -6754,6 +7040,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_bike1_l1_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bike1-l3-fo-r2",
         kind: Kind::Kem,
@@ -6777,6 +7064,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_bike1_l3_fo_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bike2-l1-r2",
         kind: Kind::Kem,
@@ -6800,6 +7088,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_bike2_l1_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bike3-l1-r2",
         kind: Kind::Kem,
@@ -6823,6 +7112,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_bike3_l1_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "biscuit-128f-r1",
         kind: Kind::Sign,
@@ -6846,6 +7136,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_biscuit_128f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "biscuit-128s-r1",
         kind: Kind::Sign,
@@ -6869,6 +7160,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_biscuit_128s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "biscuit-192f-r1",
         kind: Kind::Sign,
@@ -6892,6 +7184,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_biscuit_192f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "biscuit-192s-r1",
         kind: Kind::Sign,
@@ -6915,6 +7208,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_biscuit_192s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "biscuit-256f-r1",
         kind: Kind::Sign,
@@ -6938,6 +7232,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_biscuit_256f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "biscuit-256s-r1",
         kind: Kind::Sign,
@@ -6961,6 +7256,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_biscuit_256s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake-224-sha3r1",
         kind: Kind::Hash,
@@ -6984,6 +7280,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake-224-sha3r2",
         kind: Kind::Hash,
@@ -7007,6 +7304,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake_224_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake-224-sha3r3",
         kind: Kind::Hash,
@@ -7030,6 +7328,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake_224_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake-256-sha3r1",
         kind: Kind::Hash,
@@ -7053,6 +7352,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake-256-sha3r2",
         kind: Kind::Hash,
@@ -7076,6 +7376,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake_256_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake-256-sha3r3",
         kind: Kind::Hash,
@@ -7099,6 +7400,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake_256_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake-384-sha3r1",
         kind: Kind::Hash,
@@ -7122,6 +7424,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake-384-sha3r3",
         kind: Kind::Hash,
@@ -7145,6 +7448,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake_384_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake-512",
         kind: Kind::Hash,
@@ -7168,6 +7472,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake-512-sha3r1",
         kind: Kind::Hash,
@@ -7191,6 +7496,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake-512-sha3r3",
         kind: Kind::Hash,
@@ -7214,6 +7520,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake_512_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake256",
         kind: Kind::Hash,
@@ -7237,6 +7544,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake256::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "blake2b-512",
         kind: Kind::Hash,
@@ -7262,6 +7570,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake2b_512::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "blake2b-512-sodium",
         kind: Kind::Hash,
@@ -7287,6 +7596,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake2b_512_sodium::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "blake2b-mac",
         kind: Kind::Mac,
@@ -7310,6 +7620,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_blake2b_mac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake2bp",
         kind: Kind::Hash,
@@ -7333,6 +7644,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake2bp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake2s",
         kind: Kind::Hash,
@@ -7358,6 +7670,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake2s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake2s-mac",
         kind: Kind::Mac,
@@ -7381,6 +7694,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_blake2s_mac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake2sp",
         kind: Kind::Hash,
@@ -7404,6 +7718,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake2sp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake2xb",
         kind: Kind::Xof,
@@ -7429,6 +7744,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_blake2xb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake2xs",
         kind: Kind::Xof,
@@ -7454,6 +7770,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_blake2xs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake3",
         kind: Kind::Hash,
@@ -7477,6 +7794,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake3-mac",
         kind: Kind::Mac,
@@ -7500,6 +7818,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_blake3_mac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake32",
         kind: Kind::Hash,
@@ -7523,6 +7842,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blake64",
         kind: Kind::Hash,
@@ -7546,6 +7866,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bleep64",
         kind: Kind::Aead,
@@ -7569,6 +7890,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_bleep64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blender-224-sha3r1",
         kind: Kind::Hash,
@@ -7592,6 +7914,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blender_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blender-256-sha3r1",
         kind: Kind::Hash,
@@ -7615,6 +7938,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blender_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blender-384-sha3r1",
         kind: Kind::Hash,
@@ -7638,6 +7962,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blender_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blender-512-sha3r1",
         kind: Kind::Hash,
@@ -7661,6 +7986,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blender_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "block-tea",
         kind: Kind::BlockCipher,
@@ -7686,6 +8012,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_block_tea::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "blowfish",
         kind: Kind::BlockCipher,
@@ -7709,6 +8036,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_blowfish::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bls12381-sig",
         kind: Kind::Sign,
@@ -7732,6 +8060,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_bls12381_sig::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bluegemss128v2",
         kind: Kind::Sign,
@@ -7755,6 +8084,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_bluegemss128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bluegemss192v2",
         kind: Kind::Sign,
@@ -7778,6 +8108,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_bluegemss192v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bluegemss256v2",
         kind: Kind::Sign,
@@ -7801,6 +8132,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_bluegemss256v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bluemidnightwish-224-sha3r1",
         kind: Kind::Hash,
@@ -7824,6 +8156,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bluemidnightwish_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bluemidnightwish-224-sha3r2",
         kind: Kind::Hash,
@@ -7847,6 +8180,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bluemidnightwish_224_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bluemidnightwish-256-sha3r1",
         kind: Kind::Hash,
@@ -7870,6 +8204,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bluemidnightwish_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bluemidnightwish-256-sha3r2",
         kind: Kind::Hash,
@@ -7893,6 +8228,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bluemidnightwish_256_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bluemidnightwish-384-sha3r1",
         kind: Kind::Hash,
@@ -7916,6 +8252,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bluemidnightwish_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bluemidnightwish-384-sha3r2",
         kind: Kind::Hash,
@@ -7939,6 +8276,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bluemidnightwish_384_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bluemidnightwish-512-sha3r1",
         kind: Kind::Hash,
@@ -7962,6 +8300,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bluemidnightwish_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bluemidnightwish-512-sha3r2",
         kind: Kind::Hash,
@@ -7985,6 +8324,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bluemidnightwish_512_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bmw",
         kind: Kind::Hash,
@@ -8010,6 +8350,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bmw::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bmw256",
         kind: Kind::Hash,
@@ -8033,6 +8374,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bmw256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bmw512",
         kind: Kind::Hash,
@@ -8056,6 +8398,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bmw512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "boole-224-sha3r1",
         kind: Kind::Hash,
@@ -8079,6 +8422,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_boole_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "boole-256-sha3r1",
         kind: Kind::Hash,
@@ -8102,6 +8446,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_boole_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "boole-384-sha3r1",
         kind: Kind::Hash,
@@ -8125,6 +8470,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_boole_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "boole-512-sha3r1",
         kind: Kind::Hash,
@@ -8148,6 +8494,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_boole_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "box-curve25519xsalsa20poly1305",
         kind: Kind::Aead,
@@ -8171,6 +8518,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_box_curve25519xsalsa20poly1305::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "brng-ctr",
         kind: Kind::Drbg,
@@ -8194,6 +8542,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Drbg(nextssl_algo_brng_ctr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "brng-hmac",
         kind: Kind::Drbg,
@@ -8241,6 +8590,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_bsd_sum::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "bsdicrypt",
         kind: Kind::PwHash,
@@ -8290,6 +8640,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Zk(nextssl_algo_bulletproofs_range::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "calico",
         kind: Kind::Aead,
@@ -8313,6 +8664,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_calico::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "camellia-128",
         kind: Kind::BlockCipher,
@@ -8336,6 +8688,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_camellia_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "camellia-128-ctr",
         kind: Kind::StreamCipher,
@@ -8359,6 +8712,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_camellia_128_ctr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "camellia-128-gcm",
         kind: Kind::Aead,
@@ -8382,6 +8736,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_camellia_128_gcm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "camellia-192",
         kind: Kind::BlockCipher,
@@ -8405,6 +8760,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_camellia_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "camellia-192-ctr",
         kind: Kind::StreamCipher,
@@ -8428,6 +8784,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_camellia_192_ctr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "camellia-256",
         kind: Kind::BlockCipher,
@@ -8451,6 +8808,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_camellia_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "camellia-256-ctr",
         kind: Kind::StreamCipher,
@@ -8474,6 +8832,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_camellia_256_ctr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "camellia-ccm",
         kind: Kind::Aead,
@@ -8497,6 +8856,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_camellia_ccm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cast5",
         kind: Kind::BlockCipher,
@@ -8520,6 +8880,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_cast5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cast6",
         kind: Kind::BlockCipher,
@@ -8543,6 +8904,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_cast6::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "catena-butterfly-phc",
         kind: Kind::PwHash,
@@ -8570,6 +8932,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_catena_butterfly_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "catena-dragonfly-phc",
         kind: Kind::PwHash,
@@ -8597,6 +8960,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_catena_dragonfly_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "catfish",
         kind: Kind::PwHash,
@@ -8624,6 +8988,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_catfish::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cba1",
         kind: Kind::Aead,
@@ -8647,6 +9012,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cba1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cba10",
         kind: Kind::Aead,
@@ -8670,6 +9036,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cba10::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cba2",
         kind: Kind::Aead,
@@ -8693,6 +9060,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cba2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cba3",
         kind: Kind::Aead,
@@ -8716,6 +9084,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cba3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cba4",
         kind: Kind::Aead,
@@ -8739,6 +9108,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cba4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cba5",
         kind: Kind::Aead,
@@ -8762,6 +9132,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cba5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cba6",
         kind: Kind::Aead,
@@ -8785,6 +9156,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cba6::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cba7",
         kind: Kind::Aead,
@@ -8808,6 +9180,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cba7::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cba8",
         kind: Kind::Aead,
@@ -8831,6 +9204,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cba8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cba9",
         kind: Kind::Aead,
@@ -8854,6 +9228,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cba9::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cbc-mac",
         kind: Kind::Mac,
@@ -8877,6 +9252,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_cbc_mac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "centrifuge-phc",
         kind: Kind::PwHash,
@@ -8904,6 +9280,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_centrifuge_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cfpkm128-r1",
         kind: Kind::Kem,
@@ -8927,6 +9304,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_cfpkm128_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cfpkm182-r1",
         kind: Kind::Kem,
@@ -8950,6 +9328,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_cfpkm182_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "chacha12",
         kind: Kind::StreamCipher,
@@ -8975,6 +9354,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_chacha12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "chacha12-djb",
         kind: Kind::StreamCipher,
@@ -8998,6 +9378,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_chacha12_djb::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "chacha20",
         kind: Kind::StreamCipher,
@@ -9023,6 +9404,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_chacha20::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "chacha20-djb",
         kind: Kind::StreamCipher,
@@ -9046,6 +9428,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_chacha20_djb::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "chacha20-ossl",
         kind: Kind::StreamCipher,
@@ -9071,6 +9454,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_chacha20_ossl::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "chacha20-poly1305",
         kind: Kind::Aead,
@@ -9094,6 +9478,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_chacha20_poly1305::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "chacha20-poly1305-ossl",
         kind: Kind::Aead,
@@ -9117,6 +9502,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_chacha20_poly1305_ossl::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "chacha20-poly1305-ring",
         kind: Kind::Aead,
@@ -9140,6 +9526,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_chacha20_poly1305_ring::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "chacha8",
         kind: Kind::StreamCipher,
@@ -9165,6 +9552,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_chacha8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "chacha8-djb",
         kind: Kind::StreamCipher,
@@ -9188,6 +9576,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_chacha8_djb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cham-128",
         kind: Kind::BlockCipher,
@@ -9211,6 +9600,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_cham_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cham-64",
         kind: Kind::BlockCipher,
@@ -9234,6 +9624,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_cham_64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "chaskey",
         kind: Kind::Mac,
@@ -9259,6 +9650,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_chaskey::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cheetah-224-sha3r1",
         kind: Kind::Hash,
@@ -9282,6 +9674,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cheetah_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cheetah-256-sha3r1",
         kind: Kind::Hash,
@@ -9305,6 +9698,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cheetah_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cheetah-384-sha3r1",
         kind: Kind::Hash,
@@ -9328,6 +9722,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cheetah_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cheetah-512-sha3r1",
         kind: Kind::Hash,
@@ -9351,6 +9746,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cheetah_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "chi-224-sha3r1",
         kind: Kind::Hash,
@@ -9374,6 +9770,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_chi_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "chi-256-sha3r1",
         kind: Kind::Hash,
@@ -9397,6 +9794,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_chi_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "chi-384-sha3r1",
         kind: Kind::Hash,
@@ -9420,6 +9818,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_chi_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "chi-512-sha3r1",
         kind: Kind::Hash,
@@ -9443,6 +9842,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_chi_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cilipadi128v1extrahot",
         kind: Kind::Aead,
@@ -9466,6 +9866,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cilipadi128v1extrahot::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cilipadi128v1hot",
         kind: Kind::Aead,
@@ -9489,6 +9890,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cilipadi128v1hot::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cilipadi128v1medium",
         kind: Kind::Aead,
@@ -9512,6 +9914,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cilipadi128v1medium::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cilipadi128v1mild",
         kind: Kind::Aead,
@@ -9535,6 +9938,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cilipadi128v1mild::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cityhash",
         kind: Kind::Checksum,
@@ -9558,6 +9962,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_cityhash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "clae128v1",
         kind: Kind::Aead,
@@ -9581,6 +9986,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_clae128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "claus",
         kind: Kind::Kex,
@@ -9604,6 +10010,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_claus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "clefia-128",
         kind: Kind::BlockCipher,
@@ -9627,6 +10034,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_clefia_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "clefia-192",
         kind: Kind::BlockCipher,
@@ -9650,6 +10058,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_clefia_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "clefia-256",
         kind: Kind::BlockCipher,
@@ -9673,6 +10082,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_clefia_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cloc",
         kind: Kind::Aead,
@@ -9696,6 +10106,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cloc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "clx128",
         kind: Kind::Aead,
@@ -9719,6 +10130,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_clx128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "clx128h",
         kind: Kind::Aead,
@@ -9742,6 +10154,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_clx128h::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "clx128q",
         kind: Kind::Aead,
@@ -9765,6 +10178,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_clx128q::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "clx192h",
         kind: Kind::Aead,
@@ -9788,6 +10202,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_clx192h::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "clx192q",
         kind: Kind::Aead,
@@ -9811,6 +10226,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_clx192q::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "clx256h",
         kind: Kind::Aead,
@@ -9834,6 +10250,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_clx256h::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "clx256q",
         kind: Kind::Aead,
@@ -9857,6 +10274,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_clx256q::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "clxhash",
         kind: Kind::Hash,
@@ -9880,6 +10298,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_clxhash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cmcc22v1",
         kind: Kind::Aead,
@@ -9903,6 +10322,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cmcc22v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cmcc24v1",
         kind: Kind::Aead,
@@ -9926,6 +10346,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cmcc24v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cmcc42v1",
         kind: Kind::Aead,
@@ -9949,6 +10370,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cmcc42v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cmcc44v1",
         kind: Kind::Aead,
@@ -9972,6 +10394,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cmcc44v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cmcc84v1",
         kind: Kind::Aead,
@@ -9995,6 +10418,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cmcc84v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "colm0v1",
         kind: Kind::Aead,
@@ -10018,6 +10442,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_colm0v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "colm127v1",
         kind: Kind::Aead,
@@ -10041,6 +10466,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_colm127v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "comb4p-sha1-rmd160",
         kind: Kind::Hash,
@@ -10064,6 +10490,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_comb4p_sha1_rmd160::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "comet-128-cham",
         kind: Kind::Aead,
@@ -10087,6 +10514,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_comet_128_cham::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "comet-64-cham",
         kind: Kind::Aead,
@@ -10110,6 +10538,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_comet_64_cham::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "comet-64-speck",
         kind: Kind::Aead,
@@ -10133,6 +10562,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_comet_64_speck::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "comet128aesv1",
         kind: Kind::Aead,
@@ -10156,6 +10586,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_comet128aesv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "comet128chamv1",
         kind: Kind::Aead,
@@ -10179,6 +10610,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_comet128chamv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "comet64chamv1",
         kind: Kind::Aead,
@@ -10202,6 +10634,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_comet64chamv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "comet64speckv1",
         kind: Kind::Aead,
@@ -10297,6 +10730,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_comp128_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "compact-lwe-public-key-enc-r1",
         kind: Kind::Pke,
@@ -10320,6 +10754,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_compact_lwe_public_key_enc_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "composite-sig-mldsa44-ecdsa-p256-sha256",
         kind: Kind::Sign,
@@ -10343,6 +10778,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_composite_sig_mldsa44_ecdsa_p256_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "composite-sig-mldsa44-ed25519-sha512",
         kind: Kind::Sign,
@@ -10366,6 +10802,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_composite_sig_mldsa44_ed25519_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "composite-sig-mldsa65-ecdsa-p256-sha512",
         kind: Kind::Sign,
@@ -10389,6 +10826,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_composite_sig_mldsa65_ecdsa_p256_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "composite-sig-mldsa65-ecdsa-p384-sha512",
         kind: Kind::Sign,
@@ -10412,6 +10850,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_composite_sig_mldsa65_ecdsa_p384_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "composite-sig-mldsa65-ed25519-sha512",
         kind: Kind::Sign,
@@ -10435,6 +10874,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_composite_sig_mldsa65_ed25519_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "composite-sig-mldsa87-ecdsa-p384-sha512",
         kind: Kind::Sign,
@@ -10458,6 +10898,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_composite_sig_mldsa87_ecdsa_p384_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "composite-sig-mldsa87-ecdsa-p521-sha512",
         kind: Kind::Sign,
@@ -10481,6 +10922,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_composite_sig_mldsa87_ecdsa_p521_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "composite-sig-mldsa87-ed448-shake256",
         kind: Kind::Sign,
@@ -10504,6 +10946,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_composite_sig_mldsa87_ed448_shake256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "concat-kdf",
         kind: Kind::Kdf,
@@ -10529,6 +10972,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_concat_kdf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "coral256v1",
         kind: Kind::Hash,
@@ -10552,6 +10996,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_coral256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-10-atm",
         kind: Kind::Checksum,
@@ -10575,6 +11020,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_10_atm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-10-cdma2000",
         kind: Kind::Checksum,
@@ -10598,6 +11044,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_10_cdma2000::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-10-gsm",
         kind: Kind::Checksum,
@@ -10621,6 +11068,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_10_gsm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-11-flexray",
         kind: Kind::Checksum,
@@ -10644,6 +11092,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_11_flexray::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-11-umts",
         kind: Kind::Checksum,
@@ -10667,6 +11116,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_11_umts::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-12-cdma2000",
         kind: Kind::Checksum,
@@ -10690,6 +11140,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_12_cdma2000::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-12-dect",
         kind: Kind::Checksum,
@@ -10713,6 +11164,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_12_dect::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-12-gsm",
         kind: Kind::Checksum,
@@ -10736,6 +11188,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_12_gsm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-12-umts",
         kind: Kind::Checksum,
@@ -10759,6 +11212,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_12_umts::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-13-bbc",
         kind: Kind::Checksum,
@@ -10782,6 +11236,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_13_bbc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-14-darc",
         kind: Kind::Checksum,
@@ -10805,6 +11260,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_14_darc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-14-gsm",
         kind: Kind::Checksum,
@@ -10828,6 +11284,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_14_gsm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-15-can",
         kind: Kind::Checksum,
@@ -10851,6 +11308,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_15_can::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-15-mpt1327",
         kind: Kind::Checksum,
@@ -10874,6 +11332,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_15_mpt1327::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-cdma2000",
         kind: Kind::Checksum,
@@ -10897,6 +11356,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_cdma2000::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-cms",
         kind: Kind::Checksum,
@@ -10920,6 +11380,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_cms::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-dds-110",
         kind: Kind::Checksum,
@@ -10943,6 +11404,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_dds_110::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-dect-r",
         kind: Kind::Checksum,
@@ -10966,6 +11428,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_dect_r::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-dect-x",
         kind: Kind::Checksum,
@@ -10989,6 +11452,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_dect_x::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-dnp",
         kind: Kind::Checksum,
@@ -11012,6 +11476,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_dnp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-en-13757",
         kind: Kind::Checksum,
@@ -11035,6 +11500,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_en_13757::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-genibus",
         kind: Kind::Checksum,
@@ -11058,6 +11524,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_genibus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-gsm",
         kind: Kind::Checksum,
@@ -11081,6 +11548,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_gsm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-ibm-3740",
         kind: Kind::Checksum,
@@ -11104,6 +11572,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_ibm_3740::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-ibm-sdlc",
         kind: Kind::Checksum,
@@ -11127,6 +11596,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_ibm_sdlc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-iso-iec-14443-3-a",
         kind: Kind::Checksum,
@@ -11150,6 +11620,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_iso_iec_14443_3_a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-kermit",
         kind: Kind::Checksum,
@@ -11173,6 +11644,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_kermit::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-lj1200",
         kind: Kind::Checksum,
@@ -11196,6 +11668,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_lj1200::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-m17",
         kind: Kind::Checksum,
@@ -11219,6 +11692,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_m17::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-maxim-dow",
         kind: Kind::Checksum,
@@ -11242,6 +11716,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_maxim_dow::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-mcrf4xx",
         kind: Kind::Checksum,
@@ -11265,6 +11740,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_mcrf4xx::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-modbus",
         kind: Kind::Checksum,
@@ -11288,6 +11764,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_modbus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-nrsc-5",
         kind: Kind::Checksum,
@@ -11311,6 +11788,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_nrsc_5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-opensafety-a",
         kind: Kind::Checksum,
@@ -11334,6 +11812,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_opensafety_a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-opensafety-b",
         kind: Kind::Checksum,
@@ -11357,6 +11836,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_opensafety_b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-profibus",
         kind: Kind::Checksum,
@@ -11380,6 +11860,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_profibus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-riello",
         kind: Kind::Checksum,
@@ -11403,6 +11884,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_riello::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-spi-fujitsu",
         kind: Kind::Checksum,
@@ -11426,6 +11908,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_spi_fujitsu::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-t10-dif",
         kind: Kind::Checksum,
@@ -11449,6 +11932,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_t10_dif::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-teledisk",
         kind: Kind::Checksum,
@@ -11472,6 +11956,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_teledisk::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-tms37157",
         kind: Kind::Checksum,
@@ -11495,6 +11980,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_tms37157::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-umts",
         kind: Kind::Checksum,
@@ -11518,6 +12004,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_umts::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-usb",
         kind: Kind::Checksum,
@@ -11541,6 +12028,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_usb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-16-xmodem",
         kind: Kind::Checksum,
@@ -11564,6 +12052,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_16_xmodem::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-17-can-fd",
         kind: Kind::Checksum,
@@ -11587,6 +12076,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_17_can_fd::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-21-can-fd",
         kind: Kind::Checksum,
@@ -11610,6 +12100,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_21_can_fd::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-24-ble",
         kind: Kind::Checksum,
@@ -11633,6 +12124,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_24_ble::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-24-flexray-a",
         kind: Kind::Checksum,
@@ -11656,6 +12148,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_24_flexray_a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-24-flexray-b",
         kind: Kind::Checksum,
@@ -11679,6 +12172,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_24_flexray_b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-24-interlaken",
         kind: Kind::Checksum,
@@ -11702,6 +12196,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_24_interlaken::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-24-lte-a",
         kind: Kind::Checksum,
@@ -11725,6 +12220,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_24_lte_a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-24-lte-b",
         kind: Kind::Checksum,
@@ -11748,6 +12244,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_24_lte_b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-24-openpgp",
         kind: Kind::Checksum,
@@ -11771,6 +12268,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_24_openpgp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-24-os-9",
         kind: Kind::Checksum,
@@ -11794,6 +12292,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_24_os_9::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-3-gsm",
         kind: Kind::Checksum,
@@ -11817,6 +12316,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_3_gsm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-3-rohc",
         kind: Kind::Checksum,
@@ -11840,6 +12340,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_3_rohc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-30-cdma",
         kind: Kind::Checksum,
@@ -11863,6 +12364,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_30_cdma::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-31-philips",
         kind: Kind::Checksum,
@@ -11886,6 +12388,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_31_philips::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-32-aixm",
         kind: Kind::Checksum,
@@ -11909,6 +12412,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_32_aixm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-32-autosar",
         kind: Kind::Checksum,
@@ -11932,6 +12436,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_32_autosar::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-32-base91-d",
         kind: Kind::Checksum,
@@ -11955,6 +12460,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_32_base91_d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-32-bzip2",
         kind: Kind::Checksum,
@@ -11978,6 +12484,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_32_bzip2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-32-cd-rom-edc",
         kind: Kind::Checksum,
@@ -12001,6 +12508,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_32_cd_rom_edc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-32-cksum",
         kind: Kind::Checksum,
@@ -12024,6 +12532,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_32_cksum::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-32-jamcrc",
         kind: Kind::Checksum,
@@ -12047,6 +12556,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_32_jamcrc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-32-mef",
         kind: Kind::Checksum,
@@ -12070,6 +12580,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_32_mef::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-32-mpeg-2",
         kind: Kind::Checksum,
@@ -12093,6 +12604,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_32_mpeg_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-32-xfer",
         kind: Kind::Checksum,
@@ -12116,6 +12628,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_32_xfer::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-4-g-704",
         kind: Kind::Checksum,
@@ -12139,6 +12652,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_4_g_704::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-4-interlaken",
         kind: Kind::Checksum,
@@ -12162,6 +12676,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_4_interlaken::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-40-gsm",
         kind: Kind::Checksum,
@@ -12185,6 +12700,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_40_gsm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-5-epc-c1g2",
         kind: Kind::Checksum,
@@ -12208,6 +12724,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_5_epc_c1g2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-5-g-704",
         kind: Kind::Checksum,
@@ -12231,6 +12748,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_5_g_704::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-5-usb",
         kind: Kind::Checksum,
@@ -12254,6 +12772,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_5_usb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-6-cdma2000-a",
         kind: Kind::Checksum,
@@ -12277,6 +12796,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_6_cdma2000_a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-6-cdma2000-b",
         kind: Kind::Checksum,
@@ -12300,6 +12820,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_6_cdma2000_b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-6-darc",
         kind: Kind::Checksum,
@@ -12323,6 +12844,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_6_darc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-6-g-704",
         kind: Kind::Checksum,
@@ -12346,6 +12868,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_6_g_704::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-6-gsm",
         kind: Kind::Checksum,
@@ -12369,6 +12892,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_6_gsm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-64-go-iso",
         kind: Kind::Checksum,
@@ -12392,6 +12916,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_64_go_iso::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-64-ms",
         kind: Kind::Checksum,
@@ -12415,6 +12940,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_64_ms::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-64-nvme",
         kind: Kind::Checksum,
@@ -12438,6 +12964,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_64_nvme::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-64-redis",
         kind: Kind::Checksum,
@@ -12461,6 +12988,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_64_redis::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-64-we",
         kind: Kind::Checksum,
@@ -12484,6 +13012,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_64_we::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-64-xz",
         kind: Kind::Checksum,
@@ -12507,6 +13036,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_64_xz::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-7-mmc",
         kind: Kind::Checksum,
@@ -12530,6 +13060,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_7_mmc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-7-rohc",
         kind: Kind::Checksum,
@@ -12553,6 +13084,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_7_rohc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-7-umts",
         kind: Kind::Checksum,
@@ -12576,6 +13108,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_7_umts::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-autosar",
         kind: Kind::Checksum,
@@ -12599,6 +13132,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_autosar::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-bluetooth",
         kind: Kind::Checksum,
@@ -12622,6 +13156,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_bluetooth::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-cdma2000",
         kind: Kind::Checksum,
@@ -12645,6 +13180,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_cdma2000::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-darc",
         kind: Kind::Checksum,
@@ -12668,6 +13204,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_darc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-dvb-s2",
         kind: Kind::Checksum,
@@ -12691,6 +13228,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_dvb_s2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-gsm-a",
         kind: Kind::Checksum,
@@ -12714,6 +13252,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_gsm_a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-gsm-b",
         kind: Kind::Checksum,
@@ -12737,6 +13276,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_gsm_b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-hitag",
         kind: Kind::Checksum,
@@ -12760,6 +13300,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_hitag::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-i-432-1",
         kind: Kind::Checksum,
@@ -12783,6 +13324,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_i_432_1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-i-code",
         kind: Kind::Checksum,
@@ -12806,6 +13348,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_i_code::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-lte",
         kind: Kind::Checksum,
@@ -12829,6 +13372,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_lte::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-maxim-dow",
         kind: Kind::Checksum,
@@ -12852,6 +13396,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_maxim_dow::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-mifare-mad",
         kind: Kind::Checksum,
@@ -12875,6 +13420,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_mifare_mad::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-nrsc-5",
         kind: Kind::Checksum,
@@ -12898,6 +13444,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_nrsc_5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-opensafety",
         kind: Kind::Checksum,
@@ -12921,6 +13468,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_opensafety::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-rohc",
         kind: Kind::Checksum,
@@ -12944,6 +13492,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_rohc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-sae-j1850",
         kind: Kind::Checksum,
@@ -12967,6 +13516,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_sae_j1850::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-tech-3250",
         kind: Kind::Checksum,
@@ -12990,6 +13540,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_tech_3250::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-8-wcdma",
         kind: Kind::Checksum,
@@ -13013,6 +13564,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_8_wcdma::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc-82-darc",
         kind: Kind::Checksum,
@@ -13036,6 +13588,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc_82_darc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc16",
         kind: Kind::Checksum,
@@ -13059,6 +13612,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc16::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc32",
         kind: Kind::Checksum,
@@ -13082,6 +13636,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc32c",
         kind: Kind::Checksum,
@@ -13105,6 +13660,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc32c::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc64-ecma",
         kind: Kind::Checksum,
@@ -13128,6 +13684,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc64_ecma::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crc8",
         kind: Kind::Checksum,
@@ -13151,6 +13708,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_crc8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdp-128-balanced",
         kind: Kind::Sign,
@@ -13174,6 +13732,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdp_128_balanced::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdp-128-fast",
         kind: Kind::Sign,
@@ -13197,6 +13756,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdp_128_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdp-128-small",
         kind: Kind::Sign,
@@ -13220,6 +13780,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdp_128_small::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdp-192-balanced",
         kind: Kind::Sign,
@@ -13243,6 +13804,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdp_192_balanced::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdp-192-fast",
         kind: Kind::Sign,
@@ -13266,6 +13828,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdp_192_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdp-192-small",
         kind: Kind::Sign,
@@ -13289,6 +13852,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdp_192_small::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdp-256-balanced",
         kind: Kind::Sign,
@@ -13312,6 +13876,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdp_256_balanced::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdp-256-fast",
         kind: Kind::Sign,
@@ -13335,6 +13900,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdp_256_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdp-256-small",
         kind: Kind::Sign,
@@ -13358,6 +13924,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdp_256_small::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdpg-128-balanced",
         kind: Kind::Sign,
@@ -13381,6 +13948,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdpg_128_balanced::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdpg-128-fast",
         kind: Kind::Sign,
@@ -13404,6 +13972,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdpg_128_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdpg-128-small",
         kind: Kind::Sign,
@@ -13427,6 +13996,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdpg_128_small::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdpg-192-balanced",
         kind: Kind::Sign,
@@ -13450,6 +14020,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdpg_192_balanced::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdpg-192-fast",
         kind: Kind::Sign,
@@ -13473,6 +14044,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdpg_192_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdpg-192-small",
         kind: Kind::Sign,
@@ -13496,6 +14068,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdpg_192_small::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdpg-256-balanced",
         kind: Kind::Sign,
@@ -13519,6 +14092,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdpg_256_balanced::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdpg-256-fast",
         kind: Kind::Sign,
@@ -13542,6 +14116,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdpg_256_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cross-rsdpg-256-small",
         kind: Kind::Sign,
@@ -13565,6 +14140,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_cross_rsdpg_256_small::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crunch-224-sha3r1",
         kind: Kind::Hash,
@@ -13588,6 +14164,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_crunch_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crunch-256-sha3r1",
         kind: Kind::Hash,
@@ -13611,6 +14188,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_crunch_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crunch-384-sha3r1",
         kind: Kind::Hash,
@@ -13634,6 +14212,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_crunch_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crunch-512-sha3r1",
         kind: Kind::Hash,
@@ -13657,6 +14236,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_crunch_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cryptmt",
         kind: Kind::StreamCipher,
@@ -13680,6 +14260,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_cryptmt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crypto-kx",
         kind: Kind::Kex,
@@ -13729,6 +14310,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_crypto1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crypton",
         kind: Kind::BlockCipher,
@@ -13752,6 +14334,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_crypton::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "crypton-v1",
         kind: Kind::BlockCipher,
@@ -13775,6 +14358,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_crypton_v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cshake128",
         kind: Kind::Xof,
@@ -13800,6 +14384,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_cshake128::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "cshake256",
         kind: Kind::Xof,
@@ -13825,6 +14410,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_cshake256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ctidh-1024",
         kind: Kind::Kex,
@@ -13848,6 +14434,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ctidh_1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ctidh-2048",
         kind: Kind::Kex,
@@ -13871,6 +14458,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ctidh_2048::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ctidh-511",
         kind: Kind::Kex,
@@ -13894,6 +14482,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ctidh_511::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ctidh-512",
         kind: Kind::Kex,
@@ -13917,13 +14506,14 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ctidh_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ctr-drbg-aes256",
         kind: Kind::Drbg,
         category: "drbg",
         family: "ctr",
         aliases: &["ctr_drbg"],
-        tier: Tier::Candidate,
+        tier: Tier::Standard,
         status: Status::Active,
         standards: &["NIST SP 800-90A Rev. 1 section 10.2 (CTR_DRBG, AES-256, derivation function)"],
         license: "Apache-2.0 OR GPL-2.0-or-later",
@@ -13936,10 +14526,11 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         params: &[],
         test_params: &[],
         dir: "drbg/ctr/ctr-drbg-aes256",
-        kat: &["kat/kat.json"],
+        kat: &["kat/kat.json", "kat/acvp.json"],
         smoke_skip: None,
         ctor: Ctor::Drbg(nextssl_algo_ctr_drbg_aes256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash",
         kind: Kind::Hash,
@@ -13965,6 +14556,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash-224-sha3r2",
         kind: Kind::Hash,
@@ -13988,6 +14580,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash_224_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash-256-sha3r2",
         kind: Kind::Hash,
@@ -14011,6 +14604,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash_256_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash-384-sha3r2",
         kind: Kind::Hash,
@@ -14034,6 +14628,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash_384_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash-512-sha3r2",
         kind: Kind::Hash,
@@ -14057,6 +14652,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash_512_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash161",
         kind: Kind::Hash,
@@ -14080,6 +14676,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash161::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash1616",
         kind: Kind::Hash,
@@ -14103,6 +14700,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash1616::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash162",
         kind: Kind::Hash,
@@ -14126,6 +14724,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash162::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash1632",
         kind: Kind::Hash,
@@ -14149,6 +14748,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash1632::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash164",
         kind: Kind::Hash,
@@ -14172,6 +14772,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash164::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash168",
         kind: Kind::Hash,
@@ -14195,6 +14796,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash168::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash512",
         kind: Kind::Hash,
@@ -14218,6 +14820,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash81",
         kind: Kind::Hash,
@@ -14241,6 +14844,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash81::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash816",
         kind: Kind::Hash,
@@ -14264,6 +14868,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash816::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash82",
         kind: Kind::Hash,
@@ -14287,6 +14892,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash82::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash832",
         kind: Kind::Hash,
@@ -14310,6 +14916,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash832::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash84",
         kind: Kind::Hash,
@@ -14333,6 +14940,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash84::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cubehash88",
         kind: Kind::Hash,
@@ -14356,6 +14964,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_cubehash88::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "cwc-aes",
         kind: Kind::Aead,
@@ -14379,6 +14988,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_cwc_aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dags3",
         kind: Kind::Kem,
@@ -14402,6 +15012,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_dags3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dags5",
         kind: Kind::Kem,
@@ -14425,6 +15036,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_dags5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "damm",
         kind: Kind::Checksum,
@@ -14448,6 +15060,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_damm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dch-224-sha3r1",
         kind: Kind::Hash,
@@ -14471,6 +15084,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_dch_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dch-256-sha3r1",
         kind: Kind::Hash,
@@ -14494,6 +15108,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_dch_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dch-384-sha3r1",
         kind: Kind::Hash,
@@ -14517,6 +15132,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_dch_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dch-512-sha3r1",
         kind: Kind::Hash,
@@ -14540,6 +15156,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_dch_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deal",
         kind: Kind::BlockCipher,
@@ -14563,6 +15180,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_deal::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "decim-128",
         kind: Kind::StreamCipher,
@@ -14586,6 +15204,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_decim_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "decim-v1",
         kind: Kind::StreamCipher,
@@ -14609,6 +15228,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_decim_v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "decim-v2",
         kind: Kind::StreamCipher,
@@ -14704,6 +15324,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxys_ii::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deoxyseq128128v1",
         kind: Kind::Aead,
@@ -14727,6 +15348,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxyseq128128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deoxyseq128128v13",
         kind: Kind::Aead,
@@ -14750,6 +15372,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxyseq128128v13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deoxyseq256128v1",
         kind: Kind::Aead,
@@ -14773,6 +15396,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxyseq256128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deoxyseq256128v13",
         kind: Kind::Aead,
@@ -14796,6 +15420,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxyseq256128v13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deoxysi128v141",
         kind: Kind::Aead,
@@ -14819,6 +15444,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxysi128v141::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deoxysi256v141",
         kind: Kind::Aead,
@@ -14842,6 +15468,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxysi256v141::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deoxysii128v141",
         kind: Kind::Aead,
@@ -14865,6 +15492,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxysii128v141::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deoxysii256v141",
         kind: Kind::Aead,
@@ -14888,6 +15516,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxysii256v141::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deoxysneq128128v1",
         kind: Kind::Aead,
@@ -14911,6 +15540,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxysneq128128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deoxysneq128128v13",
         kind: Kind::Aead,
@@ -14934,6 +15564,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxysneq128128v13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deoxysneq256128v1",
         kind: Kind::Aead,
@@ -14957,6 +15588,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxysneq256128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "deoxysneq256128v13",
         kind: Kind::Aead,
@@ -14980,6 +15612,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_deoxysneq256128v13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "des",
         kind: Kind::BlockCipher,
@@ -15003,6 +15636,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_des::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "des-mac",
         kind: Kind::Mac,
@@ -15026,6 +15660,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_des_mac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "descrypt",
         kind: Kind::PwHash,
@@ -15049,6 +15684,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_descrypt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "desx",
         kind: Kind::BlockCipher,
@@ -15072,6 +15708,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_desx::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dfc",
         kind: Kind::BlockCipher,
@@ -15095,6 +15732,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_dfc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dh-ffdhe2048",
         kind: Kind::Kex,
@@ -15118,6 +15756,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_dh_ffdhe2048::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dh-ffdhe3072",
         kind: Kind::Kex,
@@ -15141,6 +15780,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_dh_ffdhe3072::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dh-ffdhe4096",
         kind: Kind::Kex,
@@ -15164,6 +15804,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_dh_ffdhe4096::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dh-ffdhe6144",
         kind: Kind::Kex,
@@ -15187,6 +15828,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_dh_ffdhe6144::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dh-ffdhe8192",
         kind: Kind::Kex,
@@ -15210,6 +15852,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_dh_ffdhe8192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dh-modp1024",
         kind: Kind::Kex,
@@ -15233,6 +15876,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_dh_modp1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dh-modp1536",
         kind: Kind::Kex,
@@ -15256,6 +15900,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_dh_modp1536::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dh-modp2048",
         kind: Kind::Kex,
@@ -15279,6 +15924,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_dh_modp2048::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dh-modp3072",
         kind: Kind::Kex,
@@ -15302,6 +15948,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_dh_modp3072::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dh-modp4096",
         kind: Kind::Kex,
@@ -15325,6 +15972,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_dh_modp4096::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dh-modp6144",
         kind: Kind::Kex,
@@ -15348,6 +15996,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_dh_modp6144::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dh-modp8192",
         kind: Kind::Kex,
@@ -15371,6 +16020,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_dh_modp8192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dicing",
         kind: Kind::StreamCipher,
@@ -15394,6 +16044,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_dicing::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium-medium-r1",
         kind: Kind::Sign,
@@ -15417,6 +16068,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium_medium_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium-recommended-r1",
         kind: Kind::Sign,
@@ -15440,6 +16092,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium_recommended_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium-very-high-r1",
         kind: Kind::Sign,
@@ -15463,6 +16116,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium_very_high_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium-weak-r1",
         kind: Kind::Sign,
@@ -15486,6 +16140,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium_weak_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium1-aes-r2",
         kind: Kind::Sign,
@@ -15509,6 +16164,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium1_aes_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium1-r2",
         kind: Kind::Sign,
@@ -15532,6 +16188,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium1_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium2",
         kind: Kind::Sign,
@@ -15555,6 +16212,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium2-aes-r-r3",
         kind: Kind::Sign,
@@ -15578,6 +16236,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium2_aes_r_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium2-aes-r2",
         kind: Kind::Sign,
@@ -15601,6 +16260,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium2_aes_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium2-aes-r3",
         kind: Kind::Sign,
@@ -15624,6 +16284,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium2_aes_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium2-r-r3",
         kind: Kind::Sign,
@@ -15647,6 +16308,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium2_r_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium2-r2",
         kind: Kind::Sign,
@@ -15670,6 +16332,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium2_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium2-r3",
         kind: Kind::Sign,
@@ -15693,6 +16356,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium2_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium2aes",
         kind: Kind::Sign,
@@ -15716,6 +16380,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium2aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium3",
         kind: Kind::Sign,
@@ -15739,6 +16404,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium3-aes-r-r3",
         kind: Kind::Sign,
@@ -15762,6 +16428,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium3_aes_r_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium3-aes-r2",
         kind: Kind::Sign,
@@ -15785,6 +16452,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium3_aes_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium3-aes-r3",
         kind: Kind::Sign,
@@ -15808,6 +16476,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium3_aes_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium3-r-r3",
         kind: Kind::Sign,
@@ -15831,6 +16500,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium3_r_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium3-r2",
         kind: Kind::Sign,
@@ -15854,6 +16524,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium3-r3",
         kind: Kind::Sign,
@@ -15877,6 +16548,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium3_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium3aes",
         kind: Kind::Sign,
@@ -15900,6 +16572,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium3aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium4-aes-r2",
         kind: Kind::Sign,
@@ -15923,6 +16596,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium4_aes_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium4-r2",
         kind: Kind::Sign,
@@ -15946,6 +16620,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium4_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium5",
         kind: Kind::Sign,
@@ -15969,6 +16644,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium5-aes-r-r3",
         kind: Kind::Sign,
@@ -15992,6 +16668,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium5_aes_r_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium5-aes-r3",
         kind: Kind::Sign,
@@ -16015,6 +16692,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium5_aes_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium5-r-r3",
         kind: Kind::Sign,
@@ -16038,6 +16716,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium5_r_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium5-r3",
         kind: Kind::Sign,
@@ -16061,6 +16740,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dilithium5_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dilithium5aes",
         kind: Kind::Sign,
@@ -16108,6 +16788,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ding_key_exchange_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dlies-2048-sha256",
         kind: Kind::Pke,
@@ -16131,6 +16812,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_dlies_2048_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dmac-aes-128",
         kind: Kind::Mac,
@@ -16154,6 +16836,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_dmac_aes_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dme-3rnds-8vars-32bits-sign-r1",
         kind: Kind::Sign,
@@ -16177,6 +16860,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dme_3rnds_8vars_32bits_sign_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dme-3rnds-8vars-48bits-sign-r1",
         kind: Kind::Sign,
@@ -16200,6 +16884,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dme_3rnds_8vars_48bits_sign_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dme-sign",
         kind: Kind::Sign,
@@ -16223,6 +16908,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dme_sign::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dragon",
         kind: Kind::StreamCipher,
@@ -16246,6 +16932,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_dragon::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dragon-128",
         kind: Kind::StreamCipher,
@@ -16269,6 +16956,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_dragon_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drs-r1",
         kind: Kind::Sign,
@@ -16292,6 +16980,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_drs_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon",
         kind: Kind::Aead,
@@ -16315,6 +17004,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_drygascon::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon-128-hash",
         kind: Kind::Hash,
@@ -16338,6 +17028,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_drygascon_128_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon-128-k32",
         kind: Kind::Aead,
@@ -16361,6 +17052,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_drygascon_128_k32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon-128-k56",
         kind: Kind::Aead,
@@ -16384,6 +17076,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_drygascon_128_k56::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon-256",
         kind: Kind::Aead,
@@ -16407,6 +17100,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_drygascon_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon-256-hash",
         kind: Kind::Hash,
@@ -16430,6 +17124,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_drygascon_256_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon128",
         kind: Kind::Hash,
@@ -16453,6 +17148,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_drygascon128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon128-aead",
         kind: Kind::Aead,
@@ -16476,6 +17172,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_drygascon128_aead::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon128-aead-lwc1",
         kind: Kind::Aead,
@@ -16499,6 +17196,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_drygascon128_aead_lwc1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon128k16",
         kind: Kind::Aead,
@@ -16522,6 +17220,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_drygascon128k16::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon256",
         kind: Kind::Hash,
@@ -16545,6 +17244,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_drygascon256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon256-lwc1",
         kind: Kind::Hash,
@@ -16568,6 +17268,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_drygascon256_lwc1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "drygascon256k32",
         kind: Kind::Aead,
@@ -16591,6 +17292,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_drygascon256k32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dsa-2048-256-sha256",
         kind: Kind::Sign,
@@ -16614,6 +17316,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dsa_2048_256_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dsa-rfc6979-2048-256-sha256",
         kind: Kind::Sign,
@@ -16637,6 +17340,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dsa_rfc6979_2048_256_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dstu4145-m163-pb-test",
         kind: Kind::Sign,
@@ -16660,6 +17364,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_dstu4145_m163_pb_test::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dynamicsha-384-sha3r1",
         kind: Kind::Hash,
@@ -16683,6 +17388,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_dynamicsha_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dynamicsha-512-sha3r1",
         kind: Kind::Hash,
@@ -16706,6 +17412,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_dynamicsha_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dynamicsha2-384-sha3r1",
         kind: Kind::Hash,
@@ -16729,6 +17436,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_dynamicsha2_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "dynamicsha2-512-sha3r1",
         kind: Kind::Hash,
@@ -16752,6 +17460,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_dynamicsha2_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "e2",
         kind: Kind::BlockCipher,
@@ -16775,6 +17484,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_e2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "eaglesign3-r1",
         kind: Kind::Sign,
@@ -16798,6 +17508,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_eaglesign3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "eaglesign5-r1",
         kind: Kind::Sign,
@@ -16821,6 +17532,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_eaglesign5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "earworm-phc",
         kind: Kind::PwHash,
@@ -16872,6 +17584,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_eccsi::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-bign-curve256v1",
         kind: Kind::Kex,
@@ -16895,6 +17608,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_bign_curve256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-bign-curve384v1",
         kind: Kind::Kex,
@@ -16918,6 +17632,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_bign_curve384v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-bign-curve512v1",
         kind: Kind::Kex,
@@ -16941,6 +17656,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_bign_curve512v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-brainpoolp224r1",
         kind: Kind::Kex,
@@ -16964,6 +17680,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_brainpoolp224r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-brainpoolp256r1",
         kind: Kind::Kex,
@@ -16987,6 +17704,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_brainpoolp256r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-gc256a",
         kind: Kind::Kex,
@@ -17010,6 +17728,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_gc256a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-gc256c",
         kind: Kind::Kex,
@@ -17033,6 +17752,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_gc256c::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-gc256d",
         kind: Kind::Kex,
@@ -17056,6 +17776,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_gc256d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-gc512a",
         kind: Kind::Kex,
@@ -17079,6 +17800,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_gc512a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-gc512b",
         kind: Kind::Kex,
@@ -17102,6 +17824,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_gc512b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-gc512c",
         kind: Kind::Kex,
@@ -17125,6 +17848,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_gc512c::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-p256",
         kind: Kind::Kex,
@@ -17148,6 +17872,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_p256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-p384",
         kind: Kind::Kex,
@@ -17171,6 +17896,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_p384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-p521",
         kind: Kind::Kex,
@@ -17194,6 +17920,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_p521::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-secp192k1",
         kind: Kind::Kex,
@@ -17217,6 +17944,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_secp192k1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-secp192r1",
         kind: Kind::Kex,
@@ -17240,6 +17968,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_secp192r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-secp224k1",
         kind: Kind::Kex,
@@ -17263,6 +17992,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_secp224k1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect163k1",
         kind: Kind::Kex,
@@ -17286,6 +18016,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect163k1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect163r1",
         kind: Kind::Kex,
@@ -17309,6 +18040,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect163r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect163r2",
         kind: Kind::Kex,
@@ -17332,6 +18064,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect163r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect193r1",
         kind: Kind::Kex,
@@ -17355,6 +18088,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect193r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect193r2",
         kind: Kind::Kex,
@@ -17378,6 +18112,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect193r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect233k1",
         kind: Kind::Kex,
@@ -17401,6 +18136,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect233k1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect233r1",
         kind: Kind::Kex,
@@ -17424,6 +18160,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect233r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect239k1",
         kind: Kind::Kex,
@@ -17447,6 +18184,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect239k1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect283k1",
         kind: Kind::Kex,
@@ -17470,6 +18208,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect283k1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect283r1",
         kind: Kind::Kex,
@@ -17493,6 +18232,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect283r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect409k1",
         kind: Kind::Kex,
@@ -17516,6 +18256,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect409k1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect409r1",
         kind: Kind::Kex,
@@ -17539,6 +18280,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect409r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect571k1",
         kind: Kind::Kex,
@@ -17562,6 +18304,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect571k1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdh-sect571r1",
         kind: Kind::Kex,
@@ -17585,6 +18328,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecdh_sect571r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-p256",
         kind: Kind::Sign,
@@ -17610,6 +18354,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_p256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-p384",
         kind: Kind::Sign,
@@ -17635,6 +18380,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_p384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-p521",
         kind: Kind::Sign,
@@ -17660,6 +18406,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_p521::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-secp160r1-sha256",
         kind: Kind::Sign,
@@ -17683,6 +18430,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_secp160r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-secp192r1-sha256",
         kind: Kind::Sign,
@@ -17706,6 +18454,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_secp192r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-secp256k1",
         kind: Kind::Sign,
@@ -17731,6 +18480,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_secp256k1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-sect163k1-sha256",
         kind: Kind::Sign,
@@ -17754,6 +18504,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_sect163k1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-sect163r2-sha256",
         kind: Kind::Sign,
@@ -17777,6 +18528,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_sect163r2_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-sect233k1-sha256",
         kind: Kind::Sign,
@@ -17800,6 +18552,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_sect233k1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-sect233r1-sha256",
         kind: Kind::Sign,
@@ -17823,6 +18576,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_sect233r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-sect283k1-sha256",
         kind: Kind::Sign,
@@ -17846,6 +18600,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_sect283k1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-sect283r1-sha256",
         kind: Kind::Sign,
@@ -17869,6 +18624,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_sect283r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-sect409k1-sha384",
         kind: Kind::Sign,
@@ -17892,6 +18648,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_sect409k1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-sect409r1-sha384",
         kind: Kind::Sign,
@@ -17915,6 +18672,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_sect409r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-sect571k1-sha512",
         kind: Kind::Sign,
@@ -17938,6 +18696,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_sect571k1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecdsa-sect571r1-sha512",
         kind: Kind::Sign,
@@ -17961,6 +18720,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecdsa_sect571r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecfp256e",
         kind: Kind::Kex,
@@ -17984,6 +18744,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecfp256e::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecfp256h",
         kind: Kind::Kex,
@@ -18007,6 +18768,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecfp256h::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecfp256i",
         kind: Kind::Kex,
@@ -18030,6 +18792,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecfp256i::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecfp256q",
         kind: Kind::Kex,
@@ -18053,6 +18816,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecfp256q::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecfp256s",
         kind: Kind::Kex,
@@ -18076,6 +18840,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecfp256s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "echo",
         kind: Kind::Hash,
@@ -18101,6 +18866,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_echo::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "echo-224-sha3r1",
         kind: Kind::Hash,
@@ -18124,6 +18890,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_echo_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "echo-224-sha3r2",
         kind: Kind::Hash,
@@ -18147,6 +18914,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_echo_224_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "echo-256-sha3r1",
         kind: Kind::Hash,
@@ -18170,6 +18938,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_echo_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "echo-384-sha3r1",
         kind: Kind::Hash,
@@ -18193,6 +18962,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_echo_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "echo-384-sha3r2",
         kind: Kind::Hash,
@@ -18216,6 +18986,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_echo_384_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "echo-512-sha3r1",
         kind: Kind::Hash,
@@ -18239,6 +19010,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_echo_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "echo256",
         kind: Kind::Hash,
@@ -18262,6 +19034,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_echo256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "echo512",
         kind: Kind::Hash,
@@ -18285,6 +19058,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_echo512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "echosp256",
         kind: Kind::Hash,
@@ -18308,6 +19082,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_echosp256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "echosp512",
         kind: Kind::Hash,
@@ -18331,6 +19106,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_echosp512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecies-p256-sha256-cryptopp",
         kind: Kind::Pke,
@@ -18354,6 +19130,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ecies_p256_sha256_cryptopp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecmqv-p256",
         kind: Kind::Kex,
@@ -18377,6 +19154,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ecmqv_p256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecnr-p256-sha256",
         kind: Kind::Sign,
@@ -18400,6 +19178,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ecnr_p256_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecoh-224-sha3r1",
         kind: Kind::Hash,
@@ -18423,6 +19202,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_ecoh_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecoh-256-sha3r1",
         kind: Kind::Hash,
@@ -18446,6 +19226,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_ecoh_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecoh-384-sha3r1",
         kind: Kind::Hash,
@@ -18469,6 +19250,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_ecoh_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ecoh-512-sha3r1",
         kind: Kind::Hash,
@@ -18492,6 +19274,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_ecoh_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ed25519",
         kind: Kind::Sign,
@@ -18515,6 +19298,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ed25519::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ed25519-to-curve25519",
         kind: Kind::Kdf,
@@ -18540,6 +19324,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_ed25519_to_curve25519::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ed448",
         kind: Kind::Sign,
@@ -18563,6 +19348,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ed448::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ed448goldilocks",
         kind: Kind::Sign,
@@ -18586,6 +19372,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ed448goldilocks::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ed448ph",
         kind: Kind::Sign,
@@ -18609,6 +19396,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ed448ph::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ed521gs",
         kind: Kind::Kex,
@@ -18632,6 +19420,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ed521gs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edon-r",
         kind: Kind::Hash,
@@ -18655,6 +19444,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_edon_r::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edon80",
         kind: Kind::StreamCipher,
@@ -18678,6 +19468,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_edon80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edon80-p3source",
         kind: Kind::StreamCipher,
@@ -18701,6 +19492,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_edon80_p3source::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonk128k08n72nu8l8",
         kind: Kind::Kem,
@@ -18724,6 +19516,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_edonk128k08n72nu8l8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonk128k16n80nu4l6",
         kind: Kind::Kem,
@@ -18747,6 +19540,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_edonk128k16n80nu4l6::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonk128k16n80nu8l6",
         kind: Kind::Kem,
@@ -18770,6 +19564,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_edonk128k16n80nu8l6::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonk128k32n96nu4l4",
         kind: Kind::Kem,
@@ -18793,6 +19588,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_edonk128k32n96nu4l4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonk128ref",
         kind: Kind::Kem,
@@ -18816,6 +19612,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_edonk128ref::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonk192k16n112nu4l8",
         kind: Kind::Kem,
@@ -18839,6 +19636,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_edonk192k16n112nu4l8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonk192k32n128nu4l6",
         kind: Kind::Kem,
@@ -18862,6 +19660,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_edonk192k32n128nu4l6::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonk192k48n144nu4l4",
         kind: Kind::Kem,
@@ -18885,6 +19684,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_edonk192k48n144nu4l4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonk192ref",
         kind: Kind::Kem,
@@ -18908,6 +19708,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_edonk192ref::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonr-224-sha3r1",
         kind: Kind::Hash,
@@ -18931,6 +19732,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_edonr_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonr-256-sha3r1",
         kind: Kind::Hash,
@@ -18954,6 +19756,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_edonr_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonr-384-sha3r1",
         kind: Kind::Hash,
@@ -18977,6 +19780,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_edonr_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonr-512-sha3r1",
         kind: Kind::Hash,
@@ -19000,6 +19804,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_edonr_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonr256",
         kind: Kind::Hash,
@@ -19023,6 +19828,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_edonr256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edonr512",
         kind: Kind::Hash,
@@ -19046,6 +19852,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_edonr512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edons128k08n72nu8l4mu3",
         kind: Kind::Sign,
@@ -19069,6 +19876,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_edons128k08n72nu8l4mu3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "edons128ref",
         kind: Kind::Sign,
@@ -19092,6 +19900,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_edons128ref::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "efrodokem1344aes-oqs",
         kind: Kind::Kem,
@@ -19115,6 +19924,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_efrodokem1344aes_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "efrodokem1344shake-oqs",
         kind: Kind::Kem,
@@ -19138,6 +19948,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_efrodokem1344shake_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "efrodokem640aes-oqs",
         kind: Kind::Kem,
@@ -19161,6 +19972,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_efrodokem640aes_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "efrodokem640shake-oqs",
         kind: Kind::Kem,
@@ -19184,6 +19996,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_efrodokem640shake_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "efrodokem976aes-oqs",
         kind: Kind::Kem,
@@ -19207,6 +20020,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_efrodokem976aes_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "efrodokem976shake-oqs",
         kind: Kind::Kem,
@@ -19230,6 +20044,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_efrodokem976shake_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ehtv3",
         kind: Kind::Sign,
@@ -19253,6 +20068,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ehtv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ehtv3l1",
         kind: Kind::Sign,
@@ -19276,6 +20092,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ehtv3l1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ehtv3l3",
         kind: Kind::Sign,
@@ -19299,6 +20116,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ehtv3l3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ehtv3l5",
         kind: Kind::Sign,
@@ -19322,6 +20140,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ehtv3l5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ehtv4l1",
         kind: Kind::Sign,
@@ -19345,6 +20164,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ehtv4l1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ehtv4l5",
         kind: Kind::Sign,
@@ -19368,6 +20188,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ehtv4l5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elephant-delirium",
         kind: Kind::Aead,
@@ -19391,6 +20212,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_elephant_delirium::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elephant-dumbo",
         kind: Kind::Aead,
@@ -19414,6 +20236,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_elephant_dumbo::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elephant-jumbo",
         kind: Kind::Aead,
@@ -19437,6 +20260,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_elephant_jumbo::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elephant160v1",
         kind: Kind::Aead,
@@ -19460,6 +20284,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_elephant160v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elephant160v2",
         kind: Kind::Aead,
@@ -19483,6 +20308,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_elephant160v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elephant176v1",
         kind: Kind::Aead,
@@ -19506,6 +20332,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_elephant176v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elephant176v2",
         kind: Kind::Aead,
@@ -19529,6 +20356,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_elephant176v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elephant200v1",
         kind: Kind::Aead,
@@ -19552,6 +20380,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_elephant200v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elephant200v2",
         kind: Kind::Aead,
@@ -19575,6 +20404,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_elephant200v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elgamal-2048",
         kind: Kind::Pke,
@@ -19598,6 +20428,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_elgamal_2048::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd1000v1",
         kind: Kind::AeadNsec,
@@ -19621,6 +20452,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd1000v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd1000v2",
         kind: Kind::AeadNsec,
@@ -19644,6 +20476,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd1000v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd1001v1",
         kind: Kind::AeadNsec,
@@ -19667,6 +20500,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd1001v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd1001v2",
         kind: Kind::AeadNsec,
@@ -19690,6 +20524,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd1001v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd101270v1",
         kind: Kind::AeadNsec,
@@ -19713,6 +20548,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd101270v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd101270v2",
         kind: Kind::AeadNsec,
@@ -19736,6 +20572,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd101270v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd101271v1",
         kind: Kind::AeadNsec,
@@ -19759,6 +20596,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd101271v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd101271v2",
         kind: Kind::AeadNsec,
@@ -19782,6 +20620,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd101271v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd500v1",
         kind: Kind::AeadNsec,
@@ -19805,6 +20644,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd500v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd501v1",
         kind: Kind::AeadNsec,
@@ -19828,6 +20668,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd501v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd51270v1",
         kind: Kind::AeadNsec,
@@ -19851,6 +20692,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd51270v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd51271v1",
         kind: Kind::AeadNsec,
@@ -19874,6 +20716,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd51271v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd600v2",
         kind: Kind::AeadNsec,
@@ -19897,6 +20740,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd600v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd601v2",
         kind: Kind::AeadNsec,
@@ -19920,6 +20764,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd601v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd61270v2",
         kind: Kind::AeadNsec,
@@ -19943,6 +20788,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd61270v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "elmd61271v2",
         kind: Kind::AeadNsec,
@@ -19966,6 +20812,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_elmd61271v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "emblem-r1",
         kind: Kind::Kem,
@@ -19989,6 +20836,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_emblem_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "emle-sig-i",
         kind: Kind::Sign,
@@ -20012,6 +20860,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_emle_sig_i::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "emle-sig-iii",
         kind: Kind::Sign,
@@ -20035,6 +20884,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_emle_sig_iii::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "emle-sig-v",
         kind: Kind::Sign,
@@ -20058,6 +20908,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_emle_sig_v::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "enchilada128v1",
         kind: Kind::Aead,
@@ -20081,6 +20932,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_enchilada128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "enchilada256v1",
         kind: Kind::Aead,
@@ -20104,6 +20956,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_enchilada256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "enhanced-pqsigrm-pqsigrm612-kpqc",
         kind: Kind::Sign,
@@ -20127,6 +20980,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_enhanced_pqsigrm_pqsigrm612_kpqc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "enhanced-pqsigrm-pqsigrm613",
         kind: Kind::Sign,
@@ -20150,6 +21004,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_enhanced_pqsigrm_pqsigrm613::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "enocoro-128v2",
         kind: Kind::StreamCipher,
@@ -20173,6 +21028,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_enocoro_128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "enrupt-224-sha3r1",
         kind: Kind::Hash,
@@ -20196,6 +21052,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_enrupt_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "enrupt-256-sha3r1",
         kind: Kind::Hash,
@@ -20219,6 +21076,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_enrupt_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "enrupt-384-sha3r1",
         kind: Kind::Hash,
@@ -20242,6 +21100,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_enrupt_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "enrupt-512-sha3r1",
         kind: Kind::Hash,
@@ -20265,6 +21124,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_enrupt_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "esch-384",
         kind: Kind::Hash,
@@ -20288,6 +21148,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_esch_384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "esch256v1",
         kind: Kind::Hash,
@@ -20311,6 +21172,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_esch256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "esch256v2",
         kind: Kind::Hash,
@@ -20334,6 +21196,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_esch256v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "esch384v1",
         kind: Kind::Hash,
@@ -20357,6 +21220,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_esch384v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "esch384v2",
         kind: Kind::Hash,
@@ -20380,6 +21244,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_esch384v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "esign-1536-sha256",
         kind: Kind::Sign,
@@ -20403,6 +21268,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_esign_1536_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "essence224",
         kind: Kind::Hash,
@@ -20426,6 +21292,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_essence224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "essence256",
         kind: Kind::Hash,
@@ -20449,6 +21316,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_essence256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "essence384",
         kind: Kind::Hash,
@@ -20472,6 +21340,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_essence384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "essence512",
         kind: Kind::Hash,
@@ -20495,6 +21364,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_essence512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "estate-twegift",
         kind: Kind::Aead,
@@ -20518,6 +21388,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_estate_twegift::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "estatetweaes128v1",
         kind: Kind::Aead,
@@ -20541,6 +21412,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_estatetweaes128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "estatetwegift128v1",
         kind: Kind::Aead,
@@ -20564,6 +21436,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_estatetwegift128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "expand-message-xmd",
         kind: Kind::Kdf,
@@ -20589,6 +21462,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_expand_message_xmd::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "f-fcsr-16",
         kind: Kind::StreamCipher,
@@ -20612,6 +21486,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_f_fcsr_16::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "f-fcsr-8",
         kind: Kind::StreamCipher,
@@ -20635,6 +21510,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_f_fcsr_8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "f-fcsr-h-v1",
         kind: Kind::StreamCipher,
@@ -20658,6 +21534,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_f_fcsr_h_v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "f-fcsr-h-v2",
         kind: Kind::StreamCipher,
@@ -20681,6 +21558,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_f_fcsr_h_v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-128f-r1",
         kind: Kind::Sign,
@@ -20704,6 +21582,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_128f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-128f-r2",
         kind: Kind::Sign,
@@ -20727,6 +21606,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_128f_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-128s-r1",
         kind: Kind::Sign,
@@ -20750,6 +21630,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_128s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-128s-r2",
         kind: Kind::Sign,
@@ -20773,6 +21654,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_128s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-192f-r1",
         kind: Kind::Sign,
@@ -20796,6 +21678,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_192f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-192f-r2",
         kind: Kind::Sign,
@@ -20819,6 +21702,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_192f_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-192s-r1",
         kind: Kind::Sign,
@@ -20842,6 +21726,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_192s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-192s-r2",
         kind: Kind::Sign,
@@ -20865,6 +21750,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_192s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-256f-r1",
         kind: Kind::Sign,
@@ -20888,6 +21774,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_256f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-256f-r2",
         kind: Kind::Sign,
@@ -20911,6 +21798,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_256f_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-256s-r1",
         kind: Kind::Sign,
@@ -20934,6 +21822,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_256s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-256s-r2",
         kind: Kind::Sign,
@@ -20957,6 +21846,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_256s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-em-128f-r1",
         kind: Kind::Sign,
@@ -20980,6 +21870,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_em_128f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-em-128f-r2",
         kind: Kind::Sign,
@@ -21003,6 +21894,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_em_128f_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-em-128s-r1",
         kind: Kind::Sign,
@@ -21026,6 +21918,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_em_128s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-em-128s-r2",
         kind: Kind::Sign,
@@ -21049,6 +21942,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_em_128s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-em-192f-r1",
         kind: Kind::Sign,
@@ -21072,6 +21966,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_em_192f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-em-192f-r2",
         kind: Kind::Sign,
@@ -21095,6 +21990,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_em_192f_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-em-192s-r1",
         kind: Kind::Sign,
@@ -21118,6 +22014,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_em_192s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-em-192s-r2",
         kind: Kind::Sign,
@@ -21141,6 +22038,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_em_192s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-em-256f-r1",
         kind: Kind::Sign,
@@ -21164,6 +22062,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_em_256f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-em-256f-r2",
         kind: Kind::Sign,
@@ -21187,6 +22086,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_em_256f_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-em-256s-r1",
         kind: Kind::Sign,
@@ -21210,6 +22110,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_em_256s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest-em-256s-r2",
         kind: Kind::Sign,
@@ -21233,6 +22134,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest_em_256s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest128fv3",
         kind: Kind::Sign,
@@ -21256,6 +22158,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest128fv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest128sv3",
         kind: Kind::Sign,
@@ -21279,6 +22182,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest128sv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest192fv3",
         kind: Kind::Sign,
@@ -21302,6 +22206,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest192fv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest192sv3",
         kind: Kind::Sign,
@@ -21325,6 +22230,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest192sv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest256fv3",
         kind: Kind::Sign,
@@ -21348,6 +22254,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest256fv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faest256sv3",
         kind: Kind::Sign,
@@ -21371,6 +22278,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faest256sv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faestem128fv3",
         kind: Kind::Sign,
@@ -21394,6 +22302,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faestem128fv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faestem128sv3",
         kind: Kind::Sign,
@@ -21417,6 +22326,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faestem128sv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faestem192fv3",
         kind: Kind::Sign,
@@ -21440,6 +22350,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faestem192fv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faestem192sv3",
         kind: Kind::Sign,
@@ -21463,6 +22374,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faestem192sv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faestem256fv3",
         kind: Kind::Sign,
@@ -21486,6 +22398,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faestem256fv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "faestem256sv3",
         kind: Kind::Sign,
@@ -21509,6 +22422,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_faestem256sv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "falcon-1024",
         kind: Kind::Sign,
@@ -21532,6 +22446,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_falcon_1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "falcon-512",
         kind: Kind::Sign,
@@ -21555,6 +22470,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_falcon_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "falcon-padded-1024",
         kind: Kind::Sign,
@@ -21578,6 +22494,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_falcon_padded_1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "falcon-padded-512",
         kind: Kind::Sign,
@@ -21601,6 +22518,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_falcon_padded_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "falcon1024-r1",
         kind: Kind::Sign,
@@ -21624,6 +22542,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_falcon1024_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "falcon1024-r2",
         kind: Kind::Sign,
@@ -21647,6 +22566,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_falcon1024_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "falcon1024dyn",
         kind: Kind::Sign,
@@ -21670,6 +22590,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_falcon1024dyn::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "falcon1024tree",
         kind: Kind::Sign,
@@ -21693,6 +22614,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_falcon1024tree::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "falcon512-r2",
         kind: Kind::Sign,
@@ -21716,6 +22638,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_falcon512_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "falcon512dyn",
         kind: Kind::Sign,
@@ -21739,6 +22662,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_falcon512dyn::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "falcon512tree",
         kind: Kind::Sign,
@@ -21762,6 +22686,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_falcon512tree::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "falcon768-r2",
         kind: Kind::Sign,
@@ -21785,6 +22710,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_falcon768_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "feal",
         kind: Kind::BlockCipher,
@@ -21808,6 +22734,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_feal::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "feal8",
         kind: Kind::BlockCipher,
@@ -21831,6 +22758,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_feal8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fealnx",
         kind: Kind::BlockCipher,
@@ -21856,6 +22784,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_fealnx::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ff70",
         kind: Kind::Encoding,
@@ -21883,6 +22812,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_ff70::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fhmqv-p256-sha256",
         kind: Kind::Kex,
@@ -21908,6 +22838,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_fhmqv_p256_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fibs",
         kind: Kind::Sign,
@@ -21931,6 +22862,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_fibs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fire-saber-r1",
         kind: Kind::Kem,
@@ -21954,6 +22886,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_fire_saber_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "firesaber-r3",
         kind: Kind::Kem,
@@ -21977,6 +22910,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_firesaber_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "firesaber2",
         kind: Kind::Kem,
@@ -22000,6 +22934,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_firesaber2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fletcher16",
         kind: Kind::Checksum,
@@ -22023,6 +22958,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_fletcher16::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fletcher32",
         kind: Kind::Checksum,
@@ -22046,6 +22982,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_fletcher32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "flexaead128b064v1",
         kind: Kind::Aead,
@@ -22069,6 +23006,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_flexaead128b064v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "flexaead128b064v12",
         kind: Kind::Aead,
@@ -22092,6 +23030,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_flexaead128b064v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "flexaead128b128v1",
         kind: Kind::Aead,
@@ -22115,6 +23054,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_flexaead128b128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "flexaead128b128v12",
         kind: Kind::Aead,
@@ -22138,6 +23078,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_flexaead128b128v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "flexaead256b128v12",
         kind: Kind::Aead,
@@ -22161,6 +23102,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_flexaead256b128v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "flexaead256b256v1",
         kind: Kind::Aead,
@@ -22184,6 +23126,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_flexaead256b256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "flexaead256b256v12",
         kind: Kind::Aead,
@@ -22207,6 +23150,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_flexaead256b256v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "floppsy",
         kind: Kind::Hash,
@@ -22230,6 +23174,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_floppsy::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fn-dsa-1024",
         kind: Kind::Sign,
@@ -22253,6 +23198,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_fn_dsa_1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fn-dsa-512",
         kind: Kind::Sign,
@@ -22276,6 +23222,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_fn_dsa_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fnv-1",
         kind: Kind::Checksum,
@@ -22299,6 +23246,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_fnv_1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fnv-1a",
         kind: Kind::Checksum,
@@ -22322,6 +23270,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_fnv_1a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "forkae-paef-128-192",
         kind: Kind::Aead,
@@ -22345,6 +23294,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_forkae_paef_128_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "forkae-paef-128-256",
         kind: Kind::Aead,
@@ -22368,6 +23318,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_forkae_paef_128_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "forkae-paef-128-288",
         kind: Kind::Aead,
@@ -22391,6 +23342,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_forkae_paef_128_288::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "forkae-paef-64-192",
         kind: Kind::Aead,
@@ -22414,6 +23366,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_forkae_paef_64_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "forkae-saef-128-192",
         kind: Kind::Aead,
@@ -22437,6 +23390,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_forkae_saef_128_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "forkae-saef-128-256",
         kind: Kind::Aead,
@@ -22460,6 +23414,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_forkae_saef_128_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fountain",
         kind: Kind::Aead,
@@ -22483,6 +23438,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_fountain::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fountain128v1",
         kind: Kind::Aead,
@@ -22506,6 +23462,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_fountain128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem1344aes",
         kind: Kind::Kem,
@@ -22529,6 +23486,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem1344aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem1344aes-oqs",
         kind: Kind::Kem,
@@ -22552,6 +23510,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem1344aes_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem1344shake",
         kind: Kind::Kem,
@@ -22575,6 +23534,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem1344shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem1344shake-oqs",
         kind: Kind::Kem,
@@ -22598,6 +23558,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem1344shake_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem640",
         kind: Kind::Kem,
@@ -22621,6 +23582,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem640::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem640aes",
         kind: Kind::Kem,
@@ -22644,6 +23606,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem640aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem640aes-oqs",
         kind: Kind::Kem,
@@ -22667,6 +23630,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem640aes_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem640shake",
         kind: Kind::Kem,
@@ -22690,6 +23654,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem640shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem640shake-oqs",
         kind: Kind::Kem,
@@ -22713,6 +23678,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem640shake_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem976",
         kind: Kind::Kem,
@@ -22736,6 +23702,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem976::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem976aes",
         kind: Kind::Kem,
@@ -22759,6 +23726,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem976aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem976aes-oqs",
         kind: Kind::Kem,
@@ -22782,6 +23750,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem976aes_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem976shake",
         kind: Kind::Kem,
@@ -22805,6 +23774,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem976shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frodokem976shake-oqs",
         kind: Kind::Kem,
@@ -22828,6 +23798,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_frodokem976shake_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frog",
         kind: Kind::BlockCipher,
@@ -22851,6 +23822,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_frog::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "frogbit",
         kind: Kind::Aead,
@@ -22874,6 +23846,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_frogbit::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fsb-160",
         kind: Kind::Hash,
@@ -22897,6 +23870,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fsb_160::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fsb-224",
         kind: Kind::Hash,
@@ -22920,6 +23894,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fsb_224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fsb-224-sha3r1",
         kind: Kind::Hash,
@@ -22943,6 +23918,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fsb_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fsb-256",
         kind: Kind::Hash,
@@ -22966,6 +23942,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fsb_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fsb-256-sha3r1",
         kind: Kind::Hash,
@@ -22989,6 +23966,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fsb_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fsb-384",
         kind: Kind::Hash,
@@ -23012,6 +23990,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fsb_384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fsb-384-sha3r1",
         kind: Kind::Hash,
@@ -23035,6 +24014,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fsb_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fsb-512",
         kind: Kind::Hash,
@@ -23058,6 +24038,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fsb_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fsb-512-sha3r1",
         kind: Kind::Hash,
@@ -23177,6 +24158,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_fslwe69::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fubuki",
         kind: Kind::BlockMode,
@@ -23200,6 +24182,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_fubuki::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fugue",
         kind: Kind::Hash,
@@ -23225,6 +24208,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fugue::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fugue-224-sha3r2",
         kind: Kind::Hash,
@@ -23248,6 +24232,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fugue_224_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fugue-256-sha3r2",
         kind: Kind::Hash,
@@ -23271,6 +24256,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fugue_256_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fugue-384-sha3r2",
         kind: Kind::Hash,
@@ -23294,6 +24280,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fugue_384_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fugue-512-sha3r2",
         kind: Kind::Hash,
@@ -23317,6 +24304,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fugue_512_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fugue2",
         kind: Kind::Hash,
@@ -23340,6 +24328,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fugue2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fugue256",
         kind: Kind::Hash,
@@ -23363,6 +24352,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fugue256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fugue512",
         kind: Kind::Hash,
@@ -23386,6 +24376,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_fugue512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fuleeca1",
         kind: Kind::Sign,
@@ -23409,6 +24400,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_fuleeca1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fuleeca3",
         kind: Kind::Sign,
@@ -23432,6 +24424,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_fuleeca3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "fuleeca5",
         kind: Kind::Sign,
@@ -23455,6 +24448,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_fuleeca5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gage1h256c224r008",
         kind: Kind::Hash,
@@ -23478,6 +24472,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gage1h256c224r008::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gage1h256c224r016",
         kind: Kind::Hash,
@@ -23501,6 +24496,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gage1h256c224r016::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gage1h256c224r032",
         kind: Kind::Hash,
@@ -23524,6 +24520,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gage1h256c224r032::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gage1h256c224r064",
         kind: Kind::Hash,
@@ -23547,6 +24544,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gage1h256c224r064::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gage1h256c256r016",
         kind: Kind::Hash,
@@ -23570,6 +24568,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gage1h256c256r016::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gage1h256c256r032",
         kind: Kind::Hash,
@@ -23593,6 +24592,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gage1h256c256r032::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gage1h256c256r064",
         kind: Kind::Hash,
@@ -23616,6 +24616,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gage1h256c256r064::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gage1h256c256r128",
         kind: Kind::Hash,
@@ -23639,6 +24640,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gage1h256c256r128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gage1h256c512r032",
         kind: Kind::Hash,
@@ -23662,6 +24664,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gage1h256c512r032::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gage1h256c512r064",
         kind: Kind::Hash,
@@ -23685,6 +24688,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gage1h256c512r064::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gambit-phc",
         kind: Kind::PwHash,
@@ -23712,6 +24716,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_gambit_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gcksign-ii",
         kind: Kind::Sign,
@@ -23735,6 +24740,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_gcksign_ii::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gcksign-iii",
         kind: Kind::Sign,
@@ -23758,6 +24764,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_gcksign_iii::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gcksign-v",
         kind: Kind::Sign,
@@ -23781,6 +24788,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_gcksign_v::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ge-mss",
         kind: Kind::Sign,
@@ -23900,6 +24908,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_gea4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gemss128v2",
         kind: Kind::Sign,
@@ -23923,6 +24932,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_gemss128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gemss192v2",
         kind: Kind::Sign,
@@ -23946,6 +24956,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_gemss192v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gemss256v2",
         kind: Kind::Sign,
@@ -23969,6 +24980,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_gemss256v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ghash",
         kind: Kind::Mac,
@@ -23992,6 +25004,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_ghash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gift-128-128",
         kind: Kind::BlockCipher,
@@ -24015,6 +25028,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_gift_128_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gift-64-128",
         kind: Kind::BlockCipher,
@@ -24038,6 +25052,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_gift_64_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gift-cofb",
         kind: Kind::Aead,
@@ -24061,6 +25076,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_gift_cofb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "giftcofb128v1",
         kind: Kind::Aead,
@@ -24084,6 +25100,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_giftcofb128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gimli",
         kind: Kind::Aead,
@@ -24107,6 +25124,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_gimli::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gimli24-hash",
         kind: Kind::Hash,
@@ -24130,6 +25148,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gimli24_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gimli24v1",
         kind: Kind::Hash,
@@ -24153,6 +25172,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gimli24v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gimli24v1-aead",
         kind: Kind::Aead,
@@ -24176,6 +25196,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_gimli24v1_aead::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "giophantus-iec1134-pke-r1",
         kind: Kind::Pke,
@@ -24199,6 +25220,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_giophantus_iec1134_pke_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "giophantus-iec602-pke-r1",
         kind: Kind::Pke,
@@ -24222,6 +25244,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_giophantus_iec602_pke_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "giophantus-iec868-pke-r1",
         kind: Kind::Pke,
@@ -24245,6 +25268,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_giophantus_iec868_pke_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gls254",
         kind: Kind::Kex,
@@ -24268,6 +25292,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_gls254::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost-r-34-11-94",
         kind: Kind::Hash,
@@ -24291,6 +25316,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_gost_r_34_11_94::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost28147-89-cryptopro-a",
         kind: Kind::BlockCipher,
@@ -24314,6 +25340,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_gost28147_89_cryptopro_a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost28147-89-cryptopro-b",
         kind: Kind::BlockCipher,
@@ -24337,6 +25364,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_gost28147_89_cryptopro_b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost28147-89-cryptopro-c",
         kind: Kind::BlockCipher,
@@ -24360,6 +25388,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_gost28147_89_cryptopro_c::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost28147-89-cryptopro-d",
         kind: Kind::BlockCipher,
@@ -24383,6 +25412,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_gost28147_89_cryptopro_d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost28147-89-mac-cryptopro-a",
         kind: Kind::Mac,
@@ -24406,6 +25436,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_gost28147_89_mac_cryptopro_a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost28147-89-mac-cryptopro-b",
         kind: Kind::Mac,
@@ -24429,6 +25460,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_gost28147_89_mac_cryptopro_b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost28147-89-mac-cryptopro-c",
         kind: Kind::Mac,
@@ -24452,6 +25484,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_gost28147_89_mac_cryptopro_c::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost28147-89-mac-cryptopro-d",
         kind: Kind::Mac,
@@ -24475,6 +25508,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_gost28147_89_mac_cryptopro_d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost28147-89-mac-tc26-z",
         kind: Kind::Mac,
@@ -24498,6 +25532,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_gost28147_89_mac_tc26_z::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost28147-89-mac-test",
         kind: Kind::Mac,
@@ -24521,6 +25556,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_gost28147_89_mac_test::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost28147-89-tc26-z",
         kind: Kind::BlockCipher,
@@ -24544,6 +25580,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_gost28147_89_tc26_z::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gost28147-89-test",
         kind: Kind::BlockCipher,
@@ -24567,6 +25604,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_gost28147_89_test::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "grain-128",
         kind: Kind::StreamCipher,
@@ -24590,6 +25628,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_grain_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "grain-128aead",
         kind: Kind::Aead,
@@ -24613,6 +25652,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_grain_128aead::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "grain-v1",
         kind: Kind::StreamCipher,
@@ -24636,6 +25676,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_grain_v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "grain128aeadv2",
         kind: Kind::Aead,
@@ -24659,6 +25700,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_grain128aeadv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gravitysphincsl",
         kind: Kind::Sign,
@@ -24682,6 +25724,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_gravitysphincsl::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gravitysphincsm",
         kind: Kind::Sign,
@@ -24705,6 +25748,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_gravitysphincsm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gravitysphincss",
         kind: Kind::Sign,
@@ -24728,6 +25772,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_gravitysphincss::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "grindahl-256",
         kind: Kind::Hash,
@@ -24751,6 +25796,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_grindahl_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "grindahl-512",
         kind: Kind::Hash,
@@ -24774,6 +25820,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_grindahl_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "groestl",
         kind: Kind::Hash,
@@ -24799,6 +25846,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_groestl::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "groestl-224-sha3r3",
         kind: Kind::Hash,
@@ -24822,6 +25870,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_groestl_224_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "groestl-256-sha3r3",
         kind: Kind::Hash,
@@ -24845,6 +25894,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_groestl_256_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "groestl-384-sha3r3",
         kind: Kind::Hash,
@@ -24868,6 +25918,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_groestl_384_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "groestl-512-sha3r3",
         kind: Kind::Hash,
@@ -24891,6 +25942,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_groestl_512_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "groestl256",
         kind: Kind::Hash,
@@ -24914,6 +25966,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_groestl256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "groestl512",
         kind: Kind::Hash,
@@ -24937,6 +25990,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_groestl512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "grostl-224-sha3r1",
         kind: Kind::Hash,
@@ -24960,6 +26014,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_grostl_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "grostl-256-sha3r1",
         kind: Kind::Hash,
@@ -24983,6 +26038,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_grostl_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "grostl-384-sha3r1",
         kind: Kind::Hash,
@@ -25006,6 +26062,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_grostl_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "grostl-512-sha3r1",
         kind: Kind::Hash,
@@ -25029,6 +26086,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_grostl_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "guessagain-pke-r1",
         kind: Kind::Pke,
@@ -25052,6 +26110,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_guessagain_pke_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gui-184",
         kind: Kind::Sign,
@@ -25075,6 +26134,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_gui_184::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gui-312",
         kind: Kind::Sign,
@@ -25098,6 +26158,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_gui_312::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "gui-448",
         kind: Kind::Sign,
@@ -25121,6 +26182,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_gui_448::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "h2c-bls12381g1-sha256-sswu",
         kind: Kind::HashToCurve,
@@ -25144,6 +26206,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::HashToCurve(nextssl_algo_h2c_bls12381g1_sha256_sswu::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "h2c-bls12381g2-sha256-sswu",
         kind: Kind::HashToCurve,
@@ -25167,6 +26230,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::HashToCurve(nextssl_algo_h2c_bls12381g2_sha256_sswu::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "h2c-edwards25519-sha512-ell2",
         kind: Kind::HashToCurve,
@@ -25190,6 +26254,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::HashToCurve(nextssl_algo_h2c_edwards25519_sha512_ell2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "h2c-edwards448-shake256-ell2",
         kind: Kind::HashToCurve,
@@ -25213,6 +26278,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::HashToCurve(nextssl_algo_h2c_edwards448_shake256_ell2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "h2c-p256-sha256-sswu",
         kind: Kind::HashToCurve,
@@ -25236,6 +26302,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::HashToCurve(nextssl_algo_h2c_p256_sha256_sswu::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "h2c-p384-sha384-sswu",
         kind: Kind::HashToCurve,
@@ -25259,6 +26326,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::HashToCurve(nextssl_algo_h2c_p384_sha384_sswu::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "h2c-p521-sha512-sswu",
         kind: Kind::HashToCurve,
@@ -25282,6 +26350,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::HashToCurve(nextssl_algo_h2c_p521_sha512_sswu::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "h2c-secp256k1-sha256-sswu",
         kind: Kind::HashToCurve,
@@ -25305,6 +26374,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::HashToCurve(nextssl_algo_h2c_secp256k1_sha256_sswu::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haetae2",
         kind: Kind::Sign,
@@ -25328,6 +26398,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_haetae2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haetae2v4",
         kind: Kind::Sign,
@@ -25351,6 +26422,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_haetae2v4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haetae2v5",
         kind: Kind::Sign,
@@ -25374,6 +26446,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_haetae2v5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haetae3",
         kind: Kind::Sign,
@@ -25397,6 +26470,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_haetae3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haetae3v4",
         kind: Kind::Sign,
@@ -25420,6 +26494,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_haetae3v4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haetae3v5",
         kind: Kind::Sign,
@@ -25443,6 +26518,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_haetae3v5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haetae5",
         kind: Kind::Sign,
@@ -25466,6 +26542,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_haetae5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haetae5v4",
         kind: Kind::Sign,
@@ -25489,6 +26566,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_haetae5v4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haetae5v5",
         kind: Kind::Sign,
@@ -25512,6 +26590,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_haetae5v5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "halfsiphash",
         kind: Kind::Mac,
@@ -25537,6 +26616,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_halfsiphash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hamsi",
         kind: Kind::Hash,
@@ -25562,6 +26642,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_hamsi::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hamsi-224-sha3r1",
         kind: Kind::Hash,
@@ -25585,6 +26666,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_hamsi_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hamsi-224-sha3r2",
         kind: Kind::Hash,
@@ -25608,6 +26690,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_hamsi_224_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hamsi-256-sha3r1",
         kind: Kind::Hash,
@@ -25631,6 +26714,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_hamsi_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hamsi-256-sha3r2",
         kind: Kind::Hash,
@@ -25654,6 +26738,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_hamsi_256_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hamsi-384-sha3r1",
         kind: Kind::Hash,
@@ -25677,6 +26762,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_hamsi_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hamsi-384-sha3r2",
         kind: Kind::Hash,
@@ -25700,6 +26786,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_hamsi_384_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hamsi-512-sha3r1",
         kind: Kind::Hash,
@@ -25723,6 +26810,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_hamsi_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hamsi-512-sha3r2",
         kind: Kind::Hash,
@@ -25746,6 +26834,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_hamsi_512_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hanmre",
         kind: Kind::Aead,
@@ -25769,6 +26858,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_hanmre::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "has160",
         kind: Kind::Hash,
@@ -25792,6 +26882,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_has160::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hash-drbg-sha256",
         kind: Kind::Drbg,
@@ -25815,13 +26906,14 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Drbg(nextssl_algo_hash_drbg_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hash-drbg-sha512",
         kind: Kind::Drbg,
         category: "drbg",
         family: "hash",
         aliases: &[],
-        tier: Tier::Candidate,
+        tier: Tier::Standard,
         status: Status::Active,
         standards: &["NIST SP 800-90A Rev. 1 section 10.1.1 (Hash_DRBG, SHA-512)"],
         license: "BSL-1.0",
@@ -25830,14 +26922,15 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         fips: false,
         cose_alg: None,
         oid: "",
-        sizes: Sizes { seed: Some(Len::range(32, 256)), ..Sizes::NONE },
+        sizes: Sizes { seed: Some(Len::range(32, 1024)), ..Sizes::NONE },
         params: &[],
         test_params: &[],
         dir: "drbg/hash/hash-drbg-sha512",
-        kat: &["kat/kat.json"],
+        kat: &["kat/kat.json", "kat/acvp.json"],
         smoke_skip: None,
         ctor: Ctor::Drbg(nextssl_algo_hash_drbg_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-3-128",
         kind: Kind::Hash,
@@ -25861,6 +26954,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_3_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-3-160",
         kind: Kind::Hash,
@@ -25884,6 +26978,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_3_160::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-3-192",
         kind: Kind::Hash,
@@ -25907,6 +27002,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_3_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-3-224",
         kind: Kind::Hash,
@@ -25930,6 +27026,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_3_224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-3-256",
         kind: Kind::Hash,
@@ -25953,6 +27050,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_3_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-4-128",
         kind: Kind::Hash,
@@ -25976,6 +27074,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_4_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-4-160",
         kind: Kind::Hash,
@@ -25999,6 +27098,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_4_160::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-4-192",
         kind: Kind::Hash,
@@ -26022,6 +27122,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_4_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-4-224",
         kind: Kind::Hash,
@@ -26045,6 +27146,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_4_224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-4-256",
         kind: Kind::Hash,
@@ -26068,6 +27170,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_4_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-5-128",
         kind: Kind::Hash,
@@ -26091,6 +27194,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_5_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-5-160",
         kind: Kind::Hash,
@@ -26114,6 +27218,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_5_160::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-5-192",
         kind: Kind::Hash,
@@ -26137,6 +27242,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_5_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-5-224",
         kind: Kind::Hash,
@@ -26160,6 +27266,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_5_224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "haval-5-256",
         kind: Kind::Hash,
@@ -26183,6 +27290,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_haval_5_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hawk1024-r2",
         kind: Kind::Sign,
@@ -26206,6 +27314,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_hawk1024_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hawk256-r2",
         kind: Kind::Sign,
@@ -26229,6 +27338,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_hawk256_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hawk512-r2",
         kind: Kind::Sign,
@@ -26252,6 +27362,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_hawk512_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hc128",
         kind: Kind::StreamCipher,
@@ -26275,6 +27386,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_hc128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hc256",
         kind: Kind::StreamCipher,
@@ -26298,6 +27410,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_hc256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hchacha20",
         kind: Kind::Kdf,
@@ -26321,6 +27434,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_hchacha20::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hecfp127i",
         kind: Kind::Kex,
@@ -26344,6 +27458,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_hecfp127i::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hecfp128bk",
         kind: Kind::Kex,
@@ -26367,6 +27482,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_hecfp128bk::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hecfp128fkt",
         kind: Kind::Kex,
@@ -26390,6 +27506,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_hecfp128fkt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hecfp128i",
         kind: Kind::Kex,
@@ -26413,6 +27530,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_hecfp128i::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hecfp61e2bk",
         kind: Kind::Kex,
@@ -26436,6 +27554,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_hecfp61e2bk::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hecfp61e2i",
         kind: Kind::Kex,
@@ -26459,6 +27578,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_hecfp61e2i::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hecfp64e2bk",
         kind: Kind::Kex,
@@ -26482,6 +27602,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_hecfp64e2bk::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hecfp64e2i",
         kind: Kind::Kex,
@@ -26505,6 +27626,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_hecfp64e2i::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hermes8-128",
         kind: Kind::StreamCipher,
@@ -26528,6 +27650,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_hermes8_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hermes8-80",
         kind: Kind::StreamCipher,
@@ -26551,6 +27674,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_hermes8_80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hern128v1",
         kind: Kind::Aead,
@@ -26574,6 +27698,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_hern128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "heron256v1",
         kind: Kind::Hash,
@@ -26597,6 +27722,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_heron256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hex",
         kind: Kind::Encoding,
@@ -26620,6 +27746,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_hex::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hierocrypt-3",
         kind: Kind::BlockCipher,
@@ -26643,6 +27770,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_hierocrypt_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hierocrypt-l1",
         kind: Kind::BlockCipher,
@@ -26666,6 +27794,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_hierocrypt_l1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hight",
         kind: Kind::BlockCipher,
@@ -26689,6 +27818,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_hight::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "highwayhash-128",
         kind: Kind::Mac,
@@ -26714,6 +27844,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_highwayhash_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "highwayhash-256",
         kind: Kind::Mac,
@@ -26739,6 +27870,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_highwayhash_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "highwayhash-64",
         kind: Kind::Mac,
@@ -26764,6 +27896,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_highwayhash_64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hila5",
         kind: Kind::Kem,
@@ -26787,6 +27920,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hila5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hila5-r1",
         kind: Kind::Kem,
@@ -26810,6 +27944,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hila5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "himq-3",
         kind: Kind::Sign,
@@ -26833,6 +27968,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_himq_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "himq-3f",
         kind: Kind::Sign,
@@ -26856,6 +27992,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_himq_3f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hitag2",
         kind: Kind::StreamCipher,
@@ -26879,6 +28016,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_hitag2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hk17-implementation-16bit",
         kind: Kind::Kem,
@@ -26902,6 +28040,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hk17_implementation_16bit::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hk17-implementation-8bit",
         kind: Kind::Kem,
@@ -26925,6 +28064,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hk17_implementation_8bit::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hkdf",
         kind: Kind::Kdf,
@@ -26950,6 +28090,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_hkdf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hkdf-expand",
         kind: Kind::Kdf,
@@ -27001,6 +28142,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_hkdf_expand_label::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hkdf-extract",
         kind: Kind::Kdf,
@@ -27026,6 +28168,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_hkdf_extract::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "hkdf-sha256",
         kind: Kind::Kdf,
@@ -27049,6 +28192,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_hkdf_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hmac",
         kind: Kind::Mac,
@@ -27074,6 +28218,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hmac-blake2b",
         kind: Kind::Mac,
@@ -27097,6 +28242,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_blake2b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hmac-blake2s",
         kind: Kind::Mac,
@@ -27120,6 +28266,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_blake2s::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "hmac-drbg-sha256",
         kind: Kind::Drbg,
@@ -27143,6 +28290,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Drbg(nextssl_algo_hmac_drbg_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hmac-gostr3411-2012-256",
         kind: Kind::Mac,
@@ -27166,6 +28314,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_gostr3411_2012_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hmac-gostr3411-2012-512",
         kind: Kind::Mac,
@@ -27189,6 +28338,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_gostr3411_2012_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hmac-md5",
         kind: Kind::Mac,
@@ -27212,6 +28362,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_md5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hmac-sha1",
         kind: Kind::Mac,
@@ -27235,6 +28386,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_sha1::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "hmac-sha256",
         kind: Kind::Mac,
@@ -27258,6 +28410,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_sha256::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "hmac-sha3-256",
         kind: Kind::Mac,
@@ -27281,6 +28434,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_sha3_256::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "hmac-sha3-256-ossl",
         kind: Kind::Mac,
@@ -27304,6 +28458,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_sha3_256_ossl::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "hmac-sha3-384",
         kind: Kind::Mac,
@@ -27327,6 +28482,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_sha3_384::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "hmac-sha3-384-ossl",
         kind: Kind::Mac,
@@ -27350,6 +28506,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_sha3_384_ossl::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "hmac-sha3-512",
         kind: Kind::Mac,
@@ -27373,6 +28530,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_sha3_512::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "hmac-sha3-512-ossl",
         kind: Kind::Mac,
@@ -27396,6 +28554,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_sha3_512_ossl::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "hmac-sha512",
         kind: Kind::Mac,
@@ -27419,6 +28578,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_sha512::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "hmac-sha512-ossl",
         kind: Kind::Mac,
@@ -27442,6 +28602,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_sha512_ossl::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hmacsha512256",
         kind: Kind::Mac,
@@ -27465,6 +28626,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmacsha512256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hmqv-p256-sha256",
         kind: Kind::Kex,
@@ -27490,6 +28652,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_hmqv_p256_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hpc",
         kind: Kind::BlockCipher,
@@ -27681,6 +28844,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_hpke_x25519_sha256_chacha20poly1305::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-128",
         kind: Kind::Kem,
@@ -27704,6 +28868,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-128-oqs",
         kind: Kind::Kem,
@@ -27727,6 +28892,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_128_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-128-r3",
         kind: Kind::Kem,
@@ -27750,6 +28916,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_128_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-128-v5",
         kind: Kind::Kem,
@@ -27773,6 +28940,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_128_v5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-192",
         kind: Kind::Kem,
@@ -27796,6 +28964,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-192-oqs",
         kind: Kind::Kem,
@@ -27819,6 +28988,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_192_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-192-r3",
         kind: Kind::Kem,
@@ -27842,6 +29012,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_192_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-192-v5",
         kind: Kind::Kem,
@@ -27865,6 +29036,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_192_v5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-256",
         kind: Kind::Kem,
@@ -27888,6 +29060,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-256-oqs",
         kind: Kind::Kem,
@@ -27911,6 +29084,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_256_oqs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-256-r3",
         kind: Kind::Kem,
@@ -27934,6 +29108,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_256_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-256-v5",
         kind: Kind::Kem,
@@ -27957,6 +29132,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_256_v5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-rmrs-128",
         kind: Kind::Kem,
@@ -27980,6 +29156,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_rmrs_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-rmrs-192",
         kind: Kind::Kem,
@@ -28003,6 +29180,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_rmrs_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc-rmrs-256",
         kind: Kind::Kem,
@@ -28026,6 +29204,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc_rmrs_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc1281",
         kind: Kind::Kem,
@@ -28049,6 +29228,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc1281::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc1921",
         kind: Kind::Kem,
@@ -28072,6 +29252,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc1921::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc1922",
         kind: Kind::Kem,
@@ -28095,6 +29276,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc1922::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc2561",
         kind: Kind::Kem,
@@ -28118,6 +29300,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc2561::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc2562",
         kind: Kind::Kem,
@@ -28141,6 +29324,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc2562::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hqc2563",
         kind: Kind::Kem,
@@ -28164,6 +29348,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_hqc2563::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hs1-siv",
         kind: Kind::Aead,
@@ -28187,6 +29372,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_hs1_siv::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hs1sivhiv1",
         kind: Kind::Aead,
@@ -28210,6 +29396,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_hs1sivhiv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hs1sivhiv2",
         kind: Kind::Aead,
@@ -28233,6 +29420,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_hs1sivhiv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hs1sivlov1",
         kind: Kind::Aead,
@@ -28256,6 +29444,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_hs1sivlov1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hs1sivlov2",
         kind: Kind::Aead,
@@ -28279,6 +29468,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_hs1sivlov2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hs1sivv2",
         kind: Kind::Aead,
@@ -28302,6 +29492,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_hs1sivv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hsalsa20",
         kind: Kind::Kdf,
@@ -28397,6 +29588,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_hss_sha256_h5_h5_w4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hufu",
         kind: Kind::Sign,
@@ -28420,6 +29612,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_hufu::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hyena-v1",
         kind: Kind::Aead,
@@ -28443,6 +29636,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_hyena_v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "hyena-v2",
         kind: Kind::Aead,
@@ -28466,6 +29660,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_hyena_v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ice",
         kind: Kind::BlockCipher,
@@ -28489,6 +29684,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_ice::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ice-2",
         kind: Kind::BlockCipher,
@@ -28512,6 +29708,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_ice_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "icepole128av1",
         kind: Kind::Aead,
@@ -28535,6 +29732,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_icepole128av1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "icepole128av2",
         kind: Kind::Aead,
@@ -28558,6 +29756,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_icepole128av2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "icepole128v1",
         kind: Kind::AeadNsec,
@@ -28581,6 +29780,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_icepole128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "icepole128v2",
         kind: Kind::AeadNsec,
@@ -28604,6 +29804,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_icepole128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "icepole256av1",
         kind: Kind::Aead,
@@ -28627,6 +29828,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_icepole256av1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "icepole256av2",
         kind: Kind::Aead,
@@ -28650,6 +29852,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_icepole256av2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "idea",
         kind: Kind::BlockCipher,
@@ -28673,6 +29876,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_idea::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "idea-nxt-128",
         kind: Kind::BlockCipher,
@@ -28696,6 +29900,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_idea_nxt_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "idea-nxt-64",
         kind: Kind::BlockCipher,
@@ -28719,6 +29924,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_idea_nxt_64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ifeed",
         kind: Kind::Aead,
@@ -28742,6 +29948,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ifeed::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ifeedaes128n104v1",
         kind: Kind::Aead,
@@ -28765,6 +29972,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ifeedaes128n104v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ifeedaes128n96v1",
         kind: Kind::Aead,
@@ -28788,6 +29996,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ifeedaes128n96v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ingage1k128n096c224r008",
         kind: Kind::Aead,
@@ -28811,6 +30020,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ingage1k128n096c224r008::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ingage1k128n096c224r016",
         kind: Kind::Aead,
@@ -28834,6 +30044,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ingage1k128n096c224r016::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ingage1k128n096c224r032",
         kind: Kind::Aead,
@@ -28857,6 +30068,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ingage1k128n096c224r032::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ingage1k128n128c256r064",
         kind: Kind::Aead,
@@ -28880,6 +30092,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ingage1k128n128c256r064::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ingage1k256n096c448r064",
         kind: Kind::Aead,
@@ -28903,6 +30116,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ingage1k256n096c448r064::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ingage1k256n128c448r064",
         kind: Kind::Aead,
@@ -28926,6 +30140,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ingage1k256n128c448r064::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "internet-checksum",
         kind: Kind::Checksum,
@@ -28949,6 +30164,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_internet_checksum::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "isaac",
         kind: Kind::Prng,
@@ -28972,6 +30188,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_isaac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "isaac64",
         kind: Kind::Prng,
@@ -28995,6 +30212,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_isaac64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "isap-a-128a",
         kind: Kind::Aead,
@@ -29018,6 +30236,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_isap_a_128a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "isap-k-128a",
         kind: Kind::Aead,
@@ -29041,6 +30260,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_isap_k_128a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "isapa128av20",
         kind: Kind::Aead,
@@ -29064,6 +30284,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_isapa128av20::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "isapa128av20-lwc3",
         kind: Kind::Aead,
@@ -29087,6 +30308,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_isapa128av20_lwc3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "isapa128v20",
         kind: Kind::Aead,
@@ -29110,6 +30332,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_isapa128v20::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "isapk128av20",
         kind: Kind::Aead,
@@ -29133,6 +30356,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_isapk128av20::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "isapk128av20-lwc3",
         kind: Kind::Aead,
@@ -29156,6 +30380,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_isapk128av20_lwc3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "isapk128v20",
         kind: Kind::Aead,
@@ -29179,6 +30404,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_isapk128v20::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "isapxv20",
         kind: Kind::Aead,
@@ -29202,6 +30428,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_isapxv20::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "iscream",
         kind: Kind::Aead,
@@ -29225,6 +30452,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_iscream::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "iscream12v2",
         kind: Kind::Aead,
@@ -29248,6 +30476,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_iscream12v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "iscream14",
         kind: Kind::Aead,
@@ -29271,6 +30500,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_iscream14::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "iscream14v1",
         kind: Kind::Aead,
@@ -29294,6 +30524,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_iscream14v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "iscream14v2",
         kind: Kind::Aead,
@@ -29317,6 +30548,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_iscream14v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jacfp127i",
         kind: Kind::Kex,
@@ -29340,6 +30572,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_jacfp127i::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jacfp128bk",
         kind: Kind::Kex,
@@ -29363,6 +30596,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_jacfp128bk::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jambu",
         kind: Kind::Aead,
@@ -29386,6 +30620,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_jambu::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jambuaes128v2",
         kind: Kind::Aead,
@@ -29409,6 +30644,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_jambuaes128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jambusimon128v2",
         kind: Kind::Aead,
@@ -29432,6 +30668,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_jambusimon128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jambusimon64v2",
         kind: Kind::Aead,
@@ -29455,6 +30692,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_jambusimon64v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jambusimon96v2",
         kind: Kind::Aead,
@@ -29478,6 +30716,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_jambusimon96v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jenkins-lookup3",
         kind: Kind::Checksum,
@@ -29501,6 +30740,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_jenkins_lookup3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh",
         kind: Kind::Hash,
@@ -29526,6 +30766,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_jh::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh-224-sha3r1",
         kind: Kind::Hash,
@@ -29549,6 +30790,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_jh_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh-224-sha3r3",
         kind: Kind::Hash,
@@ -29572,6 +30814,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_jh_224_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh-256-sha3r1",
         kind: Kind::Hash,
@@ -29595,6 +30838,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_jh_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh-256-sha3r3",
         kind: Kind::Hash,
@@ -29618,6 +30862,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_jh_256_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh-384-sha3r1",
         kind: Kind::Hash,
@@ -29641,6 +30886,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_jh_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh-384-sha3r3",
         kind: Kind::Hash,
@@ -29664,6 +30910,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_jh_384_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh-512-sha3r1",
         kind: Kind::Hash,
@@ -29687,6 +30934,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_jh_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh-512-sha3r3",
         kind: Kind::Hash,
@@ -29710,6 +30958,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_jh_512_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh224",
         kind: Kind::Hash,
@@ -29733,6 +30982,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_jh224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh256",
         kind: Kind::Hash,
@@ -29756,6 +31006,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_jh256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh384",
         kind: Kind::Hash,
@@ -29779,6 +31030,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_jh384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "jh512",
         kind: Kind::Hash,
@@ -29826,6 +31078,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltik::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikeq12864v1",
         kind: Kind::Aead,
@@ -29849,6 +31102,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikeq12864v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikeq12864v13",
         kind: Kind::Aead,
@@ -29872,6 +31126,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikeq12864v13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikeq6464v13",
         kind: Kind::Aead,
@@ -29895,6 +31150,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikeq6464v13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikeq80112v13",
         kind: Kind::Aead,
@@ -29918,6 +31174,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikeq80112v13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikeq8048v1",
         kind: Kind::Aead,
@@ -29941,6 +31198,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikeq8048v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikeq9696v1",
         kind: Kind::Aead,
@@ -29964,6 +31222,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikeq9696v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikeq9696v13",
         kind: Kind::Aead,
@@ -29987,6 +31246,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikeq9696v13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikneq12864v1",
         kind: Kind::Aead,
@@ -30010,6 +31270,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikneq12864v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikneq12864v13",
         kind: Kind::Aead,
@@ -30033,6 +31294,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikneq12864v13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikneq6464v1",
         kind: Kind::Aead,
@@ -30056,6 +31318,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikneq6464v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikneq6464v13",
         kind: Kind::Aead,
@@ -30079,6 +31342,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikneq6464v13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikneq80112v13",
         kind: Kind::Aead,
@@ -30102,6 +31366,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikneq80112v13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikneq8048v1",
         kind: Kind::Aead,
@@ -30125,6 +31390,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikneq8048v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikneq9696v1",
         kind: Kind::Aead,
@@ -30148,6 +31414,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikneq9696v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "joltikneq9696v13",
         kind: Kind::Aead,
@@ -30171,6 +31438,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_joltikneq9696v13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "julius",
         kind: Kind::Aead,
@@ -30194,6 +31462,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_julius::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "juliusv1draft",
         kind: Kind::Aead,
@@ -30217,6 +31486,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_juliusv1draft::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "k277mon",
         kind: Kind::Kex,
@@ -30240,6 +31510,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_k277mon::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "k277taa",
         kind: Kind::Kex,
@@ -30263,6 +31534,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_k277taa::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "k298",
         kind: Kind::Kex,
@@ -30286,6 +31558,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_k298::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kalyna",
         kind: Kind::BlockCipher,
@@ -30309,6 +31582,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_kalyna::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kalyna-128-256",
         kind: Kind::BlockCipher,
@@ -30332,6 +31606,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_kalyna_128_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kalyna-256-256",
         kind: Kind::BlockCipher,
@@ -30355,6 +31630,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_kalyna_256_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kalyna-256-512",
         kind: Kind::BlockCipher,
@@ -30378,6 +31654,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_kalyna_256_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kalyna-512-512",
         kind: Kind::BlockCipher,
@@ -30401,6 +31678,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_kalyna_512_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kangarootwelve",
         kind: Kind::Xof,
@@ -30426,6 +31704,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_kangarootwelve::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kasumi",
         kind: Kind::BlockCipher,
@@ -30473,6 +31752,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_kaz_sign::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kbkdf-counter",
         kind: Kind::Kdf,
@@ -30498,6 +31778,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_kbkdf_counter::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kbkdf-double-pipeline",
         kind: Kind::Kdf,
@@ -30523,6 +31804,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_kbkdf_double_pipeline::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kbkdf-feedback",
         kind: Kind::Kdf,
@@ -30548,6 +31830,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_kbkdf_feedback::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kbkdf-kmac128",
         kind: Kind::Kdf,
@@ -30571,13 +31854,14 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_kbkdf_kmac128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kbkdf-kmac256",
         kind: Kind::Kdf,
         category: "kdf",
         family: "kbkdf",
         aliases: &[],
-        tier: Tier::Candidate,
+        tier: Tier::Standard,
         status: Status::Active,
         standards: &["NIST SP 800-108r1 section 4.4"],
         license: "CC0-1.0",
@@ -30590,10 +31874,11 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         params: &[],
         test_params: &[],
         dir: "kdf/kbkdf/kbkdf-kmac256",
-        kat: &["kat/kat.json"],
+        kat: &["kat/kat.json", "kat/acvp.json"],
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_kbkdf_kmac256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kcipher-2",
         kind: Kind::StreamCipher,
@@ -30617,6 +31902,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_kcipher_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kcl-akcn-mlwe",
         kind: Kind::Kem,
@@ -30640,6 +31926,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kcl_akcn_mlwe::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kcl-akcn-sec",
         kind: Kind::Kem,
@@ -30663,6 +31950,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kcl_akcn_sec::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kdf-gostr3411-2012-256",
         kind: Kind::Kdf,
@@ -30713,6 +32001,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_kdf_ssh::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kdf1",
         kind: Kind::Kdf,
@@ -30738,6 +32027,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_kdf1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kdf1-iso18033",
         kind: Kind::Kdf,
@@ -30763,6 +32053,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_kdf1_iso18033::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kdf2",
         kind: Kind::Kdf,
@@ -30788,6 +32079,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_kdf2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak",
         kind: Kind::Hash,
@@ -30811,6 +32103,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak-224-sha3r1",
         kind: Kind::Hash,
@@ -30834,6 +32127,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak-224-sha3r2",
         kind: Kind::Hash,
@@ -30857,6 +32151,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak_224_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak-224-sha3r3",
         kind: Kind::Hash,
@@ -30880,6 +32175,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak_224_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak-256-sha3r1",
         kind: Kind::Hash,
@@ -30903,6 +32199,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak-256-sha3r2",
         kind: Kind::Hash,
@@ -30926,6 +32223,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak_256_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak-256-sha3r3",
         kind: Kind::Hash,
@@ -30949,6 +32247,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak_256_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak-384-sha3r1",
         kind: Kind::Hash,
@@ -30972,6 +32271,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak-384-sha3r2",
         kind: Kind::Hash,
@@ -30995,6 +32295,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak_384_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak-384-sha3r3",
         kind: Kind::Hash,
@@ -31018,6 +32319,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak_384_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak-512-sha3r1",
         kind: Kind::Hash,
@@ -31041,6 +32343,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak-512-sha3r2",
         kind: Kind::Hash,
@@ -31064,6 +32367,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak_512_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak-512-sha3r3",
         kind: Kind::Hash,
@@ -31087,6 +32391,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak_512_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak256",
         kind: Kind::Hash,
@@ -31110,6 +32415,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccak512",
         kind: Kind::Hash,
@@ -31133,6 +32439,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccak512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccakc1024",
         kind: Kind::Hash,
@@ -31156,6 +32463,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccakc1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccakc256",
         kind: Kind::Hash,
@@ -31179,6 +32487,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccakc256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccakc256treed2",
         kind: Kind::Hash,
@@ -31202,6 +32511,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccakc256treed2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccakc448",
         kind: Kind::Hash,
@@ -31225,6 +32535,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccakc448::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccakc512",
         kind: Kind::Hash,
@@ -31248,6 +32559,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccakc512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccakc512treed2",
         kind: Kind::Hash,
@@ -31271,6 +32583,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_keccakc512treed2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keccakc768",
         kind: Kind::Hash,
@@ -31318,6 +32631,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_keeloq::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ketje",
         kind: Kind::Aead,
@@ -31341,6 +32655,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ketje::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ketjejrv1",
         kind: Kind::Aead,
@@ -31364,6 +32679,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ketjejrv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ketjejrv2",
         kind: Kind::Aead,
@@ -31387,6 +32703,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ketjejrv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ketjemajor",
         kind: Kind::Aead,
@@ -31410,6 +32727,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ketjemajor::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ketjeminor",
         kind: Kind::Aead,
@@ -31433,6 +32751,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ketjeminor::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ketjesr",
         kind: Kind::Aead,
@@ -31456,6 +32775,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ketjesr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ketjesrv1",
         kind: Kind::Aead,
@@ -31479,6 +32799,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ketjesrv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "keyak",
         kind: Kind::Aead,
@@ -31502,6 +32823,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_keyak::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "khazad",
         kind: Kind::BlockCipher,
@@ -31525,6 +32847,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_khazad::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "khichidi1-224-sha3r1",
         kind: Kind::Hash,
@@ -31548,6 +32871,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_khichidi1_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "khichidi1-256-sha3r1",
         kind: Kind::Hash,
@@ -31571,6 +32895,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_khichidi1_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "khichidi1-384-sha3r1",
         kind: Kind::Hash,
@@ -31594,6 +32919,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_khichidi1_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "khichidi1-512-sha3r1",
         kind: Kind::Hash,
@@ -31641,6 +32967,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_kiasu::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kiasueq128v1",
         kind: Kind::Aead,
@@ -31688,6 +33015,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_kiasuneq128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kiasuneq128v1",
         kind: Kind::Aead,
@@ -31711,6 +33039,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_kiasuneq128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kindi-256-3-4-2-pke-r1",
         kind: Kind::Pke,
@@ -31734,6 +33063,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_kindi_256_3_4_2_pke_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kindi-256-5-2-2-pke-r1",
         kind: Kind::Pke,
@@ -31757,6 +33087,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_kindi_256_5_2_2_pke_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kindi-512-2-2-2-pke-r1",
         kind: Kind::Pke,
@@ -31780,6 +33111,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_kindi_512_2_2_2_pke_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kindi-512-2-4-1-pke-r1",
         kind: Kind::Pke,
@@ -31803,6 +33135,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_kindi_512_2_4_1_pke_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kindi-512-3-2-1-pke-r1",
         kind: Kind::Pke,
@@ -31826,6 +33159,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_kindi_512_3_2_1_pke_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kindi256342",
         kind: Kind::Kem,
@@ -31849,6 +33183,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kindi256342::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kindi256522",
         kind: Kind::Kem,
@@ -31872,6 +33207,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kindi256522::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kindi512222",
         kind: Kind::Kem,
@@ -31895,6 +33231,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kindi512222::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kindi512241",
         kind: Kind::Kem,
@@ -31918,6 +33255,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kindi512241::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kindi512321",
         kind: Kind::Kem,
@@ -31941,6 +33279,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kindi512321::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kmac128",
         kind: Kind::Mac,
@@ -31966,6 +33305,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_kmac128::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "kmac256",
         kind: Kind::Mac,
@@ -31991,6 +33331,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_kmac256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kmacxof128",
         kind: Kind::Mac,
@@ -32016,6 +33357,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_kmacxof128::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "kmacxof256",
         kind: Kind::Mac,
@@ -32041,6 +33383,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_kmacxof256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot-aead-128-256",
         kind: Kind::Aead,
@@ -32064,6 +33407,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_knot_aead_128_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot-aead-128-384",
         kind: Kind::Aead,
@@ -32087,6 +33431,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_knot_aead_128_384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot-aead-192-384",
         kind: Kind::Aead,
@@ -32110,6 +33455,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_knot_aead_192_384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot-aead-256-512",
         kind: Kind::Aead,
@@ -32133,6 +33479,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_knot_aead_256_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot-hash-256-256",
         kind: Kind::Hash,
@@ -32156,6 +33503,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_knot_hash_256_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot-hash-256-384",
         kind: Kind::Hash,
@@ -32179,6 +33527,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_knot_hash_256_384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot-hash-384-384",
         kind: Kind::Hash,
@@ -32202,6 +33551,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_knot_hash_384_384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot-hash-512-512",
         kind: Kind::Hash,
@@ -32225,6 +33575,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_knot_hash_512_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot128v1",
         kind: Kind::Aead,
@@ -32248,6 +33599,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_knot128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot128v1-lwc1",
         kind: Kind::Aead,
@@ -32271,6 +33623,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_knot128v1_lwc1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot128v2",
         kind: Kind::Aead,
@@ -32294,6 +33647,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_knot128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot192",
         kind: Kind::Aead,
@@ -32317,6 +33671,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_knot192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot256",
         kind: Kind::Aead,
@@ -32340,6 +33695,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_knot256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot256v1",
         kind: Kind::Hash,
@@ -32363,6 +33719,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_knot256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot256v1-lwc1",
         kind: Kind::Hash,
@@ -32386,6 +33743,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_knot256v1_lwc1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot256v2",
         kind: Kind::Hash,
@@ -32409,6 +33767,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_knot256v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot384",
         kind: Kind::Hash,
@@ -32432,6 +33791,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_knot384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "knot512",
         kind: Kind::Hash,
@@ -32455,6 +33815,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_knot512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "komihash",
         kind: Kind::Hash,
@@ -32478,6 +33839,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_komihash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "krb5kdf-hmac-sha2",
         kind: Kind::Kdf,
@@ -32503,6 +33865,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_krb5kdf_hmac_sha2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kt256",
         kind: Kind::Xof,
@@ -32528,6 +33891,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_kt256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kumfp127g",
         kind: Kind::Kex,
@@ -32551,6 +33915,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_kumfp127g::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kumfp128g",
         kind: Kind::Kex,
@@ -32574,6 +33939,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_kumfp128g::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kumfp61e2g",
         kind: Kind::Kex,
@@ -32597,6 +33963,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_kumfp61e2g::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kumfp64e2g",
         kind: Kind::Kex,
@@ -32620,6 +33987,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_kumfp64e2g::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kumjacfp127g",
         kind: Kind::Kex,
@@ -32643,6 +34011,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_kumjacfp127g::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kupyna",
         kind: Kind::Hash,
@@ -32668,6 +34037,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_kupyna::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kuznyechik",
         kind: Kind::BlockCipher,
@@ -32691,6 +34061,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_kuznyechik::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber",
         kind: Kind::Kem,
@@ -32714,6 +34085,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber1024",
         kind: Kind::Kem,
@@ -32737,6 +34109,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber1024-90s-r2",
         kind: Kind::Kem,
@@ -32760,6 +34133,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber1024_90s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber1024-90s-r3",
         kind: Kind::Kem,
@@ -32783,6 +34157,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber1024_90s_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber1024-r1",
         kind: Kind::Kem,
@@ -32806,6 +34181,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber1024_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber1024-r2",
         kind: Kind::Kem,
@@ -32829,6 +34205,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber1024_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber1024-r3",
         kind: Kind::Kem,
@@ -32852,6 +34229,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber1024_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber512",
         kind: Kind::Kem,
@@ -32875,6 +34253,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber512-90s-r2",
         kind: Kind::Kem,
@@ -32898,6 +34277,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber512_90s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber512-90s-r3",
         kind: Kind::Kem,
@@ -32921,6 +34301,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber512_90s_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber512-r1",
         kind: Kind::Kem,
@@ -32944,6 +34325,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber512_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber512-r2",
         kind: Kind::Kem,
@@ -32967,6 +34349,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber512_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber512-r3",
         kind: Kind::Kem,
@@ -32990,6 +34373,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber512_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber768",
         kind: Kind::Kem,
@@ -33013,6 +34397,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber768::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber768-90s-r2",
         kind: Kind::Kem,
@@ -33036,6 +34421,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber768_90s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber768-90s-r3",
         kind: Kind::Kem,
@@ -33059,6 +34445,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber768_90s_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber768-r1",
         kind: Kind::Kem,
@@ -33082,6 +34469,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber768_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber768-r2",
         kind: Kind::Kem,
@@ -33105,6 +34493,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber768_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber768-r3",
         kind: Kind::Kem,
@@ -33128,6 +34517,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber768_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber90s1024",
         kind: Kind::Kem,
@@ -33151,6 +34541,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber90s1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber90s512",
         kind: Kind::Kem,
@@ -33174,6 +34565,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber90s512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "kyber90s768",
         kind: Kind::Kem,
@@ -33197,6 +34589,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_kyber90s768::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lac-lac",
         kind: Kind::Kem,
@@ -33220,6 +34613,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lac_lac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lac-light-r1",
         kind: Kind::Kem,
@@ -33243,6 +34637,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lac_light_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lac128",
         kind: Kind::Kem,
@@ -33266,6 +34661,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lac128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lac192",
         kind: Kind::Kem,
@@ -33289,6 +34685,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lac192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lac256",
         kind: Kind::Kem,
@@ -33312,6 +34709,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lac256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lacv1",
         kind: Kind::Aead,
@@ -33335,6 +34733,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lacv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "laemsimon128v1",
         kind: Kind::Aead,
@@ -33358,6 +34757,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_laemsimon128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "laemsimon192v1",
         kind: Kind::Aead,
@@ -33381,6 +34781,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_laemsimon192v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "laemsimon256v1",
         kind: Kind::Aead,
@@ -33476,6 +34877,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lake_iii_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lakekeyakv1",
         kind: Kind::Aead,
@@ -33499,6 +34901,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lakekeyakv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lakekeyakv2",
         kind: Kind::Aead,
@@ -33522,6 +34925,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lakekeyakv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lanarea-phc",
         kind: Kind::PwHash,
@@ -33549,6 +34953,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_lanarea_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lane",
         kind: Kind::Hash,
@@ -33572,6 +34977,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lane::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lane-224-sha3r1",
         kind: Kind::Hash,
@@ -33595,6 +35001,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lane_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lane-256-sha3r1",
         kind: Kind::Hash,
@@ -33618,6 +35025,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lane_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lane-384-sha3r1",
         kind: Kind::Hash,
@@ -33641,6 +35049,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lane_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lane-512-sha3r1",
         kind: Kind::Hash,
@@ -33664,6 +35073,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lane_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lane256",
         kind: Kind::Hash,
@@ -33687,6 +35097,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lane256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lane512",
         kind: Kind::Hash,
@@ -33710,6 +35121,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lane512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lattisigns512",
         kind: Kind::Sign,
@@ -33733,6 +35145,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_lattisigns512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lea-128",
         kind: Kind::BlockCipher,
@@ -33756,6 +35169,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_lea_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lea-128-gcm",
         kind: Kind::Aead,
@@ -33779,6 +35193,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lea_128_gcm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lea-192",
         kind: Kind::BlockCipher,
@@ -33802,6 +35217,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_lea_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lea-192-gcm",
         kind: Kind::Aead,
@@ -33825,6 +35241,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lea_192_gcm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lea-256",
         kind: Kind::BlockCipher,
@@ -33848,6 +35265,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_lea_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lea-256-gcm",
         kind: Kind::Aead,
@@ -33871,6 +35289,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lea_256_gcm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "led80n6silcv1",
         kind: Kind::Aead,
@@ -33894,6 +35313,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_led80n6silcv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "led80n6t4silcv2",
         kind: Kind::Aead,
@@ -33917,6 +35337,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_led80n6t4silcv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "led80n6t4silcv3",
         kind: Kind::Aead,
@@ -33940,6 +35361,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_led80n6t4silcv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-kem-cpa-sl1-n0-2",
         kind: Kind::Kem,
@@ -33963,6 +35385,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledacrypt_kem_cpa_sl1_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-kem-cpa-sl1-n0-3",
         kind: Kind::Kem,
@@ -33986,6 +35409,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledacrypt_kem_cpa_sl1_n0_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-kem-cpa-sl1-n0-4",
         kind: Kind::Kem,
@@ -34009,6 +35433,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledacrypt_kem_cpa_sl1_n0_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-kem-cpa-sl3-n0-2",
         kind: Kind::Kem,
@@ -34032,6 +35457,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledacrypt_kem_cpa_sl3_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-kem-cpa-sl3-n0-3",
         kind: Kind::Kem,
@@ -34055,6 +35481,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledacrypt_kem_cpa_sl3_n0_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-kem-cpa-sl3-n0-4",
         kind: Kind::Kem,
@@ -34078,6 +35505,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledacrypt_kem_cpa_sl3_n0_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-kem-cpa-sl5-n0-2",
         kind: Kind::Kem,
@@ -34101,6 +35529,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledacrypt_kem_cpa_sl5_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-kem-cpa-sl5-n0-3",
         kind: Kind::Kem,
@@ -34124,6 +35553,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledacrypt_kem_cpa_sl5_n0_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-kem-cpa-sl5-n0-4",
         kind: Kind::Kem,
@@ -34147,6 +35577,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledacrypt_kem_cpa_sl5_n0_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-kem-lt-sl1-n0-2",
         kind: Kind::Kem,
@@ -34170,6 +35601,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledacrypt_kem_lt_sl1_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-kem-lt-sl3-n0-2",
         kind: Kind::Kem,
@@ -34193,6 +35625,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledacrypt_kem_lt_sl3_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-kem-lt-sl5-n0-2",
         kind: Kind::Kem,
@@ -34216,6 +35649,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledacrypt_kem_lt_sl5_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-pkc-sl1-n0-2",
         kind: Kind::Pke,
@@ -34239,6 +35673,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ledacrypt_pkc_sl1_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-pkc-sl3-n0-2",
         kind: Kind::Pke,
@@ -34262,6 +35697,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ledacrypt_pkc_sl3_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledacrypt-pkc-sl5-n0-2",
         kind: Kind::Pke,
@@ -34285,6 +35721,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ledacrypt_pkc_sl5_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledakem-sl1-n0-2",
         kind: Kind::Kem,
@@ -34308,6 +35745,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledakem_sl1_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledakem-sl1-n0-3",
         kind: Kind::Kem,
@@ -34331,6 +35769,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledakem_sl1_n0_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledakem-sl1-n0-4",
         kind: Kind::Kem,
@@ -34354,6 +35793,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledakem_sl1_n0_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledakem-sl3-n0-2",
         kind: Kind::Kem,
@@ -34377,6 +35817,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledakem_sl3_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledakem-sl3-n0-3",
         kind: Kind::Kem,
@@ -34400,6 +35841,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledakem_sl3_n0_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledakem-sl3-n0-4",
         kind: Kind::Kem,
@@ -34423,6 +35865,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledakem_sl3_n0_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledakem-sl5-n0-2",
         kind: Kind::Kem,
@@ -34446,6 +35889,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledakem_sl5_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledakem-sl5-n0-3",
         kind: Kind::Kem,
@@ -34469,6 +35913,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledakem_sl5_n0_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledakem-sl5-n0-4",
         kind: Kind::Kem,
@@ -34492,6 +35937,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ledakem_sl5_n0_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledapkc-sl1-n0-2",
         kind: Kind::Pke,
@@ -34515,6 +35961,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ledapkc_sl1_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledapkc-sl1-n0-3",
         kind: Kind::Pke,
@@ -34538,6 +35985,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ledapkc_sl1_n0_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledapkc-sl1-n0-4",
         kind: Kind::Pke,
@@ -34561,6 +36009,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ledapkc_sl1_n0_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledapkc-sl3-n0-2",
         kind: Kind::Pke,
@@ -34584,6 +36033,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ledapkc_sl3_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledapkc-sl3-n0-3",
         kind: Kind::Pke,
@@ -34607,6 +36057,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ledapkc_sl3_n0_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledapkc-sl3-n0-4",
         kind: Kind::Pke,
@@ -34630,6 +36081,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ledapkc_sl3_n0_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledapkc-sl5-n0-2",
         kind: Kind::Pke,
@@ -34653,6 +36105,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ledapkc_sl5_n0_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledapkc-sl5-n0-3",
         kind: Kind::Pke,
@@ -34676,6 +36129,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ledapkc_sl5_n0_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ledapkc-sl5-n0-4",
         kind: Kind::Pke,
@@ -34699,6 +36153,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ledapkc_sl5_n0_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lepton",
         kind: Kind::Kem,
@@ -34722,6 +36177,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lepton::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lesamnta-224-sha3r1",
         kind: Kind::Hash,
@@ -34745,6 +36201,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lesamnta_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lesamnta-256-sha3r1",
         kind: Kind::Hash,
@@ -34768,6 +36225,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lesamnta_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lesamnta-384-sha3r1",
         kind: Kind::Hash,
@@ -34791,6 +36249,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lesamnta_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lesamnta-512-sha3r1",
         kind: Kind::Hash,
@@ -34814,6 +36273,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lesamnta_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lesamnta-lw",
         kind: Kind::Hash,
@@ -34837,6 +36297,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lesamnta_lw::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-1b-r1",
         kind: Kind::Sign,
@@ -34860,6 +36321,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_1b_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-1i-r1",
         kind: Kind::Sign,
@@ -34883,6 +36345,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_1i_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-1s-r1",
         kind: Kind::Sign,
@@ -34906,6 +36369,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_1s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-252-192-r2",
         kind: Kind::Sign,
@@ -34929,6 +36393,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_252_192_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-252-45-r2",
         kind: Kind::Sign,
@@ -34952,6 +36417,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_252_45_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-252-68-r2",
         kind: Kind::Sign,
@@ -34975,6 +36441,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_252_68_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-3b-r1",
         kind: Kind::Sign,
@@ -34998,6 +36465,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_3b_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-3s-r1",
         kind: Kind::Sign,
@@ -35021,6 +36489,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_3s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-400-102-r2",
         kind: Kind::Sign,
@@ -35044,6 +36513,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_400_102_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-400-220-r2",
         kind: Kind::Sign,
@@ -35067,6 +36537,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_400_220_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-548-137-r2",
         kind: Kind::Sign,
@@ -35090,6 +36561,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_548_137_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-548-345-r2",
         kind: Kind::Sign,
@@ -35113,6 +36585,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_548_345_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-5b-r1",
         kind: Kind::Sign,
@@ -35136,6 +36609,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_5b_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "less-5s-r1",
         kind: Kind::Sign,
@@ -35159,6 +36633,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_less_5s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lex",
         kind: Kind::StreamCipher,
@@ -35182,6 +36657,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_lex::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-brainpoolp256r1-sha256",
         kind: Kind::Sign,
@@ -35205,6 +36681,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_brainpoolp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-brainpoolp320r1-sha384",
         kind: Kind::Sign,
@@ -35228,6 +36705,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_brainpoolp320r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-brainpoolp384r1-sha384",
         kind: Kind::Sign,
@@ -35251,6 +36729,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_brainpoolp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-brainpoolp512r1-sha512",
         kind: Kind::Sign,
@@ -35274,6 +36753,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_brainpoolp512r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-frp256v1-sha256",
         kind: Kind::Sign,
@@ -35297,6 +36777,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_frp256v1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-gost2001-cryptopro-a-streebog256",
         kind: Kind::Sign,
@@ -35320,6 +36801,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_gost2001_cryptopro_a_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-gost256-streebog256",
         kind: Kind::Sign,
@@ -35343,6 +36825,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_gost256_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-gost512-streebog512",
         kind: Kind::Sign,
@@ -35366,6 +36849,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_gost512_streebog512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-secp224r1-sha256",
         kind: Kind::Sign,
@@ -35389,6 +36873,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_secp224r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-secp256k1-sha256",
         kind: Kind::Sign,
@@ -35412,6 +36897,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_secp256k1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-secp256r1-sha256",
         kind: Kind::Sign,
@@ -35435,6 +36921,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_secp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-secp384r1-sha384",
         kind: Kind::Sign,
@@ -35458,6 +36945,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_secp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-decdsa-secp521r1-sha512",
         kind: Kind::Sign,
@@ -35481,6 +36969,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_decdsa_secp521r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecdsa-brainpoolp256r1-sha256",
         kind: Kind::Sign,
@@ -35504,6 +36993,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecdsa_brainpoolp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecdsa-brainpoolp320r1-sha384",
         kind: Kind::Sign,
@@ -35527,6 +37017,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecdsa_brainpoolp320r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecdsa-brainpoolp384r1-sha384",
         kind: Kind::Sign,
@@ -35550,6 +37041,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecdsa_brainpoolp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecdsa-brainpoolp512r1-sha512",
         kind: Kind::Sign,
@@ -35573,6 +37065,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecdsa_brainpoolp512r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecdsa-frp256v1-sha256",
         kind: Kind::Sign,
@@ -35596,6 +37089,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecdsa_frp256v1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecdsa-gost2001-cryptopro-a-streebog256",
         kind: Kind::Sign,
@@ -35619,6 +37113,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecdsa_gost2001_cryptopro_a_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecdsa-gost256-streebog256",
         kind: Kind::Sign,
@@ -35642,6 +37137,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecdsa_gost256_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecdsa-gost512-streebog512",
         kind: Kind::Sign,
@@ -35665,6 +37161,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecdsa_gost512_streebog512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecdsa-secp224r1-sha256",
         kind: Kind::Sign,
@@ -35688,6 +37185,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecdsa_secp224r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-brainpoolp256r1-sha256",
         kind: Kind::Sign,
@@ -35711,6 +37209,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_brainpoolp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-brainpoolp320r1-sha384",
         kind: Kind::Sign,
@@ -35734,6 +37233,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_brainpoolp320r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-brainpoolp384r1-sha384",
         kind: Kind::Sign,
@@ -35757,6 +37257,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_brainpoolp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-brainpoolp512r1-sha512",
         kind: Kind::Sign,
@@ -35780,6 +37281,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_brainpoolp512r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-frp256v1-sha256",
         kind: Kind::Sign,
@@ -35803,6 +37305,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_frp256v1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-gost2001-cryptopro-a-streebog256",
         kind: Kind::Sign,
@@ -35826,6 +37329,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_gost2001_cryptopro_a_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-gost256-streebog256",
         kind: Kind::Sign,
@@ -35849,6 +37353,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_gost256_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-gost512-streebog512",
         kind: Kind::Sign,
@@ -35872,6 +37377,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_gost512_streebog512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-secp224r1-sha256",
         kind: Kind::Sign,
@@ -35895,6 +37401,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_secp224r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-secp256k1-sha256",
         kind: Kind::Sign,
@@ -35918,6 +37425,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_secp256k1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-secp256r1-sha256",
         kind: Kind::Sign,
@@ -35941,6 +37449,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_secp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-secp384r1-sha384",
         kind: Kind::Sign,
@@ -35964,6 +37473,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_secp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecfsdsa-secp521r1-sha512",
         kind: Kind::Sign,
@@ -35987,6 +37497,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecfsdsa_secp521r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-brainpoolp256r1-sha256",
         kind: Kind::Sign,
@@ -36010,6 +37521,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_brainpoolp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-brainpoolp320r1-sha384",
         kind: Kind::Sign,
@@ -36033,6 +37545,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_brainpoolp320r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-brainpoolp384r1-sha384",
         kind: Kind::Sign,
@@ -36056,6 +37569,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_brainpoolp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-brainpoolp512r1-sha512",
         kind: Kind::Sign,
@@ -36079,6 +37593,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_brainpoolp512r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-frp256v1-sha256",
         kind: Kind::Sign,
@@ -36102,6 +37617,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_frp256v1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-gost2001-cryptopro-a-streebog256",
         kind: Kind::Sign,
@@ -36125,6 +37641,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_gost2001_cryptopro_a_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-gost256-streebog256",
         kind: Kind::Sign,
@@ -36148,6 +37665,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_gost256_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-gost512-streebog512",
         kind: Kind::Sign,
@@ -36171,6 +37689,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_gost512_streebog512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-secp224r1-sha256",
         kind: Kind::Sign,
@@ -36194,6 +37713,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_secp224r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-secp256k1-sha256",
         kind: Kind::Sign,
@@ -36217,6 +37737,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_secp256k1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-secp256r1-sha256",
         kind: Kind::Sign,
@@ -36240,6 +37761,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_secp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-secp384r1-sha384",
         kind: Kind::Sign,
@@ -36263,6 +37785,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_secp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecgdsa-secp521r1-sha512",
         kind: Kind::Sign,
@@ -36286,6 +37809,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecgdsa_secp521r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-brainpoolp256r1-sha256",
         kind: Kind::Sign,
@@ -36309,6 +37833,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_brainpoolp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-brainpoolp320r1-sha384",
         kind: Kind::Sign,
@@ -36332,6 +37857,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_brainpoolp320r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-brainpoolp384r1-sha384",
         kind: Kind::Sign,
@@ -36355,6 +37881,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_brainpoolp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-brainpoolp512r1-sha512",
         kind: Kind::Sign,
@@ -36378,6 +37905,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_brainpoolp512r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-frp256v1-sha256",
         kind: Kind::Sign,
@@ -36401,6 +37929,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_frp256v1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-gost2001-cryptopro-a-streebog256",
         kind: Kind::Sign,
@@ -36424,6 +37953,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_gost2001_cryptopro_a_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-gost256-streebog256",
         kind: Kind::Sign,
@@ -36447,6 +37977,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_gost256_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-gost512-streebog512",
         kind: Kind::Sign,
@@ -36470,6 +38001,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_gost512_streebog512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-secp224r1-sha256",
         kind: Kind::Sign,
@@ -36493,6 +38025,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_secp224r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-secp256k1-sha256",
         kind: Kind::Sign,
@@ -36516,6 +38049,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_secp256k1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-secp256r1-sha256",
         kind: Kind::Sign,
@@ -36539,6 +38073,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_secp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-secp384r1-sha384",
         kind: Kind::Sign,
@@ -36562,6 +38097,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_secp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-eckcdsa-secp521r1-sha512",
         kind: Kind::Sign,
@@ -36585,6 +38121,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_eckcdsa_secp521r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-brainpoolp256r1-sha256",
         kind: Kind::Sign,
@@ -36608,6 +38145,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_brainpoolp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-brainpoolp320r1-sha384",
         kind: Kind::Sign,
@@ -36631,6 +38169,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_brainpoolp320r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-brainpoolp384r1-sha384",
         kind: Kind::Sign,
@@ -36654,6 +38193,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_brainpoolp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-brainpoolp512r1-sha512",
         kind: Kind::Sign,
@@ -36677,6 +38217,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_brainpoolp512r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-frp256v1-sha256",
         kind: Kind::Sign,
@@ -36700,6 +38241,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_frp256v1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-gost2001-cryptopro-a-streebog256",
         kind: Kind::Sign,
@@ -36723,6 +38265,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_gost2001_cryptopro_a_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-gost256-streebog256",
         kind: Kind::Sign,
@@ -36746,6 +38289,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_gost256_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-gost512-streebog512",
         kind: Kind::Sign,
@@ -36769,6 +38313,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_gost512_streebog512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-secp224r1-sha256",
         kind: Kind::Sign,
@@ -36792,6 +38337,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_secp224r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-secp256k1-sha256",
         kind: Kind::Sign,
@@ -36815,6 +38361,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_secp256k1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-secp256r1-sha256",
         kind: Kind::Sign,
@@ -36838,6 +38385,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_secp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-secp384r1-sha384",
         kind: Kind::Sign,
@@ -36861,6 +38409,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_secp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecosdsa-secp521r1-sha512",
         kind: Kind::Sign,
@@ -36884,6 +38433,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecosdsa_secp521r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecrdsa-gost2001-cryptopro-a-streebog256",
         kind: Kind::Sign,
@@ -36907,6 +38457,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecrdsa_gost2001_cryptopro_a_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecrdsa-gost256-streebog256",
         kind: Kind::Sign,
@@ -36930,6 +38481,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecrdsa_gost256_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecrdsa-gost512-streebog512",
         kind: Kind::Sign,
@@ -36953,6 +38505,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecrdsa_gost512_streebog512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-brainpoolp256r1-sha256",
         kind: Kind::Sign,
@@ -36976,6 +38529,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_brainpoolp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-brainpoolp320r1-sha384",
         kind: Kind::Sign,
@@ -36999,6 +38553,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_brainpoolp320r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-brainpoolp384r1-sha384",
         kind: Kind::Sign,
@@ -37022,6 +38577,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_brainpoolp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-brainpoolp512r1-sha512",
         kind: Kind::Sign,
@@ -37045,6 +38601,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_brainpoolp512r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-frp256v1-sha256",
         kind: Kind::Sign,
@@ -37068,6 +38625,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_frp256v1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-gost2001-cryptopro-a-streebog256",
         kind: Kind::Sign,
@@ -37091,6 +38649,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_gost2001_cryptopro_a_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-gost256-streebog256",
         kind: Kind::Sign,
@@ -37114,6 +38673,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_gost256_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-gost512-streebog512",
         kind: Kind::Sign,
@@ -37137,6 +38697,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_gost512_streebog512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-secp224r1-sha256",
         kind: Kind::Sign,
@@ -37160,6 +38721,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_secp224r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-secp256k1-sha256",
         kind: Kind::Sign,
@@ -37183,6 +38745,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_secp256k1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-secp256r1-sha256",
         kind: Kind::Sign,
@@ -37206,6 +38769,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_secp256r1_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-secp384r1-sha384",
         kind: Kind::Sign,
@@ -37229,6 +38793,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_secp384r1_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "libecc-ecsdsa-secp521r1-sha512",
         kind: Kind::Sign,
@@ -37252,6 +38817,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_libecc_ecsdsa_secp521r1_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "light-saber-r1",
         kind: Kind::Kem,
@@ -37275,6 +38841,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_light_saber_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lightsaber-r3",
         kind: Kind::Kem,
@@ -37298,6 +38865,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lightsaber_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lightsaber2",
         kind: Kind::Kem,
@@ -37321,6 +38889,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lightsaber2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lilliputaei128v1",
         kind: Kind::Aead,
@@ -37344,6 +38913,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lilliputaei128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lilliputaei128v11",
         kind: Kind::Aead,
@@ -37367,6 +38937,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lilliputaei128v11::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lilliputaei192v1",
         kind: Kind::Aead,
@@ -37390,6 +38961,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lilliputaei192v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lilliputaei192v11",
         kind: Kind::Aead,
@@ -37413,6 +38985,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lilliputaei192v11::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lilliputaei256v1",
         kind: Kind::Aead,
@@ -37436,6 +39009,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lilliputaei256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lilliputaei256v11",
         kind: Kind::Aead,
@@ -37459,6 +39033,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lilliputaei256v11::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lilliputaeii128v1",
         kind: Kind::Aead,
@@ -37482,6 +39057,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lilliputaeii128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lilliputaeii128v11",
         kind: Kind::Aead,
@@ -37505,6 +39081,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lilliputaeii128v11::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lilliputaeii192v1",
         kind: Kind::Aead,
@@ -37528,6 +39105,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lilliputaeii192v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lilliputaeii192v11",
         kind: Kind::Aead,
@@ -37551,6 +39129,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lilliputaeii192v11::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lilliputaeii256v1",
         kind: Kind::Aead,
@@ -37574,6 +39153,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lilliputaeii256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lilliputaeii256v11",
         kind: Kind::Aead,
@@ -37597,6 +39177,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lilliputaeii256v11::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lima-encapcca",
         kind: Kind::Kem,
@@ -37620,6 +39201,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lima_encapcca::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lima-encapcpa",
         kind: Kind::Kem,
@@ -37643,6 +39225,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lima_encapcpa::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lima2p1024cca",
         kind: Kind::Kem,
@@ -37666,6 +39249,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lima2p1024cca::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lima2p2048cca",
         kind: Kind::Kem,
@@ -37689,6 +39273,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lima2p2048cca::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "limasp1018cca",
         kind: Kind::Kem,
@@ -37712,6 +39297,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_limasp1018cca::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "limasp1306cca",
         kind: Kind::Kem,
@@ -37735,6 +39321,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_limasp1306cca::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "limasp1822cca",
         kind: Kind::Kem,
@@ -37758,6 +39345,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_limasp1822cca::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "limasp2062cca",
         kind: Kind::Kem,
@@ -37781,6 +39369,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_limasp2062cca::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "limdolen128v1",
         kind: Kind::Aead,
@@ -37804,6 +39393,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_limdolen128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "limdolen256v1",
         kind: Kind::Aead,
@@ -37827,6 +39417,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_limdolen256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lm-hash",
         kind: Kind::Hash,
@@ -38330,6 +39921,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_sha256_h5_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-sha256-m24-h10-w8",
         kind: Kind::StatefulSign,
@@ -38353,6 +39945,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_sha256_m24_h10_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-sha256-m24-h15-w8",
         kind: Kind::StatefulSign,
@@ -38376,6 +39969,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_sha256_m24_h15_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-sha256-m24-h20-w8",
         kind: Kind::StatefulSign,
@@ -38399,6 +39993,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_sha256_m24_h20_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-sha256-m24-h25-w8",
         kind: Kind::StatefulSign,
@@ -38422,6 +40017,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_sha256_m24_h25_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-sha256-m24-h5-w8",
         kind: Kind::StatefulSign,
@@ -38445,6 +40041,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_sha256_m24_h5_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-shake256-m24-h10-w8",
         kind: Kind::StatefulSign,
@@ -38468,6 +40065,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_shake256_m24_h10_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-shake256-m24-h15-w8",
         kind: Kind::StatefulSign,
@@ -38491,6 +40089,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_shake256_m24_h15_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-shake256-m24-h20-w8",
         kind: Kind::StatefulSign,
@@ -38514,6 +40113,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_shake256_m24_h20_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-shake256-m24-h25-w8",
         kind: Kind::StatefulSign,
@@ -38537,6 +40137,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_shake256_m24_h25_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-shake256-m24-h5-w8",
         kind: Kind::StatefulSign,
@@ -38560,6 +40161,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_shake256_m24_h5_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-shake256-m32-h10-w8",
         kind: Kind::StatefulSign,
@@ -38583,6 +40185,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_shake256_m32_h10_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-shake256-m32-h15-w8",
         kind: Kind::StatefulSign,
@@ -38606,6 +40209,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_shake256_m32_h15_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-shake256-m32-h20-w8",
         kind: Kind::StatefulSign,
@@ -38629,6 +40233,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_shake256_m32_h20_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-shake256-m32-h25-w8",
         kind: Kind::StatefulSign,
@@ -38652,6 +40257,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_lms_shake256_m32_h25_w8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lms-shake256-m32-h5-w8",
         kind: Kind::StatefulSign,
@@ -38891,6 +40497,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_locker_viii_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "locus",
         kind: Kind::Aead,
@@ -38914,6 +40521,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_locus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "loki89",
         kind: Kind::BlockCipher,
@@ -38937,6 +40545,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_loki89::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "loki91",
         kind: Kind::BlockCipher,
@@ -38960,6 +40569,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_loki91::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "loki97",
         kind: Kind::BlockCipher,
@@ -38983,6 +40593,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_loki97::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lotus",
         kind: Kind::Aead,
@@ -39006,6 +40617,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lotus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lotus128",
         kind: Kind::Kem,
@@ -39029,6 +40641,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lotus128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lotus128-pke",
         kind: Kind::Pke,
@@ -39052,6 +40665,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_lotus128_pke::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lotus192",
         kind: Kind::Kem,
@@ -39075,6 +40689,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lotus192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lotus192-pke",
         kind: Kind::Pke,
@@ -39098,6 +40713,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_lotus192_pke::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lotus256",
         kind: Kind::Kem,
@@ -39121,6 +40737,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_lotus256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lotus256-pke",
         kind: Kind::Pke,
@@ -39144,6 +40761,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_lotus256_pke::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lsh-256-224",
         kind: Kind::Hash,
@@ -39167,6 +40785,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lsh_256_224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lsh-512-224",
         kind: Kind::Hash,
@@ -39190,6 +40809,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lsh_512_224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lsh-512-256",
         kind: Kind::Hash,
@@ -39213,6 +40833,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lsh_512_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lsh-512-384",
         kind: Kind::Hash,
@@ -39236,6 +40857,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lsh_512_384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lsh256",
         kind: Kind::Hash,
@@ -39259,6 +40881,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lsh256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lsh512",
         kind: Kind::Hash,
@@ -39282,6 +40905,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lsh512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luc-hmp-1024-sha256",
         kind: Kind::Sign,
@@ -39305,6 +40929,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luc_hmp_1024_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luc-ies-1024-sha256",
         kind: Kind::Pke,
@@ -39328,6 +40953,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_luc_ies_1024_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luc-oaep-2048-sha256",
         kind: Kind::Pke,
@@ -39351,6 +40977,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_luc_oaep_2048_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luc-pkcs1v15-2048-sha256",
         kind: Kind::Sign,
@@ -39374,6 +41001,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luc_pkcs1v15_2048_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lucdif-1024",
         kind: Kind::Kex,
@@ -39397,6 +41025,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_lucdif_1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lucifer-sorkin",
         kind: Kind::BlockCipher,
@@ -39420,6 +41049,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_lucifer_sorkin::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luffa",
         kind: Kind::Hash,
@@ -39445,6 +41075,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_luffa::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luffa-224-sha3r1",
         kind: Kind::Hash,
@@ -39468,6 +41099,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_luffa_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luffa-224-sha3r2",
         kind: Kind::Hash,
@@ -39491,6 +41123,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_luffa_224_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luffa-256-sha3r1",
         kind: Kind::Hash,
@@ -39514,6 +41147,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_luffa_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luffa-256-sha3r2",
         kind: Kind::Hash,
@@ -39537,6 +41171,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_luffa_256_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luffa-384-sha3r1",
         kind: Kind::Hash,
@@ -39560,6 +41195,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_luffa_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luffa-384-sha3r2",
         kind: Kind::Hash,
@@ -39583,6 +41219,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_luffa_384_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luffa-512-sha3r1",
         kind: Kind::Hash,
@@ -39606,6 +41243,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_luffa_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luffa-512-sha3r2",
         kind: Kind::Hash,
@@ -39629,6 +41267,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_luffa_512_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luffa256",
         kind: Kind::Hash,
@@ -39652,6 +41291,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_luffa256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luffa384",
         kind: Kind::Hash,
@@ -39675,6 +41315,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_luffa384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luffa512",
         kind: Kind::Hash,
@@ -39698,6 +41339,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_luffa512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luhn",
         kind: Kind::Checksum,
@@ -39721,6 +41363,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_luhn::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lunarkeyakv2",
         kind: Kind::Aead,
@@ -39744,6 +41387,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_lunarkeyakv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luov47-42-182",
         kind: Kind::Sign,
@@ -39767,6 +41411,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luov47_42_182::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luov4849242",
         kind: Kind::Sign,
@@ -39790,6 +41435,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luov4849242::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luov61-60-261",
         kind: Kind::Sign,
@@ -39813,6 +41459,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luov61_60_261::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luov6468330",
         kind: Kind::Sign,
@@ -39836,6 +41483,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luov6468330::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luov7-110-374",
         kind: Kind::Sign,
@@ -39859,6 +41507,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luov7_110_374::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luov7-57-197",
         kind: Kind::Sign,
@@ -39882,6 +41531,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luov7_57_197::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luov7-83-283",
         kind: Kind::Sign,
@@ -39905,6 +41555,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luov7_83_283::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luov79-76-341",
         kind: Kind::Sign,
@@ -39928,6 +41579,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luov79_76_341::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luov8086399",
         kind: Kind::Sign,
@@ -39951,6 +41603,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luov8086399::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luov8117404",
         kind: Kind::Sign,
@@ -39974,6 +41627,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luov8117404::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luov863256",
         kind: Kind::Sign,
@@ -39997,6 +41651,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luov863256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "luov890351",
         kind: Kind::Sign,
@@ -40020,6 +41675,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_luov890351::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lux-224-sha3r1",
         kind: Kind::Hash,
@@ -40043,6 +41699,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lux_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lux-256-sha3r1",
         kind: Kind::Hash,
@@ -40066,6 +41723,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lux_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lux-384-sha3r1",
         kind: Kind::Hash,
@@ -40089,6 +41747,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lux_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lux-512-sha3r1",
         kind: Kind::Hash,
@@ -40112,6 +41771,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_lux_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "lyra2-phc",
         kind: Kind::PwHash,
@@ -40139,6 +41799,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_lyra2_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "m3lcrypt",
         kind: Kind::PwHash,
@@ -40166,6 +41827,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_m3lcrypt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "macguffin",
         kind: Kind::BlockCipher,
@@ -40189,6 +41851,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_macguffin::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "magenta",
         kind: Kind::BlockCipher,
@@ -40212,6 +41875,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_magenta::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "magma",
         kind: Kind::BlockCipher,
@@ -40235,6 +41899,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_magma::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "makwa",
         kind: Kind::PwHash,
@@ -40262,6 +41927,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_makwa::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "maraca-1024-sha3r1",
         kind: Kind::Hash,
@@ -40285,6 +41951,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_maraca_1024_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "maraca-224-sha3r1",
         kind: Kind::Hash,
@@ -40308,6 +41975,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_maraca_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "maraca-256-sha3r1",
         kind: Kind::Hash,
@@ -40331,6 +41999,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_maraca_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "maraca-384-sha3r1",
         kind: Kind::Hash,
@@ -40354,6 +42023,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_maraca_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "maraca-512-sha3r1",
         kind: Kind::Hash,
@@ -40377,6 +42047,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_maraca_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mars",
         kind: Kind::BlockCipher,
@@ -40400,6 +42071,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_mars::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo",
         kind: Kind::Sign,
@@ -40423,6 +42095,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo-1",
         kind: Kind::Sign,
@@ -40446,6 +42119,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo_1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo-1-r2",
         kind: Kind::Sign,
@@ -40469,6 +42143,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo_1_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo-2",
         kind: Kind::Sign,
@@ -40492,6 +42167,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo-2-r2",
         kind: Kind::Sign,
@@ -40515,6 +42191,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo_2_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo-3",
         kind: Kind::Sign,
@@ -40538,6 +42215,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo-3-r2",
         kind: Kind::Sign,
@@ -40561,6 +42239,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo_3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo-5",
         kind: Kind::Sign,
@@ -40584,6 +42263,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo_5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo-5-r2",
         kind: Kind::Sign,
@@ -40607,6 +42287,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo_5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo1-r3",
         kind: Kind::Sign,
@@ -40630,6 +42311,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo1_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo2-r3",
         kind: Kind::Sign,
@@ -40653,6 +42335,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo2_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo3-r3",
         kind: Kind::Sign,
@@ -40676,6 +42359,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo3_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mayo5-r3",
         kind: Kind::Sign,
@@ -40699,6 +42383,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mayo5_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece-348864",
         kind: Kind::Kem,
@@ -40722,6 +42407,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece_348864::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece-348864f",
         kind: Kind::Kem,
@@ -40745,6 +42431,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece_348864f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece-460896",
         kind: Kind::Kem,
@@ -40768,6 +42455,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece_460896::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece-460896f",
         kind: Kind::Kem,
@@ -40791,6 +42479,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece_460896f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece-6688128",
         kind: Kind::Kem,
@@ -40814,6 +42503,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece_6688128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece-6688128f",
         kind: Kind::Kem,
@@ -40837,6 +42527,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece_6688128f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece-6960119",
         kind: Kind::Kem,
@@ -40860,6 +42551,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece_6960119::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece-6960119f",
         kind: Kind::Kem,
@@ -40883,6 +42575,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece_6960119f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece-8192128",
         kind: Kind::Kem,
@@ -40906,6 +42599,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece_8192128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece-8192128f",
         kind: Kind::Kem,
@@ -40929,6 +42623,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece_8192128f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece-pke",
         kind: Kind::Pke,
@@ -40952,6 +42647,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mceliece_pke::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece348864pc",
         kind: Kind::Kem,
@@ -40975,6 +42671,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece348864pc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece348864pcf",
         kind: Kind::Kem,
@@ -40998,6 +42695,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece348864pcf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece460896pc",
         kind: Kind::Kem,
@@ -41021,6 +42719,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece460896pc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece460896pcf",
         kind: Kind::Kem,
@@ -41044,6 +42743,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece460896pcf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece6688128pc",
         kind: Kind::Kem,
@@ -41067,6 +42767,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece6688128pc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece6688128pcf",
         kind: Kind::Kem,
@@ -41090,6 +42791,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece6688128pcf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece6960119pc",
         kind: Kind::Kem,
@@ -41113,6 +42815,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece6960119pc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece6960119pcf",
         kind: Kind::Kem,
@@ -41136,6 +42839,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece6960119pcf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece8192128pc",
         kind: Kind::Kem,
@@ -41159,6 +42863,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece8192128pc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mceliece8192128pcf",
         kind: Kind::Kem,
@@ -41182,6 +42887,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mceliece8192128pcf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcnie3q1281",
         kind: Kind::Pke,
@@ -41205,6 +42911,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mcnie3q1281::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcnie3q1282",
         kind: Kind::Pke,
@@ -41228,6 +42935,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mcnie3q1282::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcnie3q1921",
         kind: Kind::Pke,
@@ -41251,6 +42959,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mcnie3q1921::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcnie3q1922",
         kind: Kind::Pke,
@@ -41274,6 +42983,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mcnie3q1922::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcnie3q2561",
         kind: Kind::Pke,
@@ -41297,6 +43007,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mcnie3q2561::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcnie3q2562",
         kind: Kind::Pke,
@@ -41320,6 +43031,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mcnie3q2562::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcnie4q1281",
         kind: Kind::Pke,
@@ -41343,6 +43055,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mcnie4q1281::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcnie4q1282",
         kind: Kind::Pke,
@@ -41366,6 +43079,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mcnie4q1282::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcnie4q1921",
         kind: Kind::Pke,
@@ -41389,6 +43103,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mcnie4q1921::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcnie4q1922",
         kind: Kind::Pke,
@@ -41412,6 +43127,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mcnie4q1922::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcnie4q2561",
         kind: Kind::Pke,
@@ -41435,6 +43151,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mcnie4q2561::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcnie4q2562",
         kind: Kind::Pke,
@@ -41458,6 +43175,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_mcnie4q2562::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcs-phs",
         kind: Kind::PwHash,
@@ -41485,6 +43203,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_mcs_phs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcssha3-224-sha3r1",
         kind: Kind::Hash,
@@ -41508,6 +43227,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_mcssha3_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcssha3-256-sha3r1",
         kind: Kind::Hash,
@@ -41531,6 +43251,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_mcssha3_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcssha3-384-sha3r1",
         kind: Kind::Hash,
@@ -41554,6 +43275,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_mcssha3_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcssha3-512-sha3r1",
         kind: Kind::Hash,
@@ -41577,6 +43299,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_mcssha3_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcssha4",
         kind: Kind::Hash,
@@ -41600,6 +43323,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_mcssha4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcssha5",
         kind: Kind::Hash,
@@ -41623,6 +43347,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_mcssha5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mcssha6",
         kind: Kind::Hash,
@@ -41646,6 +43371,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_mcssha6::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md2",
         kind: Kind::Hash,
@@ -41669,6 +43395,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_md2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md4",
         kind: Kind::Hash,
@@ -41692,6 +43419,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_md4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md5",
         kind: Kind::Hash,
@@ -41715,6 +43443,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_md5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md5crypt",
         kind: Kind::PwHash,
@@ -41738,6 +43467,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_md5crypt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md6",
         kind: Kind::Hash,
@@ -41763,6 +43493,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_md6::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md6-224-sha3r1",
         kind: Kind::Hash,
@@ -41786,6 +43517,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_md6_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md6-256-sha3r1",
         kind: Kind::Hash,
@@ -41809,6 +43541,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_md6_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md6-384-sha3r1",
         kind: Kind::Hash,
@@ -41832,6 +43565,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_md6_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md6-512-sha3r1",
         kind: Kind::Hash,
@@ -41855,6 +43589,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_md6_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md6d224",
         kind: Kind::Hash,
@@ -41878,6 +43613,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_md6d224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md6d256",
         kind: Kind::Hash,
@@ -41901,6 +43637,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_md6d256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md6d384",
         kind: Kind::Hash,
@@ -41924,6 +43661,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_md6d384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "md6d512",
         kind: Kind::Hash,
@@ -41947,6 +43685,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_md6d512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mdc-2",
         kind: Kind::Hash,
@@ -41970,6 +43709,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_mdc_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "meds13220-r1",
         kind: Kind::Sign,
@@ -41993,6 +43733,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_meds13220_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "meds134180-r1",
         kind: Kind::Sign,
@@ -42016,6 +43757,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_meds134180_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "meds167717-r1",
         kind: Kind::Sign,
@@ -42039,6 +43781,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_meds167717_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "meds41711-r1",
         kind: Kind::Sign,
@@ -42062,6 +43805,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_meds41711_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "meds55604-r1",
         kind: Kind::Sign,
@@ -42085,6 +43829,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_meds55604_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "meds9923-r1",
         kind: Kind::Sign,
@@ -42108,6 +43853,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_meds9923_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mercy-6",
         kind: Kind::BlockMode,
@@ -42131,6 +43877,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_mercy_6::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mersenne-756839",
         kind: Kind::Kem,
@@ -42154,6 +43901,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_mersenne_756839::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "meshhash-224-sha3r1",
         kind: Kind::Hash,
@@ -42177,6 +43925,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_meshhash_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "meshhash-256-sha3r1",
         kind: Kind::Hash,
@@ -42200,6 +43949,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_meshhash_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "meshhash-384-sha3r1",
         kind: Kind::Hash,
@@ -42223,6 +43973,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_meshhash_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "meshhash-512-sha3r1",
         kind: Kind::Hash,
@@ -42246,6 +43997,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_meshhash_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "metrohash",
         kind: Kind::Checksum,
@@ -42269,6 +44021,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_metrohash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mgm-kuznyechik",
         kind: Kind::Aead,
@@ -42292,6 +44045,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_mgm_kuznyechik::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mgm-magma",
         kind: Kind::Aead,
@@ -42315,6 +44069,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_mgm_magma::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mgrostl256",
         kind: Kind::Hash,
@@ -42362,6 +44117,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_michael_mic::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mickey-128-v2",
         kind: Kind::StreamCipher,
@@ -42385,6 +44141,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_mickey_128_v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mickey-v2-80",
         kind: Kind::StreamCipher,
@@ -42432,6 +44189,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_milenage::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "minalpher",
         kind: Kind::Aead,
@@ -42455,6 +44213,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_minalpher::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "minalpherv11",
         kind: Kind::Aead,
@@ -42478,6 +44237,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_minalpherv11::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mir-1",
         kind: Kind::StreamCipher,
@@ -42501,6 +44261,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_mir_1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mira-128f",
         kind: Kind::Sign,
@@ -42524,6 +44285,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mira_128f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mira-128s",
         kind: Kind::Sign,
@@ -42547,6 +44309,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mira_128s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mira-192f",
         kind: Kind::Sign,
@@ -42570,6 +44333,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mira_192f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mira-192s",
         kind: Kind::Sign,
@@ -42593,6 +44357,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mira_192s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mira-256f",
         kind: Kind::Sign,
@@ -42616,6 +44381,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mira_256f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mira-256s",
         kind: Kind::Sign,
@@ -42639,6 +44405,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mira_256s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirath-tcith-1a-fast-r2",
         kind: Kind::Sign,
@@ -42662,6 +44429,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirath_tcith_1a_fast_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirath-tcith-1a-short-r2",
         kind: Kind::Sign,
@@ -42685,6 +44453,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirath_tcith_1a_short_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirath-tcith-1b-fast-r2",
         kind: Kind::Sign,
@@ -42708,6 +44477,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirath_tcith_1b_fast_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirath-tcith-1b-short-r2",
         kind: Kind::Sign,
@@ -42731,6 +44501,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirath_tcith_1b_short_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirath-tcith-3a-fast-r2",
         kind: Kind::Sign,
@@ -42754,6 +44525,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirath_tcith_3a_fast_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirath-tcith-3a-short-r2",
         kind: Kind::Sign,
@@ -42777,6 +44549,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirath_tcith_3a_short_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirath-tcith-3b-fast-r2",
         kind: Kind::Sign,
@@ -42800,6 +44573,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirath_tcith_3b_fast_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirath-tcith-3b-short-r2",
         kind: Kind::Sign,
@@ -42823,6 +44597,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirath_tcith_3b_short_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirath-tcith-5a-fast-r2",
         kind: Kind::Sign,
@@ -42846,6 +44621,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirath_tcith_5a_fast_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirath-tcith-5a-short-r2",
         kind: Kind::Sign,
@@ -42869,6 +44645,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirath_tcith_5a_short_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirath-tcith-5b-fast-r2",
         kind: Kind::Sign,
@@ -42892,6 +44669,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirath_tcith_5b_fast_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirath-tcith-5b-short-r2",
         kind: Kind::Sign,
@@ -42915,6 +44693,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirath_tcith_5b_short_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-ia-fast",
         kind: Kind::Sign,
@@ -42938,6 +44717,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_ia_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-ia-short",
         kind: Kind::Sign,
@@ -42961,6 +44741,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_ia_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-ia-shorter",
         kind: Kind::Sign,
@@ -42984,6 +44765,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_ia_shorter::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-ib-fast",
         kind: Kind::Sign,
@@ -43007,6 +44789,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_ib_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-ib-short",
         kind: Kind::Sign,
@@ -43030,6 +44813,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_ib_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-ib-shorter",
         kind: Kind::Sign,
@@ -43053,6 +44837,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_ib_shorter::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-iiia-fast",
         kind: Kind::Sign,
@@ -43076,6 +44861,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_iiia_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-iiia-short",
         kind: Kind::Sign,
@@ -43099,6 +44885,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_iiia_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-iiia-shorter",
         kind: Kind::Sign,
@@ -43122,6 +44909,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_iiia_shorter::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-iiib-fast",
         kind: Kind::Sign,
@@ -43145,6 +44933,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_iiib_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-iiib-short",
         kind: Kind::Sign,
@@ -43168,6 +44957,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_iiib_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-iiib-shorter",
         kind: Kind::Sign,
@@ -43191,6 +44981,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_iiib_shorter::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-va-fast",
         kind: Kind::Sign,
@@ -43214,6 +45005,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_va_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-va-short",
         kind: Kind::Sign,
@@ -43237,6 +45029,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_va_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-va-shorter",
         kind: Kind::Sign,
@@ -43260,6 +45053,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_va_shorter::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-vb-fast",
         kind: Kind::Sign,
@@ -43283,6 +45077,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_vb_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-vb-short",
         kind: Kind::Sign,
@@ -43306,6 +45101,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_vb_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-hypercube-vb-shorter",
         kind: Kind::Sign,
@@ -43329,6 +45125,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_hypercube_vb_shorter::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-ia-fast",
         kind: Kind::Sign,
@@ -43352,6 +45149,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_ia_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-ia-short",
         kind: Kind::Sign,
@@ -43375,6 +45173,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_ia_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-ib-fast",
         kind: Kind::Sign,
@@ -43398,6 +45197,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_ib_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-ib-short",
         kind: Kind::Sign,
@@ -43421,6 +45221,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_ib_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-iiia-fast",
         kind: Kind::Sign,
@@ -43444,6 +45245,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_iiia_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-iiia-short",
         kind: Kind::Sign,
@@ -43467,6 +45269,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_iiia_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-iiib-fast",
         kind: Kind::Sign,
@@ -43490,6 +45293,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_iiib_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-iiib-short",
         kind: Kind::Sign,
@@ -43513,6 +45317,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_iiib_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-va-fast",
         kind: Kind::Sign,
@@ -43536,6 +45341,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_va_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-va-short",
         kind: Kind::Sign,
@@ -43559,6 +45365,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_va_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-vb-fast",
         kind: Kind::Sign,
@@ -43582,6 +45389,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_vb_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mirith-vb-short",
         kind: Kind::Sign,
@@ -43605,6 +45413,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mirith_vb_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "misty1",
         kind: Kind::BlockCipher,
@@ -43628,6 +45437,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_misty1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mixfeed",
         kind: Kind::Aead,
@@ -43651,6 +45461,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_mixfeed::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ml-dsa-44",
         kind: Kind::Sign,
@@ -43676,6 +45487,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ml_dsa_44::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ml-dsa-44-libcrux",
         kind: Kind::Sign,
@@ -43701,6 +45513,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ml_dsa_44_libcrux::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "ml-dsa-65",
         kind: Kind::Sign,
@@ -43726,6 +45539,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ml_dsa_65::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "ml-dsa-65-libcrux",
         kind: Kind::Sign,
@@ -43751,6 +45565,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ml_dsa_65_libcrux::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "ml-dsa-87",
         kind: Kind::Sign,
@@ -43776,6 +45591,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ml_dsa_87::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "ml-dsa-87-libcrux",
         kind: Kind::Sign,
@@ -43801,6 +45617,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ml_dsa_87_libcrux::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "ml-kem-1024",
         kind: Kind::Kem,
@@ -43824,6 +45641,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ml_kem_1024::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "ml-kem-1024-libcrux",
         kind: Kind::Kem,
@@ -43847,6 +45665,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ml_kem_1024_libcrux::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ml-kem-512",
         kind: Kind::Kem,
@@ -43870,6 +45689,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ml_kem_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ml-kem-512-libcrux",
         kind: Kind::Kem,
@@ -43893,6 +45713,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ml_kem_512_libcrux::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "ml-kem-768",
         kind: Kind::Kem,
@@ -43916,6 +45737,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ml_kem_768::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "ml-kem-768-libcrux",
         kind: Kind::Kem,
@@ -43939,6 +45761,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ml_kem_768_libcrux::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mmb",
         kind: Kind::BlockCipher,
@@ -43962,6 +45785,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_mmb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "morus",
         kind: Kind::Aead,
@@ -43985,6 +45809,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_morus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "morus1280128v1",
         kind: Kind::Aead,
@@ -44008,6 +45833,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_morus1280128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "morus1280128v2",
         kind: Kind::Aead,
@@ -44031,6 +45857,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_morus1280128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "morus1280256v1",
         kind: Kind::Aead,
@@ -44054,6 +45881,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_morus1280256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "morus1280256v2",
         kind: Kind::Aead,
@@ -44077,6 +45905,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_morus1280256v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "morus640128v2",
         kind: Kind::Aead,
@@ -44100,6 +45929,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_morus640128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqdss-48-r2",
         kind: Kind::Sign,
@@ -44123,6 +45953,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqdss_48_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqdss-64-r2",
         kind: Kind::Sign,
@@ -44146,6 +45977,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqdss_64_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqdss48",
         kind: Kind::Sign,
@@ -44169,6 +46001,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqdss48::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqdss64",
         kind: Kind::Sign,
@@ -44192,6 +46025,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqdss64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat1-gf2-fast-r3-r2",
         kind: Kind::Sign,
@@ -44215,6 +46049,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat1_gf2_fast_r3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat1-gf2-fast-r5-r2",
         kind: Kind::Sign,
@@ -44238,6 +46073,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat1_gf2_fast_r5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat1-gf2-short-r3-r2",
         kind: Kind::Sign,
@@ -44261,6 +46097,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat1_gf2_short_r3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat1-gf2-short-r5-r2",
         kind: Kind::Sign,
@@ -44284,6 +46121,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat1_gf2_short_r5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat1-gf256-fast-r3-r2",
         kind: Kind::Sign,
@@ -44307,6 +46145,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat1_gf256_fast_r3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat1-gf256-fast-r5-r2",
         kind: Kind::Sign,
@@ -44330,6 +46169,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat1_gf256_fast_r5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat1-gf256-short-r3-r2",
         kind: Kind::Sign,
@@ -44353,6 +46193,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat1_gf256_short_r3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat1-gf256-short-r5-r2",
         kind: Kind::Sign,
@@ -44376,6 +46217,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat1_gf256_short_r5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat3-gf2-fast-r3-r2",
         kind: Kind::Sign,
@@ -44399,6 +46241,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat3_gf2_fast_r3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat3-gf2-fast-r5-r2",
         kind: Kind::Sign,
@@ -44422,6 +46265,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat3_gf2_fast_r5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat3-gf2-short-r3-r2",
         kind: Kind::Sign,
@@ -44445,6 +46289,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat3_gf2_short_r3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat3-gf2-short-r5-r2",
         kind: Kind::Sign,
@@ -44468,6 +46313,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat3_gf2_short_r5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat3-gf256-fast-r3-r2",
         kind: Kind::Sign,
@@ -44491,6 +46337,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat3_gf256_fast_r3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat3-gf256-fast-r5-r2",
         kind: Kind::Sign,
@@ -44514,6 +46361,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat3_gf256_fast_r5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat3-gf256-short-r3-r2",
         kind: Kind::Sign,
@@ -44537,6 +46385,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat3_gf256_short_r3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat3-gf256-short-r5-r2",
         kind: Kind::Sign,
@@ -44560,6 +46409,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat3_gf256_short_r5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat5-gf2-fast-r3-r2",
         kind: Kind::Sign,
@@ -44583,6 +46433,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat5_gf2_fast_r3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat5-gf2-fast-r5-r2",
         kind: Kind::Sign,
@@ -44606,6 +46457,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat5_gf2_fast_r5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat5-gf2-short-r3-r2",
         kind: Kind::Sign,
@@ -44629,6 +46481,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat5_gf2_short_r3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat5-gf2-short-r5-r2",
         kind: Kind::Sign,
@@ -44652,6 +46505,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat5_gf2_short_r5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat5-gf256-fast-r3-r2",
         kind: Kind::Sign,
@@ -44675,6 +46529,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat5_gf256_fast_r3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat5-gf256-fast-r5-r2",
         kind: Kind::Sign,
@@ -44698,6 +46553,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat5_gf256_fast_r5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat5-gf256-short-r3-r2",
         kind: Kind::Sign,
@@ -44721,6 +46577,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat5_gf256_short_r3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2-cat5-gf256-short-r5-r2",
         kind: Kind::Sign,
@@ -44744,6 +46601,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2_cat5_gf256_short_r5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2cat1gf16fastr3",
         kind: Kind::Sign,
@@ -44767,6 +46625,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2cat1gf16fastr3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2cat1gf16fastr5",
         kind: Kind::Sign,
@@ -44790,6 +46649,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2cat1gf16fastr5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2cat1gf16shortr3",
         kind: Kind::Sign,
@@ -44813,6 +46673,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2cat1gf16shortr3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2cat1gf16shortr5",
         kind: Kind::Sign,
@@ -44836,6 +46697,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2cat1gf16shortr5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2cat3gf16fastr3",
         kind: Kind::Sign,
@@ -44859,6 +46721,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2cat3gf16fastr3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2cat3gf16fastr5",
         kind: Kind::Sign,
@@ -44882,6 +46745,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2cat3gf16fastr5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2cat3gf16shortr3",
         kind: Kind::Sign,
@@ -44905,6 +46769,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2cat3gf16shortr3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2cat3gf16shortr5",
         kind: Kind::Sign,
@@ -44928,6 +46793,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2cat3gf16shortr5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2cat5gf16fastr3",
         kind: Kind::Sign,
@@ -44951,6 +46817,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2cat5gf16fastr3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2cat5gf16fastr5",
         kind: Kind::Sign,
@@ -44974,6 +46841,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2cat5gf16fastr5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2cat5gf16shortr3",
         kind: Kind::Sign,
@@ -44997,6 +46865,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2cat5gf16shortr3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom2cat5gf16shortr5",
         kind: Kind::Sign,
@@ -45020,6 +46889,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom2cat5gf16shortr5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat1gf16fastct",
         kind: Kind::Sign,
@@ -45043,6 +46913,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat1gf16fastct::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat1gf16fastot",
         kind: Kind::Sign,
@@ -45066,6 +46937,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat1gf16fastot::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat1gf16shortct",
         kind: Kind::Sign,
@@ -45089,6 +46961,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat1gf16shortct::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat1gf16shortot",
         kind: Kind::Sign,
@@ -45112,6 +46985,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat1gf16shortot::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat1gf2shorterct",
         kind: Kind::Sign,
@@ -45135,6 +47009,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat1gf2shorterct::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat1gf2shorterot",
         kind: Kind::Sign,
@@ -45158,6 +47033,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat1gf2shorterot::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat3gf16fastct",
         kind: Kind::Sign,
@@ -45181,6 +47057,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat3gf16fastct::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat3gf16fastot",
         kind: Kind::Sign,
@@ -45204,6 +47081,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat3gf16fastot::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat3gf16shortct",
         kind: Kind::Sign,
@@ -45227,6 +47105,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat3gf16shortct::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat3gf16shortot",
         kind: Kind::Sign,
@@ -45250,6 +47129,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat3gf16shortot::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat3gf2shorterct",
         kind: Kind::Sign,
@@ -45273,6 +47153,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat3gf2shorterct::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat3gf2shorterot",
         kind: Kind::Sign,
@@ -45296,6 +47177,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat3gf2shorterot::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat5gf16fastct",
         kind: Kind::Sign,
@@ -45319,6 +47201,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat5gf16fastct::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat5gf16fastot",
         kind: Kind::Sign,
@@ -45342,6 +47225,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat5gf16fastot::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat5gf16shortct",
         kind: Kind::Sign,
@@ -45365,6 +47249,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat5gf16shortct::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat5gf16shortot",
         kind: Kind::Sign,
@@ -45388,6 +47273,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat5gf16shortot::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat5gf2shorterct",
         kind: Kind::Sign,
@@ -45411,6 +47297,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat5gf2shorterct::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqom3cat5gf2shorterot",
         kind: Kind::Sign,
@@ -45434,6 +47321,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqom3cat5gf2shorterot::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqqsig160",
         kind: Kind::Sign,
@@ -45457,6 +47345,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqqsig160::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqqsig192",
         kind: Kind::Sign,
@@ -45480,6 +47369,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqqsig192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqqsig224",
         kind: Kind::Sign,
@@ -45503,6 +47393,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqqsig224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqqsig256",
         kind: Kind::Sign,
@@ -45526,6 +47417,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqqsig256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqsignlr25611272",
         kind: Kind::Sign,
@@ -45549,6 +47441,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqsignlr25611272::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqsignlr25614896",
         kind: Kind::Sign,
@@ -45572,6 +47465,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqsignlr25614896::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqsignlr2567246",
         kind: Kind::Sign,
@@ -45595,6 +47489,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqsignlr2567246::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqsignrr25611272",
         kind: Kind::Sign,
@@ -45618,6 +47513,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqsignrr25611272::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqsignrr25614896",
         kind: Kind::Sign,
@@ -45641,6 +47537,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqsignrr25614896::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqsignrr2567246",
         kind: Kind::Sign,
@@ -45664,6 +47561,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_mqsignrr2567246::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mqv-modp1024",
         kind: Kind::Kex,
@@ -45687,6 +47585,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_mqv_modp1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mt19937",
         kind: Kind::Prng,
@@ -45710,6 +47609,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_mt19937::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "mt19937-64",
         kind: Kind::Prng,
@@ -45733,6 +47633,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_mt19937_64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "multi2",
         kind: Kind::BlockCipher,
@@ -45756,6 +47657,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_multi2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "murmurhash3",
         kind: Kind::Checksum,
@@ -45779,6 +47681,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_murmurhash3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nasha-224-sha3r1",
         kind: Kind::Hash,
@@ -45802,6 +47705,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_nasha_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nasha-256-sha3r1",
         kind: Kind::Hash,
@@ -45825,6 +47729,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_nasha_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nasha-384-sha3r1",
         kind: Kind::Hash,
@@ -45848,6 +47753,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_nasha_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nasha-512-sha3r1",
         kind: Kind::Hash,
@@ -45871,6 +47777,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_nasha_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nasha256",
         kind: Kind::Hash,
@@ -45894,6 +47801,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_nasha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nasha512",
         kind: Kind::Hash,
@@ -45917,6 +47825,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_nasha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ncc-sign",
         kind: Kind::Sign,
@@ -45940,6 +47849,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ncc_sign::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nccsign1",
         kind: Kind::Sign,
@@ -45963,6 +47873,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_nccsign1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nccsign1aes",
         kind: Kind::Sign,
@@ -45986,6 +47897,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_nccsign1aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nccsign3",
         kind: Kind::Sign,
@@ -46009,6 +47921,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_nccsign3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nccsign3aes",
         kind: Kind::Sign,
@@ -46032,6 +47945,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_nccsign3aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nccsign5",
         kind: Kind::Sign,
@@ -46055,6 +47969,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_nccsign5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nccsign5aes",
         kind: Kind::Sign,
@@ -46078,6 +47993,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_nccsign5aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "newdes",
         kind: Kind::BlockCipher,
@@ -46101,6 +48017,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_newdes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "newdes-scott-1996",
         kind: Kind::BlockCipher,
@@ -46124,6 +48041,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_newdes_scott_1996::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "newhope",
         kind: Kind::Kem,
@@ -46147,6 +48065,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_newhope::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "newhope1024cca",
         kind: Kind::Kem,
@@ -46170,6 +48089,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_newhope1024cca::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "newhope1024cca-r2",
         kind: Kind::Kem,
@@ -46193,6 +48113,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_newhope1024cca_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "newhope1024cpa-r1",
         kind: Kind::Kem,
@@ -46216,6 +48137,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_newhope1024cpa_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "newhope1024cpa-r2",
         kind: Kind::Kem,
@@ -46239,6 +48161,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_newhope1024cpa_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "newhope512cca",
         kind: Kind::Kem,
@@ -46262,6 +48185,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_newhope512cca::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "newhope512cca-r2",
         kind: Kind::Kem,
@@ -46285,6 +48209,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_newhope512cca_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "newhope512cpa-r1",
         kind: Kind::Kem,
@@ -46308,6 +48233,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_newhope512cpa_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "newhope512cpa-r2",
         kind: Kind::Kem,
@@ -46331,6 +48257,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_newhope512cpa_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nist521gs",
         kind: Kind::Kex,
@@ -46354,6 +48281,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_nist521gs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nls",
         kind: Kind::StreamCipher,
@@ -46377,6 +48305,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_nls::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "noekeon",
         kind: Kind::BlockCipher,
@@ -46400,6 +48329,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_noekeon::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx",
         kind: Kind::Aead,
@@ -46423,6 +48353,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx3241v1",
         kind: Kind::Aead,
@@ -46446,6 +48377,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx3241v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx3241v2",
         kind: Kind::Aead,
@@ -46469,6 +48401,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx3241v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx3241v3",
         kind: Kind::Aead,
@@ -46492,6 +48425,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx3241v3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx3261v1",
         kind: Kind::Aead,
@@ -46515,6 +48449,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx3261v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx3261v2",
         kind: Kind::Aead,
@@ -46538,6 +48473,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx3261v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx3261v3",
         kind: Kind::Aead,
@@ -46561,6 +48497,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx3261v3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx6441v1",
         kind: Kind::Aead,
@@ -46584,6 +48521,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx6441v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx6441v2",
         kind: Kind::Aead,
@@ -46607,6 +48545,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx6441v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx6441v3",
         kind: Kind::Aead,
@@ -46630,6 +48569,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx6441v3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx6444v1",
         kind: Kind::Aead,
@@ -46653,6 +48593,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx6444v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx6444v2",
         kind: Kind::Aead,
@@ -46676,6 +48617,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx6444v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx6444v3",
         kind: Kind::Aead,
@@ -46699,6 +48641,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx6444v3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx6461v1",
         kind: Kind::Aead,
@@ -46722,6 +48665,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx6461v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx6461v2",
         kind: Kind::Aead,
@@ -46745,6 +48689,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx6461v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "norx6461v3",
         kind: Kind::Aead,
@@ -46768,6 +48713,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_norx6461v3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nr-2048-sha256",
         kind: Kind::Sign,
@@ -46791,6 +48737,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_nr_2048_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nround2-kem-nd-l1-r1",
         kind: Kind::Kem,
@@ -46814,6 +48761,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_nround2_kem_nd_l1_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nround2-kem-nd-l2-r1",
         kind: Kind::Kem,
@@ -46837,6 +48785,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_nround2_kem_nd_l2_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nround2-kem-nd-l3-r1",
         kind: Kind::Kem,
@@ -46860,6 +48809,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_nround2_kem_nd_l3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nround2-kem-nd-l4-r1",
         kind: Kind::Kem,
@@ -46883,6 +48833,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_nround2_kem_nd_l4_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nround2-kem-nd-l5-r1",
         kind: Kind::Kem,
@@ -46906,6 +48857,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_nround2_kem_nd_l5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nt-hash",
         kind: Kind::Hash,
@@ -46929,6 +48881,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_nt_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntru-hps2048509-r2",
         kind: Kind::Kem,
@@ -46952,6 +48905,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntru_hps2048509_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntru-hps2048677-r2",
         kind: Kind::Kem,
@@ -46975,6 +48929,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntru_hps2048677_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntru-hps4096821-r2",
         kind: Kind::Kem,
@@ -46998,6 +48953,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntru_hps4096821_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntru-hrss701-r2",
         kind: Kind::Kem,
@@ -47021,6 +48977,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntru_hrss701_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntru-plus",
         kind: Kind::Kem,
@@ -47044,6 +49001,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntru_plus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruees1087ep1",
         kind: Kind::Pke,
@@ -47067,6 +49025,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ntruees1087ep1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruees1499ep1",
         kind: Kind::Pke,
@@ -47186,6 +49145,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ntruees743ep1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruees787ep1",
         kind: Kind::Pke,
@@ -47209,6 +49169,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_ntruees787ep1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruhps2048509",
         kind: Kind::Kem,
@@ -47232,6 +49193,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntruhps2048509::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruhps2048677",
         kind: Kind::Kem,
@@ -47255,6 +49217,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntruhps2048677::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruhps40961229",
         kind: Kind::Kem,
@@ -47278,6 +49241,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntruhps40961229::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruhps4096821",
         kind: Kind::Kem,
@@ -47301,6 +49265,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntruhps4096821::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruhrss1373",
         kind: Kind::Kem,
@@ -47324,6 +49289,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntruhrss1373::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruhrss701",
         kind: Kind::Kem,
@@ -47347,6 +49313,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntruhrss701::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruhrss701-r1",
         kind: Kind::Kem,
@@ -47370,6 +49337,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntruhrss701_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrukem443",
         kind: Kind::Kem,
@@ -47393,6 +49361,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntrukem443::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrukem743",
         kind: Kind::Kem,
@@ -47416,6 +49385,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntrukem743::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrulpr1013",
         kind: Kind::Kem,
@@ -47439,6 +49409,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntrulpr1013::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrulpr1277",
         kind: Kind::Kem,
@@ -47462,6 +49433,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntrulpr1277::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrulpr4591761",
         kind: Kind::Kem,
@@ -47485,6 +49457,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntrulpr4591761::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrulpr653",
         kind: Kind::Kem,
@@ -47508,6 +49481,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntrulpr653::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrulpr761",
         kind: Kind::Kem,
@@ -47531,6 +49505,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntrulpr761::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrulpr857",
         kind: Kind::Kem,
@@ -47554,6 +49529,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntrulpr857::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrulpr953",
         kind: Kind::Kem,
@@ -47577,6 +49553,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntrulpr953::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrumls401x",
         kind: Kind::Sign,
@@ -47600,6 +49577,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ntrumls401x::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrumls439x",
         kind: Kind::Sign,
@@ -47623,6 +49601,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ntrumls439x::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrumls593x",
         kind: Kind::Sign,
@@ -47646,6 +49625,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ntrumls593x::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntrumls743x",
         kind: Kind::Sign,
@@ -47669,6 +49649,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ntrumls743x::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruplus1152",
         kind: Kind::Kem,
@@ -47692,6 +49673,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntruplus1152::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruplus576",
         kind: Kind::Kem,
@@ -47715,6 +49697,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntruplus576::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruplus768",
         kind: Kind::Kem,
@@ -47738,6 +49721,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntruplus768::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ntruplus864",
         kind: Kind::Kem,
@@ -47761,6 +49745,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ntruplus864::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nts-kem-12-64",
         kind: Kind::Kem,
@@ -47784,6 +49769,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_nts_kem_12_64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nts-kem-13-136",
         kind: Kind::Kem,
@@ -47807,6 +49793,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_nts_kem_13_136::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "nts-kem-13-80",
         kind: Kind::Kem,
@@ -47830,6 +49817,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_nts_kem_13_80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ocb1",
         kind: Kind::Aead,
@@ -47853,6 +49841,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ocb1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ocb2-aes128",
         kind: Kind::Aead,
@@ -47876,6 +49865,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ocb2_aes128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oceankeyakv1",
         kind: Kind::Aead,
@@ -47899,6 +49889,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_oceankeyakv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oceankeyakv2",
         kind: Kind::Aead,
@@ -47922,6 +49913,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_oceankeyakv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ocelot1",
         kind: Kind::StreamCipher,
@@ -47945,6 +49937,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_ocelot1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ocelot2",
         kind: Kind::StreamCipher,
@@ -47968,6 +49961,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_ocelot2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oddmanhattan128",
         kind: Kind::Kem,
@@ -47991,6 +49985,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_oddmanhattan128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oddmanhattan192",
         kind: Kind::Kem,
@@ -48014,6 +50009,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_oddmanhattan192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oddmanhattan256",
         kind: Kind::Kem,
@@ -48037,6 +50033,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_oddmanhattan256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "okcn-mlwe",
         kind: Kind::Kem,
@@ -48060,6 +50057,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_okcn_mlwe::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "okcn-sec",
         kind: Kind::Kem,
@@ -48083,6 +50081,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_okcn_sec::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha256k128n96tau128v1",
         kind: Kind::Aead,
@@ -48106,6 +50105,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha256k128n96tau128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha256k128n96tau128v2",
         kind: Kind::Aead,
@@ -48129,6 +50129,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha256k128n96tau128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha256k128n96tau64v1",
         kind: Kind::Aead,
@@ -48152,6 +50153,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha256k128n96tau64v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha256k128n96tau64v2",
         kind: Kind::Aead,
@@ -48175,6 +50177,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha256k128n96tau64v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha256k128n96tau96v1",
         kind: Kind::Aead,
@@ -48198,6 +50201,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha256k128n96tau96v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha256k128n96tau96v2",
         kind: Kind::Aead,
@@ -48221,6 +50225,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha256k128n96tau96v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha256k192n104tau128v1",
         kind: Kind::Aead,
@@ -48244,6 +50249,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha256k192n104tau128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha256k192n104tau128v2",
         kind: Kind::Aead,
@@ -48267,6 +50273,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha256k192n104tau128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha256k256n104tau160v1",
         kind: Kind::Aead,
@@ -48290,6 +50297,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha256k256n104tau160v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha256k256n104tau160v2",
         kind: Kind::Aead,
@@ -48313,6 +50321,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha256k256n104tau160v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha256k256n248tau256v1",
         kind: Kind::Aead,
@@ -48336,6 +50345,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha256k256n248tau256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha256k256n248tau256v2",
         kind: Kind::Aead,
@@ -48359,6 +50369,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha256k256n248tau256v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha512k128n128tau128v1",
         kind: Kind::Aead,
@@ -48382,6 +50393,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha512k128n128tau128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha512k128n128tau128v2",
         kind: Kind::Aead,
@@ -48405,6 +50417,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha512k128n128tau128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha512k256n256tau256v1",
         kind: Kind::Aead,
@@ -48428,6 +50441,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha512k256n256tau256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha512k256n256tau256v2",
         kind: Kind::Aead,
@@ -48451,6 +50465,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha512k256n256tau256v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha512k512n256tau256v1",
         kind: Kind::Aead,
@@ -48474,6 +50489,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_omdsha512k512n256tau256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "omdsha512k512n256tau256v2",
         kind: Kind::Aead,
@@ -48621,6 +50637,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pake(nextssl_algo_opaque_ristretto255_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "openpgp-s2k",
         kind: Kind::PwHash,
@@ -48648,6 +50665,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_openpgp_s2k::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oprf-p256-sha256",
         kind: Kind::Oprf,
@@ -48671,6 +50689,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Oprf(nextssl_algo_oprf_p256_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oprf-p384-sha384",
         kind: Kind::Oprf,
@@ -48694,6 +50713,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Oprf(nextssl_algo_oprf_p384_sha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oprf-p521-sha512",
         kind: Kind::Oprf,
@@ -48717,6 +50737,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Oprf(nextssl_algo_oprf_p521_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oprf-ristretto255-sha512",
         kind: Kind::Oprf,
@@ -48740,6 +50761,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Oprf(nextssl_algo_oprf_ristretto255_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "orange",
         kind: Kind::Aead,
@@ -48763,6 +50785,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_orange::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "orangezestv1",
         kind: Kind::Aead,
@@ -48786,6 +50809,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_orangezestv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "orangish-hash",
         kind: Kind::Hash,
@@ -48809,6 +50833,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_orangish_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "orangishv1",
         kind: Kind::Hash,
@@ -48832,6 +50857,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_orangishv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oribatida-192",
         kind: Kind::Aead,
@@ -48855,6 +50881,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_oribatida_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oribatida-256",
         kind: Kind::Aead,
@@ -48878,6 +50905,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_oribatida_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oribatida192v12",
         kind: Kind::Aead,
@@ -48901,6 +50929,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_oribatida192v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oribatida256v12",
         kind: Kind::Aead,
@@ -48924,6 +50953,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_oribatida256v12::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "os-entropy",
         kind: Kind::Rng,
@@ -49019,6 +51049,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ouroboros_r_256_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ov-iii",
         kind: Kind::Sign,
@@ -49042,6 +51073,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ov_iii::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ov-iii-pkc",
         kind: Kind::Sign,
@@ -49065,6 +51097,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ov_iii_pkc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ov-iii-pkc-skc",
         kind: Kind::Sign,
@@ -49088,6 +51121,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ov_iii_pkc_skc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ov-ip",
         kind: Kind::Sign,
@@ -49111,6 +51145,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ov_ip::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ov-ip-pkc",
         kind: Kind::Sign,
@@ -49134,6 +51169,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ov_ip_pkc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ov-ip-pkc-skc",
         kind: Kind::Sign,
@@ -49157,6 +51193,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ov_ip_pkc_skc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ov-is",
         kind: Kind::Sign,
@@ -49180,6 +51217,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ov_is::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ov-is-pkc",
         kind: Kind::Sign,
@@ -49203,6 +51241,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ov_is_pkc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ov-is-pkc-skc",
         kind: Kind::Sign,
@@ -49226,6 +51265,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ov_is_pkc_skc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ov-v",
         kind: Kind::Sign,
@@ -49249,6 +51289,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ov_v::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ov-v-pkc",
         kind: Kind::Sign,
@@ -49272,6 +51313,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ov_v_pkc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ov-v-pkc-skc",
         kind: Kind::Sign,
@@ -49295,6 +51337,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ov_v_pkc_skc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paefforkskinnyb128t192n48v1",
         kind: Kind::Aead,
@@ -49318,6 +51361,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_paefforkskinnyb128t192n48v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paefforkskinnyb128t256n112v1",
         kind: Kind::Aead,
@@ -49341,6 +51385,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_paefforkskinnyb128t256n112v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paefforkskinnyb128t288n104v1",
         kind: Kind::Aead,
@@ -49364,6 +51409,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_paefforkskinnyb128t288n104v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paefforkskinnyb64t192n48v1",
         kind: Kind::Aead,
@@ -49387,6 +51433,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_paefforkskinnyb64t192n48v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paeq",
         kind: Kind::Aead,
@@ -49410,6 +51457,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_paeq::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paeq128",
         kind: Kind::Aead,
@@ -49433,6 +51481,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_paeq128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paeq128t",
         kind: Kind::Aead,
@@ -49456,6 +51505,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_paeq128t::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paeq128tnm",
         kind: Kind::Aead,
@@ -49479,6 +51529,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_paeq128tnm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paeq160",
         kind: Kind::Aead,
@@ -49502,6 +51553,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_paeq160::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paeq80",
         kind: Kind::Aead,
@@ -49525,6 +51577,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_paeq80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paloma128",
         kind: Kind::Kem,
@@ -49548,6 +51601,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_paloma128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paloma192",
         kind: Kind::Kem,
@@ -49571,6 +51625,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_paloma192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "paloma256",
         kind: Kind::Kem,
@@ -49594,6 +51649,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_paloma256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "panama-be",
         kind: Kind::Hash,
@@ -49617,6 +51673,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_panama_be::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "panama-cipher-be",
         kind: Kind::StreamCipher,
@@ -49640,6 +51697,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_panama_cipher_be::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "panama-cipher-le",
         kind: Kind::StreamCipher,
@@ -49663,6 +51721,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_panama_cipher_le::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "panama-le",
         kind: Kind::Hash,
@@ -49686,6 +51745,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_panama_le::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "parallel-phc",
         kind: Kind::PwHash,
@@ -49713,6 +51773,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_parallel_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "parallelhash128",
         kind: Kind::Hash,
@@ -49740,6 +51801,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_parallelhash128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "parallelhash256",
         kind: Kind::Hash,
@@ -49767,6 +51829,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_parallelhash256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pass769",
         kind: Kind::Sign,
@@ -49790,6 +51853,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_pass769::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pass863",
         kind: Kind::Sign,
@@ -49813,6 +51877,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_pass863::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pbkdf1-sha1",
         kind: Kind::Kdf,
@@ -49838,6 +51903,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_pbkdf1_sha1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pbkdf2",
         kind: Kind::PwHash,
@@ -49865,6 +51931,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_pbkdf2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pbkdf2-hmac-sha1",
         kind: Kind::PwHash,
@@ -49891,6 +51958,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_pbkdf2_hmac_sha1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pbkdf2-hmac-sha256",
         kind: Kind::PwHash,
@@ -49917,6 +51985,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_pbkdf2_hmac_sha256::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "pbkdf2-hmac-sha512",
         kind: Kind::PwHash,
@@ -49943,6 +52012,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_pbkdf2_hmac_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pc1-128",
         kind: Kind::BlockMode,
@@ -49966,6 +52036,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_pc1_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pc1-256",
         kind: Kind::BlockMode,
@@ -49989,6 +52060,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_pc1_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pcg32",
         kind: Kind::Prng,
@@ -50012,6 +52084,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_pcg32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pcg64",
         kind: Kind::Prng,
@@ -50035,6 +52108,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_pcg64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pcg64-dxsm",
         kind: Kind::Prng,
@@ -50058,6 +52132,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_pcg64_dxsm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pcg64-mcg",
         kind: Kind::Prng,
@@ -50081,6 +52156,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_pcg64_mcg::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pelican",
         kind: Kind::Mac,
@@ -50104,6 +52180,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_pelican::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "peregrine-1024",
         kind: Kind::Sign,
@@ -50127,6 +52204,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_peregrine_1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "peregrine-512",
         kind: Kind::Sign,
@@ -50150,6 +52228,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_peregrine_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-128-fast-3-r1",
         kind: Kind::Sign,
@@ -50173,6 +52252,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_128_fast_3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-128-fast-3-r2",
         kind: Kind::Sign,
@@ -50196,6 +52276,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_128_fast_3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-128-fast-5-r1",
         kind: Kind::Sign,
@@ -50219,6 +52300,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_128_fast_5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-128-fast-5-r2",
         kind: Kind::Sign,
@@ -50242,6 +52324,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_128_fast_5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-128-short-3-r1",
         kind: Kind::Sign,
@@ -50265,6 +52348,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_128_short_3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-128-short-5-r1",
         kind: Kind::Sign,
@@ -50288,6 +52372,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_128_short_5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-192-fast-3-r1",
         kind: Kind::Sign,
@@ -50311,6 +52396,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_192_fast_3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-192-fast-3-r2",
         kind: Kind::Sign,
@@ -50334,6 +52420,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_192_fast_3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-192-fast-5-r1",
         kind: Kind::Sign,
@@ -50357,6 +52444,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_192_fast_5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-192-fast-5-r2",
         kind: Kind::Sign,
@@ -50380,6 +52468,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_192_fast_5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-192-short-3-r1",
         kind: Kind::Sign,
@@ -50403,6 +52492,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_192_short_3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-192-short-5-r1",
         kind: Kind::Sign,
@@ -50426,6 +52516,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_192_short_5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-256-fast-3-r1",
         kind: Kind::Sign,
@@ -50449,6 +52540,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_256_fast_3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-256-fast-3-r2",
         kind: Kind::Sign,
@@ -50472,6 +52564,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_256_fast_3_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-256-fast-5-r1",
         kind: Kind::Sign,
@@ -50495,6 +52588,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_256_fast_5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-256-fast-5-r2",
         kind: Kind::Sign,
@@ -50518,6 +52612,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_256_fast_5_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-256-short-3-r1",
         kind: Kind::Sign,
@@ -50541,6 +52636,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_256_short_3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "perk-256-short-5-r1",
         kind: Kind::Sign,
@@ -50564,6 +52660,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_perk_256_short_5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pflash1",
         kind: Kind::Sign,
@@ -50587,6 +52684,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_pflash1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "phelix",
         kind: Kind::Aead,
@@ -50610,6 +52708,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_phelix::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photon-beetle",
         kind: Kind::Aead,
@@ -50635,6 +52734,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_photon_beetle::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photon-beetle-hash",
         kind: Kind::Hash,
@@ -50658,6 +52758,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_photon_beetle_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photon-hash-128",
         kind: Kind::Hash,
@@ -50681,6 +52782,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_photon_hash_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photon-hash-160",
         kind: Kind::Hash,
@@ -50704,6 +52806,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_photon_hash_160::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photon-hash-192",
         kind: Kind::Hash,
@@ -50727,6 +52830,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_photon_hash_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photon-hash-224",
         kind: Kind::Hash,
@@ -50750,6 +52854,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_photon_hash_224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photon-hash-256",
         kind: Kind::Hash,
@@ -50773,6 +52878,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_photon_hash_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photon-hash-80",
         kind: Kind::Hash,
@@ -50796,6 +52902,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_photon_hash_80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photonbeetleaead128rate128v1",
         kind: Kind::Aead,
@@ -50819,6 +52926,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_photonbeetleaead128rate128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photonbeetleaead128rate128v1-lwc3",
         kind: Kind::Aead,
@@ -50842,6 +52950,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_photonbeetleaead128rate128v1_lwc3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photonbeetleaead128rate32v1",
         kind: Kind::Aead,
@@ -50865,6 +52974,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_photonbeetleaead128rate32v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photonbeetleaead128rate32v1-lwc3",
         kind: Kind::Aead,
@@ -50888,6 +52998,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_photonbeetleaead128rate32v1_lwc3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "photonbeetlehash256rate32v1",
         kind: Kind::Hash,
@@ -50911,6 +53022,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_photonbeetlehash256rate32v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "phpass",
         kind: Kind::PwHash,
@@ -50936,6 +53048,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_phpass::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi16cipher096v1",
         kind: Kind::AeadNsec,
@@ -50959,6 +53072,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi16cipher096v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi16cipher096v2",
         kind: Kind::AeadNsec,
@@ -50982,6 +53096,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi16cipher096v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi16cipher128v1",
         kind: Kind::AeadNsec,
@@ -51005,6 +53120,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi16cipher128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi16cipher128v2",
         kind: Kind::AeadNsec,
@@ -51028,6 +53144,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi16cipher128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi32cipher128v1",
         kind: Kind::AeadNsec,
@@ -51051,6 +53168,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi32cipher128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi32cipher128v2",
         kind: Kind::AeadNsec,
@@ -51074,6 +53192,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi32cipher128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi32cipher256v1",
         kind: Kind::AeadNsec,
@@ -51097,6 +53216,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi32cipher256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi32cipher256v2",
         kind: Kind::AeadNsec,
@@ -51120,6 +53240,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi32cipher256v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi64cipher128v1",
         kind: Kind::AeadNsec,
@@ -51143,6 +53264,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi64cipher128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi64cipher128v2",
         kind: Kind::AeadNsec,
@@ -51166,6 +53288,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi64cipher128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi64cipher256v1",
         kind: Kind::AeadNsec,
@@ -51189,6 +53312,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi64cipher256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi64cipher256v2",
         kind: Kind::AeadNsec,
@@ -51212,6 +53336,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi64cipher256v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi64cipher256v2wideblock16kb",
         kind: Kind::AeadNsec,
@@ -51235,6 +53360,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi64cipher256v2wideblock16kb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi64cipher256v2wideblock2kb",
         kind: Kind::AeadNsec,
@@ -51258,6 +53384,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi64cipher256v2wideblock2kb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi64cipher256v2wideblock4kb",
         kind: Kind::AeadNsec,
@@ -51281,6 +53408,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi64cipher256v2wideblock4kb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi64cipher256v2wideblock512b",
         kind: Kind::AeadNsec,
@@ -51304,6 +53432,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi64cipher256v2wideblock512b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pi64cipher256v2wideblock8kb",
         kind: Kind::AeadNsec,
@@ -51327,6 +53456,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::AeadNsec(nextssl_algo_pi64cipher256v2wideblock8kb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnic2l1fs",
         kind: Kind::Sign,
@@ -51350,6 +53480,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnic2l1fs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnic2l3fs",
         kind: Kind::Sign,
@@ -51373,6 +53504,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnic2l3fs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnic2l5fs",
         kind: Kind::Sign,
@@ -51396,6 +53528,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnic2l5fs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnic3l1",
         kind: Kind::Sign,
@@ -51419,6 +53552,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnic3l1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnic3l1-r3",
         kind: Kind::Sign,
@@ -51442,6 +53576,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnic3l1_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnic3l3",
         kind: Kind::Sign,
@@ -51465,6 +53600,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnic3l3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnic3l3-r3",
         kind: Kind::Sign,
@@ -51488,6 +53624,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnic3l3_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnic3l5",
         kind: Kind::Sign,
@@ -51511,6 +53648,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnic3l5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnic3l5-r3",
         kind: Kind::Sign,
@@ -51534,6 +53672,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnic3l5_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl1fs",
         kind: Kind::Sign,
@@ -51557,6 +53696,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl1fs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl1fs-r3",
         kind: Kind::Sign,
@@ -51580,6 +53720,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl1fs_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl1full",
         kind: Kind::Sign,
@@ -51603,6 +53744,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl1full::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl1full-r3",
         kind: Kind::Sign,
@@ -51626,6 +53768,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl1full_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl1ur",
         kind: Kind::Sign,
@@ -51649,6 +53792,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl1ur::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl1ur-r3",
         kind: Kind::Sign,
@@ -51672,6 +53816,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl1ur_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl3fs",
         kind: Kind::Sign,
@@ -51695,6 +53840,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl3fs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl3fs-r3",
         kind: Kind::Sign,
@@ -51718,6 +53864,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl3fs_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl3full",
         kind: Kind::Sign,
@@ -51741,6 +53888,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl3full::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl3full-r3",
         kind: Kind::Sign,
@@ -51764,6 +53912,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl3full_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl3ur",
         kind: Kind::Sign,
@@ -51787,6 +53936,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl3ur::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl3ur-r3",
         kind: Kind::Sign,
@@ -51810,6 +53960,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl3ur_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl5fs",
         kind: Kind::Sign,
@@ -51833,6 +53984,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl5fs::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl5fs-r3",
         kind: Kind::Sign,
@@ -51856,6 +54008,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl5fs_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl5full",
         kind: Kind::Sign,
@@ -51879,6 +54032,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl5full::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl5full-r3",
         kind: Kind::Sign,
@@ -51902,6 +54056,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl5full_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl5ur",
         kind: Kind::Sign,
@@ -51925,6 +54080,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl5ur::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "picnicl5ur-r3",
         kind: Kind::Sign,
@@ -51948,6 +54104,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_picnicl5ur_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pkcs12-kdf",
         kind: Kind::PwHash,
@@ -51975,6 +54132,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_pkcs12_kdf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "polar-bear",
         kind: Kind::StreamCipher,
@@ -51998,6 +54156,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_polar_bear::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "poly1305",
         kind: Kind::Mac,
@@ -52021,6 +54180,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_poly1305::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pomaranch",
         kind: Kind::StreamCipher,
@@ -52044,6 +54204,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_pomaranch::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pomelo-phc",
         kind: Kind::PwHash,
@@ -52071,6 +54232,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_pomelo_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ppaev11",
         kind: Kind::Aead,
@@ -52094,6 +54256,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_ppaev11::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pqntrusign-gaussian-1024",
         kind: Kind::Sign,
@@ -52117,6 +54280,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_pqntrusign_gaussian_1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pqntrusign-uniform-1024",
         kind: Kind::Sign,
@@ -52140,6 +54304,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_pqntrusign_uniform_1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pqrsa15enc",
         kind: Kind::Pke,
@@ -52163,6 +54328,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_pqrsa15enc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pqrsa15kem",
         kind: Kind::Kem,
@@ -52186,6 +54352,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_pqrsa15kem::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pqrsa15sign",
         kind: Kind::Sign,
@@ -52209,6 +54376,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_pqrsa15sign::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pqrsa20enc",
         kind: Kind::Pke,
@@ -52232,6 +54400,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_pqrsa20enc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pqrsa20kem",
         kind: Kind::Kem,
@@ -52255,6 +54424,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_pqrsa20kem::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pqrsa25enc",
         kind: Kind::Pke,
@@ -52278,6 +54448,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_pqrsa25enc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pqrsa25kem",
         kind: Kind::Kem,
@@ -52301,6 +54472,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_pqrsa25kem::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "preon128a",
         kind: Kind::Sign,
@@ -52324,6 +54496,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_preon128a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "preon128b",
         kind: Kind::Sign,
@@ -52347,6 +54520,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_preon128b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "preon128c",
         kind: Kind::Sign,
@@ -52370,6 +54544,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_preon128c::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "preon192a",
         kind: Kind::Sign,
@@ -52393,6 +54568,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_preon192a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "preon192b",
         kind: Kind::Sign,
@@ -52416,6 +54592,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_preon192b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "preon192c",
         kind: Kind::Sign,
@@ -52439,6 +54616,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_preon192c::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "preon256a",
         kind: Kind::Sign,
@@ -52462,6 +54640,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_preon256a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "preon256b",
         kind: Kind::Sign,
@@ -52485,6 +54664,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_preon256b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "preon256c",
         kind: Kind::Sign,
@@ -52508,6 +54688,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_preon256c::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "present-128",
         kind: Kind::BlockCipher,
@@ -52531,6 +54712,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_present_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "present80n6silcv1",
         kind: Kind::Aead,
@@ -52554,6 +54736,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_present80n6silcv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "present80n6t4silcv2",
         kind: Kind::Aead,
@@ -52577,6 +54760,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_present80n6t4silcv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "present80n6t4silcv3",
         kind: Kind::Aead,
@@ -52600,6 +54784,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_present80n6t4silcv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prf-aes128-xcbc",
         kind: Kind::Mac,
@@ -52623,6 +54808,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_prf_aes128_xcbc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prh42s1024",
         kind: Kind::Hash,
@@ -52646,6 +54832,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_prh42s1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prh42s256",
         kind: Kind::Hash,
@@ -52669,6 +54856,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_prh42s256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prh42s512",
         kind: Kind::Hash,
@@ -52692,6 +54880,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_prh42s512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prh64s1024",
         kind: Kind::Hash,
@@ -52715,6 +54904,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_prh64s1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prh64s256",
         kind: Kind::Hash,
@@ -52738,6 +54928,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_prh64s256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prh64s512",
         kind: Kind::Hash,
@@ -52785,6 +54976,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_pride::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "primates",
         kind: Kind::Aead,
@@ -52808,6 +55000,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_primates::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "primatesv1ape120",
         kind: Kind::Aead,
@@ -52831,6 +55024,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_primatesv1ape120::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "primatesv1gibbon120",
         kind: Kind::Aead,
@@ -52854,6 +55048,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_primatesv1gibbon120::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "primatesv1gibbon80",
         kind: Kind::Aead,
@@ -52877,6 +55072,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_primatesv1gibbon80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "primatesv1hanuman120",
         kind: Kind::Aead,
@@ -52900,6 +55096,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_primatesv1hanuman120::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "primatesv1hanuman80",
         kind: Kind::Aead,
@@ -52923,6 +55120,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_primatesv1hanuman80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prince",
         kind: Kind::BlockCipher,
@@ -52946,6 +55144,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_prince::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prjfp127i",
         kind: Kind::Kex,
@@ -52969,6 +55168,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_prjfp127i::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prjfp128bk",
         kind: Kind::Kex,
@@ -52992,6 +55192,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_prjfp128bk::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "proest128apev1",
         kind: Kind::Aead,
@@ -53015,6 +55216,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_proest128apev1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "proest128copav1",
         kind: Kind::Aead,
@@ -53038,6 +55240,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_proest128copav1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "proest128otrv1",
         kind: Kind::Aead,
@@ -53061,6 +55264,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_proest128otrv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "proest256apev1",
         kind: Kind::Aead,
@@ -53084,6 +55288,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_proest256apev1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "proest256copav1",
         kind: Kind::Aead,
@@ -53107,6 +55312,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_proest256copav1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "proest256otrv1",
         kind: Kind::Aead,
@@ -53130,6 +55336,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_proest256otrv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prov1-r1",
         kind: Kind::Sign,
@@ -53153,6 +55360,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_prov1_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prov2-r1",
         kind: Kind::Sign,
@@ -53176,6 +55384,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_prov2_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "prov3-r1",
         kind: Kind::Sign,
@@ -53199,6 +55408,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_prov3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pufferfish",
         kind: Kind::PwHash,
@@ -53226,6 +55436,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_pufferfish::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pufferfish2",
         kind: Kind::PwHash,
@@ -53253,6 +55464,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_pufferfish2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pvkkdf",
         kind: Kind::Kdf,
@@ -53276,6 +55488,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_pvkkdf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "py",
         kind: Kind::StreamCipher,
@@ -53299,6 +55512,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_py::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "py6",
         kind: Kind::StreamCipher,
@@ -53322,6 +55536,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_py6::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pyjamask",
         kind: Kind::Aead,
@@ -53345,6 +55560,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_pyjamask::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pyjamask-96",
         kind: Kind::Aead,
@@ -53368,6 +55584,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_pyjamask_96::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pyjamask128aeadv1",
         kind: Kind::Aead,
@@ -53391,6 +55608,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_pyjamask128aeadv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pyjamask96aeadv1",
         kind: Kind::Aead,
@@ -53414,6 +55632,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_pyjamask96aeadv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pypy",
         kind: Kind::StreamCipher,
@@ -53437,6 +55656,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_pypy::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "pyrhash",
         kind: Kind::Mac,
@@ -53460,6 +55680,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_pyrhash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qameleon128128128tcgpv1",
         kind: Kind::Aead,
@@ -53483,6 +55704,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_qameleon128128128tcgpv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qameleon12812864gpv1",
         kind: Kind::Aead,
@@ -53506,6 +55728,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_qameleon12812864gpv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qameleon12812896gpv1",
         kind: Kind::Aead,
@@ -53529,6 +55752,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_qameleon12812896gpv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qameleon1286464mev1",
         kind: Kind::Aead,
@@ -53552,6 +55776,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_qameleon1286464mev1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qameleon6464nnmev1",
         kind: Kind::Aead,
@@ -53575,6 +55800,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_qameleon6464nnmev1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qameleon6464tcmev1",
         kind: Kind::Aead,
@@ -53598,6 +55824,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_qameleon6464tcmev1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qarma64",
         kind: Kind::BlockCipher,
@@ -53624,6 +55851,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_qarma64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qc-mdpc-mdpc",
         kind: Kind::Kem,
@@ -53647,6 +55875,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_qc_mdpc_mdpc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-1q127l10aes",
         kind: Kind::Sign,
@@ -53670,6 +55899,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_1q127l10aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-1q127l10shake",
         kind: Kind::Sign,
@@ -53693,6 +55923,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_1q127l10shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-1q127l3aes",
         kind: Kind::Sign,
@@ -53716,6 +55947,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_1q127l3aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-1q127l3shake",
         kind: Kind::Sign,
@@ -53739,6 +55971,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_1q127l3shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-1q31l10aes",
         kind: Kind::Sign,
@@ -53762,6 +55995,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_1q31l10aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-1q31l10shake",
         kind: Kind::Sign,
@@ -53785,6 +56019,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_1q31l10shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-1q31l3aes",
         kind: Kind::Sign,
@@ -53808,6 +56043,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_1q31l3aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-1q31l3shake",
         kind: Kind::Sign,
@@ -53831,6 +56067,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_1q31l3shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-1q7l10aes",
         kind: Kind::Sign,
@@ -53854,6 +56091,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_1q7l10aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-1q7l10shake",
         kind: Kind::Sign,
@@ -53877,6 +56115,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_1q7l10shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-3q127l10aes",
         kind: Kind::Sign,
@@ -53900,6 +56139,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_3q127l10aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-3q127l10shake",
         kind: Kind::Sign,
@@ -53923,6 +56163,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_3q127l10shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-3q127l3aes",
         kind: Kind::Sign,
@@ -53946,6 +56187,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_3q127l3aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-3q127l3shake",
         kind: Kind::Sign,
@@ -53969,6 +56211,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_3q127l3shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-3q31l10aes",
         kind: Kind::Sign,
@@ -53992,6 +56235,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_3q31l10aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-3q31l10shake",
         kind: Kind::Sign,
@@ -54015,6 +56259,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_3q31l10shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-3q31l3aes",
         kind: Kind::Sign,
@@ -54038,6 +56283,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_3q31l3aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-3q31l3shake",
         kind: Kind::Sign,
@@ -54061,6 +56307,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_3q31l3shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-3q7l10aes",
         kind: Kind::Sign,
@@ -54084,6 +56331,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_3q7l10aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-3q7l10shake",
         kind: Kind::Sign,
@@ -54107,6 +56355,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_3q7l10shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-5q127l10aes",
         kind: Kind::Sign,
@@ -54130,6 +56379,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_5q127l10aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-5q127l10shake",
         kind: Kind::Sign,
@@ -54153,6 +56403,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_5q127l10shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-5q127l3aes",
         kind: Kind::Sign,
@@ -54176,6 +56427,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_5q127l3aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-5q127l3shake",
         kind: Kind::Sign,
@@ -54199,6 +56451,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_5q127l3shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-5q31l10aes",
         kind: Kind::Sign,
@@ -54222,6 +56475,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_5q31l10aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-5q31l10shake",
         kind: Kind::Sign,
@@ -54245,6 +56499,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_5q31l10shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-5q31l3aes",
         kind: Kind::Sign,
@@ -54268,6 +56523,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_5q31l3aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-5q31l3shake",
         kind: Kind::Sign,
@@ -54291,6 +56547,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_5q31l3shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-5q7l10aes",
         kind: Kind::Sign,
@@ -54314,6 +56571,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_5q7l10aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-5q7l10shake",
         kind: Kind::Sign,
@@ -54337,6 +56595,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_5q7l10shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r1-qruov1q127l3v156m54aes",
         kind: Kind::Sign,
@@ -54360,6 +56619,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r1_qruov1q127l3v156m54aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r1-qruov1q31l10v600m70aes",
         kind: Kind::Sign,
@@ -54383,6 +56643,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r1_qruov1q31l10v600m70aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r1-qruov1q31l3v165m60aes",
         kind: Kind::Sign,
@@ -54406,6 +56667,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r1_qruov1q31l3v165m60aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r1-qruov1q7l10v740m100aes",
         kind: Kind::Sign,
@@ -54429,6 +56691,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r1_qruov1q7l10v740m100aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r1-qruov3q127l3v228m78aes",
         kind: Kind::Sign,
@@ -54452,6 +56715,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r1_qruov3q127l3v228m78aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r1-qruov3q31l10v890m100aes",
         kind: Kind::Sign,
@@ -54475,6 +56739,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r1_qruov3q31l10v890m100aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r1-qruov3q31l3v246m87aes",
         kind: Kind::Sign,
@@ -54498,6 +56763,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r1_qruov3q31l3v246m87aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r1-qruov3q7l10v1100m140aes",
         kind: Kind::Sign,
@@ -54521,6 +56787,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r1_qruov3q7l10v1100m140aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r1-qruov5q127l3v306m105aes",
         kind: Kind::Sign,
@@ -54544,6 +56811,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r1_qruov5q127l3v306m105aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r1-qruov5q31l10v1120m120aes",
         kind: Kind::Sign,
@@ -54567,6 +56835,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r1_qruov5q31l10v1120m120aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r1-qruov5q31l3v324m114aes",
         kind: Kind::Sign,
@@ -54590,6 +56859,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r1_qruov5q31l3v324m114aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r1-qruov5q7l10v1490m190aes",
         kind: Kind::Sign,
@@ -54613,6 +56883,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r1_qruov5q7l10v1490m190aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov1q127l3v156m54aes",
         kind: Kind::Sign,
@@ -54636,6 +56907,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov1q127l3v156m54aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov1q127l3v156m54shake",
         kind: Kind::Sign,
@@ -54659,6 +56931,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov1q127l3v156m54shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov1q31l10v600m70aes",
         kind: Kind::Sign,
@@ -54682,6 +56955,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov1q31l10v600m70aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov1q31l10v600m70shake",
         kind: Kind::Sign,
@@ -54705,6 +56979,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov1q31l10v600m70shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov1q31l3v165m60aes",
         kind: Kind::Sign,
@@ -54728,6 +57003,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov1q31l3v165m60aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov1q31l3v165m60shake",
         kind: Kind::Sign,
@@ -54751,6 +57027,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov1q31l3v165m60shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov1q7l10v740m100aes",
         kind: Kind::Sign,
@@ -54774,6 +57051,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov1q7l10v740m100aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov1q7l10v740m100shake",
         kind: Kind::Sign,
@@ -54797,6 +57075,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov1q7l10v740m100shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov3q127l3v228m78aes",
         kind: Kind::Sign,
@@ -54820,6 +57099,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov3q127l3v228m78aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov3q127l3v228m78shake",
         kind: Kind::Sign,
@@ -54843,6 +57123,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov3q127l3v228m78shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov3q31l10v890m100aes",
         kind: Kind::Sign,
@@ -54866,6 +57147,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov3q31l10v890m100aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov3q31l10v890m100shake",
         kind: Kind::Sign,
@@ -54889,6 +57171,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov3q31l10v890m100shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov3q31l3v246m87aes",
         kind: Kind::Sign,
@@ -54912,6 +57195,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov3q31l3v246m87aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov3q31l3v246m87shake",
         kind: Kind::Sign,
@@ -54935,6 +57219,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov3q31l3v246m87shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov3q7l10v1100m140aes",
         kind: Kind::Sign,
@@ -54958,6 +57243,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov3q7l10v1100m140aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov3q7l10v1100m140shake",
         kind: Kind::Sign,
@@ -54981,6 +57267,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov3q7l10v1100m140shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov5q127l3v306m105aes",
         kind: Kind::Sign,
@@ -55004,6 +57291,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov5q127l3v306m105aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov5q127l3v306m105shake",
         kind: Kind::Sign,
@@ -55027,6 +57315,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov5q127l3v306m105shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov5q31l10v1120m120aes",
         kind: Kind::Sign,
@@ -55050,6 +57339,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov5q31l10v1120m120aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov5q31l10v1120m120shake",
         kind: Kind::Sign,
@@ -55073,6 +57363,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov5q31l10v1120m120shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov5q31l3v324m114aes",
         kind: Kind::Sign,
@@ -55096,6 +57387,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov5q31l3v324m114aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov5q31l3v324m114shake",
         kind: Kind::Sign,
@@ -55119,6 +57411,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov5q31l3v324m114shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov5q7l10v1490m190aes",
         kind: Kind::Sign,
@@ -55142,6 +57435,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov5q7l10v1490m190aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qruov-r2-qruov5q7l10v1490m190shake",
         kind: Kind::Sign,
@@ -55165,6 +57459,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qruov_r2_qruov5q7l10v1490m190shake::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla-i-r2",
         kind: Kind::Sign,
@@ -55188,6 +57483,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla_i_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla-i-s-r2",
         kind: Kind::Sign,
@@ -55211,6 +57507,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla_i_s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla-iii-r2",
         kind: Kind::Sign,
@@ -55234,6 +57531,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla_iii_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla-iii-s-r2",
         kind: Kind::Sign,
@@ -55257,6 +57555,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla_iii_s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla-v-r2",
         kind: Kind::Sign,
@@ -55280,6 +57579,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla_v_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla-v-s-r2",
         kind: Kind::Sign,
@@ -55303,6 +57603,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla_v_s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla1",
         kind: Kind::Sign,
@@ -55326,6 +57627,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla128",
         kind: Kind::Sign,
@@ -55349,6 +57651,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla192",
         kind: Kind::Sign,
@@ -55372,6 +57675,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla1p",
         kind: Kind::Sign,
@@ -55395,6 +57699,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla1p::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla256",
         kind: Kind::Sign,
@@ -55418,6 +57723,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla3f",
         kind: Kind::Sign,
@@ -55441,6 +57747,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla3f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla3p",
         kind: Kind::Sign,
@@ -55464,6 +57771,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla3p::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "qtesla3s",
         kind: Kind::Sign,
@@ -55487,6 +57795,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_qtesla3s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "quartet128v1",
         kind: Kind::Aead,
@@ -55510,6 +57819,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_quartet128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r-emblem-r1",
         kind: Kind::Kem,
@@ -55533,6 +57843,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_r_emblem_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r-emblem1056",
         kind: Kind::Kem,
@@ -55556,6 +57867,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_r_emblem1056::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r-emblem928",
         kind: Kind::Kem,
@@ -55579,6 +57891,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_r_emblem928::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5n11pke0d",
         kind: Kind::Pke,
@@ -55602,6 +57915,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_r5n11pke0d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5n13kem0d",
         kind: Kind::Kem,
@@ -55625,6 +57939,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_r5n13kem0d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5n13pke0d",
         kind: Kind::Pke,
@@ -55648,6 +57963,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_r5n13pke0d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5n13pke0smallct",
         kind: Kind::Pke,
@@ -55671,6 +57987,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_r5n13pke0smallct::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5n15kem0d",
         kind: Kind::Kem,
@@ -55694,6 +58011,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_r5n15kem0d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5n15pke0d",
         kind: Kind::Pke,
@@ -55717,6 +58035,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_r5n15pke0d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5nd0kem2iot",
         kind: Kind::Kem,
@@ -55740,6 +58059,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_r5nd0kem2iot::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5nd1kem4longkey",
         kind: Kind::Kem,
@@ -55763,6 +58083,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_r5nd1kem4longkey::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5nd1kem5d",
         kind: Kind::Kem,
@@ -55786,6 +58107,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_r5nd1kem5d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5nd1pke5d",
         kind: Kind::Pke,
@@ -55809,6 +58131,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_r5nd1pke5d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5nd3kem5d",
         kind: Kind::Kem,
@@ -55832,6 +58155,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_r5nd3kem5d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5nd3pke0d",
         kind: Kind::Pke,
@@ -55855,6 +58179,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_r5nd3pke0d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5nd3pke5d",
         kind: Kind::Pke,
@@ -55878,6 +58203,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_r5nd3pke5d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5nd5kem5d",
         kind: Kind::Kem,
@@ -55901,6 +58227,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_r5nd5kem5d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5nd5pke0d",
         kind: Kind::Pke,
@@ -55924,6 +58251,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_r5nd5pke0d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "r5nd5pke5d",
         kind: Kind::Pke,
@@ -55947,6 +58275,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_r5nd5pke5d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rabbit",
         kind: Kind::StreamCipher,
@@ -55970,6 +58299,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_rabbit::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon",
         kind: Kind::Sign,
@@ -55993,6 +58323,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-128-16-r1",
         kind: Kind::Sign,
@@ -56016,6 +58347,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_128_16_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-128-2-r1",
         kind: Kind::Sign,
@@ -56039,6 +58371,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_128_2_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-128-32-r1",
         kind: Kind::Sign,
@@ -56062,6 +58395,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_128_32_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-128-4-r1",
         kind: Kind::Sign,
@@ -56085,6 +58419,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_128_4_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-128-8-r1",
         kind: Kind::Sign,
@@ -56108,6 +58443,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_128_8_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-192-1-r1",
         kind: Kind::Sign,
@@ -56131,6 +58467,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_192_1_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-192-16-r1",
         kind: Kind::Sign,
@@ -56154,6 +58491,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_192_16_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-192-2-r1",
         kind: Kind::Sign,
@@ -56177,6 +58515,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_192_2_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-192-32-r1",
         kind: Kind::Sign,
@@ -56200,6 +58539,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_192_32_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-192-4-r1",
         kind: Kind::Sign,
@@ -56223,6 +58563,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_192_4_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-192-8-r1",
         kind: Kind::Sign,
@@ -56246,6 +58587,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_192_8_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-256-1-r1",
         kind: Kind::Sign,
@@ -56269,6 +58611,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_256_1_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-256-16-r1",
         kind: Kind::Sign,
@@ -56292,6 +58635,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_256_16_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-256-2-r1",
         kind: Kind::Sign,
@@ -56315,6 +58659,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_256_2_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-256-32-r1",
         kind: Kind::Sign,
@@ -56338,6 +58683,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_256_32_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-256-4-r1",
         kind: Kind::Sign,
@@ -56361,6 +58707,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_256_4_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raccoon-256-8-r1",
         kind: Kind::Sign,
@@ -56384,6 +58731,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_raccoon_256_8_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "racoss-r1",
         kind: Kind::Sign,
@@ -56407,6 +58755,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_racoss_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "radiogatun32",
         kind: Kind::Xof,
@@ -56430,6 +58779,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_radiogatun32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow1a",
         kind: Kind::Sign,
@@ -56453,6 +58803,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow1a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow1aclassic363232",
         kind: Kind::Sign,
@@ -56476,6 +58827,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow1aclassic363232::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow1acompres363232",
         kind: Kind::Sign,
@@ -56499,6 +58851,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow1acompres363232::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow1acyclicc363232",
         kind: Kind::Sign,
@@ -56522,6 +58875,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow1acyclicc363232::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow1b",
         kind: Kind::Sign,
@@ -56545,6 +58899,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow1b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow1c",
         kind: Kind::Sign,
@@ -56568,6 +58923,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow1c::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow3b",
         kind: Kind::Sign,
@@ -56591,6 +58947,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow3b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow3c",
         kind: Kind::Sign,
@@ -56614,6 +58971,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow3c::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow3cclassic683248",
         kind: Kind::Sign,
@@ -56637,6 +58995,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow3cclassic683248::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow3ccompres683248",
         kind: Kind::Sign,
@@ -56660,6 +59019,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow3ccompres683248::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow3ccyclicc683248",
         kind: Kind::Sign,
@@ -56683,6 +59043,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow3ccyclicc683248::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow4a",
         kind: Kind::Sign,
@@ -56706,6 +59067,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow4a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow5640",
         kind: Kind::Sign,
@@ -56729,6 +59091,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow5640::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow5c",
         kind: Kind::Sign,
@@ -56752,6 +59115,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow5c::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow5cclassic963664",
         kind: Kind::Sign,
@@ -56775,6 +59139,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow5cclassic963664::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow5ccompres963664",
         kind: Kind::Sign,
@@ -56798,6 +59163,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow5ccompres963664::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow5ccyclicc963664",
         kind: Kind::Sign,
@@ -56821,6 +59187,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow5ccyclicc963664::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow6440",
         kind: Kind::Sign,
@@ -56844,6 +59211,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow6440::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow6a",
         kind: Kind::Sign,
@@ -56867,6 +59235,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow6a::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbow6b",
         kind: Kind::Sign,
@@ -56890,6 +59259,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbow6b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbowbinary16242020",
         kind: Kind::Sign,
@@ -56913,6 +59283,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbowbinary16242020::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rainbowbinary256181212",
         kind: Kind::Sign,
@@ -56936,6 +59307,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rainbowbinary256181212::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ramstakers216091",
         kind: Kind::Kem,
@@ -56959,6 +59331,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ramstakers216091::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ramstakers756839",
         kind: Kind::Kem,
@@ -56982,6 +59355,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_ramstakers756839::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rapidhash",
         kind: Kind::Checksum,
@@ -57005,6 +59379,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_rapidhash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "raviyoyla",
         kind: Kind::Aead,
@@ -57028,6 +59403,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_raviyoyla::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rc2",
         kind: Kind::BlockCipher,
@@ -57053,6 +59429,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_rc2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rc4",
         kind: Kind::StreamCipher,
@@ -57076,6 +59453,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_rc4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rc5",
         kind: Kind::BlockCipher,
@@ -57099,6 +59477,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_rc5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rc6",
         kind: Kind::BlockCipher,
@@ -57122,6 +59501,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_rc6::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "red-pike",
         kind: Kind::BlockCipher,
@@ -57169,6 +59549,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_redgemss128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "redgemss128v2",
         kind: Kind::Sign,
@@ -57216,6 +59597,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_redgemss192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "redgemss192v2",
         kind: Kind::Sign,
@@ -57263,6 +59645,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_redgemss256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "redgemss256v2",
         kind: Kind::Sign,
@@ -57286,6 +59669,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_redgemss256v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "remusm1v1",
         kind: Kind::Aead,
@@ -57309,6 +59693,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_remusm1v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "remusm2v1",
         kind: Kind::Aead,
@@ -57332,6 +59717,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_remusm2v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "remusn1v1",
         kind: Kind::Aead,
@@ -57355,6 +59741,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_remusn1v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "remusn2v1",
         kind: Kind::Aead,
@@ -57378,6 +59765,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_remusn2v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "remusn3v1",
         kind: Kind::Aead,
@@ -57401,6 +59789,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_remusn3v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rfsb509",
         kind: Kind::Hash,
@@ -57424,6 +59813,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_rfsb509::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rig-phc",
         kind: Kind::PwHash,
@@ -57451,6 +59841,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_rig_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rig-v1-0-phc",
         kind: Kind::PwHash,
@@ -57526,6 +59917,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_rijndael_256_block::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ripemd128",
         kind: Kind::Hash,
@@ -57549,6 +59941,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_ripemd128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ripemd160",
         kind: Kind::Hash,
@@ -57572,6 +59965,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_ripemd160::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ripemd256",
         kind: Kind::Hash,
@@ -57595,6 +59989,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_ripemd256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ripemd320",
         kind: Kind::Hash,
@@ -57618,6 +60013,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_ripemd320::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "riverkeyakv1",
         kind: Kind::Aead,
@@ -57641,6 +60037,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_riverkeyakv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rlce-kem-128a-r1",
         kind: Kind::Kem,
@@ -57664,6 +60061,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rlce_kem_128a_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rlce-kem-128b-r1",
         kind: Kind::Kem,
@@ -57687,6 +60085,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rlce_kem_128b_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rlce-kem-192a-r1",
         kind: Kind::Kem,
@@ -57710,6 +60109,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rlce_kem_192a_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rlce-kem-192b-r1",
         kind: Kind::Kem,
@@ -57733,6 +60133,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rlce_kem_192b_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rlce-kem-256a-r1",
         kind: Kind::Kem,
@@ -57756,6 +60157,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rlce_kem_256a_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rlce-kem-256b-r1",
         kind: Kind::Kem,
@@ -57779,6 +60181,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rlce_kem_256b_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rollo-i-128",
         kind: Kind::Kem,
@@ -57802,6 +60205,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rollo_i_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rollo-i-192",
         kind: Kind::Kem,
@@ -57825,6 +60229,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rollo_i_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rollo-i-256",
         kind: Kind::Kem,
@@ -57848,6 +60253,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rollo_i_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rollo-ii-128",
         kind: Kind::Kem,
@@ -57871,6 +60277,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rollo_ii_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rollo-ii-192",
         kind: Kind::Kem,
@@ -57894,6 +60301,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rollo_ii_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rollo-ii-256",
         kind: Kind::Kem,
@@ -57989,6 +60397,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rollo_iii_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulus",
         kind: Kind::Aead,
@@ -58012,6 +60421,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulus-hash",
         kind: Kind::Hash,
@@ -58035,6 +60445,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_romulus_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulus-m1",
         kind: Kind::Aead,
@@ -58058,6 +60469,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulus_m1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulus-m2",
         kind: Kind::Aead,
@@ -58081,6 +60493,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulus_m2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulus-m3",
         kind: Kind::Aead,
@@ -58104,6 +60517,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulus_m3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulus-n2",
         kind: Kind::Aead,
@@ -58127,6 +60541,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulus_n2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulus-n3",
         kind: Kind::Aead,
@@ -58150,6 +60565,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulus_n3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulush",
         kind: Kind::Hash,
@@ -58173,6 +60589,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_romulush::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusm",
         kind: Kind::Aead,
@@ -58196,6 +60613,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusm1plusv13",
         kind: Kind::Aead,
@@ -58219,6 +60637,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusm1plusv13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusm1v12",
         kind: Kind::Aead,
@@ -58242,6 +60661,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusm1v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusm2v1",
         kind: Kind::Aead,
@@ -58265,6 +60685,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusm2v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusm2v12",
         kind: Kind::Aead,
@@ -58288,6 +60709,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusm2v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusm3v1",
         kind: Kind::Aead,
@@ -58311,6 +60733,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusm3v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusm3v12",
         kind: Kind::Aead,
@@ -58334,6 +60757,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusm3v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusn",
         kind: Kind::Aead,
@@ -58357,6 +60781,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusn::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusn1plusv13",
         kind: Kind::Aead,
@@ -58380,6 +60805,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusn1plusv13::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusn1v12",
         kind: Kind::Aead,
@@ -58403,6 +60829,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusn1v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusn2v1",
         kind: Kind::Aead,
@@ -58426,6 +60853,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusn2v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusn2v12",
         kind: Kind::Aead,
@@ -58449,6 +60877,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusn2v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusn3v1",
         kind: Kind::Aead,
@@ -58472,6 +60901,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusn3v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulusn3v12",
         kind: Kind::Aead,
@@ -58495,6 +60925,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulusn3v12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "romulust",
         kind: Kind::Aead,
@@ -58518,6 +60949,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_romulust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ronald1024",
         kind: Kind::Sign,
@@ -58541,6 +60973,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ronald1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ronald1536",
         kind: Kind::Sign,
@@ -58564,6 +60997,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ronald1536::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ronald2048",
         kind: Kind::Sign,
@@ -58587,6 +61021,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ronald2048::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ronald3072",
         kind: Kind::Sign,
@@ -58610,6 +61045,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ronald3072::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ronald4096",
         kind: Kind::Sign,
@@ -58633,6 +61069,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ronald4096::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ronald512",
         kind: Kind::Sign,
@@ -58656,6 +61093,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ronald512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ronald768",
         kind: Kind::Sign,
@@ -58679,6 +61117,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ronald768::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "round3jh256",
         kind: Kind::Hash,
@@ -58702,6 +61141,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_round3jh256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "round3jh512",
         kind: Kind::Hash,
@@ -58725,6 +61165,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_round3jh512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "round5-r5n1-1kem-0d",
         kind: Kind::Kem,
@@ -58748,6 +61189,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_round5_r5n1_1kem_0d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "round5-r5nd-1kem-0d",
         kind: Kind::Kem,
@@ -58771,6 +61213,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_round5_r5nd_1kem_0d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "round5-r5nd-1pke-0d",
         kind: Kind::Pke,
@@ -58794,6 +61237,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_round5_r5nd_1pke_0d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "round5-r5nd-3kem-0d",
         kind: Kind::Kem,
@@ -58817,6 +61261,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_round5_r5nd_3kem_0d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "round5-r5nd-5kem-0d",
         kind: Kind::Kem,
@@ -58840,6 +61285,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_round5_r5nd_5kem_0d::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rqc-128",
         kind: Kind::Kem,
@@ -58887,6 +61333,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rqc_128_r2_2019::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rqc-192",
         kind: Kind::Kem,
@@ -58934,6 +61381,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_rqc_192_r2_2019::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rqc-256",
         kind: Kind::Kem,
@@ -59269,6 +61717,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rsassa_pkcs1v15_4096_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rw-2048-sha256",
         kind: Kind::Sign,
@@ -59292,6 +61741,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rw_2048_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "rwb0fuz1024",
         kind: Kind::Sign,
@@ -59315,6 +61765,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_rwb0fuz1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ryde1f-r1",
         kind: Kind::Sign,
@@ -59338,6 +61789,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ryde1f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ryde1f-r2",
         kind: Kind::Sign,
@@ -59361,6 +61813,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ryde1f_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ryde1s-r1",
         kind: Kind::Sign,
@@ -59384,6 +61837,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ryde1s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ryde1s-r2",
         kind: Kind::Sign,
@@ -59407,6 +61861,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ryde1s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ryde3f-r1",
         kind: Kind::Sign,
@@ -59430,6 +61885,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ryde3f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ryde3f-r2",
         kind: Kind::Sign,
@@ -59453,6 +61909,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ryde3f_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ryde3s-r1",
         kind: Kind::Sign,
@@ -59476,6 +61933,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ryde3s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ryde3s-r2",
         kind: Kind::Sign,
@@ -59499,6 +61957,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ryde3s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ryde5f-r1",
         kind: Kind::Sign,
@@ -59522,6 +61981,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ryde5f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ryde5f-r2",
         kind: Kind::Sign,
@@ -59545,6 +62005,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ryde5f_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ryde5s-r1",
         kind: Kind::Sign,
@@ -59568,6 +62029,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ryde5s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ryde5s-r2",
         kind: Kind::Sign,
@@ -59591,6 +62053,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_ryde5s_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saber-r1",
         kind: Kind::Kem,
@@ -59614,6 +62077,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_saber_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saber-r3",
         kind: Kind::Kem,
@@ -59637,6 +62101,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_saber_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saber2",
         kind: Kind::Kem,
@@ -59660,6 +62125,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_saber2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sablier",
         kind: Kind::Aead,
@@ -59683,6 +62149,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sablier::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saeaes",
         kind: Kind::Aead,
@@ -59706,6 +62173,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saeaes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saeaes128a120t128v1",
         kind: Kind::Aead,
@@ -59729,6 +62197,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saeaes128a120t128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saeaes128a120t64v1",
         kind: Kind::Aead,
@@ -59752,6 +62221,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saeaes128a120t64v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saeaes128a64t128v1",
         kind: Kind::Aead,
@@ -59775,6 +62245,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saeaes128a64t128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saeaes128a64t64v1",
         kind: Kind::Aead,
@@ -59798,6 +62269,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saeaes128a64t64v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saeaes192a120t128v1",
         kind: Kind::Aead,
@@ -59821,6 +62293,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saeaes192a120t128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saeaes192a64t128v1",
         kind: Kind::Aead,
@@ -59844,6 +62317,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saeaes192a64t128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saeaes192a64t64v1",
         kind: Kind::Aead,
@@ -59867,6 +62341,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saeaes192a64t64v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saeaes256a120t128v1",
         kind: Kind::Aead,
@@ -59890,6 +62365,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saeaes256a120t128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saeaes256a64t128v1",
         kind: Kind::Aead,
@@ -59913,6 +62389,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saeaes256a64t128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saeaes256a64t64v1",
         kind: Kind::Aead,
@@ -59936,6 +62413,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saeaes256a64t64v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saefforkskinnyb128t192n56v1",
         kind: Kind::Aead,
@@ -59959,6 +62437,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saefforkskinnyb128t192n56v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saefforkskinnyb128t256n120v1",
         kind: Kind::Aead,
@@ -59982,6 +62461,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saefforkskinnyb128t256n120v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "safer-k128",
         kind: Kind::BlockCipher,
@@ -60005,6 +62485,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_safer_k128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "safer-k64",
         kind: Kind::BlockCipher,
@@ -60028,6 +62509,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_safer_k64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "safer-plus",
         kind: Kind::BlockCipher,
@@ -60051,6 +62533,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_safer_plus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "safer-sk128",
         kind: Kind::BlockCipher,
@@ -60074,6 +62557,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_safer_sk128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "safer-sk64",
         kind: Kind::BlockCipher,
@@ -60121,6 +62605,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_sakke::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "salsa20",
         kind: Kind::StreamCipher,
@@ -60144,6 +62629,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_salsa20::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "salsa20-12",
         kind: Kind::StreamCipher,
@@ -60167,6 +62653,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_salsa20_12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "salsa20-8",
         kind: Kind::StreamCipher,
@@ -60190,6 +62677,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_salsa20_8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sandstorm-224-sha3r1",
         kind: Kind::Hash,
@@ -60213,6 +62701,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sandstorm_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sandstorm-256-sha3r1",
         kind: Kind::Hash,
@@ -60236,6 +62725,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sandstorm_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sandstorm-384-sha3r1",
         kind: Kind::Hash,
@@ -60259,6 +62749,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sandstorm_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sandstorm-512-sha3r1",
         kind: Kind::Hash,
@@ -60282,6 +62773,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sandstorm_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sarmal-224-sha3r1",
         kind: Kind::Hash,
@@ -60305,6 +62797,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sarmal_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sarmal-256-sha3r1",
         kind: Kind::Hash,
@@ -60328,6 +62821,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sarmal_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sarmal-384-sha3r1",
         kind: Kind::Hash,
@@ -60351,6 +62845,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sarmal_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sarmal-512-sha3r1",
         kind: Kind::Hash,
@@ -60374,6 +62869,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sarmal_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sarmal256",
         kind: Kind::Hash,
@@ -60397,6 +62893,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sarmal256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sarmal512",
         kind: Kind::Hash,
@@ -60420,6 +62917,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sarmal512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saturnin",
         kind: Kind::Aead,
@@ -60443,6 +62941,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saturnin::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saturnin-hash",
         kind: Kind::Hash,
@@ -60466,6 +62965,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_saturnin_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saturninctrcascadev2",
         kind: Kind::Aead,
@@ -60489,6 +62989,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_saturninctrcascadev2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "saturninhashv2",
         kind: Kind::Hash,
@@ -60512,6 +63013,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_saturninhashv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "scalarmult-ed25519",
         kind: Kind::Kex,
@@ -60535,6 +63037,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_scalarmult_ed25519::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schnorr-bip340",
         kind: Kind::Sign,
@@ -60558,6 +63061,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_schnorr_bip340::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schvrch-phc",
         kind: Kind::PwHash,
@@ -60585,6 +63089,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_schvrch_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schwaemm-128-128",
         kind: Kind::Aead,
@@ -60608,6 +63113,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_schwaemm_128_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schwaemm-192-192",
         kind: Kind::Aead,
@@ -60631,6 +63137,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_schwaemm_192_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schwaemm-256-256",
         kind: Kind::Aead,
@@ -60654,6 +63161,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_schwaemm_256_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schwaemm128128v1",
         kind: Kind::Aead,
@@ -60677,6 +63185,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_schwaemm128128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schwaemm128128v2",
         kind: Kind::Aead,
@@ -60700,6 +63209,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_schwaemm128128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schwaemm192192v1",
         kind: Kind::Aead,
@@ -60723,6 +63233,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_schwaemm192192v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schwaemm192192v2",
         kind: Kind::Aead,
@@ -60746,6 +63257,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_schwaemm192192v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schwaemm256128v1",
         kind: Kind::Aead,
@@ -60769,6 +63281,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_schwaemm256128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schwaemm256128v2",
         kind: Kind::Aead,
@@ -60792,6 +63305,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_schwaemm256128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schwaemm256256v1",
         kind: Kind::Aead,
@@ -60815,6 +63329,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_schwaemm256256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "schwaemm256256v2",
         kind: Kind::Aead,
@@ -60838,6 +63353,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_schwaemm256256v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sclaus1024",
         kind: Kind::Kex,
@@ -60861,6 +63377,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_sclaus1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sclaus2048",
         kind: Kind::Kex,
@@ -60884,6 +63401,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_sclaus2048::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "scream",
         kind: Kind::Aead,
@@ -60907,6 +63425,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_scream::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "scream10v2",
         kind: Kind::Aead,
@@ -60930,6 +63449,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_scream10v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "scream10v3",
         kind: Kind::Aead,
@@ -60953,6 +63473,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_scream10v3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "scream12",
         kind: Kind::Aead,
@@ -60976,6 +63497,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_scream12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "scream12v1",
         kind: Kind::Aead,
@@ -60999,6 +63521,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_scream12v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "scream12v2",
         kind: Kind::Aead,
@@ -61022,6 +63545,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_scream12v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "scream12v3",
         kind: Kind::Aead,
@@ -61045,6 +63569,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_scream12v3::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "scrypt",
         kind: Kind::PwHash,
@@ -61073,6 +63598,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_scrypt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-l1-gf2-fast",
         kind: Kind::Sign,
@@ -61096,6 +63622,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_l1_gf2_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-l1-gf2-fast-cipherpow",
         kind: Kind::Sign,
@@ -61119,6 +63646,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_l1_gf2_fast_cipherpow::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-l1-gf2-short",
         kind: Kind::Sign,
@@ -61142,6 +63670,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_l1_gf2_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-l1-gf2-short-cipherpow",
         kind: Kind::Sign,
@@ -61165,6 +63694,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_l1_gf2_short_cipherpow::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-l3-gf2-fast",
         kind: Kind::Sign,
@@ -61188,6 +63718,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_l3_gf2_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-l3-gf2-fast-cipherpow",
         kind: Kind::Sign,
@@ -61211,6 +63742,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_l3_gf2_fast_cipherpow::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-l3-gf2-short",
         kind: Kind::Sign,
@@ -61234,6 +63766,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_l3_gf2_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-l3-gf2-short-cipherpow",
         kind: Kind::Sign,
@@ -61257,6 +63790,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_l3_gf2_short_cipherpow::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-l5-gf2-fast",
         kind: Kind::Sign,
@@ -61280,6 +63814,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_l5_gf2_fast::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-l5-gf2-fast-cipherpow",
         kind: Kind::Sign,
@@ -61303,6 +63838,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_l5_gf2_fast_cipherpow::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-l5-gf2-short",
         kind: Kind::Sign,
@@ -61326,6 +63862,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_l5_gf2_short::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-l5-gf2-short-cipherpow",
         kind: Kind::Sign,
@@ -61349,6 +63886,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_l5_gf2_short_cipherpow::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-r1-hypercube-cat1-gf256",
         kind: Kind::Sign,
@@ -61372,6 +63910,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_r1_hypercube_cat1_gf256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-r1-hypercube-cat1-p251",
         kind: Kind::Sign,
@@ -61395,6 +63934,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_r1_hypercube_cat1_p251::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-r1-hypercube-cat3-gf256",
         kind: Kind::Sign,
@@ -61418,6 +63958,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_r1_hypercube_cat3_gf256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-r1-hypercube-cat3-p251",
         kind: Kind::Sign,
@@ -61441,6 +63982,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_r1_hypercube_cat3_p251::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-r1-hypercube-cat5-gf256",
         kind: Kind::Sign,
@@ -61464,6 +64006,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_r1_hypercube_cat5_gf256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-r1-hypercube-cat5-p251",
         kind: Kind::Sign,
@@ -61487,6 +64030,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_r1_hypercube_cat5_p251::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-r1-threshold-cat1-gf256",
         kind: Kind::Sign,
@@ -61510,6 +64054,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_r1_threshold_cat1_gf256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-r1-threshold-cat1-p251",
         kind: Kind::Sign,
@@ -61533,6 +64078,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_r1_threshold_cat1_p251::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-r1-threshold-cat3-gf256",
         kind: Kind::Sign,
@@ -61556,6 +64102,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_r1_threshold_cat3_gf256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-r1-threshold-cat3-p251",
         kind: Kind::Sign,
@@ -61579,6 +64126,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_r1_threshold_cat3_p251::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-r1-threshold-cat5-gf256",
         kind: Kind::Sign,
@@ -61602,6 +64150,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_r1_threshold_cat5_gf256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sdith-r1-threshold-cat5-p251",
         kind: Kind::Sign,
@@ -61625,6 +64174,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sdith_r1_threshold_cat5_p251::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "seakeyakv1",
         kind: Kind::Aead,
@@ -61648,6 +64198,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_seakeyakv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "seakeyakv2",
         kind: Kind::Aead,
@@ -61671,6 +64222,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_seakeyakv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "seal",
         kind: Kind::StreamCipher,
@@ -61694,6 +64246,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_seal::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "seal-2-0",
         kind: Kind::StreamCipher,
@@ -61717,6 +64270,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_seal_2_0::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sealedbox",
         kind: Kind::Pke,
@@ -61740,6 +64294,31 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_sealedbox::new),
     },
+    #[cfg(feature = "full")]
+    AlgoInfo {
+        id: "secp384r1-mlkem1024",
+        kind: Kind::Kem,
+        category: "kem",
+        family: "hybrid-kem",
+        aliases: &["SecP384r1MLKEM1024"],
+        tier: Tier::Research,
+        status: Status::Active,
+        standards: &["draft-ietf-tls-ecdhe-mlkem"],
+        license: "Apache-2.0",
+        copyleft: false,
+        c_backed: false,
+        fips: false,
+        cose_alg: None,
+        oid: "",
+        sizes: Sizes { pk: Some(Len::fixed(1665)), sk: Some(Len::fixed(3216)), ct: Some(Len::fixed(1665)), ss: Some(Len::fixed(80)), seed: Some(Len::fixed(112)), coins: Some(Len::fixed(80)), ..Sizes::NONE },
+        params: &[],
+        test_params: &[],
+        dir: "kem/hybrid-kem/secp384r1-mlkem1024",
+        kat: &["kat/openssl.json"],
+        smoke_skip: None,
+        ctor: Ctor::Kem(nextssl_algo_secp384r1_mlkem1024::new),
+    },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "secretstream-xchacha20poly1305",
         kind: Kind::Aead,
@@ -61763,6 +64342,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_secretstream_xchacha20poly1305::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "seed",
         kind: Kind::BlockCipher,
@@ -61786,6 +64366,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_seed::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "serpent-128",
         kind: Kind::BlockCipher,
@@ -61809,6 +64390,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_serpent_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "serpent-192",
         kind: Kind::BlockCipher,
@@ -61832,6 +64414,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_serpent_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "serpent-256",
         kind: Kind::BlockCipher,
@@ -61855,6 +64438,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_serpent_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sestatetweaes128v1",
         kind: Kind::Aead,
@@ -61878,6 +64462,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sestatetweaes128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sfc32",
         kind: Kind::Prng,
@@ -61901,6 +64486,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_sfc32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sfc64",
         kind: Kind::Prng,
@@ -61924,6 +64510,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_sfc64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sfinks",
         kind: Kind::StreamCipher,
@@ -61947,6 +64534,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_sfinks::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sflashv2",
         kind: Kind::Sign,
@@ -61970,6 +64558,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sflashv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sgail-224-sha3r1",
         kind: Kind::Hash,
@@ -61993,6 +64582,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sgail_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sgail-256-sha3r1",
         kind: Kind::Hash,
@@ -62016,6 +64606,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sgail_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sgail-384-sha3r1",
         kind: Kind::Hash,
@@ -62039,6 +64630,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sgail_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sgail-512-sha3r1",
         kind: Kind::Hash,
@@ -62062,6 +64654,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sgail_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha-1dc",
         kind: Kind::Hash,
@@ -62085,6 +64678,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha_1dc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha0",
         kind: Kind::Hash,
@@ -62108,6 +64702,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha0::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha1",
         kind: Kind::Hash,
@@ -62131,6 +64726,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha1crypt",
         kind: Kind::PwHash,
@@ -62156,6 +64752,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_sha1crypt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha224",
         kind: Kind::Hash,
@@ -62179,6 +64776,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha256",
         kind: Kind::Hash,
@@ -62202,6 +64800,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha256crypt",
         kind: Kind::PwHash,
@@ -62227,6 +64826,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_sha256crypt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha3-224",
         kind: Kind::Hash,
@@ -62250,6 +64850,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha3_224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha3-256",
         kind: Kind::Hash,
@@ -62273,6 +64874,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha3_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha3-256-ossl",
         kind: Kind::Hash,
@@ -62296,6 +64898,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha3_256_ossl::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "sha3-384",
         kind: Kind::Hash,
@@ -62319,6 +64922,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha3_384::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "sha3-384-ossl",
         kind: Kind::Hash,
@@ -62342,6 +64946,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha3_384_ossl::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "sha3-512",
         kind: Kind::Hash,
@@ -62365,6 +64970,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha3_512::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "sha3-512-ossl",
         kind: Kind::Hash,
@@ -62388,6 +64994,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha3_512_ossl::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "sha384",
         kind: Kind::Hash,
@@ -62411,6 +65018,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha384::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "sha384-ossl",
         kind: Kind::Hash,
@@ -62434,6 +65042,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha384_ossl::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "sha512",
         kind: Kind::Hash,
@@ -62457,6 +65066,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha512-224",
         kind: Kind::Hash,
@@ -62480,6 +65090,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha512_224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha512-256",
         kind: Kind::Hash,
@@ -62503,6 +65114,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha512_256::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "sha512-ossl",
         kind: Kind::Hash,
@@ -62526,6 +65138,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sha512_ossl::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sha512crypt",
         kind: Kind::PwHash,
@@ -62551,6 +65164,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_sha512crypt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shabal",
         kind: Kind::Hash,
@@ -62576,6 +65190,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shabal::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shabal-224-sha3r1",
         kind: Kind::Hash,
@@ -62599,6 +65214,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shabal_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shabal-256-sha3r1",
         kind: Kind::Hash,
@@ -62622,6 +65238,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shabal_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shabal-384-sha3r1",
         kind: Kind::Hash,
@@ -62645,6 +65262,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shabal_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shabal-512-sha3r1",
         kind: Kind::Hash,
@@ -62668,6 +65286,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shabal_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shabal256",
         kind: Kind::Hash,
@@ -62691,6 +65310,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shabal256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shabal512",
         kind: Kind::Hash,
@@ -62714,6 +65334,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shabal512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shacal2",
         kind: Kind::BlockCipher,
@@ -62737,6 +65358,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_shacal2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shake128",
         kind: Kind::Xof,
@@ -62760,6 +65382,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_shake128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shake128-ossl",
         kind: Kind::Xof,
@@ -62783,6 +65406,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_shake128_ossl::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "shake256",
         kind: Kind::Xof,
@@ -62806,6 +65430,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_shake256::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "shake256-ossl",
         kind: Kind::Xof,
@@ -62829,6 +65454,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_shake256_ossl::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shamashashv1",
         kind: Kind::Hash,
@@ -62852,6 +65478,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shamashashv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shamashv1",
         kind: Kind::Aead,
@@ -62875,6 +65502,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shamashv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shamata-224-sha3r1",
         kind: Kind::Hash,
@@ -62898,6 +65526,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shamata_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shamata-256-sha3r1",
         kind: Kind::Hash,
@@ -62921,6 +65550,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shamata_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shamata-384-sha3r1",
         kind: Kind::Hash,
@@ -62944,6 +65574,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shamata_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shamata-512-sha3r1",
         kind: Kind::Hash,
@@ -62967,6 +65598,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shamata_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shamir",
         kind: Kind::Threshold,
@@ -62990,6 +65622,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Threshold(nextssl_algo_shamir::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shark",
         kind: Kind::BlockCipher,
@@ -63013,6 +65646,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_shark::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shavite3",
         kind: Kind::Hash,
@@ -63038,6 +65672,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shavite3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shavite3-224-sha3r1",
         kind: Kind::Hash,
@@ -63061,6 +65696,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shavite3_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shavite3-224-sha3r2",
         kind: Kind::Hash,
@@ -63084,6 +65720,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shavite3_224_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shavite3-256-sha3r1",
         kind: Kind::Hash,
@@ -63107,6 +65744,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shavite3_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shavite3-256-sha3r2",
         kind: Kind::Hash,
@@ -63130,6 +65768,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shavite3_256_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shavite3-384-sha3r1",
         kind: Kind::Hash,
@@ -63153,6 +65792,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shavite3_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shavite3-384-sha3r2",
         kind: Kind::Hash,
@@ -63176,6 +65816,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shavite3_384_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shavite3-512-sha3r1",
         kind: Kind::Hash,
@@ -63199,6 +65840,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shavite3_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shavite3-512-sha3r2",
         kind: Kind::Hash,
@@ -63222,6 +65864,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shavite3_512_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shavite3256",
         kind: Kind::Hash,
@@ -63245,6 +65888,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_shavite3256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shavite3512",
         kind: Kind::Hash,
@@ -63292,6 +65936,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shell::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v1d4n64",
         kind: Kind::Aead,
@@ -63315,6 +65960,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v1d4n64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v1d4n80",
         kind: Kind::Aead,
@@ -63338,6 +65984,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v1d4n80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v1d5n64",
         kind: Kind::Aead,
@@ -63361,6 +66008,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v1d5n64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v1d5n80",
         kind: Kind::Aead,
@@ -63384,6 +66032,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v1d5n80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v1d6n64",
         kind: Kind::Aead,
@@ -63407,6 +66056,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v1d6n64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v1d6n80",
         kind: Kind::Aead,
@@ -63430,6 +66080,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v1d6n80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v1d7n64",
         kind: Kind::Aead,
@@ -63453,6 +66104,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v1d7n64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v1d7n80",
         kind: Kind::Aead,
@@ -63476,6 +66128,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v1d7n80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v1d8n64",
         kind: Kind::Aead,
@@ -63499,6 +66152,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v1d8n64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v1d8n80",
         kind: Kind::Aead,
@@ -63522,6 +66176,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v1d8n80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v2d4n64",
         kind: Kind::Aead,
@@ -63545,6 +66200,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v2d4n64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v2d4n80",
         kind: Kind::Aead,
@@ -63568,6 +66224,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v2d4n80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v2d5n64",
         kind: Kind::Aead,
@@ -63591,6 +66248,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v2d5n64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v2d5n80",
         kind: Kind::Aead,
@@ -63614,6 +66272,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v2d5n80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v2d6n64",
         kind: Kind::Aead,
@@ -63637,6 +66296,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v2d6n64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v2d6n80",
         kind: Kind::Aead,
@@ -63660,6 +66320,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v2d6n80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v2d7n64",
         kind: Kind::Aead,
@@ -63683,6 +66344,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v2d7n64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v2d7n80",
         kind: Kind::Aead,
@@ -63706,6 +66368,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v2d7n80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v2d8n64",
         kind: Kind::Aead,
@@ -63729,6 +66392,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v2d8n64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shellaes128v2d8n80",
         kind: Kind::Aead,
@@ -63752,6 +66416,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_shellaes128v2d8n80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "shipovnik",
         kind: Kind::Sign,
@@ -63775,6 +66440,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_shipovnik::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sikep434",
         kind: Kind::Kem,
@@ -63798,6 +66464,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sikep434::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sikep434comp",
         kind: Kind::Kem,
@@ -63821,6 +66488,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sikep434comp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sikep503",
         kind: Kind::Kem,
@@ -63844,6 +66512,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sikep503::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sikep503comp",
         kind: Kind::Kem,
@@ -63867,6 +66536,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sikep503comp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sikep610",
         kind: Kind::Kem,
@@ -63890,6 +66560,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sikep610::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sikep610comp",
         kind: Kind::Kem,
@@ -63913,6 +66584,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sikep610comp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sikep751",
         kind: Kind::Kem,
@@ -63936,6 +66608,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sikep751::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sikep751comp",
         kind: Kind::Kem,
@@ -63959,6 +66632,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sikep751comp::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "silc",
         kind: Kind::Aead,
@@ -63982,6 +66656,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_silc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "silverv1",
         kind: Kind::Aead,
@@ -64005,6 +66680,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_silverv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simd",
         kind: Kind::Hash,
@@ -64030,6 +66706,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_simd::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simd-224-sha3r1",
         kind: Kind::Hash,
@@ -64053,6 +66730,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_simd_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simd-224-sha3r2",
         kind: Kind::Hash,
@@ -64076,6 +66754,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_simd_224_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simd-256-sha3r1",
         kind: Kind::Hash,
@@ -64099,6 +66778,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_simd_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simd-256-sha3r2",
         kind: Kind::Hash,
@@ -64122,6 +66802,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_simd_256_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simd-384-sha3r1",
         kind: Kind::Hash,
@@ -64145,6 +66826,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_simd_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simd-384-sha3r2",
         kind: Kind::Hash,
@@ -64168,6 +66850,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_simd_384_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simd-512-sha3r1",
         kind: Kind::Hash,
@@ -64191,6 +66874,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_simd_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simd-512-sha3r2",
         kind: Kind::Hash,
@@ -64214,6 +66898,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_simd_512_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simd256",
         kind: Kind::Hash,
@@ -64237,6 +66922,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_simd256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simd512",
         kind: Kind::Hash,
@@ -64260,6 +66946,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_simd512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simeck-32",
         kind: Kind::BlockCipher,
@@ -64283,6 +66970,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_simeck_32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simeck-64",
         kind: Kind::BlockCipher,
@@ -64306,6 +66994,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_simeck_64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simon-128",
         kind: Kind::BlockCipher,
@@ -64329,6 +67018,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_simon_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simon-32",
         kind: Kind::BlockCipher,
@@ -64352,6 +67042,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_simon_32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simon-48",
         kind: Kind::BlockCipher,
@@ -64375,6 +67066,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_simon_48::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simon-64",
         kind: Kind::BlockCipher,
@@ -64398,6 +67090,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_simon_64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simon-96",
         kind: Kind::BlockCipher,
@@ -64421,6 +67114,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_simon_96::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simonjambu128v2",
         kind: Kind::Aead,
@@ -64444,6 +67138,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_simonjambu128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simonjambu64v2",
         kind: Kind::Aead,
@@ -64467,6 +67162,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_simonjambu64v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simonjambu96v2",
         kind: Kind::Aead,
@@ -64490,6 +67186,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_simonjambu96v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simple128aes10",
         kind: Kind::Aead,
@@ -64513,6 +67210,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_simple128aes10::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simple128gift",
         kind: Kind::Aead,
@@ -64536,6 +67234,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_simple128gift::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simple128speck",
         kind: Kind::Aead,
@@ -64559,6 +67258,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_simple128speck::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simple64gift",
         kind: Kind::Aead,
@@ -64582,6 +67282,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_simple64gift::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simple64present",
         kind: Kind::Aead,
@@ -64605,6 +67306,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_simple64present::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "simple64speck",
         kind: Kind::Aead,
@@ -64628,6 +67330,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_simple64speck::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "siphash-1-3",
         kind: Kind::Mac,
@@ -64653,6 +67356,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_siphash_1_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "siphash-2-4",
         kind: Kind::Mac,
@@ -64678,6 +67382,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_siphash_2_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "siphash-4-8",
         kind: Kind::Mac,
@@ -64703,6 +67408,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_siphash_4_8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sivrijndael256aead128v1",
         kind: Kind::Aead,
@@ -64726,6 +67432,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sivrijndael256aead128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sivrijndael256hash256v1",
         kind: Kind::Hash,
@@ -64749,6 +67456,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sivrijndael256hash256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sivtemphotonaeadv1",
         kind: Kind::Aead,
@@ -64772,6 +67480,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sivtemphotonaeadv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sivtemphotonhashv1",
         kind: Kind::Hash,
@@ -64795,6 +67504,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sivtemphotonhashv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein-224-sha3r1",
         kind: Kind::Hash,
@@ -64818,6 +67528,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein-224-sha3r2",
         kind: Kind::Hash,
@@ -64841,6 +67552,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein_224_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein-224-sha3r3",
         kind: Kind::Hash,
@@ -64864,6 +67576,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein_224_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein-256-sha3r1",
         kind: Kind::Hash,
@@ -64887,6 +67600,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein-256-sha3r2",
         kind: Kind::Hash,
@@ -64910,6 +67624,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein_256_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein-256-sha3r3",
         kind: Kind::Hash,
@@ -64933,6 +67648,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein_256_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein-384-sha3r1",
         kind: Kind::Hash,
@@ -64956,6 +67672,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein-384-sha3r2",
         kind: Kind::Hash,
@@ -64979,6 +67696,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein_384_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein-384-sha3r3",
         kind: Kind::Hash,
@@ -65002,6 +67720,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein_384_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein-512-sha3r1",
         kind: Kind::Hash,
@@ -65025,6 +67744,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein-512-sha3r2",
         kind: Kind::Hash,
@@ -65048,6 +67768,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein_512_sha3r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein-512-sha3r3",
         kind: Kind::Hash,
@@ -65071,6 +67792,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein_512_sha3r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein1024",
         kind: Kind::Hash,
@@ -65094,6 +67816,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein10241024",
         kind: Kind::Hash,
@@ -65117,6 +67840,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein10241024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein256",
         kind: Kind::Hash,
@@ -65140,6 +67864,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein256256",
         kind: Kind::Hash,
@@ -65163,6 +67888,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein256256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein512",
         kind: Kind::Hash,
@@ -65186,6 +67912,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein512256",
         kind: Kind::Hash,
@@ -65209,6 +67936,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein512256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skein512512",
         kind: Kind::Hash,
@@ -65232,6 +67960,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skein512512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinny-aead-m1",
         kind: Kind::Aead,
@@ -65255,6 +67984,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinny_aead_m1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinny-aead-m2",
         kind: Kind::Aead,
@@ -65278,6 +68008,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinny_aead_m2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinny-aead-m3",
         kind: Kind::Aead,
@@ -65301,6 +68032,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinny_aead_m3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinny-aead-m4",
         kind: Kind::Aead,
@@ -65324,6 +68056,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinny_aead_m4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinny-aead-m5",
         kind: Kind::Aead,
@@ -65347,6 +68080,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinny_aead_m5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinny-aead-m6",
         kind: Kind::Aead,
@@ -65370,6 +68104,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinny_aead_m6::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinny-tk2-hash",
         kind: Kind::Hash,
@@ -65393,6 +68128,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skinny_tk2_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinny-tk3-hash",
         kind: Kind::Hash,
@@ -65416,6 +68152,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skinny_tk3_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinnyaeadtk296128v1",
         kind: Kind::Aead,
@@ -65439,6 +68176,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinnyaeadtk296128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinnyaeadtk29664v1",
         kind: Kind::Aead,
@@ -65462,6 +68200,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinnyaeadtk29664v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinnyaeadtk3128128plusv1",
         kind: Kind::Aead,
@@ -65485,6 +68224,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinnyaeadtk3128128plusv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinnyaeadtk3128128v1",
         kind: Kind::Aead,
@@ -65508,6 +68248,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinnyaeadtk3128128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinnyaeadtk312864v1",
         kind: Kind::Aead,
@@ -65531,6 +68272,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinnyaeadtk312864v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinnyaeadtk396128v1",
         kind: Kind::Aead,
@@ -65554,6 +68296,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinnyaeadtk396128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinnyaeadtk39664v1",
         kind: Kind::Aead,
@@ -65577,6 +68320,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_skinnyaeadtk39664v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinnyhashtk2",
         kind: Kind::Hash,
@@ -65600,6 +68344,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skinnyhashtk2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skinnyhashtk3",
         kind: Kind::Hash,
@@ -65623,6 +68368,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_skinnyhashtk3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "skipjack",
         kind: Kind::BlockCipher,
@@ -65646,6 +68392,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_skipjack::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "slh-dsa-sha2-128f",
         kind: Kind::Sign,
@@ -65671,6 +68418,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_sha2_128f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "slh-dsa-sha2-128s",
         kind: Kind::Sign,
@@ -65696,6 +68444,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_sha2_128s::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "slh-dsa-sha2-192f",
         kind: Kind::Sign,
@@ -65721,6 +68470,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_sha2_192f::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "slh-dsa-sha2-192s",
         kind: Kind::Sign,
@@ -65746,6 +68496,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_sha2_192s::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "slh-dsa-sha2-256f",
         kind: Kind::Sign,
@@ -65771,6 +68522,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_sha2_256f::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "slh-dsa-sha2-256s",
         kind: Kind::Sign,
@@ -65796,6 +68548,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_sha2_256s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "slh-dsa-shake-128f",
         kind: Kind::Sign,
@@ -65821,6 +68574,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_shake_128f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "slh-dsa-shake-128s",
         kind: Kind::Sign,
@@ -65846,6 +68600,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_shake_128s::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "slh-dsa-shake-192f",
         kind: Kind::Sign,
@@ -65871,6 +68626,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_shake_192f::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "slh-dsa-shake-192s",
         kind: Kind::Sign,
@@ -65896,6 +68652,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_shake_192s::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "slh-dsa-shake-256f",
         kind: Kind::Sign,
@@ -65921,6 +68678,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_shake_256f::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "slh-dsa-shake-256s",
         kind: Kind::Sign,
@@ -65946,6 +68704,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_shake_256s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sm2-kdf",
         kind: Kind::Kdf,
@@ -65971,6 +68730,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_sm2_kdf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sm2-sign",
         kind: Kind::Sign,
@@ -65994,6 +68754,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sm2_sign::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sm3",
         kind: Kind::Hash,
@@ -66017,6 +68778,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sm3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sm4",
         kind: Kind::BlockCipher,
@@ -66040,6 +68802,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_sm4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sm4-ccm",
         kind: Kind::Aead,
@@ -66063,6 +68826,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sm4_ccm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sm4-gcm",
         kind: Kind::Aead,
@@ -66086,6 +68850,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sm4_gcm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sm4-xts",
         kind: Kind::BlockMode,
@@ -66109,6 +68874,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_sm4_xts::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sm4-xts-gb",
         kind: Kind::BlockMode,
@@ -66132,6 +68898,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockMode(nextssl_algo_sm4_xts_gb::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "smaug",
         kind: Kind::Kem,
@@ -66155,6 +68922,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_smaug::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "smaugt1v5",
         kind: Kind::Kem,
@@ -66178,6 +68946,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_smaugt1v5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "smaugt3",
         kind: Kind::Kem,
@@ -66201,6 +68970,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_smaugt3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "smaugt3v5",
         kind: Kind::Kem,
@@ -66224,6 +68994,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_smaugt3v5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "smaugt5",
         kind: Kind::Kem,
@@ -66247,6 +69018,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_smaugt5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "smaugt5v5",
         kind: Kind::Kem,
@@ -66270,6 +69042,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_smaugt5v5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snefru-2pass-128",
         kind: Kind::Hash,
@@ -66293,6 +69066,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_snefru_2pass_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snefru-2pass-256",
         kind: Kind::Hash,
@@ -66316,6 +69090,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_snefru_2pass_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snefru-4pass-128",
         kind: Kind::Hash,
@@ -66339,6 +69114,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_snefru_4pass_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snefru-4pass-256",
         kind: Kind::Hash,
@@ -66362,6 +69138,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_snefru_4pass_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snefru-8pass-128",
         kind: Kind::Hash,
@@ -66385,6 +69162,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_snefru_8pass_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snefru-8pass-256",
         kind: Kind::Hash,
@@ -66408,6 +69186,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_snefru_8pass_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sneiken128",
         kind: Kind::Aead,
@@ -66431,6 +69210,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sneiken128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sneiken192",
         kind: Kind::Aead,
@@ -66454,6 +69234,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sneiken192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sneiken256",
         kind: Kind::Aead,
@@ -66477,6 +69258,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sneiken256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sneikha256",
         kind: Kind::Hash,
@@ -66500,6 +69282,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sneikha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sneikha384",
         kind: Kind::Hash,
@@ -66523,6 +69306,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_sneikha384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-i-b",
         kind: Kind::Sign,
@@ -66546,6 +69330,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_i_b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-i-b-aes",
         kind: Kind::Sign,
@@ -66569,6 +69354,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_i_b_aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-i-k",
         kind: Kind::Sign,
@@ -66592,6 +69378,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_i_k::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-i-k-aes",
         kind: Kind::Sign,
@@ -66615,6 +69402,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_i_k_aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-i-s",
         kind: Kind::Sign,
@@ -66638,6 +69426,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_i_s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-i-s-aes",
         kind: Kind::Sign,
@@ -66661,6 +69450,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_i_s_aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-iii-b",
         kind: Kind::Sign,
@@ -66684,6 +69474,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_iii_b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-iii-b-aes",
         kind: Kind::Sign,
@@ -66707,6 +69498,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_iii_b_aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-iii-k",
         kind: Kind::Sign,
@@ -66730,6 +69522,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_iii_k::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-iii-k-aes",
         kind: Kind::Sign,
@@ -66753,6 +69546,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_iii_k_aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-iii-s",
         kind: Kind::Sign,
@@ -66776,6 +69570,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_iii_s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-iii-s-aes",
         kind: Kind::Sign,
@@ -66799,6 +69594,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_iii_s_aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-v-b",
         kind: Kind::Sign,
@@ -66822,6 +69618,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_v_b::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-v-b-aes",
         kind: Kind::Sign,
@@ -66845,6 +69642,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_v_b_aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-v-k",
         kind: Kind::Sign,
@@ -66868,6 +69666,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_v_k::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-v-k-aes",
         kind: Kind::Sign,
@@ -66891,6 +69690,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_v_k_aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-v-s",
         kind: Kind::Sign,
@@ -66914,6 +69714,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_v_s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snova-v-s-aes",
         kind: Kind::Sign,
@@ -66937,6 +69738,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_snova_v_s_aes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snow-2-0",
         kind: Kind::StreamCipher,
@@ -66960,6 +69762,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_snow_2_0::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snow-3g",
         kind: Kind::StreamCipher,
@@ -66983,6 +69786,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_snow_3g::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "snow-v",
         kind: Kind::StreamCipher,
@@ -67006,6 +69810,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_snow_v::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sntrup1013",
         kind: Kind::Kem,
@@ -67029,6 +69834,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sntrup1013::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sntrup1277",
         kind: Kind::Kem,
@@ -67052,6 +69858,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sntrup1277::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sntrup4591761",
         kind: Kind::Kem,
@@ -67075,6 +69882,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sntrup4591761::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sntrup653",
         kind: Kind::Kem,
@@ -67098,6 +69906,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sntrup653::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sntrup761",
         kind: Kind::Kem,
@@ -67121,6 +69930,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sntrup761::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sntrup857",
         kind: Kind::Kem,
@@ -67144,6 +69954,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sntrup857::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sntrup953",
         kind: Kind::Kem,
@@ -67167,6 +69978,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_sntrup953::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sober-128",
         kind: Kind::StreamCipher,
@@ -67190,6 +70002,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_sober_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "solmae-1024",
         kind: Kind::Sign,
@@ -67213,6 +70026,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_solmae_1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "solmae-512",
         kind: Kind::Sign,
@@ -67236,6 +70050,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_solmae_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sosemanuk",
         kind: Kind::StreamCipher,
@@ -67259,6 +70074,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_sosemanuk::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spake2-ed25519",
         kind: Kind::Pake,
@@ -67330,6 +70146,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sparkle_schwaemm::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sparx-128-128",
         kind: Kind::BlockCipher,
@@ -67353,6 +70170,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_sparx_128_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sparx-128-256",
         kind: Kind::BlockCipher,
@@ -67376,6 +70194,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_sparx_128_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sparx-64-128",
         kind: Kind::BlockCipher,
@@ -67399,6 +70218,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_sparx_64_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "speck-128",
         kind: Kind::BlockCipher,
@@ -67422,6 +70242,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_speck_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "speck-32",
         kind: Kind::BlockCipher,
@@ -67445,6 +70266,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_speck_32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "speck-48",
         kind: Kind::BlockCipher,
@@ -67468,6 +70290,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_speck_48::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "speck-64",
         kind: Kind::BlockCipher,
@@ -67491,6 +70314,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_speck_64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "speck-96",
         kind: Kind::BlockCipher,
@@ -67514,6 +70338,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_speck_96::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "speck128128ctr",
         kind: Kind::StreamCipher,
@@ -67537,6 +70362,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_speck128128ctr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "speck128192ctr",
         kind: Kind::StreamCipher,
@@ -67560,6 +70386,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_speck128192ctr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "speck128256ctr",
         kind: Kind::StreamCipher,
@@ -67583,6 +70410,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_speck128256ctr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "speck64128ctr",
         kind: Kind::StreamCipher,
@@ -67606,6 +70434,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_speck64128ctr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "speck6496ctr",
         kind: Kind::StreamCipher,
@@ -67629,6 +70458,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_speck6496ctr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spectralhash-224-sha3r1",
         kind: Kind::Hash,
@@ -67652,6 +70482,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_spectralhash_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spectralhash-256-sha3r1",
         kind: Kind::Hash,
@@ -67675,6 +70506,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_spectralhash_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spectralhash-384-sha3r1",
         kind: Kind::Hash,
@@ -67698,6 +70530,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_spectralhash_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spectralhash-512-sha3r1",
         kind: Kind::Hash,
@@ -67721,6 +70554,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_spectralhash_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-a-sha2-128f",
         kind: Kind::Sign,
@@ -67744,6 +70578,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_a_sha2_128f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-a-sha2-128s",
         kind: Kind::Sign,
@@ -67767,6 +70602,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_a_sha2_128s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-a-sha2-192f",
         kind: Kind::Sign,
@@ -67790,6 +70626,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_a_sha2_192f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-a-sha2-192s",
         kind: Kind::Sign,
@@ -67813,6 +70650,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_a_sha2_192s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-a-sha2-256f",
         kind: Kind::Sign,
@@ -67836,6 +70674,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_a_sha2_256f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-a-sha2-256s",
         kind: Kind::Sign,
@@ -67859,6 +70698,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_a_sha2_256s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-a-shake-128f",
         kind: Kind::Sign,
@@ -67882,6 +70722,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_a_shake_128f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-a-shake-128s",
         kind: Kind::Sign,
@@ -67905,6 +70746,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_a_shake_128s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-a-shake-192f",
         kind: Kind::Sign,
@@ -67928,6 +70770,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_a_shake_192f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-a-shake-192s",
         kind: Kind::Sign,
@@ -67951,6 +70794,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_a_shake_192s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-a-shake-256f",
         kind: Kind::Sign,
@@ -67974,6 +70818,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_a_shake_256f::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-a-shake-256s",
         kind: Kind::Sign,
@@ -67997,6 +70842,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_a_shake_256s::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-128f-r1",
         kind: Kind::Sign,
@@ -68020,6 +70866,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_128f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-128f-robust-r2",
         kind: Kind::Sign,
@@ -68043,6 +70890,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_128f_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-128f-simple-r2",
         kind: Kind::Sign,
@@ -68066,6 +70914,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_128f_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-128s-r1",
         kind: Kind::Sign,
@@ -68089,6 +70938,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_128s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-128s-robust-r2",
         kind: Kind::Sign,
@@ -68112,6 +70962,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_128s_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-128s-simple-r2",
         kind: Kind::Sign,
@@ -68135,6 +70986,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_128s_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-192f-r1",
         kind: Kind::Sign,
@@ -68158,6 +71010,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_192f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-192f-robust-r2",
         kind: Kind::Sign,
@@ -68181,6 +71034,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_192f_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-192f-simple-r2",
         kind: Kind::Sign,
@@ -68204,6 +71058,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_192f_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-192s-r1",
         kind: Kind::Sign,
@@ -68227,6 +71082,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_192s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-192s-robust-r2",
         kind: Kind::Sign,
@@ -68250,6 +71106,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_192s_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-192s-simple-r2",
         kind: Kind::Sign,
@@ -68273,6 +71130,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_192s_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-256f-r1",
         kind: Kind::Sign,
@@ -68296,6 +71154,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_256f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-256f-robust-r2",
         kind: Kind::Sign,
@@ -68319,6 +71178,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_256f_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-256f-simple-r2",
         kind: Kind::Sign,
@@ -68342,6 +71202,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_256f_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-256s-r1",
         kind: Kind::Sign,
@@ -68365,6 +71226,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_256s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-256s-robust-r2",
         kind: Kind::Sign,
@@ -68388,6 +71250,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_256s_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-haraka-256s-simple-r2",
         kind: Kind::Sign,
@@ -68411,6 +71274,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_haraka_256s_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha2-128f-simple",
         kind: Kind::Sign,
@@ -68434,6 +71298,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha2_128f_simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha2-128s-simple",
         kind: Kind::Sign,
@@ -68457,6 +71322,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha2_128s_simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha2-192f-simple",
         kind: Kind::Sign,
@@ -68480,6 +71346,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha2_192f_simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha2-192s-simple",
         kind: Kind::Sign,
@@ -68503,6 +71370,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha2_192s_simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha2-256f-simple",
         kind: Kind::Sign,
@@ -68526,6 +71394,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha2_256f_simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha2-256s-simple",
         kind: Kind::Sign,
@@ -68549,6 +71418,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha2_256s_simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha256-128f-robust-r2",
         kind: Kind::Sign,
@@ -68572,6 +71442,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha256_128f_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha256-128f-simple-r2",
         kind: Kind::Sign,
@@ -68595,6 +71466,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha256_128f_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha256-128s-robust-r2",
         kind: Kind::Sign,
@@ -68618,6 +71490,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha256_128s_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha256-128s-simple-r2",
         kind: Kind::Sign,
@@ -68641,6 +71514,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha256_128s_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha256-192f-robust-r2",
         kind: Kind::Sign,
@@ -68664,6 +71538,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha256_192f_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha256-192f-simple-r2",
         kind: Kind::Sign,
@@ -68687,6 +71562,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha256_192f_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha256-192s-robust-r2",
         kind: Kind::Sign,
@@ -68710,6 +71586,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha256_192s_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha256-192s-simple-r2",
         kind: Kind::Sign,
@@ -68733,6 +71610,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha256_192s_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha256-256f-robust-r2",
         kind: Kind::Sign,
@@ -68756,6 +71634,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha256_256f_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha256-256f-simple-r2",
         kind: Kind::Sign,
@@ -68779,6 +71658,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha256_256f_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha256-256s-robust-r2",
         kind: Kind::Sign,
@@ -68802,6 +71682,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha256_256s_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-sha256-256s-simple-r2",
         kind: Kind::Sign,
@@ -68825,6 +71706,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_sha256_256s_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake-128f-simple",
         kind: Kind::Sign,
@@ -68848,6 +71730,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake_128f_simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake-128s-simple",
         kind: Kind::Sign,
@@ -68871,6 +71754,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake_128s_simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake-192f-simple",
         kind: Kind::Sign,
@@ -68894,6 +71778,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake_192f_simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake-192s-simple",
         kind: Kind::Sign,
@@ -68917,6 +71802,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake_192s_simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake-256f-simple",
         kind: Kind::Sign,
@@ -68940,6 +71826,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake_256f_simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake-256s-simple",
         kind: Kind::Sign,
@@ -68963,6 +71850,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake_256s_simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-128f-r1",
         kind: Kind::Sign,
@@ -68986,6 +71874,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_128f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-128f-robust-r2",
         kind: Kind::Sign,
@@ -69009,6 +71898,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_128f_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-128f-simple-r2",
         kind: Kind::Sign,
@@ -69032,6 +71922,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_128f_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-128s-r1",
         kind: Kind::Sign,
@@ -69055,6 +71946,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_128s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-128s-robust-r2",
         kind: Kind::Sign,
@@ -69078,6 +71970,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_128s_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-128s-simple-r2",
         kind: Kind::Sign,
@@ -69101,6 +71994,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_128s_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-192f-r1",
         kind: Kind::Sign,
@@ -69124,6 +72018,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_192f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-192f-robust-r2",
         kind: Kind::Sign,
@@ -69147,6 +72042,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_192f_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-192f-simple-r2",
         kind: Kind::Sign,
@@ -69170,6 +72066,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_192f_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-192s-r1",
         kind: Kind::Sign,
@@ -69193,6 +72090,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_192s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-192s-robust-r2",
         kind: Kind::Sign,
@@ -69216,6 +72114,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_192s_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-192s-simple-r2",
         kind: Kind::Sign,
@@ -69239,6 +72138,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_192s_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-256f-r1",
         kind: Kind::Sign,
@@ -69262,6 +72162,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_256f_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-256f-robust-r2",
         kind: Kind::Sign,
@@ -69285,6 +72186,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_256f_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-256f-simple-r2",
         kind: Kind::Sign,
@@ -69308,6 +72210,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_256f_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-256s-r1",
         kind: Kind::Sign,
@@ -69331,6 +72234,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_256s_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-256s-robust-r2",
         kind: Kind::Sign,
@@ -69354,6 +72258,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_256s_robust_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs-shake256-256s-simple-r2",
         kind: Kind::Sign,
@@ -69377,6 +72282,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs_shake256_256s_simple_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincs256",
         kind: Kind::Sign,
@@ -69400,6 +72306,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincs256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf128harakarobust",
         kind: Kind::Sign,
@@ -69423,6 +72330,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf128harakarobust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf128harakasimple",
         kind: Kind::Sign,
@@ -69446,6 +72354,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf128harakasimple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf128sha256robust",
         kind: Kind::Sign,
@@ -69469,6 +72378,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf128sha256robust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf128sha256simple",
         kind: Kind::Sign,
@@ -69492,6 +72402,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf128sha256simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf128shake256robust",
         kind: Kind::Sign,
@@ -69515,6 +72426,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf128shake256robust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf128shake256simple",
         kind: Kind::Sign,
@@ -69538,6 +72450,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf128shake256simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf192harakarobust",
         kind: Kind::Sign,
@@ -69561,6 +72474,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf192harakarobust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf192harakasimple",
         kind: Kind::Sign,
@@ -69584,6 +72498,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf192harakasimple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf192sha256robust",
         kind: Kind::Sign,
@@ -69607,6 +72522,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf192sha256robust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf192sha256simple",
         kind: Kind::Sign,
@@ -69630,6 +72546,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf192sha256simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf192shake256robust",
         kind: Kind::Sign,
@@ -69653,6 +72570,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf192shake256robust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf192shake256simple",
         kind: Kind::Sign,
@@ -69676,6 +72594,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf192shake256simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf256harakarobust",
         kind: Kind::Sign,
@@ -69699,6 +72618,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf256harakarobust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf256harakasimple",
         kind: Kind::Sign,
@@ -69722,6 +72642,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf256harakasimple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf256sha256robust",
         kind: Kind::Sign,
@@ -69745,6 +72666,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf256sha256robust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf256sha256simple",
         kind: Kind::Sign,
@@ -69768,6 +72690,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf256sha256simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf256shake256robust",
         kind: Kind::Sign,
@@ -69791,6 +72714,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf256shake256robust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincsf256shake256simple",
         kind: Kind::Sign,
@@ -69814,6 +72738,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincsf256shake256simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss128harakarobust",
         kind: Kind::Sign,
@@ -69837,6 +72762,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss128harakarobust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss128harakasimple",
         kind: Kind::Sign,
@@ -69860,6 +72786,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss128harakasimple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss128sha256robust",
         kind: Kind::Sign,
@@ -69883,6 +72810,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss128sha256robust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss128sha256simple",
         kind: Kind::Sign,
@@ -69906,6 +72834,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss128sha256simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss128shake256robust",
         kind: Kind::Sign,
@@ -69929,6 +72858,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss128shake256robust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss128shake256simple",
         kind: Kind::Sign,
@@ -69952,6 +72882,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss128shake256simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss192harakarobust",
         kind: Kind::Sign,
@@ -69975,6 +72906,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss192harakarobust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss192harakasimple",
         kind: Kind::Sign,
@@ -69998,6 +72930,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss192harakasimple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss192sha256robust",
         kind: Kind::Sign,
@@ -70021,6 +72954,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss192sha256robust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss192sha256simple",
         kind: Kind::Sign,
@@ -70044,6 +72978,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss192sha256simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss192shake256robust",
         kind: Kind::Sign,
@@ -70067,6 +73002,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss192shake256robust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss192shake256simple",
         kind: Kind::Sign,
@@ -70090,6 +73026,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss192shake256simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss256harakarobust",
         kind: Kind::Sign,
@@ -70113,6 +73050,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss256harakarobust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss256harakasimple",
         kind: Kind::Sign,
@@ -70136,6 +73074,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss256harakasimple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss256sha256robust",
         kind: Kind::Sign,
@@ -70159,6 +73098,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss256sha256robust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss256sha256simple",
         kind: Kind::Sign,
@@ -70182,6 +73122,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss256sha256simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss256shake256robust",
         kind: Kind::Sign,
@@ -70205,6 +73146,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss256shake256robust::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sphincss256shake256simple",
         kind: Kind::Sign,
@@ -70228,6 +73170,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sphincss256shake256simple::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spix",
         kind: Kind::Aead,
@@ -70251,6 +73194,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spix::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spix128v1",
         kind: Kind::Aead,
@@ -70274,6 +73218,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spix128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spix128v1-lwc1",
         kind: Kind::Aead,
@@ -70297,6 +73242,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spix128v1_lwc1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "splitmix64",
         kind: Kind::Prng,
@@ -70320,6 +73266,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_splitmix64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spoc-128",
         kind: Kind::Aead,
@@ -70343,6 +73290,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spoc_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spoc-64",
         kind: Kind::Aead,
@@ -70366,6 +73314,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spoc_64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spoc128sliscplight256v1",
         kind: Kind::Aead,
@@ -70389,6 +73338,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spoc128sliscplight256v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spoc128sliscplight256v1-lwc1",
         kind: Kind::Aead,
@@ -70412,6 +73362,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spoc128sliscplight256v1_lwc1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spoc64sliscplight192v1",
         kind: Kind::Aead,
@@ -70435,6 +73386,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spoc64sliscplight192v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spoc64sliscplight192v1-lwc1",
         kind: Kind::Aead,
@@ -70458,6 +73410,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spoc64sliscplight192v1_lwc1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spook",
         kind: Kind::Aead,
@@ -70483,6 +73436,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spook::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spook-su",
         kind: Kind::Aead,
@@ -70508,6 +73462,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spook_su::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spook128mu384v1",
         kind: Kind::Aead,
@@ -70531,6 +73486,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spook128mu384v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spook128mu384v1-lwc1",
         kind: Kind::Aead,
@@ -70554,6 +73510,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spook128mu384v1_lwc1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spook128mu384v2",
         kind: Kind::Aead,
@@ -70577,6 +73534,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spook128mu384v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spook128mu512v1",
         kind: Kind::Aead,
@@ -70600,6 +73558,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spook128mu512v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spook128mu512v2",
         kind: Kind::Aead,
@@ -70623,6 +73582,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spook128mu512v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spook128su384v1",
         kind: Kind::Aead,
@@ -70646,6 +73606,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spook128su384v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spook128su384v1-lwc1",
         kind: Kind::Aead,
@@ -70669,6 +73630,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spook128su384v1_lwc1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spook128su384v2",
         kind: Kind::Aead,
@@ -70692,6 +73654,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spook128su384v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spook128su512v1",
         kind: Kind::Aead,
@@ -70715,6 +73678,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spook128su512v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spook128su512v2",
         kind: Kind::Aead,
@@ -70738,6 +73702,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_spook128su512v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spookyhash",
         kind: Kind::Checksum,
@@ -70761,6 +73726,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_spookyhash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "spritz",
         kind: Kind::StreamCipher,
@@ -70784,6 +73750,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_spritz::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sqisign-lvl1",
         kind: Kind::Sign,
@@ -70807,6 +73774,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sqisign_lvl1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sqisign-lvl3",
         kind: Kind::Sign,
@@ -70830,6 +73798,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sqisign_lvl3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sqisign-lvl5",
         kind: Kind::Sign,
@@ -70853,6 +73822,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sqisign_lvl5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sqisign-p324-3",
         kind: Kind::Sign,
@@ -70876,6 +73846,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sqisign_p324_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sqisign-p500-27",
         kind: Kind::Sign,
@@ -70899,6 +73870,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sqisign_p500_27::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sqisign-p664-17",
         kind: Kind::Sign,
@@ -70922,6 +73894,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_sqisign_p664_17::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "square",
         kind: Kind::BlockCipher,
@@ -70945,6 +73918,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_square::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "srp-6a-2048-sha256",
         kind: Kind::Pake,
@@ -70968,6 +73942,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pake(nextssl_algo_srp_6a_2048_sha256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "srtpi-pke-r1",
         kind: Kind::Pke,
@@ -70991,6 +73966,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_srtpi_pke_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sss",
         kind: Kind::Aead,
@@ -71014,6 +73990,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sss::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "streamhash-224-sha3r1",
         kind: Kind::Hash,
@@ -71037,6 +74014,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_streamhash_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "streamhash-256-sha3r1",
         kind: Kind::Hash,
@@ -71060,6 +74038,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_streamhash_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "streamhash-384-sha3r1",
         kind: Kind::Hash,
@@ -71083,6 +74062,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_streamhash_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "streamhash-512-sha3r1",
         kind: Kind::Hash,
@@ -71106,6 +74086,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_streamhash_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "streebog256",
         kind: Kind::Hash,
@@ -71129,6 +74110,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_streebog256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "streebog512",
         kind: Kind::Hash,
@@ -71152,6 +74134,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_streebog512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "stribob",
         kind: Kind::Aead,
@@ -71175,6 +74158,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_stribob::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "stribob192r1",
         kind: Kind::Aead,
@@ -71198,6 +74182,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_stribob192r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "stribob192r2",
         kind: Kind::Aead,
@@ -71221,6 +74206,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_stribob192r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "strumok-512",
         kind: Kind::StreamCipher,
@@ -71244,6 +74230,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_strumok_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "subterranean",
         kind: Kind::Aead,
@@ -71267,6 +74254,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_subterranean::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "subterranean-hash",
         kind: Kind::Hash,
@@ -71290,6 +74278,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_subterranean_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "subterraneanv1",
         kind: Kind::Aead,
@@ -71313,6 +74302,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_subterraneanv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "subterraneanv1-hash",
         kind: Kind::Hash,
@@ -71336,6 +74326,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_subterraneanv1_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sundae",
         kind: Kind::Aead,
@@ -71359,6 +74350,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sundae::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sundae-0",
         kind: Kind::Aead,
@@ -71382,6 +74374,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sundae_0::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sundae-128",
         kind: Kind::Aead,
@@ -71405,6 +74398,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sundae_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sundae-64",
         kind: Kind::Aead,
@@ -71428,6 +74422,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sundae_64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sundaegift0v1",
         kind: Kind::Aead,
@@ -71451,6 +74446,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sundaegift0v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sundaegift128v1",
         kind: Kind::Aead,
@@ -71474,6 +74470,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sundaegift128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sundaegift64v1",
         kind: Kind::Aead,
@@ -71497,6 +74494,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_sundaegift64v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "sundaegift96v1",
         kind: Kind::Aead,
@@ -71546,6 +74544,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_sunmd5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "swifftx-224-sha3r1",
         kind: Kind::Hash,
@@ -71569,6 +74568,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_swifftx_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "swifftx-256-sha3r1",
         kind: Kind::Hash,
@@ -71592,6 +74592,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_swifftx_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "swifftx-384-sha3r1",
         kind: Kind::Hash,
@@ -71615,6 +74616,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_swifftx_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "swifftx-512-sha3r1",
         kind: Kind::Hash,
@@ -71638,6 +74640,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_swifftx_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "syconaer64128v1",
         kind: Kind::Aead,
@@ -71661,6 +74664,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_syconaer64128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "syconaer96128v1",
         kind: Kind::Aead,
@@ -71684,6 +74688,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_syconaer96128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "syconhash256v1",
         kind: Kind::Hash,
@@ -71731,6 +74736,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_sysv_sum::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "t1ha0-32",
         kind: Kind::Checksum,
@@ -71754,6 +74760,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_t1ha0_32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "t1ha1",
         kind: Kind::Checksum,
@@ -71777,6 +74784,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_t1ha1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "t1ha2",
         kind: Kind::Checksum,
@@ -71800,6 +74808,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_t1ha2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "t1ha2-128",
         kind: Kind::Checksum,
@@ -71823,6 +74832,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_t1ha2_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tangle-224-sha3r1",
         kind: Kind::Hash,
@@ -71846,6 +74856,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tangle_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tangle-256-sha3r1",
         kind: Kind::Hash,
@@ -71869,6 +74880,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tangle_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tangle-384-sha3r1",
         kind: Kind::Hash,
@@ -71892,6 +74904,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tangle_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tangle-512-sha3r1",
         kind: Kind::Hash,
@@ -71915,6 +74928,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tangle_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tango642",
         kind: Kind::StreamCipher,
@@ -71938,6 +74952,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_tango642::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tea",
         kind: Kind::BlockCipher,
@@ -71961,6 +74976,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_tea::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tetra-hurdle",
         kind: Kind::BlockCipher,
@@ -71984,6 +75000,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_tetra_hurdle::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tetra-taa1-ta11",
         kind: Kind::Kdf,
@@ -72007,6 +75024,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_tetra_taa1_ta11::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tetra-taa1-ta12",
         kind: Kind::Kdf,
@@ -72030,6 +75048,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_tetra_taa1_ta12::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tetra-taa1-ta21",
         kind: Kind::Kdf,
@@ -72053,6 +75072,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_tetra_taa1_ta21::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tetra-tea1",
         kind: Kind::StreamCipher,
@@ -72076,6 +75096,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_tetra_tea1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tetra-tea2",
         kind: Kind::StreamCipher,
@@ -72099,6 +75120,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_tetra_tea2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tetra-tea3",
         kind: Kind::StreamCipher,
@@ -72122,6 +75144,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_tetra_tea3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tgifm1128v1",
         kind: Kind::Aead,
@@ -72145,6 +75168,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tgifm1128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tgifm2128v1",
         kind: Kind::Aead,
@@ -72168,6 +75192,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tgifm2128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tgifn1128v1",
         kind: Kind::Aead,
@@ -72191,6 +75216,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tgifn1128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tgifn2128v1",
         kind: Kind::Aead,
@@ -72214,6 +75240,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tgifn2128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "thin-ice",
         kind: Kind::BlockCipher,
@@ -72237,6 +75264,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_thin_ice::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears-babybear-r1",
         kind: Kind::Kem,
@@ -72260,6 +75288,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears_babybear_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears-babybear-r2",
         kind: Kind::Kem,
@@ -72283,6 +75312,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears_babybear_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears-babybearephem-r1",
         kind: Kind::Kem,
@@ -72306,6 +75336,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears_babybearephem_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears-babybearephem-r2",
         kind: Kind::Kem,
@@ -72329,6 +75360,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears_babybearephem_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears-mamabear-r1",
         kind: Kind::Kem,
@@ -72352,6 +75384,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears_mamabear_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears-mamabear-r2",
         kind: Kind::Kem,
@@ -72375,6 +75408,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears_mamabear_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears-mamabearephem-r1",
         kind: Kind::Kem,
@@ -72398,6 +75432,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears_mamabearephem_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears-mamabearephem-r2",
         kind: Kind::Kem,
@@ -72421,6 +75456,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears_mamabearephem_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears-papabear-r1",
         kind: Kind::Kem,
@@ -72444,6 +75480,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears_papabear_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears-papabear-r2",
         kind: Kind::Kem,
@@ -72467,6 +75504,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears_papabear_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears-papabearephem-r1",
         kind: Kind::Kem,
@@ -72490,6 +75528,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears_papabearephem_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears-papabearephem-r2",
         kind: Kind::Kem,
@@ -72513,6 +75552,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears_papabearephem_r2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears1248r2cca",
         kind: Kind::Kem,
@@ -72536,6 +75576,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears1248r2cca::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears1248r2ccax",
         kind: Kind::Kem,
@@ -72559,6 +75600,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears1248r2ccax::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears1248r2cpa",
         kind: Kind::Kem,
@@ -72582,6 +75624,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears1248r2cpa::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears1248r2cpax",
         kind: Kind::Kem,
@@ -72605,6 +75648,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears1248r2cpax::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears624r2cca",
         kind: Kind::Kem,
@@ -72628,6 +75672,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears624r2cca::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears624r2ccax",
         kind: Kind::Kem,
@@ -72651,6 +75696,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears624r2ccax::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears624r2cpa",
         kind: Kind::Kem,
@@ -72674,6 +75720,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears624r2cpa::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears624r2cpax",
         kind: Kind::Kem,
@@ -72697,6 +75744,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears624r2cpax::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears936r2cca",
         kind: Kind::Kem,
@@ -72720,6 +75768,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears936r2cca::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears936r2ccax",
         kind: Kind::Kem,
@@ -72743,6 +75792,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears936r2ccax::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears936r2cpa",
         kind: Kind::Kem,
@@ -72766,6 +75816,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears936r2cpa::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threebears936r2cpax",
         kind: Kind::Kem,
@@ -72789,6 +75840,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears936r2cpax::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threefish-1024",
         kind: Kind::BlockCipher,
@@ -72814,6 +75866,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_threefish_1024::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threefish-1024-skein1-0",
         kind: Kind::BlockCipher,
@@ -72839,6 +75892,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_threefish_1024_skein1_0::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threefish-1024-skein1-2",
         kind: Kind::BlockCipher,
@@ -72864,6 +75918,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_threefish_1024_skein1_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threefish-256",
         kind: Kind::BlockCipher,
@@ -72889,6 +75944,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_threefish_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threefish-256-skein1-0",
         kind: Kind::BlockCipher,
@@ -72914,6 +75970,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_threefish_256_skein1_0::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threefish-256-skein1-2",
         kind: Kind::BlockCipher,
@@ -72939,6 +75996,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_threefish_256_skein1_2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threefish-512",
         kind: Kind::BlockCipher,
@@ -72964,6 +76022,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_threefish_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threefish-512-skein1-0",
         kind: Kind::BlockCipher,
@@ -72989,6 +76048,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_threefish_512_skein1_0::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "threefish-512-skein1-2",
         kind: Kind::BlockCipher,
@@ -73038,6 +76098,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tiaoxin::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tiaoxinv2",
         kind: Kind::Aead,
@@ -73061,6 +76122,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tiaoxinv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tib3-224-sha3r1",
         kind: Kind::Hash,
@@ -73084,6 +76146,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tib3_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tib3-256-sha3r1",
         kind: Kind::Hash,
@@ -73107,6 +76170,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tib3_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tib3-384-sha3r1",
         kind: Kind::Hash,
@@ -73130,6 +76194,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tib3_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tib3-512-sha3r1",
         kind: Kind::Hash,
@@ -73153,6 +76218,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tib3_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tiger",
         kind: Kind::Hash,
@@ -73176,6 +76242,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tiger::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tiger-kem-128",
         kind: Kind::Kem,
@@ -73199,6 +76266,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_tiger_kem_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tiger-kem-192",
         kind: Kind::Kem,
@@ -73222,6 +76290,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_tiger_kem_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tiger-kem-256",
         kind: Kind::Kem,
@@ -73245,6 +76314,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_tiger_kem_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tiger2",
         kind: Kind::Hash,
@@ -73268,6 +76338,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tiger2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "timer",
         kind: Kind::Kem,
@@ -73291,6 +76362,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_timer::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "timerv5",
         kind: Kind::Kem,
@@ -73314,6 +76386,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_timerv5::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tinyjambu",
         kind: Kind::Aead,
@@ -73337,6 +76410,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tinyjambu::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tinyjambu-192",
         kind: Kind::Aead,
@@ -73360,6 +76434,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tinyjambu_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tinyjambu-256",
         kind: Kind::Aead,
@@ -73383,6 +76458,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tinyjambu_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tinyjambu128",
         kind: Kind::Aead,
@@ -73406,6 +76482,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tinyjambu128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tinyjambu128v2",
         kind: Kind::Aead,
@@ -73429,6 +76506,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tinyjambu128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tinyjambu192v2",
         kind: Kind::Aead,
@@ -73452,6 +76530,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tinyjambu192v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tinyjambu256v2",
         kind: Kind::Aead,
@@ -73475,6 +76554,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_tinyjambu256v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "titaniumccahi",
         kind: Kind::Kem,
@@ -73498,6 +76578,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_titaniumccahi::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "titaniumccalite",
         kind: Kind::Kem,
@@ -73521,6 +76602,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_titaniumccalite::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "titaniumccamed",
         kind: Kind::Kem,
@@ -73544,6 +76626,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_titaniumccamed::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "titaniumccastd",
         kind: Kind::Kem,
@@ -73567,6 +76650,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_titaniumccastd::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "titaniumccasuper",
         kind: Kind::Kem,
@@ -73590,6 +76674,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_titaniumccasuper::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "titaniumccatoy",
         kind: Kind::Kem,
@@ -73613,6 +76698,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_titaniumccatoy::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tls10-prf",
         kind: Kind::Kdf,
@@ -73636,6 +76722,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_tls10_prf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tls12-prf",
         kind: Kind::Kdf,
@@ -73661,6 +76748,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_tls12_prf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tortuga-phc",
         kind: Kind::PwHash,
@@ -73688,6 +76776,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_tortuga_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "toy-r1",
         kind: Kind::Sign,
@@ -73711,6 +76800,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_toy_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tpy",
         kind: Kind::StreamCipher,
@@ -73734,6 +76824,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_tpy::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tpy6",
         kind: Kind::StreamCipher,
@@ -73757,6 +76848,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_tpy6::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tpypy",
         kind: Kind::StreamCipher,
@@ -73780,6 +76872,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_tpypy::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "triadaev1",
         kind: Kind::Aead,
@@ -73803,6 +76896,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_triadaev1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "triadhashv1",
         kind: Kind::Hash,
@@ -73826,6 +76920,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_triadhashv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "triflev1",
         kind: Kind::Aead,
@@ -73849,6 +76944,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_triflev1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "trivia0v1",
         kind: Kind::Aead,
@@ -73872,6 +76968,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_trivia0v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "trivia0v2",
         kind: Kind::Aead,
@@ -73895,6 +76992,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_trivia0v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "trivia128v1",
         kind: Kind::Aead,
@@ -73918,6 +77016,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_trivia128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "trivia128v2",
         kind: Kind::Aead,
@@ -73941,6 +77040,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_trivia128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "trivium",
         kind: Kind::StreamCipher,
@@ -73964,6 +77064,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_trivium::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tsc-3",
         kind: Kind::StreamCipher,
@@ -73987,6 +77088,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_tsc_3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tsc-4",
         kind: Kind::StreamCipher,
@@ -74010,6 +77112,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_tsc_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "ttmac",
         kind: Kind::Mac,
@@ -74033,6 +77136,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_ttmac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tts6440",
         kind: Kind::Sign,
@@ -74085,6 +77189,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_tuak::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuov-iii",
         kind: Kind::Sign,
@@ -74108,6 +77213,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_tuov_iii::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuov-iii-pkc",
         kind: Kind::Sign,
@@ -74131,6 +77237,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_tuov_iii_pkc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuov-iii-pkc-skc",
         kind: Kind::Sign,
@@ -74154,6 +77261,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_tuov_iii_pkc_skc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuov-ip",
         kind: Kind::Sign,
@@ -74177,6 +77285,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_tuov_ip::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuov-ip-pkc",
         kind: Kind::Sign,
@@ -74200,6 +77309,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_tuov_ip_pkc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuov-ip-pkc-skc",
         kind: Kind::Sign,
@@ -74223,6 +77333,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_tuov_ip_pkc_skc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuov-is",
         kind: Kind::Sign,
@@ -74246,6 +77357,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_tuov_is::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuov-is-pkc",
         kind: Kind::Sign,
@@ -74269,6 +77381,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_tuov_is_pkc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuov-is-pkc-skc",
         kind: Kind::Sign,
@@ -74292,6 +77405,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_tuov_is_pkc_skc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuov-v",
         kind: Kind::Sign,
@@ -74315,6 +77429,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_tuov_v::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuov-v-pkc",
         kind: Kind::Sign,
@@ -74338,6 +77453,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_tuov_v_pkc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuov-v-pkc-skc",
         kind: Kind::Sign,
@@ -74361,6 +77477,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_tuov_v_pkc_skc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuplehash128",
         kind: Kind::Hash,
@@ -74388,6 +77505,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tuplehash128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "tuplehash256",
         kind: Kind::Hash,
@@ -74415,6 +77533,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tuplehash256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "turboshake128",
         kind: Kind::Xof,
@@ -74438,6 +77557,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_turboshake128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "turboshake256",
         kind: Kind::Xof,
@@ -74461,6 +77581,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_turboshake256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "turing",
         kind: Kind::StreamCipher,
@@ -74484,6 +77605,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_turing::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twegift64locusaeadv1",
         kind: Kind::Aead,
@@ -74507,6 +77629,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_twegift64locusaeadv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twegift64lotusaeadv1",
         kind: Kind::Aead,
@@ -74530,6 +77653,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_twegift64lotusaeadv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twine-128",
         kind: Kind::BlockCipher,
@@ -74553,6 +77677,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_twine_128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twine-80",
         kind: Kind::BlockCipher,
@@ -74576,6 +77701,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_twine_80::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twine80n6clocv1",
         kind: Kind::Aead,
@@ -74599,6 +77725,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_twine80n6clocv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twine80n6t4clocv2",
         kind: Kind::Aead,
@@ -74622,6 +77749,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_twine80n6t4clocv2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twine80n6t4clocv3",
         kind: Kind::Aead,
@@ -74645,6 +77773,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_twine80n6t4clocv3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twister-224",
         kind: Kind::Hash,
@@ -74668,6 +77797,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_twister_224::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twister-256",
         kind: Kind::Hash,
@@ -74691,6 +77821,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_twister_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twister-384",
         kind: Kind::Hash,
@@ -74714,6 +77845,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_twister_384::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twister-512",
         kind: Kind::Hash,
@@ -74737,6 +77869,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_twister_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twocats",
         kind: Kind::PwHash,
@@ -74764,6 +77897,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_twocats::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "twofish",
         kind: Kind::BlockCipher,
@@ -74787,6 +77921,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_twofish::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn0-l1-r1",
         kind: Kind::Kem,
@@ -74810,6 +77945,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn0_l1_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn0-l2-r1",
         kind: Kind::Kem,
@@ -74833,6 +77969,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn0_l2_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn0-l3-r1",
         kind: Kind::Kem,
@@ -74856,6 +77993,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn0_l3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn0-l4-r1",
         kind: Kind::Kem,
@@ -74879,6 +78017,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn0_l4_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn0-l5-r1",
         kind: Kind::Kem,
@@ -74902,6 +78041,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn0_l5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn1-l1-r1",
         kind: Kind::Kem,
@@ -74925,6 +78065,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn1_l1_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn1-l2-r1",
         kind: Kind::Kem,
@@ -74948,6 +78089,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn1_l2_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn1-l3-r1",
         kind: Kind::Kem,
@@ -74971,6 +78113,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn1_l3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn1-l4-r1",
         kind: Kind::Kem,
@@ -74994,6 +78137,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn1_l4_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn1-l5-r1",
         kind: Kind::Kem,
@@ -75017,6 +78161,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn1_l5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn2-l1-r1",
         kind: Kind::Kem,
@@ -75040,6 +78185,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn2_l1_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn2-l2-r1",
         kind: Kind::Kem,
@@ -75063,6 +78209,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn2_l2_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn2-l3-r1",
         kind: Kind::Kem,
@@ -75086,6 +78233,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn2_l3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn2-l4-r1",
         kind: Kind::Kem,
@@ -75109,6 +78257,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn2_l4_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-n1-fn2-l5-r1",
         kind: Kind::Kem,
@@ -75132,6 +78281,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_n1_fn2_l5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-nd-l1-r1",
         kind: Kind::Kem,
@@ -75155,6 +78305,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_nd_l1_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-nd-l2-r1",
         kind: Kind::Kem,
@@ -75178,6 +78329,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_nd_l2_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-nd-l3-r1",
         kind: Kind::Kem,
@@ -75201,6 +78353,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_nd_l3_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-nd-l4-r1",
         kind: Kind::Kem,
@@ -75224,6 +78377,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_nd_l4_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "uround2-kem-nd-l5-r1",
         kind: Kind::Kem,
@@ -75247,6 +78401,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_uround2_kem_nd_l5_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "usaber-90s-r3",
         kind: Kind::Kem,
@@ -75270,6 +78425,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_usaber_90s_r3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "verhoeff",
         kind: Kind::Checksum,
@@ -75293,6 +78449,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_verhoeff::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vest",
         kind: Kind::StreamCipher,
@@ -75316,6 +78473,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_vest::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vest-16",
         kind: Kind::StreamCipher,
@@ -75339,6 +78497,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_vest_16::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vest-4",
         kind: Kind::StreamCipher,
@@ -75362,6 +78521,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_vest_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vest-8",
         kind: Kind::StreamCipher,
@@ -75385,6 +78545,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_vest_8::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vmpc",
         kind: Kind::StreamCipher,
@@ -75408,6 +78569,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_vmpc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vmpc-ksa3",
         kind: Kind::StreamCipher,
@@ -75431,6 +78593,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_vmpc_ksa3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vmpc-mac",
         kind: Kind::Aead,
@@ -75454,6 +78617,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_vmpc_mac::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vmpc-r",
         kind: Kind::StreamCipher,
@@ -75477,6 +78641,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_vmpc_r::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vortex-224-sha3r1",
         kind: Kind::Hash,
@@ -75500,6 +78665,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_vortex_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vortex-256-sha3r1",
         kind: Kind::Hash,
@@ -75523,6 +78689,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_vortex_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vortex-384-sha3r1",
         kind: Kind::Hash,
@@ -75546,6 +78713,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_vortex_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vortex-512-sha3r1",
         kind: Kind::Hash,
@@ -75569,6 +78737,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_vortex_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vox128-r1",
         kind: Kind::Sign,
@@ -75592,6 +78761,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_vox128_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vox192-r1",
         kind: Kind::Sign,
@@ -75615,6 +78785,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_vox192_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "vox256-r1",
         kind: Kind::Sign,
@@ -75638,6 +78809,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_vox256_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wage",
         kind: Kind::Aead,
@@ -75661,6 +78833,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_wage::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wageae128v1",
         kind: Kind::Aead,
@@ -75684,6 +78857,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_wageae128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wageae128v1-lwc1",
         kind: Kind::Aead,
@@ -75707,6 +78881,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_wageae128v1_lwc1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wake-ofb-be",
         kind: Kind::StreamCipher,
@@ -75730,6 +78905,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_wake_ofb_be::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wake-ofb-le",
         kind: Kind::StreamCipher,
@@ -75753,6 +78929,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_wake_ofb_le::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "walnutdsa-128-bkl",
         kind: Kind::Sign,
@@ -75776,6 +78953,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_walnutdsa_128_bkl::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "walnutdsa-128-sr",
         kind: Kind::Sign,
@@ -75799,6 +78977,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_walnutdsa_128_sr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "walnutdsa-128-srnd",
         kind: Kind::Sign,
@@ -75822,6 +79001,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_walnutdsa_128_srnd::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "walnutdsa-256-bkl",
         kind: Kind::Sign,
@@ -75845,6 +79025,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_walnutdsa_256_bkl::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "walnutdsa-256-sr",
         kind: Kind::Sign,
@@ -75868,6 +79049,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_walnutdsa_256_sr::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "walnutdsa-256-srnd",
         kind: Kind::Sign,
@@ -75891,6 +79073,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_walnutdsa_256_srnd::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wamm-224-sha3r1",
         kind: Kind::Hash,
@@ -75914,6 +79097,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_wamm_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wamm-256-sha3r1",
         kind: Kind::Hash,
@@ -75937,6 +79121,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_wamm_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wamm-384-sha3r1",
         kind: Kind::Hash,
@@ -75960,6 +79145,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_wamm_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wamm-512-sha3r1",
         kind: Kind::Hash,
@@ -75983,6 +79169,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_wamm_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "waterfall-224-sha3r1",
         kind: Kind::Hash,
@@ -76006,6 +79193,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_waterfall_224_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "waterfall-256-sha3r1",
         kind: Kind::Hash,
@@ -76029,6 +79217,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_waterfall_256_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "waterfall-384-sha3r1",
         kind: Kind::Hash,
@@ -76052,6 +79241,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_waterfall_384_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "waterfall-512-sha3r1",
         kind: Kind::Hash,
@@ -76075,6 +79265,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_waterfall_512_sha3r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wave1249-r1",
         kind: Kind::Sign,
@@ -76098,6 +79289,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_wave1249_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wave1644-r1",
         kind: Kind::Sign,
@@ -76121,6 +79313,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_wave1644_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wave822-r1",
         kind: Kind::Sign,
@@ -76144,6 +79337,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_wave822_r1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wg-stream-long-iv",
         kind: Kind::StreamCipher,
@@ -76167,6 +79361,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_wg_stream_long_iv::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wg-stream-small-iv",
         kind: Kind::StreamCipher,
@@ -76190,6 +79385,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_wg_stream_small_iv::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wheesht",
         kind: Kind::Aead,
@@ -76213,6 +79409,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_wheesht::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wheeshtv1mr3fr1t128",
         kind: Kind::Aead,
@@ -76236,6 +79433,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_wheeshtv1mr3fr1t128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wheeshtv1mr3fr1t256",
         kind: Kind::Aead,
@@ -76259,6 +79457,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_wheeshtv1mr3fr1t256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wheeshtv1mr3fr3t256",
         kind: Kind::Aead,
@@ -76282,6 +79481,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_wheeshtv1mr3fr3t256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wheeshtv1mr5fr7t256",
         kind: Kind::Aead,
@@ -76305,6 +79505,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_wheeshtv1mr5fr7t256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "whirlpool",
         kind: Kind::Hash,
@@ -76328,6 +79529,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_whirlpool::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "whirlpool-0",
         kind: Kind::Hash,
@@ -76351,6 +79553,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_whirlpool_0::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "whirlpool-t",
         kind: Kind::Hash,
@@ -76374,6 +79577,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_whirlpool_t::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "wyhash",
         kind: Kind::Checksum,
@@ -76397,6 +79601,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_wyhash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "x25519",
         kind: Kind::Kex,
@@ -76420,6 +79625,31 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_x25519::new),
     },
+    #[cfg(feature = "full")]
+    AlgoInfo {
+        id: "x25519-mlkem768",
+        kind: Kind::Kem,
+        category: "kem",
+        family: "hybrid-kem",
+        aliases: &["X25519MLKEM768"],
+        tier: Tier::Research,
+        status: Status::Active,
+        standards: &["draft-ietf-tls-ecdhe-mlkem"],
+        license: "Apache-2.0",
+        copyleft: false,
+        c_backed: false,
+        fips: false,
+        cose_alg: None,
+        oid: "",
+        sizes: Sizes { pk: Some(Len::fixed(1216)), sk: Some(Len::fixed(2432)), ct: Some(Len::fixed(1120)), ss: Some(Len::fixed(64)), seed: Some(Len::fixed(96)), coins: Some(Len::fixed(64)), ..Sizes::NONE },
+        params: &[],
+        test_params: &[],
+        dir: "kem/hybrid-kem/x25519-mlkem768",
+        kat: &["kat/openssl.json"],
+        smoke_skip: None,
+        ctor: Ctor::Kem(nextssl_algo_x25519_mlkem768::new),
+    },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "x448",
         kind: Kind::Kex,
@@ -76443,6 +79673,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_x448::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "x942-kdf",
         kind: Kind::Kdf,
@@ -76468,6 +79699,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_x942_kdf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "x963-kdf",
         kind: Kind::Kdf,
@@ -76493,6 +79725,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_x963_kdf::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xaes-256-gcm",
         kind: Kind::Aead,
@@ -76516,6 +79749,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_xaes_256_gcm::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "xchacha20",
         kind: Kind::StreamCipher,
@@ -76539,6 +79773,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_xchacha20::new),
     },
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "xchacha20-poly1305",
         kind: Kind::Aead,
@@ -76562,6 +79797,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_xchacha20_poly1305::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xifrat1-sign-i",
         kind: Kind::Sign,
@@ -76585,6 +79821,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_xifrat1_sign_i::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-sha2-10-192",
         kind: Kind::StatefulSign,
@@ -76608,6 +79845,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_sha2_10_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-sha2-10-256",
         kind: Kind::StatefulSign,
@@ -76631,6 +79869,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_sha2_10_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-sha2-10-512",
         kind: Kind::StatefulSign,
@@ -76654,6 +79893,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_sha2_10_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-sha2-16-192",
         kind: Kind::StatefulSign,
@@ -76677,6 +79917,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_sha2_16_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-sha2-16-256",
         kind: Kind::StatefulSign,
@@ -76700,6 +79941,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_sha2_16_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-sha2-16-512",
         kind: Kind::StatefulSign,
@@ -76723,6 +79965,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_sha2_16_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-sha2-20-192",
         kind: Kind::StatefulSign,
@@ -76746,6 +79989,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_sha2_20_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-sha2-20-256",
         kind: Kind::StatefulSign,
@@ -76769,6 +80013,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_sha2_20_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-sha2-20-512",
         kind: Kind::StatefulSign,
@@ -76792,6 +80037,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_sha2_20_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-shake-10-256",
         kind: Kind::StatefulSign,
@@ -76815,6 +80061,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_shake_10_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-shake-10-512",
         kind: Kind::StatefulSign,
@@ -76838,6 +80085,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_shake_10_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-shake-16-256",
         kind: Kind::StatefulSign,
@@ -76861,6 +80109,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_shake_16_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-shake-16-512",
         kind: Kind::StatefulSign,
@@ -76884,6 +80133,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_shake_16_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-shake-20-256",
         kind: Kind::StatefulSign,
@@ -76907,6 +80157,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_shake_20_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-shake-20-512",
         kind: Kind::StatefulSign,
@@ -76930,6 +80181,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_shake_20_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-shake256-10-192",
         kind: Kind::StatefulSign,
@@ -76953,6 +80205,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_shake256_10_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-shake256-10-256",
         kind: Kind::StatefulSign,
@@ -76976,6 +80229,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_shake256_10_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-shake256-16-192",
         kind: Kind::StatefulSign,
@@ -76999,6 +80253,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_shake256_16_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-shake256-16-256",
         kind: Kind::StatefulSign,
@@ -77022,6 +80277,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_shake256_16_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-shake256-20-192",
         kind: Kind::StatefulSign,
@@ -77045,6 +80301,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_shake256_20_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmss-shake256-20-256",
         kind: Kind::StatefulSign,
@@ -77068,6 +80325,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmss_shake256_20_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-20-2-192",
         kind: Kind::StatefulSign,
@@ -77091,6 +80349,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_20_2_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-20-2-256",
         kind: Kind::StatefulSign,
@@ -77114,6 +80373,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_20_2_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-20-2-512",
         kind: Kind::StatefulSign,
@@ -77137,6 +80397,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_20_2_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-20-4-192",
         kind: Kind::StatefulSign,
@@ -77160,6 +80421,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_20_4_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-20-4-256",
         kind: Kind::StatefulSign,
@@ -77183,6 +80445,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_20_4_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-20-4-512",
         kind: Kind::StatefulSign,
@@ -77206,6 +80469,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_20_4_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-40-2-192",
         kind: Kind::StatefulSign,
@@ -77229,6 +80493,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_40_2_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-40-2-256",
         kind: Kind::StatefulSign,
@@ -77252,6 +80517,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_40_2_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-40-2-512",
         kind: Kind::StatefulSign,
@@ -77275,6 +80541,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_40_2_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-40-4-192",
         kind: Kind::StatefulSign,
@@ -77298,6 +80565,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_40_4_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-40-4-256",
         kind: Kind::StatefulSign,
@@ -77321,6 +80589,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_40_4_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-40-4-512",
         kind: Kind::StatefulSign,
@@ -77344,6 +80613,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_40_4_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-40-8-192",
         kind: Kind::StatefulSign,
@@ -77367,6 +80637,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_40_8_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-40-8-256",
         kind: Kind::StatefulSign,
@@ -77390,6 +80661,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_40_8_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-40-8-512",
         kind: Kind::StatefulSign,
@@ -77413,6 +80685,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_40_8_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-60-12-192",
         kind: Kind::StatefulSign,
@@ -77436,6 +80709,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_60_12_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-60-12-256",
         kind: Kind::StatefulSign,
@@ -77459,6 +80733,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_60_12_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-60-12-512",
         kind: Kind::StatefulSign,
@@ -77482,6 +80757,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_60_12_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-60-3-192",
         kind: Kind::StatefulSign,
@@ -77505,6 +80781,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_60_3_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-60-3-256",
         kind: Kind::StatefulSign,
@@ -77528,6 +80805,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_60_3_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-60-3-512",
         kind: Kind::StatefulSign,
@@ -77551,6 +80829,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_60_3_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-60-6-192",
         kind: Kind::StatefulSign,
@@ -77574,6 +80853,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_60_6_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-60-6-256",
         kind: Kind::StatefulSign,
@@ -77597,6 +80877,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_60_6_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-sha2-60-6-512",
         kind: Kind::StatefulSign,
@@ -77620,6 +80901,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_sha2_60_6_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-20-2-256",
         kind: Kind::StatefulSign,
@@ -77643,6 +80925,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_20_2_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-20-2-512",
         kind: Kind::StatefulSign,
@@ -77666,6 +80949,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_20_2_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-20-4-256",
         kind: Kind::StatefulSign,
@@ -77689,6 +80973,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_20_4_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-20-4-512",
         kind: Kind::StatefulSign,
@@ -77712,6 +80997,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_20_4_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-40-2-256",
         kind: Kind::StatefulSign,
@@ -77735,6 +81021,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_40_2_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-40-2-512",
         kind: Kind::StatefulSign,
@@ -77758,6 +81045,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_40_2_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-40-4-256",
         kind: Kind::StatefulSign,
@@ -77781,6 +81069,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_40_4_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-40-4-512",
         kind: Kind::StatefulSign,
@@ -77804,6 +81093,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_40_4_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-40-8-256",
         kind: Kind::StatefulSign,
@@ -77827,6 +81117,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_40_8_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-40-8-512",
         kind: Kind::StatefulSign,
@@ -77850,6 +81141,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_40_8_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-60-12-256",
         kind: Kind::StatefulSign,
@@ -77873,6 +81165,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_60_12_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-60-12-512",
         kind: Kind::StatefulSign,
@@ -77896,6 +81189,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_60_12_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-60-3-256",
         kind: Kind::StatefulSign,
@@ -77919,6 +81213,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_60_3_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-60-3-512",
         kind: Kind::StatefulSign,
@@ -77942,6 +81237,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_60_3_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-60-6-256",
         kind: Kind::StatefulSign,
@@ -77965,6 +81261,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_60_6_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake-60-6-512",
         kind: Kind::StatefulSign,
@@ -77988,6 +81285,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake_60_6_512::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-20-2-192",
         kind: Kind::StatefulSign,
@@ -78011,6 +81309,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_20_2_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-20-2-256",
         kind: Kind::StatefulSign,
@@ -78034,6 +81333,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_20_2_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-20-4-192",
         kind: Kind::StatefulSign,
@@ -78057,6 +81357,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_20_4_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-20-4-256",
         kind: Kind::StatefulSign,
@@ -78080,6 +81381,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_20_4_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-40-2-192",
         kind: Kind::StatefulSign,
@@ -78103,6 +81405,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_40_2_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-40-2-256",
         kind: Kind::StatefulSign,
@@ -78126,6 +81429,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_40_2_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-40-4-192",
         kind: Kind::StatefulSign,
@@ -78149,6 +81453,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_40_4_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-40-4-256",
         kind: Kind::StatefulSign,
@@ -78172,6 +81477,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_40_4_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-40-8-192",
         kind: Kind::StatefulSign,
@@ -78195,6 +81501,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_40_8_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-40-8-256",
         kind: Kind::StatefulSign,
@@ -78218,6 +81525,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_40_8_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-60-12-192",
         kind: Kind::StatefulSign,
@@ -78241,6 +81549,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_60_12_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-60-12-256",
         kind: Kind::StatefulSign,
@@ -78264,6 +81573,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_60_12_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-60-3-192",
         kind: Kind::StatefulSign,
@@ -78287,6 +81597,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_60_3_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-60-3-256",
         kind: Kind::StatefulSign,
@@ -78310,6 +81621,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_60_3_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-60-6-192",
         kind: Kind::StatefulSign,
@@ -78333,6 +81645,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_60_6_192::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xmssmt-shake256-60-6-256",
         kind: Kind::StatefulSign,
@@ -78356,6 +81669,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StatefulSign(nextssl_algo_xmssmt_shake256_60_6_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoodyak",
         kind: Kind::Aead,
@@ -78379,6 +81693,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_xoodyak::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoodyak-hash",
         kind: Kind::Hash,
@@ -78402,6 +81717,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_xoodyak_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoodyakround3",
         kind: Kind::Aead,
@@ -78425,6 +81741,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_xoodyakround3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoodyakv1",
         kind: Kind::Aead,
@@ -78448,6 +81765,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_xoodyakv1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoodyakv1-hash",
         kind: Kind::Hash,
@@ -78471,6 +81789,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_xoodyakv1_hash::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoofff",
         kind: Kind::Mac,
@@ -78494,6 +81813,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_xoofff::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoroshiro128-plus",
         kind: Kind::Prng,
@@ -78517,6 +81837,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoroshiro128_plus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoroshiro128-plus-2016-55-14-36",
         kind: Kind::Prng,
@@ -78540,6 +81861,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoroshiro128_plus_2016_55_14_36::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoroshiro128-plusplus",
         kind: Kind::Prng,
@@ -78563,6 +81885,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoroshiro128_plusplus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoroshiro128-starstar",
         kind: Kind::Prng,
@@ -78586,6 +81909,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoroshiro128_starstar::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoroshiro64-star",
         kind: Kind::Prng,
@@ -78609,6 +81933,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoroshiro64_star::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoroshiro64-starstar",
         kind: Kind::Prng,
@@ -78632,6 +81957,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoroshiro64_starstar::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xorshift128",
         kind: Kind::Prng,
@@ -78655,6 +81981,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xorshift128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoshiro128-plus",
         kind: Kind::Prng,
@@ -78678,6 +82005,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoshiro128_plus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoshiro128-plusplus",
         kind: Kind::Prng,
@@ -78701,6 +82029,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoshiro128_plusplus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoshiro128-starstar",
         kind: Kind::Prng,
@@ -78724,6 +82053,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoshiro128_starstar::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoshiro256-plus",
         kind: Kind::Prng,
@@ -78747,6 +82077,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoshiro256_plus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoshiro256-plusplus",
         kind: Kind::Prng,
@@ -78770,6 +82101,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoshiro256_plusplus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoshiro256-starstar",
         kind: Kind::Prng,
@@ -78793,6 +82125,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoshiro256_starstar::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoshiro512-plus",
         kind: Kind::Prng,
@@ -78816,6 +82149,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoshiro512_plus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoshiro512-plusplus",
         kind: Kind::Prng,
@@ -78839,6 +82173,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoshiro512_plusplus::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xoshiro512-starstar",
         kind: Kind::Prng,
@@ -78862,6 +82197,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoshiro512_starstar::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xsalsa20",
         kind: Kind::StreamCipher,
@@ -78885,6 +82221,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_xsalsa20::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xsalsa20poly1305",
         kind: Kind::Aead,
@@ -78908,6 +82245,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_xsalsa20poly1305::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xtea",
         kind: Kind::BlockCipher,
@@ -78931,6 +82269,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_xtea::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xtr-dh-342",
         kind: Kind::Kex,
@@ -78954,6 +82293,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_xtr_dh_342::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xxh128",
         kind: Kind::Checksum,
@@ -78977,6 +82317,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_xxh128::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xxh3",
         kind: Kind::Checksum,
@@ -79000,6 +82341,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_xxh3::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xxhash32",
         kind: Kind::Checksum,
@@ -79023,6 +82365,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_xxhash32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xxhash64",
         kind: Kind::Checksum,
@@ -79046,6 +82389,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Checksum(nextssl_algo_xxhash64::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "xxtea",
         kind: Kind::BlockCipher,
@@ -79071,6 +82415,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_xxtea::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "yaes",
         kind: Kind::Aead,
@@ -79094,6 +82439,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_yaes::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "yaes128v2",
         kind: Kind::Aead,
@@ -79117,6 +82463,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_yaes128v2::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "yamb-256",
         kind: Kind::StreamCipher,
@@ -79140,6 +82487,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_yamb_256::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "yamb-4",
         kind: Kind::StreamCipher,
@@ -79163,6 +82511,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_yamb_4::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "yarara128v1",
         kind: Kind::Aead,
@@ -79186,6 +82535,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_yarara128v1::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "yarn-phc",
         kind: Kind::PwHash,
@@ -79213,6 +82563,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_yarn_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "yescrypt",
         kind: Kind::PwHash,
@@ -79242,6 +82593,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_yescrypt::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "yescrypt-phc",
         kind: Kind::PwHash,
@@ -79269,6 +82621,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_yescrypt_phc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "z-base-32",
         kind: Kind::Encoding,
@@ -79292,6 +82645,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_z_base_32::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "z85",
         kind: Kind::Encoding,
@@ -79315,6 +82669,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_z85::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "zorro",
         kind: Kind::BlockCipher,
@@ -79338,6 +82693,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_zorro::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "zuc",
         kind: Kind::StreamCipher,
@@ -79361,6 +82717,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_zuc::new),
     },
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "zuc-256",
         kind: Kind::StreamCipher,

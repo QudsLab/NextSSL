@@ -16,7 +16,7 @@ crate-type = ["cdylib", "rlib"]
 copyleft = ["nextssl/copyleft"]
 
 [dependencies]
-nextssl.workspace = true
+nextssl = { workspace = true, features = ["full"] }
 wasm-bindgen = "0.2"
 
 # On wasm32-unknown-unknown there is no OS entropy: crates in the registry that pull getrandom

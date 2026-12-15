@@ -858,6 +858,61 @@
    "I",
    "O"
   ],
+  "tls_accept": [
+   "U64",
+   "P64"
+  ],
+  "tls_client_config_new": [
+   "S",
+   "I",
+   "P64"
+  ],
+  "tls_close": [
+   "U64"
+  ],
+  "tls_config_free": [
+   "U64"
+  ],
+  "tls_connect": [
+   "U64",
+   "S",
+   "P64"
+  ],
+  "tls_free": [
+   "U64"
+  ],
+  "tls_info_json": [
+   "U64",
+   "O"
+  ],
+  "tls_pull": [
+   "U64",
+   "O"
+  ],
+  "tls_push": [
+   "U64",
+   "I",
+   "PZ"
+  ],
+  "tls_read": [
+   "U64",
+   "O"
+  ],
+  "tls_server_config_new": [
+   "S",
+   "I",
+   "I",
+   "P64"
+  ],
+  "tls_state": [
+   "U64",
+   "P32"
+  ],
+  "tls_write": [
+   "U64",
+   "I",
+   "PZ"
+  ],
   "verify_detached": [
    "S",
    "S",

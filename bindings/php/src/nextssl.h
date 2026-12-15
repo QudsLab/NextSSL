@@ -665,6 +665,26 @@ int32_t nextssl_stream_apply(const char *alg,
                              const struct nextssl_in *nonce,
                              const struct nextssl_in *data,
                              struct nextssl_out *out);
+int32_t nextssl_tls_accept(uint64_t config, uint64_t *handle);
+int32_t nextssl_tls_client_config_new(const char *profile,
+                                      const struct nextssl_in *roots_pem,
+                                      uint64_t *handle);
+int32_t nextssl_tls_close(uint64_t handle);
+int32_t nextssl_tls_config_free(uint64_t handle);
+int32_t nextssl_tls_connect(uint64_t config, const char *server_name, uint64_t *handle);
+int32_t nextssl_tls_free(uint64_t handle);
+int32_t nextssl_tls_info_json(uint64_t handle, struct nextssl_out *out);
+int32_t nextssl_tls_pull(uint64_t handle, struct nextssl_out *out);
+int32_t nextssl_tls_push(uint64_t handle, const struct nextssl_in *data, size_t *consumed);
+int32_t nextssl_tls_read(uint64_t handle,
+                         struct nextssl_out *out);
+int32_t nextssl_tls_server_config_new(const char *profile,
+                                      const struct nextssl_in *chain_pem,
+                                      const struct nextssl_in *key_pem,
+                                      uint64_t *handle);
+int32_t nextssl_tls_state(uint64_t handle,
+                          uint32_t *flags);
+int32_t nextssl_tls_write(uint64_t handle, const struct nextssl_in *data, size_t *written);
 int32_t nextssl_verify(const char *alg,
                        const uint8_t *pk,
                        size_t pk_len,

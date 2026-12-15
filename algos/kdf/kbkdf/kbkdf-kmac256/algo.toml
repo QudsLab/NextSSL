@@ -3,7 +3,7 @@ kind      = "kdf"
 category  = "kdf"
 family    = "kbkdf"
 aliases   = []
-tier      = "candidate"
+tier      = "standard"
 status    = "active"
 standards = ["NIST SP 800-108r1 section 4.4"]
 fips      = false
@@ -13,7 +13,7 @@ upstream  = { crate = "tiny-keccak", version = "=2.0.2", license = "CC0-1.0" }
 # tiny-keccak keeps its sponge state without zeroize-on-drop (known upstream gap).
 
 [kat]
-files = ["kat/kat.json"]
+files = ["kat/kat.json", "kat/acvp.json"]
 
 [sizes]
 out = { min = 1, max = 1048576 }

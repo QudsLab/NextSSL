@@ -22,10 +22,12 @@ all = { level = "warn", priority = -1 }
 [workspace.dependencies]
 nextssl-core = { path = "crates/nextssl-core" }
 nextssl-cbuild = { path = "crates/nextssl-cbuild" }
-nextssl-registry = { path = "crates/nextssl-registry" }
+# Without default features: each crate picks `full` (every algorithm) or one product (profiles/*.toml)
+# through its own generated features, so a CommonSSL / TinySSL build never pulls in `full`.
+nextssl-registry = { path = "crates/nextssl-registry", default-features = false }
 nextssl-compose = { path = "crates/nextssl-compose" }
-nextssl = { path = "crates/nextssl" }
-nextssl-root = { path = "crates/nextssl-root" }
+nextssl = { path = "crates/nextssl", default-features = false }
+nextssl-root = { path = "crates/nextssl-root", default-features = false }
 subtle = { version = "2", default-features = false }
 zeroize = { version = "1", default-features = false, features = ["alloc"] }
 base64ct = { version = "=1.8.3", default-features = false, features = ["alloc"] }

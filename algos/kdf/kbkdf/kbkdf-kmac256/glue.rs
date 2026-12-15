@@ -46,3 +46,44 @@ impl Kdf for Impl {
 pub fn new(_params: &Params) -> Result<Box<dyn Kdf>> {
     Ok(Box::new(Impl))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn hex(s: &str) -> Vec<u8> {
+        (0..s.len() / 2)
+            .map(|i| u8::from_str_radix(&s[2 * i..2 * i + 2], 16).unwrap())
+            .collect()
+    }
+
+    /// NIST ACVP-Server KDF-KMAC-Sp800-108r1 sample vectors, the KMAC-256 group (kat/acvp.json): label is the
+    /// KMAC customization string S (salt here), context the input X (info here).
+    #[test]
+    #[cfg_attr(miri, ignore)]
+    fn acvp_vectors() {
+        let doc: serde_json::Value = serde_json::from_str(include_str!("kat/acvp.json")).unwrap();
+        let h = |v: &serde_json::Value, k: &str| hex(v[k].as_str().unwrap());
+        let kdf = new(&Params::new()).unwrap();
+        let mut n = 0;
+        for v in doc["vectors"].as_array().unwrap() {
+            let key = SymmetricKey::from_bytes(&h(v, "key_hex"), Len::range(1, IKM_MAX)).unwrap();
+            let mut out = vec![0u8; v["out_len"].as_u64().unwrap() as usize];
+            kdf.derive(&key, &h(v, "label_hex"), &h(v, "context_hex"), &mut out)
+                .unwrap();
+            assert_eq!(out, h(v, "want_hex"), "tcId {}", v["tcId"]);
+            n += 1;
+        }
+        assert_eq!(n, 50, "ACVP vector count");
+    }
+
+    #[test]
+    fn rejects_bad_lengths() {
+        let kdf = new(&Params::new()).unwrap();
+        let key = SymmetricKey::from_bytes(&[1u8; 32], Len::range(1, IKM_MAX)).unwrap();
+        assert!(kdf.derive(&key, b"", b"", &mut []).is_err());
+        assert!(kdf
+            .derive(&key, &vec![0u8; SALT_MAX + 1], b"", &mut [0u8; 8])
+            .is_err());
+    }
+}

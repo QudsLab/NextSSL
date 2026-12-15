@@ -741,7 +741,14 @@ def ensure_docker():
 def cleanup():
     """Owner rule: after every run give memory and CPU back. Stops this tool's containers (if a run was
     interrupted), drops the Docker VM's page cache, then stops Docker Desktop (unless --keep-docker), which
-    gives the VM's memory (up to the 10 GB .wslconfig cap) back to Windows."""
+    gives the VM's memory (up to the 10 GB .wslconfig cap) back to Windows. First it runs tools/cache_gc.py
+    --apply (owner rule 2026-12-15: all caches together <= 70 GB, outdated caches deleted, never stacked); that
+    also measures the Docker images and volumes while the engine still runs."""
+    gc = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cache_gc.py'),
+                         '--apply'], capture_output=True, text=True)
+    print(gc.stdout.rstrip(), flush=True)
+    if gc.returncode != 0:
+        print('cleanup: caches are over the 70 GB budget - clean them before the next run', flush=True)
     if not docker_up():
         return
     n = stop_own_containers()

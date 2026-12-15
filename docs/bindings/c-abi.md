@@ -185,6 +185,68 @@ is deliberately not exported.
 Kind names: `hash xof mac kdf pwhash aead aeadnsec blockcipher streamcipher mode blockmode kem kex sign rng drbg encoding
 checksum pow zk threshold vdf pke pake statefulsign he`.
 
+## TLS 1.3
+
+`nextssl_tls_*` speak TLS 1.3 with the CommonSSL / TinySSL algorithm sets (crates/nextssl-tls: rustls, pinned
+and unmodified, with every primitive from NextSSL algorithm crates). Profiles:
+
+| profile            | cipher suites                                | key exchange groups                                     | certificates         |
+|--------------------|----------------------------------------------|---------------------------------------------------------|----------------------|
+| `commonssl`        | TLS_AES_256_GCM_SHA384, TLS_CHACHA20_POLY1305_SHA256 | X25519MLKEM768, SecP384r1MLKEM1024, MLKEM1024, MLKEM768 | ML-DSA-87, ML-DSA-65 |
+| `commonssl-strict` | same                                         | SecP384r1MLKEM1024, MLKEM1024                           | ML-DSA-87            |
+| `tinyssl`          | TLS_AES_256_GCM_SHA384                       | SecP384r1MLKEM1024, MLKEM1024                           | ML-DSA-87            |
+
+TLS 1.2 and classical-only key exchange or certificates are never offered (no silent downgrade): a peer without a
+common post-quantum group or an ML-DSA certificate fails the handshake with an explicit error. Interoperability is
+tested against OpenSSL 3.5 `s_server` / `s_client` in both directions (`crates/nextssl-tls/tests/openssl_interop.rs`).
+A CommonSSL library offers `commonssl`, `commonssl-strict` and `tinyssl`; a TinySSL library only `tinyssl`.
+
+The connection is **sans-I/O**: it never touches a socket. Your code moves bytes:
+
+| call | direction |
+|---|---|
+| `nextssl_tls_push(conn, in, &consumed)` | bytes that arrived from the network go into the connection |
+| `nextssl_tls_pull(conn, out)` | bytes to send to the network come out (`out.len`) |
+| `nextssl_tls_write(conn, in, &written)` | plaintext for the peer |
+| `nextssl_tls_read(conn, out)` | plaintext from the peer (`out.len`, 0 = none yet) |
+| `nextssl_tls_state(conn, &flags)` | `NEXTSSL_TLS_HANDSHAKING`, `_WANTS_WRITE`, `_READABLE`, `_PEER_CLOSED`, `_WANTS_READ`, `_FAILED` |
+
+`pull` and `read` are stream reads: they fill up to `out.cap` and leave the rest queued, so they never fail with
+`BAD_OUTPUT_LEN`. Configurations (`nextssl_tls_client_config_new(profile, roots_pem)`,
+`nextssl_tls_server_config_new(profile, chain_pem, key_pem)`) are shared by many connections
+(`nextssl_tls_connect(config, server_name)`, `nextssl_tls_accept(config)`). Private keys are PKCS#8 ML-DSA keys in
+the seed or seed+expanded form (RFC 9881; what `openssl genpkey -algorithm ML-DSA-87` writes). A failed connection
+returns `NEXTSSL_ERR_PROTOCOL_ABORTED`; `nextssl_tls_info_json` gives the reason and, once connected, the version,
+suite and group. Pull once more after a failure to send the alert, then `nextssl_tls_free`.
+
+A blocking client over a connected socket `fd`:
+
+```c
+uint64_t cfg, conn; size_t n; uint32_t f; uint8_t net[16384], txt[16384];
+nextssl_in roots = { ca_pem, ca_pem_len };
+nextssl_tls_client_config_new("commonssl", &roots, &cfg);
+nextssl_tls_connect(cfg, "example.org", &conn);
+nextssl_in req = { (const uint8_t *)"GET / HTTP/1.0\r\n\r\n", 18 };
+nextssl_tls_write(conn, &req, &n);              /* queued until the handshake is done */
+for (;;) {
+    nextssl_out o = { net, sizeof net, 0 };     /* 1. send what the connection has */
+    while (nextssl_tls_pull(conn, &o) == NEXTSSL_OK && o.len) send(fd, net, o.len, 0);
+    nextssl_tls_state(conn, &f);
+    if (f & (NEXTSSL_TLS_PEER_CLOSED | NEXTSSL_TLS_FAILED)) break;
+    ssize_t k = recv(fd, net, sizeof net, 0);   /* 2. feed what arrived */
+    if (k <= 0) break;
+    for (size_t off = 0; off < (size_t)k; off += n) {
+        nextssl_in in = { net + off, (size_t)k - off };
+        if (nextssl_tls_push(conn, &in, &n) != NEXTSSL_OK) goto done;
+        nextssl_out t = { txt, sizeof txt, 0 };  /* 3. take the plaintext (this also makes room) */
+        while (nextssl_tls_read(conn, &t) == NEXTSSL_OK && t.len) fwrite(txt, 1, t.len, stdout);
+    }
+}
+done:
+nextssl_tls_free(conn);
+nextssl_tls_config_free(cfg);
+```
+
 ## What the ABI does not do
 
 * No incremental (streaming) hashing or encryption: every call is one-shot (the underlying traits are one-shot).

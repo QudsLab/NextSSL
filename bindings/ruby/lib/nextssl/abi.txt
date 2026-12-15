@@ -122,6 +122,19 @@ fn root_zk_verify S S I I I
 fn sign_detached S S I I I O
 fn sign_keygen S S O O
 fn stream_apply S S I I I O
+fn tls_accept U64 P64
+fn tls_client_config_new S I P64
+fn tls_close U64
+fn tls_config_free U64
+fn tls_connect U64 S P64
+fn tls_free U64
+fn tls_info_json U64 O
+fn tls_pull U64 O
+fn tls_push U64 I PZ
+fn tls_read U64 O
+fn tls_server_config_new S I I P64
+fn tls_state U64 P32
+fn tls_write U64 I PZ
 fn verify_detached S S I I I I
 fn xof S S I Z O
 fn xof_start S S P64

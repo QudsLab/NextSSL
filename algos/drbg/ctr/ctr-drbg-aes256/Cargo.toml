@@ -16,6 +16,7 @@ zeroize.workspace = true
 
 [dev-dependencies]
 nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
 
 [build-dependencies]
 nextssl-cbuild.workspace = true

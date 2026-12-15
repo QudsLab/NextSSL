@@ -17,7 +17,7 @@ mod ffi {
         fn b2b_setup();
         #[link_name = "nextssl__blake2b_512_sodium__nextssl_b2b"]
         fn b2b(out: *mut u8, inp: *const u8, inlen: usize, key: *const u8, keylen: usize) -> c_int;
-        #[cfg(test)]
+        #[cfg(all(test, target_arch = "x86_64"))]
         #[link_name = "nextssl__blake2b_512_sodium__nextssl_b2b_level"]
         fn b2b_level() -> c_int;
     }
@@ -46,7 +46,7 @@ mod ffi {
         }
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(super) fn level() -> i32 {
         setup();
         // SAFETY: no arguments; reads the CPU feature record filled by setup().

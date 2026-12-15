@@ -228,3 +228,5 @@ kangarootwelve k12
 kt256 kangarootwelve-256
 shake256 shake-256
 shake128 shake-128
+secp384r1-mlkem1024 SecP384r1MLKEM1024
+x25519-mlkem768 X25519MLKEM768
