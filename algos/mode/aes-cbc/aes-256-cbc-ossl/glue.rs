@@ -100,8 +100,14 @@ mod asm {
 
     /// CBC over whole blocks of `data`, in place, from `iv`.
     pub fn cbc(k: &Keys, encrypt: bool, iv: &[u8; 16], data: &mut [u8]) {
-        debug_assert_eq!(data.len() % 16, 0);
         let mut ivec = *iv;
+        cbc_chain(k, encrypt, &mut ivec, data);
+    }
+
+    /// CBC over whole blocks; `ivec` becomes the IV of the next call (as aesni_cbc_encrypt leaves it), so
+    /// calls in a row continue one chain.
+    pub fn cbc_chain(k: &Keys, encrypt: bool, ivec: &mut [u8; 16], data: &mut [u8]) {
+        debug_assert_eq!(data.len() % 16, 0);
         let p = data.as_mut_ptr();
         let key = if encrypt { &k.enc } else { &k.dec };
         // SAFETY: p points to data.len() bytes (a multiple of 16), read and written in place (aesni_cbc_encrypt
@@ -291,6 +297,25 @@ impl BlockMode for Mode {
     }
 }
 
+/// One CBC chain in pieces of whole blocks (EVP_EncryptUpdate / EVP_DecryptUpdate without padding).
+#[cfg(target_arch = "x86_64")]
+struct CbcStream<'b> {
+    keys: &'b asm::Keys,
+    encrypt: bool,
+    ivec: [u8; 16],
+}
+
+#[cfg(target_arch = "x86_64")]
+impl nextssl_core::CipherStream for CbcStream<'_> {
+    fn update(&mut self, buf: &mut [u8]) -> Result<()> {
+        whole_blocks(buf.len())?;
+        if !buf.is_empty() {
+            asm::cbc_chain(self.keys, self.encrypt, &mut self.ivec, buf);
+        }
+        Ok(())
+    }
+}
+
 impl BlockModeKeyed for Bound {
     fn encrypt(&self, nonce: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
         Bound::encrypt(self, nonce, pt)
@@ -306,6 +331,25 @@ impl BlockModeKeyed for Bound {
 
     fn decrypt_in_place(&self, nonce: &[u8], buf: &mut [u8]) -> Result<()> {
         self.in_place(false, nonce, buf)
+    }
+
+    fn stream<'b>(
+        &'b self,
+        nonce: &[u8],
+        encrypt: bool,
+    ) -> Result<Box<dyn nextssl_core::CipherStream + 'b>> {
+        match self {
+            #[cfg(target_arch = "x86_64")]
+            Bound::Asm(Padding::None, keys) => Ok(Box::new(CbcStream {
+                keys,
+                encrypt,
+                ivec: iv_of(nonce)?,
+            })),
+            // padding is applied once, at the end of a message: not a streaming mode here
+            #[cfg(target_arch = "x86_64")]
+            Bound::Asm(Padding::Pkcs7, _) => Err(Error::Unsupported),
+            Bound::Portable(kd) => kd.stream(nonce, encrypt),
+        }
     }
 }
 
@@ -359,6 +403,38 @@ mod tests {
         p
     }
 
+    /// Streaming in pieces gives the bytes of one whole-message pass, both ways.
+    // the portable fallback (other targets, no AES-NI) has no streaming form
+    #[cfg(target_arch = "x86_64")]
+    #[test]
+    fn stream_in_pieces_equals_one_pass() {
+        let m = new(&Params::new()).unwrap();
+        let k = SymmetricKey::from_bytes(&[0x42; 32], Len::range(0, 64)).unwrap();
+        let nonce = [9u8; 16];
+        let msg: Vec<u8> = (0..1024u32).map(|i| (i * 31 % 251) as u8).collect();
+        let whole = m.encrypt(&k, &nonce, &msg).unwrap();
+        let kd = m.with_key(&k).unwrap();
+        for pieces in [&[16usize, 32, 48, 160][..], &[1024], &[16]] {
+            for encrypt in [true, false] {
+                let mut st = kd.stream(&nonce, encrypt).unwrap();
+                let (mut buf, want) = if encrypt {
+                    (msg.clone(), whole.clone())
+                } else {
+                    (whole.clone(), msg.clone())
+                };
+                let mut at = 0;
+                for &n in pieces.iter().cycle() {
+                    if at == buf.len() {
+                        break;
+                    }
+                    let end = (at + n).min(buf.len());
+                    st.update(&mut buf[at..end]).unwrap();
+                    at = end;
+                }
+                assert_eq!(buf, want, "pieces {pieces:?} encrypt {encrypt}");
+            }
+        }
+    }
     #[test]
     fn sizes_match_metadata() {
         let s = new(&Params::new()).unwrap().sizes();

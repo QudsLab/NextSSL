@@ -25,23 +25,27 @@ name = "commonssl"
 version = 2
 
 [core]
-hash = ["sha384", "sha512", "sha3-384", "sha3-512", "blake2b-512"]
+hash = ["sha384", "sha512", "sha3-384", "sha3-512", "blake2b-512", "blake2bp", "parallelhash256",
+        "tuplehash256", "streebog512"]
 # XOF output length is the caller's: 64 bytes or more gives category 5
-xof = ["shake256", "cshake256", "kmacxof256"]
-mac = ["hmac-sha256", "hmac-sha512", "hmac-sha3-256", "hmac-sha3-384", "hmac-sha3-512", "kmac256", "blake2b-mac"]
-kdf = ["hkdf-sha256", "pbkdf2-hmac-sha512"]
-password = ["argon2id", "scrypt"]
-block = ["aes-256"]
+xof = ["shake256", "cshake256", "kmacxof256", "kt256"]
+mac = ["hmac-sha256", "hmac-sha512", "hmac-sha3-256", "hmac-sha3-384", "hmac-sha3-512", "kmac256",
+       "blake2b-mac", "blake3-mac"]
+kdf = ["hkdf-sha256", "pbkdf2-hmac-sha512", "kbkdf-kmac256"]
+password = ["argon2id", "scrypt", "argon2i", "yescrypt"]
+block = ["aes-256", "camellia-256", "aria-256", "serpent-256", "kuznyechik", "kalyna-256-256",
+         "threefish-512", "threefish-1024"]
 mode = ["aes-256-cbc", "aes-256-ctr", "aes-256-cfb", "aes-256-cfb8", "aes-256-ofb", "aes-256-xts"]
-stream = ["chacha20", "xchacha20"]
+stream = ["chacha20", "xchacha20", "xsalsa20", "salsa20", "camellia-256-ctr"]
 aead = ["aes-256-gcm", "aes-256-ccm", "aes-256-gcm-siv", "aes-256-eax", "aes-siv-cmac-512",
-        "chacha20-poly1305", "xchacha20-poly1305", "aegis256"]
+        "chacha20-poly1305", "xchacha20-poly1305", "aegis256", "xaes-256-gcm", "aegis256x4"]
 kem = ["ml-kem-768", "ml-kem-1024"]
 sign = ["ml-dsa-65", "ml-dsa-87",
         "slh-dsa-sha2-192s", "slh-dsa-sha2-192f", "slh-dsa-sha2-256s", "slh-dsa-sha2-256f",
         "slh-dsa-shake-192s", "slh-dsa-shake-192f", "slh-dsa-shake-256s", "slh-dsa-shake-256f"]
-rng = ["os-entropy", "hmac-drbg-sha256"]
-encoding = ["base16", "base32", "base32hex", "base64", "base64url"]
+rng = ["os-entropy", "hmac-drbg-sha256", "ctr-drbg-aes256", "hash-drbg-sha512"]
+encoding = ["base16", "base32", "base32hex", "base64", "base64url", "hex", "base58", "base58check",
+            "base64-nopad", "base64-mime", "base85", "z85", "bech32", "bech32m", "base45", "base91"]
 
 [levels]
 # core ids that are NOT in the strict level, with the reason
@@ -54,6 +58,8 @@ not_strict = [
     # unauthenticated encryption: strong cipher, but malleable when used alone
     "aes-256", "aes-256-cbc", "aes-256-ctr", "aes-256-cfb", "aes-256-cfb8", "aes-256-ofb", "aes-256-xts",
     "chacha20", "xchacha20",
+    "camellia-256", "aria-256", "serpent-256", "kuznyechik", "kalyna-256-256", "threefish-512", "threefish-1024",
+    "xsalsa20", "salsa20", "camellia-256-ctr",
 ]
 
 [pending]
@@ -64,8 +70,6 @@ sign = ["fn-dsa-1024", "lms-sha256-h10-w8", "xmss-sha2-10-256"]
 hybrid_kem = ["x25519-mlkem768", "secp384r1-mlkem1024"]
 hybrid_sign = ["composite-sig-mldsa65-ecdsa-p384-sha512", "composite-sig-mldsa87-ecdsa-p384-sha512",
                "composite-sig-mldsa87-ed448-shake256"]
-rng = ["ctr-drbg-aes256", "hash-drbg-sha512"]
-kdf = ["kbkdf-kmac256"]
 
 [impl]
 # Faster implementation of the same id (same encodings, same KATs, differential test against the
@@ -75,6 +79,7 @@ kdf = ["kbkdf-kmac256"]
 "ml-dsa-65" = "ml-dsa-65-libcrux"
 "ml-dsa-87" = "ml-dsa-87-libcrux"
 "aegis256" = "aegis256-aegisc"
+"aegis256x4" = "aegis256x4-aegisc"
 # OpenSSL's own assembly: AES-GCM AVX-512 and ChaCha20-Poly1305 from 4-8 KiB (ring below), SHA-384/512,
 # ChaCha20 and AES-CTR (multi-core from 1 MiB), AES-XTS, AES-CBC, AES-CCM, HMAC-SHA-512 (OpenSSL hmac.c),
 # SHA3-384/512, SHAKE256 and HMAC-SHA3 (keccak1600 assembly).
@@ -86,6 +91,8 @@ kdf = ["kbkdf-kmac256"]
 "aes-256-ctr" = "aes-256-ctr-ossl"
 "aes-256-xts" = "aes-256-xts-ossl"
 "aes-256-cbc" = "aes-256-cbc-ossl"
+"aes-256-cfb" = "aes-256-cfb-ossl"
+"aes-256-ofb" = "aes-256-ofb-ossl"
 "aes-256-ccm" = "aes-256-ccm-ossl"
 "hmac-sha512" = "hmac-sha512-ossl"
 "sha3-384" = "sha3-384-ossl"

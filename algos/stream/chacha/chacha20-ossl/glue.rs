@@ -178,6 +178,78 @@ impl StreamKeyed for Keyed {
         xor_parallel(&self.key.0, nonce, self.initial_counter, data);
         Ok(())
     }
+
+    fn stream<'b>(&'b self, nonce: &[u8]) -> Result<Box<dyn nextssl_core::CipherStream + 'b>> {
+        Len::fixed(NONCE_LEN).check("nonce", nonce.len())?;
+        let n: [u32; 3] = words(nonce);
+        Ok(Box::new(Stream {
+            key: &self.key.0,
+            counter: [self.initial_counter, n[0], n[1], n[2]],
+            left: (COUNTER_SPACE - u64::from(self.initial_counter)) * BLOCK_LEN,
+            buf: [0; 64],
+            partial: 0,
+        }))
+    }
+}
+
+/// One keystream used in pieces: the keystream of a block cut by an `update` is kept in `buf` and used
+/// first by the next one, as OpenSSL's provider does (cipher_chacha20_hw.c, chacha20_cipher). The
+/// RFC 8439 counter is 32 bits: a stream that would pass its last block is an error, never a wrap.
+#[cfg(target_arch = "x86_64")]
+struct Stream<'b> {
+    key: &'b [u32; 8],
+    counter: [u32; 4],
+    /// keystream bytes still allowed, counting the unused rest of `buf`
+    left: u64,
+    buf: [u8; 64],
+    /// bytes of `buf` already used (0 = no block cut)
+    partial: usize,
+}
+
+#[cfg(target_arch = "x86_64")]
+impl Drop for Stream<'_> {
+    fn drop(&mut self) {
+        nextssl_core::Zeroize::zeroize(&mut self.buf);
+    }
+}
+
+#[cfg(target_arch = "x86_64")]
+impl nextssl_core::CipherStream for Stream<'_> {
+    fn update(&mut self, data: &mut [u8]) -> Result<()> {
+        let len = u64::try_from(data.len())
+            .map_err(|_| Error::InvalidInput("chacha20: input too long"))?;
+        if len > self.left {
+            return Err(Error::InvalidInput("chacha20: keystream limit exceeded"));
+        }
+        self.left -= len;
+        let mut data = data;
+        if self.partial > 0 {
+            let n = data.len().min(64 - self.partial);
+            let (head, rest) = data.split_at_mut(n);
+            for (d, k) in head.iter_mut().zip(&self.buf[self.partial..]) {
+                *d ^= k;
+            }
+            self.partial += n;
+            if self.partial == 64 {
+                self.partial = 0;
+                self.counter[0] = self.counter[0].wrapping_add(1);
+            }
+            data = rest;
+        }
+        let full = data.len() - data.len() % 64;
+        let (blocks, tail) = data.split_at_mut(full);
+        asm::xor(self.key, &self.counter, blocks);
+        self.counter[0] = self.counter[0].wrapping_add((full / 64) as u32);
+        if !tail.is_empty() {
+            self.buf = [0; 64];
+            asm::xor(self.key, &self.counter, &mut self.buf);
+            for (d, k) in tail.iter_mut().zip(&self.buf) {
+                *d ^= k;
+            }
+            self.partial = tail.len();
+        }
+        Ok(())
+    }
 }
 
 /// Registry constructor: optional `initial_counter` (u32, default 0), as chacha20.
@@ -218,6 +290,50 @@ mod tests {
 
     fn with_counter(c: u32) -> Box<dyn StreamCipher> {
         new(&Params::new().with("initial_counter", Value::U32(c))).unwrap()
+    }
+
+    /// Streaming in pieces of every awkward length gives the bytes of one whole-message pass.
+    #[cfg(target_arch = "x86_64")]
+    #[test]
+    fn stream_in_pieces_equals_one_pass() {
+        let c = with_counter(7);
+        let k = key(&[0x42; 32]);
+        let nonce = [9u8; 12];
+        let msg: Vec<u8> = (0..3000u32).map(|i| (i * 31 % 251) as u8).collect();
+        let mut whole = msg.clone();
+        c.apply_keystream(&k, &nonce, &mut whole).unwrap();
+        let kd = c.with_key(&k).unwrap();
+        for pieces in [
+            &[1usize, 63, 64, 65, 16, 16, 16, 16, 200][..],
+            &[3000],
+            &[64, 64, 128, 7, 1],
+        ] {
+            let mut st = kd.stream(&nonce).unwrap();
+            let mut buf = msg.clone();
+            let mut at = 0;
+            for &n in pieces.iter().cycle() {
+                if at == buf.len() {
+                    break;
+                }
+                let end = (at + n).min(buf.len());
+                st.update(&mut buf[at..end]).unwrap();
+                at = end;
+            }
+            assert_eq!(buf, whole, "pieces {pieces:?}");
+        }
+    }
+
+    #[cfg(target_arch = "x86_64")]
+    #[test]
+    fn stream_stops_at_the_counter_limit() {
+        let c = with_counter(u32::MAX - 2);
+        let kd = c.with_key(&key(&[1; 32])).unwrap();
+        let mut st = kd.stream(&[0; 12]).unwrap();
+        let mut one = [0u8; 64];
+        st.update(&mut one).unwrap();
+        let mut over = [0u8; 65];
+        assert!(st.update(&mut over).is_err());
+        assert_eq!(over, [0u8; 65], "nothing processed past the limit");
     }
 
     #[test]

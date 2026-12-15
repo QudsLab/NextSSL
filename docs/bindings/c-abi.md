@@ -249,7 +249,10 @@ nextssl_tls_config_free(cfg);
 
 ## What the ABI does not do
 
-* No incremental (streaming) hashing or encryption: every call is one-shot (the underlying traits are one-shot).
+* No streaming encryption yet: hashes, XOFs and MACs stream (`nextssl_*_start`, `nextssl_ctx_update`,
+  `nextssl_ctx_final`), ciphers and AEADs are one call per message. The Rust API streams ciphers and AEADs
+  (`StreamKeyed::stream`, `BlockModeKeyed::stream`, `AeadKeyed::stream`: key and IV set once, updates of any length,
+  as `EVP_EncryptUpdate` on one OpenSSL context) for ChaCha20, ChaCha20-Poly1305, AES-256-CTR/CBC/CFB/OFB (`-ossl`).
 * No deterministic key generation or encapsulation from a seed or coins.
 * KDF extract/expand are not split (`kdf` derives in one call).
 * Composed algorithms from the composition engine (`hmac(sha3-256)`, `ctr-drbg(aes-256)`, FF70 frames, `random_key`)
@@ -270,6 +273,16 @@ Features: `copyleft` (GPL/LGPL algorithms), `bulletproofs`, `hbs-lms`, `hpke`, `
 (the heavy ones are generated into `crates/nextssl-ffi/Cargo.toml` by `cargo xtask gen`), `everything` (both). The
 build produces `libnextssl_ffi.so` (Linux), `libnextssl_ffi.dylib` (macOS), `nextssl_ffi.dll` + import library
 (Windows), and a static library, in `target/<profile>/`. A WebAssembly build is in [js.md](js.md).
+
+### One library per algorithm (cherry-picking)
+
+`python tools/native_algos.py --ids ID,ID,...` (or `--profile commonssl|tinyssl|products`) builds one small shared
+library per algorithm: the same C ABI over a table that holds only that algorithm (plus `os-entropy` for key
+generation), so the linker keeps nothing else of the catalog. It is the native form of the per-algorithm wasm
+modules (`tools/wasm_algos.py`, feature `one-table`). Each file is `nextssl-<id>.dll` / `libnextssl-<id>.so` /
+`.dylib`; call `nextssl_module_init()` once after loading it, then use the usual calls with that algorithm's id.
+`nextssl_selftest()` runs one round trip of it. The tool self-tests every library it builds and writes
+`native-index.json` (id, file, bytes, sha256, license, selftest result).
 
 `cargo xtask check-symbols` (run it in Docker with `NEXTSSL_SYMBOLS=1`) verifies that every symbol the cdylib exports
 starts with `nextssl_` and that every function in `nextssl.h` is really exported.

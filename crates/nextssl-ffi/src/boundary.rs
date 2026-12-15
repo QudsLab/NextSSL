@@ -213,6 +213,8 @@ pub unsafe fn reserve(o: *mut NextsslOut, n: usize) -> Result<(), i32> {
 /// # Safety
 /// `o` must be null or point to a readable and writable `NextsslOut` whose `ptr` references `cap`
 /// writable bytes that do not overlap any input of the call and stay valid for the call.
+// only the TLS calls stream into a caller buffer
+#[cfg(not(feature = "one-table"))]
 pub unsafe fn out_bytes<'a>(o: *mut NextsslOut) -> Result<&'a mut [u8], i32> {
     // SAFETY: forwarded under the contract above.
     unsafe { check_out(o) }?;

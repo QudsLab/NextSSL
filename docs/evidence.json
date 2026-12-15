@@ -1,7 +1,7 @@
 {
  "generated_by": "tools/evidence.py",
  "counts": {
-  "kat": 2090,
+  "kat": 2092,
   "pending": 20,
   "self-tested": 1315,
   "upstream-limited": 4
@@ -511,6 +511,12 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "aes-256-cfb-ossl": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "aes-256-cfb8": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
@@ -578,6 +584,12 @@
    "tier": "research"
   },
   "aes-256-ofb": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-256-ofb-ossl": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",

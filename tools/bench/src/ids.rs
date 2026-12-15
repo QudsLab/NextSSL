@@ -26,6 +26,22 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             Algo::Hash(nextssl_algo_blake2b_512::new(&p).expect("blake2b-512")),
         ),
         (
+            "blake2bp",
+            Algo::Hash(nextssl_algo_blake2bp::new(&p).expect("blake2bp")),
+        ),
+        (
+            "parallelhash256",
+            Algo::Hash(nextssl_algo_parallelhash256::new(&p).expect("parallelhash256")),
+        ),
+        (
+            "tuplehash256",
+            Algo::Hash(nextssl_algo_tuplehash256::new(&p).expect("tuplehash256")),
+        ),
+        (
+            "streebog512",
+            Algo::Hash(nextssl_algo_streebog512::new(&p).expect("streebog512")),
+        ),
+        (
             "shake256",
             Algo::Xof(nextssl_algo_shake256::new(&p).expect("shake256")),
         ),
@@ -36,6 +52,10 @@ pub fn all() -> Vec<(&'static str, Algo)> {
         (
             "kmacxof256",
             Algo::Mac(nextssl_algo_kmacxof256::new(&p).expect("kmacxof256")),
+        ),
+        (
+            "kt256",
+            Algo::Xof(nextssl_algo_kt256::new(&p).expect("kt256")),
         ),
         (
             "hmac-sha256",
@@ -64,6 +84,10 @@ pub fn all() -> Vec<(&'static str, Algo)> {
         (
             "blake2b-mac",
             Algo::Mac(nextssl_algo_blake2b_mac::new(&p).expect("blake2b-mac")),
+        ),
+        (
+            "blake3-mac",
+            Algo::Mac(nextssl_algo_blake3_mac::new(&p).expect("blake3-mac")),
         ),
         (
             "aes-256-cbc",
@@ -98,6 +122,18 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             Algo::Stream(nextssl_algo_xchacha20::new(&p).expect("xchacha20")),
         ),
         (
+            "xsalsa20",
+            Algo::Stream(nextssl_algo_xsalsa20::new(&p).expect("xsalsa20")),
+        ),
+        (
+            "salsa20",
+            Algo::Stream(nextssl_algo_salsa20::new(&p).expect("salsa20")),
+        ),
+        (
+            "camellia-256-ctr",
+            Algo::Stream(nextssl_algo_camellia_256_ctr::new(&p).expect("camellia-256-ctr")),
+        ),
+        (
             "aes-256-gcm",
             Algo::Aead(nextssl_algo_aes_256_gcm::new(&p).expect("aes-256-gcm")),
         ),
@@ -128,6 +164,14 @@ pub fn all() -> Vec<(&'static str, Algo)> {
         (
             "aegis256",
             Algo::Aead(nextssl_algo_aegis256::new(&p).expect("aegis256")),
+        ),
+        (
+            "xaes-256-gcm",
+            Algo::Aead(nextssl_algo_xaes_256_gcm::new(&p).expect("xaes-256-gcm")),
+        ),
+        (
+            "aegis256x4",
+            Algo::Aead(nextssl_algo_aegis256x4::new(&p).expect("aegis256x4")),
         ),
         (
             "ml-kem-768",
@@ -182,12 +226,20 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             Algo::Aead(nextssl_algo_aegis256_aegisc::new(&p).expect("aegis256-aegisc")),
         ),
         (
+            "aegis256x4-aegisc",
+            Algo::Aead(nextssl_algo_aegis256x4_aegisc::new(&p).expect("aegis256x4-aegisc")),
+        ),
+        (
             "aes-256-cbc-ossl",
             Algo::Mode(nextssl_algo_aes_256_cbc_ossl::new(&p).expect("aes-256-cbc-ossl")),
         ),
         (
             "aes-256-ccm-ossl",
             Algo::Aead(nextssl_algo_aes_256_ccm_ossl::new(&p).expect("aes-256-ccm-ossl")),
+        ),
+        (
+            "aes-256-cfb-ossl",
+            Algo::Mode(nextssl_algo_aes_256_cfb_ossl::new(&p).expect("aes-256-cfb-ossl")),
         ),
         (
             "aes-256-ctr-ossl",
@@ -200,6 +252,10 @@ pub fn all() -> Vec<(&'static str, Algo)> {
         (
             "aes-256-gcm-ring",
             Algo::Aead(nextssl_algo_aes_256_gcm_ring::new(&p).expect("aes-256-gcm-ring")),
+        ),
+        (
+            "aes-256-ofb-ossl",
+            Algo::Stream(nextssl_algo_aes_256_ofb_ossl::new(&p).expect("aes-256-ofb-ossl")),
         ),
         (
             "aes-256-xts-ossl",
@@ -292,14 +348,6 @@ pub fn all() -> Vec<(&'static str, Algo)> {
         (
             "aegis128x4-aegisc",
             Algo::Aead(nextssl_algo_aegis128x4_aegisc::new(&p).expect("aegis128x4-aegisc")),
-        ),
-        (
-            "aegis256x4",
-            Algo::Aead(nextssl_algo_aegis256x4::new(&p).expect("aegis256x4")),
-        ),
-        (
-            "aegis256x4-aegisc",
-            Algo::Aead(nextssl_algo_aegis256x4_aegisc::new(&p).expect("aegis256x4-aegisc")),
         ),
         (
             "aes-128-gcm",

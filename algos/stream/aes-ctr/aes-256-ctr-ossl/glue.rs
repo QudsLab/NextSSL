@@ -50,6 +50,49 @@ mod asm {
         fn aesni_set_encrypt_key(user_key: *const u8, bits: c_int, key: *mut AesKey) -> c_int;
         #[link_name = "nextssl__aes_256_ctr_ossl__nextssl_ossl_aes_ctr"]
         fn ossl_aes_ctr(i: *const u8, o: *mut u8, len: usize, key: *const AesKey, ivec: *mut u8);
+        #[link_name = "nextssl__aes_256_ctr_ossl__nextssl_ossl_aes_ctr_stream"]
+        fn ossl_aes_ctr_stream(
+            i: *const u8,
+            o: *mut u8,
+            len: usize,
+            key: *const AesKey,
+            ivec: *mut u8,
+            ecount: *mut u8,
+            num: *mut core::ffi::c_uint,
+        );
+    }
+
+    /// CTR state of one stream: next counter block, unused keystream of a cut block, bytes used of it.
+    pub struct CtrState {
+        pub ivec: [u8; 16],
+        pub ecount: [u8; 16],
+        pub num: core::ffi::c_uint,
+    }
+
+    impl Drop for CtrState {
+        fn drop(&mut self) {
+            self.ecount.zeroize();
+        }
+    }
+
+    pub fn ctr_stream(k: &AesKey, st: &mut CtrState, data: &mut [u8]) {
+        if data.is_empty() {
+            return;
+        }
+        let p = data.as_mut_ptr();
+        // SAFETY: p/len is the caller's buffer (in == out is allowed by CRYPTO_ctr128_encrypt_ctr32); ivec and
+        // ecount are 16-byte arrays and num a valid c_uint, all owned by `st` for the call.
+        unsafe {
+            ossl_aes_ctr_stream(
+                p,
+                p,
+                data.len(),
+                k,
+                st.ivec.as_mut_ptr(),
+                st.ecount.as_mut_ptr(),
+                &mut st.num,
+            )
+        };
     }
 
     /// OpenSSL's AESNI_CAPABLE, probed once.
@@ -174,6 +217,37 @@ impl StreamKeyed for Keyed<'_> {
             Keyed::Portable(p) => p.apply_keystream(nonce, data),
         }
     }
+
+    fn stream<'b>(&'b self, nonce: &[u8]) -> Result<Box<dyn nextssl_core::CipherStream + 'b>> {
+        let iv = iv_bytes(nonce)?;
+        match self {
+            #[cfg(target_arch = "x86_64")]
+            Keyed::Asm(k) => Ok(Box::new(CtrStream {
+                key: k,
+                st: asm::CtrState {
+                    ivec: iv,
+                    ecount: [0; 16],
+                    num: 0,
+                },
+            })),
+            Keyed::Portable(p) => p.stream(nonce),
+        }
+    }
+}
+
+/// One counter stream in pieces (OpenSSL's ctr128 state: the unused keystream of a cut block is used first).
+#[cfg(target_arch = "x86_64")]
+struct CtrStream<'b> {
+    key: &'b asm::AesKey,
+    st: asm::CtrState,
+}
+
+#[cfg(target_arch = "x86_64")]
+impl nextssl_core::CipherStream for CtrStream<'_> {
+    fn update(&mut self, data: &mut [u8]) -> Result<()> {
+        asm::ctr_stream(self.key, &mut self.st, data);
+        Ok(())
+    }
 }
 
 /// Registry constructor. AES-256-CTR takes no parameters.
@@ -205,6 +279,37 @@ mod tests {
         SymmetricKey::from_bytes(bytes, Len::range(0, usize::MAX)).unwrap()
     }
 
+    /// Streaming in pieces of awkward lengths gives the bytes of one whole-message pass.
+    // the portable fallback (other targets, no AES-NI) has no streaming form
+    #[cfg(target_arch = "x86_64")]
+    #[test]
+    fn stream_in_pieces_equals_one_pass() {
+        let c = new(&Params::new()).unwrap();
+        let k = SymmetricKey::from_bytes(&[0x42; 32], Len::range(0, 64)).unwrap();
+        let nonce = [9u8; 16];
+        let msg: Vec<u8> = (0..3000u32).map(|i| (i * 31 % 251) as u8).collect();
+        let mut whole = msg.clone();
+        c.apply_keystream(&k, &nonce, &mut whole).unwrap();
+        let kd = c.with_key(&k).unwrap();
+        for pieces in [
+            &[1usize, 15, 16, 17, 63, 64, 65, 200][..],
+            &[3000],
+            &[16, 16, 32, 7, 1],
+        ] {
+            let mut st = kd.stream(&nonce).unwrap();
+            let mut buf = msg.clone();
+            let mut at = 0;
+            for &n in pieces.iter().cycle() {
+                if at == buf.len() {
+                    break;
+                }
+                let end = (at + n).min(buf.len());
+                st.update(&mut buf[at..end]).unwrap();
+                at = end;
+            }
+            assert_eq!(buf, whole, "pieces {pieces:?}");
+        }
+    }
     #[test]
     fn sizes_match_metadata() {
         let s = new(&Params::new()).unwrap().sizes();

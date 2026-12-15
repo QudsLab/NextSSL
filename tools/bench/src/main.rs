@@ -81,6 +81,20 @@ fn emit(id: &str, op: &str, value: f64, unit: &str) {
     println!("{{\"id\":\"{id}\",\"op\":\"{op}\",\"value\":{value:.1},\"unit\":\"{unit}\"}}");
 }
 
+/// A bulk row measured as `openssl speed`'s EVP_Update_loop does: one context, key and IV set once, every call
+/// an update that continues the stream (`streamed` in the output, so tools/bench/run.py drops the (s) mark).
+fn mbps_streamed(id: &str, size: usize, ops: f64) {
+    let op = if size == 16384 {
+        "bulk".to_string()
+    } else {
+        format!("bulk{size}")
+    };
+    println!(
+        "{{\"id\":\"{id}\",\"op\":\"{op}\",\"value\":{:.1},\"unit\":\"MB/s\",\"streamed\":true}}",
+        ops * size as f64 / 1e6
+    );
+}
+
 /// AEAD modes that `openssl speed` runs through EVP_Update_loop_aead_enc (apps/speed.c: GCM, CCM, OCB, SIV,
 /// GCM-SIV), which sets the key again for every message. Other AEADs (chacha20-poly1305) go through
 /// EVP_Update_loop there: one context, key set once.
@@ -160,6 +174,17 @@ fn main() {
                                     })
                                 } else {
                                     let kd = a.with_key(&key).unwrap();
+                                    if let Ok(mut st) = kd.stream(&nonce, &[], true) {
+                                        // EVP_Update_loop: one context, key and IV set once, updates only
+                                        // (no tag), in place: the same work per call as `openssl speed`
+                                        let mut b = data.clone();
+                                        mbps_streamed(
+                                            id,
+                                            size,
+                                            rate(|| st.update(&mut b).unwrap()),
+                                        );
+                                        continue;
+                                    }
                                     rate(|| {
                                         buf.truncate(size);
                                         kd.seal_in_place(&nonce, &[], &mut buf).unwrap()
@@ -176,10 +201,18 @@ fn main() {
                             .unwrap();
                             let nonce = vec![1u8; pick(s.nonce, 12)];
                             let mut buf = data.clone();
-                            mbps(id, size, {
-                                let kd = c.with_key(&key).unwrap();
-                                rate(|| kd.apply_keystream(&nonce, &mut buf).unwrap())
-                            });
+                            let kd = c.with_key(&key).unwrap();
+                            match kd.stream(&nonce) {
+                                // in place on one stream, as `openssl speed` does (EVP_Update_loop)
+                                Ok(mut st) => {
+                                    mbps_streamed(id, size, rate(|| st.update(&mut buf).unwrap()))
+                                }
+                                Err(_) => mbps(
+                                    id,
+                                    size,
+                                    rate(|| kd.apply_keystream(&nonce, &mut buf).unwrap()),
+                                ),
+                            };
                         }
                         Algo::Mode(b) => {
                             let s = b.sizes();
@@ -189,8 +222,14 @@ fn main() {
                             )
                             .unwrap();
                             let nonce = vec![1u8; pick(s.nonce, 16)];
+                            let kd = b.with_key(&key).unwrap();
+                            if let Ok(mut st) = kd.stream(&nonce, true) {
+                                // in place on one stream, as `openssl speed` does (EVP_Update_loop)
+                                let mut buf = data.clone();
+                                mbps_streamed(id, size, rate(|| st.update(&mut buf).unwrap()));
+                                continue;
+                            }
                             mbps(id, size, {
-                                let kd = b.with_key(&key).unwrap();
                                 {
                                     let mut buf = data.clone();
                                     match kd.encrypt_in_place(&nonce, &mut buf) {

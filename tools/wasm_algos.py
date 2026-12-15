@@ -106,7 +106,9 @@ def write_lite(out):
     lib = (reg / 'src/lib.rs').read_text(encoding='utf-8')
     if lib.count('\nmod generated;\n') != 1:
         sys.exit('wasm_algos: crates/nextssl-registry/src/lib.rs: `mod generated;` not found once')
-    lib = lib.replace('\nmod generated;\n', '\nmod generated {\n    pub static ALGORITHMS: &[crate::AlgoInfo] = &[];\n}\n')
+    # the generated table's items, empty (a module installs its own one-entry table; no fast-crate redirection)
+    lib = lib.replace('\nmod generated;\n', '\nmod generated {\n    pub static ALGORITHMS: &[crate::AlgoInfo] = &[];\n'
+                      '    pub static FAST_IMPL: &[(&str, &str)] = &[];\n}\n')
     (reg / 'src/lib.rs').write_text(lib, encoding='utf-8', newline='\n')
     (reg / 'Cargo.toml').write_text(
         head.format(name='nextssl-registry', version='0.0.2')
@@ -118,7 +120,7 @@ def write_lite(out):
     for f in (ffi / 'src').glob('*.rs'):
         for crate in ('nextssl::', 'nextssl_root::'):
             body = f.read_text(encoding='utf-8')
-            if crate in body and f.name not in ('envelope.rs', 'lib.rs'):
+            if crate in body and f.name not in ('envelope.rs', 'lib.rs', 'keys.rs'):
                 sys.exit(f'wasm_algos: crates/nextssl-ffi/src/{f.name} uses {crate[:-2]}: the lite build cannot hold it')
     (ffi / 'Cargo.toml').write_text(
         head.format(name='nextssl-ffi', version='0.0.2')

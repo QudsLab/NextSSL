@@ -19,6 +19,7 @@ mod exports;
 mod handles;
 mod json;
 pub mod ops;
+#[cfg(not(feature = "one-table"))]
 mod tls;
 
 pub use boundary::{NextsslIn, NextsslOut};

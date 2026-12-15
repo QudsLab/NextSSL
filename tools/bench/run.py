@@ -38,7 +38,9 @@ BULK = {  # our id -> openssl speed args
 # - STREAMING rows below (EVP_Update_loop): one context, key and IV set once, EVP_EncryptUpdate only, so no
 #   per-message IV set-up and, for chacha20-poly1305, no Poly1305 key and no tag. We have no streaming cipher
 #   API, so ours are whole messages (new IV, and the tag): ours do MORE work, the ratio can only be against
-#   us (a win there is a real win). Such rows are marked (s).
+#   us (a win there is a real win). Such rows are marked (s). Ciphers with a streaming form
+#   (StreamKeyed::stream / BlockModeKeyed::stream: one stream, key and IV set once, update per call) are
+#   measured that way, the same method as OpenSSL's, and carry no mark.
 STREAMING = {'aes-256-cbc', 'aes-256-ctr', 'aes-256-cfb', 'aes-256-cfb8', 'aes-256-ofb', 'aes-256-xts',
              'chacha20', 'chacha20-poly1305'}
 PK = {'ml-kem-768': 'ML-KEM-768', 'ml-kem-1024': 'ML-KEM-1024', 'ml-dsa-65': 'ML-DSA-65',
@@ -64,12 +66,14 @@ def main():
         subprocess.run(['cargo', 'build', '--release', '--offline', '--manifest-path',
                         str(ROOT / 'tools/bench/Cargo.toml')], check=True, env=env)
     exe = Path(env['CARGO_TARGET_DIR']) / 'release' / ('nextssl-bench.exe' if os.name == 'nt' else 'nextssl-bench')
-    ours = {}
+    ours, streamed = {}, set()
     only = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else []
     bases = {re.sub(r'-(libcrux|aegisc|ring|ossl|asm|sodium)$', '', i) for i in only}  # OpenSSL side of a fast variant
     for line in subprocess.run([str(exe)] + only, capture_output=True, text=True, check=True).stdout.splitlines():
         d = json.loads(line)
         ours[(d['id'], d['op'])] = d['value']
+        if d.get('streamed'):
+            streamed.add((d['id'], d['op']))
     theirs = {}
     for i, a in BULK.items():
         if only and i not in bases:
@@ -93,7 +97,8 @@ def main():
         t = theirs.get((base, op))
         rows.append({'id': i, 'op': op, 'nextssl': v, 'openssl': t,
                      'ratio': round(v / t, 2) if t else None,
-                     'openssl_streaming': base in STREAMING and op.startswith('bulk'),
+                     # (s): OpenSSL streams there and ours could not (no streaming form), so the methods differ
+                     'openssl_streaming': base in STREAMING and op.startswith('bulk') and (i, op) not in streamed,
                      'unit': 'MB/s' if op.startswith('bulk') else 'ops/s'})
     (out / 'bench.json').write_text(json.dumps(rows, indent=1), encoding='utf-8')
     ver = subprocess.run(['openssl', 'version'], capture_output=True, text=True).stdout.strip()

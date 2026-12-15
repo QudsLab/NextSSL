@@ -1016,7 +1016,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis128x4_aegisc::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "aegis256",
         kind: Kind::Aead,
@@ -1088,7 +1088,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis256x2::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aegis256x4",
         kind: Kind::Aead,
@@ -1112,7 +1112,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aegis256x4::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aegis256x4-aegisc",
         kind: Kind::Aead,
@@ -2038,6 +2038,30 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
     },
     #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
+        id: "aes-256-cfb-ossl",
+        kind: Kind::BlockMode,
+        category: "mode",
+        family: "aes-cfb",
+        aliases: &[],
+        tier: Tier::Standard,
+        status: Status::Active,
+        standards: &["NIST SP 800-38A"],
+        license: "Apache-2.0",
+        copyleft: false,
+        c_backed: true,
+        fips: true,
+        cose_alg: None,
+        oid: "",
+        sizes: Sizes { key: Some(Len::fixed(32)), nonce: Some(Len::fixed(16)), block: Some(Len::fixed(16)), ..Sizes::NONE },
+        params: &[],
+        test_params: &[],
+        dir: "mode/aes-cfb/aes-256-cfb-ossl",
+        kat: &["kat/acvp-cfb.json"],
+        smoke_skip: None,
+        ctor: Ctor::BlockMode(nextssl_algo_aes_256_cfb_ossl::new),
+    },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
+    AlgoInfo {
         id: "aes-256-cfb8",
         kind: Kind::BlockMode,
         category: "mode",
@@ -2254,7 +2278,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_256_gcm_ring::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "aes-256-gcm-siv",
         kind: Kind::Aead,
@@ -2325,6 +2349,30 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         kat: &["kat/acvp-ofb.json"],
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_aes_256_ofb::new),
+    },
+    #[cfg(any(feature = "full", feature = "commonssl"))]
+    AlgoInfo {
+        id: "aes-256-ofb-ossl",
+        kind: Kind::StreamCipher,
+        category: "stream",
+        family: "aes-ofb",
+        aliases: &[],
+        tier: Tier::Standard,
+        status: Status::Active,
+        standards: &["NIST SP 800-38A"],
+        license: "Apache-2.0",
+        copyleft: false,
+        c_backed: true,
+        fips: true,
+        cose_alg: None,
+        oid: "",
+        sizes: Sizes { key: Some(Len::fixed(32)), nonce: Some(Len::fixed(16)), ..Sizes::NONE },
+        params: &[],
+        test_params: &[],
+        dir: "stream/aes-ofb/aes-256-ofb-ossl",
+        kat: &["kat/acvp-ofb.json"],
+        smoke_skip: None,
+        ctor: Ctor::StreamCipher(nextssl_algo_aes_256_ofb_ossl::new),
     },
     #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
@@ -2640,7 +2688,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_aes_siv_cmac_256::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "aes-siv-cmac-512",
         kind: Kind::Aead,
@@ -4550,7 +4598,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_argon2d_v10::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "argon2i",
         kind: Kind::PwHash,
@@ -4709,7 +4757,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_aria_192::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "aria-256",
         kind: Kind::BlockCipher,
@@ -5750,7 +5798,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base16::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "base32",
         kind: Kind::Encoding,
@@ -5846,7 +5894,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base32hex::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "base45",
         kind: Kind::Encoding,
@@ -5870,7 +5918,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base45::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "base58",
         kind: Kind::Encoding,
@@ -5942,7 +5990,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base58_ripple::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "base58check",
         kind: Kind::Encoding,
@@ -5966,7 +6014,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base58check::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "base64",
         kind: Kind::Encoding,
@@ -6086,7 +6134,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base64_imap_mutf7::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "base64-mime",
         kind: Kind::Encoding,
@@ -6110,7 +6158,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base64_mime::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "base64-nopad",
         kind: Kind::Encoding,
@@ -6182,7 +6230,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base64url_nopad::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "base85",
         kind: Kind::Encoding,
@@ -6206,7 +6254,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_base85::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "base91",
         kind: Kind::Encoding,
@@ -6529,7 +6577,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_bebb4185::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "bech32",
         kind: Kind::Encoding,
@@ -6555,7 +6603,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_bech32::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "bech32m",
         kind: Kind::Encoding,
@@ -7544,7 +7592,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake256::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "blake2b-512",
         kind: Kind::Hash,
@@ -7570,7 +7618,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake2b_512::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "blake2b-512-sodium",
         kind: Kind::Hash,
@@ -7596,7 +7644,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake2b_512_sodium::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "blake2b-mac",
         kind: Kind::Mac,
@@ -7620,7 +7668,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_blake2b_mac::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "blake2bp",
         kind: Kind::Hash,
@@ -7794,7 +7842,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_blake3::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "blake3-mac",
         kind: Kind::Mac,
@@ -8784,7 +8832,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_camellia_192_ctr::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "camellia-256",
         kind: Kind::BlockCipher,
@@ -8808,7 +8856,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_camellia_256::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "camellia-256-ctr",
         kind: Kind::StreamCipher,
@@ -9454,7 +9502,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::StreamCipher(nextssl_algo_chacha20_ossl::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "chacha20-poly1305",
         kind: Kind::Aead,
@@ -9478,7 +9526,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_chacha20_poly1305::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "chacha20-poly1305-ossl",
         kind: Kind::Aead,
@@ -14384,7 +14432,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Xof(nextssl_algo_cshake128::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "cshake256",
         kind: Kind::Xof,
@@ -14506,7 +14554,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kex(nextssl_algo_ctidh_512::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "ctr-drbg-aes256",
         kind: Kind::Drbg,
@@ -26906,7 +26954,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Drbg(nextssl_algo_hash_drbg_sha256::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "hash-drbg-sha512",
         kind: Kind::Drbg,
@@ -27722,7 +27770,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_heron256v1::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "hex",
         kind: Kind::Encoding,
@@ -28506,7 +28554,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_sha3_384_ossl::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "hmac-sha3-512",
         kind: Kind::Mac,
@@ -28530,7 +28578,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_hmac_sha3_512::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "hmac-sha3-512-ossl",
         kind: Kind::Mac,
@@ -31606,7 +31654,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_kalyna_128_256::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "kalyna-256-256",
         kind: Kind::BlockCipher,
@@ -31854,7 +31902,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_kbkdf_kmac128::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "kbkdf-kmac256",
         kind: Kind::Kdf,
@@ -33305,7 +33353,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_kmac128::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "kmac256",
         kind: Kind::Mac,
@@ -33357,7 +33405,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Mac(nextssl_algo_kmacxof128::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "kmacxof256",
         kind: Kind::Mac,
@@ -33865,7 +33913,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_krb5kdf_hmac_sha2::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "kt256",
         kind: Kind::Xof,
@@ -34037,7 +34085,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_kupyna::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "kuznyechik",
         kind: Kind::BlockCipher,
@@ -51801,7 +51849,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_parallelhash128::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "parallelhash256",
         kind: Kind::Hash,
@@ -51985,7 +52033,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_pbkdf2_hmac_sha256::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "pbkdf2-hmac-sha512",
         kind: Kind::PwHash,
@@ -62605,7 +62653,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Pke(nextssl_algo_sakke::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "salsa20",
         kind: Kind::StreamCipher,
@@ -63569,7 +63617,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Aead(nextssl_algo_scream12v3::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "scrypt",
         kind: Kind::PwHash,
@@ -64414,7 +64462,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_serpent_192::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "serpent-256",
         kind: Kind::BlockCipher,
@@ -68496,7 +68544,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_sha2_192s::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "slh-dsa-sha2-256f",
         kind: Kind::Sign,
@@ -68522,7 +68570,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_sha2_256f::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "slh-dsa-sha2-256s",
         kind: Kind::Sign,
@@ -68652,7 +68700,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Sign(nextssl_algo_slh_dsa_shake_192s::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "slh-dsa-shake-256f",
         kind: Kind::Sign,
@@ -74110,7 +74158,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_streebog256::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "streebog512",
         kind: Kind::Hash,
@@ -75840,7 +75888,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kem(nextssl_algo_threebears936r2cpax::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "threefish-1024",
         kind: Kind::BlockCipher,
@@ -75996,7 +76044,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::BlockCipher(nextssl_algo_threefish_256_skein1_2::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "threefish-512",
         kind: Kind::BlockCipher,
@@ -77505,7 +77553,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Hash(nextssl_algo_tuplehash128::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "tuplehash256",
         kind: Kind::Hash,
@@ -79725,7 +79773,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Kdf(nextssl_algo_x963_kdf::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
     AlgoInfo {
         id: "xaes-256-gcm",
         kind: Kind::Aead,
@@ -82197,7 +82245,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Prng(nextssl_algo_xoshiro512_starstar::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "xsalsa20",
         kind: Kind::StreamCipher,
@@ -82563,7 +82611,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::PwHash(nextssl_algo_yarn_phc::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "yescrypt",
         kind: Kind::PwHash,
@@ -82645,7 +82693,7 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Encoding(nextssl_algo_z_base_32::new),
     },
-    #[cfg(feature = "full")]
+    #[cfg(any(feature = "full", feature = "commonssl"))]
     AlgoInfo {
         id: "z85",
         kind: Kind::Encoding,
@@ -82753,8 +82801,10 @@ pub static FAST_IMPL: &[(&str, &str)] = &[
     ("aes-128-gcm", "aes-128-gcm-ring"),
     ("aes-256-cbc", "aes-256-cbc-ossl"),
     ("aes-256-ccm", "aes-256-ccm-ossl"),
+    ("aes-256-cfb", "aes-256-cfb-ossl"),
     ("aes-256-ctr", "aes-256-ctr-ossl"),
     ("aes-256-gcm", "aes-256-gcm-ossl"),
+    ("aes-256-ofb", "aes-256-ofb-ossl"),
     ("aes-256-xts", "aes-256-xts-ossl"),
     ("blake2b-512", "blake2b-512-sodium"),
     ("chacha20", "chacha20-ossl"),

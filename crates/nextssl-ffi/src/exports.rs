@@ -18,11 +18,15 @@
 #![allow(unsafe_code)]
 #![allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
 
+#[cfg(not(feature = "one-table"))]
+use crate::boundary::out_bytes;
 use crate::boundary::{
-    buf_alloc, buf_free, input, name, opt_text, out_bytes, put, reserve, run, run_unit, tr,
-    NextsslIn, NextsslOut,
+    buf_alloc, buf_free, input, name, opt_text, put, reserve, run, run_unit, tr, NextsslIn,
+    NextsslOut,
 };
-use crate::{handles, json, ops, tls, NEXTSSL_ERR_BAD_HANDLE, NEXTSSL_ERR_BAD_OUTPUT_LEN};
+#[cfg(not(feature = "one-table"))]
+use crate::tls;
+use crate::{handles, json, ops, NEXTSSL_ERR_BAD_HANDLE, NEXTSSL_ERR_BAD_OUTPUT_LEN};
 use crate::{NEXTSSL_ERR_NULL_POINTER, NEXTSSL_OK};
 use core::ffi::c_char;
 use nextssl_registry::Policy;
@@ -1399,6 +1403,7 @@ pub unsafe extern "C" fn nextssl_ctx_free(handle: u64) -> i32 {
 /// (SubjectPublicKeyInfo), 1 = private key (PKCS#8 v1); `format` 0 = DER, 1 = PEM. Supported:
 /// ML-KEM, ML-DSA, SLH-DSA, Ed25519, Ed448, X25519, X448 (others: `NEXTSSL_ERR_UNSUPPORTED`).
 /// The output is byte-identical to OpenSSL 3.5 for the same key and form.
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_key_export(
     alg: *const c_char,
@@ -1417,6 +1422,7 @@ pub unsafe extern "C" fn nextssl_key_export(
 }
 
 /// Wrap a raw key in its standard container, any tier.
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_root_key_export(
     alg: *const c_char,
@@ -1434,6 +1440,7 @@ pub unsafe extern "C" fn nextssl_root_key_export(
 /// `alg` receives the algorithm id (from the OID, no terminating NUL), `key` the raw key in
 /// NextSSL's form (ML-DSA: 32-byte seed; ML-KEM: expanded key). OpenSSL's default "seed and
 /// expanded key" form is accepted and checked for consistency.
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_key_import(
     data: *const NextsslIn,
@@ -1447,6 +1454,7 @@ pub unsafe extern "C" fn nextssl_key_import(
 }
 
 /// Read a standard key container, any tier.
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_root_key_import(
     data: *const NextsslIn,
@@ -2419,6 +2427,7 @@ pub unsafe extern "C" fn nextssl_buf_free(ptr: *mut u8, size: usize) {
 // `NEXTSSL_ERR_PROTOCOL_ABORTED`; the reason is in `nextssl_tls_info_json`.
 
 /// Writes 0 to `handle`, runs `make`, then writes the new handle.
+#[cfg(not(feature = "one-table"))]
 unsafe fn tls_new(handle: *mut u64, make: impl FnOnce() -> Result<u64, ops::Fail>) -> i32 {
     // SAFETY: forwarded under the pointer contract documented on the calling function.
     if !unsafe { put(handle, 0) } {
@@ -2433,6 +2442,7 @@ unsafe fn tls_new(handle: *mut u64, make: impl FnOnce() -> Result<u64, ops::Fail
 }
 
 /// Writes 0 to `count`, runs `f`, then writes its count.
+#[cfg(not(feature = "one-table"))]
 unsafe fn tls_count(count: *mut usize, f: impl FnOnce() -> Result<usize, ops::Fail>) -> i32 {
     // SAFETY: forwarded under the pointer contract documented on the calling function.
     if !unsafe { put(count, 0) } {
@@ -2450,6 +2460,7 @@ unsafe fn tls_count(count: *mut usize, f: impl FnOnce() -> Result<usize, ops::Fa
 /// product's algorithms: post-quantum key exchange, ML-DSA certificates). `roots_pem`: the trusted CA
 /// certificates, PEM. Share one configuration between connections; free it with
 /// `nextssl_tls_config_free`.
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_tls_client_config_new(
     profile: *const c_char,
@@ -2464,6 +2475,7 @@ pub unsafe extern "C" fn nextssl_tls_client_config_new(
 /// New TLS 1.3 server configuration: `chain_pem` is the certificate chain (leaf first), `key_pem` the
 /// leaf's PKCS#8 private key (ML-DSA, seed form). A key outside the profile or not matching the
 /// certificate is `NEXTSSL_ERR_INVALID_INPUT`.
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_tls_server_config_new(
     profile: *const c_char,
@@ -2477,6 +2489,7 @@ pub unsafe extern "C" fn nextssl_tls_server_config_new(
 }
 
 /// Free a TLS configuration. Connections already made from it keep working.
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub extern "C" fn nextssl_tls_config_free(handle: u64) -> i32 {
     run_unit(|| handles::remove_tls_config(handle))
@@ -2484,6 +2497,7 @@ pub extern "C" fn nextssl_tls_config_free(handle: u64) -> i32 {
 
 /// Start a client connection to `server_name` (DNS name or IP address, checked against the server's
 /// certificate). Then pull the ClientHello and send it.
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_tls_connect(
     config: u64,
@@ -2496,6 +2510,7 @@ pub unsafe extern "C" fn nextssl_tls_connect(
 }
 
 /// Start a server connection for one accepted socket.
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_tls_accept(config: u64, handle: *mut u64) -> i32 {
     // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
@@ -2504,6 +2519,7 @@ pub unsafe extern "C" fn nextssl_tls_accept(config: u64, handle: *mut u64) -> i3
 
 /// Feed bytes received from the peer. `*consumed` is how many were taken; fewer than given only when
 /// 16 KiB of plaintext is waiting (read it, then push the rest).
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_tls_push(
     handle: u64,
@@ -2516,6 +2532,7 @@ pub unsafe extern "C" fn nextssl_tls_push(
 }
 
 /// Bytes to send to the peer, up to `out.cap` (`out.len` = count, 0 = nothing to send).
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_tls_pull(handle: u64, out: *mut NextsslOut) -> i32 {
     // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
@@ -2530,6 +2547,7 @@ pub unsafe extern "C" fn nextssl_tls_pull(handle: u64, out: *mut NextsslOut) -> 
 
 /// Queue plaintext for the peer (sent once the handshake is done). `*written` is how much was taken:
 /// at most 64 KiB waits unsent, pull and retry the rest.
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_tls_write(
     handle: u64,
@@ -2543,6 +2561,7 @@ pub unsafe extern "C" fn nextssl_tls_write(
 
 /// Plaintext from the peer, up to `out.cap` (`out.len` = count; 0 = none waiting). A peer that closed
 /// the transport without close_notify is `NEXTSSL_ERR_PROTOCOL_ABORTED`, never a clean end.
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_tls_read(handle: u64, out: *mut NextsslOut) -> i32 {
     // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
@@ -2556,12 +2575,14 @@ pub unsafe extern "C" fn nextssl_tls_read(handle: u64, out: *mut NextsslOut) -> 
 }
 
 /// Queue close_notify (then pull and send it).
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub extern "C" fn nextssl_tls_close(handle: u64) -> i32 {
     run_unit(|| tls::close(handle))
 }
 
 /// `*flags` = `NEXTSSL_TLS_*` bits: handshaking, wants write, readable, peer closed, wants read, failed.
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_tls_state(handle: u64, flags: *mut u32) -> i32 {
     // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
@@ -2577,6 +2598,7 @@ pub unsafe extern "C" fn nextssl_tls_state(handle: u64, flags: *mut u32) -> i32 
 }
 
 /// JSON `{"profile","version","suite","group","handshaking","error"}` (null where not known yet).
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub unsafe extern "C" fn nextssl_tls_info_json(handle: u64, out: *mut NextsslOut) -> i32 {
     // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
@@ -2584,6 +2606,7 @@ pub unsafe extern "C" fn nextssl_tls_info_json(handle: u64, out: *mut NextsslOut
 }
 
 /// Free a TLS connection (its keys are wiped).
+#[cfg(not(feature = "one-table"))]
 #[no_mangle]
 pub extern "C" fn nextssl_tls_free(handle: u64) -> i32 {
     run_unit(|| handles::remove_tls(handle).map(drop))

@@ -64,3 +64,15 @@ void nextssl_ossl_aes_ctr(const unsigned char *in, unsigned char *out, size_t le
         (ctr128_f)aesni_ctr32_encrypt_blocks);
     memset(ecount, 0, sizeof(ecount));
 }
+
+/*
+ * Streaming form, as OpenSSL's provider runs AES-CTR for EVP_EncryptUpdate on one context (ciphercommon_hw.c,
+ * ossl_cipher_hw_generic_ctr): ivec, ecount (the unused keystream of a cut block) and num persist between
+ * calls. The caller zeroizes ecount when the stream ends.
+ */
+void nextssl_ossl_aes_ctr_stream(const unsigned char *in, unsigned char *out, size_t len, const void *key,
+    unsigned char ivec[16], unsigned char ecount[16], unsigned int *num)
+{
+    CRYPTO_ctr128_encrypt_ctr32(in, out, len, key, ivec, ecount, num,
+        (ctr128_f)aesni_ctr32_encrypt_blocks);
+}

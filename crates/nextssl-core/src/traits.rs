@@ -242,6 +242,38 @@ pub trait AeadKeyed: Send + Sync {
         buf.extend_from_slice(&ct);
         Ok(())
     }
+
+    /// Streaming encryption (`encrypt = true`) or decryption of one message: key, nonce and `aad` are
+    /// set once, the text then arrives in [`AeadStream::update`] calls of any length (as
+    /// `EVP_EncryptUpdate` / `EVP_DecryptUpdate` on one OpenSSL context), and [`AeadStream::finish`]
+    /// produces or checks the tag. AEADs without a streaming implementation return
+    /// `Error::Unsupported`.
+    fn stream<'b>(
+        &'b self,
+        nonce: &[u8],
+        aad: &[u8],
+        encrypt: bool,
+    ) -> Result<Box<dyn AeadStream + 'b>> {
+        let _ = (nonce, aad, encrypt);
+        Err(Error::Unsupported)
+    }
+}
+
+/// One AEAD message processed in pieces (see [`AeadKeyed::stream`]). Secret state is zeroized when the
+/// value is dropped.
+///
+/// Decryption: the plaintext that `update` writes is NOT authenticated until `finish` returns `Ok`.
+/// A caller must not use or release any of it before then, and must discard all of it when `finish`
+/// fails.
+pub trait AeadStream: Send {
+    /// Encrypts or decrypts `buf` in place and authenticates the ciphertext. Fails, without
+    /// processing, when the message would pass the algorithm's length limit.
+    fn update(&mut self, buf: &mut [u8]) -> Result<()>;
+
+    /// Ends the message. Encryption: writes the tag to `tag` (its exact length is the algorithm's tag
+    /// size, else `Error::InvalidLength`). Decryption: checks `tag` and returns
+    /// `Error::AuthenticationFailed` when it does not match.
+    fn finish(self: Box<Self>, tag: &mut [u8]) -> Result<()>;
 }
 
 /// The default keyed object of `with_key`: the algorithm plus a copy of the key.
@@ -378,6 +410,25 @@ pub trait StreamCipher: Send + Sync {
 pub trait StreamKeyed: Send + Sync {
     /// Same as [`StreamCipher::apply_keystream`] under the bound key.
     fn apply_keystream(&self, nonce: &[u8], data: &mut [u8]) -> Result<()>;
+
+    /// Streaming use of one keystream: `nonce` is set once, then every [`CipherStream::update`] goes on
+    /// where the previous one stopped (as `EVP_EncryptUpdate` on one OpenSSL context), so a message may
+    /// arrive in pieces of any length. Encryption and decryption are the same operation. Ciphers without
+    /// a streaming implementation return `Error::Unsupported`.
+    fn stream<'b>(&'b self, nonce: &[u8]) -> Result<Box<dyn CipherStream + 'b>> {
+        let _ = nonce;
+        Err(Error::Unsupported)
+    }
+}
+
+/// One message processed in pieces under a key and IV set once (see [`StreamKeyed::stream`] and
+/// [`BlockModeKeyed::stream`]). Secret state is zeroized when the value is dropped.
+pub trait CipherStream: Send {
+    /// Processes `buf` in place and continues the keystream or chain. Modes that only work on whole
+    /// blocks (CBC) take a multiple of the block size per call and otherwise return
+    /// `Error::InvalidInput` with `buf` unchanged. Fails, without processing, when `buf` would go
+    /// past the cipher's keystream limit.
+    fn update(&mut self, buf: &mut [u8]) -> Result<()>;
 }
 
 /// Unauthenticated mode of operation over any registered [`BlockCipher`] (ECB, CBC, CBC-CS1/2/3,
@@ -468,6 +519,15 @@ pub trait BlockModeKeyed: Send + Sync {
         }
         buf.copy_from_slice(&pt);
         Ok(())
+    }
+
+    /// Streaming encryption (`encrypt = true`) or decryption of one message under the bound key: the
+    /// IV is set once, then each [`CipherStream::update`] continues the chain (as `EVP_EncryptUpdate` /
+    /// `EVP_DecryptUpdate` on one OpenSSL context). Only for modes without padding; others, and modes
+    /// without a streaming implementation, return `Error::Unsupported`.
+    fn stream<'b>(&'b self, nonce: &[u8], encrypt: bool) -> Result<Box<dyn CipherStream + 'b>> {
+        let _ = (nonce, encrypt);
+        Err(Error::Unsupported)
     }
 }
 

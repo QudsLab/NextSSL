@@ -152,3 +152,84 @@ end:
     OPENSSL_cleanse(&ctx, sizeof(ctx));
     return ok;
 }
+
+/*
+ * Streaming form: one context for a whole message, as OpenSSL's provider keeps it between EVP_EncryptUpdate /
+ * EVP_DecryptUpdate calls (chacha20_poly1305_newctx + _einit/_dinit + AAD update, then text updates, then
+ * chacha20_poly1305_final with the tag). The steps are those of nextssl_ossl_chacha20_poly1305 above, split.
+ */
+#include <stdlib.h>
+
+static void nextssl_cp_setup(PROV_CHACHA20_POLY1305_CTX *ctx)
+{
+    ctx->base.keylen = CHACHA_KEY_SIZE;
+    ctx->base.ivlen = CHACHA20_POLY1305_IVLEN;
+    ctx->base.hw = ossl_prov_cipher_hw_chacha20_poly1305(CHACHA_KEY_SIZE * 8);
+    ctx->tls_payload_length = NO_TLS_PAYLOAD_LENGTH;
+    ctx->chacha.base.keylen = CHACHA_KEY_SIZE;
+    ctx->chacha.base.ivlen = CHACHA_CTR_SIZE;
+    ctx->chacha.base.hw = ossl_prov_cipher_hw_chacha20(CHACHA_KEY_SIZE * 8);
+}
+
+/* NULL on failure (allocation, or the provider's init). The caller frees with nextssl_ossl_cp_free. */
+void *nextssl_ossl_cp_new(int enc, const unsigned char key[32], const unsigned char nonce[12],
+    const unsigned char *aad, size_t aadlen)
+{
+    PROV_CHACHA20_POLY1305_CTX *ctx;
+    const PROV_CIPHER_HW_CHACHA20_POLY1305 *hw;
+    size_t outl;
+
+    OPENSSL_cpuid_setup();
+    ctx = calloc(1, sizeof(*ctx));
+    if (ctx == NULL)
+        return NULL;
+    nextssl_cp_setup(ctx);
+    hw = (const PROV_CIPHER_HW_CHACHA20_POLY1305 *)ctx->base.hw;
+    if (!generic_init(&ctx->base, key, CHACHA_KEY_SIZE, nonce, CHACHA20_POLY1305_IVLEN, enc))
+        goto fail;
+    hw->initiv(&ctx->base);
+    if (aadlen != 0 && !hw->aead_cipher(&ctx->base, NULL, &outl, aad, aadlen))
+        goto fail;
+    return ctx;
+fail:
+    OPENSSL_cleanse(ctx, sizeof(*ctx));
+    free(ctx);
+    return NULL;
+}
+
+int nextssl_ossl_cp_update(void *vctx, const unsigned char *in, unsigned char *out, size_t len)
+{
+    PROV_CHACHA20_POLY1305_CTX *ctx = (PROV_CHACHA20_POLY1305_CTX *)vctx;
+    const PROV_CIPHER_HW_CHACHA20_POLY1305 *hw = (const PROV_CIPHER_HW_CHACHA20_POLY1305 *)ctx->base.hw;
+    size_t outl;
+
+    if (len == 0)
+        return 1;
+    return hw->aead_cipher(&ctx->base, out, &outl, in, len);
+}
+
+/* Encrypt context: writes the tag, returns 1. Decrypt context: returns 1 only when tag matches. */
+int nextssl_ossl_cp_final(void *vctx, unsigned char tag[16])
+{
+    PROV_CHACHA20_POLY1305_CTX *ctx = (PROV_CHACHA20_POLY1305_CTX *)vctx;
+    const PROV_CIPHER_HW_CHACHA20_POLY1305 *hw = (const PROV_CIPHER_HW_CHACHA20_POLY1305 *)ctx->base.hw;
+    size_t outl;
+
+    if (!ctx->base.enc) { /* OSSL_CIPHER_PARAM_AEAD_TAG on a decrypt context */
+        memcpy(ctx->tag, tag, POLY1305_BLOCK_SIZE);
+        ctx->tag_len = POLY1305_BLOCK_SIZE;
+    }
+    if (hw->aead_cipher(&ctx->base, NULL, &outl, NULL, 0) <= 0)
+        return 0;
+    if (ctx->base.enc)
+        memcpy(tag, ctx->tag, POLY1305_BLOCK_SIZE);
+    return 1;
+}
+
+void nextssl_ossl_cp_free(void *vctx)
+{
+    if (vctx == NULL)
+        return;
+    OPENSSL_cleanse(vctx, sizeof(PROV_CHACHA20_POLY1305_CTX));
+    free(vctx);
+}

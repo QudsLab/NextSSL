@@ -8,11 +8,16 @@ use crate::ops::Fail;
 use nextssl_core::{Drbg, Error, PakeState, Stream, ThresholdState};
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+#[cfg(not(feature = "one-table"))]
+use std::sync::Arc;
+use std::sync::{Mutex, MutexGuard, PoisonError};
 
+#[cfg(not(feature = "one-table"))]
 use nextssl_tls::rustls::{ClientConfig, ServerConfig};
+#[cfg(not(feature = "one-table"))]
 use nextssl_tls::Profile;
 
+#[cfg(not(feature = "one-table"))]
 use crate::tls::TlsConn;
 
 /// Most live handles at once.
@@ -23,8 +28,11 @@ pub enum Obj {
     Pake(Box<dyn PakeState>),
     Threshold(Box<dyn ThresholdState>),
     Stream(StreamObj),
+    #[cfg(not(feature = "one-table"))]
     TlsClient(Arc<ClientConfig>, Profile),
+    #[cfg(not(feature = "one-table"))]
     TlsServer(Arc<ServerConfig>, Profile),
+    #[cfg(not(feature = "one-table"))]
     Tls(Box<TlsConn>),
 }
 
@@ -109,6 +117,7 @@ pub fn stream_shape(id: u64) -> Result<(Option<usize>, bool), Fail> {
     }
 }
 
+#[cfg(not(feature = "one-table"))]
 /// A TLS client configuration (shared, the handle stays in the table).
 pub fn tls_client(id: u64) -> Result<(Arc<ClientConfig>, Profile), Fail> {
     match table().get(&id) {
@@ -117,6 +126,7 @@ pub fn tls_client(id: u64) -> Result<(Arc<ClientConfig>, Profile), Fail> {
     }
 }
 
+#[cfg(not(feature = "one-table"))]
 /// A TLS server configuration (shared, the handle stays in the table).
 pub fn tls_server(id: u64) -> Result<(Arc<ServerConfig>, Profile), Fail> {
     match table().get(&id) {
@@ -125,6 +135,7 @@ pub fn tls_server(id: u64) -> Result<(Arc<ServerConfig>, Profile), Fail> {
     }
 }
 
+#[cfg(not(feature = "one-table"))]
 /// Takes a TLS connection out (put back with [`restore`]), like [`remove_stream`].
 pub fn remove_tls(id: u64) -> Result<Box<TlsConn>, Fail> {
     match remove_if(id, |o| matches!(o, Obj::Tls(_)))? {
@@ -134,6 +145,7 @@ pub fn remove_tls(id: u64) -> Result<Box<TlsConn>, Fail> {
 }
 
 /// Removes a TLS configuration; connections made from it keep working.
+#[cfg(not(feature = "one-table"))]
 pub fn remove_tls_config(id: u64) -> Result<(), Fail> {
     remove_if(id, |o| matches!(o, Obj::TlsClient(..) | Obj::TlsServer(..))).map(drop)
 }

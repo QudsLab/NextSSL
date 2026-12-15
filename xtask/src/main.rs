@@ -977,6 +977,17 @@ fn init_products(algos: &[Algo]) -> Res<()> {
             .get("core")
             .and_then(|v| v.as_table())
             .ok_or_else(|| format!("profiles/{name}.toml: no [core]"))?;
+        // This product's own `[impl]`: a fast crate another profile picks is not built in here (the
+        // registry then constructs the algorithm's own crate, as `fast_impl_in` finds no such entry).
+        let own_impl: BTreeMap<String, String> = t
+            .get("impl")
+            .and_then(|v| v.as_table())
+            .map(|m| {
+                m.iter()
+                    .filter_map(|(k, v)| v.as_str().map(|v| (k.clone(), v.to_string())))
+                    .collect()
+            })
+            .unwrap_or_default();
         let mut ids: BTreeSet<String> = BTreeSet::new();
         for (role, list) in core {
             let list = list
@@ -988,7 +999,7 @@ fn init_products(algos: &[Algo]) -> Res<()> {
                     .ok_or_else(|| format!("profiles/{name}.toml: core.{role} has a non-string"))?;
                 if by_id.contains_key(id) {
                     ids.insert(id.to_string());
-                    if let Some(fid) = fast.get(id) {
+                    if let Some(fid) = fast.get(id).filter(|f| own_impl.get(id) == Some(*f)) {
                         ids.insert(fid.clone());
                     }
                 }

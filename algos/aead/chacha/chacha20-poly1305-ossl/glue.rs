@@ -42,6 +42,71 @@ mod asm {
         ) -> c_int;
     }
 
+    extern "C" {
+        #[link_name = "nextssl__chacha20_poly1305_ossl__nextssl_ossl_cp_new"]
+        fn cp_new(
+            enc: c_int,
+            key: *const u8,
+            nonce: *const u8,
+            aad: *const u8,
+            aadlen: usize,
+        ) -> *mut core::ffi::c_void;
+        #[link_name = "nextssl__chacha20_poly1305_ossl__nextssl_ossl_cp_update"]
+        fn cp_update(
+            ctx: *mut core::ffi::c_void,
+            inp: *const u8,
+            out: *mut u8,
+            len: usize,
+        ) -> c_int;
+        #[link_name = "nextssl__chacha20_poly1305_ossl__nextssl_ossl_cp_final"]
+        fn cp_final(ctx: *mut core::ffi::c_void, tag: *mut u8) -> c_int;
+        #[link_name = "nextssl__chacha20_poly1305_ossl__nextssl_ossl_cp_free"]
+        fn cp_free(ctx: *mut core::ffi::c_void);
+    }
+
+    /// One OpenSSL provider context for a streamed message; freed (and wiped by the shim) on drop.
+    pub struct Ctx(core::ptr::NonNull<core::ffi::c_void>);
+
+    // SAFETY: the context is plain memory owned by this value and only reached through `&mut self`.
+    unsafe impl Send for Ctx {}
+
+    impl Ctx {
+        pub fn new(encrypt: bool, key: &[u8; 32], nonce: &[u8; 12], aad: &[u8]) -> Option<Ctx> {
+            // SAFETY: 32 key bytes, 12 nonce bytes and aad/len are readable for the call; the shim copies
+            // what it keeps into the context it returns (or NULL).
+            let p = unsafe {
+                cp_new(
+                    c_int::from(encrypt),
+                    key.as_ptr(),
+                    nonce.as_ptr(),
+                    aad.as_ptr(),
+                    aad.len(),
+                )
+            };
+            core::ptr::NonNull::new(p).map(Ctx)
+        }
+
+        pub fn update(&mut self, data: &mut [u8]) -> bool {
+            let p = data.as_mut_ptr();
+            // SAFETY: a live context from cp_new; p/len is the caller's buffer, processed in place (the
+            // provider's aead_cipher allows in == out).
+            unsafe { cp_update(self.0.as_ptr(), p, p, data.len()) == 1 }
+        }
+
+        /// Encrypt: writes the tag. Decrypt: true only when `tag` matches.
+        pub fn finish(&mut self, tag: &mut [u8; 16]) -> bool {
+            // SAFETY: a live context from cp_new; tag is 16 bytes, read (decrypt) or written (encrypt).
+            unsafe { cp_final(self.0.as_ptr(), tag.as_mut_ptr()) == 1 }
+        }
+    }
+
+    impl Drop for Ctx {
+        fn drop(&mut self) {
+            // SAFETY: the context came from cp_new and is freed exactly once, here.
+            unsafe { cp_free(self.0.as_ptr()) }
+        }
+    }
+
     /// Encrypts `data` in place and returns the tag.
     pub fn seal(key: &[u8; 32], nonce: &[u8; 12], aad: &[u8], data: &mut [u8]) -> [u8; 16] {
         let mut tag = [0u8; 16];
@@ -268,6 +333,56 @@ impl AeadKeyed for Keyed {
             self.ring.seal_in_place(nonce, aad, buf)
         }
     }
+
+    #[cfg(target_arch = "x86_64")]
+    fn stream<'b>(
+        &'b self,
+        nonce: &[u8],
+        aad: &[u8],
+        encrypt: bool,
+    ) -> Result<Box<dyn nextssl_core::AeadStream + 'b>> {
+        let n = nonce_bytes(nonce)?;
+        let ctx = asm::Ctx::new(encrypt, &self.key, &n, aad)
+            .ok_or(Error::Backend("chacha20-poly1305: context"))?;
+        Ok(Box::new(Stream {
+            ctx,
+            left: MAX_TEXT,
+        }))
+    }
+}
+
+/// One message in pieces through OpenSSL's provider context (cipher_chacha20_poly1305_hw.c).
+#[cfg(target_arch = "x86_64")]
+struct Stream {
+    ctx: asm::Ctx,
+    /// text bytes still allowed by RFC 8439's limit
+    left: u64,
+}
+
+#[cfg(target_arch = "x86_64")]
+impl nextssl_core::AeadStream for Stream {
+    fn update(&mut self, buf: &mut [u8]) -> Result<()> {
+        let len = buf.len() as u64;
+        if len > self.left {
+            return Err(Error::InvalidInput("chacha20-poly1305: input too long"));
+        }
+        if !self.ctx.update(buf) {
+            return Err(Error::Backend("chacha20-poly1305: update"));
+        }
+        self.left -= len;
+        Ok(())
+    }
+
+    fn finish(mut self: Box<Self>, tag: &mut [u8]) -> Result<()> {
+        Len::fixed(TAG_LEN).check("tag", tag.len())?;
+        let mut t = [0u8; TAG_LEN];
+        t.copy_from_slice(tag);
+        if !self.ctx.finish(&mut t) {
+            return Err(Error::AuthenticationFailed);
+        }
+        tag.copy_from_slice(&t);
+        Ok(())
+    }
 }
 
 /// Registry constructor. chacha20-poly1305-ossl takes no parameters.
@@ -298,6 +413,55 @@ mod tests {
     /// Any-length key, so tests can hand the glue wrong sizes.
     fn key(bytes: &[u8]) -> SymmetricKey {
         SymmetricKey::from_bytes(bytes, Len::range(0, usize::MAX)).unwrap()
+    }
+
+    /// Streaming in pieces gives `seal`'s ciphertext and tag; decryption in pieces checks the tag.
+    #[cfg(target_arch = "x86_64")]
+    #[test]
+    fn stream_in_pieces_equals_seal() {
+        let c = new(&Params::new()).unwrap();
+        let k = SymmetricKey::from_bytes(&[0x42; 32], Len::range(0, 64)).unwrap();
+        let kd = c.with_key(&k).unwrap();
+        let (nonce, aad) = ([7u8; 12], b"header".as_slice());
+        for len in [0usize, 1, 15, 16, 17, 63, 64, 65, 300, 5000] {
+            let msg: Vec<u8> = (0..len).map(|i| (i * 31 % 251) as u8).collect();
+            let sealed = c.seal(&k, &nonce, aad, &msg).unwrap();
+            let (want_ct, want_tag) = sealed.split_at(len);
+            for piece in [1usize, 16, 17, 64, 1000] {
+                let mut st = kd.stream(&nonce, aad, true).unwrap();
+                let mut buf = msg.clone();
+                for chunk in buf.chunks_mut(piece) {
+                    st.update(chunk).unwrap();
+                }
+                let mut tag = [0u8; 16];
+                st.finish(&mut tag).unwrap();
+                assert_eq!(
+                    (&buf[..], &tag[..]),
+                    (want_ct, want_tag),
+                    "len {len} piece {piece}"
+                );
+
+                let mut st = kd.stream(&nonce, aad, false).unwrap();
+                for chunk in buf.chunks_mut(piece) {
+                    st.update(chunk).unwrap();
+                }
+                let mut tag = [0u8; 16];
+                tag.copy_from_slice(want_tag);
+                st.finish(&mut tag).unwrap();
+                assert_eq!(buf, msg, "decrypt len {len} piece {piece}");
+            }
+            // a wrong tag is rejected
+            let mut st = kd.stream(&nonce, aad, false).unwrap();
+            let mut buf = want_ct.to_vec();
+            st.update(&mut buf).unwrap();
+            let mut bad = [0u8; 16];
+            bad.copy_from_slice(want_tag);
+            bad[0] ^= 1;
+            assert!(matches!(
+                st.finish(&mut bad),
+                Err(Error::AuthenticationFailed)
+            ));
+        }
     }
 
     #[test]

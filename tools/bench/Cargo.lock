@@ -13,6 +13,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "aead-stream"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a901e5bcd15b4a9555a8f17a608d28ef92cf77bc4aa3b4a0c1a3fce1a9cc0bac"
+dependencies = [
+ "aead",
+]
+
+[[package]]
 name = "aegis"
 version = "0.9.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -141,6 +150,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "blake2b_simd"
+version = "1.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3560a7b1951efe814fcd721938313adc56753ca39f4b23847d7e9a2402f5dbff"
+dependencies = [
+ "arrayvec",
+ "constant_time_eq",
+]
+
+[[package]]
 name = "blake3"
 version = "1.8.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -151,6 +170,7 @@ dependencies = [
  "cfg-if",
  "constant_time_eq",
  "cpufeatures 0.3.1",
+ "rayon-core",
 ]
 
 [[package]]
@@ -192,6 +212,15 @@ name = "byteorder"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+
+[[package]]
+name = "camellia"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d3ed33f9863ee76491bbe0d7e16a225c694d8525287e320dc7fbe71ee212254c"
+dependencies = [
+ "cipher",
+]
 
 [[package]]
 name = "cbc"
@@ -753,6 +782,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "k12"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "38a8cc72399dffa4a445bc5f5a84d4af4d441c76604231bc52e9c529c1d47693"
+dependencies = [
+ "digest 0.11.3",
+ "keccak 0.2.2",
+ "sponge-cursor",
+]
+
+[[package]]
 name = "keccak"
 version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -769,6 +809,7 @@ checksum = "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.3.1",
+ "hybrid-array 0.4.15",
 ]
 
 [[package]]
@@ -1094,6 +1135,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-aes-256-cfb-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-aes-256-cfb",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-aes-256-cfb8"
 version = "0.0.2"
 dependencies = [
@@ -1178,6 +1231,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-aes-256-ofb-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-aes-256-ofb",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-aes-256-xts"
 version = "0.0.2"
 dependencies = [
@@ -1234,6 +1299,31 @@ name = "nextssl-algo-blake2b-mac"
 version = "0.0.2"
 dependencies = [
  "blake2",
+ "nextssl-core",
+]
+
+[[package]]
+name = "nextssl-algo-blake2bp"
+version = "0.0.2"
+dependencies = [
+ "blake2b_simd",
+ "nextssl-core",
+]
+
+[[package]]
+name = "nextssl-algo-blake3-mac"
+version = "0.0.2"
+dependencies = [
+ "blake3",
+ "nextssl-core",
+]
+
+[[package]]
+name = "nextssl-algo-camellia-256-ctr"
+version = "0.0.2"
+dependencies = [
+ "camellia",
+ "ctr",
  "nextssl-core",
 ]
 
@@ -1398,6 +1488,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-kt256"
+version = "0.0.2"
+dependencies = [
+ "k12",
+ "nextssl-core",
+]
+
+[[package]]
 name = "nextssl-algo-ml-dsa-44"
 version = "0.0.2"
 dependencies = [
@@ -1503,6 +1601,22 @@ dependencies = [
  "libcrux-ml-kem",
  "nextssl-core",
  "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-parallelhash256"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "tiny-keccak",
+]
+
+[[package]]
+name = "nextssl-algo-salsa20"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "salsa20",
 ]
 
 [[package]]
@@ -1719,6 +1833,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-streebog512"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "streebog",
+]
+
+[[package]]
+name = "nextssl-algo-tuplehash256"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "tiny-keccak",
+]
+
+[[package]]
+name = "nextssl-algo-xaes-256-gcm"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "xaes-256-gcm",
+]
+
+[[package]]
 name = "nextssl-algo-xchacha20"
 version = "0.0.2"
 dependencies = [
@@ -1732,6 +1870,14 @@ version = "0.0.2"
 dependencies = [
  "chacha20poly1305",
  "nextssl-core",
+]
+
+[[package]]
+name = "nextssl-algo-xsalsa20"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "salsa20",
 ]
 
 [[package]]
@@ -1753,6 +1899,7 @@ dependencies = [
  "nextssl-algo-aes-256-ccm",
  "nextssl-algo-aes-256-ccm-ossl",
  "nextssl-algo-aes-256-cfb",
+ "nextssl-algo-aes-256-cfb-ossl",
  "nextssl-algo-aes-256-cfb8",
  "nextssl-algo-aes-256-ctr",
  "nextssl-algo-aes-256-ctr-ossl",
@@ -1762,12 +1909,16 @@ dependencies = [
  "nextssl-algo-aes-256-gcm-ring",
  "nextssl-algo-aes-256-gcm-siv",
  "nextssl-algo-aes-256-ofb",
+ "nextssl-algo-aes-256-ofb-ossl",
  "nextssl-algo-aes-256-xts",
  "nextssl-algo-aes-256-xts-ossl",
  "nextssl-algo-aes-siv-cmac-512",
  "nextssl-algo-blake2b-512",
  "nextssl-algo-blake2b-512-sodium",
  "nextssl-algo-blake2b-mac",
+ "nextssl-algo-blake2bp",
+ "nextssl-algo-blake3-mac",
+ "nextssl-algo-camellia-256-ctr",
  "nextssl-algo-chacha20",
  "nextssl-algo-chacha20-ossl",
  "nextssl-algo-chacha20-poly1305",
@@ -1785,6 +1936,7 @@ dependencies = [
  "nextssl-algo-hmac-sha512-ossl",
  "nextssl-algo-kmac256",
  "nextssl-algo-kmacxof256",
+ "nextssl-algo-kt256",
  "nextssl-algo-ml-dsa-44",
  "nextssl-algo-ml-dsa-44-libcrux",
  "nextssl-algo-ml-dsa-65",
@@ -1797,6 +1949,8 @@ dependencies = [
  "nextssl-algo-ml-kem-512-libcrux",
  "nextssl-algo-ml-kem-768",
  "nextssl-algo-ml-kem-768-libcrux",
+ "nextssl-algo-parallelhash256",
+ "nextssl-algo-salsa20",
  "nextssl-algo-sha3-256",
  "nextssl-algo-sha3-256-ossl",
  "nextssl-algo-sha3-384",
@@ -1819,8 +1973,12 @@ dependencies = [
  "nextssl-algo-slh-dsa-shake-192s",
  "nextssl-algo-slh-dsa-shake-256f",
  "nextssl-algo-slh-dsa-shake-256s",
+ "nextssl-algo-streebog512",
+ "nextssl-algo-tuplehash256",
+ "nextssl-algo-xaes-256-gcm",
  "nextssl-algo-xchacha20",
  "nextssl-algo-xchacha20-poly1305",
+ "nextssl-algo-xsalsa20",
  "nextssl-core",
 ]
 
@@ -2104,6 +2262,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
+name = "salsa20"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2f874456e72520ff1375a06c588eaf074b0f01f9e9e1aada45bd9b7954a6e42c"
+dependencies = [
+ "cfg-if",
+ "cipher",
+]
+
+[[package]]
 name = "serde"
 version = "1.0.229"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2281,6 +2449,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
 dependencies = [
  "zeroize",
+]
+
+[[package]]
+name = "streebog"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "942b8aca83a17a387b90643abe15430abd0aabc91d6db511e85827e7060746ef"
+dependencies = [
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -2502,6 +2679,20 @@ name = "windows_x86_64_msvc"
 version = "0.52.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
+
+[[package]]
+name = "xaes-256-gcm"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc0e35bc669c7ce781caf52f51a1e672237825014c7a8cbb1292e194800d97fe"
+dependencies = [
+ "aead",
+ "aead-stream",
+ "aes",
+ "aes-gcm",
+ "cipher",
+ "zeroize",
+]
 
 [[package]]
 name = "xts-mode"

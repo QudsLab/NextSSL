@@ -3419,6 +3419,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-aes-256-cfb-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-aes-256-cfb",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-aes-256-cfb8"
 version = "0.0.2"
 dependencies = [
@@ -3540,6 +3553,19 @@ dependencies = [
  "nextssl-core",
  "ofb",
  "serde_json",
+]
+
+[[package]]
+name = "nextssl-algo-aes-256-ofb-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-aes-256-ofb",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
 ]
 
 [[package]]
@@ -39449,6 +39475,7 @@ dependencies = [
  "nextssl-algo-aes-256-ccm",
  "nextssl-algo-aes-256-ccm-ossl",
  "nextssl-algo-aes-256-cfb",
+ "nextssl-algo-aes-256-cfb-ossl",
  "nextssl-algo-aes-256-cfb8",
  "nextssl-algo-aes-256-ctr",
  "nextssl-algo-aes-256-ctr-ossl",
@@ -39461,6 +39488,7 @@ dependencies = [
  "nextssl-algo-aes-256-gcm-siv",
  "nextssl-algo-aes-256-ocb3",
  "nextssl-algo-aes-256-ofb",
+ "nextssl-algo-aes-256-ofb-ossl",
  "nextssl-algo-aes-256-xts",
  "nextssl-algo-aes-256-xts-ossl",
  "nextssl-algo-aes-cbc-hmac-sha256",
