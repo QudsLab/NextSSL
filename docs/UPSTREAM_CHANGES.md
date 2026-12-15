@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (2011 distinct, in 1026 crates)
+## 1. Patches (2013 distinct, in 1026 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -13255,6 +13255,19 @@ src[0] << 24 shifts an int-promoted byte into the sign bit (UBSan bch.c:109, CI 
 + dst[i] = ((uint32_t)src[0] << 24)|((uint32_t)src[1] << 16)|((uint32_t)src[2] << 8)|src[3];
 ```
 
+### lac-load-be32-pad-unsigned
+
+Crates: lac-lac
+
+File: `upstream/*/LAC/Reference_Implementation/bch.c` (1 occurrence(s))
+
+pad[0] << 24 (the last, zero-padded ECC word) shifts an int-promoted byte into the sign bit (UBSan bch.c:112, CI run 49480740696, asan 1/3, lac-lac). Same change as lac-load-be32-unsigned one line above: the bytes are shifted as uint32_t; the word assembled has the same bits.
+
+```diff
+- dst[nwords] = (pad[0] << 24)|(pad[1] << 16)|(pad[2] << 8)|pad[3];
++ dst[nwords] = ((uint32_t)pad[0] << 24)|((uint32_t)pad[1] << 16)|((uint32_t)pad[2] << 8)|pad[3];
+```
+
 ### lac-load-be32-unsigned
 
 Crates: lac-light-r1, lac128, lac192, lac256
@@ -13266,6 +13279,19 @@ src[0] << 24 shifts an int-promoted byte into the sign bit (UBSan bch.c:109, CI 
 ```diff
 - dst[i] = (src[0] << 24)|(src[1] << 16)|(src[2] << 8)|src[3];
 + dst[i] = ((uint32_t)src[0] << 24)|((uint32_t)src[1] << 16)|((uint32_t)src[2] << 8)|src[3];
+```
+
+### lac-load-be32-pad-unsigned
+
+Crates: lac-light-r1, lac128, lac192, lac256
+
+File: `upstream/*/bch.c` (1 occurrence(s))
+
+pad[0] << 24 (the last, zero-padded ECC word) shifts an int-promoted byte into the sign bit (UBSan bch.c:112, CI run 49480740696, asan 1/3, lac-lac). Same change as lac-load-be32-unsigned one line above: the bytes are shifted as uint32_t; the word assembled has the same bits.
+
+```diff
+- dst[nwords] = (pad[0] << 24)|(pad[1] << 16)|(pad[2] << 8)|pad[3];
++ dst[nwords] = ((uint32_t)pad[0] << 24)|((uint32_t)pad[1] << 16)|((uint32_t)pad[2] << 8)|pad[3];
 ```
 
 ### lac-cpu-to-be32-unsigned
