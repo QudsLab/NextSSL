@@ -162,12 +162,14 @@ impl StreamKeyed for Keyed<'_> {
     }
 
     fn stream<'b>(&'b self, nonce: &[u8]) -> Result<Box<dyn nextssl_core::CipherStream + 'b>> {
-        let iv = iv_bytes(nonce)?;
         match self {
             #[cfg(target_arch = "x86_64")]
             Keyed::Asm(k) => Ok(Box::new(OfbStream {
                 key: k,
-                st: asm::State { ivec: iv, num: 0 },
+                st: asm::State {
+                    ivec: iv_bytes(nonce)?,
+                    num: 0,
+                },
             })),
             Keyed::Portable(p) => p.stream(nonce),
         }
