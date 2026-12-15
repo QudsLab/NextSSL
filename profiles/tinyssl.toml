@@ -25,6 +25,30 @@ sign = ["ml-dsa-87", "slh-dsa-shake-256s", "slh-dsa-shake-256f", "slh-dsa-sha2-2
 rng = ["os-entropy", "hmac-drbg-sha256", "ctr-drbg-aes256", "hash-drbg-sha512"]
 encoding = ["base64url", "base16", "base64", "base32", "hex"]
 
+[compat]
+# Owner decision 2026-12-15: classical and category 1/2 algorithms (all of them also in CommonSSL) are built in
+# for interoperability. They are outside the strict level; profile_check checks tier and evidence, not the
+# quantum rule.
+hash = ["sha384", "sha3-384", "blake2bp", "parallelhash256", "tuplehash256", "ascon-hash256", "blake2s",
+    "blake2sp", "blake3", "sha224", "sha256", "sha3-224", "sha3-256", "sha512-224", "sha512-256"]
+mac = ["hmac-sha256", "hmac-sha3-256", "hmac-sha3-384", "blake3-mac", "aes-cmac-prf-128", "ascon-mac",
+    "blake2s-mac", "kmac128", "kmacxof128", "poly1305", "siphash-2-4"]
+password = ["argon2i", "argon2d", "pbkdf2-hmac-sha256"]
+block = ["aes-256", "camellia-256", "aria-256", "serpent-256", "kuznyechik", "aes-128", "aes-192"]
+mode = ["aes-256-cbc", "aes-256-ctr", "aes-256-cfb", "aes-256-cfb8", "aes-256-ofb", "aes-256-xts", "aes-128-cbc",
+    "aes-128-cfb", "aes-128-cfb8", "aes-128-xts", "aes-192-cbc", "aes-192-cfb", "aes-192-cfb8"]
+stream = ["chacha20", "xchacha20", "xsalsa20", "salsa20", "camellia-256-ctr", "aes-128-ctr", "aes-128-ofb",
+    "aes-192-ctr", "aes-192-ofb"]
+aead = ["aes-256-ccm", "aes-256-eax", "aegis256x4", "aegis128l", "aes-128-ccm", "aes-128-ccm-8", "aes-128-eax",
+    "aes-128-gcm", "aes-128-gcm-siv", "aes-192-ccm", "aes-192-eax", "aes-192-gcm", "aes-siv-cmac-256",
+    "ascon-aead128"]
+kem = ["ml-kem-768", "ml-kem-512"]
+sign = ["ml-dsa-65", "ecdsa-p256", "ecdsa-p384", "ecdsa-p521", "ed25519", "ml-dsa-44", "slh-dsa-sha2-128f",
+    "slh-dsa-sha2-128s", "slh-dsa-shake-128f", "slh-dsa-shake-128s"]
+encoding = ["base32hex", "base58", "base58check", "base64-nopad", "base64-mime", "bech32", "bech32m"]
+xof = ["ascon-cxof128", "cshake128", "kangarootwelve", "shake128"]
+kex = ["ecdh-p256", "ecdh-p384", "ecdh-p521", "x25519"]
+
 [pending]
 # hybrids: classical + post-quantum, secure while either half holds; import, never hand-written
 hybrid_kem  = ["secp384r1-mlkem1024"]

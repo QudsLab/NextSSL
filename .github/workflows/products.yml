@@ -1,0 +1,89 @@
+# CommonSSL and TinySSL (profiles/*.toml) on one platform: release build with tools/product_build.py (fat LTO, size
+# first except the fast crates), size limit and archive (tools/product_pkg.py), then a check of the shipped
+# library through its C ABI: algorithm count, a TLS 1.3 handshake of each profile and the Python wheel round trips.
+# Called by ci.yml (only = products / products-publish); the archives are the artifact products-<name>.
+name: products
+
+on:
+  workflow_call:
+    inputs:
+      name:
+        type: string
+        required: true
+      os:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - name: Scan exclusions (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        continue-on-error: true
+        run: Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE, $env:RUNNER_TEMP, "$env:USERPROFILE\.cargo", "$env:USERPROFILE\.rustup"
+      - uses: dtolnay/rust-toolchain@stable
+      # Same toolchains as the platform jobs (platform.yml explains both pins).
+      - name: Rust 1.99.1 (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal
+          echo "RUSTUP_TOOLCHAIN=1.99.1" >> "$GITHUB_ENV"
+      - name: Rust version (Linux, macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: bash tools/ci_rust_pin.sh 1.100.1
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: cargo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock') }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: clang-cl (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path 'C:\Program Files\LLVM\bin\clang-cl.exe')) { choco install llvm -y --no-progress }
+          "CL=-D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          if ($env:RUNNER_ARCH -eq 'ARM64') { 'C:\Program Files\LLVM\bin' | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8 }
+      # The product build directory of the last run (only the crates whose inputs changed compile again).
+      - uses: actions/cache@v6
+        with:
+          path: |
+            target/products
+            ${{ runner.temp }}/ccache-products
+          key: products-${{ inputs.name }}-${{ hashFiles('Cargo.lock', 'profiles/*.toml') }}-${{ github.run_id }}
+          restore-keys: products-${{ inputs.name }}-
+      - name: Build
+        shell: bash
+        run: |
+          export NEXTSSL_C_CACHE="$RUNNER_TEMP/ccache-products"
+          for p in tinyssl commonssl; do
+            python tools/product_build.py "$p"
+            python tools/product_pkg.py archive "$p" "${{ inputs.name }}"
+          done
+      - name: Check through the C ABI
+        shell: bash
+        run: |
+          python tools/product_check.py dist
+          python tools/product_pkg.py wheels dist wheels
+          for w in wheels/*.whl; do python tools/product_pkg.py check-wheel "$w"; done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: products-${{ inputs.name }}
+          path: |
+            dist/*.tar.gz
+            wheels/*.whl
+          if-no-files-found: error

@@ -4,7 +4,8 @@
 core ids: must exist, tier safe/standard, evidence "kat" (rng exempt), and follow the quantum rule written
 in profiles/commonssl.toml: no classical public-key algorithm unless it is part of a post-quantum hybrid,
 no known-weak size (category 1/2), no id whose key or hash size is a free parameter. levels.not_strict must
-be core ids; a profile with level = "strict" must be a subset of CommonSSL's strict level. Exit 1 on any
+be core ids; [compat] ids (owner decision 2026-12-15: classical and category 1/2 algorithms for interoperability,
+never in the strict level) need existence, tier safe/standard and evidence "kat", but not the quantum rule; a profile with level = "strict" must be a subset of CommonSSL's strict level. Exit 1 on any
 violation.
 pending ids: printed with what still blocks them (missing, tier, evidence); never an error.
 [impl] maps a core id to a faster implementation of the same algorithm (`<id>-libcrux`, ...): it must
@@ -17,7 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ALLOWED = {"safe", "standard"}
 # Shor breaks these; allowed only inside a hybrid (id also names ML-KEM / ML-DSA)
-CLASSIC = re.compile(r"(rsa|ecdsa|ecdh|ed25519|ed448|x25519|x448|secp\d|^dsa|^dh-|^ffdhe|sm2)")
+CLASSIC = re.compile(r"(rsa|ecdsa|ecdh|ed25519|ed448|x25519|x448|secp\d|^dsa|^dh-|^ffdhe|sm2|^libecc-|schnorr|"
+                     r"brainpool|frp256|edwards25519|edwards448|curve25519|curve448)")
 HYBRID = re.compile(r"(mlkem|mldsa|ml-kem|ml-dsa)")
 # below NIST category 3 against a quantum attacker
 WEAK = re.compile(r"^(aes-(128|192)|ascon|aegis128|sm[34]$|md\d|sha1|sha224$|sha256$|sha3-(224|256)$|"
@@ -69,7 +71,7 @@ def main():
     names = sorted(p.stem for p in (ROOT / "profiles").glob("*.toml"))
     if "--list" in sys.argv:
         for n in names:
-            for _, i in ids(load(n)["core"]):
+            for _, i in ids(load(n)["core"]) + ids(load(n).get("compat", {})):
                 print(i)
         return 0
     bad = 0
@@ -84,6 +86,16 @@ def main():
             if b:
                 print(f"{n}: core {role}/{i}: {', '.join(b)}"); bad += 1
         core_ids = {i for _, i in core}
+        compat = ids(p.get("compat", {}))
+        for role, i in compat:
+            if i in core_ids:
+                print(f"{n}: compat {role}/{i} is also a core id"); bad += 1
+            b = [x for x in blockers(ev, role, i) if x not in rule(role, i) or x == "size is a free parameter"]
+            if b:
+                print(f"{n}: compat {role}/{i}: {', '.join(b)}"); bad += 1
+        compat_ids = {i for _, i in compat}
+        if len(compat_ids) != len(compat):
+            print(f"{n}: duplicate compat ids"); bad += 1
         ns = set(p.get("levels", {}).get("not_strict", []))
         for i in sorted(ns - core_ids):
             print(f"{n}: levels.not_strict {i} is not a core id"); bad += 1
@@ -92,6 +104,9 @@ def main():
             strict = {i for _, i in ids(c["core"])} - set(c.get("levels", {}).get("not_strict", []))
             for i in sorted(core_ids - strict):
                 print(f"{n}: core {i} is not in CommonSSL strict"); bad += 1
+            allc = {i for _, i in ids(c["core"])} | {i for _, i in ids(c.get("compat", {}))}
+            for i in sorted(compat_ids - allc):
+                print(f"{n}: compat {i} is not in CommonSSL"); bad += 1
         for k, v in p.get("defaults", {}).items():
             if v not in {i for _, i in core}:
                 print(f"{n}: default {k}={v} is not a core id"); bad += 1
@@ -125,7 +140,8 @@ def main():
             print(f"{n}: tls {len(tls.get('suites', []))} suites, groups {', '.join(tls.get('groups', []))}, "
                   f"signatures {', '.join(tls.get('signatures', []))}")
         lvl = p.get("level") or f"core {len(core)} / strict {len(core_ids - ns)}"
-        print(f"{n}: core {len(core)} ids ({lvl}), pending {len(pend)}")
+        print(f"{n}: {len(core) + len(compat)} algorithms: core {len(core)} ids ({lvl}), compat {len(compat)}, "
+              f"pending {len(pend)}")
         for role, i in pend:
             b = blockers(ev, role, i)
             print(f"  pending {role}/{i}: {', '.join(b) if b else 'gate passed, can move to core'}")

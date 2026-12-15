@@ -12,6 +12,7 @@ Builds go to target/products (shared by both products; the algorithm crates are 
 """
 import argparse
 import json
+import tomllib
 import os
 import pathlib
 import platform
@@ -47,7 +48,14 @@ def main():
         cmd += ['--target', a.target]
     # Products are size-sensitive: whole-program LTO and one codegen unit (only for this build; panics stay
     # unwinding, the C ABI turns them into NEXTSSL_ERR_PANIC).
-    env = dict(os.environ, CARGO_PROFILE_RELEASE_LTO='fat', CARGO_PROFILE_RELEASE_CODEGEN_UNITS='1')
+    env = dict(os.environ, CARGO_PROFILE_RELEASE_LTO='fat', CARGO_PROFILE_RELEASE_CODEGEN_UNITS='1',
+               CARGO_PROFILE_RELEASE_OPT_LEVEL='s')
+    # Size first (opt-level s, also for the C code: cc follows cargo's OPT_LEVEL), except the fast crates the
+    # product names in [impl] (OpenSSL assembly, libcrux, libaegis, ...), which keep opt-level 3: they carry
+    # the speed (docs/bench.json), the portable crates the breadth.
+    prof = tomllib.loads((ROOT / 'profiles' / f'{a.product}.toml').read_text(encoding='utf-8'))
+    for fast in sorted(set(prof.get('impl', {}).values())):
+        cmd += ['--config', f'profile.release.package."nextssl-algo-{fast}".opt-level=3']
     print('+', ' '.join(cmd), '(release with LTO)', flush=True)
     r = subprocess.run(cmd, cwd=ROOT, env=env)
     if r.returncode != 0:

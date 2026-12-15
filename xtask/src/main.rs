@@ -989,14 +989,27 @@ fn init_products(algos: &[Algo]) -> Res<()> {
             })
             .unwrap_or_default();
         let mut ids: BTreeSet<String> = BTreeSet::new();
-        for (role, list) in core {
+        // `[compat]`: classical and category 1/2 algorithms built in for interoperability (outside the
+        // strict level; tools/profile_check.py checks both tables).
+        let empty = toml::Table::new();
+        let compat = match t.get("compat") {
+            Some(v) => v
+                .as_table()
+                .ok_or_else(|| format!("profiles/{name}.toml: [compat] is not a table"))?,
+            None => &empty,
+        };
+        for (sect, role, list) in core
+            .iter()
+            .map(|(r, l)| ("core", r, l))
+            .chain(compat.iter().map(|(r, l)| ("compat", r, l)))
+        {
             let list = list
                 .as_array()
-                .ok_or_else(|| format!("profiles/{name}.toml: core.{role} is not a list"))?;
+                .ok_or_else(|| format!("profiles/{name}.toml: {sect}.{role} is not a list"))?;
             for v in list {
-                let id = v
-                    .as_str()
-                    .ok_or_else(|| format!("profiles/{name}.toml: core.{role} has a non-string"))?;
+                let id = v.as_str().ok_or_else(|| {
+                    format!("profiles/{name}.toml: {sect}.{role} has a non-string")
+                })?;
                 if by_id.contains_key(id) {
                     ids.insert(id.to_string());
                     if let Some(fid) = fast.get(id).filter(|f| own_impl.get(id) == Some(*f)) {

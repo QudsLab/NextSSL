@@ -36,6 +36,20 @@ A release starts only when every registry is set up: the first step of job `guar
 After a release, when every registry shows the version (Hex after its approval): `python tools/release_sizes.py` and `python tools/readme_build.py` (sizes in the README), `bindings.yml` by hand (every package on
 every system), and Hex: approve the staged release at <https://hex.pm/dashboard/staged-releases> within 7 days.
 
+## CommonSSL and TinySSL (releases `<product>-v<version>`)
+
+The products have their own version (`products` in release.toml) and their own releases, `tinyssl-v<version>` and
+`commonssl-v<version>`; they are never marked Latest (that stays NextSSL's).
+
+- Run workflow `ci` by hand with only = `products`: every platform builds both products (tools/product_build.py:
+  fat LTO, opt-level s except the fast crates of the product's `[impl]`), checks the size limit (TinySSL
+  5,000,000 bytes, CommonSSL 10,000,000 bytes per shared library), packs the archives (tools/product_pkg.py),
+  and checks the shipped library through its C ABI (tools/product_check.py: algorithm list, a TLS 1.3 handshake
+  per profile, refused profiles) and each Python wheel (sha3-512 and ML-KEM-1024 round trips).
+- only = `products-publish` does the same and then publishes: the GitHub releases (tools/product_release.sh: five
+  archives, the wheels and SHA256SUMS per product) and the wheels on PyPI (`pip install tinyssl`, `commonssl`).
+- Every package carries its library; nothing is downloaded at run time.
+
 ## Checklist before a real release
 
 - `python tools/fasttest.py` clean on linux, wasm and msvc (stage 1 and stage 2), each run under 40 minutes

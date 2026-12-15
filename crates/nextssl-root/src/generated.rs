@@ -922,7 +922,7 @@ pub mod aeadaes128ocbtaglen128v1 {
 }
 
 /// `aeadaes128ocbtaglen64v1` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aeadaes128ocbtaglen64v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes128ocbtaglen64v1";
@@ -980,7 +980,7 @@ pub mod aeadaes128ocbtaglen64v1 {
 }
 
 /// `aeadaes128ocbtaglen96v1` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aeadaes128ocbtaglen96v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes128ocbtaglen96v1";
@@ -1038,7 +1038,7 @@ pub mod aeadaes128ocbtaglen96v1 {
 }
 
 /// `aeadaes192ocbtaglen64v1` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aeadaes192ocbtaglen64v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes192ocbtaglen64v1";
@@ -1096,7 +1096,7 @@ pub mod aeadaes192ocbtaglen64v1 {
 }
 
 /// `aeadaes192ocbtaglen96v1` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aeadaes192ocbtaglen96v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes192ocbtaglen96v1";
@@ -1212,7 +1212,7 @@ pub mod aeadaes256ocbtaglen128v1 {
 }
 
 /// `aeadaes256ocbtaglen64v1` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aeadaes256ocbtaglen64v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes256ocbtaglen64v1";
@@ -1270,7 +1270,7 @@ pub mod aeadaes256ocbtaglen64v1 {
 }
 
 /// `aeadaes256ocbtaglen96v1` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aeadaes256ocbtaglen96v1 {
     /// Registry id.
     pub const ID: &str = "aeadaes256ocbtaglen96v1";
@@ -1386,7 +1386,7 @@ pub mod aegis128 {
 }
 
 /// `aegis128l` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aegis128l {
     /// Registry id.
     pub const ID: &str = "aegis128l";
@@ -1502,7 +1502,7 @@ pub mod aegis128l_aegisc {
 }
 
 /// `aegis128l-mac` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aegis128l_mac {
     /// Registry id.
     pub const ID: &str = "aegis128l-mac";
@@ -1595,7 +1595,7 @@ pub mod aegis128x2 {
 }
 
 /// `aegis128x4` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aegis128x4 {
     /// Registry id.
     pub const ID: &str = "aegis128x4";
@@ -1885,7 +1885,7 @@ pub mod aegis256x2 {
 }
 
 /// `aegis256x4` (aead, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aegis256x4 {
     /// Registry id.
     pub const ID: &str = "aegis256x4";
@@ -2001,7 +2001,7 @@ pub mod aegis256x4_aegisc {
 }
 
 /// `aes-128` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_128 {
     /// Registry id.
     pub const ID: &str = "aes-128";
@@ -2037,7 +2037,7 @@ pub mod aes_128 {
 }
 
 /// `aes-128-cbc` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_128_cbc {
     /// Registry id.
     pub const ID: &str = "aes-128-cbc";
@@ -2077,7 +2077,7 @@ pub mod aes_128_cbc {
 }
 
 /// `aes-128-cbc-cs1` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aes_128_cbc_cs1 {
     /// Registry id.
     pub const ID: &str = "aes-128-cbc-cs1";
@@ -2117,7 +2117,7 @@ pub mod aes_128_cbc_cs1 {
 }
 
 /// `aes-128-cbc-cs2` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aes_128_cbc_cs2 {
     /// Registry id.
     pub const ID: &str = "aes-128-cbc-cs2";
@@ -2157,7 +2157,7 @@ pub mod aes_128_cbc_cs2 {
 }
 
 /// `aes-128-cbc-cs3` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aes_128_cbc_cs3 {
     /// Registry id.
     pub const ID: &str = "aes-128-cbc-cs3";
@@ -2197,7 +2197,7 @@ pub mod aes_128_cbc_cs3 {
 }
 
 /// `aes-128-ccm` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_128_ccm {
     /// Registry id.
     pub const ID: &str = "aes-128-ccm";
@@ -2255,7 +2255,7 @@ pub mod aes_128_ccm {
 }
 
 /// `aes-128-ccm-8` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_128_ccm_8 {
     /// Registry id.
     pub const ID: &str = "aes-128-ccm-8";
@@ -2313,7 +2313,7 @@ pub mod aes_128_ccm_8 {
 }
 
 /// `aes-128-cfb` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_128_cfb {
     /// Registry id.
     pub const ID: &str = "aes-128-cfb";
@@ -2353,7 +2353,7 @@ pub mod aes_128_cfb {
 }
 
 /// `aes-128-cfb8` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_128_cfb8 {
     /// Registry id.
     pub const ID: &str = "aes-128-cfb8";
@@ -2393,7 +2393,7 @@ pub mod aes_128_cfb8 {
 }
 
 /// `aes-128-ctr` (streamcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_128_ctr {
     /// Registry id.
     pub const ID: &str = "aes-128-ctr";
@@ -2418,7 +2418,7 @@ pub mod aes_128_ctr {
 }
 
 /// `aes-128-eax` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_128_eax {
     /// Registry id.
     pub const ID: &str = "aes-128-eax";
@@ -2556,7 +2556,7 @@ pub mod aes_128_eme2 {
 }
 
 /// `aes-128-gcm` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_128_gcm {
     /// Registry id.
     pub const ID: &str = "aes-128-gcm";
@@ -2672,7 +2672,7 @@ pub mod aes_128_gcm_ring {
 }
 
 /// `aes-128-gcm-siv` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_128_gcm_siv {
     /// Registry id.
     pub const ID: &str = "aes-128-gcm-siv";
@@ -2788,7 +2788,7 @@ pub mod aes_128_ocb3 {
 }
 
 /// `aes-128-ofb` (streamcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_128_ofb {
     /// Registry id.
     pub const ID: &str = "aes-128-ofb";
@@ -2813,7 +2813,7 @@ pub mod aes_128_ofb {
 }
 
 /// `aes-128-xts` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_128_xts {
     /// Registry id.
     pub const ID: &str = "aes-128-xts";
@@ -2853,7 +2853,7 @@ pub mod aes_128_xts {
 }
 
 /// `aes-192` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_192 {
     /// Registry id.
     pub const ID: &str = "aes-192";
@@ -2889,7 +2889,7 @@ pub mod aes_192 {
 }
 
 /// `aes-192-cbc` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_192_cbc {
     /// Registry id.
     pub const ID: &str = "aes-192-cbc";
@@ -2929,7 +2929,7 @@ pub mod aes_192_cbc {
 }
 
 /// `aes-192-ccm` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_192_ccm {
     /// Registry id.
     pub const ID: &str = "aes-192-ccm";
@@ -2987,7 +2987,7 @@ pub mod aes_192_ccm {
 }
 
 /// `aes-192-cfb` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_192_cfb {
     /// Registry id.
     pub const ID: &str = "aes-192-cfb";
@@ -3027,7 +3027,7 @@ pub mod aes_192_cfb {
 }
 
 /// `aes-192-cfb8` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_192_cfb8 {
     /// Registry id.
     pub const ID: &str = "aes-192-cfb8";
@@ -3067,7 +3067,7 @@ pub mod aes_192_cfb8 {
 }
 
 /// `aes-192-ctr` (streamcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_192_ctr {
     /// Registry id.
     pub const ID: &str = "aes-192-ctr";
@@ -3092,7 +3092,7 @@ pub mod aes_192_ctr {
 }
 
 /// `aes-192-eax` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_192_eax {
     /// Registry id.
     pub const ID: &str = "aes-192-eax";
@@ -3230,7 +3230,7 @@ pub mod aes_192_eme2 {
 }
 
 /// `aes-192-gcm` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_192_gcm {
     /// Registry id.
     pub const ID: &str = "aes-192-gcm";
@@ -3346,7 +3346,7 @@ pub mod aes_192_ocb3 {
 }
 
 /// `aes-192-ofb` (streamcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_192_ofb {
     /// Registry id.
     pub const ID: &str = "aes-192-ofb";
@@ -3371,7 +3371,7 @@ pub mod aes_192_ofb {
 }
 
 /// `aes-256` (blockcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_256 {
     /// Registry id.
     pub const ID: &str = "aes-256";
@@ -3407,7 +3407,7 @@ pub mod aes_256 {
 }
 
 /// `aes-256-cbc` (blockmode, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_256_cbc {
     /// Registry id.
     pub const ID: &str = "aes-256-cbc";
@@ -3487,7 +3487,7 @@ pub mod aes_256_cbc_ossl {
 }
 
 /// `aes-256-ccm` (aead, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_256_ccm {
     /// Registry id.
     pub const ID: &str = "aes-256-ccm";
@@ -3603,7 +3603,7 @@ pub mod aes_256_ccm_ossl {
 }
 
 /// `aes-256-cfb` (blockmode, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_256_cfb {
     /// Registry id.
     pub const ID: &str = "aes-256-cfb";
@@ -3683,7 +3683,7 @@ pub mod aes_256_cfb_ossl {
 }
 
 /// `aes-256-cfb8` (blockmode, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_256_cfb8 {
     /// Registry id.
     pub const ID: &str = "aes-256-cfb8";
@@ -3723,7 +3723,7 @@ pub mod aes_256_cfb8 {
 }
 
 /// `aes-256-ctr` (streamcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_256_ctr {
     /// Registry id.
     pub const ID: &str = "aes-256-ctr";
@@ -3773,7 +3773,7 @@ pub mod aes_256_ctr_ossl {
 }
 
 /// `aes-256-eax` (aead, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_256_eax {
     /// Registry id.
     pub const ID: &str = "aes-256-eax";
@@ -4201,7 +4201,7 @@ pub mod aes_256_ocb3 {
 }
 
 /// `aes-256-ofb` (streamcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_256_ofb {
     /// Registry id.
     pub const ID: &str = "aes-256-ofb";
@@ -4251,7 +4251,7 @@ pub mod aes_256_ofb_ossl {
 }
 
 /// `aes-256-xts` (blockmode, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_256_xts {
     /// Registry id.
     pub const ID: &str = "aes-256-xts";
@@ -4482,7 +4482,7 @@ pub mod aes_cmac {
 }
 
 /// `aes-cmac-prf-128` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_cmac_prf_128 {
     /// Registry id.
     pub const ID: &str = "aes-cmac-prf-128";
@@ -4765,7 +4765,7 @@ pub mod aes_pmac {
 }
 
 /// `aes-siv-cmac-256` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aes_siv_cmac_256 {
     /// Registry id.
     pub const ID: &str = "aes-siv-cmac-256";
@@ -8414,7 +8414,7 @@ pub mod apr1_md5 {
 }
 
 /// `argon2d` (pwhash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod argon2d {
     /// Registry id.
     pub const ID: &str = "argon2d";
@@ -8516,7 +8516,7 @@ pub mod argon2d_v10 {
 }
 
 /// `argon2i` (pwhash, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod argon2i {
     /// Registry id.
     pub const ID: &str = "argon2i";
@@ -8669,7 +8669,7 @@ pub mod argon2id {
 }
 
 /// `aria-128` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aria_128 {
     /// Registry id.
     pub const ID: &str = "aria-128";
@@ -8705,7 +8705,7 @@ pub mod aria_128 {
 }
 
 /// `aria-128-gcm` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aria_128_gcm {
     /// Registry id.
     pub const ID: &str = "aria-128-gcm";
@@ -8763,7 +8763,7 @@ pub mod aria_128_gcm {
 }
 
 /// `aria-192` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod aria_192 {
     /// Registry id.
     pub const ID: &str = "aria-192";
@@ -8799,7 +8799,7 @@ pub mod aria_192 {
 }
 
 /// `aria-256` (blockcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod aria_256 {
     /// Registry id.
     pub const ID: &str = "aria-256";
@@ -9211,7 +9211,7 @@ pub mod ascon_80pq {
 }
 
 /// `ascon-aead128` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ascon_aead128 {
     /// Registry id.
     pub const ID: &str = "ascon-aead128";
@@ -9327,7 +9327,7 @@ pub mod ascon_aead128a {
 }
 
 /// `ascon-cxof128` (xof, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ascon_cxof128 {
     /// Registry id.
     pub const ID: &str = "ascon-cxof128";
@@ -9363,7 +9363,7 @@ pub mod ascon_hash_v12 {
 }
 
 /// `ascon-hash256` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ascon_hash256 {
     /// Registry id.
     pub const ID: &str = "ascon-hash256";
@@ -9379,7 +9379,7 @@ pub mod ascon_hash256 {
 }
 
 /// `ascon-mac` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ascon_mac {
     /// Registry id.
     pub const ID: &str = "ascon-mac";
@@ -9414,7 +9414,7 @@ pub mod ascon_mac {
 }
 
 /// `ascon-prf` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod ascon_prf {
     /// Registry id.
     pub const ID: &str = "ascon-prf";
@@ -10355,7 +10355,7 @@ pub mod base32_dnssec {
 }
 
 /// `base32hex` (encoding, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod base32hex {
     /// Registry id.
     pub const ID: &str = "base32hex";
@@ -10399,7 +10399,7 @@ pub mod base45 {
 }
 
 /// `base58` (encoding, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod base58 {
     /// Registry id.
     pub const ID: &str = "base58";
@@ -10465,7 +10465,7 @@ pub mod base58_ripple {
 }
 
 /// `base58check` (encoding, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod base58check {
     /// Registry id.
     pub const ID: &str = "base58check";
@@ -10597,7 +10597,7 @@ pub mod base64_imap_mutf7 {
 }
 
 /// `base64-mime` (encoding, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod base64_mime {
     /// Registry id.
     pub const ID: &str = "base64-mime";
@@ -10619,7 +10619,7 @@ pub mod base64_mime {
 }
 
 /// `base64-nopad` (encoding, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod base64_nopad {
     /// Registry id.
     pub const ID: &str = "base64-nopad";
@@ -10745,7 +10745,7 @@ pub mod bash224 {
 }
 
 /// `bash256` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod bash256 {
     /// Registry id.
     pub const ID: &str = "bash256";
@@ -10761,7 +10761,7 @@ pub mod bash256 {
 }
 
 /// `bash384` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod bash384 {
     /// Registry id.
     pub const ID: &str = "bash384";
@@ -10777,7 +10777,7 @@ pub mod bash384 {
 }
 
 /// `bash512` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod bash512 {
     /// Registry id.
     pub const ID: &str = "bash512";
@@ -11062,7 +11062,7 @@ pub mod bebb4185 {
 
 /// `bech32` (encoding, tier standard).
 /// Has required parameters: only the `*_with` forms can succeed.
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod bech32 {
     /// Registry id.
     pub const ID: &str = "bech32";
@@ -11079,7 +11079,7 @@ pub mod bech32 {
 
 /// `bech32m` (encoding, tier standard).
 /// Has required parameters: only the `*_with` forms can succeed.
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod bech32m {
     /// Registry id.
     pub const ID: &str = "bech32m";
@@ -11095,7 +11095,7 @@ pub mod bech32m {
 }
 
 /// `belt` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod belt {
     /// Registry id.
     pub const ID: &str = "belt";
@@ -11131,7 +11131,7 @@ pub mod belt {
 }
 
 /// `belt-che` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod belt_che {
     /// Registry id.
     pub const ID: &str = "belt-che";
@@ -11189,7 +11189,7 @@ pub mod belt_che {
 }
 
 /// `belt-dwp` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod belt_dwp {
     /// Registry id.
     pub const ID: &str = "belt-dwp";
@@ -11263,7 +11263,7 @@ pub mod belt_hash {
 }
 
 /// `belt-hmac` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod belt_hmac {
     /// Registry id.
     pub const ID: &str = "belt-hmac";
@@ -11298,7 +11298,7 @@ pub mod belt_hmac {
 }
 
 /// `belt-kwp` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod belt_kwp {
     /// Registry id.
     pub const ID: &str = "belt-kwp";
@@ -11338,7 +11338,7 @@ pub mod belt_kwp {
 }
 
 /// `belt-mac` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod belt_mac {
     /// Registry id.
     pub const ID: &str = "belt-mac";
@@ -12481,7 +12481,7 @@ pub mod blake2b_mac {
 }
 
 /// `blake2bp` (hash, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod blake2bp {
     /// Registry id.
     pub const ID: &str = "blake2bp";
@@ -12497,7 +12497,7 @@ pub mod blake2bp {
 }
 
 /// `blake2s` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod blake2s {
     /// Registry id.
     pub const ID: &str = "blake2s";
@@ -12513,7 +12513,7 @@ pub mod blake2s {
 }
 
 /// `blake2s-mac` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod blake2s_mac {
     /// Registry id.
     pub const ID: &str = "blake2s-mac";
@@ -12548,7 +12548,7 @@ pub mod blake2s_mac {
 }
 
 /// `blake2sp` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod blake2sp {
     /// Registry id.
     pub const ID: &str = "blake2sp";
@@ -12604,7 +12604,7 @@ pub mod blake2xs {
 }
 
 /// `blake3` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod blake3 {
     /// Registry id.
     pub const ID: &str = "blake3";
@@ -12620,7 +12620,7 @@ pub mod blake3 {
 }
 
 /// `blake3-mac` (mac, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod blake3_mac {
     /// Registry id.
     pub const ID: &str = "blake3-mac";
@@ -13493,7 +13493,7 @@ pub mod calico {
 }
 
 /// `camellia-128` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod camellia_128 {
     /// Registry id.
     pub const ID: &str = "camellia-128";
@@ -13529,7 +13529,7 @@ pub mod camellia_128 {
 }
 
 /// `camellia-128-ctr` (streamcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod camellia_128_ctr {
     /// Registry id.
     pub const ID: &str = "camellia-128-ctr";
@@ -13612,7 +13612,7 @@ pub mod camellia_128_gcm {
 }
 
 /// `camellia-192` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod camellia_192 {
     /// Registry id.
     pub const ID: &str = "camellia-192";
@@ -13648,7 +13648,7 @@ pub mod camellia_192 {
 }
 
 /// `camellia-192-ctr` (streamcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod camellia_192_ctr {
     /// Registry id.
     pub const ID: &str = "camellia-192-ctr";
@@ -13673,7 +13673,7 @@ pub mod camellia_192_ctr {
 }
 
 /// `camellia-256` (blockcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod camellia_256 {
     /// Registry id.
     pub const ID: &str = "camellia-256";
@@ -13709,7 +13709,7 @@ pub mod camellia_256 {
 }
 
 /// `camellia-256-ctr` (streamcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod camellia_256_ctr {
     /// Registry id.
     pub const ID: &str = "camellia-256-ctr";
@@ -13734,7 +13734,7 @@ pub mod camellia_256_ctr {
 }
 
 /// `camellia-ccm` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod camellia_ccm {
     /// Registry id.
     pub const ID: &str = "camellia-ccm";
@@ -14767,7 +14767,7 @@ pub mod cfpkm182_r1 {
 }
 
 /// `chacha12` (streamcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod chacha12 {
     /// Registry id.
     pub const ID: &str = "chacha12";
@@ -14817,7 +14817,7 @@ pub mod chacha12_djb {
 }
 
 /// `chacha20` (streamcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod chacha20 {
     /// Registry id.
     pub const ID: &str = "chacha20";
@@ -15188,7 +15188,7 @@ pub mod cham_64 {
 }
 
 /// `chaskey` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod chaskey {
     /// Registry id.
     pub const ID: &str = "chaskey";
@@ -20133,7 +20133,7 @@ pub mod crypton_v1 {
 }
 
 /// `cshake128` (xof, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod cshake128 {
     /// Registry id.
     pub const ID: &str = "cshake128";
@@ -24568,7 +24568,7 @@ pub mod ecdh_bign_curve512v1 {
 }
 
 /// `ecdh-brainpoolp224r1` (kex, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod ecdh_brainpoolp224r1 {
     /// Registry id.
     pub const ID: &str = "ecdh-brainpoolp224r1";
@@ -24599,7 +24599,7 @@ pub mod ecdh_brainpoolp224r1 {
 }
 
 /// `ecdh-brainpoolp256r1` (kex, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod ecdh_brainpoolp256r1 {
     /// Registry id.
     pub const ID: &str = "ecdh-brainpoolp256r1";
@@ -24816,7 +24816,7 @@ pub mod ecdh_gc512c {
 }
 
 /// `ecdh-p256` (kex, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ecdh_p256 {
     /// Registry id.
     pub const ID: &str = "ecdh-p256";
@@ -24847,7 +24847,7 @@ pub mod ecdh_p256 {
 }
 
 /// `ecdh-p384` (kex, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ecdh_p384 {
     /// Registry id.
     pub const ID: &str = "ecdh-p384";
@@ -24878,7 +24878,7 @@ pub mod ecdh_p384 {
 }
 
 /// `ecdh-p521` (kex, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ecdh_p521 {
     /// Registry id.
     pub const ID: &str = "ecdh-p521";
@@ -25436,7 +25436,7 @@ pub mod ecdh_sect571r1 {
 }
 
 /// `ecdsa-p256` (sign, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ecdsa_p256 {
     /// Registry id.
     pub const ID: &str = "ecdsa-p256";
@@ -25468,7 +25468,7 @@ pub mod ecdsa_p256 {
 }
 
 /// `ecdsa-p384` (sign, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ecdsa_p384 {
     /// Registry id.
     pub const ID: &str = "ecdsa-p384";
@@ -25500,7 +25500,7 @@ pub mod ecdsa_p384 {
 }
 
 /// `ecdsa-p521` (sign, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ecdsa_p521 {
     /// Registry id.
     pub const ID: &str = "ecdsa-p521";
@@ -25596,7 +25596,7 @@ pub mod ecdsa_secp192r1_sha256 {
 }
 
 /// `ecdsa-secp256k1` (sign, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod ecdsa_secp256k1 {
     /// Registry id.
     pub const ID: &str = "ecdsa-secp256k1";
@@ -26454,7 +26454,7 @@ pub mod ecoh_512_sha3r1 {
 }
 
 /// `ed25519` (sign, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ed25519 {
     /// Registry id.
     pub const ID: &str = "ed25519";
@@ -26513,7 +26513,7 @@ pub mod ed25519_to_curve25519 {
 }
 
 /// `ed448` (sign, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod ed448 {
     /// Registry id.
     pub const ID: &str = "ed448";
@@ -30946,7 +30946,7 @@ pub mod fealnx {
 }
 
 /// `ff70` (encoding, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod ff70 {
     /// Registry id.
     pub const ID: &str = "ff70";
@@ -37206,7 +37206,7 @@ pub mod hierocrypt_l1 {
 }
 
 /// `hight` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod hight {
     /// Registry id.
     pub const ID: &str = "hight";
@@ -37994,7 +37994,7 @@ pub mod hmac_sha1 {
 }
 
 /// `hmac-sha256` (mac, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod hmac_sha256 {
     /// Registry id.
     pub const ID: &str = "hmac-sha256";
@@ -38029,7 +38029,7 @@ pub mod hmac_sha256 {
 }
 
 /// `hmac-sha3-256` (mac, tier safe).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod hmac_sha3_256 {
     /// Registry id.
     pub const ID: &str = "hmac-sha3-256";
@@ -38099,7 +38099,7 @@ pub mod hmac_sha3_256_ossl {
 }
 
 /// `hmac-sha3-384` (mac, tier safe).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod hmac_sha3_384 {
     /// Registry id.
     pub const ID: &str = "hmac-sha3-384";
@@ -43717,7 +43717,7 @@ pub mod k298 {
 }
 
 /// `kalyna` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod kalyna {
     /// Registry id.
     pub const ID: &str = "kalyna";
@@ -43753,7 +43753,7 @@ pub mod kalyna {
 }
 
 /// `kalyna-128-256` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod kalyna_128_256 {
     /// Registry id.
     pub const ID: &str = "kalyna-128-256";
@@ -43825,7 +43825,7 @@ pub mod kalyna_256_256 {
 }
 
 /// `kalyna-256-512` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod kalyna_256_512 {
     /// Registry id.
     pub const ID: &str = "kalyna-256-512";
@@ -43861,7 +43861,7 @@ pub mod kalyna_256_512 {
 }
 
 /// `kalyna-512-512` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod kalyna_512_512 {
     /// Registry id.
     pub const ID: &str = "kalyna-512-512";
@@ -43897,7 +43897,7 @@ pub mod kalyna_512_512 {
 }
 
 /// `kangarootwelve` (xof, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod kangarootwelve {
     /// Registry id.
     pub const ID: &str = "kangarootwelve";
@@ -45998,7 +45998,7 @@ pub mod kindi512321 {
 }
 
 /// `kmac128` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod kmac128 {
     /// Registry id.
     pub const ID: &str = "kmac128";
@@ -46068,7 +46068,7 @@ pub mod kmac256 {
 }
 
 /// `kmacxof128` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod kmacxof128 {
     /// Registry id.
     pub const ID: &str = "kmacxof128";
@@ -47038,7 +47038,7 @@ pub mod kupyna {
 }
 
 /// `kuznyechik` (blockcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod kuznyechik {
     /// Registry id.
     pub const ID: &str = "kuznyechik";
@@ -50897,7 +50897,7 @@ pub mod lesamnta_512_sha3r1 {
 }
 
 /// `lesamnta-lw` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod lesamnta_lw {
     /// Registry id.
     pub const ID: &str = "lesamnta-lw";
@@ -55796,7 +55796,7 @@ pub mod lms_sha256_m24_h25_w8 {
 }
 
 /// `lms-sha256-m24-h5-w8` (statefulsign, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod lms_sha256_m24_h5_w8 {
     /// Registry id.
     pub const ID: &str = "lms-sha256-m24-h5-w8";
@@ -55846,7 +55846,7 @@ pub mod lms_shake256_m24_h25_w8 {
 }
 
 /// `lms-shake256-m24-h5-w8` (statefulsign, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod lms_shake256_m24_h5_w8 {
     /// Registry id.
     pub const ID: &str = "lms-shake256-m24-h5-w8";
@@ -55896,7 +55896,7 @@ pub mod lms_shake256_m32_h25_w8 {
 }
 
 /// `lms-shake256-m32-h5-w8` (statefulsign, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod lms_shake256_m32_h5_w8 {
     /// Registry id.
     pub const ID: &str = "lms-shake256-m32-h5-w8";
@@ -56778,7 +56778,7 @@ pub mod lotus256_pke {
 }
 
 /// `lsh-256-224` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod lsh_256_224 {
     /// Registry id.
     pub const ID: &str = "lsh-256-224";
@@ -56810,7 +56810,7 @@ pub mod lsh_512_224 {
 }
 
 /// `lsh-512-256` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod lsh_512_256 {
     /// Registry id.
     pub const ID: &str = "lsh-512-256";
@@ -56826,7 +56826,7 @@ pub mod lsh_512_256 {
 }
 
 /// `lsh-512-384` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod lsh_512_384 {
     /// Registry id.
     pub const ID: &str = "lsh-512-384";
@@ -57989,7 +57989,7 @@ pub mod magenta {
 }
 
 /// `magma` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod magma {
     /// Registry id.
     pub const ID: &str = "magma";
@@ -62863,7 +62863,7 @@ pub mod mixfeed {
 }
 
 /// `ml-dsa-44` (sign, tier safe).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ml_dsa_44 {
     /// Registry id.
     pub const ID: &str = "ml-dsa-44";
@@ -62927,7 +62927,7 @@ pub mod ml_dsa_44_libcrux {
 }
 
 /// `ml-dsa-65` (sign, tier safe).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ml_dsa_65 {
     /// Registry id.
     pub const ID: &str = "ml-dsa-65";
@@ -63139,7 +63139,7 @@ pub mod ml_kem_1024_libcrux {
 }
 
 /// `ml-kem-512` (kem, tier safe).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ml_kem_512 {
     /// Registry id.
     pub const ID: &str = "ml-kem-512";
@@ -63223,7 +63223,7 @@ pub mod ml_kem_512_libcrux {
 }
 
 /// `ml-kem-768` (kem, tier safe).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ml_kem_768 {
     /// Registry id.
     pub const ID: &str = "ml-kem-768";
@@ -73347,7 +73347,7 @@ pub mod parallel_phc {
 }
 
 /// `parallelhash128` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod parallelhash128 {
     /// Registry id.
     pub const ID: &str = "parallelhash128";
@@ -73363,7 +73363,7 @@ pub mod parallelhash128 {
 }
 
 /// `parallelhash256` (hash, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod parallelhash256 {
     /// Registry id.
     pub const ID: &str = "parallelhash256";
@@ -73572,7 +73572,7 @@ pub mod pbkdf2_hmac_sha1 {
 }
 
 /// `pbkdf2-hmac-sha256` (pwhash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod pbkdf2_hmac_sha256 {
     /// Registry id.
     pub const ID: &str = "pbkdf2-hmac-sha256";
@@ -76178,7 +76178,7 @@ pub mod polar_bear {
 }
 
 /// `poly1305` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod poly1305 {
     /// Registry id.
     pub const ID: &str = "poly1305";
@@ -82635,7 +82635,7 @@ pub mod r5nd5pke5d {
 }
 
 /// `rabbit` (streamcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod rabbit {
     /// Registry id.
     pub const ID: &str = "rabbit";
@@ -89811,7 +89811,7 @@ pub mod sakke {
 }
 
 /// `salsa20` (streamcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod salsa20 {
     /// Registry id.
     pub const ID: &str = "salsa20";
@@ -89836,7 +89836,7 @@ pub mod salsa20 {
 }
 
 /// `salsa20-12` (streamcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod salsa20_12 {
     /// Registry id.
     pub const ID: &str = "salsa20-12";
@@ -90225,7 +90225,7 @@ pub mod scalarmult_ed25519 {
 }
 
 /// `schnorr-bip340` (sign, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod schnorr_bip340 {
     /// Registry id.
     pub const ID: &str = "schnorr-bip340";
@@ -92583,7 +92583,7 @@ pub mod seed {
 }
 
 /// `serpent-128` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod serpent_128 {
     /// Registry id.
     pub const ID: &str = "serpent-128";
@@ -92619,7 +92619,7 @@ pub mod serpent_128 {
 }
 
 /// `serpent-192` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod serpent_192 {
     /// Registry id.
     pub const ID: &str = "serpent-192";
@@ -92655,7 +92655,7 @@ pub mod serpent_192 {
 }
 
 /// `serpent-256` (blockcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod serpent_256 {
     /// Registry id.
     pub const ID: &str = "serpent-256";
@@ -93009,7 +93009,7 @@ pub mod sha1crypt {
 }
 
 /// `sha224` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod sha224 {
     /// Registry id.
     pub const ID: &str = "sha224";
@@ -93025,7 +93025,7 @@ pub mod sha224 {
 }
 
 /// `sha256` (hash, tier safe).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod sha256 {
     /// Registry id.
     pub const ID: &str = "sha256";
@@ -93092,7 +93092,7 @@ pub mod sha256crypt {
 }
 
 /// `sha3-224` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod sha3_224 {
     /// Registry id.
     pub const ID: &str = "sha3-224";
@@ -93108,7 +93108,7 @@ pub mod sha3_224 {
 }
 
 /// `sha3-256` (hash, tier safe).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod sha3_256 {
     /// Registry id.
     pub const ID: &str = "sha3-256";
@@ -93140,7 +93140,7 @@ pub mod sha3_256_ossl {
 }
 
 /// `sha3-384` (hash, tier safe).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod sha3_384 {
     /// Registry id.
     pub const ID: &str = "sha3-384";
@@ -93204,7 +93204,7 @@ pub mod sha3_512_ossl {
 }
 
 /// `sha384` (hash, tier safe).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod sha384 {
     /// Registry id.
     pub const ID: &str = "sha384";
@@ -93252,7 +93252,7 @@ pub mod sha512 {
 }
 
 /// `sha512-224` (hash, tier safe).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod sha512_224 {
     /// Registry id.
     pub const ID: &str = "sha512-224";
@@ -93268,7 +93268,7 @@ pub mod sha512_224 {
 }
 
 /// `sha512-256` (hash, tier safe).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod sha512_256 {
     /// Registry id.
     pub const ID: &str = "sha512-256";
@@ -93499,7 +93499,7 @@ pub mod shacal2 {
 }
 
 /// `shake128` (xof, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod shake128 {
     /// Registry id.
     pub const ID: &str = "shake128";
@@ -96648,7 +96648,7 @@ pub mod siphash_1_3 {
 }
 
 /// `siphash-2-4` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod siphash_2_4 {
     /// Registry id.
     pub const ID: &str = "siphash-2-4";
@@ -96683,7 +96683,7 @@ pub mod siphash_2_4 {
 }
 
 /// `siphash-4-8` (mac, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod siphash_4_8 {
     /// Registry id.
     pub const ID: &str = "siphash-4-8";
@@ -98024,7 +98024,7 @@ pub mod skipjack {
 }
 
 /// `slh-dsa-sha2-128f` (sign, tier safe).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod slh_dsa_sha2_128f {
     /// Registry id.
     pub const ID: &str = "slh-dsa-sha2-128f";
@@ -98056,7 +98056,7 @@ pub mod slh_dsa_sha2_128f {
 }
 
 /// `slh-dsa-sha2-128s` (sign, tier safe).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod slh_dsa_sha2_128s {
     /// Registry id.
     pub const ID: &str = "slh-dsa-sha2-128s";
@@ -98216,7 +98216,7 @@ pub mod slh_dsa_sha2_256s {
 }
 
 /// `slh-dsa-shake-128f` (sign, tier safe).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod slh_dsa_shake_128f {
     /// Registry id.
     pub const ID: &str = "slh-dsa-shake-128f";
@@ -98248,7 +98248,7 @@ pub mod slh_dsa_shake_128f {
 }
 
 /// `slh-dsa-shake-128s` (sign, tier safe).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod slh_dsa_shake_128s {
     /// Registry id.
     pub const ID: &str = "slh-dsa-shake-128s";
@@ -98467,7 +98467,7 @@ pub mod sm2_sign {
 }
 
 /// `sm3` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod sm3 {
     /// Registry id.
     pub const ID: &str = "sm3";
@@ -98483,7 +98483,7 @@ pub mod sm3 {
 }
 
 /// `sm4` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod sm4 {
     /// Registry id.
     pub const ID: &str = "sm4";
@@ -98519,7 +98519,7 @@ pub mod sm4 {
 }
 
 /// `sm4-ccm` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod sm4_ccm {
     /// Registry id.
     pub const ID: &str = "sm4-ccm";
@@ -98577,7 +98577,7 @@ pub mod sm4_ccm {
 }
 
 /// `sm4-gcm` (aead, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod sm4_gcm {
     /// Registry id.
     pub const ID: &str = "sm4-gcm";
@@ -98635,7 +98635,7 @@ pub mod sm4_gcm {
 }
 
 /// `sm4-xts` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod sm4_xts {
     /// Registry id.
     pub const ID: &str = "sm4-xts";
@@ -98675,7 +98675,7 @@ pub mod sm4_xts {
 }
 
 /// `sm4-xts-gb` (blockmode, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod sm4_xts_gb {
     /// Registry id.
     pub const ID: &str = "sm4-xts-gb";
@@ -99870,7 +99870,7 @@ pub mod snow_2_0 {
 }
 
 /// `snow-3g` (streamcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod snow_3g {
     /// Registry id.
     pub const ID: &str = "snow-3g";
@@ -106064,7 +106064,7 @@ pub mod streamhash_512_sha3r1 {
 }
 
 /// `streebog256` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod streebog256 {
     /// Registry id.
     pub const ID: &str = "streebog256";
@@ -108935,7 +108935,7 @@ pub mod threefish_1024_skein1_2 {
 }
 
 /// `threefish-256` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod threefish_256 {
     /// Registry id.
     pub const ID: &str = "threefish-256";
@@ -110807,7 +110807,7 @@ pub mod trivia128v2 {
 }
 
 /// `trivium` (streamcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod trivium {
     /// Registry id.
     pub const ID: &str = "trivium";
@@ -111360,7 +111360,7 @@ pub mod tuov_v_pkc_skc {
 }
 
 /// `tuplehash128` (hash, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod tuplehash128 {
     /// Registry id.
     pub const ID: &str = "tuplehash128";
@@ -111376,7 +111376,7 @@ pub mod tuplehash128 {
 }
 
 /// `tuplehash256` (hash, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod tuplehash256 {
     /// Registry id.
     pub const ID: &str = "tuplehash256";
@@ -111934,7 +111934,7 @@ pub mod twocats {
 }
 
 /// `twofish` (blockcipher, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod twofish {
     /// Registry id.
     pub const ID: &str = "twofish";
@@ -114305,7 +114305,7 @@ pub mod wyhash {
 }
 
 /// `x25519` (kex, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod x25519 {
     /// Registry id.
     pub const ID: &str = "x25519";
@@ -114378,7 +114378,7 @@ pub mod x25519_mlkem768 {
 }
 
 /// `x448` (kex, tier standard).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod x448 {
     /// Registry id.
     pub const ID: &str = "x448";
@@ -114521,7 +114521,7 @@ pub mod xaes_256_gcm {
 }
 
 /// `xchacha20` (streamcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod xchacha20 {
     /// Registry id.
     pub const ID: &str = "xchacha20";
@@ -115967,7 +115967,7 @@ pub mod xoshiro512_starstar {
 }
 
 /// `xsalsa20` (streamcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod xsalsa20 {
     /// Registry id.
     pub const ID: &str = "xsalsa20";
@@ -116787,22 +116787,22 @@ mod generated_module_list {
                 "aeadaes128ocbtaglen128v1",
                 crate::aeadaes128ocbtaglen128v1::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             (
                 "aeadaes128ocbtaglen64v1",
                 crate::aeadaes128ocbtaglen64v1::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             (
                 "aeadaes128ocbtaglen96v1",
                 crate::aeadaes128ocbtaglen96v1::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             (
                 "aeadaes192ocbtaglen64v1",
                 crate::aeadaes192ocbtaglen64v1::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             (
                 "aeadaes192ocbtaglen96v1",
                 crate::aeadaes192ocbtaglen96v1::INFO.id,
@@ -116812,27 +116812,27 @@ mod generated_module_list {
                 "aeadaes256ocbtaglen128v1",
                 crate::aeadaes256ocbtaglen128v1::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             (
                 "aeadaes256ocbtaglen64v1",
                 crate::aeadaes256ocbtaglen64v1::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             (
                 "aeadaes256ocbtaglen96v1",
                 crate::aeadaes256ocbtaglen96v1::INFO.id,
             ),
             #[cfg(feature = "full")]
             ("aegis128", crate::aegis128::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aegis128l", crate::aegis128l::INFO.id),
             #[cfg(feature = "full")]
             ("aegis128l-aegisc", crate::aegis128l_aegisc::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("aegis128l-mac", crate::aegis128l_mac::INFO.id),
             #[cfg(feature = "full")]
             ("aegis128x2", crate::aegis128x2::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("aegis128x4", crate::aegis128x4::INFO.id),
             #[cfg(feature = "full")]
             ("aegis128x4-aegisc", crate::aegis128x4_aegisc::INFO.id),
@@ -116842,93 +116842,93 @@ mod generated_module_list {
             ("aegis256-aegisc", crate::aegis256_aegisc::INFO.id),
             #[cfg(feature = "full")]
             ("aegis256x2", crate::aegis256x2::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aegis256x4", crate::aegis256x4::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("aegis256x4-aegisc", crate::aegis256x4_aegisc::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-128", crate::aes_128::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-128-cbc", crate::aes_128_cbc::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("aes-128-cbc-cs1", crate::aes_128_cbc_cs1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("aes-128-cbc-cs2", crate::aes_128_cbc_cs2::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("aes-128-cbc-cs3", crate::aes_128_cbc_cs3::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-128-ccm", crate::aes_128_ccm::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-128-ccm-8", crate::aes_128_ccm_8::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-128-cfb", crate::aes_128_cfb::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-128-cfb8", crate::aes_128_cfb8::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-128-ctr", crate::aes_128_ctr::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-128-eax", crate::aes_128_eax::INFO.id),
             #[cfg(feature = "full")]
             ("aes-128-ecb", crate::aes_128_ecb::INFO.id),
             #[cfg(feature = "full")]
             ("aes-128-eme2", crate::aes_128_eme2::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-128-gcm", crate::aes_128_gcm::INFO.id),
             #[cfg(feature = "full")]
             ("aes-128-gcm-ring", crate::aes_128_gcm_ring::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-128-gcm-siv", crate::aes_128_gcm_siv::INFO.id),
             #[cfg(feature = "full")]
             ("aes-128-ocb3", crate::aes_128_ocb3::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-128-ofb", crate::aes_128_ofb::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-128-xts", crate::aes_128_xts::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-192", crate::aes_192::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-192-cbc", crate::aes_192_cbc::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-192-ccm", crate::aes_192_ccm::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-192-cfb", crate::aes_192_cfb::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-192-cfb8", crate::aes_192_cfb8::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-192-ctr", crate::aes_192_ctr::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-192-eax", crate::aes_192_eax::INFO.id),
             #[cfg(feature = "full")]
             ("aes-192-ecb", crate::aes_192_ecb::INFO.id),
             #[cfg(feature = "full")]
             ("aes-192-eme2", crate::aes_192_eme2::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-192-gcm", crate::aes_192_gcm::INFO.id),
             #[cfg(feature = "full")]
             ("aes-192-ocb3", crate::aes_192_ocb3::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-192-ofb", crate::aes_192_ofb::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-256", crate::aes_256::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-256-cbc", crate::aes_256_cbc::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("aes-256-cbc-ossl", crate::aes_256_cbc_ossl::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-256-ccm", crate::aes_256_ccm::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("aes-256-ccm-ossl", crate::aes_256_ccm_ossl::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-256-cfb", crate::aes_256_cfb::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("aes-256-cfb-ossl", crate::aes_256_cfb_ossl::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-256-cfb8", crate::aes_256_cfb8::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-256-ctr", crate::aes_256_ctr::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("aes-256-ctr-ossl", crate::aes_256_ctr_ossl::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-256-eax", crate::aes_256_eax::INFO.id),
             #[cfg(feature = "full")]
             ("aes-256-ecb", crate::aes_256_ecb::INFO.id),
@@ -116944,11 +116944,11 @@ mod generated_module_list {
             ("aes-256-gcm-siv", crate::aes_256_gcm_siv::INFO.id),
             #[cfg(feature = "full")]
             ("aes-256-ocb3", crate::aes_256_ocb3::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-256-ofb", crate::aes_256_ofb::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("aes-256-ofb-ossl", crate::aes_256_ofb_ossl::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-256-xts", crate::aes_256_xts::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("aes-256-xts-ossl", crate::aes_256_xts_ossl::INFO.id),
@@ -116958,7 +116958,7 @@ mod generated_module_list {
             ("aes-cbc-hmac-sha512", crate::aes_cbc_hmac_sha512::INFO.id),
             #[cfg(feature = "full")]
             ("aes-cmac", crate::aes_cmac::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-cmac-prf-128", crate::aes_cmac_prf_128::INFO.id),
             #[cfg(feature = "full")]
             ("aes-copa", crate::aes_copa::INFO.id),
@@ -116972,7 +116972,7 @@ mod generated_module_list {
             ("aes-kwp", crate::aes_kwp::INFO.id),
             #[cfg(feature = "full")]
             ("aes-pmac", crate::aes_pmac::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-siv-cmac-256", crate::aes_siv_cmac_256::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-siv-cmac-512", crate::aes_siv_cmac_512::INFO.id),
@@ -117128,23 +117128,23 @@ mod generated_module_list {
             ("anubis", crate::anubis::INFO.id),
             #[cfg(feature = "full")]
             ("apr1-md5", crate::apr1_md5::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("argon2d", crate::argon2d::INFO.id),
             #[cfg(feature = "full")]
             ("argon2d-v10", crate::argon2d_v10::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("argon2i", crate::argon2i::INFO.id),
             #[cfg(feature = "full")]
             ("argon2i-v10", crate::argon2i_v10::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("argon2id", crate::argon2id::INFO.id),
-            #[cfg(feature = "full")]
-            ("aria-128", crate::aria_128::INFO.id),
-            #[cfg(feature = "full")]
-            ("aria-128-gcm", crate::aria_128_gcm::INFO.id),
-            #[cfg(feature = "full")]
-            ("aria-192", crate::aria_192::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
+            ("aria-128", crate::aria_128::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl"))]
+            ("aria-128-gcm", crate::aria_128_gcm::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl"))]
+            ("aria-192", crate::aria_192::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aria-256", crate::aria_256::INFO.id),
             #[cfg(feature = "full")]
             ("arirang-224-sha3r1", crate::arirang_224_sha3r1::INFO.id),
@@ -117166,19 +117166,19 @@ mod generated_module_list {
             ("ascii85", crate::ascii85::INFO.id),
             #[cfg(feature = "full")]
             ("ascon-80pq", crate::ascon_80pq::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ascon-aead128", crate::ascon_aead128::INFO.id),
             #[cfg(feature = "full")]
             ("ascon-aead128a", crate::ascon_aead128a::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ascon-cxof128", crate::ascon_cxof128::INFO.id),
             #[cfg(feature = "full")]
             ("ascon-hash-v12", crate::ascon_hash_v12::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ascon-hash256", crate::ascon_hash256::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ascon-mac", crate::ascon_mac::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("ascon-prf", crate::ascon_prf::INFO.id),
             #[cfg(feature = "full")]
             ("ascon-sign", crate::ascon_sign::INFO.id),
@@ -117236,17 +117236,17 @@ mod generated_module_list {
             ("base32-dnscurve", crate::base32_dnscurve::INFO.id),
             #[cfg(feature = "full")]
             ("base32-dnssec", crate::base32_dnssec::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("base32hex", crate::base32hex::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("base45", crate::base45::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("base58", crate::base58::INFO.id),
             #[cfg(feature = "full")]
             ("base58-flickr", crate::base58_flickr::INFO.id),
             #[cfg(feature = "full")]
             ("base58-ripple", crate::base58_ripple::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("base58check", crate::base58check::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("base64", crate::base64::INFO.id),
@@ -117258,9 +117258,9 @@ mod generated_module_list {
             ("base64-crypt", crate::base64_crypt::INFO.id),
             #[cfg(feature = "full")]
             ("base64-imap-mutf7", crate::base64_imap_mutf7::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("base64-mime", crate::base64_mime::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("base64-nopad", crate::base64_nopad::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("base64url", crate::base64url::INFO.id),
@@ -117272,11 +117272,11 @@ mod generated_module_list {
             ("base91", crate::base91::INFO.id),
             #[cfg(feature = "full")]
             ("bash224", crate::bash224::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("bash256", crate::bash256::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("bash384", crate::bash384::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("bash512", crate::bash512::INFO.id),
             #[cfg(feature = "full")]
             ("battcrypt-phc", crate::battcrypt_phc::INFO.id),
@@ -117294,23 +117294,23 @@ mod generated_module_list {
             ("beamsplitter", crate::beamsplitter::INFO.id),
             #[cfg(feature = "full")]
             ("bebb4185", crate::bebb4185::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("bech32", crate::bech32::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("bech32m", crate::bech32m::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("belt", crate::belt::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("belt-che", crate::belt_che::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("belt-dwp", crate::belt_dwp::INFO.id),
             #[cfg(feature = "full")]
             ("belt-hash", crate::belt_hash::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("belt-hmac", crate::belt_hmac::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("belt-kwp", crate::belt_kwp::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("belt-mac", crate::belt_mac::INFO.id),
             #[cfg(feature = "full")]
             ("belt-pbkdf", crate::belt_pbkdf::INFO.id),
@@ -117390,21 +117390,21 @@ mod generated_module_list {
             ("blake2b-512-sodium", crate::blake2b_512_sodium::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("blake2b-mac", crate::blake2b_mac::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("blake2bp", crate::blake2bp::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("blake2s", crate::blake2s::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("blake2s-mac", crate::blake2s_mac::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("blake2sp", crate::blake2sp::INFO.id),
             #[cfg(feature = "full")]
             ("blake2xb", crate::blake2xb::INFO.id),
             #[cfg(feature = "full")]
             ("blake2xs", crate::blake2xs::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("blake3", crate::blake3::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("blake3-mac", crate::blake3_mac::INFO.id),
             #[cfg(feature = "full")]
             ("blake32", crate::blake32::INFO.id),
@@ -117503,21 +117503,21 @@ mod generated_module_list {
             ("bulletproofs-range", crate::bulletproofs_range::INFO.id),
             #[cfg(feature = "full")]
             ("calico", crate::calico::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("camellia-128", crate::camellia_128::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("camellia-128-ctr", crate::camellia_128_ctr::INFO.id),
             #[cfg(feature = "full")]
             ("camellia-128-gcm", crate::camellia_128_gcm::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("camellia-192", crate::camellia_192::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("camellia-192-ctr", crate::camellia_192_ctr::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("camellia-256", crate::camellia_256::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("camellia-256-ctr", crate::camellia_256_ctr::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("camellia-ccm", crate::camellia_ccm::INFO.id),
             #[cfg(feature = "full")]
             ("cast5", crate::cast5::INFO.id),
@@ -117557,11 +117557,11 @@ mod generated_module_list {
             ("cfpkm128-r1", crate::cfpkm128_r1::INFO.id),
             #[cfg(feature = "full")]
             ("cfpkm182-r1", crate::cfpkm182_r1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("chacha12", crate::chacha12::INFO.id),
             #[cfg(feature = "full")]
             ("chacha12-djb", crate::chacha12_djb::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("chacha20", crate::chacha20::INFO.id),
             #[cfg(feature = "full")]
             ("chacha20-djb", crate::chacha20_djb::INFO.id),
@@ -117587,7 +117587,7 @@ mod generated_module_list {
             ("cham-128", crate::cham_128::INFO.id),
             #[cfg(feature = "full")]
             ("cham-64", crate::cham_64::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("chaskey", crate::chaskey::INFO.id),
             #[cfg(feature = "full")]
             ("cheetah-224-sha3r1", crate::cheetah_224_sha3r1::INFO.id),
@@ -118041,7 +118041,7 @@ mod generated_module_list {
             ("crypton", crate::crypton::INFO.id),
             #[cfg(feature = "full")]
             ("crypton-v1", crate::crypton_v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("cshake128", crate::cshake128::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("cshake256", crate::cshake256::INFO.id),
@@ -118348,9 +118348,9 @@ mod generated_module_list {
             ("ecdh-bign-curve384v1", crate::ecdh_bign_curve384v1::INFO.id),
             #[cfg(feature = "full")]
             ("ecdh-bign-curve512v1", crate::ecdh_bign_curve512v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("ecdh-brainpoolp224r1", crate::ecdh_brainpoolp224r1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("ecdh-brainpoolp256r1", crate::ecdh_brainpoolp256r1::INFO.id),
             #[cfg(feature = "full")]
             ("ecdh-gc256a", crate::ecdh_gc256a::INFO.id),
@@ -118364,11 +118364,11 @@ mod generated_module_list {
             ("ecdh-gc512b", crate::ecdh_gc512b::INFO.id),
             #[cfg(feature = "full")]
             ("ecdh-gc512c", crate::ecdh_gc512c::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdh-p256", crate::ecdh_p256::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdh-p384", crate::ecdh_p384::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdh-p521", crate::ecdh_p521::INFO.id),
             #[cfg(feature = "full")]
             ("ecdh-secp192k1", crate::ecdh_secp192k1::INFO.id),
@@ -118404,11 +118404,11 @@ mod generated_module_list {
             ("ecdh-sect571k1", crate::ecdh_sect571k1::INFO.id),
             #[cfg(feature = "full")]
             ("ecdh-sect571r1", crate::ecdh_sect571r1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdsa-p256", crate::ecdsa_p256::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdsa-p384", crate::ecdsa_p384::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdsa-p521", crate::ecdsa_p521::INFO.id),
             #[cfg(feature = "full")]
             (
@@ -118420,7 +118420,7 @@ mod generated_module_list {
                 "ecdsa-secp192r1-sha256",
                 crate::ecdsa_secp192r1_sha256::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("ecdsa-secp256k1", crate::ecdsa_secp256k1::INFO.id),
             #[cfg(feature = "full")]
             (
@@ -118521,14 +118521,14 @@ mod generated_module_list {
             ("ecoh-384-sha3r1", crate::ecoh_384_sha3r1::INFO.id),
             #[cfg(feature = "full")]
             ("ecoh-512-sha3r1", crate::ecoh_512_sha3r1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ed25519", crate::ed25519::INFO.id),
             #[cfg(feature = "full")]
             (
                 "ed25519-to-curve25519",
                 crate::ed25519_to_curve25519::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("ed448", crate::ed448::INFO.id),
             #[cfg(feature = "full")]
             ("ed448goldilocks", crate::ed448goldilocks::INFO.id),
@@ -118834,7 +118834,7 @@ mod generated_module_list {
             ("feal8", crate::feal8::INFO.id),
             #[cfg(feature = "full")]
             ("fealnx", crate::fealnx::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("ff70", crate::ff70::INFO.id),
             #[cfg(feature = "full")]
             ("fhmqv-p256-sha256", crate::fhmqv_p256_sha256::INFO.id),
@@ -119307,7 +119307,7 @@ mod generated_module_list {
             ("hierocrypt-3", crate::hierocrypt_3::INFO.id),
             #[cfg(feature = "full")]
             ("hierocrypt-l1", crate::hierocrypt_l1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("hight", crate::hight::INFO.id),
             #[cfg(feature = "full")]
             ("highwayhash-128", crate::highwayhash_128::INFO.id),
@@ -119367,13 +119367,13 @@ mod generated_module_list {
             ("hmac-md5", crate::hmac_md5::INFO.id),
             #[cfg(feature = "full")]
             ("hmac-sha1", crate::hmac_sha1::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("hmac-sha256", crate::hmac_sha256::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("hmac-sha3-256", crate::hmac_sha3_256::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("hmac-sha3-256-ossl", crate::hmac_sha3_256_ossl::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("hmac-sha3-384", crate::hmac_sha3_384::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("hmac-sha3-384-ossl", crate::hmac_sha3_384_ossl::INFO.id),
@@ -119676,17 +119676,17 @@ mod generated_module_list {
             ("k277taa", crate::k277taa::INFO.id),
             #[cfg(feature = "full")]
             ("k298", crate::k298::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("kalyna", crate::kalyna::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("kalyna-128-256", crate::kalyna_128_256::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("kalyna-256-256", crate::kalyna_256_256::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("kalyna-256-512", crate::kalyna_256_512::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("kalyna-512-512", crate::kalyna_512_512::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("kangarootwelve", crate::kangarootwelve::INFO.id),
             #[cfg(feature = "full")]
             ("kasumi", crate::kasumi::INFO.id),
@@ -119839,11 +119839,11 @@ mod generated_module_list {
             ("kindi512241", crate::kindi512241::INFO.id),
             #[cfg(feature = "full")]
             ("kindi512321", crate::kindi512321::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("kmac128", crate::kmac128::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("kmac256", crate::kmac256::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("kmacxof128", crate::kmacxof128::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("kmacxof256", crate::kmacxof256::INFO.id),
@@ -119901,7 +119901,7 @@ mod generated_module_list {
             ("kumjacfp127g", crate::kumjacfp127g::INFO.id),
             #[cfg(feature = "full")]
             ("kupyna", crate::kupyna::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("kuznyechik", crate::kuznyechik::INFO.id),
             #[cfg(feature = "full")]
             ("kyber", crate::kyber::INFO.id),
@@ -120132,7 +120132,7 @@ mod generated_module_list {
             ("lesamnta-384-sha3r1", crate::lesamnta_384_sha3r1::INFO.id),
             #[cfg(feature = "full")]
             ("lesamnta-512-sha3r1", crate::lesamnta_512_sha3r1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("lesamnta-lw", crate::lesamnta_lw::INFO.id),
             #[cfg(feature = "full")]
             ("less-1b-r1", crate::less_1b_r1::INFO.id),
@@ -120726,7 +120726,7 @@ mod generated_module_list {
                 "lms-sha256-m24-h25-w8",
                 crate::lms_sha256_m24_h25_w8::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("lms-sha256-m24-h5-w8", crate::lms_sha256_m24_h5_w8::INFO.id),
             #[cfg(feature = "full")]
             (
@@ -120748,7 +120748,7 @@ mod generated_module_list {
                 "lms-shake256-m24-h25-w8",
                 crate::lms_shake256_m24_h25_w8::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             (
                 "lms-shake256-m24-h5-w8",
                 crate::lms_shake256_m24_h5_w8::INFO.id,
@@ -120773,7 +120773,7 @@ mod generated_module_list {
                 "lms-shake256-m32-h25-w8",
                 crate::lms_shake256_m32_h25_w8::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             (
                 "lms-shake256-m32-h5-w8",
                 crate::lms_shake256_m32_h5_w8::INFO.id,
@@ -120818,13 +120818,13 @@ mod generated_module_list {
             ("lotus256", crate::lotus256::INFO.id),
             #[cfg(feature = "full")]
             ("lotus256-pke", crate::lotus256_pke::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("lsh-256-224", crate::lsh_256_224::INFO.id),
             #[cfg(feature = "full")]
             ("lsh-512-224", crate::lsh_512_224::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("lsh-512-256", crate::lsh_512_256::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("lsh-512-384", crate::lsh_512_384::INFO.id),
             #[cfg(feature = "full")]
             ("lsh256", crate::lsh256::INFO.id),
@@ -120913,7 +120913,7 @@ mod generated_module_list {
             ("macguffin", crate::macguffin::INFO.id),
             #[cfg(feature = "full")]
             ("magenta", crate::magenta::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("magma", crate::magma::INFO.id),
             #[cfg(feature = "full")]
             ("makwa", crate::makwa::INFO.id),
@@ -121301,11 +121301,11 @@ mod generated_module_list {
             ("misty1", crate::misty1::INFO.id),
             #[cfg(feature = "full")]
             ("mixfeed", crate::mixfeed::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ml-dsa-44", crate::ml_dsa_44::INFO.id),
             #[cfg(feature = "full")]
             ("ml-dsa-44-libcrux", crate::ml_dsa_44_libcrux::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ml-dsa-65", crate::ml_dsa_65::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("ml-dsa-65-libcrux", crate::ml_dsa_65_libcrux::INFO.id),
@@ -121317,11 +121317,11 @@ mod generated_module_list {
             ("ml-kem-1024", crate::ml_kem_1024::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ml-kem-1024-libcrux", crate::ml_kem_1024_libcrux::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ml-kem-512", crate::ml_kem_512::INFO.id),
             #[cfg(feature = "full")]
             ("ml-kem-512-libcrux", crate::ml_kem_512_libcrux::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ml-kem-768", crate::ml_kem_768::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("ml-kem-768-libcrux", crate::ml_kem_768_libcrux::INFO.id),
@@ -121987,9 +121987,9 @@ mod generated_module_list {
             ("panama-le", crate::panama_le::INFO.id),
             #[cfg(feature = "full")]
             ("parallel-phc", crate::parallel_phc::INFO.id),
-            #[cfg(feature = "full")]
-            ("parallelhash128", crate::parallelhash128::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
+            ("parallelhash128", crate::parallelhash128::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("parallelhash256", crate::parallelhash256::INFO.id),
             #[cfg(feature = "full")]
             ("pass769", crate::pass769::INFO.id),
@@ -122001,7 +122001,7 @@ mod generated_module_list {
             ("pbkdf2", crate::pbkdf2::INFO.id),
             #[cfg(feature = "full")]
             ("pbkdf2-hmac-sha1", crate::pbkdf2_hmac_sha1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("pbkdf2-hmac-sha256", crate::pbkdf2_hmac_sha256::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("pbkdf2-hmac-sha512", crate::pbkdf2_hmac_sha512::INFO.id),
@@ -122213,7 +122213,7 @@ mod generated_module_list {
             ("pkcs12-kdf", crate::pkcs12_kdf::INFO.id),
             #[cfg(feature = "full")]
             ("polar-bear", crate::polar_bear::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("poly1305", crate::poly1305::INFO.id),
             #[cfg(feature = "full")]
             ("pomaranch", crate::pomaranch::INFO.id),
@@ -122672,7 +122672,7 @@ mod generated_module_list {
             ("r5nd5pke0d", crate::r5nd5pke0d::INFO.id),
             #[cfg(feature = "full")]
             ("r5nd5pke5d", crate::r5nd5pke5d::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("rabbit", crate::rabbit::INFO.id),
             #[cfg(feature = "full")]
             ("raccoon", crate::raccoon::INFO.id),
@@ -123089,9 +123089,9 @@ mod generated_module_list {
             ("safer-sk64", crate::safer_sk64::INFO.id),
             #[cfg(feature = "copyleft")]
             ("sakke", crate::sakke::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("salsa20", crate::salsa20::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("salsa20-12", crate::salsa20_12::INFO.id),
             #[cfg(feature = "full")]
             ("salsa20-8", crate::salsa20_8::INFO.id),
@@ -123125,7 +123125,7 @@ mod generated_module_list {
             ("saturninhashv2", crate::saturninhashv2::INFO.id),
             #[cfg(feature = "full")]
             ("scalarmult-ed25519", crate::scalarmult_ed25519::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("schnorr-bip340", crate::schnorr_bip340::INFO.id),
             #[cfg(feature = "full")]
             ("schvrch-phc", crate::schvrch_phc::INFO.id),
@@ -123292,11 +123292,11 @@ mod generated_module_list {
             ),
             #[cfg(feature = "full")]
             ("seed", crate::seed::INFO.id),
-            #[cfg(feature = "full")]
-            ("serpent-128", crate::serpent_128::INFO.id),
-            #[cfg(feature = "full")]
-            ("serpent-192", crate::serpent_192::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
+            ("serpent-128", crate::serpent_128::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl"))]
+            ("serpent-192", crate::serpent_192::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("serpent-256", crate::serpent_256::INFO.id),
             #[cfg(feature = "full")]
             ("sestatetweaes128v1", crate::sestatetweaes128v1::INFO.id),
@@ -123324,19 +123324,19 @@ mod generated_module_list {
             ("sha1", crate::sha1::INFO.id),
             #[cfg(feature = "full")]
             ("sha1crypt", crate::sha1crypt::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("sha224", crate::sha224::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("sha256", crate::sha256::INFO.id),
             #[cfg(feature = "full")]
             ("sha256crypt", crate::sha256crypt::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("sha3-224", crate::sha3_224::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("sha3-256", crate::sha3_256::INFO.id),
             #[cfg(feature = "full")]
             ("sha3-256-ossl", crate::sha3_256_ossl::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("sha3-384", crate::sha3_384::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("sha3-384-ossl", crate::sha3_384_ossl::INFO.id),
@@ -123344,15 +123344,15 @@ mod generated_module_list {
             ("sha3-512", crate::sha3_512::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("sha3-512-ossl", crate::sha3_512_ossl::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("sha384", crate::sha384::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("sha384-ossl", crate::sha384_ossl::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("sha512", crate::sha512::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("sha512-224", crate::sha512_224::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("sha512-256", crate::sha512_256::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("sha512-ossl", crate::sha512_ossl::INFO.id),
@@ -123374,7 +123374,7 @@ mod generated_module_list {
             ("shabal512", crate::shabal512::INFO.id),
             #[cfg(feature = "full")]
             ("shacal2", crate::shacal2::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("shake128", crate::shake128::INFO.id),
             #[cfg(feature = "full")]
             ("shake128-ossl", crate::shake128_ossl::INFO.id),
@@ -123540,9 +123540,9 @@ mod generated_module_list {
             ("simple64speck", crate::simple64speck::INFO.id),
             #[cfg(feature = "full")]
             ("siphash-1-3", crate::siphash_1_3::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("siphash-2-4", crate::siphash_2_4::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("siphash-4-8", crate::siphash_4_8::INFO.id),
             #[cfg(feature = "full")]
             (
@@ -123638,9 +123638,9 @@ mod generated_module_list {
             ("skinnyhashtk3", crate::skinnyhashtk3::INFO.id),
             #[cfg(feature = "full")]
             ("skipjack", crate::skipjack::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("slh-dsa-sha2-128f", crate::slh_dsa_sha2_128f::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("slh-dsa-sha2-128s", crate::slh_dsa_sha2_128s::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("slh-dsa-sha2-192f", crate::slh_dsa_sha2_192f::INFO.id),
@@ -123650,9 +123650,9 @@ mod generated_module_list {
             ("slh-dsa-sha2-256f", crate::slh_dsa_sha2_256f::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("slh-dsa-sha2-256s", crate::slh_dsa_sha2_256s::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("slh-dsa-shake-128f", crate::slh_dsa_shake_128f::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("slh-dsa-shake-128s", crate::slh_dsa_shake_128s::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("slh-dsa-shake-192f", crate::slh_dsa_shake_192f::INFO.id),
@@ -123666,17 +123666,17 @@ mod generated_module_list {
             ("sm2-kdf", crate::sm2_kdf::INFO.id),
             #[cfg(feature = "full")]
             ("sm2-sign", crate::sm2_sign::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("sm3", crate::sm3::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("sm4", crate::sm4::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("sm4-ccm", crate::sm4_ccm::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("sm4-gcm", crate::sm4_gcm::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("sm4-xts", crate::sm4_xts::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("sm4-xts-gb", crate::sm4_xts_gb::INFO.id),
             #[cfg(feature = "full")]
             ("smaug", crate::smaug::INFO.id),
@@ -123750,7 +123750,7 @@ mod generated_module_list {
             ("snova-v-s-aes", crate::snova_v_s_aes::INFO.id),
             #[cfg(feature = "full")]
             ("snow-2-0", crate::snow_2_0::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("snow-3g", crate::snow_3g::INFO.id),
             #[cfg(feature = "full")]
             ("snow-v", crate::snow_v::INFO.id),
@@ -124434,7 +124434,7 @@ mod generated_module_list {
                 "streamhash-512-sha3r1",
                 crate::streamhash_512_sha3r1::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("streebog256", crate::streebog256::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("streebog512", crate::streebog512::INFO.id),
@@ -124628,7 +124628,7 @@ mod generated_module_list {
                 "threefish-1024-skein1-2",
                 crate::threefish_1024_skein1_2::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("threefish-256", crate::threefish_256::INFO.id),
             #[cfg(feature = "full")]
             (
@@ -124732,7 +124732,7 @@ mod generated_module_list {
             ("trivia128v1", crate::trivia128v1::INFO.id),
             #[cfg(feature = "full")]
             ("trivia128v2", crate::trivia128v2::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("trivium", crate::trivium::INFO.id),
             #[cfg(feature = "full")]
             ("tsc-3", crate::tsc_3::INFO.id),
@@ -124768,9 +124768,9 @@ mod generated_module_list {
             ("tuov-v-pkc", crate::tuov_v_pkc::INFO.id),
             #[cfg(feature = "full")]
             ("tuov-v-pkc-skc", crate::tuov_v_pkc_skc::INFO.id),
-            #[cfg(feature = "full")]
-            ("tuplehash128", crate::tuplehash128::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
+            ("tuplehash128", crate::tuplehash128::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("tuplehash256", crate::tuplehash256::INFO.id),
             #[cfg(feature = "full")]
             ("turboshake128", crate::turboshake128::INFO.id),
@@ -124802,7 +124802,7 @@ mod generated_module_list {
             ("twister-512", crate::twister_512::INFO.id),
             #[cfg(feature = "full")]
             ("twocats", crate::twocats::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("twofish", crate::twofish::INFO.id),
             #[cfg(feature = "full")]
             (
@@ -124989,11 +124989,11 @@ mod generated_module_list {
             ("whirlpool-t", crate::whirlpool_t::INFO.id),
             #[cfg(feature = "full")]
             ("wyhash", crate::wyhash::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("x25519", crate::x25519::INFO.id),
             #[cfg(feature = "full")]
             ("x25519-mlkem768", crate::x25519_mlkem768::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("x448", crate::x448::INFO.id),
             #[cfg(feature = "full")]
             ("x942-kdf", crate::x942_kdf::INFO.id),
@@ -125001,7 +125001,7 @@ mod generated_module_list {
             ("x963-kdf", crate::x963_kdf::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("xaes-256-gcm", crate::xaes_256_gcm::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("xchacha20", crate::xchacha20::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("xchacha20-poly1305", crate::xchacha20_poly1305::INFO.id),
@@ -125319,7 +125319,7 @@ mod generated_module_list {
             ("xoshiro512-plusplus", crate::xoshiro512_plusplus::INFO.id),
             #[cfg(feature = "full")]
             ("xoshiro512-starstar", crate::xoshiro512_starstar::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("xsalsa20", crate::xsalsa20::INFO.id),
             #[cfg(feature = "full")]
             ("xsalsa20poly1305", crate::xsalsa20poly1305::INFO.id),

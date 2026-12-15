@@ -47,6 +47,36 @@ rng = ["os-entropy", "hmac-drbg-sha256", "ctr-drbg-aes256", "hash-drbg-sha512"]
 encoding = ["base16", "base32", "base32hex", "base64", "base64url", "hex", "base58", "base58check",
             "base64-nopad", "base64-mime", "base85", "z85", "bech32", "bech32m", "base45", "base91"]
 
+[compat]
+# Owner decision 2026-12-15: classical and category 1/2 algorithms (and the other standard ciphers with
+# published vectors) are built in for interoperability. They are never in the strict level; profile_check
+# checks tier and evidence, not the quantum rule. Strict users pick from [core] minus levels.not_strict.
+hash = ["ascon-hash256", "bash256", "bash384", "bash512", "blake2s", "blake2sp", "blake3", "lesamnta-lw",
+    "lsh-256-224", "lsh-512-256", "lsh-512-384", "parallelhash128", "sha224", "sha256", "sha3-224", "sha3-256",
+    "sha512-224", "sha512-256", "sm3", "streebog256", "tuplehash128"]
+xof = ["ascon-cxof128", "cshake128", "kangarootwelve", "shake128"]
+mac = ["aegis128l-mac", "aes-cmac-prf-128", "ascon-mac", "ascon-prf", "belt-hmac", "belt-mac", "blake2s-mac",
+    "chaskey", "kmac128", "kmacxof128", "poly1305", "siphash-2-4", "siphash-4-8"]
+password = ["argon2d", "pbkdf2-hmac-sha256"]
+block = ["aes-128", "aes-192", "aria-128", "aria-192", "belt", "camellia-128", "camellia-192", "hight", "kalyna",
+    "kalyna-128-256", "kalyna-256-512", "kalyna-512-512", "magma", "serpent-128", "serpent-192", "sm4",
+    "threefish-256", "twofish"]
+mode = ["aes-128-cbc", "aes-128-cbc-cs1", "aes-128-cbc-cs2", "aes-128-cbc-cs3", "aes-128-cfb", "aes-128-cfb8",
+    "aes-128-xts", "aes-192-cbc", "aes-192-cfb", "aes-192-cfb8", "belt-kwp", "sm4-xts", "sm4-xts-gb"]
+stream = ["aes-128-ctr", "aes-128-ofb", "aes-192-ctr", "aes-192-ofb", "camellia-128-ctr", "camellia-192-ctr",
+    "chacha12", "rabbit", "salsa20-12", "snow-3g", "trivium"]
+aead = ["aeadaes128ocbtaglen64v1", "aeadaes128ocbtaglen96v1", "aeadaes192ocbtaglen64v1", "aeadaes192ocbtaglen96v1",
+    "aeadaes256ocbtaglen64v1", "aeadaes256ocbtaglen96v1", "aegis128l", "aegis128x4", "aes-128-ccm",
+    "aes-128-ccm-8", "aes-128-eax", "aes-128-gcm", "aes-128-gcm-siv", "aes-192-ccm", "aes-192-eax", "aes-192-gcm",
+    "aes-siv-cmac-256", "aria-128-gcm", "ascon-aead128", "belt-che", "belt-dwp", "camellia-ccm", "sm4-ccm",
+    "sm4-gcm"]
+kem = ["ml-kem-512"]
+kex = ["ecdh-brainpoolp224r1", "ecdh-brainpoolp256r1", "ecdh-p256", "ecdh-p384", "ecdh-p521", "x25519", "x448"]
+sign = ["ecdsa-p256", "ecdsa-p384", "ecdsa-p521", "ecdsa-secp256k1", "ed25519", "ed448", "ml-dsa-44",
+    "schnorr-bip340", "slh-dsa-sha2-128f", "slh-dsa-sha2-128s", "slh-dsa-shake-128f", "slh-dsa-shake-128s"]
+stateful = ["lms-sha256-m24-h5-w8", "lms-shake256-m24-h5-w8", "lms-shake256-m32-h5-w8"]
+encoding = ["ff70"]
+
 [levels]
 # core ids that are NOT in the strict level, with the reason
 not_strict = [

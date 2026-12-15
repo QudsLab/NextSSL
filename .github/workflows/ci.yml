@@ -29,7 +29,8 @@ on:
 
 # A newer push to the same branch cancels the older run instead of queueing behind it.
 concurrency:
-  group: ci-${{ github.ref }}
+  # `only` is part of the group: a products run (only = products) never cancels the full run of the same branch.
+  group: ci-${{ github.ref }}-${{ github.event.inputs.only }}
   cancel-in-progress: true
 
 permissions:
@@ -1299,3 +1300,77 @@ jobs:
         with:
           user: ${{ vars.NUGET_USER }}
       - run: dotnet nuget push "nupkg/*.nupkg" --api-key "${{ steps.nuget.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+  # CommonSSL and TinySSL (owner decision 2026-12-15): only = "products" builds and checks both on every platform;
+  # only = "products-publish" also publishes release <product>-v<release.toml products> with the archives and
+  # the wheels, and the wheels on PyPI. Every package carries its library (nothing is downloaded at run time).
+  products-linux-x64:
+    needs: guard
+    if: ${{ startsWith(github.event.inputs.only, 'products') }}
+    uses: ./.github/workflows/products.yml
+    with: { name: linux-x64, os: ubuntu-24.04 }
+  products-linux-arm64:
+    needs: guard
+    if: ${{ startsWith(github.event.inputs.only, 'products') }}
+    uses: ./.github/workflows/products.yml
+    with: { name: linux-arm64, os: ubuntu-24.04-arm }
+  products-windows-x64:
+    needs: guard
+    if: ${{ startsWith(github.event.inputs.only, 'products') }}
+    uses: ./.github/workflows/products.yml
+    with: { name: windows-x64, os: windows-latest }
+  products-windows-arm64:
+    needs: guard
+    if: ${{ startsWith(github.event.inputs.only, 'products') }}
+    uses: ./.github/workflows/products.yml
+    with: { name: windows-arm64, os: windows-11-arm }
+  products-macos-arm64:
+    needs: guard
+    if: ${{ startsWith(github.event.inputs.only, 'products') }}
+    uses: ./.github/workflows/products.yml
+    with: { name: macos-arm64, os: macos-latest }
+
+  products-release:
+    name: products / release
+    needs: [products-linux-x64, products-linux-arm64, products-windows-x64, products-windows-arm64, products-macos-arm64]
+    if: ${{ github.event.inputs.only == 'products-publish' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: products-*
+          path: pdist
+          merge-multiple: true
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/product_release.sh pdist
+
+  publish-products-pypi:
+    name: publish / PyPI (products)
+    needs: [products-release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        product: [tinyssl, commonssl]
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: products-*
+          path: pdist
+          merge-multiple: true
+      - run: mkdir -p up && cp pdist/${{ matrix.product }}-*.whl up/ && ls -l up
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: up
+          skip-existing: true
