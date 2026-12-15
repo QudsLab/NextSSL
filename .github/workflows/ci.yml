@@ -1348,7 +1348,11 @@ jobs:
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tools/product_release.sh pdist
+        # the artifacts keep their dist/ and wheels/ folders; one flat directory for the release
+        run: |
+          find pdist -type f -mindepth 2 -exec mv -t pdist {} +
+          ls -l pdist
+          bash tools/product_release.sh pdist
 
   publish-products-pypi:
     name: publish / PyPI (products)
@@ -1369,7 +1373,7 @@ jobs:
           pattern: products-*
           path: pdist
           merge-multiple: true
-      - run: mkdir -p up && cp pdist/${{ matrix.product }}-*.whl up/ && ls -l up
+      - run: mkdir -p up && find pdist -name '${{ matrix.product }}-*.whl' -exec cp -t up {} + && ls -l up
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: up
