@@ -192,6 +192,13 @@ jobs:
           # a pull stopped by the step limit may have left a half-unpacked directory: moved aside
           if [ "${{ steps.ghcr-target.outcome }}" = failure ] && [ -d "$T" ]; then mv "$T" "$T.stopped.$$"; fi
           mkdir -p "$T/t" "$T/asan" "$T/miri"
+          # Linked executables (test binaries: no extension) are never reused across commits, but the stored
+          # build directory kept every old one: each catalog test binary links all algorithms, and asan 1/3
+          # ran out of disk with 13 GB compressed of them (runs 49429104550, 49440502726). Cargo relinks a
+          # missing one from the kept libraries when a test needs it; build scripts live outside deps/.
+          find "$T" -path '*/deps/*' -type f -perm -u+x ! -name '*.*' -delete 2> /dev/null || true
+          du -sh "$T" 2> /dev/null || true
+          df -h "$RUNNER_TEMP" | tail -1
           python3 tools/ci_ghcr_cache.py mtimes-restore "$T"
           python3 tools/ci_ghcr_cache.py mtimes-save "$T"
           touch "$RUNNER_TEMP/target-stamp"
