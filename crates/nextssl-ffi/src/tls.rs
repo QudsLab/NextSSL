@@ -299,6 +299,10 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(
+        miri,
+        ignore = "ML-DSA/ML-KEM/AES-GCM use SIMD and inline asm, which Miri cannot run; native and asan layers run it"
+    )]
     fn handshake_and_data_through_the_handle_api() {
         for (p, n) in [("commonssl", 87), ("commonssl", 65), ("tinyssl", 87)] {
             let cc = client_config(p, &data(&format!("ca{n}.pem"))).unwrap();
@@ -338,6 +342,10 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(
+        miri,
+        ignore = "ML-DSA/ML-KEM/AES-GCM use SIMD and inline asm, which Miri cannot run; native and asan layers run it"
+    )]
     fn bad_inputs_are_explicit_errors() {
         let code = |r: Result<u64, Fail>| r.err().map(|e| e.code());
         assert_eq!(code(client_config("nope", &data("ca87.pem"))), Some(7));
@@ -371,6 +379,10 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(
+        miri,
+        ignore = "ML-DSA/ML-KEM/AES-GCM use SIMD and inline asm, which Miri cannot run; native and asan layers run it"
+    )]
     fn wrong_trust_anchor_fails_and_reports() {
         let cc = client_config("commonssl", &data("ca65.pem")).unwrap();
         let sc = server_config("commonssl", &data("server87.pem"), &data("server87.key")).unwrap();

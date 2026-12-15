@@ -847,8 +847,13 @@ fn key_containers_round_trip() {
 #[cfg(not(miri))]
 #[test]
 fn stateful_signature_is_sealed_until_released() {
+    // wasm32-wasip1 has no threads (spawn: Unsupported, wasm-test 1/2 run 49456704526); its main stack is
+    // already 64 MiB (-zstack-size in docker/test.sh), so the body runs there directly.
+    #[cfg(target_family = "wasm")]
+    sealed_body();
     // hbs-lms keeps its private key on the stack: more than the 2 MiB of a test thread
     // (stack overflow on linux-arm64, SEGV under ASan). Same 64 MiB as the KAT workers.
+    #[cfg(not(target_family = "wasm"))]
     std::thread::Builder::new()
         .stack_size(64 << 20)
         .spawn(sealed_body)
