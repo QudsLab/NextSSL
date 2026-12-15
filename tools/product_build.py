@@ -40,7 +40,9 @@ def main():
     a = ap.parse_args()
 
     tdir = ROOT / 'target' / 'products'
-    cmd = ['cargo', 'build', '-p', a.product, '--release', '--locked', '--target-dir', str(tdir)]
+    # The crate is an rlib in workspace builds (see its Cargo.toml); the product libraries are asked for here.
+    cmd = ['cargo', 'rustc', '-p', a.product, '--release', '--locked', '--target-dir', str(tdir),
+           '--crate-type', 'cdylib', '--crate-type', 'staticlib']
     if a.target:
         cmd += ['--target', a.target]
     # Products are size-sensitive: whole-program LTO and one codegen unit (only for this build; panics stay

@@ -65,7 +65,7 @@ to build either library from this repository and load it through the NextSSL pac
 
 | | <img src="assets/nextssl_logo.svg" width="28" alt="NextSSL" /><br>NextSSL | <img src="assets/commonssl_logo.svg" width="28" alt="CommonSSL" /><br>CommonSSL | <img src="assets/tinyssl_logo.svg" width="28" alt="TinySSL" /><br>TinySSL |
 |---|---:|---:|---:|
-| **Native library**, Windows x64 (unpacked) | 221 MB | 6.8 MB | 4.5 MB |
+| **Native library**, Windows x64 (unpacked) | 221 MB | 6.3 MB | 4.0 MB |
 | *Packages (each downloads its library on first use; CommonSSL and TinySSL: first release pending)* | | | |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" width="20" height="20" alt="Python" /> Python | 13 kB | — | — |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" width="20" height="20" alt="JavaScript" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/typescript/typescript-original.svg" width="20" height="20" alt="TypeScript" /> JavaScript, TypeScript | 396 kB | — | — |

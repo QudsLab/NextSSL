@@ -7,10 +7,15 @@ license.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 
-# Build it alone (`cargo build -p commonssl --release`, or tools/product_build.py commonssl): in a workspace-wide build
-# cargo unifies features and this library would get `full` from the other members.
+# Build the library with tools/product_build.py commonssl (`cargo rustc -p commonssl --release --crate-type cdylib
+# --crate-type staticlib`, alone). Inside a workspace build cargo unifies features (this crate would get `full`
+# from the other members), so there it is only an rlib and has no test binary: linking the whole catalog
+# into a shared and a static library and a test executable of every workspace build filled the CI disk
+# (asan 1/3, run 49429104550).
 [lib]
-crate-type = ["cdylib", "staticlib", "rlib"]
+crate-type = ["rlib"]
+test = false
+doctest = false
 
 [dependencies]
 nextssl-ffi = { path = "../nextssl-ffi", default-features = false, features = ["commonssl"] }
