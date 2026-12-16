@@ -238,9 +238,11 @@ mod tests {
                 u[31] = if i % 20 == 0 { 0x7f } else { 0xff };
             }
             let want = reference.agree(&sk(&k), &pk(&u));
-            let mut got = vec![alg().agree(&sk(&k), &pk(&u))];
-            #[cfg(target_arch = "x86_64")]
-            got.push(agree_asm(false, &sk(&k), &pk(&u)));
+            let got = [
+                alg().agree(&sk(&k), &pk(&u)),
+                #[cfg(target_arch = "x86_64")]
+                agree_asm(false, &sk(&k), &pk(&u)),
+            ];
             for g in got {
                 assert_eq!(g.is_ok(), want.is_ok(), "{i}");
                 if let (Ok(g), Ok(w)) = (g, &want) {
