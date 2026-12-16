@@ -3,10 +3,11 @@
 //! nextssl `Aead`. Same algorithm and encodings as `aes-256-gcm` (NIST SP 800-38D): key 32 bytes, nonce 12 bytes,
 //! tag 16 bytes; `seal` returns `ciphertext || tag`.
 //!
-//! Size split: below [`OSSL_MIN`] bytes of text, and on CPUs without AVX-512 VAES/VPCLMULQDQ or targets other
-//! than x86_64, the aes-256-gcm-ring crate does the work (ring's AVX2 code has the lower fixed cost per message;
-//! OpenSSL's 512-bit code is faster on long texts). Both paths are checked against the same KAT files and against
-//! the aes-256-gcm crate.
+//! On CPUs with AVX-512 VAES/VPCLMULQDQ every text, short or long, goes through OpenSSL's code, as in OpenSSL's
+//! own provider. The first message under a `with_key` key (and every one-shot `seal`/`open`) sets the key on the C
+//! stack for that message only, like OpenSSL when the key is set per message; later messages under the same key copy
+//! a cached keyed context. On other CPUs and targets the aes-256-gcm-ring crate does the work. Both paths are
+//! checked against the same KAT files and against the aes-256-gcm crate.
 
 use nextssl_core::{Aead, AeadKeyed, Error, Len, Params, Result, Sizes, SymmetricKey, Zeroizing};
 
@@ -16,8 +17,6 @@ const TAG_LEN: usize = 16;
 /// NIST SP 800-38D: at most 2^39 - 256 bits (2^36 - 32 bytes) of text.
 #[cfg(target_arch = "x86_64")]
 const MAX_TEXT: u64 = (1u64 << 36) - 32;
-/// Texts from this length on use OpenSSL's AVX-512 code (when the CPU has it); shorter ones the ring crate.
-pub const OSSL_MIN: usize = 8192;
 
 #[cfg(target_arch = "x86_64")]
 #[allow(unsafe_code)]
@@ -43,7 +42,39 @@ mod asm {
             len: usize,
             tag: *mut u8,
         ) -> c_int;
+        #[link_name = "nextssl__aes_256_gcm_ossl__nextssl_ossl_gcm_with_key"]
+        fn gcm_with_key(
+            key: *const u8,
+            enc: c_int,
+            iv: *const u8,
+            aad: *const u8,
+            aadlen: usize,
+            inp: *const u8,
+            out: *mut u8,
+            len: usize,
+            tag: *mut u8,
+        ) -> c_int;
     }
+
+    /// The key a message runs under: a cached keyed context, or the raw key (set up on the C stack for this
+    /// message only, as OpenSSL does when the key is set for each message).
+    #[derive(Clone, Copy)]
+    pub enum Key<'a> {
+        Ctx(&'a KeyCtx),
+        Raw(&'a [u8; 32]),
+    }
+
+    type GcmFn = unsafe extern "C" fn(
+        *const u8,
+        c_int,
+        *const u8,
+        *const u8,
+        usize,
+        *const u8,
+        *mut u8,
+        usize,
+        *mut u8,
+    ) -> c_int;
 
     /// OpenSSL's AVX512F + VAES + VPCLMULQDQ test, probed once.
     pub fn capable() -> bool {
@@ -80,7 +111,7 @@ mod asm {
     /// One message in place on a copy of `k`: enc = true encrypts `data` and writes `tag`; enc = false decrypts
     /// and returns false when `tag` does not match (the caller wipes `data`).
     pub fn run(
-        k: &KeyCtx,
+        k: Key<'_>,
         enc: bool,
         iv: &[u8; 12],
         aad: &[u8],
@@ -88,12 +119,17 @@ mod asm {
         tag: &mut [u8; 16],
     ) -> bool {
         let p = data.as_mut_ptr();
-        // SAFETY: k is a context from gcm_setkey (only read: the C side works on its own copy); iv 12 and tag 16
-        // bytes; aad is aad.len() readable bytes; p is data.len() bytes read and written in place (OpenSSL's GCM
-        // allows in == out). Lengths are within GCM's limits (checked by the caller). No pointer is kept.
+        let (f, kp): (GcmFn, *const u8) = match k {
+            Key::Ctx(c) => (gcm, c.0.as_ptr().cast()),
+            Key::Raw(r) => (gcm_with_key, r.as_ptr()),
+        };
+        // SAFETY: kp is a context from gcm_setkey (only read: the C side works on its own copy) for `gcm`, or 32
+        // readable key bytes for `gcm_with_key`; iv 12 and tag 16 bytes; aad is aad.len() readable bytes; p is
+        // data.len() bytes read and written in place (OpenSSL's GCM allows in == out). Lengths are within GCM's
+        // limits (checked by the caller). No pointer is kept.
         unsafe {
-            gcm(
-                k.0.as_ptr().cast(),
+            f(
+                kp,
                 c_int::from(enc),
                 iv.as_ptr(),
                 aad.as_ptr(),
@@ -117,11 +153,10 @@ fn key_bytes(key: &SymmetricKey) -> Result<Zeroizing<[u8; KEY_LEN]>> {
 }
 
 #[cfg(target_arch = "x86_64")]
-fn nonce_bytes(nonce: &[u8]) -> Result<[u8; NONCE_LEN]> {
+fn nonce_bytes(nonce: &[u8]) -> Result<&[u8; NONCE_LEN]> {
     Len::fixed(NONCE_LEN).check("nonce", nonce.len())?;
-    let mut n = [0u8; NONCE_LEN];
-    n.copy_from_slice(nonce);
-    Ok(n)
+    // The caller's bytes, not a copy (a fresh small copy read back at once by the assembly stalls store forwarding).
+    <&[u8; NONCE_LEN]>::try_from(nonce).map_err(|_| Error::Backend("aes-256-gcm nonce"))
 }
 
 #[cfg(target_arch = "x86_64")]
@@ -143,21 +178,21 @@ fn ring() -> Result<&'static dyn Aead> {
         .ok_or(Error::Backend("aes-256-gcm-ring"))
 }
 
-/// True when OpenSSL's AVX-512 code handles a text of `len` bytes (length first: the cheap test).
+/// True when OpenSSL's AVX-512 code does the work (any text length): the CPU has AVX-512 VAES/VPCLMULQDQ.
 #[cfg(target_arch = "x86_64")]
-fn use_ossl(len: usize) -> bool {
-    len >= OSSL_MIN && asm::capable()
+fn use_ossl() -> bool {
+    asm::capable()
 }
 
 /// Encrypts `buf` in place and appends the tag.
 #[cfg(target_arch = "x86_64")]
-fn ossl_seal_vec(k: &asm::KeyCtx, nonce: &[u8], aad: &[u8], buf: &mut Vec<u8>) -> Result<()> {
+fn ossl_seal_vec(k: asm::Key<'_>, nonce: &[u8], aad: &[u8], buf: &mut Vec<u8>) -> Result<()> {
     let n = nonce_bytes(nonce)?;
     check_text(buf.len())?;
     buf.try_reserve_exact(TAG_LEN)
         .map_err(|_| Error::Backend("allocation failed"))?;
     let mut tag = [0u8; TAG_LEN];
-    if !asm::run(k, true, &n, aad, &mut buf[..], &mut tag) {
+    if !asm::run(k, true, n, aad, &mut buf[..], &mut tag) {
         return Err(Error::Backend("aes-256-gcm encryption"));
     }
     buf.extend_from_slice(&tag);
@@ -165,7 +200,7 @@ fn ossl_seal_vec(k: &asm::KeyCtx, nonce: &[u8], aad: &[u8], buf: &mut Vec<u8>) -
 }
 
 #[cfg(target_arch = "x86_64")]
-fn ossl_seal(k: &asm::KeyCtx, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
+fn ossl_seal(k: asm::Key<'_>, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
     let mut buf = Vec::new();
     buf.try_reserve_exact(pt.len() + TAG_LEN)
         .map_err(|_| Error::Backend("allocation failed"))?;
@@ -175,7 +210,7 @@ fn ossl_seal(k: &asm::KeyCtx, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec
 }
 
 #[cfg(target_arch = "x86_64")]
-fn ossl_open(k: &asm::KeyCtx, nonce: &[u8], aad: &[u8], ct: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
+fn ossl_open(k: asm::Key<'_>, nonce: &[u8], aad: &[u8], ct: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
     let n = nonce_bytes(nonce)?;
     Len::range(TAG_LEN, usize::MAX).check("ciphertext", ct.len())?;
     let (body, tag) = ct.split_at(ct.len() - TAG_LEN);
@@ -186,7 +221,7 @@ fn ossl_open(k: &asm::KeyCtx, nonce: &[u8], aad: &[u8], ct: &[u8]) -> Result<Zer
     buf.try_reserve_exact(body.len())
         .map_err(|_| Error::Backend("allocation failed"))?;
     buf.extend_from_slice(body);
-    if !asm::run(k, false, &n, aad, &mut buf[..], &mut t) {
+    if !asm::run(k, false, n, aad, &mut buf[..], &mut t) {
         // `buf` is wiped on drop: no unauthenticated plaintext is released.
         return Err(Error::AuthenticationFailed);
     }
@@ -205,8 +240,8 @@ impl Aead for Cipher {
 
     fn seal(&self, key: &SymmetricKey, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
         #[cfg(target_arch = "x86_64")]
-        if use_ossl(pt.len()) {
-            return ossl_seal(&asm::setkey(&*key_bytes(key)?), nonce, aad, pt);
+        if use_ossl() {
+            return ossl_seal(asm::Key::Raw(&*key_bytes(key)?), nonce, aad, pt);
         }
         ring()?.seal(key, nonce, aad, pt)
     }
@@ -219,63 +254,97 @@ impl Aead for Cipher {
         ct: &[u8],
     ) -> Result<Zeroizing<Vec<u8>>> {
         #[cfg(target_arch = "x86_64")]
-        if use_ossl(ct.len().saturating_sub(TAG_LEN)) {
-            return ossl_open(&asm::setkey(&*key_bytes(key)?), nonce, aad, ct);
+        if use_ossl() {
+            return ossl_open(asm::Key::Raw(&*key_bytes(key)?), nonce, aad, ct);
         }
         ring()?.open(key, nonce, aad, ct)
     }
 
     /// Both key set-ups are done once: ring's key object, and OpenSSL's context when the CPU has AVX-512 VAES.
     fn with_key<'a>(&'a self, key: &SymmetricKey) -> Result<Box<dyn AeadKeyed + 'a>> {
-        let k = key_bytes(key)?;
-        #[cfg(target_arch = "x86_64")]
-        let ossl = if asm::capable() {
-            Some(asm::setkey(&k))
-        } else {
-            None
-        };
-        drop(k);
+        // Only the key is kept here; each path's key schedule is made the first time a message of its size
+        // comes (`openssl speed` sets the key again for every message, and one message uses one path only).
         Ok(Box::new(Keyed {
+            key: key_bytes(key)?,
             #[cfg(target_arch = "x86_64")]
-            ossl,
-            ring: ring()?.with_key(key)?,
+            ossl: std::sync::OnceLock::new(),
+            #[cfg(target_arch = "x86_64")]
+            ossl_uses: std::sync::atomic::AtomicUsize::new(0),
+            ring: std::sync::OnceLock::new(),
         }))
     }
 }
 
 struct Keyed {
+    /// The 32-byte key (wiped on drop), for the key schedules made on first use.
+    key: Zeroizing<[u8; KEY_LEN]>,
+    /// OpenSSL's keyed context (AVX-512 CPUs), made at the second message under this key.
     #[cfg(target_arch = "x86_64")]
-    ossl: Option<asm::KeyCtx>,
-    ring: Box<dyn AeadKeyed>,
+    ossl: std::sync::OnceLock<asm::KeyCtx>,
+    /// Messages on the OpenSSL path so far: the first runs from the raw key (no cached context made), the
+    /// second makes the cached context that every later message copies.
+    #[cfg(target_arch = "x86_64")]
+    ossl_uses: std::sync::atomic::AtomicUsize,
+    /// ring's keyed object (shorter texts, other CPUs and targets).
+    ring: std::sync::OnceLock<Box<dyn AeadKeyed>>,
+}
+
+impl Keyed {
+    #[cfg(target_arch = "x86_64")]
+    fn ossl_for(&self) -> Option<asm::Key<'_>> {
+        if !use_ossl() {
+            return None;
+        }
+        if let Some(c) = self.ossl.get() {
+            return Some(asm::Key::Ctx(c));
+        }
+        if self
+            .ossl_uses
+            .fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+            == 0
+        {
+            return Some(asm::Key::Raw(&self.key));
+        }
+        Some(asm::Key::Ctx(
+            self.ossl.get_or_init(|| asm::setkey(&self.key)),
+        ))
+    }
+
+    fn ring(&self) -> Result<&dyn AeadKeyed> {
+        if self.ring.get().is_none() {
+            let k = SymmetricKey::from_bytes(&self.key[..], Len::fixed(KEY_LEN))?;
+            let _ = self.ring.set(ring()?.with_key(&k)?);
+        }
+        self.ring
+            .get()
+            .map(|b| &**b)
+            .ok_or(Error::Backend("aes-256-gcm-ring"))
+    }
 }
 
 impl AeadKeyed for Keyed {
     fn seal(&self, nonce: &[u8], aad: &[u8], pt: &[u8]) -> Result<Vec<u8>> {
         #[cfg(target_arch = "x86_64")]
-        if let Some(k) = self.ossl.as_ref().filter(|_| use_ossl(pt.len())) {
+        if let Some(k) = self.ossl_for() {
             return ossl_seal(k, nonce, aad, pt);
         }
-        self.ring.seal(nonce, aad, pt)
+        self.ring()?.seal(nonce, aad, pt)
     }
 
     fn open(&self, nonce: &[u8], aad: &[u8], ct: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
         #[cfg(target_arch = "x86_64")]
-        if let Some(k) = self
-            .ossl
-            .as_ref()
-            .filter(|_| use_ossl(ct.len().saturating_sub(TAG_LEN)))
-        {
+        if let Some(k) = self.ossl_for() {
             return ossl_open(k, nonce, aad, ct);
         }
-        self.ring.open(nonce, aad, ct)
+        self.ring()?.open(nonce, aad, ct)
     }
 
     fn seal_in_place(&self, nonce: &[u8], aad: &[u8], buf: &mut Vec<u8>) -> Result<()> {
         #[cfg(target_arch = "x86_64")]
-        if let Some(k) = self.ossl.as_ref().filter(|_| use_ossl(buf.len())) {
+        if let Some(k) = self.ossl_for() {
             return ossl_seal_vec(k, nonce, aad, buf);
         }
-        self.ring.seal_in_place(nonce, aad, buf)
+        self.ring()?.seal_in_place(nonce, aad, buf)
     }
 }
 
@@ -562,20 +631,26 @@ mod tests {
         let doc = load("sp800-38d.json");
         for v in doc["vectors"].as_array().unwrap() {
             let get = |f: &str| unhex(v[f].as_str().unwrap());
-            let k = asm::setkey(&get("key_hex")[..].try_into().unwrap());
+            let raw: [u8; 32] = get("key_hex")[..].try_into().unwrap();
+            let k = asm::setkey(&raw);
             let (nonce, aad, pt, ct) = (
                 get("nonce_hex"),
                 get("aad_hex"),
                 get("pt_hex"),
                 get("ct_hex"),
             );
-            assert_eq!(ossl_seal(&k, &nonce, &aad, &pt).unwrap(), ct, "{}", v["id"]);
-            assert_eq!(&ossl_open(&k, &nonce, &aad, &ct).unwrap()[..], &pt[..]);
+            // the raw-key path (key set for this message only) gives the same answers as the cached context
+            let r = asm::Key::Raw(&raw);
+            assert_eq!(ossl_seal(r, &nonce, &aad, &pt).unwrap(), ct, "{}", v["id"]);
+            assert_eq!(&ossl_open(r, &nonce, &aad, &ct).unwrap()[..], &pt[..]);
+            let k = asm::Key::Ctx(&k);
+            assert_eq!(ossl_seal(k, &nonce, &aad, &pt).unwrap(), ct, "{}", v["id"]);
+            assert_eq!(&ossl_open(k, &nonce, &aad, &ct).unwrap()[..], &pt[..]);
             for pos in 0..ct.len() {
                 let mut bad = ct.clone();
                 bad[pos] ^= 0x01;
                 assert_eq!(
-                    ossl_open(&k, &nonce, &aad, &bad).unwrap_err(),
+                    ossl_open(k, &nonce, &aad, &bad).unwrap_err(),
                     Error::AuthenticationFailed
                 );
             }
@@ -583,10 +658,11 @@ mod tests {
         }
         for v in doc["invalid"].as_array().into_iter().flatten() {
             let get = |f: &str| unhex(v[f].as_str().unwrap());
-            let k = asm::setkey(&get("key_hex")[..].try_into().unwrap());
+            let kc = asm::setkey(&get("key_hex")[..].try_into().unwrap());
+            let k = asm::Key::Ctx(&kc);
             let (nonce, aad, ct) = (get("nonce_hex"), get("aad_hex"), get("ct_hex"));
             assert_eq!(
-                ossl_open(&k, &nonce, &aad, &ct).unwrap_err(),
+                ossl_open(k, &nonce, &aad, &ct).unwrap_err(),
                 Error::AuthenticationFailed,
                 "{}",
                 v["id"]
@@ -602,20 +678,21 @@ mod tests {
                 if kb.len() != KEY_LEN || iv.len() != NONCE_LEN || tag.len() != TAG_LEN {
                     continue;
                 }
-                let k = asm::setkey(&kb[..].try_into().unwrap());
+                let kc = asm::setkey(&kb[..].try_into().unwrap());
+                let k = asm::Key::Ctx(&kc);
                 let mut ct = get("ct");
                 ct.extend_from_slice(&tag);
                 if t["result"] == "valid" {
                     assert_eq!(
-                        ossl_seal(&k, &iv, &aad, &msg).unwrap(),
+                        ossl_seal(k, &iv, &aad, &msg).unwrap(),
                         ct,
                         "tcId {}",
                         t["tcId"]
                     );
-                    assert_eq!(&ossl_open(&k, &iv, &aad, &ct).unwrap()[..], &msg[..]);
+                    assert_eq!(&ossl_open(k, &iv, &aad, &ct).unwrap()[..], &msg[..]);
                 } else {
                     assert_eq!(
-                        ossl_open(&k, &iv, &aad, &ct).unwrap_err(),
+                        ossl_open(k, &iv, &aad, &ct).unwrap_err(),
                         Error::AuthenticationFailed,
                         "tcId {}",
                         t["tcId"]
@@ -628,7 +705,8 @@ mod tests {
         eprintln!("OpenSSL path: {n} vectors");
     }
 
-    /// Both paths around the split give the aes-256-gcm crate's output; tampering is refused on both.
+    /// Short, block-sized and long texts (first message on the raw key, later ones on the cached context) give the
+    /// aes-256-gcm crate's output; tampering is refused.
     #[test]
     fn split_paths_equal_reference() {
         let fast = new(&Params::new()).unwrap();
@@ -636,10 +714,10 @@ mod tests {
         let k = SymmetricKey::from_bytes(&[0x24u8; KEY_LEN], Len::fixed(KEY_LEN)).unwrap();
         let kd = fast.with_key(&k).unwrap();
         for (len, alen) in [
-            (OSSL_MIN - 1, 0usize),
-            (OSSL_MIN, 1),
-            (OSSL_MIN + 1, 17),
-            (3 * OSSL_MIN + 7, 300),
+            (0usize, 0usize),
+            (1, 1),
+            (16, 17),
+            (8199, 300),
             (1 << 20, 64),
         ] {
             let pt: Vec<u8> = (0..len).map(|i| (i % 251) as u8).collect();

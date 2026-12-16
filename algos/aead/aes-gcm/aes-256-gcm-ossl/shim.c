@@ -120,3 +120,28 @@ end:
     OPENSSL_cleanse(&c, sizeof(c));
     return ok;
 }
+
+/*
+ * One message straight from a 32-byte key, as OpenSSL's provider does when the key is set for each message
+ * (EVP_CipherInit_ex with key and IV, then the one-shot): the context lives on this stack frame only, so there is
+ * no keyed copy to make and one wipe at the end. Same results as setkey + nextssl_ossl_gcm. 1 on success; for
+ * enc = 0, 1 only when the tag matches.
+ */
+int nextssl_ossl_gcm_with_key(const unsigned char key[32], int enc, const unsigned char iv[12],
+    const unsigned char *aad, size_t aadlen, const unsigned char *in, unsigned char *out, size_t len,
+    unsigned char tag[16])
+{
+    PROV_AES_GCM_CTX c;
+    int ok = 0;
+
+    nextssl_ossl_gcm_setkey(&c, key, 32);
+    c.base.enc = enc ? 1 : 0;
+    if (!enc)
+        c.base.taglen = GCM_TAG_MAX_SIZE;
+    if (!c.base.hw->setiv(&c.base, iv, GCM_IV_DEFAULT_SIZE))
+        goto end;
+    ok = c.base.hw->oneshot(&c.base, (unsigned char *)aad, aadlen, in, len, out, tag, GCM_TAG_MAX_SIZE);
+end:
+    OPENSSL_cleanse(&c, sizeof(c));
+    return ok;
+}

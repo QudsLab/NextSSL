@@ -110,7 +110,7 @@ hybrid_sign = ["composite-sig-mldsa65-ecdsa-p384-sha512", "composite-sig-mldsa87
 "ml-dsa-87" = "ml-dsa-87-libcrux"
 "aegis256" = "aegis256-aegisc"
 "aegis256x4" = "aegis256x4-aegisc"
-# OpenSSL's own assembly: AES-GCM AVX-512 and ChaCha20-Poly1305 from 4-8 KiB (ring below), SHA-384/512,
+# OpenSSL's own assembly: AES-GCM AVX-512 (all sizes), ChaCha20-Poly1305 from 4 KiB (ring below), SHA-384/512,
 # ChaCha20 and AES-CTR (multi-core from 1 MiB), AES-XTS, AES-CBC, AES-CCM, HMAC-SHA-256/512 (OpenSSL hmac.c),
 # SHA3-384/512, SHAKE256 and HMAC-SHA3 (keccak1600 assembly).
 "aes-256-gcm" = "aes-256-gcm-ossl"

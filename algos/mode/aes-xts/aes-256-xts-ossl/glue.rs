@@ -204,7 +204,7 @@ fn check_lengths(key: &SymmetricKey, nonce: &[u8]) -> Result<()> {
 }
 
 #[cfg(target_arch = "x86_64")]
-fn tweak_and_len(nonce: &[u8], data: &[u8]) -> Result<[u8; 16]> {
+fn tweak_and_len<'n>(nonce: &'n [u8], data: &[u8]) -> Result<&'n [u8; 16]> {
     Len::range(NONCE_MIN, NONCE_MAX).check("nonce", nonce.len())?;
     if data.len() < BLOCK_LEN {
         return Err(Error::InvalidLength {
@@ -214,7 +214,9 @@ fn tweak_and_len(nonce: &[u8], data: &[u8]) -> Result<[u8; 16]> {
             max: usize::MAX,
         });
     }
-    <[u8; 16]>::try_from(nonce).map_err(|_| Error::Backend("xts tweak"))
+    // A reference to the caller's 16 bytes, not a copy: a fresh 16-byte copy read back at once by the assembly
+    // cost about 20 ns per call (a store-forwarding stall), more than the whole 16-byte XTS operation.
+    <&[u8; 16]>::try_from(nonce).map_err(|_| Error::Backend("xts tweak"))
 }
 
 /// A key bound for `with_key`: OpenSSL key schedules, or the portable crate where there is no assembly.
@@ -281,7 +283,7 @@ impl BlockModeKeyed for Bound<'_> {
         match self {
             #[cfg(target_arch = "x86_64")]
             Bound::Asm(imp, k) => {
-                asm::run_in_place(*imp, k, true, &tweak_and_len(nonce, buf)?, buf);
+                asm::run_in_place(*imp, k, true, tweak_and_len(nonce, buf)?, buf);
                 Ok(())
             }
             Bound::Portable(p) => p.encrypt_in_place(nonce, buf),
@@ -292,7 +294,7 @@ impl BlockModeKeyed for Bound<'_> {
         match self {
             #[cfg(target_arch = "x86_64")]
             Bound::Asm(imp, k) => {
-                asm::run_in_place(*imp, k, false, &tweak_and_len(nonce, buf)?, buf);
+                asm::run_in_place(*imp, k, false, tweak_and_len(nonce, buf)?, buf);
                 Ok(())
             }
             Bound::Portable(p) => p.decrypt_in_place(nonce, buf),
