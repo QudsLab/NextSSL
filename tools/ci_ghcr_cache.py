@@ -6,6 +6,7 @@
     python3 tools/ci_ghcr_cache.py mtimes-restore TARGET_DIR [--root DIR]
     python3 tools/ci_ghcr_cache.py mtimes-save TARGET_DIR [--root DIR]
     python3 tools/ci_ghcr_cache.py prune PACKAGE [--hours H]
+    python3 tools/ci_ghcr_cache.py trim TARGET_DIR [--keep N] [--min-mb N]
 
 Why: the Actions cache holds 10 GB for the whole repository, so compiled Rust output (target/) and the
 Rust objects of sccache never fitted, and every run compiled the workspace again. The repository is
@@ -33,12 +34,16 @@ rebuilds exactly what depends on it. Blob ids come from `git ls-files -s` (no fi
 prune deletes the package's untagged versions older than H hours (every push moves its tag to a new
       version; GH_TOKEN with packages: write).
 
+trim  deletes superseded large build outputs in a restored target/ (the linux-x64 catalog job's grew by about 4 GB with
+      every change, to 76 GB, until the runner's disk was full: run 49864215456).
+
 Transport: the oras CLI (oras-project/setup-oras), logged in to ghcr.io before. Without oras (the owner's
 PC, windows-arm64: setup-oras has no build for it), push and pull use the registry API directly with GHCR_TOKEN or `gh auth token`, and unpacks with Python's
 own zstd (3.14+). Standard library only.
 """
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -112,6 +117,36 @@ def walk_cache(root):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS
                              and not (depth <= 1 and d in SKIP_TOP_DIRS))
         yield dirpath, sorted(n for n in names if n not in SKIP_FILES)
+
+
+HASH = re.compile(r'(?<![0-9a-f])[0-9a-f]{16}(?![0-9a-f])')
+
+
+def cmd_trim(a):
+    """Deletes superseded build outputs: cargo writes every variant of a file under a new hash and never removes the old
+    one. Files of at least --min-mb whose paths differ only in the 16-digit hashes are versions of one output; the
+    --keep newest stay. A file cargo still wanted is only built again, so this can cost time, never a wrong result."""
+    groups = {}
+    total = 0
+    for dirpath, names in walk_cache(a.dir):
+        for n in names:
+            p = os.path.join(dirpath, n)
+            try:
+                st = os.lstat(p)
+            except OSError:
+                continue
+            total += st.st_size
+            if st.st_size >= a.min_mb << 20 and HASH.search(os.path.relpath(p, a.dir)):
+                key = HASH.sub('#', os.path.relpath(p, a.dir))
+                groups.setdefault(key, []).append((st.st_mtime, st.st_size, p))
+    files = freed = 0
+    for versions in groups.values():
+        for _, size, p in sorted(versions, reverse=True)[a.keep:]:
+            os.unlink(p)
+            files += 1
+            freed += size
+    log(f'trimmed {files} superseded files, {freed >> 20} MB of {total >> 20} MB in {a.dir}')
+    return 0
 
 
 def newest_mtime_at_least(root, stamp):
@@ -833,8 +868,12 @@ def main():
         p = sub.add_parser(name)
         p.add_argument('target')
         p.add_argument('--root', default='.')
+    p = sub.add_parser('trim')
+    p.add_argument('dir')
+    p.add_argument('--keep', type=int, default=2)
+    p.add_argument('--min-mb', type=int, default=50)
     a = ap.parse_args()
-    return {'pull': cmd_pull, 'push': cmd_push, 'prune': cmd_prune, 'mtimes-save': cmd_mtimes_save,
+    return {'pull': cmd_pull, 'push': cmd_push, 'prune': cmd_prune, 'trim': cmd_trim, 'mtimes-save': cmd_mtimes_save,
             'mtimes-restore': cmd_mtimes_restore}[a.cmd](a)
 
 

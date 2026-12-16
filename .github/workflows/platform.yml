@@ -411,6 +411,8 @@ jobs:
       - name: Build directory mtimes
         shell: bash
         run: |
+          # old versions of the large test binaries go first: they filled the disk (run 49864215456)
+          python tools/ci_ghcr_cache.py trim target
           python tools/ci_ghcr_cache.py mtimes-restore target
           python tools/ci_ghcr_cache.py mtimes-save target
           touch "$RUNNER_TEMP/target-stamp"
