@@ -70,7 +70,7 @@ NextSSL package loads either of them: the install page of your language shows ho
 
 | | <a href="#which-library"><img src="assets/nextssl_logo.svg" width="28" alt="" /></a><br>NextSSL | <a href="#which-library"><img src="assets/commonssl_logo.svg" width="28" alt="" /></a><br>CommonSSL | <a href="#which-library"><img src="assets/tinyssl_logo.svg" width="28" alt="" /></a><br>TinySSL |
 |:---:|---:|---:|---:|
-| <a href="docs/install/python.md" title="Python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" width="28" height="28" alt="Python" /></a> | 13 kB | 3.3 MB | 1.8 MB |
+| <a href="docs/install/python.md" title="Python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" width="28" height="28" alt="Python" /></a> | 13 kB | 3.3 MB | 1.9 MB |
 | <a href="docs/install/javascript.md" title="JavaScript, TypeScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" width="28" height="28" alt="JavaScript" /></a> | 396 kB | - | - |
 | <a href="docs/install/deno.md" title="Deno, Bun"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/deno/white" /><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/denojs/denojs-original.svg" width="28" height="28" alt="Deno" /></picture></a> | 1.8 MB | - | - |
 | <a href="docs/install/go.md" title="Go"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/go/go-original-wordmark.svg" width="28" height="28" alt="Go" /></a> | 13 kB | - | - |
@@ -83,7 +83,7 @@ NextSSL package loads either of them: the install page of your language shows ho
 | <a href="docs/install/elixir.md" title="Elixir (Linux, macOS)"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/elixir/elixir-original.svg" width="28" height="28" alt="Elixir" /></a> | 18 kB | - | - |
 | <a href="docs/install/lua.md" title="Lua"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/lua/lua-original.svg" width="28" height="28" alt="Lua" /></a> | 13 kB | - | - |
 | <a href="docs/install/apt.md" title="Debian, Ubuntu (x64, arm64)"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/debian/debian-original.svg" width="28" height="28" alt="Debian" /></a> | 37 MB | - | - |
-| <a href="docs/install/c.md" title="C, C++, anything else"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" width="28" height="28" alt="C" /></a> | 221 MB | 7.7 MB | 4.2 MB |
+| <a href="docs/install/c.md" title="C, C++, anything else"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" width="28" height="28" alt="C" /></a> | 221 MB | 7.8 MB | 4.2 MB |
 
 <sub>What one install downloads, Windows x64. C: the shared library itself. CommonSSL and TinySSL carry their library
 inside the package; a NextSSL package downloads its library on first use. "-": no package of its own yet.</sub>
