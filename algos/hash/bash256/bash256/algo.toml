@@ -8,11 +8,10 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/bash.c", "ref/bash.h", "ref/hash.c", "LICENSE"] }
+upstream  = { repo = "https://github.com/agievich/bee2", commit = "4341f7a5c300f8e6dc292559e671eb899d831433", license = "Apache-2.0", files = ["LICENSE.txt", "AUTHORS.md", "include/bee2/defs.h", "include/bee2/core/blob.h", "include/bee2/core/err.h", "include/bee2/core/mem.h", "include/bee2/core/safe.h", "include/bee2/core/u16.h", "include/bee2/core/u32.h", "include/bee2/core/u64.h", "include/bee2/core/util.h", "include/bee2/core/word.h", "include/bee2/crypto/bash.h", "src/core/blob.c", "src/core/mem.c", "src/core/u64.c", "src/core/word.c", "src/crypto/bash/bash_f.c", "src/crypto/bash/bash_f32.c", "src/crypto/bash/bash_f64.c", "src/crypto/bash/bash_hash.c"] }
 
-# Variant wired: ref (hash). Other variants not wired: none.
-# Vectors: STB 34.101.77 Appendix A.3 (kat/kat.json). build.rs sets OCTET_ORDER (bee2 defs.h is not in the SUPERCOP copy).
-# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+# Source: bee2 (Apache-2.0), bashHash at level 128. Before 2026-12-17 the SUPERCOP copy (GPL-3.0 notice) was used.
+# Vectors: STB 34.101.77 Appendix A.3 (kat/kat.json).
 [kat]
 files = ["kat/kat.json"]
 

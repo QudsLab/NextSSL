@@ -64,7 +64,10 @@ block = ["aes-128", "aes-192", "aria-128", "aria-192", "belt", "camellia-128", "
 mode = ["aes-128-cbc", "aes-128-cbc-cs1", "aes-128-cbc-cs2", "aes-128-cbc-cs3", "aes-128-cfb", "aes-128-cfb8",
     "aes-128-xts", "aes-192-cbc", "aes-192-cfb", "aes-192-cfb8", "belt-kwp", "sm4-xts", "sm4-xts-gb"]
 stream = ["aes-128-ctr", "aes-128-ofb", "aes-192-ctr", "aes-192-ofb", "camellia-128-ctr", "camellia-192-ctr",
-    "chacha12", "rabbit", "salsa20-12", "snow-3g", "trivium"]
+    "chacha12", "rabbit", "salsa20-12"]
+# snow-3g and trivium left on 2026-12-17: no upstream with a recorded license grant was found (the 3GPP/ETSI
+# reference code and the eSTREAM submission state none). Both stay in NextSSL; they return when a licensed,
+# trustworthy upstream exists.
 aead = ["aeadaes128ocbtaglen64v1", "aeadaes128ocbtaglen96v1", "aeadaes192ocbtaglen64v1", "aeadaes192ocbtaglen96v1",
     "aeadaes256ocbtaglen64v1", "aeadaes256ocbtaglen96v1", "aegis128l", "aegis128x4", "aes-128-ccm",
     "aes-128-ccm-8", "aes-128-eax", "aes-128-gcm", "aes-128-gcm-siv", "aes-192-ccm", "aes-192-eax", "aes-192-gcm",

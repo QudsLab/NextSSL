@@ -9264,7 +9264,7 @@
       "upstream": {
         "repo": "https://github.com/libtom/libtomcrypt",
         "commit": "6c6d5104de66f3ca0dfd7b68540ef86869982b07",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain AND Unlicense",
         "files": [
           "src/headers/tomcrypt.h",
           "src/headers/tomcrypt_argchk.h",
@@ -12774,15 +12774,31 @@
         "out": 32
       },
       "upstream": {
-        "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
-        "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "repo": "https://github.com/agievich/bee2",
+        "commit": "4341f7a5c300f8e6dc292559e671eb899d831433",
+        "license": "Apache-2.0",
         "files": [
-          "ref/api.h",
-          "ref/bash.c",
-          "ref/bash.h",
-          "ref/hash.c",
-          "LICENSE"
+          "LICENSE.txt",
+          "AUTHORS.md",
+          "include/bee2/defs.h",
+          "include/bee2/core/blob.h",
+          "include/bee2/core/err.h",
+          "include/bee2/core/mem.h",
+          "include/bee2/core/safe.h",
+          "include/bee2/core/u16.h",
+          "include/bee2/core/u32.h",
+          "include/bee2/core/u64.h",
+          "include/bee2/core/util.h",
+          "include/bee2/core/word.h",
+          "include/bee2/crypto/bash.h",
+          "src/core/blob.c",
+          "src/core/mem.c",
+          "src/core/u64.c",
+          "src/core/word.c",
+          "src/crypto/bash/bash_f.c",
+          "src/crypto/bash/bash_f32.c",
+          "src/crypto/bash/bash_f64.c",
+          "src/crypto/bash/bash_hash.c"
         ]
       },
       "params": {},
@@ -12793,8 +12809,8 @@
       },
       "dir": "hash/bash256/bash256",
       "source": {
-        "tag": "supercop",
-        "label": "SUPERCOP (eBACS)"
+        "tag": "library",
+        "label": "library (bee2, STB reference)"
       }
     },
     {
@@ -12812,15 +12828,31 @@
         "out": 48
       },
       "upstream": {
-        "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
-        "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "repo": "https://github.com/agievich/bee2",
+        "commit": "4341f7a5c300f8e6dc292559e671eb899d831433",
+        "license": "Apache-2.0",
         "files": [
-          "ref/api.h",
-          "ref/bash.c",
-          "ref/bash.h",
-          "ref/hash.c",
-          "LICENSE"
+          "LICENSE.txt",
+          "AUTHORS.md",
+          "include/bee2/defs.h",
+          "include/bee2/core/blob.h",
+          "include/bee2/core/err.h",
+          "include/bee2/core/mem.h",
+          "include/bee2/core/safe.h",
+          "include/bee2/core/u16.h",
+          "include/bee2/core/u32.h",
+          "include/bee2/core/u64.h",
+          "include/bee2/core/util.h",
+          "include/bee2/core/word.h",
+          "include/bee2/crypto/bash.h",
+          "src/core/blob.c",
+          "src/core/mem.c",
+          "src/core/u64.c",
+          "src/core/word.c",
+          "src/crypto/bash/bash_f.c",
+          "src/crypto/bash/bash_f32.c",
+          "src/crypto/bash/bash_f64.c",
+          "src/crypto/bash/bash_hash.c"
         ]
       },
       "params": {},
@@ -12831,8 +12863,8 @@
       },
       "dir": "hash/bash384/bash384",
       "source": {
-        "tag": "supercop",
-        "label": "SUPERCOP (eBACS)"
+        "tag": "library",
+        "label": "library (bee2, STB reference)"
       }
     },
     {
@@ -12850,15 +12882,31 @@
         "out": 64
       },
       "upstream": {
-        "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
-        "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "repo": "https://github.com/agievich/bee2",
+        "commit": "4341f7a5c300f8e6dc292559e671eb899d831433",
+        "license": "Apache-2.0",
         "files": [
-          "ref/api.h",
-          "ref/bash.c",
-          "ref/bash.h",
-          "ref/hash.c",
-          "LICENSE"
+          "LICENSE.txt",
+          "AUTHORS.md",
+          "include/bee2/defs.h",
+          "include/bee2/core/blob.h",
+          "include/bee2/core/err.h",
+          "include/bee2/core/mem.h",
+          "include/bee2/core/safe.h",
+          "include/bee2/core/u16.h",
+          "include/bee2/core/u32.h",
+          "include/bee2/core/u64.h",
+          "include/bee2/core/util.h",
+          "include/bee2/core/word.h",
+          "include/bee2/crypto/bash.h",
+          "src/core/blob.c",
+          "src/core/mem.c",
+          "src/core/u64.c",
+          "src/core/word.c",
+          "src/crypto/bash/bash_f.c",
+          "src/crypto/bash/bash_f32.c",
+          "src/crypto/bash/bash_f64.c",
+          "src/crypto/bash/bash_hash.c"
         ]
       },
       "params": {},
@@ -12869,8 +12917,8 @@
       },
       "dir": "hash/bash512/bash512",
       "source": {
-        "tag": "supercop",
-        "label": "SUPERCOP (eBACS)"
+        "tag": "library",
+        "label": "library (bee2, STB reference)"
       }
     },
     {
@@ -13084,7 +13132,7 @@
       "upstream": {
         "url": "https://www.openwall.com/crypt/crypt_blowfish-1.3.tar.gz",
         "sha256": "83fa01fca6996fe8d882b7f8e9ba0305a5664936100b01481ea3c6a8ce8d72fd",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "crypt_blowfish.c",
           "crypt_blowfish.h",
@@ -23106,7 +23154,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": {
           "min": 0,
@@ -23123,7 +23171,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/Compact_LWE.zip",
         "sha256": "3d7f33ec3d63dc64aacc8e2a69e07d8a8048547bc8c8798f771f70fb451754e2",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND LGPL-3.0-or-later",
         "files": [
           "api.h",
           "compact-lwe.c",
@@ -29940,7 +29988,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "spec/api.h",
           "spec/cubehash.c",
@@ -29980,7 +30028,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "spec/api.h",
           "spec/cubehash.c",
@@ -30020,7 +30068,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "spec/api.h",
           "spec/cubehash.c",
@@ -30100,7 +30148,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "spec/api.h",
           "spec/cubehash.c",
@@ -30140,7 +30188,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "spec/api.h",
           "spec/cubehash.c",
@@ -30220,7 +30268,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "spec/api.h",
           "spec/cubehash.c",
@@ -30260,7 +30308,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "spec/api.h",
           "spec/cubehash.c",
@@ -30300,7 +30348,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "spec/api.h",
           "spec/cubehash.c",
@@ -30340,7 +30388,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "spec/api.h",
           "spec/cubehash.c",
@@ -30380,7 +30428,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "spec/api.h",
           "spec/cubehash.c",
@@ -30420,7 +30468,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "spec/api.h",
           "spec/cubehash.c",
@@ -31157,7 +31205,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -31166,7 +31214,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -31200,7 +31248,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 16,
@@ -31209,7 +31257,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -31243,7 +31291,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 32,
         "nonce": 8,
@@ -31252,7 +31300,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -31286,7 +31334,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 32,
         "nonce": 16,
@@ -31295,7 +31343,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -31329,7 +31377,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -31338,7 +31386,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -31372,7 +31420,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 32,
         "nonce": 8,
@@ -31381,7 +31429,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -31415,7 +31463,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 15,
@@ -31424,7 +31472,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -31460,7 +31508,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 32,
         "nonce": 15,
@@ -31469,7 +31517,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -31503,7 +31551,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -31512,7 +31560,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -31546,7 +31594,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -31555,7 +31603,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -31589,7 +31637,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 32,
         "nonce": 8,
@@ -31598,7 +31646,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -31632,7 +31680,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 32,
         "nonce": 8,
@@ -31641,7 +31689,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -36058,7 +36106,7 @@
       "upstream": {
         "repo": "https://github.com/specinfo-ua/UAPKI",
         "commit": "1996c0fe56dbbc69f5b00d67784a5bc3033b57fe",
-        "license": "NOASSERTION",
+        "license": "BSD-2-Clause",
         "files": [
           "src/byte-array-internal.c",
           "src/byte-array.c",
@@ -50753,14 +50801,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/round-2/submissions-rnd2/sparkle.zip",
         "sha256": "b81e0f21a27afe84f6a675fa302663fee4a87c8246954ad0de306a50aa849f47",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/eschconfig.h",
@@ -50792,14 +50840,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/esch_cfg.h",
@@ -50831,14 +50879,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 48
       },
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/round-2/submissions-rnd2/sparkle.zip",
         "sha256": "b81e0f21a27afe84f6a675fa302663fee4a87c8246954ad0de306a50aa849f47",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/eschconfig.h",
@@ -50870,14 +50918,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 48
       },
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/finalist-round/updated-submissions/sparkle.zip",
         "sha256": "d37f346aae94088626f47b9384f7f92c0631cd54fe5b8ca5305974d00482be6c",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/esch_cfg.h",
@@ -59327,14 +59375,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -59366,14 +59414,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -59405,14 +59453,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -59444,14 +59492,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -59483,14 +59531,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -59522,14 +59570,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -59561,14 +59609,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -59600,14 +59648,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -59639,14 +59687,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -59678,14 +59726,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -61285,7 +61333,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 64,
         "sk": 32,
@@ -61295,7 +61343,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/LICENSE.txt",
           "ref/api.h",
@@ -71971,7 +72019,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 12,
@@ -71980,7 +72028,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -72012,7 +72060,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 12,
@@ -72021,7 +72069,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -72053,7 +72101,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 12,
@@ -72062,7 +72110,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -72094,7 +72142,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 16,
@@ -72103,7 +72151,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -72135,7 +72183,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 32,
         "nonce": 12,
@@ -72144,7 +72192,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -72176,7 +72224,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 32,
         "nonce": 16,
@@ -72185,7 +72233,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/constants.c",
@@ -73864,7 +73912,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 4,
@@ -73873,7 +73921,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -73907,7 +73955,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -73916,7 +73964,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -73950,7 +73998,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 8,
         "nonce": 8,
@@ -73959,7 +74007,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -73993,7 +74041,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 10,
         "nonce": 8,
@@ -74002,7 +74050,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -74036,7 +74084,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 10,
         "nonce": 3,
@@ -74045,7 +74093,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -74079,7 +74127,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 12,
         "nonce": 6,
@@ -74088,7 +74136,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -74122,7 +74170,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 12,
         "nonce": 8,
@@ -74131,7 +74179,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -74165,7 +74213,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 4,
@@ -74174,7 +74222,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -74208,7 +74256,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 4,
@@ -74217,7 +74265,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -74251,7 +74299,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 8,
         "nonce": 4,
@@ -74260,7 +74308,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -74294,7 +74342,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 8,
         "nonce": 4,
@@ -74303,7 +74351,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -74337,7 +74385,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 10,
         "nonce": 7,
@@ -74346,7 +74394,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -74380,7 +74428,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 10,
         "nonce": 3,
@@ -74389,7 +74437,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -74423,7 +74471,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 12,
         "nonce": 6,
@@ -74432,7 +74480,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -74466,7 +74514,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 12,
         "nonce": 6,
@@ -74475,7 +74523,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -74980,7 +75028,7 @@
       "upstream": {
         "repo": "https://github.com/libtom/libtomcrypt",
         "commit": "6c6d5104de66f3ca0dfd7b68540ef86869982b07",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain AND Unlicense",
         "files": [
           "src/headers/tomcrypt.h",
           "src/headers/tomcrypt_argchk.h",
@@ -76194,7 +76242,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "compact/Keccak-compact-settings.h",
           "compact/Keccak-compact.c",
@@ -76232,7 +76280,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/Keccak.zip",
         "sha256": "1f67c7fef031da34d47f2e4f620f1edf84964e06db81cfc8d20364966f1c692b",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "Keccak/Reference_Implementation/KeccakNISTInterface.h",
           "Keccak/Reference_Implementation/KeccakPermutationInterface.h",
@@ -76368,7 +76416,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/Keccak.zip",
         "sha256": "1f67c7fef031da34d47f2e4f620f1edf84964e06db81cfc8d20364966f1c692b",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "Keccak/Reference_Implementation/KeccakNISTInterface.h",
           "Keccak/Reference_Implementation/KeccakPermutationInterface.h",
@@ -76504,7 +76552,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/Keccak.zip",
         "sha256": "1f67c7fef031da34d47f2e4f620f1edf84964e06db81cfc8d20364966f1c692b",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "Keccak/Reference_Implementation/KeccakNISTInterface.h",
           "Keccak/Reference_Implementation/KeccakPermutationInterface.h",
@@ -76640,7 +76688,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/Keccak.zip",
         "sha256": "1f67c7fef031da34d47f2e4f620f1edf84964e06db81cfc8d20364966f1c692b",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "Keccak/Reference_Implementation/KeccakNISTInterface.h",
           "Keccak/Reference_Implementation/KeccakPermutationInterface.h",
@@ -76846,7 +76894,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "compact/Keccak-compact-settings.h",
           "compact/Keccak-compact.c",
@@ -76884,7 +76932,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "compact/Keccak-compact-settings.h",
           "compact/Keccak-compact.c",
@@ -76922,7 +76970,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "sseu24/DoublePermutation-config.h",
           "sseu24/DoublePermutation.c",
@@ -76963,7 +77011,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "compact/Keccak-compact-settings.h",
           "compact/Keccak-compact.c",
@@ -77001,7 +77049,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "compact/Keccak-compact-settings.h",
           "compact/Keccak-compact.c",
@@ -77039,7 +77087,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "sseu24/DoublePermutation-config.h",
           "sseu24/DoublePermutation.c",
@@ -77080,7 +77128,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "compact/Keccak-compact-settings.h",
           "compact/Keccak-compact.c",
@@ -77313,7 +77361,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ketjemajorv2/Keccak-f.h",
           "ketjemajorv2/Ketjev2.h",
@@ -77364,7 +77412,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ketjeminorv2/Keccak-f.h",
           "ketjeminorv2/Ketjev2.h",
@@ -77415,7 +77463,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ketjesrv2/Keccak-f.h",
           "ketjesrv2/Ketjev2.h",
@@ -77576,7 +77624,7 @@
       "upstream": {
         "repo": "https://github.com/libtom/libtomcrypt",
         "commit": "6c6d5104de66f3ca0dfd7b68540ef86869982b07",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain AND Unlicense",
         "files": [
           "src/headers/tomcrypt.h",
           "src/headers/tomcrypt_argchk.h",
@@ -77830,7 +77878,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 4,
@@ -77839,7 +77887,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -77916,7 +77964,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 4,
@@ -77925,7 +77973,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -81674,7 +81722,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 544,
         "sk": 1056,
@@ -81686,7 +81734,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LAC-Round2.zip",
         "sha256": "e5cf8e60893195ce27de236244f1534f7ac5df5b240cd8296be2d387fe1bfcf3",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-2.0-only",
         "files": [
           "ref/api.h",
           "ref/bch.c",
@@ -81729,7 +81777,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 1056,
         "sk": 2080,
@@ -81741,7 +81789,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LAC-Round2.zip",
         "sha256": "e5cf8e60893195ce27de236244f1534f7ac5df5b240cd8296be2d387fe1bfcf3",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-2.0-only",
         "files": [
           "ref/api.h",
           "ref/bch.c",
@@ -81784,7 +81832,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 1056,
         "sk": 2080,
@@ -81796,7 +81844,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LAC-Round2.zip",
         "sha256": "e5cf8e60893195ce27de236244f1534f7ac5df5b240cd8296be2d387fe1bfcf3",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-2.0-only",
         "files": [
           "ref/api.h",
           "ref/bch.c",
@@ -82419,7 +82467,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/LANE.zip",
         "sha256": "de659b007a594a152b36a8b487c38cb9e86ad024ff169bcd51e38cb9d01d349d",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "LANE/Reference Implementation/laneref.c",
           "LANE/Reference Implementation/laneref.h",
@@ -82463,7 +82511,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/LANE.zip",
         "sha256": "de659b007a594a152b36a8b487c38cb9e86ad024ff169bcd51e38cb9d01d349d",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "LANE/Reference Implementation/laneref.c",
           "LANE/Reference Implementation/laneref.h",
@@ -82507,7 +82555,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/LANE.zip",
         "sha256": "de659b007a594a152b36a8b487c38cb9e86ad024ff169bcd51e38cb9d01d349d",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "LANE/Reference Implementation/laneref.c",
           "LANE/Reference Implementation/laneref.h",
@@ -82551,7 +82599,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/LANE.zip",
         "sha256": "de659b007a594a152b36a8b487c38cb9e86ad024ff169bcd51e38cb9d01d349d",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "LANE/Reference Implementation/laneref.c",
           "LANE/Reference Implementation/laneref.h",
@@ -84447,7 +84495,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip",
         "sha256": "3f407582799c7c4a3ef2c52596c84caf0d7dfce58e0491d8e0e76a5246965140",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -84511,7 +84559,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip",
         "sha256": "3f407582799c7c4a3ef2c52596c84caf0d7dfce58e0491d8e0e76a5246965140",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -84575,7 +84623,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip",
         "sha256": "3f407582799c7c4a3ef2c52596c84caf0d7dfce58e0491d8e0e76a5246965140",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -84639,7 +84687,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip",
         "sha256": "3f407582799c7c4a3ef2c52596c84caf0d7dfce58e0491d8e0e76a5246965140",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -84703,7 +84751,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip",
         "sha256": "3f407582799c7c4a3ef2c52596c84caf0d7dfce58e0491d8e0e76a5246965140",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -84767,7 +84815,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip",
         "sha256": "3f407582799c7c4a3ef2c52596c84caf0d7dfce58e0491d8e0e76a5246965140",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -84831,7 +84879,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip",
         "sha256": "3f407582799c7c4a3ef2c52596c84caf0d7dfce58e0491d8e0e76a5246965140",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -84895,7 +84943,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip",
         "sha256": "3f407582799c7c4a3ef2c52596c84caf0d7dfce58e0491d8e0e76a5246965140",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -84959,7 +85007,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDAkem.zip",
         "sha256": "3f407582799c7c4a3ef2c52596c84caf0d7dfce58e0491d8e0e76a5246965140",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -85025,7 +85073,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDApkc.zip",
         "sha256": "20d8fee6433b8d33cf956ae18f45ea4b4ee22a144d9a17d1fac7ae2176d2108c",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -85093,7 +85141,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDApkc.zip",
         "sha256": "20d8fee6433b8d33cf956ae18f45ea4b4ee22a144d9a17d1fac7ae2176d2108c",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -85161,7 +85209,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDApkc.zip",
         "sha256": "20d8fee6433b8d33cf956ae18f45ea4b4ee22a144d9a17d1fac7ae2176d2108c",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -85229,7 +85277,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDApkc.zip",
         "sha256": "20d8fee6433b8d33cf956ae18f45ea4b4ee22a144d9a17d1fac7ae2176d2108c",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -85297,7 +85345,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDApkc.zip",
         "sha256": "20d8fee6433b8d33cf956ae18f45ea4b4ee22a144d9a17d1fac7ae2176d2108c",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -85365,7 +85413,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDApkc.zip",
         "sha256": "20d8fee6433b8d33cf956ae18f45ea4b4ee22a144d9a17d1fac7ae2176d2108c",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -85433,7 +85481,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDApkc.zip",
         "sha256": "20d8fee6433b8d33cf956ae18f45ea4b4ee22a144d9a17d1fac7ae2176d2108c",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -85501,7 +85549,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDApkc.zip",
         "sha256": "20d8fee6433b8d33cf956ae18f45ea4b4ee22a144d9a17d1fac7ae2176d2108c",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -85569,7 +85617,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/LEDApkc.zip",
         "sha256": "20d8fee6433b8d33cf956ae18f45ea4b4ee22a144d9a17d1fac7ae2176d2108c",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/include/H_Q_matrices_generation.h",
           "ref/include/aes256.h",
@@ -107099,7 +107147,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Lightweight-Cryptography/documents/round-1/submissions/lilliput-ae.zip",
         "sha256": "df168eb9b82979ae49269b84251a04e5dc4710d821846ef361e7115d757c52a4",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/cipher.c",
@@ -107146,7 +107194,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/cipher.c",
@@ -107194,7 +107242,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Lightweight-Cryptography/documents/round-1/submissions/lilliput-ae.zip",
         "sha256": "df168eb9b82979ae49269b84251a04e5dc4710d821846ef361e7115d757c52a4",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/cipher.c",
@@ -107241,7 +107289,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/cipher.c",
@@ -107289,7 +107337,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Lightweight-Cryptography/documents/round-1/submissions/lilliput-ae.zip",
         "sha256": "df168eb9b82979ae49269b84251a04e5dc4710d821846ef361e7115d757c52a4",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/cipher.c",
@@ -107336,7 +107384,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/cipher.c",
@@ -107384,7 +107432,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Lightweight-Cryptography/documents/round-1/submissions/lilliput-ae.zip",
         "sha256": "df168eb9b82979ae49269b84251a04e5dc4710d821846ef361e7115d757c52a4",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/cipher.c",
@@ -107431,7 +107479,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/cipher.c",
@@ -107479,7 +107527,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Lightweight-Cryptography/documents/round-1/submissions/lilliput-ae.zip",
         "sha256": "df168eb9b82979ae49269b84251a04e5dc4710d821846ef361e7115d757c52a4",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/cipher.c",
@@ -107526,7 +107574,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/cipher.c",
@@ -107574,7 +107622,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Lightweight-Cryptography/documents/round-1/submissions/lilliput-ae.zip",
         "sha256": "df168eb9b82979ae49269b84251a04e5dc4710d821846ef361e7115d757c52a4",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/cipher.c",
@@ -107621,7 +107669,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/cipher.c",
@@ -110963,7 +111011,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "MIT",
         "files": [
           "ref/api.h",
           "ref/lsh-impl.c",
@@ -111005,7 +111053,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "MIT",
         "files": [
           "ref/api.h",
           "ref/lsh-impl.c",
@@ -112615,7 +112663,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 4773,
         "sk": 32,
@@ -112629,7 +112677,7 @@
       "upstream": {
         "repo": "https://github.com/WardBeullens/LUOV",
         "commit": "d4f397b1160ed97acb3c2a84ae774dc0a1e107e8",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-2.0-only",
         "files": [
           "Reference_Implementation/luov-47-42-182-keccak/chacha.c",
           "Reference_Implementation/luov-47-42-182-keccak/Column.c",
@@ -112763,7 +112811,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 13757,
         "sk": 32,
@@ -112777,7 +112825,7 @@
       "upstream": {
         "repo": "https://github.com/WardBeullens/LUOV",
         "commit": "d4f397b1160ed97acb3c2a84ae774dc0a1e107e8",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-2.0-only",
         "files": [
           "Reference_Implementation/luov-61-60-261-keccak/chacha.c",
           "Reference_Implementation/luov-61-60-261-keccak/Column.c",
@@ -112911,7 +112959,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 83976,
         "sk": 32,
@@ -112925,7 +112973,7 @@
       "upstream": {
         "repo": "https://github.com/WardBeullens/LUOV",
         "commit": "d4f397b1160ed97acb3c2a84ae774dc0a1e107e8",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-2.0-only",
         "files": [
           "Reference_Implementation/luov-7-110-374-keccak/chacha.c",
           "Reference_Implementation/luov-7-110-374-keccak/Column.c",
@@ -112993,7 +113041,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 11810,
         "sk": 32,
@@ -113007,7 +113055,7 @@
       "upstream": {
         "repo": "https://github.com/WardBeullens/LUOV",
         "commit": "d4f397b1160ed97acb3c2a84ae774dc0a1e107e8",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-2.0-only",
         "files": [
           "Reference_Implementation/luov-7-57-197-keccak/chacha.c",
           "Reference_Implementation/luov-7-57-197-keccak/Column.c",
@@ -113075,7 +113123,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 36200,
         "sk": 32,
@@ -113089,7 +113137,7 @@
       "upstream": {
         "repo": "https://github.com/WardBeullens/LUOV",
         "commit": "d4f397b1160ed97acb3c2a84ae774dc0a1e107e8",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-2.0-only",
         "files": [
           "Reference_Implementation/luov-7-83-283-keccak/chacha.c",
           "Reference_Implementation/luov-7-83-283-keccak/Column.c",
@@ -113157,7 +113205,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 27829,
         "sk": 32,
@@ -113171,7 +113219,7 @@
       "upstream": {
         "repo": "https://github.com/WardBeullens/LUOV",
         "commit": "d4f397b1160ed97acb3c2a84ae774dc0a1e107e8",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-2.0-only",
         "files": [
           "Reference_Implementation/luov-79-76-341-keccak/chacha.c",
           "Reference_Implementation/luov-79-76-341-keccak/Column.c",
@@ -118601,7 +118649,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/MD6Update.zip",
         "sha256": "dbeadf8a33e12e06a79683b8298e74a172fcf87d1a6d068679bda139d6b59ed6",
-        "license": "NOASSERTION",
+        "license": "MIT",
         "files": [
           "MD6/Reference_Implementation/md6.h",
           "MD6/Reference_Implementation/md6_compress.c",
@@ -118643,7 +118691,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/MD6Update.zip",
         "sha256": "dbeadf8a33e12e06a79683b8298e74a172fcf87d1a6d068679bda139d6b59ed6",
-        "license": "NOASSERTION",
+        "license": "MIT",
         "files": [
           "MD6/Reference_Implementation/md6.h",
           "MD6/Reference_Implementation/md6_compress.c",
@@ -118685,7 +118733,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/MD6Update.zip",
         "sha256": "dbeadf8a33e12e06a79683b8298e74a172fcf87d1a6d068679bda139d6b59ed6",
-        "license": "NOASSERTION",
+        "license": "MIT",
         "files": [
           "MD6/Reference_Implementation/md6.h",
           "MD6/Reference_Implementation/md6_compress.c",
@@ -118727,7 +118775,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/MD6Update.zip",
         "sha256": "dbeadf8a33e12e06a79683b8298e74a172fcf87d1a6d068679bda139d6b59ed6",
-        "license": "NOASSERTION",
+        "license": "MIT",
         "files": [
           "MD6/Reference_Implementation/md6.h",
           "MD6/Reference_Implementation/md6_compress.c",
@@ -118769,7 +118817,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "MIT",
         "files": [
           "ref/api.h",
           "ref/hash.c",
@@ -118810,7 +118858,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "MIT",
         "files": [
           "ref/api.h",
           "ref/hash.c",
@@ -118851,7 +118899,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "MIT",
         "files": [
           "ref/api.h",
           "ref/hash.c",
@@ -118892,7 +118940,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "MIT",
         "files": [
           "ref/api.h",
           "ref/hash.c",
@@ -119923,7 +119971,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "BSD-2-Clause",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -131310,7 +131358,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 206112,
         "sk": 401,
@@ -131324,7 +131372,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/keygen.c",
@@ -131357,7 +131405,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 333540,
         "sk": 465,
@@ -131371,7 +131419,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/keygen.c",
@@ -131403,7 +131451,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 529242,
         "sk": 529,
@@ -131417,7 +131465,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/keygen.c",
@@ -131449,7 +131497,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 789552,
         "sk": 593,
@@ -131463,7 +131511,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/keygen.c",
@@ -133716,7 +133764,7 @@
       "upstream": {
         "repo": "https://github.com/libtom/libtomcrypt",
         "commit": "6c6d5104de66f3ca0dfd7b68540ef86869982b07",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain AND Unlicense",
         "files": [
           "src/headers/tomcrypt.h",
           "src/headers/tomcrypt_argchk.h",
@@ -133812,7 +133860,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -133854,7 +133902,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -133896,7 +133944,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -133938,7 +133986,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -133980,7 +134028,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -134022,7 +134070,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -134064,7 +134112,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -134106,7 +134154,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -134148,7 +134196,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -134190,7 +134238,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -134232,7 +134280,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -134274,7 +134322,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -134316,7 +134364,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -134358,7 +134406,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0 AND LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -134400,7 +134448,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/caesar.c",
@@ -142539,7 +142587,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 1544,
         "sk": 193,
@@ -142553,7 +142601,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-2.0-or-later",
         "files": [
           "ref-karatsuba/api.h",
           "ref-karatsuba/bsparseconv.c",
@@ -142606,7 +142654,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "pk": 1776,
         "sk": 216,
@@ -142620,7 +142668,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-2.0-or-later",
         "files": [
           "ref-karatsuba/api.h",
           "ref-karatsuba/bsparseconv.c",
@@ -145614,7 +145662,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 12,
         "nonce": 4,
@@ -145623,7 +145671,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-3.0-or-later",
         "files": [
           "ref3/api.h",
           "ref3/crypto_aead.h",
@@ -145696,7 +145744,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 4,
@@ -145705,7 +145753,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-3.0-or-later",
         "files": [
           "ref3/api.h",
           "ref3/crypto_aead.h",
@@ -145778,7 +145826,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 16,
@@ -145787,7 +145835,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-3.0-or-later",
         "files": [
           "ref3/api.h",
           "ref3/crypto_aead.h",
@@ -145860,7 +145908,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 32,
         "nonce": 16,
@@ -145869,7 +145917,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-3.0-or-later",
         "files": [
           "ref3/api.h",
           "ref3/crypto_aead.h",
@@ -145942,7 +145990,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 16,
@@ -145951,7 +145999,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-3.0-or-later",
         "files": [
           "ref3/api.h",
           "ref3/crypto_aead.h",
@@ -146024,7 +146072,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 32,
         "nonce": 16,
@@ -146033,7 +146081,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "NOASSERTION AND GPL-3.0-or-later",
         "files": [
           "ref3/api.h",
           "ref3/crypto_aead.h",
@@ -151504,7 +151552,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -151543,7 +151591,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -151582,7 +151630,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -151621,7 +151669,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -151660,7 +151708,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -151699,7 +151747,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -162016,7 +162064,7 @@
       "upstream": {
         "repo": "https://github.com/libtom/libtomcrypt",
         "commit": "6c6d5104de66f3ca0dfd7b68540ef86869982b07",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain AND Unlicense",
         "files": [
           "src/headers/tomcrypt.h",
           "src/headers/tomcrypt_argchk.h",
@@ -163159,7 +163207,7 @@
       "upstream": {
         "repo": "https://github.com/bsdphk/PHC",
         "commit": "94115cce314551f60141568211d3958375a1aef6",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "RIG/source/rig.cpp",
           "RIG/source/rig.h",
@@ -166122,7 +166170,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "simple/api.h",
           "simple/hash.c",
@@ -166158,7 +166206,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "simple/api.h",
           "simple/hash.c",
@@ -167889,7 +167937,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/ryde-submission-round2.zip",
         "sha256": "c40b9b01b3882a7da83a439a4c251a7dab67cd97c46d71f2b27b2af9978f02a9",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ryde1f/lib/XKCP/KeccakHash.c",
           "ryde1f/lib/XKCP/KeccakHash.h",
@@ -168076,7 +168124,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/ryde-submission-round2.zip",
         "sha256": "c40b9b01b3882a7da83a439a4c251a7dab67cd97c46d71f2b27b2af9978f02a9",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ryde1s/lib/XKCP/KeccakHash.c",
           "ryde1s/lib/XKCP/KeccakHash.h",
@@ -168263,7 +168311,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/ryde-submission-round2.zip",
         "sha256": "c40b9b01b3882a7da83a439a4c251a7dab67cd97c46d71f2b27b2af9978f02a9",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ryde3f/lib/XKCP/KeccakHash.c",
           "ryde3f/lib/XKCP/KeccakHash.h",
@@ -168450,7 +168498,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/ryde-submission-round2.zip",
         "sha256": "c40b9b01b3882a7da83a439a4c251a7dab67cd97c46d71f2b27b2af9978f02a9",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ryde3s/lib/XKCP/KeccakHash.c",
           "ryde3s/lib/XKCP/KeccakHash.h",
@@ -168637,7 +168685,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/ryde-submission-round2.zip",
         "sha256": "c40b9b01b3882a7da83a439a4c251a7dab67cd97c46d71f2b27b2af9978f02a9",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ryde5f/lib/XKCP/KeccakHash.c",
           "ryde5f/lib/XKCP/KeccakHash.h",
@@ -168824,7 +168872,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-2/submission-pkg/ryde-submission-round2.zip",
         "sha256": "c40b9b01b3882a7da83a439a4c251a7dab67cd97c46d71f2b27b2af9978f02a9",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ryde5s/lib/XKCP/KeccakHash.c",
           "ryde5s/lib/XKCP/KeccakHash.h",
@@ -169787,7 +169835,7 @@
       "upstream": {
         "repo": "https://github.com/libtom/libtomcrypt",
         "commit": "6c6d5104de66f3ca0dfd7b68540ef86869982b07",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain AND Unlicense",
         "files": [
           "src/headers/tomcrypt.h",
           "src/headers/tomcrypt_argchk.h",
@@ -171469,7 +171517,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 16,
@@ -171478,7 +171526,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/round-2/submissions-rnd2/sparkle.zip",
         "sha256": "b81e0f21a27afe84f6a675fa302663fee4a87c8246954ad0de306a50aa849f47",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -171512,7 +171560,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 16,
@@ -171521,7 +171569,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/finalist-round/updated-submissions/sparkle.zip",
         "sha256": "d37f346aae94088626f47b9384f7f92c0631cd54fe5b8ca5305974d00482be6c",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -171553,7 +171601,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 24,
         "nonce": 24,
@@ -171562,7 +171610,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/round-2/submissions-rnd2/sparkle.zip",
         "sha256": "b81e0f21a27afe84f6a675fa302663fee4a87c8246954ad0de306a50aa849f47",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -171596,7 +171644,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 24,
         "nonce": 24,
@@ -171605,7 +171653,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/finalist-round/updated-submissions/sparkle.zip",
         "sha256": "d37f346aae94088626f47b9384f7f92c0631cd54fe5b8ca5305974d00482be6c",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -171637,7 +171685,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 32,
@@ -171646,7 +171694,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/round-2/submissions-rnd2/sparkle.zip",
         "sha256": "b81e0f21a27afe84f6a675fa302663fee4a87c8246954ad0de306a50aa849f47",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -171680,7 +171728,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 32,
@@ -171689,7 +171737,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -171721,7 +171769,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 32,
         "nonce": 32,
@@ -171730,7 +171778,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/round-2/submissions-rnd2/sparkle.zip",
         "sha256": "b81e0f21a27afe84f6a675fa302663fee4a87c8246954ad0de306a50aa849f47",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -171764,7 +171812,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 32,
         "nonce": 32,
@@ -171773,7 +171821,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/finalist-round/updated-submissions/sparkle.zip",
         "sha256": "d37f346aae94088626f47b9384f7f92c0631cd54fe5b8ca5305974d00482be6c",
-        "license": "NOASSERTION",
+        "license": "GPL-3.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -177862,7 +177910,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -178691,7 +178739,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -178700,7 +178748,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -178734,7 +178782,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 10,
@@ -178743,7 +178791,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -178777,7 +178825,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -178786,7 +178834,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -178820,7 +178868,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 10,
@@ -178829,7 +178877,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -178863,7 +178911,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -178872,7 +178920,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -178906,7 +178954,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 10,
@@ -178915,7 +178963,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -178949,7 +178997,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -178958,7 +179006,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -178992,7 +179040,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 10,
@@ -179001,7 +179049,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -179035,7 +179083,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -179044,7 +179092,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -179078,7 +179126,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 10,
@@ -179087,7 +179135,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -179121,7 +179169,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -179130,7 +179178,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -179164,7 +179212,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 10,
@@ -179173,7 +179221,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -179207,7 +179255,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -179216,7 +179264,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -179250,7 +179298,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 10,
@@ -179259,7 +179307,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -179293,7 +179341,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -179302,7 +179350,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -179336,7 +179384,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 10,
@@ -179345,7 +179393,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -179379,7 +179427,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -179388,7 +179436,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -179422,7 +179470,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 10,
@@ -179431,7 +179479,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -179465,7 +179513,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 8,
@@ -179474,7 +179522,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -179508,7 +179556,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 10,
@@ -179517,7 +179565,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later AND LicenseRef-Public-Domain",
         "files": [
           "ref/aes.c",
           "ref/aes.h",
@@ -180088,7 +180136,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -182977,7 +183025,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 12,
@@ -182986,7 +183034,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -183019,7 +183067,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 12,
@@ -183028,7 +183076,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -183104,7 +183152,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 16,
@@ -183113,7 +183161,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -183146,7 +183194,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 16,
@@ -183155,7 +183203,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -183188,7 +183236,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 12,
@@ -183197,7 +183245,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -183230,7 +183278,7 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "key": 16,
         "nonce": 12,
@@ -183239,7 +183287,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -183272,14 +183320,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/hash.c",
@@ -183312,14 +183360,14 @@
       "status": "active",
       "standards": [],
       "fips": false,
-      "copyleft": false,
+      "copyleft": true,
       "sizes": {
         "out": 32
       },
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "ref/api.h",
           "ref/hash.c",
@@ -183360,7 +183408,7 @@
       "upstream": {
         "repo": "https://github.com/libtom/libtomcrypt",
         "commit": "6c6d5104de66f3ca0dfd7b68540ef86869982b07",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain AND Unlicense",
         "files": [
           "src/headers/tomcrypt.h",
           "src/headers/tomcrypt_argchk.h",
@@ -193849,7 +193897,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/address.c",
           "ref/address.h",
@@ -193908,7 +193956,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/address.c",
           "ref/address.h",
@@ -194203,7 +194251,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/address.c",
           "ref/address.h",
@@ -194262,7 +194310,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/address.c",
           "ref/address.h",
@@ -194557,7 +194605,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/address.c",
           "ref/address.h",
@@ -194616,7 +194664,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/address.c",
           "ref/address.h",
@@ -194911,7 +194959,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/address.c",
           "ref/address.h",
@@ -194970,7 +195018,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/address.c",
           "ref/address.h",
@@ -195265,7 +195313,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/address.c",
           "ref/address.h",
@@ -195324,7 +195372,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/address.c",
           "ref/address.h",
@@ -195619,7 +195667,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/address.c",
           "ref/address.h",
@@ -195678,7 +195726,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/address.c",
           "ref/address.h",
@@ -196494,7 +196542,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/round-2/submissions-rnd2/spook.zip",
         "sha256": "28bd909c703d144822607775ce2c90b9d1abf19225babe117139ab6953383251",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -196539,7 +196587,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Lightweight-Cryptography/documents/round-1/submissions/spook.zip",
         "sha256": "e55068df4344abd3131a533d743d2698b291741589b79ed0afc013e9ea6531f1",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -196584,7 +196632,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -196629,7 +196677,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/round-2/submissions-rnd2/spook.zip",
         "sha256": "28bd909c703d144822607775ce2c90b9d1abf19225babe117139ab6953383251",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -196674,7 +196722,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -196719,7 +196767,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/round-2/submissions-rnd2/spook.zip",
         "sha256": "28bd909c703d144822607775ce2c90b9d1abf19225babe117139ab6953383251",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -196764,7 +196812,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/Lightweight-Cryptography/documents/round-1/submissions/spook.zip",
         "sha256": "e55068df4344abd3131a533d743d2698b291741589b79ed0afc013e9ea6531f1",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -196809,7 +196857,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -196854,7 +196902,7 @@
       "upstream": {
         "url": "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/round-2/submissions-rnd2/spook.zip",
         "sha256": "28bd909c703d144822607775ce2c90b9d1abf19225babe117139ab6953383251",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -196899,7 +196947,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/encrypt.c",
@@ -198415,7 +198463,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "NOASSERTION",
+        "license": "CC0-1.0",
         "files": [
           "ref/api.h",
           "ref/crypto_aead.h",
@@ -199774,7 +199822,7 @@
       "upstream": {
         "repo": "https://github.com/libtom/libtomcrypt",
         "commit": "6c6d5104de66f3ca0dfd7b68540ef86869982b07",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain AND Unlicense",
         "files": [
           "src/headers/tomcrypt.h",
           "src/headers/tomcrypt_argchk.h",
@@ -202041,7 +202089,7 @@
       "upstream": {
         "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
         "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
-        "license": "LicenseRef-GPL-unspecified AND NOASSERTION",
+        "license": "GPL-2.0-or-later",
         "files": [
           "tiaoxinv1/aes_round.c",
           "tiaoxinv1/aes_round.h",
@@ -205692,7 +205740,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/Twister.zip",
         "sha256": "68f8af3c262318e2fd5e3c9a98cf692c3f6d4cf2eab26445d42e44ec0b0a3b2a",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "Twister/Optimized_64bit/twister_o64_nist.c",
           "Twister/Optimized_64bit/twister_o64_nist.h",
@@ -205734,7 +205782,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/Twister.zip",
         "sha256": "68f8af3c262318e2fd5e3c9a98cf692c3f6d4cf2eab26445d42e44ec0b0a3b2a",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "Twister/Optimized_64bit/twister_o64_nist.c",
           "Twister/Optimized_64bit/twister_o64_nist.h",
@@ -205776,7 +205824,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/Twister.zip",
         "sha256": "68f8af3c262318e2fd5e3c9a98cf692c3f6d4cf2eab26445d42e44ec0b0a3b2a",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "Twister/Optimized_64bit/twister_o64_nist.c",
           "Twister/Optimized_64bit/twister_o64_nist.h",
@@ -205818,7 +205866,7 @@
       "upstream": {
         "url": "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/Twister.zip",
         "sha256": "68f8af3c262318e2fd5e3c9a98cf692c3f6d4cf2eab26445d42e44ec0b0a3b2a",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain",
         "files": [
           "Twister/Optimized_64bit/twister_o64_nist.c",
           "Twister/Optimized_64bit/twister_o64_nist.h",
@@ -216056,7 +216104,7 @@
       "upstream": {
         "repo": "https://github.com/libtom/libtomcrypt",
         "commit": "6c6d5104de66f3ca0dfd7b68540ef86869982b07",
-        "license": "NOASSERTION",
+        "license": "LicenseRef-Public-Domain AND Unlicense",
         "files": [
           "src/headers/tomcrypt.h",
           "src/headers/tomcrypt_argchk.h",

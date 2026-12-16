@@ -7,8 +7,9 @@ tier      = "broken"
 status    = "active"
 standards = []
 fips      = false
-copyleft  = false
-upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/keygen.c", "ref/mqq-sign.c", "ref/mqq-verify.c", "ref/mqqsig.h", "sibling/sha512/hash.c", "LICENSE"] }
+copyleft  = true
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "GPL-3.0-or-later", files = ["ref/api.h", "ref/keygen.c", "ref/mqq-sign.c", "ref/mqq-verify.c", "ref/mqqsig.h", "sibling/sha512/hash.c", "LICENSE"] }
+# License from the upstream files (tools/license_scan.py, 2026-12-17): was NOASSERTION; stated in 4 of 6 source files; the other 2 are small headers (<= 2048 bytes) (copyleft).
 # MQQ-SIG 160 (SSE code through SIMDe). The upstream rand()/srand() calls are served by the caller's entropy source.
 
 [kat]

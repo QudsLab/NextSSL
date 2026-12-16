@@ -7,12 +7,13 @@ tier      = "research"
 status    = "active"
 standards = []
 fips      = false
-copyleft  = false
-upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/finalist-round/updated-submissions/sparkle.zip", sha256 = "d37f346aae94088626f47b9384f7f92c0631cd54fe5b8ca5305974d00482be6c", license = "NOASSERTION", files = ["ref/api.h", "ref/esch_cfg.h", "ref/hash.c", "ref/sparkle_ref.c", "ref/sparkle_ref.h", "LICENSE"] }
+copyleft  = true
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/finalist-round/updated-submissions/sparkle.zip", sha256 = "d37f346aae94088626f47b9384f7f92c0631cd54fe5b8ca5305974d00482be6c", license = "GPL-3.0-or-later", files = ["ref/api.h", "ref/esch_cfg.h", "ref/hash.c", "ref/sparkle_ref.c", "ref/sparkle_ref.h", "LICENSE"] }
+# License from the upstream files (tools/license_scan.py, 2026-12-17): was NOASSERTION; stated in 4 of 5 source files; the other 1 are small headers (<= 2048 bytes) (copyleft).
 
 # Variant wired: ref (hash). Other variants not wired: none.
 # KAT: first 3 vectors of LWC_HASH_KAT_384.txt from the NIST package lwc3_sparkle (designers' own KAT; replayed through this glue in Docker/Linux at wiring time, seal+open or digest, all pass). Tier candidate.
-# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+# Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
 [kat]
 files = ["kat/kat.json"]
 

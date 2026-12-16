@@ -26324,7 +26324,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `crypto_declassify.h` | 1 | 157 | NextSSL compat header (not upstream code): valgrind-style declassify marker, a no-op. |
 | `crypto_dh.h` | 3 | 31 | NextSSL compat (not upstream code): SUPERCOP prototypes. |
 | `crypto_encrypt.h` | 4 | 35 | NextSSL compat (not upstream code): SUPERCOP prototypes with C linkage. |
-| `crypto_hash.h` | 5 | 188 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
+| `crypto_hash.h` | 5 | 185 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
 | `crypto_hash_blake256.h` | 1 | 1 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
 | `crypto_hash_blake512.h` | 1 | 1 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
 | `crypto_hash_sha1.h` | 2 | 2 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
@@ -26536,8 +26536,8 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `#define __attribute__(x)` | 1944 |
 | `#define weak selectany` | 31 |
 | `#define SUPERCOP 1` | 27 |
+| `#endif` | 27 |
 | `#define RIJNDAEL_CONSTANT_TIME_REF` | 24 |
-| `#endif` | 21 |
 | `#include <stdlib.h>` | 9 |
 | `#define _AMD64_` | 6 |
 | `#define _ARM64_` | 6 |
@@ -26552,11 +26552,13 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `#include <stdio.h>` | 6 |
 | `#define _NO_CRT_STDIO_INLINE` | 5 |
 | `#else` | 4 |
-| `#define OCTET_ORDER 1234` | 3 |
-| `#define OCTET_ORDER BIG_ENDIAN` | 3 |
+| `#define __BIG_ENDIAN__ 1` | 3 |
+| `#define __LITTLE_ENDIAN__ 1` | 3 |
 | `#define __WORDSIZE 64` | 3 |
 | `#elif defined(__x86_64__) \|\| defined(__aarch64__) \|\| defined(__LP64__)` | 3 |
 | `#if defined(_WIN32)` | 3 |
+| `#ifndef __BIG_ENDIAN__` | 3 |
+| `#ifndef __LITTLE_ENDIAN__` | 3 |
 | `#ifndef __WORDSIZE` | 3 |
 | `#define _USE_MATH_DEFINES` | 2 |
 | `#define APPLY_NAMESPACE nextssl__mqom3cat1gf16fastct__int_` | 1 |

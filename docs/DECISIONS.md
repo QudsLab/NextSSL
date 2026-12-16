@@ -16,9 +16,11 @@ for someone who uses the libraries.
 - **API plan.** Version 0.1.0 brings the easy layer (the same small set of calls in every language), streaming
   hash/MAC/XOF/AEAD, prepared signing keys, and a CI check that frozen signatures, error numbers and algorithm ids do
   not change. 1.0.0 comes after an external review; from then on SemVer applies.
-- **Algorithms with no recorded license** will move out of the main NextSSL library into a separate archive, after a
-  license scan (in progress). No algorithm is removed. CommonSSL and TinySSL will contain only code with a known
-  license.
+- **Licenses of third-party code are read from the code.** `tools/license_scan.py` records a license where every
+  source file of an upstream states it; GPL-licensed code found this way moves to the copyleft archive.
+  CommonSSL and TinySSL never contain code without a recorded license (the generator refuses it); `bash256/384/512`
+  now come from bee2 (Apache-2.0), and `snow-3g` and `trivium` left CommonSSL because no licensed upstream exists.
+  NextSSL's main library keeps the remaining unrecorded rows, for research and testing ([LICENSING.md](LICENSING.md)).
 
 ## 2026-12-17: one version
 

@@ -8,7 +8,8 @@ status    = "active"
 standards = ["Password Hashing Competition submission (2014-2015), PHC API PHS()"]
 fips      = false
 copyleft  = false
-upstream  = { repo = "https://github.com/bsdphk/PHC", commit = "94115cce314551f60141568211d3958375a1aef6", license = "NOASSERTION", files = ["RIG/source/rig.cpp", "RIG/source/rig.h", "BLAKE/blake2-impl.h", "BLAKE/blake2.h", "BLAKE/blake2b-ref.c", "RIG/testv_rig.txt", "LICENSE"] }
+upstream  = { repo = "https://github.com/bsdphk/PHC", commit = "94115cce314551f60141568211d3958375a1aef6", license = "CC0-1.0", files = ["RIG/source/rig.cpp", "RIG/source/rig.h", "BLAKE/blake2-impl.h", "BLAKE/blake2.h", "BLAKE/blake2b-ref.c", "RIG/testv_rig.txt", "LICENSE"] }
+# License from the upstream files (tools/license_scan.py, 2026-12-17): was NOASSERTION; license text in the tree; 3 of 5 source files state the same, none differ.
 # Rig v1.0 (C++ PHC submission, BLAKE2b), verbatim in upstream/ (flat layout: rig.cpp, rig.h, BLAKE/); six portability patches in upstream.patches (Windows include path, __int32/__int64, register, malloc.h, memory.h).
 # Memory 120 bytes * 2^m_cost (upstream m_cost 1..31; capped at 22 = about 500 MB). Salt must be exactly 16 bytes (the upstream copies 16 salt bytes regardless of the length). Output 16..=64 bytes.
 # KAT: 5 vectors of the designers' RIG/testv_rig.txt (same-author). License: none in the package (NOASSERTION). Differs from id rig-phc (Rig v2).

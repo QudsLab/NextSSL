@@ -7,8 +7,9 @@ tier      = "research"
 status    = "active"
 standards = []
 fips      = false
-copyleft  = false
-upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LAC-Round2.zip", sha256 = "e5cf8e60893195ce27de236244f1534f7ac5df5b240cd8296be2d387fe1bfcf3", license = "NOASSERTION", files = ["ref/api.h", "ref/bch.c", "ref/bch.h", "ref/bch128.h", "ref/bch192.h", "ref/bch256.h", "ref/bin-lwe.c", "ref/bin-lwe.h", "ref/ecc.c", "ref/ecc.h", "ref/encrypt.c", "ref/kem.c", "ref/lac_param.h", "ref/rand.c", "ref/rand.h", "ref/rng.h", "LICENSE"] }
+copyleft  = true
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-2/submissions/LAC-Round2.zip", sha256 = "e5cf8e60893195ce27de236244f1534f7ac5df5b240cd8296be2d387fe1bfcf3", license = "NOASSERTION AND GPL-2.0-only", files = ["ref/api.h", "ref/bch.c", "ref/bch.h", "ref/bch128.h", "ref/bch192.h", "ref/bch256.h", "ref/bin-lwe.c", "ref/bin-lwe.h", "ref/ecc.c", "ref/ecc.h", "ref/encrypt.c", "ref/kem.c", "ref/lac_param.h", "ref/rand.c", "ref/rand.h", "ref/rng.h", "LICENSE"] }
+# License from the upstream files (tools/license_scan.py, 2026-12-17): was NOASSERTION; copyleft grant in 2 of 16 source files; 8 larger files state nothing.
 # LAC-128 KEM, NIST round 2 reference. AES-CTR and SHA-256 from nextssl-ossl-min.
 
 [kat]

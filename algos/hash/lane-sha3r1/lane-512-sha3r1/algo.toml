@@ -8,7 +8,8 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { url = "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/LANE.zip", sha256 = "de659b007a594a152b36a8b487c38cb9e86ad024ff169bcd51e38cb9d01d349d", license = "NOASSERTION", files = ["LANE/Reference Implementation/laneref.c", "LANE/Reference Implementation/laneref.h", "LANE/Reference Implementation/laneref256.c", "LANE/Reference Implementation/laneref256.h", "LANE/Reference Implementation/laneref512.c", "LANE/Reference Implementation/laneref512.h", "LANE/Reference Implementation/tables.h", "LICENSE"] }
+upstream  = { url = "https://web.archive.org/web/2012if_/http://csrc.nist.gov/groups/ST/hash/sha-3/Round1/documents/LANE.zip", sha256 = "de659b007a594a152b36a8b487c38cb9e86ad024ff169bcd51e38cb9d01d349d", license = "LicenseRef-Public-Domain", files = ["LANE/Reference Implementation/laneref.c", "LANE/Reference Implementation/laneref.h", "LANE/Reference Implementation/laneref256.c", "LANE/Reference Implementation/laneref256.h", "LANE/Reference Implementation/laneref512.c", "LANE/Reference Implementation/laneref512.h", "LANE/Reference Implementation/tables.h", "LICENSE"] }
+# License from the upstream files (tools/license_scan.py, 2026-12-17): was NOASSERTION; every source file states it.
 
 # SHA-3 competition round-1 candidate lane, 512-bit digest. Implementation wired: LANE/Reference Implementation (zip LANE.zip). Other implementations and digest sizes not wired.
 # Vectors: first 5 byte-aligned entries of the designers' ShortMsgKAT_512.txt (sha3r1-lane/LANE/LANE/KAT_MCT/ShortMsgKAT_512.txt).

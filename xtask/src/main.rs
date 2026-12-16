@@ -1044,6 +1044,13 @@ fn init_products(algos: &[Algo]) -> Res<()> {
                     "profiles/{name}.toml: {id} is copyleft or heavy; a product cannot contain it"
                 ));
             }
+            // A product ships to people who must be able to read its licenses: no code without a
+            // recorded license grant (docs/DECISIONS.md, 2026-12-17).
+            if a.upstream.license.contains("NOASSERTION") {
+                return Err(format!(
+                    "profiles/{name}.toml: {id} has no recorded license (NOASSERTION); a product cannot contain it"
+                ));
+            }
             p.of.entry(id.clone()).or_default().push(name.clone());
         }
         p.names.push(name);

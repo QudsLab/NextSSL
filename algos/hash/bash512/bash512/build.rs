@@ -1,12 +1,19 @@
-//! Generated wiring. Compiles the verbatim PQClean sources in two passes: pass 1 finds every
+//! Generated wiring. Compiles the verbatim bee2 sources in two passes: pass 1 finds every
 //! global symbol the C code defines, pass 2 force-includes a header that renames each of them to
 //! `nextssl__bash512__<name>` (no two upstreams can collide). `NEXTSSL_C_SANITIZE=1` adds ASan/UBSan(trap).
 use std::collections::BTreeSet;
 use std::io::Write;
 use std::path::PathBuf;
 
-const SOURCES: &[&str] = &["upstream/ref/bash.c", "upstream/ref/hash.c"];
-const INCLUDES: &[&str] = &["upstream/ref", "compat"];
+const SOURCES: &[&str] = &[
+    "upstream/src/crypto/bash/bash_f.c",
+    "upstream/src/crypto/bash/bash_hash.c",
+    "upstream/src/core/blob.c",
+    "upstream/src/core/mem.c",
+    "upstream/src/core/u64.c",
+    "upstream/src/core/word.c",
+];
+const INCLUDES: &[&str] = &["upstream/include", "upstream/src/crypto/bash"];
 const PREFIX: &str = "nextssl__bash512__";
 
 fn base() -> cc::Build {
@@ -25,14 +32,16 @@ fn base() -> cc::Build {
 
     // Force-included preamble: scheme macros upstream's own build passes on the command line, plus (MSVC only) a no-op
     // `__attribute__` (GNU annotations carry no semantics for the portable C; cl.exe cannot take a function-like macro with /D).
-    // bee2's defs.h sets OCTET_ORDER; this SUPERCOP copy has no defs.h, so `#if (OCTET_ORDER == BIG_ENDIAN)` read 0 == 0 and
-    // byte-swapped every state word on little-endian targets (output did not match STB 34.101.77 Appendix A.3). The
-    // target's byte order is set here; the C code is unchanged.
-    let mut pre = String::from("#ifndef BIG_ENDIAN\n#define BIG_ENDIAN 4321\n#endif\n");
-    if std::env::var("CARGO_CFG_TARGET_ENDIAN").as_deref() == Ok("big") {
-        pre.push_str("#define OCTET_ORDER BIG_ENDIAN\n");
+    // bee2's defs.h derives the byte order from compiler macros. clang targets without one of the macros it lists
+    // (wasm32) get the target's order from Cargo; the C code is unchanged.
+    // bee2's release build (CMake Release) defines NDEBUG; without it ASSERT calls utilAssert from util.c, which pulls
+    // in bee2's threading and timer modules. The checks it skips are debug invariants; the glue checks every length.
+    b.define("NDEBUG", None);
+    let mut pre = String::new();
+    if std::env::var("CARGO_CFG_TARGET_ENDIAN").as_deref() == Ok("little") {
+        pre.push_str("#ifndef __LITTLE_ENDIAN__\n#define __LITTLE_ENDIAN__ 1\n#endif\n");
     } else {
-        pre.push_str("#define OCTET_ORDER 1234\n");
+        pre.push_str("#ifndef __BIG_ENDIAN__\n#define __BIG_ENDIAN__ 1\n#endif\n");
     }
     let msvc = b.get_compiler().is_like_msvc();
     if msvc {

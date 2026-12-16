@@ -1,4 +1,5 @@
-NextSSL placeholder (NOT the upstream license text).
+NextSSL placeholder (NOT an upstream file).
 The collected upstream tree contains no license file.
-Manifest license field: NOASSERTION
-See ORIGIN.md for the source. Replace with the real text before release.
+The license is stated in the headers of the upstream source files: LicenseRef-Public-Domain
+(found by tools/license_scan.py; see the comment in algo.toml).
+See ORIGIN.md for the source.

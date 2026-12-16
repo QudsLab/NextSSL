@@ -1,16 +1,19 @@
-//! Adapter: bash512 (SUPERCOP crypto_hash) (ref) (verbatim C, symbols renamed `nextssl__bash512__*`) -> nextssl `Hash`.
-//! Generated wiring, no crypto logic. UNTESTED (not yet compiled).
+//! Adapter: bash512 = bee2 `bashHash` at level 256 (verbatim C, symbols renamed `nextssl__bash512__*`) -> nextssl `Hash`.
+//! Wiring only, no crypto logic.
 
 use nextssl_core::{Error, Hash, Params, Result};
 
+/// Security level l of STB 34.101.77; the hash is 2l bits.
+const LEVEL: usize = 256;
 const OUT_LEN: usize = 64;
 
 mod ffi {
     #![allow(unsafe_code)]
-    use core::ffi::{c_int, c_ulonglong};
+    use core::ffi::c_void;
     extern "C" {
-        #[link_name = "nextssl__bash512__crypto_hash"]
-        pub fn hash(out: *mut u8, input: *const u8, len: c_ulonglong) -> c_int;
+        /// `err_t bashHash(octet hash[], size_t l, const void* src, size_t count)`; 0 = ERR_OK.
+        #[link_name = "nextssl__bash512__bashHash"]
+        pub fn hash(out: *mut u8, level: usize, input: *const c_void, len: usize) -> u32;
     }
 }
 
@@ -32,13 +35,7 @@ impl Hash for H {
         }
         // SAFETY: out is valid for OUT_LEN bytes (checked above); data for data.len() bytes.
         #[allow(unsafe_code)]
-        let rc = unsafe {
-            ffi::hash(
-                out.as_mut_ptr(),
-                data.as_ptr(),
-                data.len() as core::ffi::c_ulonglong,
-            )
-        };
+        let rc = unsafe { ffi::hash(out.as_mut_ptr(), LEVEL, data.as_ptr().cast(), data.len()) };
         if rc != 0 {
             return Err(Error::Backend("hash failed"));
         }

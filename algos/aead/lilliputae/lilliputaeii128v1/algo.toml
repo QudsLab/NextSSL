@@ -8,11 +8,12 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Lightweight-Cryptography/documents/round-1/submissions/lilliput-ae.zip", sha256 = "df168eb9b82979ae49269b84251a04e5dc4710d821846ef361e7115d757c52a4", license = "NOASSERTION", files = ["ref/api.h", "ref/cipher.c", "ref/cipher.h", "ref/constants.h", "ref/encrypt.c", "ref/lilliput-ae-utils.h", "ref/lilliput-ae.h", "ref/lilliput-ii.c", "ref/parameters.h", "ref/tweakey.c", "ref/tweakey.h", "LICENSE"] }
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Lightweight-Cryptography/documents/round-1/submissions/lilliput-ae.zip", sha256 = "df168eb9b82979ae49269b84251a04e5dc4710d821846ef361e7115d757c52a4", license = "CC0-1.0", files = ["ref/api.h", "ref/cipher.c", "ref/cipher.h", "ref/constants.h", "ref/encrypt.c", "ref/lilliput-ae-utils.h", "ref/lilliput-ae.h", "ref/lilliput-ii.c", "ref/parameters.h", "ref/tweakey.c", "ref/tweakey.h", "LICENSE"] }
+# License from the upstream files (tools/license_scan.py, 2026-12-17): was NOASSERTION; stated in 9 of 11 source files; the other 2 are small headers (<= 2048 bytes).
 
 # Variant wired: ref (aead). Other variants not wired: none.
 # KAT: first 3 vectors of LWC_AEAD_KAT_128_120.txt from the NIST package nist-lwc-r1-lilliputae (designers' own KAT; replayed through this glue in Docker/Linux at wiring time, seal+open or digest, all pass). Tier candidate.
-# NO license file in the collected upstream tree: upstream/LICENSE is a NextSSL placeholder naming the manifest license; owner must add the real text (rule 8). Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
+# Not compiled or tested at wiring time (owner order 2026-11-08). Upstream rng.c is not compiled; randombytes is supplied by shim.c.
 [kat]
 files = ["kat/kat.json"]
 

@@ -17268,7 +17268,7 @@ pub mod comp128_3 {
 }
 
 /// `compact-lwe-public-key-enc-r1` (pke, tier broken).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod compact_lwe_public_key_enc_r1 {
     /// Registry id.
     pub const ID: &str = "compact-lwe-public-key-enc-r1";
@@ -21121,7 +21121,7 @@ pub mod deoxys_ii {
 }
 
 /// `deoxyseq128128v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod deoxyseq128128v1 {
     /// Registry id.
     pub const ID: &str = "deoxyseq128128v1";
@@ -21179,7 +21179,7 @@ pub mod deoxyseq128128v1 {
 }
 
 /// `deoxyseq128128v13` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod deoxyseq128128v13 {
     /// Registry id.
     pub const ID: &str = "deoxyseq128128v13";
@@ -21237,7 +21237,7 @@ pub mod deoxyseq128128v13 {
 }
 
 /// `deoxyseq256128v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod deoxyseq256128v1 {
     /// Registry id.
     pub const ID: &str = "deoxyseq256128v1";
@@ -21295,7 +21295,7 @@ pub mod deoxyseq256128v1 {
 }
 
 /// `deoxyseq256128v13` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod deoxyseq256128v13 {
     /// Registry id.
     pub const ID: &str = "deoxyseq256128v13";
@@ -21353,7 +21353,7 @@ pub mod deoxyseq256128v13 {
 }
 
 /// `deoxysi128v141` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod deoxysi128v141 {
     /// Registry id.
     pub const ID: &str = "deoxysi128v141";
@@ -21411,7 +21411,7 @@ pub mod deoxysi128v141 {
 }
 
 /// `deoxysi256v141` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod deoxysi256v141 {
     /// Registry id.
     pub const ID: &str = "deoxysi256v141";
@@ -21469,7 +21469,7 @@ pub mod deoxysi256v141 {
 }
 
 /// `deoxysii128v141` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod deoxysii128v141 {
     /// Registry id.
     pub const ID: &str = "deoxysii128v141";
@@ -21527,7 +21527,7 @@ pub mod deoxysii128v141 {
 }
 
 /// `deoxysii256v141` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod deoxysii256v141 {
     /// Registry id.
     pub const ID: &str = "deoxysii256v141";
@@ -21585,7 +21585,7 @@ pub mod deoxysii256v141 {
 }
 
 /// `deoxysneq128128v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod deoxysneq128128v1 {
     /// Registry id.
     pub const ID: &str = "deoxysneq128128v1";
@@ -21643,7 +21643,7 @@ pub mod deoxysneq128128v1 {
 }
 
 /// `deoxysneq128128v13` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod deoxysneq128128v13 {
     /// Registry id.
     pub const ID: &str = "deoxysneq128128v13";
@@ -21701,7 +21701,7 @@ pub mod deoxysneq128128v13 {
 }
 
 /// `deoxysneq256128v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod deoxysneq256128v1 {
     /// Registry id.
     pub const ID: &str = "deoxysneq256128v1";
@@ -21759,7 +21759,7 @@ pub mod deoxysneq256128v1 {
 }
 
 /// `deoxysneq256128v13` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod deoxysneq256128v13 {
     /// Registry id.
     pub const ID: &str = "deoxysneq256128v13";
@@ -29114,7 +29114,7 @@ pub mod esch_384 {
 }
 
 /// `esch256v1` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod esch256v1 {
     /// Registry id.
     pub const ID: &str = "esch256v1";
@@ -29130,7 +29130,7 @@ pub mod esch256v1 {
 }
 
 /// `esch256v2` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod esch256v2 {
     /// Registry id.
     pub const ID: &str = "esch256v2";
@@ -29146,7 +29146,7 @@ pub mod esch256v2 {
 }
 
 /// `esch384v1` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod esch384v1 {
     /// Registry id.
     pub const ID: &str = "esch384v1";
@@ -29162,7 +29162,7 @@ pub mod esch384v1 {
 }
 
 /// `esch384v2` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod esch384v2 {
     /// Registry id.
     pub const ID: &str = "esch384v2";
@@ -33662,7 +33662,7 @@ pub mod fuleeca5 {
 }
 
 /// `gage1h256c224r008` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod gage1h256c224r008 {
     /// Registry id.
     pub const ID: &str = "gage1h256c224r008";
@@ -33678,7 +33678,7 @@ pub mod gage1h256c224r008 {
 }
 
 /// `gage1h256c224r016` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod gage1h256c224r016 {
     /// Registry id.
     pub const ID: &str = "gage1h256c224r016";
@@ -33694,7 +33694,7 @@ pub mod gage1h256c224r016 {
 }
 
 /// `gage1h256c224r032` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod gage1h256c224r032 {
     /// Registry id.
     pub const ID: &str = "gage1h256c224r032";
@@ -33710,7 +33710,7 @@ pub mod gage1h256c224r032 {
 }
 
 /// `gage1h256c224r064` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod gage1h256c224r064 {
     /// Registry id.
     pub const ID: &str = "gage1h256c224r064";
@@ -33726,7 +33726,7 @@ pub mod gage1h256c224r064 {
 }
 
 /// `gage1h256c256r016` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod gage1h256c256r016 {
     /// Registry id.
     pub const ID: &str = "gage1h256c256r016";
@@ -33742,7 +33742,7 @@ pub mod gage1h256c256r016 {
 }
 
 /// `gage1h256c256r032` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod gage1h256c256r032 {
     /// Registry id.
     pub const ID: &str = "gage1h256c256r032";
@@ -33758,7 +33758,7 @@ pub mod gage1h256c256r032 {
 }
 
 /// `gage1h256c256r064` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod gage1h256c256r064 {
     /// Registry id.
     pub const ID: &str = "gage1h256c256r064";
@@ -33774,7 +33774,7 @@ pub mod gage1h256c256r064 {
 }
 
 /// `gage1h256c256r128` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod gage1h256c256r128 {
     /// Registry id.
     pub const ID: &str = "gage1h256c256r128";
@@ -33790,7 +33790,7 @@ pub mod gage1h256c256r128 {
 }
 
 /// `gage1h256c512r032` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod gage1h256c512r032 {
     /// Registry id.
     pub const ID: &str = "gage1h256c512r032";
@@ -33806,7 +33806,7 @@ pub mod gage1h256c512r032 {
 }
 
 /// `gage1h256c512r064` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod gage1h256c512r064 {
     /// Registry id.
     pub const ID: &str = "gage1h256c512r064";
@@ -34712,7 +34712,7 @@ pub mod giophantus_iec868_pke_r1 {
 }
 
 /// `gls254` (kex, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod gls254 {
     /// Registry id.
     pub const ID: &str = "gls254";
@@ -41096,7 +41096,7 @@ pub mod ifeedaes128n96v1 {
 }
 
 /// `ingage1k128n096c224r008` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod ingage1k128n096c224r008 {
     /// Registry id.
     pub const ID: &str = "ingage1k128n096c224r008";
@@ -41154,7 +41154,7 @@ pub mod ingage1k128n096c224r008 {
 }
 
 /// `ingage1k128n096c224r016` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod ingage1k128n096c224r016 {
     /// Registry id.
     pub const ID: &str = "ingage1k128n096c224r016";
@@ -41212,7 +41212,7 @@ pub mod ingage1k128n096c224r016 {
 }
 
 /// `ingage1k128n096c224r032` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod ingage1k128n096c224r032 {
     /// Registry id.
     pub const ID: &str = "ingage1k128n096c224r032";
@@ -41270,7 +41270,7 @@ pub mod ingage1k128n096c224r032 {
 }
 
 /// `ingage1k128n128c256r064` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod ingage1k128n128c256r064 {
     /// Registry id.
     pub const ID: &str = "ingage1k128n128c256r064";
@@ -41328,7 +41328,7 @@ pub mod ingage1k128n128c256r064 {
 }
 
 /// `ingage1k256n096c448r064` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod ingage1k256n096c448r064 {
     /// Registry id.
     pub const ID: &str = "ingage1k256n096c448r064";
@@ -41386,7 +41386,7 @@ pub mod ingage1k256n096c448r064 {
 }
 
 /// `ingage1k256n128c448r064` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod ingage1k256n128c448r064 {
     /// Registry id.
     pub const ID: &str = "ingage1k256n128c448r064";
@@ -42946,7 +42946,7 @@ pub mod joltik {
 }
 
 /// `joltikeq12864v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikeq12864v1 {
     /// Registry id.
     pub const ID: &str = "joltikeq12864v1";
@@ -43004,7 +43004,7 @@ pub mod joltikeq12864v1 {
 }
 
 /// `joltikeq12864v13` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikeq12864v13 {
     /// Registry id.
     pub const ID: &str = "joltikeq12864v13";
@@ -43062,7 +43062,7 @@ pub mod joltikeq12864v13 {
 }
 
 /// `joltikeq6464v13` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikeq6464v13 {
     /// Registry id.
     pub const ID: &str = "joltikeq6464v13";
@@ -43120,7 +43120,7 @@ pub mod joltikeq6464v13 {
 }
 
 /// `joltikeq80112v13` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikeq80112v13 {
     /// Registry id.
     pub const ID: &str = "joltikeq80112v13";
@@ -43178,7 +43178,7 @@ pub mod joltikeq80112v13 {
 }
 
 /// `joltikeq8048v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikeq8048v1 {
     /// Registry id.
     pub const ID: &str = "joltikeq8048v1";
@@ -43236,7 +43236,7 @@ pub mod joltikeq8048v1 {
 }
 
 /// `joltikeq9696v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikeq9696v1 {
     /// Registry id.
     pub const ID: &str = "joltikeq9696v1";
@@ -43294,7 +43294,7 @@ pub mod joltikeq9696v1 {
 }
 
 /// `joltikeq9696v13` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikeq9696v13 {
     /// Registry id.
     pub const ID: &str = "joltikeq9696v13";
@@ -43352,7 +43352,7 @@ pub mod joltikeq9696v13 {
 }
 
 /// `joltikneq12864v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikneq12864v1 {
     /// Registry id.
     pub const ID: &str = "joltikneq12864v1";
@@ -43410,7 +43410,7 @@ pub mod joltikneq12864v1 {
 }
 
 /// `joltikneq12864v13` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikneq12864v13 {
     /// Registry id.
     pub const ID: &str = "joltikneq12864v13";
@@ -43468,7 +43468,7 @@ pub mod joltikneq12864v13 {
 }
 
 /// `joltikneq6464v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikneq6464v1 {
     /// Registry id.
     pub const ID: &str = "joltikneq6464v1";
@@ -43526,7 +43526,7 @@ pub mod joltikneq6464v1 {
 }
 
 /// `joltikneq6464v13` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikneq6464v13 {
     /// Registry id.
     pub const ID: &str = "joltikneq6464v13";
@@ -43584,7 +43584,7 @@ pub mod joltikneq6464v13 {
 }
 
 /// `joltikneq80112v13` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikneq80112v13 {
     /// Registry id.
     pub const ID: &str = "joltikneq80112v13";
@@ -43642,7 +43642,7 @@ pub mod joltikneq80112v13 {
 }
 
 /// `joltikneq8048v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikneq8048v1 {
     /// Registry id.
     pub const ID: &str = "joltikneq8048v1";
@@ -43700,7 +43700,7 @@ pub mod joltikneq8048v1 {
 }
 
 /// `joltikneq9696v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikneq9696v1 {
     /// Registry id.
     pub const ID: &str = "joltikneq9696v1";
@@ -43758,7 +43758,7 @@ pub mod joltikneq9696v1 {
 }
 
 /// `joltikneq9696v13` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod joltikneq9696v13 {
     /// Registry id.
     pub const ID: &str = "joltikneq9696v13";
@@ -45682,7 +45682,7 @@ pub mod kiasu {
 }
 
 /// `kiasueq128v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod kiasueq128v1 {
     /// Registry id.
     pub const ID: &str = "kiasueq128v1";
@@ -45798,7 +45798,7 @@ pub mod kiasuneq128 {
 }
 
 /// `kiasuneq128v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod kiasuneq128v1 {
     /// Registry id.
     pub const ID: &str = "kiasuneq128v1";
@@ -48390,7 +48390,7 @@ pub mod lac_light_r1 {
 }
 
 /// `lac128` (kem, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod lac128 {
     /// Registry id.
     pub const ID: &str = "lac128";
@@ -48432,7 +48432,7 @@ pub mod lac128 {
 }
 
 /// `lac192` (kem, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod lac192 {
     /// Registry id.
     pub const ID: &str = "lac192";
@@ -48474,7 +48474,7 @@ pub mod lac192 {
 }
 
 /// `lac256` (kem, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod lac256 {
     /// Registry id.
     pub const ID: &str = "lac256";
@@ -57675,7 +57675,7 @@ pub mod lunarkeyakv2 {
 }
 
 /// `luov47-42-182` (sign, tier broken).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod luov47_42_182 {
     /// Registry id.
     pub const ID: &str = "luov47-42-182";
@@ -57739,7 +57739,7 @@ pub mod luov4849242 {
 }
 
 /// `luov61-60-261` (sign, tier broken).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod luov61_60_261 {
     /// Registry id.
     pub const ID: &str = "luov61-60-261";
@@ -57803,7 +57803,7 @@ pub mod luov6468330 {
 }
 
 /// `luov7-110-374` (sign, tier broken).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod luov7_110_374 {
     /// Registry id.
     pub const ID: &str = "luov7-110-374";
@@ -57835,7 +57835,7 @@ pub mod luov7_110_374 {
 }
 
 /// `luov7-57-197` (sign, tier broken).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod luov7_57_197 {
     /// Registry id.
     pub const ID: &str = "luov7-57-197";
@@ -57867,7 +57867,7 @@ pub mod luov7_57_197 {
 }
 
 /// `luov7-83-283` (sign, tier broken).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod luov7_83_283 {
     /// Registry id.
     pub const ID: &str = "luov7-83-283";
@@ -57899,7 +57899,7 @@ pub mod luov7_83_283 {
 }
 
 /// `luov79-76-341` (sign, tier broken).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod luov79_76_341 {
     /// Registry id.
     pub const ID: &str = "luov79-76-341";
@@ -65939,7 +65939,7 @@ pub mod mqom3cat5gf2shorterot {
 }
 
 /// `mqqsig160` (sign, tier broken).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod mqqsig160 {
     /// Registry id.
     pub const ID: &str = "mqqsig160";
@@ -65971,7 +65971,7 @@ pub mod mqqsig160 {
 }
 
 /// `mqqsig192` (sign, tier broken).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod mqqsig192 {
     /// Registry id.
     pub const ID: &str = "mqqsig192";
@@ -66003,7 +66003,7 @@ pub mod mqqsig192 {
 }
 
 /// `mqqsig224` (sign, tier broken).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod mqqsig224 {
     /// Registry id.
     pub const ID: &str = "mqqsig224";
@@ -66035,7 +66035,7 @@ pub mod mqqsig224 {
 }
 
 /// `mqqsig256` (sign, tier broken).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod mqqsig256 {
     /// Registry id.
     pub const ID: &str = "mqqsig256";
@@ -73771,7 +73771,7 @@ pub mod parallelhash256 {
 }
 
 /// `pass769` (sign, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod pass769 {
     /// Registry id.
     pub const ID: &str = "pass769";
@@ -73803,7 +73803,7 @@ pub mod pass769 {
 }
 
 /// `pass863` (sign, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod pass863 {
     /// Registry id.
     pub const ID: &str = "pass863";
@@ -75470,7 +75470,7 @@ pub mod pi16cipher096v1 {
 }
 
 /// `pi16cipher096v2` (aeadnsec, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod pi16cipher096v2 {
     /// Registry id.
     pub const ID: &str = "pi16cipher096v2";
@@ -75490,7 +75490,7 @@ pub mod pi16cipher128v1 {
 }
 
 /// `pi16cipher128v2` (aeadnsec, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod pi16cipher128v2 {
     /// Registry id.
     pub const ID: &str = "pi16cipher128v2";
@@ -75510,7 +75510,7 @@ pub mod pi32cipher128v1 {
 }
 
 /// `pi32cipher128v2` (aeadnsec, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod pi32cipher128v2 {
     /// Registry id.
     pub const ID: &str = "pi32cipher128v2";
@@ -75530,7 +75530,7 @@ pub mod pi32cipher256v1 {
 }
 
 /// `pi32cipher256v2` (aeadnsec, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod pi32cipher256v2 {
     /// Registry id.
     pub const ID: &str = "pi32cipher256v2";
@@ -75550,7 +75550,7 @@ pub mod pi64cipher128v1 {
 }
 
 /// `pi64cipher128v2` (aeadnsec, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod pi64cipher128v2 {
     /// Registry id.
     pub const ID: &str = "pi64cipher128v2";
@@ -75570,7 +75570,7 @@ pub mod pi64cipher256v1 {
 }
 
 /// `pi64cipher256v2` (aeadnsec, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod pi64cipher256v2 {
     /// Registry id.
     pub const ID: &str = "pi64cipher256v2";
@@ -90874,7 +90874,7 @@ pub mod schwaemm_256_256 {
 }
 
 /// `schwaemm128128v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod schwaemm128128v1 {
     /// Registry id.
     pub const ID: &str = "schwaemm128128v1";
@@ -90932,7 +90932,7 @@ pub mod schwaemm128128v1 {
 }
 
 /// `schwaemm128128v2` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod schwaemm128128v2 {
     /// Registry id.
     pub const ID: &str = "schwaemm128128v2";
@@ -90990,7 +90990,7 @@ pub mod schwaemm128128v2 {
 }
 
 /// `schwaemm192192v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod schwaemm192192v1 {
     /// Registry id.
     pub const ID: &str = "schwaemm192192v1";
@@ -91048,7 +91048,7 @@ pub mod schwaemm192192v1 {
 }
 
 /// `schwaemm192192v2` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod schwaemm192192v2 {
     /// Registry id.
     pub const ID: &str = "schwaemm192192v2";
@@ -91106,7 +91106,7 @@ pub mod schwaemm192192v2 {
 }
 
 /// `schwaemm256128v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod schwaemm256128v1 {
     /// Registry id.
     pub const ID: &str = "schwaemm256128v1";
@@ -91164,7 +91164,7 @@ pub mod schwaemm256128v1 {
 }
 
 /// `schwaemm256128v2` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod schwaemm256128v2 {
     /// Registry id.
     pub const ID: &str = "schwaemm256128v2";
@@ -91222,7 +91222,7 @@ pub mod schwaemm256128v2 {
 }
 
 /// `schwaemm256256v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod schwaemm256256v1 {
     /// Registry id.
     pub const ID: &str = "schwaemm256256v1";
@@ -91280,7 +91280,7 @@ pub mod schwaemm256256v1 {
 }
 
 /// `schwaemm256256v2` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod schwaemm256256v2 {
     /// Registry id.
     pub const ID: &str = "schwaemm256256v2";
@@ -94411,7 +94411,7 @@ pub mod shell {
 }
 
 /// `shellaes128v1d4n64` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v1d4n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d4n64";
@@ -94469,7 +94469,7 @@ pub mod shellaes128v1d4n64 {
 }
 
 /// `shellaes128v1d4n80` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v1d4n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d4n80";
@@ -94527,7 +94527,7 @@ pub mod shellaes128v1d4n80 {
 }
 
 /// `shellaes128v1d5n64` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v1d5n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d5n64";
@@ -94585,7 +94585,7 @@ pub mod shellaes128v1d5n64 {
 }
 
 /// `shellaes128v1d5n80` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v1d5n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d5n80";
@@ -94643,7 +94643,7 @@ pub mod shellaes128v1d5n80 {
 }
 
 /// `shellaes128v1d6n64` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v1d6n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d6n64";
@@ -94701,7 +94701,7 @@ pub mod shellaes128v1d6n64 {
 }
 
 /// `shellaes128v1d6n80` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v1d6n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d6n80";
@@ -94759,7 +94759,7 @@ pub mod shellaes128v1d6n80 {
 }
 
 /// `shellaes128v1d7n64` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v1d7n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d7n64";
@@ -94817,7 +94817,7 @@ pub mod shellaes128v1d7n64 {
 }
 
 /// `shellaes128v1d7n80` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v1d7n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d7n80";
@@ -94875,7 +94875,7 @@ pub mod shellaes128v1d7n80 {
 }
 
 /// `shellaes128v1d8n64` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v1d8n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d8n64";
@@ -94933,7 +94933,7 @@ pub mod shellaes128v1d8n64 {
 }
 
 /// `shellaes128v1d8n80` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v1d8n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v1d8n80";
@@ -94991,7 +94991,7 @@ pub mod shellaes128v1d8n80 {
 }
 
 /// `shellaes128v2d4n64` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v2d4n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d4n64";
@@ -95049,7 +95049,7 @@ pub mod shellaes128v2d4n64 {
 }
 
 /// `shellaes128v2d4n80` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v2d4n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d4n80";
@@ -95107,7 +95107,7 @@ pub mod shellaes128v2d4n80 {
 }
 
 /// `shellaes128v2d5n64` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v2d5n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d5n64";
@@ -95165,7 +95165,7 @@ pub mod shellaes128v2d5n64 {
 }
 
 /// `shellaes128v2d5n80` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v2d5n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d5n80";
@@ -95223,7 +95223,7 @@ pub mod shellaes128v2d5n80 {
 }
 
 /// `shellaes128v2d6n64` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v2d6n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d6n64";
@@ -95281,7 +95281,7 @@ pub mod shellaes128v2d6n64 {
 }
 
 /// `shellaes128v2d6n80` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v2d6n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d6n80";
@@ -95339,7 +95339,7 @@ pub mod shellaes128v2d6n80 {
 }
 
 /// `shellaes128v2d7n64` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v2d7n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d7n64";
@@ -95397,7 +95397,7 @@ pub mod shellaes128v2d7n64 {
 }
 
 /// `shellaes128v2d7n80` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v2d7n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d7n80";
@@ -95455,7 +95455,7 @@ pub mod shellaes128v2d7n80 {
 }
 
 /// `shellaes128v2d8n64` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v2d8n64 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d8n64";
@@ -95513,7 +95513,7 @@ pub mod shellaes128v2d8n64 {
 }
 
 /// `shellaes128v2d8n80` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod shellaes128v2d8n80 {
     /// Registry id.
     pub const ID: &str = "shellaes128v2d8n80";
@@ -97942,7 +97942,7 @@ pub mod skinny_tk3_hash {
 }
 
 /// `skinnyaeadtk296128v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod skinnyaeadtk296128v1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk296128v1";
@@ -98000,7 +98000,7 @@ pub mod skinnyaeadtk296128v1 {
 }
 
 /// `skinnyaeadtk29664v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod skinnyaeadtk29664v1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk29664v1";
@@ -98116,7 +98116,7 @@ pub mod skinnyaeadtk3128128plusv1 {
 }
 
 /// `skinnyaeadtk3128128v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod skinnyaeadtk3128128v1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk3128128v1";
@@ -98174,7 +98174,7 @@ pub mod skinnyaeadtk3128128v1 {
 }
 
 /// `skinnyaeadtk312864v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod skinnyaeadtk312864v1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk312864v1";
@@ -98232,7 +98232,7 @@ pub mod skinnyaeadtk312864v1 {
 }
 
 /// `skinnyaeadtk396128v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod skinnyaeadtk396128v1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk396128v1";
@@ -98290,7 +98290,7 @@ pub mod skinnyaeadtk396128v1 {
 }
 
 /// `skinnyaeadtk39664v1` (aead, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod skinnyaeadtk39664v1 {
     /// Registry id.
     pub const ID: &str = "skinnyaeadtk39664v1";
@@ -98348,7 +98348,7 @@ pub mod skinnyaeadtk39664v1 {
 }
 
 /// `skinnyhashtk2` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod skinnyhashtk2 {
     /// Registry id.
     pub const ID: &str = "skinnyhashtk2";
@@ -98364,7 +98364,7 @@ pub mod skinnyhashtk2 {
 }
 
 /// `skinnyhashtk3` (hash, tier research).
-#[cfg(feature = "full")]
+#[cfg(feature = "copyleft")]
 pub mod skinnyhashtk3 {
     /// Registry id.
     pub const ID: &str = "skinnyhashtk3";
@@ -100518,7 +100518,7 @@ pub mod snow_2_0 {
 }
 
 /// `snow-3g` (streamcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(feature = "full")]
 pub mod snow_3g {
     /// Registry id.
     pub const ID: &str = "snow-3g";
@@ -111455,7 +111455,7 @@ pub mod trivia128v2 {
 }
 
 /// `trivium` (streamcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(feature = "full")]
 pub mod trivium {
     /// Registry id.
     pub const ID: &str = "trivium";
@@ -118396,7 +118396,7 @@ mod generated_module_list {
             ("comp128-2", crate::comp128_2::INFO.id),
             #[cfg(feature = "copyleft")]
             ("comp128-3", crate::comp128_3::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             (
                 "compact-lwe-public-key-enc-r1",
                 crate::compact_lwe_public_key_enc_r1::INFO.id,
@@ -118835,29 +118835,29 @@ mod generated_module_list {
             ("dect-dsc", crate::dect_dsc::INFO.id),
             #[cfg(feature = "copyleft")]
             ("deoxys-ii", crate::deoxys_ii::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("deoxyseq128128v1", crate::deoxyseq128128v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("deoxyseq128128v13", crate::deoxyseq128128v13::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("deoxyseq256128v1", crate::deoxyseq256128v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("deoxyseq256128v13", crate::deoxyseq256128v13::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("deoxysi128v141", crate::deoxysi128v141::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("deoxysi256v141", crate::deoxysi256v141::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("deoxysii128v141", crate::deoxysii128v141::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("deoxysii256v141", crate::deoxysii256v141::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("deoxysneq128128v1", crate::deoxysneq128128v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("deoxysneq128128v13", crate::deoxysneq128128v13::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("deoxysneq256128v1", crate::deoxysneq256128v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("deoxysneq256128v13", crate::deoxysneq256128v13::INFO.id),
             #[cfg(feature = "full")]
             ("des", crate::des::INFO.id),
@@ -119424,13 +119424,13 @@ mod generated_module_list {
             ("enrupt-512-sha3r1", crate::enrupt_512_sha3r1::INFO.id),
             #[cfg(feature = "full")]
             ("esch-384", crate::esch_384::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("esch256v1", crate::esch256v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("esch256v2", crate::esch256v2::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("esch384v1", crate::esch384v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("esch384v2", crate::esch384v2::INFO.id),
             #[cfg(feature = "full")]
             ("esign-1536-sha256", crate::esign_1536_sha256::INFO.id),
@@ -119701,25 +119701,25 @@ mod generated_module_list {
             ("fuleeca3", crate::fuleeca3::INFO.id),
             #[cfg(feature = "full")]
             ("fuleeca5", crate::fuleeca5::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("gage1h256c224r008", crate::gage1h256c224r008::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("gage1h256c224r016", crate::gage1h256c224r016::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("gage1h256c224r032", crate::gage1h256c224r032::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("gage1h256c224r064", crate::gage1h256c224r064::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("gage1h256c256r016", crate::gage1h256c256r016::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("gage1h256c256r032", crate::gage1h256c256r032::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("gage1h256c256r064", crate::gage1h256c256r064::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("gage1h256c256r128", crate::gage1h256c256r128::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("gage1h256c512r032", crate::gage1h256c512r032::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("gage1h256c512r064", crate::gage1h256c512r064::INFO.id),
             #[cfg(feature = "full")]
             ("gambit-phc", crate::gambit_phc::INFO.id),
@@ -119778,7 +119778,7 @@ mod generated_module_list {
                 "giophantus-iec868-pke-r1",
                 crate::giophantus_iec868_pke_r1::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("gls254", crate::gls254::INFO.id),
             #[cfg(feature = "full")]
             ("gost-r-34-11-94", crate::gost_r_34_11_94::INFO.id),
@@ -120256,32 +120256,32 @@ mod generated_module_list {
             ("ifeedaes128n104v1", crate::ifeedaes128n104v1::INFO.id),
             #[cfg(feature = "full")]
             ("ifeedaes128n96v1", crate::ifeedaes128n96v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             (
                 "ingage1k128n096c224r008",
                 crate::ingage1k128n096c224r008::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             (
                 "ingage1k128n096c224r016",
                 crate::ingage1k128n096c224r016::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             (
                 "ingage1k128n096c224r032",
                 crate::ingage1k128n096c224r032::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             (
                 "ingage1k128n128c256r064",
                 crate::ingage1k128n128c256r064::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             (
                 "ingage1k256n096c448r064",
                 crate::ingage1k256n096c448r064::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             (
                 "ingage1k256n128c448r064",
                 crate::ingage1k256n128c448r064::INFO.id,
@@ -120364,35 +120364,35 @@ mod generated_module_list {
             ("jh512", crate::jh512::INFO.id),
             #[cfg(feature = "copyleft")]
             ("joltik", crate::joltik::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikeq12864v1", crate::joltikeq12864v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikeq12864v13", crate::joltikeq12864v13::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikeq6464v13", crate::joltikeq6464v13::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikeq80112v13", crate::joltikeq80112v13::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikeq8048v1", crate::joltikeq8048v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikeq9696v1", crate::joltikeq9696v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikeq9696v13", crate::joltikeq9696v13::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikneq12864v1", crate::joltikneq12864v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikneq12864v13", crate::joltikneq12864v13::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikneq6464v1", crate::joltikneq6464v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikneq6464v13", crate::joltikneq6464v13::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikneq80112v13", crate::joltikneq80112v13::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikneq8048v1", crate::joltikneq8048v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikneq9696v1", crate::joltikneq9696v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("joltikneq9696v13", crate::joltikneq9696v13::INFO.id),
             #[cfg(feature = "full")]
             ("julius", crate::julius::INFO.id),
@@ -120526,11 +120526,11 @@ mod generated_module_list {
             ("khichidi1-512-sha3r1", crate::khichidi1_512_sha3r1::INFO.id),
             #[cfg(feature = "copyleft")]
             ("kiasu", crate::kiasu::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("kiasueq128v1", crate::kiasueq128v1::INFO.id),
             #[cfg(feature = "copyleft")]
             ("kiasuneq128", crate::kiasuneq128::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("kiasuneq128v1", crate::kiasuneq128v1::INFO.id),
             #[cfg(feature = "full")]
             (
@@ -120679,11 +120679,11 @@ mod generated_module_list {
             ("lac-lac", crate::lac_lac::INFO.id),
             #[cfg(feature = "full")]
             ("lac-light-r1", crate::lac_light_r1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("lac128", crate::lac128::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("lac192", crate::lac192::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("lac256", crate::lac256::INFO.id),
             #[cfg(feature = "full")]
             ("lacv1", crate::lacv1::INFO.id),
@@ -121601,21 +121601,21 @@ mod generated_module_list {
             ("luhn", crate::luhn::INFO.id),
             #[cfg(feature = "full")]
             ("lunarkeyakv2", crate::lunarkeyakv2::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("luov47-42-182", crate::luov47_42_182::INFO.id),
             #[cfg(feature = "full")]
             ("luov4849242", crate::luov4849242::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("luov61-60-261", crate::luov61_60_261::INFO.id),
             #[cfg(feature = "full")]
             ("luov6468330", crate::luov6468330::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("luov7-110-374", crate::luov7_110_374::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("luov7-57-197", crate::luov7_57_197::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("luov7-83-283", crate::luov7_83_283::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("luov79-76-341", crate::luov79_76_341::INFO.id),
             #[cfg(feature = "full")]
             ("luov8086399", crate::luov8086399::INFO.id),
@@ -122277,13 +122277,13 @@ mod generated_module_list {
                 "mqom3cat5gf2shorterot",
                 crate::mqom3cat5gf2shorterot::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("mqqsig160", crate::mqqsig160::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("mqqsig192", crate::mqqsig192::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("mqqsig224", crate::mqqsig224::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("mqqsig256", crate::mqqsig256::INFO.id),
             #[cfg(feature = "full")]
             ("mqsignlr25611272", crate::mqsignlr25611272::INFO.id),
@@ -122723,9 +122723,9 @@ mod generated_module_list {
             ("parallelhash128", crate::parallelhash128::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("parallelhash256", crate::parallelhash256::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("pass769", crate::pass769::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("pass863", crate::pass863::INFO.id),
             #[cfg(feature = "full")]
             ("pbkdf1-sha1", crate::pbkdf1_sha1::INFO.id),
@@ -122840,27 +122840,27 @@ mod generated_module_list {
             ("phpass", crate::phpass::INFO.id),
             #[cfg(feature = "full")]
             ("pi16cipher096v1", crate::pi16cipher096v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("pi16cipher096v2", crate::pi16cipher096v2::INFO.id),
             #[cfg(feature = "full")]
             ("pi16cipher128v1", crate::pi16cipher128v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("pi16cipher128v2", crate::pi16cipher128v2::INFO.id),
             #[cfg(feature = "full")]
             ("pi32cipher128v1", crate::pi32cipher128v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("pi32cipher128v2", crate::pi32cipher128v2::INFO.id),
             #[cfg(feature = "full")]
             ("pi32cipher256v1", crate::pi32cipher256v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("pi32cipher256v2", crate::pi32cipher256v2::INFO.id),
             #[cfg(feature = "full")]
             ("pi64cipher128v1", crate::pi64cipher128v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("pi64cipher128v2", crate::pi64cipher128v2::INFO.id),
             #[cfg(feature = "full")]
             ("pi64cipher256v1", crate::pi64cipher256v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("pi64cipher256v2", crate::pi64cipher256v2::INFO.id),
             #[cfg(feature = "full")]
             (
@@ -123867,21 +123867,21 @@ mod generated_module_list {
             ("schwaemm-192-192", crate::schwaemm_192_192::INFO.id),
             #[cfg(feature = "full")]
             ("schwaemm-256-256", crate::schwaemm_256_256::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("schwaemm128128v1", crate::schwaemm128128v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("schwaemm128128v2", crate::schwaemm128128v2::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("schwaemm192192v1", crate::schwaemm192192v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("schwaemm192192v2", crate::schwaemm192192v2::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("schwaemm256128v1", crate::schwaemm256128v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("schwaemm256128v2", crate::schwaemm256128v2::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("schwaemm256256v1", crate::schwaemm256256v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("schwaemm256256v2", crate::schwaemm256256v2::INFO.id),
             #[cfg(feature = "full")]
             ("sclaus1024", crate::sclaus1024::INFO.id),
@@ -124154,45 +124154,45 @@ mod generated_module_list {
             ("shavite3512", crate::shavite3512::INFO.id),
             #[cfg(feature = "copyleft")]
             ("shell", crate::shell::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v1d4n64", crate::shellaes128v1d4n64::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v1d4n80", crate::shellaes128v1d4n80::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v1d5n64", crate::shellaes128v1d5n64::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v1d5n80", crate::shellaes128v1d5n80::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v1d6n64", crate::shellaes128v1d6n64::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v1d6n80", crate::shellaes128v1d6n80::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v1d7n64", crate::shellaes128v1d7n64::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v1d7n80", crate::shellaes128v1d7n80::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v1d8n64", crate::shellaes128v1d8n64::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v1d8n80", crate::shellaes128v1d8n80::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v2d4n64", crate::shellaes128v2d4n64::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v2d4n80", crate::shellaes128v2d4n80::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v2d5n64", crate::shellaes128v2d5n64::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v2d5n80", crate::shellaes128v2d5n80::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v2d6n64", crate::shellaes128v2d6n64::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v2d6n80", crate::shellaes128v2d6n80::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v2d7n64", crate::shellaes128v2d7n64::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v2d7n80", crate::shellaes128v2d7n80::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v2d8n64", crate::shellaes128v2d8n64::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("shellaes128v2d8n80", crate::shellaes128v2d8n80::INFO.id),
             #[cfg(feature = "full")]
             ("shipovnik", crate::shipovnik::INFO.id),
@@ -124344,29 +124344,29 @@ mod generated_module_list {
             ("skinny-tk2-hash", crate::skinny_tk2_hash::INFO.id),
             #[cfg(feature = "full")]
             ("skinny-tk3-hash", crate::skinny_tk3_hash::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("skinnyaeadtk296128v1", crate::skinnyaeadtk296128v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("skinnyaeadtk29664v1", crate::skinnyaeadtk29664v1::INFO.id),
             #[cfg(feature = "full")]
             (
                 "skinnyaeadtk3128128plusv1",
                 crate::skinnyaeadtk3128128plusv1::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             (
                 "skinnyaeadtk3128128v1",
                 crate::skinnyaeadtk3128128v1::INFO.id,
             ),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("skinnyaeadtk312864v1", crate::skinnyaeadtk312864v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("skinnyaeadtk396128v1", crate::skinnyaeadtk396128v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("skinnyaeadtk39664v1", crate::skinnyaeadtk39664v1::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("skinnyhashtk2", crate::skinnyhashtk2::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(feature = "copyleft")]
             ("skinnyhashtk3", crate::skinnyhashtk3::INFO.id),
             #[cfg(feature = "full")]
             ("skipjack", crate::skipjack::INFO.id),
@@ -124522,7 +124522,7 @@ mod generated_module_list {
             ("snova-v-s-aes", crate::snova_v_s_aes::INFO.id),
             #[cfg(feature = "full")]
             ("snow-2-0", crate::snow_2_0::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(feature = "full")]
             ("snow-3g", crate::snow_3g::INFO.id),
             #[cfg(feature = "full")]
             ("snow-v", crate::snow_v::INFO.id),
@@ -125504,7 +125504,7 @@ mod generated_module_list {
             ("trivia128v1", crate::trivia128v1::INFO.id),
             #[cfg(feature = "full")]
             ("trivia128v2", crate::trivia128v2::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(feature = "full")]
             ("trivium", crate::trivium::INFO.id),
             #[cfg(feature = "full")]
             ("tsc-3", crate::tsc_3::INFO.id),

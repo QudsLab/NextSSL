@@ -105,7 +105,7 @@ operation, message size, key setup and timing, one thread) on one machine: AMD R
 [![the benchmark](https://img.shields.io/badge/run%20it-tools%2Fbench-6e7681)](tools/bench)
 
 **The NextSSL package is small, its library is not.** On first use it downloads the [release file](#release-files) of
-your platform (all 3381 algorithms that are not GPL/LGPL), checks its SHA-256, keeps the library in a cache and calls it from there.
+your platform (all 3273 algorithms that are not GPL/LGPL), checks its SHA-256, keeps the library in a cache and calls it from there.
 JavaScript is different: it loads one small WebAssembly module per algorithm, which you serve with your app.
 
 ### apt
@@ -197,7 +197,7 @@ Guides, with complete examples:
 
 <sub>🟢 KAT verified: published test vectors replayed, all checks pass · 🔷 self-tested: no published vectors replayed; round trip, tamper and size checks pass · 🟠 upstream limited: the published code itself is incomplete (kept as published) · ⚪ pending: in the library, the full check was not run yet (it needs hours or more memory than a CI machine has). ⚠ = tier broken (kept for completeness and interoperability, not for new security use).</sub>
 
-Tiers: `safe` 59 · `standard` 400 · `legacy` 144 · `broken` 262 · `research` 2287 · `candidate` 300. Only `safe` and `standard` are on the default API; `candidate` means that the source was found and the checks above pass where shown, but nobody independent has reviewed it. 71 algorithms are GPL/LGPL and only in the `copyleft` archives.
+Tiers: `safe` 59 · `standard` 400 · `legacy` 144 · `broken` 262 · `research` 2287 · `candidate` 300. Only `safe` and `standard` are on the default API; `candidate` means that the source was found and the checks above pass where shown, but nobody independent has reviewed it. 179 algorithms are GPL/LGPL and only in the `copyleft` archives.
 
 One badge per family: the message counts its variants by evidence, the colour is the least proven one. Click a badge for source, documentation and reference links.
 

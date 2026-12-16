@@ -8,7 +8,8 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/api.h", "ref/crypto_aead.h", "ref/encrypt.c", "ref/sbob_pi64.c", "ref/sbob_tab64.c", "ref/stribob.c", "ref/stribob.h", "LICENSE"] }
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "CC0-1.0", files = ["ref/api.h", "ref/crypto_aead.h", "ref/encrypt.c", "ref/sbob_pi64.c", "ref/sbob_tab64.c", "ref/stribob.c", "ref/stribob.h", "LICENSE"] }
+# License from the upstream files (tools/license_scan.py, 2026-12-17): was NOASSERTION; license text in the tree; no source file states another.
 
 # Variant wired: ref (aead). Other variants not wired: none.
 # no vectors replayed (untested, tier candidate). No .rsp/.kat file found for this row.

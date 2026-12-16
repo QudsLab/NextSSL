@@ -196,7 +196,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [ansi-x917-rng-3des](ansi-x917-rng-3des/) | BSL-1.0 | legacy | `algos/drbg/x917/ansi-x917-rng-3des` | LICENSE, ORIGIN.md |
 | [ansi-x919-mac](ansi-x919-mac/) | BSD-2-Clause | legacy | `algos/mac/x919/ansi-x919-mac` | LICENSE, ORIGIN.md |
 | [antcrypt-phc](antcrypt-phc/) | NOASSERTION | research | `algos/pwhash/antcrypt/antcrypt-phc` | LICENSE, ORIGIN.md |
-| [anubis](anubis/) | NOASSERTION | research | `algos/block/anubis/anubis` | LICENSE, ORIGIN.md |
+| [anubis](anubis/) | LicenseRef-Public-Domain AND Unlicense | research | `algos/block/anubis/anubis` | LICENSE, ORIGIN.md |
 | [apr1-md5](apr1-md5/) | Apache-2.0 | legacy | `algos/pwhash/apr1/apr1-md5` | LICENSE, ORIGIN.md |
 | [argon2d](argon2d/) | MIT OR Apache-2.0 | standard | `algos/pwhash/argon2/argon2d` | SOURCE.md |
 | [argon2d-v10](argon2d-v10/) | MIT OR Apache-2.0 | legacy | `algos/pwhash/argon2/argon2d-v10` | SOURCE.md |
@@ -270,14 +270,14 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [base85](base85/) | MPL-2.0-no-copyleft-exception | standard | `algos/encoding/base/base85` | SOURCE.md |
 | [base91](base91/) | MIT OR Apache-2.0 | standard | `algos/encoding/base/base91` | SOURCE.md |
 | [bash224](bash224/) | BSD-2-Clause | candidate | `algos/hash/bash224/bash224` | LICENSE, ORIGIN.md |
-| [bash256](bash256/) | NOASSERTION | standard | `algos/hash/bash256/bash256` | LICENSE, ORIGIN.md |
-| [bash384](bash384/) | NOASSERTION | standard | `algos/hash/bash384/bash384` | LICENSE, ORIGIN.md |
-| [bash512](bash512/) | NOASSERTION | standard | `algos/hash/bash512/bash512` | LICENSE, ORIGIN.md |
+| [bash256](bash256/) | Apache-2.0 | standard | `algos/hash/bash256/bash256` | AUTHORS.md, LICENSE.txt, ORIGIN.md |
+| [bash384](bash384/) | Apache-2.0 | standard | `algos/hash/bash384/bash384` | AUTHORS.md, LICENSE.txt, ORIGIN.md |
+| [bash512](bash512/) | Apache-2.0 | standard | `algos/hash/bash512/bash512` | AUTHORS.md, LICENSE.txt, ORIGIN.md |
 | [battcrypt-phc](battcrypt-phc/) | MIT | research | `algos/pwhash/battcrypt/battcrypt-phc` | LICENSE, ORIGIN.md |
 | [bblake256](bblake256/) | NOASSERTION | research | `algos/hash/bblake256/bblake256` | LICENSE, ORIGIN.md |
 | [bblake512](bblake512/) | NOASSERTION | research | `algos/hash/bblake512/bblake512` | LICENSE, ORIGIN.md |
 | [bcrypt](bcrypt/) | MIT | legacy | `algos/pwhash/bcrypt/bcrypt` | SOURCE.md |
-| [bcrypt-2x](bcrypt-2x/) | NOASSERTION | broken | `algos/pwhash/bcrypt/bcrypt-2x` | LICENSE, ORIGIN.md |
+| [bcrypt-2x](bcrypt-2x/) | LicenseRef-Public-Domain | broken | `algos/pwhash/bcrypt/bcrypt-2x` | LICENSE, ORIGIN.md |
 | [bcrypt-pbkdf](bcrypt-pbkdf/) | BSD-2-Clause | research | `algos/pwhash/bcrypt-pbkdf/bcrypt-pbkdf` | LICENSE, ORIGIN.md |
 | [beamsplitter](beamsplitter/) | NOASSERTION | research | `algos/hash/beamsplitter/beamsplitter` | LICENSE, ORIGIN.md |
 | [bebb4185](bebb4185/) | NOASSERTION | research | `algos/hash/bebb4185/bebb4185` | LICENSE, ORIGIN.md |
@@ -454,7 +454,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [comp128-1](comp128-1/) | GPL-2.0-or-later | broken | `algos/kdf/comp128/comp128-1` | LICENSE, ORIGIN.md |
 | [comp128-2](comp128-2/) | GPL-2.0-or-later | broken | `algos/kdf/comp128/comp128-2` | LICENSE, ORIGIN.md |
 | [comp128-3](comp128-3/) | GPL-2.0-or-later | broken | `algos/kdf/comp128/comp128-3` | LICENSE, ORIGIN.md |
-| [compact-lwe-public-key-enc-r1](compact-lwe-public-key-enc-r1/) | NOASSERTION | broken | `algos/pke/compactlwe-r1/compact-lwe-public-key-enc-r1` | LICENSE, ORIGIN.md |
+| [compact-lwe-public-key-enc-r1](compact-lwe-public-key-enc-r1/) | NOASSERTION AND LGPL-3.0-or-later | broken | `algos/pke/compactlwe-r1/compact-lwe-public-key-enc-r1` | LICENSE, ORIGIN.md |
 | [composite-sig-mldsa44-ecdsa-p256-sha256](composite-sig-mldsa44-ecdsa-p256-sha256/) | Apache-2.0 OR MIT | research | `algos/sign/composite/composite-sig-mldsa44-ecdsa-p256-sha256` | SOURCE.md |
 | [composite-sig-mldsa44-ed25519-sha512](composite-sig-mldsa44-ed25519-sha512/) | Apache-2.0 OR MIT | research | `algos/sign/composite/composite-sig-mldsa44-ed25519-sha512` | SOURCE.md |
 | [composite-sig-mldsa65-ecdsa-p256-sha512](composite-sig-mldsa65-ecdsa-p256-sha512/) | Apache-2.0 OR MIT | research | `algos/sign/composite/composite-sig-mldsa65-ecdsa-p256-sha512` | SOURCE.md |
@@ -617,19 +617,19 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [cubehash-256-sha3r2](cubehash-256-sha3r2/) | NOASSERTION | research | `algos/hash/cubehash-sha3r2/cubehash-256-sha3r2` | LICENSE, ORIGIN.md |
 | [cubehash-384-sha3r2](cubehash-384-sha3r2/) | NOASSERTION | research | `algos/hash/cubehash-sha3r2/cubehash-384-sha3r2` | LICENSE, ORIGIN.md |
 | [cubehash-512-sha3r2](cubehash-512-sha3r2/) | NOASSERTION | research | `algos/hash/cubehash-sha3r2/cubehash-512-sha3r2` | LICENSE, ORIGIN.md |
-| [cubehash161](cubehash161/) | NOASSERTION | research | `algos/hash/cubehash161/cubehash161` | LICENSE, ORIGIN.md |
-| [cubehash1616](cubehash1616/) | NOASSERTION | research | `algos/hash/cubehash1616/cubehash1616` | LICENSE, ORIGIN.md |
-| [cubehash162](cubehash162/) | NOASSERTION | research | `algos/hash/cubehash162/cubehash162` | LICENSE, ORIGIN.md |
+| [cubehash161](cubehash161/) | LicenseRef-Public-Domain | research | `algos/hash/cubehash161/cubehash161` | LICENSE, ORIGIN.md |
+| [cubehash1616](cubehash1616/) | LicenseRef-Public-Domain | research | `algos/hash/cubehash1616/cubehash1616` | LICENSE, ORIGIN.md |
+| [cubehash162](cubehash162/) | LicenseRef-Public-Domain | research | `algos/hash/cubehash162/cubehash162` | LICENSE, ORIGIN.md |
 | [cubehash1632](cubehash1632/) | NOASSERTION | research | `algos/hash/cubehash1632/cubehash1632` | LICENSE, ORIGIN.md |
-| [cubehash164](cubehash164/) | NOASSERTION | research | `algos/hash/cubehash164/cubehash164` | LICENSE, ORIGIN.md |
-| [cubehash168](cubehash168/) | NOASSERTION | research | `algos/hash/cubehash168/cubehash168` | LICENSE, ORIGIN.md |
+| [cubehash164](cubehash164/) | LicenseRef-Public-Domain | research | `algos/hash/cubehash164/cubehash164` | LICENSE, ORIGIN.md |
+| [cubehash168](cubehash168/) | LicenseRef-Public-Domain | research | `algos/hash/cubehash168/cubehash168` | LICENSE, ORIGIN.md |
 | [cubehash512](cubehash512/) | NOASSERTION | research | `algos/hash/cubehash512/cubehash512` | LICENSE, ORIGIN.md |
-| [cubehash81](cubehash81/) | NOASSERTION | research | `algos/hash/cubehash81/cubehash81` | LICENSE, ORIGIN.md |
-| [cubehash816](cubehash816/) | NOASSERTION | research | `algos/hash/cubehash816/cubehash816` | LICENSE, ORIGIN.md |
-| [cubehash82](cubehash82/) | NOASSERTION | research | `algos/hash/cubehash82/cubehash82` | LICENSE, ORIGIN.md |
-| [cubehash832](cubehash832/) | NOASSERTION | research | `algos/hash/cubehash832/cubehash832` | LICENSE, ORIGIN.md |
-| [cubehash84](cubehash84/) | NOASSERTION | research | `algos/hash/cubehash84/cubehash84` | LICENSE, ORIGIN.md |
-| [cubehash88](cubehash88/) | NOASSERTION | research | `algos/hash/cubehash88/cubehash88` | LICENSE, ORIGIN.md |
+| [cubehash81](cubehash81/) | LicenseRef-Public-Domain | research | `algos/hash/cubehash81/cubehash81` | LICENSE, ORIGIN.md |
+| [cubehash816](cubehash816/) | LicenseRef-Public-Domain | research | `algos/hash/cubehash816/cubehash816` | LICENSE, ORIGIN.md |
+| [cubehash82](cubehash82/) | LicenseRef-Public-Domain | research | `algos/hash/cubehash82/cubehash82` | LICENSE, ORIGIN.md |
+| [cubehash832](cubehash832/) | LicenseRef-Public-Domain | research | `algos/hash/cubehash832/cubehash832` | LICENSE, ORIGIN.md |
+| [cubehash84](cubehash84/) | LicenseRef-Public-Domain | research | `algos/hash/cubehash84/cubehash84` | LICENSE, ORIGIN.md |
+| [cubehash88](cubehash88/) | LicenseRef-Public-Domain | research | `algos/hash/cubehash88/cubehash88` | LICENSE, ORIGIN.md |
 | [cwc-aes](cwc-aes/) | LicenseRef-Gladman | research | `algos/aead/cwc/cwc-aes` | LICENSE, ORIGIN.md |
 | [dags3](dags3/) | NOASSERTION | broken | `algos/kem/dags/dags3` | LICENSE, ORIGIN.md |
 | [dags5](dags5/) | NOASSERTION | broken | `algos/kem/dags/dags5` | LICENSE, ORIGIN.md |
@@ -645,18 +645,18 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [dect-dsaa](dect-dsaa/) | GPL-2.0-only | broken | `algos/kdf/dect/dect-dsaa` | LICENSE, ORIGIN.md |
 | [dect-dsc](dect-dsc/) | GPL-2.0-only | broken | `algos/stream/dect/dect-dsc` | LICENSE, ORIGIN.md |
 | [deoxys-ii](deoxys-ii/) | LicenseRef-GPL-unspecified | research | `algos/aead/deoxys/deoxys-ii` | LICENSE, ORIGIN.md |
-| [deoxyseq128128v1](deoxyseq128128v1/) | NOASSERTION | research | `algos/aead/deoxyseq128128v1/deoxyseq128128v1` | LICENSE, ORIGIN.md |
-| [deoxyseq128128v13](deoxyseq128128v13/) | NOASSERTION | research | `algos/aead/deoxyseq128128/deoxyseq128128v13` | LICENSE, ORIGIN.md |
-| [deoxyseq256128v1](deoxyseq256128v1/) | NOASSERTION | research | `algos/aead/deoxyseq256128v1/deoxyseq256128v1` | LICENSE, ORIGIN.md |
-| [deoxyseq256128v13](deoxyseq256128v13/) | NOASSERTION | research | `algos/aead/deoxyseq256128/deoxyseq256128v13` | LICENSE, ORIGIN.md |
-| [deoxysi128v141](deoxysi128v141/) | NOASSERTION | research | `algos/aead/deoxysi128/deoxysi128v141` | LICENSE, ORIGIN.md |
-| [deoxysi256v141](deoxysi256v141/) | NOASSERTION | research | `algos/aead/deoxysi256/deoxysi256v141` | LICENSE, ORIGIN.md |
-| [deoxysii128v141](deoxysii128v141/) | NOASSERTION | research | `algos/aead/deoxysii128/deoxysii128v141` | LICENSE, ORIGIN.md |
-| [deoxysii256v141](deoxysii256v141/) | NOASSERTION | research | `algos/aead/deoxysii256v141/deoxysii256v141` | LICENSE, ORIGIN.md |
-| [deoxysneq128128v1](deoxysneq128128v1/) | NOASSERTION | research | `algos/aead/deoxysneq128128v1/deoxysneq128128v1` | LICENSE, ORIGIN.md |
-| [deoxysneq128128v13](deoxysneq128128v13/) | NOASSERTION | research | `algos/aead/deoxysneq128128/deoxysneq128128v13` | LICENSE, ORIGIN.md |
-| [deoxysneq256128v1](deoxysneq256128v1/) | NOASSERTION | research | `algos/aead/deoxysneq256128v1/deoxysneq256128v1` | LICENSE, ORIGIN.md |
-| [deoxysneq256128v13](deoxysneq256128v13/) | NOASSERTION | research | `algos/aead/deoxysneq256128/deoxysneq256128v13` | LICENSE, ORIGIN.md |
+| [deoxyseq128128v1](deoxyseq128128v1/) | CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/deoxyseq128128v1/deoxyseq128128v1` | LICENSE, ORIGIN.md |
+| [deoxyseq128128v13](deoxyseq128128v13/) | GPL-2.0-or-later | research | `algos/aead/deoxyseq128128/deoxyseq128128v13` | LICENSE, ORIGIN.md |
+| [deoxyseq256128v1](deoxyseq256128v1/) | CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/deoxyseq256128v1/deoxyseq256128v1` | LICENSE, ORIGIN.md |
+| [deoxyseq256128v13](deoxyseq256128v13/) | GPL-2.0-or-later | research | `algos/aead/deoxyseq256128/deoxyseq256128v13` | LICENSE, ORIGIN.md |
+| [deoxysi128v141](deoxysi128v141/) | GPL-2.0-or-later | research | `algos/aead/deoxysi128/deoxysi128v141` | LICENSE, ORIGIN.md |
+| [deoxysi256v141](deoxysi256v141/) | GPL-2.0-or-later | research | `algos/aead/deoxysi256/deoxysi256v141` | LICENSE, ORIGIN.md |
+| [deoxysii128v141](deoxysii128v141/) | GPL-2.0-or-later | research | `algos/aead/deoxysii128/deoxysii128v141` | LICENSE, ORIGIN.md |
+| [deoxysii256v141](deoxysii256v141/) | CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/deoxysii256v141/deoxysii256v141` | LICENSE, ORIGIN.md |
+| [deoxysneq128128v1](deoxysneq128128v1/) | CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/deoxysneq128128v1/deoxysneq128128v1` | LICENSE, ORIGIN.md |
+| [deoxysneq128128v13](deoxysneq128128v13/) | GPL-2.0-or-later | research | `algos/aead/deoxysneq128128/deoxysneq128128v13` | LICENSE, ORIGIN.md |
+| [deoxysneq256128v1](deoxysneq256128v1/) | CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/deoxysneq256128v1/deoxysneq256128v1` | LICENSE, ORIGIN.md |
+| [deoxysneq256128v13](deoxysneq256128v13/) | GPL-2.0-or-later | research | `algos/aead/deoxysneq256128/deoxysneq256128v13` | LICENSE, ORIGIN.md |
 | [des](des/) | MIT OR Apache-2.0 | broken | `algos/block/des/des` | SOURCE.md |
 | [des-mac](des-mac/) | MIT OR Apache-2.0 | broken | `algos/mac/cbc-mac/des-mac` | SOURCE.md |
 | [descrypt](descrypt/) | MIT | broken | `algos/pwhash/crypt/descrypt` | SOURCE.md |
@@ -729,7 +729,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [drygascon256k32](drygascon256k32/) | NOASSERTION | research | `algos/aead/drygascon256k32/drygascon256k32` | LICENSE, ORIGIN.md |
 | [dsa-2048-256-sha256](dsa-2048-256-sha256/) | BSL-1.0 | legacy | `algos/sign/dsa/dsa-2048-256-sha256` | LICENSE, ORIGIN.md |
 | [dsa-rfc6979-2048-256-sha256](dsa-rfc6979-2048-256-sha256/) | BSL-1.0 | legacy | `algos/sign/dsa/dsa-rfc6979-2048-256-sha256` | LICENSE, ORIGIN.md |
-| [dstu4145-m163-pb-test](dstu4145-m163-pb-test/) | NOASSERTION | research | `algos/sign/dstu4145/dstu4145-m163-pb-test` | LICENSE, ORIGIN.md |
+| [dstu4145-m163-pb-test](dstu4145-m163-pb-test/) | BSD-2-Clause | research | `algos/sign/dstu4145/dstu4145-m163-pb-test` | LICENSE, ORIGIN.md |
 | [dynamicsha-384-sha3r1](dynamicsha-384-sha3r1/) | NOASSERTION | research | `algos/hash/dynamicsha-sha3r1/dynamicsha-384-sha3r1` | LICENSE, ORIGIN.md |
 | [dynamicsha-512-sha3r1](dynamicsha-512-sha3r1/) | NOASSERTION | research | `algos/hash/dynamicsha-sha3r1/dynamicsha-512-sha3r1` | LICENSE, ORIGIN.md |
 | [dynamicsha2-384-sha3r1](dynamicsha2-384-sha3r1/) | NOASSERTION | research | `algos/hash/dynamicsha2-sha3r1/dynamicsha2-384-sha3r1` | LICENSE, ORIGIN.md |
@@ -893,10 +893,10 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [enrupt-384-sha3r1](enrupt-384-sha3r1/) | NOASSERTION | research | `algos/hash/enrupt-sha3r1/enrupt-384-sha3r1` | LICENSE, ORIGIN.md |
 | [enrupt-512-sha3r1](enrupt-512-sha3r1/) | NOASSERTION | research | `algos/hash/enrupt-sha3r1/enrupt-512-sha3r1` | LICENSE, ORIGIN.md |
 | [esch-384](esch-384/) | MIT | research | `algos/hash/sparkle/esch-384` | LICENSE, ORIGIN.md |
-| [esch256v1](esch256v1/) | NOASSERTION | research | `algos/hash/sparkle/esch256v1` | LICENSE, ORIGIN.md |
-| [esch256v2](esch256v2/) | NOASSERTION | research | `algos/hash/esch256/esch256v2` | LICENSE, ORIGIN.md |
-| [esch384v1](esch384v1/) | NOASSERTION | research | `algos/hash/sparkle/esch384v1` | LICENSE, ORIGIN.md |
-| [esch384v2](esch384v2/) | NOASSERTION | research | `algos/hash/sparkle/esch384v2` | LICENSE, ORIGIN.md |
+| [esch256v1](esch256v1/) | GPL-3.0-or-later | research | `algos/hash/sparkle/esch256v1` | LICENSE, ORIGIN.md |
+| [esch256v2](esch256v2/) | GPL-3.0-or-later | research | `algos/hash/esch256/esch256v2` | LICENSE, ORIGIN.md |
+| [esch384v1](esch384v1/) | GPL-3.0-or-later | research | `algos/hash/sparkle/esch384v1` | LICENSE, ORIGIN.md |
+| [esch384v2](esch384v2/) | GPL-3.0-or-later | research | `algos/hash/sparkle/esch384v2` | LICENSE, ORIGIN.md |
 | [esign-1536-sha256](esign-1536-sha256/) | BSL-1.0 | legacy | `algos/sign/esign/esign-1536-sha256` | LICENSE, ORIGIN.md |
 | [essence224](essence224/) | NOASSERTION | research | `algos/hash/essence224/essence224` | LICENSE, ORIGIN.md |
 | [essence256](essence256/) | NOASSERTION | research | `algos/hash/essence256/essence256` | LICENSE, ORIGIN.md |
@@ -1030,16 +1030,16 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [fuleeca1](fuleeca1/) | NOASSERTION | broken | `algos/sign/fuleeca/fuleeca1` | LICENSE, ORIGIN.md |
 | [fuleeca3](fuleeca3/) | NOASSERTION | broken | `algos/sign/fuleeca/fuleeca3` | LICENSE, ORIGIN.md |
 | [fuleeca5](fuleeca5/) | NOASSERTION | broken | `algos/sign/fuleeca/fuleeca5` | LICENSE, ORIGIN.md |
-| [gage1h256c224r008](gage1h256c224r008/) | NOASSERTION | research | `algos/hash/gage1h256c224r008/gage1h256c224r008` | LICENSE, ORIGIN.md |
-| [gage1h256c224r016](gage1h256c224r016/) | NOASSERTION | research | `algos/hash/gage1h256c224r016/gage1h256c224r016` | LICENSE, ORIGIN.md |
-| [gage1h256c224r032](gage1h256c224r032/) | NOASSERTION | research | `algos/hash/gage1h256c224r032/gage1h256c224r032` | LICENSE, ORIGIN.md |
-| [gage1h256c224r064](gage1h256c224r064/) | NOASSERTION | research | `algos/hash/gage1h256c224r064/gage1h256c224r064` | LICENSE, ORIGIN.md |
-| [gage1h256c256r016](gage1h256c256r016/) | NOASSERTION | research | `algos/hash/gage1h256c256r016/gage1h256c256r016` | LICENSE, ORIGIN.md |
-| [gage1h256c256r032](gage1h256c256r032/) | NOASSERTION | research | `algos/hash/gage1h256c256r032/gage1h256c256r032` | LICENSE, ORIGIN.md |
-| [gage1h256c256r064](gage1h256c256r064/) | NOASSERTION | research | `algos/hash/gage1h256c256r064/gage1h256c256r064` | LICENSE, ORIGIN.md |
-| [gage1h256c256r128](gage1h256c256r128/) | NOASSERTION | research | `algos/hash/gage1h256c256r128/gage1h256c256r128` | LICENSE, ORIGIN.md |
-| [gage1h256c512r032](gage1h256c512r032/) | NOASSERTION | research | `algos/hash/gage1h256c512r032/gage1h256c512r032` | LICENSE, ORIGIN.md |
-| [gage1h256c512r064](gage1h256c512r064/) | NOASSERTION | research | `algos/hash/gage1h256c512r064/gage1h256c512r064` | LICENSE, ORIGIN.md |
+| [gage1h256c224r008](gage1h256c224r008/) | GPL-2.0-or-later | research | `algos/hash/gage1h256c224r008/gage1h256c224r008` | LICENSE, ORIGIN.md |
+| [gage1h256c224r016](gage1h256c224r016/) | GPL-2.0-or-later | research | `algos/hash/gage1h256c224r016/gage1h256c224r016` | LICENSE, ORIGIN.md |
+| [gage1h256c224r032](gage1h256c224r032/) | GPL-2.0-or-later | research | `algos/hash/gage1h256c224r032/gage1h256c224r032` | LICENSE, ORIGIN.md |
+| [gage1h256c224r064](gage1h256c224r064/) | GPL-2.0-or-later | research | `algos/hash/gage1h256c224r064/gage1h256c224r064` | LICENSE, ORIGIN.md |
+| [gage1h256c256r016](gage1h256c256r016/) | GPL-2.0-or-later | research | `algos/hash/gage1h256c256r016/gage1h256c256r016` | LICENSE, ORIGIN.md |
+| [gage1h256c256r032](gage1h256c256r032/) | GPL-2.0-or-later | research | `algos/hash/gage1h256c256r032/gage1h256c256r032` | LICENSE, ORIGIN.md |
+| [gage1h256c256r064](gage1h256c256r064/) | GPL-2.0-or-later | research | `algos/hash/gage1h256c256r064/gage1h256c256r064` | LICENSE, ORIGIN.md |
+| [gage1h256c256r128](gage1h256c256r128/) | GPL-2.0-or-later | research | `algos/hash/gage1h256c256r128/gage1h256c256r128` | LICENSE, ORIGIN.md |
+| [gage1h256c512r032](gage1h256c512r032/) | GPL-2.0-or-later | research | `algos/hash/gage1h256c512r032/gage1h256c512r032` | LICENSE, ORIGIN.md |
+| [gage1h256c512r064](gage1h256c512r064/) | GPL-2.0-or-later | research | `algos/hash/gage1h256c512r064/gage1h256c512r064` | LICENSE, ORIGIN.md |
 | [gambit-phc](gambit-phc/) | NOASSERTION | research | `algos/pwhash/gambit/gambit-phc` | LICENSE, ORIGIN.md |
 | [gcksign-ii](gcksign-ii/) | NOASSERTION | research | `algos/sign/gcksign/gcksign-ii` | LICENSE, ORIGIN.md |
 | [gcksign-iii](gcksign-iii/) | NOASSERTION | research | `algos/sign/gcksign/gcksign-iii` | LICENSE, ORIGIN.md |
@@ -1064,7 +1064,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [giophantus-iec1134-pke-r1](giophantus-iec1134-pke-r1/) | NOASSERTION | broken | `algos/pke/giophantus-r1/giophantus-iec1134-pke-r1` | LICENSE, ORIGIN.md |
 | [giophantus-iec602-pke-r1](giophantus-iec602-pke-r1/) | NOASSERTION | broken | `algos/pke/giophantus-r1/giophantus-iec602-pke-r1` | LICENSE, ORIGIN.md |
 | [giophantus-iec868-pke-r1](giophantus-iec868-pke-r1/) | NOASSERTION | broken | `algos/pke/giophantus-r1/giophantus-iec868-pke-r1` | LICENSE, ORIGIN.md |
-| [gls254](gls254/) | NOASSERTION | research | `algos/kex/gls254/gls254` | LICENSE, ORIGIN.md |
+| [gls254](gls254/) | GPL-3.0-or-later | research | `algos/kex/gls254/gls254` | LICENSE, ORIGIN.md |
 | [gost-r-34-11-94](gost-r-34-11-94/) | MIT OR Apache-2.0 | legacy | `algos/hash/gost-r-34-11-94/gost-r-34-11-94` | SOURCE.md |
 | [gost28147-89-cryptopro-a](gost28147-89-cryptopro-a/) | Apache-2.0 | legacy | `algos/block/gost28147/gost28147-89-cryptopro-a` | LICENSE, ORIGIN.md |
 | [gost28147-89-cryptopro-b](gost28147-89-cryptopro-b/) | Apache-2.0 | legacy | `algos/block/gost28147/gost28147-89-cryptopro-b` | LICENSE, ORIGIN.md |
@@ -1261,12 +1261,12 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [ifeed](ifeed/) | NOASSERTION | research | `algos/aead/ifeed/ifeed` | LICENSE, ORIGIN.md |
 | [ifeedaes128n104v1](ifeedaes128n104v1/) | NOASSERTION | research | `algos/aead/ifeedaes128n104v1/ifeedaes128n104v1` | LICENSE, ORIGIN.md |
 | [ifeedaes128n96v1](ifeedaes128n96v1/) | NOASSERTION | research | `algos/aead/ifeedaes128n96/ifeedaes128n96v1` | LICENSE, ORIGIN.md |
-| [ingage1k128n096c224r008](ingage1k128n096c224r008/) | NOASSERTION | research | `algos/aead/ingage1k128n096c224r008/ingage1k128n096c224r008` | LICENSE, ORIGIN.md |
-| [ingage1k128n096c224r016](ingage1k128n096c224r016/) | NOASSERTION | research | `algos/aead/ingage1k128n096c224r016/ingage1k128n096c224r016` | LICENSE, ORIGIN.md |
-| [ingage1k128n096c224r032](ingage1k128n096c224r032/) | NOASSERTION | research | `algos/aead/ingage1k128n096c224r032/ingage1k128n096c224r032` | LICENSE, ORIGIN.md |
-| [ingage1k128n128c256r064](ingage1k128n128c256r064/) | NOASSERTION | research | `algos/aead/ingage1k128n128c256r064/ingage1k128n128c256r064` | LICENSE, ORIGIN.md |
-| [ingage1k256n096c448r064](ingage1k256n096c448r064/) | NOASSERTION | research | `algos/aead/ingage1k256n096c448r064/ingage1k256n096c448r064` | LICENSE, ORIGIN.md |
-| [ingage1k256n128c448r064](ingage1k256n128c448r064/) | NOASSERTION | research | `algos/aead/ingage1k256n128c448r064/ingage1k256n128c448r064` | LICENSE, ORIGIN.md |
+| [ingage1k128n096c224r008](ingage1k128n096c224r008/) | GPL-2.0-or-later | research | `algos/aead/ingage1k128n096c224r008/ingage1k128n096c224r008` | LICENSE, ORIGIN.md |
+| [ingage1k128n096c224r016](ingage1k128n096c224r016/) | GPL-2.0-or-later | research | `algos/aead/ingage1k128n096c224r016/ingage1k128n096c224r016` | LICENSE, ORIGIN.md |
+| [ingage1k128n096c224r032](ingage1k128n096c224r032/) | GPL-2.0-or-later | research | `algos/aead/ingage1k128n096c224r032/ingage1k128n096c224r032` | LICENSE, ORIGIN.md |
+| [ingage1k128n128c256r064](ingage1k128n128c256r064/) | GPL-2.0-or-later | research | `algos/aead/ingage1k128n128c256r064/ingage1k128n128c256r064` | LICENSE, ORIGIN.md |
+| [ingage1k256n096c448r064](ingage1k256n096c448r064/) | GPL-2.0-or-later | research | `algos/aead/ingage1k256n096c448r064/ingage1k256n096c448r064` | LICENSE, ORIGIN.md |
+| [ingage1k256n128c448r064](ingage1k256n128c448r064/) | GPL-2.0-or-later | research | `algos/aead/ingage1k256n128c448r064/ingage1k256n128c448r064` | LICENSE, ORIGIN.md |
 | [internet-checksum](internet-checksum/) | BSD-3-Clause | candidate | `algos/checksum/internet-checksum/internet-checksum` | SOURCE.md |
 | [isaac](isaac/) | MIT OR Apache-2.0 | research | `algos/prng/isaac/isaac` | SOURCE.md |
 | [isaac64](isaac64/) | MIT OR Apache-2.0 | research | `algos/prng/isaac/isaac64` | SOURCE.md |
@@ -1306,21 +1306,21 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [jh384](jh384/) | NOASSERTION | research | `algos/hash/jh384/jh384` | LICENSE, ORIGIN.md |
 | [jh512](jh512/) | NOASSERTION | research | `algos/hash/jh512/jh512` | LICENSE, ORIGIN.md |
 | [joltik](joltik/) | LicenseRef-GPL-unspecified | research | `algos/aead/joltik/joltik` | LICENSE, ORIGIN.md |
-| [joltikeq12864v1](joltikeq12864v1/) | NOASSERTION | research | `algos/aead/joltikeq12864v1/joltikeq12864v1` | LICENSE, ORIGIN.md |
-| [joltikeq12864v13](joltikeq12864v13/) | NOASSERTION | research | `algos/aead/joltikeq12864/joltikeq12864v13` | LICENSE, ORIGIN.md |
-| [joltikeq6464v13](joltikeq6464v13/) | NOASSERTION | research | `algos/aead/joltikeq6464/joltikeq6464v13` | LICENSE, ORIGIN.md |
-| [joltikeq80112v13](joltikeq80112v13/) | NOASSERTION | research | `algos/aead/joltikeq80112/joltikeq80112v13` | LICENSE, ORIGIN.md |
-| [joltikeq8048v1](joltikeq8048v1/) | NOASSERTION | research | `algos/aead/joltikeq8048/joltikeq8048v1` | LICENSE, ORIGIN.md |
-| [joltikeq9696v1](joltikeq9696v1/) | NOASSERTION | research | `algos/aead/joltikeq9696v1/joltikeq9696v1` | LICENSE, ORIGIN.md |
-| [joltikeq9696v13](joltikeq9696v13/) | NOASSERTION | research | `algos/aead/joltikeq9696/joltikeq9696v13` | LICENSE, ORIGIN.md |
-| [joltikneq12864v1](joltikneq12864v1/) | NOASSERTION | research | `algos/aead/joltikneq12864v1/joltikneq12864v1` | LICENSE, ORIGIN.md |
-| [joltikneq12864v13](joltikneq12864v13/) | NOASSERTION | research | `algos/aead/joltikneq12864/joltikneq12864v13` | LICENSE, ORIGIN.md |
-| [joltikneq6464v1](joltikneq6464v1/) | NOASSERTION | research | `algos/aead/joltikneq6464v1/joltikneq6464v1` | LICENSE, ORIGIN.md |
-| [joltikneq6464v13](joltikneq6464v13/) | NOASSERTION | research | `algos/aead/joltikneq6464/joltikneq6464v13` | LICENSE, ORIGIN.md |
-| [joltikneq80112v13](joltikneq80112v13/) | NOASSERTION | research | `algos/aead/joltikneq80112/joltikneq80112v13` | LICENSE, ORIGIN.md |
-| [joltikneq8048v1](joltikneq8048v1/) | NOASSERTION | research | `algos/aead/joltikneq8048/joltikneq8048v1` | LICENSE, ORIGIN.md |
-| [joltikneq9696v1](joltikneq9696v1/) | NOASSERTION | research | `algos/aead/joltikneq9696v1/joltikneq9696v1` | LICENSE, ORIGIN.md |
-| [joltikneq9696v13](joltikneq9696v13/) | NOASSERTION | research | `algos/aead/joltikneq9696/joltikneq9696v13` | LICENSE, ORIGIN.md |
+| [joltikeq12864v1](joltikeq12864v1/) | CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/joltikeq12864v1/joltikeq12864v1` | LICENSE, ORIGIN.md |
+| [joltikeq12864v13](joltikeq12864v13/) | GPL-2.0-or-later | research | `algos/aead/joltikeq12864/joltikeq12864v13` | LICENSE, ORIGIN.md |
+| [joltikeq6464v13](joltikeq6464v13/) | GPL-2.0-or-later | research | `algos/aead/joltikeq6464/joltikeq6464v13` | LICENSE, ORIGIN.md |
+| [joltikeq80112v13](joltikeq80112v13/) | GPL-2.0-or-later | research | `algos/aead/joltikeq80112/joltikeq80112v13` | LICENSE, ORIGIN.md |
+| [joltikeq8048v1](joltikeq8048v1/) | GPL-2.0-or-later | research | `algos/aead/joltikeq8048/joltikeq8048v1` | LICENSE, ORIGIN.md |
+| [joltikeq9696v1](joltikeq9696v1/) | CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/joltikeq9696v1/joltikeq9696v1` | LICENSE, ORIGIN.md |
+| [joltikeq9696v13](joltikeq9696v13/) | GPL-2.0-or-later | research | `algos/aead/joltikeq9696/joltikeq9696v13` | LICENSE, ORIGIN.md |
+| [joltikneq12864v1](joltikneq12864v1/) | CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/joltikneq12864v1/joltikneq12864v1` | LICENSE, ORIGIN.md |
+| [joltikneq12864v13](joltikneq12864v13/) | GPL-2.0-or-later | research | `algos/aead/joltikneq12864/joltikneq12864v13` | LICENSE, ORIGIN.md |
+| [joltikneq6464v1](joltikneq6464v1/) | CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/joltikneq6464v1/joltikneq6464v1` | LICENSE, ORIGIN.md |
+| [joltikneq6464v13](joltikneq6464v13/) | GPL-2.0-or-later | research | `algos/aead/joltikneq6464/joltikneq6464v13` | LICENSE, ORIGIN.md |
+| [joltikneq80112v13](joltikneq80112v13/) | GPL-2.0-or-later | research | `algos/aead/joltikneq80112/joltikneq80112v13` | LICENSE, ORIGIN.md |
+| [joltikneq8048v1](joltikneq8048v1/) | GPL-2.0-or-later | research | `algos/aead/joltikneq8048/joltikneq8048v1` | LICENSE, ORIGIN.md |
+| [joltikneq9696v1](joltikneq9696v1/) | CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/joltikneq9696v1/joltikneq9696v1` | LICENSE, ORIGIN.md |
+| [joltikneq9696v13](joltikneq9696v13/) | GPL-2.0-or-later | research | `algos/aead/joltikneq9696/joltikneq9696v13` | LICENSE, ORIGIN.md |
 | [julius](julius/) | NOASSERTION | candidate | `algos/aead/julius/julius` | LICENSE, ORIGIN.md |
 | [juliusv1draft](juliusv1draft/) | NOASSERTION | candidate | `algos/aead/juliusv1draft/juliusv1draft` | LICENSE, ORIGIN.md |
 | [k277mon](k277mon/) | NOASSERTION | research | `algos/kex/k277mon/k277mon` | LICENSE, ORIGIN.md |
@@ -1332,7 +1332,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [kalyna-256-512](kalyna-256-512/) | BSD-3-Clause | standard | `algos/block/kalyna/kalyna-256-512` | LICENSE |
 | [kalyna-512-512](kalyna-512-512/) | BSD-3-Clause | standard | `algos/block/kalyna/kalyna-512-512` | LICENSE |
 | [kangarootwelve](kangarootwelve/) | CC0-1.0 | standard | `algos/xof/k12/kangarootwelve` | SOURCE.md |
-| [kasumi](kasumi/) | NOASSERTION | legacy | `algos/block/kasumi/kasumi` | LICENSE, ORIGIN.md |
+| [kasumi](kasumi/) | LicenseRef-Public-Domain AND Unlicense | legacy | `algos/block/kasumi/kasumi` | LICENSE, ORIGIN.md |
 | [kaz-sign](kaz-sign/) | LicenseRef-Public-Domain AND LicenseRef-GPL-unspecified AND LicenseRef-LGPL-unspecified | broken | `algos/sign/kaz-sign/kaz-sign` | LICENSE, ORIGIN.md |
 | [kbkdf-counter](kbkdf-counter/) | BSD-2-Clause | candidate | `algos/kdf/kbkdf/kbkdf-counter` | LICENSE, ORIGIN.md |
 | [kbkdf-double-pipeline](kbkdf-double-pipeline/) | BSD-2-Clause | candidate | `algos/kdf/kbkdf/kbkdf-double-pipeline` | LICENSE, ORIGIN.md |
@@ -1347,46 +1347,46 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [kdf1](kdf1/) | BSD-2-Clause | candidate | `algos/kdf/kdf1/kdf1` | LICENSE, ORIGIN.md |
 | [kdf1-iso18033](kdf1-iso18033/) | BSD-2-Clause | candidate | `algos/kdf/kdf1/kdf1-iso18033` | LICENSE, ORIGIN.md |
 | [kdf2](kdf2/) | BSD-2-Clause | candidate | `algos/kdf/kdf2/kdf2` | LICENSE, ORIGIN.md |
-| [keccak](keccak/) | NOASSERTION | research | `algos/hash/keccak/keccak` | LICENSE, ORIGIN.md |
-| [keccak-224-sha3r1](keccak-224-sha3r1/) | NOASSERTION | research | `algos/hash/keccak-sha3r1/keccak-224-sha3r1` | LICENSE, ORIGIN.md |
+| [keccak](keccak/) | CC0-1.0 | research | `algos/hash/keccak/keccak` | LICENSE, ORIGIN.md |
+| [keccak-224-sha3r1](keccak-224-sha3r1/) | LicenseRef-Public-Domain | research | `algos/hash/keccak-sha3r1/keccak-224-sha3r1` | LICENSE, ORIGIN.md |
 | [keccak-224-sha3r2](keccak-224-sha3r2/) | NOASSERTION | research | `algos/hash/keccak-sha3r2/keccak-224-sha3r2` | LICENSE, ORIGIN.md |
 | [keccak-224-sha3r3](keccak-224-sha3r3/) | NOASSERTION | research | `algos/hash/keccak-sha3r3/keccak-224-sha3r3` | LICENSE, ORIGIN.md |
-| [keccak-256-sha3r1](keccak-256-sha3r1/) | NOASSERTION | research | `algos/hash/keccak-sha3r1/keccak-256-sha3r1` | LICENSE, ORIGIN.md |
+| [keccak-256-sha3r1](keccak-256-sha3r1/) | LicenseRef-Public-Domain | research | `algos/hash/keccak-sha3r1/keccak-256-sha3r1` | LICENSE, ORIGIN.md |
 | [keccak-256-sha3r2](keccak-256-sha3r2/) | NOASSERTION | research | `algos/hash/keccak-sha3r2/keccak-256-sha3r2` | LICENSE, ORIGIN.md |
 | [keccak-256-sha3r3](keccak-256-sha3r3/) | NOASSERTION | research | `algos/hash/keccak-sha3r3/keccak-256-sha3r3` | LICENSE, ORIGIN.md |
-| [keccak-384-sha3r1](keccak-384-sha3r1/) | NOASSERTION | research | `algos/hash/keccak-sha3r1/keccak-384-sha3r1` | LICENSE, ORIGIN.md |
+| [keccak-384-sha3r1](keccak-384-sha3r1/) | LicenseRef-Public-Domain | research | `algos/hash/keccak-sha3r1/keccak-384-sha3r1` | LICENSE, ORIGIN.md |
 | [keccak-384-sha3r2](keccak-384-sha3r2/) | NOASSERTION | research | `algos/hash/keccak-sha3r2/keccak-384-sha3r2` | LICENSE, ORIGIN.md |
 | [keccak-384-sha3r3](keccak-384-sha3r3/) | NOASSERTION | research | `algos/hash/keccak-sha3r3/keccak-384-sha3r3` | LICENSE, ORIGIN.md |
-| [keccak-512-sha3r1](keccak-512-sha3r1/) | NOASSERTION | research | `algos/hash/keccak-sha3r1/keccak-512-sha3r1` | LICENSE, ORIGIN.md |
+| [keccak-512-sha3r1](keccak-512-sha3r1/) | LicenseRef-Public-Domain | research | `algos/hash/keccak-sha3r1/keccak-512-sha3r1` | LICENSE, ORIGIN.md |
 | [keccak-512-sha3r2](keccak-512-sha3r2/) | NOASSERTION | research | `algos/hash/keccak-sha3r2/keccak-512-sha3r2` | LICENSE, ORIGIN.md |
 | [keccak-512-sha3r3](keccak-512-sha3r3/) | NOASSERTION | research | `algos/hash/keccak-sha3r3/keccak-512-sha3r3` | LICENSE, ORIGIN.md |
 | [keccak256](keccak256/) | MIT OR Apache-2.0 | legacy | `algos/hash/sha3/keccak256` | SOURCE.md |
 | [keccak512](keccak512/) | MIT OR Apache-2.0 | legacy | `algos/hash/sha3/keccak512` | SOURCE.md |
-| [keccakc1024](keccakc1024/) | NOASSERTION | research | `algos/hash/keccakc1024/keccakc1024` | LICENSE, ORIGIN.md |
-| [keccakc256](keccakc256/) | NOASSERTION | research | `algos/hash/keccakc256/keccakc256` | LICENSE, ORIGIN.md |
-| [keccakc256treed2](keccakc256treed2/) | NOASSERTION | research | `algos/hash/keccakc256treed2/keccakc256treed2` | LICENSE, ORIGIN.md |
-| [keccakc448](keccakc448/) | NOASSERTION | research | `algos/hash/keccakc448/keccakc448` | LICENSE, ORIGIN.md |
-| [keccakc512](keccakc512/) | NOASSERTION | research | `algos/hash/keccakc512/keccakc512` | LICENSE, ORIGIN.md |
-| [keccakc512treed2](keccakc512treed2/) | NOASSERTION | research | `algos/hash/keccakc512treed2/keccakc512treed2` | LICENSE, ORIGIN.md |
-| [keccakc768](keccakc768/) | NOASSERTION | research | `algos/hash/keccakc768/keccakc768` | LICENSE, ORIGIN.md |
+| [keccakc1024](keccakc1024/) | CC0-1.0 | research | `algos/hash/keccakc1024/keccakc1024` | LICENSE, ORIGIN.md |
+| [keccakc256](keccakc256/) | CC0-1.0 | research | `algos/hash/keccakc256/keccakc256` | LICENSE, ORIGIN.md |
+| [keccakc256treed2](keccakc256treed2/) | CC0-1.0 | research | `algos/hash/keccakc256treed2/keccakc256treed2` | LICENSE, ORIGIN.md |
+| [keccakc448](keccakc448/) | CC0-1.0 | research | `algos/hash/keccakc448/keccakc448` | LICENSE, ORIGIN.md |
+| [keccakc512](keccakc512/) | CC0-1.0 | research | `algos/hash/keccakc512/keccakc512` | LICENSE, ORIGIN.md |
+| [keccakc512treed2](keccakc512treed2/) | CC0-1.0 | research | `algos/hash/keccakc512treed2/keccakc512treed2` | LICENSE, ORIGIN.md |
+| [keccakc768](keccakc768/) | CC0-1.0 | research | `algos/hash/keccakc768/keccakc768` | LICENSE, ORIGIN.md |
 | [keeloq](keeloq/) | GPL-3.0-or-later | broken | `algos/block/keeloq/keeloq` | LICENSE, ORIGIN.md |
 | [ketje](ketje/) | NOASSERTION | research | `algos/aead/ketje/ketje` | LICENSE, ORIGIN.md |
 | [ketjejrv1](ketjejrv1/) | NOASSERTION | research | `algos/aead/ketjejrv1/ketjejrv1` | LICENSE, ORIGIN.md |
 | [ketjejrv2](ketjejrv2/) | CC0-1.0 | research | `algos/aead/ketje-v2/ketjejrv2` | LICENSE, ORIGIN.md |
-| [ketjemajor](ketjemajor/) | NOASSERTION | research | `algos/aead/ketje/ketjemajor` | LICENSE, ORIGIN.md |
-| [ketjeminor](ketjeminor/) | NOASSERTION | research | `algos/aead/ketje/ketjeminor` | LICENSE, ORIGIN.md |
-| [ketjesr](ketjesr/) | NOASSERTION | research | `algos/aead/ketje/ketjesr` | LICENSE, ORIGIN.md |
+| [ketjemajor](ketjemajor/) | CC0-1.0 | research | `algos/aead/ketje/ketjemajor` | LICENSE, ORIGIN.md |
+| [ketjeminor](ketjeminor/) | CC0-1.0 | research | `algos/aead/ketje/ketjeminor` | LICENSE, ORIGIN.md |
+| [ketjesr](ketjesr/) | CC0-1.0 | research | `algos/aead/ketje/ketjesr` | LICENSE, ORIGIN.md |
 | [ketjesrv1](ketjesrv1/) | NOASSERTION | research | `algos/aead/ketjesrv1/ketjesrv1` | LICENSE, ORIGIN.md |
 | [keyak](keyak/) | NOASSERTION | research | `algos/aead/keyak/keyak` | LICENSE, ORIGIN.md |
-| [khazad](khazad/) | NOASSERTION | research | `algos/block/khazad/khazad` | LICENSE, ORIGIN.md |
+| [khazad](khazad/) | LicenseRef-Public-Domain AND Unlicense | research | `algos/block/khazad/khazad` | LICENSE, ORIGIN.md |
 | [khichidi1-224-sha3r1](khichidi1-224-sha3r1/) | NOASSERTION | research | `algos/hash/khichidi1-sha3r1/khichidi1-224-sha3r1` | LICENSE, ORIGIN.md |
 | [khichidi1-256-sha3r1](khichidi1-256-sha3r1/) | NOASSERTION | research | `algos/hash/khichidi1-sha3r1/khichidi1-256-sha3r1` | LICENSE, ORIGIN.md |
 | [khichidi1-384-sha3r1](khichidi1-384-sha3r1/) | NOASSERTION | research | `algos/hash/khichidi1-sha3r1/khichidi1-384-sha3r1` | LICENSE, ORIGIN.md |
 | [khichidi1-512-sha3r1](khichidi1-512-sha3r1/) | NOASSERTION | research | `algos/hash/khichidi1-sha3r1/khichidi1-512-sha3r1` | LICENSE, ORIGIN.md |
 | [kiasu](kiasu/) | LicenseRef-GPL-unspecified | research | `algos/aead/kiasu/kiasu` | LICENSE, ORIGIN.md |
-| [kiasueq128v1](kiasueq128v1/) | NOASSERTION | research | `algos/aead/kiasueq128/kiasueq128v1` | LICENSE, ORIGIN.md |
+| [kiasueq128v1](kiasueq128v1/) | GPL-2.0-or-later | research | `algos/aead/kiasueq128/kiasueq128v1` | LICENSE, ORIGIN.md |
 | [kiasuneq128](kiasuneq128/) | LicenseRef-GPL-unspecified | research | `algos/aead/kiasu/kiasuneq128` | LICENSE, ORIGIN.md |
-| [kiasuneq128v1](kiasuneq128v1/) | NOASSERTION | research | `algos/aead/kiasuneq128v1/kiasuneq128v1` | LICENSE, ORIGIN.md |
+| [kiasuneq128v1](kiasuneq128v1/) | CC0-1.0 AND GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/kiasuneq128v1/kiasuneq128v1` | LICENSE, ORIGIN.md |
 | [kindi-256-3-4-2-pke-r1](kindi-256-3-4-2-pke-r1/) | NOASSERTION | research | `algos/pke/kindi-r1/kindi-256-3-4-2-pke-r1` | LICENSE, ORIGIN.md |
 | [kindi-256-5-2-2-pke-r1](kindi-256-5-2-2-pke-r1/) | NOASSERTION | research | `algos/pke/kindi-r1/kindi-256-5-2-2-pke-r1` | LICENSE, ORIGIN.md |
 | [kindi-512-2-2-2-pke-r1](kindi-512-2-2-2-pke-r1/) | NOASSERTION | research | `algos/pke/kindi-r1/kindi-512-2-2-2-pke-r1` | LICENSE, ORIGIN.md |
@@ -1453,9 +1453,9 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [kyber90s768](kyber90s768/) | NOASSERTION | research | `algos/kem/kyber90s768/kyber90s768` | LICENSE, ORIGIN.md |
 | [lac-lac](lac-lac/) | NOASSERTION | research | `algos/kem/lac/lac-lac` | LICENSE, ORIGIN.md |
 | [lac-light-r1](lac-light-r1/) | NOASSERTION | research | `algos/kem/lac/lac-light-r1` | LICENSE, ORIGIN.md |
-| [lac128](lac128/) | NOASSERTION | research | `algos/kem/lac/lac128` | LICENSE, ORIGIN.md |
-| [lac192](lac192/) | NOASSERTION | research | `algos/kem/lac/lac192` | LICENSE, ORIGIN.md |
-| [lac256](lac256/) | NOASSERTION | research | `algos/kem/lac/lac256` | LICENSE, ORIGIN.md |
+| [lac128](lac128/) | NOASSERTION AND GPL-2.0-only | research | `algos/kem/lac/lac128` | LICENSE, ORIGIN.md |
+| [lac192](lac192/) | NOASSERTION AND GPL-2.0-only | research | `algos/kem/lac/lac192` | LICENSE, ORIGIN.md |
+| [lac256](lac256/) | NOASSERTION AND GPL-2.0-only | research | `algos/kem/lac/lac256` | LICENSE, ORIGIN.md |
 | [lacv1](lacv1/) | NOASSERTION | research | `algos/aead/lacv1/lacv1` | LICENSE, ORIGIN.md |
 | [laemsimon128v1](laemsimon128v1/) | NOASSERTION | research | `algos/aead/laemsimon128/laemsimon128v1` | LICENSE, ORIGIN.md |
 | [laemsimon192v1](laemsimon192v1/) | NOASSERTION | research | `algos/aead/laemsimon192/laemsimon192v1` | LICENSE, ORIGIN.md |
@@ -1467,10 +1467,10 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [lakekeyakv2](lakekeyakv2/) | CC0-1.0 | research | `algos/aead/keyakv2/lakekeyakv2` | LICENSE, ORIGIN.md |
 | [lanarea-phc](lanarea-phc/) | CC0-1.0 | research | `algos/pwhash/lanarea/lanarea-phc` | LICENSE, ORIGIN.md |
 | [lane](lane/) | NOASSERTION | research | `algos/hash/lane/lane` | LICENSE, ORIGIN.md |
-| [lane-224-sha3r1](lane-224-sha3r1/) | NOASSERTION | research | `algos/hash/lane-sha3r1/lane-224-sha3r1` | LICENSE, ORIGIN.md |
-| [lane-256-sha3r1](lane-256-sha3r1/) | NOASSERTION | research | `algos/hash/lane-sha3r1/lane-256-sha3r1` | LICENSE, ORIGIN.md |
-| [lane-384-sha3r1](lane-384-sha3r1/) | NOASSERTION | research | `algos/hash/lane-sha3r1/lane-384-sha3r1` | LICENSE, ORIGIN.md |
-| [lane-512-sha3r1](lane-512-sha3r1/) | NOASSERTION | research | `algos/hash/lane-sha3r1/lane-512-sha3r1` | LICENSE, ORIGIN.md |
+| [lane-224-sha3r1](lane-224-sha3r1/) | LicenseRef-Public-Domain | research | `algos/hash/lane-sha3r1/lane-224-sha3r1` | LICENSE, ORIGIN.md |
+| [lane-256-sha3r1](lane-256-sha3r1/) | LicenseRef-Public-Domain | research | `algos/hash/lane-sha3r1/lane-256-sha3r1` | LICENSE, ORIGIN.md |
+| [lane-384-sha3r1](lane-384-sha3r1/) | LicenseRef-Public-Domain | research | `algos/hash/lane-sha3r1/lane-384-sha3r1` | LICENSE, ORIGIN.md |
+| [lane-512-sha3r1](lane-512-sha3r1/) | LicenseRef-Public-Domain | research | `algos/hash/lane-sha3r1/lane-512-sha3r1` | LICENSE, ORIGIN.md |
 | [lane256](lane256/) | NOASSERTION | research | `algos/hash/lane256/lane256` | LICENSE, ORIGIN.md |
 | [lane512](lane512/) | NOASSERTION | research | `algos/hash/lane512/lane512` | LICENSE, ORIGIN.md |
 | [lattisigns512](lattisigns512/) | NOASSERTION | research | `algos/sign/lattisigns/lattisigns512` | LICENSE, ORIGIN.md |
@@ -1498,24 +1498,24 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [ledacrypt-pkc-sl1-n0-2](ledacrypt-pkc-sl1-n0-2/) | NOASSERTION | research | `algos/pke/ledacrypt-pkc/ledacrypt-pkc-sl1-n0-2` | LICENSE, ORIGIN.md |
 | [ledacrypt-pkc-sl3-n0-2](ledacrypt-pkc-sl3-n0-2/) | NOASSERTION | research | `algos/pke/ledacrypt-pkc/ledacrypt-pkc-sl3-n0-2` | LICENSE, ORIGIN.md |
 | [ledacrypt-pkc-sl5-n0-2](ledacrypt-pkc-sl5-n0-2/) | NOASSERTION | research | `algos/pke/ledacrypt-pkc/ledacrypt-pkc-sl5-n0-2` | LICENSE, ORIGIN.md |
-| [ledakem-sl1-n0-2](ledakem-sl1-n0-2/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl1-n0-2` | LICENSE, ORIGIN.md |
-| [ledakem-sl1-n0-3](ledakem-sl1-n0-3/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl1-n0-3` | LICENSE, ORIGIN.md |
-| [ledakem-sl1-n0-4](ledakem-sl1-n0-4/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl1-n0-4` | LICENSE, ORIGIN.md |
-| [ledakem-sl3-n0-2](ledakem-sl3-n0-2/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl3-n0-2` | LICENSE, ORIGIN.md |
-| [ledakem-sl3-n0-3](ledakem-sl3-n0-3/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl3-n0-3` | LICENSE, ORIGIN.md |
-| [ledakem-sl3-n0-4](ledakem-sl3-n0-4/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl3-n0-4` | LICENSE, ORIGIN.md |
-| [ledakem-sl5-n0-2](ledakem-sl5-n0-2/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl5-n0-2` | LICENSE, ORIGIN.md |
-| [ledakem-sl5-n0-3](ledakem-sl5-n0-3/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl5-n0-3` | LICENSE, ORIGIN.md |
-| [ledakem-sl5-n0-4](ledakem-sl5-n0-4/) | NOASSERTION | research | `algos/kem/ledakem/ledakem-sl5-n0-4` | LICENSE, ORIGIN.md |
-| [ledapkc-sl1-n0-2](ledapkc-sl1-n0-2/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl1-n0-2` | LICENSE, ORIGIN.md |
-| [ledapkc-sl1-n0-3](ledapkc-sl1-n0-3/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl1-n0-3` | LICENSE, ORIGIN.md |
-| [ledapkc-sl1-n0-4](ledapkc-sl1-n0-4/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl1-n0-4` | LICENSE, ORIGIN.md |
-| [ledapkc-sl3-n0-2](ledapkc-sl3-n0-2/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl3-n0-2` | LICENSE, ORIGIN.md |
-| [ledapkc-sl3-n0-3](ledapkc-sl3-n0-3/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl3-n0-3` | LICENSE, ORIGIN.md |
-| [ledapkc-sl3-n0-4](ledapkc-sl3-n0-4/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl3-n0-4` | LICENSE, ORIGIN.md |
-| [ledapkc-sl5-n0-2](ledapkc-sl5-n0-2/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl5-n0-2` | LICENSE, ORIGIN.md |
-| [ledapkc-sl5-n0-3](ledapkc-sl5-n0-3/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl5-n0-3` | LICENSE, ORIGIN.md |
-| [ledapkc-sl5-n0-4](ledapkc-sl5-n0-4/) | NOASSERTION | research | `algos/pke/ledapkc/ledapkc-sl5-n0-4` | LICENSE, ORIGIN.md |
+| [ledakem-sl1-n0-2](ledakem-sl1-n0-2/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/kem/ledakem/ledakem-sl1-n0-2` | LICENSE, ORIGIN.md |
+| [ledakem-sl1-n0-3](ledakem-sl1-n0-3/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/kem/ledakem/ledakem-sl1-n0-3` | LICENSE, ORIGIN.md |
+| [ledakem-sl1-n0-4](ledakem-sl1-n0-4/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/kem/ledakem/ledakem-sl1-n0-4` | LICENSE, ORIGIN.md |
+| [ledakem-sl3-n0-2](ledakem-sl3-n0-2/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/kem/ledakem/ledakem-sl3-n0-2` | LICENSE, ORIGIN.md |
+| [ledakem-sl3-n0-3](ledakem-sl3-n0-3/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/kem/ledakem/ledakem-sl3-n0-3` | LICENSE, ORIGIN.md |
+| [ledakem-sl3-n0-4](ledakem-sl3-n0-4/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/kem/ledakem/ledakem-sl3-n0-4` | LICENSE, ORIGIN.md |
+| [ledakem-sl5-n0-2](ledakem-sl5-n0-2/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/kem/ledakem/ledakem-sl5-n0-2` | LICENSE, ORIGIN.md |
+| [ledakem-sl5-n0-3](ledakem-sl5-n0-3/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/kem/ledakem/ledakem-sl5-n0-3` | LICENSE, ORIGIN.md |
+| [ledakem-sl5-n0-4](ledakem-sl5-n0-4/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/kem/ledakem/ledakem-sl5-n0-4` | LICENSE, ORIGIN.md |
+| [ledapkc-sl1-n0-2](ledapkc-sl1-n0-2/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/pke/ledapkc/ledapkc-sl1-n0-2` | LICENSE, ORIGIN.md |
+| [ledapkc-sl1-n0-3](ledapkc-sl1-n0-3/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/pke/ledapkc/ledapkc-sl1-n0-3` | LICENSE, ORIGIN.md |
+| [ledapkc-sl1-n0-4](ledapkc-sl1-n0-4/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/pke/ledapkc/ledapkc-sl1-n0-4` | LICENSE, ORIGIN.md |
+| [ledapkc-sl3-n0-2](ledapkc-sl3-n0-2/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/pke/ledapkc/ledapkc-sl3-n0-2` | LICENSE, ORIGIN.md |
+| [ledapkc-sl3-n0-3](ledapkc-sl3-n0-3/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/pke/ledapkc/ledapkc-sl3-n0-3` | LICENSE, ORIGIN.md |
+| [ledapkc-sl3-n0-4](ledapkc-sl3-n0-4/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/pke/ledapkc/ledapkc-sl3-n0-4` | LICENSE, ORIGIN.md |
+| [ledapkc-sl5-n0-2](ledapkc-sl5-n0-2/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/pke/ledapkc/ledapkc-sl5-n0-2` | LICENSE, ORIGIN.md |
+| [ledapkc-sl5-n0-3](ledapkc-sl5-n0-3/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/pke/ledapkc/ledapkc-sl5-n0-3` | LICENSE, ORIGIN.md |
+| [ledapkc-sl5-n0-4](ledapkc-sl5-n0-4/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/pke/ledapkc/ledapkc-sl5-n0-4` | LICENSE, ORIGIN.md |
 | [lepton](lepton/) | NOASSERTION | research | `algos/kem/lepton/lepton` | LICENSE, ORIGIN.md |
 | [lesamnta-224-sha3r1](lesamnta-224-sha3r1/) | NOASSERTION | research | `algos/hash/lesamnta-sha3r1/lesamnta-224-sha3r1` | LICENSE, ORIGIN.md |
 | [lesamnta-256-sha3r1](lesamnta-256-sha3r1/) | NOASSERTION | research | `algos/hash/lesamnta-sha3r1/lesamnta-256-sha3r1` | LICENSE, ORIGIN.md |
@@ -1630,18 +1630,18 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [light-saber-r1](light-saber-r1/) | NOASSERTION | research | `algos/kem/saber-r1/light-saber-r1` | LICENSE, ORIGIN.md |
 | [lightsaber-r3](lightsaber-r3/) | NOASSERTION | research | `algos/kem/saber-r3/lightsaber-r3` | LICENSE, ORIGIN.md |
 | [lightsaber2](lightsaber2/) | NOASSERTION | research | `algos/kem/lightsaber2/lightsaber2` | LICENSE, ORIGIN.md |
-| [lilliputaei128v1](lilliputaei128v1/) | NOASSERTION | research | `algos/aead/lilliputae/lilliputaei128v1` | LICENSE, ORIGIN.md |
-| [lilliputaei128v11](lilliputaei128v11/) | NOASSERTION | research | `algos/aead/lilliputaei128/lilliputaei128v11` | LICENSE, ORIGIN.md |
-| [lilliputaei192v1](lilliputaei192v1/) | NOASSERTION | research | `algos/aead/lilliputae/lilliputaei192v1` | LICENSE, ORIGIN.md |
-| [lilliputaei192v11](lilliputaei192v11/) | NOASSERTION | research | `algos/aead/lilliputaei192/lilliputaei192v11` | LICENSE, ORIGIN.md |
-| [lilliputaei256v1](lilliputaei256v1/) | NOASSERTION | research | `algos/aead/lilliputae/lilliputaei256v1` | LICENSE, ORIGIN.md |
-| [lilliputaei256v11](lilliputaei256v11/) | NOASSERTION | research | `algos/aead/lilliputaei256/lilliputaei256v11` | LICENSE, ORIGIN.md |
-| [lilliputaeii128v1](lilliputaeii128v1/) | NOASSERTION | research | `algos/aead/lilliputae/lilliputaeii128v1` | LICENSE, ORIGIN.md |
-| [lilliputaeii128v11](lilliputaeii128v11/) | NOASSERTION | research | `algos/aead/lilliputaeii128/lilliputaeii128v11` | LICENSE, ORIGIN.md |
-| [lilliputaeii192v1](lilliputaeii192v1/) | NOASSERTION | research | `algos/aead/lilliputae/lilliputaeii192v1` | LICENSE, ORIGIN.md |
-| [lilliputaeii192v11](lilliputaeii192v11/) | NOASSERTION | research | `algos/aead/lilliputaeii192/lilliputaeii192v11` | LICENSE, ORIGIN.md |
-| [lilliputaeii256v1](lilliputaeii256v1/) | NOASSERTION | research | `algos/aead/lilliputae/lilliputaeii256v1` | LICENSE, ORIGIN.md |
-| [lilliputaeii256v11](lilliputaeii256v11/) | NOASSERTION | research | `algos/aead/lilliputaeii256/lilliputaeii256v11` | LICENSE, ORIGIN.md |
+| [lilliputaei128v1](lilliputaei128v1/) | CC0-1.0 | research | `algos/aead/lilliputae/lilliputaei128v1` | LICENSE, ORIGIN.md |
+| [lilliputaei128v11](lilliputaei128v11/) | CC0-1.0 | research | `algos/aead/lilliputaei128/lilliputaei128v11` | LICENSE, ORIGIN.md |
+| [lilliputaei192v1](lilliputaei192v1/) | CC0-1.0 | research | `algos/aead/lilliputae/lilliputaei192v1` | LICENSE, ORIGIN.md |
+| [lilliputaei192v11](lilliputaei192v11/) | CC0-1.0 | research | `algos/aead/lilliputaei192/lilliputaei192v11` | LICENSE, ORIGIN.md |
+| [lilliputaei256v1](lilliputaei256v1/) | CC0-1.0 | research | `algos/aead/lilliputae/lilliputaei256v1` | LICENSE, ORIGIN.md |
+| [lilliputaei256v11](lilliputaei256v11/) | CC0-1.0 | research | `algos/aead/lilliputaei256/lilliputaei256v11` | LICENSE, ORIGIN.md |
+| [lilliputaeii128v1](lilliputaeii128v1/) | CC0-1.0 | research | `algos/aead/lilliputae/lilliputaeii128v1` | LICENSE, ORIGIN.md |
+| [lilliputaeii128v11](lilliputaeii128v11/) | CC0-1.0 | research | `algos/aead/lilliputaeii128/lilliputaeii128v11` | LICENSE, ORIGIN.md |
+| [lilliputaeii192v1](lilliputaeii192v1/) | CC0-1.0 | research | `algos/aead/lilliputae/lilliputaeii192v1` | LICENSE, ORIGIN.md |
+| [lilliputaeii192v11](lilliputaeii192v11/) | CC0-1.0 | research | `algos/aead/lilliputaeii192/lilliputaeii192v11` | LICENSE, ORIGIN.md |
+| [lilliputaeii256v1](lilliputaeii256v1/) | CC0-1.0 | research | `algos/aead/lilliputae/lilliputaeii256v1` | LICENSE, ORIGIN.md |
+| [lilliputaeii256v11](lilliputaeii256v11/) | CC0-1.0 | research | `algos/aead/lilliputaeii256/lilliputaeii256v11` | LICENSE, ORIGIN.md |
 | [lima-encapcca](lima-encapcca/) | NOASSERTION | research | `algos/kem/lima/lima-encapcca` | LICENSE, ORIGIN.md |
 | [lima-encapcpa](lima-encapcpa/) | NOASSERTION | research | `algos/kem/lima/lima-encapcpa` | LICENSE, ORIGIN.md |
 | [lima2p1024cca](lima2p1024cca/) | NOASSERTION | research | `algos/kem/lima2p1024cca/lima2p1024cca` | LICENSE, ORIGIN.md |
@@ -1712,8 +1712,8 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [lsh-512-224](lsh-512-224/) | MIT | candidate | `algos/hash/lsh/lsh-512-224` | LICENSE, ORIGIN.md |
 | [lsh-512-256](lsh-512-256/) | MIT | standard | `algos/hash/lsh/lsh-512-256` | LICENSE, ORIGIN.md |
 | [lsh-512-384](lsh-512-384/) | MIT | standard | `algos/hash/lsh/lsh-512-384` | LICENSE, ORIGIN.md |
-| [lsh256](lsh256/) | NOASSERTION | research | `algos/hash/lsh256/lsh256` | LICENSE, ORIGIN.md |
-| [lsh512](lsh512/) | NOASSERTION | research | `algos/hash/lsh512/lsh512` | LICENSE, ORIGIN.md |
+| [lsh256](lsh256/) | MIT | research | `algos/hash/lsh256/lsh256` | LICENSE, ORIGIN.md |
+| [lsh512](lsh512/) | MIT | research | `algos/hash/lsh512/lsh512` | LICENSE, ORIGIN.md |
 | [luc-hmp-1024-sha256](luc-hmp-1024-sha256/) | BSL-1.0 | research | `algos/sign/luc/luc-hmp-1024-sha256` | LICENSE, ORIGIN.md |
 | [luc-ies-1024-sha256](luc-ies-1024-sha256/) | BSL-1.0 | research | `algos/pke/luc/luc-ies-1024-sha256` | LICENSE, ORIGIN.md |
 | [luc-oaep-2048-sha256](luc-oaep-2048-sha256/) | BSL-1.0 | research | `algos/pke/luc/luc-oaep-2048-sha256` | LICENSE, ORIGIN.md |
@@ -1734,14 +1734,14 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [luffa512](luffa512/) | NOASSERTION | research | `algos/hash/luffa512/luffa512` | LICENSE, ORIGIN.md |
 | [luhn](luhn/) | MIT | standard | `algos/checksum/luhn/luhn` | SOURCE.md |
 | [lunarkeyakv2](lunarkeyakv2/) | CC0-1.0 | research | `algos/aead/keyakv2/lunarkeyakv2` | LICENSE, ORIGIN.md |
-| [luov47-42-182](luov47-42-182/) | NOASSERTION | broken | `algos/sign/luov/luov47-42-182` | LICENSE, ORIGIN.md |
+| [luov47-42-182](luov47-42-182/) | NOASSERTION AND GPL-2.0-only | broken | `algos/sign/luov/luov47-42-182` | LICENSE, ORIGIN.md |
 | [luov4849242](luov4849242/) | NOASSERTION | broken | `algos/sign/luov/luov4849242` | LICENSE, ORIGIN.md |
-| [luov61-60-261](luov61-60-261/) | NOASSERTION | broken | `algos/sign/luov/luov61-60-261` | LICENSE, ORIGIN.md |
+| [luov61-60-261](luov61-60-261/) | NOASSERTION AND GPL-2.0-only | broken | `algos/sign/luov/luov61-60-261` | LICENSE, ORIGIN.md |
 | [luov6468330](luov6468330/) | NOASSERTION | broken | `algos/sign/luov/luov6468330` | LICENSE, ORIGIN.md |
-| [luov7-110-374](luov7-110-374/) | NOASSERTION | broken | `algos/sign/luov/luov7-110-374` | LICENSE, ORIGIN.md |
-| [luov7-57-197](luov7-57-197/) | NOASSERTION | broken | `algos/sign/luov/luov7-57-197` | LICENSE, ORIGIN.md |
-| [luov7-83-283](luov7-83-283/) | NOASSERTION | broken | `algos/sign/luov/luov7-83-283` | LICENSE, ORIGIN.md |
-| [luov79-76-341](luov79-76-341/) | NOASSERTION | broken | `algos/sign/luov/luov79-76-341` | LICENSE, ORIGIN.md |
+| [luov7-110-374](luov7-110-374/) | NOASSERTION AND GPL-2.0-only | broken | `algos/sign/luov/luov7-110-374` | LICENSE, ORIGIN.md |
+| [luov7-57-197](luov7-57-197/) | NOASSERTION AND GPL-2.0-only | broken | `algos/sign/luov/luov7-57-197` | LICENSE, ORIGIN.md |
+| [luov7-83-283](luov7-83-283/) | NOASSERTION AND GPL-2.0-only | broken | `algos/sign/luov/luov7-83-283` | LICENSE, ORIGIN.md |
+| [luov79-76-341](luov79-76-341/) | NOASSERTION AND GPL-2.0-only | broken | `algos/sign/luov/luov79-76-341` | LICENSE, ORIGIN.md |
 | [luov8086399](luov8086399/) | NOASSERTION | broken | `algos/sign/luov/luov8086399` | LICENSE, ORIGIN.md |
 | [luov8117404](luov8117404/) | NOASSERTION | research | `algos/sign/luo/luov8117404` | LICENSE, ORIGIN.md |
 | [luov863256](luov863256/) | NOASSERTION | broken | `algos/sign/luov/luov863256` | LICENSE, ORIGIN.md |
@@ -1821,14 +1821,14 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [md5](md5/) | MIT OR Apache-2.0 | broken | `algos/hash/md/md5` | SOURCE.md |
 | [md5crypt](md5crypt/) | MIT | broken | `algos/pwhash/crypt/md5crypt` | SOURCE.md |
 | [md6](md6/) | MIT | research | `algos/hash/md6/md6` | LICENSE, ORIGIN.md |
-| [md6-224-sha3r1](md6-224-sha3r1/) | NOASSERTION | research | `algos/hash/md6-sha3r1/md6-224-sha3r1` | LICENSE, ORIGIN.md |
-| [md6-256-sha3r1](md6-256-sha3r1/) | NOASSERTION | research | `algos/hash/md6-sha3r1/md6-256-sha3r1` | LICENSE, ORIGIN.md |
-| [md6-384-sha3r1](md6-384-sha3r1/) | NOASSERTION | research | `algos/hash/md6-sha3r1/md6-384-sha3r1` | LICENSE, ORIGIN.md |
-| [md6-512-sha3r1](md6-512-sha3r1/) | NOASSERTION | research | `algos/hash/md6-sha3r1/md6-512-sha3r1` | LICENSE, ORIGIN.md |
-| [md6d224](md6d224/) | NOASSERTION | research | `algos/hash/md6d224/md6d224` | LICENSE, ORIGIN.md |
-| [md6d256](md6d256/) | NOASSERTION | research | `algos/hash/md6d256/md6d256` | LICENSE, ORIGIN.md |
-| [md6d384](md6d384/) | NOASSERTION | research | `algos/hash/md6d384/md6d384` | LICENSE, ORIGIN.md |
-| [md6d512](md6d512/) | NOASSERTION | research | `algos/hash/md6d512/md6d512` | LICENSE, ORIGIN.md |
+| [md6-224-sha3r1](md6-224-sha3r1/) | MIT | research | `algos/hash/md6-sha3r1/md6-224-sha3r1` | LICENSE, ORIGIN.md |
+| [md6-256-sha3r1](md6-256-sha3r1/) | MIT | research | `algos/hash/md6-sha3r1/md6-256-sha3r1` | LICENSE, ORIGIN.md |
+| [md6-384-sha3r1](md6-384-sha3r1/) | MIT | research | `algos/hash/md6-sha3r1/md6-384-sha3r1` | LICENSE, ORIGIN.md |
+| [md6-512-sha3r1](md6-512-sha3r1/) | MIT | research | `algos/hash/md6-sha3r1/md6-512-sha3r1` | LICENSE, ORIGIN.md |
+| [md6d224](md6d224/) | MIT | research | `algos/hash/md6d224/md6d224` | LICENSE, ORIGIN.md |
+| [md6d256](md6d256/) | MIT | research | `algos/hash/md6d256/md6d256` | LICENSE, ORIGIN.md |
+| [md6d384](md6d384/) | MIT | research | `algos/hash/md6d384/md6d384` | LICENSE, ORIGIN.md |
+| [md6d512](md6d512/) | MIT | research | `algos/hash/md6d512/md6d512` | LICENSE, ORIGIN.md |
 | [mdc-2](mdc-2/) | Apache-2.0 | legacy | `algos/hash/mdc-2/mdc-2` | LICENSE, ORIGIN.md |
 | [meds13220-r1](meds13220-r1/) | NOASSERTION | research | `algos/sign/meds-r1/meds13220-r1` | LICENSE, ORIGIN.md |
 | [meds134180-r1](meds134180-r1/) | NOASSERTION | research | `algos/sign/meds-r1/meds134180-r1` | LICENSE, ORIGIN.md |
@@ -1851,7 +1851,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [mickey-v2-80](mickey-v2-80/) | NOASSERTION | research | `algos/stream/mickey/mickey-v2-80` | LICENSE, ORIGIN.md |
 | [milenage](milenage/) | GPL-2.0-or-later | candidate | `algos/kdf/milenage/milenage` | LICENSE, ORIGIN.md |
 | [minalpher](minalpher/) | LicenseRef-BSD-unspecified | research | `algos/aead/minalpher/minalpher` | LICENSE, ORIGIN.md |
-| [minalpherv11](minalpherv11/) | NOASSERTION | research | `algos/aead/minalpher/minalpherv11` | LICENSE, ORIGIN.md |
+| [minalpherv11](minalpherv11/) | BSD-2-Clause | research | `algos/aead/minalpher/minalpherv11` | LICENSE, ORIGIN.md |
 | [mir-1](mir-1/) | NOASSERTION | broken | `algos/stream/mir-1/mir-1` | LICENSE, ORIGIN.md |
 | [mira-128f](mira-128f/) | NOASSERTION | research | `algos/sign/mira/mira-128f` | LICENSE, ORIGIN.md |
 | [mira-128s](mira-128s/) | NOASSERTION | research | `algos/sign/mira/mira-128s` | LICENSE, ORIGIN.md |
@@ -1982,10 +1982,10 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [mqom3cat5gf16shortot](mqom3cat5gf16shortot/) | NOASSERTION | research | `algos/sign/mqom3cat5gf16shortot/mqom3cat5gf16shortot` | LICENSE, ORIGIN.md |
 | [mqom3cat5gf2shorterct](mqom3cat5gf2shorterct/) | NOASSERTION | research | `algos/sign/mqom3cat5gf2shorterct/mqom3cat5gf2shorterct` | LICENSE, ORIGIN.md |
 | [mqom3cat5gf2shorterot](mqom3cat5gf2shorterot/) | NOASSERTION | research | `algos/sign/mqom3cat5gf2shorterot/mqom3cat5gf2shorterot` | LICENSE, ORIGIN.md |
-| [mqqsig160](mqqsig160/) | NOASSERTION | broken | `algos/sign/mqqsig/mqqsig160` | LICENSE, ORIGIN.md |
-| [mqqsig192](mqqsig192/) | NOASSERTION | broken | `algos/sign/mqqsig192/mqqsig192` | LICENSE, ORIGIN.md |
-| [mqqsig224](mqqsig224/) | NOASSERTION | broken | `algos/sign/mqqsig224/mqqsig224` | LICENSE, ORIGIN.md |
-| [mqqsig256](mqqsig256/) | NOASSERTION | broken | `algos/sign/mqqsig256/mqqsig256` | LICENSE, ORIGIN.md |
+| [mqqsig160](mqqsig160/) | GPL-3.0-or-later | broken | `algos/sign/mqqsig/mqqsig160` | LICENSE, ORIGIN.md |
+| [mqqsig192](mqqsig192/) | NOASSERTION AND GPL-3.0-or-later | broken | `algos/sign/mqqsig192/mqqsig192` | LICENSE, ORIGIN.md |
+| [mqqsig224](mqqsig224/) | NOASSERTION AND GPL-3.0-or-later | broken | `algos/sign/mqqsig224/mqqsig224` | LICENSE, ORIGIN.md |
+| [mqqsig256](mqqsig256/) | NOASSERTION AND GPL-3.0-or-later | broken | `algos/sign/mqqsig256/mqqsig256` | LICENSE, ORIGIN.md |
 | [mqsignlr25611272](mqsignlr25611272/) | NOASSERTION | research | `algos/sign/mqsignlr25611272/mqsignlr25611272` | LICENSE, ORIGIN.md |
 | [mqsignlr25614896](mqsignlr25614896/) | NOASSERTION | research | `algos/sign/mqsignlr25614896/mqsignlr25614896` | LICENSE, ORIGIN.md |
 | [mqsignlr2567246](mqsignlr2567246/) | NOASSERTION | research | `algos/sign/mqsignlr2567246/mqsignlr2567246` | LICENSE, ORIGIN.md |
@@ -2023,23 +2023,23 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [newhope512cpa-r2](newhope512cpa-r2/) | NOASSERTION | research | `algos/kem/newhope-r2/newhope512cpa-r2` | LICENSE, ORIGIN.md |
 | [nist521gs](nist521gs/) | NOASSERTION | research | `algos/kex/nist521gs/nist521gs` | LICENSE, ORIGIN.md |
 | [nls](nls/) | NOASSERTION | research | `algos/stream/estream-nls/nls` | LICENSE, ORIGIN.md |
-| [noekeon](noekeon/) | NOASSERTION | research | `algos/block/noekeon/noekeon` | LICENSE, ORIGIN.md |
+| [noekeon](noekeon/) | LicenseRef-Public-Domain AND Unlicense | research | `algos/block/noekeon/noekeon` | LICENSE, ORIGIN.md |
 | [norx](norx/) | CC0-1.0 | research | `algos/aead/norx/norx` | LICENSE |
-| [norx3241v1](norx3241v1/) | NOASSERTION | research | `algos/aead/norx3241v1/norx3241v1` | LICENSE, ORIGIN.md |
-| [norx3241v2](norx3241v2/) | NOASSERTION | research | `algos/aead/norx/norx3241v2` | LICENSE, ORIGIN.md |
-| [norx3241v3](norx3241v3/) | NOASSERTION | research | `algos/aead/norx3241/norx3241v3` | LICENSE, ORIGIN.md |
-| [norx3261v1](norx3261v1/) | NOASSERTION | research | `algos/aead/norx3261v1/norx3261v1` | LICENSE, ORIGIN.md |
-| [norx3261v2](norx3261v2/) | NOASSERTION | research | `algos/aead/norx/norx3261v2` | LICENSE, ORIGIN.md |
-| [norx3261v3](norx3261v3/) | NOASSERTION | research | `algos/aead/norx3261/norx3261v3` | LICENSE, ORIGIN.md |
-| [norx6441v1](norx6441v1/) | NOASSERTION | research | `algos/aead/norx6441v1/norx6441v1` | LICENSE, ORIGIN.md |
-| [norx6441v2](norx6441v2/) | NOASSERTION | research | `algos/aead/norx6441v2/norx6441v2` | LICENSE, ORIGIN.md |
-| [norx6441v3](norx6441v3/) | NOASSERTION | research | `algos/aead/norx6441/norx6441v3` | LICENSE, ORIGIN.md |
-| [norx6444v1](norx6444v1/) | NOASSERTION | research | `algos/aead/norx6444v1/norx6444v1` | LICENSE, ORIGIN.md |
-| [norx6444v2](norx6444v2/) | NOASSERTION | research | `algos/aead/norx6444v2/norx6444v2` | LICENSE, ORIGIN.md |
-| [norx6444v3](norx6444v3/) | NOASSERTION | research | `algos/aead/norx6444/norx6444v3` | LICENSE, ORIGIN.md |
-| [norx6461v1](norx6461v1/) | NOASSERTION | research | `algos/aead/norx6461v1/norx6461v1` | LICENSE, ORIGIN.md |
-| [norx6461v2](norx6461v2/) | NOASSERTION | research | `algos/aead/norx6461v2/norx6461v2` | LICENSE, ORIGIN.md |
-| [norx6461v3](norx6461v3/) | NOASSERTION | research | `algos/aead/norx6461/norx6461v3` | LICENSE, ORIGIN.md |
+| [norx3241v1](norx3241v1/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/aead/norx3241v1/norx3241v1` | LICENSE, ORIGIN.md |
+| [norx3241v2](norx3241v2/) | CC0-1.0 | research | `algos/aead/norx/norx3241v2` | LICENSE, ORIGIN.md |
+| [norx3241v3](norx3241v3/) | CC0-1.0 | research | `algos/aead/norx3241/norx3241v3` | LICENSE, ORIGIN.md |
+| [norx3261v1](norx3261v1/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/aead/norx3261v1/norx3261v1` | LICENSE, ORIGIN.md |
+| [norx3261v2](norx3261v2/) | CC0-1.0 | research | `algos/aead/norx/norx3261v2` | LICENSE, ORIGIN.md |
+| [norx3261v3](norx3261v3/) | CC0-1.0 | research | `algos/aead/norx3261/norx3261v3` | LICENSE, ORIGIN.md |
+| [norx6441v1](norx6441v1/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/aead/norx6441v1/norx6441v1` | LICENSE, ORIGIN.md |
+| [norx6441v2](norx6441v2/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/aead/norx6441v2/norx6441v2` | LICENSE, ORIGIN.md |
+| [norx6441v3](norx6441v3/) | CC0-1.0 | research | `algos/aead/norx6441/norx6441v3` | LICENSE, ORIGIN.md |
+| [norx6444v1](norx6444v1/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/aead/norx6444v1/norx6444v1` | LICENSE, ORIGIN.md |
+| [norx6444v2](norx6444v2/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/aead/norx6444v2/norx6444v2` | LICENSE, ORIGIN.md |
+| [norx6444v3](norx6444v3/) | CC0-1.0 | research | `algos/aead/norx6444/norx6444v3` | LICENSE, ORIGIN.md |
+| [norx6461v1](norx6461v1/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/aead/norx6461v1/norx6461v1` | LICENSE, ORIGIN.md |
+| [norx6461v2](norx6461v2/) | CC0-1.0 AND LicenseRef-Public-Domain | research | `algos/aead/norx6461v2/norx6461v2` | LICENSE, ORIGIN.md |
+| [norx6461v3](norx6461v3/) | CC0-1.0 | research | `algos/aead/norx6461/norx6461v3` | LICENSE, ORIGIN.md |
 | [nr-2048-sha256](nr-2048-sha256/) | BSL-1.0 | legacy | `algos/sign/nyberg-rueppel/nr-2048-sha256` | LICENSE, ORIGIN.md |
 | [nround2-kem-nd-l1-r1](nround2-kem-nd-l1-r1/) | NOASSERTION | research | `algos/kem/round2/nround2-kem-nd-l1-r1` | LICENSE, ORIGIN.md |
 | [nround2-kem-nd-l2-r1](nround2-kem-nd-l2-r1/) | NOASSERTION | research | `algos/kem/round2/nround2-kem-nd-l2-r1` | LICENSE, ORIGIN.md |
@@ -2169,8 +2169,8 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [parallel-phc](parallel-phc/) | MIT | research | `algos/pwhash/parallel/parallel-phc` | LICENSE, ORIGIN.md |
 | [parallelhash128](parallelhash128/) | CC0-1.0 | standard | `algos/hash/parallelhash/parallelhash128` | SOURCE.md |
 | [parallelhash256](parallelhash256/) | CC0-1.0 | standard | `algos/hash/parallelhash/parallelhash256` | SOURCE.md |
-| [pass769](pass769/) | NOASSERTION | research | `algos/sign/pass769/pass769` | LICENSE, ORIGIN.md |
-| [pass863](pass863/) | NOASSERTION | research | `algos/sign/pass863/pass863` | LICENSE, ORIGIN.md |
+| [pass769](pass769/) | NOASSERTION AND GPL-2.0-or-later | research | `algos/sign/pass769/pass769` | LICENSE, ORIGIN.md |
+| [pass863](pass863/) | NOASSERTION AND GPL-2.0-or-later | research | `algos/sign/pass863/pass863` | LICENSE, ORIGIN.md |
 | [pbkdf1-sha1](pbkdf1-sha1/) | BSD-2-Clause | legacy | `algos/kdf/pbkdf1/pbkdf1-sha1` | LICENSE, ORIGIN.md |
 | [pbkdf2](pbkdf2/) | MIT OR Apache-2.0 | standard | `algos/pwhash/pbkdf2/pbkdf2` | SOURCE.md |
 | [pbkdf2-hmac-sha1](pbkdf2-hmac-sha1/) | MIT OR Apache-2.0 | legacy | `algos/pwhash/pbkdf2/pbkdf2-hmac-sha1` | SOURCE.md |
@@ -2220,17 +2220,17 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [photonbeetlehash256rate32v1](photonbeetlehash256rate32v1/) | NOASSERTION | research | `algos/hash/photonbeetlehash256rate32/photonbeetlehash256rate32v1` | LICENSE, ORIGIN.md |
 | [phpass](phpass/) | LicenseRef-Public-Domain | legacy | `algos/pwhash/phpass/phpass` | LICENSE, ORIGIN.md |
 | [pi16cipher096v1](pi16cipher096v1/) | NOASSERTION | research | `algos/aead/pi-cipher/pi16cipher096v1` | LICENSE, ORIGIN.md |
-| [pi16cipher096v2](pi16cipher096v2/) | NOASSERTION | research | `algos/aead/pi-cipher/pi16cipher096v2` | LICENSE, ORIGIN.md |
+| [pi16cipher096v2](pi16cipher096v2/) | NOASSERTION AND GPL-3.0-or-later | research | `algos/aead/pi-cipher/pi16cipher096v2` | LICENSE, ORIGIN.md |
 | [pi16cipher128v1](pi16cipher128v1/) | NOASSERTION | research | `algos/aead/pi-cipher/pi16cipher128v1` | LICENSE, ORIGIN.md |
-| [pi16cipher128v2](pi16cipher128v2/) | NOASSERTION | research | `algos/aead/pi-cipher/pi16cipher128v2` | LICENSE, ORIGIN.md |
+| [pi16cipher128v2](pi16cipher128v2/) | NOASSERTION AND GPL-3.0-or-later | research | `algos/aead/pi-cipher/pi16cipher128v2` | LICENSE, ORIGIN.md |
 | [pi32cipher128v1](pi32cipher128v1/) | NOASSERTION | research | `algos/aead/pi-cipher/pi32cipher128v1` | LICENSE, ORIGIN.md |
-| [pi32cipher128v2](pi32cipher128v2/) | NOASSERTION | research | `algos/aead/pi-cipher/pi32cipher128v2` | LICENSE, ORIGIN.md |
+| [pi32cipher128v2](pi32cipher128v2/) | NOASSERTION AND GPL-3.0-or-later | research | `algos/aead/pi-cipher/pi32cipher128v2` | LICENSE, ORIGIN.md |
 | [pi32cipher256v1](pi32cipher256v1/) | NOASSERTION | research | `algos/aead/pi-cipher/pi32cipher256v1` | LICENSE, ORIGIN.md |
-| [pi32cipher256v2](pi32cipher256v2/) | NOASSERTION | research | `algos/aead/pi-cipher/pi32cipher256v2` | LICENSE, ORIGIN.md |
+| [pi32cipher256v2](pi32cipher256v2/) | NOASSERTION AND GPL-3.0-or-later | research | `algos/aead/pi-cipher/pi32cipher256v2` | LICENSE, ORIGIN.md |
 | [pi64cipher128v1](pi64cipher128v1/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher128v1` | LICENSE, ORIGIN.md |
-| [pi64cipher128v2](pi64cipher128v2/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher128v2` | LICENSE, ORIGIN.md |
+| [pi64cipher128v2](pi64cipher128v2/) | NOASSERTION AND GPL-3.0-or-later | research | `algos/aead/pi-cipher/pi64cipher128v2` | LICENSE, ORIGIN.md |
 | [pi64cipher256v1](pi64cipher256v1/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher256v1` | LICENSE, ORIGIN.md |
-| [pi64cipher256v2](pi64cipher256v2/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher256v2` | LICENSE, ORIGIN.md |
+| [pi64cipher256v2](pi64cipher256v2/) | NOASSERTION AND GPL-3.0-or-later | research | `algos/aead/pi-cipher/pi64cipher256v2` | LICENSE, ORIGIN.md |
 | [pi64cipher256v2wideblock16kb](pi64cipher256v2wideblock16kb/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher256v2wideblock16kb` | LICENSE, ORIGIN.md |
 | [pi64cipher256v2wideblock2kb](pi64cipher256v2wideblock2kb/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher256v2wideblock2kb` | LICENSE, ORIGIN.md |
 | [pi64cipher256v2wideblock4kb](pi64cipher256v2wideblock4kb/) | NOASSERTION | research | `algos/aead/pi-cipher/pi64cipher256v2wideblock4kb` | LICENSE, ORIGIN.md |
@@ -2328,12 +2328,12 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [pyjamask96aeadv1](pyjamask96aeadv1/) | NOASSERTION | research | `algos/aead/pyjamask96aead/pyjamask96aeadv1` | LICENSE, ORIGIN.md |
 | [pypy](pypy/) | NOASSERTION | broken | `algos/stream/py/pypy` | LICENSE, ORIGIN.md |
 | [pyrhash](pyrhash/) | NOASSERTION | research | `algos/mac/pyrhash/pyrhash` | LICENSE, ORIGIN.md |
-| [qameleon128128128tcgpv1](qameleon128128128tcgpv1/) | NOASSERTION | research | `algos/aead/qameleon128128128tcgp/qameleon128128128tcgpv1` | LICENSE, ORIGIN.md |
-| [qameleon12812864gpv1](qameleon12812864gpv1/) | NOASSERTION | research | `algos/aead/qameleon12812864gp/qameleon12812864gpv1` | LICENSE, ORIGIN.md |
-| [qameleon12812896gpv1](qameleon12812896gpv1/) | NOASSERTION | research | `algos/aead/qameleon12812896gp/qameleon12812896gpv1` | LICENSE, ORIGIN.md |
-| [qameleon1286464mev1](qameleon1286464mev1/) | NOASSERTION | research | `algos/aead/qameleon1286464me/qameleon1286464mev1` | LICENSE, ORIGIN.md |
-| [qameleon6464nnmev1](qameleon6464nnmev1/) | NOASSERTION | research | `algos/aead/qameleon6464nnme/qameleon6464nnmev1` | LICENSE, ORIGIN.md |
-| [qameleon6464tcmev1](qameleon6464tcmev1/) | NOASSERTION | research | `algos/aead/qameleon6464tcme/qameleon6464tcmev1` | LICENSE, ORIGIN.md |
+| [qameleon128128128tcgpv1](qameleon128128128tcgpv1/) | LicenseRef-Public-Domain | research | `algos/aead/qameleon128128128tcgp/qameleon128128128tcgpv1` | LICENSE, ORIGIN.md |
+| [qameleon12812864gpv1](qameleon12812864gpv1/) | LicenseRef-Public-Domain | research | `algos/aead/qameleon12812864gp/qameleon12812864gpv1` | LICENSE, ORIGIN.md |
+| [qameleon12812896gpv1](qameleon12812896gpv1/) | LicenseRef-Public-Domain | research | `algos/aead/qameleon12812896gp/qameleon12812896gpv1` | LICENSE, ORIGIN.md |
+| [qameleon1286464mev1](qameleon1286464mev1/) | LicenseRef-Public-Domain | research | `algos/aead/qameleon1286464me/qameleon1286464mev1` | LICENSE, ORIGIN.md |
+| [qameleon6464nnmev1](qameleon6464nnmev1/) | LicenseRef-Public-Domain | research | `algos/aead/qameleon6464nnme/qameleon6464nnmev1` | LICENSE, ORIGIN.md |
+| [qameleon6464tcmev1](qameleon6464tcmev1/) | LicenseRef-Public-Domain | research | `algos/aead/qameleon6464tcme/qameleon6464tcmev1` | LICENSE, ORIGIN.md |
 | [qarma64](qarma64/) | MIT | research | `algos/block/qarma/qarma64` | LICENSE, ORIGIN.md |
 | [qc-mdpc-mdpc](qc-mdpc-mdpc/) | NOASSERTION | research | `algos/kem/qc-mdpc/qc-mdpc-mdpc` | LICENSE, ORIGIN.md |
 | [qruov-1q127l10aes](qruov-1q127l10aes/) | 0BSD | research | `algos/sign/qruov/qruov-1q127l10aes` | LICENSE, ORIGIN.md |
@@ -2486,7 +2486,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [rc2](rc2/) | MIT OR Apache-2.0 | broken | `algos/block/rc/rc2` | SOURCE.md |
 | [rc4](rc4/) | MIT OR Apache-2.0 | broken | `algos/stream/rc4/rc4` | SOURCE.md |
 | [rc5](rc5/) | MIT OR Apache-2.0 | legacy | `algos/block/rc/rc5` | SOURCE.md |
-| [rc6](rc6/) | NOASSERTION | research | `algos/block/rc/rc6` | LICENSE, ORIGIN.md |
+| [rc6](rc6/) | LicenseRef-Public-Domain AND Unlicense | research | `algos/block/rc/rc6` | LICENSE, ORIGIN.md |
 | [red-pike](red-pike/) | MIT | research | `algos/block/redpike/red-pike` | LICENSE, ORIGIN.md |
 | [redgemss128](redgemss128/) | NOASSERTION AND LGPL-2.1-or-later AND CC0-1.0 | broken | `algos/sign/redgemss128/redgemss128` | LICENSE, ORIGIN.md |
 | [redgemss128v2](redgemss128v2/) | NOASSERTION | broken | `algos/sign/redgemss128/redgemss128v2` | LICENSE, ORIGIN.md |
@@ -2501,7 +2501,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [remusn3v1](remusn3v1/) | NOASSERTION | research | `algos/aead/remusn3/remusn3v1` | LICENSE, ORIGIN.md |
 | [rfsb509](rfsb509/) | NOASSERTION | research | `algos/hash/rfsb509/rfsb509` | LICENSE, ORIGIN.md |
 | [rig-phc](rig-phc/) | MIT | research | `algos/pwhash/rig/rig-phc` | LICENSE, ORIGIN.md |
-| [rig-v1-0-phc](rig-v1-0-phc/) | NOASSERTION | research | `algos/pwhash/rig/rig-v1-0-phc` | LICENSE, ORIGIN.md |
+| [rig-v1-0-phc](rig-v1-0-phc/) | CC0-1.0 | research | `algos/pwhash/rig/rig-v1-0-phc` | LICENSE, ORIGIN.md |
 | [rijndael-192-block](rijndael-192-block/) | LGPL-2.1-or-later | research | `algos/block/rijndael/rijndael-192-block` | LICENSE, ORIGIN.md |
 | [rijndael-256-block](rijndael-256-block/) | LGPL-2.1-or-later | research | `algos/block/rijndael/rijndael-256-block` | LICENSE, ORIGIN.md |
 | [ripemd128](ripemd128/) | MIT OR Apache-2.0 | legacy | `algos/hash/ripemd/ripemd128` | SOURCE.md |
@@ -2554,8 +2554,8 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [ronald4096](ronald4096/) | NOASSERTION AND OpenSSL | legacy | `algos/sign/ronald/ronald4096` | LICENSE, ORIGIN.md |
 | [ronald512](ronald512/) | NOASSERTION AND OpenSSL | broken | `algos/sign/ronald/ronald512` | LICENSE, ORIGIN.md |
 | [ronald768](ronald768/) | NOASSERTION AND OpenSSL | broken | `algos/sign/ronald/ronald768` | LICENSE, ORIGIN.md |
-| [round3jh256](round3jh256/) | NOASSERTION | research | `algos/hash/round3jh256/round3jh256` | LICENSE, ORIGIN.md |
-| [round3jh512](round3jh512/) | NOASSERTION | research | `algos/hash/round3jh512/round3jh512` | LICENSE, ORIGIN.md |
+| [round3jh256](round3jh256/) | CC0-1.0 | research | `algos/hash/round3jh256/round3jh256` | LICENSE, ORIGIN.md |
+| [round3jh512](round3jh512/) | CC0-1.0 | research | `algos/hash/round3jh512/round3jh512` | LICENSE, ORIGIN.md |
 | [round5-r5n1-1kem-0d](round5-r5n1-1kem-0d/) | NOASSERTION | research | `algos/kem/round5/round5-r5n1-1kem-0d` | LICENSE, ORIGIN.md |
 | [round5-r5nd-1kem-0d](round5-r5nd-1kem-0d/) | NOASSERTION | research | `algos/kem/round5/round5-r5nd-1kem-0d` | LICENSE, ORIGIN.md |
 | [round5-r5nd-1pke-0d](round5-r5nd-1pke-0d/) | NOASSERTION | research | `algos/pke/round5/round5-r5nd-1pke-0d` | LICENSE, ORIGIN.md |
@@ -2582,17 +2582,17 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [rw-2048-sha256](rw-2048-sha256/) | BSL-1.0 | legacy | `algos/sign/rabin-williams/rw-2048-sha256` | LICENSE, ORIGIN.md |
 | [rwb0fuz1024](rwb0fuz1024/) | NOASSERTION | research | `algos/sign/rwb0fuz1024/rwb0fuz1024` | LICENSE, ORIGIN.md |
 | [ryde1f-r1](ryde1f-r1/) | NOASSERTION | research | `algos/sign/ryde-r1/ryde1f-r1` | LICENSE, ORIGIN.md |
-| [ryde1f-r2](ryde1f-r2/) | NOASSERTION | research | `algos/sign/ryde-r2/ryde1f-r2` | LICENSE, ORIGIN.md |
+| [ryde1f-r2](ryde1f-r2/) | CC0-1.0 | research | `algos/sign/ryde-r2/ryde1f-r2` | LICENSE, ORIGIN.md |
 | [ryde1s-r1](ryde1s-r1/) | NOASSERTION | research | `algos/sign/ryde-r1/ryde1s-r1` | LICENSE, ORIGIN.md |
-| [ryde1s-r2](ryde1s-r2/) | NOASSERTION | research | `algos/sign/ryde-r2/ryde1s-r2` | LICENSE, ORIGIN.md |
+| [ryde1s-r2](ryde1s-r2/) | CC0-1.0 | research | `algos/sign/ryde-r2/ryde1s-r2` | LICENSE, ORIGIN.md |
 | [ryde3f-r1](ryde3f-r1/) | NOASSERTION | research | `algos/sign/ryde-r1/ryde3f-r1` | LICENSE, ORIGIN.md |
-| [ryde3f-r2](ryde3f-r2/) | NOASSERTION | research | `algos/sign/ryde-r2/ryde3f-r2` | LICENSE, ORIGIN.md |
+| [ryde3f-r2](ryde3f-r2/) | CC0-1.0 | research | `algos/sign/ryde-r2/ryde3f-r2` | LICENSE, ORIGIN.md |
 | [ryde3s-r1](ryde3s-r1/) | NOASSERTION | research | `algos/sign/ryde-r1/ryde3s-r1` | LICENSE, ORIGIN.md |
-| [ryde3s-r2](ryde3s-r2/) | NOASSERTION | research | `algos/sign/ryde-r2/ryde3s-r2` | LICENSE, ORIGIN.md |
+| [ryde3s-r2](ryde3s-r2/) | CC0-1.0 | research | `algos/sign/ryde-r2/ryde3s-r2` | LICENSE, ORIGIN.md |
 | [ryde5f-r1](ryde5f-r1/) | NOASSERTION | research | `algos/sign/ryde-r1/ryde5f-r1` | LICENSE, ORIGIN.md |
-| [ryde5f-r2](ryde5f-r2/) | NOASSERTION | research | `algos/sign/ryde-r2/ryde5f-r2` | LICENSE, ORIGIN.md |
+| [ryde5f-r2](ryde5f-r2/) | CC0-1.0 | research | `algos/sign/ryde-r2/ryde5f-r2` | LICENSE, ORIGIN.md |
 | [ryde5s-r1](ryde5s-r1/) | NOASSERTION | research | `algos/sign/ryde-r1/ryde5s-r1` | LICENSE, ORIGIN.md |
-| [ryde5s-r2](ryde5s-r2/) | NOASSERTION | research | `algos/sign/ryde-r2/ryde5s-r2` | LICENSE, ORIGIN.md |
+| [ryde5s-r2](ryde5s-r2/) | CC0-1.0 | research | `algos/sign/ryde-r2/ryde5s-r2` | LICENSE, ORIGIN.md |
 | [saber-r1](saber-r1/) | NOASSERTION | research | `algos/kem/saber-r1/saber-r1` | LICENSE, ORIGIN.md |
 | [saber-r3](saber-r3/) | NOASSERTION | research | `algos/kem/saber-r3/saber-r3` | LICENSE, ORIGIN.md |
 | [saber2](saber2/) | NOASSERTION | research | `algos/kem/saber2/saber2` | LICENSE, ORIGIN.md |
@@ -2612,7 +2612,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [saefforkskinnyb128t256n120v1](saefforkskinnyb128t256n120v1/) | NOASSERTION | research | `algos/aead/forkae/saefforkskinnyb128t256n120v1` | LICENSE, ORIGIN.md |
 | [safer-k128](safer-k128/) | Unlicense | research | `algos/block/safer/safer-k128` | LICENSE, ORIGIN.md |
 | [safer-k64](safer-k64/) | Unlicense | research | `algos/block/safer/safer-k64` | LICENSE, ORIGIN.md |
-| [safer-plus](safer-plus/) | NOASSERTION | research | `algos/block/safer/safer-plus` | LICENSE, ORIGIN.md |
+| [safer-plus](safer-plus/) | LicenseRef-Public-Domain AND Unlicense | research | `algos/block/safer/safer-plus` | LICENSE, ORIGIN.md |
 | [safer-sk128](safer-sk128/) | Unlicense | research | `algos/block/safer/safer-sk128` | LICENSE, ORIGIN.md |
 | [safer-sk64](safer-sk64/) | Unlicense | research | `algos/block/safer/safer-sk64` | LICENSE, ORIGIN.md |
 | [sakke](sakke/) | GPL-3.0-or-later | candidate | `algos/pke/sakke/sakke` | LICENSE, ORIGIN.md |
@@ -2639,14 +2639,14 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [schwaemm-128-128](schwaemm-128-128/) | MIT | research | `algos/aead/sparkle/schwaemm-128-128` | LICENSE, ORIGIN.md |
 | [schwaemm-192-192](schwaemm-192-192/) | MIT | research | `algos/aead/sparkle/schwaemm-192-192` | LICENSE, ORIGIN.md |
 | [schwaemm-256-256](schwaemm-256-256/) | MIT | research | `algos/aead/sparkle/schwaemm-256-256` | LICENSE, ORIGIN.md |
-| [schwaemm128128v1](schwaemm128128v1/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm128128v1` | LICENSE, ORIGIN.md |
-| [schwaemm128128v2](schwaemm128128v2/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm128128v2` | LICENSE, ORIGIN.md |
-| [schwaemm192192v1](schwaemm192192v1/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm192192v1` | LICENSE, ORIGIN.md |
-| [schwaemm192192v2](schwaemm192192v2/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm192192v2` | LICENSE, ORIGIN.md |
-| [schwaemm256128v1](schwaemm256128v1/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm256128v1` | LICENSE, ORIGIN.md |
-| [schwaemm256128v2](schwaemm256128v2/) | NOASSERTION | research | `algos/aead/schwaemm256128/schwaemm256128v2` | LICENSE, ORIGIN.md |
-| [schwaemm256256v1](schwaemm256256v1/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm256256v1` | LICENSE, ORIGIN.md |
-| [schwaemm256256v2](schwaemm256256v2/) | NOASSERTION | research | `algos/aead/sparkle/schwaemm256256v2` | LICENSE, ORIGIN.md |
+| [schwaemm128128v1](schwaemm128128v1/) | GPL-3.0-or-later | research | `algos/aead/sparkle/schwaemm128128v1` | LICENSE, ORIGIN.md |
+| [schwaemm128128v2](schwaemm128128v2/) | GPL-3.0-or-later | research | `algos/aead/sparkle/schwaemm128128v2` | LICENSE, ORIGIN.md |
+| [schwaemm192192v1](schwaemm192192v1/) | GPL-3.0-or-later | research | `algos/aead/sparkle/schwaemm192192v1` | LICENSE, ORIGIN.md |
+| [schwaemm192192v2](schwaemm192192v2/) | GPL-3.0-or-later | research | `algos/aead/sparkle/schwaemm192192v2` | LICENSE, ORIGIN.md |
+| [schwaemm256128v1](schwaemm256128v1/) | GPL-3.0-or-later | research | `algos/aead/sparkle/schwaemm256128v1` | LICENSE, ORIGIN.md |
+| [schwaemm256128v2](schwaemm256128v2/) | GPL-3.0-or-later | research | `algos/aead/schwaemm256128/schwaemm256128v2` | LICENSE, ORIGIN.md |
+| [schwaemm256256v1](schwaemm256256v1/) | GPL-3.0-or-later | research | `algos/aead/sparkle/schwaemm256256v1` | LICENSE, ORIGIN.md |
+| [schwaemm256256v2](schwaemm256256v2/) | GPL-3.0-or-later | research | `algos/aead/sparkle/schwaemm256256v2` | LICENSE, ORIGIN.md |
 | [sclaus1024](sclaus1024/) | BSL-1.0 | legacy | `algos/kex/claus/sclaus1024` | LICENSE, ORIGIN.md |
 | [sclaus2048](sclaus2048/) | BSL-1.0 | legacy | `algos/kex/claus/sclaus2048` | LICENSE, ORIGIN.md |
 | [scream](scream/) | NOASSERTION | research | `algos/aead/scream/scream` | LICENSE, ORIGIN.md |
@@ -2735,7 +2735,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [shake256](shake256/) | MIT OR Apache-2.0 | standard | `algos/xof/sha3/shake256` | SOURCE.md |
 | [shake256-ossl](shake256-ossl/) | Apache-2.0 | standard | `algos/xof/sha3/shake256-ossl` | LICENSE.txt |
 | [shamashashv1](shamashashv1/) | NOASSERTION | research | `algos/hash/shamashshamashash/shamashashv1` | LICENSE, ORIGIN.md |
-| [shamashv1](shamashv1/) | NOASSERTION | research | `algos/aead/shamash/shamashv1` | LICENSE, ORIGIN.md |
+| [shamashv1](shamashv1/) | LicenseRef-Public-Domain | research | `algos/aead/shamash/shamashv1` | LICENSE, ORIGIN.md |
 | [shamata-224-sha3r1](shamata-224-sha3r1/) | NOASSERTION | research | `algos/hash/shamata-sha3r1/shamata-224-sha3r1` | LICENSE, ORIGIN.md |
 | [shamata-256-sha3r1](shamata-256-sha3r1/) | NOASSERTION | research | `algos/hash/shamata-sha3r1/shamata-256-sha3r1` | LICENSE, ORIGIN.md |
 | [shamata-384-sha3r1](shamata-384-sha3r1/) | NOASSERTION | research | `algos/hash/shamata-sha3r1/shamata-384-sha3r1` | LICENSE, ORIGIN.md |
@@ -2754,26 +2754,26 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [shavite3256](shavite3256/) | NOASSERTION | research | `algos/hash/shavite3256/shavite3256` | LICENSE, ORIGIN.md |
 | [shavite3512](shavite3512/) | NOASSERTION | research | `algos/hash/shavite3512/shavite3512` | LICENSE, ORIGIN.md |
 | [shell](shell/) | LicenseRef-GPL-unspecified AND LicenseRef-Public-Domain | research | `algos/aead/shell/shell` | LICENSE, ORIGIN.md |
-| [shellaes128v1d4n64](shellaes128v1d4n64/) | NOASSERTION | research | `algos/aead/shellaes128v1d4n64/shellaes128v1d4n64` | LICENSE, ORIGIN.md |
-| [shellaes128v1d4n80](shellaes128v1d4n80/) | NOASSERTION | research | `algos/aead/shellaes128v1d4n80/shellaes128v1d4n80` | LICENSE, ORIGIN.md |
-| [shellaes128v1d5n64](shellaes128v1d5n64/) | NOASSERTION | research | `algos/aead/shellaes128v1d5n64/shellaes128v1d5n64` | LICENSE, ORIGIN.md |
-| [shellaes128v1d5n80](shellaes128v1d5n80/) | NOASSERTION | research | `algos/aead/shellaes128v1d5n80/shellaes128v1d5n80` | LICENSE, ORIGIN.md |
-| [shellaes128v1d6n64](shellaes128v1d6n64/) | NOASSERTION | research | `algos/aead/shellaes128v1d6n64/shellaes128v1d6n64` | LICENSE, ORIGIN.md |
-| [shellaes128v1d6n80](shellaes128v1d6n80/) | NOASSERTION | research | `algos/aead/shellaes128v1d6n80/shellaes128v1d6n80` | LICENSE, ORIGIN.md |
-| [shellaes128v1d7n64](shellaes128v1d7n64/) | NOASSERTION | research | `algos/aead/shellaes128v1d7n64/shellaes128v1d7n64` | LICENSE, ORIGIN.md |
-| [shellaes128v1d7n80](shellaes128v1d7n80/) | NOASSERTION | research | `algos/aead/shellaes128v1d7n80/shellaes128v1d7n80` | LICENSE, ORIGIN.md |
-| [shellaes128v1d8n64](shellaes128v1d8n64/) | NOASSERTION | research | `algos/aead/shellaes128v1d8n64/shellaes128v1d8n64` | LICENSE, ORIGIN.md |
-| [shellaes128v1d8n80](shellaes128v1d8n80/) | NOASSERTION | research | `algos/aead/shellaes128v1d8n80/shellaes128v1d8n80` | LICENSE, ORIGIN.md |
-| [shellaes128v2d4n64](shellaes128v2d4n64/) | NOASSERTION | research | `algos/aead/shellaes128v2d4n64/shellaes128v2d4n64` | LICENSE, ORIGIN.md |
-| [shellaes128v2d4n80](shellaes128v2d4n80/) | NOASSERTION | research | `algos/aead/shellaes128v2d4n80/shellaes128v2d4n80` | LICENSE, ORIGIN.md |
-| [shellaes128v2d5n64](shellaes128v2d5n64/) | NOASSERTION | research | `algos/aead/shellaes128v2d5n64/shellaes128v2d5n64` | LICENSE, ORIGIN.md |
-| [shellaes128v2d5n80](shellaes128v2d5n80/) | NOASSERTION | research | `algos/aead/shellaes128v2d5n80/shellaes128v2d5n80` | LICENSE, ORIGIN.md |
-| [shellaes128v2d6n64](shellaes128v2d6n64/) | NOASSERTION | research | `algos/aead/shellaes128v2d6n64/shellaes128v2d6n64` | LICENSE, ORIGIN.md |
-| [shellaes128v2d6n80](shellaes128v2d6n80/) | NOASSERTION | research | `algos/aead/shellaes128v2d6n80/shellaes128v2d6n80` | LICENSE, ORIGIN.md |
-| [shellaes128v2d7n64](shellaes128v2d7n64/) | NOASSERTION | research | `algos/aead/shellaes128v2d7n64/shellaes128v2d7n64` | LICENSE, ORIGIN.md |
-| [shellaes128v2d7n80](shellaes128v2d7n80/) | NOASSERTION | research | `algos/aead/shellaes128v2d7n80/shellaes128v2d7n80` | LICENSE, ORIGIN.md |
-| [shellaes128v2d8n64](shellaes128v2d8n64/) | NOASSERTION | research | `algos/aead/shellaes128v2d8n64/shellaes128v2d8n64` | LICENSE, ORIGIN.md |
-| [shellaes128v2d8n80](shellaes128v2d8n80/) | NOASSERTION | research | `algos/aead/shellaes128v2d8n80/shellaes128v2d8n80` | LICENSE, ORIGIN.md |
+| [shellaes128v1d4n64](shellaes128v1d4n64/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v1d4n64/shellaes128v1d4n64` | LICENSE, ORIGIN.md |
+| [shellaes128v1d4n80](shellaes128v1d4n80/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v1d4n80/shellaes128v1d4n80` | LICENSE, ORIGIN.md |
+| [shellaes128v1d5n64](shellaes128v1d5n64/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v1d5n64/shellaes128v1d5n64` | LICENSE, ORIGIN.md |
+| [shellaes128v1d5n80](shellaes128v1d5n80/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v1d5n80/shellaes128v1d5n80` | LICENSE, ORIGIN.md |
+| [shellaes128v1d6n64](shellaes128v1d6n64/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v1d6n64/shellaes128v1d6n64` | LICENSE, ORIGIN.md |
+| [shellaes128v1d6n80](shellaes128v1d6n80/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v1d6n80/shellaes128v1d6n80` | LICENSE, ORIGIN.md |
+| [shellaes128v1d7n64](shellaes128v1d7n64/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v1d7n64/shellaes128v1d7n64` | LICENSE, ORIGIN.md |
+| [shellaes128v1d7n80](shellaes128v1d7n80/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v1d7n80/shellaes128v1d7n80` | LICENSE, ORIGIN.md |
+| [shellaes128v1d8n64](shellaes128v1d8n64/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v1d8n64/shellaes128v1d8n64` | LICENSE, ORIGIN.md |
+| [shellaes128v1d8n80](shellaes128v1d8n80/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v1d8n80/shellaes128v1d8n80` | LICENSE, ORIGIN.md |
+| [shellaes128v2d4n64](shellaes128v2d4n64/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v2d4n64/shellaes128v2d4n64` | LICENSE, ORIGIN.md |
+| [shellaes128v2d4n80](shellaes128v2d4n80/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v2d4n80/shellaes128v2d4n80` | LICENSE, ORIGIN.md |
+| [shellaes128v2d5n64](shellaes128v2d5n64/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v2d5n64/shellaes128v2d5n64` | LICENSE, ORIGIN.md |
+| [shellaes128v2d5n80](shellaes128v2d5n80/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v2d5n80/shellaes128v2d5n80` | LICENSE, ORIGIN.md |
+| [shellaes128v2d6n64](shellaes128v2d6n64/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v2d6n64/shellaes128v2d6n64` | LICENSE, ORIGIN.md |
+| [shellaes128v2d6n80](shellaes128v2d6n80/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v2d6n80/shellaes128v2d6n80` | LICENSE, ORIGIN.md |
+| [shellaes128v2d7n64](shellaes128v2d7n64/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v2d7n64/shellaes128v2d7n64` | LICENSE, ORIGIN.md |
+| [shellaes128v2d7n80](shellaes128v2d7n80/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v2d7n80/shellaes128v2d7n80` | LICENSE, ORIGIN.md |
+| [shellaes128v2d8n64](shellaes128v2d8n64/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v2d8n64/shellaes128v2d8n64` | LICENSE, ORIGIN.md |
+| [shellaes128v2d8n80](shellaes128v2d8n80/) | GPL-2.0-or-later AND LicenseRef-Public-Domain | research | `algos/aead/shellaes128v2d8n80/shellaes128v2d8n80` | LICENSE, ORIGIN.md |
 | [shipovnik](shipovnik/) | BSD-2-Clause | research | `algos/sign/shipovnik/shipovnik` | LICENSE, ORIGIN.md |
 | [sikep434](sikep434/) | MIT | broken | `algos/kem/sike/sikep434` | LICENSE, ORIGIN.md |
 | [sikep434comp](sikep434comp/) | NOASSERTION | broken | `algos/kem/sikep434comp/sikep434comp` | LICENSE, ORIGIN.md |
@@ -2784,7 +2784,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [sikep751](sikep751/) | MIT | broken | `algos/kem/sike/sikep751` | LICENSE, ORIGIN.md |
 | [sikep751comp](sikep751comp/) | NOASSERTION | broken | `algos/kem/sikep751comp/sikep751comp` | LICENSE, ORIGIN.md |
 | [silc](silc/) | NOASSERTION | research | `algos/aead/silc/silc` | LICENSE, ORIGIN.md |
-| [silverv1](silverv1/) | NOASSERTION | research | `algos/aead/silver/silverv1` | LICENSE, ORIGIN.md |
+| [silverv1](silverv1/) | LicenseRef-Public-Domain | research | `algos/aead/silver/silverv1` | LICENSE, ORIGIN.md |
 | [simd](simd/) | MIT | research | `algos/hash/simd/simd` | LICENSE |
 | [simd-224-sha3r1](simd-224-sha3r1/) | MIT | research | `algos/hash/simd-sha3r1/simd-224-sha3r1` | LICENSE, ORIGIN.md |
 | [simd-224-sha3r2](simd-224-sha3r2/) | NOASSERTION | research | `algos/hash/simd-sha3r2/simd-224-sha3r2` | LICENSE, ORIGIN.md |
@@ -2846,16 +2846,16 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [skinny-aead-m6](skinny-aead-m6/) | MIT | research | `algos/aead/skinny-aead/skinny-aead-m6` | COPYING, LICENSE, ORIGIN.md |
 | [skinny-tk2-hash](skinny-tk2-hash/) | MIT | research | `algos/hash/skinny-aead/skinny-tk2-hash` | COPYING, LICENSE, ORIGIN.md |
 | [skinny-tk3-hash](skinny-tk3-hash/) | MIT | research | `algos/hash/skinny-aead/skinny-tk3-hash` | COPYING, LICENSE, ORIGIN.md |
-| [skinnyaeadtk296128v1](skinnyaeadtk296128v1/) | NOASSERTION | research | `algos/aead/skinnyaeadtk296128/skinnyaeadtk296128v1` | LICENSE, ORIGIN.md |
-| [skinnyaeadtk29664v1](skinnyaeadtk29664v1/) | NOASSERTION | research | `algos/aead/skinnyaeadtk29664/skinnyaeadtk29664v1` | LICENSE, ORIGIN.md |
+| [skinnyaeadtk296128v1](skinnyaeadtk296128v1/) | GPL-2.0-or-later | research | `algos/aead/skinnyaeadtk296128/skinnyaeadtk296128v1` | LICENSE, ORIGIN.md |
+| [skinnyaeadtk29664v1](skinnyaeadtk29664v1/) | GPL-2.0-or-later | research | `algos/aead/skinnyaeadtk29664/skinnyaeadtk29664v1` | LICENSE, ORIGIN.md |
 | [skinnyaeadtk3128128plusv1](skinnyaeadtk3128128plusv1/) | NOASSERTION | research | `algos/aead/skinny-aead/skinnyaeadtk3128128plusv1` | LICENSE, ORIGIN.md |
-| [skinnyaeadtk3128128v1](skinnyaeadtk3128128v1/) | NOASSERTION | research | `algos/aead/skinnyaeadtk3128128/skinnyaeadtk3128128v1` | LICENSE, ORIGIN.md |
-| [skinnyaeadtk312864v1](skinnyaeadtk312864v1/) | NOASSERTION | research | `algos/aead/skinnyaeadtk312864/skinnyaeadtk312864v1` | LICENSE, ORIGIN.md |
-| [skinnyaeadtk396128v1](skinnyaeadtk396128v1/) | NOASSERTION | research | `algos/aead/skinnyaeadtk396128/skinnyaeadtk396128v1` | LICENSE, ORIGIN.md |
-| [skinnyaeadtk39664v1](skinnyaeadtk39664v1/) | NOASSERTION | research | `algos/aead/skinnyaeadtk39664/skinnyaeadtk39664v1` | LICENSE, ORIGIN.md |
-| [skinnyhashtk2](skinnyhashtk2/) | NOASSERTION | research | `algos/hash/skinnyhashtk2/skinnyhashtk2` | LICENSE, ORIGIN.md |
-| [skinnyhashtk3](skinnyhashtk3/) | NOASSERTION | research | `algos/hash/skinnyhashtk3/skinnyhashtk3` | LICENSE, ORIGIN.md |
-| [skipjack](skipjack/) | NOASSERTION | research | `algos/block/skipjack/skipjack` | LICENSE, ORIGIN.md |
+| [skinnyaeadtk3128128v1](skinnyaeadtk3128128v1/) | GPL-2.0-or-later | research | `algos/aead/skinnyaeadtk3128128/skinnyaeadtk3128128v1` | LICENSE, ORIGIN.md |
+| [skinnyaeadtk312864v1](skinnyaeadtk312864v1/) | GPL-2.0-or-later | research | `algos/aead/skinnyaeadtk312864/skinnyaeadtk312864v1` | LICENSE, ORIGIN.md |
+| [skinnyaeadtk396128v1](skinnyaeadtk396128v1/) | GPL-2.0-or-later | research | `algos/aead/skinnyaeadtk396128/skinnyaeadtk396128v1` | LICENSE, ORIGIN.md |
+| [skinnyaeadtk39664v1](skinnyaeadtk39664v1/) | GPL-2.0-or-later | research | `algos/aead/skinnyaeadtk39664/skinnyaeadtk39664v1` | LICENSE, ORIGIN.md |
+| [skinnyhashtk2](skinnyhashtk2/) | GPL-2.0-or-later | research | `algos/hash/skinnyhashtk2/skinnyhashtk2` | LICENSE, ORIGIN.md |
+| [skinnyhashtk3](skinnyhashtk3/) | GPL-2.0-or-later | research | `algos/hash/skinnyhashtk3/skinnyhashtk3` | LICENSE, ORIGIN.md |
+| [skipjack](skipjack/) | LicenseRef-Public-Domain AND Unlicense | research | `algos/block/skipjack/skipjack` | LICENSE, ORIGIN.md |
 | [slh-dsa-sha2-128f](slh-dsa-sha2-128f/) | Apache-2.0 OR MIT | safe | `algos/sign/slh-dsa/slh-dsa-sha2-128f` | SOURCE.md |
 | [slh-dsa-sha2-128s](slh-dsa-sha2-128s/) | Apache-2.0 OR MIT | safe | `algos/sign/slh-dsa/slh-dsa-sha2-128s` | SOURCE.md |
 | [slh-dsa-sha2-192f](slh-dsa-sha2-192f/) | Apache-2.0 OR MIT | safe | `algos/sign/slh-dsa/slh-dsa-sha2-192f` | SOURCE.md |
@@ -3026,38 +3026,38 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [sphincs-shake256-256s-robust-r2](sphincs-shake256-256s-robust-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-256s-robust-r2` | LICENSE, ORIGIN.md |
 | [sphincs-shake256-256s-simple-r2](sphincs-shake256-256s-simple-r2/) | NOASSERTION | research | `algos/sign/sphincs-r2/sphincs-shake256-256s-simple-r2` | LICENSE, ORIGIN.md |
 | [sphincs256](sphincs256/) | NOASSERTION | research | `algos/sign/sphincs256/sphincs256` | LICENSE, ORIGIN.md |
-| [sphincsf128harakarobust](sphincsf128harakarobust/) | NOASSERTION | research | `algos/sign/sphincsf128harakarobust/sphincsf128harakarobust` | LICENSE, ORIGIN.md |
-| [sphincsf128harakasimple](sphincsf128harakasimple/) | NOASSERTION | research | `algos/sign/sphincsf128harakasimple/sphincsf128harakasimple` | LICENSE, ORIGIN.md |
+| [sphincsf128harakarobust](sphincsf128harakarobust/) | CC0-1.0 | research | `algos/sign/sphincsf128harakarobust/sphincsf128harakarobust` | LICENSE, ORIGIN.md |
+| [sphincsf128harakasimple](sphincsf128harakasimple/) | CC0-1.0 | research | `algos/sign/sphincsf128harakasimple/sphincsf128harakasimple` | LICENSE, ORIGIN.md |
 | [sphincsf128sha256robust](sphincsf128sha256robust/) | NOASSERTION | research | `algos/sign/sphincsf128sha256robust/sphincsf128sha256robust` | LICENSE, ORIGIN.md |
 | [sphincsf128sha256simple](sphincsf128sha256simple/) | NOASSERTION | research | `algos/sign/sphincsf128sha256simple/sphincsf128sha256simple` | LICENSE, ORIGIN.md |
 | [sphincsf128shake256robust](sphincsf128shake256robust/) | NOASSERTION | research | `algos/sign/sphincsf128shake256robust/sphincsf128shake256robust` | LICENSE, ORIGIN.md |
 | [sphincsf128shake256simple](sphincsf128shake256simple/) | NOASSERTION | research | `algos/sign/sphincsf128shake256simple/sphincsf128shake256simple` | LICENSE, ORIGIN.md |
-| [sphincsf192harakarobust](sphincsf192harakarobust/) | NOASSERTION | research | `algos/sign/sphincsf192harakarobust/sphincsf192harakarobust` | LICENSE, ORIGIN.md |
-| [sphincsf192harakasimple](sphincsf192harakasimple/) | NOASSERTION | research | `algos/sign/sphincsf192harakasimple/sphincsf192harakasimple` | LICENSE, ORIGIN.md |
+| [sphincsf192harakarobust](sphincsf192harakarobust/) | CC0-1.0 | research | `algos/sign/sphincsf192harakarobust/sphincsf192harakarobust` | LICENSE, ORIGIN.md |
+| [sphincsf192harakasimple](sphincsf192harakasimple/) | CC0-1.0 | research | `algos/sign/sphincsf192harakasimple/sphincsf192harakasimple` | LICENSE, ORIGIN.md |
 | [sphincsf192sha256robust](sphincsf192sha256robust/) | NOASSERTION | research | `algos/sign/sphincsf192sha256robust/sphincsf192sha256robust` | LICENSE, ORIGIN.md |
 | [sphincsf192sha256simple](sphincsf192sha256simple/) | NOASSERTION | research | `algos/sign/sphincsf192sha256simple/sphincsf192sha256simple` | LICENSE, ORIGIN.md |
 | [sphincsf192shake256robust](sphincsf192shake256robust/) | NOASSERTION | research | `algos/sign/sphincsf192shake256robust/sphincsf192shake256robust` | LICENSE, ORIGIN.md |
 | [sphincsf192shake256simple](sphincsf192shake256simple/) | NOASSERTION | research | `algos/sign/sphincsf192shake256simple/sphincsf192shake256simple` | LICENSE, ORIGIN.md |
-| [sphincsf256harakarobust](sphincsf256harakarobust/) | NOASSERTION | research | `algos/sign/sphincsf256harakarobust/sphincsf256harakarobust` | LICENSE, ORIGIN.md |
-| [sphincsf256harakasimple](sphincsf256harakasimple/) | NOASSERTION | research | `algos/sign/sphincsf256harakasimple/sphincsf256harakasimple` | LICENSE, ORIGIN.md |
+| [sphincsf256harakarobust](sphincsf256harakarobust/) | CC0-1.0 | research | `algos/sign/sphincsf256harakarobust/sphincsf256harakarobust` | LICENSE, ORIGIN.md |
+| [sphincsf256harakasimple](sphincsf256harakasimple/) | CC0-1.0 | research | `algos/sign/sphincsf256harakasimple/sphincsf256harakasimple` | LICENSE, ORIGIN.md |
 | [sphincsf256sha256robust](sphincsf256sha256robust/) | NOASSERTION | research | `algos/sign/sphincsf256sha256robust/sphincsf256sha256robust` | LICENSE, ORIGIN.md |
 | [sphincsf256sha256simple](sphincsf256sha256simple/) | NOASSERTION | research | `algos/sign/sphincsf256sha256simple/sphincsf256sha256simple` | LICENSE, ORIGIN.md |
 | [sphincsf256shake256robust](sphincsf256shake256robust/) | NOASSERTION | research | `algos/sign/sphincsf256shake256robust/sphincsf256shake256robust` | LICENSE, ORIGIN.md |
 | [sphincsf256shake256simple](sphincsf256shake256simple/) | NOASSERTION | research | `algos/sign/sphincsf256shake256simple/sphincsf256shake256simple` | LICENSE, ORIGIN.md |
-| [sphincss128harakarobust](sphincss128harakarobust/) | NOASSERTION | research | `algos/sign/sphincss128harakarobust/sphincss128harakarobust` | LICENSE, ORIGIN.md |
-| [sphincss128harakasimple](sphincss128harakasimple/) | NOASSERTION | research | `algos/sign/sphincss128harakasimple/sphincss128harakasimple` | LICENSE, ORIGIN.md |
+| [sphincss128harakarobust](sphincss128harakarobust/) | CC0-1.0 | research | `algos/sign/sphincss128harakarobust/sphincss128harakarobust` | LICENSE, ORIGIN.md |
+| [sphincss128harakasimple](sphincss128harakasimple/) | CC0-1.0 | research | `algos/sign/sphincss128harakasimple/sphincss128harakasimple` | LICENSE, ORIGIN.md |
 | [sphincss128sha256robust](sphincss128sha256robust/) | NOASSERTION | research | `algos/sign/sphincss128sha256robust/sphincss128sha256robust` | LICENSE, ORIGIN.md |
 | [sphincss128sha256simple](sphincss128sha256simple/) | NOASSERTION | research | `algos/sign/sphincss128sha256simple/sphincss128sha256simple` | LICENSE, ORIGIN.md |
 | [sphincss128shake256robust](sphincss128shake256robust/) | NOASSERTION | research | `algos/sign/sphincss128shake256robust/sphincss128shake256robust` | LICENSE, ORIGIN.md |
 | [sphincss128shake256simple](sphincss128shake256simple/) | NOASSERTION | research | `algos/sign/sphincss128shake256simple/sphincss128shake256simple` | LICENSE, ORIGIN.md |
-| [sphincss192harakarobust](sphincss192harakarobust/) | NOASSERTION | research | `algos/sign/sphincss192harakarobust/sphincss192harakarobust` | LICENSE, ORIGIN.md |
-| [sphincss192harakasimple](sphincss192harakasimple/) | NOASSERTION | research | `algos/sign/sphincss192harakasimple/sphincss192harakasimple` | LICENSE, ORIGIN.md |
+| [sphincss192harakarobust](sphincss192harakarobust/) | CC0-1.0 | research | `algos/sign/sphincss192harakarobust/sphincss192harakarobust` | LICENSE, ORIGIN.md |
+| [sphincss192harakasimple](sphincss192harakasimple/) | CC0-1.0 | research | `algos/sign/sphincss192harakasimple/sphincss192harakasimple` | LICENSE, ORIGIN.md |
 | [sphincss192sha256robust](sphincss192sha256robust/) | NOASSERTION | research | `algos/sign/sphincss192sha256robust/sphincss192sha256robust` | LICENSE, ORIGIN.md |
 | [sphincss192sha256simple](sphincss192sha256simple/) | NOASSERTION | research | `algos/sign/sphincss192sha256simple/sphincss192sha256simple` | LICENSE, ORIGIN.md |
 | [sphincss192shake256robust](sphincss192shake256robust/) | NOASSERTION | research | `algos/sign/sphincss192shake256robust/sphincss192shake256robust` | LICENSE, ORIGIN.md |
 | [sphincss192shake256simple](sphincss192shake256simple/) | NOASSERTION | research | `algos/sign/sphincss192shake256simple/sphincss192shake256simple` | LICENSE, ORIGIN.md |
-| [sphincss256harakarobust](sphincss256harakarobust/) | NOASSERTION | research | `algos/sign/sphincss256harakarobust/sphincss256harakarobust` | LICENSE, ORIGIN.md |
-| [sphincss256harakasimple](sphincss256harakasimple/) | NOASSERTION | research | `algos/sign/sphincss256harakasimple/sphincss256harakasimple` | LICENSE, ORIGIN.md |
+| [sphincss256harakarobust](sphincss256harakarobust/) | CC0-1.0 | research | `algos/sign/sphincss256harakarobust/sphincss256harakarobust` | LICENSE, ORIGIN.md |
+| [sphincss256harakasimple](sphincss256harakasimple/) | CC0-1.0 | research | `algos/sign/sphincss256harakasimple/sphincss256harakasimple` | LICENSE, ORIGIN.md |
 | [sphincss256sha256robust](sphincss256sha256robust/) | NOASSERTION | research | `algos/sign/sphincss256sha256robust/sphincss256sha256robust` | LICENSE, ORIGIN.md |
 | [sphincss256sha256simple](sphincss256sha256simple/) | NOASSERTION | research | `algos/sign/sphincss256sha256simple/sphincss256sha256simple` | LICENSE, ORIGIN.md |
 | [sphincss256shake256robust](sphincss256shake256robust/) | NOASSERTION | research | `algos/sign/sphincss256shake256robust/sphincss256shake256robust` | LICENSE, ORIGIN.md |
@@ -3074,16 +3074,16 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [spoc64sliscplight192v1-lwc1](spoc64sliscplight192v1-lwc1/) | NOASSERTION | research | `algos/aead/spoc/spoc64sliscplight192v1-lwc1` | LICENSE, ORIGIN.md |
 | [spook](spook/) | MIT | research | `algos/aead/spook/spook` | COPYING |
 | [spook-su](spook-su/) | MIT | research | `algos/aead/spook/spook-su` | COPYING |
-| [spook128mu384v1](spook128mu384v1/) | NOASSERTION | research | `algos/aead/spook/spook128mu384v1` | LICENSE, ORIGIN.md |
-| [spook128mu384v1-lwc1](spook128mu384v1-lwc1/) | NOASSERTION | research | `algos/aead/spook/spook128mu384v1-lwc1` | LICENSE, ORIGIN.md |
-| [spook128mu384v2](spook128mu384v2/) | NOASSERTION | research | `algos/aead/spook128mu384/spook128mu384v2` | LICENSE, ORIGIN.md |
-| [spook128mu512v1](spook128mu512v1/) | NOASSERTION | research | `algos/aead/spook/spook128mu512v1` | LICENSE, ORIGIN.md |
-| [spook128mu512v2](spook128mu512v2/) | NOASSERTION | research | `algos/aead/spook128mu512/spook128mu512v2` | LICENSE, ORIGIN.md |
-| [spook128su384v1](spook128su384v1/) | NOASSERTION | research | `algos/aead/spook/spook128su384v1` | LICENSE, ORIGIN.md |
-| [spook128su384v1-lwc1](spook128su384v1-lwc1/) | NOASSERTION | research | `algos/aead/spook/spook128su384v1-lwc1` | LICENSE, ORIGIN.md |
-| [spook128su384v2](spook128su384v2/) | NOASSERTION | research | `algos/aead/spook128su384/spook128su384v2` | LICENSE, ORIGIN.md |
-| [spook128su512v1](spook128su512v1/) | NOASSERTION | research | `algos/aead/spook/spook128su512v1` | LICENSE, ORIGIN.md |
-| [spook128su512v2](spook128su512v2/) | NOASSERTION | research | `algos/aead/spook128su512/spook128su512v2` | LICENSE, ORIGIN.md |
+| [spook128mu384v1](spook128mu384v1/) | CC0-1.0 | research | `algos/aead/spook/spook128mu384v1` | LICENSE, ORIGIN.md |
+| [spook128mu384v1-lwc1](spook128mu384v1-lwc1/) | CC0-1.0 | research | `algos/aead/spook/spook128mu384v1-lwc1` | LICENSE, ORIGIN.md |
+| [spook128mu384v2](spook128mu384v2/) | CC0-1.0 | research | `algos/aead/spook128mu384/spook128mu384v2` | LICENSE, ORIGIN.md |
+| [spook128mu512v1](spook128mu512v1/) | CC0-1.0 | research | `algos/aead/spook/spook128mu512v1` | LICENSE, ORIGIN.md |
+| [spook128mu512v2](spook128mu512v2/) | CC0-1.0 | research | `algos/aead/spook128mu512/spook128mu512v2` | LICENSE, ORIGIN.md |
+| [spook128su384v1](spook128su384v1/) | CC0-1.0 | research | `algos/aead/spook/spook128su384v1` | LICENSE, ORIGIN.md |
+| [spook128su384v1-lwc1](spook128su384v1-lwc1/) | CC0-1.0 | research | `algos/aead/spook/spook128su384v1-lwc1` | LICENSE, ORIGIN.md |
+| [spook128su384v2](spook128su384v2/) | CC0-1.0 | research | `algos/aead/spook128su384/spook128su384v2` | LICENSE, ORIGIN.md |
+| [spook128su512v1](spook128su512v1/) | CC0-1.0 | research | `algos/aead/spook/spook128su512v1` | LICENSE, ORIGIN.md |
+| [spook128su512v2](spook128su512v2/) | CC0-1.0 | research | `algos/aead/spook128su512/spook128su512v2` | LICENSE, ORIGIN.md |
 | [spookyhash](spookyhash/) | CC0-1.0 | candidate | `algos/checksum/spookyhash/spookyhash` | COPYING, LICENSE, ORIGIN.md |
 | [spritz](spritz/) | ISC | research | `algos/stream/spritz/spritz` | LICENSE, ORIGIN.md |
 | [sqisign-lvl1](sqisign-lvl1/) | NOASSERTION | research | `algos/sign/sqisign/sqisign-lvl1` | LICENSE, ORIGIN.md |
@@ -3103,7 +3103,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [streebog256](streebog256/) | MIT OR Apache-2.0 | standard | `algos/hash/streebog/streebog256` | SOURCE.md |
 | [streebog512](streebog512/) | MIT OR Apache-2.0 | standard | `algos/hash/streebog/streebog512` | SOURCE.md |
 | [stribob](stribob/) | NOASSERTION | research | `algos/aead/stribob/stribob` | LICENSE, ORIGIN.md |
-| [stribob192r1](stribob192r1/) | NOASSERTION | research | `algos/aead/stribob192r1/stribob192r1` | LICENSE, ORIGIN.md |
+| [stribob192r1](stribob192r1/) | CC0-1.0 | research | `algos/aead/stribob192r1/stribob192r1` | LICENSE, ORIGIN.md |
 | [stribob192r2](stribob192r2/) | NOASSERTION | research | `algos/aead/stribob192r2/stribob192r2` | LICENSE, ORIGIN.md |
 | [strumok-512](strumok-512/) | BSD-2-Clause | candidate | `algos/stream/strumok/strumok-512` | LICENSE, ORIGIN.md |
 | [subterranean](subterranean/) | MIT | research | `algos/aead/subterranean/subterranean` | COPYING |
@@ -3136,7 +3136,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [tangle-384-sha3r1](tangle-384-sha3r1/) | NOASSERTION | research | `algos/hash/tangle-sha3r1/tangle-384-sha3r1` | LICENSE, ORIGIN.md |
 | [tangle-512-sha3r1](tangle-512-sha3r1/) | NOASSERTION | research | `algos/hash/tangle-sha3r1/tangle-512-sha3r1` | LICENSE, ORIGIN.md |
 | [tango642](tango642/) | NOASSERTION | research | `algos/stream/tango642/tango642` | LICENSE, ORIGIN.md |
-| [tea](tea/) | NOASSERTION | research | `algos/block/tea/tea` | LICENSE, ORIGIN.md |
+| [tea](tea/) | LicenseRef-Public-Domain AND Unlicense | research | `algos/block/tea/tea` | LICENSE, ORIGIN.md |
 | [tetra-hurdle](tetra-hurdle/) | Apache-2.0 | research | `algos/block/tetra/tetra-hurdle` | LICENSE, ORIGIN.md |
 | [tetra-taa1-ta11](tetra-taa1-ta11/) | Apache-2.0 | research | `algos/kdf/tetra-taa1/tetra-taa1-ta11` | LICENSE, ORIGIN.md |
 | [tetra-taa1-ta12](tetra-taa1-ta12/) | Apache-2.0 | research | `algos/kdf/tetra-taa1/tetra-taa1-ta12` | LICENSE, ORIGIN.md |
@@ -3182,7 +3182,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [threefish-512](threefish-512/) | MIT OR Apache-2.0 | standard | `algos/block/threefish/threefish-512` | SOURCE.md |
 | [threefish-512-skein1-0](threefish-512-skein1-0/) | NOASSERTION | research | `algos/block/threefish-skein/threefish-512-skein1-0` | LICENSE, ORIGIN.md |
 | [threefish-512-skein1-2](threefish-512-skein1-2/) | NOASSERTION | research | `algos/block/threefish-skein/threefish-512-skein1-2` | LICENSE, ORIGIN.md |
-| [tiaoxin](tiaoxin/) | LicenseRef-GPL-unspecified AND NOASSERTION | research | `algos/aead/tiaoxin/tiaoxin` | LICENSE, ORIGIN.md |
+| [tiaoxin](tiaoxin/) | GPL-2.0-or-later | research | `algos/aead/tiaoxin/tiaoxin` | LICENSE, ORIGIN.md |
 | [tiaoxinv2](tiaoxinv2/) | NOASSERTION | research | `algos/aead/tiaoxinv2/tiaoxinv2` | LICENSE, ORIGIN.md |
 | [tib3-224-sha3r1](tib3-224-sha3r1/) | NOASSERTION | research | `algos/hash/tib3-sha3r1/tib3-224-sha3r1` | LICENSE, ORIGIN.md |
 | [tib3-256-sha3r1](tib3-256-sha3r1/) | NOASSERTION | research | `algos/hash/tib3-sha3r1/tib3-256-sha3r1` | LICENSE, ORIGIN.md |
@@ -3252,10 +3252,10 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [twine80n6clocv1](twine80n6clocv1/) | NOASSERTION | research | `algos/aead/twine80n6cloc/twine80n6clocv1` | LICENSE, ORIGIN.md |
 | [twine80n6t4clocv2](twine80n6t4clocv2/) | NOASSERTION | research | `algos/aead/twine80n6t4clocv2/twine80n6t4clocv2` | LICENSE, ORIGIN.md |
 | [twine80n6t4clocv3](twine80n6t4clocv3/) | NOASSERTION | research | `algos/aead/twine80n6t4cloc/twine80n6t4clocv3` | LICENSE, ORIGIN.md |
-| [twister-224](twister-224/) | NOASSERTION | broken | `algos/hash/twister/twister-224` | LICENSE, ORIGIN.md |
-| [twister-256](twister-256/) | NOASSERTION | broken | `algos/hash/twister/twister-256` | LICENSE, ORIGIN.md |
-| [twister-384](twister-384/) | NOASSERTION | broken | `algos/hash/twister/twister-384` | LICENSE, ORIGIN.md |
-| [twister-512](twister-512/) | NOASSERTION | broken | `algos/hash/twister/twister-512` | LICENSE, ORIGIN.md |
+| [twister-224](twister-224/) | LicenseRef-Public-Domain | broken | `algos/hash/twister/twister-224` | LICENSE, ORIGIN.md |
+| [twister-256](twister-256/) | LicenseRef-Public-Domain | broken | `algos/hash/twister/twister-256` | LICENSE, ORIGIN.md |
+| [twister-384](twister-384/) | LicenseRef-Public-Domain | broken | `algos/hash/twister/twister-384` | LICENSE, ORIGIN.md |
+| [twister-512](twister-512/) | LicenseRef-Public-Domain | broken | `algos/hash/twister/twister-512` | LICENSE, ORIGIN.md |
 | [twocats](twocats/) | CC0-1.0 | research | `algos/pwhash/twocats/twocats` | LICENSE, ORIGIN.md |
 | [twofish](twofish/) | MIT OR Apache-2.0 | standard | `algos/block/twofish/twofish` | SOURCE.md |
 | [uround2-kem-n1-fn0-l1-r1](uround2-kem-n1-fn0-l1-r1/) | NOASSERTION | research | `algos/kem/round2/uround2-kem-n1-fn0-l1-r1` | LICENSE, ORIGIN.md |
@@ -3440,7 +3440,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [xoshiro512-starstar](xoshiro512-starstar/) | MIT OR Apache-2.0 | broken | `algos/prng/xoshiro/xoshiro512-starstar` | SOURCE.md |
 | [xsalsa20](xsalsa20/) | MIT OR Apache-2.0 | standard | `algos/stream/salsa/xsalsa20` | SOURCE.md |
 | [xsalsa20poly1305](xsalsa20poly1305/) | NOASSERTION | research | `algos/aead/xsalsa20poly1305/xsalsa20poly1305` | LICENSE, ORIGIN.md |
-| [xtea](xtea/) | NOASSERTION | research | `algos/block/xtea/xtea` | LICENSE, ORIGIN.md |
+| [xtea](xtea/) | LicenseRef-Public-Domain AND Unlicense | research | `algos/block/xtea/xtea` | LICENSE, ORIGIN.md |
 | [xtr-dh-342](xtr-dh-342/) | BSL-1.0 | research | `algos/kex/xtr/xtr-dh-342` | LICENSE, ORIGIN.md |
 | [xxh128](xxh128/) | BSD-2-Clause | standard | `algos/checksum/xxhash/xxh128` | LICENSE |
 | [xxh3](xxh3/) | BSD-2-Clause | standard | `algos/checksum/xxhash/xxh3` | LICENSE |

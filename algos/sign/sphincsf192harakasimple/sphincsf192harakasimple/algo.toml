@@ -8,7 +8,8 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["ref/address.c", "ref/address.h", "ref/api.h", "ref/apiorig.h", "ref/fors.c", "ref/fors.h", "ref/haraka.c", "ref/haraka.h", "ref/hash.h", "ref/hash_haraka.c", "ref/params.h", "ref/sign.c", "ref/thash.h", "ref/thash_haraka_simple.c", "ref/utils.c", "ref/utils.h", "ref/wots.c", "ref/wots.h", "LICENSE"] }
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "CC0-1.0", files = ["ref/address.c", "ref/address.h", "ref/api.h", "ref/apiorig.h", "ref/fors.c", "ref/fors.h", "ref/haraka.c", "ref/haraka.h", "ref/hash.h", "ref/hash_haraka.c", "ref/params.h", "ref/sign.c", "ref/thash.h", "ref/thash_haraka_simple.c", "ref/utils.c", "ref/utils.h", "ref/wots.c", "ref/wots.h", "LICENSE"] }
+# License from the upstream files (tools/license_scan.py, 2026-12-17): was NOASSERTION; license text in the tree; no source file states another.
 
 # Variant wired: ref (sign). Other variants not wired: none.
 # no vectors replayed (untested, tier candidate). No .rsp/.kat file found for this row.
