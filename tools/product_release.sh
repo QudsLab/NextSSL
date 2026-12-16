@@ -6,6 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 dist="$1"
 ver=$(python3 tools/product_pkg.py version)
+# one version for all three: no product release without NextSSL of the same version
+gh release view "v$ver" > /dev/null || { echo "product_release: NextSSL v$ver is not released" >&2; exit 1; }
 for p in tinyssl commonssl; do
   tag="${p}-v${ver}"
   if gh release view "$tag" > /dev/null 2>&1; then echo "$tag exists: left alone"; continue; fi

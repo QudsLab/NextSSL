@@ -10,7 +10,6 @@ honours).
 """
 import json
 import os
-import tomllib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/"
@@ -137,25 +136,39 @@ def install_link(row, size=28, up=""):
     return '<a href="%sdocs/install/%s.md" title="%s">%s</a>' % (up, row[0], row[1], icon(p, alt, size, dark))
 
 
+# the system whose library the size table shows: Windows x64, or Linux x64 where the package has no Windows
+SYSTEM = {"elixir": "linux-x64", "apt": "linux-x64"}
+SYSTEM_ICON = {"windows-x64": ("windows11/windows11-original", "Windows x64"), "linux-x64": ("linux/linux-original", "Linux x64")}
+
+
 def size_table(size_fn):
-    """One row per language (its logo), one column per library: what that language downloads."""
+    """One row per language (its logo); per library two columns: the package, and the binary it runs on one system."""
     rel = load("docs/release_sizes.json")
     prod = load("docs/product_sizes.json")
-    head = "".join('| <a href="#which-library"><img src="%s" width="28" alt="" /></a><br>%s ' % (logo, name)
+    base = "https://github.com/QudsLab/NextSSL/releases/"
+    head = "".join('<th colspan="2"><a href="#which-library"><img src="%s" width="28" alt="" /></a><br>%s</th>' % (logo, name)
                    for p, name, logo in COLUMNS)
-    out = ["| %s|" % head, "|:---:|---:|---:|---:|"]
+    out = ['<table align="center">', "<tr><th></th>%s</tr>" % head, "<tr><th></th>%s</tr>" % ("<th>package</th><th>binary</th>" * 3)]
     pk = dict(rel["packages"])
     pk["luarocks"] = rel["archives"].get("nextssl-lua-%s.tar.gz" % rel["version"])
-    plat = prod["platform"]
     for row in LANGS:
-        if row[0] == "c":
-            cells = [rel["library"].get("nextssl-%s-%s.tar.gz" % (rel["version"], plat))]
-            cells += [prod[p]["library"] for p in ("commonssl", "tinyssl")]
-        else:
-            cells = [pk.get(row[6])] + [prod[p]["packages"].get(row[6]) for p in ("commonssl", "tinyssl")]
-        if any(cells):
-            out.append("| %s | %s |" % (install_link(row), " | ".join(size_fn(c) if c else "-" for c in cells)))
-    return "\n".join(out)
+        plat = SYSTEM.get(row[0], "windows-x64")
+        mark = icon(*SYSTEM_ICON[plat], 16)
+        cells = []
+        for p, _, _ in COLUMNS:
+            ver = rel["version"] if p == "nextssl" else prod["version"]
+            pack = pk.get(row[6]) if p == "nextssl" else prod[p]["packages"].get(row[6])
+            cells.append(size_fn(pack) if pack else "-")
+            if row[0] in WASM:
+                cells.append('<a href="%sdownload/v%s/nextssl-%s-wasm-algos.tar.gz">%s one module<br>per algorithm</a>' % (
+                    base, rel["version"], rel["version"], icon("wasm/wasm-original", "WebAssembly", 16)))
+                continue
+            name = "%s-%s-%s.tar.gz" % (p, ver, plat)
+            n = rel["library"][name] if p == "nextssl" else prod[p]["library"][plat]
+            tag = ("v%s" if p == "nextssl" else p + "-v%s") % ver
+            cells.append('<a href="%sdownload/%s/%s">%s %s</a>' % (base, tag, name, mark, size_fn(n)))
+        out.append("<tr><td>%s</td>%s</tr>" % (install_link(row), "".join('<td align="right">%s</td>' % c for c in cells)))
+    return "\n".join(out + ["</table>"])
 
 
 def speed_table(rows, limit=None):
@@ -176,7 +189,7 @@ def page(row, version):
            "post-quantum algorithms most applications need, and TLS 1.3), **NextSSL** (every algorithm in the "
            "archive) and **TinySSL** (the smallest, strict set). [Which one?](../../README.md#which-library)", ""]
     prod_cmd = row[7]
-    products = tomllib.loads(open(os.path.join(ROOT, "release.toml"), encoding="utf-8").read())["products"]
+    products = load("docs/product_sizes.json")["version"]  # the released one
     for p, name, logo in PRODUCTS:
         out += ['## <a href="../../README.md#which-library"><img src="../../%s" width="28" alt="" /></a> %s' % (logo, name), ""]
         if p == "nextssl":

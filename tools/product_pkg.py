@@ -5,7 +5,7 @@ The product libraries are small (TinySSL under 5 MB, CommonSSL under 10 MB per p
 carries its binary: nothing is downloaded at run time, and the wheel's library is byte-identical to the one in
 the GitHub release archive (its SHA-256 is in the wheel's RECORD and in the release's SHA256SUMS).
 
-    python3 tools/product_pkg.py version                  the product version (release.toml `products`)
+    python3 tools/product_pkg.py version                  the version, the same as NextSSL (release_info.py)
     python3 tools/product_pkg.py archive PRODUCT PLATFORM after tools/product_build.py PRODUCT: checks the size
                                                           limit and writes dist/<product>-<version>-<platform>.tar.gz
     python3 tools/product_pkg.py wheels DIST OUT          one wheel per product archive in DIST, written to OUT
@@ -24,10 +24,12 @@ import shutil
 import subprocess
 import sys
 import tarfile
-import tomllib
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import release_info  # noqa: E402
+
 PRODUCTS = {
     # name, size limit of the shared library in bytes (owner decision 2026-12-15), Python summary
     'tinyssl': ('TinySSL', 5_000_000,
@@ -47,11 +49,7 @@ WHEEL_TAGS = {
 
 
 def version():
-    with open(ROOT / 'release.toml', 'rb') as f:
-        v = tomllib.load(f).get('products')
-    if not isinstance(v, str) or not re.fullmatch(r'\d+\.\d+\.\d+', v):
-        sys.exit(f'product_pkg: release.toml products = {v!r} is not a version')
-    return v
+    return release_info.load()[0]
 
 
 def product_ids(product):

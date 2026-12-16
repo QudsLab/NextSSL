@@ -23,7 +23,7 @@ on:
         required: false
         default: 'no'
       only:
-        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "packages" publishes the language packages of the released version that are still missing on their registry; "registries" builds the NuGet and Maven packages of TinySSL and CommonSSL, "registries-publish" publishes them. Empty runs everything. Not with publish.'
+        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "packages" publishes the language packages of the released version that are still missing on their registry; "packages-check" builds and tests the packages of every language without publishing; "registries" builds the NuGet and Maven packages of TinySSL and CommonSSL, "registries-publish" publishes them. Empty runs everything. Not with publish.'
         required: false
         default: ''
 
@@ -91,7 +91,7 @@ env:
 jobs:
   guard:
     # only = "packages" runs publish jobs alone: without guard every build job is skipped, and no cache is touched.
-    if: ${{ github.event.inputs.only != 'packages' && !startsWith(github.event.inputs.only, 'registries') }}
+    if: ${{ !startsWith(github.event.inputs.only, 'packages') && !startsWith(github.event.inputs.only, 'registries') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # only for a release: the first step checks that the keys of the environment exist (not their values)
@@ -122,6 +122,9 @@ jobs:
           [ "$MAVEN" = true ] || missing="$missing maven-keys"
           [ -z "$missing" ] || { echo "::error::no release: not set up for publishing from CI:$missing (docs/REGISTRY_SETUP.md, bindings/publish-setup.ps1)"; exit 1; }
       - uses: actions/checkout@v7
+      - name: Every product has its package for every language
+        if: github.event.inputs.publish == 'yes'
+        run: python3 tools/release_ready.py --gate
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt
@@ -848,9 +851,140 @@ jobs:
           tar -C "$RUNNER_TEMP" -xzf dist/nextssl-*-linux-x64-copyleft.tar.gz
           python3 tools/supercop_try.py --lib "$(ls -d "$RUNNER_TEMP"/nextssl-*-linux-x64-copyleft)" --expect tools/supercop/passed.txt
 
+  # Every language package of NextSSL is built and called against the library of this very run before anything is
+  # published (owner decision 2026-12-17: a release is complete or does not start). only = "packages-check" runs it alone
+  # against the released library of the same version.
+  packages-check:
+    name: packages / ${{ matrix.lang }}
+    needs: [guard, linux-x64, linux-arm64, windows-x64, windows-arm64, macos-arm64]
+    if: >-
+      ${{ !cancelled() && (github.event.inputs.only == 'packages-check' || (needs.guard.outputs.release == 'true'
+      && needs.linux-x64.result == 'success'
+      && needs.linux-arm64.result == 'success'
+      && needs.windows-x64.result == 'success'
+      && needs.windows-arm64.result == 'success'
+      && needs.macos-arm64.result == 'success')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [python, go, php, dotnet, ruby, java, rust, dart, elixir, lua]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        if: github.event.inputs.only != 'packages-check'
+        with:
+          pattern: ${{ matrix.lang == 'python' && 'release-*' || 'release-linux-x64' }}
+          path: dist
+          merge-multiple: true
+      - name: Library
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(python3 tools/release_info.py version)
+          a="nextssl-$ver-linux-x64.tar.gz"
+          # the wheel names the archives of every platform, so Python needs all of them
+          if [ ! -d dist ]; then
+            if [ "${{ matrix.lang }}" = python ]; then p=(-p 'nextssl-*-x64*.tar.gz' -p 'nextssl-*-arm64*.tar.gz'); else p=(-p "$a"); fi
+            gh release download "v$ver" "${p[@]}" -D dist
+          fi
+          tar -xzf "dist/$a" -C "$RUNNER_TEMP"
+          lib=$(find "$RUNNER_TEMP/nextssl-$ver-linux-x64" -name '*.so' | head -1)
+          [ -n "$lib" ] || { echo "::error::no library in $a"; exit 1; }
+          echo "NEXTSSL_LIBRARY=$lib" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v7
+        if: matrix.lang == 'python'
+        with:
+          python-version: '3.12'
+      - name: Python
+        if: matrix.lang == 'python'
+        run: |
+          python tools/pypi_pkg.py dist
+          python -m pip install --quiet build twine
+          python -m build --outdir pypi-dist packaging/pypi/nextssl
+          python -m twine check --strict pypi-dist/*
+          python -m pip install pypi-dist/*.whl
+          cd "$RUNNER_TEMP" && python -c "import nextssl; assert nextssl.hash('sha3-256', b'abc').hex().startswith('3a985da7'); print(len(nextssl.algorithms()))"
+      - uses: actions/setup-go@v6
+        if: matrix.lang == 'go'
+        with:
+          go-version: 'stable'
+          cache: false
+      - name: Go
+        if: matrix.lang == 'go'
+        working-directory: bindings/go
+        run: go mod verify && go vet ./... && go test -count=1 ./...
+      - uses: shivammathur/setup-php@v2
+        if: matrix.lang == 'php'
+        with:
+          php-version: '8.3'
+          extensions: ffi
+      - name: PHP
+        if: matrix.lang == 'php'
+        working-directory: bindings/php
+        run: php -d ffi.enable=1 test.php && composer validate --strict --no-check-publish
+      - uses: actions/setup-dotnet@v5
+        if: matrix.lang == 'dotnet'
+        with:
+          dotnet-version: '8.0.x'
+      - name: .NET
+        if: matrix.lang == 'dotnet'
+        working-directory: bindings/dotnet
+        run: dotnet run -c Release --project Tests && dotnet pack -c Release -warnaserror NextSSL/NextSSL.csproj -o "$RUNNER_TEMP/nupkg"
+      - uses: ruby/setup-ruby@v1
+        if: matrix.lang == 'ruby'
+        with:
+          ruby-version: '3.3'
+      - name: Ruby
+        if: matrix.lang == 'ruby'
+        working-directory: bindings/ruby
+        run: ruby -w -Ilib test.rb && gem build --strict nextssl.gemspec
+      - uses: actions/setup-java@v5
+        if: matrix.lang == 'java'
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Java
+        if: matrix.lang == 'java'
+        working-directory: bindings/java
+        run: mvn -B -q verify && java --enable-native-access=ALL-UNNAMED -cp target/classes test/Smoke.java
+      - uses: dtolnay/rust-toolchain@stable
+        if: matrix.lang == 'rust'
+      - name: Rust
+        if: matrix.lang == 'rust'
+        working-directory: bindings/rust
+        run: cargo run --release --example smoke && cargo publish --dry-run --allow-dirty
+      - uses: dart-lang/setup-dart@v1
+        if: matrix.lang == 'dart'
+      - name: Dart
+        if: matrix.lang == 'dart'
+        working-directory: bindings/dart
+        run: dart pub get && dart run example/example.dart && dart pub publish --dry-run
+      - uses: erlef/setup-beam@v1
+        if: matrix.lang == 'elixir'
+        with:
+          otp-version: '27'
+          elixir-version: '1.17'
+      - name: Elixir
+        if: matrix.lang == 'elixir'
+        working-directory: bindings/elixir
+        run: mix local.hex --force && mix local.rebar --force && mix deps.get && mix test && mix hex.build
+      - uses: leafo/gh-actions-lua@v11
+        if: matrix.lang == 'lua'
+        with:
+          luaVersion: luajit-openresty
+      - name: Lua
+        if: matrix.lang == 'lua'
+        working-directory: bindings/lua
+        run: luajit test.lua
+
   release:
     name: release
-    needs: [guard, linux-x64, linux-x64-catalog, linux-arm64, windows-x64, windows-arm64, macos-arm64, miri, symbols, wasm-test, fuzz, release-build-wasm, combine-linux-x64, combine-linux-arm64, combine-windows-x64, combine-windows-arm64, combine-macos-arm64, wasm-modules-cache, supercop]
+    # CommonSSL and TinySSL are released with the same version in the same run, so their builds must pass too.
+    needs: [guard, packages-check, registries-test, products-linux-x64, products-linux-arm64, products-windows-x64, products-windows-arm64, products-macos-arm64, linux-x64, linux-x64-catalog, linux-arm64, windows-x64, windows-arm64, macos-arm64, miri, symbols, wasm-test, fuzz, release-build-wasm, combine-linux-x64, combine-linux-arm64, combine-windows-x64, combine-windows-arm64, combine-macos-arm64, wasm-modules-cache, supercop]
     # asan is not in `needs`: its findings in upstream code are listed in docs/KNOWN_ISSUES.md (owner: release, list
     # as known), so its result never decides a release and the release does not wait for it. It still runs and
     # reports. docker-cache-merge waits for asan, so it is not in `needs` either.
@@ -863,7 +997,14 @@ jobs:
       && needs.windows-arm64.result == 'success' && needs.macos-arm64.result == 'success'
       && needs.miri.result == 'success' && needs.symbols.result == 'success'
       && needs.wasm-test.result == 'success' && needs.fuzz.result == 'success'
-      && needs.release-build-wasm.result == 'success' && needs.supercop.result == 'success' }}
+      && needs.release-build-wasm.result == 'success' && needs.supercop.result == 'success'
+      && needs.packages-check.result == 'success'
+      && needs.registries-test.result == 'success'
+      && needs.products-linux-x64.result == 'success'
+      && needs.products-linux-arm64.result == 'success'
+      && needs.products-windows-x64.result == 'success'
+      && needs.products-windows-arm64.result == 'success'
+      && needs.products-macos-arm64.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -1275,38 +1416,44 @@ jobs:
       - run: dotnet nuget push "nupkg/*.nupkg" --api-key "${{ steps.nuget.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
 
   # CommonSSL and TinySSL (owner decision 2026-12-15): only = "products" builds and checks both on every platform;
-  # only = "products-publish" also publishes release <product>-v<release.toml products> with the archives and
+  # only = "products-publish" also publishes release <product>-v<version> with the archives and
   # the wheels, and the wheels on PyPI. Every package carries its library (nothing is downloaded at run time).
   products-linux-x64:
     needs: guard
-    if: ${{ startsWith(github.event.inputs.only, 'products') }}
+    if: ${{ startsWith(github.event.inputs.only, 'products') || needs.guard.outputs.release == 'true' }}
     uses: ./.github/workflows/products.yml
     with: { name: linux-x64, os: ubuntu-24.04 }
   products-linux-arm64:
     needs: guard
-    if: ${{ startsWith(github.event.inputs.only, 'products') }}
+    if: ${{ startsWith(github.event.inputs.only, 'products') || needs.guard.outputs.release == 'true' }}
     uses: ./.github/workflows/products.yml
     with: { name: linux-arm64, os: ubuntu-24.04-arm }
   products-windows-x64:
     needs: guard
-    if: ${{ startsWith(github.event.inputs.only, 'products') }}
+    if: ${{ startsWith(github.event.inputs.only, 'products') || needs.guard.outputs.release == 'true' }}
     uses: ./.github/workflows/products.yml
     with: { name: windows-x64, os: windows-latest }
   products-windows-arm64:
     needs: guard
-    if: ${{ startsWith(github.event.inputs.only, 'products') }}
+    if: ${{ startsWith(github.event.inputs.only, 'products') || needs.guard.outputs.release == 'true' }}
     uses: ./.github/workflows/products.yml
     with: { name: windows-arm64, os: windows-11-arm }
   products-macos-arm64:
     needs: guard
-    if: ${{ startsWith(github.event.inputs.only, 'products') }}
+    if: ${{ startsWith(github.event.inputs.only, 'products') || needs.guard.outputs.release == 'true' }}
     uses: ./.github/workflows/products.yml
     with: { name: macos-arm64, os: macos-latest }
 
   products-release:
     name: products / release
-    needs: [products-linux-x64, products-linux-arm64, products-windows-x64, products-windows-arm64, products-macos-arm64]
-    if: ${{ github.event.inputs.only == 'products-publish' }}
+    needs: [release, products-linux-x64, products-linux-arm64, products-windows-x64, products-windows-arm64, products-macos-arm64]
+    if: >-
+      ${{ !cancelled() && (needs.release.result == 'success' || github.event.inputs.only == 'products-publish')
+      && needs.products-linux-x64.result == 'success'
+      && needs.products-linux-arm64.result == 'success'
+      && needs.products-windows-x64.result == 'success'
+      && needs.products-windows-arm64.result == 'success'
+      && needs.products-macos-arm64.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -1330,6 +1477,7 @@ jobs:
   publish-products-pypi:
     name: publish / PyPI (products)
     needs: [products-release]
+    if: ${{ !cancelled() && needs.products-release.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: release
@@ -1357,19 +1505,34 @@ jobs:
   # not on the registry yet. Each package carries the native libraries of all platforms.
   registries-build:
     name: registries / build
-    if: ${{ startsWith(github.event.inputs.only, 'registries') }}
+    needs: [guard, products-linux-x64, products-linux-arm64, products-windows-x64, products-windows-arm64, products-macos-arm64]
+    if: >-
+      ${{ !cancelled() && (startsWith(github.event.inputs.only, 'registries') || (needs.guard.outputs.release == 'true'
+      && needs.products-linux-x64.result == 'success'
+      && needs.products-linux-arm64.result == 'success'
+      && needs.products-windows-x64.result == 'success'
+      && needs.products-windows-arm64.result == 'success'
+      && needs.products-macos-arm64.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7
+      # a release run takes the archives it has just built; only = "registries" those of the released version
+      - uses: actions/download-artifact@v8
+        if: ${{ !startsWith(github.event.inputs.only, 'registries') }}
+        with:
+          pattern: products-*
+          path: rel
+          merge-multiple: true
       - name: Release archives
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           ver=$(python3 tools/product_pkg.py version)
-          for p in tinyssl commonssl; do
+          if [ -d rel ]; then find rel -name '*.tar.gz' -mindepth 2 -exec mv -t rel {} +; fi
+          [ -d rel ] || for p in tinyssl commonssl; do
             mkdir -p "rel/$p"
             gh release download "$p-v$ver" -D "rel/$p" -p '*.tar.gz' -p SHA256SUMS
             (cd "rel/$p" && sha256sum -c --ignore-missing --strict SHA256SUMS && mv ./*.tar.gz ..)
@@ -1411,6 +1574,7 @@ jobs:
   registries-test:
     name: registries / ${{ matrix.name }}
     needs: [registries-build]
+    if: ${{ !cancelled() && needs.registries-build.result == 'success' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     permissions:
@@ -1451,8 +1615,8 @@ jobs:
 
   publish-products-nuget:
     name: publish / NuGet (products)
-    needs: [registries-test]
-    if: ${{ github.event.inputs.only == 'registries-publish' }}
+    needs: [registries-build, registries-test, products-release]
+    if: ${{ !cancelled() && needs.registries-test.result == 'success' && (needs.products-release.result == 'success' || github.event.inputs.only == 'registries-publish') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: release
@@ -1474,8 +1638,8 @@ jobs:
 
   publish-products-maven:
     name: publish / Maven Central (products)
-    needs: [registries-test]
-    if: ${{ github.event.inputs.only == 'registries-publish' }}
+    needs: [registries-build, registries-test, products-release]
+    if: ${{ !cancelled() && needs.registries-test.result == 'success' && (needs.products-release.result == 'success' || github.event.inputs.only == 'registries-publish') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     environment: release

@@ -55,8 +55,9 @@ NextSSL package loads either of them: the install page of your language shows ho
 
 {sizes}
 
-<sub>What one install downloads, Windows x64. C: the shared library itself. CommonSSL and TinySSL carry their library
-inside the package; a NextSSL package downloads its library on first use. "-": no package of its own yet.</sub>
+<sub>**package**: what the package manager downloads ("-": no package of its own yet). **binary**: the unpacked shared
+library for the system of the logo (Windows x64; Linux x64 for Elixir and apt); the link downloads its release archive. CommonSSL
+and TinySSL packages carry the binary inside, a NextSSL package downloads its binary on first use.</sub>
 
 ### Speed against OpenSSL
 

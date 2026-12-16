@@ -31,6 +31,10 @@ The same run publishes them after the GitHub release exists (jobs `publish-*` of
 is in [REGISTRY_SETUP.md](REGISTRY_SETUP.md). A version that is on a registry already is skipped. To publish the released version to a registry
 that was added later: run `ci` by hand with `only` = `packages`.
 
+A release is complete or does not start (owner decision 2026-12-17). Before anything is published, `tools/release_ready.py --gate`
+stops the run while one of the three products has no package for a language, and the jobs `packages-check` and `registries`
+build and call every package against the libraries of that run. `python tools/release_ready.py` prints what is missing.
+
 A release starts only when every registry is set up: the first step of job `guard` names what is missing and stops the run.
 
 After a release, when every registry shows the version (Hex after its approval): `python tools/release_sizes.py` and `python tools/readme_build.py` (sizes in the README), `bindings.yml` by hand (every package on
@@ -38,15 +42,17 @@ every system), and Hex: approve the staged release at <https://hex.pm/dashboard/
 
 ## CommonSSL and TinySSL (releases `<product>-v<version>`)
 
-The products have their own version (`products` in release.toml) and their own releases, `tinyssl-v<version>` and
-`commonssl-v<version>`; they are never marked Latest (that stays NextSSL's).
+NextSSL, CommonSSL and TinySSL always have the same version and are released together (owner decision 2026-12-17). The
+release run above (`publish` = `yes`) builds all three, releases nothing unless every build passes, and then publishes
+`tinyssl-v<version>` and `commonssl-v<version>` with the PyPI, NuGet and Maven packages. They are never marked Latest (that
+stays NextSSL's). The `only` values below build one part, or finish one that stopped:
 
 - Run workflow `ci` by hand with only = `products`: every platform builds both products (tools/product_build.py:
   fat LTO, opt-level s except the fast crates of the product's `[impl]`), checks the size limit (TinySSL
   5,000,000 bytes, CommonSSL 10,000,000 bytes per shared library), packs the archives (tools/product_pkg.py),
   and checks the shipped library through its C ABI (tools/product_check.py: algorithm list, a TLS 1.3 handshake
   per profile, refused profiles) and each Python wheel (sha3-512 and ML-KEM-1024 round trips).
-- only = `products-publish` does the same and then publishes: the GitHub releases (tools/product_release.sh: five
+- only = `products-publish` does the same and then publishes (only when NextSSL of that version is released): the GitHub releases (tools/product_release.sh: five
   archives, the wheels and SHA256SUMS per product) and the wheels on PyPI (`pip install tinyssl`, `commonssl`).
 - Every package carries its library; nothing is downloaded at run time.
 
