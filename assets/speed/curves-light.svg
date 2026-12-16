@@ -12,23 +12,23 @@
 <line x1="796.0" y1="82" x2="796.0" y2="230" stroke="#e7e7e7"/>
 <text x="796.0" y="248" font-size="12" text-anchor="middle" fill="#666666">3×</text>
 <text x="226" y="102.5" font-size="13" text-anchor="end" fill="#191919">X25519 derive</text>
-<path d="M236 91.0h225.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-225.6z" fill="#257de0"/>
-<text x="472.6" y="102.5" font-size="12" font-weight="600" fill="#191919">1.23×</text>
+<path d="M236 91.0h227.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-227.5z" fill="#257de0"/>
+<text x="474.5" y="102.5" font-size="12" font-weight="600" fill="#191919">1.24×</text>
 <text x="226" y="126.5" font-size="13" text-anchor="end" fill="#191919">Ed25519 sign</text>
-<path d="M236 115.0h354.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-354.4z" fill="#257de0"/>
-<text x="601.4" y="126.5" font-size="12" font-weight="600" fill="#191919">1.92×</text>
+<path d="M236 115.0h352.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-352.5z" fill="#257de0"/>
+<text x="599.5" y="126.5" font-size="12" font-weight="600" fill="#191919">1.91×</text>
 <text x="226" y="150.5" font-size="13" text-anchor="end" fill="#191919">Ed25519 verify</text>
-<path d="M236 139.0h447.7a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-447.7z" fill="#257de0"/>
-<text x="694.7" y="150.5" font-size="12" font-weight="600" fill="#191919">2.42×</text>
+<path d="M236 139.0h444.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-444.0z" fill="#257de0"/>
+<text x="691.0" y="150.5" font-size="12" font-weight="600" fill="#191919">2.40×</text>
 <text x="226" y="174.5" font-size="13" text-anchor="end" fill="#191919">ECDH P-521 derive</text>
-<path d="M236 163.0h531.7a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-531.7z" fill="#257de0"/>
-<text x="778.7" y="174.5" font-size="12" font-weight="600" fill="#191919">2.87×</text>
+<path d="M236 163.0h539.2a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-539.2z" fill="#257de0"/>
+<text x="786.2" y="174.5" font-size="12" font-weight="600" fill="#191919">2.91×</text>
 <text x="226" y="198.5" font-size="13" text-anchor="end" fill="#191919">ECDSA P-521 sign</text>
-<path d="M236 187.0h268.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-268.5z" fill="#257de0"/>
-<text x="515.5" y="198.5" font-size="12" font-weight="600" fill="#191919">1.46×</text>
+<path d="M236 187.0h281.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-281.6z" fill="#257de0"/>
+<text x="528.6" y="198.5" font-size="12" font-weight="600" fill="#191919">1.53×</text>
 <text x="226" y="222.5" font-size="13" text-anchor="end" fill="#191919">ECDSA P-521 verify</text>
-<path d="M236 211.0h417.9a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-417.9z" fill="#257de0"/>
-<text x="664.9" y="222.5" font-size="12" font-weight="600" fill="#191919">2.26×</text>
+<path d="M236 211.0h412.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-412.3z" fill="#257de0"/>
+<text x="659.3" y="222.5" font-size="12" font-weight="600" fill="#191919">2.23×</text>
 <line x1="422.7" y1="82" x2="422.7" y2="230" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="422.7" y="77" font-size="12" text-anchor="middle" fill="#666666">OpenSSL = 1×</text>
 </svg>

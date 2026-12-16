@@ -49,8 +49,12 @@ bytes: {r:sha384/bulk16}, HMAC-SHA-256: {r:hmac-sha256/bulk16}), where the work 
 assembly directly; `openssl speed` goes through OpenSSL's EVP layer, as applications do. That the EVP layer is the cause
 is our reading of the pattern (a lead at 16 bytes, gone at 16 KiB), not something we profiled.
 
-**BLAKE2b-512** shows the same pattern ({r:blake2b-512/bulk16} at 16 bytes, {r:blake2b-512/bulk} at 16 KiB), although we use
-libsodium's AVX2 code and OpenSSL portable C: vector instructions alone do not make every algorithm faster.
+**BLAKE2b-512** is ahead at every size ({r:blake2b-512/bulk16} at 16 bytes, {r:blake2b-512/bulk} at 16 KiB): libsodium's
+AVX2 code against OpenSSL's portable C (`providers/implementations/digests/blake2b_prov.c`).
+
+**What we tried and did not take:** OpenSSL also ships AVX2 and AVX-512 versions of the single Keccak permutation that its own
+build does not use. On this machine AVX-512VL was 2 to 5 % faster than the scalar assembly, AVX2 and the plain AVX-512
+version slower, so SHA-3 and SHAKE stay on the scalar code and level with OpenSSL.
 
 ## Where OpenSSL is faster
 
@@ -60,6 +64,7 @@ These are the operations behind by more than 5 %. They are in the library and co
 
 Ed448 signing is slow because of our API: the signature needs the public key as input, our callers pass only the private
 seed, so we compute the public key again for every signature. `openssl speed` signs with a key object that already holds it.
+The AES modes on the list run the same assembly as OpenSSL; they lose time around it on 16-byte messages.
 
 P-256 is level ({r:ecdsa-p256/sign} for signing, {r:ecdh-p256/derive} for ECDH): OpenSSL has hand-tuned assembly for it
 (`crypto/ec/asm/ecp_nistz256-x86_64.pl`), ours is s2n-bignum's through graviola. X448 is level because it is OpenSSL's code.
@@ -73,7 +78,8 @@ P-256 is level ({r:ecdsa-p256/sign} for signing, {r:ecdh-p256/derive} for ECDH):
 - The implementation is the one the [CommonSSL profile](../profiles/commonssl.toml) selects, not the best of several.
 - One Windows PC, the median of three runs. Differences under 5 % count as level. Bulk rows move more than that: where both
   sides run the same assembly, single runs differed by up to about 20 % in either direction. Read a bulk ratio between
-  0.8 and 1.2 as "about the same"; the public-key rows are steadier.
+  0.8 and 1.2 as "about the same"; the public-key rows are steadier. Nothing else that loads the machine may run during the
+  measurement: an earlier set taken beside a running game had 28 operations behind.
 
 Limits worth knowing:
 
