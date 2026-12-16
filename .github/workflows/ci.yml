@@ -1441,7 +1441,7 @@ jobs:
       - name: .NET
         run: |
           for p in tinyssl commonssl; do
-            (cd "nuget-test/$p" && dotnet restore --source ../../nupkg --source https://api.nuget.org/v3/index.json && dotnet run --no-restore)
+            (cd "nuget-test/$p" && dotnet run)
           done
       - name: Java
         run: |

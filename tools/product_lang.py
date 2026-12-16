@@ -342,6 +342,15 @@ def maven(out, product, ver, libs, lic):
     put(d / 'Smoke.java', JAVA_TEST.format(product=product, title=title, ver=ver))
 
 
+NUGET_CONFIG = '''<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <add key="built" value="../nupkg" />
+  </packageSources>
+</configuration>
+'''
+
+
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
@@ -349,6 +358,7 @@ def main():
     ver = version()
     if out.exists():
         shutil.rmtree(out)
+    put(out / 'nuget-test/nuget.config', NUGET_CONFIG)  # next to the packages `dotnet pack` wrote to ../nupkg
     for product in PRODUCTS:
         libs, lic = libraries(dist, product, ver)
         nuget(out, product, ver, libs, lic)
