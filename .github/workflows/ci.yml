@@ -23,7 +23,7 @@ on:
         required: false
         default: 'no'
       only:
-        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "packages" publishes the language packages of the released version that are still missing on their registry. Empty runs everything. Not with publish.'
+        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "packages" publishes the language packages of the released version that are still missing on their registry; "registries" builds the NuGet and Maven packages of TinySSL and CommonSSL, "registries-publish" publishes them. Empty runs everything. Not with publish.'
         required: false
         default: ''
 
@@ -91,7 +91,7 @@ env:
 jobs:
   guard:
     # only = "packages" runs publish jobs alone: without guard every build job is skipped, and no cache is touched.
-    if: ${{ github.event.inputs.only != 'packages' }}
+    if: ${{ github.event.inputs.only != 'packages' && !startsWith(github.event.inputs.only, 'registries') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # only for a release: the first step checks that the keys of the environment exist (not their values)
@@ -1074,34 +1074,7 @@ jobs:
           MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
           MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
         run: |
-          ver=$(python3 ../../tools/release_info.py version)
-          if curl -fsSo /dev/null "https://repo1.maven.org/maven2/io/github/qudslab/nextssl/$ver/nextssl-$ver.pom"; then echo "nextssl $ver is on Maven Central already"; exit 0; fi
-          for v in MAVEN_USERNAME MAVEN_PASSWORD MAVEN_GPG_KEY; do [ -n "${!v}" ] || { echo "::error::secret $v is not set in the environment release"; exit 1; }; done
-          # a byte order mark that a Windows shell put in front of a secret is removed; the rest stays masked in the log
-          clean() { local v=${!1#$'\xef\xbb\xbf'} l; while IFS= read -r l; do [ -z "$l" ] || echo "::add-mask::$l"; done <<< "$v"; export "$1=$v"; }
-          for v in MAVEN_USERNAME MAVEN_PASSWORD MAVEN_GPG_KEY; do clean $v; done
-          # Sonatype looks the public key up on a key server: put it there first and wait until it is served
-          export GNUPGHOME="$RUNNER_TEMP/gpg"; mkdir -m 700 "$GNUPGHOME"
-          gpg --batch --quiet --import <<< "$MAVEN_GPG_KEY"
-          fpr=$(gpg --batch --with-colons --list-keys | awk -F: '/^fpr/{print $10; exit}')
-          gpg --batch --armor --export "$fpr" > "$RUNNER_TEMP/public.asc"
-          find="https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x$fpr"
-          for i in $(seq 1 20); do
-            if curl -fsS "$find" | grep -q 'BEGIN PGP PUBLIC KEY'; then echo "public key $fpr is on the key server"; break; fi
-            [ "$i" -lt 20 ] || { echo "::error::public key $fpr did not reach keyserver.ubuntu.com"; exit 1; }
-            curl -fsS -o /dev/null --data-urlencode "keytext@$RUNNER_TEMP/public.asc" https://keyserver.ubuntu.com/pks/add || true
-            sleep 15
-          done
-          python3 -c 'import json,sys; print(json.dumps({"keytext": sys.stdin.read()}))' < "$RUNNER_TEMP/public.asc" |
-            curl -fsS -o /dev/null -H 'Content-Type: application/json' -d @- https://keys.openpgp.org/vks/v1/upload || true
-          # a new key takes some minutes until Sonatype sees it; only that error is tried again
-          for i in 1 2 3 4 5 6; do
-            rc=0; mvn -B -Pcentral deploy 2>&1 | tee "$RUNNER_TEMP/mvn.log" || rc=$?
-            [ "$rc" != 0 ] || exit 0
-            grep -q 'Could not find a public key' "$RUNNER_TEMP/mvn.log" || exit "$rc"
-            [ "$i" = 6 ] || sleep 400
-          done
-          exit 1
+          bash ../../tools/maven_publish.sh . nextssl "$(python3 ../../tools/release_info.py version)"
 
   # crates.io: OIDC, the trusted publisher of the crate is this repository, ci.yml, environment `release`.
   publish-crates:
@@ -1378,3 +1351,154 @@ jobs:
         with:
           packages-dir: up
           skip-existing: true
+
+  # NuGet and Maven packages of the two products, made from the archives of their GitHub release (tools/product_lang.py):
+  # only = "registries" builds them and runs them on every platform; only = "registries-publish" also publishes what is
+  # not on the registry yet. Each package carries the native libraries of all platforms.
+  registries-build:
+    name: registries / build
+    if: ${{ startsWith(github.event.inputs.only, 'registries') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Release archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(python3 tools/product_pkg.py version)
+          for p in tinyssl commonssl; do
+            mkdir -p "rel/$p"
+            gh release download "$p-v$ver" -D "rel/$p" -p '*.tar.gz' -p SHA256SUMS
+            (cd "rel/$p" && sha256sum -c --ignore-missing --strict SHA256SUMS && mv ./*.tar.gz ..)
+          done
+          python3 tools/product_lang.py rel pkg
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: NuGet
+        run: |
+          dotnet pack -c Release -warnaserror pkg/nuget/tinyssl/TinySSL.csproj -o out/nupkg
+          dotnet pack -c Release -warnaserror pkg/nuget/commonssl/CommonSSL.csproj -o out/nupkg
+          cp -r pkg/nuget-test out/
+      - name: Maven
+        run: |
+          ver=$(python3 tools/product_pkg.py version)
+          for p in tinyssl commonssl; do
+            (cd "pkg/maven/$p" && mvn -B -q verify)
+            mkdir -p "out/maven/$p"
+            cp "pkg/maven/$p/target/$p-$ver.jar" "out/maven/$p/$p.jar"
+            cp "pkg/maven/$p/Smoke.java" "out/maven/$p/"
+          done
+          find out -type f -exec ls -l {} +
+      - uses: actions/upload-artifact@v7
+        with:
+          name: registries-out
+          path: out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: registries-maven-src
+          path: |
+            pkg/maven
+            !pkg/maven/*/target
+
+  registries-test:
+    name: registries / ${{ matrix.name }}
+    needs: [registries-build]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x64, os: ubuntu-24.04 }
+          - { name: linux-arm64, os: ubuntu-24.04-arm }
+          - { name: windows-x64, os: windows-latest }
+          - { name: windows-arm64, os: windows-11-arm }
+          - { name: macos-arm64, os: macos-latest }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: registries-out
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: ${{ matrix.name == 'windows-arm64' && 'microsoft' || 'temurin' }}
+          java-version: '25'
+      - name: .NET
+        run: |
+          for p in tinyssl commonssl; do
+            (cd "nuget-test/$p" && dotnet restore --source ../../nupkg --source https://api.nuget.org/v3/index.json && dotnet run --no-restore)
+          done
+      - name: Java
+        run: |
+          for p in tinyssl commonssl; do
+            (cd "maven/$p" && java --enable-native-access=ALL-UNNAMED -cp "$p.jar" Smoke.java)
+          done
+
+  publish-products-nuget:
+    name: publish / NuGet (products)
+    needs: [registries-test]
+    if: ${{ github.event.inputs.only == 'registries-publish' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: registries-out
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+      - uses: NuGet/login@v1
+        id: nuget
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - run: dotnet nuget push "nupkg/*.nupkg" --api-key "${{ steps.nuget.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+  publish-products-maven:
+    name: publish / Maven Central (products)
+    needs: [registries-test]
+    if: ${{ github.event.inputs.only == 'registries-publish' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: registries-maven-src
+          path: maven-src
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          server-id: central
+          server-username: MAVEN_USERNAME
+          server-password: MAVEN_PASSWORD
+      - name: Sign and publish
+        env:
+          MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
+          MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
+          MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
+        run: |
+          ver=$(python3 tools/product_pkg.py version)
+          for p in tinyssl commonssl; do bash tools/maven_publish.sh "maven-src/$p" "$p" "$ver"; done

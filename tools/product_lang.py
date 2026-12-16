@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""NuGet and Maven packages of the products TinySSL and CommonSSL, made from their GitHub release archives.
+
+    python3 tools/product_lang.py DIST OUT      DIST holds <product>-<version>-<platform>.tar.gz of every platform
+                                                (the release <product>-v<version>); writes for each product
+                                                OUT/nuget/<product>/    a .NET project, ready for `dotnet pack`
+                                                OUT/nuget-test/<product>/  a console project that uses the package
+                                                OUT/maven/<product>/    a Maven project, ready for `mvn verify`
+
+The code is the NextSSL binding of the language (bindings/dotnet, bindings/java) under the product's name. The
+difference is where the native library comes from: it is inside the package, byte-identical to the one in the release
+archive, and nothing is downloaded.
+"""
+import json
+import pathlib
+import re
+import shutil
+import sys
+import tarfile
+
+from product_pkg import LIBNAMES, PRODUCTS, ROOT, WHEEL_TAGS, version
+
+REPO = 'https://github.com/QudsLab/NextSSL'
+RIDS = {'linux-x64': 'linux-x64', 'linux-arm64': 'linux-arm64', 'windows-x64': 'win-x64', 'windows-arm64': 'win-arm64',
+        'macos-arm64': 'osx-arm64'}
+EARLY = ('> **Early development. Not for production.** No external audit, nothing is FIPS validated, the API may '
+         'change.\n')
+
+
+def put(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data if isinstance(data, bytes) else data.encode('utf-8'))
+
+
+def read(rel):
+    return (ROOT / rel).read_text(encoding='utf-8')
+
+
+def swap(text, *pairs):
+    """Replaces every pair; a text that is not there is an error, so a changed binding is noticed."""
+    for old, new in pairs:
+        if old not in text:
+            sys.exit(f'product_lang: {old!r} not found in the binding')
+        text = text.replace(old, new)
+    return text
+
+
+def libraries(dist, product, ver):
+    """platform -> library bytes, and the license files, from the release archives of one product."""
+    libs, lic = {}, {}
+    for platform in WHEEL_TAGS:
+        arch = dist / f'{product}-{ver}-{platform}.tar.gz'
+        if not arch.is_file():
+            sys.exit(f'product_lang: {arch} is missing')
+        root = f'{product}-{ver}-{platform}/'
+        with tarfile.open(arch) as t:
+            for m in t.getmembers():
+                rel = m.name.removeprefix(root)
+                if m.isfile() and rel == 'lib/' + LIBNAMES[platform.split('-')[0]].format(p=product):
+                    libs[platform] = (pathlib.PurePosixPath(rel).name, t.extractfile(m).read())
+                elif m.isfile() and rel.startswith('licenses/') and '..' not in rel:
+                    lic[rel] = t.extractfile(m).read()
+        if platform not in libs:
+            sys.exit(f'product_lang: {arch.name} holds no library')
+    return libs, lic
+
+
+CS_NATIVE = '''using System.Reflection;
+using System.Runtime.InteropServices;
+
+namespace QudsLab.{title};
+
+/// <summary>The native library inside this package (nothing is downloaded).</summary>
+public static class Native
+{{
+    /// <summary>Loads the bundled library; {env}_LIBRARY names a library of your own instead.</summary>
+    internal static nint Open()
+    {{
+        var own = Environment.GetEnvironmentVariable("{env}_LIBRARY");
+        return string.IsNullOrEmpty(own)
+            ? NativeLibrary.Load("{product}", Assembly.GetExecutingAssembly(), null)
+            : NativeLibrary.Load(own);
+    }}
+}}
+'''
+
+CS_TEST = '''using QudsLab.{title};
+
+var h = Convert.ToHexString({cls}.Hash("sha3-512", "abc"u8.ToArray())).ToLowerInvariant();
+if (!h.StartsWith("b751850b1a57168a5693cd924b6b096e")) throw new Exception("sha3-512: " + h);
+var kp = {cls}.Call("kem_keygen", "ml-kem-1024", null);
+var enc = {cls}.Call("kem_encaps", "ml-kem-1024", null, kp[0]);
+var dec = {cls}.Call("kem_decaps", "ml-kem-1024", null, kp[1], enc[0]);
+if (!((byte[])dec[0]).SequenceEqual((byte[])enc[1])) throw new Exception("ml-kem-1024: shared secrets differ");
+try {{ {cls}.Hash("no-such-algorithm", []); throw new Exception("unknown algorithm accepted"); }} catch ({cls}Exception) {{ }}
+if ({cls}.Version != "{ver}") throw new Exception("version " + {cls}.Version);
+Console.WriteLine($"{title} {{{cls}.Version}} for .NET ok: {{{cls}.Algorithms().Count}} algorithms");
+'''
+
+
+def nuget(out, product, ver, libs, lic):
+    title, _, summary = PRODUCTS[product]
+    cls = title.replace('SSL', 'Ssl')
+    d = out / 'nuget' / product
+    src = ROOT / 'bindings/dotnet/NextSSL'
+    abi = json.loads((src / 'abi.json').read_text(encoding='utf-8'))
+    abi['version'], abi['release_url'] = ver, f'{REPO}/releases/download/{product}-v{ver}'
+    put(d / 'abi.json', json.dumps(abi, indent=1) + '\n')
+    put(d / 'Invoke.cs', swap(read('bindings/dotnet/NextSSL/Invoke.cs'), ('QudsLab.NextSSL', f'QudsLab.{title}')))
+    code = swap(read('bindings/dotnet/NextSSL/Nextssl.cs'),
+                ('QudsLab.NextSSL', f'QudsLab.{title}'),
+                ('Nextssl(string path) { handle = NativeLibrary.Load(path); }', 'Nextssl() { handle = Native.Open(); }'),
+                ('if (withCopyleft) return copyleft ??= new Nextssl(Native.LibraryPath(true));',
+                 f'if (withCopyleft) throw new NotSupportedException("{title} holds no copyleft algorithms");'),
+                ('new Nextssl(Native.LibraryPath(false))', 'new Nextssl()'),
+                ('static Nextssl? main, copyleft;', 'static Nextssl? main;'),
+                ('(copyleft: the one that also holds the GPL/LGPL algorithms)',
+                 f'({title} holds no copyleft algorithms, so asking for them is an error)'),
+                ('NextSSL (Next Superset Security Library)', summary))
+    put(d / f'{cls}.cs', re.sub(r'\bNextssl(?=\b|Exception)', cls, code))
+    put(d / 'Native.cs', CS_NATIVE.format(title=title, product=product, env=product.upper()))
+    items = ''
+    for platform, (name, data) in libs.items():
+        put(d / 'runtimes' / RIDS[platform] / 'native' / name, data)
+    for k, v in lic.items():
+        put(d / k, v)
+    for pat in ('runtimes', 'licenses'):
+        items += f'    <None Include="{pat}/**" Pack="true" PackagePath="{pat}/" />\n'
+    proj = swap(read('bindings/dotnet/NextSSL/NextSSL.csproj'),
+                ('<RootNamespace>QudsLab.NextSSL<', f'<RootNamespace>QudsLab.{title}<'),
+                ('<PackageId>NextSSL<', f'<PackageId>{title}<'),
+                ('../README.md', 'README.md'),
+                ('  </ItemGroup>\n</Project>', items + '  </ItemGroup>\n</Project>'))
+    proj = re.sub(r'<Description>.*?</Description>',
+                  f'<Version>{ver}</Version>\n    <Description>{summary}. The native library for Linux, Windows and '
+                  'macOS is inside the package; nothing is downloaded.</Description>', proj)
+    put(d / f'{title}.csproj', proj)
+    put(d / 'README.md', f'''# {title} for .NET
+
+{summary}, part of [NextSSL]({REPO}).
+
+```
+dotnet add package {title}
+```
+
+```csharp
+using QudsLab.{title};
+
+byte[] digest = {cls}.Hash("sha3-512", "abc"u8.ToArray());
+var kp = {cls}.Call("kem_keygen", "ml-kem-1024", null);           // [pk, sk]
+var enc = {cls}.Call("kem_encaps", "ml-kem-1024", null, kp[0]);   // [ct, ss]
+```
+
+.NET 8+. Linux x64/arm64 (glibc 2.39 or newer), Windows x64/arm64, macOS arm64. The native library is inside the package,
+byte-identical to the one in the GitHub release `{product}-v{ver}`; `{product.upper()}_LIBRARY` points to one of your own.
+Every C function `nextssl_<name>` of the [C ABI]({REPO}/blob/main/docs/bindings/c-abi.md) is `{cls}.Call("<name>", ...)`.
+
+{EARLY}''')
+    t = out / 'nuget-test' / product
+    put(t / 'Program.cs', CS_TEST.format(title=title, cls=cls, ver=ver))
+    put(t / f'{product}-test.csproj', f'''<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="{title}" Version="[{ver}]" />
+  </ItemGroup>
+</Project>
+''')
+
+
+JAVA_NATIVE = '''package io.github.qudslab.{product};
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.Arrays;
+import java.util.Locale;
+
+/**
+ * The native library inside this jar. The system loader needs a file, so it is copied to a directory of the user
+ * ({env}_CACHE overrides it) and compared with the jar byte by byte at every start. Nothing is downloaded.
+ */
+final class NativeFiles {{
+    private NativeFiles() {{}}
+
+    private static String platform() {{
+        String os = System.getProperty("os.name").toLowerCase(Locale.ROOT);
+        String cpu = System.getProperty("os.arch").toLowerCase(Locale.ROOT);
+        String o = os.startsWith("windows") ? "windows" : os.startsWith("mac") ? "macos" : os.startsWith("linux") ? "linux" : os;
+        String c = switch (cpu) {{
+            case "amd64", "x86_64" -> "x64";
+            case "aarch64", "arm64" -> "arm64";
+            default -> cpu;
+        }};
+        return o + "-" + c;
+    }}
+
+    private static Path cacheDir(String platform) {{
+        String env = System.getenv("{env}_CACHE");
+        if (env != null && !env.isEmpty()) {{
+            return Path.of(env);
+        }}
+        String home = System.getProperty("user.home");
+        if (platform.startsWith("windows")) {{
+            String local = System.getenv("LOCALAPPDATA");
+            return Path.of(local != null ? local : System.getProperty("java.io.tmpdir"), "{product}");
+        }}
+        if (platform.startsWith("macos")) {{
+            return Path.of(home, "Library", "Caches", "{product}");
+        }}
+        String xdg = System.getenv("XDG_CACHE_HOME");
+        return xdg != null && !xdg.isEmpty() ? Path.of(xdg, "{product}") : Path.of(home, ".cache", "{product}");
+    }}
+
+    static Path library() throws IOException {{
+        String env = System.getenv("{env}_LIBRARY");
+        if (env != null && !env.isEmpty()) {{
+            return Path.of(env).toAbsolutePath();
+        }}
+        String platform = platform();
+        String lib = platform.startsWith("windows") ? "{product}.dll"
+                : platform.startsWith("macos") ? "lib{product}.dylib" : "lib{product}.so";
+        byte[] data;
+        try (InputStream in = NativeFiles.class.getResourceAsStream("native/" + platform + "/" + lib)) {{
+            if (in == null) {{
+                throw new UnsupportedOperationException("{product} " + Abi.VERSION + ": no library for " + platform);
+            }}
+            data = in.readAllBytes();
+        }}
+        Path dir = cacheDir(platform).resolve(Abi.VERSION).resolve(platform).toAbsolutePath();
+        Path file = dir.resolve(lib);
+        if (Files.isRegularFile(file) && Arrays.equals(Files.readAllBytes(file), data)) {{
+            return file;
+        }}
+        Files.createDirectories(dir);
+        Path tmp = Files.createTempFile(dir, "lib", ".part");
+        try {{
+            Files.write(tmp, data);
+            try {{
+                Files.move(tmp, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            }} catch (AtomicMoveNotSupportedException e) {{
+                Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING);
+            }}
+        }} finally {{
+            Files.deleteIfExists(tmp);
+        }}
+        return file;
+    }}
+}}
+'''
+
+JAVA_TEST = '''import io.github.qudslab.{product}.{title};
+import io.github.qudslab.{product}.{title}Exception;
+import java.util.Arrays;
+import java.util.HexFormat;
+
+/** java -cp {product}.jar Smoke.java */
+public final class Smoke {{
+    static void check(boolean ok, String what) {{
+        if (!ok) {{
+            throw new AssertionError(what);
+        }}
+    }}
+
+    public static void main(String[] a) {{
+        {title} n = {title}.load();
+        check(HexFormat.of().formatHex(n.hash("sha3-512", "abc".getBytes())).startsWith("b751850b1a57168a5693cd924b6b096e"), "sha3-512");
+        var keys = n.call("kem_keygen", "ml-kem-1024", null);
+        var enc = n.call("kem_encaps", "ml-kem-1024", null, keys.get(0));
+        var dec = n.call("kem_decaps", "ml-kem-1024", null, keys.get(1), enc.get(0));
+        check(Arrays.equals((byte[]) enc.get(1), (byte[]) dec.get(0)), "ml-kem-1024");
+        try {{
+            n.hash("no-such-algorithm", new byte[0]);
+            check(false, "no error");
+        }} catch ({title}Exception e) {{
+            check(e.code() != 0, "code");
+        }}
+        check({title}.version().equals("{ver}"), "version");
+        System.out.println("{title} " + {title}.version() + " for Java ok: "
+                + (n.algorithmsJson(null).split("\\"id\\"").length - 1) + " algorithms");
+    }}
+}}
+'''
+
+
+def java_rename(text, product, title):
+    return text.replace('io.github.qudslab.nextssl', f'io.github.qudslab.{product}').replace('NextSSL', title)
+
+
+def maven(out, product, ver, libs, lic):
+    title, _, summary = PRODUCTS[product]
+    d = out / 'maven' / product
+    pkg = 'io/github/qudslab/nextssl'
+    src, dst = f'bindings/java/src/main/java/{pkg}', f'src/main/java/io/github/qudslab/{product}'
+    res = f'src/main/resources/io/github/qudslab/{product}'
+    main = read(f'{src}/NextSSL.java')
+    # the two instances (main, copyleft) become one
+    main = swap(main,
+                ('    private static NextSSL copyleft;\n', ''),
+                ('private NextSSL(boolean withCopyleft)', 'private NextSSL()'),
+                ('NativeFiles.library(withCopyleft)', 'NativeFiles.library()'),
+                ('main = open(false);', 'main = open();'),
+                ('private static NextSSL open(boolean withCopyleft)', 'private static NextSSL open()'),
+                ('new NextSSL(withCopyleft)', 'new NextSSL()'),
+                ('The main library (downloaded from the GitHub release and checked against SHA256SUMS on first use).',
+                 'The native library inside this jar.'),
+                ('NextSSL (Next Superset Security Library): an open, programmable archive of cryptographic algorithms, '
+                 'post-quantum\n * first.', f'{summary}.'))
+    main, n = re.subn(r'    /\*\*\n     \* The library that also holds the GPL/LGPL algorithms\..*?\n    }\n\n', '', main,
+                      flags=re.S)
+    if n != 1:
+        sys.exit('product_lang: loadCopyleft not found in NextSSL.java')
+    put(d / dst / f'{title}.java', java_rename(main, product, title))
+    for f in ('Abi', 'NextSSLException'):
+        put(d / dst / f'{java_rename(f, product, title)}.java', java_rename(read(f'{src}/{f}.java'), product, title))
+    put(d / dst / 'NativeFiles.java', JAVA_NATIVE.format(product=product, env=product.upper()))
+    abi = read(f'bindings/java/src/main/resources/{pkg}/abi.txt')
+    abi = re.sub(r'(?m)^version .*$', f'version {ver}', abi)
+    put(d / res / 'abi.txt', re.sub(r'(?m)^release_url .*$', f'release_url {REPO}/releases/download/{product}-v{ver}', abi))
+    for platform, (name, data) in libs.items():
+        put(d / res / 'native' / platform / name, data)
+    for k, v in lic.items():
+        put(d / 'src/main/resources/META-INF' / k, v)
+    put(d / 'src/main/resources/META-INF/LICENSE', (ROOT / 'LICENSE').read_bytes())
+    pom = swap(read('bindings/java/pom.xml'),
+               ('<artifactId>nextssl</artifactId>', f'<artifactId>{product}</artifactId>'),
+               ('<name>NextSSL</name>', f'<name>{title}</name>'),
+               ('io.github.qudslab.nextssl', f'io.github.qudslab.{product}'))
+    pom, n = re.subn(rf'(<artifactId>{product}</artifactId>\s*<version>)[^<]*', rf'\g<1>{ver}', pom)
+    pom, k = re.subn(r'<description>.*?</description>',
+                     f'<description>{summary}. The native library is inside the jar.</description>', pom)
+    if (n, k) != (1, 1):
+        sys.exit('product_lang: version or description not found in pom.xml')
+    put(d / 'pom.xml', pom)
+    put(d / 'Smoke.java', JAVA_TEST.format(product=product, title=title, ver=ver))
+
+
+def main():
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    dist, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+    ver = version()
+    if out.exists():
+        shutil.rmtree(out)
+    for product in PRODUCTS:
+        libs, lic = libraries(dist, product, ver)
+        nuget(out, product, ver, libs, lic)
+        maven(out, product, ver, libs, lic)
+        print(f'product_lang: {product} {ver}: {len(libs)} libraries, {sum(len(b) for _, b in libs.values()):,} bytes, '
+              f'{len(lic)} license files')
+
+
+if __name__ == '__main__':
+    main()
