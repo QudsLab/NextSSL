@@ -110,6 +110,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
+name = "base16ct"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fd307490d624467aa6f74b0eabb77633d1f758a7b25f12bceb0b22e08d9726f6"
+
+[[package]]
 name = "base64ct"
 version = "1.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -445,6 +451,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 
 [[package]]
+name = "crypto-bigint"
+version = "0.7.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "914c195c4d7fbc5ed7f88d14cbf85914d5c664967658d43404b263913a477e82"
+dependencies = [
+ "cpubits",
+ "ctutils",
+ "hybrid-array 0.4.15",
+ "num-traits",
+ "rand_core 0.10.1",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
 name = "crypto-common"
 version = "0.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -491,6 +512,34 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
 dependencies = [
  "cmov",
+ "subtle",
+]
+
+[[package]]
+name = "curve25519-dalek"
+version = "5.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b5eed333089e2e1c1ac8c6c0398e5e2497b4c9926ca6d0365ed1e099afa5bc23"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.1",
+ "curve25519-dalek-derive",
+ "digest 0.11.3",
+ "fiat-crypto",
+ "rustc_version",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "curve25519-dalek-derive"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
 ]
 
 [[package]]
@@ -530,6 +579,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
 dependencies = [
  "block-buffer 0.12.1",
+ "const-oid",
  "crypto-common 0.2.2",
  "ctutils",
  "zeroize",
@@ -549,10 +599,110 @@ dependencies = [
 ]
 
 [[package]]
+name = "ecdsa"
+version = "0.17.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c0681a4fc24c767085329728d8dfba959af91228aa4610cca4f8ce317ba46ae0"
+dependencies = [
+ "der",
+ "digest 0.11.3",
+ "elliptic-curve",
+ "rfc6979",
+ "signature 3.0.0",
+ "spki",
+ "zeroize",
+]
+
+[[package]]
+name = "ed25519"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "29fcf32e6c73d1079f83ab4d782de2d81620346a5f38c6237a86a22f8368980a"
+dependencies = [
+ "signature 3.0.0",
+]
+
+[[package]]
+name = "ed25519-dalek"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de"
+dependencies = [
+ "curve25519-dalek",
+ "ed25519",
+ "sha2 0.11.1",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "ed448"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ae112a25f86ae3598d4e8533ed1e65149cec6eb21918e7a6f4c06dddec370263"
+dependencies = [
+ "pkcs8",
+ "signature 3.0.0",
+]
+
+[[package]]
+name = "ed448-goldilocks"
+version = "0.14.0-pre.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b805154de2e68f59874ec217ca36790dcffe500cd872c60fe509d28d0814a74d"
+dependencies = [
+ "ed448",
+ "elliptic-curve",
+ "hash2curve",
+ "rand_core 0.10.1",
+ "serdect",
+ "shake",
+ "signature 3.0.0",
+ "subtle",
+]
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
+
+[[package]]
+name = "elliptic-curve"
+version = "0.14.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "900f37e7e18d74a2347389af6cd69e3a30d5cc9e697f40004865679aa75e9c7c"
+dependencies = [
+ "base16ct",
+ "crypto-bigint",
+ "crypto-common 0.2.2",
+ "digest 0.11.3",
+ "ff",
+ "group",
+ "hkdf",
+ "hybrid-array 0.4.15",
+ "pkcs8",
+ "rand_core 0.10.1",
+ "sec1",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "ff"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a1f686ab92a9fb0eaf188f6c6c87b89490baa6fdb0db4544ba4dc47f7942489f"
+dependencies = [
+ "rand_core 0.10.1",
+ "subtle",
+]
+
+[[package]]
+name = "fiat-crypto"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
 
 [[package]]
 name = "find-msvc-tools"
@@ -634,6 +784,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
 
 [[package]]
+name = "group"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7fd1a1c7a5206c5b7a3f5a0d7ccd3ff85d0c8f5133d62a02680255b0004af5f4"
+dependencies = [
+ "ff",
+ "rand_core 0.10.1",
+ "subtle",
+]
+
+[[package]]
+name = "hash2curve"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1eaf40612d7d854743e7189228a6d528f0f6e8502cf6a0cb831d28a218b7f3f6"
+dependencies = [
+ "digest 0.11.3",
+ "elliptic-curve",
+]
+
+[[package]]
 name = "hax-lib"
 version = "0.3.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -707,6 +878,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "hkdf"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4aaa26c720c68b866f2c96ef5c1264b3e6f473fe5d4ce61cd44bbe913e553018"
+dependencies = [
+ "hmac 0.13.0",
+]
+
+[[package]]
 name = "hmac"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -740,6 +920,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
 dependencies = [
  "ctutils",
+ "subtle",
  "typenum",
  "zeroize",
 ]
@@ -1165,6 +1346,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-aes-256-ctr-linux"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-aes-256-ctr-ossl",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-aes-256-ctr-ossl"
 version = "0.0.2"
 dependencies = [
@@ -1192,6 +1385,19 @@ version = "0.0.2"
 dependencies = [
  "aes-gcm",
  "nextssl-core",
+]
+
+[[package]]
+name = "nextssl-algo-aes-256-gcm-linux"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-aes-256-ctr-ossl",
+ "nextssl-algo-aes-256-gcm-ring",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
+ "zeroize",
 ]
 
 [[package]]
@@ -1380,6 +1586,78 @@ version = "0.0.2"
 dependencies = [
  "cshake",
  "nextssl-core",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-p256"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "p256",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-p384"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "p384",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-p521"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "p521",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdsa-p256"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "p256",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdsa-p384"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "p384",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdsa-p521"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "p521",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ed25519"
+version = "0.0.2"
+dependencies = [
+ "ed25519-dalek",
+ "nextssl-core",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ed448"
+version = "0.0.2"
+dependencies = [
+ "ed448-goldilocks",
+ "nextssl-core",
+ "zeroize",
 ]
 
 [[package]]
@@ -1579,6 +1857,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ml-kem-1024-native"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-ml-kem-1024",
+ "nextssl-algo-ml-kem-1024-libcrux",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-ml-kem-512"
 version = "0.0.2"
 dependencies = [
@@ -1611,6 +1902,19 @@ version = "0.0.2"
 dependencies = [
  "libcrux-ml-kem",
  "nextssl-core",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ml-kem-768-native"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-ml-kem-768",
+ "nextssl-algo-ml-kem-768-libcrux",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
  "zeroize",
 ]
 
@@ -1774,12 +2078,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-slh-dsa-sha2-192f-avx2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-slh-dsa-sha2-192f",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-slh-dsa-sha2-192s"
 version = "0.0.2"
 dependencies = [
  "nextssl-core",
  "signature 2.3.0-pre.4",
  "slh-dsa",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-slh-dsa-sha2-192s-avx2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-slh-dsa-sha2-192s",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
  "zeroize",
 ]
 
@@ -1794,12 +2122,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-slh-dsa-sha2-256f-avx2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-slh-dsa-sha2-256f",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-slh-dsa-sha2-256s"
 version = "0.0.2"
 dependencies = [
  "nextssl-core",
  "signature 2.3.0-pre.4",
  "slh-dsa",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-slh-dsa-sha2-256s-avx2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-slh-dsa-sha2-256s",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
  "zeroize",
 ]
 
@@ -1814,12 +2166,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-slh-dsa-shake-192f-avx2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-slh-dsa-shake-192f",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-slh-dsa-shake-192s"
 version = "0.0.2"
 dependencies = [
  "nextssl-core",
  "signature 2.3.0-pre.4",
  "slh-dsa",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-slh-dsa-shake-192s-avx2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-slh-dsa-shake-192s",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
  "zeroize",
 ]
 
@@ -1834,12 +2210,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-slh-dsa-shake-256f-avx2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-slh-dsa-shake-256f",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-slh-dsa-shake-256s"
 version = "0.0.2"
 dependencies = [
  "nextssl-core",
  "signature 2.3.0-pre.4",
  "slh-dsa",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-slh-dsa-shake-256s-avx2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-slh-dsa-shake-256s",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
  "zeroize",
 ]
 
@@ -1857,6 +2257,36 @@ version = "0.0.2"
 dependencies = [
  "nextssl-core",
  "tiny-keccak",
+]
+
+[[package]]
+name = "nextssl-algo-x25519"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "x25519-dalek",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-x25519-s2n"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-x25519",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-x448"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "x448",
+ "zeroize",
 ]
 
 [[package]]
@@ -1913,9 +2343,11 @@ dependencies = [
  "nextssl-algo-aes-256-cfb-ossl",
  "nextssl-algo-aes-256-cfb8",
  "nextssl-algo-aes-256-ctr",
+ "nextssl-algo-aes-256-ctr-linux",
  "nextssl-algo-aes-256-ctr-ossl",
  "nextssl-algo-aes-256-eax",
  "nextssl-algo-aes-256-gcm",
+ "nextssl-algo-aes-256-gcm-linux",
  "nextssl-algo-aes-256-gcm-ossl",
  "nextssl-algo-aes-256-gcm-ring",
  "nextssl-algo-aes-256-gcm-siv",
@@ -1936,6 +2368,14 @@ dependencies = [
  "nextssl-algo-chacha20-poly1305-ossl",
  "nextssl-algo-chacha20-poly1305-ring",
  "nextssl-algo-cshake256",
+ "nextssl-algo-ecdh-p256",
+ "nextssl-algo-ecdh-p384",
+ "nextssl-algo-ecdh-p521",
+ "nextssl-algo-ecdsa-p256",
+ "nextssl-algo-ecdsa-p384",
+ "nextssl-algo-ecdsa-p521",
+ "nextssl-algo-ed25519",
+ "nextssl-algo-ed448",
  "nextssl-algo-hmac-sha256",
  "nextssl-algo-hmac-sha256-ossl",
  "nextssl-algo-hmac-sha3-256",
@@ -1957,10 +2397,12 @@ dependencies = [
  "nextssl-algo-ml-dsa-87-libcrux",
  "nextssl-algo-ml-kem-1024",
  "nextssl-algo-ml-kem-1024-libcrux",
+ "nextssl-algo-ml-kem-1024-native",
  "nextssl-algo-ml-kem-512",
  "nextssl-algo-ml-kem-512-libcrux",
  "nextssl-algo-ml-kem-768",
  "nextssl-algo-ml-kem-768-libcrux",
+ "nextssl-algo-ml-kem-768-native",
  "nextssl-algo-parallelhash256",
  "nextssl-algo-salsa20",
  "nextssl-algo-sha3-256",
@@ -1978,15 +2420,26 @@ dependencies = [
  "nextssl-algo-shake256",
  "nextssl-algo-shake256-ossl",
  "nextssl-algo-slh-dsa-sha2-192f",
+ "nextssl-algo-slh-dsa-sha2-192f-avx2",
  "nextssl-algo-slh-dsa-sha2-192s",
+ "nextssl-algo-slh-dsa-sha2-192s-avx2",
  "nextssl-algo-slh-dsa-sha2-256f",
+ "nextssl-algo-slh-dsa-sha2-256f-avx2",
  "nextssl-algo-slh-dsa-sha2-256s",
+ "nextssl-algo-slh-dsa-sha2-256s-avx2",
  "nextssl-algo-slh-dsa-shake-192f",
+ "nextssl-algo-slh-dsa-shake-192f-avx2",
  "nextssl-algo-slh-dsa-shake-192s",
+ "nextssl-algo-slh-dsa-shake-192s-avx2",
  "nextssl-algo-slh-dsa-shake-256f",
+ "nextssl-algo-slh-dsa-shake-256f-avx2",
  "nextssl-algo-slh-dsa-shake-256s",
+ "nextssl-algo-slh-dsa-shake-256s-avx2",
  "nextssl-algo-streebog512",
  "nextssl-algo-tuplehash256",
+ "nextssl-algo-x25519",
+ "nextssl-algo-x25519-s2n",
+ "nextssl-algo-x448",
  "nextssl-algo-xaes-256-gcm",
  "nextssl-algo-xchacha20",
  "nextssl-algo-xchacha20-poly1305",
@@ -2070,6 +2523,47 @@ dependencies = [
 ]
 
 [[package]]
+name = "p256"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d2c9239b2dbc807adbbe147e8cf72ea7450c3a0aabe62cb8e75ff4ec22e1f72a"
+dependencies = [
+ "ecdsa",
+ "elliptic-curve",
+ "primefield",
+ "primeorder",
+ "sha2 0.11.1",
+]
+
+[[package]]
+name = "p384"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d17b851e6b3e378ab4ecb07fa2ed23f4d15f075735f8fec9fa1e7bdce5f8301f"
+dependencies = [
+ "ecdsa",
+ "elliptic-curve",
+ "fiat-crypto",
+ "primefield",
+ "primeorder",
+ "sha2 0.11.1",
+]
+
+[[package]]
+name = "p521"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4ad64cc32c2dc466317c12ee5853e61f159f9eab1fe7efade0395dc2e7b43449"
+dependencies = [
+ "base16ct",
+ "ecdsa",
+ "elliptic-curve",
+ "primefield",
+ "primeorder",
+ "sha2 0.11.1",
+]
+
+[[package]]
 name = "pastey"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2127,6 +2621,32 @@ checksum = "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
 dependencies = [
  "proc-macro2",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "primefield"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c555a6e4eb7d4e158fcb028c835c3b8642206ddc279b5c6b202ef9a8bdb592f4"
+dependencies = [
+ "crypto-bigint",
+ "crypto-common 0.2.2",
+ "ff",
+ "rand_core 0.10.1",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "primeorder"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5c9f42978c78a00e3d68f69fc03e57a234debae69da4020a4fb588fcdcd07b06"
+dependencies = [
+ "elliptic-curve",
+ "primefield",
+ "serdect",
+ "wnaf",
 ]
 
 [[package]]
@@ -2248,6 +2768,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
 
 [[package]]
+name = "rfc6979"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b4a459cddafb3fe76b31fd8f1108007566c40301feb64dc7b54656eb7388172b"
+dependencies = [
+ "crypto-bigint",
+ "hmac 0.13.0",
+]
+
+[[package]]
 name = "ring"
 version = "0.17.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2268,6 +2798,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
 
 [[package]]
+name = "rustc_version"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
+dependencies = [
+ "semver",
+]
+
+[[package]]
 name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2282,6 +2821,26 @@ dependencies = [
  "cfg-if",
  "cipher",
 ]
+
+[[package]]
+name = "sec1"
+version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d56d437c2f19203ce5f7122e507831de96f3d2d4d3be5af44a0b0a09d8a80e4d"
+dependencies = [
+ "base16ct",
+ "ctutils",
+ "der",
+ "hybrid-array 0.4.15",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "semver"
+version = "1.0.28"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 
 [[package]]
 name = "serde"
@@ -2324,6 +2883,16 @@ dependencies = [
  "serde",
  "serde_core",
  "zmij",
+]
+
+[[package]]
+name = "serdect"
+version = "0.4.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "66cf8fedced2fcf12406bcb34223dffb92eaf34908ede12fed414c82b7f00b3e"
+dependencies = [
+ "base16ct",
+ "serde",
 ]
 
 [[package]]
@@ -2693,6 +3262,39 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 
 [[package]]
+name = "wnaf"
+version = "0.14.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "795ca18b3fdb5e62bf982199278341ddcf7ebf7d32e25e212ad05d496e95f6fa"
+dependencies = [
+ "ff",
+ "group",
+ "hybrid-array 0.4.15",
+ "primefield",
+]
+
+[[package]]
+name = "x25519-dalek"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e7e8131a03190127fb2263afc72b322ecadae46b6ff8c6f399ff5d02f5559af6"
+dependencies = [
+ "curve25519-dalek",
+ "rand_core 0.10.1",
+ "zeroize",
+]
+
+[[package]]
+name = "x448"
+version = "0.14.0-pre.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1c166d06b9fa4328c890d46bda797269fb6aeca96393aeaad0e74b4b11550e06"
+dependencies = [
+ "ed448-goldilocks",
+ "zeroize",
+]
+
+[[package]]
 name = "xaes-256-gcm"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2741,6 +3343,20 @@ name = "zeroize"
 version = "1.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+dependencies = [
+ "zeroize_derive",
+]
+
+[[package]]
+name = "zeroize_derive"
+version = "1.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "zmij"

@@ -1,0 +1,32 @@
+[package]
+name = "nextssl-algo-slh-dsa-shake-192f-avx2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+zeroize.workspace = true
+# The same algorithm on CPUs without AVX2/BMI2 and on targets other than x86_64.
+nextssl-algo-slh-dsa-shake-192f = { path = "../slh-dsa-shake-192f" }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+
+[build-dependencies]
+nextssl-cbuild.workspace = true
+cc = { version = "1", features = ["parallel"] }
+object = { version = "0.37", default-features = false, features = ["read_core", "std", "coff", "elf", "macho", "wasm"] }
+
+# Per-algo C wrapper: the only place besides nextssl-ffi allowed to use unsafe.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

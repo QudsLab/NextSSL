@@ -1,132 +1,126 @@
 {
- "machine": "AMD Ryzen 9 7900X 12-Core Processor, win32, OpenSSL 3.5.6 7 Apr 2026 (Library: OpenSSL 3.5.6 7 Apr 2026)",
- "method": "Bulk: MB/s over 16 KiB messages with the key set once, AEADs re-keyed per message as `openssl speed` does; public key: operations per second, 32-byte messages for signatures.",
- "readme": [
-  "aes-256-gcm-ring/bulk",
-  "chacha20-poly1305-ossl/bulk",
-  "sha384-ossl/bulk",
-  "hmac-sha256/bulk",
-  "ml-kem-768-libcrux/decaps",
-  "ml-kem-768-libcrux/encaps",
-  "ml-kem-768-libcrux/keygen",
-  "ml-kem-1024-libcrux/decaps",
-  "ml-kem-1024-libcrux/encaps",
-  "ml-kem-1024-libcrux/keygen",
-  "ml-dsa-65-libcrux/keygen",
-  "ml-dsa-65-libcrux/sign",
-  "ml-dsa-65-libcrux/verify",
-  "ml-dsa-87-libcrux/keygen",
-  "ml-dsa-87-libcrux/sign",
-  "ml-dsa-87-libcrux/verify"
- ],
+ "machine": "AMD Ryzen 9 7900X 12-Core Processor, Windows, OpenSSL 3.5.6 7 Apr 2026",
+ "method": "Bulk: MB/s over 16 KiB messages with the key set once, AEADs re-keyed per message as `openssl speed` does; public key: operations per second, 32-byte messages for signatures. One thread on both sides. Each value is the median of its runs.",
  "rows": [
   {
    "id": "aegis128l",
    "op": "bulk",
-   "nextssl": 303.0,
+   "nextssl": 296.4,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128l",
    "op": "bulk1024",
-   "nextssl": 204.6,
+   "nextssl": 201.1,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128l",
    "op": "bulk16",
-   "nextssl": 8.7,
+   "nextssl": 8.5,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128l",
    "op": "bulk256",
-   "nextssl": 100.5,
+   "nextssl": 97.2,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128l",
    "op": "bulk4194304",
-   "nextssl": 286.6,
+   "nextssl": 279.6,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128l-aegisc",
    "op": "bulk",
-   "nextssl": 17222.2,
+   "nextssl": 16599.7,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128l-aegisc",
    "op": "bulk1024",
-   "nextssl": 10949.1,
+   "nextssl": 10433.5,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128l-aegisc",
    "op": "bulk16",
-   "nextssl": 347.0,
+   "nextssl": 363.1,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128l-aegisc",
    "op": "bulk256",
-   "nextssl": 4512.2,
+   "nextssl": 4450.0,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128l-aegisc",
    "op": "bulk4194304",
-   "nextssl": 6236.8,
+   "nextssl": 5984.0,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128x4",
    "op": "bulk",
-   "nextssl": 274.3,
+   "nextssl": 269.4,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128x4",
    "op": "bulk1024",
-   "nextssl": 101.8,
+   "nextssl": 99.0,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128x4",
@@ -135,3157 +129,4508 @@
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128x4",
    "op": "bulk256",
-   "nextssl": 33.5,
+   "nextssl": 32.7,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128x4",
    "op": "bulk4194304",
-   "nextssl": 287.4,
+   "nextssl": 279.8,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128x4-aegisc",
    "op": "bulk",
-   "nextssl": 31593.1,
+   "nextssl": 30073.3,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128x4-aegisc",
    "op": "bulk1024",
-   "nextssl": 13314.4,
+   "nextssl": 12958.2,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128x4-aegisc",
    "op": "bulk16",
-   "nextssl": 252.5,
+   "nextssl": 244.6,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128x4-aegisc",
    "op": "bulk256",
-   "nextssl": 4237.4,
+   "nextssl": 4081.4,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis128x4-aegisc",
    "op": "bulk4194304",
-   "nextssl": 6075.0,
+   "nextssl": 5848.1,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis256",
    "op": "bulk",
-   "nextssl": 206.0,
+   "nextssl": 204.0,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis256",
    "op": "bulk1024",
-   "nextssl": 154.9,
+   "nextssl": 153.1,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis256",
    "op": "bulk16",
-   "nextssl": 8.7,
+   "nextssl": 8.4,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis256",
    "op": "bulk256",
-   "nextssl": 85.9,
+   "nextssl": 84.6,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "aegis256",
    "op": "bulk4194304",
+   "nextssl": 194.3,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256-aegisc",
+   "op": "bulk",
+   "nextssl": 11822.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256-aegisc",
+   "op": "bulk1024",
+   "nextssl": 8167.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256-aegisc",
+   "op": "bulk16",
+   "nextssl": 330.9,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256-aegisc",
+   "op": "bulk256",
+   "nextssl": 3742.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256-aegisc",
+   "op": "bulk4194304",
+   "nextssl": 5654.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256x4",
+   "op": "bulk",
+   "nextssl": 186.4,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256x4",
+   "op": "bulk1024",
+   "nextssl": 84.9,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256x4",
+   "op": "bulk16",
+   "nextssl": 2.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256x4",
+   "op": "bulk256",
+   "nextssl": 31.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256x4",
+   "op": "bulk4194304",
+   "nextssl": 192.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256x4-aegisc",
+   "op": "bulk",
+   "nextssl": 23656.5,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256x4-aegisc",
+   "op": "bulk1024",
+   "nextssl": 11008.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256x4-aegisc",
+   "op": "bulk16",
+   "nextssl": 242.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256x4-aegisc",
+   "op": "bulk256",
+   "nextssl": 3643.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aegis256x4-aegisc",
+   "op": "bulk4194304",
+   "nextssl": 6024.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-128-gcm",
+   "op": "bulk",
+   "nextssl": 3882.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-128-gcm",
+   "op": "bulk1024",
+   "nextssl": 2075.4,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-128-gcm",
+   "op": "bulk16",
+   "nextssl": 62.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-128-gcm",
+   "op": "bulk256",
+   "nextssl": 825.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-128-gcm",
+   "op": "bulk4194304",
+   "nextssl": 2736.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-128-gcm-ring",
+   "op": "bulk",
+   "nextssl": 12967.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-128-gcm-ring",
+   "op": "bulk1024",
+   "nextssl": 4618.3,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-128-gcm-ring",
+   "op": "bulk16",
+   "nextssl": 101.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-128-gcm-ring",
+   "op": "bulk256",
+   "nextssl": 1512.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-128-gcm-ring",
+   "op": "bulk4194304",
+   "nextssl": 14505.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-cbc",
+   "op": "bulk",
+   "nextssl": 1111.8,
+   "openssl": 1569.48526,
+   "ratio": 0.71,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-cbc",
+   "op": "bulk1024",
+   "nextssl": 994.4,
+   "openssl": 1591.11895,
+   "ratio": 0.62,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-cbc",
+   "op": "bulk16",
+   "nextssl": 120.2,
+   "openssl": 1299.34323,
+   "ratio": 0.09,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-cbc",
+   "op": "bulk256",
+   "nextssl": 729.8,
+   "openssl": 1528.60749,
+   "ratio": 0.48,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-cbc",
+   "op": "bulk4194304",
+   "nextssl": 942.3,
+   "openssl": 1576.52569,
+   "ratio": 0.6,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-cbc-ossl",
+   "op": "bulk",
+   "nextssl": 1488.9,
+   "openssl": 1595.81428,
+   "ratio": 0.93,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cbc-ossl",
+   "op": "bulk1024",
+   "nextssl": 1484.7,
+   "openssl": 1591.11895,
+   "ratio": 0.93,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cbc-ossl",
+   "op": "bulk16",
+   "nextssl": 1269.2,
+   "openssl": 1295.77306,
+   "ratio": 0.98,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cbc-ossl",
+   "op": "bulk256",
+   "nextssl": 1491.6,
+   "openssl": 1548.06174,
+   "ratio": 0.96,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cbc-ossl",
+   "op": "bulk4194304",
+   "nextssl": 1493.0,
+   "openssl": 1576.52569,
+   "ratio": 0.95,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ccm",
+   "op": "bulk",
+   "nextssl": 760.5,
+   "openssl": 1269.99198,
+   "ratio": 0.6,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ccm",
+   "op": "bulk1024",
+   "nextssl": 779.0,
+   "openssl": 1369.32271,
+   "ratio": 0.57,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ccm",
+   "op": "bulk16",
+   "nextssl": 65.7,
+   "openssl": 138.96019,
+   "ratio": 0.47,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ccm",
+   "op": "bulk256",
+   "nextssl": 510.9,
+   "openssl": 997.84678,
+   "ratio": 0.51,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ccm",
+   "op": "bulk4194304",
+   "nextssl": 701.5,
+   "openssl": 1249.90259,
+   "ratio": 0.56,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ccm-ossl",
+   "op": "bulk",
+   "nextssl": 1268.6,
+   "openssl": 1482.22043,
+   "ratio": 0.86,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ccm-ossl",
+   "op": "bulk1024",
+   "nextssl": 1285.7,
+   "openssl": 1369.32271,
+   "ratio": 0.94,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ccm-ossl",
+   "op": "bulk16",
+   "nextssl": 116.9,
+   "openssl": 129.28163,
+   "ratio": 0.9,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ccm-ossl",
+   "op": "bulk256",
+   "nextssl": 908.9,
+   "openssl": 861.94532,
+   "ratio": 1.05,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ccm-ossl",
+   "op": "bulk4194304",
+   "nextssl": 1256.9,
+   "openssl": 1547.9778,
+   "ratio": 0.81,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cfb",
+   "op": "bulk",
+   "nextssl": 826.7,
+   "openssl": 1056.77552,
+   "ratio": 0.78,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-cfb",
+   "op": "bulk1024",
+   "nextssl": 917.7,
+   "openssl": 1038.36401,
+   "ratio": 0.88,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-cfb",
+   "op": "bulk16",
+   "nextssl": 99.6,
+   "openssl": 1010.76663,
+   "ratio": 0.1,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-cfb",
+   "op": "bulk256",
+   "nextssl": 691.1,
+   "openssl": 997.69662,
+   "ratio": 0.69,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-cfb",
+   "op": "bulk4194304",
+   "nextssl": 766.2,
+   "openssl": 1022.61126,
+   "ratio": 0.75,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-cfb-ossl",
+   "op": "bulk",
+   "nextssl": 997.5,
+   "openssl": 1042.0535,
+   "ratio": 0.96,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cfb-ossl",
+   "op": "bulk1024",
+   "nextssl": 986.8,
+   "openssl": 1016.40984,
+   "ratio": 0.97,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cfb-ossl",
+   "op": "bulk16",
+   "nextssl": 802.3,
+   "openssl": 982.72486,
+   "ratio": 0.82,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cfb-ossl",
+   "op": "bulk256",
+   "nextssl": 987.6,
+   "openssl": 999.29504,
+   "ratio": 0.99,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cfb-ossl",
+   "op": "bulk4194304",
+   "nextssl": 991.4,
+   "openssl": 1022.61126,
+   "ratio": 0.97,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cfb8",
+   "op": "bulk",
+   "nextssl": 50.8,
+   "openssl": 50.83174,
+   "ratio": 1.0,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cfb8",
+   "op": "bulk1024",
+   "nextssl": 52.4,
+   "openssl": 52.29669,
+   "ratio": 1.0,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cfb8",
+   "op": "bulk16",
+   "nextssl": 46.2,
+   "openssl": 53.37813,
+   "ratio": 0.87,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cfb8",
+   "op": "bulk256",
+   "nextssl": 51.4,
+   "openssl": 51.07712,
+   "ratio": 1.01,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-cfb8",
+   "op": "bulk4194304",
+   "nextssl": 52.6,
+   "openssl": 51.31854,
+   "ratio": 1.02,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ctr",
+   "op": "bulk",
+   "nextssl": 9181.6,
+   "openssl": 12014.71286,
+   "ratio": 0.76,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ctr",
+   "op": "bulk1024",
+   "nextssl": 5240.4,
+   "openssl": 10847.97955,
+   "ratio": 0.48,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ctr",
+   "op": "bulk16",
+   "nextssl": 167.1,
+   "openssl": 1089.2155,
+   "ratio": 0.15,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ctr",
+   "op": "bulk256",
+   "nextssl": 2155.0,
+   "openssl": 7693.16013,
+   "ratio": 0.28,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ctr",
+   "op": "bulk4194304",
+   "nextssl": 9786.8,
+   "openssl": 12050.68709,
+   "ratio": 0.81,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ctr-linux",
+   "op": "bulk",
+   "nextssl": 20100.7,
+   "openssl": 12014.71286,
+   "ratio": 1.67,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ctr-linux",
+   "op": "bulk1024",
+   "nextssl": 14806.8,
+   "openssl": 10847.97955,
+   "ratio": 1.36,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ctr-linux",
+   "op": "bulk16",
+   "nextssl": 2530.5,
+   "openssl": 1089.2155,
+   "ratio": 2.32,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ctr-linux",
+   "op": "bulk256",
+   "nextssl": 11084.6,
+   "openssl": 7693.16013,
+   "ratio": 1.44,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ctr-linux",
+   "op": "bulk4194304",
+   "nextssl": 20424.7,
+   "openssl": 12050.68709,
+   "ratio": 1.69,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ctr-ossl",
+   "op": "bulk",
+   "nextssl": 12088.5,
+   "openssl": 12014.71286,
+   "ratio": 1.01,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ctr-ossl",
+   "op": "bulk1024",
+   "nextssl": 9999.9,
+   "openssl": 10847.97955,
+   "ratio": 0.92,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ctr-ossl",
+   "op": "bulk16",
+   "nextssl": 857.9,
+   "openssl": 1089.2155,
+   "ratio": 0.79,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ctr-ossl",
+   "op": "bulk256",
+   "nextssl": 6767.2,
+   "openssl": 7693.16013,
+   "ratio": 0.88,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ctr-ossl",
+   "op": "bulk4194304",
+   "nextssl": 12082.4,
+   "openssl": 12050.68709,
+   "ratio": 1.0,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-eax",
+   "op": "bulk",
+   "nextssl": 984.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-eax",
+   "op": "bulk1024",
+   "nextssl": 811.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-eax",
+   "op": "bulk16",
+   "nextssl": 32.5,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-eax",
+   "op": "bulk256",
+   "nextssl": 384.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-eax",
+   "op": "bulk4194304",
+   "nextssl": 922.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm",
+   "op": "bulk",
+   "nextssl": 3781.0,
+   "openssl": 11597.75846,
+   "ratio": 0.33,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm",
+   "op": "bulk1024",
+   "nextssl": 1948.3,
+   "openssl": 5190.73483,
+   "ratio": 0.38,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm",
+   "op": "bulk16",
+   "nextssl": 55.6,
+   "openssl": 143.39584,
+   "ratio": 0.39,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm",
+   "op": "bulk256",
+   "nextssl": 738.6,
+   "openssl": 2064.55578,
+   "ratio": 0.36,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm",
+   "op": "bulk4194304",
+   "nextssl": 2668.4,
+   "openssl": 15837.6919,
+   "ratio": 0.17,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm-linux",
+   "op": "bulk",
+   "nextssl": 14843.5,
+   "openssl": 11881.89733,
+   "ratio": 1.25,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-gcm-linux",
+   "op": "bulk1024",
+   "nextssl": 6713.0,
+   "openssl": 4978.43814,
+   "ratio": 1.35,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-gcm-linux",
+   "op": "bulk16",
+   "nextssl": 166.1,
+   "openssl": 144.82362,
+   "ratio": 1.15,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-gcm-linux",
+   "op": "bulk256",
+   "nextssl": 2396.0,
+   "openssl": 2064.55578,
+   "ratio": 1.16,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-gcm-linux",
+   "op": "bulk4194304",
+   "nextssl": 16147.6,
+   "openssl": 15262.47307,
+   "ratio": 1.06,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-gcm-ossl",
+   "op": "bulk",
+   "nextssl": 12757.1,
+   "openssl": 11597.75846,
+   "ratio": 1.1,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm-ossl",
+   "op": "bulk1024",
+   "nextssl": 4043.7,
+   "openssl": 5190.73483,
+   "ratio": 0.78,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm-ossl",
+   "op": "bulk16",
+   "nextssl": 98.0,
+   "openssl": 143.39584,
+   "ratio": 0.68,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm-ossl",
+   "op": "bulk256",
+   "nextssl": 1441.1,
+   "openssl": 2064.55578,
+   "ratio": 0.7,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm-ossl",
+   "op": "bulk4194304",
+   "nextssl": 15545.4,
+   "openssl": 15837.6919,
+   "ratio": 0.98,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm-ring",
+   "op": "bulk",
+   "nextssl": 11428.4,
+   "openssl": 11597.75846,
+   "ratio": 0.99,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm-ring",
+   "op": "bulk1024",
+   "nextssl": 4321.5,
+   "openssl": 5190.73483,
+   "ratio": 0.83,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm-ring",
+   "op": "bulk16",
+   "nextssl": 96.5,
+   "openssl": 143.39584,
+   "ratio": 0.67,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm-ring",
+   "op": "bulk256",
+   "nextssl": 1455.9,
+   "openssl": 2064.55578,
+   "ratio": 0.71,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm-ring",
+   "op": "bulk4194304",
+   "nextssl": 12902.9,
+   "openssl": 15837.6919,
+   "ratio": 0.81,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-gcm-siv",
+   "op": "bulk",
+   "nextssl": 3780.9,
+   "openssl": 617.91569,
+   "ratio": 6.12,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-gcm-siv",
+   "op": "bulk1024",
+   "nextssl": 1483.1,
+   "openssl": 465.3056,
+   "ratio": 3.19,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-gcm-siv",
+   "op": "bulk16",
+   "nextssl": 35.7,
+   "openssl": 31.17929,
+   "ratio": 1.14,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-gcm-siv",
+   "op": "bulk256",
+   "nextssl": 511.7,
+   "openssl": 269.44589,
+   "ratio": 1.9,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-gcm-siv",
+   "op": "bulk4194304",
+   "nextssl": 2783.8,
+   "openssl": 622.08852,
+   "ratio": 4.47,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ofb",
+   "op": "bulk",
+   "nextssl": 1057.5,
+   "openssl": 1363.40249,
+   "ratio": 0.78,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ofb",
+   "op": "bulk1024",
+   "nextssl": 960.5,
+   "openssl": 1366.44064,
+   "ratio": 0.7,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ofb",
+   "op": "bulk16",
+   "nextssl": 160.8,
+   "openssl": 1287.9078,
+   "ratio": 0.12,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ofb",
+   "op": "bulk256",
+   "nextssl": 831.4,
+   "openssl": 1327.27219,
+   "ratio": 0.63,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ofb",
+   "op": "bulk4194304",
+   "nextssl": 1058.7,
+   "openssl": 1346.43816,
+   "ratio": 0.79,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-ofb-ossl",
+   "op": "bulk",
+   "nextssl": 1312.7,
+   "openssl": 1363.40249,
+   "ratio": 0.96,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ofb-ossl",
+   "op": "bulk1024",
+   "nextssl": 1280.5,
+   "openssl": 1366.44064,
+   "ratio": 0.94,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ofb-ossl",
+   "op": "bulk16",
+   "nextssl": 801.5,
+   "openssl": 1266.97328,
+   "ratio": 0.63,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ofb-ossl",
+   "op": "bulk256",
+   "nextssl": 1253.3,
+   "openssl": 1327.27219,
+   "ratio": 0.94,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-ofb-ossl",
+   "op": "bulk4194304",
+   "nextssl": 1310.8,
+   "openssl": 1346.43816,
+   "ratio": 0.97,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-xts",
+   "op": "bulk",
+   "nextssl": 1189.3,
+   "openssl": 21205.92747,
+   "ratio": 0.06,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-xts",
+   "op": "bulk1024",
+   "nextssl": 894.0,
+   "openssl": 13670.22498,
+   "ratio": 0.07,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-xts",
+   "op": "bulk16",
+   "nextssl": 47.6,
+   "openssl": 936.9419,
+   "ratio": 0.05,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-xts",
+   "op": "bulk256",
+   "nextssl": 487.7,
+   "openssl": 7137.33318,
+   "ratio": 0.07,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-xts",
+   "op": "bulk4194304",
+   "nextssl": 1058.7,
+   "openssl": 21500.8141,
+   "ratio": 0.05,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-256-xts-ossl",
+   "op": "bulk",
+   "nextssl": 20268.9,
+   "openssl": 20591.05604,
+   "ratio": 0.98,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-xts-ossl",
+   "op": "bulk1024",
+   "nextssl": 12992.1,
+   "openssl": 15064.95693,
+   "ratio": 0.86,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-xts-ossl",
+   "op": "bulk16",
+   "nextssl": 990.5,
+   "openssl": 936.9419,
+   "ratio": 1.06,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-xts-ossl",
+   "op": "bulk256",
+   "nextssl": 7272.8,
+   "openssl": 8712.87929,
+   "ratio": 0.83,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-256-xts-ossl",
+   "op": "bulk4194304",
+   "nextssl": 20598.9,
+   "openssl": 21500.8141,
+   "ratio": 0.96,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "aes-siv-cmac-512",
+   "op": "bulk",
+   "nextssl": 986.3,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-siv-cmac-512",
+   "op": "bulk1024",
+   "nextssl": 916.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-siv-cmac-512",
+   "op": "bulk16",
+   "nextssl": 46.8,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-siv-cmac-512",
+   "op": "bulk256",
+   "nextssl": 498.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "aes-siv-cmac-512",
+   "op": "bulk4194304",
+   "nextssl": 899.3,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2b-512",
+   "op": "bulk",
+   "nextssl": 1102.4,
+   "openssl": 1472.94277,
+   "ratio": 0.75,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2b-512",
+   "op": "bulk1024",
+   "nextssl": 1030.0,
+   "openssl": 1312.0656,
+   "ratio": 0.79,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2b-512",
+   "op": "bulk16",
+   "nextssl": 106.7,
+   "openssl": 81.4774,
+   "ratio": 1.31,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2b-512",
+   "op": "bulk256",
+   "nextssl": 943.4,
+   "openssl": 892.09398,
+   "ratio": 1.06,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2b-512",
+   "op": "bulk4194304",
+   "nextssl": 1107.1,
+   "openssl": 1509.94944,
+   "ratio": 0.73,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2b-512-sodium",
+   "op": "bulk",
+   "nextssl": 1427.8,
+   "openssl": 1506.75039,
+   "ratio": 0.95,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "blake2b-512-sodium",
+   "op": "bulk1024",
+   "nextssl": 1339.4,
+   "openssl": 1299.12346,
+   "ratio": 1.03,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "blake2b-512-sodium",
+   "op": "bulk16",
+   "nextssl": 140.5,
+   "openssl": 81.4774,
+   "ratio": 1.72,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "blake2b-512-sodium",
+   "op": "bulk256",
+   "nextssl": 1200.8,
+   "openssl": 897.65153,
+   "ratio": 1.34,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "blake2b-512-sodium",
+   "op": "bulk4194304",
+   "nextssl": 1472.4,
+   "openssl": 1509.94944,
+   "ratio": 0.98,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "blake2b-mac",
+   "op": "bulk",
+   "nextssl": 1706.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2b-mac",
+   "op": "bulk1024",
+   "nextssl": 1371.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2b-mac",
+   "op": "bulk16",
+   "nextssl": 74.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2b-mac",
+   "op": "bulk256",
+   "nextssl": 851.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2b-mac",
+   "op": "bulk4194304",
+   "nextssl": 1733.5,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2bp",
+   "op": "bulk",
+   "nextssl": 1466.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2bp",
+   "op": "bulk1024",
+   "nextssl": 1099.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2bp",
+   "op": "bulk16",
+   "nextssl": 26.3,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2bp",
+   "op": "bulk256",
+   "nextssl": 411.9,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake2bp",
+   "op": "bulk4194304",
+   "nextssl": 1491.9,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake3-mac",
+   "op": "bulk",
+   "nextssl": 7337.4,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake3-mac",
+   "op": "bulk1024",
+   "nextssl": 1138.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake3-mac",
+   "op": "bulk16",
+   "nextssl": 225.4,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake3-mac",
+   "op": "bulk256",
+   "nextssl": 1024.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "blake3-mac",
+   "op": "bulk4194304",
+   "nextssl": 8040.4,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "camellia-256-ctr",
+   "op": "bulk",
+   "nextssl": 165.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "camellia-256-ctr",
+   "op": "bulk1024",
+   "nextssl": 164.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "camellia-256-ctr",
+   "op": "bulk16",
+   "nextssl": 109.3,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "camellia-256-ctr",
+   "op": "bulk256",
+   "nextssl": 160.8,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "camellia-256-ctr",
+   "op": "bulk4194304",
+   "nextssl": 164.4,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20",
+   "op": "bulk",
+   "nextssl": 2797.8,
+   "openssl": 6536.59341,
+   "ratio": 0.43,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20",
+   "op": "bulk1024",
+   "nextssl": 2675.3,
+   "openssl": 6056.68212,
+   "ratio": 0.44,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20",
+   "op": "bulk16",
+   "nextssl": 151.7,
+   "openssl": 621.77665,
+   "ratio": 0.24,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20",
+   "op": "bulk256",
+   "nextssl": 2152.6,
+   "openssl": 2850.80173,
+   "ratio": 0.76,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20",
+   "op": "bulk4194304",
+   "nextssl": 2816.4,
+   "openssl": 8053.06368,
+   "ratio": 0.35,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20-ossl",
+   "op": "bulk",
+   "nextssl": 6892.7,
+   "openssl": 7843.97424,
+   "ratio": 0.88,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "chacha20-ossl",
+   "op": "bulk1024",
+   "nextssl": 5985.9,
+   "openssl": 6243.73788,
+   "ratio": 0.96,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "chacha20-ossl",
+   "op": "bulk16",
+   "nextssl": 635.5,
+   "openssl": 614.18654,
+   "ratio": 1.03,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "chacha20-ossl",
+   "op": "bulk256",
+   "nextssl": 2668.9,
+   "openssl": 2850.80173,
+   "ratio": 0.94,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "chacha20-ossl",
+   "op": "bulk4194304",
+   "nextssl": 6575.1,
+   "openssl": 8053.06368,
+   "ratio": 0.82,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "chacha20-poly1305",
+   "op": "bulk",
+   "nextssl": 1685.4,
+   "openssl": 3906.57136,
+   "ratio": 0.43,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20-poly1305",
+   "op": "bulk1024",
+   "nextssl": 684.0,
+   "openssl": 3602.92557,
+   "ratio": 0.19,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20-poly1305",
+   "op": "bulk16",
+   "nextssl": 18.9,
+   "openssl": 499.76479,
+   "ratio": 0.04,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20-poly1305",
+   "op": "bulk256",
+   "nextssl": 220.2,
+   "openssl": 2014.81383,
+   "ratio": 0.11,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20-poly1305",
+   "op": "bulk4194304",
+   "nextssl": 1473.1,
+   "openssl": 4585.05077,
+   "ratio": 0.32,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20-poly1305-ossl",
+   "op": "bulk",
+   "nextssl": 4808.6,
+   "openssl": 4443.09504,
+   "ratio": 1.08,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "chacha20-poly1305-ossl",
+   "op": "bulk1024",
+   "nextssl": 3584.7,
+   "openssl": 4088.23706,
+   "ratio": 0.88,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "chacha20-poly1305-ossl",
+   "op": "bulk16",
+   "nextssl": 536.1,
+   "openssl": 493.88445,
+   "ratio": 1.09,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "chacha20-poly1305-ossl",
+   "op": "bulk256",
+   "nextssl": 2044.1,
+   "openssl": 2172.4166,
+   "ratio": 0.94,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "chacha20-poly1305-ossl",
+   "op": "bulk4194304",
+   "nextssl": 4409.1,
+   "openssl": 4606.69879,
+   "ratio": 0.96,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "chacha20-poly1305-ring",
+   "op": "bulk",
+   "nextssl": 3799.1,
+   "openssl": 3906.57136,
+   "ratio": 0.97,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20-poly1305-ring",
+   "op": "bulk1024",
+   "nextssl": 2632.1,
+   "openssl": 3602.92557,
+   "ratio": 0.73,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20-poly1305-ring",
+   "op": "bulk16",
+   "nextssl": 116.6,
+   "openssl": 499.76479,
+   "ratio": 0.23,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20-poly1305-ring",
+   "op": "bulk256",
+   "nextssl": 1480.5,
+   "openssl": 2014.81383,
+   "ratio": 0.73,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "chacha20-poly1305-ring",
+   "op": "bulk4194304",
+   "nextssl": 3937.8,
+   "openssl": 4585.05077,
+   "ratio": 0.86,
+   "openssl_streaming": true,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "cshake256",
+   "op": "bulk",
+   "nextssl": 553.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "cshake256",
+   "op": "bulk1024",
+   "nextssl": 520.4,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "cshake256",
+   "op": "bulk16",
+   "nextssl": 44.8,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "cshake256",
+   "op": "bulk256",
+   "nextssl": 410.3,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "cshake256",
+   "op": "bulk4194304",
+   "nextssl": 547.9,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "ecdh-p256",
+   "op": "derive",
+   "nextssl": 6148.6,
+   "openssl": 33204.8,
+   "ratio": 0.19,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ecdh-p384",
+   "op": "derive",
+   "nextssl": 1974.4,
+   "openssl": 1999.2,
+   "ratio": 0.99,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ecdh-p521",
+   "op": "derive",
+   "nextssl": 2432.3,
+   "openssl": 848.3,
+   "ratio": 2.87,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ecdsa-p256",
+   "op": "keygen",
+   "nextssl": 6177.8,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ecdsa-p256",
+   "op": "sign",
+   "nextssl": 3034.1,
+   "openssl": 77217.5,
+   "ratio": 0.04,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ecdsa-p256",
+   "op": "verify",
+   "nextssl": 5293.8,
+   "openssl": 25041.3,
+   "ratio": 0.21,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ecdsa-p384",
+   "op": "keygen",
+   "nextssl": 1806.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ecdsa-p384",
+   "op": "sign",
+   "nextssl": 878.6,
+   "openssl": 1921.0,
+   "ratio": 0.46,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ecdsa-p384",
+   "op": "verify",
+   "nextssl": 1543.8,
+   "openssl": 2312.4,
+   "ratio": 0.67,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ecdsa-p521",
+   "op": "keygen",
+   "nextssl": 2317.5,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ecdsa-p521",
+   "op": "sign",
+   "nextssl": 1156.7,
+   "openssl": 794.4,
+   "ratio": 1.46,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ecdsa-p521",
+   "op": "verify",
+   "nextssl": 2254.4,
+   "openssl": 995.4,
+   "ratio": 2.26,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ed25519",
+   "op": "keygen",
+   "nextssl": 51332.3,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ed25519",
+   "op": "sign",
+   "nextssl": 24818.5,
+   "openssl": 50734.5,
+   "ratio": 0.49,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ed25519",
+   "op": "verify",
+   "nextssl": 34571.7,
+   "openssl": 14317.3,
+   "ratio": 2.41,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ed448",
+   "op": "keygen",
+   "nextssl": 3091.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ed448",
+   "op": "sign",
+   "nextssl": 1528.1,
+   "openssl": 8308.0,
+   "ratio": 0.18,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ed448",
+   "op": "verify",
+   "nextssl": 1180.3,
+   "openssl": 6998.0,
+   "ratio": 0.17,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha256",
+   "op": "bulk",
+   "nextssl": 2115.1,
+   "openssl": 2372.8128,
+   "ratio": 0.89,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha256",
+   "op": "bulk1024",
+   "nextssl": 1711.1,
+   "openssl": 1888.51138,
+   "ratio": 0.91,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha256",
+   "op": "bulk16",
+   "nextssl": 105.1,
+   "openssl": 149.4268,
+   "ratio": 0.7,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha256",
+   "op": "bulk256",
+   "nextssl": 914.0,
+   "openssl": 1302.91942,
+   "ratio": 0.7,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha256",
+   "op": "bulk4194304",
+   "nextssl": 2219.8,
+   "openssl": 2228.44037,
+   "ratio": 1.0,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha256-ossl",
+   "op": "bulk",
+   "nextssl": 2126.5,
+   "openssl": 2372.8128,
+   "ratio": 0.9,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha256-ossl",
+   "op": "bulk1024",
+   "nextssl": 1768.4,
+   "openssl": 1888.51138,
+   "ratio": 0.94,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha256-ossl",
+   "op": "bulk16",
+   "nextssl": 191.2,
+   "openssl": 149.4268,
+   "ratio": 1.28,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha256-ossl",
+   "op": "bulk256",
+   "nextssl": 1394.7,
+   "openssl": 1302.91942,
+   "ratio": 1.07,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha256-ossl",
+   "op": "bulk4194304",
+   "nextssl": 2149.6,
+   "openssl": 2228.44037,
+   "ratio": 0.96,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-256",
+   "op": "bulk",
+   "nextssl": 430.0,
+   "openssl": 728.89347,
+   "ratio": 0.59,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-256",
+   "op": "bulk1024",
+   "nextssl": 375.6,
+   "openssl": 594.06824,
+   "ratio": 0.63,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-256",
+   "op": "bulk16",
+   "nextssl": 15.6,
+   "openssl": 35.73172,
+   "ratio": 0.44,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-256",
+   "op": "bulk256",
+   "nextssl": 200.8,
+   "openssl": 402.33669,
+   "ratio": 0.5,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-256",
+   "op": "bulk4194304",
+   "nextssl": 388.6,
+   "openssl": 734.0032,
+   "ratio": 0.53,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-256-ossl",
+   "op": "bulk",
+   "nextssl": 707.5,
+   "openssl": 723.7581,
+   "ratio": 0.98,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-256-ossl",
+   "op": "bulk1024",
+   "nextssl": 581.7,
+   "openssl": 594.06824,
+   "ratio": 0.98,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-256-ossl",
+   "op": "bulk16",
+   "nextssl": 36.0,
+   "openssl": 35.73172,
+   "ratio": 1.01,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-256-ossl",
+   "op": "bulk256",
+   "nextssl": 404.7,
+   "openssl": 402.33669,
+   "ratio": 1.01,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-256-ossl",
+   "op": "bulk4194304",
+   "nextssl": 711.1,
+   "openssl": 734.0032,
+   "ratio": 0.97,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-384",
+   "op": "bulk",
+   "nextssl": 414.2,
+   "openssl": 549.87325,
+   "ratio": 0.75,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-384",
+   "op": "bulk1024",
+   "nextssl": 317.8,
+   "openssl": 477.16862,
+   "ratio": 0.67,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-384",
+   "op": "bulk16",
+   "nextssl": 11.1,
+   "openssl": 35.99482,
+   "ratio": 0.31,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-384",
+   "op": "bulk256",
+   "nextssl": 167.2,
+   "openssl": 317.74531,
+   "ratio": 0.53,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-384",
+   "op": "bulk4194304",
+   "nextssl": 430.0,
+   "openssl": 562.43619,
+   "ratio": 0.76,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-384-ossl",
+   "op": "bulk",
+   "nextssl": 554.8,
+   "openssl": 567.97274,
+   "ratio": 0.98,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-384-ossl",
+   "op": "bulk1024",
+   "nextssl": 480.9,
+   "openssl": 488.76093,
+   "ratio": 0.98,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-384-ossl",
+   "op": "bulk16",
+   "nextssl": 35.1,
+   "openssl": 34.70097,
+   "ratio": 1.01,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-384-ossl",
+   "op": "bulk256",
+   "nextssl": 308.9,
+   "openssl": 317.74531,
+   "ratio": 0.97,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-384-ossl",
+   "op": "bulk4194304",
+   "nextssl": 562.8,
+   "openssl": 562.43619,
+   "ratio": 1.0,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-512",
+   "op": "bulk",
+   "nextssl": 293.9,
+   "openssl": 399.07471,
+   "ratio": 0.74,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-512",
+   "op": "bulk1024",
+   "nextssl": 232.5,
+   "openssl": 335.77017,
+   "ratio": 0.69,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-512",
+   "op": "bulk16",
+   "nextssl": 15.3,
+   "openssl": 35.21699,
+   "ratio": 0.43,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-512",
+   "op": "bulk256",
+   "nextssl": 143.7,
+   "openssl": 255.57376,
+   "ratio": 0.56,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-512",
+   "op": "bulk4194304",
+   "nextssl": 299.5,
+   "openssl": 411.31239,
+   "ratio": 0.73,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha3-512-ossl",
+   "op": "bulk",
+   "nextssl": 381.8,
+   "openssl": 399.07471,
+   "ratio": 0.96,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-512-ossl",
+   "op": "bulk1024",
+   "nextssl": 339.4,
+   "openssl": 341.66725,
+   "ratio": 0.99,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-512-ossl",
+   "op": "bulk16",
+   "nextssl": 36.2,
+   "openssl": 35.3711,
+   "ratio": 1.02,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-512-ossl",
+   "op": "bulk256",
+   "nextssl": 253.6,
+   "openssl": 261.09463,
+   "ratio": 0.97,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha3-512-ossl",
+   "op": "bulk4194304",
+   "nextssl": 388.4,
+   "openssl": 400.37831,
+   "ratio": 0.97,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha512",
+   "op": "bulk",
+   "nextssl": 857.9,
+   "openssl": 1095.04102,
+   "ratio": 0.78,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha512",
+   "op": "bulk1024",
+   "nextssl": 549.8,
+   "openssl": 964.356,
+   "ratio": 0.57,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha512",
+   "op": "bulk16",
+   "nextssl": 22.5,
+   "openssl": 60.95606,
+   "ratio": 0.37,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha512",
+   "op": "bulk256",
+   "nextssl": 256.3,
+   "openssl": 532.55014,
+   "ratio": 0.48,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha512",
+   "op": "bulk4194304",
+   "nextssl": 892.8,
+   "openssl": 1333.37612,
+   "ratio": 0.67,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "hmac-sha512-ossl",
+   "op": "bulk",
+   "nextssl": 1242.1,
+   "openssl": 1287.61804,
+   "ratio": 0.96,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha512-ossl",
+   "op": "bulk1024",
+   "nextssl": 955.8,
+   "openssl": 964.356,
+   "ratio": 0.99,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha512-ossl",
+   "op": "bulk16",
+   "nextssl": 59.5,
+   "openssl": 59.83093,
+   "ratio": 0.99,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha512-ossl",
+   "op": "bulk256",
+   "nextssl": 543.3,
+   "openssl": 527.74744,
+   "ratio": 1.03,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "hmac-sha512-ossl",
+   "op": "bulk4194304",
+   "nextssl": 1271.0,
+   "openssl": 1329.39464,
+   "ratio": 0.96,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "kmac256",
+   "op": "bulk",
+   "nextssl": 558.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kmac256",
+   "op": "bulk1024",
+   "nextssl": 417.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kmac256",
+   "op": "bulk16",
+   "nextssl": 20.8,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kmac256",
+   "op": "bulk256",
+   "nextssl": 252.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kmac256",
+   "op": "bulk4194304",
+   "nextssl": 571.5,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kmacxof256",
+   "op": "bulk",
+   "nextssl": 559.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kmacxof256",
+   "op": "bulk1024",
+   "nextssl": 409.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kmacxof256",
+   "op": "bulk16",
+   "nextssl": 21.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kmacxof256",
+   "op": "bulk256",
+   "nextssl": 252.8,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kmacxof256",
+   "op": "bulk4194304",
+   "nextssl": 572.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kt256",
+   "op": "bulk",
+   "nextssl": 1032.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kt256",
+   "op": "bulk1024",
+   "nextssl": 966.8,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kt256",
+   "op": "bulk16",
+   "nextssl": 98.5,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kt256",
+   "op": "bulk256",
+   "nextssl": 888.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "kt256",
+   "op": "bulk4194304",
+   "nextssl": 1042.5,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-44",
+   "op": "keygen",
+   "nextssl": 7316.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-44",
+   "op": "sign",
+   "nextssl": 3745.4,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-44",
+   "op": "verify",
+   "nextssl": 10152.4,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-44-libcrux",
+   "op": "keygen",
+   "nextssl": 43862.5,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-44-libcrux",
+   "op": "sign",
+   "nextssl": 18660.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-44-libcrux",
+   "op": "verify",
+   "nextssl": 39863.3,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-65",
+   "op": "keygen",
+   "nextssl": 4747.1,
+   "openssl": 8439.1,
+   "ratio": 0.56,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-65",
+   "op": "sign",
+   "nextssl": 1307.4,
+   "openssl": 1646.7,
+   "ratio": 0.79,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-65",
+   "op": "verify",
+   "nextssl": 6599.2,
+   "openssl": 9025.0,
+   "ratio": 0.73,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-65-libcrux",
+   "op": "keygen",
+   "nextssl": 24370.7,
+   "openssl": 8439.1,
+   "ratio": 2.89,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ml-dsa-65-libcrux",
+   "op": "sign",
+   "nextssl": 7612.9,
+   "openssl": 1627.1,
+   "ratio": 4.68,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ml-dsa-65-libcrux",
+   "op": "verify",
+   "nextssl": 23522.8,
+   "openssl": 9025.0,
+   "ratio": 2.61,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ml-dsa-87",
+   "op": "keygen",
+   "nextssl": 3133.4,
+   "openssl": 6113.5,
+   "ratio": 0.51,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-87",
+   "op": "sign",
+   "nextssl": 779.1,
+   "openssl": 1397.0,
+   "ratio": 0.56,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-87",
+   "op": "verify",
+   "nextssl": 4262.5,
+   "openssl": 5716.0,
+   "ratio": 0.75,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-dsa-87-libcrux",
+   "op": "keygen",
+   "nextssl": 15028.3,
+   "openssl": 6097.8,
+   "ratio": 2.46,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ml-dsa-87-libcrux",
+   "op": "sign",
+   "nextssl": 4517.3,
+   "openssl": 1397.0,
+   "ratio": 3.23,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ml-dsa-87-libcrux",
+   "op": "verify",
+   "nextssl": 14538.2,
+   "openssl": 5489.3,
+   "ratio": 2.65,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ml-kem-1024",
+   "op": "decaps",
+   "nextssl": 9975.3,
+   "openssl": 38852.9,
+   "ratio": 0.26,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-1024",
+   "op": "encaps",
+   "nextssl": 13406.2,
+   "openssl": 63037.9,
+   "ratio": 0.21,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-1024",
+   "op": "keygen",
+   "nextssl": 14729.4,
+   "openssl": 31204.0,
+   "ratio": 0.47,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-1024-libcrux",
+   "op": "decaps",
+   "nextssl": 49025.2,
+   "openssl": 38852.9,
+   "ratio": 1.26,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-1024-libcrux",
+   "op": "encaps",
+   "nextssl": 57036.9,
+   "openssl": 63037.9,
+   "ratio": 0.9,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-1024-libcrux",
+   "op": "keygen",
+   "nextssl": 62927.8,
+   "openssl": 31204.0,
+   "ratio": 2.02,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-1024-native",
+   "op": "decaps",
+   "nextssl": 79912.7,
+   "openssl": 38852.9,
+   "ratio": 2.06,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ml-kem-1024-native",
+   "op": "encaps",
+   "nextssl": 102904.6,
+   "openssl": 62409.8,
+   "ratio": 1.65,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ml-kem-1024-native",
+   "op": "keygen",
+   "nextssl": 104963.9,
+   "openssl": 31204.0,
+   "ratio": 3.36,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ml-kem-512",
+   "op": "decaps",
+   "nextssl": 21123.9,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-512",
+   "op": "encaps",
+   "nextssl": 29970.5,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-512",
+   "op": "keygen",
+   "nextssl": 35679.8,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-512-libcrux",
+   "op": "decaps",
+   "nextssl": 89838.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-512-libcrux",
+   "op": "encaps",
+   "nextssl": 103081.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-512-libcrux",
+   "op": "keygen",
+   "nextssl": 106274.4,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-768",
+   "op": "decaps",
+   "nextssl": 14039.5,
+   "openssl": 50816.0,
+   "ratio": 0.28,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-768",
+   "op": "encaps",
+   "nextssl": 19347.9,
+   "openssl": 84616.4,
+   "ratio": 0.23,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-768",
+   "op": "keygen",
+   "nextssl": 22077.1,
+   "openssl": 47815.1,
+   "ratio": 0.46,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-768-libcrux",
+   "op": "decaps",
+   "nextssl": 66997.8,
+   "openssl": 50816.0,
+   "ratio": 1.32,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-768-libcrux",
+   "op": "encaps",
+   "nextssl": 76344.3,
+   "openssl": 84616.4,
+   "ratio": 0.9,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-768-libcrux",
+   "op": "keygen",
+   "nextssl": 82743.9,
+   "openssl": 47815.1,
+   "ratio": 1.73,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "ml-kem-768-native",
+   "op": "decaps",
+   "nextssl": 110247.8,
+   "openssl": 50816.0,
+   "ratio": 2.17,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ml-kem-768-native",
+   "op": "encaps",
+   "nextssl": 142711.9,
+   "openssl": 77385.3,
+   "ratio": 1.84,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "ml-kem-768-native",
+   "op": "keygen",
+   "nextssl": 144413.5,
+   "openssl": 47815.1,
+   "ratio": 3.02,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "parallelhash256",
+   "op": "bulk",
+   "nextssl": 547.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "parallelhash256",
+   "op": "bulk1024",
+   "nextssl": 417.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "parallelhash256",
+   "op": "bulk16",
+   "nextssl": 20.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "parallelhash256",
+   "op": "bulk256",
+   "nextssl": 247.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "parallelhash256",
+   "op": "bulk4194304",
+   "nextssl": 560.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "salsa20",
+   "op": "bulk",
+   "nextssl": 1000.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "salsa20",
+   "op": "bulk1024",
+   "nextssl": 985.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "salsa20",
+   "op": "bulk16",
    "nextssl": 198.4,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aegis256-aegisc",
-   "op": "bulk",
-   "nextssl": 12141.0,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aegis256-aegisc",
-   "op": "bulk1024",
-   "nextssl": 8436.4,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aegis256-aegisc",
-   "op": "bulk16",
-   "nextssl": 332.9,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aegis256-aegisc",
+   "id": "salsa20",
    "op": "bulk256",
-   "nextssl": 3814.1,
+   "nextssl": 940.1,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aegis256-aegisc",
+   "id": "salsa20",
    "op": "bulk4194304",
-   "nextssl": 5939.9,
+   "nextssl": 1000.2,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aegis256x4",
+   "id": "sha3-256",
    "op": "bulk",
-   "nextssl": 191.6,
+   "nextssl": 555.6,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aegis256x4",
+   "id": "sha3-256",
    "op": "bulk1024",
-   "nextssl": 87.1,
+   "nextssl": 524.9,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aegis256x4",
+   "id": "sha3-256",
    "op": "bulk16",
-   "nextssl": 2.2,
+   "nextssl": 63.7,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aegis256x4",
+   "id": "sha3-256",
    "op": "bulk256",
-   "nextssl": 31.7,
+   "nextssl": 518.9,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aegis256x4",
+   "id": "sha3-256",
    "op": "bulk4194304",
-   "nextssl": 195.7,
+   "nextssl": 559.2,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aegis256x4-aegisc",
+   "id": "sha3-256-ossl",
    "op": "bulk",
-   "nextssl": 25225.5,
+   "nextssl": 725.1,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aegis256x4-aegisc",
+   "id": "sha3-256-ossl",
    "op": "bulk1024",
-   "nextssl": 11252.1,
+   "nextssl": 668.7,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aegis256x4-aegisc",
+   "id": "sha3-256-ossl",
    "op": "bulk16",
-   "nextssl": 242.3,
+   "nextssl": 69.8,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aegis256x4-aegisc",
+   "id": "sha3-256-ossl",
    "op": "bulk256",
-   "nextssl": 3664.2,
+   "nextssl": 610.4,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aegis256x4-aegisc",
+   "id": "sha3-256-ossl",
    "op": "bulk4194304",
-   "nextssl": 6238.6,
+   "nextssl": 721.0,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aes-128-gcm",
+   "id": "sha3-384",
    "op": "bulk",
-   "nextssl": 4006.3,
-   "openssl": null,
-   "ratio": null,
+   "nextssl": 423.6,
+   "openssl": 569.2769,
+   "ratio": 0.74,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aes-128-gcm",
+   "id": "sha3-384",
    "op": "bulk1024",
-   "nextssl": 2140.7,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-128-gcm",
-   "op": "bulk16",
-   "nextssl": 61.7,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-128-gcm",
-   "op": "bulk256",
-   "nextssl": 846.1,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-128-gcm",
-   "op": "bulk4194304",
-   "nextssl": 2766.0,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-128-gcm-ring",
-   "op": "bulk",
-   "nextssl": 13175.9,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-128-gcm-ring",
-   "op": "bulk1024",
-   "nextssl": 4711.9,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-128-gcm-ring",
-   "op": "bulk16",
-   "nextssl": 102.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-128-gcm-ring",
-   "op": "bulk256",
-   "nextssl": 1544.5,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-128-gcm-ring",
-   "op": "bulk4194304",
-   "nextssl": 14848.7,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cbc",
-   "op": "bulk",
-   "nextssl": 1249.7,
-   "openssl": 1581.18707,
-   "ratio": 0.79,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cbc",
-   "op": "bulk1024",
-   "nextssl": 1103.9,
-   "openssl": 1601.41065,
-   "ratio": 0.69,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cbc",
-   "op": "bulk16",
-   "nextssl": 123.9,
-   "openssl": 1289.71277,
-   "ratio": 0.1,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cbc",
-   "op": "bulk256",
-   "nextssl": 828.7,
-   "openssl": 1630.33182,
-   "ratio": 0.51,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cbc",
-   "op": "bulk4194304",
-   "nextssl": 1148.6,
-   "openssl": 1606.35186,
-   "ratio": 0.72,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cbc-ossl",
-   "op": "bulk",
-   "nextssl": 1569.7,
-   "openssl": 1581.18707,
-   "ratio": 0.99,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cbc-ossl",
-   "op": "bulk1024",
-   "nextssl": 1558.6,
-   "openssl": 1601.41065,
-   "ratio": 0.97,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cbc-ossl",
-   "op": "bulk16",
-   "nextssl": 1034.7,
-   "openssl": 1289.71277,
+   "nextssl": 422.4,
+   "openssl": 528.41781,
    "ratio": 0.8,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cbc-ossl",
-   "op": "bulk256",
-   "nextssl": 1519.7,
-   "openssl": 1630.33182,
-   "ratio": 0.93,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cbc-ossl",
-   "op": "bulk4194304",
-   "nextssl": 1571.5,
-   "openssl": 1606.35186,
-   "ratio": 0.98,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ccm",
-   "op": "bulk",
-   "nextssl": 933.3,
-   "openssl": 1533.28026,
-   "ratio": 0.61,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aes-256-ccm",
-   "op": "bulk1024",
-   "nextssl": 787.1,
-   "openssl": 1427.17007,
-   "ratio": 0.55,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ccm",
+   "id": "sha3-384",
    "op": "bulk16",
-   "nextssl": 67.7,
-   "openssl": 142.06621,
-   "ratio": 0.48,
+   "nextssl": 63.2,
+   "openssl": 53.47066,
+   "ratio": 1.18,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aes-256-ccm",
+   "id": "sha3-384",
    "op": "bulk256",
-   "nextssl": 516.9,
-   "openssl": 1003.89532,
-   "ratio": 0.51,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ccm",
-   "op": "bulk4194304",
-   "nextssl": 847.1,
-   "openssl": 1593.29432,
-   "ratio": 0.53,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ccm-ossl",
-   "op": "bulk",
-   "nextssl": 1537.0,
-   "openssl": 1533.28026,
-   "ratio": 1.0,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ccm-ossl",
-   "op": "bulk1024",
-   "nextssl": 1343.3,
-   "openssl": 1427.17007,
-   "ratio": 0.94,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ccm-ossl",
-   "op": "bulk16",
-   "nextssl": 128.7,
-   "openssl": 142.06621,
-   "ratio": 0.91,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ccm-ossl",
-   "op": "bulk256",
-   "nextssl": 942.2,
-   "openssl": 1003.89532,
-   "ratio": 0.94,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ccm-ossl",
-   "op": "bulk4194304",
-   "nextssl": 1529.3,
-   "openssl": 1593.29432,
-   "ratio": 0.96,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cfb",
-   "op": "bulk",
-   "nextssl": 1006.4,
-   "openssl": 1071.57702,
-   "ratio": 0.94,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cfb",
-   "op": "bulk1024",
-   "nextssl": 939.8,
-   "openssl": 1055.09319,
-   "ratio": 0.89,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cfb",
-   "op": "bulk16",
-   "nextssl": 135.1,
-   "openssl": 1014.26654,
-   "ratio": 0.13,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cfb",
-   "op": "bulk256",
-   "nextssl": 735.8,
-   "openssl": 1070.32444,
-   "ratio": 0.69,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cfb",
-   "op": "bulk4194304",
-   "nextssl": 906.4,
-   "openssl": 1024.18451,
+   "nextssl": 348.7,
+   "openssl": 395.57374,
    "ratio": 0.88,
-   "openssl_streaming": true,
-   "unit": "MB/s"
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "aes-256-cfb8",
-   "op": "bulk",
-   "nextssl": 65.2,
-   "openssl": 52.62541,
-   "ratio": 1.24,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cfb8",
-   "op": "bulk1024",
-   "nextssl": 64.4,
-   "openssl": 52.96141,
-   "ratio": 1.22,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cfb8",
-   "op": "bulk16",
-   "nextssl": 47.4,
-   "openssl": 52.54749,
-   "ratio": 0.9,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cfb8",
-   "op": "bulk256",
-   "nextssl": 63.5,
-   "openssl": 52.23552,
-   "ratio": 1.22,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-cfb8",
+   "id": "sha3-384",
    "op": "bulk4194304",
-   "nextssl": 64.9,
-   "openssl": 52.87365,
-   "ratio": 1.23,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ctr",
-   "op": "bulk",
-   "nextssl": 9612.7,
-   "openssl": 12629.83161,
-   "ratio": 0.76,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ctr",
-   "op": "bulk1024",
-   "nextssl": 5419.8,
-   "openssl": 11055.14509,
-   "ratio": 0.49,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ctr",
-   "op": "bulk16",
-   "nextssl": 171.7,
-   "openssl": 1091.82867,
-   "ratio": 0.16,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ctr",
-   "op": "bulk256",
-   "nextssl": 2253.0,
-   "openssl": 7989.7769,
-   "ratio": 0.28,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ctr",
-   "op": "bulk4194304",
-   "nextssl": 10084.1,
-   "openssl": 12348.03098,
-   "ratio": 0.82,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ctr-ossl",
-   "op": "bulk",
-   "nextssl": 12367.8,
-   "openssl": 12629.83161,
-   "ratio": 0.98,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ctr-ossl",
-   "op": "bulk1024",
-   "nextssl": 10553.0,
-   "openssl": 11055.14509,
-   "ratio": 0.95,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ctr-ossl",
-   "op": "bulk16",
-   "nextssl": 943.7,
-   "openssl": 1091.82867,
-   "ratio": 0.86,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ctr-ossl",
-   "op": "bulk256",
-   "nextssl": 7240.6,
-   "openssl": 7989.7769,
-   "ratio": 0.91,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ctr-ossl",
-   "op": "bulk4194304",
-   "nextssl": 18648.6,
-   "openssl": 12348.03098,
-   "ratio": 1.51,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-eax",
-   "op": "bulk",
-   "nextssl": 1217.3,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-eax",
-   "op": "bulk1024",
-   "nextssl": 828.3,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-eax",
-   "op": "bulk16",
-   "nextssl": 33.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-eax",
-   "op": "bulk256",
-   "nextssl": 391.3,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-eax",
-   "op": "bulk4194304",
-   "nextssl": 1079.9,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm",
-   "op": "bulk",
-   "nextssl": 3850.0,
-   "openssl": 14311.36471,
-   "ratio": 0.27,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm",
-   "op": "bulk1024",
-   "nextssl": 1991.8,
-   "openssl": 5474.8045,
-   "ratio": 0.36,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm",
-   "op": "bulk16",
-   "nextssl": 55.8,
-   "openssl": 152.96258,
-   "ratio": 0.36,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm",
-   "op": "bulk256",
-   "nextssl": 742.6,
-   "openssl": 2246.75959,
-   "ratio": 0.33,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm",
-   "op": "bulk4194304",
-   "nextssl": 2754.7,
-   "openssl": 16204.12761,
-   "ratio": 0.17,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-ossl",
-   "op": "bulk",
-   "nextssl": 11315.8,
-   "openssl": 14311.36471,
-   "ratio": 0.79,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-ossl",
-   "op": "bulk1024",
-   "nextssl": 2300.4,
-   "openssl": 5474.8045,
-   "ratio": 0.42,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-ossl",
-   "op": "bulk16",
-   "nextssl": 42.4,
-   "openssl": 152.96258,
-   "ratio": 0.28,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-ossl",
-   "op": "bulk256",
-   "nextssl": 663.9,
-   "openssl": 2246.75959,
-   "ratio": 0.3,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-ossl",
-   "op": "bulk4194304",
-   "nextssl": 15805.0,
-   "openssl": 16204.12761,
-   "ratio": 0.98,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-ring",
-   "op": "bulk",
-   "nextssl": 11490.5,
-   "openssl": 14311.36471,
-   "ratio": 0.8,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-ring",
-   "op": "bulk1024",
-   "nextssl": 4452.4,
-   "openssl": 5474.8045,
-   "ratio": 0.81,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-ring",
-   "op": "bulk16",
-   "nextssl": 99.1,
-   "openssl": 152.96258,
-   "ratio": 0.65,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-ring",
-   "op": "bulk256",
-   "nextssl": 1495.5,
-   "openssl": 2246.75959,
-   "ratio": 0.67,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-ring",
-   "op": "bulk4194304",
-   "nextssl": 13090.5,
-   "openssl": 16204.12761,
-   "ratio": 0.81,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-siv",
-   "op": "bulk",
-   "nextssl": 3941.0,
-   "openssl": 661.43159,
-   "ratio": 5.96,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-siv",
-   "op": "bulk1024",
-   "nextssl": 1608.4,
-   "openssl": 504.48364,
-   "ratio": 3.19,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-siv",
-   "op": "bulk16",
-   "nextssl": 36.6,
-   "openssl": 30.73158,
-   "ratio": 1.19,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-siv",
-   "op": "bulk256",
-   "nextssl": 534.5,
-   "openssl": 294.24442,
-   "ratio": 1.82,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-gcm-siv",
-   "op": "bulk4194304",
-   "nextssl": 2864.0,
-   "openssl": 654.31142,
-   "ratio": 4.38,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ofb",
-   "op": "bulk",
-   "nextssl": 1305.6,
-   "openssl": 1369.44026,
-   "ratio": 0.95,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ofb",
-   "op": "bulk1024",
-   "nextssl": 1188.1,
-   "openssl": 1375.82013,
-   "ratio": 0.86,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ofb",
-   "op": "bulk16",
-   "nextssl": 168.9,
-   "openssl": 1301.04734,
-   "ratio": 0.13,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ofb",
-   "op": "bulk256",
-   "nextssl": 929.7,
-   "openssl": 1349.70496,
-   "ratio": 0.69,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-ofb",
-   "op": "bulk4194304",
-   "nextssl": 1314.1,
-   "openssl": 1350.56589,
-   "ratio": 0.97,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-xts",
-   "op": "bulk",
-   "nextssl": 1221.0,
-   "openssl": 20967.04275,
-   "ratio": 0.06,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-xts",
-   "op": "bulk1024",
-   "nextssl": 917.7,
-   "openssl": 16014.05344,
-   "ratio": 0.06,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-xts",
-   "op": "bulk16",
-   "nextssl": 49.9,
-   "openssl": 961.14557,
-   "ratio": 0.05,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-xts",
-   "op": "bulk256",
-   "nextssl": 501.6,
-   "openssl": 8940.09526,
-   "ratio": 0.06,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-xts",
-   "op": "bulk4194304",
-   "nextssl": 1085.9,
-   "openssl": 21118.32064,
-   "ratio": 0.05,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-xts-ossl",
-   "op": "bulk",
-   "nextssl": 20131.5,
-   "openssl": 20967.04275,
-   "ratio": 0.96,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-xts-ossl",
-   "op": "bulk1024",
-   "nextssl": 13679.7,
-   "openssl": 16014.05344,
-   "ratio": 0.85,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-xts-ossl",
-   "op": "bulk16",
-   "nextssl": 512.1,
-   "openssl": 961.14557,
-   "ratio": 0.53,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-xts-ossl",
-   "op": "bulk256",
-   "nextssl": 6661.2,
-   "openssl": 8940.09526,
-   "ratio": 0.75,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-256-xts-ossl",
-   "op": "bulk4194304",
-   "nextssl": 21014.2,
-   "openssl": 21118.32064,
-   "ratio": 1.0,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-siv-cmac-512",
-   "op": "bulk",
-   "nextssl": 1207.2,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-siv-cmac-512",
-   "op": "bulk1024",
-   "nextssl": 935.0,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-siv-cmac-512",
-   "op": "bulk16",
-   "nextssl": 46.5,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-siv-cmac-512",
-   "op": "bulk256",
-   "nextssl": 506.1,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "aes-siv-cmac-512",
-   "op": "bulk4194304",
-   "nextssl": 1075.0,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-512",
-   "op": "bulk",
-   "nextssl": 1132.5,
-   "openssl": 1537.42879,
-   "ratio": 0.74,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-512",
-   "op": "bulk1024",
-   "nextssl": 1092.9,
-   "openssl": 1314.0665,
-   "ratio": 0.83,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-512",
-   "op": "bulk16",
-   "nextssl": 110.1,
-   "openssl": 81.58984,
-   "ratio": 1.35,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-512",
-   "op": "bulk256",
-   "nextssl": 982.2,
-   "openssl": 904.87454,
-   "ratio": 1.09,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-512",
-   "op": "bulk4194304",
-   "nextssl": 1139.0,
-   "openssl": 1539.30957,
-   "ratio": 0.74,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-512-sodium",
-   "op": "bulk",
-   "nextssl": 1756.0,
-   "openssl": 1537.42879,
-   "ratio": 1.14,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-512-sodium",
-   "op": "bulk1024",
-   "nextssl": 1645.2,
-   "openssl": 1314.0665,
-   "ratio": 1.25,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-512-sodium",
-   "op": "bulk16",
-   "nextssl": 144.3,
-   "openssl": 81.58984,
-   "ratio": 1.77,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-512-sodium",
-   "op": "bulk256",
-   "nextssl": 1409.0,
-   "openssl": 904.87454,
-   "ratio": 1.56,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-512-sodium",
-   "op": "bulk4194304",
-   "nextssl": 1764.0,
-   "openssl": 1539.30957,
-   "ratio": 1.15,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-mac",
-   "op": "bulk",
-   "nextssl": 1728.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-mac",
-   "op": "bulk1024",
-   "nextssl": 1399.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-mac",
-   "op": "bulk16",
-   "nextssl": 75.3,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-mac",
-   "op": "bulk256",
-   "nextssl": 867.2,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "blake2b-mac",
-   "op": "bulk4194304",
-   "nextssl": 1763.8,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20",
-   "op": "bulk",
-   "nextssl": 3438.4,
-   "openssl": 8009.28979,
-   "ratio": 0.43,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20",
-   "op": "bulk1024",
-   "nextssl": 3214.4,
-   "openssl": 7178.66086,
-   "ratio": 0.45,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20",
-   "op": "bulk16",
-   "nextssl": 181.3,
-   "openssl": 651.49668,
-   "ratio": 0.28,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20",
-   "op": "bulk256",
-   "nextssl": 2604.8,
-   "openssl": 3320.70733,
-   "ratio": 0.78,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20",
-   "op": "bulk4194304",
-   "nextssl": 3475.2,
-   "openssl": 8176.62921,
-   "ratio": 0.43,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-ossl",
-   "op": "bulk",
-   "nextssl": 7907.7,
-   "openssl": 8009.28979,
-   "ratio": 0.99,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-ossl",
-   "op": "bulk1024",
-   "nextssl": 7073.6,
-   "openssl": 7178.66086,
-   "ratio": 0.99,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-ossl",
-   "op": "bulk16",
-   "nextssl": 200.8,
-   "openssl": 651.49668,
-   "ratio": 0.31,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-ossl",
-   "op": "bulk256",
-   "nextssl": 3205.3,
-   "openssl": 3320.70733,
-   "ratio": 0.97,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-ossl",
-   "op": "bulk4194304",
-   "nextssl": 20298.0,
-   "openssl": 8176.62921,
-   "ratio": 2.48,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305",
-   "op": "bulk",
-   "nextssl": 1994.5,
-   "openssl": 4732.12201,
-   "ratio": 0.42,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305",
-   "op": "bulk1024",
-   "nextssl": 700.5,
-   "openssl": 4470.79622,
-   "ratio": 0.16,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305",
-   "op": "bulk16",
-   "nextssl": 19.3,
-   "openssl": 443.33571,
-   "ratio": 0.04,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305",
-   "op": "bulk256",
-   "nextssl": 224.8,
-   "openssl": 2520.92494,
-   "ratio": 0.09,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305",
-   "op": "bulk4194304",
-   "nextssl": 1769.5,
-   "openssl": 4746.6206,
-   "ratio": 0.37,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305-ossl",
-   "op": "bulk",
-   "nextssl": 4679.6,
-   "openssl": 4732.12201,
-   "ratio": 0.99,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305-ossl",
-   "op": "bulk1024",
-   "nextssl": 2686.0,
-   "openssl": 4470.79622,
-   "ratio": 0.6,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305-ossl",
-   "op": "bulk16",
-   "nextssl": 143.3,
-   "openssl": 443.33571,
-   "ratio": 0.32,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305-ossl",
-   "op": "bulk256",
-   "nextssl": 1536.2,
-   "openssl": 2520.92494,
-   "ratio": 0.61,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305-ossl",
-   "op": "bulk4194304",
-   "nextssl": 4930.9,
-   "openssl": 4746.6206,
-   "ratio": 1.04,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305-ring",
-   "op": "bulk",
-   "nextssl": 3876.5,
-   "openssl": 4732.12201,
-   "ratio": 0.82,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305-ring",
-   "op": "bulk1024",
-   "nextssl": 2699.7,
-   "openssl": 4470.79622,
-   "ratio": 0.6,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305-ring",
-   "op": "bulk16",
-   "nextssl": 141.3,
-   "openssl": 443.33571,
-   "ratio": 0.32,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305-ring",
-   "op": "bulk256",
-   "nextssl": 1554.0,
-   "openssl": 2520.92494,
-   "ratio": 0.62,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "chacha20-poly1305-ring",
-   "op": "bulk4194304",
-   "nextssl": 3985.2,
-   "openssl": 4746.6206,
-   "ratio": 0.84,
-   "openssl_streaming": true,
-   "unit": "MB/s"
-  },
-  {
-   "id": "cshake256",
-   "op": "bulk",
-   "nextssl": 567.3,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "cshake256",
-   "op": "bulk1024",
-   "nextssl": 533.7,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "cshake256",
-   "op": "bulk16",
-   "nextssl": 64.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "cshake256",
-   "op": "bulk256",
-   "nextssl": 528.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "cshake256",
-   "op": "bulk4194304",
-   "nextssl": 567.9,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha256",
-   "op": "bulk",
-   "nextssl": 2619.3,
-   "openssl": 2702.36344,
-   "ratio": 0.97,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha256",
-   "op": "bulk1024",
-   "nextssl": 1898.3,
-   "openssl": 2088.73677,
-   "ratio": 0.91,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha256",
-   "op": "bulk16",
-   "nextssl": 105.0,
-   "openssl": 155.20277,
-   "ratio": 0.68,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha256",
-   "op": "bulk256",
-   "nextssl": 1065.5,
-   "openssl": 1314.19904,
-   "ratio": 0.81,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha256",
-   "op": "bulk4194304",
-   "nextssl": 2678.3,
-   "openssl": 2744.00688,
-   "ratio": 0.98,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-256",
-   "op": "bulk",
-   "nextssl": 552.5,
-   "openssl": 761.77355,
+   "nextssl": 421.3,
+   "openssl": 575.21883,
    "ratio": 0.73,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "hmac-sha3-256",
-   "op": "bulk1024",
-   "nextssl": 382.5,
-   "openssl": 598.2423,
-   "ratio": 0.64,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-256",
-   "op": "bulk16",
-   "nextssl": 15.7,
-   "openssl": 36.36229,
-   "ratio": 0.43,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-256",
-   "op": "bulk256",
-   "nextssl": 204.1,
-   "openssl": 421.08994,
-   "ratio": 0.48,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-256",
-   "op": "bulk4194304",
-   "nextssl": 571.2,
-   "openssl": 735.10017,
-   "ratio": 0.78,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-256-ossl",
+   "id": "sha3-384-ossl",
    "op": "bulk",
-   "nextssl": 724.2,
-   "openssl": 761.77355,
-   "ratio": 0.95,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-256-ossl",
-   "op": "bulk1024",
-   "nextssl": 597.5,
-   "openssl": 598.2423,
-   "ratio": 1.0,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-256-ossl",
-   "op": "bulk16",
-   "nextssl": 36.8,
-   "openssl": 36.36229,
-   "ratio": 1.01,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-256-ossl",
-   "op": "bulk256",
-   "nextssl": 415.1,
-   "openssl": 421.08994,
-   "ratio": 0.99,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-256-ossl",
-   "op": "bulk4194304",
-   "nextssl": 734.0,
-   "openssl": 735.10017,
-   "ratio": 1.0,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-384",
-   "op": "bulk",
-   "nextssl": 430.6,
-   "openssl": 571.16262,
-   "ratio": 0.75,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-384",
-   "op": "bulk1024",
-   "nextssl": 323.9,
-   "openssl": 493.05395,
-   "ratio": 0.66,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-384",
-   "op": "bulk16",
-   "nextssl": 15.7,
-   "openssl": 35.66286,
-   "ratio": 0.44,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-384",
-   "op": "bulk256",
-   "nextssl": 172.2,
-   "openssl": 319.32416,
-   "ratio": 0.54,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-384",
-   "op": "bulk4194304",
-   "nextssl": 441.6,
-   "openssl": 570.42534,
-   "ratio": 0.77,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-384-ossl",
-   "op": "bulk",
-   "nextssl": 564.9,
-   "openssl": 571.16262,
-   "ratio": 0.99,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-384-ossl",
-   "op": "bulk1024",
-   "nextssl": 488.8,
-   "openssl": 493.05395,
-   "ratio": 0.99,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-384-ossl",
-   "op": "bulk16",
-   "nextssl": 35.8,
-   "openssl": 35.66286,
-   "ratio": 1.0,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-384-ossl",
-   "op": "bulk256",
-   "nextssl": 314.4,
-   "openssl": 319.32416,
+   "nextssl": 557.7,
+   "openssl": 569.2769,
    "ratio": 0.98,
    "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-384-ossl",
-   "op": "bulk4194304",
-   "nextssl": 572.9,
-   "openssl": 570.42534,
-   "ratio": 1.0,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-512",
-   "op": "bulk",
-   "nextssl": 298.5,
-   "openssl": 392.37714,
-   "ratio": 0.76,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-512",
-   "op": "bulk1024",
-   "nextssl": 234.2,
-   "openssl": 347.24966,
-   "ratio": 0.67,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-512",
-   "op": "bulk16",
-   "nextssl": 15.5,
-   "openssl": 36.55529,
-   "ratio": 0.42,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-512",
-   "op": "bulk256",
-   "nextssl": 146.4,
-   "openssl": 264.40655,
-   "ratio": 0.55,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-512",
-   "op": "bulk4194304",
-   "nextssl": 303.9,
-   "openssl": 404.78362,
-   "ratio": 0.75,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-512-ossl",
-   "op": "bulk",
-   "nextssl": 396.6,
-   "openssl": 392.37714,
-   "ratio": 1.01,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-512-ossl",
-   "op": "bulk1024",
-   "nextssl": 345.7,
-   "openssl": 347.24966,
-   "ratio": 1.0,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-512-ossl",
-   "op": "bulk16",
-   "nextssl": 36.8,
-   "openssl": 36.55529,
-   "ratio": 1.01,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-512-ossl",
-   "op": "bulk256",
-   "nextssl": 260.8,
-   "openssl": 264.40655,
-   "ratio": 0.99,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha3-512-ossl",
-   "op": "bulk4194304",
-   "nextssl": 398.4,
-   "openssl": 404.78362,
-   "ratio": 0.98,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha512",
-   "op": "bulk",
-   "nextssl": 872.6,
-   "openssl": 1300.00486,
-   "ratio": 0.67,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha512",
-   "op": "bulk1024",
-   "nextssl": 559.8,
-   "openssl": 1006.25666,
-   "ratio": 0.56,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha512",
-   "op": "bulk16",
-   "nextssl": 22.9,
-   "openssl": 59.04634,
-   "ratio": 0.39,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha512",
-   "op": "bulk256",
-   "nextssl": 261.5,
-   "openssl": 554.81113,
-   "ratio": 0.47,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha512",
-   "op": "bulk4194304",
-   "nextssl": 905.1,
-   "openssl": 1372.48451,
-   "ratio": 0.66,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha512-ossl",
-   "op": "bulk",
-   "nextssl": 1292.6,
-   "openssl": 1300.00486,
-   "ratio": 0.99,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha512-ossl",
-   "op": "bulk1024",
-   "nextssl": 986.3,
-   "openssl": 1006.25666,
-   "ratio": 0.98,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha512-ossl",
-   "op": "bulk16",
-   "nextssl": 61.4,
-   "openssl": 59.04634,
-   "ratio": 1.04,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha512-ossl",
-   "op": "bulk256",
-   "nextssl": 553.8,
-   "openssl": 554.81113,
-   "ratio": 1.0,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "hmac-sha512-ossl",
-   "op": "bulk4194304",
-   "nextssl": 1317.3,
-   "openssl": 1372.48451,
-   "ratio": 0.96,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "kmac256",
-   "op": "bulk",
-   "nextssl": 568.9,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "kmac256",
-   "op": "bulk1024",
-   "nextssl": 428.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "kmac256",
-   "op": "bulk16",
-   "nextssl": 21.9,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "kmac256",
-   "op": "bulk256",
-   "nextssl": 261.8,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "kmac256",
-   "op": "bulk4194304",
-   "nextssl": 582.7,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "kmacxof256",
-   "op": "bulk",
-   "nextssl": 571.3,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "kmacxof256",
-   "op": "bulk1024",
-   "nextssl": 429.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "kmacxof256",
-   "op": "bulk16",
-   "nextssl": 21.9,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "kmacxof256",
-   "op": "bulk256",
-   "nextssl": 260.9,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "kmacxof256",
-   "op": "bulk4194304",
-   "nextssl": 580.5,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "ml-dsa-44",
-   "op": "keygen",
-   "nextssl": 7507.5,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-44",
-   "op": "sign",
-   "nextssl": 3865.9,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-44",
-   "op": "verify",
-   "nextssl": 10349.1,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-44-libcrux",
-   "op": "keygen",
-   "nextssl": 44894.7,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-44-libcrux",
-   "op": "sign",
-   "nextssl": 19278.7,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-44-libcrux",
-   "op": "verify",
-   "nextssl": 40896.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-65",
-   "op": "keygen",
-   "nextssl": 4903.8,
-   "openssl": 9135.5,
-   "ratio": 0.54,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-65",
-   "op": "sign",
-   "nextssl": 1344.6,
-   "openssl": 1604.0,
-   "ratio": 0.84,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-65",
-   "op": "verify",
-   "nextssl": 6811.0,
-   "openssl": 9106.0,
-   "ratio": 0.75,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-65-libcrux",
-   "op": "keygen",
-   "nextssl": 25002.6,
-   "openssl": 9135.5,
-   "ratio": 2.74,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-65-libcrux",
-   "op": "sign",
-   "nextssl": 7811.4,
-   "openssl": 1604.0,
-   "ratio": 4.87,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-65-libcrux",
-   "op": "verify",
-   "nextssl": 24051.0,
-   "openssl": 9106.0,
-   "ratio": 2.64,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-87",
-   "op": "keygen",
-   "nextssl": 3050.8,
-   "openssl": 6449.3,
-   "ratio": 0.47,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-87",
-   "op": "sign",
-   "nextssl": 800.2,
-   "openssl": 1394.0,
-   "ratio": 0.57,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-87",
-   "op": "verify",
-   "nextssl": 4379.7,
-   "openssl": 5778.0,
-   "ratio": 0.76,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-87-libcrux",
-   "op": "keygen",
-   "nextssl": 15504.2,
-   "openssl": 6449.3,
-   "ratio": 2.4,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-87-libcrux",
-   "op": "sign",
-   "nextssl": 4584.8,
-   "openssl": 1394.0,
-   "ratio": 3.29,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-dsa-87-libcrux",
-   "op": "verify",
-   "nextssl": 14958.0,
-   "openssl": 5778.0,
-   "ratio": 2.59,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-1024",
-   "op": "decaps",
-   "nextssl": 10242.5,
-   "openssl": 40530.0,
-   "ratio": 0.25,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-1024",
-   "op": "encaps",
-   "nextssl": 13748.1,
-   "openssl": 62182.0,
-   "ratio": 0.22,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-1024",
-   "op": "keygen",
-   "nextssl": 15169.6,
-   "openssl": 31926.9,
-   "ratio": 0.48,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-1024-libcrux",
-   "op": "decaps",
-   "nextssl": 49950.7,
-   "openssl": 40530.0,
-   "ratio": 1.23,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-1024-libcrux",
-   "op": "encaps",
-   "nextssl": 58071.7,
-   "openssl": 62182.0,
-   "ratio": 0.93,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-1024-libcrux",
-   "op": "keygen",
-   "nextssl": 64309.1,
-   "openssl": 31926.9,
-   "ratio": 2.01,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-512",
-   "op": "decaps",
-   "nextssl": 21777.2,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-512",
-   "op": "encaps",
-   "nextssl": 31055.9,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-512",
-   "op": "keygen",
-   "nextssl": 36585.1,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-512-libcrux",
-   "op": "decaps",
-   "nextssl": 92684.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-512-libcrux",
-   "op": "encaps",
-   "nextssl": 105643.3,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-512-libcrux",
-   "op": "keygen",
-   "nextssl": 109443.5,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-768",
-   "op": "decaps",
-   "nextssl": 14382.8,
-   "openssl": 52614.0,
-   "ratio": 0.27,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-768",
-   "op": "encaps",
-   "nextssl": 19817.0,
-   "openssl": 81125.4,
-   "ratio": 0.24,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-768",
-   "op": "keygen",
-   "nextssl": 22593.9,
-   "openssl": 48871.6,
-   "ratio": 0.46,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-768-libcrux",
-   "op": "decaps",
-   "nextssl": 68429.5,
-   "openssl": 52614.0,
-   "ratio": 1.3,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-768-libcrux",
-   "op": "encaps",
-   "nextssl": 78602.3,
-   "openssl": 81125.4,
-   "ratio": 0.97,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "ml-kem-768-libcrux",
-   "op": "keygen",
-   "nextssl": 85211.7,
-   "openssl": 48871.6,
-   "ratio": 1.74,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "sha3-256",
-   "op": "bulk",
-   "nextssl": 567.9,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-256",
-   "op": "bulk1024",
-   "nextssl": 533.0,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-256",
-   "op": "bulk16",
-   "nextssl": 66.8,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-256",
-   "op": "bulk256",
-   "nextssl": 506.7,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-256",
-   "op": "bulk4194304",
-   "nextssl": 568.3,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-256-ossl",
-   "op": "bulk",
-   "nextssl": 740.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-256-ossl",
-   "op": "bulk1024",
-   "nextssl": 680.5,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-256-ossl",
-   "op": "bulk16",
-   "nextssl": 72.2,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-256-ossl",
-   "op": "bulk256",
-   "nextssl": 618.8,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-256-ossl",
-   "op": "bulk4194304",
-   "nextssl": 738.5,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-384",
-   "op": "bulk",
-   "nextssl": 436.0,
-   "openssl": 567.67283,
-   "ratio": 0.77,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-384",
-   "op": "bulk1024",
-   "nextssl": 432.0,
-   "openssl": 530.25075,
-   "ratio": 0.81,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-384",
-   "op": "bulk16",
-   "nextssl": 66.3,
-   "openssl": 52.87054,
-   "ratio": 1.25,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-384",
-   "op": "bulk256",
-   "nextssl": 359.0,
-   "openssl": 394.96363,
-   "ratio": 0.91,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-384",
-   "op": "bulk4194304",
-   "nextssl": 437.3,
-   "openssl": 565.77935,
-   "ratio": 0.77,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-384-ossl",
-   "op": "bulk",
-   "nextssl": 568.4,
-   "openssl": 567.67283,
-   "ratio": 1.0,
-   "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 3
   },
   {
    "id": "sha3-384-ossl",
    "op": "bulk1024",
-   "nextssl": 553.1,
-   "openssl": 530.25075,
-   "ratio": 1.04,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-384-ossl",
-   "op": "bulk16",
-   "nextssl": 71.4,
-   "openssl": 52.87054,
-   "ratio": 1.35,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-384-ossl",
-   "op": "bulk256",
-   "nextssl": 430.8,
-   "openssl": 394.96363,
-   "ratio": 1.09,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-384-ossl",
-   "op": "bulk4194304",
-   "nextssl": 568.9,
-   "openssl": 565.77935,
-   "ratio": 1.01,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-512",
-   "op": "bulk",
-   "nextssl": 303.3,
-   "openssl": 395.1357,
-   "ratio": 0.77,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-512",
-   "op": "bulk1024",
-   "nextssl": 288.0,
-   "openssl": 367.5904,
-   "ratio": 0.78,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-512",
-   "op": "bulk16",
-   "nextssl": 66.5,
-   "openssl": 55.02696,
-   "ratio": 1.21,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-512",
-   "op": "bulk256",
-   "nextssl": 270.3,
-   "openssl": 320.91658,
-   "ratio": 0.84,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-512",
-   "op": "bulk4194304",
-   "nextssl": 303.6,
-   "openssl": 402.65318,
-   "ratio": 0.75,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-512-ossl",
-   "op": "bulk",
-   "nextssl": 396.0,
-   "openssl": 395.1357,
+   "nextssl": 538.6,
+   "openssl": 540.70816,
    "ratio": 1.0,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 3
   },
   {
-   "id": "sha3-512-ossl",
-   "op": "bulk1024",
-   "nextssl": 370.8,
-   "openssl": 367.5904,
-   "ratio": 1.01,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha3-512-ossl",
+   "id": "sha3-384-ossl",
    "op": "bulk16",
-   "nextssl": 70.4,
-   "openssl": 55.02696,
+   "nextssl": 69.4,
+   "openssl": 54.14866,
    "ratio": 1.28,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 3
   },
   {
-   "id": "sha3-512-ossl",
+   "id": "sha3-384-ossl",
    "op": "bulk256",
-   "nextssl": 332.1,
-   "openssl": 320.91658,
-   "ratio": 1.03,
+   "nextssl": 425.6,
+   "openssl": 391.37293,
+   "ratio": 1.09,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 3
   },
   {
-   "id": "sha3-512-ossl",
+   "id": "sha3-384-ossl",
    "op": "bulk4194304",
-   "nextssl": 399.2,
+   "nextssl": 559.4,
+   "openssl": 573.26894,
+   "ratio": 0.98,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha3-512",
+   "op": "bulk",
+   "nextssl": 295.2,
    "openssl": 402.65318,
-   "ratio": 0.99,
+   "ratio": 0.73,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "sha384",
-   "op": "bulk",
-   "nextssl": 897.4,
-   "openssl": 1312.78438,
-   "ratio": 0.68,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha384",
+   "id": "sha3-512",
    "op": "bulk1024",
-   "nextssl": 782.4,
-   "openssl": 1053.16352,
+   "nextssl": 279.6,
+   "openssl": 377.40249,
    "ratio": 0.74,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "sha384",
+   "id": "sha3-512",
    "op": "bulk16",
-   "nextssl": 88.0,
-   "openssl": 85.19626,
-   "ratio": 1.03,
+   "nextssl": 63.2,
+   "openssl": 54.26491,
+   "ratio": 1.16,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
-   "id": "sha384",
+   "id": "sha3-512",
    "op": "bulk256",
-   "nextssl": 550.3,
-   "openssl": 663.33722,
-   "ratio": 0.83,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha384",
-   "op": "bulk4194304",
-   "nextssl": 910.8,
-   "openssl": 1346.43816,
-   "ratio": 0.68,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha384-ossl",
-   "op": "bulk",
-   "nextssl": 1295.9,
-   "openssl": 1312.78438,
-   "ratio": 0.99,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha384-ossl",
-   "op": "bulk1024",
-   "nextssl": 1109.5,
-   "openssl": 1053.16352,
-   "ratio": 1.05,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha384-ossl",
-   "op": "bulk16",
-   "nextssl": 114.4,
-   "openssl": 85.19626,
-   "ratio": 1.34,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha384-ossl",
-   "op": "bulk256",
-   "nextssl": 753.5,
-   "openssl": 663.33722,
-   "ratio": 1.14,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha384-ossl",
-   "op": "bulk4194304",
-   "nextssl": 1310.6,
-   "openssl": 1346.43816,
-   "ratio": 0.97,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha512",
-   "op": "bulk",
-   "nextssl": 901.5,
-   "openssl": 1313.60358,
-   "ratio": 0.69,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha512",
-   "op": "bulk1024",
-   "nextssl": 783.5,
-   "openssl": 1057.38342,
-   "ratio": 0.74,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha512",
-   "op": "bulk16",
-   "nextssl": 88.3,
-   "openssl": 84.73119,
-   "ratio": 1.04,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha512",
-   "op": "bulk256",
-   "nextssl": 552.1,
-   "openssl": 671.52295,
+   "nextssl": 259.8,
+   "openssl": 315.41895,
    "ratio": 0.82,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "sha3-512",
+   "op": "bulk4194304",
+   "nextssl": 298.1,
+   "openssl": 400.52274,
+   "ratio": 0.74,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "sha3-512-ossl",
+   "op": "bulk",
+   "nextssl": 389.2,
+   "openssl": 388.90137,
+   "ratio": 1.0,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha3-512-ossl",
+   "op": "bulk1024",
+   "nextssl": 367.0,
+   "openssl": 377.40249,
+   "ratio": 0.97,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha3-512-ossl",
+   "op": "bulk16",
+   "nextssl": 68.6,
+   "openssl": 54.18068,
+   "ratio": 1.27,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha3-512-ossl",
+   "op": "bulk256",
+   "nextssl": 328.1,
+   "openssl": 309.5729,
+   "ratio": 1.06,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha3-512-ossl",
+   "op": "bulk4194304",
+   "nextssl": 390.4,
+   "openssl": 400.52274,
+   "ratio": 0.97,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha384",
+   "op": "bulk",
+   "nextssl": 852.8,
+   "openssl": 1324.26693,
+   "ratio": 0.64,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "sha384",
+   "op": "bulk1024",
+   "nextssl": 765.2,
+   "openssl": 1055.24091,
+   "ratio": 0.73,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "sha384",
+   "op": "bulk16",
+   "nextssl": 86.5,
+   "openssl": 84.2504,
+   "ratio": 1.03,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "sha384",
+   "op": "bulk256",
+   "nextssl": 541.5,
+   "openssl": 669.5237,
+   "ratio": 0.81,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "sha384",
+   "op": "bulk4194304",
+   "nextssl": 891.6,
+   "openssl": 1325.13376,
+   "ratio": 0.67,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "sha384-ossl",
+   "op": "bulk",
+   "nextssl": 1269.5,
+   "openssl": 1324.26693,
+   "ratio": 0.96,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha384-ossl",
+   "op": "bulk1024",
+   "nextssl": 1075.1,
+   "openssl": 1060.73033,
+   "ratio": 1.01,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha384-ossl",
+   "op": "bulk16",
+   "nextssl": 112.4,
+   "openssl": 85.2629,
+   "ratio": 1.32,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha384-ossl",
+   "op": "bulk256",
+   "nextssl": 702.1,
+   "openssl": 658.43172,
+   "ratio": 1.07,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha384-ossl",
+   "op": "bulk4194304",
+   "nextssl": 1279.3,
+   "openssl": 1325.13376,
+   "ratio": 0.97,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha512",
+   "op": "bulk",
+   "nextssl": 878.2,
+   "openssl": 1328.94116,
+   "ratio": 0.66,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "sha512",
+   "op": "bulk1024",
+   "nextssl": 758.8,
+   "openssl": 1073.05581,
+   "ratio": 0.71,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "sha512",
+   "op": "bulk16",
+   "nextssl": 86.7,
+   "openssl": 83.00486,
+   "ratio": 1.04,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "sha512",
+   "op": "bulk256",
+   "nextssl": 538.2,
+   "openssl": 659.8643,
+   "ratio": 0.82,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "sha512",
    "op": "bulk4194304",
-   "nextssl": 911.6,
-   "openssl": 1305.00929,
-   "ratio": 0.7,
+   "nextssl": 893.0,
+   "openssl": 1295.3076,
+   "ratio": 0.69,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "sha512-ossl",
    "op": "bulk",
-   "nextssl": 1300.4,
-   "openssl": 1313.60358,
-   "ratio": 0.99,
+   "nextssl": 1222.1,
+   "openssl": 1328.94116,
+   "ratio": 0.92,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 3
   },
   {
    "id": "sha512-ossl",
    "op": "bulk1024",
-   "nextssl": 1103.4,
-   "openssl": 1057.38342,
-   "ratio": 1.04,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha512-ossl",
-   "op": "bulk16",
-   "nextssl": 112.9,
-   "openssl": 84.73119,
-   "ratio": 1.33,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha512-ossl",
-   "op": "bulk256",
-   "nextssl": 746.6,
-   "openssl": 671.52295,
-   "ratio": 1.11,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "sha512-ossl",
-   "op": "bulk4194304",
-   "nextssl": 1309.3,
-   "openssl": 1305.00929,
-   "ratio": 1.0,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake128",
-   "op": "bulk",
-   "nextssl": 691.0,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake128",
-   "op": "bulk1024",
-   "nextssl": 526.0,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake128",
-   "op": "bulk16",
-   "nextssl": 31.1,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake128",
-   "op": "bulk256",
-   "nextssl": 340.2,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake128",
-   "op": "bulk4194304",
-   "nextssl": 702.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake128-ossl",
-   "op": "bulk",
-   "nextssl": 863.0,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake128-ossl",
-   "op": "bulk1024",
-   "nextssl": 759.1,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake128-ossl",
-   "op": "bulk16",
-   "nextssl": 68.8,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake128-ossl",
-   "op": "bulk256",
-   "nextssl": 613.6,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake128-ossl",
-   "op": "bulk4194304",
-   "nextssl": 866.2,
-   "openssl": null,
-   "ratio": null,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake256",
-   "op": "bulk",
-   "nextssl": 566.9,
-   "openssl": 740.60595,
-   "ratio": 0.77,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake256",
-   "op": "bulk1024",
-   "nextssl": 474.3,
-   "openssl": 711.24001,
-   "ratio": 0.67,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake256",
-   "op": "bulk16",
-   "nextssl": 31.7,
-   "openssl": 70.59389,
-   "ratio": 0.45,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake256",
-   "op": "bulk256",
-   "nextssl": 343.6,
-   "openssl": 631.39789,
-   "ratio": 0.54,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake256",
-   "op": "bulk4194304",
-   "nextssl": 572.0,
-   "openssl": 749.91492,
-   "ratio": 0.76,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake256-ossl",
-   "op": "bulk",
-   "nextssl": 735.0,
-   "openssl": 740.60595,
-   "ratio": 0.99,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake256-ossl",
-   "op": "bulk1024",
-   "nextssl": 678.6,
-   "openssl": 711.24001,
-   "ratio": 0.95,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake256-ossl",
-   "op": "bulk16",
-   "nextssl": 69.0,
-   "openssl": 70.59389,
-   "ratio": 0.98,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake256-ossl",
-   "op": "bulk256",
-   "nextssl": 617.0,
-   "openssl": 631.39789,
-   "ratio": 0.98,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "shake256-ossl",
-   "op": "bulk4194304",
-   "nextssl": 733.4,
-   "openssl": 749.91492,
-   "ratio": 0.98,
-   "openssl_streaming": false,
-   "unit": "MB/s"
-  },
-  {
-   "id": "slh-dsa-sha2-192f",
-   "op": "keygen",
-   "nextssl": 1931.8,
-   "openssl": 1767.0,
-   "ratio": 1.09,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "slh-dsa-sha2-192f",
-   "op": "sign",
-   "nextssl": 64.4,
-   "openssl": 62.0,
-   "ratio": 1.04,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "slh-dsa-sha2-192f",
-   "op": "verify",
-   "nextssl": 1222.7,
-   "openssl": 1198.0,
-   "ratio": 1.02,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "slh-dsa-sha2-192s",
-   "op": "keygen",
-   "nextssl": 30.1,
-   "openssl": 27.6,
-   "ratio": 1.09,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "slh-dsa-sha2-192s",
-   "op": "sign",
-   "nextssl": 2.7,
-   "openssl": 2.7,
-   "ratio": 1.0,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "slh-dsa-sha2-192s",
-   "op": "verify",
-   "nextssl": 3085.3,
-   "openssl": 3049.4,
+   "nextssl": 1081.3,
+   "openssl": 1073.05581,
    "ratio": 1.01,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha512-ossl",
+   "op": "bulk16",
+   "nextssl": 109.2,
+   "openssl": 84.03953,
+   "ratio": 1.3,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha512-ossl",
+   "op": "bulk256",
+   "nextssl": 730.8,
+   "openssl": 659.8643,
+   "ratio": 1.11,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "sha512-ossl",
+   "op": "bulk4194304",
+   "nextssl": 1195.1,
+   "openssl": 1300.23424,
+   "ratio": 0.92,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "shake128",
+   "op": "bulk",
+   "nextssl": 684.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake128",
+   "op": "bulk1024",
+   "nextssl": 518.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake128",
+   "op": "bulk16",
+   "nextssl": 30.8,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake128",
+   "op": "bulk256",
+   "nextssl": 336.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake128",
+   "op": "bulk4194304",
+   "nextssl": 689.3,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake128-ossl",
+   "op": "bulk",
+   "nextssl": 847.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake128-ossl",
+   "op": "bulk1024",
+   "nextssl": 749.9,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake128-ossl",
+   "op": "bulk16",
+   "nextssl": 67.8,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake128-ossl",
+   "op": "bulk256",
+   "nextssl": 604.8,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake128-ossl",
+   "op": "bulk4194304",
+   "nextssl": 846.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake256",
+   "op": "bulk",
+   "nextssl": 523.8,
+   "openssl": 714.64487,
+   "ratio": 0.73,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake256",
+   "op": "bulk1024",
+   "nextssl": 462.9,
+   "openssl": 713.06882,
+   "ratio": 0.65,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake256",
+   "op": "bulk16",
+   "nextssl": 31.1,
+   "openssl": 71.41791,
+   "ratio": 0.44,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake256",
+   "op": "bulk256",
+   "nextssl": 335.4,
+   "openssl": 650.39081,
+   "ratio": 0.52,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake256",
+   "op": "bulk4194304",
+   "nextssl": 448.2,
+   "openssl": 734.0032,
+   "ratio": 0.61,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "shake256-ossl",
+   "op": "bulk",
+   "nextssl": 689.8,
+   "openssl": 719.87162,
+   "ratio": 0.96,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "shake256-ossl",
+   "op": "bulk1024",
+   "nextssl": 626.7,
+   "openssl": 713.06882,
+   "ratio": 0.88,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "shake256-ossl",
+   "op": "bulk16",
+   "nextssl": 63.5,
+   "openssl": 73.48399,
+   "ratio": 0.86,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "shake256-ossl",
+   "op": "bulk256",
+   "nextssl": 571.1,
+   "openssl": 650.39081,
+   "ratio": 0.88,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "shake256-ossl",
+   "op": "bulk4194304",
+   "nextssl": 720.1,
+   "openssl": 738.1975,
+   "ratio": 0.98,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-sha2-192f",
+   "op": "keygen",
+   "nextssl": 1609.7,
+   "openssl": 1807.5,
+   "ratio": 0.89,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-sha2-192f",
+   "op": "sign",
+   "nextssl": 61.0,
+   "openssl": 60.1,
+   "ratio": 1.01,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-sha2-192f",
+   "op": "verify",
+   "nextssl": 1198.3,
+   "openssl": 1167.0,
+   "ratio": 1.03,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-sha2-192f-avx2",
+   "op": "keygen",
+   "nextssl": 4281.4,
+   "openssl": 1807.5,
+   "ratio": 2.37,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-sha2-192f-avx2",
+   "op": "sign",
+   "nextssl": 157.2,
+   "openssl": 60.1,
+   "ratio": 2.62,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-sha2-192f-avx2",
+   "op": "verify",
+   "nextssl": 2149.5,
+   "openssl": 1195.4,
+   "ratio": 1.8,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-sha2-192s",
+   "op": "keygen",
+   "nextssl": 25.0,
+   "openssl": 27.2,
+   "ratio": 0.92,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-sha2-192s",
+   "op": "sign",
+   "nextssl": 2.3,
+   "openssl": 2.7,
+   "ratio": 0.85,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-sha2-192s",
+   "op": "verify",
+   "nextssl": 2999.1,
+   "openssl": 3097.0,
+   "ratio": 0.97,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-sha2-192s-avx2",
+   "op": "keygen",
+   "nextssl": 65.8,
+   "openssl": 27.2,
+   "ratio": 2.42,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-sha2-192s-avx2",
+   "op": "sign",
+   "nextssl": 6.9,
+   "openssl": 2.6,
+   "ratio": 2.65,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-sha2-192s-avx2",
+   "op": "verify",
+   "nextssl": 5222.1,
+   "openssl": 3097.0,
+   "ratio": 1.69,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
   },
   {
    "id": "slh-dsa-sha2-256f",
    "op": "keygen",
-   "nextssl": 692.9,
-   "openssl": 691.8,
-   "ratio": 1.0,
-   "openssl_streaming": false,
-   "unit": "ops/s"
-  },
-  {
-   "id": "slh-dsa-sha2-256f",
-   "op": "sign",
-   "nextssl": 29.4,
-   "openssl": 31.0,
+   "nextssl": 667.7,
+   "openssl": 699.8,
    "ratio": 0.95,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-sha2-256f",
+   "op": "sign",
+   "nextssl": 28.6,
+   "openssl": 30.1,
+   "ratio": 0.95,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
   },
   {
    "id": "slh-dsa-sha2-256f",
    "op": "verify",
-   "nextssl": 1089.4,
-   "openssl": 1156.9,
-   "ratio": 0.94,
+   "nextssl": 1059.7,
+   "openssl": 1142.0,
+   "ratio": 0.93,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-sha2-256f-avx2",
+   "op": "keygen",
+   "nextssl": 1609.0,
+   "openssl": 699.8,
+   "ratio": 2.3,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-sha2-256f-avx2",
+   "op": "sign",
+   "nextssl": 75.5,
+   "openssl": 32.0,
+   "ratio": 2.36,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-sha2-256f-avx2",
+   "op": "verify",
+   "nextssl": 2044.3,
+   "openssl": 1185.6,
+   "ratio": 1.72,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
   },
   {
    "id": "slh-dsa-sha2-256s",
    "op": "keygen",
-   "nextssl": 40.6,
-   "openssl": 43.0,
-   "ratio": 0.94,
+   "nextssl": 42.2,
+   "openssl": 41.4,
+   "ratio": 1.02,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
   },
   {
    "id": "slh-dsa-sha2-256s",
    "op": "sign",
-   "nextssl": 2.7,
-   "openssl": 3.0,
+   "nextssl": 2.6,
+   "openssl": 2.9,
    "ratio": 0.9,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
   },
   {
    "id": "slh-dsa-sha2-256s",
    "op": "verify",
-   "nextssl": 2011.9,
-   "openssl": 2213.4,
-   "ratio": 0.91,
+   "nextssl": 1953.1,
+   "openssl": 2167.0,
+   "ratio": 0.9,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-sha2-256s-avx2",
+   "op": "keygen",
+   "nextssl": 104.9,
+   "openssl": 41.4,
+   "ratio": 2.53,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-sha2-256s-avx2",
+   "op": "sign",
+   "nextssl": 7.8,
+   "openssl": 2.9,
+   "ratio": 2.69,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-sha2-256s-avx2",
+   "op": "verify",
+   "nextssl": 3812.2,
+   "openssl": 2268.6,
+   "ratio": 1.68,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
   },
   {
    "id": "slh-dsa-shake-192f",
    "op": "keygen",
-   "nextssl": 322.6,
-   "openssl": 648.9,
+   "nextssl": 319.4,
+   "openssl": 638.0,
    "ratio": 0.5,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
   },
   {
    "id": "slh-dsa-shake-192f",
    "op": "sign",
-   "nextssl": 10.9,
-   "openssl": 25.6,
-   "ratio": 0.43,
+   "nextssl": 12.2,
+   "openssl": 24.6,
+   "ratio": 0.5,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
   },
   {
    "id": "slh-dsa-shake-192f",
    "op": "verify",
-   "nextssl": 232.0,
-   "openssl": 450.9,
-   "ratio": 0.51,
+   "nextssl": 228.1,
+   "openssl": 323.0,
+   "ratio": 0.71,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-shake-192f-avx2",
+   "op": "keygen",
+   "nextssl": 1687.5,
+   "openssl": 633.7,
+   "ratio": 2.66,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-shake-192f-avx2",
+   "op": "sign",
+   "nextssl": 65.4,
+   "openssl": 23.6,
+   "ratio": 2.77,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-shake-192f-avx2",
+   "op": "verify",
+   "nextssl": 1114.0,
+   "openssl": 431.3,
+   "ratio": 2.58,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
   },
   {
    "id": "slh-dsa-shake-192s",
    "op": "keygen",
    "nextssl": 5.0,
-   "openssl": 10.1,
-   "ratio": 0.5,
+   "openssl": 8.0,
+   "ratio": 0.62,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
   },
   {
    "id": "slh-dsa-shake-192s",
    "op": "sign",
-   "nextssl": 0.6,
-   "openssl": 1.1,
-   "ratio": 0.55,
+   "nextssl": 0.5,
+   "openssl": 1.0,
+   "ratio": 0.5,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
   },
   {
    "id": "slh-dsa-shake-192s",
    "op": "verify",
-   "nextssl": 675.3,
-   "openssl": 1379.0,
-   "ratio": 0.49,
+   "nextssl": 685.3,
+   "openssl": 1351.0,
+   "ratio": 0.51,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-shake-192s-avx2",
+   "op": "keygen",
+   "nextssl": 26.5,
+   "openssl": 10.3,
+   "ratio": 2.57,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-shake-192s-avx2",
+   "op": "sign",
+   "nextssl": 3.0,
+   "openssl": 1.0,
+   "ratio": 3.0,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-shake-192s-avx2",
+   "op": "verify",
+   "nextssl": 2956.1,
+   "openssl": 1351.0,
+   "ratio": 2.19,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
   },
   {
    "id": "slh-dsa-shake-256f",
    "op": "keygen",
-   "nextssl": 121.4,
-   "openssl": 226.0,
-   "ratio": 0.54,
+   "nextssl": 120.9,
+   "openssl": 246.0,
+   "ratio": 0.49,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
   },
   {
    "id": "slh-dsa-shake-256f",
    "op": "sign",
-   "nextssl": 6.1,
+   "nextssl": 5.9,
    "openssl": 12.1,
-   "ratio": 0.5,
+   "ratio": 0.49,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
   },
   {
    "id": "slh-dsa-shake-256f",
    "op": "verify",
-   "nextssl": 216.5,
-   "openssl": 477.5,
-   "ratio": 0.45,
+   "nextssl": 222.1,
+   "openssl": 454.0,
+   "ratio": 0.49,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-shake-256f-avx2",
+   "op": "keygen",
+   "nextssl": 696.3,
+   "openssl": 242.4,
+   "ratio": 2.87,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-shake-256f-avx2",
+   "op": "sign",
+   "nextssl": 34.0,
+   "openssl": 12.0,
+   "ratio": 2.83,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-shake-256f-avx2",
+   "op": "verify",
+   "nextssl": 1076.3,
+   "openssl": 454.0,
+   "ratio": 2.37,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
   },
   {
    "id": "slh-dsa-shake-256s",
    "op": "keygen",
    "nextssl": 7.6,
-   "openssl": 15.5,
-   "ratio": 0.49,
+   "openssl": 15.3,
+   "ratio": 0.5,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
   },
   {
    "id": "slh-dsa-shake-256s",
@@ -3294,106 +4639,378 @@
    "openssl": 1.3,
    "ratio": 0.46,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
   },
   {
    "id": "slh-dsa-shake-256s",
    "op": "verify",
-   "nextssl": 471.4,
-   "openssl": 1032.9,
-   "ratio": 0.46,
+   "nextssl": 460.6,
+   "openssl": 947.6,
+   "ratio": 0.49,
    "openssl_streaming": false,
-   "unit": "ops/s"
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "slh-dsa-shake-256s-avx2",
+   "op": "keygen",
+   "nextssl": 37.6,
+   "openssl": 15.0,
+   "ratio": 2.51,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-shake-256s-avx2",
+   "op": "sign",
+   "nextssl": 3.6,
+   "openssl": 1.3,
+   "ratio": 2.77,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "slh-dsa-shake-256s-avx2",
+   "op": "verify",
+   "nextssl": 2100.3,
+   "openssl": 921.4,
+   "ratio": 2.28,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "streebog512",
+   "op": "bulk",
+   "nextssl": 178.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "streebog512",
+   "op": "bulk1024",
+   "nextssl": 148.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "streebog512",
+   "op": "bulk16",
+   "nextssl": 14.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "streebog512",
+   "op": "bulk256",
+   "nextssl": 101.3,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "streebog512",
+   "op": "bulk4194304",
+   "nextssl": 179.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "tuplehash256",
+   "op": "bulk",
+   "nextssl": 555.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "tuplehash256",
+   "op": "bulk1024",
+   "nextssl": 464.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "tuplehash256",
+   "op": "bulk16",
+   "nextssl": 30.6,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "tuplehash256",
+   "op": "bulk256",
+   "nextssl": 333.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "tuplehash256",
+   "op": "bulk4194304",
+   "nextssl": 572.8,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "x25519",
+   "op": "derive",
+   "nextssl": 27746.7,
+   "openssl": 49438.5,
+   "ratio": 0.56,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 1
+  },
+  {
+   "id": "x25519-s2n",
+   "op": "derive",
+   "nextssl": 60670.4,
+   "openssl": 49438.5,
+   "ratio": 1.23,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "x448",
+   "op": "derive",
+   "nextssl": 3081.4,
+   "openssl": 9334.2,
+   "ratio": 0.33,
+   "openssl_streaming": false,
+   "unit": "ops/s",
+   "runs": 3
+  },
+  {
+   "id": "xaes-256-gcm",
+   "op": "bulk",
+   "nextssl": 3696.3,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "xaes-256-gcm",
+   "op": "bulk1024",
+   "nextssl": 1609.5,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "xaes-256-gcm",
+   "op": "bulk16",
+   "nextssl": 41.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "xaes-256-gcm",
+   "op": "bulk256",
+   "nextssl": 574.0,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "xaes-256-gcm",
+   "op": "bulk4194304",
+   "nextssl": 2644.5,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "xchacha20",
    "op": "bulk",
-   "nextssl": 3381.3,
+   "nextssl": 2830.4,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "xchacha20",
    "op": "bulk1024",
-   "nextssl": 2694.7,
+   "nextssl": 2198.3,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "xchacha20",
    "op": "bulk16",
-   "nextssl": 111.0,
+   "nextssl": 108.6,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "xchacha20",
    "op": "bulk256",
-   "nextssl": 1667.7,
+   "nextssl": 1638.3,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "xchacha20",
    "op": "bulk4194304",
-   "nextssl": 3476.7,
+   "nextssl": 2841.2,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "xchacha20-poly1305",
    "op": "bulk",
-   "nextssl": 1958.7,
+   "nextssl": 1615.3,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "xchacha20-poly1305",
    "op": "bulk1024",
-   "nextssl": 675.0,
+   "nextssl": 657.8,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "xchacha20-poly1305",
    "op": "bulk16",
-   "nextssl": 18.0,
+   "nextssl": 17.6,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "xchacha20-poly1305",
    "op": "bulk256",
-   "nextssl": 213.6,
+   "nextssl": 208.4,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
   },
   {
    "id": "xchacha20-poly1305",
    "op": "bulk4194304",
-   "nextssl": 1756.8,
+   "nextssl": 1480.1,
    "openssl": null,
    "ratio": null,
    "openssl_streaming": false,
-   "unit": "MB/s"
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "xsalsa20",
+   "op": "bulk",
+   "nextssl": 1006.2,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "xsalsa20",
+   "op": "bulk1024",
+   "nextssl": 937.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "xsalsa20",
+   "op": "bulk16",
+   "nextssl": 112.7,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "xsalsa20",
+   "op": "bulk256",
+   "nextssl": 776.5,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
+  },
+  {
+   "id": "xsalsa20",
+   "op": "bulk4194304",
+   "nextssl": 1008.1,
+   "openssl": null,
+   "ratio": null,
+   "openssl_streaming": false,
+   "unit": "MB/s",
+   "runs": 1
   }
  ]
 }

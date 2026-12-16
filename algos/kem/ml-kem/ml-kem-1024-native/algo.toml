@@ -1,0 +1,27 @@
+id        = "ml-kem-1024-native"
+kind      = "kem"
+category  = "kem"
+family    = "ml-kem"
+aliases   = []
+tier      = "safe"
+status    = "active"
+standards = ["FIPS 203"]
+oid       = ""  # same algorithm as ml-kem-1024; OID lookups resolve to it
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/pq-code-package/mlkem-native", commit = "4d69d6b0358e678e3a694ea1bb8404a41770f68e", license = "Apache-2.0 OR ISC OR MIT", files = ["LICENSE", "mlkem/README.md", "mlkem/mlkem_native.c", "mlkem/mlkem_native.h", "mlkem/mlkem_native_asm.S", "mlkem/mlkem_native_config.h", "mlkem/src/capability.h", "mlkem/src/cbmc.h", "mlkem/src/common.h", "mlkem/src/compress.c", "mlkem/src/compress.h", "mlkem/src/context.h", "mlkem/src/debug.c", "mlkem/src/debug.h", "mlkem/src/fips202/fips202.c", "mlkem/src/fips202/fips202.h", "mlkem/src/fips202/fips202x4.c", "mlkem/src/fips202/fips202x4.h", "mlkem/src/fips202/keccakf1600.c", "mlkem/src/fips202/keccakf1600.h", "mlkem/src/fips202/native/api.h", "mlkem/src/fips202/native/auto.h", "mlkem/src/fips202/native/x86_64/auto.h", "mlkem/src/fips202/native/x86_64/keccak_f1600_x1_avx512.h", "mlkem/src/fips202/native/x86_64/keccak_f1600_x4_avx2.h", "mlkem/src/fips202/native/x86_64/keccak_f1600_x4_avx512.h", "mlkem/src/fips202/native/x86_64/src/fips202_native_x86_64.h", "mlkem/src/fips202/native/x86_64/src/keccak_f1600_x1_avx512_asm.S", "mlkem/src/fips202/native/x86_64/src/keccak_f1600_x4_avx2_asm.S", "mlkem/src/fips202/native/x86_64/src/keccak_f1600_x4_avx512_asm.S", "mlkem/src/fips202/native/x86_64/src/keccakf1600_constants.c", "mlkem/src/indcpa.c", "mlkem/src/indcpa.h", "mlkem/src/kem.c", "mlkem/src/kem.h", "mlkem/src/native/api.h", "mlkem/src/native/meta.h", "mlkem/src/native/x86_64/README.md", "mlkem/src/native/x86_64/meta.h", "mlkem/src/native/x86_64/src/arith_native_x86_64.h", "mlkem/src/native/x86_64/src/compress_consts.c", "mlkem/src/native/x86_64/src/compress_consts.h", "mlkem/src/native/x86_64/src/consts.c", "mlkem/src/native/x86_64/src/consts.h", "mlkem/src/native/x86_64/src/mlkem_intt_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_ntt_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_nttfrombytes_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_ntttobytes_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_nttunpack_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_poly_compress_d10_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_poly_compress_d11_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_poly_compress_d4_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_poly_compress_d5_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_poly_decompress_d10_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_poly_decompress_d11_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_poly_decompress_d4_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_poly_decompress_d5_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_poly_mulcache_compute_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_reduce_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_rej_uniform_avx2_asm.S", "mlkem/src/native/x86_64/src/mlkem_tomont_avx2_asm.S", "mlkem/src/native/x86_64/src/rej_uniform_table.c", "mlkem/src/params.h", "mlkem/src/poly.c", "mlkem/src/poly.h", "mlkem/src/poly_k.c", "mlkem/src/poly_k.h", "mlkem/src/randombytes.h", "mlkem/src/sampling.c", "mlkem/src/sampling.h", "mlkem/src/symmetric.h", "mlkem/src/sys.h", "mlkem/src/verify.c", "mlkem/src/verify.h", "mlkem/src/zetas.inc"] }
+# Fast variant of ml-kem-1024: mlkem-native v2.1.0 with its x86_64 AVX2 backends (assembly arithmetic, four-way Keccak),
+# used on CPUs with AVX2 and BMI2; other x86_64 CPUs use ml-kem-1024, other targets ml-kem-1024-libcrux. Same key and ciphertext encodings; a
+# differential test checks it equals ml-kem-1024 on 200 random seeds.
+
+[kat]
+files = ["kat/acvp-keygen.json", "kat/acvp-encapdecap.json"]
+
+# sk is the FIPS 203 expanded decapsulation key (dk, 3168 bytes) so NIST decapsulation vectors replay.
+[sizes]
+pk    = 1568
+sk    = 3168
+ct    = 1568
+ss    = 32
+seed  = 64
+coins = 32

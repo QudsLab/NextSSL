@@ -1,5 +1,5 @@
 //! Hybrid KEM X25519MLKEM768 (draft-ietf-tls-ecdhe-mlkem, TLS group 0x11EC): ML-KEM-768 || X25519, secure while
-//! either half holds. Glue only: the halves are the existing `ml-kem-768-libcrux` (ML-KEM-768, FIPS 203) and `x25519` (X25519)
+//! either half holds. Glue only: the halves are the existing `ml-kem-768-native` (ML-KEM-768, FIPS 203) and `x25519-s2n` (X25519)
 //! adapters; this crate only splits and concatenates their bytes, as the draft defines and as OpenSSL 3.5
 //! (providers/implementations/kem/mlx_kem.c) and rustls 0.23 (src/crypto/aws_lc_rs/pq/hybrid.rs) do.
 //!
@@ -7,7 +7,7 @@
 //! pk = ML-KEM-768 ek (1184) || X25519 pk (32); sk = ML-KEM-768 dk (2400) || X25519 scalar (32); ct = ML-KEM-768 ct (1088) || ephemeral X25519 pk (32);
 //! ss = ML-KEM-768 ss (32) || X25519 secret (32). seed = d||z (64) || X25519 seed (32) (each half's own keygen seed); coins = m (32) ||
 //! ephemeral seed (32) (the ML-KEM-768 coins and the seed of the ephemeral X25519 key pair). An invalid X25519 point or an
-//! all-zero X25519 secret is an explicit error (the x25519 adapter's checks); the ML-KEM-768 half keeps its implicit
+//! all-zero X25519 secret is an explicit error (the x25519-s2n adapter's checks); the ML-KEM-768 half keeps its implicit
 //! rejection.
 
 use nextssl_core::{
@@ -145,8 +145,8 @@ impl Kem for Hybrid {
 /// Registry constructor. x25519-mlkem768 takes no parameters.
 pub fn new(_params: &Params) -> Result<Box<dyn Kem>> {
     Ok(Box::new(Hybrid {
-        pq: nextssl_algo_ml_kem_768_libcrux::new(&Params::new())?,
-        ec: nextssl_algo_x25519::new(&Params::new())?,
+        pq: nextssl_algo_ml_kem_768_native::new(&Params::new())?,
+        ec: nextssl_algo_x25519_s2n::new(&Params::new())?,
     }))
 }
 
@@ -179,8 +179,8 @@ mod tests {
     fn halves_are_the_components() {
         let k = new(&Params::new()).unwrap();
         let (pq, ec) = (
-            nextssl_algo_ml_kem_768_libcrux::new(&Params::new()).unwrap(),
-            nextssl_algo_x25519::new(&Params::new()).unwrap(),
+            nextssl_algo_ml_kem_768_native::new(&Params::new()).unwrap(),
+            nextssl_algo_x25519_s2n::new(&Params::new()).unwrap(),
         );
         let seed: Vec<u8> = (0..SEED as u32).map(|i| (i * 7 + 3) as u8).collect();
         let coins: Vec<u8> = (0..COINS as u32).map(|i| (i * 13 + 5) as u8).collect();

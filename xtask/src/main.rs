@@ -687,7 +687,10 @@ fn rust_str_list(v: &[String]) -> String {
 
 /// Suffixes of fast-variant crates (`<id><suffix>`: the same algorithm, encodings and KATs as `<id>`, a
 /// differential test against it). Same list as tools/profile_check.py and tools/bench/gen.py.
-const FAST_SUFFIXES: &[&str] = &["-libcrux", "-aegisc", "-ring", "-ossl", "-asm", "-sodium"];
+const FAST_SUFFIXES: &[&str] = &[
+    "-libcrux", "-aegisc", "-ring", "-ossl", "-asm", "-sodium", "-s2n", "-native", "-linux",
+    "-avx2",
+];
 
 /// Core id -> faster crate of the same algorithm, for the safe API. Every `<id><suffix>` crate counts when
 /// `<id>` is in `algos`, the two are of the same kind and the faster crate's evidence in docs/evidence.json

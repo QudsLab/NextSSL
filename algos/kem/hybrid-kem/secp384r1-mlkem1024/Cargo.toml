@@ -13,8 +13,8 @@ path = "glue.rs"
 nextssl-core.workspace = true
 # the pin named in algo.toml (the ML-KEM half is used through the adapter below)
 libcrux-ml-kem = { version = "=0.0.13", default-features = false, features = ["mlkem1024"] }
-# the halves: the existing adapters (the pin named in algo.toml is libcrux-ml-kem, through nextssl-algo-ml-kem-1024-libcrux)
-nextssl-algo-ml-kem-1024-libcrux = { path = "../../ml-kem/ml-kem-1024-libcrux" }
+# the halves: the existing adapters (ml-kem-1024-native: mlkem-native on x86_64, the libcrux-ml-kem pinned in algo.toml elsewhere)
+nextssl-algo-ml-kem-1024-native = { path = "../../ml-kem/ml-kem-1024-native" }
 nextssl-algo-ecdh-p384 = { path = "../../../kex/ecdh/ecdh-p384" }
 
 [dev-dependencies]

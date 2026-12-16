@@ -1,12 +1,17 @@
 {
  "platform": "windows-x64",
- "note": "tools/product_build.py (release, LTO), shared library alone",
+ "note": "shared library alone (tools/product_build.py: release, LTO) and the released packages that carry it",
+ "version": "0.0.2",
  "commonssl": {
-  "library": 6299136,
-  "static": 14729396
+  "library": 7741952,
+  "packages": {
+   "pypi": 3271568
+  }
  },
  "tinyssl": {
-  "library": 3983360,
-  "static": 11014756
+  "library": 4204032,
+  "packages": {
+   "pypi": 1805429
+  }
  }
 }

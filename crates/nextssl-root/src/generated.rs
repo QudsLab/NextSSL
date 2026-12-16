@@ -3747,8 +3747,33 @@ pub mod aes_256_ctr {
     }
 }
 
+/// `aes-256-ctr-linux` (streamcipher, tier standard).
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+pub mod aes_256_ctr_linux {
+    /// Registry id.
+    pub const ID: &str = "aes-256-ctr-linux";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn apply_keystream(
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        data: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::stream_apply(ID, key, nonce, data)
+    }
+    pub fn apply_keystream_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        data: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::stream_apply_with(ID, params, key, nonce, data)
+    }
+}
+
 /// `aes-256-ctr-ossl` (streamcipher, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(feature = "full")]
 pub mod aes_256_ctr_ossl {
     /// Registry id.
     pub const ID: &str = "aes-256-ctr-ossl";
@@ -3968,8 +3993,66 @@ pub mod aes_256_gcm {
     }
 }
 
-/// `aes-256-gcm-ossl` (aead, tier standard).
+/// `aes-256-gcm-linux` (aead, tier standard).
 #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+pub mod aes_256_gcm_linux {
+    /// Registry id.
+    pub const ID: &str = "aes-256-gcm-linux";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn seal(
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        aad: &[u8],
+        pt: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::aead_seal(ID, key, nonce, aad, pt)
+    }
+    pub fn seal_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        aad: &[u8],
+        pt: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::aead_seal_with(ID, params, key, nonce, aad, pt)
+    }
+    pub fn open(
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        aad: &[u8],
+        ct: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::aead_open(ID, key, nonce, aad, ct)
+    }
+    pub fn open_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        nonce: &[u8],
+        aad: &[u8],
+        ct: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::aead_open_with(ID, params, key, nonce, aad, ct)
+    }
+    pub fn encrypt(
+        key: &::nextssl_core::SymmetricKey,
+        plaintext: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::encrypt_with_key(ID, key, plaintext, aad)
+    }
+    pub fn decrypt(
+        key: &::nextssl_core::SymmetricKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::decrypt_as(ID, key, envelope, aad)
+    }
+}
+
+/// `aes-256-gcm-ossl` (aead, tier standard).
+#[cfg(feature = "full")]
 pub mod aes_256_gcm_ossl {
     /// Registry id.
     pub const ID: &str = "aes-256-gcm-ossl";
@@ -38029,7 +38112,7 @@ pub mod hmac_sha256 {
 }
 
 /// `hmac-sha256-ossl` (mac, tier safe).
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod hmac_sha256_ossl {
     /// Registry id.
     pub const ID: &str = "hmac-sha256-ossl";
@@ -63132,10 +63215,52 @@ pub mod ml_kem_1024 {
 }
 
 /// `ml-kem-1024-libcrux` (kem, tier safe).
-#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+#[cfg(feature = "full")]
 pub mod ml_kem_1024_libcrux {
     /// Registry id.
     pub const ID: &str = "ml-kem-1024-libcrux";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kem_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kem_keygen_with(ID, params)
+    }
+    pub fn encapsulate(
+        pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<(::nextssl_core::Ciphertext, ::nextssl_core::SharedSecret)> {
+        crate::kem_encapsulate(ID, pk)
+    }
+    pub fn encapsulate_with(
+        params: &::nextssl_core::Params,
+        pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<(::nextssl_core::Ciphertext, ::nextssl_core::SharedSecret)> {
+        crate::kem_encapsulate_with(ID, params, pk)
+    }
+    pub fn decapsulate(
+        sk: &::nextssl_core::PrivateKey,
+        ct: &::nextssl_core::Ciphertext,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kem_decapsulate(ID, sk, ct)
+    }
+    pub fn decapsulate_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        ct: &::nextssl_core::Ciphertext,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kem_decapsulate_with(ID, params, sk, ct)
+    }
+}
+
+/// `ml-kem-1024-native` (kem, tier safe).
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+pub mod ml_kem_1024_native {
+    /// Registry id.
+    pub const ID: &str = "ml-kem-1024-native";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -63300,10 +63425,52 @@ pub mod ml_kem_768 {
 }
 
 /// `ml-kem-768-libcrux` (kem, tier safe).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+#[cfg(feature = "full")]
 pub mod ml_kem_768_libcrux {
     /// Registry id.
     pub const ID: &str = "ml-kem-768-libcrux";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kem_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kem_keygen_with(ID, params)
+    }
+    pub fn encapsulate(
+        pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<(::nextssl_core::Ciphertext, ::nextssl_core::SharedSecret)> {
+        crate::kem_encapsulate(ID, pk)
+    }
+    pub fn encapsulate_with(
+        params: &::nextssl_core::Params,
+        pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<(::nextssl_core::Ciphertext, ::nextssl_core::SharedSecret)> {
+        crate::kem_encapsulate_with(ID, params, pk)
+    }
+    pub fn decapsulate(
+        sk: &::nextssl_core::PrivateKey,
+        ct: &::nextssl_core::Ciphertext,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kem_decapsulate(ID, sk, ct)
+    }
+    pub fn decapsulate_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        ct: &::nextssl_core::Ciphertext,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kem_decapsulate_with(ID, params, sk, ct)
+    }
+}
+
+/// `ml-kem-768-native` (kem, tier safe).
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+pub mod ml_kem_768_native {
+    /// Registry id.
+    pub const ID: &str = "ml-kem-768-native";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -98154,11 +98321,75 @@ pub mod slh_dsa_sha2_192f {
     }
 }
 
+/// `slh-dsa-sha2-192f-avx2` (sign, tier safe).
+#[cfg(any(feature = "full", feature = "commonssl"))]
+pub mod slh_dsa_sha2_192f_avx2 {
+    /// Registry id.
+    pub const ID: &str = "slh-dsa-sha2-192f-avx2";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
 /// `slh-dsa-sha2-192s` (sign, tier safe).
 #[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod slh_dsa_sha2_192s {
     /// Registry id.
     pub const ID: &str = "slh-dsa-sha2-192s";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
+/// `slh-dsa-sha2-192s-avx2` (sign, tier safe).
+#[cfg(any(feature = "full", feature = "commonssl"))]
+pub mod slh_dsa_sha2_192s_avx2 {
+    /// Registry id.
+    pub const ID: &str = "slh-dsa-sha2-192s-avx2";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -98218,11 +98449,75 @@ pub mod slh_dsa_sha2_256f {
     }
 }
 
+/// `slh-dsa-sha2-256f-avx2` (sign, tier safe).
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+pub mod slh_dsa_sha2_256f_avx2 {
+    /// Registry id.
+    pub const ID: &str = "slh-dsa-sha2-256f-avx2";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
 /// `slh-dsa-sha2-256s` (sign, tier safe).
 #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod slh_dsa_sha2_256s {
     /// Registry id.
     pub const ID: &str = "slh-dsa-sha2-256s";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
+/// `slh-dsa-sha2-256s-avx2` (sign, tier safe).
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+pub mod slh_dsa_sha2_256s_avx2 {
+    /// Registry id.
+    pub const ID: &str = "slh-dsa-sha2-256s-avx2";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -98346,11 +98641,75 @@ pub mod slh_dsa_shake_192f {
     }
 }
 
+/// `slh-dsa-shake-192f-avx2` (sign, tier safe).
+#[cfg(any(feature = "full", feature = "commonssl"))]
+pub mod slh_dsa_shake_192f_avx2 {
+    /// Registry id.
+    pub const ID: &str = "slh-dsa-shake-192f-avx2";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
 /// `slh-dsa-shake-192s` (sign, tier safe).
 #[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod slh_dsa_shake_192s {
     /// Registry id.
     pub const ID: &str = "slh-dsa-shake-192s";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
+/// `slh-dsa-shake-192s-avx2` (sign, tier safe).
+#[cfg(any(feature = "full", feature = "commonssl"))]
+pub mod slh_dsa_shake_192s_avx2 {
+    /// Registry id.
+    pub const ID: &str = "slh-dsa-shake-192s-avx2";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -98410,11 +98769,75 @@ pub mod slh_dsa_shake_256f {
     }
 }
 
+/// `slh-dsa-shake-256f-avx2` (sign, tier safe).
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+pub mod slh_dsa_shake_256f_avx2 {
+    /// Registry id.
+    pub const ID: &str = "slh-dsa-shake-256f-avx2";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
 /// `slh-dsa-shake-256s` (sign, tier safe).
 #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod slh_dsa_shake_256s {
     /// Registry id.
     pub const ID: &str = "slh-dsa-shake-256s";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
+/// `slh-dsa-shake-256s-avx2` (sign, tier safe).
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+pub mod slh_dsa_shake_256s_avx2 {
+    /// Registry id.
+    pub const ID: &str = "slh-dsa-shake-256s-avx2";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -114412,6 +114835,37 @@ pub mod x25519_mlkem768 {
     }
 }
 
+/// `x25519-s2n` (kex, tier standard).
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+pub mod x25519_s2n {
+    /// Registry id.
+    pub const ID: &str = "x25519-s2n";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
 /// `x448` (kex, tier standard).
 #[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod x448 {
@@ -116961,7 +117415,9 @@ mod generated_module_list {
             ("aes-256-cfb8", crate::aes_256_cfb8::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-256-ctr", crate::aes_256_ctr::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+            ("aes-256-ctr-linux", crate::aes_256_ctr_linux::INFO.id),
+            #[cfg(feature = "full")]
             ("aes-256-ctr-ossl", crate::aes_256_ctr_ossl::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-256-eax", crate::aes_256_eax::INFO.id),
@@ -116972,6 +117428,8 @@ mod generated_module_list {
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("aes-256-gcm", crate::aes_256_gcm::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+            ("aes-256-gcm-linux", crate::aes_256_gcm_linux::INFO.id),
+            #[cfg(feature = "full")]
             ("aes-256-gcm-ossl", crate::aes_256_gcm_ossl::INFO.id),
             #[cfg(feature = "full")]
             ("aes-256-gcm-ring", crate::aes_256_gcm_ring::INFO.id),
@@ -119404,7 +119862,7 @@ mod generated_module_list {
             ("hmac-sha1", crate::hmac_sha1::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("hmac-sha256", crate::hmac_sha256::INFO.id),
-            #[cfg(feature = "full")]
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("hmac-sha256-ossl", crate::hmac_sha256_ossl::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("hmac-sha3-256", crate::hmac_sha3_256::INFO.id),
@@ -121352,16 +121810,20 @@ mod generated_module_list {
             ("ml-dsa-87-libcrux", crate::ml_dsa_87_libcrux::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ml-kem-1024", crate::ml_kem_1024::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+            #[cfg(feature = "full")]
             ("ml-kem-1024-libcrux", crate::ml_kem_1024_libcrux::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+            ("ml-kem-1024-native", crate::ml_kem_1024_native::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ml-kem-512", crate::ml_kem_512::INFO.id),
             #[cfg(feature = "full")]
             ("ml-kem-512-libcrux", crate::ml_kem_512_libcrux::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ml-kem-768", crate::ml_kem_768::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(feature = "full")]
             ("ml-kem-768-libcrux", crate::ml_kem_768_libcrux::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+            ("ml-kem-768-native", crate::ml_kem_768_native::INFO.id),
             #[cfg(feature = "full")]
             ("mmb", crate::mmb::INFO.id),
             #[cfg(feature = "full")]
@@ -123682,11 +124144,31 @@ mod generated_module_list {
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("slh-dsa-sha2-192f", crate::slh_dsa_sha2_192f::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
+            (
+                "slh-dsa-sha2-192f-avx2",
+                crate::slh_dsa_sha2_192f_avx2::INFO.id,
+            ),
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("slh-dsa-sha2-192s", crate::slh_dsa_sha2_192s::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl"))]
+            (
+                "slh-dsa-sha2-192s-avx2",
+                crate::slh_dsa_sha2_192s_avx2::INFO.id,
+            ),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("slh-dsa-sha2-256f", crate::slh_dsa_sha2_256f::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+            (
+                "slh-dsa-sha2-256f-avx2",
+                crate::slh_dsa_sha2_256f_avx2::INFO.id,
+            ),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("slh-dsa-sha2-256s", crate::slh_dsa_sha2_256s::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+            (
+                "slh-dsa-sha2-256s-avx2",
+                crate::slh_dsa_sha2_256s_avx2::INFO.id,
+            ),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("slh-dsa-shake-128f", crate::slh_dsa_shake_128f::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
@@ -123694,11 +124176,31 @@ mod generated_module_list {
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("slh-dsa-shake-192f", crate::slh_dsa_shake_192f::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
+            (
+                "slh-dsa-shake-192f-avx2",
+                crate::slh_dsa_shake_192f_avx2::INFO.id,
+            ),
+            #[cfg(any(feature = "full", feature = "commonssl"))]
             ("slh-dsa-shake-192s", crate::slh_dsa_shake_192s::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl"))]
+            (
+                "slh-dsa-shake-192s-avx2",
+                crate::slh_dsa_shake_192s_avx2::INFO.id,
+            ),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("slh-dsa-shake-256f", crate::slh_dsa_shake_256f::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+            (
+                "slh-dsa-shake-256f-avx2",
+                crate::slh_dsa_shake_256f_avx2::INFO.id,
+            ),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("slh-dsa-shake-256s", crate::slh_dsa_shake_256s::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+            (
+                "slh-dsa-shake-256s-avx2",
+                crate::slh_dsa_shake_256s_avx2::INFO.id,
+            ),
             #[cfg(feature = "full")]
             ("sm2-kdf", crate::sm2_kdf::INFO.id),
             #[cfg(feature = "full")]
@@ -125030,6 +125532,8 @@ mod generated_module_list {
             ("x25519", crate::x25519::INFO.id),
             #[cfg(feature = "full")]
             ("x25519-mlkem768", crate::x25519_mlkem768::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+            ("x25519-s2n", crate::x25519_s2n::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("x448", crate::x448::INFO.id),
             #[cfg(feature = "full")]

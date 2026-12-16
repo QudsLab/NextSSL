@@ -55,8 +55,8 @@ kem_ctor!(
     "secp384r1-mlkem1024"
 );
 #[cfg(feature = "commonssl")]
-kem_ctor!(mlkem768, nextssl_algo_ml_kem_768_libcrux, "ml-kem-768");
-kem_ctor!(mlkem1024, nextssl_algo_ml_kem_1024_libcrux, "ml-kem-1024");
+kem_ctor!(mlkem768, nextssl_algo_ml_kem_768_native, "ml-kem-768");
+kem_ctor!(mlkem1024, nextssl_algo_ml_kem_1024_native, "ml-kem-1024");
 
 fn invalid_share() -> Error {
     Error::PeerMisbehaved(PeerMisbehaved::InvalidKeyShare)

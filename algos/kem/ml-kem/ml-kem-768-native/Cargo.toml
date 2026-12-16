@@ -1,0 +1,39 @@
+[package]
+name = "nextssl-algo-ml-kem-768-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+zeroize.workspace = true
+
+# The same algorithm where this crate has no code: x86_64 CPUs without AVX2/BMI2 (the plain crate, which every build with
+# this algorithm has anyway), and other targets (libcrux: NEON on aarch64, portable elsewhere).
+[target.'cfg(target_arch = "x86_64")'.dependencies]
+nextssl-algo-ml-kem-768 = { path = "../ml-kem-768" }
+
+[target.'cfg(not(target_arch = "x86_64"))'.dependencies]
+nextssl-algo-ml-kem-768-libcrux = { path = "../ml-kem-768-libcrux" }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+nextssl-algo-ml-kem-768 = { path = "../ml-kem-768" }
+
+[build-dependencies]
+nextssl-cbuild.workspace = true
+cc = { version = "1", features = ["parallel"] }
+object = { version = "0.37", default-features = false, features = ["read_core", "std", "coff", "elf", "macho", "wasm"] }
+
+# Per-algo C wrapper: the only place besides nextssl-ffi allowed to use unsafe.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

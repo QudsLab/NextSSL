@@ -1,0 +1,24 @@
+id        = "aes-256-ctr-linux"
+kind      = "streamcipher"
+category  = "stream"
+family    = "aes-ctr"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38A"]
+oid       = ""  # same algorithm as aes-256-ctr; OID lookups resolve to it
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/torvalds/linux", commit = "0c96cc29d5403fd53da416cbb3689282fecf5b24", license = "Apache-2.0 OR BSD-2-Clause", files = ["LICENSE", "LICENSES/dual/Apache-2.0", "LICENSES/preferred/BSD-2-Clause", "lib/crypto/x86/aes-ctr-avx-x86_64.S"] }
+# Fast variant of aes-256-ctr: the Linux kernel's AES-CTR assembly by Eric Biggers (VAES with AVX-512 or AVX2, or AES-NI with
+# AVX; the best one the CPU has), with OpenSSL's AES-NI key schedule (aes-256-ctr-ossl crate). The file is dual-licensed
+# Apache-2.0 OR BSD-2-Clause, not GPL
+# (upstream/LICENSE is the Apache-2.0 text, copied from LICENSES/dual/Apache-2.0). Other CPUs and targets use the
+# aes-256-ctr-ossl crate. Same encodings and KAT files; a differential test compares with aes-256-ctr.
+
+[kat]
+files = ["kat/sp800-38a.json", "kat/xcheck-wrap.json"]
+
+[sizes]
+key   = 32
+nonce = 16

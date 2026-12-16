@@ -3432,3 +3432,16 @@
 00111d 966a6ce1b5bf9437 aes-256-cfb-ossl
 00111e b0d139e3712c7abc aes-256-ofb-ossl
 00111f 8ba674c7b2db75af hmac-sha256-ossl
+001120 ee3dd04615862221 aes-256-gcm-linux
+001121 240fad76b6494ab5 ml-kem-1024-native
+001122 74a6310243a7abd1 ml-kem-768-native
+001123 efa7840961dd1d46 x25519-s2n
+001124 1260ef1da4c48012 slh-dsa-sha2-192f-avx2
+001125 579265f550386386 slh-dsa-sha2-192s-avx2
+001126 5b6ea1b30223ce96 slh-dsa-sha2-256f-avx2
+001127 5299ca4bedaba274 slh-dsa-sha2-256s-avx2
+001128 4430fac46223db7c slh-dsa-shake-192f-avx2
+001129 2c2b977b75c1b105 slh-dsa-shake-192s-avx2
+00112a 2c70dccf49f7803d slh-dsa-shake-256f-avx2
+00112b 64cb31ea8bd1e0f8 slh-dsa-shake-256s-avx2
+00112c 36c3ed6933e7e745 aes-256-ctr-linux

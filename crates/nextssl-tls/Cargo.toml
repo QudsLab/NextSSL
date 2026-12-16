@@ -21,10 +21,10 @@ pkcs8 = { version = "0.11", default-features = false, features = ["alloc"] }
 nextssl-algo-sha256 = { path = "../../algos/hash/sha2/sha256", optional = true }
 nextssl-algo-sha384-ossl = { path = "../../algos/hash/sha2/sha384-ossl" }
 nextssl-algo-hmac = { path = "../../algos/mac/hmac/hmac" }
-nextssl-algo-aes-256-gcm-ossl = { path = "../../algos/aead/aes-gcm/aes-256-gcm-ossl" }
+nextssl-algo-aes-256-gcm-linux = { path = "../../algos/aead/aes-gcm/aes-256-gcm-linux" }
 nextssl-algo-chacha20-poly1305-ossl = { path = "../../algos/aead/chacha/chacha20-poly1305-ossl", optional = true }
-nextssl-algo-ml-kem-768-libcrux = { path = "../../algos/kem/ml-kem/ml-kem-768-libcrux", optional = true }
-nextssl-algo-ml-kem-1024-libcrux = { path = "../../algos/kem/ml-kem/ml-kem-1024-libcrux" }
+nextssl-algo-ml-kem-768-native = { path = "../../algos/kem/ml-kem/ml-kem-768-native", optional = true }
+nextssl-algo-ml-kem-1024-native = { path = "../../algos/kem/ml-kem/ml-kem-1024-native" }
 nextssl-algo-x25519-mlkem768 = { path = "../../algos/kem/hybrid-kem/x25519-mlkem768", optional = true }
 nextssl-algo-secp384r1-mlkem1024 = { path = "../../algos/kem/hybrid-kem/secp384r1-mlkem1024" }
 nextssl-algo-ml-dsa-65-libcrux = { path = "../../algos/sign/ml-dsa/ml-dsa-65-libcrux", optional = true }
@@ -38,7 +38,7 @@ default = ["commonssl"]
 commonssl = [
     "dep:nextssl-algo-sha256",
     "dep:nextssl-algo-chacha20-poly1305-ossl",
-    "dep:nextssl-algo-ml-kem-768-libcrux",
+    "dep:nextssl-algo-ml-kem-768-native",
     "dep:nextssl-algo-x25519-mlkem768",
     "dep:nextssl-algo-ml-dsa-65-libcrux",
 ]

@@ -11,7 +11,7 @@
 #   stage = "pre-release"  marked Pre-release on GitHub instead (never shown as Latest).
 #   label                  shown in the release title, e.g. "beta".
 # products: version of the CommonSSL and TinySSL releases (tag <product>-v<products>, tools/product_pkg.py).
-products = "0.0.2"
+products = "0.0.3"
 stage = "release"
 label = "beta"
 note = "Early remake of NextSSL: tested in CI on every platform, not yet for production use. New in 0.0.3: the memory errors found by the sanitizers in upstream code are fixed, and shamir picks its coefficients without bias (docs/KNOWN_ISSUES.md). No API change."

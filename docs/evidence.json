@@ -1,7 +1,7 @@
 {
  "generated_by": "tools/evidence.py",
  "counts": {
-  "kat": 2092,
+  "kat": 2106,
   "pending": 20,
   "self-tested": 1315,
   "upstream-limited": 4
@@ -529,6 +529,12 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "aes-256-ctr-linux": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "aes-256-ctr-ossl": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -554,6 +560,12 @@
    "tier": "candidate"
   },
   "aes-256-gcm": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-256-gcm-linux": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
@@ -7077,6 +7089,12 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "hmac-sha256-ossl": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "hmac-sha3-256": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -11384,6 +11402,12 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "ml-kem-1024-native": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "ml-kem-512": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
@@ -11403,6 +11427,12 @@
    "tier": "safe"
   },
   "ml-kem-768-libcrux": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
+  "ml-kem-768-native": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
@@ -17060,7 +17090,19 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "slh-dsa-sha2-192f-avx2": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "slh-dsa-sha2-192s": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
+  "slh-dsa-sha2-192s-avx2": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
@@ -17072,7 +17114,19 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "slh-dsa-sha2-256f-avx2": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "slh-dsa-sha2-256s": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
+  "slh-dsa-sha2-256s-avx2": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
@@ -17096,7 +17150,19 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "slh-dsa-shake-192f-avx2": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "slh-dsa-shake-192s": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
+  "slh-dsa-shake-192s-avx2": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
@@ -17108,7 +17174,19 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "slh-dsa-shake-256f-avx2": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
   "slh-dsa-shake-256s": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "safe"
+  },
+  "slh-dsa-shake-256s-avx2": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
@@ -19837,6 +19915,12 @@
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
+  },
+  "x25519-s2n": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "x448": {
    "evidence": "kat",

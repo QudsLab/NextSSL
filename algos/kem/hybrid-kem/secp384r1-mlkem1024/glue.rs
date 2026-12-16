@@ -1,5 +1,5 @@
 //! Hybrid KEM SecP384r1MLKEM1024 (draft-ietf-tls-ecdhe-mlkem, TLS group 0x11ED): P-384 ECDH || ML-KEM-1024, secure while
-//! either half holds. Glue only: the halves are the existing `ml-kem-1024-libcrux` (ML-KEM-1024, FIPS 203) and `ecdh-p384` (P-384 ECDH)
+//! either half holds. Glue only: the halves are the existing `ml-kem-1024-native` (ML-KEM-1024, FIPS 203) and `ecdh-p384` (P-384 ECDH)
 //! adapters; this crate only splits and concatenates their bytes, as the draft defines and as OpenSSL 3.5
 //! (providers/implementations/kem/mlx_kem.c) and rustls 0.23 (src/crypto/aws_lc_rs/pq/hybrid.rs) do.
 //!
@@ -145,7 +145,7 @@ impl Kem for Hybrid {
 /// Registry constructor. secp384r1-mlkem1024 takes no parameters.
 pub fn new(_params: &Params) -> Result<Box<dyn Kem>> {
     Ok(Box::new(Hybrid {
-        pq: nextssl_algo_ml_kem_1024_libcrux::new(&Params::new())?,
+        pq: nextssl_algo_ml_kem_1024_native::new(&Params::new())?,
         ec: nextssl_algo_ecdh_p384::new(&Params::new())?,
     }))
 }
@@ -179,7 +179,7 @@ mod tests {
     fn halves_are_the_components() {
         let k = new(&Params::new()).unwrap();
         let (pq, ec) = (
-            nextssl_algo_ml_kem_1024_libcrux::new(&Params::new()).unwrap(),
+            nextssl_algo_ml_kem_1024_native::new(&Params::new()).unwrap(),
             nextssl_algo_ecdh_p384::new(&Params::new()).unwrap(),
         );
         let seed: Vec<u8> = (0..SEED as u32).map(|i| (i * 7 + 3) as u8).collect();

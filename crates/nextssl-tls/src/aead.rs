@@ -37,7 +37,7 @@ fn aes_256_gcm() -> &'static dyn nextssl_core::Aead {
     static C: OnceLock<Box<dyn nextssl_core::Aead>> = OnceLock::new();
     crate::once(
         &C,
-        || nextssl_algo_aes_256_gcm_ossl::new(&Params::new()),
+        || nextssl_algo_aes_256_gcm_linux::new(&Params::new()),
         "aes-256-gcm",
     )
 }

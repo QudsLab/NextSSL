@@ -1,14 +1,16 @@
 """Writes tools/bench/Cargo.toml and src/ids.rs for the CommonSSL core ids that have a speed
-operation (hash, xof, mac, aead, stream cipher, block mode, kem, sign)."""
+operation (hash, xof, mac, aead, stream cipher, block mode, kem, sign), and for the elliptic-curve ids that `openssl speed` measures."""
 import tomllib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 KIND = {'hash': 'Hash', 'xof': 'Xof', 'mac': 'Mac', 'aead': 'Aead', 'streamcipher': 'Stream',
-        'blockmode': 'Mode', 'kem': 'Kem', 'sign': 'Sign'}
+        'blockmode': 'Mode', 'kem': 'Kem', 'sign': 'Sign', 'kex': 'Kex'}
 prof = tomllib.loads((ROOT / 'profiles/commonssl.toml').read_text(encoding='utf-8'))
-ids = [i for v in prof['core'].values() for i in v]
+# Outside the quantum-hard core, measured because `openssl speed` has them too.
+EC = ['x25519', 'x448', 'ed25519', 'ed448', 'ecdh-p256', 'ecdh-p384', 'ecdh-p521', 'ecdsa-p256', 'ecdsa-p384', 'ecdsa-p521']
+ids = [i for v in prof['core'].values() for i in v] + EC
 idx = {}
-FAST = ('-libcrux', '-aegisc', '-ring', '-ossl', '-asm', '-sodium')  # fast variants of a profile id are measured next to it
+FAST = ('-libcrux', '-aegisc', '-ring', '-ossl', '-asm', '-sodium', '-s2n', '-native', '-linux', '-avx2')  # fast variants of a profile id are measured next to it
 for f in ROOT.glob('algos/*/*/*/algo.toml'):
     d = tomllib.loads(f.read_text(encoding='utf-8'))
     idx[d['id']] = (d['kind'], f.parent)

@@ -1,0 +1,36 @@
+[package]
+name = "nextssl-algo-aes-256-gcm-linux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+zeroize.workspace = true
+# The AES-NI key schedule.
+nextssl-algo-aes-256-ctr-ossl = { path = "../../../stream/aes-ctr/aes-256-ctr-ossl" }
+# The same algorithm on CPUs and targets without the assembly.
+nextssl-algo-aes-256-gcm-ring = { path = "../aes-256-gcm-ring" }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+# Reference for the differential tests.
+nextssl-algo-aes-256-gcm = { path = "../aes-256-gcm" }
+
+[build-dependencies]
+nextssl-cbuild.workspace = true
+cc = { version = "1", features = ["parallel"] }
+object = { version = "0.37", default-features = false, features = ["read_core", "std", "coff", "elf", "macho", "wasm"] }
+
+# Per-algo C wrapper: the only place besides nextssl-ffi allowed to use unsafe.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

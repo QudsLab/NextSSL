@@ -8,7 +8,7 @@ be core ids; [compat] ids (owner decision 2026-12-15: classical and category 1/2
 never in the strict level) need existence, tier safe/standard and evidence "kat", but not the quantum rule; a profile with level = "strict" must be a subset of CommonSSL's strict level. Exit 1 on any
 violation.
 pending ids: printed with what still blocks them (missing, tier, evidence); never an error.
-[impl] maps a core id to a faster implementation of the same algorithm (`<id>-libcrux`, ...): it must
+[impl] maps a core or compat id to a faster implementation of the same algorithm (`<id>-libcrux`, ...): it must
 be a different crate of the same id plus a known suffix, tier safe/standard, not a core id itself. It is
 used only once its evidence is "kat" (until then a note is printed, not an error).
 --list prints the core ids, one per line (input for tooling)."""
@@ -30,7 +30,7 @@ FREE_SIZE = {"hmac", "hkdf", "hkdf-extract", "hkdf-expand", "pbkdf2", "aes-cmac"
              "aes-kwp", "x963-kdf", "concat-kdf", "aes-fpe-ff1"}
 
 
-FAST = ("-libcrux", "-aegisc", "-ring", "-ossl", "-asm", "-sodium")
+FAST = ("-libcrux", "-aegisc", "-ring", "-ossl", "-asm", "-sodium", "-s2n", "-native", "-linux", "-avx2")
 
 
 def load(profile):
@@ -111,8 +111,8 @@ def main():
             if v not in {i for _, i in core}:
                 print(f"{n}: default {k}={v} is not a core id"); bad += 1
         for i, impl in sorted(p.get("impl", {}).items()):
-            if i not in core_ids:
-                print(f"{n}: impl {i} is not a core id"); bad += 1
+            if i not in core_ids | compat_ids:
+                print(f"{n}: impl {i} is neither a core nor a compat id"); bad += 1
                 continue
             if not any(impl == i + f for f in FAST) or impl in core_ids:
                 print(f"{n}: impl {i} -> {impl}: must be {i} plus one of {FAST}"); bad += 1

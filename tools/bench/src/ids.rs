@@ -222,6 +222,43 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             Algo::Sign(nextssl_algo_slh_dsa_shake_256f::new(&p).expect("slh-dsa-shake-256f")),
         ),
         (
+            "x25519",
+            Algo::Kex(nextssl_algo_x25519::new(&p).expect("x25519")),
+        ),
+        ("x448", Algo::Kex(nextssl_algo_x448::new(&p).expect("x448"))),
+        (
+            "ed25519",
+            Algo::Sign(nextssl_algo_ed25519::new(&p).expect("ed25519")),
+        ),
+        (
+            "ed448",
+            Algo::Sign(nextssl_algo_ed448::new(&p).expect("ed448")),
+        ),
+        (
+            "ecdh-p256",
+            Algo::Kex(nextssl_algo_ecdh_p256::new(&p).expect("ecdh-p256")),
+        ),
+        (
+            "ecdh-p384",
+            Algo::Kex(nextssl_algo_ecdh_p384::new(&p).expect("ecdh-p384")),
+        ),
+        (
+            "ecdh-p521",
+            Algo::Kex(nextssl_algo_ecdh_p521::new(&p).expect("ecdh-p521")),
+        ),
+        (
+            "ecdsa-p256",
+            Algo::Sign(nextssl_algo_ecdsa_p256::new(&p).expect("ecdsa-p256")),
+        ),
+        (
+            "ecdsa-p384",
+            Algo::Sign(nextssl_algo_ecdsa_p384::new(&p).expect("ecdsa-p384")),
+        ),
+        (
+            "ecdsa-p521",
+            Algo::Sign(nextssl_algo_ecdsa_p521::new(&p).expect("ecdsa-p521")),
+        ),
+        (
             "aegis256-aegisc",
             Algo::Aead(nextssl_algo_aegis256_aegisc::new(&p).expect("aegis256-aegisc")),
         ),
@@ -242,8 +279,16 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             Algo::Mode(nextssl_algo_aes_256_cfb_ossl::new(&p).expect("aes-256-cfb-ossl")),
         ),
         (
+            "aes-256-ctr-linux",
+            Algo::Stream(nextssl_algo_aes_256_ctr_linux::new(&p).expect("aes-256-ctr-linux")),
+        ),
+        (
             "aes-256-ctr-ossl",
             Algo::Stream(nextssl_algo_aes_256_ctr_ossl::new(&p).expect("aes-256-ctr-ossl")),
+        ),
+        (
+            "aes-256-gcm-linux",
+            Algo::Aead(nextssl_algo_aes_256_gcm_linux::new(&p).expect("aes-256-gcm-linux")),
         ),
         (
             "aes-256-gcm-ossl",
@@ -314,8 +359,16 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             Algo::Kem(nextssl_algo_ml_kem_1024_libcrux::new(&p).expect("ml-kem-1024-libcrux")),
         ),
         (
+            "ml-kem-1024-native",
+            Algo::Kem(nextssl_algo_ml_kem_1024_native::new(&p).expect("ml-kem-1024-native")),
+        ),
+        (
             "ml-kem-768-libcrux",
             Algo::Kem(nextssl_algo_ml_kem_768_libcrux::new(&p).expect("ml-kem-768-libcrux")),
+        ),
+        (
+            "ml-kem-768-native",
+            Algo::Kem(nextssl_algo_ml_kem_768_native::new(&p).expect("ml-kem-768-native")),
         ),
         (
             "sha3-384-ossl",
@@ -336,6 +389,58 @@ pub fn all() -> Vec<(&'static str, Algo)> {
         (
             "shake256-ossl",
             Algo::Xof(nextssl_algo_shake256_ossl::new(&p).expect("shake256-ossl")),
+        ),
+        (
+            "slh-dsa-sha2-192f-avx2",
+            Algo::Sign(
+                nextssl_algo_slh_dsa_sha2_192f_avx2::new(&p).expect("slh-dsa-sha2-192f-avx2"),
+            ),
+        ),
+        (
+            "slh-dsa-sha2-192s-avx2",
+            Algo::Sign(
+                nextssl_algo_slh_dsa_sha2_192s_avx2::new(&p).expect("slh-dsa-sha2-192s-avx2"),
+            ),
+        ),
+        (
+            "slh-dsa-sha2-256f-avx2",
+            Algo::Sign(
+                nextssl_algo_slh_dsa_sha2_256f_avx2::new(&p).expect("slh-dsa-sha2-256f-avx2"),
+            ),
+        ),
+        (
+            "slh-dsa-sha2-256s-avx2",
+            Algo::Sign(
+                nextssl_algo_slh_dsa_sha2_256s_avx2::new(&p).expect("slh-dsa-sha2-256s-avx2"),
+            ),
+        ),
+        (
+            "slh-dsa-shake-192f-avx2",
+            Algo::Sign(
+                nextssl_algo_slh_dsa_shake_192f_avx2::new(&p).expect("slh-dsa-shake-192f-avx2"),
+            ),
+        ),
+        (
+            "slh-dsa-shake-192s-avx2",
+            Algo::Sign(
+                nextssl_algo_slh_dsa_shake_192s_avx2::new(&p).expect("slh-dsa-shake-192s-avx2"),
+            ),
+        ),
+        (
+            "slh-dsa-shake-256f-avx2",
+            Algo::Sign(
+                nextssl_algo_slh_dsa_shake_256f_avx2::new(&p).expect("slh-dsa-shake-256f-avx2"),
+            ),
+        ),
+        (
+            "slh-dsa-shake-256s-avx2",
+            Algo::Sign(
+                nextssl_algo_slh_dsa_shake_256s_avx2::new(&p).expect("slh-dsa-shake-256s-avx2"),
+            ),
+        ),
+        (
+            "x25519-s2n",
+            Algo::Kex(nextssl_algo_x25519_s2n::new(&p).expect("x25519-s2n")),
         ),
         (
             "aegis128l",

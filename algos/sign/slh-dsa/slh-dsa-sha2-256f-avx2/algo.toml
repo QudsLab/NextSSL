@@ -1,0 +1,32 @@
+id        = "slh-dsa-sha2-256f-avx2"
+kind      = "sign"
+category  = "sign"
+family    = "slh-dsa"
+aliases   = []
+tier      = "safe"
+status    = "active"
+standards = ["FIPS 205"]
+oid       = ""  # same algorithm as slh-dsa-sha2-256f; OID lookups resolve to it
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/sphincs/sphincsplus", commit = "ef36d20ff3588324ad69f844507b8217f008f35a", license = "(LicenseRef-SPHINCS-PLUS-Public-Domain OR CC0-1.0 OR 0BSD OR MIT-0) AND MIT", files = ["LICENSE", "LICENSES/0BSD.txt", "LICENSES/CC0-1.0.txt", "LICENSES/LicenseRef-SPHINCS-PLUS-Public-Domain.txt", "LICENSES/MIT-0.txt", "LICENSES/MIT.txt", "sha2-avx2/address.c", "sha2-avx2/address.h", "sha2-avx2/api.h", "sha2-avx2/context.h", "sha2-avx2/fors.c", "sha2-avx2/fors.h", "sha2-avx2/hash.h", "sha2-avx2/hash_sha2.c", "sha2-avx2/hash_sha2x8.c", "sha2-avx2/hashx8.h", "sha2-avx2/merkle.c", "sha2-avx2/merkle.h", "sha2-avx2/params.h", "sha2-avx2/params/params-sphincs-sha2-256f.h", "sha2-avx2/randombytes.h", "sha2-avx2/sha2.c", "sha2-avx2/sha2.h", "sha2-avx2/sha256avx.c", "sha2-avx2/sha256avx.h", "sha2-avx2/sha256x8.c", "sha2-avx2/sha256x8.h", "sha2-avx2/sha2_offsets.h", "sha2-avx2/sha512x4.c", "sha2-avx2/sha512x4.h", "sha2-avx2/sign.c", "sha2-avx2/thash.h", "sha2-avx2/thash_sha2_simple.c", "sha2-avx2/thash_sha2_simplex8.c", "sha2-avx2/thashx8.h", "sha2-avx2/utils.c", "sha2-avx2/utils.h", "sha2-avx2/utilsx8.c", "sha2-avx2/utilsx8.h", "sha2-avx2/wots.c", "sha2-avx2/wots.h", "sha2-avx2/wotsx8.h"] }
+# Fast variant of slh-dsa-sha2-256f: the sha2-avx2 code of the SPHINCS+ submission team (branch bas/fips205), which computes
+# eight SHA-256 or four SHA-512 hashes at a time. Used on CPUs with AVX2 and BMI2; elsewhere the slh-dsa-sha2-256f crate. Same
+# encodings and ACVP files; a differential test compares both. The upstream does not wipe its stack (rule 9 gap, as in
+# the base crate). FIPS 205 default is hedged signing; deterministic = 1 selects the deterministic variant.
+[params.deterministic]
+type     = "u32"
+min      = 0
+max      = 1
+default  = 0
+required = false
+
+[kat]
+files = ["kat/acvp-keygen.json", "kat/acvp-siggen.json", "kat/acvp-sigver.json"]
+
+[sizes]
+pk   = 64
+sk   = 128
+sig  = 49856
+seed = 96
+ctx  = { min = 0, max = 255 }

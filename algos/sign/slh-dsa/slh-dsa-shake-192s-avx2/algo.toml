@@ -1,0 +1,32 @@
+id        = "slh-dsa-shake-192s-avx2"
+kind      = "sign"
+category  = "sign"
+family    = "slh-dsa"
+aliases   = []
+tier      = "safe"
+status    = "active"
+standards = ["FIPS 205"]
+oid       = ""  # same algorithm as slh-dsa-shake-192s; OID lookups resolve to it
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/sphincs/sphincsplus", commit = "ef36d20ff3588324ad69f844507b8217f008f35a", license = "(LicenseRef-SPHINCS-PLUS-Public-Domain OR CC0-1.0 OR 0BSD OR MIT-0) AND MIT", files = ["LICENSE", "LICENSES/0BSD.txt", "LICENSES/CC0-1.0.txt", "LICENSES/LicenseRef-SPHINCS-PLUS-Public-Domain.txt", "LICENSES/MIT-0.txt", "LICENSES/MIT.txt", "shake-avx2/address.c", "shake-avx2/address.h", "shake-avx2/api.h", "shake-avx2/context.h", "shake-avx2/fips202.c", "shake-avx2/fips202.h", "shake-avx2/fips202x4.c", "shake-avx2/fips202x4.h", "shake-avx2/fors.c", "shake-avx2/fors.h", "shake-avx2/hash.h", "shake-avx2/hash_shake.c", "shake-avx2/hash_shakex4.c", "shake-avx2/hashx4.h", "shake-avx2/keccak4x/KeccakP-1600-times4-SIMD256.c", "shake-avx2/keccak4x/KeccakP-1600-times4-SnP.h", "shake-avx2/keccak4x/KeccakP-1600-unrolling.macros", "shake-avx2/keccak4x/SIMD256-config.h", "shake-avx2/keccak4x/align.h", "shake-avx2/keccak4x/brg_endian.h", "shake-avx2/merkle.c", "shake-avx2/merkle.h", "shake-avx2/params.h", "shake-avx2/params/params-sphincs-shake-192s.h", "shake-avx2/randombytes.h", "shake-avx2/shake_offsets.h", "shake-avx2/sign.c", "shake-avx2/thash.h", "shake-avx2/thash_shake_simple.c", "shake-avx2/thash_shake_simplex4.c", "shake-avx2/thashx4.h", "shake-avx2/utils.c", "shake-avx2/utils.h", "shake-avx2/utilsx4.c", "shake-avx2/utilsx4.h", "shake-avx2/wots.c", "shake-avx2/wots.h", "shake-avx2/wotsx4.h"] }
+# Fast variant of slh-dsa-shake-192s: the shake-avx2 code of the SPHINCS+ submission team (branch bas/fips205), which computes
+# four SHAKE256 hashes at a time. Used on CPUs with AVX2 and BMI2; elsewhere the slh-dsa-shake-192s crate. Same
+# encodings and ACVP files; a differential test compares both. The upstream does not wipe its stack (rule 9 gap, as in
+# the base crate). FIPS 205 default is hedged signing; deterministic = 1 selects the deterministic variant.
+[params.deterministic]
+type     = "u32"
+min      = 0
+max      = 1
+default  = 0
+required = false
+
+[kat]
+files = ["kat/acvp-keygen.json", "kat/acvp-siggen.json", "kat/acvp-sigver.json"]
+
+[sizes]
+pk   = 48
+sk   = 96
+sig  = 16224
+seed = 72
+ctx  = { min = 0, max = 255 }

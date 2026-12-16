@@ -16,12 +16,14 @@ the same on every machine.
 import collections
 import json
 import os
+import re
 import sys
 import tomllib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from algo_links import anchor  # noqa: E402
 import install_data  # noqa: E402
+import speed_chart  # noqa: E402
 from readme_algos import ORDER, badge, kat_source  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -85,14 +87,15 @@ def release_files(d):
     base = "https://github.com/QudsLab/NextSSL/releases/download/v%s/" % d["version"]
 
     def cell_for(name):
-        return "[%s](%s%s)" % (size(d["archives"][name]), base, name) if name in d["archives"] else "-"
+        return install_data.badge("download", size(d["archives"][name]), "257de0", base + name) if name in d["archives"] else "-"
     out = ["Version %s. Each archive has the library, `nextssl.h` (not for WebAssembly) and the licenses; the native ones also "
            "the static library, which is most of the size. The GPL/LGPL algorithms are only in the `copyleft` archives. "
-           "Checksums: [SHA256SUMS](%sSHA256SUMS)." % (d["version"], base), "",
+           "" % d["version"], "", install_data.badge("checksums", "SHA256SUMS", "6e7681", base + "SHA256SUMS"), "",
            "| | Platform | Download | Library alone, unpacked | With GPL/LGPL algorithms |", "|:---:|---|---:|---:|---:|"]
     for pic, title, key in rows:
         name = "nextssl-%s-%s.tar.gz" % (d["version"], key)
         lib = d["library"].get(name)
+        pic = '<a href="%s%s">%s</a>' % (base, name, pic)
         out.append("| %s | **%s** | %s | %s | %s |" % (pic, title, cell_for(name), size(lib) if lib else "-",
                                                        cell_for(name.replace(".tar.gz", "-copyleft.tar.gz"))))
     return "\n".join(out)
@@ -142,8 +145,8 @@ def readme(lib, plan):
     out[0] = out[0].replace("{files}", release_files(sizes)).replace("{library_main}", str(n_lib - copyleft))
     out[0] = out[0].replace("{logo_row}", install_data.logo_row()).replace("{sizes}", install_data.size_table(size))
     bench = load("docs/bench.json")
-    out[0] = out[0].replace("{speed}", install_data.speed_table(
-        [r for r in bench["rows"] if "%s/%s" % (r["id"], r["op"]) in bench["readme"]])).replace("{bench_machine}", bench["machine"])
+    out[0] = out[0].replace("{speed}", speed_chart.images(bench)).replace("{bench_machine}", bench["machine"])
+    out[0] = out[0].replace("{speed_summary}", speed_chart.summary(bench)[0])
     if "{size:" in out[0]:
         sys.exit("readme_build: a {size:...} in docs/readme_head.md has no number in docs/release_sizes.json")
     for key, n in (("{library}", n_lib), ("{planned}", n_plan), ("{total}", n_lib + n_plan)):
@@ -212,10 +215,31 @@ def bench_page():
                       install_data.speed_table([r for r in b["rows"] if r.get("openssl")]), ""])
 
 
+def why_page():
+    b = load("docs/bench.json")
+    with open(os.path.join(ROOT, "docs", "why_faster_head.md"), encoding="utf-8") as f:
+        text = f.read()
+    line, slow = speed_chart.summary(b)
+    table = "\n".join(["| Algorithm | NextSSL / OpenSSL |", "|---|---|"]
+                      + ["| %s | %s |" % (i, ", ".join(v)) for i, v in slow.items()])
+    best = speed_chart.routed(b)
+
+    def num(m):
+        i, op = m.group(1).split("/")
+        if (i, op) not in best:
+            sys.exit("readme_build: docs/why_faster_head.md names %s/%s, which docs/bench.json has not" % (i, op))
+        return "%.2f×" % best[(i, op)]["ratio"]
+    text = re.sub(r"\{r:([^}]+)\}", num, text)
+    return (text.replace("{charts}", speed_chart.images(b, "../")).replace("{summary}", line).replace("{slower}", table)
+            .replace("{bench_machine}", b["machine"]))
+
+
 def main():
     lib, plan = library(), planned()
     stale = []
-    files = [("README.md", readme(lib, plan)), ("docs/PLANNED.md", planned_page(plan)), ("docs/bench.md", bench_page())]
+    files = [("README.md", readme(lib, plan)), ("docs/PLANNED.md", planned_page(plan)), ("docs/bench.md", bench_page()),
+             ("docs/WHY_FASTER.md", why_page())]
+    files += sorted(speed_chart.files(load("docs/bench.json")).items())
     files += sorted(install_data.pages(load("docs/release_sizes.json")["version"]).items())
     for name, text in files:
         p = os.path.join(ROOT, *name.split("/"))

@@ -122,3 +122,6 @@ url:tosc.iacr.org	designer	code printed in the designers' paper
 url:vmpcfunction.com	designer	designer's site
 url:cix.co.uk	designer	code printed in the designers' paper
 url:static.crates.io	crates-io	Rust crate (crates.io), C sources bundled in the .crate archive
+repo:pq-code-package	library	mlkem-native (PQ Code Package)
+repo:awslabs	library	s2n-bignum (AWS)
+repo:sphincs	designer	designers' code (SPHINCS+ submission team)

@@ -3,8 +3,8 @@
 //! Output: one JSON object per line: {"id","op","value","unit"}.
 
 use nextssl_core::{
-    Aead, BlockMode, EntropySource, Hash, Kem, Len, Mac, Result, Sign, StreamCipher, SymmetricKey,
-    Xof,
+    Aead, BlockMode, EntropySource, Hash, Kem, Kex, Len, Mac, Result, Sign, StreamCipher,
+    SymmetricKey, Xof,
 };
 use std::time::{Duration, Instant};
 
@@ -19,6 +19,7 @@ pub enum Algo {
     Mode(Box<dyn BlockMode>),
     Kem(Box<dyn Kem>),
     Sign(Box<dyn Sign>),
+    Kex(Box<dyn Kex>),
 }
 
 /// Benchmark-only randomness (a counter pattern); never used for real keys.
@@ -266,6 +267,18 @@ fn main() {
                     id,
                     "decaps",
                     rate(|| drop(k.decaps(&sk, &ct).unwrap())),
+                    "ops/s",
+                );
+            }
+            Algo::Kex(k) => {
+                // `openssl speed ecdh*`: EVP_PKEY_derive with both keys set once.
+                let mut r = Pattern(1);
+                let (_, sk) = k.keypair(&mut r).unwrap();
+                let (pk, _) = k.keypair(&mut r).unwrap();
+                emit(
+                    id,
+                    "derive",
+                    rate(|| drop(k.agree(&sk, &pk).unwrap())),
                     "ops/s",
                 );
             }

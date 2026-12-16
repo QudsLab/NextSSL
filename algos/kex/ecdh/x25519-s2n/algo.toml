@@ -1,0 +1,25 @@
+id        = "x25519-s2n"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["RFC 7748"]
+oid       = ""  # same algorithm as x25519; OID lookups resolve to it
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/awslabs/s2n-bignum", commit = "aa59eba476b9f08fd1f09b6db5ede656f2f48eb0", license = "Apache-2.0 OR ISC OR MIT-0", files = ["LICENSE", "include/_internal_s2n_bignum.h", "include/_internal_s2n_bignum_x86.h", "include/_internal_s2n_bignum_x86_att.h", "x86/curve25519/curve25519_x25519.S", "x86/curve25519/curve25519_x25519_alt.S"] }
+# Fast variant of x25519: the x86_64 assembly of s2n-bignum (AWS): curve25519_x25519_byte on CPUs with BMI2 and ADX,
+# curve25519_x25519_byte_alt on the others. Key generation and other targets use the x25519 crate. Same encodings and KAT
+# files; a differential test compares both forms with the x25519 crate.
+
+[kat]
+files = ["kat/rfc7748.json", "kat/wycheproof-x25519_test.json"]
+
+# sk is the 32-byte RFC 7748 scalar (clamped inside the upstream); ss is X25519(sk, peer).
+[sizes]
+pk   = 32
+sk   = 32
+ss   = 32
+seed = 32

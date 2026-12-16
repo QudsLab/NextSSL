@@ -1,0 +1,27 @@
+id        = "aes-256-gcm-linux"
+kind      = "aead"
+category  = "aead"
+family    = "aes-gcm"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38D"]
+oid       = ""  # same algorithm as aes-256-gcm; OID lookups resolve to it
+fips      = true
+copyleft  = false
+upstream  = { repo = "https://github.com/torvalds/linux", commit = "0c96cc29d5403fd53da416cbb3689282fecf5b24", license = "Apache-2.0 OR BSD-2-Clause", files = ["LICENSE", "LICENSES/dual/Apache-2.0", "LICENSES/preferred/BSD-2-Clause", "arch/x86/crypto/aes-gcm-vaes-avx512.S"] }
+# Fast variant of aes-256-gcm: the Linux kernel's AES-GCM assembly by Eric Biggers for VAES + VPCLMULQDQ + AVX-512, with
+# OpenSSL's AES-NI key schedule (aes-256-ctr-ossl crate). The file is dual-licensed Apache-2.0 OR BSD-2-Clause, not GPL
+# (upstream/LICENSE is the Apache-2.0 text, copied from LICENSES/dual/Apache-2.0).
+# Other CPUs and targets use aes-256-gcm-ring. Same encodings and KAT files as aes-256-gcm; differential tests compare with
+# the aes-256-gcm crate.
+
+[kat]
+files = ["kat/sp800-38d.json"]
+# Wycheproof (C2SP/wycheproof, commit in kat/WYCHEPROOF_COMMIT.txt) is run by the crate's own test:
+# kat/wycheproof_aes_gcm_test.json
+
+[sizes]
+key   = 32
+nonce = 12
+tag   = 16

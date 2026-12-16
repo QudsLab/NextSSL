@@ -4043,6 +4043,47 @@
       }
     },
     {
+      "id": "aes-256-ctr-linux",
+      "kind": "streamcipher",
+      "category": "stream",
+      "family": "aes-ctr",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "NIST SP 800-38A"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "key": 32,
+        "nonce": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/torvalds/linux",
+        "commit": "0c96cc29d5403fd53da416cbb3689282fecf5b24",
+        "license": "Apache-2.0 OR BSD-2-Clause",
+        "files": [
+          "LICENSE",
+          "LICENSES/dual/Apache-2.0",
+          "LICENSES/preferred/BSD-2-Clause",
+          "lib/crypto/x86/aes-ctr-avx-x86_64.S"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/sp800-38a.json",
+          "kat/xcheck-wrap.json"
+        ]
+      },
+      "dir": "stream/aes-ctr/aes-256-ctr-linux",
+      "source": {
+        "tag": "library",
+        "label": "Linux kernel crypto"
+      }
+    },
+    {
       "id": "aes-256-ctr-ossl",
       "kind": "streamcipher",
       "category": "stream",
@@ -4242,6 +4283,47 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "aes-256-gcm-linux",
+      "kind": "aead",
+      "category": "aead",
+      "family": "aes-gcm",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "NIST SP 800-38D"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "key": 32,
+        "nonce": 12,
+        "tag": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/torvalds/linux",
+        "commit": "0c96cc29d5403fd53da416cbb3689282fecf5b24",
+        "license": "Apache-2.0 OR BSD-2-Clause",
+        "files": [
+          "LICENSE",
+          "LICENSES/dual/Apache-2.0",
+          "LICENSES/preferred/BSD-2-Clause",
+          "arch/x86/crypto/aes-gcm-vaes-avx512.S"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/sp800-38d.json"
+        ]
+      },
+      "dir": "aead/aes-gcm/aes-256-gcm-linux",
+      "source": {
+        "tag": "library",
+        "label": "Linux kernel crypto"
       }
     },
     {
@@ -123374,6 +123456,125 @@
       }
     },
     {
+      "id": "ml-kem-1024-native",
+      "kind": "kem",
+      "category": "kem",
+      "family": "ml-kem",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 203"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 1568,
+        "sk": 3168,
+        "ct": 1568,
+        "ss": 32,
+        "seed": 64,
+        "coins": 32
+      },
+      "upstream": {
+        "repo": "https://github.com/pq-code-package/mlkem-native",
+        "commit": "4d69d6b0358e678e3a694ea1bb8404a41770f68e",
+        "license": "Apache-2.0 OR ISC OR MIT",
+        "files": [
+          "LICENSE",
+          "mlkem/README.md",
+          "mlkem/mlkem_native.c",
+          "mlkem/mlkem_native.h",
+          "mlkem/mlkem_native_asm.S",
+          "mlkem/mlkem_native_config.h",
+          "mlkem/src/capability.h",
+          "mlkem/src/cbmc.h",
+          "mlkem/src/common.h",
+          "mlkem/src/compress.c",
+          "mlkem/src/compress.h",
+          "mlkem/src/context.h",
+          "mlkem/src/debug.c",
+          "mlkem/src/debug.h",
+          "mlkem/src/fips202/fips202.c",
+          "mlkem/src/fips202/fips202.h",
+          "mlkem/src/fips202/fips202x4.c",
+          "mlkem/src/fips202/fips202x4.h",
+          "mlkem/src/fips202/keccakf1600.c",
+          "mlkem/src/fips202/keccakf1600.h",
+          "mlkem/src/fips202/native/api.h",
+          "mlkem/src/fips202/native/auto.h",
+          "mlkem/src/fips202/native/x86_64/auto.h",
+          "mlkem/src/fips202/native/x86_64/keccak_f1600_x1_avx512.h",
+          "mlkem/src/fips202/native/x86_64/keccak_f1600_x4_avx2.h",
+          "mlkem/src/fips202/native/x86_64/keccak_f1600_x4_avx512.h",
+          "mlkem/src/fips202/native/x86_64/src/fips202_native_x86_64.h",
+          "mlkem/src/fips202/native/x86_64/src/keccak_f1600_x1_avx512_asm.S",
+          "mlkem/src/fips202/native/x86_64/src/keccak_f1600_x4_avx2_asm.S",
+          "mlkem/src/fips202/native/x86_64/src/keccak_f1600_x4_avx512_asm.S",
+          "mlkem/src/fips202/native/x86_64/src/keccakf1600_constants.c",
+          "mlkem/src/indcpa.c",
+          "mlkem/src/indcpa.h",
+          "mlkem/src/kem.c",
+          "mlkem/src/kem.h",
+          "mlkem/src/native/api.h",
+          "mlkem/src/native/meta.h",
+          "mlkem/src/native/x86_64/README.md",
+          "mlkem/src/native/x86_64/meta.h",
+          "mlkem/src/native/x86_64/src/arith_native_x86_64.h",
+          "mlkem/src/native/x86_64/src/compress_consts.c",
+          "mlkem/src/native/x86_64/src/compress_consts.h",
+          "mlkem/src/native/x86_64/src/consts.c",
+          "mlkem/src/native/x86_64/src/consts.h",
+          "mlkem/src/native/x86_64/src/mlkem_intt_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_ntt_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_nttfrombytes_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_ntttobytes_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_nttunpack_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_compress_d10_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_compress_d11_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_compress_d4_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_compress_d5_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_decompress_d10_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_decompress_d11_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_decompress_d4_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_decompress_d5_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_mulcache_compute_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_reduce_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_rej_uniform_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_tomont_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/rej_uniform_table.c",
+          "mlkem/src/params.h",
+          "mlkem/src/poly.c",
+          "mlkem/src/poly.h",
+          "mlkem/src/poly_k.c",
+          "mlkem/src/poly_k.h",
+          "mlkem/src/randombytes.h",
+          "mlkem/src/sampling.c",
+          "mlkem/src/sampling.h",
+          "mlkem/src/symmetric.h",
+          "mlkem/src/sys.h",
+          "mlkem/src/verify.c",
+          "mlkem/src/verify.h",
+          "mlkem/src/zetas.inc"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-encapdecap.json"
+        ]
+      },
+      "dir": "kem/ml-kem/ml-kem-1024-native",
+      "source": {
+        "tag": "library",
+        "label": "mlkem-native (PQ Code Package)"
+      }
+    },
+    {
       "id": "ml-kem-512",
       "kind": "kem",
       "category": "kem",
@@ -123533,6 +123734,125 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "ml-kem-768-native",
+      "kind": "kem",
+      "category": "kem",
+      "family": "ml-kem",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 203"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 1184,
+        "sk": 2400,
+        "ct": 1088,
+        "ss": 32,
+        "seed": 64,
+        "coins": 32
+      },
+      "upstream": {
+        "repo": "https://github.com/pq-code-package/mlkem-native",
+        "commit": "4d69d6b0358e678e3a694ea1bb8404a41770f68e",
+        "license": "Apache-2.0 OR ISC OR MIT",
+        "files": [
+          "LICENSE",
+          "mlkem/README.md",
+          "mlkem/mlkem_native.c",
+          "mlkem/mlkem_native.h",
+          "mlkem/mlkem_native_asm.S",
+          "mlkem/mlkem_native_config.h",
+          "mlkem/src/capability.h",
+          "mlkem/src/cbmc.h",
+          "mlkem/src/common.h",
+          "mlkem/src/compress.c",
+          "mlkem/src/compress.h",
+          "mlkem/src/context.h",
+          "mlkem/src/debug.c",
+          "mlkem/src/debug.h",
+          "mlkem/src/fips202/fips202.c",
+          "mlkem/src/fips202/fips202.h",
+          "mlkem/src/fips202/fips202x4.c",
+          "mlkem/src/fips202/fips202x4.h",
+          "mlkem/src/fips202/keccakf1600.c",
+          "mlkem/src/fips202/keccakf1600.h",
+          "mlkem/src/fips202/native/api.h",
+          "mlkem/src/fips202/native/auto.h",
+          "mlkem/src/fips202/native/x86_64/auto.h",
+          "mlkem/src/fips202/native/x86_64/keccak_f1600_x1_avx512.h",
+          "mlkem/src/fips202/native/x86_64/keccak_f1600_x4_avx2.h",
+          "mlkem/src/fips202/native/x86_64/keccak_f1600_x4_avx512.h",
+          "mlkem/src/fips202/native/x86_64/src/fips202_native_x86_64.h",
+          "mlkem/src/fips202/native/x86_64/src/keccak_f1600_x1_avx512_asm.S",
+          "mlkem/src/fips202/native/x86_64/src/keccak_f1600_x4_avx2_asm.S",
+          "mlkem/src/fips202/native/x86_64/src/keccak_f1600_x4_avx512_asm.S",
+          "mlkem/src/fips202/native/x86_64/src/keccakf1600_constants.c",
+          "mlkem/src/indcpa.c",
+          "mlkem/src/indcpa.h",
+          "mlkem/src/kem.c",
+          "mlkem/src/kem.h",
+          "mlkem/src/native/api.h",
+          "mlkem/src/native/meta.h",
+          "mlkem/src/native/x86_64/README.md",
+          "mlkem/src/native/x86_64/meta.h",
+          "mlkem/src/native/x86_64/src/arith_native_x86_64.h",
+          "mlkem/src/native/x86_64/src/compress_consts.c",
+          "mlkem/src/native/x86_64/src/compress_consts.h",
+          "mlkem/src/native/x86_64/src/consts.c",
+          "mlkem/src/native/x86_64/src/consts.h",
+          "mlkem/src/native/x86_64/src/mlkem_intt_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_ntt_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_nttfrombytes_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_ntttobytes_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_nttunpack_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_compress_d10_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_compress_d11_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_compress_d4_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_compress_d5_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_decompress_d10_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_decompress_d11_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_decompress_d4_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_decompress_d5_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_poly_mulcache_compute_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_reduce_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_rej_uniform_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/mlkem_tomont_avx2_asm.S",
+          "mlkem/src/native/x86_64/src/rej_uniform_table.c",
+          "mlkem/src/params.h",
+          "mlkem/src/poly.c",
+          "mlkem/src/poly.h",
+          "mlkem/src/poly_k.c",
+          "mlkem/src/poly_k.h",
+          "mlkem/src/randombytes.h",
+          "mlkem/src/sampling.c",
+          "mlkem/src/sampling.h",
+          "mlkem/src/symmetric.h",
+          "mlkem/src/sys.h",
+          "mlkem/src/verify.c",
+          "mlkem/src/verify.h",
+          "mlkem/src/zetas.inc"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-encapdecap.json"
+        ]
+      },
+      "dir": "kem/ml-kem/ml-kem-768-native",
+      "source": {
+        "tag": "library",
+        "label": "mlkem-native (PQ Code Package)"
       }
     },
     {
@@ -182944,6 +183264,100 @@
       }
     },
     {
+      "id": "slh-dsa-sha2-192f-avx2",
+      "kind": "sign",
+      "category": "sign",
+      "family": "slh-dsa",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 205"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 48,
+        "sk": 96,
+        "sig": 35664,
+        "seed": 72,
+        "ctx": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/sphincs/sphincsplus",
+        "commit": "ef36d20ff3588324ad69f844507b8217f008f35a",
+        "license": "(LicenseRef-SPHINCS-PLUS-Public-Domain OR CC0-1.0 OR 0BSD OR MIT-0) AND MIT",
+        "files": [
+          "LICENSE",
+          "LICENSES/0BSD.txt",
+          "LICENSES/CC0-1.0.txt",
+          "LICENSES/LicenseRef-SPHINCS-PLUS-Public-Domain.txt",
+          "LICENSES/MIT-0.txt",
+          "LICENSES/MIT.txt",
+          "sha2-avx2/address.c",
+          "sha2-avx2/address.h",
+          "sha2-avx2/api.h",
+          "sha2-avx2/context.h",
+          "sha2-avx2/fors.c",
+          "sha2-avx2/fors.h",
+          "sha2-avx2/hash.h",
+          "sha2-avx2/hash_sha2.c",
+          "sha2-avx2/hash_sha2x8.c",
+          "sha2-avx2/hashx8.h",
+          "sha2-avx2/merkle.c",
+          "sha2-avx2/merkle.h",
+          "sha2-avx2/params.h",
+          "sha2-avx2/params/params-sphincs-sha2-192f.h",
+          "sha2-avx2/randombytes.h",
+          "sha2-avx2/sha2.c",
+          "sha2-avx2/sha2.h",
+          "sha2-avx2/sha256avx.c",
+          "sha2-avx2/sha256avx.h",
+          "sha2-avx2/sha256x8.c",
+          "sha2-avx2/sha256x8.h",
+          "sha2-avx2/sha2_offsets.h",
+          "sha2-avx2/sha512x4.c",
+          "sha2-avx2/sha512x4.h",
+          "sha2-avx2/sign.c",
+          "sha2-avx2/thash.h",
+          "sha2-avx2/thash_sha2_simple.c",
+          "sha2-avx2/thash_sha2_simplex8.c",
+          "sha2-avx2/thashx8.h",
+          "sha2-avx2/utils.c",
+          "sha2-avx2/utils.h",
+          "sha2-avx2/utilsx8.c",
+          "sha2-avx2/utilsx8.h",
+          "sha2-avx2/wots.c",
+          "sha2-avx2/wots.h",
+          "sha2-avx2/wotsx8.h"
+        ]
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-siggen.json",
+          "kat/acvp-sigver.json"
+        ]
+      },
+      "dir": "sign/slh-dsa/slh-dsa-sha2-192f-avx2",
+      "source": {
+        "tag": "designer",
+        "label": "designers' code (SPHINCS+ submission team)"
+      }
+    },
+    {
       "id": "slh-dsa-sha2-192s",
       "kind": "sign",
       "category": "sign",
@@ -182994,6 +183408,100 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "slh-dsa-sha2-192s-avx2",
+      "kind": "sign",
+      "category": "sign",
+      "family": "slh-dsa",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 205"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 48,
+        "sk": 96,
+        "sig": 16224,
+        "seed": 72,
+        "ctx": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/sphincs/sphincsplus",
+        "commit": "ef36d20ff3588324ad69f844507b8217f008f35a",
+        "license": "(LicenseRef-SPHINCS-PLUS-Public-Domain OR CC0-1.0 OR 0BSD OR MIT-0) AND MIT",
+        "files": [
+          "LICENSE",
+          "LICENSES/0BSD.txt",
+          "LICENSES/CC0-1.0.txt",
+          "LICENSES/LicenseRef-SPHINCS-PLUS-Public-Domain.txt",
+          "LICENSES/MIT-0.txt",
+          "LICENSES/MIT.txt",
+          "sha2-avx2/address.c",
+          "sha2-avx2/address.h",
+          "sha2-avx2/api.h",
+          "sha2-avx2/context.h",
+          "sha2-avx2/fors.c",
+          "sha2-avx2/fors.h",
+          "sha2-avx2/hash.h",
+          "sha2-avx2/hash_sha2.c",
+          "sha2-avx2/hash_sha2x8.c",
+          "sha2-avx2/hashx8.h",
+          "sha2-avx2/merkle.c",
+          "sha2-avx2/merkle.h",
+          "sha2-avx2/params.h",
+          "sha2-avx2/params/params-sphincs-sha2-192s.h",
+          "sha2-avx2/randombytes.h",
+          "sha2-avx2/sha2.c",
+          "sha2-avx2/sha2.h",
+          "sha2-avx2/sha256avx.c",
+          "sha2-avx2/sha256avx.h",
+          "sha2-avx2/sha256x8.c",
+          "sha2-avx2/sha256x8.h",
+          "sha2-avx2/sha2_offsets.h",
+          "sha2-avx2/sha512x4.c",
+          "sha2-avx2/sha512x4.h",
+          "sha2-avx2/sign.c",
+          "sha2-avx2/thash.h",
+          "sha2-avx2/thash_sha2_simple.c",
+          "sha2-avx2/thash_sha2_simplex8.c",
+          "sha2-avx2/thashx8.h",
+          "sha2-avx2/utils.c",
+          "sha2-avx2/utils.h",
+          "sha2-avx2/utilsx8.c",
+          "sha2-avx2/utilsx8.h",
+          "sha2-avx2/wots.c",
+          "sha2-avx2/wots.h",
+          "sha2-avx2/wotsx8.h"
+        ]
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-siggen.json",
+          "kat/acvp-sigver.json"
+        ]
+      },
+      "dir": "sign/slh-dsa/slh-dsa-sha2-192s-avx2",
+      "source": {
+        "tag": "designer",
+        "label": "designers' code (SPHINCS+ submission team)"
       }
     },
     {
@@ -183050,6 +183558,100 @@
       }
     },
     {
+      "id": "slh-dsa-sha2-256f-avx2",
+      "kind": "sign",
+      "category": "sign",
+      "family": "slh-dsa",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 205"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 64,
+        "sk": 128,
+        "sig": 49856,
+        "seed": 96,
+        "ctx": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/sphincs/sphincsplus",
+        "commit": "ef36d20ff3588324ad69f844507b8217f008f35a",
+        "license": "(LicenseRef-SPHINCS-PLUS-Public-Domain OR CC0-1.0 OR 0BSD OR MIT-0) AND MIT",
+        "files": [
+          "LICENSE",
+          "LICENSES/0BSD.txt",
+          "LICENSES/CC0-1.0.txt",
+          "LICENSES/LicenseRef-SPHINCS-PLUS-Public-Domain.txt",
+          "LICENSES/MIT-0.txt",
+          "LICENSES/MIT.txt",
+          "sha2-avx2/address.c",
+          "sha2-avx2/address.h",
+          "sha2-avx2/api.h",
+          "sha2-avx2/context.h",
+          "sha2-avx2/fors.c",
+          "sha2-avx2/fors.h",
+          "sha2-avx2/hash.h",
+          "sha2-avx2/hash_sha2.c",
+          "sha2-avx2/hash_sha2x8.c",
+          "sha2-avx2/hashx8.h",
+          "sha2-avx2/merkle.c",
+          "sha2-avx2/merkle.h",
+          "sha2-avx2/params.h",
+          "sha2-avx2/params/params-sphincs-sha2-256f.h",
+          "sha2-avx2/randombytes.h",
+          "sha2-avx2/sha2.c",
+          "sha2-avx2/sha2.h",
+          "sha2-avx2/sha256avx.c",
+          "sha2-avx2/sha256avx.h",
+          "sha2-avx2/sha256x8.c",
+          "sha2-avx2/sha256x8.h",
+          "sha2-avx2/sha2_offsets.h",
+          "sha2-avx2/sha512x4.c",
+          "sha2-avx2/sha512x4.h",
+          "sha2-avx2/sign.c",
+          "sha2-avx2/thash.h",
+          "sha2-avx2/thash_sha2_simple.c",
+          "sha2-avx2/thash_sha2_simplex8.c",
+          "sha2-avx2/thashx8.h",
+          "sha2-avx2/utils.c",
+          "sha2-avx2/utils.h",
+          "sha2-avx2/utilsx8.c",
+          "sha2-avx2/utilsx8.h",
+          "sha2-avx2/wots.c",
+          "sha2-avx2/wots.h",
+          "sha2-avx2/wotsx8.h"
+        ]
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-siggen.json",
+          "kat/acvp-sigver.json"
+        ]
+      },
+      "dir": "sign/slh-dsa/slh-dsa-sha2-256f-avx2",
+      "source": {
+        "tag": "designer",
+        "label": "designers' code (SPHINCS+ submission team)"
+      }
+    },
+    {
       "id": "slh-dsa-sha2-256s",
       "kind": "sign",
       "category": "sign",
@@ -183100,6 +183702,100 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "slh-dsa-sha2-256s-avx2",
+      "kind": "sign",
+      "category": "sign",
+      "family": "slh-dsa",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 205"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 64,
+        "sk": 128,
+        "sig": 29792,
+        "seed": 96,
+        "ctx": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/sphincs/sphincsplus",
+        "commit": "ef36d20ff3588324ad69f844507b8217f008f35a",
+        "license": "(LicenseRef-SPHINCS-PLUS-Public-Domain OR CC0-1.0 OR 0BSD OR MIT-0) AND MIT",
+        "files": [
+          "LICENSE",
+          "LICENSES/0BSD.txt",
+          "LICENSES/CC0-1.0.txt",
+          "LICENSES/LicenseRef-SPHINCS-PLUS-Public-Domain.txt",
+          "LICENSES/MIT-0.txt",
+          "LICENSES/MIT.txt",
+          "sha2-avx2/address.c",
+          "sha2-avx2/address.h",
+          "sha2-avx2/api.h",
+          "sha2-avx2/context.h",
+          "sha2-avx2/fors.c",
+          "sha2-avx2/fors.h",
+          "sha2-avx2/hash.h",
+          "sha2-avx2/hash_sha2.c",
+          "sha2-avx2/hash_sha2x8.c",
+          "sha2-avx2/hashx8.h",
+          "sha2-avx2/merkle.c",
+          "sha2-avx2/merkle.h",
+          "sha2-avx2/params.h",
+          "sha2-avx2/params/params-sphincs-sha2-256s.h",
+          "sha2-avx2/randombytes.h",
+          "sha2-avx2/sha2.c",
+          "sha2-avx2/sha2.h",
+          "sha2-avx2/sha256avx.c",
+          "sha2-avx2/sha256avx.h",
+          "sha2-avx2/sha256x8.c",
+          "sha2-avx2/sha256x8.h",
+          "sha2-avx2/sha2_offsets.h",
+          "sha2-avx2/sha512x4.c",
+          "sha2-avx2/sha512x4.h",
+          "sha2-avx2/sign.c",
+          "sha2-avx2/thash.h",
+          "sha2-avx2/thash_sha2_simple.c",
+          "sha2-avx2/thash_sha2_simplex8.c",
+          "sha2-avx2/thashx8.h",
+          "sha2-avx2/utils.c",
+          "sha2-avx2/utils.h",
+          "sha2-avx2/utilsx8.c",
+          "sha2-avx2/utilsx8.h",
+          "sha2-avx2/wots.c",
+          "sha2-avx2/wots.h",
+          "sha2-avx2/wotsx8.h"
+        ]
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-siggen.json",
+          "kat/acvp-sigver.json"
+        ]
+      },
+      "dir": "sign/slh-dsa/slh-dsa-sha2-256s-avx2",
+      "source": {
+        "tag": "designer",
+        "label": "designers' code (SPHINCS+ submission team)"
       }
     },
     {
@@ -183262,6 +183958,102 @@
       }
     },
     {
+      "id": "slh-dsa-shake-192f-avx2",
+      "kind": "sign",
+      "category": "sign",
+      "family": "slh-dsa",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 205"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 48,
+        "sk": 96,
+        "sig": 35664,
+        "seed": 72,
+        "ctx": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/sphincs/sphincsplus",
+        "commit": "ef36d20ff3588324ad69f844507b8217f008f35a",
+        "license": "(LicenseRef-SPHINCS-PLUS-Public-Domain OR CC0-1.0 OR 0BSD OR MIT-0) AND MIT",
+        "files": [
+          "LICENSE",
+          "LICENSES/0BSD.txt",
+          "LICENSES/CC0-1.0.txt",
+          "LICENSES/LicenseRef-SPHINCS-PLUS-Public-Domain.txt",
+          "LICENSES/MIT-0.txt",
+          "LICENSES/MIT.txt",
+          "shake-avx2/address.c",
+          "shake-avx2/address.h",
+          "shake-avx2/api.h",
+          "shake-avx2/context.h",
+          "shake-avx2/fips202.c",
+          "shake-avx2/fips202.h",
+          "shake-avx2/fips202x4.c",
+          "shake-avx2/fips202x4.h",
+          "shake-avx2/fors.c",
+          "shake-avx2/fors.h",
+          "shake-avx2/hash.h",
+          "shake-avx2/hash_shake.c",
+          "shake-avx2/hash_shakex4.c",
+          "shake-avx2/hashx4.h",
+          "shake-avx2/keccak4x/KeccakP-1600-times4-SIMD256.c",
+          "shake-avx2/keccak4x/KeccakP-1600-times4-SnP.h",
+          "shake-avx2/keccak4x/KeccakP-1600-unrolling.macros",
+          "shake-avx2/keccak4x/SIMD256-config.h",
+          "shake-avx2/keccak4x/align.h",
+          "shake-avx2/keccak4x/brg_endian.h",
+          "shake-avx2/merkle.c",
+          "shake-avx2/merkle.h",
+          "shake-avx2/params.h",
+          "shake-avx2/params/params-sphincs-shake-192f.h",
+          "shake-avx2/randombytes.h",
+          "shake-avx2/shake_offsets.h",
+          "shake-avx2/sign.c",
+          "shake-avx2/thash.h",
+          "shake-avx2/thash_shake_simple.c",
+          "shake-avx2/thash_shake_simplex4.c",
+          "shake-avx2/thashx4.h",
+          "shake-avx2/utils.c",
+          "shake-avx2/utils.h",
+          "shake-avx2/utilsx4.c",
+          "shake-avx2/utilsx4.h",
+          "shake-avx2/wots.c",
+          "shake-avx2/wots.h",
+          "shake-avx2/wotsx4.h"
+        ]
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-siggen.json",
+          "kat/acvp-sigver.json"
+        ]
+      },
+      "dir": "sign/slh-dsa/slh-dsa-shake-192f-avx2",
+      "source": {
+        "tag": "designer",
+        "label": "designers' code (SPHINCS+ submission team)"
+      }
+    },
+    {
       "id": "slh-dsa-shake-192s",
       "kind": "sign",
       "category": "sign",
@@ -183312,6 +184104,102 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "slh-dsa-shake-192s-avx2",
+      "kind": "sign",
+      "category": "sign",
+      "family": "slh-dsa",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 205"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 48,
+        "sk": 96,
+        "sig": 16224,
+        "seed": 72,
+        "ctx": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/sphincs/sphincsplus",
+        "commit": "ef36d20ff3588324ad69f844507b8217f008f35a",
+        "license": "(LicenseRef-SPHINCS-PLUS-Public-Domain OR CC0-1.0 OR 0BSD OR MIT-0) AND MIT",
+        "files": [
+          "LICENSE",
+          "LICENSES/0BSD.txt",
+          "LICENSES/CC0-1.0.txt",
+          "LICENSES/LicenseRef-SPHINCS-PLUS-Public-Domain.txt",
+          "LICENSES/MIT-0.txt",
+          "LICENSES/MIT.txt",
+          "shake-avx2/address.c",
+          "shake-avx2/address.h",
+          "shake-avx2/api.h",
+          "shake-avx2/context.h",
+          "shake-avx2/fips202.c",
+          "shake-avx2/fips202.h",
+          "shake-avx2/fips202x4.c",
+          "shake-avx2/fips202x4.h",
+          "shake-avx2/fors.c",
+          "shake-avx2/fors.h",
+          "shake-avx2/hash.h",
+          "shake-avx2/hash_shake.c",
+          "shake-avx2/hash_shakex4.c",
+          "shake-avx2/hashx4.h",
+          "shake-avx2/keccak4x/KeccakP-1600-times4-SIMD256.c",
+          "shake-avx2/keccak4x/KeccakP-1600-times4-SnP.h",
+          "shake-avx2/keccak4x/KeccakP-1600-unrolling.macros",
+          "shake-avx2/keccak4x/SIMD256-config.h",
+          "shake-avx2/keccak4x/align.h",
+          "shake-avx2/keccak4x/brg_endian.h",
+          "shake-avx2/merkle.c",
+          "shake-avx2/merkle.h",
+          "shake-avx2/params.h",
+          "shake-avx2/params/params-sphincs-shake-192s.h",
+          "shake-avx2/randombytes.h",
+          "shake-avx2/shake_offsets.h",
+          "shake-avx2/sign.c",
+          "shake-avx2/thash.h",
+          "shake-avx2/thash_shake_simple.c",
+          "shake-avx2/thash_shake_simplex4.c",
+          "shake-avx2/thashx4.h",
+          "shake-avx2/utils.c",
+          "shake-avx2/utils.h",
+          "shake-avx2/utilsx4.c",
+          "shake-avx2/utilsx4.h",
+          "shake-avx2/wots.c",
+          "shake-avx2/wots.h",
+          "shake-avx2/wotsx4.h"
+        ]
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-siggen.json",
+          "kat/acvp-sigver.json"
+        ]
+      },
+      "dir": "sign/slh-dsa/slh-dsa-shake-192s-avx2",
+      "source": {
+        "tag": "designer",
+        "label": "designers' code (SPHINCS+ submission team)"
       }
     },
     {
@@ -183368,6 +184256,102 @@
       }
     },
     {
+      "id": "slh-dsa-shake-256f-avx2",
+      "kind": "sign",
+      "category": "sign",
+      "family": "slh-dsa",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 205"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 64,
+        "sk": 128,
+        "sig": 49856,
+        "seed": 96,
+        "ctx": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/sphincs/sphincsplus",
+        "commit": "ef36d20ff3588324ad69f844507b8217f008f35a",
+        "license": "(LicenseRef-SPHINCS-PLUS-Public-Domain OR CC0-1.0 OR 0BSD OR MIT-0) AND MIT",
+        "files": [
+          "LICENSE",
+          "LICENSES/0BSD.txt",
+          "LICENSES/CC0-1.0.txt",
+          "LICENSES/LicenseRef-SPHINCS-PLUS-Public-Domain.txt",
+          "LICENSES/MIT-0.txt",
+          "LICENSES/MIT.txt",
+          "shake-avx2/address.c",
+          "shake-avx2/address.h",
+          "shake-avx2/api.h",
+          "shake-avx2/context.h",
+          "shake-avx2/fips202.c",
+          "shake-avx2/fips202.h",
+          "shake-avx2/fips202x4.c",
+          "shake-avx2/fips202x4.h",
+          "shake-avx2/fors.c",
+          "shake-avx2/fors.h",
+          "shake-avx2/hash.h",
+          "shake-avx2/hash_shake.c",
+          "shake-avx2/hash_shakex4.c",
+          "shake-avx2/hashx4.h",
+          "shake-avx2/keccak4x/KeccakP-1600-times4-SIMD256.c",
+          "shake-avx2/keccak4x/KeccakP-1600-times4-SnP.h",
+          "shake-avx2/keccak4x/KeccakP-1600-unrolling.macros",
+          "shake-avx2/keccak4x/SIMD256-config.h",
+          "shake-avx2/keccak4x/align.h",
+          "shake-avx2/keccak4x/brg_endian.h",
+          "shake-avx2/merkle.c",
+          "shake-avx2/merkle.h",
+          "shake-avx2/params.h",
+          "shake-avx2/params/params-sphincs-shake-256f.h",
+          "shake-avx2/randombytes.h",
+          "shake-avx2/shake_offsets.h",
+          "shake-avx2/sign.c",
+          "shake-avx2/thash.h",
+          "shake-avx2/thash_shake_simple.c",
+          "shake-avx2/thash_shake_simplex4.c",
+          "shake-avx2/thashx4.h",
+          "shake-avx2/utils.c",
+          "shake-avx2/utils.h",
+          "shake-avx2/utilsx4.c",
+          "shake-avx2/utilsx4.h",
+          "shake-avx2/wots.c",
+          "shake-avx2/wots.h",
+          "shake-avx2/wotsx4.h"
+        ]
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-siggen.json",
+          "kat/acvp-sigver.json"
+        ]
+      },
+      "dir": "sign/slh-dsa/slh-dsa-shake-256f-avx2",
+      "source": {
+        "tag": "designer",
+        "label": "designers' code (SPHINCS+ submission team)"
+      }
+    },
+    {
       "id": "slh-dsa-shake-256s",
       "kind": "sign",
       "category": "sign",
@@ -183418,6 +184402,102 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "slh-dsa-shake-256s-avx2",
+      "kind": "sign",
+      "category": "sign",
+      "family": "slh-dsa",
+      "aliases": [],
+      "tier": "safe",
+      "status": "active",
+      "standards": [
+        "FIPS 205"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 64,
+        "sk": 128,
+        "sig": 29792,
+        "seed": 96,
+        "ctx": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/sphincs/sphincsplus",
+        "commit": "ef36d20ff3588324ad69f844507b8217f008f35a",
+        "license": "(LicenseRef-SPHINCS-PLUS-Public-Domain OR CC0-1.0 OR 0BSD OR MIT-0) AND MIT",
+        "files": [
+          "LICENSE",
+          "LICENSES/0BSD.txt",
+          "LICENSES/CC0-1.0.txt",
+          "LICENSES/LicenseRef-SPHINCS-PLUS-Public-Domain.txt",
+          "LICENSES/MIT-0.txt",
+          "LICENSES/MIT.txt",
+          "shake-avx2/address.c",
+          "shake-avx2/address.h",
+          "shake-avx2/api.h",
+          "shake-avx2/context.h",
+          "shake-avx2/fips202.c",
+          "shake-avx2/fips202.h",
+          "shake-avx2/fips202x4.c",
+          "shake-avx2/fips202x4.h",
+          "shake-avx2/fors.c",
+          "shake-avx2/fors.h",
+          "shake-avx2/hash.h",
+          "shake-avx2/hash_shake.c",
+          "shake-avx2/hash_shakex4.c",
+          "shake-avx2/hashx4.h",
+          "shake-avx2/keccak4x/KeccakP-1600-times4-SIMD256.c",
+          "shake-avx2/keccak4x/KeccakP-1600-times4-SnP.h",
+          "shake-avx2/keccak4x/KeccakP-1600-unrolling.macros",
+          "shake-avx2/keccak4x/SIMD256-config.h",
+          "shake-avx2/keccak4x/align.h",
+          "shake-avx2/keccak4x/brg_endian.h",
+          "shake-avx2/merkle.c",
+          "shake-avx2/merkle.h",
+          "shake-avx2/params.h",
+          "shake-avx2/params/params-sphincs-shake-256s.h",
+          "shake-avx2/randombytes.h",
+          "shake-avx2/shake_offsets.h",
+          "shake-avx2/sign.c",
+          "shake-avx2/thash.h",
+          "shake-avx2/thash_shake_simple.c",
+          "shake-avx2/thash_shake_simplex4.c",
+          "shake-avx2/thashx4.h",
+          "shake-avx2/utils.c",
+          "shake-avx2/utils.h",
+          "shake-avx2/utilsx4.c",
+          "shake-avx2/utilsx4.h",
+          "shake-avx2/wots.c",
+          "shake-avx2/wots.h",
+          "shake-avx2/wotsx4.h"
+        ]
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-keygen.json",
+          "kat/acvp-siggen.json",
+          "kat/acvp-sigver.json"
+        ]
+      },
+      "dir": "sign/slh-dsa/slh-dsa-shake-256s-avx2",
+      "source": {
+        "tag": "designer",
+        "label": "designers' code (SPHINCS+ submission team)"
       }
     },
     {
@@ -208703,6 +209783,51 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "x25519-s2n",
+      "kind": "kex",
+      "category": "kex",
+      "family": "ecdh",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "RFC 7748"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "pk": 32,
+        "sk": 32,
+        "ss": 32,
+        "seed": 32
+      },
+      "upstream": {
+        "repo": "https://github.com/awslabs/s2n-bignum",
+        "commit": "aa59eba476b9f08fd1f09b6db5ede656f2f48eb0",
+        "license": "Apache-2.0 OR ISC OR MIT-0",
+        "files": [
+          "LICENSE",
+          "include/_internal_s2n_bignum.h",
+          "include/_internal_s2n_bignum_x86.h",
+          "include/_internal_s2n_bignum_x86_att.h",
+          "x86/curve25519/curve25519_x25519.S",
+          "x86/curve25519/curve25519_x25519_alt.S"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/rfc7748.json",
+          "kat/wycheproof-x25519_test.json"
+        ]
+      },
+      "dir": "kex/ecdh/x25519-s2n",
+      "source": {
+        "tag": "library",
+        "label": "s2n-bignum (AWS)"
       }
     },
     {

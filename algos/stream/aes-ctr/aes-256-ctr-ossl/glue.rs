@@ -36,9 +36,39 @@ mod asm {
         rounds: c_int,
     }
 
+    impl AesKey {
+        /// An empty schedule.
+        #[allow(clippy::new_without_default)]
+        pub const fn new() -> Self {
+            AesKey {
+                rd_key: [0; 60],
+                rounds: 0,
+            }
+        }
+
+        /// Writes the AES-256 encryption schedule of `key` (OpenSSL's aesni_set_encrypt_key). Panics on a CPU
+        /// without AES-NI: check [`capable`] (`aesni_capable` outside this crate) first.
+        #[inline]
+        pub fn set_encrypt_key(&mut self, key: &[u8; 32]) {
+            assert!(capable());
+            // SAFETY: 32 readable key bytes (bits = 256) and a writable AES_KEY, on a CPU with AES-NI; the call
+            // fails only for a null pointer or another bit count.
+            let rc = unsafe { aesni_set_encrypt_key(key.as_ptr(), 256, self) };
+            assert_eq!(rc, 0);
+        }
+    }
+
     impl Drop for AesKey {
         fn drop(&mut self) {
-            self.rd_key.zeroize();
+            // Sixteen bytes a store: this runs once per message where the key changes per message.
+            // SAFETY: rd_key is 240 bytes at the start of a 16-byte aligned struct; any bytes are valid.
+            unsafe {
+                &mut *self
+                    .rd_key
+                    .as_mut_ptr()
+                    .cast::<[core::arch::x86_64::__m128i; 15]>()
+            }
+            .zeroize();
             self.rounds = 0;
         }
     }
@@ -104,14 +134,8 @@ mod asm {
 
     /// AES-256 encryption key schedule of a 32-byte key.
     pub fn schedule(key: &[u8; 32]) -> Box<AesKey> {
-        let mut k = Box::new(AesKey {
-            rd_key: [0; 60],
-            rounds: 0,
-        });
-        // SAFETY: 32 readable key bytes (bits = 256) and a writable AES_KEY; the call fails only for a null
-        // pointer or another bit count.
-        let rc = unsafe { aesni_set_encrypt_key(key.as_ptr(), 256, &mut *k) };
-        assert_eq!(rc, 0);
+        let mut k = Box::new(AesKey::new());
+        k.set_encrypt_key(key);
         k
     }
 
@@ -124,6 +148,10 @@ mod asm {
         unsafe { ossl_aes_ctr(p, p, data.len(), k, ivec.as_mut_ptr()) };
     }
 }
+
+/// OpenSSL's AES-NI key schedule, also used by the aes-256-ctr-linux and aes-256-gcm-linux crates.
+#[cfg(target_arch = "x86_64")]
+pub use asm::{capable as aesni_capable, AesKey};
 
 struct Cipher;
 
