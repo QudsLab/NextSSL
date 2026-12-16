@@ -1,0 +1,45 @@
+# Decisions that affect users
+
+The maintainer's decisions about scope, products, versions and licensing, newest first. Each one says what it means
+for someone who uses the libraries.
+
+## 2026-12-17
+
+- **License of the project's own code stays Apache-2.0.** Third-party algorithm code keeps its own license. The
+  names and logos are protected by [TRADEMARKS.md](../TRADEMARKS.md) instead of by a restrictive license, so that
+  modified copies cannot pass as the official libraries.
+- **Security releases do not wait for every package.** A normal release ships all three libraries in every language
+  together. A release that only fixes a vulnerability is published at once to every registry that works; the rest
+  follow as soon as they can.
+- **Library sizes are targets, not hard limits.** TinySSL aims for under 5 MB and CommonSSL for under 10 MB per shared
+  library. A standard algorithm that belongs in the profile may push a library over the target; the size is reported.
+- **API plan.** Version 0.1.0 brings the easy layer (the same small set of calls in every language), streaming
+  hash/MAC/XOF/AEAD, prepared signing keys, and a CI check that frozen signatures, error numbers and algorithm ids do
+  not change. 1.0.0 comes after an external review; from then on SemVer applies.
+- **Algorithms with no recorded license** will move out of the main NextSSL library into a separate archive, after a
+  license scan (in progress). No algorithm is removed. CommonSSL and TinySSL will contain only code with a known
+  license.
+
+## 2026-12-17: one version
+
+NextSSL, CommonSSL and TinySSL always carry the same version number and are released together.
+
+## 2026-12-14: what CommonSSL and TinySSL contain
+
+- CommonSSL: published standards (NIST, IETF, ISO/IEC) of tier `safe`/`standard` with known-answer tests, at NIST
+  post-quantum category 3 or higher. Classical public-key algorithms (RSA, ECDSA, EdDSA, X25519, ...) only inside a
+  hybrid with a post-quantum partner, plus a `compat` set for interoperability.
+- TinySSL: the category-5 subset, authenticated encryption only, plus the same kind of `compat` set.
+- The lists are in `profiles/commonssl.toml` and `profiles/tinyssl.toml`. Within a major version an id is never renamed
+  or removed, except for a security reason stated in the release notes.
+
+## 2026-12-14: speed
+
+The libraries aim to match or beat OpenSSL using trusted upstream code (OpenSSL, AWS-LC, libcrux, XKCP, ...), copied
+unchanged. Every fast variant must pass the original's known-answer tests and a differential test against the base
+crate. Speed claims are measured exactly the way `openssl speed` measures ([WHY_FASTER.md](WHY_FASTER.md)).
+
+## Tiers
+
+`safe` and `standard` algorithms are reachable from the safe API. `legacy`, `broken`, `research` and `candidate`
+algorithms are reachable only through `nextssl_root_*`. `candidate` means the source was found but not fully proven.

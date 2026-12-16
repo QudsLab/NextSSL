@@ -1,0 +1,32 @@
+# OpenSSF Scorecard: a public, automatic score of the repository's security practices
+# (https://github.com/ossf/scorecard). Results go to the repository's code-scanning tab and to the public
+# Scorecard API, which the README badge reads. Builds nothing, so it runs no Rust or C.
+name: scorecard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * 1'   # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions: read-all
+
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write   # upload the SARIF result to code scanning
+      id-token: write          # publish the result to the Scorecard API
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ossf/scorecard-action@v2.6.0
+        with:
+          results_file: scorecard.sarif
+          results_format: sarif
+          publish_results: true
+      - uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: scorecard.sarif

@@ -1,0 +1,37 @@
+# cargo-deny configuration (https://embarkstudios.github.io/cargo-deny/), run weekly by
+# .github/workflows/advisories.yml. It covers the crates.io dependencies in Cargo.lock only. The C and Rust
+# upstreams vendored under algos/ carry their license in algo.toml and in licenses/ (docs/LICENSING.md).
+
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+# Unmaintained crates are reported but do not fail the job; vulnerabilities do.
+unmaintained = "none"
+yanked = "warn"
+
+[licenses]
+version = 2
+# Workspace crates are `publish = false`; their licenses are the project's own decision (docs/LICENSING.md).
+private = { ignore = true }
+confidence-threshold = 0.8
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-1-Clause",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "BlueOak-1.0.0",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "MPL-2.0",                          # cbindgen (build tool); file-level copyleft only
+    "MPL-2.0-no-copyleft-exception",    # base85
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]

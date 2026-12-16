@@ -1,0 +1,11 @@
+# Keep the GitHub Actions used by the workflows up to date (security fixes in actions).
+# Cargo dependencies are checked weekly by .github/workflows/advisories.yml instead: the workspace has thousands of
+# crates, and version bumps change every cached test result, so they are batched by hand (CONTRIBUTING.md).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    target-branch: dev
