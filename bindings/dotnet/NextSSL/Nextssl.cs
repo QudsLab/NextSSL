@@ -95,14 +95,14 @@ public sealed class Nextssl
             nuint x => (ulong)x,
             _ => throw new ArgumentException($"nextssl_{name}: expected an integer, got {v.GetType().Name}"),
         };
-        (System.Numerics.BigInteger lo, System.Numerics.BigInteger hi) = code switch
+        (System.Numerics.BigInteger Lo, System.Numerics.BigInteger Hi) range = code switch
         {
             "I32" => (int.MinValue, int.MaxValue),
             "U16" => (0, ushort.MaxValue),
             "U32" => (0, uint.MaxValue),
             _ => (0, nuint.MaxValue),
         };
-        if (n < lo || n > hi) throw new ArgumentOutOfRangeException(nameof(v), $"nextssl_{name}: {v} out of range for {code}");
+        if (n < range.Lo || n > range.Hi) throw new ArgumentOutOfRangeException(nameof(v), $"nextssl_{name}: {v} out of range for {code}");
         return code == "I32" ? (nint)(long)n : unchecked((nint)(ulong)n);
     }
 
