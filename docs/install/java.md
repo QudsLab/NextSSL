@@ -8,15 +8,8 @@ Three libraries share one C ABI (`nextssl.h`) and the same packages: **CommonSSL
 
 ## <a href="../../README.md#which-library"><img src="../../assets/commonssl_logo.svg" width="28" alt="" /></a> CommonSSL
 
-Download the archive of your platform (shared and static library, `nextssl.h`, licenses):
-
-[![CommonSSL 0.0.3](https://img.shields.io/badge/CommonSSL-0.0.3-2ea043?logo=github&logoColor=white)](https://github.com/QudsLab/NextSSL/releases/tag/commonssl-v0.0.3)
-
-No package of its own in this registry yet. Point the NextSSL package at the library (every NextSSL package honours `NEXTSSL_LIBRARY`):
-
-```sh
-export NEXTSSL_LIBRARY=<unpacked archive>/lib/<library file>
-```
+`io.github.qudslab:commonssl` (the libraries of all platforms are inside the jar)  
+[![CommonSSL 0.0.3](https://img.shields.io/maven-central/v/io.github.qudslab/commonssl?label=Maven%20Central&style=for-the-badge&logo=openjdk&logoColor=white&labelColor=4E7896&color=F58219)](https://central.sonatype.com/artifact/io.github.qudslab/commonssl)
 
 Algorithms outside the CommonSSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 
@@ -27,15 +20,8 @@ Algorithms outside the CommonSSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 
 ## <a href="../../README.md#which-library"><img src="../../assets/tinyssl_logo.svg" width="28" alt="" /></a> TinySSL
 
-Download the archive of your platform (shared and static library, `nextssl.h`, licenses):
-
-[![TinySSL 0.0.3](https://img.shields.io/badge/TinySSL-0.0.3-2ea043?logo=github&logoColor=white)](https://github.com/QudsLab/NextSSL/releases/tag/tinyssl-v0.0.3)
-
-No package of its own in this registry yet. Point the NextSSL package at the library (every NextSSL package honours `NEXTSSL_LIBRARY`):
-
-```sh
-export NEXTSSL_LIBRARY=<unpacked archive>/lib/<library file>
-```
+`io.github.qudslab:tinyssl` (the libraries of all platforms are inside the jar)  
+[![TinySSL 0.0.3](https://img.shields.io/maven-central/v/io.github.qudslab/tinyssl?label=Maven%20Central&style=for-the-badge&logo=openjdk&logoColor=white&labelColor=4E7896&color=F58219)](https://central.sonatype.com/artifact/io.github.qudslab/tinyssl)
 
 Algorithms outside the TinySSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 

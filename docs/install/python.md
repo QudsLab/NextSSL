@@ -9,7 +9,7 @@ Three libraries share one C ABI (`nextssl.h`) and the same packages: **CommonSSL
 ## <a href="../../README.md#which-library"><img src="../../assets/commonssl_logo.svg" width="28" alt="" /></a> CommonSSL
 
 `pip install commonssl` (the library is inside the wheel)  
-[![PyPI](https://img.shields.io/pypi/v/commonssl?label=PyPI&style=for-the-badge&logo=python&logoColor=FFD43B&labelColor=3776AB&color=FFD43B)](https://pypi.org/project/commonssl/)
+[![CommonSSL 0.0.3](https://img.shields.io/pypi/v/commonssl?label=PyPI&style=for-the-badge&logo=python&logoColor=FFD43B&labelColor=3776AB&color=FFD43B)](https://pypi.org/project/commonssl/)
 
 Algorithms outside the CommonSSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 
@@ -21,7 +21,7 @@ Algorithms outside the CommonSSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 ## <a href="../../README.md#which-library"><img src="../../assets/tinyssl_logo.svg" width="28" alt="" /></a> TinySSL
 
 `pip install tinyssl` (the library is inside the wheel)  
-[![PyPI](https://img.shields.io/pypi/v/tinyssl?label=PyPI&style=for-the-badge&logo=python&logoColor=FFD43B&labelColor=3776AB&color=FFD43B)](https://pypi.org/project/tinyssl/)
+[![TinySSL 0.0.3](https://img.shields.io/pypi/v/tinyssl?label=PyPI&style=for-the-badge&logo=python&logoColor=FFD43B&labelColor=3776AB&color=FFD43B)](https://pypi.org/project/tinyssl/)
 
 Algorithms outside the TinySSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 

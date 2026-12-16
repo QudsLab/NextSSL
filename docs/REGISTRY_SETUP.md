@@ -1,6 +1,6 @@
 # Registry setup (NextSSL, CommonSSL, TinySSL)
 
-State: 2026-12-12. Every package is published from GitHub Actions (jobs `publish-*` of `.github/workflows/ci.yml`, environment
+State: 2026-12-16. Every package is published from GitHub Actions (jobs `publish-*` of `.github/workflows/ci.yml`, environment
 `release`), never from a PC. Where the registry supports OIDC trusted publishing, no secret is stored at all; where
 it does not, the token lives only in the GitHub `release` environment secrets of QudsLab/NextSSL.
 
@@ -12,7 +12,7 @@ TinySSL = Tiny Super Secure Layer (owner decision 2026-12-10).
 | Registry | Account | Namespace / packages | Publishing | State |
 |---|---|---|---|---|
 | JSR | GitHub login (Ahmad Yousuf) | scope `@qudslab`: `nextssl`, `commonssl`, `tinyssl` created, descriptions set | OIDC, linked to QudsLab/NextSSL | 0.0.3 published from CI (run 49044188359), no secret needed |
-| Maven Central | 0xahmadyousuf (Sonatype) | namespace `io.github.qudslab` **verified** | user token + signing key (secrets), job publish-maven | 0.0.2 published 2026-12-12 through the website (signed bundle, key 973F258C53F757BFC3095D3222616042A8DF61AD, private part not kept); 0.0.3 published from CI (run 49054151211, key 8369F225037DB306886555DF7694A595A5951423; the job puts the public key on the key servers) |
+| Maven Central | 0xahmadyousuf (Sonatype) | namespace `io.github.qudslab` **verified** | user token + signing key (secrets), job publish-maven | 0.0.2 published 2026-12-12 through the website (signed bundle, key 973F258C53F757BFC3095D3222616042A8DF61AD, private part not kept); `tinyssl` and `commonssl` 0.0.3 published from CI (run 49867473780, job publish-products-maven). nextssl 0.0.3 published from CI (run 49054151211, key 8369F225037DB306886555DF7694A595A5951423; the job puts the public key on the key servers) |
 | npm | user `qudslab` | `nextssl` (unscoped, free) | first version by hand (web login), then OIDC (job publish-npm) | 0.0.2 published by hand 2026-12-12; trusted publisher (QudsLab/NextSSL, ci.yml, env `release`): tested with the version 0.0.2-ci.1 (tag `next`) on 2026-12-12; 0.0.3 published from CI (run 49044188359) |
 | PyPI | QudsLab | `nextssl`, `commonssl`, `tinyssl` | OIDC: QudsLab/NextSSL, ci.yml, env `release` | nextssl 0.0.3 published from CI (run 49044188359), no secret needed; commonssl and tinyssl 0.0.2 (platform wheels that carry the library) from CI run 49596273580 (job publish-products-pypi) |
 | Packagist | 0xAhmadYousuf | `qudslab/nextssl` (free) | from the mirror repo QudsLab/nextssl-php (bindings/php), tag per release; workflow `sync` of the mirror copies the newest release once a day (no Packagist hook yet: without one Packagist crawls only now and then) | 0.0.2 submitted 2026-12-12, 0.0.3 there since 2026-12-13 |
@@ -21,7 +21,7 @@ TinySSL = Tiny Super Secure Layer (owner decision 2026-12-10).
 | Hex | qudslab | `nextssl` | API key (repo secret `HEX_API_KEY`, no expiry), job publish-hex | 0.0.2 published 2026-12-12 from CI (run 49011646904). Every release is staged: the job is green, but the version is public only after the owner approves it under https://hex.pm/dashboard/staged-releases within 7 days. 0.0.3 is staged since 2026-12-13 (run 49044188359) |
 | LuaRocks | 0xAhmadYousuf | `nextssl` (free) | API key (secret), job publish-luarocks | 0.0.2 published 2026-12-12 and 0.0.3 published 2026-12-13, both through the website; the secret exists since 2026-12-13 and every publish run checks it, so the next release comes from CI |
 | crates.io | 0xAhmadYousuf | `nextssl` | OIDC trusted publisher (`QudsLab/NextSSL`, `ci.yml`, environment `release`), job publish-crates | 0.0.2 published 2026-12-12 from CI (run 48994206300, with a token that is deleted since; the package loads the prebuilt library, not the source crates). 0.0.3 published without a token (run 49044188359) |
-| NuGet | QudsLab | `NextSSL` | OIDC trusted-publishing policy for NextSSL*, CommonSSL*, TinySSL* (`ci.yml`, environment `release`), repo variable `NUGET_USER`, job publish-nuget | 0.0.2 published 2026-12-12 from CI (run 49013871562), 0.0.3 (run 49044188359) |
+| NuGet | QudsLab | `NextSSL` | OIDC trusted-publishing policy for NextSSL*, CommonSSL*, TinySSL* (`ci.yml`, environment `release`), repo variable `NUGET_USER`, job publish-nuget | 0.0.2 published 2026-12-12 from CI (run 49013871562), 0.0.3 (run 49044188359); `TinySSL` and `CommonSSL` 0.0.3 (run 49867473780, job publish-products-nuget) |
 | apt | none (files of the GitHub release) | `nextssl`, `nextssl-copyleft` (amd64, arm64) | signed with `MAVEN_GPG_KEY`, job publish-apt (tools/apt_repo.sh), installed and called by job apt-test on Ubuntu x64, Ubuntu arm64 and Debian 13 | 0.0.3 published 2026-12-13 (run 49058021046) |
 | pub.dev | Google account | `nextssl` (free) | first publish by hand, then OIDC from a tag (publish-dart.yml) | 0.0.2 published by hand 2026-12-12; automated publishing enabled 2026-12-13; 0.0.3 published from CI (run 49053003289), no secret needed |
 

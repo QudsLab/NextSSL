@@ -3,7 +3,8 @@
 
 One row per way to install: logos, the NextSSL command and registry badge, and the package names of the two
 products. CommonSSL is the library most applications want; NextSSL has every algorithm; TinySSL is the smallest.
-CommonSSL and TinySSL are released on PyPI (library inside the wheel) and as release archives; for the other languages
+CommonSSL and TinySSL are released on PyPI, NuGet and Maven Central (library inside the package) and as release archives;
+for the other languages
 each page shows how to load the released library through the NextSSL package (NEXTSSL_LIBRARY, which every binding
 honours).
 """
@@ -92,7 +93,17 @@ PRODUCTS = [("commonssl", "CommonSSL", "assets/commonssl_logo.svg"),
             ("tinyssl", "TinySSL", "assets/tinyssl_logo.svg")]
 
 COLUMNS = [PRODUCTS[1], PRODUCTS[0], PRODUCTS[2]]  # NextSSL first, as in the size table
-RELEASED = {"python"}  # languages with CommonSSL and TinySSL packages on their registry
+# languages with CommonSSL and TinySSL packages on their registry: registry URL and badge URL of the product
+# ({p} = commonssl / tinyssl, {P} = CommonSSL / TinySSL) and where the library is
+RELEASED = {
+    "python": ("https://pypi.org/project/{p}/", shield("pypi/v/{p}", "PyPI", "python", "FFD43B", "3776AB", "FFD43B"),
+               "the library is inside the wheel"),
+    "dotnet": ("https://www.nuget.org/packages/{P}", shield("nuget/v/{P}", "NuGet", "nuget", "white", "512BD4", "68217A"),
+               "the libraries of all platforms are inside the package"),
+    "java": ("https://central.sonatype.com/artifact/io.github.qudslab/{p}",
+             shield("maven-central/v/io.github.qudslab/{p}", "Maven%20Central", "openjdk", "white", "4E7896", "F58219"),
+             "the libraries of all platforms are inside the jar"),
+}
 
 
 def badge(label, message, color, url, logo=""):
@@ -174,10 +185,8 @@ def page(row, version):
         tag = "%s-v%s" % (p, products)
         rel_url = "https://github.com/QudsLab/NextSSL/releases/tag/" + tag
         if key in RELEASED:
-            c = prod_cmd.replace("{p}", p).replace("{P}", name)
-            out += ["`%s` (the library is inside the wheel)  " % c,
-                    "[![PyPI](%s)](https://pypi.org/project/%s/)"
-                    % (shield("pypi/v/" + p, "PyPI", "python", "FFD43B", "3776AB", "FFD43B"), p), "",
+            c, url, img, where = (t.replace("{p}", p).replace("{P}", name) for t in (prod_cmd, *RELEASED[key]))
+            out += ["`%s` (%s)  " % (c, where), "[![%s %s](%s)](%s)" % (name, products, img, url), "",
                     "Algorithms outside the %s set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`." % name, ""]
             continue
         if key in WASM:

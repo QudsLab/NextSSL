@@ -1,17 +1,21 @@
 {
  "platform": "windows-x64",
- "note": "shared library alone (tools/product_build.py: release, LTO) and the released packages that carry it",
+ "note": "shared library alone (tools/product_build.py: release, LTO) and the released packages that carry it; NuGet and Maven packages hold the libraries of all five platforms",
  "version": "0.0.3",
  "commonssl": {
   "library": 7758848,
   "packages": {
-   "pypi": 3288969
+   "pypi": 3288969,
+   "nuget": 14490570,
+   "maven": 14032218
   }
  },
  "tinyssl": {
   "library": 4218880,
   "packages": {
-   "pypi": 1880849
+   "pypi": 1880849,
+   "nuget": 8193859,
+   "maven": 7944669
   }
  }
 }
