@@ -327,6 +327,30 @@ pub fn all() -> Vec<(&'static str, Algo)> {
             ),
         ),
         (
+            "ecdh-p256-graviola",
+            Algo::Kex(nextssl_algo_ecdh_p256_graviola::new(&p).expect("ecdh-p256-graviola")),
+        ),
+        (
+            "ecdh-p384-graviola",
+            Algo::Kex(nextssl_algo_ecdh_p384_graviola::new(&p).expect("ecdh-p384-graviola")),
+        ),
+        (
+            "ecdsa-p256-graviola",
+            Algo::Sign(nextssl_algo_ecdsa_p256_graviola::new(&p).expect("ecdsa-p256-graviola")),
+        ),
+        (
+            "ecdsa-p384-graviola",
+            Algo::Sign(nextssl_algo_ecdsa_p384_graviola::new(&p).expect("ecdsa-p384-graviola")),
+        ),
+        (
+            "ed25519-graviola",
+            Algo::Sign(nextssl_algo_ed25519_graviola::new(&p).expect("ed25519-graviola")),
+        ),
+        (
+            "ed448-ossl",
+            Algo::Sign(nextssl_algo_ed448_ossl::new(&p).expect("ed448-ossl")),
+        ),
+        (
             "hmac-sha256-ossl",
             Algo::Mac(nextssl_algo_hmac_sha256_ossl::new(&p).expect("hmac-sha256-ossl")),
         ),
@@ -441,6 +465,10 @@ pub fn all() -> Vec<(&'static str, Algo)> {
         (
             "x25519-s2n",
             Algo::Kex(nextssl_algo_x25519_s2n::new(&p).expect("x25519-s2n")),
+        ),
+        (
+            "x448-ossl",
+            Algo::Kex(nextssl_algo_x448_ossl::new(&p).expect("x448-ossl")),
         ),
         (
             "aegis128l",

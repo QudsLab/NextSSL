@@ -18,7 +18,7 @@ THEMES = {"light": dict(bg="#ffffff", ink="#191919", ink2="#666666", grid="#e7e7
           "dark": dict(bg="#191919", ink="#efefef", ink2="#9c9c9c", grid="#303030", bar="#338ced")}
 
 # the fast variants of an id (the same list as tools/bench/run.py)
-VARIANT = re.compile(r"-(libcrux|aegisc|ring|ossl|asm|sodium|s2n|native|linux|avx2)$")
+VARIANT = re.compile(r"-(libcrux|aegisc|ring|ossl|asm|sodium|s2n|native|linux|avx2|graviola)$")
 
 SIZE = {"bulk16": "16 B", "bulk256": "256 B", "bulk1024": "1 KiB", "bulk": "16 KiB", "bulk4194304": "4 MiB"}
 

@@ -1,5 +1,5 @@
 //! Hybrid KEM SecP384r1MLKEM1024 (draft-ietf-tls-ecdhe-mlkem, TLS group 0x11ED): P-384 ECDH || ML-KEM-1024, secure while
-//! either half holds. Glue only: the halves are the existing `ml-kem-1024-native` (ML-KEM-1024, FIPS 203) and `ecdh-p384` (P-384 ECDH)
+//! either half holds. Glue only: the halves are the existing `ml-kem-1024-native` (ML-KEM-1024, FIPS 203) and `ecdh-p384-graviola` (P-384 ECDH)
 //! adapters; this crate only splits and concatenates their bytes, as the draft defines and as OpenSSL 3.5
 //! (providers/implementations/kem/mlx_kem.c) and rustls 0.23 (src/crypto/aws_lc_rs/pq/hybrid.rs) do.
 //!
@@ -7,7 +7,7 @@
 //! pk = uncompressed point (97) || ML-KEM-1024 ek (1568); sk = P-384 scalar (48) || ML-KEM-1024 dk (3168); ct = ephemeral uncompressed point (97) || ML-KEM-1024 ct (1568);
 //! ss = P-384 ECDH secret (48) || ML-KEM-1024 ss (32). seed = P-384 ECDH seed (48) || d||z (64) (each half's own keygen seed); coins = ephemeral seed (48) ||
 //! m (32) (the ML-KEM-1024 coins and the seed of the ephemeral P-384 ECDH key pair). An invalid P-384 ECDH point or an
-//! all-zero P-384 ECDH secret is an explicit error (the ecdh-p384 adapter's checks); the ML-KEM-1024 half keeps its implicit
+//! all-zero P-384 ECDH secret is an explicit error (the ecdh-p384-graviola adapter's checks); the ML-KEM-1024 half keeps its implicit
 //! rejection.
 
 use nextssl_core::{
@@ -146,7 +146,7 @@ impl Kem for Hybrid {
 pub fn new(_params: &Params) -> Result<Box<dyn Kem>> {
     Ok(Box::new(Hybrid {
         pq: nextssl_algo_ml_kem_1024_native::new(&Params::new())?,
-        ec: nextssl_algo_ecdh_p384::new(&Params::new())?,
+        ec: nextssl_algo_ecdh_p384_graviola::new(&Params::new())?,
     }))
 }
 
@@ -180,7 +180,7 @@ mod tests {
         let k = new(&Params::new()).unwrap();
         let (pq, ec) = (
             nextssl_algo_ml_kem_1024_native::new(&Params::new()).unwrap(),
-            nextssl_algo_ecdh_p384::new(&Params::new()).unwrap(),
+            nextssl_algo_ecdh_p384_graviola::new(&Params::new()).unwrap(),
         );
         let seed: Vec<u8> = (0..SEED as u32).map(|i| (i * 7 + 3) as u8).collect();
         let coins: Vec<u8> = (0..COINS as u32).map(|i| (i * 13 + 5) as u8).collect();

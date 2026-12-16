@@ -1,0 +1,28 @@
+id        = "ed25519-graviola"
+kind      = "sign"
+category  = "sign"
+family    = "eddsa"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["RFC 8032", "FIPS 186-5", "RFC 9864"]
+# COSE -19 = Ed25519 (RFC 9864, fully specified, recommended). -8 "EdDSA" is deprecated by RFC 9864
+# because it does not name the curve.
+oid       = ""  # same algorithm as ed25519; OID lookups resolve to it
+fips      = true
+copyleft  = false
+upstream  = { crate = "graviola", version = "=0.4.6", license = "Apache-2.0 OR ISC OR MIT-0" }
+# Fast variant of ed25519: key generation and signing by graviola (Joe Birr-Pixton) over the formally verified
+# s2n-bignum assembly (AWS) for x86_64 and aarch64; verification by the ed25519 crate (verify_strict). Other CPUs and
+# targets use the ed25519 crate. Same encodings, signatures and KAT files; a differential test compares both.
+
+[kat]
+files = ["kat/rfc8032-7.1.json", "kat/wycheproof-ed25519_test.json"]
+
+# sk is the 32-byte RFC 8032 secret seed. Pure Ed25519 has no context string (ctx = 0).
+[sizes]
+pk   = 32
+sk   = 32
+sig  = 64
+seed = 32
+ctx  = 0

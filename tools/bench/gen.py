@@ -10,7 +10,7 @@ prof = tomllib.loads((ROOT / 'profiles/commonssl.toml').read_text(encoding='utf-
 EC = ['x25519', 'x448', 'ed25519', 'ed448', 'ecdh-p256', 'ecdh-p384', 'ecdh-p521', 'ecdsa-p256', 'ecdsa-p384', 'ecdsa-p521']
 ids = [i for v in prof['core'].values() for i in v] + EC
 idx = {}
-FAST = ('-libcrux', '-aegisc', '-ring', '-ossl', '-asm', '-sodium', '-s2n', '-native', '-linux', '-avx2')  # fast variants of a profile id are measured next to it
+FAST = ('-libcrux', '-aegisc', '-ring', '-ossl', '-asm', '-sodium', '-s2n', '-native', '-linux', '-avx2', '-graviola')  # fast variants of a profile id are measured next to it
 for f in ROOT.glob('algos/*/*/*/algo.toml'):
     d = tomllib.loads(f.read_text(encoding='utf-8'))
     idx[d['id']] = (d['kind'], f.parent)

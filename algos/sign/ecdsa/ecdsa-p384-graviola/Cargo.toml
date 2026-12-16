@@ -1,0 +1,28 @@
+[package]
+name = "nextssl-algo-ecdsa-p384-graviola"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version = "1.89"
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+# CPUs and targets graviola does not cover, and what it leaves out.
+nextssl-algo-ecdsa-p384 = { path = "../ecdsa-p384" }
+
+[target.'cfg(any(target_arch = "x86_64", all(target_arch = "aarch64", not(target_os = "windows"))))'.dependencies]
+graviola = "=0.4.6"
+p384 = { version = "=0.14.0", default-features = false, features = ["ecdsa", "arithmetic", "alloc"] }
+rfc6979 = "=0.6.0"
+sha2 = "0.11"
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

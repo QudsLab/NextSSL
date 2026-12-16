@@ -3445,3 +3445,10 @@
 00112a 2c70dccf49f7803d slh-dsa-shake-256f-avx2
 00112b 64cb31ea8bd1e0f8 slh-dsa-shake-256s-avx2
 00112c 36c3ed6933e7e745 aes-256-ctr-linux
+00112d d7ed5e0ff5baa365 ecdh-p256-graviola
+00112e b9be332a6fd1af86 ecdh-p384-graviola
+00112f 4e01f145a9e2337b x448-ossl
+001130 c2651d4f7fb3050a ecdsa-p256-graviola
+001131 0bda50e00a23965a ecdsa-p384-graviola
+001132 9d20f84990d47060 ed25519-graviola
+001133 67d3a50b16d8b7f3 ed448-ossl

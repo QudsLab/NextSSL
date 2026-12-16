@@ -39366,6 +39366,46 @@
       }
     },
     {
+      "id": "ecdh-p256-graviola",
+      "kind": "kex",
+      "category": "kex",
+      "family": "ecdh",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "SEC 1",
+        "NIST SP 800-56A Rev. 3"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 65,
+        "sk": 32,
+        "ss": 32,
+        "seed": {
+          "min": 32,
+          "max": 32
+        }
+      },
+      "upstream": {
+        "crate": "graviola",
+        "version": "=0.4.6",
+        "license": "Apache-2.0 OR ISC OR MIT-0"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/wycheproof-ecdh_secp256r1_ecpoint_test.json"
+        ]
+      },
+      "dir": "kex/ecdh/ecdh-p256-graviola",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
       "id": "ecdh-p384",
       "kind": "kex",
       "category": "kex",
@@ -39403,6 +39443,46 @@
         ]
       },
       "dir": "kex/ecdh/ecdh-p384",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "ecdh-p384-graviola",
+      "kind": "kex",
+      "category": "kex",
+      "family": "ecdh",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "SEC 1",
+        "NIST SP 800-56A Rev. 3"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 97,
+        "sk": 48,
+        "ss": 48,
+        "seed": {
+          "min": 32,
+          "max": 48
+        }
+      },
+      "upstream": {
+        "crate": "graviola",
+        "version": "=0.4.6",
+        "license": "Apache-2.0 OR ISC OR MIT-0"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/wycheproof-ecdh_secp384r1_ecpoint_test.json"
+        ]
+      },
+      "dir": "kex/ecdh/ecdh-p384-graviola",
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
@@ -42571,6 +42651,55 @@
       }
     },
     {
+      "id": "ecdsa-p256-graviola",
+      "kind": "sign",
+      "category": "sign",
+      "family": "ecdsa",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "FIPS 186-5",
+        "RFC 6979",
+        "SEC 1",
+        "RFC 9864"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 65,
+        "sk": 32,
+        "sig": 64,
+        "seed": 32,
+        "ctx": 0
+      },
+      "upstream": {
+        "crate": "graviola",
+        "version": "=0.4.6",
+        "license": "Apache-2.0 OR ISC OR MIT-0"
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-ecdsa.json",
+          "kat/wycheproof-ecdsa_secp256r1_sha256_p1363_test.json"
+        ]
+      },
+      "dir": "sign/ecdsa/ecdsa-p256-graviola",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
       "id": "ecdsa-p384",
       "kind": "sign",
       "category": "sign",
@@ -42618,6 +42747,55 @@
         ]
       },
       "dir": "sign/ecdsa/ecdsa-p384",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "ecdsa-p384-graviola",
+      "kind": "sign",
+      "category": "sign",
+      "family": "ecdsa",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "FIPS 186-5",
+        "RFC 6979",
+        "SEC 1",
+        "RFC 9864"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 97,
+        "sk": 48,
+        "sig": 96,
+        "seed": 48,
+        "ctx": 0
+      },
+      "upstream": {
+        "crate": "graviola",
+        "version": "=0.4.6",
+        "license": "Apache-2.0 OR ISC OR MIT-0"
+      },
+      "params": {
+        "deterministic": {
+          "type": "u32",
+          "min": 0,
+          "max": 1,
+          "required": false,
+          "default": 0
+        }
+      },
+      "kat": {
+        "files": [
+          "kat/acvp-ecdsa.json",
+          "kat/wycheproof-ecdsa_secp384r1_sha384_p1363_test.json"
+        ]
+      },
+      "dir": "sign/ecdsa/ecdsa-p384-graviola",
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
@@ -46296,6 +46474,46 @@
       }
     },
     {
+      "id": "ed25519-graviola",
+      "kind": "sign",
+      "category": "sign",
+      "family": "eddsa",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "RFC 8032",
+        "FIPS 186-5",
+        "RFC 9864"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 32,
+        "sk": 32,
+        "sig": 64,
+        "seed": 32,
+        "ctx": 0
+      },
+      "upstream": {
+        "crate": "graviola",
+        "version": "=0.4.6",
+        "license": "Apache-2.0 OR ISC OR MIT-0"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/rfc8032-7.1.json",
+          "kat/wycheproof-ed25519_test.json"
+        ]
+      },
+      "dir": "sign/eddsa/ed25519-graviola",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
       "id": "ed25519-to-curve25519",
       "kind": "kdf",
       "category": "kdf",
@@ -46609,6 +46827,77 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "ed448-ossl",
+      "kind": "sign",
+      "category": "sign",
+      "family": "eddsa",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "RFC 8032",
+        "FIPS 186-5",
+        "RFC 9864"
+      ],
+      "fips": true,
+      "copyleft": false,
+      "sizes": {
+        "pk": 57,
+        "sk": 57,
+        "sig": 114,
+        "seed": 57,
+        "ctx": {
+          "min": 0,
+          "max": 255
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/ec/curve448/arch_32/arch_intrinsics.h",
+          "crypto/ec/curve448/arch_32/f_impl.h",
+          "crypto/ec/curve448/arch_32/f_impl32.c",
+          "crypto/ec/curve448/arch_64/arch_intrinsics.h",
+          "crypto/ec/curve448/arch_64/f_impl.h",
+          "crypto/ec/curve448/arch_64/f_impl64.c",
+          "crypto/ec/curve448/curve448.c",
+          "crypto/ec/curve448/curve448_local.h",
+          "crypto/ec/curve448/curve448_tables.c",
+          "crypto/ec/curve448/curve448utils.h",
+          "crypto/ec/curve448/ed448.h",
+          "crypto/ec/curve448/eddsa.c",
+          "crypto/ec/curve448/f_generic.c",
+          "crypto/ec/curve448/field.h",
+          "crypto/ec/curve448/point_448.h",
+          "crypto/ec/curve448/scalar.c",
+          "crypto/ec/curve448/word.h",
+          "crypto/mem_clr.c",
+          "crypto/sha/keccak1600.c",
+          "crypto/sha/sha3.c",
+          "include/internal/constant_time.h",
+          "include/internal/nelem.h",
+          "include/internal/numbers.h",
+          "include/internal/sha3.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/rfc8032-7.4.json",
+          "kat/wycheproof-ed448_test.json",
+          "kat/acvp-eddsa-ed448.json"
+        ]
+      },
+      "dir": "sign/eddsa/ed448-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
       }
     },
     {
@@ -209871,6 +210160,68 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "x448-ossl",
+      "kind": "kex",
+      "category": "kex",
+      "family": "ecdh",
+      "aliases": [],
+      "tier": "standard",
+      "status": "active",
+      "standards": [
+        "RFC 7748"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "pk": 56,
+        "sk": 56,
+        "ss": 56,
+        "seed": {
+          "min": 32,
+          "max": 56
+        }
+      },
+      "upstream": {
+        "repo": "https://github.com/openssl/openssl",
+        "commit": "286ddeaac037533bbdce65b3c689e3f7ffebf0f6",
+        "license": "Apache-2.0",
+        "files": [
+          "LICENSE.txt",
+          "crypto/ec/curve448/arch_32/arch_intrinsics.h",
+          "crypto/ec/curve448/arch_32/f_impl.h",
+          "crypto/ec/curve448/arch_32/f_impl32.c",
+          "crypto/ec/curve448/arch_64/arch_intrinsics.h",
+          "crypto/ec/curve448/arch_64/f_impl.h",
+          "crypto/ec/curve448/arch_64/f_impl64.c",
+          "crypto/ec/curve448/curve448.c",
+          "crypto/ec/curve448/curve448_local.h",
+          "crypto/ec/curve448/curve448_tables.c",
+          "crypto/ec/curve448/curve448utils.h",
+          "crypto/ec/curve448/ed448.h",
+          "crypto/ec/curve448/f_generic.c",
+          "crypto/ec/curve448/field.h",
+          "crypto/ec/curve448/point_448.h",
+          "crypto/ec/curve448/scalar.c",
+          "crypto/ec/curve448/word.h",
+          "crypto/mem_clr.c",
+          "include/internal/constant_time.h",
+          "include/internal/numbers.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/rfc7748.json",
+          "kat/wycheproof-x448_test.json"
+        ]
+      },
+      "dir": "kex/ecdh/x448-ossl",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSL)"
       }
     },
     {

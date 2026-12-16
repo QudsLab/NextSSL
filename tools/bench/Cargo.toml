@@ -94,6 +94,12 @@ nextssl-algo-blake2b-512-sodium = { path = "../../algos/hash/blake2/blake2b-512-
 nextssl-algo-chacha20-ossl = { path = "../../algos/stream/chacha/chacha20-ossl" }
 nextssl-algo-chacha20-poly1305-ossl = { path = "../../algos/aead/chacha/chacha20-poly1305-ossl" }
 nextssl-algo-chacha20-poly1305-ring = { path = "../../algos/aead/chacha/chacha20-poly1305-ring" }
+nextssl-algo-ecdh-p256-graviola = { path = "../../algos/kex/ecdh/ecdh-p256-graviola" }
+nextssl-algo-ecdh-p384-graviola = { path = "../../algos/kex/ecdh/ecdh-p384-graviola" }
+nextssl-algo-ecdsa-p256-graviola = { path = "../../algos/sign/ecdsa/ecdsa-p256-graviola" }
+nextssl-algo-ecdsa-p384-graviola = { path = "../../algos/sign/ecdsa/ecdsa-p384-graviola" }
+nextssl-algo-ed25519-graviola = { path = "../../algos/sign/eddsa/ed25519-graviola" }
+nextssl-algo-ed448-ossl = { path = "../../algos/sign/eddsa/ed448-ossl" }
 nextssl-algo-hmac-sha256-ossl = { path = "../../algos/mac/hmac/hmac-sha256-ossl" }
 nextssl-algo-hmac-sha3-256-ossl = { path = "../../algos/mac/hmac/hmac-sha3-256-ossl" }
 nextssl-algo-hmac-sha3-384-ossl = { path = "../../algos/mac/hmac/hmac-sha3-384-ossl" }
@@ -119,6 +125,7 @@ nextssl-algo-slh-dsa-shake-192s-avx2 = { path = "../../algos/sign/slh-dsa/slh-ds
 nextssl-algo-slh-dsa-shake-256f-avx2 = { path = "../../algos/sign/slh-dsa/slh-dsa-shake-256f-avx2" }
 nextssl-algo-slh-dsa-shake-256s-avx2 = { path = "../../algos/sign/slh-dsa/slh-dsa-shake-256s-avx2" }
 nextssl-algo-x25519-s2n = { path = "../../algos/kex/ecdh/x25519-s2n" }
+nextssl-algo-x448-ossl = { path = "../../algos/kex/ecdh/x448-ossl" }
 nextssl-algo-aegis128l = { path = "../../algos/aead/aegis/aegis128l" }
 nextssl-algo-aegis128l-aegisc = { path = "../../algos/aead/aegis/aegis128l-aegisc" }
 nextssl-algo-aegis128x4 = { path = "../../algos/aead/aegis/aegis128x4" }

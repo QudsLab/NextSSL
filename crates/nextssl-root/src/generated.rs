@@ -24929,11 +24929,73 @@ pub mod ecdh_p256 {
     }
 }
 
+/// `ecdh-p256-graviola` (kex, tier standard).
+#[cfg(any(feature = "full", feature = "commonssl"))]
+pub mod ecdh_p256_graviola {
+    /// Registry id.
+    pub const ID: &str = "ecdh-p256-graviola";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
 /// `ecdh-p384` (kex, tier standard).
 #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ecdh_p384 {
     /// Registry id.
     pub const ID: &str = "ecdh-p384";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-p384-graviola` (kex, tier standard).
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+pub mod ecdh_p384_graviola {
+    /// Registry id.
+    pub const ID: &str = "ecdh-p384-graviola";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -25550,11 +25612,75 @@ pub mod ecdsa_p256 {
     }
 }
 
+/// `ecdsa-p256-graviola` (sign, tier standard).
+#[cfg(any(feature = "full", feature = "commonssl"))]
+pub mod ecdsa_p256_graviola {
+    /// Registry id.
+    pub const ID: &str = "ecdsa-p256-graviola";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
 /// `ecdsa-p384` (sign, tier standard).
 #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
 pub mod ecdsa_p384 {
     /// Registry id.
     pub const ID: &str = "ecdsa-p384";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
+/// `ecdsa-p384-graviola` (sign, tier standard).
+#[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+pub mod ecdsa_p384_graviola {
+    /// Registry id.
+    pub const ID: &str = "ecdsa-p384-graviola";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -26568,6 +26694,38 @@ pub mod ed25519 {
     }
 }
 
+/// `ed25519-graviola` (sign, tier standard).
+#[cfg(any(feature = "full", feature = "commonssl"))]
+pub mod ed25519_graviola {
+    /// Registry id.
+    pub const ID: &str = "ed25519-graviola";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
 /// `ed25519-to-curve25519` (kdf, tier research).
 #[cfg(feature = "full")]
 pub mod ed25519_to_curve25519 {
@@ -26600,6 +26758,38 @@ pub mod ed25519_to_curve25519 {
 pub mod ed448 {
     /// Registry id.
     pub const ID: &str = "ed448";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
+/// `ed448-ossl` (sign, tier standard).
+#[cfg(any(feature = "full", feature = "commonssl"))]
+pub mod ed448_ossl {
+    /// Registry id.
+    pub const ID: &str = "ed448-ossl";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -114897,6 +115087,37 @@ pub mod x448 {
     }
 }
 
+/// `x448-ossl` (kex, tier standard).
+#[cfg(any(feature = "full", feature = "commonssl"))]
+pub mod x448_ossl {
+    /// Registry id.
+    pub const ID: &str = "x448-ossl";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
 /// `x942-kdf` (kdf, tier candidate).
 #[cfg(feature = "full")]
 pub mod x942_kdf {
@@ -118859,8 +119080,12 @@ mod generated_module_list {
             ("ecdh-gc512c", crate::ecdh_gc512c::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdh-p256", crate::ecdh_p256::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl"))]
+            ("ecdh-p256-graviola", crate::ecdh_p256_graviola::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdh-p384", crate::ecdh_p384::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+            ("ecdh-p384-graviola", crate::ecdh_p384_graviola::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdh-p521", crate::ecdh_p521::INFO.id),
             #[cfg(feature = "full")]
@@ -118899,8 +119124,12 @@ mod generated_module_list {
             ("ecdh-sect571r1", crate::ecdh_sect571r1::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdsa-p256", crate::ecdsa_p256::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl"))]
+            ("ecdsa-p256-graviola", crate::ecdsa_p256_graviola::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdsa-p384", crate::ecdsa_p384::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
+            ("ecdsa-p384-graviola", crate::ecdsa_p384_graviola::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdsa-p521", crate::ecdsa_p521::INFO.id),
             #[cfg(feature = "full")]
@@ -119016,6 +119245,8 @@ mod generated_module_list {
             ("ecoh-512-sha3r1", crate::ecoh_512_sha3r1::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ed25519", crate::ed25519::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl"))]
+            ("ed25519-graviola", crate::ed25519_graviola::INFO.id),
             #[cfg(feature = "full")]
             (
                 "ed25519-to-curve25519",
@@ -119023,6 +119254,8 @@ mod generated_module_list {
             ),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("ed448", crate::ed448::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl"))]
+            ("ed448-ossl", crate::ed448_ossl::INFO.id),
             #[cfg(feature = "full")]
             ("ed448goldilocks", crate::ed448goldilocks::INFO.id),
             #[cfg(feature = "full")]
@@ -125536,6 +125769,8 @@ mod generated_module_list {
             ("x25519-s2n", crate::x25519_s2n::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("x448", crate::x448::INFO.id),
+            #[cfg(any(feature = "full", feature = "commonssl"))]
+            ("x448-ossl", crate::x448_ossl::INFO.id),
             #[cfg(feature = "full")]
             ("x942-kdf", crate::x942_kdf::INFO.id),
             #[cfg(feature = "full")]

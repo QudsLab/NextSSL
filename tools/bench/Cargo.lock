@@ -784,6 +784,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
 
 [[package]]
+name = "graviola"
+version = "0.4.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a6544c0fd153728df3d9b4e9ff0137db211bd2922dc42fa818b86b19960ef12f"
+dependencies = [
+ "cfg-if",
+ "getrandom 0.4.3",
+]
+
+[[package]]
 name = "group"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1598,12 +1608,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ecdh-p256-graviola"
+version = "0.0.2"
+dependencies = [
+ "graviola",
+ "nextssl-algo-ecdh-p256",
+ "nextssl-core",
+]
+
+[[package]]
 name = "nextssl-algo-ecdh-p384"
 version = "0.0.2"
 dependencies = [
  "nextssl-core",
  "p384",
  "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-p384-graviola"
+version = "0.0.2"
+dependencies = [
+ "graviola",
+ "nextssl-algo-ecdh-p384",
+ "nextssl-core",
 ]
 
 [[package]]
@@ -1625,12 +1653,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ecdsa-p256-graviola"
+version = "0.0.2"
+dependencies = [
+ "graviola",
+ "nextssl-algo-ecdsa-p256",
+ "nextssl-core",
+ "p256",
+ "rfc6979",
+ "sha2 0.11.1",
+]
+
+[[package]]
 name = "nextssl-algo-ecdsa-p384"
 version = "0.0.2"
 dependencies = [
  "nextssl-core",
  "p384",
  "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdsa-p384-graviola"
+version = "0.0.2"
+dependencies = [
+ "graviola",
+ "nextssl-algo-ecdsa-p384",
+ "nextssl-core",
+ "p384",
+ "rfc6979",
+ "sha2 0.11.1",
 ]
 
 [[package]]
@@ -1652,12 +1704,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ed25519-graviola"
+version = "0.0.2"
+dependencies = [
+ "graviola",
+ "nextssl-algo-ed25519",
+ "nextssl-core",
+]
+
+[[package]]
 name = "nextssl-algo-ed448"
 version = "0.0.2"
 dependencies = [
  "ed448-goldilocks",
  "nextssl-core",
  "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ed448-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-ed448",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
 ]
 
 [[package]]
@@ -2290,6 +2362,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-x448-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-x448",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object",
+]
+
+[[package]]
 name = "nextssl-algo-xaes-256-gcm"
 version = "0.0.2"
 dependencies = [
@@ -2369,13 +2452,19 @@ dependencies = [
  "nextssl-algo-chacha20-poly1305-ring",
  "nextssl-algo-cshake256",
  "nextssl-algo-ecdh-p256",
+ "nextssl-algo-ecdh-p256-graviola",
  "nextssl-algo-ecdh-p384",
+ "nextssl-algo-ecdh-p384-graviola",
  "nextssl-algo-ecdh-p521",
  "nextssl-algo-ecdsa-p256",
+ "nextssl-algo-ecdsa-p256-graviola",
  "nextssl-algo-ecdsa-p384",
+ "nextssl-algo-ecdsa-p384-graviola",
  "nextssl-algo-ecdsa-p521",
  "nextssl-algo-ed25519",
+ "nextssl-algo-ed25519-graviola",
  "nextssl-algo-ed448",
+ "nextssl-algo-ed448-ossl",
  "nextssl-algo-hmac-sha256",
  "nextssl-algo-hmac-sha256-ossl",
  "nextssl-algo-hmac-sha3-256",
@@ -2440,6 +2529,7 @@ dependencies = [
  "nextssl-algo-x25519",
  "nextssl-algo-x25519-s2n",
  "nextssl-algo-x448",
+ "nextssl-algo-x448-ossl",
  "nextssl-algo-xaes-256-gcm",
  "nextssl-algo-xchacha20",
  "nextssl-algo-xchacha20-poly1305",

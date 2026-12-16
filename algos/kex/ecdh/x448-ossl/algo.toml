@@ -1,0 +1,23 @@
+id        = "x448-ossl"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["RFC 7748"]
+oid       = ""  # same algorithm as x448; OID lookups resolve to it
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "286ddeaac037533bbdce65b3c689e3f7ffebf0f6", license = "Apache-2.0", files = ["LICENSE.txt", "crypto/ec/curve448/arch_32/arch_intrinsics.h", "crypto/ec/curve448/arch_32/f_impl.h", "crypto/ec/curve448/arch_32/f_impl32.c", "crypto/ec/curve448/arch_64/arch_intrinsics.h", "crypto/ec/curve448/arch_64/f_impl.h", "crypto/ec/curve448/arch_64/f_impl64.c", "crypto/ec/curve448/curve448.c", "crypto/ec/curve448/curve448_local.h", "crypto/ec/curve448/curve448_tables.c", "crypto/ec/curve448/curve448utils.h", "crypto/ec/curve448/ed448.h", "crypto/ec/curve448/f_generic.c", "crypto/ec/curve448/field.h", "crypto/ec/curve448/point_448.h", "crypto/ec/curve448/scalar.c", "crypto/ec/curve448/word.h", "crypto/mem_clr.c", "include/internal/constant_time.h", "include/internal/numbers.h"] }
+# Fast variant of x448: OpenSSL 3.5.6's own curve448 code (portable C by Mike Hamburg, 64-bit limbs). wasm uses the
+# x448 crate. Same encodings and KAT files; a differential test compares both.
+[kat]
+files = ["kat/rfc7748.json", "kat/wycheproof-x448_test.json"]
+
+# sk is the 56-byte RFC 7748 scalar (clamped inside the upstream). seed is 32..=56 bytes, zero-extended at the high end.
+[sizes]
+pk   = 56
+sk   = 56
+ss   = 56
+seed = { min = 32, max = 56 }

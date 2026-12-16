@@ -79,6 +79,10 @@ hash = "sha3-512"
 "ml-kem-768" = "ml-kem-768-native"
 "aes-256-ctr" = "aes-256-ctr-linux"
 "x25519" = "x25519-s2n"
+# graviola (s2n-bignum assembly) for P-384 only, the curve of the strict level. Its P-256 and Ed25519 would put the Linux
+# library over the 5 MB limit, so those ids run their own crates here.
+"ecdh-p384" = "ecdh-p384-graviola"
+"ecdsa-p384" = "ecdsa-p384-graviola"
 "slh-dsa-sha2-256s" = "slh-dsa-sha2-256s-avx2"
 "slh-dsa-sha2-256f" = "slh-dsa-sha2-256f-avx2"
 "slh-dsa-shake-256s" = "slh-dsa-shake-256s-avx2"

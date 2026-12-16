@@ -6,11 +6,11 @@
 [![the benchmark](https://img.shields.io/badge/run%20it-tools%2Fbench-6e7681)](../tools/bench)
 [![CommonSSL profile](https://img.shields.io/badge/implementations-commonssl.toml-257de0)](../profiles/commonssl.toml)
 
-Of 161 measured operations, NextSSL is ahead in 72, level (within 5 %) in 53 and behind in 36. Machine: AMD Ryzen 9 7900X 12-Core Processor, Windows, OpenSSL 3.5.6 7 Apr 2026.
+Of 161 measured operations, NextSSL is ahead in 78, level (within 5 %) in 55 and behind in 28. Machine: AMD Ryzen 9 7900X 12-Core Processor, Windows, OpenSSL 3.5.6 7 Apr 2026.
 
 <p align="center"><a href="../docs/bench.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/speed/post-quantum-dark.svg" /><img src="../assets/speed/post-quantum-light.svg" width="860" alt="Post-quantum: key exchange and signatures, speed as a multiple of OpenSSL: ML-KEM-768 keygen 3.02, ML-KEM-768 encaps 1.84, ML-KEM-768 decaps 2.17, ML-KEM-1024 keygen 3.36, ML-KEM-1024 encaps 1.65, ML-KEM-1024 decaps 2.06, ML-DSA-65 keygen 2.89, ML-DSA-65 sign 4.68, ML-DSA-65 verify 2.61, ML-DSA-87 keygen 2.46, ML-DSA-87 sign 3.23, ML-DSA-87 verify 2.65, SLH-DSA-SHA2-256f keygen 2.30, SLH-DSA-SHA2-256f sign 2.36, SLH-DSA-SHA2-256f verify 1.72, SLH-DSA-SHAKE-256f keygen 2.87, SLH-DSA-SHAKE-256f sign 2.83, SLH-DSA-SHAKE-256f verify 2.37" /></picture></a></p>
 <p align="center"><a href="../docs/bench.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/speed/symmetric-dark.svg" /><img src="../assets/speed/symmetric-light.svg" width="860" alt="Encryption, hashes and MACs, speed as a multiple of OpenSSL: AES-256-GCM-SIV 16 B 1.14, AES-256-GCM-SIV 1 KiB 3.19, AES-256-GCM-SIV 16 KiB 6.12, AES-256-CTR 16 B 2.32, AES-256-CTR 1 KiB 1.36, AES-256-CTR 16 KiB 1.67, AES-256-GCM 16 B 1.15, AES-256-GCM 1 KiB 1.35, AES-256-GCM 16 KiB 1.25, ChaCha20-Poly1305 16 B 1.09, ChaCha20-Poly1305 16 KiB 1.08, BLAKE2b-512 16 B 1.72, SHA-384 16 B 1.32, SHA3-512 16 B 1.27, HMAC-SHA-256 16 B 1.28" /></picture></a></p>
-<p align="center"><a href="../docs/bench.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/speed/curves-dark.svg" /><img src="../assets/speed/curves-light.svg" width="860" alt="Elliptic curves, speed as a multiple of OpenSSL: X25519 derive 1.23, Ed25519 verify 2.41, ECDH P-521 derive 2.87, ECDSA P-521 sign 1.46, ECDSA P-521 verify 2.26" /></picture></a></p>
+<p align="center"><a href="../docs/bench.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/speed/curves-dark.svg" /><img src="../assets/speed/curves-light.svg" width="860" alt="Elliptic curves, speed as a multiple of OpenSSL: X25519 derive 1.23, Ed25519 sign 1.92, Ed25519 verify 2.42, ECDH P-521 derive 2.87, ECDSA P-521 sign 1.46, ECDSA P-521 verify 2.26" /></picture></a></p>
 
 ## The short answer
 
@@ -36,7 +36,10 @@ What OpenSSL does was read in its 3.5.6 source; the file is named each time.
 | AES-256-GCM-SIV, 16 KiB | 6.12× | RustCrypto: POLYVAL with the processor's carry-less multiplication | `cipher_aes_gcm_siv_polyval.c`: POLYVAL with a table, called once per 16-byte block |
 | AES-256-CTR, 16 KiB | 1.67× | the Linux kernel's assembly: VAES on 512-bit registers, four AES blocks per instruction | `aesni-x86_64.pl`: AES-NI, one block per instruction |
 | X25519 | 1.23× | s2n-bignum (AWS): the whole scalar multiplication is one assembly routine, machine-checked against its specification | `crypto/ec/curve25519.c`: C around assembly field multiplications |
-| Ed25519 verify | 2.41× | curve25519-dalek: four field elements per AVX2 operation | `crypto/ec/curve25519.c`, one at a time |
+| P-384 (ECDH, sign, verify) | 5.25×, 12.68×, 3.49× | graviola: Rust around s2n-bignum's P-384 field and point assembly | depends on the build, see below |
+| Ed25519 sign | 1.92× | graviola over s2n-bignum's fixed-base routine. The public key is computed again for every signature (our API takes only the seed), so this is two multiplications against one | `crypto/ec/curve25519.c`, portable C for this step |
+| Ed448 verify | 1.22× | OpenSSL's own code (`crypto/ec/curve448/`), compiled by clang | the same code |
+| Ed25519 verify | 2.42× | curve25519-dalek: four field elements per AVX2 operation | `crypto/ec/curve25519.c`, one at a time |
 | P-521 | 2.87× | RustCrypto `p521`, with arithmetic made for this prime | depends on the build, see below |
 
 **AES-256-GCM** has a smaller lead (1.25× at 16 KiB): OpenSSL has VAES/AVX-512 assembly for GCM too
@@ -66,18 +69,16 @@ These are the operations behind by more than 5 %. They are in the library and co
 | blake2b-512 | 16 KiB 0.95× |
 | chacha20 | 16 KiB 0.88×, 256 B 0.94×, 4 MiB 0.82× |
 | chacha20-poly1305 | 1 KiB 0.88×, 256 B 0.94× |
-| ecdh-p256 | derive 0.19× |
-| ecdsa-p256 | sign 0.04×, verify 0.21× |
-| ecdsa-p384 | sign 0.46×, verify 0.67× |
-| ed25519 | sign 0.49× |
-| ed448 | sign 0.18×, verify 0.17× |
+| ed448 | sign 0.40× |
 | hmac-sha256 | 16 KiB 0.90×, 1 KiB 0.94× |
 | sha512 | 16 KiB 0.92×, 4 MiB 0.92× |
 | shake256 | 1 KiB 0.88×, 16 B 0.86×, 256 B 0.88× |
-| x448 | derive 0.33× |
 
-P-256 is the clearest case: OpenSSL has hand-tuned assembly for it (`crypto/ec/asm/ecp_nistz256-x86_64.pl`), our crate
-is portable Rust. If your load is mostly P-256 signatures, OpenSSL is the faster choice today.
+Ed448 signing is slow because of our API: the signature needs the public key as input, our callers pass only the private
+seed, so we compute the public key again for every signature. `openssl speed` signs with a key object that already holds it.
+
+P-256 is level (1.03× for signing, 0.96× for ECDH): OpenSSL has hand-tuned assembly for it
+(`crypto/ec/asm/ecp_nistz256-x86_64.pl`), ours is s2n-bignum's through graviola. X448 is level because it is OpenSSL's code.
 
 ## How it was measured
 

@@ -136,6 +136,14 @@ hybrid_sign = ["composite-sig-mldsa65-ecdsa-p384-sha512", "composite-sig-mldsa87
 # libsodium BLAKE2b (SSSE3 / SSE4.1 / AVX2, picked at run time).
 "blake2b-512" = "blake2b-512-sodium"
 "x25519" = "x25519-s2n"
+# graviola: s2n-bignum assembly for the NIST curves and Ed25519 signing. OpenSSL's own C for curve448.
+"ecdh-p256" = "ecdh-p256-graviola"
+"ecdh-p384" = "ecdh-p384-graviola"
+"ecdsa-p256" = "ecdsa-p256-graviola"
+"ecdsa-p384" = "ecdsa-p384-graviola"
+"ed25519" = "ed25519-graviola"
+"ed448" = "ed448-ossl"
+"x448" = "x448-ossl"
 "slh-dsa-sha2-192s" = "slh-dsa-sha2-192s-avx2"
 "slh-dsa-sha2-192f" = "slh-dsa-sha2-192f-avx2"
 "slh-dsa-sha2-256s" = "slh-dsa-sha2-256s-avx2"

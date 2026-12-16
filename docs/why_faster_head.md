@@ -34,6 +34,9 @@ What OpenSSL does was read in its 3.5.6 source; the file is named each time.
 | AES-256-GCM-SIV, 16 KiB | {r:aes-256-gcm-siv/bulk} | RustCrypto: POLYVAL with the processor's carry-less multiplication | `cipher_aes_gcm_siv_polyval.c`: POLYVAL with a table, called once per 16-byte block |
 | AES-256-CTR, 16 KiB | {r:aes-256-ctr/bulk} | the Linux kernel's assembly: VAES on 512-bit registers, four AES blocks per instruction | `aesni-x86_64.pl`: AES-NI, one block per instruction |
 | X25519 | {r:x25519/derive} | s2n-bignum (AWS): the whole scalar multiplication is one assembly routine, machine-checked against its specification | `crypto/ec/curve25519.c`: C around assembly field multiplications |
+| P-384 (ECDH, sign, verify) | {r:ecdh-p384/derive}, {r:ecdsa-p384/sign}, {r:ecdsa-p384/verify} | graviola: Rust around s2n-bignum's P-384 field and point assembly | depends on the build, see below |
+| Ed25519 sign | {r:ed25519/sign} | graviola over s2n-bignum's fixed-base routine. The public key is computed again for every signature (our API takes only the seed), so this is two multiplications against one | `crypto/ec/curve25519.c`, portable C for this step |
+| Ed448 verify | {r:ed448/verify} | OpenSSL's own code (`crypto/ec/curve448/`), compiled by clang | the same code |
 | Ed25519 verify | {r:ed25519/verify} | curve25519-dalek: four field elements per AVX2 operation | `crypto/ec/curve25519.c`, one at a time |
 | P-521 | {r:ecdh-p521/derive} | RustCrypto `p521`, with arithmetic made for this prime | depends on the build, see below |
 
@@ -55,8 +58,11 @@ These are the operations behind by more than 5 %. They are in the library and co
 
 {slower}
 
-P-256 is the clearest case: OpenSSL has hand-tuned assembly for it (`crypto/ec/asm/ecp_nistz256-x86_64.pl`), our crate
-is portable Rust. If your load is mostly P-256 signatures, OpenSSL is the faster choice today.
+Ed448 signing is slow because of our API: the signature needs the public key as input, our callers pass only the private
+seed, so we compute the public key again for every signature. `openssl speed` signs with a key object that already holds it.
+
+P-256 is level ({r:ecdsa-p256/sign} for signing, {r:ecdh-p256/derive} for ECDH): OpenSSL has hand-tuned assembly for it
+(`crypto/ec/asm/ecp_nistz256-x86_64.pl`), ours is s2n-bignum's through graviola. X448 is level because it is OpenSSL's code.
 
 ## How it was measured
 

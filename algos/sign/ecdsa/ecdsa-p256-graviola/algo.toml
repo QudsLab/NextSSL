@@ -1,0 +1,32 @@
+id        = "ecdsa-p256-graviola"
+kind      = "sign"
+category  = "sign"
+family    = "ecdsa"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["FIPS 186-5", "RFC 6979", "SEC 1", "RFC 9864"]
+oid       = ""  # same algorithm as ecdsa-p256; OID lookups resolve to it
+fips      = true
+copyleft  = false
+upstream  = { crate = "graviola", version = "=0.4.6", license = "Apache-2.0 OR ISC OR MIT-0" }
+# Fast variant of ecdsa-p256: graviola (Joe Birr-Pixton), whose field and point arithmetic is the formally verified
+# s2n-bignum assembly (AWS) for x86_64 and aarch64. The nonce (RFC 6979) and the scalar arithmetic of signing are
+# RustCrypto's (rfc6979, p256), so hedged signatures use the caller's entropy source. Other CPUs and targets use
+# the ecdsa-p256 crate. Same encodings, signatures and KAT files; a differential test compares both.
+[params.deterministic]
+type     = "u32"
+min      = 0
+max      = 1
+default  = 0
+required = false
+
+[kat]
+files = ["kat/acvp-ecdsa.json", "kat/wycheproof-ecdsa_secp256r1_sha256_p1363_test.json"]
+
+[sizes]
+pk   = 65
+sk   = 32
+sig  = 64
+seed = 32
+ctx  = 0

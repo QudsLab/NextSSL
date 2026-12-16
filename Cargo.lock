@@ -1671,6 +1671,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "graviola"
+version = "0.4.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a6544c0fd153728df3d9b4e9ff0137db211bd2922dc42fa818b86b19960ef12f"
+dependencies = [
+ "cfg-if",
+ "getrandom 0.4.3",
+]
+
+[[package]]
 name = "groestl"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10186,6 +10196,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ecdh-p256-graviola"
+version = "0.0.2"
+dependencies = [
+ "graviola",
+ "nextssl-algo-ecdh-p256",
+ "nextssl-core",
+ "serde_json",
+]
+
+[[package]]
 name = "nextssl-algo-ecdh-p384"
 version = "0.0.2"
 dependencies = [
@@ -10193,6 +10213,16 @@ dependencies = [
  "p384 0.14.0",
  "serde_json",
  "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-p384-graviola"
+version = "0.0.2"
+dependencies = [
+ "graviola",
+ "nextssl-algo-ecdh-p384",
+ "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -10406,6 +10436,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ecdsa-p256-graviola"
+version = "0.0.2"
+dependencies = [
+ "graviola",
+ "nextssl-algo-ecdsa-p256",
+ "nextssl-core",
+ "p256 0.14.0",
+ "rfc6979",
+ "serde_json",
+ "sha2 0.11.1",
+]
+
+[[package]]
 name = "nextssl-algo-ecdsa-p384"
 version = "0.0.2"
 dependencies = [
@@ -10413,6 +10456,19 @@ dependencies = [
  "p384 0.14.0",
  "serde_json",
  "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdsa-p384-graviola"
+version = "0.0.2"
+dependencies = [
+ "graviola",
+ "nextssl-algo-ecdsa-p384",
+ "nextssl-core",
+ "p384 0.14.0",
+ "rfc6979",
+ "serde_json",
+ "sha2 0.11.1",
 ]
 
 [[package]]
@@ -10831,6 +10887,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ed25519-graviola"
+version = "0.0.2"
+dependencies = [
+ "graviola",
+ "nextssl-algo-ed25519",
+ "nextssl-core",
+ "serde_json",
+]
+
+[[package]]
 name = "nextssl-algo-ed25519-to-curve25519"
 version = "0.0.2"
 dependencies = [
@@ -10849,6 +10915,18 @@ dependencies = [
  "nextssl-core",
  "serde_json",
  "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ed448-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-ed448",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
 ]
 
 [[package]]
@@ -31145,7 +31223,7 @@ name = "nextssl-algo-secp384r1-mlkem1024"
 version = "0.0.2"
 dependencies = [
  "libcrux-ml-kem",
- "nextssl-algo-ecdh-p384",
+ "nextssl-algo-ecdh-p384-graviola",
  "nextssl-algo-ml-kem-1024-native",
  "nextssl-core",
  "serde_json",
@@ -38136,6 +38214,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-x448-ossl"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-algo-x448",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+]
+
+[[package]]
 name = "nextssl-algo-x942-kdf"
 version = "0.0.2"
 dependencies = [
@@ -40320,7 +40410,9 @@ dependencies = [
  "nextssl-algo-ecdh-gc512b",
  "nextssl-algo-ecdh-gc512c",
  "nextssl-algo-ecdh-p256",
+ "nextssl-algo-ecdh-p256-graviola",
  "nextssl-algo-ecdh-p384",
+ "nextssl-algo-ecdh-p384-graviola",
  "nextssl-algo-ecdh-p521",
  "nextssl-algo-ecdh-secp192k1",
  "nextssl-algo-ecdh-secp192r1",
@@ -40340,7 +40432,9 @@ dependencies = [
  "nextssl-algo-ecdh-sect571k1",
  "nextssl-algo-ecdh-sect571r1",
  "nextssl-algo-ecdsa-p256",
+ "nextssl-algo-ecdsa-p256-graviola",
  "nextssl-algo-ecdsa-p384",
+ "nextssl-algo-ecdsa-p384-graviola",
  "nextssl-algo-ecdsa-p521",
  "nextssl-algo-ecdsa-secp160r1-sha256",
  "nextssl-algo-ecdsa-secp192r1-sha256",
@@ -40379,8 +40473,10 @@ dependencies = [
  "nextssl-algo-ecoh-384-sha3r1",
  "nextssl-algo-ecoh-512-sha3r1",
  "nextssl-algo-ed25519",
+ "nextssl-algo-ed25519-graviola",
  "nextssl-algo-ed25519-to-curve25519",
  "nextssl-algo-ed448",
+ "nextssl-algo-ed448-ossl",
  "nextssl-algo-ed448goldilocks",
  "nextssl-algo-ed448ph",
  "nextssl-algo-ed521gs",
@@ -42895,6 +42991,7 @@ dependencies = [
  "nextssl-algo-x25519-mlkem768",
  "nextssl-algo-x25519-s2n",
  "nextssl-algo-x448",
+ "nextssl-algo-x448-ossl",
  "nextssl-algo-x942-kdf",
  "nextssl-algo-x963-kdf",
  "nextssl-algo-xaes-256-gcm",

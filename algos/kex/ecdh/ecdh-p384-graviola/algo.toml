@@ -1,0 +1,24 @@
+id        = "ecdh-p384-graviola"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["SEC 1", "NIST SP 800-56A Rev. 3"]
+oid       = ""  # same algorithm as ecdh-p384; OID lookups resolve to it
+fips      = true
+copyleft  = false
+upstream  = { crate = "graviola", version = "=0.4.6", license = "Apache-2.0 OR ISC OR MIT-0" }
+# Fast variant of ecdh-p384: graviola (Joe Birr-Pixton), whose field and point arithmetic is the formally verified
+# s2n-bignum assembly (AWS) for x86_64 and aarch64. Other CPUs and targets use the ecdh-p384 crate. Same encodings,
+# results and KAT files; a differential test compares both.
+[kat]
+files = ["kat/wycheproof-ecdh_secp384r1_ecpoint_test.json"]
+
+# seed is a big-endian scalar of 32..=48 bytes, left-padded with zeros to the field size.
+[sizes]
+pk   = 97
+sk   = 48
+ss   = 48
+seed = { min = 32, max = 48 }

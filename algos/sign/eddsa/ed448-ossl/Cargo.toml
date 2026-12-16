@@ -1,0 +1,33 @@
+[package]
+name = "nextssl-algo-ed448-ossl"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+nextssl-algo-ed448 = { path = "../ed448" }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+nextssl-algo-ed448 = { path = "../ed448" }
+
+[build-dependencies]
+nextssl-cbuild.workspace = true
+cc = { version = "1", features = ["parallel"] }
+object = { version = "0.37", default-features = false, features = ["read_core", "std", "coff", "elf", "macho", "wasm"] }
+
+# Per-algo C wrapper: the only place besides nextssl-ffi allowed to use unsafe.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

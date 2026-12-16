@@ -1,7 +1,7 @@
 {
  "generated_by": "tools/evidence.py",
  "counts": {
-  "kat": 2106,
+  "kat": 2113,
   "pending": 20,
   "self-tested": 1315,
   "upstream-limited": 4
@@ -4465,9 +4465,21 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "ecdh-p256-graviola": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "ecdh-p384": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecdh-p384-graviola": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "safe API",
    "tier": "standard"
   },
@@ -4585,7 +4597,19 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "ecdsa-p256-graviola": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "ecdsa-p384": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecdsa-p384-graviola": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
@@ -4819,6 +4843,12 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "ed25519-graviola": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "ed25519-to-curve25519": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -4826,6 +4856,12 @@
    "tier": "research"
   },
   "ed448": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ed448-ossl": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
@@ -19923,6 +19959,12 @@
    "tier": "standard"
   },
   "x448": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "x448-ossl": {
    "evidence": "kat",
    "vectors": "Wycheproof",
    "api": "safe API",

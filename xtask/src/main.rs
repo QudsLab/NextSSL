@@ -457,9 +457,16 @@ fn validate(a: &Algo, dir: &Path) -> Res<()> {
                 .map_err(|e| ctx(&format!("Cargo.toml: {e}")))?;
             // The dependency may be renamed (`rsa09 = { package = "rsa", version = ".." }`) to keep
             // two incompatible releases of one crate apart; the pin is checked on the package.
-            let deps = cargo.get("dependencies").and_then(|d| d.as_table());
-            let dep = deps
-                .and_then(|d| {
+            // A crate that covers only some targets sits in a `[target.'cfg(..)'.dependencies]` table.
+            let targets = cargo.get("target").and_then(|t| t.as_table());
+            let dep = std::iter::once(cargo.get("dependencies"))
+                .chain(
+                    targets
+                        .into_iter()
+                        .flat_map(|t| t.values().map(|v| v.get("dependencies"))),
+                )
+                .filter_map(|d| d.and_then(|d| d.as_table()))
+                .find_map(|d| {
                     d.get(c.as_str()).or_else(|| {
                         d.values()
                             .find(|v| v.get("package").and_then(|p| p.as_str()) == Some(c.as_str()))
@@ -688,8 +695,17 @@ fn rust_str_list(v: &[String]) -> String {
 /// Suffixes of fast-variant crates (`<id><suffix>`: the same algorithm, encodings and KATs as `<id>`, a
 /// differential test against it). Same list as tools/profile_check.py and tools/bench/gen.py.
 const FAST_SUFFIXES: &[&str] = &[
-    "-libcrux", "-aegisc", "-ring", "-ossl", "-asm", "-sodium", "-s2n", "-native", "-linux",
+    "-libcrux",
+    "-aegisc",
+    "-ring",
+    "-ossl",
+    "-asm",
+    "-sodium",
+    "-s2n",
+    "-native",
+    "-linux",
     "-avx2",
+    "-graviola",
 ];
 
 /// Core id -> faster crate of the same algorithm, for the safe API. Every `<id><suffix>` crate counts when
