@@ -2,7 +2,7 @@
  "generated_by": "tools/evidence.py",
  "counts": {
   "kat": 2113,
-  "pending": 40,
+  "pending": 43,
   "self-tested": 1315,
   "upstream-limited": 4
  },
@@ -942,6 +942,12 @@
    "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "research"
+  },
+  "aich": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
   },
   "aimer-l1-param1-r1": {
    "evidence": "kat",
@@ -4914,6 +4920,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "ed2k": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
   },
   "ed448": {
    "evidence": "kat",
@@ -19441,6 +19453,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "broken"
+  },
+  "tth": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
   },
   "ttmac": {
    "evidence": "kat",

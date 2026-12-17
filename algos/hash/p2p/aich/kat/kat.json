@@ -1,0 +1,47 @@
+{
+ "algorithm": "aich",
+ "source": "RHash librhash/test_lib.c (https://github.com/rhash/RHash@3f34a07e513b), the library's own tests; test_lib.c notes that several long-message values were checked with other tools (eMule LinkCreator, Strong DC++)",
+ "independence": "same package (librhash's own test file)",
+ "vectors": [
+  {
+   "id": "rhash-test_lib-aich_tests-0",
+   "msg_hex": "",
+   "out_hex": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+  },
+  {
+   "id": "rhash-test_lib-aich_tests-1",
+   "msg_hex": "61",
+   "out_hex": "86f7e437faa5a7fce15d1ddcb9eaeaea377667b8"
+  },
+  {
+   "id": "rhash-test_lib-aich_tests-2",
+   "msg_hex": "616263",
+   "out_hex": "a9993e364706816aba3e25717850c26c9cd0d89d"
+  },
+  {
+   "id": "rhash-test_lib-aich_tests-3",
+   "msg_hex": "6d65737361676520646967657374",
+   "out_hex": "c12252ceda8be8994d5fa0290a47231c1d16aae3"
+  },
+  {
+   "id": "rhash-test_lib-aich_tests-4",
+   "msg_hex": "6162636465666768696a6b6c6d6e6f707172737475767778797a",
+   "out_hex": "32d10c7b8cf96570ca04ce37f2a19d84240d3a89"
+  },
+  {
+   "id": "rhash-test_lib-aich_tests-5",
+   "msg_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67",
+   "out_hex": "2fd4e1c67a2d28fced849ee1bb76e7391b93eb12"
+  },
+  {
+   "id": "rhash-test_lib-aich_tests-6",
+   "msg_hex": "4142434445464748494a4b4c4d4e4f505152535455565758595a6162636465666768696a6b6c6d6e6f707172737475767778797a30313233343536373839",
+   "out_hex": "761c457bf73b14d27e9e9265c46f4b4dda11f940"
+  },
+  {
+   "id": "rhash-test_lib-aich_tests-7",
+   "msg_hex": "3132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930",
+   "out_hex": "50abf5706a150990a08b2c5ea40fa0e585554732"
+  }
+ ]
+}

@@ -2745,17 +2745,6 @@ reason = "not imported yet"
 spec = "https://doi.org/10.1007/3-540-48329-2_31"
 notes = "Lai and Massey double-length"
 
-["aich"]
-name = "AICH (advanced intelligent corruption handler)"
-category = "hash"
-family = "p2p"
-kind = "code-exists"
-status = "legacy"
-reason = "not imported yet"
-source = "https://github.com/rhash/RHash"
-license = "0BSD"
-notes = "SHA-1 tree hash of eMule"
-
 ["armadillo2"]
 name = "Armadillo2"
 category = "hash"
@@ -2817,17 +2806,6 @@ status = "legacy"
 reason = "not imported yet"
 spec = "https://cacr.uwaterloo.ca/hac/about/chap9.pdf"
 notes = "compression function construction"
-
-["ed2k"]
-name = "ED2K hash"
-category = "hash"
-family = "p2p"
-kind = "code-exists"
-status = "legacy"
-reason = "not imported yet"
-source = "https://github.com/rhash/RHash"
-license = "0BSD"
-notes = "MD4-based file hash of eDonkey2000 network"
 
 ["fft-hash-ii"]
 name = "FFT-Hash II"
@@ -3098,17 +3076,6 @@ status = "research"
 reason = "not imported yet"
 spec = "https://eprint.iacr.org/2023/107"
 notes = "hash for recursive STARKs (Triton VM)"
-
-["tth"]
-name = "TTH (Tiger tree hash)"
-category = "hash"
-family = "p2p"
-kind = "code-exists"
-status = "legacy"
-reason = "not imported yet"
-source = "https://github.com/rhash/RHash"
-license = "0BSD"
-notes = "Merkle tree over Tiger used in Direct Connect"
 
 ["u-quark"]
 name = "U-QUARK"

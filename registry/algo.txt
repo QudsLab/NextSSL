@@ -3411,6 +3411,9 @@
 000dfd 9de4e114d48723ab curve-brainpoolp320t1 retired
 000dfe 630c4c8ca785e7f8 curve-brainpoolp384t1 retired
 000dff 621d67d4a66c3a08 curve-brainpoolp512t1 retired
+000e60 66f17aa765d447b0 aich
+000e67 be1bf0fb22dd143e ed2k
+000e83 da1fab230f239aea tth
 0010fb 4fbc5f6528100b89 ml-kem-1024-libcrux
 0010fc 8dfaae613b1a9304 ml-kem-512-libcrux
 0010fd a876dad526544f21 ml-kem-768-libcrux

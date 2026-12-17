@@ -1,0 +1,32 @@
+{
+ "algorithm": "ed2k",
+ "source": "RHash librhash/test_lib.c (https://github.com/rhash/RHash@3f34a07e513b), the library's own tests; test_lib.c notes that several long-message values were checked with other tools (eMule LinkCreator, Strong DC++)",
+ "independence": "same package (librhash's own test file)",
+ "format": "message = `len` copies of the byte `byte`",
+ "vectors": [
+  {
+   "id": "rhash-test_lib-a-x1000000",
+   "byte": 97,
+   "len": 1000000,
+   "out_hex": "bbce80cc6bb65e5c6745e30d4eeca9a4"
+  },
+  {
+   "id": "rhash-test_lib-zero-x9728000",
+   "byte": 0,
+   "len": 9728000,
+   "out_hex": "fc21d9af828f92a8df64beac3357425d"
+  },
+  {
+   "id": "rhash-test_lib-zero-x9727999",
+   "byte": 0,
+   "len": 9727999,
+   "out_hex": "ac44b93fc9aff773ab0005c911f8396f"
+  },
+  {
+   "id": "rhash-test_lib-zero-x9728001",
+   "byte": 0,
+   "len": 9728001,
+   "out_hex": "06329e9dba1373512c06386fe29e3c65"
+  }
+ ]
+}

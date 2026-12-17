@@ -1,0 +1,47 @@
+{
+ "algorithm": "tth",
+ "source": "RHash librhash/test_lib.c (https://github.com/rhash/RHash@3f34a07e513b), the library's own tests; test_lib.c notes that several long-message values were checked with other tools (eMule LinkCreator, Strong DC++)",
+ "independence": "same package (librhash's own test file)",
+ "vectors": [
+  {
+   "id": "rhash-test_lib-tth_tests-0",
+   "msg_hex": "",
+   "out_hex": "5d9ed00a030e638bdb753a6a24fb900e5a63b8e73e6c25b6"
+  },
+  {
+   "id": "rhash-test_lib-tth_tests-1",
+   "msg_hex": "61",
+   "out_hex": "16614b1f68c5c25eaf6136286c9c12932f4f73e87e90a273"
+  },
+  {
+   "id": "rhash-test_lib-tth_tests-2",
+   "msg_hex": "616263",
+   "out_hex": "0487ca26443f59cfbc780f3ca0ce509c8c352c27c5dcca20"
+  },
+  {
+   "id": "rhash-test_lib-tth_tests-3",
+   "msg_hex": "6d65737361676520646967657374",
+   "out_hex": "c339bd324ebf6085a0fa5f26d77b44dbb7db60d690649704"
+  },
+  {
+   "id": "rhash-test_lib-tth_tests-4",
+   "msg_hex": "6162636465666768696a6b6c6d6e6f707172737475767778797a",
+   "out_hex": "5b0ed06ab8773dd7ea2371a71d097eba8f96a357e0854c77"
+  },
+  {
+   "id": "rhash-test_lib-tth_tests-5",
+   "msg_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67",
+   "out_hex": "b2d9a622772cc50b91d876d9c22fa07925beedb05a3de747"
+  },
+  {
+   "id": "rhash-test_lib-tth_tests-6",
+   "msg_hex": "4142434445464748494a4b4c4d4e4f505152535455565758595a6162636465666768696a6b6c6d6e6f707172737475767778797a30313233343536373839",
+   "out_hex": "997fc234bf6175678c9beb35b6c655525115622c9aec03da"
+  },
+  {
+   "id": "rhash-test_lib-tth_tests-7",
+   "msg_hex": "3132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930",
+   "out_hex": "685420361a70db395782fe1252ed31057eb54ca879e0d0a7"
+  }
+ ]
+}

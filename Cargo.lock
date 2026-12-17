@@ -4210,6 +4210,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-aich"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-aimer-l1-param1-r1"
 version = "0.0.2"
 dependencies = [
@@ -11024,6 +11036,18 @@ dependencies = [
  "nextssl-cbuild",
  "nextssl-core",
  "object 0.37.3",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ed2k"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
  "zeroize",
 ]
 
@@ -37250,6 +37274,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-tth"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-ttmac"
 version = "0.0.2"
 dependencies = [
@@ -40063,6 +40099,7 @@ dependencies = [
  "nextssl-algo-aezv3",
  "nextssl-algo-aezv4",
  "nextssl-algo-aezv5",
+ "nextssl-algo-aich",
  "nextssl-algo-aimer-l1-param1-r1",
  "nextssl-algo-aimer-l1-param2-r1",
  "nextssl-algo-aimer-l1-param3-r1",
@@ -40725,6 +40762,7 @@ dependencies = [
  "nextssl-algo-ed25519",
  "nextssl-algo-ed25519-graviola",
  "nextssl-algo-ed25519-to-curve25519",
+ "nextssl-algo-ed2k",
  "nextssl-algo-ed448",
  "nextssl-algo-ed448-ossl",
  "nextssl-algo-ed448goldilocks",
@@ -43144,6 +43182,7 @@ dependencies = [
  "nextssl-algo-trivium",
  "nextssl-algo-tsc-3",
  "nextssl-algo-tsc-4",
+ "nextssl-algo-tth",
  "nextssl-algo-ttmac",
  "nextssl-algo-tts6440",
  "nextssl-algo-tuak",

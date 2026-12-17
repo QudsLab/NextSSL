@@ -1,0 +1,18 @@
+id        = "ed2k"
+kind      = "hash"
+category  = "hash"
+family    = "p2p"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/rhash/RHash", commit = "3f34a07e513b6ef252210bcd5b8b2d0b1221cdcb", license = "0BSD", files = ["librhash/aich.h", "librhash/algorithms.h", "librhash/blake2b.h", "librhash/blake2s.h", "librhash/blake3.h", "librhash/byte_order.c", "librhash/byte_order.h", "librhash/crc32.h", "librhash/crc64.h", "librhash/ed2k.c", "librhash/ed2k.h", "librhash/edonr.h", "librhash/gost12.h", "librhash/gost94.h", "librhash/has160.h", "librhash/hex.h", "librhash/md4.c", "librhash/md4.h", "librhash/md5.h", "librhash/plug_openssl.h", "librhash/rhash.h", "librhash/rhash_torrent.h", "librhash/ripemd-160.h", "librhash/sha1.h", "librhash/sha256.h", "librhash/sha3.h", "librhash/sha512.h", "librhash/sha_ni.h", "librhash/snefru.h", "librhash/test_lib.h", "librhash/test_utils.h", "librhash/tiger.h", "librhash/torrent.h", "librhash/tth.h", "librhash/ustd.h", "librhash/util.h", "librhash/whirlpool.h", "COPYING"] }
+# ED2K (eDonkey2000/eMule file hash: MD4 over 9728000-byte chunks, then MD4 of the chunk hashes; eMule variant). librhash verbatim; shim.c is the one-shot wrapper.
+# KAT: librhash test_lib.c (same package). Tier legacy: file-sharing network identifier built on MD4/Tiger/SHA-1.
+[kat]
+files = ["kat/kat.json"]  # kat/rhash-long.json (repeated-byte messages) is replayed by glue.rs
+
+[sizes]
+out = 16

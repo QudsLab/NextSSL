@@ -26738,6 +26738,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `HAVE_STACKEFFICIENT` | 3 |
 | `HQC_ARCH_REF=1` | 3 |
 | `NIST_DRBG_AES=1` | 3 |
+| `NO_IMPORT_EXPORT` | 3 |
 | `NS_SIG=ECRDSA` | 3 |
 | `OUTPUT_BLOCK_SIZE=4` | 3 |
 | `OUTPUT_BLOCK_SIZE=8` | 3 |

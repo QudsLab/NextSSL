@@ -7376,6 +7376,22 @@ pub mod aezv5 {
     }
 }
 
+/// `aich` (hash, tier legacy).
+#[cfg(feature = "full")]
+pub mod aich {
+    /// Registry id.
+    pub const ID: &str = "aich";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn hash(data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::hash(ID, data)
+    }
+    pub fn hash_with(params: &::nextssl_core::Params, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::hash_with(ID, params, data)
+    }
+}
+
 /// `aimer-l1-param1-r1` (sign, tier research).
 #[cfg(feature = "full")]
 pub mod aimer_l1_param1_r1 {
@@ -27060,6 +27076,22 @@ pub mod ed25519_to_curve25519 {
         out_len: usize,
     ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
         crate::kdf_with(ID, params, ikm, salt, info, out_len)
+    }
+}
+
+/// `ed2k` (hash, tier legacy).
+#[cfg(feature = "full")]
+pub mod ed2k {
+    /// Registry id.
+    pub const ID: &str = "ed2k";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn hash(data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::hash(ID, data)
+    }
+    pub fn hash_with(params: &::nextssl_core::Params, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::hash_with(ID, params, data)
     }
 }
 
@@ -112199,6 +112231,22 @@ pub mod tsc_4 {
     }
 }
 
+/// `tth` (hash, tier legacy).
+#[cfg(feature = "full")]
+pub mod tth {
+    /// Registry id.
+    pub const ID: &str = "tth";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn hash(data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::hash(ID, data)
+    }
+    pub fn hash_with(params: &::nextssl_core::Params, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::hash_with(ID, params, data)
+    }
+}
+
 /// `ttmac` (mac, tier research).
 #[cfg(feature = "full")]
 pub mod ttmac {
@@ -118445,6 +118493,8 @@ mod generated_module_list {
             #[cfg(feature = "full")]
             ("aezv5", crate::aezv5::INFO.id),
             #[cfg(feature = "full")]
+            ("aich", crate::aich::INFO.id),
+            #[cfg(feature = "full")]
             ("aimer-l1-param1-r1", crate::aimer_l1_param1_r1::INFO.id),
             #[cfg(feature = "full")]
             ("aimer-l1-param2-r1", crate::aimer_l1_param2_r1::INFO.id),
@@ -119942,6 +119992,8 @@ mod generated_module_list {
                 "ed25519-to-curve25519",
                 crate::ed25519_to_curve25519::INFO.id,
             ),
+            #[cfg(feature = "full")]
+            ("ed2k", crate::ed2k::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("ed448", crate::ed448::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
@@ -126220,6 +126272,8 @@ mod generated_module_list {
             ("tsc-3", crate::tsc_3::INFO.id),
             #[cfg(feature = "full")]
             ("tsc-4", crate::tsc_4::INFO.id),
+            #[cfg(feature = "full")]
+            ("tth", crate::tth::INFO.id),
             #[cfg(feature = "full")]
             ("ttmac", crate::ttmac::INFO.id),
             #[cfg(feature = "full")]

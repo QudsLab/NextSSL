@@ -1,0 +1,32 @@
+{
+ "algorithm": "aich",
+ "source": "RHash librhash/test_lib.c (https://github.com/rhash/RHash@3f34a07e513b), the library's own tests; test_lib.c notes that several long-message values were checked with other tools (eMule LinkCreator, Strong DC++)",
+ "independence": "same package (librhash's own test file)",
+ "format": "message = `len` copies of the byte `byte`",
+ "vectors": [
+  {
+   "id": "rhash-test_lib-a-x1000000",
+   "byte": 97,
+   "len": 1000000,
+   "out_hex": "54b0f04c95da9faf1538a108113d7d5c13d29a8a"
+  },
+  {
+   "id": "rhash-test_lib-zero-x9728000",
+   "byte": 0,
+   "len": 9728000,
+   "out_hex": "e8f6de1e0745190fa29f0760b7ad1e89e56747e1"
+  },
+  {
+   "id": "rhash-test_lib-zero-x9727999",
+   "byte": 0,
+   "len": 9727999,
+   "out_hex": "5fa4f60f42679f1c84d187a85170e9295c09c41c"
+  },
+  {
+   "id": "rhash-test_lib-zero-x9728001",
+   "byte": 0,
+   "len": 9728001,
+   "out_hex": "3af732ddd14508fbd2c57e3695c7f2628d377107"
+  }
+ ]
+}

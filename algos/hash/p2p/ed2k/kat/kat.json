@@ -1,0 +1,47 @@
+{
+ "algorithm": "ed2k",
+ "source": "RHash librhash/test_lib.c (https://github.com/rhash/RHash@3f34a07e513b), the library's own tests; test_lib.c notes that several long-message values were checked with other tools (eMule LinkCreator, Strong DC++)",
+ "independence": "same package (librhash's own test file)",
+ "vectors": [
+  {
+   "id": "rhash-test_lib-md4_tests-0",
+   "msg_hex": "",
+   "out_hex": "31d6cfe0d16ae931b73c59d7e0c089c0"
+  },
+  {
+   "id": "rhash-test_lib-md4_tests-1",
+   "msg_hex": "61",
+   "out_hex": "bde52cb31de33e46245e05fbdbd6fb24"
+  },
+  {
+   "id": "rhash-test_lib-md4_tests-2",
+   "msg_hex": "616263",
+   "out_hex": "a448017aaf21d8525fc10ae87aa6729d"
+  },
+  {
+   "id": "rhash-test_lib-md4_tests-3",
+   "msg_hex": "6d65737361676520646967657374",
+   "out_hex": "d9130a8164549fe818874806e1c7014b"
+  },
+  {
+   "id": "rhash-test_lib-md4_tests-4",
+   "msg_hex": "6162636465666768696a6b6c6d6e6f707172737475767778797a",
+   "out_hex": "d79e1c308aa5bbcdeea8ed63df412da9"
+  },
+  {
+   "id": "rhash-test_lib-md4_tests-5",
+   "msg_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67",
+   "out_hex": "1bee69a46ba811185c194762abaeae90"
+  },
+  {
+   "id": "rhash-test_lib-md4_tests-6",
+   "msg_hex": "4142434445464748494a4b4c4d4e4f505152535455565758595a6162636465666768696a6b6c6d6e6f707172737475767778797a30313233343536373839",
+   "out_hex": "043f8582f241db351ce627e153e7f0e4"
+  },
+  {
+   "id": "rhash-test_lib-md4_tests-7",
+   "msg_hex": "3132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930",
+   "out_hex": "e33b4ddc9c38f2199c3e7b164fcc0536"
+  }
+ ]
+}

@@ -268,14 +268,12 @@
 000e5d 616f16a9110a19e7 h2c-curve25519-sha512-ell2
 000e5e 69932c1175d7834d h2c-curve448-shake256-ell2
 000e5f eb475461fdb6e7f1 abreast-davies-meyer
-000e60 66f17aa765d447b0 aich
 000e61 6d5d48dfe1528f5a armadillo2
 000e62 2e95ac47e6fc0003 bao
 000e63 e4913cb389a904b0 btih
 000e64 379934af70493e77 cellhash
 000e65 70ecf84c8852e7db d-quark
 000e66 a6d0285c4ca55f89 davies-meyer
-000e67 be1bf0fb22dd143e ed2k
 000e68 9fc80ecccd912409 fft-hash-ii
 000e69 de8e14e7f8bc7038 fork-256
 000e6a b098ba667156ccec gluon-hash
@@ -303,7 +301,6 @@
 000e80 5c397539c679bb8f swifft
 000e81 ddb4da002dffb65c tandem-davies-meyer
 000e82 73b34c25b44dbce4 tip5
-000e83 da1fab230f239aea tth
 000e84 d383f9d854a49ab8 u-quark
 000e85 837a937c1b75e21f vsh
 000e86 13714205eb26ea8b ibe-bb2
