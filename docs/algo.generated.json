@@ -147630,7 +147630,10 @@
       "dir": "prng/philox/philox2x32-10",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -147687,7 +147690,10 @@
       "dir": "prng/philox/philox2x32-7",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -147744,7 +147750,10 @@
       "dir": "prng/philox/philox2x64-10",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -147801,7 +147810,10 @@
       "dir": "prng/philox/philox2x64-7",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -147858,7 +147870,10 @@
       "dir": "prng/philox/philox4x32-10",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -147915,7 +147930,10 @@
       "dir": "prng/philox/philox4x32-7",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -147972,7 +147990,10 @@
       "dir": "prng/philox/philox4x64-10",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -148029,7 +148050,10 @@
       "dir": "prng/philox/philox4x64-7",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -205533,7 +205557,10 @@
       "dir": "prng/threefry/threefry2x32-13",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -205590,7 +205617,10 @@
       "dir": "prng/threefry/threefry2x32-20",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -205647,7 +205677,10 @@
       "dir": "prng/threefry/threefry2x32-32",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -205704,7 +205737,10 @@
       "dir": "prng/threefry/threefry2x64-13",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -205761,7 +205797,10 @@
       "dir": "prng/threefry/threefry2x64-20",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -205818,7 +205857,10 @@
       "dir": "prng/threefry/threefry2x64-32",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -205875,7 +205917,10 @@
       "dir": "prng/threefry/threefry4x32-13",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -205932,7 +205977,10 @@
       "dir": "prng/threefry/threefry4x32-20",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -205989,7 +206037,10 @@
       "dir": "prng/threefry/threefry4x32-72",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -206046,7 +206097,10 @@
       "dir": "prng/threefry/threefry4x64-13",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -206103,7 +206157,10 @@
       "dir": "prng/threefry/threefry4x64-20",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -206160,7 +206217,10 @@
       "dir": "prng/threefry/threefry4x64-72",
       "source": {
         "tag": "designer",
-        "label": "designers' reference (Random123, D. E. Shaw Research)"
+        "label": "designers' reference (Random123, D. E. Shaw Research)",
+        "flags": [
+          "port"
+        ]
       }
     },
     {
@@ -210166,6 +210226,175 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "umac-128",
+      "kind": "mac",
+      "category": "mac",
+      "family": "umac",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "RFC 4418 (UMAC)"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "key": 16,
+        "tag": 16,
+        "block": 8
+      },
+      "upstream": {
+        "repo": "https://github.com/openssh/openssh-portable",
+        "commit": "d76b2675116617394cd355a3437b4963a562b64d",
+        "license": "LicenseRef-UMAC-Krovetz AND LicenseRef-Public-Domain",
+        "files": [
+          "umac.c",
+          "umac.h",
+          "rijndael.c",
+          "rijndael.h",
+          "umac128.c",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "mac/umac/umac-128",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSH portable)"
+      }
+    },
+    {
+      "id": "umac-32",
+      "kind": "mac",
+      "category": "mac",
+      "family": "umac",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "RFC 4418 (UMAC)"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "key": 16,
+        "tag": 4,
+        "block": 8
+      },
+      "upstream": {
+        "repo": "https://github.com/openssh/openssh-portable",
+        "commit": "d76b2675116617394cd355a3437b4963a562b64d",
+        "license": "LicenseRef-UMAC-Krovetz AND LicenseRef-Public-Domain",
+        "files": [
+          "umac.c",
+          "umac.h",
+          "rijndael.c",
+          "rijndael.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "mac/umac/umac-32",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSH portable)"
+      }
+    },
+    {
+      "id": "umac-64",
+      "kind": "mac",
+      "category": "mac",
+      "family": "umac",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "RFC 4418 (UMAC)"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "key": 16,
+        "tag": 8,
+        "block": 8
+      },
+      "upstream": {
+        "repo": "https://github.com/openssh/openssh-portable",
+        "commit": "d76b2675116617394cd355a3437b4963a562b64d",
+        "license": "LicenseRef-UMAC-Krovetz AND LicenseRef-Public-Domain",
+        "files": [
+          "umac.c",
+          "umac.h",
+          "rijndael.c",
+          "rijndael.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "mac/umac/umac-64",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSH portable)"
+      }
+    },
+    {
+      "id": "umac-96",
+      "kind": "mac",
+      "category": "mac",
+      "family": "umac",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "RFC 4418 (UMAC)"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "key": 16,
+        "tag": 12,
+        "block": 8
+      },
+      "upstream": {
+        "repo": "https://github.com/openssh/openssh-portable",
+        "commit": "d76b2675116617394cd355a3437b4963a562b64d",
+        "license": "LicenseRef-UMAC-Krovetz AND LicenseRef-Public-Domain",
+        "files": [
+          "umac.c",
+          "umac.h",
+          "rijndael.c",
+          "rijndael.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "mac/umac/umac-96",
+      "source": {
+        "tag": "library",
+        "label": "library (OpenSSH portable)"
       }
     },
     {

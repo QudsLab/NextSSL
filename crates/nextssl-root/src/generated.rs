@@ -113770,6 +113770,146 @@ pub mod twofish {
     }
 }
 
+/// `umac-128` (mac, tier research).
+#[cfg(feature = "full")]
+pub mod umac_128 {
+    /// Registry id.
+    pub const ID: &str = "umac-128";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn tag(key: &::nextssl_core::SymmetricKey, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::mac(ID, key, data)
+    }
+    pub fn tag_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::mac_with(ID, params, key, data)
+    }
+    pub fn verify(
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify(ID, key, data, tag)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify_with(ID, params, key, data, tag)
+    }
+}
+
+/// `umac-32` (mac, tier research).
+#[cfg(feature = "full")]
+pub mod umac_32 {
+    /// Registry id.
+    pub const ID: &str = "umac-32";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn tag(key: &::nextssl_core::SymmetricKey, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::mac(ID, key, data)
+    }
+    pub fn tag_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::mac_with(ID, params, key, data)
+    }
+    pub fn verify(
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify(ID, key, data, tag)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify_with(ID, params, key, data, tag)
+    }
+}
+
+/// `umac-64` (mac, tier research).
+#[cfg(feature = "full")]
+pub mod umac_64 {
+    /// Registry id.
+    pub const ID: &str = "umac-64";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn tag(key: &::nextssl_core::SymmetricKey, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::mac(ID, key, data)
+    }
+    pub fn tag_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::mac_with(ID, params, key, data)
+    }
+    pub fn verify(
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify(ID, key, data, tag)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify_with(ID, params, key, data, tag)
+    }
+}
+
+/// `umac-96` (mac, tier research).
+#[cfg(feature = "full")]
+pub mod umac_96 {
+    /// Registry id.
+    pub const ID: &str = "umac-96";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn tag(key: &::nextssl_core::SymmetricKey, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::mac(ID, key, data)
+    }
+    pub fn tag_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::mac_with(ID, params, key, data)
+    }
+    pub fn verify(
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify(ID, key, data, tag)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify_with(ID, params, key, data, tag)
+    }
+}
+
 /// `uround2-kem-n1-fn0-l1-r1` (kem, tier research).
 #[cfg(feature = "full")]
 pub mod uround2_kem_n1_fn0_l1_r1 {
@@ -126817,6 +126957,14 @@ mod generated_module_list {
             ("twocats", crate::twocats::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("twofish", crate::twofish::INFO.id),
+            #[cfg(feature = "full")]
+            ("umac-128", crate::umac_128::INFO.id),
+            #[cfg(feature = "full")]
+            ("umac-32", crate::umac_32::INFO.id),
+            #[cfg(feature = "full")]
+            ("umac-64", crate::umac_64::INFO.id),
+            #[cfg(feature = "full")]
+            ("umac-96", crate::umac_96::INFO.id),
             #[cfg(feature = "full")]
             (
                 "uround2-kem-n1-fn0-l1-r1",

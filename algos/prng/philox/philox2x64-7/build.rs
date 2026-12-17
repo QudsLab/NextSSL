@@ -11,6 +11,23 @@ const INCLUDES: &[&str] = &["upstream/include"];
 const DEFINES: &[(&str, &str)] = &[];
 const PREFIX: &str = "nextssl__philox2x64_7__";
 
+/// wasm32 and Windows ARM64 use upstream/port/include: the same headers with the architecture allow-list
+/// widened (Random123 stops on architectures it has not tested; see upstream/ORIGIN.md). Others: upstream/include.
+fn port_target() -> bool {
+    let arch = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap_or_default();
+    let env = std::env::var("CARGO_CFG_TARGET_ENV").unwrap_or_default();
+    arch == "wasm32" || (arch == "aarch64" && env == "msvc")
+}
+
+fn includes() -> &'static [&'static str] {
+    // PORT_TARGET
+    if port_target() {
+        &["upstream/port/include"]
+    } else {
+        INCLUDES
+    }
+}
+
 fn base(cpp: bool) -> cc::Build {
     let mut b = cc::Build::new();
     // Plain `char` is unsigned on Linux ARM but signed on x86, Windows and Apple, where the
@@ -27,8 +44,12 @@ fn base(cpp: bool) -> cc::Build {
     if cpp {
         b.cpp(true);
     }
-    for i in INCLUDES {
+    for i in includes() {
         b.include(i);
+    }
+    // wasm32: clang has __int128 there; without this Random123 would pick its x86 asm 64-bit multiply.
+    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
+        b.define("R123_USE_GNU_UINT128", Some("1"));
     }
     for (k, v) in DEFINES {
         b.define(k, if v.is_empty() { None } else { Some(*v) });

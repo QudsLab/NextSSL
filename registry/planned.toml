@@ -4548,15 +4548,6 @@ reason = "not imported yet"
 spec = "https://www.3gpp.org/DynaReport/35215.htm"
 notes = "3G integrity"
 
-["umac"]
-name = "UMAC"
-category = "mac"
-family = "umac"
-kind = "code-exists"
-reason = "needs a shared dependency, port or trait"
-source = "https://github.com/openssh/openssh-portable/blob/master/umac.c"
-license = "NOASSERTION"
-
 ["vmac"]
 name = "VMAC"
 category = "mac"

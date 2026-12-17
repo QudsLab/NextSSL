@@ -1,0 +1,21 @@
+id        = "umac-128"
+kind      = "mac"
+category  = "mac"
+family    = "umac"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = ["RFC 4418 (UMAC)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/openssh/openssh-portable", commit = "d76b2675116617394cd355a3437b4963a562b64d", license = "LicenseRef-UMAC-Krovetz AND LicenseRef-Public-Domain", files = ["umac.c", "umac.h", "rijndael.c", "rijndael.h", "umac128.c", "LICENSE"] }
+# UMAC-128 (RFC 4418), 16-byte tag. Key 16. Data = 8-byte nonce || message (message <= 2^24 bytes, else an error).
+# License: umac.c carries Ted Krovetz's permission notice (use, copy, modify, distribute, with the copyright notice);
+# rijndael.c is public domain; OpenSSH's LICENCE is kept as upstream/LICENSE.
+[kat]
+files = ["kat/kat.json"]  # kat/umac-long.json (pattern-built long messages) is replayed by glue.rs
+
+[sizes]
+key = 16
+tag = 16
+block = 8

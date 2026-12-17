@@ -37905,6 +37905,54 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-umac-128"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-umac-32"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-umac-64"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-umac-96"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-uround2-kem-n1-fn0-l1-r1"
 version = "0.0.2"
 dependencies = [
@@ -43489,6 +43537,10 @@ dependencies = [
  "nextssl-algo-twister-512",
  "nextssl-algo-twocats",
  "nextssl-algo-twofish",
+ "nextssl-algo-umac-128",
+ "nextssl-algo-umac-32",
+ "nextssl-algo-umac-64",
+ "nextssl-algo-umac-96",
  "nextssl-algo-uround2-kem-n1-fn0-l1-r1",
  "nextssl-algo-uround2-kem-n1-fn0-l2-r1",
  "nextssl-algo-uround2-kem-n1-fn0-l3-r1",

@@ -2,7 +2,7 @@
  "generated_by": "tools/evidence.py",
  "counts": {
   "kat": 2113,
-  "pending": 64,
+  "pending": 68,
   "self-tested": 1315,
   "upstream-limited": 4
  },
@@ -19783,6 +19783,30 @@
    "vectors": "authors' test vectors",
    "api": "safe API",
    "tier": "standard"
+  },
+  "umac-128": {
+   "evidence": "pending",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "umac-32": {
+   "evidence": "pending",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "umac-64": {
+   "evidence": "pending",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "umac-96": {
+   "evidence": "pending",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "uround2-kem-n1-fn0-l1-r1": {
    "evidence": "kat",

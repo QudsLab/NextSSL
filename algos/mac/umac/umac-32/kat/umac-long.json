@@ -1,0 +1,57 @@
+{
+ "algorithm": "umac-32",
+ "source": "nettle 3.10.1 testsuite/umac-test.c, rows with an 8-byte nonce (https://raw.githubusercontent.com/gnutls/nettle/nettle_3.10.1_release_20241230/testsuite/umac-test.c); RFC 4418 Appendix (https://www.rfc-editor.org/rfc/rfc4418.txt); RFC 4418 errata, 17 March 2006 (https://web.archive.org/web/2016id_/http://fastcrypto.org/umac/rfc4418.errata.txt)",
+ "independence": "independent of this code: the RFC/errata published values and nettle's own implementation's test data",
+ "layout": "message = pattern repeated and cut to len bytes; data = nonce || message",
+ "left_out": [
+  {
+   "id": "rfc4418-errata-5-a-2-25",
+   "len": 33554432,
+   "reason": "over 2^24 bytes, refused by this crate"
+  },
+  {
+   "id": "nettle-13-aaaaaaaa-to-33554432-bytes",
+   "len": 33554432,
+   "reason": "over 2^24 bytes, refused by this crate"
+  },
+  {
+   "id": "nettle-17-defdefdefdefdef-to-16777217-bytes",
+   "len": 16777217,
+   "reason": "over 2^24 bytes, refused by this crate"
+  }
+ ],
+ "vectors": [
+  {
+   "id": "rfc4418-3-a-2-15",
+   "key_hex": "6162636465666768696a6b6c6d6e6f70",
+   "nonce_hex": "6263646566676869",
+   "pattern_hex": "61",
+   "len": 32768,
+   "tag_hex": "58dcf532"
+  },
+  {
+   "id": "rfc4418-4-a-2-20",
+   "key_hex": "6162636465666768696a6b6c6d6e6f70",
+   "nonce_hex": "6263646566676869",
+   "pattern_hex": "61",
+   "len": 1048576,
+   "tag_hex": "db6364d1"
+  },
+  {
+   "id": "nettle-11-aaaaaaaa-to-32768-bytes",
+   "key_hex": "6162636465666768696a6b6c6d6e6f70",
+   "nonce_hex": "6263646566676869",
+   "pattern_hex": "6161616161616161",
+   "len": 32768,
+   "tag_hex": "58dcf532"
+  },
+  {
+   "id": "nettle-12-aaaaaaaa-to-1048576-bytes",
+   "key_hex": "6162636465666768696a6b6c6d6e6f70",
+   "nonce_hex": "6263646566676869",
+   "pattern_hex": "6161616161616161",
+   "len": 1048576,
+   "tag_hex": "db6364d1"
+  }
+ ]
+}

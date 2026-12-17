@@ -26274,7 +26274,7 @@ Crates: xmss-sha2-10-192, xmss-sha2-10-256, xmss-sha2-10-512, xmss-sha2-16-192, 
 
 Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c reads the signing index with `idx = (unsigned long)bytes_to_ull(...)` into an `unsigned long long`. With a 32-bit `long` the cast drops the high bits, so an index >= 2^32 (total height 40/60) would sign with a reused one-time key, and an exhausted key (index set to all ones) would sign again. The compiled copy (OUT_DIR) casts to `unsigned long long`, the value the code means on LP64; LP64 targets compile the verbatim file.
 
-## 3. Compatibility files (529 distinct files, 248 names)
+## 3. Compatibility files (533 distinct files, 252 names)
 
 | file | variants | crates | purpose (first comment) |
 |---|---|---|---|
@@ -26304,6 +26304,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `arpa/inet.h` | 1 | 1 | NextSSL compat (not upstream code): htonl for the 32-bit block code (little-endian targets). |
 | `bn_rand_stub.c` | 1 | 3 | NextSSL compat (not upstream code): bn_gf2m.c refers to BN_rand from its quadratic solver, which BIKE never calls: it fails. |
 | `brg_endian.h` | 1 | 2 | --------------------------------------------------------------------------- |
+| `compat.c` | 1 | 4 | NextSSL portability code for umac.c (not UMAC logic). |
 | `conf.h` | 1 | 1 | ours, NOT upstream: replaces upstream conf/conf.h (the upstream asks every user to configure that file). |
 | `config.h` | 5 | 21 | NextSSL compat (not upstream): src/sum.c needs nothing from config.h. |
 | `core/crypto_core.h` | 1 | 5 |  |
@@ -26381,6 +26382,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `hash_sha3512.c` | 1 | 6 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha3512, computed by EVP_sha3_512 of nextssl-ossl-min. |
 | `hash_sha512.c` | 1 | 9 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha512, computed by EVP_sha512 of nextssl-ossl-min. |
 | `human.h` | 1 | 2 | NextSSL compat (not upstream): only the never called print functions of src/sum.c use these. |
+| `includes.h` | 1 | 4 | NextSSL portability header (not upstream code): stands in for OpenSSH's includes.h/config.h for umac.c and |
 | `keccak/KangarooTwelve.h` | 1 | 2 | NextSSL compat (not upstream code): the 2017 KangarooTwelve call of the package is XKCP's KT128 (same function). |
 | `kernel/crypto/internal/hash.h` | 1 | 1 |  |
 | `kernel/linux/init.h` | 1 | 1 |  |
@@ -26402,6 +26404,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `mem.h` | 1 | 1 | ours: Borland <mem.h>: memcpy/memset plus movmem(src, dst, n), which is memmove with swapped arguments |
 | `memory.h` | 1 | 5 | NextSSL compat header (not upstream code): <memory.h> is a non-standard alias of <string.h> (absent on wasi). |
 | `mir1_cxx.cpp` | 1 | 1 | NextSSL wrapper (not upstream code): mir1.c is C++ (references); built through this unit so every compiler treats |
+| `misc.h` | 1 | 4 | NextSSL portability header (not upstream code): the four byte helpers umac.c uses from OpenSSH's misc.h. |
 | `mm_malloc.h` | 1 | 6 | NextSSL compat (not upstream code): aligned allocation for every target (the compiler header is x86 only). |
 | `msvc/alloca.h` | 1 | 3 | NextSSL compat (not upstream), MSVC targets only: alloca lives in <malloc.h> there. |
 | `msvc/byteswap.h` | 1 | 2 | NextSSL compat (not upstream), MSVC targets only: glibc <byteswap.h> names on the CRT byte swaps. |
@@ -26526,6 +26529,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `wrapper.c` | 3 | 3 | NextSSL wrapper (not upstream code): one-shot LSH-224 through the verbatim KISA reference. |
 | `x86intrin.h` | 2 | 10 | NextSSL compat (not upstream code): XOP and the SSE sets below it, done by SIMDe in portable C on every target. |
 | `xkcp/config.h` | 1 | 133 | NextSSL: stand-in for the config.h that XKCP's build system generates (not upstream code). |
+| `xmalloc.h` | 1 | 4 | NextSSL portability header (not upstream code): OpenSSH's xmalloc.h API, see compat.c. |
 
 ## 4. Preambles and defines
 
@@ -26928,6 +26932,9 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `SQISIGN_VARIANT=p500_27` | 1 |
 | `SQISIGN_VARIANT=p664_17` | 1 |
 | `SUFFIX=_ref` | 1 |
+| `UMAC_OUTPUT_LEN=12` | 1 |
+| `UMAC_OUTPUT_LEN=4` | 1 |
+| `UMAC_OUTPUT_LEN=8` | 1 |
 | `USE_SNTRUP761X25519=1` | 1 |
 | `WITH_CURVE_BIGN256V1` | 1 |
 | `WITH_CURVE_BIGN384V1` | 1 |
