@@ -197,7 +197,6 @@ fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=generated");
     println!("cargo:rerun-if-changed=shim.c");
-    println!("cargo:rerun-if-changed=shim");
     println!("cargo:rerun-if-changed=upstream");
     if sources().is_empty() {
         return;

@@ -27,6 +27,9 @@ HEX = re.compile(r'"([0-9a-fA-F]{32,})"')
 IGNORE_BARE = re.compile(r'#\[ignore\]')
 
 
+RERUN = re.compile(r'rerun-if-changed=([^"\s{}]+)"')
+
+
 def input_like(h):
     """Typical test inputs that many unrelated vectors share: not evidence of a copied vector."""
     h = h.lower()
@@ -85,6 +88,21 @@ def main():
         findings.append(f"copied-kat {' + '.join(fams)}: {len(hs)} expected value(s) in common, e.g. {hs[0][:32]}...; "
                         f"use each algorithm's own published vectors, or list the families in "
                         f"tools/ci_scan_allow.txt with the reason")
+    # A rerun-if-changed path that does not exist makes cargo run the build script on every build, and every
+    # whole-catalog crate (registry, ffi, root) relinks after it (bash256/384/512 and chacha20-ossl, 2026-12-17:
+    # 35 min of wasm module checks per gate). A path guarded by `Path::new("<p>").exists()` is fine.
+    for b in sorted(glob.glob(os.path.join(ROOT, 'algos', '*', '*', '*', 'build.rs'))
+                    + glob.glob(os.path.join(ROOT, 'crates', '*', 'build.rs'))):
+        d = os.path.dirname(b)
+        text = open(b, encoding='utf-8', errors='replace').read()
+        for m in RERUN.finditer(text):
+            path = m.group(1)
+            if f'Path::new("{path}").exists()' in text[max(0, m.start() - 160):m.start()]:
+                continue
+            if not os.path.exists(os.path.join(d, path)):
+                rel = os.path.relpath(b, ROOT).replace(os.sep, '/')
+                findings.append(f'rerun-missing {rel}: rerun-if-changed={path} does not exist, so the build script '
+                                f'runs on every build; remove it or guard it')
     for f in findings:
         print(f)
     print(f'[ci-scan] {len(glues)} glue files, {len(findings)} finding(s)')
