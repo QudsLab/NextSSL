@@ -49,7 +49,9 @@ def main():
     # Products are size-sensitive: whole-program LTO and one codegen unit (only for this build; panics stay
     # unwinding, the C ABI turns them into NEXTSSL_ERR_PANIC).
     env = dict(os.environ, CARGO_PROFILE_RELEASE_LTO='fat', CARGO_PROFILE_RELEASE_CODEGEN_UNITS='1',
-               CARGO_PROFILE_RELEASE_OPT_LEVEL='s', CARGO_PROFILE_RELEASE_STRIP='symbols')
+               CARGO_PROFILE_RELEASE_OPT_LEVEL='s',
+               CARGO_PROFILE_RELEASE_STRIP=os.environ.get('NEXTSSL_PRODUCT_STRIP', 'symbols'))
+    # NEXTSSL_PRODUCT_STRIP=none keeps the symbols, for reading tools/ct reports (never for a release).
     # strip: the debug symbol table (Linux .so 5.5 MB -> under 5 MB in CI run 49588677856); the exported
     # nextssl_* symbols stay (dynamic symbol table). Windows keeps its symbols in the .pdb anyway.
     # Size first (opt-level s, also for the C code: cc follows cargo's OPT_LEVEL), except the fast crates the

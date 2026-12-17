@@ -10,8 +10,8 @@
  *   AEAD seal under a secret key, MAC tag under a secret key, KEM decapsulation with a secret private key,
  *   signing with a secret private key. AEAD open and MAC verify are not checked: their result (accept or
  *   reject) depends on the key by definition, and memcheck cannot tell a declassified result from a leak.
- * Expected findings, documented in docs/CONSTANT_TIME.md: ML-DSA's rejection loop (its iteration count depends on
- * secret-derived values; FIPS 204 treats it as public).
+ * Expected findings (tools/ct/expected.txt, docs/CONSTANT_TIME.md): values that are public but computed from a secret,
+ * which memcheck cannot tell apart: ML-DSA's rho and its signing-loop round count, SLH-DSA's tree and leaf indices.
  *
  * Our code, not a cryptographic primitive: it only calls the library. Built and run by tools/ct/run.sh.
  */
@@ -77,7 +77,9 @@ static void mac(const char *alg, size_t key_len) {
     report("mac", alg, rc);
 }
 
-static void kem(const char *alg) {
+/* ML-KEM dk = dk_pke (384k bytes, secret) || ek (public) || H(ek) (public) || z (32 bytes, secret), FIPS 203.
+ * Only the secret parts are poisoned: decapsulation checks H(ek) and expands A from ek's seed rho, both public. */
+static void kem(const char *alg, size_t k) {
     struct nextssl_out pk = out(buf_a, BIG), sk = out(buf_b, BIG);
     int rc = nextssl_kem_keygen(alg, NULL, &pk, &sk);
     if (rc != NEXTSSL_OK) { report("keygen", alg, rc); return; }
@@ -87,7 +89,8 @@ static void kem(const char *alg) {
     if (rc != NEXTSSL_OK) { report("encaps", alg, rc); return; }
     struct nextssl_in ski = in(buf_b, sk.len), cti = in(buf_c, ct.len);
     struct nextssl_out ss2 = out(buf_d, 64);
-    secret(buf_b, sk.len);
+    secret(buf_b, 384 * k);
+    secret(buf_b + sk.len - 32, 32);
     rc = nextssl_kem_decaps(alg, NULL, &ski, &cti, &ss2);
     public_(buf_d, 64);
     public_(&ss2, sizeof ss2);
@@ -120,11 +123,11 @@ int main(int argc, char **argv) {
     aead("xaes-256-gcm", 32, 24);
     mac("hmac-sha512", 64);
     mac("kmac256", 32);
-    kem("ml-kem-1024");
+    kem("ml-kem-1024", 4);
     sign("ml-dsa-87");
     sign("slh-dsa-shake-256f");
     if (strcmp(p, "commonssl") == 0) {
-        kem("ml-kem-768");
+        kem("ml-kem-768", 3);
         sign("ml-dsa-65");
         mac("hmac-sha3-512", 64);
     }

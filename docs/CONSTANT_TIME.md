@@ -25,9 +25,23 @@ installed. CI runs it in the products job (Linux x64) and keeps the logs as the 
 
 ## Accepted findings
 
-[tools/ct/expected.txt](../tools/ct/expected.txt) lists the operations whose reports are understood: ML-DSA's
-rejection sampling, whose round count FIPS 204 treats as public. Every other report is a finding to investigate.
+Memcheck follows every value computed from a poisoned byte, so a value that is public but derived from a secret is
+reported too. [tools/ct/expected.txt](../tools/ct/expected.txt) lists the operations whose reports were read in a
+symbolized build (`NEXTSSL_PRODUCT_STRIP=none`, 2026-12-17) and are of that kind:
+
+| Operation | Where | Why it is not a leak |
+|---|---|---|
+| ML-DSA sign | libcrux `generate_key_pair` inside sign, `matrix_flat` sampling, the signing loop | the key is expanded from the secret seed on every signature; rho and the matrix A sampled from it are public, and FIPS 204 treats the number of signing rounds as public |
+| SLH-DSA sign | `treehashx4`, `fors_sign`, `wots_gen_leafx4` | the tree, leaf and FORS indices come from H_msg(R, ...) and are published in the signature |
+
+ML-KEM decapsulation is clean once only the secret parts of the decapsulation key are poisoned (dk_pke and z; ek and
+H(ek) inside it are public). An earlier run poisoned all of it and reported the FIPS 203 key check and the expansion of
+A from ek's seed: both public. Every other report is a finding to investigate.
 
 ## Status
 
-The check is report-only (the CI step may fail without failing the job) until its first results have been reviewed.
+First CI run 2026-12-17 (run 50028278349): AEAD seal and MAC clean in both products. Since the reviewed run the check
+fails the products job on any report outside the accepted list.
+
+Not yet: an expanded ML-DSA key kept in the prepared signer (`signer_new`) would drop the key expansion from every
+signature, both its cost and most of these reports.

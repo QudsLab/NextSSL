@@ -1,3 +1,5 @@
 # Operations whose memcheck reports are understood and accepted (tools/ct/summary.py). One per line: OP ALG  # why
-sign ml-dsa-87   # FIPS 204 rejection sampling: the number of loop rounds depends on secret-derived values; the standard treats it as public
-sign ml-dsa-65   # same
+# Each reason was read from a symbolized run (NEXTSSL_PRODUCT_STRIP=none, 2026-12-17); see docs/CONSTANT_TIME.md.
+sign ml-dsa-87           # sign expands the key from the secret seed: rho (public) and matrix A sampled by rejection from it; the signing loop's round count is public (FIPS 204)
+sign ml-dsa-65           # same
+sign slh-dsa-shake-256f  # tree, leaf and FORS indices come from H_msg(R, ...) and are published in the signature
