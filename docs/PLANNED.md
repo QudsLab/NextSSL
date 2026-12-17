@@ -195,7 +195,7 @@ To change or add one, edit [registry/planned.toml](../registry/planned.toml), th
 | `000dc7` | `shacal-1` | SHACAL-1 | legacy | specification only | [link](<https://en.wikipedia.org/wiki/SHACAL>) | not imported yet; NESSIE block cipher from the SHA-1 compression function; SHACAL-2 already in archive |
 | `000dc8` | `shadow-32` | Shadow-32 | proven | specification only | [link](<https://doi.org/10.1109/jiot.2021.3064203>) | not imported yet; 2021 32-bit block |
 | `000dc9` | `shadow-64` | Shadow-64 | proven | specification only | [link](<https://doi.org/10.1109/jiot.2021.3064203>) | not imported yet; 2021 64-bit block |
-| `000dca` | `simeck-48` | simeck-48 | not classified | [source](<https://github.com/bozhu/Simeck>) |  | needs a shared dependency, port or trait |
+| `000dca` | `simeck-48` | simeck-48 | not classified | [source](<https://github.com/bozhu/Simeck>) |  | upstream bozhu/Simeck@c48011a3 (C and Python) is encrypt-only; the paper vector (ePrint 2015/612) could not be fetched (Cloudflare check) and CHES slides carry none: needs the published Simeck48/96 vector before import (2026-12-17) |
 | `000dcb` | `speedy-6-192` | SPEEDY-6-192 | proven | specification only | [link](<https://doi.org/10.46586/tches.v2021.i4.510-545>) | not imported yet; ToCHES 2021 low-latency 192-bit block |
 | `000dcc` | `treyfer` | treyfer | not classified | [source](<https://github.com/leomil72/treyfer-lua/blob/93cba3d5f92594f6ca312710529da75905972a29/treyfer.lua>) |  | needs a shared dependency, port or trait |
 | `000dcd` | `warp` | WARP | proven | specification only | [link](<https://doi.org/10.1007/978-3-030-81652-0_21>) | not imported yet; SAC 2020 |
@@ -542,7 +542,7 @@ To change or add one, edit [registry/planned.toml](../registry/planned.toml), th
 | `001083` | `threshold-generator` | Threshold generator | legacy | specification only | [link](<https://cacr.uwaterloo.ca/hac/about/chap6.pdf>) | not imported yet; HAC section 6.3 |
 | `001084` | `trbdk3-yaea` | trbdk3-yaea | not classified | [source](<https://www.ecrypt.eu.org/stream/ciphers/trbdk3yaea/trbdk3source.zip>) |  | needs a shared dependency, port or trait |
 | `001085` | `uea2` | UEA2 (3GPP with SNOW 3G) | standard | specification only | [link](<https://www.3gpp.org/DynaReport/35215.htm>) | not imported yet; 3G confidentiality; SNOW 3G already in archive |
-| `001086` | `zipcrypto` | ZipCrypto (PKZIP traditional encryption) | broken | [source](<https://github.com/madler/zlib>) | [link](<https://en.wikipedia.org/wiki/Zip_(file_format)>) | not imported yet; known-plaintext attackable; zlib contrib minizip crypt.h |
+| `001086` | `zipcrypto` | ZipCrypto (PKZIP traditional encryption) | broken | [source](<https://github.com/madler/zlib>) | [link](<https://en.wikipedia.org/wiki/Zip_(file_format)>) | keystream depends on the plaintext, so encrypt != decrypt: does not fit StreamCipher (self-inverse XOR); needs a cipher kind with separate encrypt/decrypt. KAT ready: CPython test_zipfile DecryptionTests (2 pre-generated encrypted zips) (2026-12-17); known-plaintext attackable; zlib contrib minizip crypt.h |
 | `001087` | `zk-crypt` | ZK-Crypt | research | specification only | [link](<https://en.wikipedia.org/wiki/ESTREAM>) | not imported yet; eSTREAM phase 3 hardware profile candidate |
 
 <a id="hash"></a>

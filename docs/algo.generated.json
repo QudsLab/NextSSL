@@ -147590,7 +147590,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 8,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 12
       },
       "upstream": {
@@ -147644,7 +147647,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 8,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 12
       },
       "upstream": {
@@ -147698,7 +147704,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 16,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 24
       },
       "upstream": {
@@ -147752,7 +147761,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 16,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 24
       },
       "upstream": {
@@ -147806,7 +147818,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 16,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 24
       },
       "upstream": {
@@ -147860,7 +147875,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 16,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 24
       },
       "upstream": {
@@ -147914,7 +147932,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 32,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 48
       },
       "upstream": {
@@ -147968,7 +147989,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 32,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 48
       },
       "upstream": {
@@ -151201,7 +151225,8 @@
       "copyleft": false,
       "sizes": {
         "key": 32,
-        "tag": 16
+        "tag": 16,
+        "block": 16
       },
       "upstream": {
         "url": "https://cr.yp.to/mac/poly1305aes-20050218.tar.gz",
@@ -205468,7 +205493,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 8,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 16
       },
       "upstream": {
@@ -205522,7 +205550,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 8,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 16
       },
       "upstream": {
@@ -205576,7 +205607,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 8,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 16
       },
       "upstream": {
@@ -205630,7 +205664,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 16,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 32
       },
       "upstream": {
@@ -205684,7 +205721,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 16,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 32
       },
       "upstream": {
@@ -205738,7 +205778,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 16,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 32
       },
       "upstream": {
@@ -205792,7 +205835,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 16,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 32
       },
       "upstream": {
@@ -205846,7 +205892,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 16,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 32
       },
       "upstream": {
@@ -205900,7 +205949,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 16,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 32
       },
       "upstream": {
@@ -205954,7 +206006,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 32,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 64
       },
       "upstream": {
@@ -206008,7 +206063,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 32,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 64
       },
       "upstream": {
@@ -206062,7 +206120,10 @@
       "fips": false,
       "copyleft": false,
       "sizes": {
-        "out": 32,
+        "out": {
+          "min": 1,
+          "max": 268435456
+        },
         "seed": 64
       },
       "upstream": {

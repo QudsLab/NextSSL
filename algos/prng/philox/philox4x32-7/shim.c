@@ -1,6 +1,7 @@
-/* NextSSL adapter (not upstream code): one block of Random123 philox4x32-7.
-   seed = 4 counter words then 2 key words, out = 4 words; every word little-endian. */
+/* NextSSL adapter (not upstream code): Random123 philox4x32-7 in counter mode.
+   seed = 4 counter words then 2 key words; each output block = 4 words; every word little-endian. */
 #include <stdint.h>
+#include <stddef.h>
 #include <string.h>
 #include "Random123/philox.h"
 
@@ -19,16 +20,29 @@ static void st(unsigned char *p, uint32_t v) {
     }
 }
 
-int ns_block(const unsigned char *seed, unsigned char *out) {
+/* Counter mode: block j = philox4x32_R(7, ctr + j, key), ctr + j adds j to the multi-word counter (word 0 lowest).
+   out_len bytes (any length; the last block is cut). The glue bounds out_len so the counter cannot wrap. */
+int ns_gen(const unsigned char *seed, unsigned char *out, size_t out_len) {
     philox4x32_ctr_t c, r;
     philox4x32_key_t k;
+    unsigned char blk[16];
+    size_t done = 0, take;
     int i;
     for (i = 0; i < 4; i++) c.v[i] = ld(seed + 4 * i);
     for (i = 0; i < 2; i++) k.v[i] = ld(seed + 4 * (4 + i));
-    r = philox4x32_R(7, c, k);
-    for (i = 0; i < 4; i++) st(out + 4 * i, r.v[i]);
+    while (done < out_len) {
+        r = philox4x32_R(7, c, k);
+        for (i = 0; i < 4; i++) st(blk + 4 * i, r.v[i]);
+        take = out_len - done < 16 ? out_len - done : 16;
+        memcpy(out + done, blk, take);
+        done += take;
+        for (i = 0; i < 4; i++) {
+            if (++c.v[i] != 0) break;
+        }
+    }
     memset(&c, 0, sizeof c);
     memset(&k, 0, sizeof k);
     memset(&r, 0, sizeof r);
+    memset(blk, 0, sizeof blk);
     return 0;
 }
