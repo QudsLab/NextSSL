@@ -528,9 +528,12 @@ def main():
     if subprocess.run([sys.executable, str(ROOT / 'tools' / 'ci_scan.py')]).returncode:
         sys.exit('STAGE 0 FAILED: tools/ci_scan.py (static scans); nothing built')
     check_disk()
-    check_vhdx()
-    ensure_docker()
-    cap_volumes()
+    # msvc alone with --build-only runs on this host only: Docker is not needed (and may be down)
+    host_only = targets == ['msvc'] and a.build_only
+    if not host_only:
+        check_vhdx()
+        ensure_docker()
+        cap_volumes()
     if a.mode == 'local':
         # same compile and test commands as CI; only the smoke loop runs several algorithms at once
         EXTRA_ENV['SMOKE_JOBS'] = str(min(os.cpu_count() or 4, 12))
