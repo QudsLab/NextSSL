@@ -26798,6 +26798,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-poly1305-aes"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-pomaranch"
 version = "0.0.2"
 dependencies = [
@@ -42465,6 +42477,7 @@ dependencies = [
  "nextssl-algo-pkcs12-kdf",
  "nextssl-algo-polar-bear",
  "nextssl-algo-poly1305",
+ "nextssl-algo-poly1305-aes",
  "nextssl-algo-pomaranch",
  "nextssl-algo-pomelo-phc",
  "nextssl-algo-ppaev11",

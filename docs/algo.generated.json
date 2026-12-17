@@ -151187,6 +151187,53 @@
       }
     },
     {
+      "id": "poly1305-aes",
+      "kind": "mac",
+      "category": "mac",
+      "family": "poly1305",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Poly1305-AES (Bernstein, FSE 2005)"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "key": 32,
+        "tag": 16
+      },
+      "upstream": {
+        "url": "https://cr.yp.to/mac/poly1305aes-20050218.tar.gz",
+        "sha256": "1ff45c186f85a8a2533d88ae10b6ea7510be93d592c22d751db21023ef0a7133",
+        "license": "LicenseRef-Public-Domain",
+        "files": [
+          "poly1305_53.c",
+          "poly1305_53_constants.c",
+          "aes_big.c",
+          "aes_big_constants.c",
+          "poly1305aes_53_authenticate.c",
+          "poly1305aes_53_verify.c",
+          "poly1305aes_53_isequal.c",
+          "poly1305_53.h",
+          "aes_big.h",
+          "poly1305aes_53.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "mac/poly1305/poly1305-aes",
+      "source": {
+        "tag": "designer",
+        "label": "designer's reference (D. J. Bernstein, cr.yp.to)"
+      }
+    },
+    {
       "id": "pomaranch",
       "kind": "streamcipher",
       "category": "stream",

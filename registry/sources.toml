@@ -10,6 +10,7 @@
 "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#crypto_stream/tpypy/e/tpypy" = ["tpypy"]
 "https://burtleburtle.net/bob/c/lookup3.c" = ["jenkins-lookup3"]
 "https://codeberg.org/vula/highctidh" = ["ctidh-1024", "ctidh-2048", "ctidh-511", "ctidh-512"]
+"https://cr.yp.to/mac/poly1305aes-20050218.tar.gz" = ["poly1305-aes"]
 "https://crates.io/crates/adler" = ["adler32"]
 "https://crates.io/crates/aegis" = ["aegis128l", "aegis128l-mac", "aegis128x4", "aegis256", "aegis256x4"]
 "https://crates.io/crates/aes" = ["aes-128", "aes-192", "aes-256"]

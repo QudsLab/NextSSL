@@ -2282,6 +2282,7 @@
 "pkcs12-kdf" = ["https://github.com/randombit/botan/tree/ed2948428f5dfcd893e251d0ba44954b135756cf", "https://www.rfc-editor.org/rfc/rfc7292"]
 "polar-bear" = ["https://www.ecrypt.eu.org/stream/p2ciphers/polarbear/polarbear_p2source.zip"]
 "poly1305" = ["https://crates.io/crates/poly1305/0.9.1", "https://docs.rs/poly1305/0.9.1", "https://www.rfc-editor.org/rfc/rfc8439", "https://www.rfc-editor.org/rfc/rfc8439.txt"]
+"poly1305-aes" = ["https://cr.yp.to/mac/poly1305aes-20050218.tar.gz", "https://cr.yp.to/mac/test.html", "https://raw.githubusercontent.com/weidai11/cryptopp/5873a73a231c95771f5bbf3466a484952fb22780/TestVectors/poly1305aes.txt"]
 "pomaranch" = ["https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/pomaranch/pomaranchsource.zip"]
 "pomelo-phc" = ["https://password-hashing.net/submissions/POMELO-v3.tar.gz"]
 "ppaev11" = ["https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz"]

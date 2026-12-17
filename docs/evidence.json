@@ -2,7 +2,7 @@
  "generated_by": "tools/evidence.py",
  "counts": {
   "kat": 2113,
-  "pending": 63,
+  "pending": 64,
   "self-tested": 1315,
   "upstream-limited": 4
  },
@@ -13711,6 +13711,12 @@
    "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
+  },
+  "poly1305-aes": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "pomaranch": {
    "evidence": "kat",

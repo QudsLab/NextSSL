@@ -3414,6 +3414,7 @@
 000e60 66f17aa765d447b0 aich
 000e67 be1bf0fb22dd143e ed2k
 000e83 da1fab230f239aea tth
+000f10 45a0b4afdc72adaf poly1305-aes
 000fc5 0a2c286d3ac2a87b philox4x32-10
 000fc6 499319be4b44ee7e threefry4x32-20
 0010fb 4fbc5f6528100b89 ml-kem-1024-libcrux

@@ -77250,6 +77250,41 @@ pub mod poly1305 {
     }
 }
 
+/// `poly1305-aes` (mac, tier research).
+#[cfg(feature = "full")]
+pub mod poly1305_aes {
+    /// Registry id.
+    pub const ID: &str = "poly1305-aes";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn tag(key: &::nextssl_core::SymmetricKey, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::mac(ID, key, data)
+    }
+    pub fn tag_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::mac_with(ID, params, key, data)
+    }
+    pub fn verify(
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify(ID, key, data, tag)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify_with(ID, params, key, data, tag)
+    }
+}
+
 /// `pomaranch` (streamcipher, tier broken).
 #[cfg(feature = "full")]
 pub mod pomaranch {
@@ -124113,6 +124148,8 @@ mod generated_module_list {
             ("polar-bear", crate::polar_bear::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("poly1305", crate::poly1305::INFO.id),
+            #[cfg(feature = "full")]
+            ("poly1305-aes", crate::poly1305_aes::INFO.id),
             #[cfg(feature = "full")]
             ("pomaranch", crate::pomaranch::INFO.id),
             #[cfg(feature = "full")]

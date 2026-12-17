@@ -1,0 +1,2 @@
+NextSSL note (not upstream text): every file of poly1305aes-20050218 states in its header
+"D. J. Bernstein" and "Public domain."; the package ships no separate license file.

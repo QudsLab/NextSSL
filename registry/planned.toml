@@ -4494,18 +4494,6 @@ reason = "not imported yet"
 spec = "https://doi.org/10.1007/978-3-642-22792-9_34"
 notes = "Yasuda CRYPTO 2011"
 
-["poly1305-aes"]
-name = "Poly1305-AES"
-category = "mac"
-family = "poly1305"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://cr.yp.to/mac.html"
-spec = "https://doi.org/10.1007/11502760_3"
-license = "public-domain"
-notes = "Bernstein FSE 2005; original MAC with AES-encrypted nonce (distinct from bare Poly1305 used in ChaCha20-Poly1305)"
-
 ["square-hash"]
 name = "Square Hash"
 category = "mac"

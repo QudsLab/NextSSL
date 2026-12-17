@@ -441,7 +441,6 @@
 000f0d a904d05521d91740 ntlmv2
 000f0e a87bd33f8dca33c9 ocra
 000f0f 2b3ccb1228cc9064 pmac-plus
-000f10 45a0b4afdc72adaf poly1305-aes
 000f11 f43ed0192e249078 square-hash
 000f12 e28efe9bd6061d5b tmac
 000f13 00a00074dc9e4ebf totp
