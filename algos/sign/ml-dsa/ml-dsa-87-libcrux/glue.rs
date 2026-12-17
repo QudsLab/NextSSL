@@ -7,11 +7,12 @@
 //! Signing is hedged by default (32 bytes from the caller's `EntropySource`); parameter
 //! `deterministic = 1` selects the deterministic variant (rnd = 0^32, FIPS 204 3.4). libcrux picks
 //! AVX2 (x86_64) or NEON (aarch64) at run time and the portable code elsewhere.
+//! A prepared key (`Sign::signing_key`) expands the seed once and keeps the expanded key (zeroized on drop).
 
 use libcrux_ml_dsa::ml_dsa_87 as up;
 use nextssl_core::{
     check_len, EntropySource, Error, Len, Params, PrivateKey, PublicKey, Result, Seed, Sign,
-    Signature, Sizes, Zeroize,
+    Signature, SigningKey, Sizes, Zeroize, Zeroizing,
 };
 
 const PK: usize = 2592;
@@ -45,7 +46,38 @@ fn draw(deterministic: bool, rng: &mut dyn EntropySource) -> Result<[u8; 32]> {
     Ok(rnd)
 }
 
+/// The seed expanded once, for many signatures.
+struct Prepared {
+    esk: Zeroizing<[u8; ESK]>,
+    deterministic: bool,
+}
+
+impl SigningKey for Prepared {
+    fn sign(&self, msg: &[u8], ctx: &[u8], rng: &mut dyn EntropySource) -> Result<Signature> {
+        check_len("ctx", ctx.len(), 0, CTX_MAX)?;
+        let mut rnd = draw(self.deterministic, rng)?;
+        let r = sign_expanded(&self.esk, msg, ctx, rnd);
+        rnd.zeroize();
+        Signature::from_bytes(&r?, Len::fixed(SIG))
+    }
+}
+
 impl Sign for Imp {
+    fn signing_key(&self, sk: &PrivateKey) -> Result<Option<Box<dyn SigningKey>>> {
+        exact("sk", sk.len(), SK)?;
+        let mut xi = [0u8; SK];
+        xi.copy_from_slice(sk.as_bytes());
+        let mut kp = up::generate_key_pair(xi);
+        xi.zeroize();
+        let mut esk = Zeroizing::new([0u8; ESK]);
+        esk.copy_from_slice(kp.signing_key.as_ref());
+        kp.signing_key.as_ref_mut().zeroize();
+        Ok(Some(Box::new(Prepared {
+            esk,
+            deterministic: self.deterministic,
+        })))
+    }
+
     fn sizes(&self) -> Sizes {
         Sizes {
             pk: Some(Len::fixed(PK)),
@@ -147,6 +179,35 @@ mod tests {
     }
     fn seed(b: &[u8]) -> Seed {
         Seed::from_bytes(b, any()).unwrap()
+    }
+
+    /// The prepared key signs exactly as the one-shot path: equal deterministic signatures, both verify,
+    /// a short key is refused at once.
+    #[test]
+    fn prepared_key_matches() {
+        let a = alg(true);
+        let mut r = FixedEntropy::new(&[7u8; 64]);
+        let (p, k) = a.keygen(&mut r).unwrap();
+        let prep = a
+            .signing_key(&k)
+            .unwrap()
+            .expect("libcrux prepares its key");
+        for (m, c) in [
+            (&b""[..], &b""[..]),
+            (b"message", b"ctx"),
+            (&[9u8; 1000][..], &[1u8; 255][..]),
+        ] {
+            let one = a.sign(&k, m, c, &mut r).unwrap();
+            let two = prep.sign(m, c, &mut r).unwrap();
+            assert_eq!(one.as_bytes(), two.as_bytes());
+            assert!(a.verify(&p, m, c, &two).unwrap());
+        }
+        assert!(prep.sign(b"m", &[0u8; 256], &mut r).is_err());
+        assert!(a.signing_key(&sk(&[0u8; SK - 1])).is_err());
+        let h = alg(false).signing_key(&k).unwrap().unwrap();
+        assert!(a
+            .verify(&p, b"hedged", b"", &h.sign(b"hedged", b"", &mut r).unwrap())
+            .unwrap());
     }
 
     #[test]
