@@ -103,7 +103,9 @@ def scan_row(d):
     for p in src:
         k = os.path.relpath(p, up).replace('\\', '/')
         per_src[k] = classify(read(p))
-        sizes[k] = os.path.getsize(p)
+        # size with LF line ends: a Windows checkout (core.autocrlf) must give the same answer as Linux
+        with open(p, 'rb') as fh:
+            sizes[k] = len(fh.read().replace(b'\r\n', b'\n'))
     txt_found = set()
     for p in txt:
         t = read(p)
@@ -153,7 +155,9 @@ def decide(per_src, txt_found, sizes):
 
 
 def rows():
-    for f in sorted(glob.glob(os.path.join(ROOT, 'algos', '*', '*', '*', 'algo.toml'))):
+    # sorted by the '/' path, so the order is the same on Windows and Linux
+    for f in sorted(glob.glob(os.path.join(ROOT, 'algos', '*', '*', '*', 'algo.toml')),
+                    key=lambda f: os.path.relpath(f, ROOT).replace('\\', '/')):
         with open(f, 'rb') as fh:
             t = tomllib.load(fh)
         lic = (t.get('upstream') or {}).get('license', '')
