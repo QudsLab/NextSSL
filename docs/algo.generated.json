@@ -55830,6 +55830,58 @@
       }
     },
     {
+      "id": "fantomas",
+      "kind": "blockcipher",
+      "category": "block",
+      "family": "fantomas",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "key": 16,
+        "block": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/cryptolu/FELICS",
+        "commit": "4f07ea33d8304ab02d227eec92be0c0c73893a2b",
+        "license": "GPL-3.0-only",
+        "files": [
+          "source/Makefile",
+          "source/README",
+          "source/constants.c",
+          "source/constants.h",
+          "source/constants1.c",
+          "source/constants2.c",
+          "source/data_types.h",
+          "source/decrypt.c",
+          "source/decryption_key_schedule.c",
+          "source/encrypt.c",
+          "source/encryption_key_schedule.c",
+          "source/implementation.info",
+          "source/sbox.h",
+          "source/sbox_inv.h",
+          "source/test_vectors.c",
+          "common/cipher.h",
+          "LICENSE",
+          "AUTHORS"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "block/fantomas/fantomas",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (SPARKLE, CryptoLUX)"
+      }
+    },
+    {
       "id": "feal",
       "kind": "blockcipher",
       "category": "block",
@@ -82779,6 +82831,55 @@
       }
     },
     {
+      "id": "lblock",
+      "kind": "blockcipher",
+      "category": "block",
+      "family": "lblock",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "key": 10,
+        "block": 8
+      },
+      "upstream": {
+        "repo": "https://github.com/cryptolu/FELICS",
+        "commit": "4f07ea33d8304ab02d227eec92be0c0c73893a2b",
+        "license": "GPL-3.0-only",
+        "files": [
+          "source/Makefile",
+          "source/README",
+          "source/constants.h",
+          "source/constants1.c",
+          "source/constants2.c",
+          "source/data_types.h",
+          "source/decrypt.c",
+          "source/decryption_key_schedule.c",
+          "source/encrypt.c",
+          "source/encryption_key_schedule.c",
+          "source/implementation.info",
+          "source/test_vectors.c",
+          "common/cipher.h",
+          "LICENSE",
+          "AUTHORS"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "block/lblock/lblock",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (SPARKLE, CryptoLUX)"
+      }
+    },
+    {
       "id": "lea-128",
       "kind": "blockcipher",
       "category": "block",
@@ -83373,6 +83474,58 @@
       "source": {
         "tag": "library",
         "label": "library (Crypto++)"
+      }
+    },
+    {
+      "id": "led-80",
+      "kind": "blockcipher",
+      "category": "block",
+      "family": "led",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "key": 10,
+        "block": 8
+      },
+      "upstream": {
+        "repo": "https://github.com/cryptolu/FELICS",
+        "commit": "4f07ea33d8304ab02d227eec92be0c0c73893a2b",
+        "license": "GPL-3.0-only",
+        "files": [
+          "source/Makefile",
+          "source/README",
+          "source/constants.c",
+          "source/constants.h",
+          "source/constants1.c",
+          "source/constants2.c",
+          "source/data_types.h",
+          "source/decrypt.c",
+          "source/decryption_key_schedule.c",
+          "source/encrypt.c",
+          "source/encryption_key_schedule.c",
+          "source/implementation.info",
+          "source/shared_functions.c",
+          "source/shared_functions.h",
+          "source/test_vectors.c",
+          "common/cipher.h",
+          "LICENSE",
+          "AUTHORS"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "block/led/led-80",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (SPARKLE, CryptoLUX)"
       }
     },
     {
@@ -146297,6 +146450,58 @@
       }
     },
     {
+      "id": "piccolo-64-80",
+      "kind": "blockcipher",
+      "category": "block",
+      "family": "piccolo",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "key": 10,
+        "block": 8
+      },
+      "upstream": {
+        "repo": "https://github.com/cryptolu/FELICS",
+        "commit": "4f07ea33d8304ab02d227eec92be0c0c73893a2b",
+        "license": "GPL-3.0-only",
+        "files": [
+          "source/Makefile",
+          "source/README",
+          "source/constants.h",
+          "source/data_types.h",
+          "source/decrypt.c",
+          "source/decryption_key_schedule.c",
+          "source/ed_constants.c",
+          "source/eks_constants.c",
+          "source/encrypt.c",
+          "source/encryption_key_schedule.c",
+          "source/implementation.info",
+          "source/notes.txt",
+          "source/primitives.c",
+          "source/primitives.h",
+          "source/test_vectors.c",
+          "common/cipher.h",
+          "LICENSE",
+          "AUTHORS"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "block/piccolo/piccolo-64-80",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (SPARKLE, CryptoLUX)"
+      }
+    },
+    {
       "id": "picnic2l1fs",
       "kind": "sign",
       "category": "sign",
@@ -162098,6 +162303,108 @@
       }
     },
     {
+      "id": "rectangle-64-128",
+      "kind": "blockcipher",
+      "category": "block",
+      "family": "rectangle",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "key": 16,
+        "block": 8
+      },
+      "upstream": {
+        "repo": "https://github.com/cryptolu/FELICS",
+        "commit": "4f07ea33d8304ab02d227eec92be0c0c73893a2b",
+        "license": "GPL-3.0-only",
+        "files": [
+          "source/Makefile",
+          "source/README",
+          "source/constants.c",
+          "source/constants.h",
+          "source/data_types.h",
+          "source/decrypt.c",
+          "source/decryption_key_schedule.c",
+          "source/encrypt.c",
+          "source/encryption_key_schedule.c",
+          "source/implementation.info",
+          "source/rot.h",
+          "source/s_layer.c",
+          "source/s_layer.h",
+          "source/test_vectors.c",
+          "common/cipher.h",
+          "LICENSE",
+          "AUTHORS"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "block/rectangle/rectangle-64-128",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (SPARKLE, CryptoLUX)"
+      }
+    },
+    {
+      "id": "rectangle-64-80",
+      "kind": "blockcipher",
+      "category": "block",
+      "family": "rectangle",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "key": 10,
+        "block": 8
+      },
+      "upstream": {
+        "repo": "https://github.com/cryptolu/FELICS",
+        "commit": "4f07ea33d8304ab02d227eec92be0c0c73893a2b",
+        "license": "GPL-3.0-only",
+        "files": [
+          "source/Makefile",
+          "source/README",
+          "source/constants.c",
+          "source/constants.h",
+          "source/data_types.h",
+          "source/decrypt.c",
+          "source/decryption_key_schedule.c",
+          "source/encrypt.c",
+          "source/encryption_key_schedule.c",
+          "source/implementation.info",
+          "source/rot.h",
+          "source/s_layer.c",
+          "source/s_layer.h",
+          "source/test_vectors.c",
+          "common/cipher.h",
+          "LICENSE",
+          "AUTHORS"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "block/rectangle/rectangle-64-80",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (SPARKLE, CryptoLUX)"
+      }
+    },
+    {
       "id": "red-pike",
       "kind": "blockcipher",
       "category": "block",
@@ -163848,6 +164155,202 @@
       "source": {
         "tag": "nist",
         "label": "NIST submission package"
+      }
+    },
+    {
+      "id": "roadrunner-64-128",
+      "kind": "blockcipher",
+      "category": "block",
+      "family": "roadrunner",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "key": 16,
+        "block": 8
+      },
+      "upstream": {
+        "repo": "https://github.com/cryptolu/FELICS",
+        "commit": "4f07ea33d8304ab02d227eec92be0c0c73893a2b",
+        "license": "GPL-3.0-only",
+        "files": [
+          "source/Makefile",
+          "source/README",
+          "source/constants.h",
+          "source/data_types.h",
+          "source/decrypt.c",
+          "source/decryption_key_schedule.c",
+          "source/encrypt.c",
+          "source/encryption_key_schedule.c",
+          "source/implementation.info",
+          "source/rrr_functions.c",
+          "source/rrr_functions.h",
+          "source/test_vectors.c",
+          "common/cipher.h",
+          "LICENSE",
+          "AUTHORS"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "block/roadrunner/roadrunner-64-128",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (SPARKLE, CryptoLUX)"
+      }
+    },
+    {
+      "id": "roadrunner-64-80",
+      "kind": "blockcipher",
+      "category": "block",
+      "family": "roadrunner",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "key": 10,
+        "block": 8
+      },
+      "upstream": {
+        "repo": "https://github.com/cryptolu/FELICS",
+        "commit": "4f07ea33d8304ab02d227eec92be0c0c73893a2b",
+        "license": "GPL-3.0-only",
+        "files": [
+          "source/Makefile",
+          "source/README",
+          "source/constants.h",
+          "source/data_types.h",
+          "source/decrypt.c",
+          "source/decryption_key_schedule.c",
+          "source/encrypt.c",
+          "source/encryption_key_schedule.c",
+          "source/implementation.info",
+          "source/rrr_functions.c",
+          "source/rrr_functions.h",
+          "source/test_vectors.c",
+          "common/cipher.h",
+          "LICENSE",
+          "AUTHORS"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "block/roadrunner/roadrunner-64-80",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (SPARKLE, CryptoLUX)"
+      }
+    },
+    {
+      "id": "robin",
+      "kind": "blockcipher",
+      "category": "block",
+      "family": "robin",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "key": 16,
+        "block": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/cryptolu/FELICS",
+        "commit": "4f07ea33d8304ab02d227eec92be0c0c73893a2b",
+        "license": "GPL-3.0-only",
+        "files": [
+          "source/Makefile",
+          "source/README",
+          "source/constants.c",
+          "source/constants.h",
+          "source/data_types.h",
+          "source/decrypt.c",
+          "source/decryption_key_schedule.c",
+          "source/encrypt.c",
+          "source/encryption_key_schedule.c",
+          "source/implementation.info",
+          "source/sbox.h",
+          "source/test_vectors.c",
+          "common/cipher.h",
+          "LICENSE",
+          "AUTHORS"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "block/robin/robin",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (SPARKLE, CryptoLUX)"
+      }
+    },
+    {
+      "id": "robin-star",
+      "kind": "blockcipher",
+      "category": "block",
+      "family": "robin",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "key": 16,
+        "block": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/cryptolu/FELICS",
+        "commit": "4f07ea33d8304ab02d227eec92be0c0c73893a2b",
+        "license": "GPL-3.0-only",
+        "files": [
+          "source/Makefile",
+          "source/README",
+          "source/constants.c",
+          "source/constants.h",
+          "source/data_types.h",
+          "source/decrypt.c",
+          "source/decryption_key_schedule.c",
+          "source/encrypt.c",
+          "source/encryption_key_schedule.c",
+          "source/implementation.info",
+          "source/sbox.h",
+          "source/test_vectors.c",
+          "common/cipher.h",
+          "LICENSE",
+          "AUTHORS"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "block/robin/robin-star",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (SPARKLE, CryptoLUX)"
       }
     },
     {

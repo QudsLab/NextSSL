@@ -1,0 +1,19 @@
+id        = "piccolo-64-80"
+kind      = "blockcipher"
+category  = "block"
+family    = "piccolo"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/cryptolu/FELICS", commit = "4f07ea33d8304ab02d227eec92be0c0c73893a2b", license = "GPL-3.0-only", files = ["source/Makefile", "source/README", "source/constants.h", "source/data_types.h", "source/decrypt.c", "source/decryption_key_schedule.c", "source/ed_constants.c", "source/eks_constants.c", "source/encrypt.c", "source/encryption_key_schedule.c", "source/implementation.info", "source/notes.txt", "source/primitives.c", "source/primitives.h", "source/test_vectors.c", "common/cipher.h", "LICENSE", "AUTHORS"] }
+# Piccolo (CHES 2011), 64-bit block, 80-bit key, 25 rounds. FELICS Piccolo_64_80_v01 (reference implementation), verbatim. Spec: https://doi.org/10.1007/978-3-642-23951-9_23
+# KAT: FELICS test_vectors.c (same package). Tier research: lightweight design, no standard.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+block = 8

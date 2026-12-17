@@ -1,0 +1,20 @@
+{
+ "algorithm": "rectangle-64-80",
+ "source": "FELICS RECTANGLE_64_80_v01/source/test_vectors.c (https://github.com/cryptolu/FELICS@4f07ea33d830); byte order is FELICS's (the arrays are passed to RunEncryptionKeySchedule/Encrypt as they are)",
+ "independence": "same package: the vectors ship with the implementation; FELICS takes them from the designers' papers, which were not re-read for this import",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "felics-commented-0",
+   "key_hex": "00000000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "2d96e354e8b10874"
+  },
+  {
+   "id": "felics-1",
+   "key_hex": "ffffffffffffffffffff",
+   "pt_hex": "ffffffffffffffff",
+   "ct_hex": "9945aa34ae3d0112"
+  }
+ ]
+}

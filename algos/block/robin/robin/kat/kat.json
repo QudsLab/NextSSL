@@ -1,0 +1,26 @@
+{
+ "algorithm": "robin",
+ "source": "FELICS Robin_128_128_v01/source/test_vectors.c (https://github.com/cryptolu/FELICS@4f07ea33d830); byte order is FELICS's (the arrays are passed to RunEncryptionKeySchedule/Encrypt as they are)",
+ "independence": "same package: the vectors ship with the implementation; FELICS takes them from the designers' papers, which were not re-read for this import",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "felics-commented-0",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "01000200040008001000200040008000",
+   "ct_hex": "c5ee1622cc551cfffa008b663622d5ff"
+  },
+  {
+   "id": "felics-commented-1",
+   "key_hex": "ffffffffffffffffffffffffffffffff",
+   "pt_hex": "00000000000000000000000000000000",
+   "ct_hex": "a5cc0866df77a500fbff5b993a335344"
+  },
+  {
+   "id": "felics-2",
+   "key_hex": "00112233445566778899aabbccddeeff",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f",
+   "ct_hex": "56f318daa344e6094fd5618d59570a70"
+  }
+ ]
+}

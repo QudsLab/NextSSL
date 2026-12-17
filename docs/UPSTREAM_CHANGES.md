@@ -26679,6 +26679,8 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `SDITH3_FOR_LIBOQS` | 12 |
 | `SNOVA_l=4` | 12 |
 | `_UTILS_OQS_` | 12 |
+| `ALIGNED` | 10 |
+| `PC` | 10 |
 | `AESCTR` | 9 |
 | `NS_SIG=ECDSA` | 9 |
 | `WITH_SIG_ECDSA` | 9 |

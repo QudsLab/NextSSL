@@ -346,6 +346,7 @@
 "https://github.com/bsdphk/PHC" = ["m3lcrypt", "pufferfish", "rig-v1-0-phc"]
 "https://github.com/coreutils/coreutils" = ["bsd-sum", "sysv-sum"]
 "https://github.com/cr-marcstevens/sha1collisiondetection" = ["sha-1dc"]
+"https://github.com/cryptolu/FELICS" = ["fantomas", "lblock", "led-80", "piccolo-64-80", "rectangle-64-128", "rectangle-64-80", "roadrunner-64-128", "roadrunner-64-80", "robin", "robin-star"]
 "https://github.com/cryptolu/sparkle" = ["sparkle-esch", "sparkle-schwaemm"]
 "https://github.com/cryptolu/sparx" = ["sparx-128-128", "sparx-128-256", "sparx-64-128"]
 "https://github.com/dimchansky/keeloq/tree/32684482a31c85ec2f00c81c4f17d201793f2ca1" = ["keeloq"]

@@ -762,18 +762,6 @@ spec = "https://en.wikipedia.org/wiki/Common_Scrambling_Algorithm"
 license = "GPL-2.0-or-later"
 notes = "digital TV scrambling: 64-bit block cipher plus stream cipher; libdvbcsa"
 
-["fantomas"]
-name = "Fantomas"
-category = "block"
-family = "ls-designs"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/cryptolu/FELICS"
-spec = "https://doi.org/10.1007/978-3-662-46706-0_2"
-license = "see repo"
-notes = "FSE 2014 LS-designs"
-
 ["g-des"]
 name = "G-DES"
 category = "block"
@@ -972,18 +960,6 @@ reason = "not imported yet"
 spec = "https://en.wikipedia.org/wiki/Ladder-DES"
 notes = "Feistel-structure DES derivative"
 
-["lblock"]
-name = "LBlock"
-category = "block"
-family = "lblock"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/cryptolu/FELICS"
-spec = "https://doi.org/10.1007/978-3-642-21554-4_19"
-license = "see repo"
-notes = "ACNS 2011 64-bit block 80-bit key; FELICS LBlock_64_80"
-
 ["led-128"]
 name = "LED-128"
 category = "block"
@@ -1170,18 +1146,6 @@ reason = "not imported yet"
 spec = "https://doi.org/10.1007/978-3-642-23951-9_23"
 notes = "128-bit key variant"
 
-["piccolo-64-80"]
-name = "Piccolo-80"
-category = "block"
-family = "piccolo"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/cryptolu/FELICS"
-spec = "https://doi.org/10.1007/978-3-642-23951-9_23"
-license = "see repo"
-notes = "CHES 2011 64-bit block 80-bit key; FELICS has Piccolo_64_80"
-
 ["printcipher-48"]
 name = "PRINTcipher-48"
 category = "block"
@@ -1232,30 +1196,6 @@ reason = "not imported yet"
 spec = "https://doi.org/10.46586/tosc.v2023.i3.25-73"
 notes = "ToSC 2023"
 
-["rectangle-64-128"]
-name = "RECTANGLE-128"
-category = "block"
-family = "rectangle"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/cryptolu/FELICS"
-spec = "https://eprint.iacr.org/2014/084"
-license = "see repo"
-notes = "128-bit key"
-
-["rectangle-64-80"]
-name = "RECTANGLE-80"
-category = "block"
-family = "rectangle"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/cryptolu/FELICS"
-spec = "https://eprint.iacr.org/2014/084"
-license = "see repo"
-notes = "bit-slice lightweight cipher, 80-bit key"
-
 ["redoc-ii"]
 name = "redoc-ii"
 category = "block"
@@ -1273,54 +1213,6 @@ kind = "code-exists"
 reason = "needs a shared dependency, port or trait"
 source = "https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/redoc/redoc3.c"
 license = "NOASSERTION"
-
-["roadrunner-64-128"]
-name = "RoadRunneR-128"
-category = "block"
-family = "roadrunner"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/cryptolu/FELICS"
-spec = "https://doi.org/10.1007/978-3-319-29078-2_4"
-license = "see repo"
-notes = "128-bit key"
-
-["roadrunner-64-80"]
-name = "RoadRunneR-80"
-category = "block"
-family = "roadrunner"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/cryptolu/FELICS"
-spec = "https://doi.org/10.1007/978-3-319-29078-2_4"
-license = "see repo"
-notes = "LightSec 2015 64-bit block 80-bit key"
-
-["robin"]
-name = "Robin"
-category = "block"
-family = "ls-designs"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/cryptolu/FELICS"
-spec = "https://doi.org/10.1007/978-3-662-46706-0_2"
-license = "see repo"
-notes = "FSE 2014 LS-designs involutive; FELICS Robin_128_128"
-
-["robin-star"]
-name = "Robin-star"
-category = "block"
-family = "ls-designs"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/cryptolu/FELICS"
-spec = "https://doi.org/10.1007/978-3-662-46706-0_2"
-license = "see repo"
-notes = "FELICS has RobinStar_128_128"
 
 ["saville"]
 name = "SAVILLE"

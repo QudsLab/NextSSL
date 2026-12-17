@@ -1,0 +1,26 @@
+{
+ "algorithm": "roadrunner-64-80",
+ "source": "FELICS RoadRunneR_64_80_v01/source/test_vectors.c (https://github.com/cryptolu/FELICS@4f07ea33d830); byte order is FELICS's (the arrays are passed to RunEncryptionKeySchedule/Encrypt as they are)",
+ "independence": "same package: the vectors ship with the implementation; FELICS takes them from the designers' papers, which were not re-read for this import",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "felics-commented-0",
+   "key_hex": "00000000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "7f0b3486640d2f5e"
+  },
+  {
+   "id": "felics-commented-1",
+   "key_hex": "80000000000000000000",
+   "pt_hex": "0000000000000002",
+   "ct_hex": "4fa25ef264cec6e4"
+  },
+  {
+   "id": "felics-2",
+   "key_hex": "0123456789abcdef0123",
+   "pt_hex": "fedcba9876543210",
+   "ct_hex": "328c798a0eb25a3b"
+  }
+ ]
+}

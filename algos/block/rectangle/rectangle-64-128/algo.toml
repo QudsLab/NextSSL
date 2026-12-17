@@ -1,0 +1,19 @@
+id        = "rectangle-64-128"
+kind      = "blockcipher"
+category  = "block"
+family    = "rectangle"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/cryptolu/FELICS", commit = "4f07ea33d8304ab02d227eec92be0c0c73893a2b", license = "GPL-3.0-only", files = ["source/Makefile", "source/README", "source/constants.c", "source/constants.h", "source/data_types.h", "source/decrypt.c", "source/decryption_key_schedule.c", "source/encrypt.c", "source/encryption_key_schedule.c", "source/implementation.info", "source/rot.h", "source/s_layer.c", "source/s_layer.h", "source/test_vectors.c", "common/cipher.h", "LICENSE", "AUTHORS"] }
+# RECTANGLE, 64-bit block, 128-bit key, 25 rounds. FELICS RECTANGLE_64_128_v01 (reference implementation), verbatim. Spec: https://eprint.iacr.org/2014/084
+# KAT: FELICS test_vectors.c (same package). Tier research: lightweight design, no standard.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

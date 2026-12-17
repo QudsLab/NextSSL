@@ -31110,6 +31110,42 @@ pub mod falcon768_r2 {
     }
 }
 
+/// `fantomas` (blockcipher, tier research).
+#[cfg(feature = "copyleft")]
+pub mod fantomas {
+    /// Registry id.
+    pub const ID: &str = "fantomas";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn encrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt(ID, key, block)
+    }
+    pub fn encrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt_with(ID, params, key, block)
+    }
+    pub fn decrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt(ID, key, block)
+    }
+    pub fn decrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt_with(ID, params, key, block)
+    }
+}
+
 /// `feal` (blockcipher, tier broken).
 #[cfg(feature = "full")]
 pub mod feal {
@@ -49184,6 +49220,42 @@ pub mod lattisigns512 {
     }
 }
 
+/// `lblock` (blockcipher, tier research).
+#[cfg(feature = "copyleft")]
+pub mod lblock {
+    /// Registry id.
+    pub const ID: &str = "lblock";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn encrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt(ID, key, block)
+    }
+    pub fn encrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt_with(ID, params, key, block)
+    }
+    pub fn decrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt(ID, key, block)
+    }
+    pub fn decrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt_with(ID, params, key, block)
+    }
+}
+
 /// `lea-128` (blockcipher, tier candidate).
 #[cfg(feature = "full")]
 pub mod lea_128 {
@@ -49463,6 +49535,42 @@ pub mod lea_256_gcm {
         aad: &[u8],
     ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
         crate::decrypt_as(ID, key, envelope, aad)
+    }
+}
+
+/// `led-80` (blockcipher, tier research).
+#[cfg(feature = "copyleft")]
+pub mod led_80 {
+    /// Registry id.
+    pub const ID: &str = "led-80";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn encrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt(ID, key, block)
+    }
+    pub fn encrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt_with(ID, params, key, block)
+    }
+    pub fn decrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt(ID, key, block)
+    }
+    pub fn decrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt_with(ID, params, key, block)
     }
 }
 
@@ -75629,6 +75737,42 @@ pub mod pi64cipher256v2wideblock8kb {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
+/// `piccolo-64-80` (blockcipher, tier research).
+#[cfg(feature = "copyleft")]
+pub mod piccolo_64_80 {
+    /// Registry id.
+    pub const ID: &str = "piccolo-64-80";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn encrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt(ID, key, block)
+    }
+    pub fn encrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt_with(ID, params, key, block)
+    }
+    pub fn decrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt(ID, key, block)
+    }
+    pub fn decrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt_with(ID, params, key, block)
+    }
+}
+
 /// `picnic2l1fs` (sign, tier research).
 #[cfg(feature = "full")]
 pub mod picnic2l1fs {
@@ -84674,6 +84818,78 @@ pub mod rc6 {
     }
 }
 
+/// `rectangle-64-128` (blockcipher, tier research).
+#[cfg(feature = "copyleft")]
+pub mod rectangle_64_128 {
+    /// Registry id.
+    pub const ID: &str = "rectangle-64-128";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn encrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt(ID, key, block)
+    }
+    pub fn encrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt_with(ID, params, key, block)
+    }
+    pub fn decrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt(ID, key, block)
+    }
+    pub fn decrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt_with(ID, params, key, block)
+    }
+}
+
+/// `rectangle-64-80` (blockcipher, tier research).
+#[cfg(feature = "copyleft")]
+pub mod rectangle_64_80 {
+    /// Registry id.
+    pub const ID: &str = "rectangle-64-80";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn encrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt(ID, key, block)
+    }
+    pub fn encrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt_with(ID, params, key, block)
+    }
+    pub fn decrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt(ID, key, block)
+    }
+    pub fn decrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt_with(ID, params, key, block)
+    }
+}
+
 /// `red-pike` (blockcipher, tier research).
 #[cfg(feature = "full")]
 pub mod red_pike {
@@ -85753,6 +85969,150 @@ pub mod rlce_kem_256b_r1 {
         ct: &::nextssl_core::Ciphertext,
     ) -> crate::Result<::nextssl_core::SharedSecret> {
         crate::kem_decapsulate_with(ID, params, sk, ct)
+    }
+}
+
+/// `roadrunner-64-128` (blockcipher, tier research).
+#[cfg(feature = "copyleft")]
+pub mod roadrunner_64_128 {
+    /// Registry id.
+    pub const ID: &str = "roadrunner-64-128";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn encrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt(ID, key, block)
+    }
+    pub fn encrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt_with(ID, params, key, block)
+    }
+    pub fn decrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt(ID, key, block)
+    }
+    pub fn decrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt_with(ID, params, key, block)
+    }
+}
+
+/// `roadrunner-64-80` (blockcipher, tier research).
+#[cfg(feature = "copyleft")]
+pub mod roadrunner_64_80 {
+    /// Registry id.
+    pub const ID: &str = "roadrunner-64-80";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn encrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt(ID, key, block)
+    }
+    pub fn encrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt_with(ID, params, key, block)
+    }
+    pub fn decrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt(ID, key, block)
+    }
+    pub fn decrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt_with(ID, params, key, block)
+    }
+}
+
+/// `robin` (blockcipher, tier research).
+#[cfg(feature = "copyleft")]
+pub mod robin {
+    /// Registry id.
+    pub const ID: &str = "robin";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn encrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt(ID, key, block)
+    }
+    pub fn encrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt_with(ID, params, key, block)
+    }
+    pub fn decrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt(ID, key, block)
+    }
+    pub fn decrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt_with(ID, params, key, block)
+    }
+}
+
+/// `robin-star` (blockcipher, tier research).
+#[cfg(feature = "copyleft")]
+pub mod robin_star {
+    /// Registry id.
+    pub const ID: &str = "robin-star";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn encrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt(ID, key, block)
+    }
+    pub fn encrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_encrypt_with(ID, params, key, block)
+    }
+    pub fn decrypt_block(
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt(ID, key, block)
+    }
+    pub fn decrypt_block_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        block: &mut [u8],
+    ) -> crate::Result<()> {
+        crate::block_decrypt_with(ID, params, key, block)
     }
 }
 
@@ -119554,6 +119914,8 @@ mod generated_module_list {
             ("falcon512tree", crate::falcon512tree::INFO.id),
             #[cfg(feature = "full")]
             ("falcon768-r2", crate::falcon768_r2::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("fantomas", crate::fantomas::INFO.id),
             #[cfg(feature = "full")]
             ("feal", crate::feal::INFO.id),
             #[cfg(feature = "full")]
@@ -120721,6 +121083,8 @@ mod generated_module_list {
             ("lane512", crate::lane512::INFO.id),
             #[cfg(feature = "full")]
             ("lattisigns512", crate::lattisigns512::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("lblock", crate::lblock::INFO.id),
             #[cfg(feature = "full")]
             ("lea-128", crate::lea_128::INFO.id),
             #[cfg(feature = "full")]
@@ -120733,6 +121097,8 @@ mod generated_module_list {
             ("lea-256", crate::lea_256::INFO.id),
             #[cfg(feature = "full")]
             ("lea-256-gcm", crate::lea_256_gcm::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("led-80", crate::led_80::INFO.id),
             #[cfg(feature = "full")]
             ("led80n6silcv1", crate::led80n6silcv1::INFO.id),
             #[cfg(feature = "full")]
@@ -122887,6 +123253,8 @@ mod generated_module_list {
                 "pi64cipher256v2wideblock8kb",
                 crate::pi64cipher256v2wideblock8kb::INFO.id,
             ),
+            #[cfg(feature = "copyleft")]
+            ("piccolo-64-80", crate::piccolo_64_80::INFO.id),
             #[cfg(feature = "full")]
             ("picnic2l1fs", crate::picnic2l1fs::INFO.id),
             #[cfg(feature = "full")]
@@ -123539,6 +123907,10 @@ mod generated_module_list {
             ("rc5", crate::rc5::INFO.id),
             #[cfg(feature = "full")]
             ("rc6", crate::rc6::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("rectangle-64-128", crate::rectangle_64_128::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("rectangle-64-80", crate::rectangle_64_80::INFO.id),
             #[cfg(feature = "full")]
             ("red-pike", crate::red_pike::INFO.id),
             #[cfg(feature = "copyleft")]
@@ -123595,6 +123967,14 @@ mod generated_module_list {
             ("rlce-kem-256a-r1", crate::rlce_kem_256a_r1::INFO.id),
             #[cfg(feature = "full")]
             ("rlce-kem-256b-r1", crate::rlce_kem_256b_r1::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("roadrunner-64-128", crate::roadrunner_64_128::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("roadrunner-64-80", crate::roadrunner_64_80::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("robin", crate::robin::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("robin-star", crate::robin_star::INFO.id),
             #[cfg(feature = "full")]
             ("rollo-i-128", crate::rollo_i_128::INFO.id),
             #[cfg(feature = "full")]

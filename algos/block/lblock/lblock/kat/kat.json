@@ -1,0 +1,20 @@
+{
+ "algorithm": "lblock",
+ "source": "FELICS LBlock_64_80_v01/source/test_vectors.c (https://github.com/cryptolu/FELICS@4f07ea33d830); byte order is FELICS's (the arrays are passed to RunEncryptionKeySchedule/Encrypt as they are)",
+ "independence": "same package: the vectors ship with the implementation; FELICS takes them from the designers' papers, which were not re-read for this import",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "felics-commented-0",
+   "key_hex": "00000000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "cd5be708531818c2"
+  },
+  {
+   "id": "felics-1",
+   "key_hex": "dcfeefcdab8967452301",
+   "pt_hex": "efcdab8967452301",
+   "ct_hex": "260ceeebd879714b"
+  }
+ ]
+}

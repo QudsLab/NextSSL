@@ -74,7 +74,6 @@
 000d8b d8da3dc014326c2f dst40
 000d8c db7947069c0afa77 dst80
 000d8d 814e831c427b2b56 dvb-csa
-000d8e 29eddc6a38636676 fantomas
 000d8f c02e24b1c8f18311 g-des
 000d90 446af976ac8a2119 gost28147-mesh
 000d91 c1c3030c0f4bcd1b grand-cru
@@ -95,7 +94,6 @@
 000da0 0263389ecf71f4ff ktantan-48
 000da1 5f56ef7afe3eb77d ktantan-64
 000da2 b7a1c7a8a708df4c ladder-des
-000da3 b0f04dd88a878cd8 lblock
 000da4 a755eff4883c7b7e led-128
 000da5 f80007098dbf257a led-64
 000da6 4850247e434b138c lici
@@ -114,20 +112,13 @@
 000db3 0937d914d7ea6f19 nush
 000db4 014c78ccfb944876 orthros
 000db5 5ed05a1b41cb0e9d piccolo-64-128
-000db6 85a2ef47260189ca piccolo-64-80
 000db7 4072fac2e710ef52 printcipher-48
 000db8 a20e083eb94d4b6e printcipher-96
 000db9 f3c2984127dd2db5 puffin
 000dba 454788e90ef3c8cb q-cipher
 000dbb f0ec495889b53a45 qarma-v2
-000dbc 61548851de374de2 rectangle-64-128
-000dbd 3c66973506ca0066 rectangle-64-80
 000dbe 0acf6628dae18972 redoc-ii
 000dbf 655b8e2593b17636 redoc-iii
-000dc0 8f898d19194840b8 roadrunner-64-128
-000dc1 ef17df0e0bba25bb roadrunner-64-80
-000dc2 287782ef42356ef3 robin
-000dc3 348bd7a3bacd7dce robin-star
 000dc4 0049b0d771ea113d saville
 000dc5 ef3569a2c35eab87 sc2000
 000dc6 3d4c91644d5c558b sea-96

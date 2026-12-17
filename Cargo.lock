@@ -12499,6 +12499,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-fantomas"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-feal"
 version = "0.0.2"
 dependencies = [
@@ -18030,6 +18042,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-lblock"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-lea-128"
 version = "0.0.2"
 dependencies = [
@@ -18082,6 +18106,18 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-led-80"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
  "serde_json",
  "zeroize",
 ]
@@ -26184,6 +26220,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-piccolo-64-80"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-picnic2l1fs"
 version = "0.0.2"
 dependencies = [
@@ -29014,6 +29062,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-rectangle-64-128"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-rectangle-64-80"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-red-pike"
 version = "0.0.2"
 dependencies = [
@@ -29306,6 +29378,54 @@ dependencies = [
  "nextssl-cbuild",
  "nextssl-core",
  "object 0.37.3",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-roadrunner-64-128"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-roadrunner-64-80"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-robin"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-robin-star"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
  "zeroize",
 ]
 
@@ -40617,6 +40737,7 @@ dependencies = [
  "nextssl-algo-falcon512dyn",
  "nextssl-algo-falcon512tree",
  "nextssl-algo-falcon768-r2",
+ "nextssl-algo-fantomas",
  "nextssl-algo-feal",
  "nextssl-algo-feal8",
  "nextssl-algo-fealnx",
@@ -41133,12 +41254,14 @@ dependencies = [
  "nextssl-algo-lane256",
  "nextssl-algo-lane512",
  "nextssl-algo-lattisigns512",
+ "nextssl-algo-lblock",
  "nextssl-algo-lea-128",
  "nextssl-algo-lea-128-gcm",
  "nextssl-algo-lea-192",
  "nextssl-algo-lea-192-gcm",
  "nextssl-algo-lea-256",
  "nextssl-algo-lea-256-gcm",
+ "nextssl-algo-led-80",
  "nextssl-algo-led80n6silcv1",
  "nextssl-algo-led80n6t4silcv2",
  "nextssl-algo-led80n6t4silcv3",
@@ -41895,6 +42018,7 @@ dependencies = [
  "nextssl-algo-pi64cipher256v2wideblock4kb",
  "nextssl-algo-pi64cipher256v2wideblock512b",
  "nextssl-algo-pi64cipher256v2wideblock8kb",
+ "nextssl-algo-piccolo-64-80",
  "nextssl-algo-picnic2l1fs",
  "nextssl-algo-picnic2l3fs",
  "nextssl-algo-picnic2l5fs",
@@ -42146,6 +42270,8 @@ dependencies = [
  "nextssl-algo-rc4",
  "nextssl-algo-rc5",
  "nextssl-algo-rc6",
+ "nextssl-algo-rectangle-64-128",
+ "nextssl-algo-rectangle-64-80",
  "nextssl-algo-red-pike",
  "nextssl-algo-redgemss128",
  "nextssl-algo-redgemss128v2",
@@ -42174,6 +42300,10 @@ dependencies = [
  "nextssl-algo-rlce-kem-192b-r1",
  "nextssl-algo-rlce-kem-256a-r1",
  "nextssl-algo-rlce-kem-256b-r1",
+ "nextssl-algo-roadrunner-64-128",
+ "nextssl-algo-roadrunner-64-80",
+ "nextssl-algo-robin",
+ "nextssl-algo-robin-star",
  "nextssl-algo-rollo-i-128",
  "nextssl-algo-rollo-i-192",
  "nextssl-algo-rollo-i-256",
