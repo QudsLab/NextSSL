@@ -62,6 +62,24 @@ ok = ns.check("verify_detached", "ed25519", None, pk2, b"msg", b"", sig)  # True
 `nextssl_in`, `int` to `size_t`, and `U32`/`U64`/`U16` wrappers to fixed-width integers (`difficulty`, handles,
 party ids). It returns the output byte strings, growing the buffers automatically.
 
+## Named functions (packages nextssl, commonssl, tinyssl)
+
+The PyPI packages add one Python function per common operation, each a single C call (safe/standard tiers):
+
+```python
+import commonssl as nx
+key, nonce = nx.random(32), nx.random(12)
+ct = nx.encrypt("aes-256-gcm", key, nonce, b"secret", aad=b"header")
+pt = nx.decrypt("aes-256-gcm", key, nonce, ct, aad=b"header")      # NextsslError code 14 on a bad tag
+tag = nx.mac("hmac-sha512", key, b"data")
+pk, sk = nx.kem_keygen("ml-kem-1024"); ct, ss = nx.kem_encaps("ml-kem-1024", pk)
+assert nx.kem_decaps("ml-kem-1024", sk, ct) == ss
+vk, sk = nx.sign_keygen("ml-dsa-87")
+with nx.Signer("ml-dsa-87", sk) as s:                                # key prepared once, many signatures
+    sig = s.sign(b"message")
+assert nx.verify("ml-dsa-87", vk, b"message", sig)
+```
+
 ## API by kind
 
 The Python names are the C names without the `nextssl_` / `nextssl_root_` prefix; the tier is chosen by

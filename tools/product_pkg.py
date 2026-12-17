@@ -110,18 +110,23 @@ see the C ABI reference (https://github.com/QudsLab/NextSSL/blob/main/docs/bindi
 
     import {product}
     {product}.hash('sha3-512', b'abc')
-    pk, sk = {product}.call('kem_keygen', 'ml-kem-1024', None)
-    ct, ss = {product}.call('kem_encaps', 'ml-kem-1024', None, pk)
+    pk, sk = {product}.kem_keygen('ml-kem-1024')
+    ct, ss = {product}.kem_encaps('ml-kem-1024', pk)
+    vk, sk2 = {product}.sign_keygen('ml-dsa-87')
+    assert {product}.verify('ml-dsa-87', vk, b'm', {product}.sign('ml-dsa-87', sk2, b'm'))
 
 Early development: not audited, not for production.
 """
 import json as _json
 
+from ._easy import (Signer, decrypt, encrypt, kem_decaps, kem_encaps, kem_keygen, mac, random, sign,
+                    sign_keygen, verify)
 from ._ffi import Library, NextsslError, library
 
 __version__ = {version!r}
 __all__ = ['__version__', 'NextsslError', 'Library', 'library', 'call', 'hash', 'algorithms', 'info',
-           'abi_version']
+           'abi_version', 'random', 'mac', 'encrypt', 'decrypt', 'kem_keygen', 'kem_encaps', 'kem_decaps',
+           'sign_keygen', 'sign', 'verify', 'Signer']
 
 
 def call(name, *args):
@@ -191,6 +196,7 @@ def wheel(arch, out):
         f'{product}/__init__.py': PY_INIT.format(title=title, summary=summary, product=product,
                                                  version=ver).encode(),
         f'{product}/_ffi.py': ffi.encode(),
+        f'{product}/_easy.py': (ROOT / 'packaging/pypi/nextssl/src/nextssl/_easy.py').read_bytes(),
         f'{product}/_abi.py': abi.read_bytes(),
         f'{product}/_native.py': PY_NATIVE.format(product=product, title=title, env=product.upper(),
                                                   libname=libname).encode(),
@@ -254,7 +260,20 @@ def check_wheel(whl):
         ct, ss = mod.call('kem_encaps', 'ml-kem-1024', None, pk)
         if mod.call('kem_decaps', 'ml-kem-1024', None, sk, ct)[0] != ss:
             sys.exit(f'product_pkg: {product} ML-KEM-1024 round trip failed')
-        print(f'product_pkg: {whl.name}: {n} algorithms, sha3-512 and ML-KEM-1024 ok')
+        # The named functions (_easy.py), including the prepared signer.
+        pk, sk = mod.kem_keygen('ml-kem-1024')
+        ct, ss = mod.kem_encaps('ml-kem-1024', pk)
+        vk, sk2 = mod.sign_keygen('ml-dsa-87')
+        with mod.Signer('ml-dsa-87', sk2) as signer:
+            sig = signer.sign(b'message')
+        key, nonce = mod.random(32), mod.random(12)
+        ok = (mod.kem_decaps('ml-kem-1024', sk, ct) == ss and mod.verify('ml-dsa-87', vk, b'message', sig)
+              and not mod.verify('ml-dsa-87', vk, b'messagf', sig)
+              and mod.decrypt('aes-256-gcm', key, nonce, mod.encrypt('aes-256-gcm', key, nonce, b'pt', b'a'), b'a') == b'pt'
+              and len(mod.mac('hmac-sha512', key, b'data')) == 64)
+        if not ok:
+            sys.exit(f'product_pkg: {product} named functions failed')
+        print(f'product_pkg: {whl.name}: {n} algorithms, sha3-512, ML-KEM-1024 and the named functions ok')
         sys.path.pop(0)
 
 
