@@ -24650,6 +24650,68 @@ pub mod ecdh_bign_curve512v1 {
     }
 }
 
+/// `ecdh-brainpoolp192r1` (kex, tier standard).
+#[cfg(feature = "full")]
+pub mod ecdh_brainpoolp192r1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-brainpoolp192r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-brainpoolp192t1` (kex, tier standard).
+#[cfg(feature = "full")]
+pub mod ecdh_brainpoolp192t1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-brainpoolp192t1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
 /// `ecdh-brainpoolp224r1` (kex, tier standard).
 #[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod ecdh_brainpoolp224r1 {
@@ -24681,11 +24743,259 @@ pub mod ecdh_brainpoolp224r1 {
     }
 }
 
+/// `ecdh-brainpoolp224t1` (kex, tier standard).
+#[cfg(feature = "full")]
+pub mod ecdh_brainpoolp224t1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-brainpoolp224t1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
 /// `ecdh-brainpoolp256r1` (kex, tier standard).
 #[cfg(any(feature = "full", feature = "commonssl"))]
 pub mod ecdh_brainpoolp256r1 {
     /// Registry id.
     pub const ID: &str = "ecdh-brainpoolp256r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-brainpoolp256t1` (kex, tier standard).
+#[cfg(feature = "full")]
+pub mod ecdh_brainpoolp256t1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-brainpoolp256t1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-brainpoolp320r1` (kex, tier standard).
+#[cfg(feature = "full")]
+pub mod ecdh_brainpoolp320r1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-brainpoolp320r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-brainpoolp320t1` (kex, tier standard).
+#[cfg(feature = "full")]
+pub mod ecdh_brainpoolp320t1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-brainpoolp320t1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-brainpoolp384r1` (kex, tier standard).
+#[cfg(feature = "full")]
+pub mod ecdh_brainpoolp384r1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-brainpoolp384r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-brainpoolp384t1` (kex, tier standard).
+#[cfg(feature = "full")]
+pub mod ecdh_brainpoolp384t1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-brainpoolp384t1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-brainpoolp512r1` (kex, tier standard).
+#[cfg(feature = "full")]
+pub mod ecdh_brainpoolp512r1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-brainpoolp512r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-brainpoolp512t1` (kex, tier standard).
+#[cfg(feature = "full")]
+pub mod ecdh_brainpoolp512t1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-brainpoolp512t1";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -119422,10 +119732,30 @@ mod generated_module_list {
             ("ecdh-bign-curve384v1", crate::ecdh_bign_curve384v1::INFO.id),
             #[cfg(feature = "full")]
             ("ecdh-bign-curve512v1", crate::ecdh_bign_curve512v1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-brainpoolp192r1", crate::ecdh_brainpoolp192r1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-brainpoolp192t1", crate::ecdh_brainpoolp192t1::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("ecdh-brainpoolp224r1", crate::ecdh_brainpoolp224r1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-brainpoolp224t1", crate::ecdh_brainpoolp224t1::INFO.id),
             #[cfg(any(feature = "full", feature = "commonssl"))]
             ("ecdh-brainpoolp256r1", crate::ecdh_brainpoolp256r1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-brainpoolp256t1", crate::ecdh_brainpoolp256t1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-brainpoolp320r1", crate::ecdh_brainpoolp320r1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-brainpoolp320t1", crate::ecdh_brainpoolp320t1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-brainpoolp384r1", crate::ecdh_brainpoolp384r1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-brainpoolp384t1", crate::ecdh_brainpoolp384t1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-brainpoolp512r1", crate::ecdh_brainpoolp512r1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-brainpoolp512t1", crate::ecdh_brainpoolp512t1::INFO.id),
             #[cfg(feature = "full")]
             ("ecdh-gc256a", crate::ecdh_gc256a::INFO.id),
             #[cfg(feature = "full")]

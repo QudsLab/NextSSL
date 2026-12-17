@@ -1,0 +1,182 @@
+{
+ "curve": "brainpoolP192t1",
+ "source": "OpenSSL 3.5.6 7 Apr 2026 (Library: OpenSSL 3.5.6 7 Apr 2026) (openssl genpkey / pkeyutl -derive), generated 2026-12-17",
+ "independence": "independent implementation: OpenSSL, not libecc",
+ "vectors": [
+  {
+   "id": "openssl-0",
+   "private": "a1316070841006566e9cf52ffa98e5f44bec667edacf11d2",
+   "public_self": "04998b39b62d35851b85fd4e36c3935f097919340761a9c4a79d28116a19ec9c302a38735933030cb72cb6859be92d4fd4",
+   "public": "0436406a4e591842ca1707f8e5b68c3f9ce626710948188b0476cd5f974a90e48be66a94acbd2c08280e8c51b1f09940f6",
+   "shared": "453a9bcfc515b35b26625ccb83a7179d1db007ae0941b278"
+  },
+  {
+   "id": "openssl-1",
+   "private": "380052154080dd4ccb89953cddd1a7b27c4bb15f586b4024",
+   "public_self": "04b5722a5841e6c7fd4bd5df4bc0f60faca23e7dd4ffa32cb5c298e84427d78c1ac26d91456f9296531fb48725ad8c3315",
+   "public": "045c655e764259c20fec9dffdd071335328e44cd131682e0be943ccfe5c3bbb622f09c5b2b8f1f95ee9f7b655deb3548d2",
+   "shared": "031ef7229f6ba84fedba77c604f538c0075aeab1e671fede"
+  },
+  {
+   "id": "openssl-2",
+   "private": "4212b8460073fe0bcbad57cf97fd0715121653e7c3580bae",
+   "public_self": "04805a204f826d7017b84b95a53ada1788bcdd649cbddf39992ead5fedeca630f6e2151608f620055daba620664ef8eadb",
+   "public": "04245093aea7d0ff8a185ec8cce55cb329a6610afb6faed3f1a09897fa629275fc1ebcb332c07ec6c4c4a255d2b1681480",
+   "shared": "1833ca2464779864868fdbd245ca03e9070794633133c59f"
+  },
+  {
+   "id": "openssl-3",
+   "private": "b415a955c3157dbb3fa130ef3bfa4bf862164d384b23cee7",
+   "public_self": "0485c800bc1effc1b5c51dec0c0f6f3c8ead64edf745e95bc90303f0bde369a4ba152984645386c88388e1bfe43cd20a33",
+   "public": "048b263a35ff98a3636c0ab80016e97d164f76275adafccd6c095a74bf30c8f0fef48a7a7bc064a2f4a0fce9f22284f5b1",
+   "shared": "95e78cd040d3720ff1a6d30916b56252cb0bc5c82189b6b7"
+  },
+  {
+   "id": "openssl-4",
+   "private": "970e37eba31cf348212774ace23b294bdd955fee50d9e9bb",
+   "public_self": "0477a94ab8d5c2cbea3567a2b917f13ad8d39ad3784e0eff5d657c5ebf6e998d337707b7bfd0ba9e62ec2f32d0d71e70a5",
+   "public": "0489d7e0d33d60adff503f6ca0cb1b17259344a8435451b8cf3c4d6b761e415dd88e3f19f11350a33f34fd8d4edc8893c0",
+   "shared": "1b9c218fe34c05086faaeccd49424167e8ee5176a84891bd"
+  },
+  {
+   "id": "openssl-5",
+   "private": "2ebe74eb144297b84090b6f0d5cf2e612cf048b4e431f69e",
+   "public_self": "043b32bcf20007020f31c20c1b1ae48236a63d31b9c6de94a005a348c69fb33ebadd5f9194e60c0e6ebe573683a7c2f8b9",
+   "public": "041e4f1de6883ef89c30f5a93d1f8ba61fb952b20450ca05855c8691b9ff7bb6b1fe2f9238bfdef27bc59c2507c1ae5aef",
+   "shared": "4d18321fb9cff805f064c0615bc924a1dd51ac0d2ff5dbbc"
+  },
+  {
+   "id": "openssl-6",
+   "private": "9b0963fe348f9bee406f139de3b54667db596b8900c9eb46",
+   "public_self": "0462db0a7283d0a7c453dd3c2535906072a5861641562d8ee12ec348996c28206a348fc2590bad72c3e8c2d374f94bd93f",
+   "public": "04133332a07457c7e3bebf6e308cbb47e33c581650ecce6b40a51f9126fd6fe6bf0ff2e9f3eccaa163873c84e3082bda0d",
+   "shared": "5a8f04b7d3164a48e0142c811c826d3e57dafbaa47a6c470"
+  },
+  {
+   "id": "openssl-7",
+   "private": "45be05e1f6bba86c9f9754af32b2cbae80016d54603e6551",
+   "public_self": "049d4c86582a10549c6187270078fbf35d79292527d4096dfd40186c3181d4549e2c1a69b08fcba880c1323f231755e8a2",
+   "public": "0423d6819dc8c1c6bf0c8f6daecfc078181a4f0036fa6297510879aa497814c56cb11e3529f1f83930ba779dcb7224b669",
+   "shared": "66c682bedd933f24c74194ea780a209b36c3c91035a724de"
+  },
+  {
+   "id": "openssl-8",
+   "private": "880ec6c67dd6d7bcd642ac3f6f4476dade053e6aa2120da0",
+   "public_self": "040482c9a1a5466af47c5197cf22b7f60864682d28ea49bddbc1b63720c1704fbd5f21b8c72ea6439a8e647095a0b03846",
+   "public": "04bd547508402dbc70e013cabdc405af1960664f86eb6f82cba9c118ba9139db85cc48683ecc183f99192f05fd8b269134",
+   "shared": "59c5dbf0c246ffc1b6f212fb082cbc688c74bbf25d27946b"
+  },
+  {
+   "id": "openssl-9",
+   "private": "894707e27ca5ec0023be1a89c03da0b53bfeb1a11bcf6284",
+   "public_self": "04ab6d995eff886fa3f46be005e6b45663581b1c2e815cf7c1970fe8d800468fbff79ddc1a1211b99c41366018adf5e436",
+   "public": "0471f498eec6d8cd8246fd90f809a3d25ce367dc4d1284f9fa635dc04479519914ebc6866accda73c2ae627e3bc6ea091f",
+   "shared": "b0694c5e97d6d5a066f9a344cdecdad50bd317f269ffc0db"
+  },
+  {
+   "id": "openssl-10",
+   "private": "2a11262a45d91f551079d0485d0c5eae623a7885859456e2",
+   "public_self": "0470ae1cae230bed74b3967b5b5010a26a812ad6719610058db886ad64bbcaa8ac58288dd88d3bc834e7abdd4cfc5188ff",
+   "public": "047f246ce01423da48b7674d7695ef99d5abc07cdb7a230fa03eb54176bc98e0daad30cd3ab192d86fbf2f244e5595f7bd",
+   "shared": "5be5889d23a3e9c289e10ac932ac6d2d3b2468ae07b51d0c"
+  },
+  {
+   "id": "openssl-11",
+   "private": "1c3557c152f31dd5fc5a5282a02cbcec635fa2393d5b0154",
+   "public_self": "04581a32f51724fa10f29323ba5210a85d99c8a9e47b60dd4892e2eeb5b3a825de360e52ad4b1b79e6916d0019636107cc",
+   "public": "040f0c2d98cd90e2517f959d65bb60d21f85533b92ce88dd554802e2fd183cea1025d7405fc00addc3decc4951f9ec78fe",
+   "shared": "9cc0b1b9231a5cb9abc6e352dfe1c576efbb207c31126d5d"
+  },
+  {
+   "id": "openssl-12",
+   "private": "2ffcb8c922920875702fbe61d495c8679a031643ddb364dd",
+   "public_self": "048b3296d3b0a9cf6a4722afd6b724241d99b8363c028a9dbd59cd1df566994da4c7bea7f4af56567c6ab1026015c7b310",
+   "public": "0487d39a1370abb83507094089fb7447962af282699a7d836aba4a99feb94b3f161c658fa02c75b8798e52b8882fd24c9f",
+   "shared": "054cd3427b00f046932b47e5f4c99aa0b492b25d7050423e"
+  },
+  {
+   "id": "openssl-13",
+   "private": "4469864af096f7e8ca85df68528787825287d5bc585e10b9",
+   "public_self": "04c19de468fd98c8d0ac54b5aa279435e51c11c8ab18a05fca4e43e478d40692aca13e858db06479e4ebc42202798cf26c",
+   "public": "042b8fea8fb95515a4ca779f090dbfeb8e943e788c3ac5d5558921cda295690692aba0b7059072203310a09e31ed098d07",
+   "shared": "95d5f264b12f2386d38a8cc847f2475673e2ad7094f6fc2a"
+  },
+  {
+   "id": "openssl-14",
+   "private": "7aded7754135afe8d93e8b2898845f5811963835d4be5482",
+   "public_self": "040656b6e08ff68af9549e383b17f61c00f700f08751fe1ea6321e7ff5d04543a71c4d40807ed68ad6c2e83e540a214c18",
+   "public": "048c6a0e1c653bef068d6363afb766670e690b12a68cc24f0e48ac02d512a241825a7e00d4766b2034c86387899dba3e88",
+   "shared": "51d6fb7ff46373276dfd98ee3f3850b5e6fcc841ae0f4ac1"
+  },
+  {
+   "id": "openssl-15",
+   "private": "4b1c9501158b1118ec4092423c93fce26418aec1a1660d47",
+   "public_self": "045dd51dec1d74dd299d96e5627d8e2fff70beb4829a8b496c9b872ecd07325cbc546905ce425d9ed33b3df3d673a5eabb",
+   "public": "041a70d8f044740bd80627c2b7f7674e6c6114d6f624b2f5dc98759524fd735d4d8718e23a5dffc88c57cc68f4ca847164",
+   "shared": "89057f54e85b4b6c037522c24376bee44d1d09a4dd7eb20c"
+  },
+  {
+   "id": "openssl-16",
+   "private": "7e2c36fc55d2ce516d3650328b47cce745819997536c0fed",
+   "public_self": "040c3f707ffd139291091d30beb8ba39852143a0b0e2a63f72c066bf2cda21d2d99ca5cb42a859159d9ac41cb52b12e0a5",
+   "public": "043588199a350358e35b4230c08471352d14049f3005c6eca086535e953d5f61abd7b96fe90b535a6dcd87c3dc54e1ce71",
+   "shared": "35fca79a959318bff0a29774eacca7c6cce614aa64969f3c"
+  },
+  {
+   "id": "openssl-17",
+   "private": "04a753454a3c3cf82f46e20d343a2b7ee80f7acbaa7df408",
+   "public_self": "04ae571cb01da57f815e46e1d7e25dea43ab16fbfe7103479d595878dbbfaf067f9bbc3b9a8b003205a09fbacbaec3c400",
+   "public": "04bfe284998a8146877bc5d60b84d87697fe79cb866cb78f50aabba9c06b6ce407eb99f7b4c1b6c2523e9492dfd34817b5",
+   "shared": "9414f18e2c5cb87e8d88b411f39552583d6bccf43236b64b"
+  },
+  {
+   "id": "openssl-18",
+   "private": "790eb8c183658c3bf3dabdcefe05ab530d8c27b06ff340db",
+   "public_self": "0439df25841d25c228097570b0902cea2bb7a313b6a79eb123b23a4f581c616f672b74f6f169f9469140cf1eafa4f2842c",
+   "public": "04c2533fba5d1868a308025da1da075b26c1125edec39ca0bf599c90afe4b9a5dd1400e3aa75fcb7086f3cc63a969525fe",
+   "shared": "2a478bbfa6c5b52c80711de41509bd7db48975e5ad5bda09"
+  },
+  {
+   "id": "openssl-19",
+   "private": "4942a145dd4fec3d0d81d28a2e4ee5c48f410e2f4d67082b",
+   "public_self": "04a4ec6bc652fab79f1b774753c3c3d9276ea15e8bf1e3e4c7a7ec966939199ddff6cf13c799848a19735bc49598609c92",
+   "public": "04b5fa6da8418eab72cecdcb1bdc65dbbad71e0a2873d3dfad2b93db06c6f396f96a2f0889d18a97cd2aa36a358317d404",
+   "shared": "1d1a3d8295bf0279ff643110b4d04825c51ccdea69ae135b"
+  },
+  {
+   "id": "openssl-20",
+   "private": "39ae158cd4dc17b0aa4e4d5690da7cb9909ff2ee4a0967ca",
+   "public_self": "0498f4dc9284b7442954173342e3817dff4ec844f37b7401e549155c23c1ed0af9a769eca629fe339835e87b807565c9a3",
+   "public": "0491bf05d12dedddaf665e00fc7e32a6e6129059116d73346a34167f54d01ed4c792f302d3cffc98a5daeedff5a1f36291",
+   "shared": "1b8c6d73ecf3dbcc97545b5bc433ace89a40ccab812d941c"
+  },
+  {
+   "id": "openssl-21",
+   "private": "0c90a6dd6bf579abe73e61b8d0e55e620926072d97f67869",
+   "public_self": "04b3a7a12b0af27732e13fa10ac4f660d8497577b0b89d946f56de4eae47e7ecab2b48ec76c53ce00e3f2d0cda4b59d16d",
+   "public": "040c8f1ac8adfead0d3a22f02e82c867d5a87652fbd02f7ef2701e8d951c9a9ced55dd7ea285b216b179dbeba474ef662f",
+   "shared": "52ff054605540a417d0cc37e6ffecdb589394f4b85da8820"
+  },
+  {
+   "id": "openssl-22",
+   "private": "204c2476c3d0766045cad19400bd48dc44b525fd677237de",
+   "public_self": "04b83435cb50f0018f3d1a3a8820356270a8fe7404cb0efea26ff0ac6b5b070e18bdd5054ddcdcbce67c0a56bef87b4d19",
+   "public": "0427d04ffc3e8731d15a1d707ec6eac79183fac7680ba065a4102077a59953611f01f5417a7562d2cffb3cc89a1aa6a3a9",
+   "shared": "7648de16cb9f83cd0b4240bb3216af2ced688deee47eb2cc"
+  },
+  {
+   "id": "openssl-23",
+   "private": "4c9784d4ac8ba46459398c8b2f7945292eca4d5ca1d82f6b",
+   "public_self": "0459e204de68bfa01700efbabf5290c5d895d5107c9888a1380c774aa75dc1e6ac1704ab1124daa0ceedd23b1ed893fbf0",
+   "public": "0436805b0785da449b7a8b64c0ffb2c64af23f0411c15e101da35a6f792fa9f082c717a973eed351559c8fd4198e657ffd",
+   "shared": "06164985d03be65e1b263777eae645d567ec7472ba968b8e"
+  },
+  {
+   "id": "openssl-24",
+   "private": "0464c9f6e69426ebe5ea1686ea17d8f201d873a2c5c63371",
+   "public_self": "041afaa5b6384edb400f201d5a0aa1833c7503099f9f9e837ebce88bf7ab66fc7e8427f09ce3bca1ddad167ad8e5658ba2",
+   "public": "04800e601179ce45698de607aaec91b5169e2463019fd46453b854aae191e655e507163e8908655606444c7a961f4548b0",
+   "shared": "2669a760320bffa6186f87bdebbaf2e368548cda206ef207"
+  }
+ ]
+}

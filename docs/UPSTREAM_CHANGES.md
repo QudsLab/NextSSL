@@ -26434,7 +26434,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `ns_msvc_pre.h` | 3 | 35 | NextSSL compat (not upstream), force-included on MSVC targets only. |
 | `ns_msvc_uint.h` | 1 | 1 | NextSSL compat (not upstream code), MSVC only: arch.h declares its own 64-bit UINT; windows.h has a 32-bit one. |
 | `ns_nofs.h` | 1 | 2 | NextSSL compat (not upstream code), wasm32-unknown-unknown only: that target has no file streams (libc++ leaves std::ifstream |
-| `ns_pre.h` | 2 | 108 | NextSSL compat header (not upstream code), force-included into every libecc source. |
+| `ns_pre.h` | 2 | 118 | NextSSL compat header (not upstream code), force-included into every libecc source. |
 | `ns_rand.c` | 1 | 1 | NextSSL (not upstream code): the upstream draws its key material from libc rand() seeded with time(). |
 | `ns_rng.cpp` | 1 | 21 | NextSSL wrapper (not upstream code): the seed expander of rng.c is part of the scheme; its randombytes is renamed, |
 | `ns_seedexp.c` | 1 | 1 | NextSSL compat (not upstream code): the seed expander of the package rng.c. Its DRBG entry points are renamed away; |
@@ -26641,14 +26641,15 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 
 | define | crates |
 |---|---|
-| `WITH_LIBECC_CONFIG_OVERRIDE` | 105 |
-| `WITH_STDLIB` | 105 |
-| `WITH_HASH_SHA256` | 47 |
+| `WITH_LIBECC_CONFIG_OVERRIDE` | 115 |
+| `WITH_STDLIB` | 115 |
+| `WITH_HASH_SHA256` | 57 |
+| `WITH_SIG_ECFSDSA` | 37 |
 | `NS_HASH=SHA256` | 33 |
 | `QRUOV_PRIM_OQS` | 30 |
-| `WITH_SIG_ECFSDSA` | 27 |
 | `WITH_SIG_ECSDSA` | 26 |
 | `NDEBUG` | 25 |
+| `WITH_ECCCDH` | 24 |
 | `WITH_HASH_STREEBOG256` | 24 |
 | `WITH_HASH_STREEBOG512` | 24 |
 | `ARGTYPE=4` | 23 |
@@ -26660,7 +26661,6 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `NS_HASH=STREEBOG256` | 16 |
 | `PRG_IS_AES=0` | 15 |
 | `PRG_IS_AES=1` | 15 |
-| `WITH_ECCCDH` | 14 |
 | `NS_HASH=SHA512` | 13 |
 | `NS_SIG=DECDSA` | 13 |
 | `NS_SIG=ECFSDSA` | 13 |
@@ -26685,25 +26685,25 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `NS_SIG=ECDSA` | 9 |
 | `WITH_SIG_ECDSA` | 9 |
 | `NS_CURVE=BRAINPOOLP256R1` | 8 |
+| `NS_CURVE=BRAINPOOLP320R1` | 8 |
+| `NS_CURVE=BRAINPOOLP384R1` | 8 |
+| `NS_CURVE=BRAINPOOLP512R1` | 8 |
 | `NS_CURVE=GOST256` | 8 |
 | `NS_CURVE=GOST512` | 8 |
 | `NS_CURVE=GOST_R3410_2001_CRYPTOPRO_A_PARAMSET` | 8 |
 | `NS_HASH=STREEBOG512` | 8 |
 | `WITH_CURVE_BRAINPOOLP256R1` | 8 |
+| `WITH_CURVE_BRAINPOOLP320R1` | 8 |
+| `WITH_CURVE_BRAINPOOLP384R1` | 8 |
+| `WITH_CURVE_BRAINPOOLP512R1` | 8 |
 | `WITH_CURVE_GOST256` | 8 |
 | `WITH_CURVE_GOST512` | 8 |
 | `WITH_CURVE_GOST_R3410_2001_CRYPTOPRO_A_PARAMSET` | 8 |
 | `CONFIGURED=1` | 7 |
 | `LTC_NO_ACCEL` | 7 |
-| `NS_CURVE=BRAINPOOLP320R1` | 7 |
-| `NS_CURVE=BRAINPOOLP384R1` | 7 |
-| `NS_CURVE=BRAINPOOLP512R1` | 7 |
 | `NS_CURVE=FRP256V1` | 7 |
 | `NS_CURVE=SECP224R1` | 7 |
 | `SODIUM_STATIC=1` | 7 |
-| `WITH_CURVE_BRAINPOOLP320R1` | 7 |
-| `WITH_CURVE_BRAINPOOLP384R1` | 7 |
-| `WITH_CURVE_BRAINPOOLP512R1` | 7 |
 | `WITH_CURVE_FRP256V1` | 7 |
 | `WITH_CURVE_SECP224R1` | 7 |
 | `NS_CURVE=SECP256K1` | 6 |
@@ -26830,7 +26830,14 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `NS_CURVE=BIGN256V1` | 1 |
 | `NS_CURVE=BIGN384V1` | 1 |
 | `NS_CURVE=BIGN512V1` | 1 |
+| `NS_CURVE=BRAINPOOLP192R1` | 1 |
+| `NS_CURVE=BRAINPOOLP192T1` | 1 |
 | `NS_CURVE=BRAINPOOLP224R1` | 1 |
+| `NS_CURVE=BRAINPOOLP224T1` | 1 |
+| `NS_CURVE=BRAINPOOLP256T1` | 1 |
+| `NS_CURVE=BRAINPOOLP320T1` | 1 |
+| `NS_CURVE=BRAINPOOLP384T1` | 1 |
+| `NS_CURVE=BRAINPOOLP512T1` | 1 |
 | `NS_CURVE=GOST_R3410_2001_CRYPTOPRO_B_PARAMSET` | 1 |
 | `NS_CURVE=GOST_R3410_2001_CRYPTOPRO_C_PARAMSET` | 1 |
 | `NS_CURVE=GOST_R3410_2012_256_PARAMSETA` | 1 |
@@ -26924,7 +26931,14 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `WITH_CURVE_BIGN256V1` | 1 |
 | `WITH_CURVE_BIGN384V1` | 1 |
 | `WITH_CURVE_BIGN512V1` | 1 |
+| `WITH_CURVE_BRAINPOOLP192R1` | 1 |
+| `WITH_CURVE_BRAINPOOLP192T1` | 1 |
 | `WITH_CURVE_BRAINPOOLP224R1` | 1 |
+| `WITH_CURVE_BRAINPOOLP224T1` | 1 |
+| `WITH_CURVE_BRAINPOOLP256T1` | 1 |
+| `WITH_CURVE_BRAINPOOLP320T1` | 1 |
+| `WITH_CURVE_BRAINPOOLP384T1` | 1 |
+| `WITH_CURVE_BRAINPOOLP512T1` | 1 |
 | `WITH_CURVE_GOST_R3410_2001_CRYPTOPRO_B_PARAMSET` | 1 |
 | `WITH_CURVE_GOST_R3410_2001_CRYPTOPRO_C_PARAMSET` | 1 |
 | `WITH_CURVE_GOST_R3410_2012_256_PARAMSETA` | 1 |

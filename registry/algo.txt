@@ -3404,6 +3404,13 @@
 000dc1 ef17df0e0bba25bb roadrunner-64-80
 000dc2 287782ef42356ef3 robin
 000dc3 348bd7a3bacd7dce robin-star
+000df9 09dfb216800eba0f curve-brainpoolp192r1 retired
+000dfa b594d658e4e395ae curve-brainpoolp192t1 retired
+000dfb bbf6bba164cbd3f9 curve-brainpoolp224t1 retired
+000dfc 89801076b274c785 curve-brainpoolp256t1 retired
+000dfd 9de4e114d48723ab curve-brainpoolp320t1 retired
+000dfe 630c4c8ca785e7f8 curve-brainpoolp384t1 retired
+000dff 621d67d4a66c3a08 curve-brainpoolp512t1 retired
 0010fb 4fbc5f6528100b89 ml-kem-1024-libcrux
 0010fc 8dfaae613b1a9304 ml-kem-512-libcrux
 0010fd a876dad526544f21 ml-kem-768-libcrux
@@ -3462,3 +3469,13 @@
 001132 9d20f84990d47060 ed25519-graviola
 001133 67d3a50b16d8b7f3 ed448-ossl
 001134 a839dd94ad5d092b led-80
+001135 0e269993b76aaa4b ecdh-brainpoolp192r1
+001136 4db5394579a1e4eb ecdh-brainpoolp192t1
+001137 10181569259352e6 ecdh-brainpoolp224t1
+001138 960581c68b04d80a ecdh-brainpoolp256t1
+001139 62f4a0193a0264e5 ecdh-brainpoolp320r1
+00113a c33b92da20f1e9ad ecdh-brainpoolp320t1
+00113b de58bac4824bc590 ecdh-brainpoolp384r1
+00113c 348b6c18bc80a146 ecdh-brainpoolp384t1
+00113d 9b7e9771c76f5fb6 ecdh-brainpoolp512r1
+00113e ee8a2de08f66eecc ecdh-brainpoolp512t1

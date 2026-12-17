@@ -230,3 +230,13 @@ shake256 shake-256
 shake128 shake-128
 secp384r1-mlkem1024 SecP384r1MLKEM1024
 x25519-mlkem768 X25519MLKEM768
+ecdh-brainpoolp192r1 curve-brainpoolp192r1
+ecdh-brainpoolp192t1 curve-brainpoolp192t1
+ecdh-brainpoolp224t1 curve-brainpoolp224t1
+ecdh-brainpoolp256t1 curve-brainpoolp256t1
+ecdh-brainpoolp320r1 curve-brainpoolp320r1
+ecdh-brainpoolp320t1 curve-brainpoolp320t1
+ecdh-brainpoolp384r1 curve-brainpoolp384r1
+ecdh-brainpoolp384t1 curve-brainpoolp384t1
+ecdh-brainpoolp512r1 curve-brainpoolp512r1
+ecdh-brainpoolp512t1 curve-brainpoolp512t1

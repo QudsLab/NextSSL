@@ -10090,6 +10090,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ecdh-brainpoolp192r1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-brainpoolp192t1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-ecdh-brainpoolp224r1"
 version = "0.0.2"
 dependencies = [
@@ -10102,7 +10126,103 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ecdh-brainpoolp224t1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-ecdh-brainpoolp256r1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-brainpoolp256t1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-brainpoolp320r1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-brainpoolp320t1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-brainpoolp384r1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-brainpoolp384t1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-brainpoolp512r1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-brainpoolp512t1"
 version = "0.0.2"
 dependencies = [
  "cc",
@@ -40521,8 +40641,18 @@ dependencies = [
  "nextssl-algo-ecdh-bign-curve256v1",
  "nextssl-algo-ecdh-bign-curve384v1",
  "nextssl-algo-ecdh-bign-curve512v1",
+ "nextssl-algo-ecdh-brainpoolp192r1",
+ "nextssl-algo-ecdh-brainpoolp192t1",
  "nextssl-algo-ecdh-brainpoolp224r1",
+ "nextssl-algo-ecdh-brainpoolp224t1",
  "nextssl-algo-ecdh-brainpoolp256r1",
+ "nextssl-algo-ecdh-brainpoolp256t1",
+ "nextssl-algo-ecdh-brainpoolp320r1",
+ "nextssl-algo-ecdh-brainpoolp320t1",
+ "nextssl-algo-ecdh-brainpoolp384r1",
+ "nextssl-algo-ecdh-brainpoolp384t1",
+ "nextssl-algo-ecdh-brainpoolp512r1",
+ "nextssl-algo-ecdh-brainpoolp512t1",
  "nextssl-algo-ecdh-gc256a",
  "nextssl-algo-ecdh-gc256c",
  "nextssl-algo-ecdh-gc256d",

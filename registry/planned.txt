@@ -172,13 +172,6 @@
 000df6 a838dce4371a0245 curve-bn462
 000df7 f1c1154b24b42f7a curve-brainpoolp160r1
 000df8 fd47f2b110b9f85c curve-brainpoolp160t1
-000df9 09dfb216800eba0f curve-brainpoolp192r1
-000dfa b594d658e4e395ae curve-brainpoolp192t1
-000dfb bbf6bba164cbd3f9 curve-brainpoolp224t1
-000dfc 89801076b274c785 curve-brainpoolp256t1
-000dfd 9de4e114d48723ab curve-brainpoolp320t1
-000dfe 630c4c8ca785e7f8 curve-brainpoolp384t1
-000dff 621d67d4a66c3a08 curve-brainpoolp512t1
 000e00 751725fbe3e63651 curve-bw6-633
 000e01 fd125a67cbb1c2e6 curve-bw6-761
 000e02 22ea05461aadbe16 curve-cp6-782

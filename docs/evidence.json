@@ -2,7 +2,7 @@
  "generated_by": "tools/evidence.py",
  "counts": {
   "kat": 2113,
-  "pending": 30,
+  "pending": 40,
   "self-tested": 1315,
   "upstream-limited": 4
  },
@@ -4411,14 +4411,74 @@
    "api": "root API only",
    "tier": "candidate"
   },
+  "ecdh-brainpoolp192r1": {
+   "evidence": "pending",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecdh-brainpoolp192t1": {
+   "evidence": "pending",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "ecdh-brainpoolp224r1": {
    "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "safe API",
    "tier": "standard"
   },
+  "ecdh-brainpoolp224t1": {
+   "evidence": "pending",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "ecdh-brainpoolp256r1": {
    "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecdh-brainpoolp256t1": {
+   "evidence": "pending",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecdh-brainpoolp320r1": {
+   "evidence": "pending",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecdh-brainpoolp320t1": {
+   "evidence": "pending",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecdh-brainpoolp384r1": {
+   "evidence": "pending",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecdh-brainpoolp384t1": {
+   "evidence": "pending",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecdh-brainpoolp512r1": {
+   "evidence": "pending",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecdh-brainpoolp512t1": {
+   "evidence": "pending",
    "vectors": "NIST KAT",
    "api": "safe API",
    "tier": "standard"
