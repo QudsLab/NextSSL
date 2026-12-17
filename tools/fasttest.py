@@ -398,6 +398,13 @@ def in_docker(cmd, vol, files, t, jobs=None, image=IMAGE, extra=()):
         if oom_in(retry) and t not in SOLO and t in BUDGET:
             SOLO.append(t)
         return f'[fasttest] first run: a linker hit the {gb} GB memory cap; re-run with {LOW_JOBS} jobs\n' + retry
+    # Every command line ends with `echo "__EXIT__ $?"`. A container stopped or killed from outside never prints
+    # it, and its log then shows no failing crate: that counted as "0 failing" (wasm, 2026-12-17, container
+    # stopped to free RAM). The last line must be the exit marker, or the run failed.
+    tail = out.rstrip().splitlines()[-1] if out.strip() else ''
+    if '__EXIT__' in cmd and not re.fullmatch(r'__EXIT__ \d+', tail.strip()):
+        return out + (f'\n[fasttest] {t}: the container ended (docker status {p.returncode}) before its command '
+                      f'printed an exit status: stopped or killed from outside\n__EXIT__ {p.returncode or 1}\n')
     return out
 
 
