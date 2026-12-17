@@ -1,0 +1,19 @@
+id        = "philox2x64-10"
+kind      = "prng"
+category  = "prng"
+family    = "philox"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = ["Random123 (Salmon et al., SC 2011), NOT cryptographically secure"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/DEShawResearch/random123", commit = "9545ff6413f258be2f04c1d319d99aaef7521150", license = "BSD-3-Clause", files = ["include/Random123/philox.h", "include/Random123/threefry.h", "include/Random123/array.h", "include/Random123/features/clangfeatures.h", "include/Random123/features/compilerfeatures.h", "include/Random123/features/fujitsufeatures.h", "include/Random123/features/gccfeatures.h", "include/Random123/features/iccfeatures.h", "include/Random123/features/metalfeatures.h", "include/Random123/features/msvcfeatures.h", "include/Random123/features/nvccfeatures.h", "include/Random123/features/open64features.h", "include/Random123/features/openclfeatures.h", "include/Random123/features/pgccfeatures.h", "include/Random123/features/sse.h", "include/Random123/features/sunprofeatures.h", "include/Random123/features/xlcfeatures.h", "LICENSE"] }
+# Philox2x64-10 (Salmon, Moraes, Dror, Shaw, SC 2011): multiply-based counter RNG. NOT a cryptographic generator (kind prng is root only).
+# One block per call: seed = 2 counter words || 1 key words, out = 2 words, little-endian 64-bit words (our form).
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+seed = 24
+out = 16

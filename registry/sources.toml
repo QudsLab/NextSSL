@@ -323,6 +323,7 @@
 "https://github.com/BLAKE2/BLAKE2" = ["blake2b-512", "blake2xb", "blake2xs"]
 "https://github.com/BrianGladman/modes" = ["cwc-aes"]
 "https://github.com/Cyan4973/xxHash" = ["xxh128", "xxh3", "xxhash32", "xxhash64"]
+"https://github.com/DEShawResearch/random123" = ["philox2x32-10", "philox2x32-7", "philox2x64-10", "philox2x64-7", "philox4x32-10", "philox4x32-7", "philox4x64-10", "philox4x64-7", "threefry2x32-13", "threefry2x32-20", "threefry2x32-32", "threefry2x64-13", "threefry2x64-20", "threefry2x64-32", "threefry4x32-13", "threefry4x32-20", "threefry4x32-72", "threefry4x64-13", "threefry4x64-20", "threefry4x64-72"]
 "https://github.com/Mbed-TLS/mbedtls" = ["ctr-drbg-aes256"]
 "https://github.com/P1sec/gea-implementation" = ["gea1", "gea2"]
 "https://github.com/PQCMayo/MAYO-C" = ["mayo", "mayo1-r3", "mayo2-r3", "mayo3-r3", "mayo5-r3"]

@@ -1,0 +1,22 @@
+{
+ "algorithm": "threefry2x32-13",
+ "source": "Random123 tests/kat_vectors (https://github.com/DEShawResearch/random123@9545ff6413f2); words written little-endian (seed = counter then key)",
+ "independence": "same package (the upstream's own vectors)",
+ "vectors": [
+  {
+   "id": "r123-kat_vectors-0",
+   "seed_hex": "00000000000000000000000000000000",
+   "out_hex": "c65e1c9d3107d58b"
+  },
+  {
+   "id": "r123-kat_vectors-1",
+   "seed_hex": "ffffffffffffffffffffffffffffffff",
+   "out_hex": "48d036fd2c27172d"
+  },
+  {
+   "id": "r123-kat_vectors-2",
+   "seed_hex": "886a3f24d308a3852e8a191344737003",
+   "out_hex": "25473eba9e667df2"
+  }
+ ]
+}

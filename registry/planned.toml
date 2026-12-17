@@ -6307,30 +6307,6 @@ reason = "not imported yet"
 spec = "https://keccak.team/files/SpongePRNG-CHES2010.pdf"
 notes = "Bertoni et al CHES 2010"
 
-["philox4x32-10"]
-name = "Philox4x32-10"
-category = "prng"
-family = "random123"
-kind = "code-exists"
-status = "research"
-reason = "not imported yet"
-source = "https://github.com/DEShawResearch/random123"
-spec = "https://doi.org/10.1145/2063384.2063405"
-license = "BSD-3-Clause"
-notes = "counter-based PRNG, multiplication based"
-
-["threefry4x32-20"]
-name = "Threefry4x32-20"
-category = "prng"
-family = "random123"
-kind = "code-exists"
-status = "research"
-reason = "not imported yet"
-source = "https://github.com/DEShawResearch/random123"
-spec = "https://doi.org/10.1145/2063384.2063405"
-license = "BSD-3-Clause"
-notes = "counter-based PRNG from Threefish"
-
 ["yarrow-160"]
 name = "Yarrow-160"
 category = "prng"

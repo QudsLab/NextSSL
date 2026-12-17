@@ -1,0 +1,22 @@
+{
+ "algorithm": "philox4x32-7",
+ "source": "Random123 tests/kat_vectors (https://github.com/DEShawResearch/random123@9545ff6413f2); words written little-endian (seed = counter then key)",
+ "independence": "same package (the upstream's own vectors)",
+ "vectors": [
+  {
+   "id": "r123-kat_vectors-0",
+   "seed_hex": "000000000000000000000000000000000000000000000000",
+   "out_hex": "09b76f5f643f890d811f124f480a734f"
+  },
+  {
+   "id": "r123-kat_vectors-1",
+   "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "out_hex": "c2dd0752595e164551e78e4d62f6528c"
+  },
+  {
+   "id": "r123-kat_vectors-2",
+   "seed_hex": "886a3f24d308a3852e8a191344737003223809a4d0319f29",
+   "out_hex": "bacafc4df0870a19ba6273c42a24b5b6"
+  }
+ ]
+}

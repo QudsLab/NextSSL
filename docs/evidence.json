@@ -2,7 +2,7 @@
  "generated_by": "tools/evidence.py",
  "counts": {
   "kat": 2113,
-  "pending": 43,
+  "pending": 63,
   "self-tested": 1315,
   "upstream-limited": 4
  },
@@ -13292,6 +13292,54 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "philox2x32-10": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "philox2x32-7": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "philox2x64-10": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "philox2x64-7": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "philox4x32-10": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "philox4x32-7": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "philox4x64-10": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "philox4x64-7": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "photon-beetle": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -19192,6 +19240,78 @@
   },
   "threefish-512-skein1-2": {
    "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threefry2x32-13": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threefry2x32-20": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threefry2x32-32": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threefry2x64-13": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threefry2x64-20": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threefry2x64-32": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threefry4x32-13": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threefry4x32-20": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threefry4x32-72": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threefry4x64-13": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threefry4x64-20": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threefry4x64-72": {
+   "evidence": "pending",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"

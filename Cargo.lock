@@ -26022,6 +26022,102 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-philox2x32-10"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-philox2x32-7"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-philox2x64-10"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-philox2x64-7"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-philox4x32-10"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-philox4x32-7"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-philox4x64-10"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-philox4x64-7"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-photon-beetle"
 version = "0.0.2"
 dependencies = [
@@ -36816,6 +36912,150 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-threefry2x32-13"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-threefry2x32-20"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-threefry2x32-32"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-threefry2x64-13"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-threefry2x64-20"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-threefry2x64-32"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-threefry4x32-13"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-threefry4x32-20"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-threefry4x32-72"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-threefry4x64-13"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-threefry4x64-20"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-threefry4x64-72"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-tiaoxin"
 version = "0.0.2"
 dependencies = [
@@ -42155,6 +42395,14 @@ dependencies = [
  "nextssl-algo-perk-256-short-5-r1",
  "nextssl-algo-pflash1",
  "nextssl-algo-phelix",
+ "nextssl-algo-philox2x32-10",
+ "nextssl-algo-philox2x32-7",
+ "nextssl-algo-philox2x64-10",
+ "nextssl-algo-philox2x64-7",
+ "nextssl-algo-philox4x32-10",
+ "nextssl-algo-philox4x32-7",
+ "nextssl-algo-philox4x64-10",
+ "nextssl-algo-philox4x64-7",
  "nextssl-algo-photon-beetle",
  "nextssl-algo-photon-beetle-hash",
  "nextssl-algo-photon-hash-128",
@@ -43139,6 +43387,18 @@ dependencies = [
  "nextssl-algo-threefish-512",
  "nextssl-algo-threefish-512-skein1-0",
  "nextssl-algo-threefish-512-skein1-2",
+ "nextssl-algo-threefry2x32-13",
+ "nextssl-algo-threefry2x32-20",
+ "nextssl-algo-threefry2x32-32",
+ "nextssl-algo-threefry2x64-13",
+ "nextssl-algo-threefry2x64-20",
+ "nextssl-algo-threefry2x64-32",
+ "nextssl-algo-threefry4x32-13",
+ "nextssl-algo-threefry4x32-20",
+ "nextssl-algo-threefry4x32-72",
+ "nextssl-algo-threefry4x64-13",
+ "nextssl-algo-threefry4x64-20",
+ "nextssl-algo-threefry4x64-72",
  "nextssl-algo-tiaoxin",
  "nextssl-algo-tiaoxinv2",
  "nextssl-algo-tib3-224-sha3r1",

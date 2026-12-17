@@ -147577,6 +147577,438 @@
       }
     },
     {
+      "id": "philox2x32-10",
+      "kind": "prng",
+      "category": "prng",
+      "family": "philox",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 8,
+        "seed": 12
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/philox/philox2x32-10",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "philox2x32-7",
+      "kind": "prng",
+      "category": "prng",
+      "family": "philox",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 8,
+        "seed": 12
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/philox/philox2x32-7",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "philox2x64-10",
+      "kind": "prng",
+      "category": "prng",
+      "family": "philox",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 16,
+        "seed": 24
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/philox/philox2x64-10",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "philox2x64-7",
+      "kind": "prng",
+      "category": "prng",
+      "family": "philox",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 16,
+        "seed": 24
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/philox/philox2x64-7",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "philox4x32-10",
+      "kind": "prng",
+      "category": "prng",
+      "family": "philox",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 16,
+        "seed": 24
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/philox/philox4x32-10",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "philox4x32-7",
+      "kind": "prng",
+      "category": "prng",
+      "family": "philox",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 16,
+        "seed": 24
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/philox/philox4x32-7",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "philox4x64-10",
+      "kind": "prng",
+      "category": "prng",
+      "family": "philox",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 32,
+        "seed": 48
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/philox/philox4x64-10",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "philox4x64-7",
+      "kind": "prng",
+      "category": "prng",
+      "family": "philox",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 32,
+        "seed": 48
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/philox/philox4x64-7",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
       "id": "photon-beetle",
       "kind": "aead",
       "category": "aead",
@@ -204973,6 +205405,654 @@
         "flags": [
           "web-archive"
         ]
+      }
+    },
+    {
+      "id": "threefry2x32-13",
+      "kind": "prng",
+      "category": "prng",
+      "family": "threefry",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 8,
+        "seed": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/threefry/threefry2x32-13",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "threefry2x32-20",
+      "kind": "prng",
+      "category": "prng",
+      "family": "threefry",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 8,
+        "seed": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/threefry/threefry2x32-20",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "threefry2x32-32",
+      "kind": "prng",
+      "category": "prng",
+      "family": "threefry",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 8,
+        "seed": 16
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/threefry/threefry2x32-32",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "threefry2x64-13",
+      "kind": "prng",
+      "category": "prng",
+      "family": "threefry",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 16,
+        "seed": 32
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/threefry/threefry2x64-13",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "threefry2x64-20",
+      "kind": "prng",
+      "category": "prng",
+      "family": "threefry",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 16,
+        "seed": 32
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/threefry/threefry2x64-20",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "threefry2x64-32",
+      "kind": "prng",
+      "category": "prng",
+      "family": "threefry",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 16,
+        "seed": 32
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/threefry/threefry2x64-32",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "threefry4x32-13",
+      "kind": "prng",
+      "category": "prng",
+      "family": "threefry",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 16,
+        "seed": 32
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/threefry/threefry4x32-13",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "threefry4x32-20",
+      "kind": "prng",
+      "category": "prng",
+      "family": "threefry",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 16,
+        "seed": 32
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/threefry/threefry4x32-20",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "threefry4x32-72",
+      "kind": "prng",
+      "category": "prng",
+      "family": "threefry",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 16,
+        "seed": 32
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/threefry/threefry4x32-72",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "threefry4x64-13",
+      "kind": "prng",
+      "category": "prng",
+      "family": "threefry",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 32,
+        "seed": 64
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/threefry/threefry4x64-13",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "threefry4x64-20",
+      "kind": "prng",
+      "category": "prng",
+      "family": "threefry",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 32,
+        "seed": 64
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/threefry/threefry4x64-20",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
+      }
+    },
+    {
+      "id": "threefry4x64-72",
+      "kind": "prng",
+      "category": "prng",
+      "family": "threefry",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [
+        "Random123 (Salmon et al., SC 2011), NOT cryptographically secure"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": 32,
+        "seed": 64
+      },
+      "upstream": {
+        "repo": "https://github.com/DEShawResearch/random123",
+        "commit": "9545ff6413f258be2f04c1d319d99aaef7521150",
+        "license": "BSD-3-Clause",
+        "files": [
+          "include/Random123/philox.h",
+          "include/Random123/threefry.h",
+          "include/Random123/array.h",
+          "include/Random123/features/clangfeatures.h",
+          "include/Random123/features/compilerfeatures.h",
+          "include/Random123/features/fujitsufeatures.h",
+          "include/Random123/features/gccfeatures.h",
+          "include/Random123/features/iccfeatures.h",
+          "include/Random123/features/metalfeatures.h",
+          "include/Random123/features/msvcfeatures.h",
+          "include/Random123/features/nvccfeatures.h",
+          "include/Random123/features/open64features.h",
+          "include/Random123/features/openclfeatures.h",
+          "include/Random123/features/pgccfeatures.h",
+          "include/Random123/features/sse.h",
+          "include/Random123/features/sunprofeatures.h",
+          "include/Random123/features/xlcfeatures.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "prng/threefry/threefry4x64-72",
+      "source": {
+        "tag": "designer",
+        "label": "designers' reference (Random123, D. E. Shaw Research)"
       }
     },
     {

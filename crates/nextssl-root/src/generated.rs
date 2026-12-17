@@ -75440,6 +75440,166 @@ pub mod phelix {
     }
 }
 
+/// `philox2x32-10` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod philox2x32_10 {
+    /// Registry id.
+    pub const ID: &str = "philox2x32-10";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `philox2x32-7` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod philox2x32_7 {
+    /// Registry id.
+    pub const ID: &str = "philox2x32-7";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `philox2x64-10` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod philox2x64_10 {
+    /// Registry id.
+    pub const ID: &str = "philox2x64-10";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `philox2x64-7` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod philox2x64_7 {
+    /// Registry id.
+    pub const ID: &str = "philox2x64-7";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `philox4x32-10` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod philox4x32_10 {
+    /// Registry id.
+    pub const ID: &str = "philox4x32-10";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `philox4x32-7` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod philox4x32_7 {
+    /// Registry id.
+    pub const ID: &str = "philox4x32-7";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `philox4x64-10` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod philox4x64_10 {
+    /// Registry id.
+    pub const ID: &str = "philox4x64-10";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `philox4x64-7` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod philox4x64_7 {
+    /// Registry id.
+    pub const ID: &str = "philox4x64-7";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
 /// `photon-beetle` (aead, tier research).
 #[cfg(feature = "full")]
 pub mod photon_beetle {
@@ -110500,6 +110660,246 @@ pub mod threefish_512_skein1_2 {
     }
 }
 
+/// `threefry2x32-13` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod threefry2x32_13 {
+    /// Registry id.
+    pub const ID: &str = "threefry2x32-13";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `threefry2x32-20` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod threefry2x32_20 {
+    /// Registry id.
+    pub const ID: &str = "threefry2x32-20";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `threefry2x32-32` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod threefry2x32_32 {
+    /// Registry id.
+    pub const ID: &str = "threefry2x32-32";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `threefry2x64-13` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod threefry2x64_13 {
+    /// Registry id.
+    pub const ID: &str = "threefry2x64-13";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `threefry2x64-20` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod threefry2x64_20 {
+    /// Registry id.
+    pub const ID: &str = "threefry2x64-20";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `threefry2x64-32` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod threefry2x64_32 {
+    /// Registry id.
+    pub const ID: &str = "threefry2x64-32";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `threefry4x32-13` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod threefry4x32_13 {
+    /// Registry id.
+    pub const ID: &str = "threefry4x32-13";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `threefry4x32-20` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod threefry4x32_20 {
+    /// Registry id.
+    pub const ID: &str = "threefry4x32-20";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `threefry4x32-72` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod threefry4x32_72 {
+    /// Registry id.
+    pub const ID: &str = "threefry4x32-72";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `threefry4x64-13` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod threefry4x64_13 {
+    /// Registry id.
+    pub const ID: &str = "threefry4x64-13";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `threefry4x64-20` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod threefry4x64_20 {
+    /// Registry id.
+    pub const ID: &str = "threefry4x64-20";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
+/// `threefry4x64-72` (prng, tier research).
+#[cfg(feature = "full")]
+pub mod threefry4x64_72 {
+    /// Registry id.
+    pub const ID: &str = "threefry4x64-72";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn generate(seed: &[u8], out_len: usize) -> crate::Result<Vec<u8>> {
+        crate::prng(ID, seed, out_len)
+    }
+    pub fn generate_with(
+        params: &::nextssl_core::Params,
+        seed: &[u8],
+        out_len: usize,
+    ) -> crate::Result<Vec<u8>> {
+        crate::prng_with(ID, params, seed, out_len)
+    }
+}
+
 /// `tiaoxin` (aead, tier research).
 #[cfg(feature = "copyleft")]
 pub mod tiaoxin {
@@ -123544,6 +123944,22 @@ mod generated_module_list {
             #[cfg(feature = "full")]
             ("phelix", crate::phelix::INFO.id),
             #[cfg(feature = "full")]
+            ("philox2x32-10", crate::philox2x32_10::INFO.id),
+            #[cfg(feature = "full")]
+            ("philox2x32-7", crate::philox2x32_7::INFO.id),
+            #[cfg(feature = "full")]
+            ("philox2x64-10", crate::philox2x64_10::INFO.id),
+            #[cfg(feature = "full")]
+            ("philox2x64-7", crate::philox2x64_7::INFO.id),
+            #[cfg(feature = "full")]
+            ("philox4x32-10", crate::philox4x32_10::INFO.id),
+            #[cfg(feature = "full")]
+            ("philox4x32-7", crate::philox4x32_7::INFO.id),
+            #[cfg(feature = "full")]
+            ("philox4x64-10", crate::philox4x64_10::INFO.id),
+            #[cfg(feature = "full")]
+            ("philox4x64-7", crate::philox4x64_7::INFO.id),
+            #[cfg(feature = "full")]
             ("photon-beetle", crate::photon_beetle::INFO.id),
             #[cfg(feature = "full")]
             ("photon-beetle-hash", crate::photon_beetle_hash::INFO.id),
@@ -126186,6 +126602,30 @@ mod generated_module_list {
                 "threefish-512-skein1-2",
                 crate::threefish_512_skein1_2::INFO.id,
             ),
+            #[cfg(feature = "full")]
+            ("threefry2x32-13", crate::threefry2x32_13::INFO.id),
+            #[cfg(feature = "full")]
+            ("threefry2x32-20", crate::threefry2x32_20::INFO.id),
+            #[cfg(feature = "full")]
+            ("threefry2x32-32", crate::threefry2x32_32::INFO.id),
+            #[cfg(feature = "full")]
+            ("threefry2x64-13", crate::threefry2x64_13::INFO.id),
+            #[cfg(feature = "full")]
+            ("threefry2x64-20", crate::threefry2x64_20::INFO.id),
+            #[cfg(feature = "full")]
+            ("threefry2x64-32", crate::threefry2x64_32::INFO.id),
+            #[cfg(feature = "full")]
+            ("threefry4x32-13", crate::threefry4x32_13::INFO.id),
+            #[cfg(feature = "full")]
+            ("threefry4x32-20", crate::threefry4x32_20::INFO.id),
+            #[cfg(feature = "full")]
+            ("threefry4x32-72", crate::threefry4x32_72::INFO.id),
+            #[cfg(feature = "full")]
+            ("threefry4x64-13", crate::threefry4x64_13::INFO.id),
+            #[cfg(feature = "full")]
+            ("threefry4x64-20", crate::threefry4x64_20::INFO.id),
+            #[cfg(feature = "full")]
+            ("threefry4x64-72", crate::threefry4x64_72::INFO.id),
             #[cfg(feature = "copyleft")]
             ("tiaoxin", crate::tiaoxin::INFO.id),
             #[cfg(feature = "full")]

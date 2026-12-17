@@ -622,8 +622,6 @@
 000fc2 dabd6ce01860f971 fips186-2-prng
 000fc3 bbc093b9819f87c7 fortuna
 000fc4 92d4bb92ff2b0bb3 keccak-prg
-000fc5 0a2c286d3ac2a87b philox4x32-10
-000fc6 499319be4b44ee7e threefry4x32-20
 000fc7 156a517208fbc641 yarrow-160
 000fc8 488b19570877427f atlassian-pbkdf2-sha1
 000fc9 dc722566575886b1 bcrypt-sha256
