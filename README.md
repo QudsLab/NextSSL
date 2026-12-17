@@ -178,7 +178,7 @@ Guides, with complete examples:
 - **Safe by default.** All untrusted input (lengths, parameters, encodings) is validated in Rust; every error is
   explicit. Only `safe`/`standard` tiers are on the default API; legacy, broken and research algorithms need the
   `nextssl_root` API.
-- **Tested.** Published test vectors are replayed where they exist (2113 algorithms; 261 of them against
+- **Tested.** Published test vectors are replayed where they exist (2113 algorithms; 301 of them against
   vectors made independently of the code: NIST ACVP/CAVP, the standard, an RFC, Wycheproof). Every algorithm gets
   round-trip, tamper and size checks and sanitizer builds, in CI on Linux, Windows, macOS and WASM. CommonSSL and
   TinySSL are also checked for secret-dependent branches ([docs/CONSTANT_TIME.md](docs/CONSTANT_TIME.md)).
@@ -205,7 +205,7 @@ Guides, with complete examples:
 
 Tiers: `safe` 59 · `standard` 410 · `legacy` 144 · `broken` 262 · `research` 2297 · `candidate` 300. Only `safe` and `standard` are on the default API; `candidate` means that the source was found and the checks above pass where shown, but nobody independent has reviewed it. 189 algorithms are GPL/LGPL and only in the `copyleft` archives.
 
-Of the 2113 KAT-verified algorithms, 261 are checked against vectors made independently of the code (NIST ACVP/CAVP, the standard, an RFC, Wycheproof); the others replay the authors' or SUPERCOP's published vectors.
+Of the 2113 KAT-verified algorithms, 301 are checked against vectors made independently of the code (NIST ACVP/CAVP, the standard, an RFC, Wycheproof); the others replay the authors' or SUPERCOP's published vectors.
 
 Every family with its variants, evidence and links: **[docs/ALGORITHMS.md](docs/ALGORITHMS.md)**.
 

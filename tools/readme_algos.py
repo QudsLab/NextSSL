@@ -83,11 +83,16 @@ def kat_source(d):
         return "SUPERCOP published checksum"
     if n_vec == 0 and re.search(r'"vectors"\s*:\s*\[\s*\]', t):
         return "no KAT yet"
-    for pat, lab in ((r"ACVP|CAVP|CAVS", "NIST ACVP/CAVP vectors"), (r"\.rsp|PQCkemKAT|PQCsignKAT|NIST|FIPS|SP 800", "NIST KAT"),
-                     (r"Wycheproof", "Wycheproof"), (r"\bRFC ?\d+", "RFC test vectors"), (r"ISO/IEC|GOST|STB|GB/T|KS X|DSTU", "standard's test vectors"),
-                     (r"eSTREAM|ECRYPT|CAESAR|SUPERCOP|ShortMsgKAT|LongMsgKAT", "competition KAT (authors' package)")):
-        if re.search(pat, t):
-            return lab
+    pats = ((r"independent implementation: OpenSSL", "differential vs OpenSSL"),
+            (r"ACVP|CAVP|CAVS", "NIST ACVP/CAVP vectors"), (r"\.rsp|PQCkemKAT|PQCsignKAT|NIST|FIPS|SP 800", "NIST KAT"),
+            (r"Wycheproof", "Wycheproof"), (r"\bRFC ?\d+", "RFC test vectors"), (r"ISO/IEC|GOST|STB|GB/T|KS X|DSTU", "standard's test vectors"),
+            (r"eSTREAM|ECRYPT|CAESAR|SUPERCOP|ShortMsgKAT|LongMsgKAT", "competition KAT (authors' package)"))
+    # The kat files say where the vectors come from; algo.toml is only a fallback (its `standards` list names the
+    # spec, e.g. "NIST SP 800-56A", which says nothing about the vectors: Wycheproof ECDH files were labelled "NIST KAT").
+    for scope in (" ".join(texts[1:]), t):
+        for pat, lab in pats:
+            if re.search(pat, scope):
+                return lab
     return "authors' test vectors" if n_vec else "no KAT yet"
 
 

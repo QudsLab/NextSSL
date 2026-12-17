@@ -315,19 +315,19 @@
   },
   "aes-128-cbc-cs3": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
   "aes-128-ccm": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "aes-128-ccm-8": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -417,7 +417,7 @@
   },
   "aes-192-ccm": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -495,13 +495,13 @@
   },
   "aes-256-ccm": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "aes-256-ccm-ossl": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -633,7 +633,7 @@
   },
   "aes-cmac": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -1185,7 +1185,7 @@
   },
   "aria-128-gcm": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
@@ -2181,7 +2181,7 @@
   },
   "camellia-128-ctr": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
@@ -2199,7 +2199,7 @@
   },
   "camellia-192-ctr": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
@@ -2211,7 +2211,7 @@
   },
   "camellia-256-ctr": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
@@ -4413,37 +4413,37 @@
   },
   "ecdh-brainpoolp192r1": {
    "evidence": "pending",
-   "vectors": "NIST KAT",
+   "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp192t1": {
    "evidence": "pending",
-   "vectors": "NIST KAT",
+   "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp224r1": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp224t1": {
    "evidence": "pending",
-   "vectors": "NIST KAT",
+   "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp256r1": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp256t1": {
    "evidence": "pending",
-   "vectors": "NIST KAT",
+   "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
   },
@@ -4455,31 +4455,31 @@
   },
   "ecdh-brainpoolp320t1": {
    "evidence": "pending",
-   "vectors": "NIST KAT",
+   "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp384r1": {
    "evidence": "pending",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp384t1": {
    "evidence": "pending",
-   "vectors": "NIST KAT",
+   "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp512r1": {
    "evidence": "pending",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp512t1": {
    "evidence": "pending",
-   "vectors": "NIST KAT",
+   "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
   },
@@ -4521,31 +4521,31 @@
   },
   "ecdh-p256": {
    "evidence": "kat",
-   "vectors": "NIST ACVP/CAVP vectors",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-p256-graviola": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-p384": {
    "evidence": "kat",
-   "vectors": "NIST ACVP/CAVP vectors",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-p384-graviola": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-p521": {
    "evidence": "kat",
-   "vectors": "NIST ACVP/CAVP vectors",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -4899,13 +4899,13 @@
   },
   "ed25519": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
   "ed25519-graviola": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
@@ -7109,13 +7109,13 @@
   },
   "hkdf": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
   "hkdf-expand": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
@@ -7127,19 +7127,19 @@
   },
   "hkdf-extract": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
   "hkdf-sha256": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
   "hmac": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -7175,25 +7175,25 @@
   },
   "hmac-md5": {
    "evidence": "kat",
-   "vectors": "Wycheproof",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "hmac-sha1": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "legacy"
   },
   "hmac-sha256": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
   "hmac-sha256-ossl": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "safe"
   },
@@ -7235,13 +7235,13 @@
   },
   "hmac-sha512": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "safe"
   },
   "hmac-sha512-ossl": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "safe"
   },
@@ -10084,7 +10084,7 @@
   },
   "lms-sha256-h5-w8": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
@@ -13084,25 +13084,25 @@
   },
   "pbkdf2": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "pbkdf2-hmac-sha1": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "legacy"
   },
   "pbkdf2-hmac-sha256": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "pbkdf2-hmac-sha512": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -13648,7 +13648,7 @@
   },
   "poly1305": {
    "evidence": "kat",
-   "vectors": "Wycheproof",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
@@ -15532,37 +15532,37 @@
   },
   "rsa-pss-2048-sha256": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "legacy"
   },
   "rsa-pss-3072-sha256": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "legacy"
   },
   "rsa-pss-4096-sha256": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "legacy"
   },
   "rsassa-pkcs1v15-2048-sha256": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "legacy"
   },
   "rsassa-pkcs1v15-3072-sha256": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "legacy"
   },
   "rsassa-pkcs1v15-4096-sha256": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "legacy"
   },
@@ -17356,7 +17356,7 @@
   },
   "sm2-sign": {
    "evidence": "kat",
-   "vectors": "RFC test vectors",
+   "vectors": "standard's test vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -17374,13 +17374,13 @@
   },
   "sm4-ccm": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
   "sm4-gcm": {
    "evidence": "kat",
-   "vectors": "NIST KAT",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
@@ -20116,7 +20116,7 @@
   },
   "xchacha20-poly1305": {
    "evidence": "kat",
-   "vectors": "Wycheproof",
+   "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "safe"
   },
