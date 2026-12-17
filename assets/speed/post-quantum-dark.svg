@@ -5,70 +5,74 @@
 <text x="20" y="50" font-size="12" fill="#9c9c9c">Speed as a multiple of OpenSSL 3.5.6. Longer is faster.</text>
 <line x1="236.0" y1="82" x2="236.0" y2="518" stroke="#303030"/>
 <text x="236.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">0×</text>
-<line x1="348.0" y1="82" x2="348.0" y2="518" stroke="#303030"/>
-<text x="348.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">1×</text>
-<line x1="460.0" y1="82" x2="460.0" y2="518" stroke="#303030"/>
-<text x="460.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">2×</text>
-<line x1="572.0" y1="82" x2="572.0" y2="518" stroke="#303030"/>
-<text x="572.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">3×</text>
-<line x1="684.0" y1="82" x2="684.0" y2="518" stroke="#303030"/>
-<text x="684.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">4×</text>
+<line x1="316.0" y1="82" x2="316.0" y2="518" stroke="#303030"/>
+<text x="316.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">1×</text>
+<line x1="396.0" y1="82" x2="396.0" y2="518" stroke="#303030"/>
+<text x="396.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">2×</text>
+<line x1="476.0" y1="82" x2="476.0" y2="518" stroke="#303030"/>
+<text x="476.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">3×</text>
+<line x1="556.0" y1="82" x2="556.0" y2="518" stroke="#303030"/>
+<text x="556.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">4×</text>
+<line x1="636.0" y1="82" x2="636.0" y2="518" stroke="#303030"/>
+<text x="636.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">5×</text>
+<line x1="716.0" y1="82" x2="716.0" y2="518" stroke="#303030"/>
+<text x="716.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">6×</text>
 <line x1="796.0" y1="82" x2="796.0" y2="518" stroke="#303030"/>
-<text x="796.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">5×</text>
+<text x="796.0" y="536" font-size="12" text-anchor="middle" fill="#9c9c9c">7×</text>
 <text x="226" y="102.5" font-size="13" text-anchor="end" fill="#efefef">ML-KEM-768 keygen</text>
-<path d="M236 91.0h333.1a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-333.1z" fill="#338ced"/>
-<text x="580.1" y="102.5" font-size="12" font-weight="600" fill="#efefef">3.01×</text>
+<path d="M236 91.0h240.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-240.0z" fill="#338ced"/>
+<text x="487.0" y="102.5" font-size="12" font-weight="600" fill="#efefef">3.05×</text>
 <text x="226" y="126.5" font-size="13" text-anchor="end" fill="#efefef">ML-KEM-768 encaps</text>
-<path d="M236 115.0h197.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-197.6z" fill="#338ced"/>
-<text x="444.6" y="126.5" font-size="12" font-weight="600" fill="#efefef">1.80×</text>
+<path d="M236 115.0h136.8a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-136.8z" fill="#338ced"/>
+<text x="383.8" y="126.5" font-size="12" font-weight="600" fill="#efefef">1.76×</text>
 <text x="226" y="150.5" font-size="13" text-anchor="end" fill="#efefef">ML-KEM-768 decaps</text>
-<path d="M236 139.0h237.9a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-237.9z" fill="#338ced"/>
-<text x="484.9" y="150.5" font-size="12" font-weight="600" fill="#efefef">2.16×</text>
+<path d="M236 139.0h169.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-169.6z" fill="#338ced"/>
+<text x="416.6" y="150.5" font-size="12" font-weight="600" fill="#efefef">2.17×</text>
 <text x="226" y="174.5" font-size="13" text-anchor="end" fill="#efefef">ML-KEM-1024 keygen</text>
-<path d="M236 163.0h370.1a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-370.1z" fill="#338ced"/>
-<text x="617.1" y="174.5" font-size="12" font-weight="600" fill="#efefef">3.34×</text>
+<path d="M236 163.0h270.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-270.4z" fill="#338ced"/>
+<text x="517.4" y="174.5" font-size="12" font-weight="600" fill="#efefef">3.43×</text>
 <text x="226" y="198.5" font-size="13" text-anchor="end" fill="#efefef">ML-KEM-1024 encaps</text>
-<path d="M236 187.0h185.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-185.3z" fill="#338ced"/>
-<text x="432.3" y="198.5" font-size="12" font-weight="600" fill="#efefef">1.69×</text>
+<path d="M236 187.0h132.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-132.0z" fill="#338ced"/>
+<text x="379.0" y="198.5" font-size="12" font-weight="600" fill="#efefef">1.70×</text>
 <text x="226" y="222.5" font-size="13" text-anchor="end" fill="#efefef">ML-KEM-1024 decaps</text>
-<path d="M236 211.0h222.2a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-222.2z" fill="#338ced"/>
-<text x="469.2" y="222.5" font-size="12" font-weight="600" fill="#efefef">2.02×</text>
+<path d="M236 211.0h159.2a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-159.2z" fill="#338ced"/>
+<text x="406.2" y="222.5" font-size="12" font-weight="600" fill="#efefef">2.04×</text>
 <text x="226" y="246.5" font-size="13" text-anchor="end" fill="#efefef">ML-DSA-65 keygen</text>
-<path d="M236 235.0h310.7a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-310.7z" fill="#338ced"/>
-<text x="557.7" y="246.5" font-size="12" font-weight="600" fill="#efefef">2.81×</text>
+<path d="M236 235.0h202.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-202.4z" fill="#338ced"/>
+<text x="449.4" y="246.5" font-size="12" font-weight="600" fill="#efefef">2.58×</text>
 <text x="226" y="270.5" font-size="13" text-anchor="end" fill="#efefef">ML-DSA-65 sign</text>
-<path d="M236 259.0h538.1a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-538.1z" fill="#338ced"/>
-<text x="785.1" y="270.5" font-size="12" font-weight="600" fill="#efefef">4.84×</text>
+<path d="M236 259.0h552.8a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-552.8z" fill="#338ced"/>
+<text x="799.8" y="270.5" font-size="12" font-weight="600" fill="#efefef">6.96×</text>
 <text x="226" y="294.5" font-size="13" text-anchor="end" fill="#efefef">ML-DSA-65 verify</text>
-<path d="M236 283.0h296.2a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-296.2z" fill="#338ced"/>
-<text x="543.2" y="294.5" font-size="12" font-weight="600" fill="#efefef">2.68×</text>
+<path d="M236 283.0h211.2a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-211.2z" fill="#338ced"/>
+<text x="458.2" y="294.5" font-size="12" font-weight="600" fill="#efefef">2.69×</text>
 <text x="226" y="318.5" font-size="13" text-anchor="end" fill="#efefef">ML-DSA-87 keygen</text>
-<path d="M236 307.0h280.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-280.5z" fill="#338ced"/>
-<text x="527.5" y="318.5" font-size="12" font-weight="600" fill="#efefef">2.54×</text>
+<path d="M236 307.0h192.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-192.0z" fill="#338ced"/>
+<text x="439.0" y="318.5" font-size="12" font-weight="600" fill="#efefef">2.45×</text>
 <text x="226" y="342.5" font-size="13" text-anchor="end" fill="#efefef">ML-DSA-87 sign</text>
-<path d="M236 331.0h365.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-365.6z" fill="#338ced"/>
-<text x="612.6" y="342.5" font-size="12" font-weight="600" fill="#efefef">3.30×</text>
+<path d="M236 331.0h373.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-373.6z" fill="#338ced"/>
+<text x="620.6" y="342.5" font-size="12" font-weight="600" fill="#efefef">4.72×</text>
 <text x="226" y="366.5" font-size="13" text-anchor="end" fill="#efefef">ML-DSA-87 verify</text>
-<path d="M236 355.0h288.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-288.3z" fill="#338ced"/>
-<text x="535.3" y="366.5" font-size="12" font-weight="600" fill="#efefef">2.61×</text>
+<path d="M236 355.0h204.8a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-204.8z" fill="#338ced"/>
+<text x="451.8" y="366.5" font-size="12" font-weight="600" fill="#efefef">2.61×</text>
 <text x="226" y="390.5" font-size="13" text-anchor="end" fill="#efefef">SLH-DSA-SHA2-256f keygen</text>
-<path d="M236 379.0h281.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-281.6z" fill="#338ced"/>
-<text x="528.6" y="390.5" font-size="12" font-weight="600" fill="#efefef">2.55×</text>
+<path d="M236 379.0h197.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-197.6z" fill="#338ced"/>
+<text x="444.6" y="390.5" font-size="12" font-weight="600" fill="#efefef">2.52×</text>
 <text x="226" y="414.5" font-size="13" text-anchor="end" fill="#efefef">SLH-DSA-SHA2-256f sign</text>
-<path d="M236 403.0h292.8a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-292.8z" fill="#338ced"/>
-<text x="539.8" y="414.5" font-size="12" font-weight="600" fill="#efefef">2.65×</text>
+<path d="M236 403.0h207.2a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-207.2z" fill="#338ced"/>
+<text x="454.2" y="414.5" font-size="12" font-weight="600" fill="#efefef">2.64×</text>
 <text x="226" y="438.5" font-size="13" text-anchor="end" fill="#efefef">SLH-DSA-SHA2-256f verify</text>
-<path d="M236 427.0h201.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-201.0z" fill="#338ced"/>
-<text x="448.0" y="438.5" font-size="12" font-weight="600" fill="#efefef">1.83×</text>
+<path d="M236 427.0h141.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-141.6z" fill="#338ced"/>
+<text x="388.6" y="438.5" font-size="12" font-weight="600" fill="#efefef">1.82×</text>
 <text x="226" y="462.5" font-size="13" text-anchor="end" fill="#efefef">SLH-DSA-SHAKE-256f keygen</text>
-<path d="M236 451.0h318.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-318.6z" fill="#338ced"/>
-<text x="565.6" y="462.5" font-size="12" font-weight="600" fill="#efefef">2.88×</text>
+<path d="M236 451.0h209.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-209.6z" fill="#338ced"/>
+<text x="456.6" y="462.5" font-size="12" font-weight="600" fill="#efefef">2.67×</text>
 <text x="226" y="486.5" font-size="13" text-anchor="end" fill="#efefef">SLH-DSA-SHAKE-256f sign</text>
-<path d="M236 475.0h307.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-307.4z" fill="#338ced"/>
-<text x="554.4" y="486.5" font-size="12" font-weight="600" fill="#efefef">2.78×</text>
+<path d="M236 475.0h213.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-213.6z" fill="#338ced"/>
+<text x="460.6" y="486.5" font-size="12" font-weight="600" fill="#efefef">2.72×</text>
 <text x="226" y="510.5" font-size="13" text-anchor="end" fill="#efefef">SLH-DSA-SHAKE-256f verify</text>
-<path d="M236 499.0h252.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-252.5z" fill="#338ced"/>
-<text x="499.5" y="510.5" font-size="12" font-weight="600" fill="#efefef">2.29×</text>
-<line x1="348.0" y1="82" x2="348.0" y2="518" stroke="#9c9c9c" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="348.0" y="77" font-size="12" text-anchor="middle" fill="#9c9c9c">OpenSSL = 1×</text>
+<path d="M236 499.0h169.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-169.6z" fill="#338ced"/>
+<text x="416.6" y="510.5" font-size="12" font-weight="600" fill="#efefef">2.17×</text>
+<line x1="316.0" y1="82" x2="316.0" y2="518" stroke="#9c9c9c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="316.0" y="77" font-size="12" text-anchor="middle" fill="#9c9c9c">OpenSSL = 1×</text>
 </svg>
