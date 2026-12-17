@@ -1,0 +1,19 @@
+id        = "vmac-128-aes"
+kind      = "mac"
+category  = "mac"
+family    = "vmac"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = ["draft-krovetz-vmac-01 (VMAC)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/weidai11/cryptopp", commit = "5873a73a231c95771f5bbf3466a484952fb22780", license = "BSL-1.0", files = ["aes.h", "algebra.cpp", "algebra.h", "algparam.cpp", "algparam.h", "allocate.cpp", "allocate.h", "argnames.h", "asn.cpp", "asn.h", "authenc.cpp", "authenc.h", "basecode.cpp", "basecode.h", "cbcmac.h", "ccm.h", "channels.h", "cmac.h", "config.h", "config_align.h", "config_asm.h", "config_cpu.h", "config_cxx.h", "config_dll.h", "config_int.h", "config_misc.h", "config_ns.h", "config_os.h", "config_ver.h", "cpu.cpp", "cpu.h", "cryptlib.cpp", "cryptlib.h", "des.h", "dh.h", "dll.cpp", "dll.h", "dsa.h", "ec2n.cpp", "ec2n.h", "eccrypto.cpp", "eccrypto.h", "ecp.cpp", "ecp.h", "ecpoint.h", "emsa2.h", "eprecomp.cpp", "eprecomp.h", "fhmqv.h", "files.h", "filters.cpp", "filters.h", "fips140.cpp", "fips140.h", "fltrimpl.h", "gcm.cpp", "gcm.h", "gf2n.cpp", "gf2n.h", "gfpcrypt.cpp", "gfpcrypt.h", "hashfwd.h", "hex.cpp", "hex.h", "hkdf.h", "hmac.cpp", "hmac.h", "hmqv.h", "hrtimer.cpp", "hrtimer.h", "integer.cpp", "integer.h", "iterhash.cpp", "iterhash.h", "mdc.h", "misc.cpp", "misc.h", "modarith.h", "modes.cpp", "modes.h", "modexppc.h", "mqueue.cpp", "mqueue.h", "mqv.h", "nbtheory.cpp", "nbtheory.h", "oaep.cpp", "oaep.h", "oids.h", "osrng.cpp", "osrng.h", "ossig.h", "pch.h", "pkcspad.h", "primetab.cpp", "pssr.h", "pubkey.cpp", "pubkey.h", "queue.cpp", "queue.h", "randpool.cpp", "randpool.h", "rdtables.cpp", "rijndael.cpp", "rijndael.h", "rng.cpp", "rng.h", "rsa.h", "rw.h", "secblock.h", "secblockfwd.h", "seckey.h", "sha.cpp", "sha.h", "simple.h", "skipjack.h", "smartptr.h", "stdcpp.h", "strciphr.cpp", "strciphr.h", "trap.h", "vmac.cpp", "vmac.h", "words.h", "LICENSE"] }
+# VMAC(AES)-128: Crypto++ VMAC<AES, 128> verbatim, portable build. Key 16, data = 8-byte nonce || message, tag 16.
+[kat]
+files = ["kat/kat.json"]  # kat/vmac-extra.json (long messages, NotVerify tags) is replayed by glue.rs
+
+[sizes]
+key = 16
+tag = 16
+block = 8

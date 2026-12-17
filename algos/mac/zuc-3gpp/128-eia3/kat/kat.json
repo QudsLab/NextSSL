@@ -1,0 +1,26 @@
+{
+ "algorithm": "128-eia3",
+ "source": "intel-ipsec-mb test/kat-app/vectors/zuc_eia3_128_test.json (https://github.com/intel/intel-ipsec-mb@5fd2d10fa27f), group source: 3GPP TS 35.222",
+ "independence": "independent of the upstream crate (Intel's implementation test data, from 3GPP TS 35.222)",
+ "layout": "msg = COUNT (4 bytes big-endian) || BEARER (1) || DIRECTION (1) || message; Intel's iv stores COUNT little-endian and is converted",
+ "vectors": [
+  {
+   "id": "intel-ipsec-mb-tc1",
+   "key_hex": "c9e6cec4607c72db000aefa88385ab0a",
+   "msg_hex": "a94059da0a00983b41d47d780c9e1ad11d7eb70391b1de0b35da2dc62f83e7b78d6306ca0ea07e941b7be91348f9fcb170e2217fecd97f9f68adb16e5d7d21e569d280ed775c",
+   "tag_hex": "bbaf2fc3"
+  },
+  {
+   "id": "intel-ipsec-mb-tc2",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "msg_hex": "012345670a005bad724710ba1c56",
+   "tag_hex": "1b3d0f74"
+  },
+  {
+   "id": "intel-ipsec-mb-tc3",
+   "key_hex": "c9e6cec4607c72db000aefa88385ab0a",
+   "msg_hex": "a94059da0a01983b41d47d780c9e1ad11d7eb70391b1de0b35da2dc62f83e7b78d6306ca0ea07e941b7be91348f9fcb170e2217fecd97f9f68adb16e5d7d21e569d2",
+   "tag_hex": "395c1192"
+  }
+ ]
+}

@@ -3404,6 +3404,7 @@
 000dc1 ef17df0e0bba25bb roadrunner-64-80
 000dc2 287782ef42356ef3 robin
 000dc3 348bd7a3bacd7dce robin-star
+000df7 f1c1154b24b42f7a curve-brainpoolp160r1 retired
 000df9 09dfb216800eba0f curve-brainpoolp192r1 retired
 000dfa b594d658e4e395ae curve-brainpoolp192t1 retired
 000dfb bbf6bba164cbd3f9 curve-brainpoolp224t1 retired
@@ -3411,11 +3412,22 @@
 000dfd 9de4e114d48723ab curve-brainpoolp320t1 retired
 000dfe 630c4c8ca785e7f8 curve-brainpoolp384t1 retired
 000dff 621d67d4a66c3a08 curve-brainpoolp512t1 retired
+000e26 1a7b2e8a05e1e034 curve-secp112r1 retired
+000e27 c15a115ace0c7a89 curve-secp112r2 retired
+000e28 aba4e7d0dffdb1aa curve-secp128r1 retired
+000e29 279ae9d30f59841d curve-secp128r2 retired
+000e2a cce9a85de11ba81e curve-sect113r1 retired
+000e2b 9d8539ec7707b009 curve-sect113r2 retired
+000e2c 80c4680639a8eb1b curve-sect131r1 retired
+000e2d 3aad7fc3d97a7946 curve-sect131r2 retired
 000e60 66f17aa765d447b0 aich
 000e67 be1bf0fb22dd143e ed2k
 000e83 da1fab230f239aea tth
+000efd 239564144d45de68 128-eia3
+000f06 f995b5211b7cc3d8 iso9797-retail-mac retired
 000f10 45a0b4afdc72adaf poly1305-aes
 000f16 0fbbace7560a02b8 umac retired
+000f17 eb4abc312a4049dc vmac retired
 000fc5 0a2c286d3ac2a87b philox4x32-10
 000fc6 499319be4b44ee7e threefry4x32-20
 0010fb 4fbc5f6528100b89 ml-kem-1024-libcrux
@@ -3508,3 +3520,17 @@
 001152 14db37b23119cd89 umac-32
 001153 30544e7f027111bb umac-64
 001154 b6b33e85b8f05b3c umac-96
+001155 531d2d6ed067536f ecdh-brainpoolp160r1
+001156 14bce47146b6e572 ecdh-secp112r1
+001157 14ddd24e5803dde1 ecdh-secp112r2
+001158 9900f0568a274b0c ecdh-secp128r1
+001159 1e5081d98f994a5f ecdh-secp128r2
+00115a 4e44c4fefa65c091 ecdh-secp160k1
+00115b 47127c1fdce3c205 ecdh-secp160r1
+00115c 3362ae2f8d95b1b1 ecdh-secp160r2
+00115d 5904b0d7715be8b8 ecdh-sect113r1
+00115e 5e8cfc515f166efa ecdh-sect113r2
+00115f 1651b464cd11ef48 ecdh-sect131r1
+001160 aac9d399c3e7f76b ecdh-sect131r2
+001161 a3daebc0d25813b5 vmac-128-aes
+001162 2515cb58e038f6e2 vmac-64-aes

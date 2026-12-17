@@ -26,6 +26,41 @@ pub mod a_128_eea3 {
     }
 }
 
+/// `128-eia3` (mac, tier research).
+#[cfg(feature = "full")]
+pub mod a_128_eia3 {
+    /// Registry id.
+    pub const ID: &str = "128-eia3";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn tag(key: &::nextssl_core::SymmetricKey, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::mac(ID, key, data)
+    }
+    pub fn tag_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::mac_with(ID, params, key, data)
+    }
+    pub fn verify(
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify(ID, key, data, tag)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify_with(ID, params, key, data, tag)
+    }
+}
+
 /// `3des` (blockcipher, tier legacy).
 #[cfg(feature = "full")]
 pub mod a_3des {
@@ -24666,6 +24701,37 @@ pub mod ecdh_bign_curve512v1 {
     }
 }
 
+/// `ecdh-brainpoolp160r1` (kex, tier legacy).
+#[cfg(feature = "full")]
+pub mod ecdh_brainpoolp160r1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-brainpoolp160r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
 /// `ecdh-brainpoolp192r1` (kex, tier standard).
 #[cfg(feature = "full")]
 pub mod ecdh_brainpoolp192r1 {
@@ -25379,6 +25445,223 @@ pub mod ecdh_p521 {
     }
 }
 
+/// `ecdh-secp112r1` (kex, tier broken).
+#[cfg(feature = "full")]
+pub mod ecdh_secp112r1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-secp112r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-secp112r2` (kex, tier broken).
+#[cfg(feature = "full")]
+pub mod ecdh_secp112r2 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-secp112r2";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-secp128r1` (kex, tier broken).
+#[cfg(feature = "full")]
+pub mod ecdh_secp128r1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-secp128r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-secp128r2` (kex, tier broken).
+#[cfg(feature = "full")]
+pub mod ecdh_secp128r2 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-secp128r2";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-secp160k1` (kex, tier legacy).
+#[cfg(feature = "full")]
+pub mod ecdh_secp160k1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-secp160k1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-secp160r1` (kex, tier legacy).
+#[cfg(feature = "full")]
+pub mod ecdh_secp160r1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-secp160r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-secp160r2` (kex, tier legacy).
+#[cfg(feature = "full")]
+pub mod ecdh_secp160r2 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-secp160r2";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
 /// `ecdh-secp192k1` (kex, tier candidate).
 #[cfg(feature = "full")]
 pub mod ecdh_secp192k1 {
@@ -25446,6 +25729,130 @@ pub mod ecdh_secp192r1 {
 pub mod ecdh_secp224k1 {
     /// Registry id.
     pub const ID: &str = "ecdh-secp224k1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-sect113r1` (kex, tier broken).
+#[cfg(feature = "full")]
+pub mod ecdh_sect113r1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-sect113r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-sect113r2` (kex, tier broken).
+#[cfg(feature = "full")]
+pub mod ecdh_sect113r2 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-sect113r2";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-sect131r1` (kex, tier broken).
+#[cfg(feature = "full")]
+pub mod ecdh_sect131r1 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-sect131r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `ecdh-sect131r2` (kex, tier broken).
+#[cfg(feature = "full")]
+pub mod ecdh_sect131r2 {
+    /// Registry id.
+    pub const ID: &str = "ecdh-sect131r2";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -114908,6 +115315,76 @@ pub mod vest_8 {
     }
 }
 
+/// `vmac-128-aes` (mac, tier research).
+#[cfg(feature = "full")]
+pub mod vmac_128_aes {
+    /// Registry id.
+    pub const ID: &str = "vmac-128-aes";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn tag(key: &::nextssl_core::SymmetricKey, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::mac(ID, key, data)
+    }
+    pub fn tag_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::mac_with(ID, params, key, data)
+    }
+    pub fn verify(
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify(ID, key, data, tag)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify_with(ID, params, key, data, tag)
+    }
+}
+
+/// `vmac-64-aes` (mac, tier research).
+#[cfg(feature = "full")]
+pub mod vmac_64_aes {
+    /// Registry id.
+    pub const ID: &str = "vmac-64-aes";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn tag(key: &::nextssl_core::SymmetricKey, data: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::mac(ID, key, data)
+    }
+    pub fn tag_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::mac_with(ID, params, key, data)
+    }
+    pub fn verify(
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify(ID, key, data, tag)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        key: &::nextssl_core::SymmetricKey,
+        data: &[u8],
+        tag: &[u8],
+    ) -> crate::Result<bool> {
+        crate::mac_verify_with(ID, params, key, data, tag)
+    }
+}
+
 /// `vmpc` (streamcipher, tier broken).
 #[cfg(feature = "full")]
 pub mod vmpc {
@@ -118734,6 +119211,8 @@ mod generated_module_list {
             #[cfg(feature = "full")]
             ("128-eea3", crate::a_128_eea3::INFO.id),
             #[cfg(feature = "full")]
+            ("128-eia3", crate::a_128_eia3::INFO.id),
+            #[cfg(feature = "full")]
             ("3des", crate::a_3des::INFO.id),
             #[cfg(feature = "full")]
             ("3icp", crate::a_3icp::INFO.id),
@@ -120358,6 +120837,8 @@ mod generated_module_list {
             #[cfg(feature = "full")]
             ("ecdh-bign-curve512v1", crate::ecdh_bign_curve512v1::INFO.id),
             #[cfg(feature = "full")]
+            ("ecdh-brainpoolp160r1", crate::ecdh_brainpoolp160r1::INFO.id),
+            #[cfg(feature = "full")]
             ("ecdh-brainpoolp192r1", crate::ecdh_brainpoolp192r1::INFO.id),
             #[cfg(feature = "full")]
             ("ecdh-brainpoolp192t1", crate::ecdh_brainpoolp192t1::INFO.id),
@@ -120404,11 +120885,33 @@ mod generated_module_list {
             #[cfg(any(feature = "full", feature = "commonssl", feature = "tinyssl"))]
             ("ecdh-p521", crate::ecdh_p521::INFO.id),
             #[cfg(feature = "full")]
+            ("ecdh-secp112r1", crate::ecdh_secp112r1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-secp112r2", crate::ecdh_secp112r2::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-secp128r1", crate::ecdh_secp128r1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-secp128r2", crate::ecdh_secp128r2::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-secp160k1", crate::ecdh_secp160k1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-secp160r1", crate::ecdh_secp160r1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-secp160r2", crate::ecdh_secp160r2::INFO.id),
+            #[cfg(feature = "full")]
             ("ecdh-secp192k1", crate::ecdh_secp192k1::INFO.id),
             #[cfg(feature = "full")]
             ("ecdh-secp192r1", crate::ecdh_secp192r1::INFO.id),
             #[cfg(feature = "full")]
             ("ecdh-secp224k1", crate::ecdh_secp224k1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-sect113r1", crate::ecdh_sect113r1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-sect113r2", crate::ecdh_sect113r2::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-sect131r1", crate::ecdh_sect131r1::INFO.id),
+            #[cfg(feature = "full")]
+            ("ecdh-sect131r2", crate::ecdh_sect131r2::INFO.id),
             #[cfg(feature = "full")]
             ("ecdh-sect163k1", crate::ecdh_sect163k1::INFO.id),
             #[cfg(feature = "full")]
@@ -127062,6 +127565,10 @@ mod generated_module_list {
             ("vest-4", crate::vest_4::INFO.id),
             #[cfg(feature = "full")]
             ("vest-8", crate::vest_8::INFO.id),
+            #[cfg(feature = "full")]
+            ("vmac-128-aes", crate::vmac_128_aes::INFO.id),
+            #[cfg(feature = "full")]
+            ("vmac-64-aes", crate::vmac_64_aes::INFO.id),
             #[cfg(feature = "full")]
             ("vmpc", crate::vmpc::INFO.id),
             #[cfg(feature = "full")]

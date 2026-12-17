@@ -1724,17 +1724,6 @@ source = "https://github.com/herumi/mcl"
 spec = "https://eprint.iacr.org/2010/429"
 license = "BSD-3-Clause"
 
-["curve-brainpoolp160r1"]
-name = "brainpoolP160r1"
-category = "curve"
-family = "brainpool"
-kind = "code-exists"
-status = "legacy"
-reason = "not imported yet"
-source = "https://github.com/openssl/openssl"
-spec = "https://www.rfc-editor.org/rfc/rfc5639"
-license = "Apache-2.0"
-
 ["curve-brainpoolp160t1"]
 name = "brainpoolP160t1 (twisted)"
 category = "curve"
@@ -2152,95 +2141,6 @@ reason = "not imported yet"
 source = "https://github.com/jedisct1/libsodium"
 spec = "https://www.rfc-editor.org/rfc/rfc9496"
 license = "ISC"
-
-["curve-secp112r1"]
-name = "secp112r1"
-category = "curve"
-family = "sec2"
-kind = "code-exists"
-status = "broken"
-reason = "not imported yet"
-source = "https://github.com/openssl/openssl"
-spec = "https://www.secg.org/sec2-v2.pdf"
-license = "Apache-2.0"
-notes = "112-bit, trivially weak"
-
-["curve-secp112r2"]
-name = "secp112r2"
-category = "curve"
-family = "sec2"
-kind = "code-exists"
-status = "broken"
-reason = "not imported yet"
-source = "https://github.com/openssl/openssl"
-spec = "https://www.secg.org/sec2-v2.pdf"
-license = "Apache-2.0"
-
-["curve-secp128r1"]
-name = "secp128r1"
-category = "curve"
-family = "sec2"
-kind = "code-exists"
-status = "broken"
-reason = "not imported yet"
-source = "https://github.com/openssl/openssl"
-spec = "https://www.secg.org/sec2-v2.pdf"
-license = "Apache-2.0"
-
-["curve-secp128r2"]
-name = "secp128r2"
-category = "curve"
-family = "sec2"
-kind = "code-exists"
-status = "broken"
-reason = "not imported yet"
-source = "https://github.com/openssl/openssl"
-spec = "https://www.secg.org/sec2-v2.pdf"
-license = "Apache-2.0"
-
-["curve-sect113r1"]
-name = "sect113r1"
-category = "curve"
-family = "sec2-binary"
-kind = "code-exists"
-status = "broken"
-reason = "not imported yet"
-source = "https://github.com/openssl/openssl"
-spec = "https://www.secg.org/sec2-v2.pdf"
-license = "Apache-2.0"
-
-["curve-sect113r2"]
-name = "sect113r2"
-category = "curve"
-family = "sec2-binary"
-kind = "code-exists"
-status = "broken"
-reason = "not imported yet"
-source = "https://github.com/openssl/openssl"
-spec = "https://www.secg.org/sec2-v2.pdf"
-license = "Apache-2.0"
-
-["curve-sect131r1"]
-name = "sect131r1"
-category = "curve"
-family = "sec2-binary"
-kind = "code-exists"
-status = "legacy"
-reason = "not imported yet"
-source = "https://github.com/openssl/openssl"
-spec = "https://www.secg.org/sec2-v2.pdf"
-license = "Apache-2.0"
-
-["curve-sect131r2"]
-name = "sect131r2"
-category = "curve"
-family = "sec2-binary"
-kind = "code-exists"
-status = "legacy"
-reason = "not imported yet"
-source = "https://github.com/openssl/openssl"
-spec = "https://www.secg.org/sec2-v2.pdf"
-license = "Apache-2.0"
 
 ["curve-sm2"]
 name = "SM2 recommended curve (sm2p256v1)"
@@ -4300,15 +4200,6 @@ reason = "not imported yet"
 spec = "https://www.3gpp.org/DynaReport/33401.htm"
 notes = "LTE/5G NIA2"
 
-["128-eia3"]
-name = "128-EIA3"
-category = "mac"
-family = "zuc-3gpp"
-kind = "code-exists"
-reason = "needs a shared dependency, port or trait"
-source = "https://github.com/Nugine/zuc"
-license = "unconfirmed (ETSI/GSMA terms)"
-
 ["auth-kpdk-md5"]
 name = "auth-kpdk-md5"
 category = "mac"
@@ -4390,18 +4281,6 @@ status = "legacy"
 reason = "not imported yet"
 spec = "https://doi.org/10.1049/el:19980586"
 notes = "Knudsen and Preneel"
-
-["iso9797-retail-mac"]
-name = "ISO 9797-1 MAC algorithm 3 (retail MAC, ANSI X9.19)"
-category = "mac"
-family = "iso9797"
-kind = "code-exists"
-status = "legacy"
-reason = "not imported yet"
-source = "https://github.com/randombit/botan"
-spec = "https://en.wikipedia.org/wiki/ISO/IEC_9797-1"
-license = "BSD-2-Clause"
-notes = "DES-CBC-MAC with final 2-key triple-DES step; Botan ANSI_X919_MAC, Bouncy Castle ISO9797Alg3Mac"
 
 ["kravatte"]
 name = "Kravatte"
@@ -4547,15 +4426,6 @@ status = "standard"
 reason = "not imported yet"
 spec = "https://www.3gpp.org/DynaReport/35215.htm"
 notes = "3G integrity"
-
-["vmac"]
-name = "VMAC"
-category = "mac"
-family = "vmac"
-kind = "code-exists"
-reason = "needs a shared dependency, port or trait"
-source = "https://github.com/weidai11/cryptopp"
-license = "BSL-1.0"
 
 ["xor-mac"]
 name = "XOR MAC (XMACR/XMACC)"

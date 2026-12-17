@@ -1,0 +1,22 @@
+id        = "128-eia3"
+kind      = "mac"
+category  = "mac"
+family    = "zuc-3gpp"
+aliases   = ["eia3", "128eia3"]
+tier      = "research"
+status    = "active"
+standards = ["3GPP TS 35.221 (128-EIA3)", "3GPP TS 35.222 (test data)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "zuc", version = "=0.4.1", license = "MIT" }
+# 128-EIA3 on ZUC-128, 4-byte tag. Key 16 bytes. Data = COUNT (u32 BE) || BEARER (0..=31) || DIRECTION (0|1) ||
+# message; out-of-range BEARER or DIRECTION is rejected (the crate would silently mask them). Whole bytes only
+# (bit length = 8 * message length), the same byte API as 128-eea3.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key   = 16
+tag   = 4
+block = 6

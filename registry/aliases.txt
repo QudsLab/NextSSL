@@ -138,6 +138,7 @@ kmac256 kmac256-mac
 aegis128l-mac aegismac-128l
 michael-mic michael
 siphash-2-4 siphash
+ansi-x919-mac iso9797-retail-mac
 aes-xcbc-mac-96 auth-aes-xcbc-96
 prf-aes128-xcbc aes-xcbc-prf-128
 aes-128-cbc aes128-cbc
@@ -228,6 +229,7 @@ kangarootwelve k12
 kt256 kangarootwelve-256
 shake256 shake-256
 shake128 shake-128
+128-eia3 eia3 128eia3
 secp384r1-mlkem1024 SecP384r1MLKEM1024
 x25519-mlkem768 X25519MLKEM768
 ecdh-brainpoolp192r1 curve-brainpoolp192r1
@@ -240,3 +242,12 @@ ecdh-brainpoolp384r1 curve-brainpoolp384r1
 ecdh-brainpoolp384t1 curve-brainpoolp384t1
 ecdh-brainpoolp512r1 curve-brainpoolp512r1
 ecdh-brainpoolp512t1 curve-brainpoolp512t1
+ecdh-brainpoolp160r1 curve-brainpoolp160r1
+ecdh-secp112r1 curve-secp112r1
+ecdh-secp112r2 curve-secp112r2
+ecdh-secp128r1 curve-secp128r1
+ecdh-secp128r2 curve-secp128r2
+ecdh-sect113r1 curve-sect113r1
+ecdh-sect113r2 curve-sect113r2
+ecdh-sect131r1 curve-sect131r1
+ecdh-sect131r2 curve-sect131r2

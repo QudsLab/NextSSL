@@ -170,7 +170,6 @@
 000df4 25f7f915256fcb67 curve-bn256
 000df5 d84e23494cd4174f curve-bn382
 000df6 a838dce4371a0245 curve-bn462
-000df7 f1c1154b24b42f7a curve-brainpoolp160r1
 000df8 fd47f2b110b9f85c curve-brainpoolp160t1
 000e00 751725fbe3e63651 curve-bw6-633
 000e01 fd125a67cbb1c2e6 curve-bw6-761
@@ -210,14 +209,6 @@
 000e23 2fa6549415a6e7cb curve-numsp512t1
 000e24 63638cdb58da72e5 curve-pallas
 000e25 4e5b478db509cbb2 curve-ristretto255
-000e26 1a7b2e8a05e1e034 curve-secp112r1
-000e27 c15a115ace0c7a89 curve-secp112r2
-000e28 aba4e7d0dffdb1aa curve-secp128r1
-000e29 279ae9d30f59841d curve-secp128r2
-000e2a cce9a85de11ba81e curve-sect113r1
-000e2b 9d8539ec7707b009 curve-sect113r2
-000e2c 80c4680639a8eb1b curve-sect131r1
-000e2d 3aad7fc3d97a7946 curve-sect131r2
 000e2e 5ce1d191615b91e6 curve-sm2
 000e2f a072a378480559b2 curve-sm9-256
 000e30 ae0758bc0b83a8a8 curve-tweedledee
@@ -422,7 +413,6 @@
 000efa 30c4d79e5825fc0b kexp15
 000efb c7b5c63f903ae5ef 128-eia1
 000efc e72d4991a7107e1a 128-eia2
-000efd 239564144d45de68 128-eia3
 000efe 8b7e853b652020d4 auth-kpdk-md5
 000eff ff1b4a27562d8ffc badger
 000f00 83ba0ad8a084b127 clhash
@@ -431,7 +421,6 @@
 000f03 2fa7a3f28903bdea fcbc-mac
 000f04 b5bfab8477b12150 hotp
 000f05 57a1caa2fde17b28 iso9797-macdes
-000f06 f995b5211b7cc3d8 iso9797-retail-mac
 000f07 e8d485cd4279b45f kravatte
 000f08 be2efdacdd30e162 lightmac
 000f09 37bfd2508fbbac94 maa
@@ -446,7 +435,6 @@
 000f13 00a00074dc9e4ebf totp
 000f14 0fa33cc1075035ee uia1
 000f15 84e7b463bf196157 uia2
-000f17 eb4abc312a4049dc vmac
 000f18 8629ba6e3d6bcd39 xor-mac
 000f19 5693cb63e376c9d5 zmac
 000f1a 052cd19454917fd8 128-eea2

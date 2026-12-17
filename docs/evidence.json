@@ -2,13 +2,19 @@
  "generated_by": "tools/evidence.py",
  "counts": {
   "kat": 2113,
-  "pending": 68,
+  "pending": 83,
   "self-tested": 1315,
   "upstream-limited": 4
  },
  "algorithms": {
   "128-eea3": {
    "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "128-eia3": {
+   "evidence": "pending",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
@@ -4417,6 +4423,12 @@
    "api": "root API only",
    "tier": "candidate"
   },
+  "ecdh-brainpoolp160r1": {
+   "evidence": "pending",
+   "vectors": "differential vs OpenSSL",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "ecdh-brainpoolp192r1": {
    "evidence": "pending",
    "vectors": "differential vs OpenSSL",
@@ -4555,6 +4567,48 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "ecdh-secp112r1": {
+   "evidence": "pending",
+   "vectors": "differential vs OpenSSL",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "ecdh-secp112r2": {
+   "evidence": "pending",
+   "vectors": "differential vs OpenSSL",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "ecdh-secp128r1": {
+   "evidence": "pending",
+   "vectors": "differential vs OpenSSL",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "ecdh-secp128r2": {
+   "evidence": "pending",
+   "vectors": "differential vs OpenSSL",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "ecdh-secp160k1": {
+   "evidence": "pending",
+   "vectors": "differential vs OpenSSL",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "ecdh-secp160r1": {
+   "evidence": "pending",
+   "vectors": "differential vs OpenSSL",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "ecdh-secp160r2": {
+   "evidence": "pending",
+   "vectors": "differential vs OpenSSL",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "ecdh-secp192k1": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -4572,6 +4626,30 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "candidate"
+  },
+  "ecdh-sect113r1": {
+   "evidence": "pending",
+   "vectors": "differential vs OpenSSL",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "ecdh-sect113r2": {
+   "evidence": "pending",
+   "vectors": "differential vs OpenSSL",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "ecdh-sect131r1": {
+   "evidence": "pending",
+   "vectors": "differential vs OpenSSL",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "ecdh-sect131r2": {
+   "evidence": "pending",
+   "vectors": "differential vs OpenSSL",
+   "api": "root API only",
+   "tier": "broken"
   },
   "ecdh-sect163k1": {
    "evidence": "kat",
@@ -19963,6 +20041,18 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "broken"
+  },
+  "vmac-128-aes": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "vmac-64-aes": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "vmpc": {
    "evidence": "self-tested",

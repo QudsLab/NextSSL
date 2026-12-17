@@ -2554,6 +2554,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-128-eia3"
+version = "0.0.2"
+dependencies = [
+ "nextssl-core",
+ "serde_json",
+ "zuc 0.4.1 (registry+https://github.com/rust-lang/crates.io-index)",
+]
+
+[[package]]
 name = "nextssl-algo-3des"
 version = "0.0.2"
 dependencies = [
@@ -10102,6 +10111,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ecdh-brainpoolp160r1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-ecdh-brainpoolp192r1"
 version = "0.0.2"
 dependencies = [
@@ -10368,6 +10388,83 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-ecdh-secp112r1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-secp112r2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-secp128r1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-secp128r2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-secp160k1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-secp160r1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-secp160r2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-ecdh-secp192k1"
 version = "0.0.2"
 dependencies = [
@@ -10399,6 +10496,50 @@ dependencies = [
  "nextssl-cbuild",
  "nextssl-core",
  "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-sect113r1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-sect113r2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-sect131r1"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ecdh-sect131r2"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
  "serde_json",
  "zeroize",
 ]
@@ -38257,6 +38398,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-vmac-128-aes"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-vmac-64-aes"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-vmpc"
 version = "0.0.2"
 dependencies = [
@@ -40244,6 +40407,7 @@ name = "nextssl-registry"
 version = "0.0.2"
 dependencies = [
  "nextssl-algo-128-eea3",
+ "nextssl-algo-128-eia3",
  "nextssl-algo-3des",
  "nextssl-algo-3icp",
  "nextssl-algo-3way",
@@ -40978,6 +41142,7 @@ dependencies = [
  "nextssl-algo-ecdh-bign-curve256v1",
  "nextssl-algo-ecdh-bign-curve384v1",
  "nextssl-algo-ecdh-bign-curve512v1",
+ "nextssl-algo-ecdh-brainpoolp160r1",
  "nextssl-algo-ecdh-brainpoolp192r1",
  "nextssl-algo-ecdh-brainpoolp192t1",
  "nextssl-algo-ecdh-brainpoolp224r1",
@@ -41001,9 +41166,20 @@ dependencies = [
  "nextssl-algo-ecdh-p384",
  "nextssl-algo-ecdh-p384-graviola",
  "nextssl-algo-ecdh-p521",
+ "nextssl-algo-ecdh-secp112r1",
+ "nextssl-algo-ecdh-secp112r2",
+ "nextssl-algo-ecdh-secp128r1",
+ "nextssl-algo-ecdh-secp128r2",
+ "nextssl-algo-ecdh-secp160k1",
+ "nextssl-algo-ecdh-secp160r1",
+ "nextssl-algo-ecdh-secp160r2",
  "nextssl-algo-ecdh-secp192k1",
  "nextssl-algo-ecdh-secp192r1",
  "nextssl-algo-ecdh-secp224k1",
+ "nextssl-algo-ecdh-sect113r1",
+ "nextssl-algo-ecdh-sect113r2",
+ "nextssl-algo-ecdh-sect131r1",
+ "nextssl-algo-ecdh-sect131r2",
  "nextssl-algo-ecdh-sect163k1",
  "nextssl-algo-ecdh-sect163r1",
  "nextssl-algo-ecdh-sect163r2",
@@ -43567,6 +43743,8 @@ dependencies = [
  "nextssl-algo-vest-16",
  "nextssl-algo-vest-4",
  "nextssl-algo-vest-8",
+ "nextssl-algo-vmac-128-aes",
+ "nextssl-algo-vmac-64-aes",
  "nextssl-algo-vmpc",
  "nextssl-algo-vmpc-ksa3",
  "nextssl-algo-vmpc-mac",

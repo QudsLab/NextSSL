@@ -1,0 +1,80 @@
+{
+  "algorithm": "ecdh-secp160k1",
+  "replay": "registry",
+  "source": "OpenSSL 3.5.6 7 Apr 2026 (Library: OpenSSL 3.5.6 7 Apr 2026): openssl genpkey (curve secp160k1) and pkeyutl -derive, -pkeyopt ecdh_cofactor_mode:1 (SP 800-56A cofactor ECDH, as Crypto++ ECDH computes it), generated 2026-12-18; party A's private scalar, party B's public point, the shared x-coordinate",
+  "independence": "independent implementation: OpenSSL, not Crypto++",
+  "vectors": [
+    {
+      "id": "openssl-0",
+      "sk_hex": "00425dd41fb556ebde55bb3c2ee45b14e53497a1ef",
+      "peer_pk_hex": "04cd708bcd593f9b787afe65fe4c9c85bada375183d2c1bed6ba2f8a6bc5a833389e71ed05d4b1db46",
+      "ss_hex": "c08c039a1a07dacebc562a0dbb759f272d778db3"
+    },
+    {
+      "id": "openssl-1",
+      "sk_hex": "0053248c5ff1992780d4c0e0e4ee1c79f8acbfb378",
+      "peer_pk_hex": "048be7160b7bde8e058941dcb9e9e1fc234b4d6bd6a5326672f4f9b9db2eea3c53870d522210b52f88",
+      "ss_hex": "9f1043dcc693677eb05d455721839b7468762ffc"
+    },
+    {
+      "id": "openssl-2",
+      "sk_hex": "0040c97fdb2b86b87e8053500f1ce0cf9b61cbf20b",
+      "peer_pk_hex": "044f86cd1afa66bc7a11a979e150e85f47e6f232e29d3ec4900cbc7b8d06957bf949f6f4c3babcc339",
+      "ss_hex": "bb578e83d2477c63d7422698b3262ebf8bed0e4e"
+    },
+    {
+      "id": "openssl-3",
+      "sk_hex": "006d5059f9a8e642deadf941c4b3b2919d66ee3c30",
+      "peer_pk_hex": "04c2b7259c5c370e94adc5c411574c1b02760322c7485104312e9ac54cba41a65044a40865f13d081c",
+      "ss_hex": "b63a501d1fca8d1a6a908eaa64308810670d8a50"
+    },
+    {
+      "id": "openssl-4",
+      "sk_hex": "0020c86df5db2b573f1cb071f1d7508f36a2dfdea0",
+      "peer_pk_hex": "04e695e43fed68e19f93b4d5fba065148910bd425ec6d00656824d7282e85632c8a7e6504c2001420e",
+      "ss_hex": "9ff4459446d7e5c705b9a483a88e3bc46cef47da"
+    },
+    {
+      "id": "openssl-5",
+      "sk_hex": "00a865d71ff179e755b8a8686356c45412a4230b6b",
+      "peer_pk_hex": "043781ab9c33dd5c3b4f515085e880297322b84de128fb9d4fac30831525f20a9b013a718c8018b807",
+      "ss_hex": "2660f8b4973ade3849161e4980a134d0d57572e7"
+    },
+    {
+      "id": "openssl-6",
+      "sk_hex": "007167fbf1357f58904dd9b4c75d076c6406874200",
+      "peer_pk_hex": "04bfdea025d123ca431af7ed356e33850bf6f2494133f0f01d14976fb01c3a01e2cb53065b71c4c0a3",
+      "ss_hex": "a46ec12251c796d8ca61c4c2b5206623de5ec655"
+    },
+    {
+      "id": "openssl-7",
+      "sk_hex": "0053a32755f62685aba9a7c007c6c7801fdfcef948",
+      "peer_pk_hex": "04315b276e84f0bb95eebaf638612567d126744d0c71c23e80238a01847d50ded93aa3fa68cdf5eda1",
+      "ss_hex": "806b0ab904f7d595fc00293fd1a4a69864a733f5"
+    },
+    {
+      "id": "openssl-8",
+      "sk_hex": "00672ac9a49171412fbcd8762f53b7a16ffe81615a",
+      "peer_pk_hex": "0410f7f3ca935cd2a5b4ddfb07f284da1de1a516b3ad1355de397e2cdf52f6201ff727509b3d29c419",
+      "ss_hex": "01c65cdc4512eab0b671a39ccc57469355fc370f"
+    },
+    {
+      "id": "openssl-9",
+      "sk_hex": "00b445d68d3581b75c491860a14382e6a698039605",
+      "peer_pk_hex": "042d26594e94653be4c79a765cc108e7beef6f214127ce76c694a0d94d85aeb039be9336f643b78363",
+      "ss_hex": "77cad544319752cc5e4bc167f955c7e2db1a080e"
+    },
+    {
+      "id": "openssl-10",
+      "sk_hex": "00a8311889cb2bc686da9ef5afd528e717c16ee730",
+      "peer_pk_hex": "047174dedda078e36e0149da6693bf9d4616f50c439363de0ef874712e2adfcbd03d8bb8548250371b",
+      "ss_hex": "50876734c9a3e097ce05ea8d3aac9db9dc5486e9"
+    },
+    {
+      "id": "openssl-11",
+      "sk_hex": "001e342a1f031ea015a1791d3c2b9cfc54190667c2",
+      "peer_pk_hex": "04b861458e4fce37eb8f212247386383fe47ec63d28bc127add807b62d2d6c023644ac2f365444d1dc",
+      "ss_hex": "1021caf4f53aa77843e06ef9718f2a39a038937f"
+    }
+  ]
+}
