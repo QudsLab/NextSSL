@@ -62,8 +62,10 @@ These are the operations behind by more than 5 %. They are in the library and co
 
 {slower}
 
-Ed448 signing is slow because of our API: the signature needs the public key as input, our callers pass only the private
-seed, so we compute the public key again for every signature. `openssl speed` signs with a key object that already holds it.
+Signatures are measured with a prepared key (`signer()` in Rust, `nextssl_signer_new` in C), as `openssl speed` signs
+with a key object that already holds the public key. Before the prepared key existed, Ed448 signing computed the public
+key again on every call (0.40x); with it Ed448 signing is at {r:ed448/sign}. It is still behind with the same C code as
+OpenSSL; the cause of the rest is not found yet.
 The AES modes on the list run the same assembly as OpenSSL; they lose time around it on 16-byte messages.
 
 P-256 is level ({r:ecdsa-p256/sign} for signing, {r:ecdh-p256/derive} for ECDH): OpenSSL has hand-tuned assembly for it
