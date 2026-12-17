@@ -293,10 +293,16 @@ fn main() {
                 let (pk, sk) = s.keygen(&mut r).unwrap();
                 // `openssl speed` signs and verifies a 32-byte message (SIG_sign_loop: a SHA-256-sized md)
                 let msg = [3u8; 32];
+                // `openssl speed` signs with an EVP_PKEY that already holds the public key: the prepared
+                // key (Sign::signing_key) is the same shape. Algorithms with nothing to prepare sign as before.
+                let prepared = s.signing_key(&sk).unwrap();
                 emit(
                     id,
                     "sign",
-                    rate(|| drop(s.sign(&sk, &msg, &[], &mut r).unwrap())),
+                    match &prepared {
+                        Some(k) => rate(|| drop(k.sign(&msg, &[], &mut r).unwrap())),
+                        None => rate(|| drop(s.sign(&sk, &msg, &[], &mut r).unwrap())),
+                    },
                     "ops/s",
                 );
                 let sig = s.sign(&sk, &msg, &[], &mut r).unwrap();
