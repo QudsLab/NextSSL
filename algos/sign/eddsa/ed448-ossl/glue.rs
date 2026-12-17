@@ -2,7 +2,8 @@
 //! -> nextssl `Sign`. Fast variant of `ed448` with the same encodings (RFC 8032): sk = the 57-byte seed, pk = 57 bytes,
 //! sig = R || S (114 bytes), `ctx` = the RFC 8032 context string (0..=255 bytes). Ed448ph is a separate algorithm id.
 //!
-//! Signing derives the public key again (it is part of the hash input and the caller passes only the seed). Like the
+//! `sign` derives the public key again (it is part of the hash input and the caller passes only the seed); a prepared
+//! key (`Sign::signing_key`, `nextssl_signer_new`) derives it once. Like the
 //! ed448 crate, verification rejects a zero or out-of-range S, an identity R, an identity key, and set unused bits.
 //! On wasm the ed448 crate does the work.
 
@@ -16,7 +17,7 @@ pub use ossl::new;
 mod ossl {
     use nextssl_core::{
         check_len, EntropySource, Error, Len, Params, PrivateKey, PublicKey, Result, Seed, Sign,
-        Signature as NxSignature, Sizes,
+        Signature as NxSignature, SigningKey, Sizes, Zeroizing,
     };
 
     const PK: usize = 57;
@@ -195,6 +196,36 @@ mod ossl {
                 return Err(Error::InvalidInput("ed448 signature encoding"));
             }
             Ok(c::verify(p, msg, ctx, s))
+        }
+
+        /// Derives the public key once; every later signature skips that scalar multiplication,
+        /// as `openssl speed` signs with an EVP_PKEY that holds both halves.
+        fn signing_key(&self, sk: &PrivateKey) -> Result<Option<Box<dyn SigningKey>>> {
+            let sk = secret("sk", sk.as_bytes())?;
+            let pk = c::public(sk).ok_or(FAULT)?;
+            Ok(Some(Box::new(Prepared {
+                sk: Zeroizing::new(*sk),
+                pk,
+            })))
+        }
+    }
+
+    /// A private seed with the public key derived from it (never one passed in).
+    struct Prepared {
+        sk: Zeroizing<[u8; PK]>,
+        pk: [u8; PK],
+    }
+
+    impl SigningKey for Prepared {
+        fn sign(
+            &self,
+            msg: &[u8],
+            ctx: &[u8],
+            _rng: &mut dyn EntropySource,
+        ) -> Result<NxSignature> {
+            check_len("ctx", ctx.len(), 0, CTX_MAX)?;
+            let sig = c::sign(&self.sk, &self.pk, msg, ctx).ok_or(FAULT)?;
+            NxSignature::from_bytes(&sig, Len::fixed(SIG))
         }
     }
 

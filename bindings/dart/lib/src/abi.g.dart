@@ -105,6 +105,7 @@ const Map<String, List<String>> abiSignatures = {
   'root_rng_fill': ['S', 'S', 'Z', 'O'],
   'root_sign_detached': ['S', 'S', 'I', 'I', 'I', 'O'],
   'root_sign_keygen': ['S', 'S', 'O', 'O'],
+  'root_signer_new': ['S', 'S', 'I', 'P64'],
   'root_stateful_keygen': ['S', 'S', 'O', 'O'],
   'root_stateful_remaining': ['S', 'S', 'I', 'P64', 'P64'],
   'root_stateful_sign': ['S', 'S', 'I', 'I', 'O', 'O'],
@@ -126,6 +127,9 @@ const Map<String, List<String>> abiSignatures = {
   'root_zk_verify': ['S', 'S', 'I', 'I', 'I'],
   'sign_detached': ['S', 'S', 'I', 'I', 'I', 'O'],
   'sign_keygen': ['S', 'S', 'O', 'O'],
+  'signer_free': ['U64'],
+  'signer_new': ['S', 'S', 'I', 'P64'],
+  'signer_sign': ['U64', 'I', 'I', 'O'],
   'stream_apply': ['S', 'S', 'I', 'I', 'I', 'O'],
   'tls_accept': ['U64', 'P64'],
   'tls_client_config_new': ['S', 'I', 'P64'],
@@ -162,6 +166,8 @@ int abiInvoke(DynamicLibrary lib, String symbol, String shape, List<int> a) {
       return lib.lookupFunction<Int32 Function(Uint64, Pointer<Void>, Uint64, Pointer<Void>), int Function(int, Pointer<Void>, int, Pointer<Void>)>(symbol)(a[0], Pointer<Void>.fromAddress(a[1]), a[2], Pointer<Void>.fromAddress(a[3]));
     case 'LPP':
       return lib.lookupFunction<Int32 Function(Uint64, Pointer<Void>, Pointer<Void>), int Function(int, Pointer<Void>, Pointer<Void>)>(symbol)(a[0], Pointer<Void>.fromAddress(a[1]), Pointer<Void>.fromAddress(a[2]));
+    case 'LPPP':
+      return lib.lookupFunction<Int32 Function(Uint64, Pointer<Void>, Pointer<Void>, Pointer<Void>), int Function(int, Pointer<Void>, Pointer<Void>, Pointer<Void>)>(symbol)(a[0], Pointer<Void>.fromAddress(a[1]), Pointer<Void>.fromAddress(a[2]), Pointer<Void>.fromAddress(a[3]));
     case 'LPPPP':
       return lib.lookupFunction<Int32 Function(Uint64, Pointer<Void>, Pointer<Void>, Pointer<Void>, Pointer<Void>), int Function(int, Pointer<Void>, Pointer<Void>, Pointer<Void>, Pointer<Void>)>(symbol)(a[0], Pointer<Void>.fromAddress(a[1]), Pointer<Void>.fromAddress(a[2]), Pointer<Void>.fromAddress(a[3]), Pointer<Void>.fromAddress(a[4]));
     case 'PP':

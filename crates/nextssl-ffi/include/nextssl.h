@@ -942,6 +942,12 @@ int32_t nextssl_root_sign_keygen(const char *alg,
                                  struct nextssl_out *pk,
                                  struct nextssl_out *sk);
 
+// Prepare a private key for many signatures, any tier.
+int32_t nextssl_root_signer_new(const char *alg,
+                                const char *params,
+                                const struct nextssl_in *sk,
+                                uint64_t *handle);
+
 // Stateful hash-based signature key pair (root only): `pk` and the serialized secret `state`.
 int32_t nextssl_root_stateful_keygen(const char *alg,
                                      const char *params,
@@ -1117,6 +1123,26 @@ int32_t nextssl_sign_keygen(const char *alg,
                             const char *params,
                             struct nextssl_out *pk,
                             struct nextssl_out *sk);
+
+// Release a prepared signing key (its key material is wiped). A second free is
+// `NEXTSSL_ERR_BAD_HANDLE`.
+int32_t nextssl_signer_free(uint64_t handle);
+
+// Prepare a private key for many signatures (safe/standard). `*handle` receives the prepared key
+// (0 on error); sign with `nextssl_signer_sign` and release with `nextssl_signer_free`. The
+// algorithm derives what it needs from `sk` once (EdDSA: its public key); a public key is never
+// passed in. A handle may be used from several threads at once.
+int32_t nextssl_signer_new(const char *alg,
+                           const char *params,
+                           const struct nextssl_in *sk,
+                           uint64_t *handle);
+
+// Detached signature over `msg` with a prepared key; same result as `nextssl_sign_detached` with
+// the key's `sk`. The handle stays open.
+int32_t nextssl_signer_sign(uint64_t handle,
+                            const struct nextssl_in *msg,
+                            const struct nextssl_in *ctx,
+                            struct nextssl_out *sig);
 
 // XOR the keystream of a stream cipher into `data` (safe/standard). Encrypt and decrypt are the same call.
 int32_t nextssl_stream_apply(const char *alg,

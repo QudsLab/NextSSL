@@ -1664,6 +1664,56 @@ pub unsafe extern "C" fn nextssl_root_sign_detached(
     unsafe { run(&[sig], || ops::sign_detached(Policy::Any, a, p, k, m, c)) }
 }
 
+/// Prepare a private key for many signatures (safe/standard). `*handle` receives the prepared key
+/// (0 on error); sign with `nextssl_signer_sign` and release with `nextssl_signer_free`. The
+/// algorithm derives what it needs from `sk` once (EdDSA: its public key); a public key is never
+/// passed in. A handle may be used from several threads at once.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_signer_new(
+    alg: *const c_char,
+    params: *const c_char,
+    sk: *const NextsslIn,
+    handle: *mut u64,
+) -> i32 {
+    let (a, p, k) = (n!(alg), t!(params), i!(sk));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::stream_start(handle, || ops::signer_new(Policy::Safe, a, p, k)) }
+}
+
+/// Prepare a private key for many signatures, any tier.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_root_signer_new(
+    alg: *const c_char,
+    params: *const c_char,
+    sk: *const NextsslIn,
+    handle: *mut u64,
+) -> i32 {
+    let (a, p, k) = (n!(alg), t!(params), i!(sk));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::stream_start(handle, || ops::signer_new(Policy::Any, a, p, k)) }
+}
+
+/// Detached signature over `msg` with a prepared key; same result as `nextssl_sign_detached` with
+/// the key's `sk`. The handle stays open.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_signer_sign(
+    handle: u64,
+    msg: *const NextsslIn,
+    ctx: *const NextsslIn,
+    sig: *mut NextsslOut,
+) -> i32 {
+    let (m, c) = (i!(msg), i!(ctx));
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { run(&[sig], || ops::signer_sign(handle, m, c)) }
+}
+
+/// Release a prepared signing key (its key material is wiped). A second free is
+/// `NEXTSSL_ERR_BAD_HANDLE`.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_signer_free(handle: u64) -> i32 {
+    run_unit(|| ops::signer_free(handle))
+}
+
 /// Verify a detached signature (safe/standard). `NEXTSSL_OK` = valid; `AUTHENTICATION_FAILED`
 /// = does not verify; any other code = malformed input. Treat every non-zero code as rejection.
 #[no_mangle]

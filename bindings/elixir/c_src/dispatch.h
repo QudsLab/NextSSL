@@ -11,6 +11,7 @@ static int nextssl_invoke(void *f, const char *shape, const uint64_t *a, int32_t
   if (strcmp(shape, "LP") == 0) { int32_t (*g)(uint64_t, void *); memcpy(&g, &f, sizeof g); *rc = g(a[0], (void *)(uintptr_t)a[1]); return 1; }
   if (strcmp(shape, "LPLP") == 0) { int32_t (*g)(uint64_t, void *, uint64_t, void *); memcpy(&g, &f, sizeof g); *rc = g(a[0], (void *)(uintptr_t)a[1], a[2], (void *)(uintptr_t)a[3]); return 1; }
   if (strcmp(shape, "LPP") == 0) { int32_t (*g)(uint64_t, void *, void *); memcpy(&g, &f, sizeof g); *rc = g(a[0], (void *)(uintptr_t)a[1], (void *)(uintptr_t)a[2]); return 1; }
+  if (strcmp(shape, "LPPP") == 0) { int32_t (*g)(uint64_t, void *, void *, void *); memcpy(&g, &f, sizeof g); *rc = g(a[0], (void *)(uintptr_t)a[1], (void *)(uintptr_t)a[2], (void *)(uintptr_t)a[3]); return 1; }
   if (strcmp(shape, "LPPPP") == 0) { int32_t (*g)(uint64_t, void *, void *, void *, void *); memcpy(&g, &f, sizeof g); *rc = g(a[0], (void *)(uintptr_t)a[1], (void *)(uintptr_t)a[2], (void *)(uintptr_t)a[3], (void *)(uintptr_t)a[4]); return 1; }
   if (strcmp(shape, "PP") == 0) { int32_t (*g)(void *, void *); memcpy(&g, &f, sizeof g); *rc = g((void *)(uintptr_t)a[0], (void *)(uintptr_t)a[1]); return 1; }
   if (strcmp(shape, "PPLP") == 0) { int32_t (*g)(void *, void *, uint64_t, void *); memcpy(&g, &f, sizeof g); *rc = g((void *)(uintptr_t)a[0], (void *)(uintptr_t)a[1], a[2], (void *)(uintptr_t)a[3]); return 1; }

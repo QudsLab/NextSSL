@@ -634,6 +634,50 @@ pub trait Sign: Send + Sync {
     /// `Ok(false)`: well-formed signature that does not verify. `Err`: wrong lengths,
     /// malformed key/signature encoding, or bad `ctx`. Callers treat both as rejection.
     fn verify(&self, pk: &PublicKey, msg: &[u8], ctx: &[u8], sig: &Signature) -> Result<bool>;
+
+    /// A prepared key for many signatures, when the algorithm has work to do once per key (EdDSA
+    /// derives its public key from the private seed). `Ok(None)`: nothing to prepare; [`signer`]
+    /// then signs with [`Sign::sign`]. An implementation derives everything from `sk` itself and
+    /// never takes a public key from the caller: EdDSA with a wrong public key leaks the private key.
+    fn signing_key(&self, sk: &PrivateKey) -> Result<Option<Box<dyn SigningKey>>> {
+        let _ = sk;
+        Ok(None)
+    }
+}
+
+/// A private key prepared once for repeated signing ([`signer`]), as OpenSSL signs with an
+/// `EVP_PKEY` that already holds the public key. The key material is wiped when it is dropped.
+pub trait SigningKey: Send + Sync {
+    /// Same contract as [`Sign::sign`] under the prepared key.
+    fn sign(&self, msg: &[u8], ctx: &[u8], rng: &mut dyn EntropySource) -> Result<Signature>;
+}
+
+/// Prepares `sk` for repeated signing with `alg`: the algorithm's own prepared key
+/// ([`Sign::signing_key`]) or, when it has none, `alg` with a copy of `sk`. The private-key length
+/// is checked here, so a wrong key fails at once and not at the first signature.
+pub fn signer(alg: Box<dyn Sign>, sk: &PrivateKey) -> Result<Box<dyn SigningKey>> {
+    if let Some(l) = alg.sizes().sk {
+        l.check("sk", sk.len())?;
+    }
+    if let Some(k) = alg.signing_key(sk)? {
+        return Ok(k);
+    }
+    Ok(Box::new(Resigner {
+        sk: PrivateKey::from_bytes(sk.as_bytes(), Len::range(0, usize::MAX))?,
+        alg,
+    }))
+}
+
+/// The default prepared key of [`signer`]: the algorithm plus a copy of the private key.
+struct Resigner {
+    alg: Box<dyn Sign>,
+    sk: PrivateKey,
+}
+
+impl SigningKey for Resigner {
+    fn sign(&self, msg: &[u8], ctx: &[u8], rng: &mut dyn EntropySource) -> Result<Signature> {
+        self.alg.sign(&self.sk, msg, ctx, rng)
+    }
 }
 
 // ---------------------------------------------------------------------------------------

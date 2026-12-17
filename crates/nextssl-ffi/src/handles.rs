@@ -1,14 +1,14 @@
 //! Table of live objects behind opaque `u64` handles (DRBG, PAKE and threshold sessions,
-//! incremental hash / XOF / MAC streams, TLS configurations and connections).
+//! incremental hash / XOF / MAC streams, prepared signing keys, TLS configurations and connections).
 //!
 //! A handle is a counter value, never a pointer, and is never reused, so a stale or forged
 //! handle is `NEXTSSL_ERR_BAD_HANDLE` instead of memory corruption. The table is bounded.
 
 use crate::ops::Fail;
-use nextssl_core::{Drbg, Error, PakeState, Stream, ThresholdState};
+use crate::reg::Policy;
+use nextssl_core::{Drbg, Error, PakeState, SigningKey, Stream, ThresholdState};
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicU64, Ordering};
-#[cfg(not(feature = "one-table"))]
 use std::sync::Arc;
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
@@ -28,6 +28,8 @@ pub enum Obj {
     Pake(Box<dyn PakeState>),
     Threshold(Box<dyn ThresholdState>),
     Stream(StreamObj),
+    /// A prepared signing key and the policy it was opened under (it picks the RNG).
+    Signer(Arc<dyn SigningKey>, Policy),
     #[cfg(not(feature = "one-table"))]
     TlsClient(Arc<ClientConfig>, Profile),
     #[cfg(not(feature = "one-table"))]
@@ -151,6 +153,18 @@ pub fn remove_tls_config(id: u64) -> Result<(), Fail> {
 }
 
 /// Runs `f` on the DRBG behind `id`.
+/// A prepared signing key, shared out of the table so that signing does not hold the table lock.
+pub fn signer(id: u64) -> Result<(Arc<dyn SigningKey>, Policy), Fail> {
+    match table().get(&id) {
+        Some(Obj::Signer(k, p)) => Ok((Arc::clone(k), *p)),
+        _ => Err(Fail::BadHandle),
+    }
+}
+
+pub fn remove_signer(id: u64) -> Result<Obj, Fail> {
+    remove_if(id, |o| matches!(o, Obj::Signer(..)))
+}
+
 pub fn with_drbg<T>(id: u64, f: impl FnOnce(&mut dyn Drbg) -> Result<T, Error>) -> Result<T, Fail> {
     let mut t = table();
     match t.get_mut(&id) {

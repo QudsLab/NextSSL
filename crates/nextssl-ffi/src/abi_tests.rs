@@ -408,6 +408,66 @@ fn sign_and_verify_detached() {
     );
 }
 
+/// A prepared key signs exactly like the one-shot call (EdDSA is deterministic), keeps working
+/// across calls, rejects a wrong key length at once, and is released once.
+#[test]
+fn signer_matches_sign_detached() {
+    if cfg!(miri) {
+        return;
+    }
+    for (alg, pk_len, sig_len, ctx) in [
+        ("ed25519", 32, 64, b"".as_slice()),
+        ("ed448", 57, 114, b"ctx".as_slice()),
+    ] {
+        let a = cs(alg);
+        let (mut pk, mut sk) = (vec![0u8; pk_len], vec![0u8; pk_len]);
+        let (mut po, mut so) = (outp(&mut pk), outp(&mut sk));
+        // SAFETY: pointers refer to live locals.
+        assert_eq!(
+            unsafe { nextssl_sign_keygen(a.as_ptr(), null(), &mut po, &mut so) },
+            NEXTSSL_OK
+        );
+        let (ski, pki, c) = (inp(&sk), inp(&pk), inp(ctx));
+        let mut h = 0u64;
+        // SAFETY: as above.
+        assert_eq!(
+            unsafe { nextssl_signer_new(a.as_ptr(), null(), &ski, &mut h) },
+            NEXTSSL_OK
+        );
+        assert_ne!(h, 0);
+        for msg in [b"".as_slice(), b"hello", &[7u8; 1000]] {
+            let m = inp(msg);
+            let (rc, one) = grow(|o| {
+                // SAFETY: as above.
+                unsafe { nextssl_sign_detached(a.as_ptr(), null(), &ski, &m, &c, o) }
+            });
+            assert_eq!((rc, one.len()), (NEXTSSL_OK, sig_len), "{alg}");
+            let (rc, prep) = grow(|o| {
+                // SAFETY: as above; `h` is a live handle.
+                unsafe { nextssl_signer_sign(h, &m, &c, o) }
+            });
+            assert_eq!(rc, NEXTSSL_OK, "{alg}");
+            assert_eq!(prep, one, "{alg}: prepared and one-shot signatures differ");
+            let sg = inp(&prep);
+            // SAFETY: as above.
+            assert_eq!(
+                unsafe { nextssl_verify_detached(a.as_ptr(), null(), &pki, &m, &c, &sg) },
+                NEXTSSL_OK
+            );
+        }
+        // SAFETY: takes a handle value only.
+        assert_eq!(unsafe { nextssl_signer_free(h) }, NEXTSSL_OK);
+        // SAFETY: as above.
+        assert_eq!(unsafe { nextssl_signer_free(h) }, NEXTSSL_ERR_BAD_HANDLE);
+        let short = inp(&sk[..pk_len - 1]);
+        let mut h2 = 7u64;
+        // SAFETY: as above.
+        let rc = unsafe { nextssl_signer_new(a.as_ptr(), null(), &short, &mut h2) };
+        assert_ne!(rc, NEXTSSL_OK, "{alg}: short key accepted");
+        assert_eq!(h2, 0);
+    }
+}
+
 #[test]
 fn encode_with_params_and_checksum() {
     let (a, d) = (cs("base64"), inp(b"f"));

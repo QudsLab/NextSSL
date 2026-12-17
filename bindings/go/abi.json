@@ -700,6 +700,12 @@
    "O",
    "O"
   ],
+  "root_signer_new": [
+   "S",
+   "S",
+   "I",
+   "P64"
+  ],
   "root_stateful_keygen": [
    "S",
    "S",
@@ -848,6 +854,21 @@
    "S",
    "S",
    "O",
+   "O"
+  ],
+  "signer_free": [
+   "U64"
+  ],
+  "signer_new": [
+   "S",
+   "S",
+   "I",
+   "P64"
+  ],
+  "signer_sign": [
+   "U64",
+   "I",
+   "I",
    "O"
   ],
   "stream_apply": [

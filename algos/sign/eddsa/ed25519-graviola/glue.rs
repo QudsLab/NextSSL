@@ -1,7 +1,7 @@
 //! Adapter: graviola Ed25519 (s2n-bignum's x86_64 / aarch64 assembly in Rust) -> nextssl `Sign`. Fast variant of
 //! `ed25519` with the same encodings (RFC 8032): sk = the 32-byte seed, pk = 32 bytes, sig = R || S.
 //!
-//! Key generation and signing are graviola's. Verification stays with the ed25519 crate, whose `verify_strict` also
+//! Key generation and signing are graviola's; a prepared key (`Sign::signing_key`) expands the seed once. Verification stays with the ed25519 crate, whose `verify_strict` also
 //! rejects small-order points.
 //!
 //! CPUs without the instructions graviola needs (AES, PCLMULQDQ, BMI1/2, ADX, AVX2; on aarch64 AES, PMULL, SHA-2)
@@ -9,7 +9,7 @@
 
 use nextssl_core::{
     EntropySource, Params, PrivateKey, PublicKey, Result, Seed, Sign, Signature as NxSignature,
-    Sizes,
+    SigningKey, Sizes,
 };
 
 struct Ed25519(Box<dyn Sign>);
@@ -61,6 +61,33 @@ mod g {
         check_len("ctx", ctx.len(), 0, 0)?;
         NxSignature::from_bytes(&key("sk", sk.as_bytes())?.sign(msg), Len::fixed(64))
     }
+
+    /// graviola's signing key: the expanded seed and the public key derived from it, computed once.
+    pub struct Prepared(Ed25519SigningKey);
+
+    pub fn prepare(sk: &PrivateKey) -> Result<Prepared> {
+        Ok(Prepared(key("sk", sk.as_bytes())?))
+    }
+
+    impl Prepared {
+        pub fn sign(&self, msg: &[u8], ctx: &[u8]) -> Result<NxSignature> {
+            check_len("ctx", ctx.len(), 0, 0)?;
+            NxSignature::from_bytes(&self.0.sign(msg), Len::fixed(64))
+        }
+    }
+}
+
+#[cfg(all(
+    not(miri),
+    any(
+        target_arch = "x86_64",
+        all(target_arch = "aarch64", not(target_os = "windows"))
+    )
+))]
+impl SigningKey for g::Prepared {
+    fn sign(&self, msg: &[u8], ctx: &[u8], _rng: &mut dyn EntropySource) -> Result<NxSignature> {
+        g::Prepared::sign(self, msg, ctx)
+    }
 }
 
 impl Sign for Ed25519 {
@@ -104,6 +131,20 @@ impl Sign for Ed25519 {
 
     fn verify(&self, pk: &PublicKey, msg: &[u8], ctx: &[u8], sig: &NxSignature) -> Result<bool> {
         self.0.verify(pk, msg, ctx, sig)
+    }
+
+    fn signing_key(&self, sk: &PrivateKey) -> Result<Option<Box<dyn SigningKey>>> {
+        #[cfg(all(
+            not(miri),
+            any(
+                target_arch = "x86_64",
+                all(target_arch = "aarch64", not(target_os = "windows"))
+            )
+        ))]
+        if fast() {
+            return Ok(Some(Box::new(g::prepare(sk)?)));
+        }
+        self.0.signing_key(sk)
     }
 }
 

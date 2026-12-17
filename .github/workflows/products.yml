@@ -80,6 +80,22 @@ jobs:
           python tools/product_check.py dist
           python tools/product_pkg.py wheels dist wheels
           for w in wheels/*.whl; do python tools/product_pkg.py check-wheel "$w"; done
+      # Secrets poisoned under Valgrind memcheck (ctgrind method, tools/ct/ct_check.c, docs/CONSTANT_TIME.md).
+      # Report-only until the first runs are reviewed: a finding shows in the log and the job summary.
+      - name: Constant-time check (Linux x64)
+        if: runner.os == 'Linux' && runner.arch == 'X64'
+        continue-on-error: true
+        shell: bash
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends valgrind >/dev/null
+          bash tools/ct/run.sh target/products/dist | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Constant-time logs
+        if: always() && runner.os == 'Linux' && runner.arch == 'X64'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ct-${{ inputs.name }}
+          path: ct-*.log
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
         with:
           name: products-${{ inputs.name }}

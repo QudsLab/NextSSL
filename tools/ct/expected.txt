@@ -1,0 +1,3 @@
+# Operations whose memcheck reports are understood and accepted (tools/ct/summary.py). One per line: OP ALG  # why
+sign ml-dsa-87   # FIPS 204 rejection sampling: the number of loop rounds depends on secret-derived values; the standard treats it as public
+sign ml-dsa-65   # same

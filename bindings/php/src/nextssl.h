@@ -543,6 +543,10 @@ int32_t nextssl_root_sign_keygen(const char *alg,
                                  const char *params,
                                  struct nextssl_out *pk,
                                  struct nextssl_out *sk);
+int32_t nextssl_root_signer_new(const char *alg,
+                                const char *params,
+                                const struct nextssl_in *sk,
+                                uint64_t *handle);
 int32_t nextssl_root_stateful_keygen(const char *alg,
                                      const char *params,
                                      struct nextssl_out *pk,
@@ -659,6 +663,15 @@ int32_t nextssl_sign_keygen(const char *alg,
                             const char *params,
                             struct nextssl_out *pk,
                             struct nextssl_out *sk);
+int32_t nextssl_signer_free(uint64_t handle);
+int32_t nextssl_signer_new(const char *alg,
+                           const char *params,
+                           const struct nextssl_in *sk,
+                           uint64_t *handle);
+int32_t nextssl_signer_sign(uint64_t handle,
+                            const struct nextssl_in *msg,
+                            const struct nextssl_in *ctx,
+                            struct nextssl_out *sig);
 int32_t nextssl_stream_apply(const char *alg,
                              const char *params,
                              const struct nextssl_in *key,

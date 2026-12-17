@@ -95,17 +95,18 @@ It installs `libnextssl_ffi.so` and `nextssl.h`: `cc app.c -lnextssl_ffi`.
 ## Quick start
 
 ```python
-import nextssl
-digest = nextssl.hash("sha3-256", b"abc")
+import commonssl as nx                       # same calls in the nextssl and tinyssl packages
+
+digest = nx.hash("sha3-512", b"abc")
+pk, sk = nx.call("kem_keygen", "ml-kem-1024", None)           # post-quantum key exchange
+ct, ss = nx.call("kem_encaps", "ml-kem-1024", None, pk)
+pk2, sk2 = nx.call("sign_keygen", "ml-dsa-87", None)          # post-quantum signature
+sig = nx.call("sign_detached", "ml-dsa-87", None, sk2, b"message", b"")[0]
 ```
 
-From the source tree, in Rust:
-
-```rust
-let digest = nextssl_root::md5::hash(b"abc")?;
-let (pk, sk) = nextssl_root::ml_kem_768::keygen()?;
-let (ct, ss) = nextssl_root::ml_kem_768::encapsulate(&pk)?;
-```
+Every C function is reachable by name, in every language: `call("<function without nextssl_>", ...)`. Signing many
+messages with one key: `signer_new`, `signer_sign`, `signer_free` (the key is prepared once).
+Legacy, broken and research algorithms (MD5, round-1 candidates, ...) need the `root_*` calls and the NextSSL library.
 
 Guides, with complete examples:
 
@@ -131,8 +132,13 @@ Guides, with complete examples:
 - **Safe by default.** All untrusted input (lengths, parameters, encodings) is validated in Rust; every error is
   explicit. Only `safe`/`standard` tiers are on the default API; legacy, broken and research algorithms need the
   `nextssl_root` API.
-- **Tested.** Published test vectors (NIST KAT, ACVP/CAVP, RFC, Wycheproof) are replayed where they exist; every
-  algorithm gets round-trip, tamper and size checks, sanitizer builds and a symbol check, in CI on Linux, Windows,
-  macOS and WASM.
+- **Tested.** Published test vectors are replayed where they exist ({kat} algorithms; {independent} of them against
+  vectors made independently of the code: NIST ACVP/CAVP, the standard, an RFC, Wycheproof). Every algorithm gets
+  round-trip, tamper and size checks and sanitizer builds, in CI on Linux, Windows, macOS and WASM. CommonSSL and
+  TinySSL are also checked for secret-dependent branches ([docs/CONSTANT_TIME.md](docs/CONSTANT_TIME.md)).
+- **Clear licenses for products.** CommonSSL and TinySSL contain only code with a recorded license. NextSSL also holds
+  algorithms whose upstream states no license, for research and testing ([docs/LICENSING.md](docs/LICENSING.md)).
+- **Open about how it is built.** Governance, decisions and the use of AI tools are written down:
+  [GOVERNANCE.md](GOVERNANCE.md), [docs/DECISIONS.md](docs/DECISIONS.md), [docs/AI_ASSISTANCE.md](docs/AI_ASSISTANCE.md).
 
 ## Algorithms

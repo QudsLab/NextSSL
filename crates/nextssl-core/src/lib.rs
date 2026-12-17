@@ -27,12 +27,12 @@ pub use len::{Len, Sizes};
 pub use params::{ParamSpec, ParamType, Params, Value};
 pub use tier::{Kind, Status, Tier};
 pub use traits::{
-    check_party, check_threshold, Aead, AeadKeyed, AeadNsec, AeadStream, BlockCipher, BlockMode,
-    BlockModeKeyed, Checksum, CipherStream, Drbg, Encoding, EntropySource, Hash, HashToCurve, He,
-    HeKeys, HeOp, Kdf, Kem, Kex, KeyedBlockCipher, Mac, MacKeyed, Mode, Oprf, Pake, PakeRole,
-    PakeState, PakeStep, Pke, Pow, Prng, PwHash, Sign, StatefulSign, Stream, StreamCipher,
-    StreamKeyed, Threshold, ThresholdOp, ThresholdSession, ThresholdState, ThresholdStep, Vdf, Xof,
-    Zk, MAX_INPUT_LEN,
+    check_party, check_threshold, signer, Aead, AeadKeyed, AeadNsec, AeadStream, BlockCipher,
+    BlockMode, BlockModeKeyed, Checksum, CipherStream, Drbg, Encoding, EntropySource, Hash,
+    HashToCurve, He, HeKeys, HeOp, Kdf, Kem, Kex, KeyedBlockCipher, Mac, MacKeyed, Mode, Oprf,
+    Pake, PakeRole, PakeState, PakeStep, Pke, Pow, Prng, PwHash, Sign, SigningKey, StatefulSign,
+    Stream, StreamCipher, StreamKeyed, Threshold, ThresholdOp, ThresholdSession, ThresholdState,
+    ThresholdStep, Vdf, Xof, Zk, MAX_INPUT_LEN,
 };
 pub use zeroize::{Zeroize, ZeroizeOnDrop, Zeroizing};
 

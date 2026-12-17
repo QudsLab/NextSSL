@@ -700,6 +700,27 @@ pub fn sign_detached(
     one(sig.into_vec())
 }
 
+/// Prepares `sk` once for many signatures (`nextssl_signer_new`): tier and parameters are checked
+/// here, and the private-key length too, so a wrong key fails before the first signature.
+pub fn signer_new(policy: Policy, alg: &str, params: Option<&str>, sk: &[u8]) -> Result<u64, Fail> {
+    let s = make!(new_sign_in, Kind::Sign, policy, alg, params);
+    let k = nextssl_core::signer(s, &privkey(sk)?)?;
+    handles::insert(Obj::Signer(std::sync::Arc::from(k), policy))
+}
+
+/// One detached signature with a prepared key; the handle stays open.
+pub fn signer_sign(handle: u64, msg: &[u8], ctx: &[u8]) -> R {
+    chk(msg)?;
+    let (k, policy) = handles::signer(handle)?;
+    let sig = k.sign(msg, ctx, &mut *rng(policy)?)?;
+    one(sig.into_vec())
+}
+
+/// Releases a prepared key; its key material is wiped on drop.
+pub fn signer_free(handle: u64) -> Result<(), Fail> {
+    handles::remove_signer(handle).map(drop)
+}
+
 pub fn verify_detached(
     policy: Policy,
     alg: &str,
