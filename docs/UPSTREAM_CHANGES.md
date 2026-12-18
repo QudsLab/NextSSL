@@ -26274,7 +26274,7 @@ Crates: xmss-sha2-10-192, xmss-sha2-10-256, xmss-sha2-10-512, xmss-sha2-16-192, 
 
 Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c reads the signing index with `idx = (unsigned long)bytes_to_ull(...)` into an `unsigned long long`. With a 32-bit `long` the cast drops the high bits, so an index >= 2^32 (total height 40/60) would sign with a reused one-time key, and an exhausted key (index set to all ones) would sign again. The compiled copy (OUT_DIR) casts to `unsigned long long`, the value the code means on LP64; LP64 targets compile the verbatim file.
 
-## 3. Compatibility files (533 distinct files, 252 names)
+## 3. Compatibility files (535 distinct files, 253 names)
 
 | file | variants | crates | purpose (first comment) |
 |---|---|---|---|
@@ -26375,6 +26375,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `emmintrin.h` | 1 | 11 | NextSSL compat header (NOT upstream code, not crypto): <emmintrin.h> for targets without SSE2. The mpfq sources use the GCC |
 | `endian.h` | 1 | 2 | NextSSL compat (not upstream): htobe16 is used only by the never called print functions of src/sum.c. |
 | `estream-functions.h` | 1 | 3 | Key size in bits. |
+| `forced_memzero.c` | 1 | 4 | NextSSL compat: forced_memzero() as defined in hostap src/utils/common.c (BSD-3-Clause, commit 0c4d1511cd249a69b014b09d231fd88449dd6a27), |
 | `gmp.h` | 1 | 21 | NextSSL compat (not upstream code): ffi includes <gmp.h> and uses nothing of it. |
 | `hash.h` | 1 | 6 | NextSSL compat (not upstream): replaces lib/hash/hash.h of the HQC package, an OpenSSL SHA-512 wrapper. |
 | `hash/crypto_hash.h` | 1 | 6 |  |
@@ -26382,7 +26383,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `hash_sha3512.c` | 1 | 6 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha3512, computed by EVP_sha3_512 of nextssl-ossl-min. |
 | `hash_sha512.c` | 1 | 9 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha512, computed by EVP_sha512 of nextssl-ossl-min. |
 | `human.h` | 1 | 2 | NextSSL compat (not upstream): only the never called print functions of src/sum.c use these. |
-| `includes.h` | 1 | 4 | NextSSL portability header (not upstream code): stands in for OpenSSH's includes.h/config.h for umac.c and |
+| `includes.h` | 2 | 8 | NextSSL compat (ours, not upstream): stands in for hostap src/utils/includes.h, which also pulls in socket |
 | `keccak/KangarooTwelve.h` | 1 | 2 | NextSSL compat (not upstream code): the 2017 KangarooTwelve call of the package is XKCP's KT128 (same function). |
 | `kernel/crypto/internal/hash.h` | 1 | 1 |  |
 | `kernel/linux/init.h` | 1 | 1 |  |
@@ -26727,6 +26728,8 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `WITH_CURVE_SECP384R1` | 6 |
 | `WITH_CURVE_SECP521R1` | 6 |
 | `main=nextssl_unused_main` | 6 |
+| `CONFIG_CRYPTO_INTERNAL` | 4 |
+| `CONFIG_NO_STDOUT_DEBUG` | 4 |
 | `HAVE_RANDOMBYTES_NORETVAL` | 4 |
 | `MAYO_BUILD_TYPE_OPT` | 4 |
 | `NS_KEYLEN=8` | 4 |

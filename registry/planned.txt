@@ -308,8 +308,6 @@
 000e98 c6196103ea3d0fdc ibe-waters09-dual
 000e99 1df9494f4d4202ec acpkm
 000e9a 4bc74731f0be8709 evp-bytestokey
-000e9b 382a9e7099377273 ieee80211-kdf-sha256
-000e9c 8b6850749e1d2d05 ieee80211-prf
 000e9d a44845cee1eeea5a ikev1-prf
 000e9e d3e958d7075ad53b ikev2-prf-plus
 000e9f 44e9d339f24f674c krb5kdf
@@ -588,7 +586,6 @@
 000fbe 392fa5fb2b73ca50 blum-blum-shub
 000fbf 2489b4c91ea2def3 blum-micali
 000fc0 36208172811ef757 dual-ec-drbg
-000fc1 b5b803c40047cb5a eap-fips186-2-prf
 000fc2 dabd6ce01860f971 fips186-2-prng
 000fc3 bbc093b9819f87c7 fortuna
 000fc4 92d4bb92ff2b0bb3 keccak-prg

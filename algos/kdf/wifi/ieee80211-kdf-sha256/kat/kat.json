@@ -1,0 +1,33 @@
+{
+ "algorithm": "ieee80211-kdf-sha256",
+ "vectors": [
+  {
+   "id": "computed with Python hmac/hashlib from the published formula: HMAC-SHA256(K, i (LE16) || label || context || Length in bits (LE16)); Length is 16 bits, so at most 8191 bytes",
+   "key_hex": "616263",
+   "salt_hex": "64617461",
+   "info_hex": "4b44462074657374",
+   "out_hex": "9efd6eb02758cb7370a86f8a305375d41f8f21c2e47447f584f7d2291143d4d4"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from the published formula: HMAC-SHA256(K, i (LE16) || label || context || Length in bits (LE16)); Length is 16 bits, so at most 8191 bytes",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "salt_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b",
+   "info_hex": "5061697277697365206b657920657870616e73696f6e",
+   "out_hex": "cc8e1d016fea59750ab127aa718431afb424cb52f0e39c1f99491d078a4f1fc8989889186b9f3827ecc1092ab64587dd"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from the published formula: HMAC-SHA256(K, i (LE16) || label || context || Length in bits (LE16)); Length is 16 bits, so at most 8191 bytes",
+   "key_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+   "salt_hex": "010203",
+   "info_hex": "46542d5231",
+   "out_hex": "74ee1d1b24a24e89b80fc2c0f65f4fee985fdaa0bbe1eb16b70baff9b3b0498d080c647a4bf619688a451b9a1f049b1bb4a93d9053433f9bee9742ec82e1ea3ea2d85555d53290e6ad4b8b2351fd3c85e6ef720e4c48c29252f4249a79d9a6a81ede6dad"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from the published formula: HMAC-SHA256(K, i (LE16) || label || context || Length in bits (LE16)); Length is 16 bits, so at most 8191 bytes",
+   "key_hex": "6b",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "3a"
+  }
+ ]
+}

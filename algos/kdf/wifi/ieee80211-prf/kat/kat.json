@@ -1,0 +1,54 @@
+{
+ "algorithm": "ieee80211-prf",
+ "vectors": [
+  {
+   "key_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+   "salt_hex": "4869205468657265",
+   "info_hex": "707265666978",
+   "out_hex": "bcd4c650b30b9684951829e0d75f9d54b862175ed9f00606e17d8da35402ffee75df78c3d31e0f889f012120c0862beb67753e7439ae242edb8373698356cf5a",
+   "id": "hostap crypto_module_tests.c test case 0 (IEEE 802.11 PRF-SHA1)"
+  },
+  {
+   "key_hex": "4a656665",
+   "salt_hex": "7768617420646f2079612077616e7420666f72206e6f7468696e673f",
+   "info_hex": "707265666978",
+   "out_hex": "51f4de5b33f249adf81aeb713a3c20f4fe631446fabdfa58244759ae58ef9009a99abf4eac2ca5fa87e692c440eb40023e7babb206d61de7b92f41529092b8fc",
+   "id": "hostap crypto_module_tests.c test case 1 (IEEE 802.11 PRF-SHA1)"
+  },
+  {
+   "key_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "salt_hex": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+   "info_hex": "707265666978",
+   "out_hex": "e1ac546ec4cb636f9976487be5c86be17a0252ca5d8d8df12cfb0473525249ce9dd8d177ead710bc9b590547239107aef7b4abd43d87f0a68f1cbd9e2b6f7607",
+   "id": "hostap crypto_module_tests.c test case 2 (IEEE 802.11 PRF-SHA1)"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from the published formula: HMAC-SHA1(K, label || 0x00 || data || i) for i = 0, 1, ... (one-byte counter: at most 255 blocks)",
+   "key_hex": "616263",
+   "salt_hex": "64617461",
+   "info_hex": "4b44462074657374",
+   "out_hex": "fa24c7c6b711dfbdb6e07957db8ed48d6300fc60237ec20b0b09edb49442edd1"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from the published formula: HMAC-SHA1(K, label || 0x00 || data || i) for i = 0, 1, ... (one-byte counter: at most 255 blocks)",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "salt_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b",
+   "info_hex": "5061697277697365206b657920657870616e73696f6e",
+   "out_hex": "66166940b5976e3a344af5adcf14eccf599f16bc1492e57178ae62011476581c8a861c2fd95f1d913a2b364611e0898b"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from the published formula: HMAC-SHA1(K, label || 0x00 || data || i) for i = 0, 1, ... (one-byte counter: at most 255 blocks)",
+   "key_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+   "salt_hex": "010203",
+   "info_hex": "46542d5231",
+   "out_hex": "b8f27fe0b32c689a2270ab63ed69f3e2bc345a879ea2beec7b7c304d397e9b54bc55dceb4b279bbf0e4aa37b7b2f08ca312d55d8e8fd475f24c56934863fc9b98f3e4c2587a03e947faaccc385681867b2e7f75f0f91315db191709619eff318f31e0398"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from the published formula: HMAC-SHA1(K, label || 0x00 || data || i) for i = 0, 1, ... (one-byte counter: at most 255 blocks)",
+   "key_hex": "6b",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "25"
+  }
+ ]
+}

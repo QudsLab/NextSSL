@@ -425,6 +425,7 @@
 "https://sources.debian.org/data/main/c/cfs/1.4.1-17/" = ["macguffin"]
 "https://static.crates.io/crates/aegis/aegis-0.9.20.crate" = ["aegis128l-aegisc", "aegis128x4-aegisc", "aegis256-aegisc", "aegis256x4-aegisc"]
 "https://tosc.iacr.org/index.php/ToSC/article/download/8356/7705" = ["snow-v"]
+"https://w1.fi/cgit/hostap" = ["eap-fips186-2-prf", "erp-kdf-sha256", "ieee80211-kdf-sha256", "ieee80211-prf"]
 "https://web.archive.org/web/2008id_/http://www.ecrypt.eu.org/stream/p3ciphers/grain/grain_p3source.zip" = ["grain-v1"]
 "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/abc/abcsource.zip" = ["abc-v1"]
 "https://web.archive.org/web/2012id_/http://www.ecrypt.eu.org/stream/ciphers/achterbahn/achterbahnsource.zip" = ["achterbahn-v1"]

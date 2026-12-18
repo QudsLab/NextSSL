@@ -3122,30 +3122,6 @@ source = "https://github.com/openssl/openssl"
 license = "Apache-2.0"
 notes = "legacy MD5-based password to key and IV derivation used by openssl enc"
 
-["ieee80211-kdf-sha256"]
-name = "IEEE 802.11 KDF (SHA-256, 802.11r/w)"
-category = "kdf"
-family = "wifi"
-kind = "code-exists"
-status = "standard"
-reason = "not imported yet"
-source = "https://git.w1.fi/hostap.git"
-spec = "https://en.wikipedia.org/wiki/IEEE_802.11i-2004"
-license = "BSD-3-Clause"
-notes = "HMAC-SHA256 counter KDF for FT and AKM suites"
-
-["ieee80211-prf"]
-name = "IEEE 802.11 PRF (SHA-1 based, WPA2 PTK)"
-category = "kdf"
-family = "wifi"
-kind = "code-exists"
-status = "standard"
-reason = "not imported yet"
-source = "https://git.w1.fi/hostap.git"
-spec = "https://en.wikipedia.org/wiki/IEEE_802.11i-2004"
-license = "BSD-3-Clause"
-notes = "PRF-X used for pairwise transient key derivation"
-
 ["ikev1-prf"]
 name = "IKEv1 key derivation (RFC 2409)"
 category = "kdf"
@@ -5935,18 +5911,6 @@ source = "https://github.com/bcgit/bc-java"
 spec = "https://en.wikipedia.org/wiki/Dual_EC_DRBG"
 license = "MIT"
 notes = "NIST SP 800-90A (withdrawn); suspected backdoor; Bouncy Castle DualECSP800DRBG"
-
-["eap-fips186-2-prf"]
-name = "EAP-SIM/AKA FIPS 186-2 PRF"
-category = "prng"
-family = "eap"
-kind = "code-exists"
-status = "legacy"
-reason = "not imported yet"
-source = "https://git.w1.fi/hostap.git"
-spec = "https://www.rfc-editor.org/rfc/rfc4186"
-license = "BSD-3-Clause"
-notes = "SHA-1 G-function based key expansion"
 
 ["fips186-2-prng"]
 name = "FIPS 186-2 Appendix 3.1 DSA random number generator"

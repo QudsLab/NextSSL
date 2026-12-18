@@ -10104,6 +10104,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextssl-algo-eap-fips186-2-prf"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
 name = "nextssl-algo-earworm-phc"
 version = "0.0.2"
 dependencies = [
@@ -12119,6 +12131,18 @@ dependencies = [
  "nextssl-cbuild",
  "nextssl-core",
  "object 0.37.3",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-erp-kdf-sha256"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
  "zeroize",
 ]
 
@@ -16057,6 +16081,30 @@ dependencies = [
  "nextssl-cbuild",
  "nextssl-core",
  "object 0.37.3",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ieee80211-kdf-sha256"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
+ "zeroize",
+]
+
+[[package]]
+name = "nextssl-algo-ieee80211-prf"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "object 0.37.3",
+ "serde_json",
  "zeroize",
 ]
 
@@ -41193,6 +41241,7 @@ dependencies = [
  "nextssl-algo-e2",
  "nextssl-algo-eaglesign3-r1",
  "nextssl-algo-eaglesign5-r1",
+ "nextssl-algo-eap-fips186-2-prf",
  "nextssl-algo-earworm-phc",
  "nextssl-algo-eccsi",
  "nextssl-algo-ecdh-bign-curve256v1",
@@ -41371,6 +41420,7 @@ dependencies = [
  "nextssl-algo-enrupt-256-sha3r1",
  "nextssl-algo-enrupt-384-sha3r1",
  "nextssl-algo-enrupt-512-sha3r1",
+ "nextssl-algo-erp-kdf-sha256",
  "nextssl-algo-esch-384",
  "nextssl-algo-esch256v1",
  "nextssl-algo-esch256v2",
@@ -41738,6 +41788,8 @@ dependencies = [
  "nextssl-algo-idea",
  "nextssl-algo-idea-nxt-128",
  "nextssl-algo-idea-nxt-64",
+ "nextssl-algo-ieee80211-kdf-sha256",
+ "nextssl-algo-ieee80211-prf",
  "nextssl-algo-ifeed",
  "nextssl-algo-ifeedaes128n104v1",
  "nextssl-algo-ifeedaes128n96v1",

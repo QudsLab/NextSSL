@@ -1,0 +1,40 @@
+{
+ "algorithm": "eap-fips186-2-prf",
+ "vectors": [
+  {
+   "key_hex": "bd029bbe7f51960bcf9edb2b61f06f0feb5a38b6",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "2070b3223dba372fde1c0ffc7b2e3b498b2606143c6c18bacb0f6c55babb13788e20d737a3275116",
+   "id": "NIST DSS example (Examples-1024bit.pdf), as in hostap test_fips186_2_prf"
+  },
+  {
+   "key_hex": "0000000000000000000000000000000000000000",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "92b404e556588ced6c1acd4ebf053f6809f73a9355acad4d81ef20b346f80f4a2bf74a28de570979",
+   "id": "computed with a Python SHA-1 compression from FIPS 186-2 CN1 3.1 (b = 160, XSEED = 0)"
+  },
+  {
+   "key_hex": "000102030405060708090a0b0c0d0e0f10111213",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "8db599c21548b770b9393d49fb09fba131eec8d47a51d75c61d8778193c203074b8355ea7ca7d374895d988cadd4ade34f97671cfa6079392fbbe9f5b522c993007cc6b38cfc757a4907d6c8815041b2",
+   "id": "computed with a Python SHA-1 compression from FIPS 186-2 CN1 3.1 (b = 160, XSEED = 0)"
+  },
+  {
+   "key_hex": "ffffffffffffffffffffffffffffffffffffffff",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "ce8dd97eb53de8b8997d71af15eed31ffc822deb269cb566a0a9645811a3d9c977c5d8fbe8ddf6bb250ad5a6f79c5077e60dc556a758d9cd5922419da8e53b1a4674e9d0a7b47de245435cf47531c1e45fe958642d4544053456febb48d392e980733a0e78e62f44a1a360dbc6bcd55a533f71d6501ed20f26c6c65b070a187990801714232c692c9184e491bb1affc3c7db4335af128e88533632059d6db51c",
+   "id": "computed with a Python SHA-1 compression from FIPS 186-2 CN1 3.1 (b = 160, XSEED = 0)"
+  },
+  {
+   "key_hex": "6465666768696a6b6c6d6e6f7071727374757677",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "7d5b12b7aecd532c6e19038c03eded28665665a8d11e18b9130b49e432a783a12255c5724a5e35a4",
+   "id": "computed with a Python SHA-1 compression from FIPS 186-2 CN1 3.1 (b = 160, XSEED = 0)"
+  }
+ ]
+}

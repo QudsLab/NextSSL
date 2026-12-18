@@ -2,7 +2,7 @@
  "generated_by": "tools/evidence.py",
  "counts": {
   "kat": 2125,
-  "pending": 87,
+  "pending": 91,
   "self-tested": 1303,
   "upstream-limited": 4
  },
@@ -4417,6 +4417,12 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "eap-fips186-2-prf": {
+   "evidence": "pending",
+   "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "earworm-phc": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -5484,6 +5490,12 @@
    "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "research"
+  },
+  "erp-kdf-sha256": {
+   "evidence": "pending",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "esch-384": {
    "evidence": "self-tested",
@@ -7689,6 +7701,18 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "ieee80211-kdf-sha256": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ieee80211-prf": {
+   "evidence": "pending",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "ifeed": {
    "evidence": "self-tested",

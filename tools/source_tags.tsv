@@ -61,6 +61,7 @@ repo:Vozec	third-party	third-party implementation
 repo:jackiecan	third-party	third-party implementation
 repo:mikedld	third-party	individual's implementation (HAVAL)
 repo:torvalds	library	Linux kernel crypto
+repo:cgit	library	hostap (wpa_supplicant/hostapd, w1.fi cgit)
 url:ecrypt.eu.org	designer	eSTREAM submission package (designers' code)
 url:ecrypt.eu.org	designer	eSTREAM submission package (designers' code)
 repo:PQCMayo	designer	designers' reference (MAYO)

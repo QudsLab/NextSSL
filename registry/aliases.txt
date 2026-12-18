@@ -239,7 +239,10 @@ kangarootwelve k12
 kt256 kangarootwelve-256
 shake256 shake-256
 shake128 shake-128
+ieee80211-kdf-sha256 kdf-sha256-80211 ft-kdf-sha256
+ieee80211-prf ieee80211-prf-sha1 prf-sha1-80211i wpa-prf-sha1
 128-eia3 eia3 128eia3
+eap-fips186-2-prf fips186-2-prf eap-sim-prf eap-aka-prf
 secp384r1-mlkem1024 SecP384r1MLKEM1024
 x25519-mlkem768 X25519MLKEM768
 ecdh-brainpoolp192r1 curve-brainpoolp192r1
@@ -265,3 +268,4 @@ dh-modp768 kex-dh-modp-768 dh-oakley-group1
 dh-rfc5114-1024-160 kex-dh-modp-1024-160
 dh-rfc5114-2048-224 kex-dh-modp-2048-224
 dh-rfc5114-2048-256 kex-dh-modp-2048-256
+erp-kdf-sha256 rfc5295-kdf-sha256 eap-usrk-kdf

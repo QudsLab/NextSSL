@@ -24649,6 +24649,33 @@ pub mod eaglesign5_r1 {
     }
 }
 
+/// `eap-fips186-2-prf` (kdf, tier legacy).
+#[cfg(feature = "full")]
+pub mod eap_fips186_2_prf {
+    /// Registry id.
+    pub const ID: &str = "eap-fips186-2-prf";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn derive(
+        ikm: &::nextssl_core::SymmetricKey,
+        salt: &[u8],
+        info: &[u8],
+        out_len: usize,
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::kdf(ID, ikm, salt, info, out_len)
+    }
+    pub fn derive_with(
+        params: &::nextssl_core::Params,
+        ikm: &::nextssl_core::SymmetricKey,
+        salt: &[u8],
+        info: &[u8],
+        out_len: usize,
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::kdf_with(ID, params, ikm, salt, info, out_len)
+    }
+}
+
 /// `earworm-phc` (pwhash, tier research).
 #[cfg(feature = "full")]
 pub mod earworm_phc {
@@ -29967,6 +29994,33 @@ pub mod enrupt_512_sha3r1 {
     }
     pub fn hash_with(params: &::nextssl_core::Params, data: &[u8]) -> crate::Result<Vec<u8>> {
         crate::hash_with(ID, params, data)
+    }
+}
+
+/// `erp-kdf-sha256` (kdf, tier candidate).
+#[cfg(feature = "full")]
+pub mod erp_kdf_sha256 {
+    /// Registry id.
+    pub const ID: &str = "erp-kdf-sha256";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn derive(
+        ikm: &::nextssl_core::SymmetricKey,
+        salt: &[u8],
+        info: &[u8],
+        out_len: usize,
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::kdf(ID, ikm, salt, info, out_len)
+    }
+    pub fn derive_with(
+        params: &::nextssl_core::Params,
+        ikm: &::nextssl_core::SymmetricKey,
+        salt: &[u8],
+        info: &[u8],
+        out_len: usize,
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::kdf_with(ID, params, ikm, salt, info, out_len)
     }
 }
 
@@ -41827,6 +41881,60 @@ pub mod idea_nxt_64 {
         block: &mut [u8],
     ) -> crate::Result<()> {
         crate::block_decrypt_with(ID, params, key, block)
+    }
+}
+
+/// `ieee80211-kdf-sha256` (kdf, tier candidate).
+#[cfg(feature = "full")]
+pub mod ieee80211_kdf_sha256 {
+    /// Registry id.
+    pub const ID: &str = "ieee80211-kdf-sha256";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn derive(
+        ikm: &::nextssl_core::SymmetricKey,
+        salt: &[u8],
+        info: &[u8],
+        out_len: usize,
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::kdf(ID, ikm, salt, info, out_len)
+    }
+    pub fn derive_with(
+        params: &::nextssl_core::Params,
+        ikm: &::nextssl_core::SymmetricKey,
+        salt: &[u8],
+        info: &[u8],
+        out_len: usize,
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::kdf_with(ID, params, ikm, salt, info, out_len)
+    }
+}
+
+/// `ieee80211-prf` (kdf, tier candidate).
+#[cfg(feature = "full")]
+pub mod ieee80211_prf {
+    /// Registry id.
+    pub const ID: &str = "ieee80211-prf";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn derive(
+        ikm: &::nextssl_core::SymmetricKey,
+        salt: &[u8],
+        info: &[u8],
+        out_len: usize,
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::kdf(ID, ikm, salt, info, out_len)
+    }
+    pub fn derive_with(
+        params: &::nextssl_core::Params,
+        ikm: &::nextssl_core::SymmetricKey,
+        salt: &[u8],
+        info: &[u8],
+        out_len: usize,
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::kdf_with(ID, params, ikm, salt, info, out_len)
     }
 }
 
@@ -120959,6 +121067,8 @@ mod generated_module_list {
             #[cfg(feature = "full")]
             ("eaglesign5-r1", crate::eaglesign5_r1::INFO.id),
             #[cfg(feature = "full")]
+            ("eap-fips186-2-prf", crate::eap_fips186_2_prf::INFO.id),
+            #[cfg(feature = "full")]
             ("earworm-phc", crate::earworm_phc::INFO.id),
             #[cfg(feature = "copyleft")]
             ("eccsi", crate::eccsi::INFO.id),
@@ -121374,6 +121484,8 @@ mod generated_module_list {
             ("enrupt-384-sha3r1", crate::enrupt_384_sha3r1::INFO.id),
             #[cfg(feature = "full")]
             ("enrupt-512-sha3r1", crate::enrupt_512_sha3r1::INFO.id),
+            #[cfg(feature = "full")]
+            ("erp-kdf-sha256", crate::erp_kdf_sha256::INFO.id),
             #[cfg(feature = "full")]
             ("esch-384", crate::esch_384::INFO.id),
             #[cfg(feature = "copyleft")]
@@ -122204,6 +122316,10 @@ mod generated_module_list {
             ("idea-nxt-128", crate::idea_nxt_128::INFO.id),
             #[cfg(feature = "full")]
             ("idea-nxt-64", crate::idea_nxt_64::INFO.id),
+            #[cfg(feature = "full")]
+            ("ieee80211-kdf-sha256", crate::ieee80211_kdf_sha256::INFO.id),
+            #[cfg(feature = "full")]
+            ("ieee80211-prf", crate::ieee80211_prf::INFO.id),
             #[cfg(feature = "full")]
             ("ifeed", crate::ifeed::INFO.id),
             #[cfg(feature = "full")]

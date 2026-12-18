@@ -1,0 +1,22 @@
+id        = "eap-fips186-2-prf"
+kind      = "kdf"
+category  = "kdf"
+family    = "eap"
+aliases   = ["fips186-2-prf", "eap-sim-prf", "eap-aka-prf"]
+tier      = "legacy"
+status    = "active"
+standards = ["FIPS 186-2 Change Notice 1 Appendix 3.1 (random number generator, G from SHA-1)", "RFC 4186 7", "RFC 4187 7"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://w1.fi/cgit/hostap", commit = "0c4d1511cd249a69b014b09d231fd88449dd6a27", license = "BSD-3-Clause", files = ["src/utils/build_config.h", "src/utils/common.h", "src/utils/os.h", "src/utils/wpa_debug.h", "src/utils/wpabuf.h", "src/crypto/crypto.h", "src/crypto/md5.h", "src/crypto/fips_prf_internal.c", "src/crypto/sha1-internal.c", "src/crypto/sha1.h", "src/crypto/sha1_i.h", "COPYING", "README", "LICENSE"] }
+# hostap fips186_2_prf() compiled verbatim; shim.c and compat/ are ours (calls and headers only, see upstream/ORIGIN.md).
+# FIPS 186-2 (change notice 1) PRF with the SHA-1 G function, as EAP-SIM and EAP-AKA expand the master key. Key = K, salt = data, info = label (no NUL bytes).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 20, max = 20 }
+salt = { min = 0, max = 0 }
+info = { min = 0, max = 0 }
+out = { min = 40, max = 40960 }

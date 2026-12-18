@@ -36759,6 +36759,76 @@
       }
     },
     {
+      "id": "eap-fips186-2-prf",
+      "kind": "kdf",
+      "category": "kdf",
+      "family": "eap",
+      "aliases": [
+        "fips186-2-prf",
+        "eap-sim-prf",
+        "eap-aka-prf"
+      ],
+      "tier": "legacy",
+      "status": "active",
+      "standards": [
+        "FIPS 186-2 Change Notice 1 Appendix 3.1 (random number generator, G from SHA-1)",
+        "RFC 4186 7",
+        "RFC 4187 7"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "key": {
+          "min": 20,
+          "max": 20
+        },
+        "out": {
+          "min": 40,
+          "max": 40960
+        },
+        "salt": {
+          "min": 0,
+          "max": 0
+        },
+        "info": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "upstream": {
+        "repo": "https://w1.fi/cgit/hostap",
+        "commit": "0c4d1511cd249a69b014b09d231fd88449dd6a27",
+        "license": "BSD-3-Clause",
+        "files": [
+          "src/utils/build_config.h",
+          "src/utils/common.h",
+          "src/utils/os.h",
+          "src/utils/wpa_debug.h",
+          "src/utils/wpabuf.h",
+          "src/crypto/crypto.h",
+          "src/crypto/md5.h",
+          "src/crypto/fips_prf_internal.c",
+          "src/crypto/sha1-internal.c",
+          "src/crypto/sha1.h",
+          "src/crypto/sha1_i.h",
+          "COPYING",
+          "README",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "kdf/eap/eap-fips186-2-prf",
+      "source": {
+        "tag": "library",
+        "label": "hostap (wpa_supplicant/hostapd, w1.fi cgit)"
+      }
+    },
+    {
       "id": "earworm-phc",
       "kind": "pwhash",
       "category": "pwhash",
@@ -55437,6 +55507,75 @@
         "flags": [
           "web-archive"
         ]
+      }
+    },
+    {
+      "id": "erp-kdf-sha256",
+      "kind": "kdf",
+      "category": "kdf",
+      "family": "wifi",
+      "aliases": [
+        "rfc5295-kdf-sha256",
+        "eap-usrk-kdf"
+      ],
+      "tier": "candidate",
+      "status": "active",
+      "standards": [
+        "RFC 5295 section 3.1.2 (EAP key derivation, HMAC-SHA-256 PRF+)",
+        "RFC 6696 (ERP)"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "key": {
+          "min": 1,
+          "max": 4096
+        },
+        "out": {
+          "min": 1,
+          "max": 8160
+        },
+        "salt": {
+          "min": 0,
+          "max": 65536
+        },
+        "info": {
+          "min": 0,
+          "max": 1024
+        }
+      },
+      "upstream": {
+        "repo": "https://w1.fi/cgit/hostap",
+        "commit": "0c4d1511cd249a69b014b09d231fd88449dd6a27",
+        "license": "BSD-3-Clause",
+        "files": [
+          "src/utils/build_config.h",
+          "src/utils/common.h",
+          "src/utils/os.h",
+          "src/utils/wpa_debug.h",
+          "src/utils/wpabuf.h",
+          "src/crypto/crypto.h",
+          "src/crypto/md5.h",
+          "src/crypto/sha256-kdf.c",
+          "src/crypto/sha256.c",
+          "src/crypto/sha256-internal.c",
+          "src/crypto/sha256.h",
+          "src/crypto/sha256_i.h",
+          "COPYING",
+          "README",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "kdf/wifi/erp-kdf-sha256",
+      "source": {
+        "tag": "library",
+        "label": "hostap (wpa_supplicant/hostapd, w1.fi cgit)"
       }
     },
     {
@@ -76632,6 +76771,143 @@
       "source": {
         "tag": "third-party",
         "label": "individual's implementation (IDEA NXT, Olivier Gay)"
+      }
+    },
+    {
+      "id": "ieee80211-kdf-sha256",
+      "kind": "kdf",
+      "category": "kdf",
+      "family": "wifi",
+      "aliases": [
+        "kdf-sha256-80211",
+        "ft-kdf-sha256"
+      ],
+      "tier": "candidate",
+      "status": "active",
+      "standards": [
+        "IEEE Std 802.11-2016 12.7.1.6.2 KDF (HMAC-SHA-256)"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "key": {
+          "min": 1,
+          "max": 4096
+        },
+        "out": {
+          "min": 1,
+          "max": 8191
+        },
+        "salt": {
+          "min": 0,
+          "max": 65536
+        },
+        "info": {
+          "min": 0,
+          "max": 1024
+        }
+      },
+      "upstream": {
+        "repo": "https://w1.fi/cgit/hostap",
+        "commit": "0c4d1511cd249a69b014b09d231fd88449dd6a27",
+        "license": "BSD-3-Clause",
+        "files": [
+          "src/utils/build_config.h",
+          "src/utils/common.h",
+          "src/utils/os.h",
+          "src/utils/wpa_debug.h",
+          "src/utils/wpabuf.h",
+          "src/crypto/crypto.h",
+          "src/crypto/md5.h",
+          "src/crypto/sha256-prf.c",
+          "src/crypto/sha256.c",
+          "src/crypto/sha256-internal.c",
+          "src/crypto/sha256.h",
+          "src/crypto/sha256_i.h",
+          "COPYING",
+          "README",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "kdf/wifi/ieee80211-kdf-sha256",
+      "source": {
+        "tag": "library",
+        "label": "hostap (wpa_supplicant/hostapd, w1.fi cgit)"
+      }
+    },
+    {
+      "id": "ieee80211-prf",
+      "kind": "kdf",
+      "category": "kdf",
+      "family": "wifi",
+      "aliases": [
+        "ieee80211-prf-sha1",
+        "prf-sha1-80211i",
+        "wpa-prf-sha1"
+      ],
+      "tier": "candidate",
+      "status": "active",
+      "standards": [
+        "IEEE Std 802.11-2016 12.7.1.2 PRF (HMAC-SHA-1)"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "key": {
+          "min": 1,
+          "max": 4096
+        },
+        "out": {
+          "min": 1,
+          "max": 5100
+        },
+        "salt": {
+          "min": 0,
+          "max": 65536
+        },
+        "info": {
+          "min": 0,
+          "max": 1024
+        }
+      },
+      "upstream": {
+        "repo": "https://w1.fi/cgit/hostap",
+        "commit": "0c4d1511cd249a69b014b09d231fd88449dd6a27",
+        "license": "BSD-3-Clause",
+        "files": [
+          "src/utils/build_config.h",
+          "src/utils/common.h",
+          "src/utils/os.h",
+          "src/utils/wpa_debug.h",
+          "src/utils/wpabuf.h",
+          "src/crypto/crypto.h",
+          "src/crypto/md5.h",
+          "src/crypto/sha1-prf.c",
+          "src/crypto/sha1.c",
+          "src/crypto/sha1-internal.c",
+          "src/crypto/sha1.h",
+          "src/crypto/sha1_i.h",
+          "COPYING",
+          "README",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "kdf/wifi/ieee80211-prf",
+      "source": {
+        "tag": "library",
+        "label": "hostap (wpa_supplicant/hostapd, w1.fi cgit)"
       }
     },
     {
