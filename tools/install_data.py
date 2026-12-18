@@ -107,6 +107,8 @@ RELEASED = {
     "lua": ("https://luarocks.org/modules/0xahmadyousuf/{p}",
             shield("luarocks/v/0xahmadyousuf/{p}", "LuaRocks", "lua", "white", "000080", "4A6FD4"),
             "the libraries of this operating system are installed with the rock"),
+    "dart": ("https://pub.dev/packages/{p}", shield("pub/v/{p}", "pub.dev", "dart", "40C4FF", "01579B", "29B6F6"),
+             "the libraries of all platforms are inside the package"),
     "apt": ("../../README.md#apt", shield("github/v/release/QudsLab/NextSSL", "apt", "debian", "white", "A81D33", "D70A53"),
             "after [adding the repository](../../README.md#apt); the header is `/usr/include/{p}/nextssl.h`, "
             "link with `-l{p}`"),

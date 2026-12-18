@@ -136,6 +136,7 @@ def main():
                 items = subs if subs is not None else [os.path.join(dp, f) for dp, _, fs in os.walk(path) for f in fs] \
                     if how == "old-files" else [os.path.join(path, d) for d in os.listdir(path)]
                 n = 0
+                aged = []
                 for p in items:
                     try:
                         m = newest_mtime(p) if os.path.isdir(p) else os.lstat(p).st_mtime
@@ -143,6 +144,22 @@ def main():
                         continue
                     if m < cutoff:
                         rmtree(p) if os.path.isdir(p) else os.remove(p)
+                        n += 1
+                    else:
+                        aged.append((m, p))
+                # Still over the size limit after the age pass: drop the least recently written items
+                # until the cache is at 90 % of its limit (a limit that is never enforced is no limit).
+                left = size(path) if subs is None else sum(size(q) if os.path.isdir(q) else os.lstat(q).st_size for _, q in aged)
+                if left > max_gb * GB:
+                    for m, p in sorted(aged):
+                        if left <= 0.9 * max_gb * GB:
+                            break
+                        try:
+                            ps = size(p) if os.path.isdir(p) else os.lstat(p).st_size
+                            rmtree(p) if os.path.isdir(p) else os.remove(p)
+                        except OSError:
+                            continue
+                        left -= ps
                         n += 1
                 action = f"pruned {n} items"
         rows.append((name, s, max_gb, action))

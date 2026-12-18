@@ -1,0 +1,40 @@
+# pub.dev `commonssl` and `tinyssl` with OIDC: started by job publish-products-dart of ci.yml on the tag
+# <product>-dart-v<version>, because pub.dev trusts only runs on a tag. Each package's admin page: repository
+# QudsLab/NextSSL, tag pattern <product>-dart-v{{version}}, workflow_dispatch events enabled, environment `release`.
+# The package is built again from the product's release archives (checked against SHA256SUMS), as in registries-build.
+name: publish-dart-products
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: startsWith(github.ref, 'refs/tags/tinyssl-dart-v') || startsWith(github.ref, 'refs/tags/commonssl-dart-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          p="${tag%%-dart-v*}"
+          ver="${tag##*-dart-v}"
+          [ "$ver" = "$(python3 tools/product_pkg.py version)" ] || { echo "::error::tag $tag is not version $(python3 tools/product_pkg.py version)"; exit 1; }
+          for q in tinyssl commonssl; do
+            mkdir -p "rel/$q"
+            gh release download "$q-v$ver" -D "rel/$q" -p '*.tar.gz' -p SHA256SUMS
+            (cd "rel/$q" && sha256sum -c --ignore-missing --strict SHA256SUMS && mv ./*.tar.gz ..)
+          done
+          python3 tools/product_lang.py rel pkg
+          cd "pkg/dart/$p"
+          dart pub get
+          dart pub publish --force

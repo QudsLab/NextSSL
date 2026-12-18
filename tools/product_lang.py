@@ -561,6 +561,140 @@ build = {{
     put(out / 'lua' / f'test-{product}.lua', LUA_TEST.format(product=product, title=title, ver=ver, env=product.upper()))
 
 
+DART_NATIVE = """/// Finds the native library that comes with this package ({env}_LIBRARY names a library of your own instead).
+library;
+
+import 'dart:ffi';
+import 'dart:io';
+import 'dart:isolate';
+
+import 'abi.g.dart';
+
+const _platforms = {{
+{table}
+}};
+
+/// Path of the native library.
+Future<String> libraryPath(bool copyleft) async {{
+  if (copyleft) {{
+    throw ArgumentError('{title} has no GPL/LGPL library');
+  }}
+  final own = Platform.environment['{env}_LIBRARY'];
+  if (own != null && own.isNotEmpty) {{
+    return own;
+  }}
+  final name = _platforms[Abi.current()];
+  if (name == null) {{
+    throw UnsupportedError('{product} $abiVersion: no library for ${{Abi.current()}}');
+  }}
+  final uri = await Isolate.resolvePackageUri(Uri.parse('package:{product}/src/native/$name'));
+  if (uri == null) {{
+    throw StateError('{product}: package:{product} cannot be resolved');
+  }}
+  return uri.toFilePath();
+}}
+"""
+
+DART_ABI = {'linux-x64': 'Abi.linuxX64', 'linux-arm64': 'Abi.linuxArm64', 'windows-x64': 'Abi.windowsX64',
+            'windows-arm64': 'Abi.windowsArm64', 'macos-arm64': 'Abi.macosArm64'}
+
+DART_EXAMPLE = """// Smoke test and example: dart run example/example.dart
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:{product}/{product}.dart';
+
+String hex(List<int> b) => b.map((x) => x.toRadixString(16).padLeft(2, '0')).join();
+
+void check(bool ok, String what) {{
+  if (!ok) {{
+    throw StateError(what);
+  }}
+}}
+
+Future<void> main() async {{
+  final n = await {cls}.load();
+  check(hex(n.hash('sha3-512', utf8.encode('abc'))).startsWith('b751850b1a57168a5693cd924b6b096e'), 'sha3-512');
+  final keys = n.call('kem_keygen', ['ml-kem-1024', null]);
+  final enc = n.call('kem_encaps', ['ml-kem-1024', null, keys[0]]);
+  final dec = n.call('kem_decaps', ['ml-kem-1024', null, keys[1], enc[0]]);
+  check(hex(enc[1] as Uint8List) == hex(dec[0] as Uint8List) && (dec[0] as Uint8List).length == 32, 'ml-kem-1024');
+  var failed = false;
+  try {{
+    n.hash('no-such-algorithm', []);
+  }} on {cls}Exception catch (e) {{
+    failed = e.code != 0;
+  }}
+  check(failed, 'no error');
+  check({cls}.version == '{ver}', 'version');
+  print('{title} ${{{cls}.version}} for Dart ok: ${{n.algorithms().length}} algorithms');
+}}
+"""
+
+
+def dart(out, product, ver, libs, lic):
+    """The pub.dev package of a product: the Dart binding under its name, the libraries of every platform inside."""
+    title, _, summary = PRODUCTS[product]
+    cls = title.replace('SSL', 'Ssl')
+    code = read('bindings/dart/lib/nextssl.dart')
+    code = swap(code,
+                ('/// NextSSL (Next Superset Security Library) for Dart: an open, programmable archive of cryptographic '
+                 'algorithms,\n/// post-quantum first.', f'/// {summary} (Dart).\n/// The native library comes with '
+                 'this package.'),
+                ('  /// The main library of the release, downloaded and checked on first use. The environment variable\n'
+                 '  /// `NEXTSSL_LIBRARY` overrides it, `NEXTSSL_CACHE` moves the cache.\n',
+                 f'  /// The library that comes with this package. The environment variable `{product.upper()}_LIBRARY` '
+                 'names\n  /// a library of your own instead.\n'),
+                ('  static Future<NextSsl>? _copyleft;\n', ''))
+    code, n = re.subn(r"\n  /// The library that also holds the GPL/LGPL algorithms\.\n  static Future<NextSsl> loadCopyleft\(\).*?\n      \}\);\n",
+                      '\n', code, flags=re.S)
+    if n != 1:
+        sys.exit('product_lang: loadCopyleft not found in nextssl.dart')
+    code = code.replace('NextSsl', cls).replace("'nextssl: ", f"'{product}: ").replace("'nextssl error ", f"'{product} error ")
+    code = code.replace("'sha3-256', utf8.encode('abc')", "'sha3-512', utf8.encode('abc')").replace(
+        "'ml-kem-768'", "'ml-kem-1024'")
+    d = out / 'dart' / product
+    put(d / 'lib' / f'{product}.dart', code)
+    abi = read('bindings/dart/lib/src/abi.g.dart')
+    abi = re.sub(r"const String abiVersion = '[^']*';", f"const String abiVersion = '{ver}';", abi)
+    abi = re.sub(r"const String abiReleaseUrl = '[^']*';",
+                 f"const String abiReleaseUrl = '{REPO}/releases/download/{product}-v{ver}';", abi)
+    put(d / 'lib' / 'src' / 'abi.g.dart', abi)
+    native = {plat: f"{name.rsplit('.', 1)[0]}-{plat}.{name.rsplit('.', 1)[1]}" for plat, (name, _) in libs.items()}
+    table = '\n'.join(f"  {DART_ABI[k]}: '{v}'," for k, v in native.items())
+    put(d / 'lib' / 'src' / 'native.dart', DART_NATIVE.format(env=product.upper(), table=table, title=title,
+                                                              product=product))
+    for plat, (name, data) in libs.items():
+        put(d / 'lib' / 'src' / 'native' / native[plat], data)
+    for key, v in lic.items():
+        put(d / key, v)
+    put(d / 'LICENSE', (ROOT / 'LICENSE').read_bytes())
+    put(d / 'analysis_options.yaml', read('bindings/dart/analysis_options.yaml'))
+    put(d / 'README.md', f'# {title}\n\n{EARLY}\n{summary}. The native libraries of Linux (x64, arm64), Windows (x64, '
+                         f'arm64) and macOS (arm64) are inside this package; nothing is downloaded.\n\n```dart\n'
+                         f"import 'package:{product}/{product}.dart';\n\nfinal n = await {cls}.load();\n"
+                         f"final digest = n.hash('sha3-512', utf8.encode('abc'));\n```\n\n"
+                         f'The licenses of every algorithm are in `licenses/`. Source and documentation: {REPO}\n')
+    put(d / 'CHANGELOG.md', f'## {ver}\n\n- {title} {ver}, built from {REPO}/releases/tag/{product}-v{ver}.\n')
+    put(d / 'example' / 'example.dart', DART_EXAMPLE.format(product=product, cls=cls, title=title, ver=ver))
+    put(d / 'pubspec.yaml', f"""name: {product}
+description: "{summary}. Dart FFI binding; the native library comes with the package."
+version: {ver}
+homepage: {REPO}
+repository: {REPO}
+issue_tracker: {REPO}/issues
+topics: [cryptography, ffi, security, tls]
+platforms:
+  linux:
+  macos:
+  windows:
+environment:
+  sdk: ^3.4.0
+dependencies:
+  ffi: ^2.1.0
+""")
+
+
 NUGET_CONFIG = '''<?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <packageSources>
@@ -584,6 +718,7 @@ def main():
         maven(out, product, ver, libs, lic)
         gem(out, product, ver, libs, lic)
         lua(out, product, ver, libs, lic)
+        dart(out, product, ver, libs, lic)
         print(f'product_lang: {product} {ver}: {len(libs)} libraries, {sum(len(b) for _, b in libs.values()):,} bytes, '
               f'{len(lic)} license files')
 

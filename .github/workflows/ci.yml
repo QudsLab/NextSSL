@@ -1589,6 +1589,8 @@ jobs:
             tar -czf "out/lua/$p-lua-$ver.tar.gz" -C pkg/lua "$p-lua-$ver"
           done
           cp pkg/lua/*.rockspec pkg/lua/test-*.lua out/lua/
+      - name: pub.dev (package with every platform's library)
+        run: cp -r pkg/dart out/dart
           find out -type f -exec ls -l {} +
       - uses: actions/upload-artifact@v7
         with:
@@ -1670,6 +1672,13 @@ jobs:
             (cd "luasrc/$p/$p-lua-$ver" && luarocks make "../../../lua/$p-$ver-1.rockspec")
             (cd lua && LUA_PATH="$(luarocks path --lr-path);;" LUA_CPATH="$(luarocks path --lr-cpath);;" luajit "test-$p.lua")
           done
+      - uses: dart-lang/setup-dart@v1
+      - name: Dart (the package as pub.dev would serve it, then its example)
+        run: |
+          for p in tinyssl commonssl; do
+            (cd "dart/$p" && dart pub get && dart analyze --fatal-infos && dart run example/example.dart)
+            if [ "${{ matrix.name }}" = linux-x64 ]; then (cd "dart/$p" && dart pub publish --dry-run); fi
+          done
 
   # LuaRocks: the source archive goes to the product's release (the rockspec's source.url), then the rockspec to LuaRocks.
   publish-products-luarocks:
@@ -1704,6 +1713,32 @@ jobs:
             if curl -fsSo /dev/null "https://luarocks.org/$p-$ver-1.rockspec"; then echo "$p $ver is on LuaRocks already"; continue; fi
             gh release view "$p-v$ver" --json assets --jq '.assets[].name' | grep -qx "$p-lua-$ver.tar.gz" || gh release upload "$p-v$ver" "out/lua/$p-lua-$ver.tar.gz"
             luarocks upload "out/lua/$p-$ver-1.rockspec" --api-key="$LUAROCKS_API_KEY"
+          done
+
+  # pub.dev: OIDC is accepted only from a run on a tag, so this job tags <product>-dart-v<version> and starts
+  # publish-dart-products.yml there. The first version of commonssl and tinyssl is published by hand (owner), then the
+  # package admin page enables automated publishing (repository QudsLab/NextSSL, tag pattern <product>-dart-v{{version}},
+  # workflow_dispatch events, environment release).
+  publish-products-dart:
+    name: publish / pub.dev (products)
+    needs: [registries-build, registries-test, products-release]
+    if: ${{ !cancelled() && needs.registries-test.result == 'success' && (needs.products-release.result == 'success' || github.event.inputs.only == 'registries-publish') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(python3 tools/product_pkg.py version)
+          for p in tinyssl commonssl; do
+            if curl -fsSo /dev/null "https://pub.dev/api/packages/$p/versions/$ver"; then echo "$p $ver is on pub.dev already"; continue; fi
+            tag="$p-dart-v$ver"
+            if ! git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then git tag "$tag" && git push origin "refs/tags/$tag"; fi
+            gh workflow run publish-dart-products.yml --ref "$tag"
           done
 
   # RubyGems: one gem per platform for each product. The first push of the names commonssl and tinyssl needs a pending
