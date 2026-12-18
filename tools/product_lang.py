@@ -6,6 +6,8 @@
                                                 OUT/nuget/<product>/    a .NET project, ready for `dotnet pack`
                                                 OUT/nuget-test/<product>/  a console project that uses the package
                                                 OUT/maven/<product>/    a Maven project, ready for `mvn verify`
+                                                OUT/gem/<product>/<platform>/  a platform gem, ready for `gem build`
+                                                OUT/gem-test/test-<product>.rb   its smoke test
 
 The code is the NextSSL binding of the language (bindings/dotnet, bindings/java) under the product's name. The
 difference is where the native library comes from: it is inside the package, byte-identical to the one in the release
@@ -342,6 +344,99 @@ def maven(out, product, ver, libs, lic):
     put(d / 'Smoke.java', JAVA_TEST.format(product=product, title=title, ver=ver))
 
 
+# RubyGems platform of each release platform: one gem per platform, each with its own library.
+GEM_PLATFORMS = {'linux-x64': 'x86_64-linux', 'linux-arm64': 'aarch64-linux', 'windows-x64': 'x64-mingw-ucrt',
+                 'windows-arm64': 'aarch64-mingw-ucrt', 'macos-arm64': 'arm64-darwin'}
+
+RUBY_LIBRARY = '''    # Path of the native library inside this gem ({env}_LIBRARY names a library of your own instead).
+    def library_path(copyleft: false)
+      raise ArgumentError, '{title} has no GPL/LGPL library' if copyleft
+
+      env = ENV['{env}_LIBRARY'].to_s
+      return env unless env.empty?
+
+      File.join(__dir__, '{product}', 'native', '{lib}')
+    end
+'''
+
+RUBY_TEST = '''# Smoke test of the installed gem: ruby test-{product}.rb
+require '{product}'
+h = {title}.digest('sha3-512', 'abc').unpack1('H*')
+abort "sha3-512: #{{h}}" unless h.start_with?('b751850b1a57168a5693cd924b6b096e')
+pk, sk = {title}.call('kem_keygen', 'ml-kem-1024', nil)
+ct, ss = {title}.call('kem_encaps', 'ml-kem-1024', nil, pk)
+abort 'ml-kem-1024: differ' unless {title}.call('kem_decaps', 'ml-kem-1024', nil, sk, ct) == [ss] && ss.bytesize == 32
+begin
+  {title}.digest('no-such-algorithm', '')
+  abort 'no error'
+rescue {title}::Error => e
+  abort "code: #{{e.message}}" if e.code.zero?
+end
+abort "version #{{{title}::VERSION}}" unless {title}::VERSION == '{ver}'
+abort 'library is not the bundled one' unless {title}.library_path.include?(File.join('{product}', 'native'))
+puts "{title} #{{{title}::VERSION}} for Ruby ok: #{{{title}.algorithms.size}} algorithms"
+'''
+
+
+def gem(out, product, ver, libs, lic):
+    """One platform gem per release platform: the Ruby binding under the product's name, the library inside."""
+    title, _, summary = PRODUCTS[product]
+    code = read('bindings/ruby/lib/nextssl.rb')
+    code = swap(code,
+                ("# NextSSL (Next Superset Security Library) for Ruby: an open, programmable archive of cryptographic "
+                 "algorithms,\n# post-quantum first.", f"# {summary} (Ruby).\n# The native library is inside this gem."),
+                ("File.join(__dir__, 'nextssl', 'abi.txt')", f"File.join(__dir__, '{product}', 'abi.txt')"),
+                ("    # Calls nextssl_<name> of the library that also holds the GPL/LGPL algorithms.\n"
+                 "    def call_copyleft(name, *args)\n      invoke(true, name.to_s, args)\n    end\n\n", ''))
+    code, n = re.subn(r"    # Path of the native library, downloaded and verified on first use.*?\n      File\.join\(dest, lib\)\n    end\n",
+                      lambda m: RUBY_LIBRARY.format(title=title, env=product.upper(), product=product, lib='{lib}'),
+                      code, flags=re.S)
+    if n != 1:
+        sys.exit('product_lang: library_path not found in nextssl.rb')
+    # the download code is not needed: the library is in the gem
+    code, n = re.subn(r"    def http_get\(.*?\n    def library\(copyleft\)", "    def library(copyleft)", code, flags=re.S)
+    if n != 1:
+        sys.exit('product_lang: download code not found in nextssl.rb')
+    for old in ("require 'net/http'\n", "require 'rubygems/package'\n", "require 'stringio'\n", "require 'uri'\n",
+                "require 'zlib'\n", "require 'digest'\n"):
+        code = swap(code, (old, ''))
+    code = code.replace('NextSSL', title)
+    abi = read('bindings/ruby/lib/nextssl/abi.txt')
+    abi = re.sub(r'(?m)^version .*$', f'version {ver}', abi)
+    abi = re.sub(r'(?m)^release_url .*$', f'release_url {REPO}/releases/download/{product}-v{ver}', abi)
+    for platform, (name, data) in libs.items():
+        d = out / 'gem' / product / platform
+        put(d / 'lib' / f'{product}.rb', code.replace('{lib}', name))
+        put(d / 'lib' / product / 'abi.txt', abi)
+        put(d / 'lib' / product / 'native' / name, data)
+        for k, v in lic.items():
+            put(d / k, v)
+        put(d / 'LICENSE', (ROOT / 'LICENSE').read_bytes())
+        put(d / 'README.md', f'# {title}\n\n{EARLY}\n{summary}. This gem is for `{GEM_PLATFORMS[platform]}` and holds the '
+                             f'native library of that platform; nothing is downloaded.\n\nSource and documentation: {REPO}\n')
+        put(d / f'{product}.gemspec', f'''Gem::Specification.new do |s|
+  s.name = '{product}'
+  s.version = '{ver}'
+  s.platform = '{GEM_PLATFORMS[platform]}'
+  s.summary = '{summary}'
+  s.description = 'Calls the NextSSL C ABI of {title} through Fiddle. The native library is inside the gem. ' \\
+                  'Early development, not audited.'
+  s.authors = ['QudsLab']
+  s.license = 'Apache-2.0'
+  s.homepage = '{REPO}'
+  s.metadata = {{
+    'source_code_uri' => '{REPO}',
+    'bug_tracker_uri' => '{REPO}/issues',
+    'rubygems_mfa_required' => 'true'
+  }}
+  s.required_ruby_version = '>= 3.0'
+  s.files = Dir['lib/**/*', 'licenses/**/*', 'README.md', 'LICENSE']
+  s.add_dependency 'fiddle', '~> 1.0'
+end
+''')
+    put(out / 'gem-test' / f'test-{product}.rb', RUBY_TEST.format(product=product, title=title, ver=ver))
+
+
 NUGET_CONFIG = '''<?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <packageSources>
@@ -363,6 +458,7 @@ def main():
         libs, lic = libraries(dist, product, ver)
         nuget(out, product, ver, libs, lic)
         maven(out, product, ver, libs, lic)
+        gem(out, product, ver, libs, lic)
         print(f'product_lang: {product} {ver}: {len(libs)} libraries, {sum(len(b) for _, b in libs.values()):,} bytes, '
               f'{len(lic)} license files')
 

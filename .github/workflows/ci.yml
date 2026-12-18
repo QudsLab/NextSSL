@@ -1570,6 +1570,17 @@ jobs:
             cp "pkg/maven/$p/target/$p-$ver.jar" "out/maven/$p/$p.jar"
             cp "pkg/maven/$p/Smoke.java" "out/maven/$p/"
           done
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: RubyGems (one platform gem per platform)
+        run: |
+          mkdir -p out/gem
+          for d in pkg/gem/*/*/; do
+            p=$(basename "$(dirname "$d")")
+            (cd "$d" && gem build --strict "$p.gemspec" && mv ./*.gem ../../../../out/gem/)
+          done
+          cp pkg/gem-test/*.rb out/gem/
           find out -type f -exec ls -l {} +
       - uses: actions/upload-artifact@v7
         with:
@@ -1594,11 +1605,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: linux-x64, os: ubuntu-24.04 }
-          - { name: linux-arm64, os: ubuntu-24.04-arm }
-          - { name: windows-x64, os: windows-latest }
-          - { name: windows-arm64, os: windows-11-arm }
-          - { name: macos-arm64, os: macos-latest }
+          - { name: linux-x64, os: ubuntu-24.04, gem: x86_64-linux }
+          - { name: linux-arm64, os: ubuntu-24.04-arm, gem: aarch64-linux }
+          - { name: windows-x64, os: windows-latest, gem: x64-mingw-ucrt }
+          - { name: windows-arm64, os: windows-11-arm, gem: aarch64-mingw-ucrt }
+          - { name: macos-arm64, os: macos-latest, gem: arm64-darwin }
     defaults:
       run:
         shell: bash
@@ -1622,6 +1633,47 @@ jobs:
         run: |
           for p in tinyssl commonssl; do
             (cd "maven/$p" && java --enable-native-access=ALL-UNNAMED -cp "$p.jar" Smoke.java)
+          done
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+      - name: Ruby
+        run: |
+          ruby -e 'puts RUBY_PLATFORM'
+          for p in tinyssl commonssl; do
+            g=$(ls gem/$p-*-${{ matrix.gem }}.gem)
+            gem install --local --no-document "$g"
+            gem list "^$p\$" -d | grep -q "Platform: ${{ matrix.gem }}" || { echo "::error::$g is not the gem RubyGems picks here"; exit 1; }
+            (cd gem && ruby "test-$p.rb")
+          done
+
+  # RubyGems: one gem per platform for each product. The first push of the names commonssl and tinyssl needs a pending
+  # trusted publisher on rubygems.org (owner); a version that is already there is skipped.
+  publish-products-rubygems:
+    name: publish / RubyGems (products)
+    needs: [registries-build, registries-test, products-release]
+    if: ${{ !cancelled() && needs.registries-test.result == 'success' && (needs.products-release.result == 'success' || github.event.inputs.only == 'registries-publish') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: registries-out
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with:
+          owner: '258022'
+      - run: |
+          for g in gem/*.gem; do
+            if gem push "$g" > push.log 2>&1; then cat push.log
+            elif grep -q 'Repushing of gem versions is not allowed' push.log; then echo "$g is on RubyGems already"
+            else cat push.log; exit 1; fi
           done
 
   publish-products-nuget:
