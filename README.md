@@ -122,6 +122,9 @@ sudo apt update && sudo apt install nextssl
 
 It installs `libnextssl_ffi.so` and `nextssl.h`: `cc app.c -lnextssl_ffi`.
 
+From 0.0.4 the same repository also has `commonssl` and `tinyssl` (`sudo apt install commonssl`). They can be installed
+next to `nextssl`: each keeps its header in its own directory, `cc app.c -I/usr/include/commonssl -lcommonssl`.
+
 ## Release files
 
 Version 0.0.3. Each archive has the library, `nextssl.h` (not for WebAssembly) and the licenses; the native ones also the static library, which is most of the size. The GPL/LGPL algorithms are only in the `copyleft` archives. 

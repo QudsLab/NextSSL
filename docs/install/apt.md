@@ -8,11 +8,8 @@ Three libraries share one C ABI (`nextssl.h`) and the same packages: **CommonSSL
 
 ## <a href="../../README.md#which-library"><img src="../../assets/commonssl_logo.svg" width="28" alt="" /></a> CommonSSL
 
-Download the archive of your platform (shared and static library, `nextssl.h`, licenses):
-
-[![CommonSSL 0.0.3](https://img.shields.io/badge/CommonSSL-0.0.3-2ea043?logo=github&logoColor=white)](https://github.com/QudsLab/NextSSL/releases/tag/commonssl-v0.0.3)
-
-It has `lib/` and `include/nextssl.h`, the same header as NextSSL: `cc app.c -L<that lib> -lcommonssl`.
+`sudo apt install commonssl` (after [adding the repository](../../README.md#apt); the header is `/usr/include/commonssl/nextssl.h`, link with `-lcommonssl`)  
+[![CommonSSL 0.0.3](https://img.shields.io/github/v/release/QudsLab/NextSSL?label=apt&style=for-the-badge&logo=debian&logoColor=white&labelColor=A81D33&color=D70A53)](../../README.md#apt)
 
 Algorithms outside the CommonSSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 
@@ -23,11 +20,8 @@ Algorithms outside the CommonSSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 
 ## <a href="../../README.md#which-library"><img src="../../assets/tinyssl_logo.svg" width="28" alt="" /></a> TinySSL
 
-Download the archive of your platform (shared and static library, `nextssl.h`, licenses):
-
-[![TinySSL 0.0.3](https://img.shields.io/badge/TinySSL-0.0.3-2ea043?logo=github&logoColor=white)](https://github.com/QudsLab/NextSSL/releases/tag/tinyssl-v0.0.3)
-
-It has `lib/` and `include/nextssl.h`, the same header as NextSSL: `cc app.c -L<that lib> -ltinyssl`.
+`sudo apt install tinyssl` (after [adding the repository](../../README.md#apt); the header is `/usr/include/tinyssl/nextssl.h`, link with `-ltinyssl`)  
+[![TinySSL 0.0.3](https://img.shields.io/github/v/release/QudsLab/NextSSL?label=apt&style=for-the-badge&logo=debian&logoColor=white&labelColor=A81D33&color=D70A53)](../../README.md#apt)
 
 Algorithms outside the TinySSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 

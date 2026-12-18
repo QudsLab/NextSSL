@@ -102,6 +102,9 @@ RELEASED = {
     "java": ("https://central.sonatype.com/artifact/io.github.qudslab/{p}",
              shield("maven-central/v/io.github.qudslab/{p}", "Maven%20Central", "openjdk", "white", "4E7896", "F58219"),
              "the libraries of all platforms are inside the jar"),
+    "apt": ("../../README.md#apt", shield("github/v/release/QudsLab/NextSSL", "apt", "debian", "white", "A81D33", "D70A53"),
+            "after [adding the repository](../../README.md#apt); the header is `/usr/include/{p}/nextssl.h`, "
+            "link with `-l{p}`"),
 }
 
 

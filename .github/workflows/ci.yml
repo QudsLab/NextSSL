@@ -1309,10 +1309,12 @@ jobs:
 
   # apt: Debian/Ubuntu packages and a signed flat repository, as files of the GitHub release (tools/apt_repo.sh),
   # signed with the release key of the environment (the Maven key). apt-test installs them from there.
+  # The repository also holds the commonssl and tinyssl packages, built from the products' release archives, so it waits
+  # for products-release too.
   publish-apt:
     name: publish / apt
-    needs: [guard, release]
-    if: ${{ !cancelled() && contains(vars.PUBLISH_TO, 'apt') && (needs.release.result == 'success' || (github.event.inputs.only == 'packages' && github.ref == 'refs/heads/main')) }}
+    needs: [guard, release, products-release]
+    if: ${{ !cancelled() && contains(vars.PUBLISH_TO, 'apt') && ((needs.release.result == 'success' && needs.products-release.result == 'success') || (github.event.inputs.only == 'packages' && github.ref == 'refs/heads/main')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     environment: release
@@ -1370,6 +1372,13 @@ jobs:
           $s apt-get install -y nextssl-copyleft
           dpkg -s nextssl-copyleft | grep -q 'Status: install ok installed'
           [ "$(./t)" = "$want" ]
+          # CommonSSL and TinySSL: installed next to NextSSL, each with its header in /usr/include/<product>
+          for p in commonssl tinyssl; do
+            $s apt-get install -y "$p"
+            gcc t.c -o "t-$p" -I"/usr/include/$p" -l"$p"
+            got=$("./t-$p"); echo "$p nextssl_version: $got"
+            [ "$got" = "$want" ] || { echo "::error::$p library says $got, package is $want"; exit 1; }
+          done
 
   # pub.dev accepts OIDC only from a run on a tag, so this job tags the version and starts publish-dart.yml there. The
   # first version is published by hand.

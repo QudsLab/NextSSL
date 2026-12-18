@@ -5,6 +5,10 @@
 #
 #   nextssl           the library (libnextssl_ffi.so), nextssl.h, the licenses; every algorithm that is not GPL/LGPL
 #   nextssl-copyleft  the same with the GPL/LGPL algorithms; replaces nextssl
+#   commonssl         CommonSSL (libcommonssl.so, /usr/include/commonssl/nextssl.h), from the release commonssl-v<version>
+#   tinyssl           TinySSL (libtinyssl.so, /usr/include/tinyssl/nextssl.h), from the release tinyssl-v<version>
+#                     The products keep their header in their own directory, so all three can be installed together:
+#                     cc app.c -I/usr/include/commonssl -lcommonssl
 #
 # Usage: bash tools/apt_repo.sh <version> <out dir>
 # Needs: gh (GH_TOKEN), dpkg-deb, apt-ftparchive, gpg with exactly one secret key (GNUPGHOME).
@@ -89,10 +93,70 @@ build() { # <platform> <debian arch> <multiarch triplet> <variant: main|copyleft
   rm -rf "$src" "$root"
 }
 
+# CommonSSL and TinySSL: the library of the product's release archive (owner rule: the package carries its library).
+build_product() { # <product> <platform> <debian arch> <multiarch triplet>
+  local pkg=$1 platform=$2 arch=$3 triplet=$4
+  local title
+  case "$pkg" in
+    commonssl) title="CommonSSL (Common Standard Security Library): the standard post-quantum algorithms and TLS 1.3" ;;
+    tinyssl) title="TinySSL (Tiny Super Secure Layer): the smallest, strict post-quantum set and TLS 1.3" ;;
+    *) echo "apt_repo: unknown product $pkg" >&2; return 1 ;;
+  esac
+  local name="$pkg-$ver-$platform"
+  local src="$work/src" root="$work/root"
+  rm -rf "$src" "$root"
+  mkdir -p "$src"
+  gh release download "$pkg-v$ver" --repo "$repo" --pattern "$name.tar.gz" --dir "$work"
+  tar -C "$src" -xzf "$work/$name.tar.gz"
+  rm "$work/$name.tar.gz"
+  local dir="$src/$name"
+  [ -f "$dir/lib/lib$pkg.so" ] || { echo "apt_repo: $name has no lib/lib$pkg.so" >&2; return 1; }
+
+  mkdir -p "$root/DEBIAN" "$root/usr/lib/$triplet" "$root/usr/include/$pkg" "$root/usr/share/doc/$pkg"
+  install -m 0644 "$dir/lib/lib$pkg.so" "$root/usr/lib/$triplet/"
+  install -m 0644 "$dir/include/"*.h "$root/usr/include/$pkg/"
+  install -m 0644 "$dir/LICENSE" "$root/usr/share/doc/$pkg/copyright"
+  install -m 0644 "$dir/USAGE.md" "$dir/BUILD_INFO.txt" "$dir/ALGORITHMS.txt" "$root/usr/share/doc/$pkg/"
+  cp -R "$dir/licenses" "$root/usr/share/doc/$pkg/licenses"
+  chmod -R u=rwX,go=rX "$root/usr"
+
+  local deps=() so glibc
+  for so in $(readelf -d "$root/usr/lib/$triplet/lib$pkg.so" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'); do
+    deps+=("$(dep_of "$so")")
+  done
+  glibc=$(objdump -T "$root/usr/lib/$triplet/lib$pkg.so" | grep -o 'GLIBC_[0-9.]*' | sed 's/GLIBC_//' | sort -uV | tail -1)
+  local depends
+  depends=$(printf '%s\n' "${deps[@]}" | sort -u | sed "s/^libc6\$/libc6 (>= $glibc)/" | paste -sd, - | sed 's/,/, /g')
+
+  {
+    echo "Package: $pkg"
+    echo "Version: $ver"
+    echo "Architecture: $arch"
+    echo "Section: libs"
+    echo "Priority: optional"
+    echo "Maintainer: QudsLab <qudslab@users.noreply.github.com>"
+    echo "Installed-Size: $(du -sk "$root/usr" | cut -f1)"
+    echo "Depends: $depends"
+    echo "Homepage: https://github.com/$repo"
+    echo "Description: $title"
+    echo " One C library (lib$pkg.so) with the NextSSL C ABI; the header is"
+    echo " /usr/include/$pkg/nextssl.h (cc app.c -I/usr/include/$pkg -l$pkg)."
+    echo " Early development, not audited. The licenses of every algorithm are in"
+    echo " /usr/share/doc/$pkg/licenses."
+  } > "$root/DEBIAN/control"
+
+  dpkg-deb --root-owner-group -Zxz --build "$root" "$out/${pkg}_${ver}_${arch}.deb"
+  rm -rf "$src" "$root"
+}
+
 build linux-x64 amd64 x86_64-linux-gnu main
 build linux-x64 amd64 x86_64-linux-gnu copyleft
 build linux-arm64 arm64 aarch64-linux-gnu main
 build linux-arm64 arm64 aarch64-linux-gnu copyleft
+for product in commonssl tinyssl; do
+  build_product "$product" linux-x64 amd64 x86_64-linux-gnu
+  build_product "$product" linux-arm64 arm64 aarch64-linux-gnu
+done
 
 cd "$out"
 apt-ftparchive packages . > Packages
@@ -103,7 +167,7 @@ apt-ftparchive \
   -o APT::FTPArchive::Release::Suite=stable \
   -o APT::FTPArchive::Release::Codename=nextssl \
   -o APT::FTPArchive::Release::Architectures="amd64 arm64" \
-  -o APT::FTPArchive::Release::Description="NextSSL $ver" \
+  -o APT::FTPArchive::Release::Description="NextSSL, CommonSSL and TinySSL $ver" \
   release . > Release
 gpg --batch --yes --clearsign -o InRelease Release
 gpg --batch --yes --armor --detach-sign -o Release.gpg Release
