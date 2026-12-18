@@ -94,7 +94,8 @@ Binding rules:
    | cargo target (msvc host) | `target/debug` | 30 GB | - |
    | cargo target (release) | `target/release` | 5 GB | 14 days |
    | cargo target (other) | other dirs under `target/` | 3 GB | 14 days |
-   | C object cache | `D:/Dev/nextssl-cache/msvc` | 5-10 GB | 14 days |
+   | C object cache (msvc) | `D:/Dev/nextssl-cache/msvc` | 5 GB | 14 days |
+   | C object cache (linux, wasm, asan) | `D:/Dev/nextssl-cache/{linux,wasm,asan}` | 10, 5, 5 GB | 14 days |
    | test result cache | `D:/Dev/nextssl-cache/results` | 1 GB | 30 days |
    | scratch | `D:/Dev/nextssl-cache/tmp` | 2 GB | 7 days |
    | source collection | `collection/` | 15 GB | (reported, pruned by hand) |
@@ -102,7 +103,9 @@ Binding rules:
 
    After every run: `python tools/cache_gc.py --apply` (fasttest.py does it in its end-of-run cleanup), and
    `docker system df` when Docker was used. Over budget = clean before the next run. When `Cargo.lock`, the
-   toolchain or the build flags change, wipe the old target instead of keeping both. cache_gc never touches
+   toolchain or the build flags change, wipe the old target instead of keeping both. A cache over its limit
+   loses its least recently written files down to 90 % of the limit, even when they are younger than the age
+   limit. cache_gc never touches
    a target dir while cargo/rustc runs and never starts Docker or deletes a Docker volume.
 
 ## Before every push
