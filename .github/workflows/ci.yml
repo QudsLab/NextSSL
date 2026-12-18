@@ -1581,6 +1581,14 @@ jobs:
             (cd "$d" && gem build --strict "$p.gemspec" && mv ./*.gem ../../../../out/gem/)
           done
           cp pkg/gem-test/*.rb out/gem/
+      - name: LuaRocks (source archive with every platform's library, and the rockspec)
+        run: |
+          ver=$(python3 tools/product_pkg.py version)
+          mkdir -p out/lua
+          for p in tinyssl commonssl; do
+            tar -czf "out/lua/$p-lua-$ver.tar.gz" -C pkg/lua "$p-lua-$ver"
+          done
+          cp pkg/lua/*.rockspec pkg/lua/test-*.lua out/lua/
           find out -type f -exec ls -l {} +
       - uses: actions/upload-artifact@v7
         with:
@@ -1645,6 +1653,57 @@ jobs:
             gem install --local --no-document "$g"
             gem list "^$p\$" -d | grep -q "Platform: ${{ matrix.gem }}" || { echo "::error::$g is not the gem RubyGems picks here"; exit 1; }
             (cd gem && ruby "test-$p.rb")
+          done
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+        with:
+          arch: ${{ matrix.name == 'windows-arm64' && 'arm64' || 'x64' }}
+      - uses: leafo/gh-actions-lua@v11
+        with:
+          luaVersion: luajit-openresty
+      - uses: leafo/gh-actions-luarocks@v5
+      - name: Lua (luarocks make from the source archive, then the installed module)
+        run: |
+          ver=$(cat lua/*.rockspec | sed -n 's/^local release = "\(.*\)"/\1/p' | head -1)
+          for p in tinyssl commonssl; do
+            mkdir -p "luasrc/$p" && tar -xzf "lua/$p-lua-$ver.tar.gz" -C "luasrc/$p"
+            (cd "luasrc/$p/$p-lua-$ver" && luarocks make "../../../lua/$p-$ver-1.rockspec")
+            (cd lua && LUA_PATH="$(luarocks path --lr-path);;" LUA_CPATH="$(luarocks path --lr-cpath);;" luajit "test-$p.lua")
+          done
+
+  # LuaRocks: the source archive goes to the product's release (the rockspec's source.url), then the rockspec to LuaRocks.
+  publish-products-luarocks:
+    name: publish / LuaRocks (products)
+    needs: [registries-build, registries-test, products-release]
+    if: ${{ !cancelled() && needs.registries-test.result == 'success' && (needs.products-release.result == 'success' || github.event.inputs.only == 'registries-publish') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: registries-out
+          path: out
+      - uses: leafo/gh-actions-lua@v11
+        with:
+          luaVersion: luajit-openresty
+      - uses: leafo/gh-actions-luarocks@v5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
+        run: |
+          ver=$(python3 tools/product_pkg.py version)
+          [ -n "$LUAROCKS_API_KEY" ] || { echo "::error::secret LUAROCKS_API_KEY is not set in the environment release"; exit 1; }
+          clean() { local v=${!1#$'\xef\xbb\xbf'} l; while IFS= read -r l; do [ -z "$l" ] || echo "::add-mask::$l"; done <<< "$v"; export "$1=$v"; }
+          clean LUAROCKS_API_KEY
+          luarocks install dkjson
+          for p in tinyssl commonssl; do
+            if curl -fsSo /dev/null "https://luarocks.org/$p-$ver-1.rockspec"; then echo "$p $ver is on LuaRocks already"; continue; fi
+            gh release view "$p-v$ver" --json assets --jq '.assets[].name' | grep -qx "$p-lua-$ver.tar.gz" || gh release upload "$p-v$ver" "out/lua/$p-lua-$ver.tar.gz"
+            luarocks upload "out/lua/$p-$ver-1.rockspec" --api-key="$LUAROCKS_API_KEY"
           done
 
   # RubyGems: one gem per platform for each product. The first push of the names commonssl and tinyssl needs a pending

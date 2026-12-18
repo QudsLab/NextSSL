@@ -104,6 +104,9 @@ RELEASED = {
              "the libraries of all platforms are inside the jar"),
     "ruby": ("https://rubygems.org/gems/{p}", shield("gem/v/{p}", "RubyGems", "rubygems", "white", "E9573F", "CC342D"),
              "one gem per platform, the library is inside"),
+    "lua": ("https://luarocks.org/modules/0xahmadyousuf/{p}",
+            shield("luarocks/v/0xahmadyousuf/{p}", "LuaRocks", "lua", "white", "000080", "4A6FD4"),
+            "the libraries of this operating system are installed with the rock"),
     "apt": ("../../README.md#apt", shield("github/v/release/QudsLab/NextSSL", "apt", "debian", "white", "A81D33", "D70A53"),
             "after [adding the repository](../../README.md#apt); the header is `/usr/include/{p}/nextssl.h`, "
             "link with `-l{p}`"),

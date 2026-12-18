@@ -8,6 +8,8 @@
                                                 OUT/maven/<product>/    a Maven project, ready for `mvn verify`
                                                 OUT/gem/<product>/<platform>/  a platform gem, ready for `gem build`
                                                 OUT/gem-test/test-<product>.rb   its smoke test
+                                                OUT/lua/<product>-lua-<version>/  the LuaRocks source (all libraries)
+                                                OUT/lua/<product>-<version>-1.rockspec, OUT/lua/test-<product>.lua
 
 The code is the NextSSL binding of the language (bindings/dotnet, bindings/java) under the product's name. The
 difference is where the native library comes from: it is inside the package, byte-identical to the one in the release
@@ -437,6 +439,128 @@ end
     put(out / 'gem-test' / f'test-{product}.rb', RUBY_TEST.format(product=product, title=title, ver=ver))
 
 
+LUA_OS = {'linux': 'linux', 'windows': 'windows', 'macos': 'macosx'}  # LuaRocks platform names
+
+LUA_LIBRARY = '''-- Path of the native library installed with this rock ({env}_LIBRARY names a library of your own instead).
+-- LuaRocks puts the libraries of this operating system into <lib dir>/{product}/; the lib dir is on package.cpath.
+local NATIVE = {native}
+function M.library_path(copyleft)
+   if copyleft then error("{title} has no GPL/LGPL library", 2) end
+   if env "{env}_LIBRARY" then return env "{env}_LIBRARY" end
+   local file = NATIVE[M.platform_name()]
+   for p in package.cpath:gmatch("[^;]+") do
+      local c = p:gsub("%?%.%w+$", "{product}" .. sep .. file)
+      if c ~= p and exists(c) then return c end
+   end
+   -- the unpacked source tree (tests): <dir>/{product}/init.lua and <dir>/native/<file>
+   local here = debug.getinfo(1, "S").source:match("^@(.*)[/\\\\]{product}[/\\\\]init%.lua$")
+   if here and exists(here .. sep .. "native" .. sep .. file) then return here .. sep .. "native" .. sep .. file end
+   error("{product}: " .. file .. " not found next to the {product} module (package.cpath)", 0)
+end
+'''
+
+LUA_TEST = '''-- Smoke test of the installed rock: luajit test-{product}.lua
+local n = require "{product}"
+local function hex(s) return (s:gsub(".", function(c) return ("%02x"):format(c:byte()) end)) end
+assert(hex(n.hash("sha3-512", "abc")):sub(1, 32) == "b751850b1a57168a5693cd924b6b096e", "sha3-512")
+local pk, sk = n.call("kem_keygen", "ml-kem-1024", nil)
+local ct, ss = n.call("kem_encaps", "ml-kem-1024", nil, pk)
+assert(n.call("kem_decaps", "ml-kem-1024", nil, sk, ct) == ss and #ss == 32, "ml-kem-1024")
+local ok, e = pcall(n.hash, "no-such-algorithm", "")
+assert(not ok and type(e) == "table" and e.code ~= 0, "no error")
+assert(n.version == "{ver}", "version " .. tostring(n.version))
+assert(not n.library_path():find("native", 1, true) or os.getenv("{env}_SOURCE_TREE"), "not the installed library: " .. n.library_path())
+local _, count = n.algorithms_json(nil):gsub('"id"', "")
+print(("{title} %s for Lua ok: %d algorithms (%s)"):format(n.version, count, n.library_path()))
+'''
+
+
+def lua(out, product, ver, libs, lic):
+    """The LuaRocks source of a product: the Lua binding under its name and the libraries of every platform; the rockspec
+    installs only those of the operating system it runs on."""
+    title, _, summary = PRODUCTS[product]
+    code = read('bindings/lua/nextssl/init.lua')
+    code = swap(code,
+                ("-- NextSSL (Next Superset Security Library) for Lua: an open, programmable archive of cryptographic "
+                 "algorithms,\n-- post-quantum first. Needs the LuaJIT FFI, or the `cffi-lua` rock on other Lua versions, "
+                 "and the programs\n-- curl and tar for the first-use download.",
+                 f"-- {summary} (Lua). The native library comes with the rock.\n-- Needs the LuaJIT FFI, or the "
+                 "`cffi-lua` rock on other Lua versions."),
+                ('local abi = require "nextssl.abi"', f'local abi = require "{product}.abi"'),
+                ('-- Calls nextssl_<name> of the library that also holds the GPL/LGPL algorithms.\n'
+                 'function M.call_copyleft(name, ...) return invoke(true, name, ...) end\n', ''))
+    native = {plat: f"{name.rsplit('.', 1)[0]}-{plat}.{name.rsplit('.', 1)[1]}" for plat, (name, _) in libs.items()}
+    table = '{ ' + ', '.join(f'["{k}"] = "{v}"' for k, v in native.items()) + ' }'
+    code, n = re.subn(r'-- Path of the native library, downloaded and verified on first use.*?\nend\n',
+                      lambda m: LUA_LIBRARY.format(title=title, env=product.upper(), product=product, native=table),
+                      code, flags=re.S)
+    if n != 1:
+        sys.exit('product_lang: library_path not found in init.lua')
+    code, n = re.subn(r'\nlocal function quote\(s\).*?\nlocal function exists\(path\)', '\nlocal function exists(path)',
+                      code, flags=re.S)
+    k = 0
+    if n == 1:
+        code, k = re.subn(r'\nlocal function sha256\(path\).*?\nend\n\n-- Path', '\n-- Path', code, flags=re.S)
+    if (n, k) not in ((1, 1), (1, 0)):
+        sys.exit('product_lang: download helpers not found in init.lua')
+    code, n = re.subn(r'\nfunction M\.cache_dir\(\).*?\nend\n', '\n', code, flags=re.S)
+    if n != 1:
+        sys.exit('product_lang: cache_dir not found in init.lua')
+    code = swap(code, ('--   local nextssl = require "nextssl"\n--   local digest = nextssl.hash("sha3-256", "abc")\n'
+                       '--   local pk, sk = nextssl.call("kem_keygen", "ml-kem-768", nil)',
+                       f'--   local {product} = require "{product}"\n--   local digest = {product}.hash("sha3-512", "abc")\n'
+                       f'--   local pk, sk = {product}.call("kem_keygen", "ml-kem-1024", nil)'))
+    code = code.replace('"nextssl: ', f'"{product}: ').replace('"nextssl " .. abi.version', f'"{product} " .. abi.version')
+    d = out / 'lua' / f'{product}-lua-{ver}'
+    put(d / product / 'init.lua', code)
+    abi = read('bindings/lua/nextssl/abi.lua')
+    abi = swap(abi, (f'version = "{re.search(r"version = \"([^\"]+)\"", abi).group(1)}"', f'version = "{ver}"'))
+    abi = re.sub(r'release_url = "[^"]*"', f'release_url = "{REPO}/releases/download/{product}-v{ver}"', abi)
+    put(d / product / 'abi.lua', abi)
+    for plat, (name, data) in libs.items():
+        put(d / 'native' / native[plat], data)
+    for key, v in lic.items():
+        put(d / key, v)
+    put(d / 'LICENSE', (ROOT / 'LICENSE').read_bytes())
+    groups = {}
+    for plat in libs:
+        groups.setdefault(LUA_OS[plat.split('-')[0]], []).append(plat)
+    plats = ',\n'.join(
+        f'      {os_} = {{ install = {{ lib = {{\n' + ',\n'.join(
+            f'         ["{product}.{p.replace("-", "_")}"] = "native/{native[p]}"' for p in ps) + '\n      } } }'
+        for os_, ps in groups.items())
+    put(out / 'lua' / f'{product}-{ver}-1.rockspec', f'''local release = "{ver}"
+rockspec_format = "3.0"
+package = "{product}"
+version = release .. "-1"
+source = {{
+   url = "{REPO}/releases/download/{product}-v" .. release .. "/{product}-lua-" .. release .. ".tar.gz",
+   dir = "{product}-lua-" .. release,
+}}
+description = {{
+   summary = "{summary}",
+   detailed = "Calls the NextSSL C ABI of {title} through the LuaJIT FFI (or the cffi-lua rock on other Lua versions). The native library comes with the rock; nothing is downloaded at run time. Early development, not audited.",
+   homepage = "{REPO}",
+   issues_url = "{REPO}/issues",
+   license = "Apache-2.0",
+   labels = {{ "cryptography", "ffi", "security", "tls" }},
+}}
+dependencies = {{ "lua >= 5.1" }}
+build = {{
+   type = "builtin",
+   modules = {{
+      ["{product}"] = "{product}/init.lua",
+      ["{product}.abi"] = "{product}/abi.lua",
+   }},
+   copy_directories = {{ "licenses" }},
+   platforms = {{
+{plats}
+   }},
+}}
+''')
+    put(out / 'lua' / f'test-{product}.lua', LUA_TEST.format(product=product, title=title, ver=ver, env=product.upper()))
+
+
 NUGET_CONFIG = '''<?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <packageSources>
@@ -459,6 +583,7 @@ def main():
         nuget(out, product, ver, libs, lic)
         maven(out, product, ver, libs, lic)
         gem(out, product, ver, libs, lic)
+        lua(out, product, ver, libs, lic)
         print(f'product_lang: {product} {ver}: {len(libs)} libraries, {sum(len(b) for _, b in libs.values()):,} bytes, '
               f'{len(lic)} license files')
 

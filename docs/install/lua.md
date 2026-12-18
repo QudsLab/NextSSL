@@ -8,15 +8,8 @@ Three libraries share one C ABI (`nextssl.h`) and the same packages: **CommonSSL
 
 ## <a href="../../README.md#which-library"><img src="../../assets/commonssl_logo.svg" width="28" alt="" /></a> CommonSSL
 
-Download the archive of your platform (shared and static library, `nextssl.h`, licenses):
-
-[![CommonSSL 0.0.3](https://img.shields.io/badge/CommonSSL-0.0.3-2ea043?logo=github&logoColor=white)](https://github.com/QudsLab/NextSSL/releases/tag/commonssl-v0.0.3)
-
-No package of its own in this registry yet. Point the NextSSL package at the library (every NextSSL package honours `NEXTSSL_LIBRARY`):
-
-```sh
-export NEXTSSL_LIBRARY=<unpacked archive>/lib/<library file>
-```
+`luarocks install commonssl` (the libraries of this operating system are installed with the rock)  
+[![CommonSSL 0.0.3](https://img.shields.io/luarocks/v/0xahmadyousuf/commonssl?label=LuaRocks&style=for-the-badge&logo=lua&logoColor=white&labelColor=000080&color=4A6FD4)](https://luarocks.org/modules/0xahmadyousuf/commonssl)
 
 Algorithms outside the CommonSSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 
@@ -27,15 +20,8 @@ Algorithms outside the CommonSSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 
 ## <a href="../../README.md#which-library"><img src="../../assets/tinyssl_logo.svg" width="28" alt="" /></a> TinySSL
 
-Download the archive of your platform (shared and static library, `nextssl.h`, licenses):
-
-[![TinySSL 0.0.3](https://img.shields.io/badge/TinySSL-0.0.3-2ea043?logo=github&logoColor=white)](https://github.com/QudsLab/NextSSL/releases/tag/tinyssl-v0.0.3)
-
-No package of its own in this registry yet. Point the NextSSL package at the library (every NextSSL package honours `NEXTSSL_LIBRARY`):
-
-```sh
-export NEXTSSL_LIBRARY=<unpacked archive>/lib/<library file>
-```
+`luarocks install tinyssl` (the libraries of this operating system are installed with the rock)  
+[![TinySSL 0.0.3](https://img.shields.io/luarocks/v/0xahmadyousuf/tinyssl?label=LuaRocks&style=for-the-badge&logo=lua&logoColor=white&labelColor=000080&color=4A6FD4)](https://luarocks.org/modules/0xahmadyousuf/tinyssl)
 
 Algorithms outside the TinySSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 
