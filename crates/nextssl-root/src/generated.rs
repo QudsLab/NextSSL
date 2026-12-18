@@ -22402,11 +22402,135 @@ pub mod dh_modp6144 {
     }
 }
 
+/// `dh-modp768` (kex, tier broken).
+#[cfg(feature = "full")]
+pub mod dh_modp768 {
+    /// Registry id.
+    pub const ID: &str = "dh-modp768";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
 /// `dh-modp8192` (kex, tier candidate).
 #[cfg(feature = "full")]
 pub mod dh_modp8192 {
     /// Registry id.
     pub const ID: &str = "dh-modp8192";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `dh-rfc5114-1024-160` (kex, tier legacy).
+#[cfg(feature = "full")]
+pub mod dh_rfc5114_1024_160 {
+    /// Registry id.
+    pub const ID: &str = "dh-rfc5114-1024-160";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `dh-rfc5114-2048-224` (kex, tier candidate).
+#[cfg(feature = "full")]
+pub mod dh_rfc5114_2048_224 {
+    /// Registry id.
+    pub const ID: &str = "dh-rfc5114-2048-224";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kex_keygen_with(ID, params)
+    }
+    pub fn agree(
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree(ID, sk, peer_pk)
+    }
+    pub fn agree_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        peer_pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `dh-rfc5114-2048-256` (kex, tier candidate).
+#[cfg(feature = "full")]
+pub mod dh_rfc5114_2048_256 {
+    /// Registry id.
+    pub const ID: &str = "dh-rfc5114-2048-256";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -120666,7 +120790,15 @@ mod generated_module_list {
             #[cfg(feature = "full")]
             ("dh-modp6144", crate::dh_modp6144::INFO.id),
             #[cfg(feature = "full")]
+            ("dh-modp768", crate::dh_modp768::INFO.id),
+            #[cfg(feature = "full")]
             ("dh-modp8192", crate::dh_modp8192::INFO.id),
+            #[cfg(feature = "full")]
+            ("dh-rfc5114-1024-160", crate::dh_rfc5114_1024_160::INFO.id),
+            #[cfg(feature = "full")]
+            ("dh-rfc5114-2048-224", crate::dh_rfc5114_2048_224::INFO.id),
+            #[cfg(feature = "full")]
+            ("dh-rfc5114-2048-256", crate::dh_rfc5114_2048_256::INFO.id),
             #[cfg(feature = "full")]
             ("dicing", crate::dicing::INFO.id),
             #[cfg(feature = "full")]

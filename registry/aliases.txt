@@ -109,6 +109,16 @@ mersenne-756839 mersenne756839
 ml-kem-1024 mlkem1024
 ml-kem-512 mlkem512
 ml-kem-768 mlkem768
+dh-modp1024 kex-dh-1024-modp2 kex-ssh-dh-group1
+dh-modp2048 kex-ssh-dh-group14
+dh-modp4096 kex-ssh-dh-group16
+dh-modp8192 kex-ssh-dh-group18
+ecdh-gc256a curve-gost-tc26-256-a
+ecdh-gc256c curve-gost-cryptopro-b
+ecdh-gc256d curve-gost-cryptopro-c curve-gost-cryptopro-xchb
+ecdh-gc512a curve-gost-tc26-512-a
+ecdh-gc512b curve-gost-tc26-512-b
+ecdh-gc512c curve-gost-tc26-512-c
 ecdh-p256 ecdh-secp256r1
 ecdh-p384 ecdh-secp384r1
 ecdh-p521 ecdh-secp521r1
@@ -251,3 +261,7 @@ ecdh-sect113r1 curve-sect113r1
 ecdh-sect113r2 curve-sect113r2
 ecdh-sect131r1 curve-sect131r1
 ecdh-sect131r2 curve-sect131r2
+dh-modp768 kex-dh-modp-768 dh-oakley-group1
+dh-rfc5114-1024-160 kex-dh-modp-1024-160
+dh-rfc5114-2048-224 kex-dh-modp-2048-224
+dh-rfc5114-2048-256 kex-dh-modp-2048-256

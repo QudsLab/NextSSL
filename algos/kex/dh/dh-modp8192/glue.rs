@@ -108,3 +108,41 @@ impl Kex for Dh {
 pub fn new(_params: &Params) -> Result<Box<dyn Kex>> {
     Ok(Box::new(Dh))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn unhex(s: &str) -> Vec<u8> {
+        (0..s.len() / 2)
+            .map(|i| u8::from_str_radix(&s[2 * i..2 * i + 2], 16).expect("hex"))
+            .collect()
+    }
+
+    /// kat/kat.json: sk (private exponent), peer public value, shared secret Z, all P bytes big-endian.
+    #[test]
+    fn kat_vectors() {
+        let path = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("kat")
+            .join("kat.json");
+        let doc: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        let k = new(&Params::new()).unwrap();
+        let mut n = 0;
+        for v in doc["vectors"].as_array().unwrap() {
+            let sk = PrivateKey::from_bytes(&unhex(v["sk_hex"].as_str().unwrap()), Len::fixed(P))
+                .unwrap();
+            let pk = PublicKey::from_vec(unhex(v["peer_pk_hex"].as_str().unwrap()), Len::fixed(P))
+                .unwrap();
+            let ss = k.agree(&sk, &pk).unwrap();
+            assert_eq!(
+                ss.as_bytes(),
+                &unhex(v["ss_hex"].as_str().unwrap())[..],
+                "{}",
+                v["id"]
+            );
+            n += 1;
+        }
+        assert!(n >= 6, "too few vectors ran: {n}");
+    }
+}

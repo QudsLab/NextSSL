@@ -1,9 +1,9 @@
 {
  "generated_by": "tools/evidence.py",
  "counts": {
-  "kat": 2113,
-  "pending": 83,
-  "self-tested": 1315,
+  "kat": 2125,
+  "pending": 87,
+  "self-tested": 1303,
   "upstream-limited": 4
  },
  "algorithms": {
@@ -3944,74 +3944,98 @@
    "tier": "research"
   },
   "dh-ffdhe2048": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
   "dh-ffdhe3072": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
   "dh-ffdhe4096": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
   "dh-ffdhe6144": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
   "dh-ffdhe8192": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
   "dh-modp1024": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "dh-modp1536": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "dh-modp2048": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
   "dh-modp3072": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
   "dh-modp4096": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
   "dh-modp6144": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
+  "dh-modp768": {
+   "evidence": "pending",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "dh-modp8192": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "dh-rfc5114-1024-160": {
+   "evidence": "pending",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "dh-rfc5114-2048-224": {
+   "evidence": "pending",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "dh-rfc5114-2048-256": {
+   "evidence": "pending",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },

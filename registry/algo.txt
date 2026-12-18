@@ -3412,6 +3412,13 @@
 000dfd 9de4e114d48723ab curve-brainpoolp320t1 retired
 000dfe 630c4c8ca785e7f8 curve-brainpoolp384t1 retired
 000dff 621d67d4a66c3a08 curve-brainpoolp512t1 retired
+000e0c 24bcf68bbba47a2f curve-gost-cryptopro-b retired
+000e0d 537ac8c24df2a28e curve-gost-cryptopro-c retired
+000e0f f8bd13534fd5bcdf curve-gost-cryptopro-xchb retired
+000e10 d27a21361f0f47bd curve-gost-tc26-256-a retired
+000e11 157ddcd4508821e0 curve-gost-tc26-512-a retired
+000e12 979383d3ee60ac36 curve-gost-tc26-512-b retired
+000e13 a75814993f5a2168 curve-gost-tc26-512-c retired
 000e26 1a7b2e8a05e1e034 curve-secp112r1 retired
 000e27 c15a115ace0c7a89 curve-secp112r2 retired
 000e28 aba4e7d0dffdb1aa curve-secp128r1 retired
@@ -3423,6 +3430,15 @@
 000e60 66f17aa765d447b0 aich
 000e67 be1bf0fb22dd143e ed2k
 000e83 da1fab230f239aea tth
+000ec9 fbb80c182935ea5b kex-dh-1024-modp2 retired
+000ecb fb36242ea7636fc7 kex-dh-modp-1024-160 retired
+000ecc e13883a0d37966de kex-dh-modp-2048-224 retired
+000ecd 28fa209efb96b361 kex-dh-modp-2048-256 retired
+000ece 641548a19455fa66 kex-dh-modp-768 retired
+000ee3 d8c49fc30df33bbb kex-ssh-dh-group1 retired
+000ee4 c03071d09167a327 kex-ssh-dh-group14 retired
+000ee5 735560616c80ec9e kex-ssh-dh-group16 retired
+000ee6 0e6732777a4e235d kex-ssh-dh-group18 retired
 000efd 239564144d45de68 128-eia3
 000f06 f995b5211b7cc3d8 iso9797-retail-mac retired
 000f10 45a0b4afdc72adaf poly1305-aes
@@ -3534,3 +3550,7 @@
 001160 aac9d399c3e7f76b ecdh-sect131r2
 001161 a3daebc0d25813b5 vmac-128-aes
 001162 2515cb58e038f6e2 vmac-64-aes
+001163 29c485b27c600d64 dh-modp768
+001164 604b2abb2d18b5f1 dh-rfc5114-1024-160
+001165 1e6cab325ef1f66f dh-rfc5114-2048-224
+001166 3bcb52945df8df8e dh-rfc5114-2048-256

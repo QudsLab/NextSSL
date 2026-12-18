@@ -9253,6 +9253,7 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -9262,6 +9263,7 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -9271,6 +9273,7 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -9280,6 +9283,7 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -9289,6 +9293,7 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -9298,6 +9303,7 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -9307,6 +9313,7 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -9316,6 +9323,7 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -9325,6 +9333,7 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -9334,6 +9343,7 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -9343,6 +9353,17 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
+]
+
+[[package]]
+name = "nextssl-algo-dh-modp768"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -9352,6 +9373,37 @@ dependencies = [
  "cc",
  "nextssl-cbuild",
  "nextssl-core",
+ "serde_json",
+]
+
+[[package]]
+name = "nextssl-algo-dh-rfc5114-1024-160"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+]
+
+[[package]]
+name = "nextssl-algo-dh-rfc5114-2048-224"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
+]
+
+[[package]]
+name = "nextssl-algo-dh-rfc5114-2048-256"
+version = "0.0.2"
+dependencies = [
+ "cc",
+ "nextssl-cbuild",
+ "nextssl-core",
+ "serde_json",
 ]
 
 [[package]]
@@ -41073,7 +41125,11 @@ dependencies = [
  "nextssl-algo-dh-modp3072",
  "nextssl-algo-dh-modp4096",
  "nextssl-algo-dh-modp6144",
+ "nextssl-algo-dh-modp768",
  "nextssl-algo-dh-modp8192",
+ "nextssl-algo-dh-rfc5114-1024-160",
+ "nextssl-algo-dh-rfc5114-2048-224",
+ "nextssl-algo-dh-rfc5114-2048-256",
  "nextssl-algo-dicing",
  "nextssl-algo-dilithium-medium-r1",
  "nextssl-algo-dilithium-recommended-r1",

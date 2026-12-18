@@ -17,6 +17,9 @@ nextssl-core.workspace = true
 nextssl-cbuild.workspace = true
 cc = { version = "1", features = ["parallel"] }
 
+[dev-dependencies]
+serde_json.workspace = true
+
 # Per-algo C wrapper: the only place besides nextssl-ffi allowed to use unsafe.
 [lints.rust]
 unsafe_code = "deny"

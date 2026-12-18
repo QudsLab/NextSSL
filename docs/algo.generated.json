@@ -32224,7 +32224,10 @@
       "kind": "kex",
       "category": "kex",
       "family": "dh",
-      "aliases": [],
+      "aliases": [
+        "kex-dh-1024-modp2",
+        "kex-ssh-dh-group1"
+      ],
       "tier": "legacy",
       "status": "active",
       "standards": [
@@ -32308,7 +32311,9 @@
       "kind": "kex",
       "category": "kex",
       "family": "dh",
-      "aliases": [],
+      "aliases": [
+        "kex-ssh-dh-group14"
+      ],
       "tier": "candidate",
       "status": "active",
       "standards": [
@@ -32392,7 +32397,9 @@
       "kind": "kex",
       "category": "kex",
       "family": "dh",
-      "aliases": [],
+      "aliases": [
+        "kex-ssh-dh-group16"
+      ],
       "tier": "candidate",
       "status": "active",
       "standards": [
@@ -32472,11 +32479,58 @@
       }
     },
     {
+      "id": "dh-modp768",
+      "kind": "kex",
+      "category": "kex",
+      "family": "dh",
+      "aliases": [
+        "kex-dh-modp-768",
+        "dh-oakley-group1"
+      ],
+      "tier": "broken",
+      "status": "active",
+      "standards": [
+        "RFC 2409 First Oakley Default Group (768-bit MODP)",
+        "NIST SP 800-56A Rev. 3 (FFC DH)"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "pk": 96,
+        "sk": 96,
+        "ss": 96,
+        "seed": 48
+      },
+      "upstream": {
+        "repo": "https://github.com/randombit/botan",
+        "commit": "ed2948428f5dfcd893e251d0ba44954b135756cf",
+        "license": "BSD-2-Clause",
+        "files": [
+          "botan_all.cpp",
+          "botan_all.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "kex/dh/dh-modp768",
+      "source": {
+        "tag": "library",
+        "label": "Botan (randombit)"
+      }
+    },
+    {
       "id": "dh-modp8192",
       "kind": "kex",
       "category": "kex",
       "family": "dh",
-      "aliases": [],
+      "aliases": [
+        "kex-ssh-dh-group18"
+      ],
       "tier": "candidate",
       "status": "active",
       "standards": [
@@ -32508,6 +32562,138 @@
         ]
       },
       "dir": "kex/dh/dh-modp8192",
+      "source": {
+        "tag": "library",
+        "label": "Botan (randombit)"
+      }
+    },
+    {
+      "id": "dh-rfc5114-1024-160",
+      "kind": "kex",
+      "category": "kex",
+      "family": "dh",
+      "aliases": [
+        "kex-dh-modp-1024-160"
+      ],
+      "tier": "legacy",
+      "status": "active",
+      "standards": [
+        "RFC 5114 section 2.1 (1024-bit MODP, 160-bit subgroup)",
+        "NIST SP 800-56A Rev. 3 (FFC DH)"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "pk": 128,
+        "sk": 128,
+        "ss": 128,
+        "seed": 48
+      },
+      "upstream": {
+        "repo": "https://github.com/randombit/botan",
+        "commit": "ed2948428f5dfcd893e251d0ba44954b135756cf",
+        "license": "BSD-2-Clause",
+        "files": [
+          "botan_all.cpp",
+          "botan_all.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "kex/dh/dh-rfc5114-1024-160",
+      "source": {
+        "tag": "library",
+        "label": "Botan (randombit)"
+      }
+    },
+    {
+      "id": "dh-rfc5114-2048-224",
+      "kind": "kex",
+      "category": "kex",
+      "family": "dh",
+      "aliases": [
+        "kex-dh-modp-2048-224"
+      ],
+      "tier": "candidate",
+      "status": "active",
+      "standards": [
+        "RFC 5114 section 2.2 (2048-bit MODP, 224-bit subgroup)",
+        "NIST SP 800-56A Rev. 3 (FFC DH)"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "pk": 256,
+        "sk": 256,
+        "ss": 256,
+        "seed": 48
+      },
+      "upstream": {
+        "repo": "https://github.com/randombit/botan",
+        "commit": "ed2948428f5dfcd893e251d0ba44954b135756cf",
+        "license": "BSD-2-Clause",
+        "files": [
+          "botan_all.cpp",
+          "botan_all.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "kex/dh/dh-rfc5114-2048-224",
+      "source": {
+        "tag": "library",
+        "label": "Botan (randombit)"
+      }
+    },
+    {
+      "id": "dh-rfc5114-2048-256",
+      "kind": "kex",
+      "category": "kex",
+      "family": "dh",
+      "aliases": [
+        "kex-dh-modp-2048-256"
+      ],
+      "tier": "candidate",
+      "status": "active",
+      "standards": [
+        "RFC 5114 section 2.3 (2048-bit MODP, 256-bit subgroup)",
+        "NIST SP 800-56A Rev. 3 (FFC DH)"
+      ],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "pk": 256,
+        "sk": 256,
+        "ss": 256,
+        "seed": 48
+      },
+      "upstream": {
+        "repo": "https://github.com/randombit/botan",
+        "commit": "ed2948428f5dfcd893e251d0ba44954b135756cf",
+        "license": "BSD-2-Clause",
+        "files": [
+          "botan_all.cpp",
+          "botan_all.h",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "kex/dh/dh-rfc5114-2048-256",
       "source": {
         "tag": "library",
         "label": "Botan (randombit)"
@@ -40579,7 +40765,9 @@
       "kind": "kex",
       "category": "kex",
       "family": "ecdh",
-      "aliases": [],
+      "aliases": [
+        "curve-gost-tc26-256-a"
+      ],
       "tier": "candidate",
       "status": "active",
       "standards": [
@@ -40803,7 +40991,9 @@
       "kind": "kex",
       "category": "kex",
       "family": "ecdh",
-      "aliases": [],
+      "aliases": [
+        "curve-gost-cryptopro-b"
+      ],
       "tier": "candidate",
       "status": "active",
       "standards": [
@@ -41026,7 +41216,10 @@
       "kind": "kex",
       "category": "kex",
       "family": "ecdh",
-      "aliases": [],
+      "aliases": [
+        "curve-gost-cryptopro-c",
+        "curve-gost-cryptopro-xchb"
+      ],
       "tier": "candidate",
       "status": "active",
       "standards": [
@@ -41249,7 +41442,9 @@
       "kind": "kex",
       "category": "kex",
       "family": "ecdh",
-      "aliases": [],
+      "aliases": [
+        "curve-gost-tc26-512-a"
+      ],
       "tier": "candidate",
       "status": "active",
       "standards": [
@@ -41472,7 +41667,9 @@
       "kind": "kex",
       "category": "kex",
       "family": "ecdh",
-      "aliases": [],
+      "aliases": [
+        "curve-gost-tc26-512-b"
+      ],
       "tier": "candidate",
       "status": "active",
       "standards": [
@@ -41695,7 +41892,9 @@
       "kind": "kex",
       "category": "kex",
       "family": "ecdh",
-      "aliases": [],
+      "aliases": [
+        "curve-gost-tc26-512-c"
+      ],
       "tier": "candidate",
       "status": "active",
       "standards": [

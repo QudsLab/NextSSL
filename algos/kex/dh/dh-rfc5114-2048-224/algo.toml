@@ -1,0 +1,22 @@
+id        = "dh-rfc5114-2048-224"
+kind      = "kex"
+category  = "kex"
+family    = "dh"
+aliases   = ["kex-dh-modp-2048-224"]
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 5114 section 2.2 (2048-bit MODP, 224-bit subgroup)", "NIST SP 800-56A Rev. 3 (FFC DH)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/randombit/botan", commit = "ed2948428f5dfcd893e251d0ba44954b135756cf", license = "BSD-2-Clause", files = ["botan_all.cpp", "botan_all.h", "LICENSE"] }
+# Botan 3.14.1 DH over RFC 5114 section 2.2 (2048-bit MODP, 224-bit subgroup); the group is built in shim.cpp from the RFC's p, q, g (Botan has no name for it).
+# Seeded keygen via Botan's HMAC_DRBG(SHA-512); raw shared secret Z padded to 256 bytes (feed it to a KDF).
+# KAT: kat/kat.json, see kat/README.md.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 256
+sk   = 256
+ss   = 256
+seed = 48
