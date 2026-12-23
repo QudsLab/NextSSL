@@ -23,7 +23,7 @@ on:
         required: false
         default: 'no'
       only:
-        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "packages" publishes the language packages of the released version that are still missing on their registry; "packages-check" builds and tests the packages of every language without publishing; "registries" builds the packages of TinySSL and CommonSSL for every language, "registries-publish" publishes them. Empty runs everything. Not with publish.'
+        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "packages" publishes the language packages of the released version that are still missing on their registry; "packages-check" builds and tests the packages of every language without publishing; "registries" builds the packages of TinySSL and CommonSSL for every language, "registries-publish" publishes them; "npm-trust" validates their npm trusted publishers. Empty runs everything. Not with publish.'
         required: false
         default: ''
 
@@ -91,7 +91,7 @@ env:
 jobs:
   guard:
     # only = "packages" runs publish jobs alone: without guard every build job is skipped, and no cache is touched.
-    if: ${{ !startsWith(github.event.inputs.only, 'packages') && !startsWith(github.event.inputs.only, 'registries') }}
+    if: ${{ !startsWith(github.event.inputs.only, 'packages') && !startsWith(github.event.inputs.only, 'registries') && github.event.inputs.only != 'npm-trust' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # only for a release: the first step checks that the keys of the environment exist (not their values)
@@ -2007,6 +2007,31 @@ jobs:
               [ -n "$NPM_TOKEN" ] || { echo "::error::$p is new on npm: the first version needs the secret NPM_TOKEN (docs/REGISTRY_SETUP.md)"; exit 1; }
               (cd "out/npm/$p" && NODE_AUTH_TOKEN="$NPM_TOKEN" npm publish --provenance --access public)
             fi
+          done
+
+  # only = "npm-trust": npm drops a new trusted publisher that has not published within 2 days. This publishes the newest
+  # version of commonssl and tinyssl once more as <version>-ci.1 with the tag `ci`, through OIDC and without a token;
+  # `npm install` still gives the newest version.
+  npm-trust:
+    name: publish / npm trusted publisher check
+    if: ${{ github.event.inputs.only == 'npm-trust' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - run: |
+          for p in tinyssl commonssl; do
+            ver=$(npm view "$p" dist-tags.latest)
+            if npm view "$p@$ver-ci.1" version 2> /dev/null | grep -q .; then echo "$p@$ver-ci.1 is on npm already"; continue; fi
+            mkdir "$p" && tar -xzf "$(npm pack --silent "$p@$ver")" -C "$p" --strip-components=1
+            (cd "$p" && npm version --no-git-tag-version "$ver-ci.1" && npm publish --provenance --access public --tag ci)
           done
 
   publish-products-jsr:

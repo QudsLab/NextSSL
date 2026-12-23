@@ -48,18 +48,18 @@ The packages exist for every registry (tools/product_lang.py) and carry their li
 and tests them, and its job `publish / preflight` (tools/publish_preflight.py) says for each registry whether it is ready;
 `only` = `registries-publish` publishes what is missing. `python tools/version_check.py --live` shows what is public.
 
-| Registry | State | Before the first publish |
+| Registry | Who | State |
 |---|---|---|
-| JSR | ready | nothing: `@qudslab/commonssl` and `@qudslab/tinyssl` are linked to QudsLab/NextSSL (OIDC) |
-| Go | ready | nothing: tag `<product>/v<version>` on a commit that holds only the module |
-| crates.io | ready | nothing: secret `RUST_KEY`. 12 new crates; crates.io limits new names, the first run takes more than an hour |
-| LuaRocks | ready | nothing: secret `LUAROCKS_API_KEY` |
-| Hex | ready | nothing: secret `HEX_API_KEY`. Afterwards the owner approves each staged version within 7 days |
-| apt | ready | nothing: job publish-apt adds the packages to the repository of the current release and signs it again |
-| Packagist | owner | mirrors QudsLab/commonssl-php and QudsLab/tinyssl-php exist; submit both URLs once at <https://packagist.org/packages/submit>. They take each release by themselves (every six hours, or run `sync`) |
-| npm | owner | secret `NPM_TOKEN` for the first version (`bindings/publish-setup.ps1` asks for it). Then, not before the next release: a trusted publisher per package (QudsLab/NextSSL, ci.yml, environment `release`, allow `npm publish`); npm drops one that has not published within 2 days. Delete the token afterwards |
-| RubyGems | owner | a pending trusted publisher per gem at <https://rubygems.org/profile/oidc/pending_trusted_publishers> (QudsLab, NextSSL, ci.yml, environment `release`). It expires after 12 hours: add it right before the publish run |
-| pub.dev | owner | `bindings/first-publish-dart.ps1` publishes the first version with the owner's Google sign-in and prints the settings for CI |
+| JSR | CI | `@qudslab/commonssl` and `@qudslab/tinyssl` are linked to QudsLab/NextSSL (OIDC) |
+| Go | CI | tag `<product>/v<version>` on a commit that holds only the module |
+| crates.io | CI | secret `RUST_KEY`. The first publish of the 12 names takes more than an hour (limit on new names), later versions do not |
+| LuaRocks | CI | secret `LUAROCKS_API_KEY` |
+| Hex | CI, then the owner | secret `HEX_API_KEY`. The owner approves each staged version within 7 days (<https://hex.pm/dashboard/staged-releases>) |
+| apt | CI | job publish-apt adds the packages to the repository of the current release and signs it again |
+| Packagist | CI | submitted 2026-12-23. The mirrors QudsLab/commonssl-php and QudsLab/tinyssl-php take each release by themselves (every six hours, or run `sync`) |
+| npm | CI | 0.0.3 published 2026-12-23 with `NPM_TOKEN`. Trusted publisher per package since then (QudsLab/NextSSL, ci.yml, environment `release`, `npm publish` allowed); npm drops a new one that has not published within 2 days, only = `npm-trust` does that |
+| RubyGems | CI | 0.0.3 published 2026-12-23; trusted publisher per gem (QudsLab/NextSSL, ci.yml, environment `release`) |
+| pub.dev | CI | 0.0.3 published by the owner 2026-12-23; automated publishing per package (QudsLab/NextSSL, tag `<product>-dart-v{{version}}`, workflow_dispatch, environment `release`). Needs `publish-dart-products.yml` on main |
 
 ## Release 0.0.2 scope
 
