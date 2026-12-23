@@ -1805,6 +1805,8 @@ jobs:
       - name: Rust
         if: ${{ !cancelled() }}
         run: |
+          # setup-ruby puts the `link` of MSYS2 in front of the linker of Visual Studio
+          if [ "$RUNNER_OS" = Windows ]; then PATH="$(dirname "$(command -v cl)"):$PATH"; command -v link; fi
           for p in tinyssl commonssl; do
             (cd "crates/$p" && cargo clippy --workspace --all-targets -- -D warnings && cargo run --release --example smoke && cargo test --doc -p "$p")
             if [ "${{ matrix.name }}" = linux-x64 ]; then (cd "crates/$p" && cargo fmt --all --check && cargo package --workspace --allow-dirty); fi
