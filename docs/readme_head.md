@@ -48,8 +48,8 @@ language for the exact command of each library (CommonSSL, NextSSL with every al
 [![NextSSL on PyPI](https://img.shields.io/pypi/v/nextssl?label=NextSSL&logo=pypi&logoColor=white)](https://pypi.org/project/nextssl/)
 [![release archives](https://img.shields.io/badge/C%2C%20C%2B%2B-release%20archives-2ea043?logo=github&logoColor=white)](https://github.com/QudsLab/NextSSL/releases)
 
-CommonSSL and TinySSL are on PyPI, with the library inside the wheel, and as release archives. In the other languages the
-NextSSL package loads either of them: the install page of your language shows how.
+CommonSSL and TinySSL have their own package for every language, with the library inside, and release archives. The install page
+of your language has the command; its badge shows the version the registry serves today.
 
 ### Sizes
 

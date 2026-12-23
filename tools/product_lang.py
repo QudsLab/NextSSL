@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NuGet and Maven packages of the products TinySSL and CommonSSL, made from their GitHub release archives.
+"""The language packages of the products TinySSL and CommonSSL, made from their GitHub release archives.
 
     python3 tools/product_lang.py DIST OUT      DIST holds <product>-<version>-<platform>.tar.gz of every platform
                                                 (the release <product>-v<version>); writes for each product
@@ -10,11 +10,23 @@
                                                 OUT/gem-test/test-<product>.rb   its smoke test
                                                 OUT/lua/<product>-lua-<version>/  the LuaRocks source (all libraries)
                                                 OUT/lua/<product>-<version>-1.rockspec, OUT/lua/test-<product>.lua
+                                                OUT/dart/<product>/     the pub.dev package
+                                                OUT/go/<product>/       the Go module (tag <product>/v<version>)
+                                                OUT/crates/<product>/   a cargo workspace: <product> and one crate
+                                                                        per platform with its library
+                                                OUT/php/<product>/      the Composer package
+                                                OUT/hex/<product>/      the Hex package (Linux, macOS)
+                                                OUT/npm/<product>/, OUT/jsr/<product>/  the JavaScript packages
 
-The code is the NextSSL binding of the language (bindings/dotnet, bindings/java) under the product's name. The
+A third argument --only=dart,php makes only those packages (nuget maven gem lua dart go crates php hex js).
+DIST also holds <product>-<version>.wasm (tools/product_wasm.sh) for the JavaScript packages. Every version number comes
+from crates/nextssl-ffi/Cargo.toml (tools/release_info.py); tools/version_check.py compares all of them.
+
+The code is the NextSSL binding of the language (bindings/<language>) under the product's name. The
 difference is where the native library comes from: it is inside the package, byte-identical to the one in the release
 archive, and nothing is downloaded.
 """
+import base64
 import json
 import pathlib
 import re
@@ -22,6 +34,7 @@ import shutil
 import sys
 import tarfile
 
+import wasm_algos
 from product_pkg import LIBNAMES, PRODUCTS, ROOT, WHEEL_TAGS, version
 
 REPO = 'https://github.com/QudsLab/NextSSL'
@@ -47,6 +60,11 @@ def swap(text, *pairs):
             sys.exit(f'product_lang: {old!r} not found in the binding')
         text = text.replace(old, new)
     return text
+
+
+# what the Linux libraries need (objdump -T: GLIBC_2.34; CommonSSL also GLIBCXX_3.4.31), see tools/apt_repo.sh
+LINUX = {'tinyssl': 'glibc 2.34 or newer, e.g. Ubuntu 22.04, Debian 12',
+         'commonssl': 'glibc 2.34 and the libstdc++ of GCC 13 or newer, e.g. Ubuntu 24.04, Debian 13'}
 
 
 def libraries(dist, product, ver):
@@ -155,7 +173,7 @@ var kp = {cls}.Call("kem_keygen", "ml-kem-1024", null);           // [pk, sk]
 var enc = {cls}.Call("kem_encaps", "ml-kem-1024", null, kp[0]);   // [ct, ss]
 ```
 
-.NET 8+. Linux x64/arm64 (glibc 2.39 or newer), Windows x64/arm64, macOS arm64. The native library is inside the package,
+.NET 8+. Linux x64/arm64 ({LINUX[product]}), Windows x64/arm64, macOS arm64. The native library is inside the package,
 byte-identical to the one in the GitHub release `{product}-v{ver}`; `{product.upper()}_LIBRARY` points to one of your own.
 Every C function `nextssl_<name>` of the [C ABI]({REPO}/blob/main/docs/bindings/c-abi.md) is `{cls}.Call("<name>", ...)`.
 
@@ -695,6 +713,902 @@ dependencies:
 """)
 
 
+# ---------------------------------------------------------------- Go
+
+GO_PLATFORMS = {'linux-x64': ('linux', 'amd64'), 'linux-arm64': ('linux', 'arm64'), 'windows-x64': ('windows', 'amd64'),
+                'windows-arm64': ('windows', 'arm64'), 'macos-arm64': ('darwin', 'arm64')}
+
+GO_NATIVE = '''package {product}
+
+import (
+	"bytes"
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
+)
+
+// CacheDir is where the embedded library is written, because the system loader needs a file ({env}_CACHE overrides it).
+func CacheDir() string {{
+	if d := os.Getenv("{env}_CACHE"); d != "" {{
+		return d
+	}}
+	if d, err := os.UserCacheDir(); err == nil {{
+		return filepath.Join(d, "{product}")
+	}}
+	return filepath.Join(os.TempDir(), "{product}")
+}}
+
+// LibraryPath returns the native library of this module. It is embedded in the program (only the one of the target
+// platform) and written to CacheDir; an existing file is compared byte by byte at every start. Nothing is downloaded.
+// {env}_LIBRARY names a library of your own instead.
+func LibraryPath() (string, error) {{
+	if p := os.Getenv("{env}_LIBRARY"); p != "" {{
+		return p, nil
+	}}
+	if len(libData) == 0 {{
+		return "", fmt.Errorf("{product} %s: no library for %s/%s", abi.Version, runtime.GOOS, runtime.GOARCH)
+	}}
+	dir, err := filepath.Abs(filepath.Join(CacheDir(), abi.Version, runtime.GOOS+"-"+runtime.GOARCH))
+	if err != nil {{
+		return "", err
+	}}
+	lib := filepath.Join(dir, libFile)
+	if have, err := os.ReadFile(lib); err == nil && bytes.Equal(have, libData) {{
+		return lib, nil
+	}}
+	if err := os.MkdirAll(dir, 0o755); err != nil {{
+		return "", err
+	}}
+	tmp, err := os.CreateTemp(dir, "lib-*")
+	if err != nil {{
+		return "", err
+	}}
+	defer os.Remove(tmp.Name())
+	if _, err := tmp.Write(libData); err != nil {{
+		tmp.Close()
+		return "", err
+	}}
+	if err := tmp.Close(); err != nil {{
+		return "", err
+	}}
+	if err := os.Rename(tmp.Name(), lib); err != nil {{
+		// another process may have written it first
+		if have, err := os.ReadFile(lib); err == nil && bytes.Equal(have, libData) {{
+			return lib, nil
+		}}
+		return "", err
+	}}
+	return lib, nil
+}}
+'''
+
+GO_TEST = '''package {product}
+
+import (
+	"bytes"
+	"encoding/hex"
+	"strings"
+	"testing"
+)
+
+func TestRoundTrip(t *testing.T) {{
+	h, err := Hash("sha3-512", []byte("abc"))
+	if err != nil {{
+		t.Fatal(err)
+	}}
+	if !strings.HasPrefix(hex.EncodeToString(h), "b751850b1a57168a5693cd924b6b096e") {{
+		t.Fatalf("sha3-512: %x", h)
+	}}
+	kp, err := Call("kem_keygen", "ml-kem-1024", nil)
+	if err != nil {{
+		t.Fatal(err)
+	}}
+	enc, err := Call("kem_encaps", "ml-kem-1024", nil, kp[0])
+	if err != nil {{
+		t.Fatal(err)
+	}}
+	dec, err := Call("kem_decaps", "ml-kem-1024", nil, kp[1], enc[0])
+	if err != nil {{
+		t.Fatal(err)
+	}}
+	if !bytes.Equal(dec[0].([]byte), enc[1].([]byte)) {{
+		t.Fatal("ml-kem-1024: shared secrets differ")
+	}}
+	if _, err := Hash("no-such-algorithm", nil); err == nil {{
+		t.Fatal("unknown algorithm accepted")
+	}}
+	if Version() != "{ver}" {{
+		t.Fatal("version " + Version())
+	}}
+	a, err := Algorithms()
+	if err != nil || len(a) < 100 {{
+		t.Fatalf("algorithms: %d %v", len(a), err)
+	}}
+	t.Logf("{title} %s for Go ok: %d algorithms", Version(), len(a))
+}}
+'''
+
+
+def go(out, product, ver, libs, lic):
+    """The Go module github.com/QudsLab/NextSSL/<product>: published as a tag <product>/v<version> on a commit that
+    holds this directory (tools/go_product_tag.sh), because a Go module is a directory of a git repository and the
+    libraries are not kept in the main branch."""
+    title, _, summary = PRODUCTS[product]
+    d = out / 'go' / product
+    code = read('bindings/go/nextssl.go')
+    code = swap(code,
+                ('// Package nextssl is the Go binding of NextSSL (Next Superset Security Library): an open, programmable '
+                 'archive\n// of cryptographic algorithms, post-quantum first. It loads the NextSSL native library of the '
+                 'same release\n// (downloaded once from the GitHub release and checked against its SHA256SUMS) without cgo, '
+                 'and calls its C ABI.\n',
+                 f'// Package {product} is the Go binding of {summary}.\n// The native library is embedded in the module '
+                 '(nothing is downloaded); it is called without cgo.\n'),
+                ('"ml-kem-768"', '"ml-kem-1024"'),
+                ('	libs  = map[bool]*Library{}\n', '	lib   *Library\n'),
+                ('// Load returns the process-wide library (copyleft = the one that also holds the GPL/LGPL algorithms).\n'
+                 'func Load(copyleft bool)', '// Load returns the process-wide library.\nfunc Load()'),
+                ('	if l := libs[copyleft]; l != nil {\n		return l, nil\n	}\n',
+                 '	if lib != nil {\n		return lib, nil\n	}\n'),
+                ('LibraryPath(copyleft)', 'LibraryPath()'),
+                ('	libs[copyleft] = l\n', '	lib = l\n'),
+                ('Load(false)', 'Load()'),
+                ('on the main library', 'of the library'), ('of the main library', 'of the library'),
+                ('is the NextSSL release this package', f'is the {title} release this package'))
+    code = re.sub(r'\bnextssl(?=\.Call|: | error )', product, code)
+    put(d / f'{product}.go', swap(code, ('\npackage nextssl\n', f'\npackage {product}\n')))
+    abi = json.loads(read('bindings/go/abi.json'))
+    abi['version'], abi['release_url'] = ver, f'{REPO}/releases/download/{product}-v{ver}'
+    put(d / 'abi.json', json.dumps(abi, indent=1) + '\n')
+    for f in ('dlopen_unix.go', 'dlopen_windows.go'):
+        put(d / f, swap(read(f'bindings/go/{f}'), ('package nextssl', f'package {product}')))
+    put(d / 'native.go', GO_NATIVE.format(product=product, env=product.upper()))
+    head = '// Code generated by tools/product_lang.py. DO NOT EDIT.\n\n'
+    for platform, (name, data) in libs.items():
+        osn, arch = GO_PLATFORMS[platform]
+        put(d / 'native' / platform / name, data)
+        put(d / f'lib_{osn}_{arch}.go', f'{head}package {product}\n\nimport _ "embed"\n\nconst libFile = "{name}"\n\n'
+                                        f'//go:embed native/{platform}/{name}\nvar libData []byte\n')
+    others = ' && '.join(f'!({o} && {a})' for o, a in GO_PLATFORMS.values())
+    put(d / 'lib_other.go', f'//go:build {others}\n\n{head}package {product}\n\nconst libFile = ""\n\nvar libData []byte\n')
+    put(d / f'{product}_test.go', GO_TEST.format(product=product, title=title, ver=ver))
+    put(d / 'go.mod', swap(read('bindings/go/go.mod'), ('NextSSL/bindings/go', f'NextSSL/{product}')))
+    put(d / 'go.sum', read('bindings/go/go.sum'))
+    for k, v in lic.items():
+        put(d / k, v)
+    put(d / 'LICENSE', (ROOT / 'LICENSE').read_bytes())
+    put(d / 'README.md', f'''# {title} for Go
+
+{summary}, part of [NextSSL]({REPO}).
+
+```
+go get github.com/QudsLab/NextSSL/{product}@v{ver}
+```
+
+```go
+import "github.com/QudsLab/NextSSL/{product}"
+
+digest, err := {product}.Hash("sha3-512", []byte("abc"))
+kp, err := {product}.Call("kem_keygen", "ml-kem-1024", nil)          // [pk, sk]
+enc, err := {product}.Call("kem_encaps", "ml-kem-1024", nil, kp[0])  // [ct, ss]
+```
+
+No cgo (Go 1.22+; on macOS 15+ Go 1.24+). Linux x64/arm64 ({LINUX[product]}), Windows x64/arm64, macOS arm64. The native
+library is inside the module, byte-identical to the one in the GitHub release `{product}-v{ver}`; a program embeds only the
+library of its own platform and writes it to `{product}.CacheDir()` at the first start (`{product.upper()}_CACHE` moves it).
+`{product.upper()}_LIBRARY` points to one of your own. Every C function `nextssl_<name>` of the
+[C ABI]({REPO}/blob/main/docs/bindings/c-abi.md) is `{product}.Call("<name>", ...)`.
+
+{EARLY}''')
+
+
+# ---------------------------------------------------------------- Rust
+
+RUST_CFG = {'linux-x64': ('linux', 'x86_64'), 'linux-arm64': ('linux', 'aarch64'), 'windows-x64': ('windows', 'x86_64'),
+            'windows-arm64': ('windows', 'aarch64'), 'macos-arm64': ('macos', 'aarch64')}
+
+RUST_NATIVE = '''//! The native library: the crate of this platform holds it (nothing is downloaded).
+use std::path::{{Path, PathBuf}};
+use std::{{env, fs, process}};
+
+use crate::{{abi, Error}};
+
+{uses}
+#[cfg(not(any(
+{any}
+)))]
+const LIBRARY: (&str, &[u8]) = ("", &[]);
+
+fn fail(e: impl std::fmt::Display) -> Error {{
+    Error::Library(e.to_string())
+}}
+
+fn var(name: &str) -> Option<PathBuf> {{
+    env::var_os(name).filter(|v| !v.is_empty()).map(PathBuf::from)
+}}
+
+fn cache_dir() -> Result<PathBuf, Error> {{
+    if let Some(d) = var("{env}_CACHE") {{
+        return Ok(d);
+    }}
+    let home = || var("HOME");
+    let dir = match env::consts::OS {{
+        "windows" => var("LOCALAPPDATA").map(|d| d.join("{product}")),
+        "macos" => home().map(|d| d.join("Library/Caches/{product}")),
+        _ => var("XDG_CACHE_HOME")
+            .or_else(|| home().map(|d| d.join(".cache")))
+            .map(|d| d.join("{product}")),
+    }};
+    dir.ok_or_else(|| fail("no cache directory: set {env}_CACHE"))
+}}
+
+fn same(file: &Path, data: &[u8]) -> bool {{
+    fs::read(file).is_ok_and(|have| have == data)
+}}
+
+/// The system loader needs a file, so the library is written to a directory of the user and compared with the crate
+/// byte by byte at every start.
+pub(crate) fn library() -> Result<PathBuf, Error> {{
+    if let Some(p) = var("{env}_LIBRARY") {{
+        return Ok(p);
+    }}
+    let (name, data) = LIBRARY;
+    let (os, arch) = (env::consts::OS, env::consts::ARCH);
+    if data.is_empty() {{
+        return Err(fail(format!("no library for {{os}}/{{arch}}")));
+    }}
+    let dir = cache_dir()?.join(abi().version).join(format!("{{os}}-{{arch}}"));
+    let lib = std::path::absolute(dir.join(name)).map_err(fail)?;
+    if same(&lib, data) {{
+        return Ok(lib);
+    }}
+    fs::create_dir_all(&dir).map_err(fail)?;
+    let part = dir.join(format!("{{name}}.{{}}", process::id()));
+    fs::write(&part, data).map_err(fail)?;
+    if let Err(e) = fs::rename(&part, &lib) {{
+        // Another process may have written it first; the part file is not needed then.
+        let _ = fs::remove_file(&part);
+        if !same(&lib, data) {{
+            return Err(fail(e));
+        }}
+    }}
+    Ok(lib)
+}}
+'''
+
+RUST_SMOKE = '''//! Smoke test: cargo run --example smoke
+use {product}::{{{names}}};
+
+fn main() -> Result<(), Error> {{
+    let n = {cls}::load()?;
+    let digest: String = n.hash("sha3-512", b"abc")?.iter().map(|x| format!("{{x:02x}}")).collect();
+    assert!(digest.starts_with("b751850b1a57168a5693cd924b6b096e"));
+    let alg = Arg::from("ml-kem-1024");
+    let keys = n.call("kem_keygen", &[alg, Arg::Null])?;
+    let enc = n.call("kem_encaps", &[alg, Arg::Null, keys[0].bytes().into()])?;
+    let dec = n.call(
+        "kem_decaps",
+        &[alg, Arg::Null, keys[1].bytes().into(), enc[0].bytes().into()],
+    )?;
+    assert!(enc[1] == dec[0] && dec[0].bytes().len() == 32);
+    assert!(matches!(n.hash("no-such-algorithm", b""), Err(Error::Code(..))));
+    assert_eq!({cls}::version(), "{ver}");
+    let count = n.algorithms_json(None)?.matches("\\"id\\"").count();
+    println!("{title} {{}} for Rust ok: {{count}} algorithms", {cls}::version());
+    Ok(())
+}}
+'''
+
+
+def rust(out, product, ver, libs, lic):
+    """crates.io: one crate per platform with its library (the registry takes 10 MB per crate) and the crate <product>,
+    which depends on the one of the target platform; cargo builds only that one."""
+    title, _, summary = PRODUCTS[product]
+    cls = title.replace('SSL', 'Ssl')
+    ws = out / 'crates' / product
+    common = f'''version = "{ver}"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+repository = "{REPO}"
+readme = "README.md"
+'''
+    deps, uses, anys = '', '', []
+    for platform, (name, data) in libs.items():
+        osn, arch = RUST_CFG[platform]
+        cfg = f'all(target_os = "{osn}", target_arch = "{arch}")'
+        crate = f'{product}-{platform}'
+        anys.append(cfg)
+        deps += f'''
+[target.'cfg({cfg})'.dependencies]
+{crate} = {{ version = "={ver}", path = "../{crate}" }}
+'''
+        uses += f'#[cfg({cfg})]\nconst LIBRARY: (&str, &[u8]) = ({crate.replace("-", "_")}::NAME, {crate.replace("-", "_")}::LIBRARY);\n'
+        c = ws / crate
+        put(c / 'Cargo.toml', f'[package]\nname = "{crate}"\ndescription = "The native library of {title} for {platform}. '
+                              f'Use the crate {product}."\n{common}include = ["src/**", "native/**", "licenses/**", '
+                              '"README.md", "LICENSE"]\n\n[lib]\ndoctest = false\n')
+        put(c / 'src/lib.rs', f'//! The native library of {title} {ver} for {platform}, used by the crate `{product}`.\n\n'
+                              f'/// File name of the library.\npub const NAME: &str = "{name}";\n'
+                              f'/// The library, byte-identical to the one in the GitHub release `{product}-v{ver}`.\n'
+                              f'pub static LIBRARY: &[u8] = include_bytes!("../native/{name}");\n')
+        put(c / 'native' / name, data)
+        for k, v in lic.items():
+            put(c / k, v)
+        put(c / 'LICENSE', (ROOT / 'LICENSE').read_bytes())
+        put(c / 'README.md', f'# {crate}\n\nThe native library of [{title}]({REPO}) {ver} for {platform}. It is a dependency of '
+                             f'the crate [`{product}`](https://crates.io/crates/{product}); do not use it directly.\n')
+    uses = uses.replace('const LIBRARY: (&str, &[u8]) = (', 'static LIBRARY: (&str, &[u8]) = (')
+    d = ws / product
+    put(ws / 'rustfmt.toml', read('bindings/rust/rustfmt.toml'))
+    put(ws / 'Cargo.toml', '[workspace]\nresolver = "2"\nmembers = ["*"]\nexclude = ["target"]\n')
+    put(d / 'Cargo.toml', f'''[package]
+name = "{product}"
+description = "{summary}. The native library comes with the crate."
+{common}keywords = ["cryptography", "post-quantum", "pqc", "tls", "kem"]
+categories = ["cryptography", "api-bindings"]
+include = ["src/**", "examples/**", "README.md", "LICENSE"]
+
+[dependencies]
+libloading = "0.8"
+zeroize = "1"
+{deps}''')
+    code = read('bindings/rust/src/lib.rs')
+    code = swap(code,
+                ('//! NextSSL (Next Superset Security Library) for Rust: an open, programmable archive of cryptographic '
+                 'algorithms,\n//! post-quantum first.\n//!\n//! The crate calls the C ABI of the prebuilt NextSSL library of '
+                 'the same release. On first use the library is\n//! downloaded from the GitHub release, checked against its '
+                 'SHA256SUMS and cached.\n',
+                 f'//! {summary} (Rust).\n//!\n//! The crate calls the C ABI of the prebuilt library, which comes with the '
+                 'crate of the target platform.\n//! Nothing is downloaded at run time.\n'),
+                ('"sha3-256"', '"sha3-512"'), ('"ml-kem-768"', '"ml-kem-1024"'),
+                ('    release_url: &\'static str,\n', ''), ('            release_url: "",\n', ''),
+                ('                (Some("release_url"), Some(v)) => abi.release_url = v,\n', ''),
+                ('could not be found, downloaded, checked or loaded', 'could not be found, written or loaded'),
+                ('    /// The main library of the release, downloaded and checked on first use (`NEXTSSL_LIBRARY` overrides '
+                 'it,\n    /// `NEXTSSL_CACHE` moves the cache).\n',
+                 f'    /// The library that comes with this crate (`{product.upper()}_LIBRARY` overrides it, '
+                 f'`{product.upper()}_CACHE` moves the\n    /// directory it is written to).\n'),
+                ("        // SAFETY: the file is the release's own library, its archive checked against SHA256SUMS, or the "
+                 'one the\n        // user named in NEXTSSL_LIBRARY.\n',
+                 "        // SAFETY: the file holds exactly the bytes of the platform crate (native::library compares them), or "
+                 f'it is the\n        // one the user named in {product.upper()}_LIBRARY.\n'),
+                ('native::library(false)', 'native::library()'),
+                ('NextSSL release of this crate', f'{title} release of this crate'),
+                ('A loaded NextSSL library', f'A loaded {title} library'))
+    code, n = re.subn(r'    /// The library that also holds the GPL/LGPL algorithms\.\n    pub fn load_copyleft.*?\n    }\n\n', '',
+                      code, flags=re.S)
+    if n != 1:
+        sys.exit('product_lang: load_copyleft not found in lib.rs')
+    code = code.replace('use nextssl::', f'use {product}::').replace('nextssl::Error', f'{product}::Error')
+    code = code.replace('NextSsl', cls).replace('"nextssl: ', f'"{product}: ').replace('"nextssl error ', f'"{product} error ')
+    put(d / 'src/lib.rs', code)
+    put(d / 'src/dispatch.rs', read('bindings/rust/src/dispatch.rs'))
+    put(d / 'src/native.rs', RUST_NATIVE.format(product=product, env=product.upper(), uses=uses, any=',\n'.join(f'    {a}' for a in anys)))
+    abi = re.sub(r'(?m)^release_url .*\n', '', read('bindings/rust/src/abi.txt'))
+    put(d / 'src/abi.txt', re.sub(r'(?m)^version .*$', f'version {ver}', abi))
+    put(d / 'examples/smoke.rs', RUST_SMOKE.format(product=product, cls=cls, title=title, ver=ver,
+                                                     names=', '.join(sorted(['Arg', cls, 'Error']))))
+    put(d / 'LICENSE', (ROOT / 'LICENSE').read_bytes())
+    put(d / 'README.md', f'''# {title} for Rust
+
+{summary}, part of [NextSSL]({REPO}).
+
+```
+cargo add {product}
+```
+
+```rust
+use {product}::{{Arg, {cls}}};
+
+let n = {cls}::load()?;
+let digest = n.hash("sha3-512", b"abc")?;
+let keys = n.call("kem_keygen", &["ml-kem-1024".into(), Arg::Null])?; // [pk, sk]
+```
+
+Rust 1.85+. Linux x64/arm64 ({LINUX[product]}), Windows x64/arm64, macOS arm64. The native library comes with the crate
+`{product}-<platform>`, of which cargo builds only the one of your target; it is byte-identical to the one in the GitHub release
+`{product}-v{ver}`. The system loader needs a file, so the library is written to a directory of the user at the first start
+(`{product.upper()}_CACHE` moves it). `{product.upper()}_LIBRARY` points to a library of your own. Every C function `nextssl_<name>` of
+the [C ABI]({REPO}/blob/main/docs/bindings/c-abi.md) is `call("<name>", ...)`.
+
+{EARLY}''')
+
+
+# ---------------------------------------------------------------- PHP
+
+PHP_LIBRARY = '''    /** Path of the native library inside this package ({env}_LIBRARY names a library of your own instead). */
+    public static function libraryPath(): string
+    {{
+        $override = getenv('{env}_LIBRARY');
+        if ($override !== false && $override !== '') {{
+            return $override;
+        }}
+        $plat = self::platformName();
+        $lib = str_starts_with($plat, 'windows') ? '{product}.dll'
+            : (str_starts_with($plat, 'macos') ? 'lib{product}.dylib' : 'lib{product}.so');
+        $path = __DIR__ . DIRECTORY_SEPARATOR . 'native' . DIRECTORY_SEPARATOR . $plat . DIRECTORY_SEPARATOR . $lib;
+        if (!is_file($path)) {{
+            throw new \\RuntimeException("{product}: $path is missing from the package");
+        }}
+        return $path;
+    }}
+
+'''
+
+PHP_TEST = '''<?php
+// Smoke test: php -d ffi.enable=1 test.php (in the package), or with a Composer autoloader as the first argument
+if (isset($argv[1])) {{
+    require $argv[1];
+}} else {{
+    require __DIR__ . '/src/{title}Exception.php';
+    require __DIR__ . '/src/{title}.php';
+}}
+use QudsLab\\{title}\\{title};
+use QudsLab\\{title}\\{title}Exception;
+$h = bin2hex({title}::hash('sha3-512', 'abc'));
+if (!str_starts_with($h, 'b751850b1a57168a5693cd924b6b096e')) {{ fwrite(STDERR, "sha3-512: $h\\n"); exit(1); }}
+[$pk, $sk] = {title}::call('kem_keygen', 'ml-kem-1024', null);
+[$ct, $ss] = {title}::call('kem_encaps', 'ml-kem-1024', null, $pk);
+[$ss2] = {title}::call('kem_decaps', 'ml-kem-1024', null, $sk, $ct);
+if ($ss !== $ss2 || strlen($ss) !== 32) {{ fwrite(STDERR, "ml-kem-1024: differ\\n"); exit(1); }}
+try {{ {title}::hash('no-such-algorithm', ''); fwrite(STDERR, "no error\\n"); exit(1); }} catch ({title}Exception $e) {{}}
+if ({title}::version() !== '{ver}') {{ fwrite(STDERR, 'version ' . {title}::version() . "\\n"); exit(1); }}
+echo '{title} ', {title}::version(), ' for PHP ok: ', count({title}::algorithms()), " algorithms\\n";
+'''
+
+
+def php(out, product, ver, libs, lic):
+    """Packagist: the root of the repository QudsLab/<product>-php (a mirror, as QudsLab/nextssl-php is)."""
+    title, _, summary = PRODUCTS[product]
+    d = out / 'php' / product
+    code = read('bindings/php/src/NextSSL.php')
+    code = swap(code,
+                (' * NextSSL (Next Superset Security Library) for PHP: an open, programmable archive of cryptographic '
+                 'algorithms,\n * post-quantum first. Loads the NextSSL native library of the same release (downloaded once '
+                 'from the GitHub\n * release, checked against its SHA256SUMS) with PHP FFI and calls its C ABI.\n',
+                 f' * {summary} (PHP).\n * Loads the native library inside this package with PHP FFI and calls its C ABI; '
+                 'nothing is downloaded.\n'),
+                ("'sha3-256'", "'sha3-512'"), ("'ml-kem-768'", "'ml-kem-1024'"),
+                ("    /** @return list<string|int> */\n    public static function callCopyleft(string $name, mixed ...$args): "
+                 "array\n    {\n        return self::callOn(true, $name, ...$args);\n    }\n\n", ''),
+                ("        return self::callOn(false, $name, ...$args);\n    }\n\n    /** @return list<string|int> */\n    private "
+                 "static function callOn(bool $copyleft, string $name, mixed ...$args): array\n    {\n", ''),
+                ('self::fn($name, $copyleft)', 'self::fn($name)'), ("self::fn('error_message', $copyleft)", "self::fn('error_message')"),
+                ('private static function fn(string $name, bool $copyleft): FFI', 'private static function fn(string $name): FFI'),
+                ("        $k = ($copyleft ? 'c:' : 'm:') . $name;\n", '        $k = $name;\n'),
+                ('self::libraryPath($copyleft)', 'self::libraryPath()'),
+                ('per C function (and library)', 'per C function'),
+                ('of the main library', 'of the library'), ('no prebuilt library for', 'no library for'))
+    code, n = re.subn(r'    public static function cacheDir\(\): string.*?(?=    /\*\* @var array<string,array\{0:string)',
+                      lambda m: PHP_LIBRARY.format(env=product.upper(), product=product), code, flags=re.S)
+    if n != 1:
+        sys.exit('product_lang: download code not found in NextSSL.php')
+    code = code.replace('NextSSL', title).replace('"nextssl: ', f'"{product}: ').replace("'nextssl '", f"'{product} '")
+    put(d / 'src' / f'{title}.php', code)
+    put(d / 'src' / f'{title}Exception.php', read('bindings/php/src/NextSSLException.php').replace('NextSSL', title)
+        .replace('"nextssl error ', f'"{product} error '))
+    abi = json.loads(read('bindings/php/src/abi.json'))
+    abi['version'], abi['release_url'] = ver, f'{REPO}/releases/download/{product}-v{ver}'
+    put(d / 'src/abi.json', json.dumps(abi, indent=1) + '\n')
+    put(d / 'src/nextssl.h', read('bindings/php/src/nextssl.h'))
+    for platform, (name, data) in libs.items():
+        put(d / 'src/native' / platform / name, data)
+    for k, v in lic.items():
+        put(d / k, v)
+    put(d / 'LICENSE', (ROOT / 'LICENSE').read_bytes())
+    comp = json.loads(read('bindings/php/composer.json'))
+    comp['name'] = f'qudslab/{product}'
+    comp['description'] = f'{summary}. The native library is inside the package.'
+    comp['keywords'] = ['cryptography', 'post-quantum', 'pqc', 'tls', 'kem', 'signature', 'hash', 'ffi']
+    comp['autoload'] = {'psr-4': {f'QudsLab\\{title}\\': 'src/'}}
+    put(d / 'composer.json', json.dumps(comp, indent=4, ensure_ascii=False).replace('\\/', '/') + '\n')
+    put(d / 'test.php', PHP_TEST.format(title=title, ver=ver))
+    put(d / '.gitattributes', '* -text\n')
+    put(d / 'README.md', f'''# {title} for PHP
+
+{summary}, part of [NextSSL]({REPO}).
+
+```
+composer require qudslab/{product}
+```
+
+```php
+use QudsLab\\{title}\\{title};
+
+$digest = {title}::hash('sha3-512', 'abc');
+[$pk, $sk] = {title}::call('kem_keygen', 'ml-kem-1024', null);
+[$ct, $ss] = {title}::call('kem_encaps', 'ml-kem-1024', null, $pk);
+```
+
+PHP 8.1+ with the FFI extension (`ffi.enable=1` for web requests, or `preload`). Linux x64/arm64 ({LINUX[product]}), Windows
+x64/arm64, macOS arm64. The native libraries are inside the package, byte-identical to those in the GitHub release
+`{product}-v{ver}`; `{product.upper()}_LIBRARY` points to one of your own. Every C function `nextssl_<name>` of the
+[C ABI]({REPO}/blob/main/docs/bindings/c-abi.md) is `{title}::call('<name>', ...)`.
+
+{EARLY}''')
+
+
+# ---------------------------------------------------------------- Elixir
+
+ELIXIR_NATIVE = '''defmodule {title}.Native do
+  @moduledoc false
+  # Finds the native library inside this package. Nothing is downloaded.
+
+  alias {title}.{{ABI, Nif}}
+
+  def library do
+    key = __MODULE__
+
+    case :persistent_term.get(key, nil) do
+      nil ->
+        # One process loads, the others wait for it.
+        :global.trans({{key, self()}}, fn ->
+          with nil <- :persistent_term.get(key, nil) do
+            lib = open(path())
+            :persistent_term.put(key, lib)
+            lib
+          end
+        end, [node()])
+
+      lib ->
+        lib
+    end
+  end
+
+  defp open(path) do
+    case Nif.load(path) do
+      {{:ok, lib}} -> lib
+      {{:error, text}} -> raise "{product}: cannot load #{{path}}: #{{text}}"
+    end
+  end
+
+  @doc "Path of the library; {env}_LIBRARY names a library of your own instead."
+  def path do
+    case System.get_env("{env}_LIBRARY") do
+      own when own in [nil, ""] -> Application.app_dir(:{product}, Path.join("priv/native", platform()))
+      own -> own
+    end
+  end
+
+  defp platform do
+    cpu =
+      case to_string(:erlang.system_info(:system_architecture)) do
+        "x86_64" <> _ -> "x64"
+        "aarch64" <> _ -> "arm64"
+        "arm64" <> _ -> "arm64"
+        "arm-apple" <> _ -> "arm64"
+        other -> other
+      end
+
+    case {{:os.type(), cpu}} do
+      {{{{:unix, :linux}}, c}} when c in ["x64", "arm64"] -> "linux-#{{c}}/lib{product}.so"
+      {{{{:unix, :darwin}}, "arm64"}} -> "macos-arm64/lib{product}.dylib"
+      {{os, c}} -> raise "{product} #{{ABI.version()}}: no library for #{{inspect(os)}} #{{c}}"
+    end
+  end
+end
+'''
+
+ELIXIR_TEST = '''defmodule {title}Test do
+  use ExUnit.Case
+
+  test "round trip" do
+    assert String.starts_with?(Base.encode16({title}.hash!("sha3-512", "abc"), case: :lower), "b751850b1a57168a5693cd924b6b096e")
+    [pk, sk] = {title}.call!("kem_keygen", ["ml-kem-1024", nil])
+    [ct, ss] = {title}.call!("kem_encaps", ["ml-kem-1024", nil, pk])
+    assert [^ss] = {title}.call!("kem_decaps", ["ml-kem-1024", nil, sk, ct])
+    assert byte_size(ss) == 32
+    assert {{:error, %{title}.Error{{code: code}}}} = {title}.call("hash_with", ["no-such-algorithm", nil, ""])
+    assert code != 0
+    assert_raise ArgumentError, fn -> {title}.call("hash_with", ["sha3-512"]) end
+    assert {title}.version() == "{ver}"
+    count = length(String.split({title}.algorithms_json!(), ~s("id"))) - 1
+    IO.puts("{title} #{{{title}.version()}} for Elixir ok: #{{count}} algorithms")
+  end
+end
+'''
+
+
+def elixir(out, product, ver, libs, lic):
+    """Hex: the Elixir binding (Linux, macOS) with the libraries of those platforms in priv/native."""
+    title, _, summary = PRODUCTS[product]
+    d = out / 'hex' / product
+
+    def rename(text):
+        return text.replace('NextSSL', title).replace('nextssl_nif', f'{product}_nif')
+
+    code = read('bindings/elixir/lib/nextssl.ex')
+    code = swap(code,
+                ('  NextSSL (Next Superset Security Library): an open, programmable archive of cryptographic algorithms,\n'
+                 '  post-quantum first.\n', f'  {summary}.\n'),
+                ('"sha3-256"', '"sha3-512"'), ('"ml-kem-768"', '"ml-kem-1024"'),
+                ('  On first use the native library of the same release is downloaded from the GitHub release and checked '
+                 'against\n  its SHA256SUMS (`NEXTSSL_CACHE` moves the cache, `NEXTSSL_LIBRARY` names a library of your own).\n',
+                 f'  The native library is inside this package; `{product.upper()}_LIBRARY` names a library of your own '
+                 'instead.\n'),
+                ('Calls `nextssl_<name>`. Option `copyleft: true` uses the library that also holds the GPL/LGPL algorithms.',
+                 'Calls `nextssl_<name>` with the inputs in signature order.'),
+                ('  @spec call(String.t(), [binary | nil | non_neg_integer], keyword) ::',
+                 '  @spec call(String.t(), [binary | nil | non_neg_integer]) ::'),
+                ('def call(name, args, opts \\\\ [])', 'def call(name, args)'),
+                ('Native.library(opts[:copyleft] == true)', 'Native.library()'),
+                ('Like `call/3`', 'Like `call/2`'),
+                ('def call!(name, args, opts \\\\ [])', 'def call!(name, args)'), ('case call(name, args, opts) do', 'case call(name, args) do'),
+                ('of the main library', 'of the library'), ('unknown function nextssl_', 'unknown function  nextssl_'))
+    code = rename(code).replace('"nextssl: unknown function  ', f'"{product}: unknown function ')
+    put(d / 'lib' / f'{product}.ex', code)
+    abi = read('bindings/elixir/lib/nextssl/abi.ex')
+    abi, n = re.subn(r'def version, do: "[^"]*"\n  def release_url, do: "[^"]*"\n', f'def version, do: "{ver}"\n', abi)
+    if n != 1:
+        sys.exit('product_lang: version not found in abi.ex')
+    put(d / 'lib' / product / 'abi.ex', rename(abi))
+    put(d / 'lib' / product / 'error.ex', rename(read('bindings/elixir/lib/nextssl/error.ex')))
+    put(d / 'lib' / product / 'nif.ex', rename(swap(read('bindings/elixir/lib/nextssl/nif.ex'), ('app_dir(:nextssl,', f'app_dir(:{product},'))))
+    put(d / 'lib' / product / 'native.ex', ELIXIR_NATIVE.format(title=title, product=product, env=product.upper()))
+    put(d / 'c_src' / f'{product}_nif.c', swap(read('bindings/elixir/c_src/nextssl_nif.c'),
+                                              ('Elixir.NextSSL.Nif', f'Elixir.{title}.Nif'),
+                                              ('(signatures, download, retry with larger buffers) is in lib/nextssl.ex',
+                                               f'(signatures, retry with larger buffers) is in lib/{product}.ex')))
+    put(d / 'c_src/dispatch.h', read('bindings/elixir/c_src/dispatch.h'))
+    put(d / 'Makefile', rename(read('bindings/elixir/Makefile')))
+    mix = read('bindings/elixir/mix.exs')
+    old = re.search(r'@version "([^"]+)"', mix).group(1)
+    mix = swap(mix, (f'@version "{old}"', f'@version "{ver}"'), ('app: :nextssl', f'app: :{product}'),
+               ('NextSSL (Next Superset Security Library): open archive of cryptographic algorithms, post-quantum first',
+                f'{summary}. The native library is inside the package.'),
+               ('files: ~w(lib c_src/nextssl_nif.c c_src/dispatch.h Makefile mix.exs README.md LICENSE)',
+                f'files: ~w(lib priv/native licenses c_src/{product}_nif.c c_src/dispatch.h Makefile mix.exs README.md LICENSE)'),
+               ('extra_applications: [:crypto, :inets, :public_key, :ssl]', 'extra_applications: []'),
+               ('github.com/QudsLab/NextSSL', 'github.com/QudsLab/@@'))
+    put(d / 'mix.exs', mix.replace('NextSSL', title).replace('QudsLab/@@', 'QudsLab/NextSSL'))
+    for platform, (name, data) in libs.items():
+        if not platform.startswith('windows'):  # the NIF needs dlopen; Windows is not supported by this binding
+            put(d / 'priv/native' / platform / name, data)
+    for k, v in lic.items():
+        put(d / k, v)
+    put(d / 'LICENSE', (ROOT / 'LICENSE').read_bytes())
+    put(d / '.gitignore', read('bindings/elixir/.gitignore'))
+    put(d / 'test' / f'{product}_test.exs', ELIXIR_TEST.format(title=title, ver=ver))
+    put(d / 'test/test_helper.exs', read('bindings/elixir/test/test_helper.exs'))
+    put(d / 'README.md', f'''# {title} for Elixir
+
+{summary}, part of [NextSSL]({REPO}).
+
+```
+{{:{product}, "~> {ver}"}}
+```
+
+Needs Elixir 1.16+, OTP 25+ and a C compiler (a small NIF loads the library). Windows is not supported.
+
+```elixir
+digest = {title}.hash!("sha3-512", "abc")
+[pk, sk] = {title}.call!("kem_keygen", ["ml-kem-1024", nil])
+[ct, ss] = {title}.call!("kem_encaps", ["ml-kem-1024", nil, pk])
+```
+
+Linux x64/arm64 ({LINUX[product]}) and macOS arm64. The native libraries are inside the package, byte-identical to those in
+the GitHub release `{product}-v{ver}`; `{product.upper()}_LIBRARY` points to one of your own. Every C function `nextssl_<name>` of the
+[C ABI]({REPO}/blob/main/docs/bindings/c-abi.md) is `{title}.call("<name>", [...])`.
+
+{EARLY}''')
+
+
+# ---------------------------------------------------------------- JavaScript (npm, JSR)
+
+JS_MOD = '''// @ts-self-types="./mod.d.ts"
+// {summary}, for JavaScript and TypeScript:
+// browsers, Node 18+, Deno, Bun. All algorithms are in one WebAssembly module inside this package; nothing is
+// downloaded from elsewhere. TLS 1.3 is in it too: the tls_* functions turn bytes into bytes, your code owns the socket.
+import {{ load as loadModule, {cls}Error }} from './loader.js';
+
+export {{ {cls}Error }};
+/** The {title} release of this package. */
+export const version = '{ver}';
+
+let shared = null;
+
+async function bytes() {{
+  const {{ default: parts }} = await import('./wasm.js');
+  const text = atob(parts.join(''));
+  const out = new Uint8Array(text.length);
+  for (let i = 0; i < text.length; i++) out[i] = text.charCodeAt(i);
+  return out;
+}}
+
+async function open(source) {{
+  const m = await loadModule(source ?? await bytes());
+  const call = m.call;
+  return {{
+    call,
+    hash: (alg, data) => call('hash_with', alg, null, data)[0],
+    algorithms: (kind = null) => JSON.parse(new TextDecoder().decode(call('algorithms_json', kind)[0])).algorithms,
+  }};
+}}
+
+/**
+ * The library. Without an argument the module inside this package is used and shared by every caller; `source` (URL,
+ * Response, bytes or WebAssembly.Module) loads a copy of {product}.wasm that you host yourself.
+ */
+export function load(source) {{
+  if (source !== undefined) return open(source);
+  shared ??= open().catch((e) => {{ shared = null; throw e; }});
+  return shared;
+}}
+'''
+
+JS_DTS = '''/** A non-zero return code of a {title} call. */
+export declare class {cls}Error extends Error {{
+  constructor(code: number, message: string);
+  code: number;
+}}
+
+/** One algorithm of the library (parsed nextssl_algorithms_json). */
+export interface Algorithm {{
+  id: string;
+  kind: string;
+  [key: string]: unknown;
+}}
+
+/** The loaded library. */
+export interface {cls} {{
+  /**
+   * Call nextssl_<name> of the C ABI. Arguments follow the C signature: string (or null) for `const char*`,
+   * Uint8Array for inputs, number (bigint for u64) for scalars. Outputs are returned in order.
+   */
+  call(name: string, ...args: unknown[]): Array<Uint8Array | number | bigint>;
+  /** Digest of `data`. */
+  hash(alg: string, data: Uint8Array): Uint8Array;
+  /** Every algorithm of the library, or those of one kind (for example 'kem'). */
+  algorithms(kind?: string | null): Algorithm[];
+}}
+
+/** The {title} release of this package. */
+export declare const version: string;
+
+/** The library; without `source` the module inside this package, shared by every caller. */
+export declare function load(source?: string | URL | Response | BufferSource | WebAssembly.Module): Promise<{cls}>;
+'''
+
+JS_TEST = '''// Smoke test: node test.mjs (or deno run test.mjs, bun test.mjs) in the package directory
+import {{ load, version, {cls}Error }} from './mod.js';
+const hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+const check = (ok, what) => {{ if (!ok) throw new Error(what); }};
+const n = await load();
+check(n === await load(), 'the library is not shared');
+check(hex(n.hash('sha3-512', new TextEncoder().encode('abc'))).startsWith('b751850b1a57168a5693cd924b6b096e'), 'sha3-512');
+const [pk, sk] = n.call('kem_keygen', 'ml-kem-1024', null);
+const [ct, ss] = n.call('kem_encaps', 'ml-kem-1024', null, pk);
+check(ss.length === 32 && hex(n.call('kem_decaps', 'ml-kem-1024', null, sk, ct)[0]) === hex(ss), 'ml-kem-1024');
+const [vk, sk2] = n.call('sign_keygen', 'ml-dsa-87', null);
+const msg = new TextEncoder().encode('message');
+const [sig] = n.call('sign_detached', 'ml-dsa-87', null, sk2, msg, null);
+n.call('verify_detached', 'ml-dsa-87', null, vk, msg, null, sig);
+for (const f of [
+  () => {{ sig[0] ^= 1; n.call('verify_detached', 'ml-dsa-87', null, vk, msg, null, sig); }},
+  () => n.hash('no-such-algorithm', new Uint8Array(0)),
+]) {{
+  let code = 0;
+  try {{ f(); }} catch (e) {{ check(e instanceof {cls}Error, String(e)); code = e.code; }}
+  check(code !== 0, 'no error');
+}}
+check(version === '{ver}', 'version');
+console.log(`{title} ${{version}} for JavaScript ok: ${{n.algorithms().length}} algorithms`);
+'''
+
+
+def wasm_exports(data):
+    """Names of the exported functions of a WebAssembly module (its export section)."""
+    def leb(i):
+        n = shift = 0
+        while True:
+            b = data[i]
+            n |= (b & 127) << shift
+            i, shift = i + 1, shift + 7
+            if b < 128:
+                return n, i
+    if data[:8] != b'\0asm\1\0\0\0':
+        sys.exit('product_lang: not a WebAssembly module')
+    i = 8
+    while i < len(data):
+        sid = data[i]
+        size, i = leb(i + 1)
+        if sid == 7:
+            count, i = leb(i)
+            names = set()
+            for _ in range(count):
+                n, i = leb(i)
+                name, kind = data[i:i + n].decode(), data[i + n]
+                _, i = leb(i + n + 1)
+                if kind == 0:
+                    names.add(name)
+            return names
+        i += size
+    return set()
+
+
+def js(out, product, ver, dist, lic):
+    """npm <product> and JSR @qudslab/<product>: the product as one WebAssembly module (tools/product_wasm.sh)."""
+    title, _, summary = PRODUCTS[product]
+    cls = title.replace('SSL', 'Ssl')
+    src = dist / f'{product}-{ver}.wasm'
+    if not src.is_file():
+        sys.exit(f'product_lang: {src} is missing (tools/product_wasm.sh)')
+    data = src.read_bytes()
+    exports = wasm_exports(data)
+    sigs = {k: v for k, v in wasm_algos.abi_signatures().items() if f'nextssl_{k}' in exports}
+    if 'kem_keygen' not in sigs or 'algorithms_json' not in sigs:
+        sys.exit(f'product_lang: {src.name} does not export the C ABI')
+    loader = swap(wasm_algos.LOADER,
+                  ('/*SIG*/', json.dumps(sigs, sort_keys=True, indent=1)),
+                  ('  x.nextssl_module_init();\n', ''), (', selftest: () => x.nextssl_selftest() }', ' }'),
+                  ('nextssl error ', f'{product} error '))
+    loader = loader[loader.index('const SIG = '):].replace('NextsslError', f'{cls}Error')
+    b64 = base64.b64encode(data).decode()
+    # JSR takes files under 4 MB: 3 MiB of text per file
+    parts = [b64[i:i + (3 << 20)] for i in range(0, len(b64), 3 << 20)]
+    names = [f'wasm-{i}.js' for i in range(len(parts))]
+    head = '// @generated by tools/product_lang.py. DO NOT EDIT.\n'
+    keywords = ['cryptography', 'post-quantum', 'pqc', 'wasm', 'webassembly', 'kem', 'signature', 'hash']
+    files = ['mod.js', 'mod.d.ts', 'loader.js', 'wasm.js', *names, 'README.md', 'LICENSE', 'licenses']
+    for reg in ('npm', 'jsr'):
+        d = out / reg / product
+        put(d / 'mod.js', JS_MOD.format(title=title, cls=cls, product=product, summary=summary, ver=ver))
+        put(d / 'mod.d.ts', JS_DTS.format(title=title, cls=cls))
+        put(d / 'loader.js', f'{head}// The loader of the {title} WebAssembly module (from tools/wasm_algos.py).\n{loader}')
+        for f, text in zip(names, parts):
+            put(d / f, f"{head}export default '{text}';\n")
+        put(d / 'wasm.js', f'{head}// {product}.wasm ({len(data)} bytes) in base64.\n'
+            + ''.join(f"import p{i} from './{f}';\n" for i, f in enumerate(names))
+            + f"export default [{', '.join(f'p{i}' for i in range(len(names)))}];\n")
+        put(d / 'test.mjs', JS_TEST.format(title=title, cls=cls, ver=ver))
+        for k, v in lic.items():
+            put(d / k, v)
+        put(d / 'LICENSE', (ROOT / 'LICENSE').read_bytes())
+        cmd = f'npm install {product}' if reg == 'npm' else f'deno add jsr:@qudslab/{product}'
+        name = product if reg == 'npm' else f'@qudslab/{product}'
+        host = (f'`{product}/{product}.wasm` is the same module as a file, for apps that host it themselves: '
+                f"`load('/{product}.wasm')`.\n" if reg == 'npm' else '')
+        put(d / 'README.md', f"""# {title} for JavaScript / TypeScript
+
+{summary}, part of [NextSSL]({REPO}).
+
+```
+{cmd}
+```
+
+```js
+import {{ load }} from '{name}';
+
+const ssl = await load();
+const digest = ssl.hash('sha3-512', new TextEncoder().encode('abc'));
+const [pk, sk] = ssl.call('kem_keygen', 'ml-kem-1024', null);
+const [ct, ss] = ssl.call('kem_encaps', 'ml-kem-1024', null, pk);
+```
+
+Browsers, Node 18+, Deno, Bun. All algorithms of {title} are in one WebAssembly module inside this package. {host}
+Every C function `nextssl_<name>` of the [C ABI]({REPO}/blob/main/docs/bindings/c-abi.md) is `call('<name>', ...)`.
+
+TLS 1.3 is included. The library never opens a socket: your code gives it the bytes that arrive (`tls_push`) and sends the
+bytes it returns (`tls_pull`), for example over `node:net`. A browser page has no TCP, so there it needs a transport such as
+a WebSocket. See [TLS 1.3]({REPO}/blob/main/docs/bindings/c-abi.md#tls-13).
+
+{EARLY}""")
+    put(out / 'npm' / product / f'{product}.wasm', data)
+    put(out / 'npm' / product / 'package.json', json.dumps({
+        'name': product, 'version': ver, 'description': f'{summary}. WebAssembly.',
+        'license': 'Apache-2.0', 'author': 'QudsLab', 'type': 'module', 'homepage': REPO,
+        'repository': {'type': 'git', 'url': f'git+{REPO}.git'}, 'bugs': {'url': f'{REPO}/issues'},
+        'keywords': keywords, 'main': './mod.js', 'types': './mod.d.ts',
+        'exports': {'.': {'types': './mod.d.ts', 'default': './mod.js'}, f'./{product}.wasm': f'./{product}.wasm'},
+        'files': files + [f'{product}.wasm'], 'engines': {'node': '>=18'}, 'sideEffects': False,
+    }, indent=2) + '\n')
+    put(out / 'jsr' / product / 'jsr.json', json.dumps({
+        'name': f'@qudslab/{product}', 'version': ver, 'license': 'Apache-2.0', 'exports': './mod.js',
+        'publish': {'include': [f'{f}/**' if f == 'licenses' else f for f in files]},
+    }, indent=2) + '\n')
+
+
 NUGET_CONFIG = '''<?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <packageSources>
@@ -705,20 +1619,21 @@ NUGET_CONFIG = '''<?xml version="1.0" encoding="utf-8"?>
 
 
 def main():
-    if len(sys.argv) != 3:
+    makers = {'nuget': nuget, 'maven': maven, 'gem': gem, 'lua': lua, 'dart': dart, 'go': go, 'crates': rust, 'php': php,
+              'hex': elixir, 'js': js}
+    args = sys.argv[1:]
+    only = args.pop().removeprefix('--only=').split(',') if len(args) == 3 and args[2].startswith('--only=') else list(makers)
+    if len(args) != 2 or not set(only) <= set(makers):
         sys.exit(__doc__)
-    dist, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+    dist, out = pathlib.Path(args[0]), pathlib.Path(args[1])
     ver = version()
     if out.exists():
         shutil.rmtree(out)
     put(out / 'nuget-test/nuget.config', NUGET_CONFIG)  # next to the packages `dotnet pack` wrote to ../nupkg
     for product in PRODUCTS:
         libs, lic = libraries(dist, product, ver)
-        nuget(out, product, ver, libs, lic)
-        maven(out, product, ver, libs, lic)
-        gem(out, product, ver, libs, lic)
-        lua(out, product, ver, libs, lic)
-        dart(out, product, ver, libs, lic)
+        for name in only:
+            makers[name](out, product, ver, dist if name == 'js' else libs, lic)
         print(f'product_lang: {product} {ver}: {len(libs)} libraries, {sum(len(b) for _, b in libs.values()):,} bytes, '
               f'{len(lic)} license files')
 

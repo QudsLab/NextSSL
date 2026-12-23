@@ -8,7 +8,10 @@ Three libraries share one C ABI (`nextssl.h`) and the same packages: **CommonSSL
 
 ## <a href="../../README.md#which-library"><img src="../../assets/commonssl_logo.svg" width="28" alt="" /></a> CommonSSL
 
-Use it today: the NextSSL package loads one WebAssembly module per algorithm, so an app that imports only the [CommonSSL algorithms](../../profiles/commonssl.toml) ships only those. TLS 1.3 is in the native library (C ABI), not in the WebAssembly modules yet.
+`npm install commonssl` (one WebAssembly module with every algorithm of CommonSSL and TLS 1.3, inside the package)  
+[![CommonSSL 0.0.3](https://img.shields.io/npm/v/commonssl?label=npm&style=for-the-badge&logo=npm&logoColor=F7DF1E&labelColor=323330&color=F7DF1E)](https://www.npmjs.com/package/commonssl)
+
+Algorithms outside the CommonSSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 
 ## <a href="../../README.md#which-library"><img src="../../assets/nextssl_logo.svg" width="28" alt="" /></a> NextSSL
 
@@ -17,6 +20,9 @@ Use it today: the NextSSL package loads one WebAssembly module per algorithm, so
 
 ## <a href="../../README.md#which-library"><img src="../../assets/tinyssl_logo.svg" width="28" alt="" /></a> TinySSL
 
-Use it today: the NextSSL package loads one WebAssembly module per algorithm, so an app that imports only the [TinySSL algorithms](../../profiles/tinyssl.toml) ships only those. TLS 1.3 is in the native library (C ABI), not in the WebAssembly modules yet.
+`npm install tinyssl` (one WebAssembly module with every algorithm of TinySSL and TLS 1.3, inside the package)  
+[![TinySSL 0.0.3](https://img.shields.io/npm/v/tinyssl?label=npm&style=for-the-badge&logo=npm&logoColor=F7DF1E&labelColor=323330&color=F7DF1E)](https://www.npmjs.com/package/tinyssl)
+
+Algorithms outside the TinySSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 
 TLS 1.3 with CommonSSL / TinySSL: [C ABI, TLS section](../bindings/c-abi.md#tls-13).

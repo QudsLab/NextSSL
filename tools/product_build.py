@@ -42,8 +42,10 @@ def main():
 
     tdir = ROOT / 'target' / 'products'
     # The crate is an rlib in workspace builds (see its Cargo.toml); the product libraries are asked for here.
-    cmd = ['cargo', 'rustc', '-p', a.product, '--release', '--locked', '--target-dir', str(tdir),
-           '--crate-type', 'cdylib', '--crate-type', 'staticlib']
+    wasm = (a.target or '').startswith('wasm32')
+    cmd = ['cargo', 'rustc', '-p', a.product, '--release', '--locked', '--target-dir', str(tdir), '--crate-type', 'cdylib']
+    if not wasm:  # wasm (tools/product_wasm.sh, the npm and JSR packages): one module, no static library
+        cmd += ['--crate-type', 'staticlib']
     if a.target:
         cmd += ['--target', a.target]
     # Products are size-sensitive: whole-program LTO and one codegen unit (only for this build; panics stay
@@ -67,7 +69,7 @@ def main():
 
     rel = tdir / (a.target or '') / 'release'
     p = a.product
-    names = [f'{p}.dll', f'{p}.dll.lib', f'{p}.lib', f'lib{p}.so', f'lib{p}.dylib', f'lib{p}.a']
+    names = [f'{p}.dll', f'{p}.dll.lib', f'{p}.lib', f'lib{p}.so', f'lib{p}.dylib', f'lib{p}.a', f'{p}.wasm']
     out = tdir / 'dist' / p / host_platform(a.target)
     if out.exists():
         shutil.rmtree(out)

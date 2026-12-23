@@ -34,7 +34,7 @@ jobs:
             gh release download "$q-v$ver" -D "rel/$q" -p '*.tar.gz' -p SHA256SUMS
             (cd "rel/$q" && sha256sum -c --ignore-missing --strict SHA256SUMS && mv ./*.tar.gz ..)
           done
-          python3 tools/product_lang.py rel pkg
+          python3 tools/product_lang.py rel pkg --only=dart
           cd "pkg/dart/$p"
           dart pub get
           dart pub publish --force

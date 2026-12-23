@@ -8,15 +8,8 @@ Three libraries share one C ABI (`nextssl.h`) and the same packages: **CommonSSL
 
 ## <a href="../../README.md#which-library"><img src="../../assets/commonssl_logo.svg" width="28" alt="" /></a> CommonSSL
 
-Download the archive of your platform (shared and static library, `nextssl.h`, licenses):
-
-[![CommonSSL 0.0.3](https://img.shields.io/badge/CommonSSL-0.0.3-2ea043?logo=github&logoColor=white)](https://github.com/QudsLab/NextSSL/releases/tag/commonssl-v0.0.3)
-
-No package of its own in this registry yet. Point the NextSSL package at the library (every NextSSL package honours `NEXTSSL_LIBRARY`):
-
-```sh
-export NEXTSSL_LIBRARY=<unpacked archive>/lib/<library file>
-```
+`go get github.com/QudsLab/NextSSL/commonssl` (the libraries are inside the module; a program embeds the one of its platform)  
+[![CommonSSL 0.0.3](https://img.shields.io/github/v/release/QudsLab/NextSSL?label=module&style=for-the-badge&logo=go&logoColor=white&labelColor=00758D&color=00ADD8)](https://pkg.go.dev/github.com/QudsLab/NextSSL/commonssl)
 
 Algorithms outside the CommonSSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 
@@ -27,15 +20,8 @@ Algorithms outside the CommonSSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 
 ## <a href="../../README.md#which-library"><img src="../../assets/tinyssl_logo.svg" width="28" alt="" /></a> TinySSL
 
-Download the archive of your platform (shared and static library, `nextssl.h`, licenses):
-
-[![TinySSL 0.0.3](https://img.shields.io/badge/TinySSL-0.0.3-2ea043?logo=github&logoColor=white)](https://github.com/QudsLab/NextSSL/releases/tag/tinyssl-v0.0.3)
-
-No package of its own in this registry yet. Point the NextSSL package at the library (every NextSSL package honours `NEXTSSL_LIBRARY`):
-
-```sh
-export NEXTSSL_LIBRARY=<unpacked archive>/lib/<library file>
-```
+`go get github.com/QudsLab/NextSSL/tinyssl` (the libraries are inside the module; a program embeds the one of its platform)  
+[![TinySSL 0.0.3](https://img.shields.io/github/v/release/QudsLab/NextSSL?label=module&style=for-the-badge&logo=go&logoColor=white&labelColor=00758D&color=00ADD8)](https://pkg.go.dev/github.com/QudsLab/NextSSL/tinyssl)
 
 Algorithms outside the TinySSL set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`.
 

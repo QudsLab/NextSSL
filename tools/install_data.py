@@ -3,10 +3,8 @@
 
 One row per way to install: logos, the NextSSL command and registry badge, and the package names of the two
 products. CommonSSL is the library most applications want; NextSSL has every algorithm; TinySSL is the smallest.
-CommonSSL and TinySSL are released on PyPI, NuGet and Maven Central (library inside the package) and as release archives;
-for the other languages
-each page shows how to load the released library through the NextSSL package (NEXTSSL_LIBRARY, which every binding
-honours).
+CommonSSL and TinySSL have a package of their own for every language (RELEASED: the library is inside the package, made by
+tools/product_lang.py) and release archives. `python tools/version_check.py --live` shows what each registry serves.
 """
 import json
 import os
@@ -45,7 +43,8 @@ LANGS = [
      None),
     ("go", "Go", [("go/go-original-wordmark", "Go", None)],
      "`go get github.com/QudsLab/NextSSL/bindings/go`", "https://pkg.go.dev/github.com/QudsLab/NextSSL/bindings/go",
-     shield("github/v/release/QudsLab/NextSSL", "module", "go", "white", "00758D", "00ADD8"), "go", None, None),
+     shield("github/v/release/QudsLab/NextSSL", "module", "go", "white", "00758D", "00ADD8"), "go",
+     "go get github.com/QudsLab/NextSSL/{p}", None),
     ("rust", "Rust", [("rust/rust-original", "Rust", "https://cdn.simpleicons.org/rust/CE412B")],
      "`cargo add nextssl`", "https://crates.io/crates/nextssl",
      shield("crates/v/nextssl", "crates.io", "rust", "white", "2B2B2B", "CE412B"), "crates", "cargo add {p}", None),
@@ -68,7 +67,7 @@ LANGS = [
      shield("gem/v/nextssl", "RubyGems", "rubygems", "white", "701516", "CC342D"), "rubygems", "gem install {p}", None),
     ("elixir", "Elixir (Linux, macOS)", [("elixir/elixir-original", "Elixir", None)],
      "`{:nextssl, \"~> {version}\"}` in `mix.exs`", "https://hex.pm/packages/nextssl",
-     shield("hexpm/v/nextssl", "Hex", "elixir", "white", "4B275F", "9A6FC0"), "hex", "{{:{p}, \"~> 0.1\"}}", None),
+     shield("hexpm/v/nextssl", "Hex", "elixir", "white", "4B275F", "9A6FC0"), "hex", "{:{p}, \"~> {version}\"}", None),
     ("lua", "Lua", [("lua/lua-original", "Lua", None)],
      "`luarocks install nextssl`", "https://luarocks.org/modules/0xahmadyousuf/nextssl",
      shield("luarocks/v/0xahmadyousuf/nextssl", "LuaRocks", "lua", "white", "000080", "4A6FD4"), "luarocks",
@@ -109,6 +108,20 @@ RELEASED = {
             "the libraries of this operating system are installed with the rock"),
     "dart": ("https://pub.dev/packages/{p}", shield("pub/v/{p}", "pub.dev", "dart", "40C4FF", "01579B", "29B6F6"),
              "the libraries of all platforms are inside the package"),
+    "javascript": ("https://www.npmjs.com/package/{p}", shield("npm/v/{p}", "npm", "npm", "F7DF1E", "323330", "F7DF1E"),
+                   "one WebAssembly module with every algorithm of {P} and TLS 1.3, inside the package"),
+    "deno": ("https://jsr.io/@qudslab/{p}", shield("jsr/v/@qudslab/{p}", "JSR", "jsr", "F7DF1E", "083344", "F7DF1E"),
+             "one WebAssembly module with every algorithm of {P} and TLS 1.3, inside the package"),
+    "go": ("https://pkg.go.dev/github.com/QudsLab/NextSSL/{p}",
+           shield("github/v/release/QudsLab/NextSSL", "module", "go", "white", "00758D", "00ADD8"),
+           "the libraries are inside the module; a program embeds the one of its platform"),
+    "rust": ("https://crates.io/crates/{p}", shield("crates/v/{p}", "crates.io", "rust", "white", "2B2B2B", "CE412B"),
+             "the library comes with the crate of your platform, `{p}-<platform>`"),
+    "php": ("https://packagist.org/packages/qudslab/{p}",
+            shield("packagist/v/qudslab/{p}", "Packagist", "php", "white", "4F5B93", "777BB4"),
+            "the libraries of all platforms are inside the package"),
+    "elixir": ("https://hex.pm/packages/{p}", shield("hexpm/v/{p}", "Hex", "elixir", "white", "4B275F", "9A6FC0"),
+               "the Linux and macOS libraries are inside the package"),
     "apt": ("../../README.md#apt", shield("github/v/release/QudsLab/NextSSL", "apt", "debian", "white", "A81D33", "D70A53"),
             "after [adding the repository](../../README.md#apt); the header is `/usr/include/{p}/nextssl.h`, "
             "link with `-l{p}`"),
@@ -169,6 +182,9 @@ def size_table(size_fn):
             ver = rel["version"] if p == "nextssl" else prod["version"]
             pack = pk.get(row[6]) if p == "nextssl" else prod[p]["packages"].get(row[6])
             cells.append(size_fn(pack) if pack else "-")
+            if row[0] in WASM and p != "nextssl":
+                cells.append("%s %s" % (icon("wasm/wasm-original", "WebAssembly", 16), size_fn(prod[p]["library"]["wasm"])))
+                continue
             if row[0] in WASM:
                 cells.append('<a href="%sdownload/v%s/nextssl-%s-wasm-algos.tar.gz">%s one module<br>per algorithm</a>' % (
                     base, rel["version"], rel["version"], icon("wasm/wasm-original", "WebAssembly", 16)))
@@ -208,14 +224,9 @@ def page(row, version):
         tag = "%s-v%s" % (p, products)
         rel_url = "https://github.com/QudsLab/NextSSL/releases/tag/" + tag
         if key in RELEASED:
-            c, url, img, where = (t.replace("{p}", p).replace("{P}", name) for t in (prod_cmd, *RELEASED[key]))
+            c, url, img, where = (t.replace("{p}", p).replace("{P}", name).replace("{version}", products) for t in (prod_cmd, *RELEASED[key]))
             out += ["`%s` (%s)  " % (c, where), "[![%s %s](%s)](%s)" % (name, products, img, url), "",
                     "Algorithms outside the %s set return `NEXTSSL_ERR_UNKNOWN_ALGORITHM`." % name, ""]
-            continue
-        if key in WASM:
-            out += ["Use it today: the NextSSL package loads one WebAssembly module per algorithm, so an app that "
-                    "imports only the [%s algorithms](../../profiles/%s.toml) ships only those. TLS 1.3 is in the "
-                    "native library (C ABI), not in the WebAssembly modules yet." % (name, p), ""]
             continue
         out += ["Download the archive of your platform (shared and static library, `nextssl.h`, licenses):", "",
                 badge(name, products, "2ea043", rel_url, "github"), ""]

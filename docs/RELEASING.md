@@ -44,7 +44,7 @@ every system), and Hex: approve the staged release at <https://hex.pm/dashboard/
 
 NextSSL, CommonSSL and TinySSL always have the same version and are released together (owner decision 2026-12-17). The
 release run above (`publish` = `yes`) builds all three, releases nothing unless every build passes, and then publishes
-`tinyssl-v<version>` and `commonssl-v<version>` with the PyPI, NuGet and Maven packages. They are never marked Latest (that
+`tinyssl-v<version>` and `commonssl-v<version>` with the packages for every language. They are never marked Latest (that
 stays NextSSL's). The `only` values below build one part, or finish one that stopped:
 
 - Run workflow `ci` by hand with only = `products`: every platform builds both products (tools/product_build.py:
@@ -55,6 +55,12 @@ stays NextSSL's). The `only` values below build one part, or finish one that sto
 - only = `products-publish` does the same and then publishes (only when NextSSL of that version is released): the GitHub releases (tools/product_release.sh: five
   archives, the wheels and SHA256SUMS per product) and the wheels on PyPI (`pip install tinyssl`, `commonssl`).
 - Every package carries its library; nothing is downloaded at run time.
+- only = `registries` builds the packages for every language from the released archives (tools/product_lang.py; the
+  WebAssembly module of npm and JSR is built from the tag `commonssl-v<version>`) and calls each one on every platform;
+  only = `registries-publish` also publishes the ones that are missing.
+- One version everywhere: `crates/nextssl-ffi/Cargo.toml` is the only place it is written.
+  `python tools/version_check.py` compares the bindings, `... version_check.py PKG` the product packages (both run in CI),
+  `... version_check.py --live` shows what each registry serves.
 
 ## Checklist before a real release
 

@@ -70,10 +70,15 @@ $new = $false
 
 foreach ($r in @(
         @('hex', 'HEX_API_KEY', 'Hex API key (https://hex.pm/dashboard/keys)'),
-        @('luarocks', 'LUAROCKS_API_KEY', 'LuaRocks API key (https://luarocks.org/settings/api-keys)'))) {
+        @('luarocks', 'LUAROCKS_API_KEY', 'LuaRocks API key (https://luarocks.org/settings/api-keys)'),
+        # only for the first version of a new npm name (commonssl, tinyssl); delete the token and the secret afterwards
+        @('npm', 'NPM_TOKEN', 'npm granular token: all packages, read and write, Bypass 2FA, 7 days (https://www.npmjs.com/settings/qudslab/tokens/granular-access-tokens/new)'))) {
     if ($have -contains $r[1]) { "$($r[0]): secret $($r[1]) exists"; continue }
     $t = Read-Token "$($r[2]), Enter = skip"
-    if ($t) { Set-Secret $r[1] $t; $on += $r[0]; $new = $true }
+    if (-not $t) { continue }
+    Set-Secret $r[1] $t
+    # NPM_TOKEN is for CommonSSL and TinySSL (only = registries-publish); it starts nothing here
+    if ($r[0] -ne 'npm') { $on += $r[0]; $new = $true }
 }
 
 $user = $null
@@ -92,7 +97,7 @@ if ($user) {
 }
 
 $on = @($on | Select-Object -Unique)
-if (-not $new) { 'Nothing was set.'; exit 0 }
+if (-not $new) { 'No publish run is started.'; exit 0 }
 gh variable set PUBLISH_TO --repo $repo --body ($on -join ' ')
 Assert-Exit 'variable PUBLISH_TO'
 "Registries that are on: $($on -join ', ')"

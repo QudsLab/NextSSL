@@ -23,7 +23,7 @@ on:
         required: false
         default: 'no'
       only:
-        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "packages" publishes the language packages of the released version that are still missing on their registry; "packages-check" builds and tests the packages of every language without publishing; "registries" builds the NuGet and Maven packages of TinySSL and CommonSSL, "registries-publish" publishes them. Empty runs everything. Not with publish.'
+        description: 'One docker layer to run alone after guard (asan, wasm, symbols, miri), e.g. "asan" to iterate on sanitizer fixes without the platform builds. "packages" publishes the language packages of the released version that are still missing on their registry; "packages-check" builds and tests the packages of every language without publishing; "registries" builds the packages of TinySSL and CommonSSL for every language, "registries-publish" publishes them. Empty runs everything. Not with publish.'
         required: false
         default: ''
 
@@ -120,6 +120,12 @@ jobs:
           [ "$HEX" = true ] || missing="$missing hex-key"
           [ "$LUAROCKS" = true ] || missing="$missing luarocks-key"
           [ "$MAVEN" = true ] || missing="$missing maven-keys"
+          # these registries take a new name only from the owner (first version or repository by hand)
+          for p in commonssl tinyssl; do
+            for u in "npm https://registry.npmjs.org/$p" "rubygems https://rubygems.org/api/v1/versions/$p.json" "pub.dev https://pub.dev/api/packages/$p" "packagist https://repo.packagist.org/p2/qudslab/$p.json"; do
+              curl -fsSo /dev/null --retry 3 "${u#* }" || missing="$missing $p-on-${u%% *}"
+            done
+          done
           [ -z "$missing" ] || { echo "::error::no release: not set up for publishing from CI:$missing (docs/REGISTRY_SETUP.md, bindings/publish-setup.ps1)"; exit 1; }
       - uses: actions/checkout@v7
       - name: Every product has its package for every language
@@ -142,6 +148,7 @@ jobs:
           cargo xtask gen --check
           python3 tools/upstream_changes.py --check
           python3 tools/release_info.py --check
+          python3 tools/version_check.py
           python3 tools/licenses_gen.py --check
           python3 tools/algo_index.py --check
           python3 tools/registry_files.py --check
@@ -1313,8 +1320,8 @@ jobs:
   # for products-release too.
   publish-apt:
     name: publish / apt
-    needs: [guard, release, products-release]
-    if: ${{ !cancelled() && contains(vars.PUBLISH_TO, 'apt') && ((needs.release.result == 'success' && needs.products-release.result == 'success') || (github.event.inputs.only == 'packages' && github.ref == 'refs/heads/main')) }}
+    needs: [guard, release, products-release, registries-test]
+    if: ${{ !cancelled() && contains(vars.PUBLISH_TO, 'apt') && ((needs.release.result == 'success' && needs.products-release.result == 'success') || (github.event.inputs.only == 'packages' && github.ref == 'refs/heads/main') || (github.event.inputs.only == 'registries-publish' && needs.registries-test.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     environment: release
@@ -1327,7 +1334,12 @@ jobs:
           MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
         run: |
           ver=$(python3 tools/release_info.py version)
-          if gh release view "v$ver" --json assets --jq '.assets[].name' | grep -qx InRelease; then echo "the apt repository of $ver exists already"; exit 0; fi
+          # complete = the signed index and the packages of all three products (0.0.3 began with NextSSL alone)
+          names=$(gh release view "v$ver" --json assets --jq '.assets[].name'); need=InRelease
+          for p in nextssl nextssl-copyleft commonssl tinyssl; do need="$need ${p}_${ver}_amd64.deb ${p}_${ver}_arm64.deb"; done
+          left=; for f in $need; do grep -qxF "$f" <<< "$names" || left="$left $f"; done
+          [ -n "$left" ] || { echo "the apt repository of $ver is complete already"; exit 0; }
+          echo "missing:$left"
           [ -n "$MAVEN_GPG_KEY" ] || { echo "::error::secret MAVEN_GPG_KEY is not set in the environment release"; exit 1; }
           MAVEN_GPG_KEY=${MAVEN_GPG_KEY#$'\xef\xbb\xbf'}
           while IFS= read -r l; do [ -z "$l" ] || echo "::add-mask::$l"; done <<< "$MAVEN_GPG_KEY"
@@ -1511,14 +1523,50 @@ jobs:
           packages-dir: up
           skip-existing: true
 
-  # NuGet and Maven packages of the two products, made from the archives of their GitHub release (tools/product_lang.py):
+  # CommonSSL and TinySSL as one WebAssembly module each, for their npm and JSR packages (tools/product_wasm.sh), with the
+  # compilers of the test image. A release run builds the checkout; only = "registries" the source of the released version.
+  products-wasm:
+    name: products / wasm
+    needs: [guard]
+    if: ${{ !cancelled() && (startsWith(github.event.inputs.only, 'registries') || needs.guard.outputs.release == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Source of the released version
+        if: startsWith(github.event.inputs.only, 'registries')
+        run: |
+          tag="commonssl-v$(python3 tools/product_pkg.py version)"
+          mkdir "$RUNNER_TEMP/tools" && cp tools/product_build.py tools/product_wasm.sh "$RUNNER_TEMP/tools/"
+          git fetch --depth 1 origin "refs/tags/$tag" && git checkout -q --detach FETCH_HEAD
+          cp "$RUNNER_TEMP"/tools/* tools/
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile.test
+          target: toolchain
+          tags: nextssl-toolchain
+          load: true
+          cache-from: type=registry,ref=ghcr.io/qudslab/nextssl-buildcache:test
+      - name: Modules
+        run: docker run --rm -v "$PWD:/src" -w /src -e CARGO_INCREMENTAL nextssl-toolchain bash tools/product_wasm.sh wasm-out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: product-modules
+          path: wasm-out/*.wasm
+          if-no-files-found: error
+
+  # The packages of the two products for every language, made from the archives of their GitHub release (tools/product_lang.py):
   # only = "registries" builds them and runs them on every platform; only = "registries-publish" also publishes what is
   # not on the registry yet. Each package carries the native libraries of all platforms.
   registries-build:
     name: registries / build
-    needs: [guard, products-linux-x64, products-linux-arm64, products-windows-x64, products-windows-arm64, products-macos-arm64]
+    needs: [guard, products-wasm, products-linux-x64, products-linux-arm64, products-windows-x64, products-windows-arm64, products-macos-arm64]
     if: >-
-      ${{ !cancelled() && (startsWith(github.event.inputs.only, 'registries') || (needs.guard.outputs.release == 'true'
+      ${{ !cancelled() && needs.products-wasm.result == 'success' && (startsWith(github.event.inputs.only, 'registries') || (needs.guard.outputs.release == 'true'
       && needs.products-linux-x64.result == 'success'
       && needs.products-linux-arm64.result == 'success'
       && needs.products-windows-x64.result == 'success'
@@ -1537,6 +1585,10 @@ jobs:
           pattern: products-*
           path: rel
           merge-multiple: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: product-modules
+          path: modules
       - name: Release archives
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1548,7 +1600,9 @@ jobs:
             gh release download "$p-v$ver" -D "rel/$p" -p '*.tar.gz' -p SHA256SUMS
             (cd "rel/$p" && sha256sum -c --ignore-missing --strict SHA256SUMS && mv ./*.tar.gz ..)
           done
+          for p in tinyssl commonssl; do mv "modules/$p.wasm" "rel/$p-$ver.wasm"; done
           python3 tools/product_lang.py rel pkg
+          python3 tools/version_check.py pkg
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '8.0.x'
@@ -1591,7 +1645,16 @@ jobs:
           cp pkg/lua/*.rockspec pkg/lua/test-*.lua out/lua/
       - name: pub.dev (package with every platform's library)
         run: cp -r pkg/dart out/dart
-          find out -type f -exec ls -l {} +
+      - name: Go, crates.io, Hex, npm, JSR (package directories) and PHP (one archive per product)
+        run: |
+          ver=$(python3 tools/product_pkg.py version)
+          cp -r pkg/go pkg/crates pkg/hex pkg/npm pkg/jsr out/
+          mkdir -p out/php
+          for p in tinyssl commonssl; do
+            tar -czf "out/php/$p-php-$ver.tar.gz" -C pkg/php "$p"
+            (cd out/php && sha256sum "$p-php-$ver.tar.gz" > "$p-php-$ver.tar.gz.sha256")
+          done
+          find out -type f -not -path '*/licenses/*' -exec ls -l {} +
       - uses: actions/upload-artifact@v7
         with:
           name: registries-out
@@ -1608,7 +1671,7 @@ jobs:
     needs: [registries-build]
     if: ${{ !cancelled() && needs.registries-build.result == 'success' }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: read
     strategy:
@@ -1679,6 +1742,90 @@ jobs:
             (cd "dart/$p" && dart pub get && dart analyze --fatal-infos && dart run example/example.dart)
             if [ "${{ matrix.name }}" = linux-x64 ]; then (cd "dart/$p" && dart pub publish --dry-run); fi
           done
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: JavaScript (the package as npm packs it; the JSR files)
+        run: |
+          for p in tinyssl commonssl; do
+            tgz=$(cd "npm/$p" && npm pack --silent)
+            mkdir -p "js/$p" && (cd "js/$p" && npm init -y > /dev/null && npm install --no-audit --no-fund "../../npm/$p/$tgz")
+            sed "s#'./mod.js'#'$p'#" "npm/$p/test.mjs" > "js/$p/test.mjs"
+            (cd "js/$p" && node test.mjs)
+            (cd "jsr/$p" && node test.mjs)
+            if [ "${{ matrix.name }}" = linux-x64 ]; then (cd "jsr/$p" && npx --yes jsr publish --dry-run --allow-dirty); fi
+          done
+      - uses: denoland/setup-deno@v2
+        if: matrix.name == 'linux-x64'
+      - uses: oven-sh/setup-bun@v2
+        if: matrix.name == 'linux-x64'
+      - name: Deno, Bun
+        if: matrix.name == 'linux-x64'
+        run: |
+          for p in tinyssl commonssl; do (cd "jsr/$p" && deno run --no-config --no-lock test.mjs && bun test.mjs); done
+      - uses: actions/setup-go@v6
+        with:
+          go-version: 'stable'
+          cache: false
+      - name: Go
+        run: |
+          for p in tinyssl commonssl; do (cd "go/$p" && go mod verify && go vet ./... && go test -count=1 -v ./...); done
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Rust
+        run: |
+          for p in tinyssl commonssl; do
+            (cd "crates/$p" && cargo clippy --workspace --all-targets -- -D warnings && cargo run --release --example smoke && cargo test --doc -p "$p")
+            if [ "${{ matrix.name }}" = linux-x64 ]; then (cd "crates/$p" && cargo fmt --all --check && cargo package --workspace --allow-dirty); fi
+          done
+      # there is no PHP for Windows on arm64 (windows.php.net has x64 and x86 builds only)
+      - uses: shivammathur/setup-php@v2
+        if: matrix.name != 'windows-arm64'
+        with:
+          php-version: '8.3'
+          extensions: ffi
+          ini-values: ffi.enable=1
+      - name: PHP
+        if: matrix.name != 'windows-arm64'
+        run: |
+          for p in tinyssl commonssl; do
+            tar -xzf php/$p-php-*.tar.gz -C php
+            php -d ffi.enable=1 "php/$p/test.php"
+            if [ "${{ matrix.name }}" = linux-x64 ]; then composer validate --strict --no-check-lock --working-dir="php/$p"; fi
+          done
+      - uses: erlef/setup-beam@v1
+        if: runner.os == 'Linux'
+        with:
+          otp-version: '27'
+          elixir-version: '1.17'
+      - if: runner.os == 'macOS'
+        run: brew install elixir
+      - name: Elixir (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: |
+          mix local.hex --force && mix local.rebar --force
+          for p in tinyssl commonssl; do (cd "hex/$p" && mix deps.get && mix test --warnings-as-errors && mix hex.build); done
+
+  # Publishes nothing: says for each registry whether its publish job can run (tools/publish_preflight.py).
+  publish-preflight:
+    name: publish / preflight
+    needs: [guard]
+    if: ${{ !cancelled() && (startsWith(github.event.inputs.only, 'registries') || needs.guard.outputs.release == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          HEX_API_KEY: ${{ secrets.HEX_API_KEY }}
+          LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
+          RUST_KEY: ${{ secrets.RUST_KEY }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
+        run: python3 tools/publish_preflight.py
 
   # LuaRocks: the source archive goes to the product's release (the rockspec's source.url), then the rockspec to LuaRocks.
   publish-products-luarocks:
@@ -1736,6 +1883,7 @@ jobs:
           ver=$(python3 tools/product_pkg.py version)
           for p in tinyssl commonssl; do
             if curl -fsSo /dev/null "https://pub.dev/api/packages/$p/versions/$ver"; then echo "$p $ver is on pub.dev already"; continue; fi
+            curl -fsSo /dev/null "https://pub.dev/api/packages/$p" || { echo "::error::$p is new on pub.dev: the owner publishes the first version (bindings/first-publish-dart.ps1)"; exit 1; }
             tag="$p-dart-v$ver"
             if ! git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then git tag "$tag" && git push origin "refs/tags/$tag"; fi
             gh workflow run publish-dart-products.yml --ref "$tag"
@@ -1792,6 +1940,177 @@ jobs:
         with:
           user: ${{ vars.NUGET_USER }}
       - run: dotnet nuget push "nupkg/*.nupkg" --api-key "${{ steps.nuget.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+  # npm: OIDC trusted publishing (npmjs.com, package settings: QudsLab/NextSSL, ci.yml, environment `release`). npm lets
+  # only an existing package have a trusted publisher, so the first version of a name uses the secret NPM_TOKEN.
+  publish-products-npm:
+    name: publish / npm (products)
+    needs: [registries-build, registries-test, products-release]
+    if: ${{ !cancelled() && needs.registries-test.result == 'success' && (needs.products-release.result == 'success' || github.event.inputs.only == 'registries-publish') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: registries-out
+          path: out
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          ver=$(python3 tools/product_pkg.py version)
+          for p in tinyssl commonssl; do
+            if npm view "$p@$ver" version > /dev/null 2>&1; then echo "$p@$ver is on npm already"; continue; fi
+            if npm view "$p" version > /dev/null 2>&1; then
+              (cd "out/npm/$p" && npm publish --provenance --access public)
+            else
+              [ -n "$NPM_TOKEN" ] || { echo "::error::$p is new on npm: the first version needs the secret NPM_TOKEN (docs/REGISTRY_SETUP.md)"; exit 1; }
+              (cd "out/npm/$p" && NODE_AUTH_TOKEN="$NPM_TOKEN" npm publish --provenance --access public)
+            fi
+          done
+
+  publish-products-jsr:
+    name: publish / JSR (products)
+    needs: [registries-build, registries-test, products-release]
+    if: ${{ !cancelled() && needs.registries-test.result == 'success' && (needs.products-release.result == 'success' || github.event.inputs.only == 'registries-publish') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: registries-out
+          path: out
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: |
+          for p in tinyssl commonssl; do (cd "out/jsr/$p" && npx --yes jsr publish --allow-dirty); done
+
+  # Go: a tag <product>/v<version> on a commit that holds only the module (tools/go_product_tag.sh).
+  publish-products-go:
+    name: publish / Go (products)
+    needs: [registries-build, registries-test, products-release]
+    if: ${{ !cancelled() && needs.registries-test.result == 'success' && (needs.products-release.result == 'success' || github.event.inputs.only == 'registries-publish') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: registries-out
+          path: out
+      - run: |
+          ver=$(python3 tools/product_pkg.py version)
+          for p in tinyssl commonssl; do bash tools/go_product_tag.sh "out/go/$p" "$p" "$ver"; done
+
+  # crates.io: the five platform crates first, then the crate that depends on them. crates.io lets an account create five
+  # new crates at once and then one every ten minutes, so the first publish of the twelve takes more than an hour.
+  publish-products-crates:
+    name: publish / crates.io (products)
+    needs: [registries-build, registries-test, products-release]
+    if: ${{ !cancelled() && needs.registries-test.result == 'success' && (needs.products-release.result == 'success' || github.event.inputs.only == 'registries-publish') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: registries-out
+          path: out
+      - uses: dtolnay/rust-toolchain@stable
+      - env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.RUST_KEY }}
+        run: |
+          set -o pipefail # the exit status is that of cargo, not of tee
+          ver=$(python3 tools/product_pkg.py version)
+          [ -n "$CARGO_REGISTRY_TOKEN" ] || { echo "::error::secret RUST_KEY is not set"; exit 1; }
+          for p in tinyssl commonssl; do
+            for c in "$p-linux-x64" "$p-linux-arm64" "$p-windows-x64" "$p-windows-arm64" "$p-macos-arm64" "$p"; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' -A nextssl-ci "https://crates.io/api/v1/crates/$c/$ver")
+              if [ "$code" = 200 ]; then echo "$c $ver is on crates.io already"; continue; fi
+              for i in $(seq 1 14); do
+                rc=0; (cd "out/crates/$p/$c" && cargo publish --allow-dirty) 2>&1 | tee publish.log || rc=$?
+                [ "$rc" != 0 ] || break
+                # only the rate limit is tried again
+                grep -qE '429|too many' publish.log && [ "$i" -lt 14 ] || exit "$rc"
+                sleep 610
+              done
+            done
+          done
+
+  # Packagist reads a git repository with composer.json at its root: QudsLab/tinyssl-php and QudsLab/commonssl-php take
+  # this archive from the release once a day (packaging/php-mirror/sync.yml) and tag it.
+  publish-products-php:
+    name: publish / Packagist archive (products)
+    needs: [registries-build, registries-test, products-release]
+    if: ${{ !cancelled() && needs.registries-test.result == 'success' && (needs.products-release.result == 'success' || github.event.inputs.only == 'registries-publish') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: registries-out
+          path: out
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(python3 tools/product_pkg.py version)
+          for p in tinyssl commonssl; do
+            f="$p-php-$ver.tar.gz"
+            if gh release view "$p-v$ver" --json assets --jq '.assets[].name' | grep -qx "$f"; then echo "$f is in the release already"; continue; fi
+            gh release upload "$p-v$ver" "out/php/$f" "out/php/$f.sha256"
+          done
+
+  # Hex: every version is staged; it is public after the owner approves it (docs/REGISTRY_SETUP.md).
+  publish-products-hex:
+    name: publish / Hex (products)
+    needs: [registries-build, registries-test, products-release]
+    if: ${{ !cancelled() && needs.registries-test.result == 'success' && (needs.products-release.result == 'success' || github.event.inputs.only == 'registries-publish') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: registries-out
+          path: out
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: '27'
+          elixir-version: '1.17'
+      - env:
+          HEX_API_KEY: ${{ secrets.HEX_API_KEY }}
+        run: |
+          ver=$(python3 tools/product_pkg.py version)
+          [ -n "$HEX_API_KEY" ] || { echo "::error::secret HEX_API_KEY is not set in the environment release"; exit 1; }
+          mix local.hex --force && mix local.rebar --force
+          for p in tinyssl commonssl; do
+            if curl -fsSo /dev/null "https://hex.pm/api/packages/$p/releases/$ver"; then echo "$p $ver is on Hex already"; continue; fi
+            (cd "out/hex/$p" && mix deps.get && mix hex.publish --yes)
+          done
 
   publish-products-maven:
     name: publish / Maven Central (products)

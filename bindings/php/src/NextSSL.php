@@ -236,7 +236,7 @@ final class NextSSL
                         $buf = $ffi->new('char[' . (strlen($s) + 1) . ']', false);
                         FFI::memcpy($buf, $s . "\0", strlen($s) + 1);
                         $keep[] = $buf;
-                        $argv[] = FFI::cast('char *', $buf);
+                        $argv[] = $ffi->cast('char *', $buf);
                         break;
                     case 'I':
                         $b = (string) ($args[$ai++] ?? '');
@@ -245,7 +245,7 @@ final class NextSSL
                             $buf = $ffi->new('uint8_t[' . strlen($b) . ']', false);
                             FFI::memcpy($buf, $b, strlen($b));
                             $keep[] = $buf;
-                            $in->ptr = FFI::cast('const uint8_t *', $buf);
+                            $in->ptr = $ffi->cast('const uint8_t *', $buf);
                         }
                         $in->len = strlen($b);
                         $keep[] = $in;
@@ -256,7 +256,7 @@ final class NextSSL
                         $oi++;
                         $buf = $ffi->new('uint8_t[' . max($cap, 1) . ']', false);
                         $out = $ffi->new('struct nextssl_out');
-                        $out->ptr = FFI::cast('uint8_t *', $buf);
+                        $out->ptr = $ffi->cast('uint8_t *', $buf);
                         $out->cap = $cap;
                         $out->len = 0;
                         $keep[] = $buf;

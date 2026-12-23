@@ -1,10 +1,11 @@
 {
- "note": "shared libraries of the release archives (tools/product_build.py: release, LTO) and the released packages that carry them; PyPI is the Windows x64 wheel, NuGet and Maven packages hold the libraries of all five platforms",
+ "note": "shared libraries of the release archives (tools/product_build.py: release, LTO) and the released packages that carry them; PyPI is the Windows x64 wheel, NuGet and Maven packages hold the libraries of all five platforms; wasm is the module of the npm and JSR packages (tools/product_wasm.sh)",
  "version": "0.0.3",
  "commonssl": {
   "library": {
    "windows-x64": 7758848,
-   "linux-x64": 8778696
+   "linux-x64": 8778696,
+   "wasm": 4926875
   },
   "packages": {
    "pypi": 3288969,
@@ -15,7 +16,8 @@
  "tinyssl": {
   "library": {
    "windows-x64": 4218880,
-   "linux-x64": 4389312
+   "linux-x64": 4389312,
+   "wasm": 2678533
   },
   "packages": {
    "pypi": 1880849,

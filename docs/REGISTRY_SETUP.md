@@ -42,6 +42,25 @@ A public repo QudsLab/62elm6nfxu was created only to verify the Maven namespace;
 4. Repo secret `RUST_KEY` (crates.io: commonssl*, tinyssl*, nextssl*; no expiry) is for the first publish of CommonSSL and
    TinySSL; NextSSL itself does not use it.
 
+## CommonSSL and TinySSL: first publish
+
+The packages exist for every registry (tools/product_lang.py) and carry their library. ci.yml with `only` = `registries` builds
+and tests them, and its job `publish / preflight` (tools/publish_preflight.py) says for each registry whether it is ready;
+`only` = `registries-publish` publishes what is missing. `python tools/version_check.py --live` shows what is public.
+
+| Registry | State | Before the first publish |
+|---|---|---|
+| JSR | ready | nothing: `@qudslab/commonssl` and `@qudslab/tinyssl` are linked to QudsLab/NextSSL (OIDC) |
+| Go | ready | nothing: tag `<product>/v<version>` on a commit that holds only the module |
+| crates.io | ready | nothing: secret `RUST_KEY`. 12 new crates; crates.io limits new names, the first run takes more than an hour |
+| LuaRocks | ready | nothing: secret `LUAROCKS_API_KEY` |
+| Hex | ready | nothing: secret `HEX_API_KEY`. Afterwards the owner approves each staged version within 7 days |
+| apt | ready | nothing: job publish-apt adds the packages to the repository of the current release and signs it again |
+| Packagist | owner | mirrors QudsLab/commonssl-php and QudsLab/tinyssl-php exist; submit both URLs once at <https://packagist.org/packages/submit>. They take each release by themselves (every six hours, or run `sync`) |
+| npm | owner | secret `NPM_TOKEN` for the first version (`bindings/publish-setup.ps1` asks for it). Then, not before the next release: a trusted publisher per package (QudsLab/NextSSL, ci.yml, environment `release`, allow `npm publish`); npm drops one that has not published within 2 days. Delete the token afterwards |
+| RubyGems | owner | a pending trusted publisher per gem at <https://rubygems.org/profile/oidc/pending_trusted_publishers> (QudsLab, NextSSL, ci.yml, environment `release`). It expires after 12 hours: add it right before the publish run |
+| pub.dev | owner | `bindings/first-publish-dart.ps1` publishes the first version with the owner's Google sign-in and prints the settings for CI |
+
 ## Release 0.0.2 scope
 
 - GitHub release: 12 archives (5 platforms x main/copyleft, wasm, wasm-algos with one module per algorithm).

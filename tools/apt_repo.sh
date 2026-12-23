@@ -32,6 +32,21 @@ dep_of() {
   esac
 }
 
+# " (>= version)" of libstdc++6 for the newest GLIBCXX symbol version a library uses (Debian's libstdc++6 symbols file).
+# Without it apt would install the package on a system whose libstdc++ cannot load it.
+cxx_of() { # <shared object>
+  local v
+  v=$(objdump -T "$1" | grep -o 'GLIBCXX_[0-9.]*' | sed 's/GLIBCXX_//' | sort -uV | tail -1)
+  case "$v" in
+    '' | 3.4 | 3.4.? | 3.4.1? | 3.4.2?) ;; # GCC 11 or older: older than the glibc that is required anyway
+    3.4.30) echo ' (>= 12)' ;;
+    3.4.31) echo ' (>= 13.1)' ;;
+    3.4.32) echo ' (>= 13.2)' ;;
+    3.4.33) echo ' (>= 14)' ;;
+    *) echo "apt_repo: no Debian version known for GLIBCXX_$v" >&2; return 1 ;;
+  esac
+}
+
 build() { # <platform> <debian arch> <multiarch triplet> <variant: main|copyleft>
   local platform=$1 arch=$2 triplet=$3 variant=$4
   local suffix='' pkg=nextssl
@@ -55,13 +70,14 @@ build() { # <platform> <debian arch> <multiarch triplet> <variant: main|copyleft
   chmod -R u=rwX,go=rX "$root/usr"
 
   # Depends from the library itself: its NEEDED entries and the newest glibc symbol version it uses
-  local deps=() so glibc
+  local deps=() so glibc cxx
   for so in $(readelf -d "$root/usr/lib/$triplet/libnextssl_ffi.so" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'); do
     deps+=("$(dep_of "$so")")
   done
+  cxx=$(cxx_of "$root/usr/lib/$triplet/libnextssl_ffi.so")
   glibc=$(objdump -T "$root/usr/lib/$triplet/libnextssl_ffi.so" | grep -o 'GLIBC_[0-9.]*' | sed 's/GLIBC_//' | sort -uV | tail -1)
   local depends
-  depends=$(printf '%s\n' "${deps[@]}" | sort -u | sed "s/^libc6\$/libc6 (>= $glibc)/" | paste -sd, - | sed 's/,/, /g')
+  depends=$(printf '%s\n' "${deps[@]}" | sort -u | sed -e "s/^libc6\$/libc6 (>= $glibc)/" -e "s/^libstdc++6\$/libstdc++6$cxx/" | paste -sd, - | sed 's/,/, /g')
 
   {
     echo "Package: $pkg"
@@ -120,13 +136,14 @@ build_product() { # <product> <platform> <debian arch> <multiarch triplet>
   cp -R "$dir/licenses" "$root/usr/share/doc/$pkg/licenses"
   chmod -R u=rwX,go=rX "$root/usr"
 
-  local deps=() so glibc
+  local deps=() so glibc cxx
   for so in $(readelf -d "$root/usr/lib/$triplet/lib$pkg.so" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'); do
     deps+=("$(dep_of "$so")")
   done
+  cxx=$(cxx_of "$root/usr/lib/$triplet/lib$pkg.so")
   glibc=$(objdump -T "$root/usr/lib/$triplet/lib$pkg.so" | grep -o 'GLIBC_[0-9.]*' | sed 's/GLIBC_//' | sort -uV | tail -1)
   local depends
-  depends=$(printf '%s\n' "${deps[@]}" | sort -u | sed "s/^libc6\$/libc6 (>= $glibc)/" | paste -sd, - | sed 's/,/, /g')
+  depends=$(printf '%s\n' "${deps[@]}" | sort -u | sed -e "s/^libc6\$/libc6 (>= $glibc)/" -e "s/^libstdc++6\$/libstdc++6$cxx/" | paste -sd, - | sed 's/,/, /g')
 
   {
     echo "Package: $pkg"
@@ -149,14 +166,22 @@ build_product() { # <product> <platform> <debian arch> <multiarch triplet>
   rm -rf "$src" "$root"
 }
 
-build linux-x64 amd64 x86_64-linux-gnu main
-build linux-x64 amd64 x86_64-linux-gnu copyleft
-build linux-arm64 arm64 aarch64-linux-gnu main
-build linux-arm64 arm64 aarch64-linux-gnu copyleft
-for product in commonssl tinyssl; do
-  build_product "$product" linux-x64 amd64 x86_64-linux-gnu
-  build_product "$product" linux-arm64 arm64 aarch64-linux-gnu
-done
+# A .deb that is in the release already stays as it is: apt must never see two files with one version.
+have=$(gh release view "v$ver" --repo "$repo" --json assets --jq '.assets[].name')
+published() { # <package> <debian arch>
+  grep -qxF "${1}_${ver}_${2}.deb" <<< "$have" || return 1
+  gh release download "v$ver" --repo "$repo" --pattern "${1}_${ver}_${2}.deb" --dir "$out"
+  echo "${1}_${ver}_${2}.deb: the published file is kept"
+}
+
+while read -r platform arch triplet; do
+  published nextssl "$arch" || build "$platform" "$arch" "$triplet" main
+  published nextssl-copyleft "$arch" || build "$platform" "$arch" "$triplet" copyleft
+  for product in commonssl tinyssl; do
+    published "$product" "$arch" || build_product "$product" "$platform" "$arch" "$triplet"
+  done
+done <<< "linux-x64 amd64 x86_64-linux-gnu
+linux-arm64 arm64 aarch64-linux-gnu"
 
 cd "$out"
 apt-ftparchive packages . > Packages
