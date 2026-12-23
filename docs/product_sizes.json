@@ -9,9 +9,30 @@
   },
   "packages": {
    "pypi": 3288969,
+   "jsr": 7094384,
+   "npm": 3818658,
+   "go": 14903104,
+   "packagist": 14059473,
+   "maven": 14032218,
+   "pub": 14251025,
+   "crates": 3060520,
+   "rubygems": 3059200,
    "nuget": 14490570,
-   "maven": 14032218
-  }
+   "hex": 8251392,
+   "luarocks": 13859364,
+   "apt": 2102640
+  },
+  "archives": {
+   "commonssl-0.0.3-linux-arm64.tar.gz": 12024738,
+   "commonssl-0.0.3-linux-x64.tar.gz": 14112429,
+   "commonssl-0.0.3-macos-arm64.tar.gz": 9666941,
+   "commonssl-0.0.3-windows-arm64.tar.gz": 13824678,
+   "commonssl-0.0.3-windows-x64.tar.gz": 15250769
+  },
+  "total": [
+   14,
+   107755966
+  ]
  },
  "tinyssl": {
   "library": {
@@ -21,8 +42,29 @@
   },
   "packages": {
    "pypi": 1880849,
+   "jsr": 3842269,
+   "npm": 2213770,
+   "go": 8416204,
+   "packagist": 7957014,
+   "maven": 7944669,
+   "pub": 8081340,
+   "crates": 1772673,
+   "rubygems": 1771520,
    "nuget": 8193859,
-   "maven": 7944669
-  }
+   "hex": 4705792,
+   "luarocks": 7847908,
+   "apt": 1355412
+  },
+  "archives": {
+   "tinyssl-0.0.3-linux-arm64.tar.gz": 6666873,
+   "tinyssl-0.0.3-linux-x64.tar.gz": 7650239,
+   "tinyssl-0.0.3-macos-arm64.tar.gz": 5599021,
+   "tinyssl-0.0.3-windows-arm64.tar.gz": 7229015,
+   "tinyssl-0.0.3-windows-x64.tar.gz": 8081935
+  },
+  "total": [
+   14,
+   59457038
+  ]
  }
 }

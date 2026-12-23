@@ -55,9 +55,10 @@ of your language has the command; its badge shows the version the registry serve
 
 {sizes}
 
-<sub>**package**: what the package manager downloads ("-": no package of its own yet). **binary**: the unpacked shared
-library for the system of the logo (Windows x64; Linux x64 for Elixir and apt); the link downloads its release archive. CommonSSL
-and TinySSL packages carry the binary inside, a NextSSL package downloads its binary on first use.</sub>
+<sub>**package**: what the package manager downloads on Windows x64 (apt: amd64); C and C++ use the
+[release files](#release-files). **binary**: the unpacked shared library for the system of the logo (Windows x64; Linux x64 for
+Elixir and apt); the link downloads its release archive. CommonSSL and TinySSL packages carry the binary inside, a NextSSL
+package downloads its binary on first use.</sub>
 
 ### Speed against OpenSSL
 
@@ -88,7 +89,7 @@ sudo apt update && sudo apt install nextssl
 
 It installs `libnextssl_ffi.so` and `nextssl.h`: `cc app.c -lnextssl_ffi`.
 
-From 0.0.4 the same repository also has `commonssl` and `tinyssl` (`sudo apt install commonssl`). They can be installed
+The same repository also has `commonssl` and `tinyssl` (`sudo apt install commonssl`). They can be installed
 next to `nextssl`: each keeps its header in its own directory, `cc app.c -I/usr/include/commonssl -lcommonssl`.
 
 ## Release files

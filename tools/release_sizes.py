@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Write docs/release_sizes.json: the size of every file of a release and of every package on its registry.
+"""Write docs/release_sizes.json (NextSSL) and the packages and release files in docs/product_sizes.json (CommonSSL,
+TinySSL): the size of every file of a release and of every package on its registry.
 
 tools/readme_build.py puts the numbers into README.md. Run it by hand after a release, when all registries have the
 version:
@@ -20,6 +21,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import release_info  # noqa: E402
 
 OUT = ROOT / "docs" / "release_sizes.json"
+PRODUCTS = ROOT / "docs" / "product_sizes.json"
 REPO = "QudsLab/NextSSL"
 LIBRARY = (".so", ".dylib", ".dll", "/nextssl_wasm.wasm")
 
@@ -55,6 +57,42 @@ def packages(ver):
     }
 
 
+def product(p, ver, assets, debs):
+    """CommonSSL or TinySSL: what each package manager downloads (Windows x64 where a package is per platform)."""
+    with get(f"https://jsr.io/@qudslab/{p}/{ver}_meta.json") as r:
+        jsr = sum(f["size"] for f in json.load(r)["manifest"].values())
+    crates = "https://static.crates.io/crates"
+    maven = f"https://repo1.maven.org/maven2/io/github/qudslab/{p}/{ver}/{p}-{ver}.jar"
+    return {
+        "pypi": assets[f"{p}-{ver}-py3-none-win_amd64.whl"], "jsr": jsr,
+        "npm": length(f"https://registry.npmjs.org/{p}/-/{p}-{ver}.tgz"),
+        "go": length(f"https://proxy.golang.org/github.com/!quds!lab/!next!s!s!l/{p}/@v/v{ver}.zip"),
+        "packagist": length(f"https://api.github.com/repos/QudsLab/{p}-php/zipball/v{ver}"),
+        "maven": length(maven),
+        "pub": length(f"https://pub.dev/api/archives/{p}-{ver}.tar.gz"),
+        "crates": length(f"{crates}/{p}/{p}-{ver}.crate")
+        + length(f"{crates}/{p}-windows-x64/{p}-windows-x64-{ver}.crate"),
+        "rubygems": length(f"https://rubygems.org/downloads/{p}-{ver}-x64-mingw-ucrt.gem"),
+        "nuget": length(f"https://api.nuget.org/v3-flatcontainer/{p}/{ver}/{p}.{ver}.nupkg"),
+        "hex": length(f"https://repo.hex.pm/tarballs/{p}-{ver}.tar"),
+        "luarocks": assets[f"{p}-lua-{ver}.tar.gz"],
+        "apt": debs[f"{p}_{ver}_amd64.deb"]["size"],
+    }
+
+
+def products(ver, debs):
+    d = json.loads(PRODUCTS.read_text(encoding="utf-8"))
+    if d["version"] != ver:
+        sys.exit("release_sizes: docs/product_sizes.json has the libraries of %s, not of %s" % (d["version"], ver))
+    for p in ("commonssl", "tinyssl"):
+        with get(f"https://api.github.com/repos/{REPO}/releases/tags/{p}-v{ver}") as r:
+            assets = {a["name"]: a["size"] for a in json.load(r)["assets"]}
+        d[p]["packages"] = product(p, ver, assets, debs)
+        d[p]["archives"] = {n: s for n, s in sorted(assets.items()) if n.startswith(f"{p}-{ver}-") and n.endswith(".tar.gz")}
+        d[p]["total"] = [len(assets), sum(assets.values())]
+    PRODUCTS.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
 def library(url):
     with get(url) as r, tarfile.open(fileobj=r, mode="r|gz") as tar:
         return max((m.size for m in tar if m.name.endswith(LIBRARY)), default=0)
@@ -73,8 +111,10 @@ def main():
         lib = {n: library(assets[n]["browser_download_url"]) for n in files if not any(s in n for s in skip)}
     pkgs = packages(ver)
     pkgs["apt"] = assets["nextssl_%s_amd64.deb" % ver]["size"]  # the apt repository is part of the release
-    OUT.write_text(json.dumps({"version": ver, "archives": files, "library": lib, "packages": pkgs}, indent=1)
+    OUT.write_text(json.dumps({"version": ver, "archives": files, "library": lib, "packages": pkgs,
+                               "total": [len(assets), sum(a["size"] for a in assets.values())]}, indent=1)
                    + "\n", encoding="utf-8", newline="\n")
+    products(ver, assets)
     print("release_sizes: %s, %d archives, %d libraries" % (ver, len(files), len(lib)))
 
 

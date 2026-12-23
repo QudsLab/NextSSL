@@ -100,7 +100,28 @@ def release_files(d):
         pic = '<a href="%s%s">%s</a>' % (base, name, pic)
         out.append("| %s | **%s** | %s | %s | %s |" % (pic, title, cell_for(name), size(lib) if lib else "-",
                                                        cell_for(name.replace(".tar.gz", "-copyleft.tar.gz"))))
+    out += product_files(d, rows[:5])
     return "\n".join(out)
+
+
+def product_files(d, rows):
+    """The release archives of CommonSSL and TinySSL, and the total size of the three releases."""
+    prod = load("docs/product_sizes.json")
+    ver, names = prod["version"], (("commonssl", "CommonSSL"), ("tinyssl", "TinySSL"))
+    base = "https://github.com/QudsLab/NextSSL/releases/"
+    out = ["", "**CommonSSL and TinySSL**, version %s: shared and static library, `nextssl.h` and the licenses." % ver, "",
+           "| | Platform | CommonSSL | TinySSL |", "|:---:|---|---:|---:|"]
+    for pic, title, key in rows:
+        cells = []
+        for p, _ in names:
+            name = "%s-%s-%s.tar.gz" % (p, ver, key)
+            cells.append(install_data.badge("download", size(prod[p]["archives"][name]), "257de0",
+                                            "%sdownload/%s-v%s/%s" % (base, p, ver, name)))
+        out.append("| %s | **%s** | %s |" % (pic, title, " | ".join(cells)))
+    total = [("NextSSL", "v" + d["version"], d["total"])] + [(t, "%s-v%s" % (p, ver), prod[p]["total"]) for p, t in names]
+    return out + ["", "All files of a release together: " + ", ".join(
+        "[%s %s](%stag/%s) %s in %d files" % (t, tag.split("v")[-1], base, tag, size(n), files)
+        for t, tag, (files, n) in total) + "."]
 
 
 def library():
