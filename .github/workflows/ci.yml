@@ -1295,7 +1295,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: leafo/gh-actions-lua@v11
         with:
-          luaVersion: luajit-openresty
+          luaVersion: '5.4'  # LuaJIT cannot load the manifest of luarocks.org (over 65536 constants)
       - uses: leafo/gh-actions-luarocks@v5
       - env:
           GH_TOKEN: ${{ github.token }}
@@ -1877,7 +1877,7 @@ jobs:
           path: out
       - uses: leafo/gh-actions-lua@v11
         with:
-          luaVersion: luajit-openresty
+          luaVersion: '5.4'  # LuaJIT cannot load the manifest of luarocks.org (over 65536 constants)
       - uses: leafo/gh-actions-luarocks@v5
       - env:
           GH_TOKEN: ${{ github.token }}
