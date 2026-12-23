@@ -1686,31 +1686,38 @@ jobs:
     defaults:
       run:
         shell: bash
+    # one failing language does not hide the others
     steps:
       - uses: actions/download-artifact@v8
         with:
           name: registries-out
       - uses: actions/setup-dotnet@v5
+        if: ${{ !cancelled() }}
         with:
           dotnet-version: '8.0.x'
       - uses: actions/setup-java@v5
+        if: ${{ !cancelled() }}
         with:
           distribution: ${{ matrix.name == 'windows-arm64' && 'microsoft' || 'temurin' }}
           java-version: '25'
       - name: .NET
+        if: ${{ !cancelled() }}
         run: |
           for p in tinyssl commonssl; do
             (cd "nuget-test/$p" && dotnet run)
           done
       - name: Java
+        if: ${{ !cancelled() }}
         run: |
           for p in tinyssl commonssl; do
             (cd "maven/$p" && java --enable-native-access=ALL-UNNAMED -cp "$p.jar" Smoke.java)
           done
       - uses: ruby/setup-ruby@v1
+        if: ${{ !cancelled() }}
         with:
           ruby-version: '3.4'
       - name: Ruby
+        if: ${{ !cancelled() }}
         run: |
           ruby -e 'puts RUBY_PLATFORM'
           for p in tinyssl commonssl; do
@@ -1720,14 +1727,29 @@ jobs:
             (cd gem && ruby "test-$p.rb")
           done
       - uses: ilammy/msvc-dev-cmd@v1
-        if: runner.os == 'Windows'
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
         with:
           arch: ${{ matrix.name == 'windows-arm64' && 'arm64' || 'x64' }}
       - uses: leafo/gh-actions-lua@v11
+        if: ${{ !cancelled() }}
         with:
           luaVersion: luajit-openresty
       - uses: leafo/gh-actions-luarocks@v5
+        if: ${{ !cancelled() && runner.os != 'Windows' }}
+      # the action runs ./configure, which Windows cannot: the program of the LuaRocks project instead
+      - name: LuaRocks (Windows)
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
+        run: |
+          curl -fsSL --retry 3 -o luarocks.zip https://luarocks.org/releases/luarocks-3.13.0-windows-64.zip
+          echo "0897ade5d459d55cd1962a948153745a6749feb345403c68aaa9207388557ab9  luarocks.zip" | sha256sum -c
+          unzip -qj luarocks.zip -d luarocks-bin
+          dir=$(cygpath -m "$PWD")
+          printf 'lua_version = "5.1"\nlua_interpreter = "luajit.exe"\nvariables = { LUA_DIR = "%s", LUA_BINDIR = "%s", LUA_INCDIR = "%s" }\nrocks_trees = { { name = "user", root = "%s" } }\n' \
+            "$dir/.lua" "$dir/.lua/bin" "$dir/.lua/include/luajit-2.1" "$dir/.luarocks" > luarocks-config.lua
+          echo "LUAROCKS_CONFIG=$dir/luarocks-config.lua" >> "$GITHUB_ENV"
+          cygpath -w "$PWD/luarocks-bin" >> "$GITHUB_PATH"
       - name: Lua (luarocks make from the source archive, then the installed module)
+        if: ${{ !cancelled() }}
         run: |
           ver=$(cat lua/*.rockspec | sed -n 's/^local release = "\(.*\)"/\1/p' | head -1)
           for p in tinyssl commonssl; do
@@ -1736,16 +1758,20 @@ jobs:
             (cd lua && LUA_PATH="$(luarocks path --lr-path);;" LUA_CPATH="$(luarocks path --lr-cpath);;" luajit "test-$p.lua")
           done
       - uses: dart-lang/setup-dart@v1
+        if: ${{ !cancelled() }}
       - name: Dart (the package as pub.dev would serve it, then its example)
+        if: ${{ !cancelled() }}
         run: |
           for p in tinyssl commonssl; do
             (cd "dart/$p" && dart pub get && dart analyze --fatal-infos && dart run example/example.dart)
             if [ "${{ matrix.name }}" = linux-x64 ]; then (cd "dart/$p" && dart pub publish --dry-run); fi
           done
       - uses: actions/setup-node@v6
+        if: ${{ !cancelled() }}
         with:
           node-version: '22'
       - name: JavaScript (the package as npm packs it; the JSR files)
+        if: ${{ !cancelled() }}
         run: |
           for p in tinyssl commonssl; do
             tgz=$(cd "npm/$p" && npm pack --silent)
@@ -1756,24 +1782,28 @@ jobs:
             if [ "${{ matrix.name }}" = linux-x64 ]; then (cd "jsr/$p" && npx --yes jsr publish --dry-run --allow-dirty); fi
           done
       - uses: denoland/setup-deno@v2
-        if: matrix.name == 'linux-x64'
+        if: ${{ !cancelled() && matrix.name == 'linux-x64' }}
       - uses: oven-sh/setup-bun@v2
-        if: matrix.name == 'linux-x64'
+        if: ${{ !cancelled() && matrix.name == 'linux-x64' }}
       - name: Deno, Bun
-        if: matrix.name == 'linux-x64'
+        if: ${{ !cancelled() && matrix.name == 'linux-x64' }}
         run: |
           for p in tinyssl commonssl; do (cd "jsr/$p" && deno run --no-config --no-lock test.mjs && bun test.mjs); done
       - uses: actions/setup-go@v6
+        if: ${{ !cancelled() }}
         with:
           go-version: 'stable'
           cache: false
       - name: Go
+        if: ${{ !cancelled() }}
         run: |
           for p in tinyssl commonssl; do (cd "go/$p" && go mod verify && go vet ./... && go test -count=1 -v ./...); done
       - uses: dtolnay/rust-toolchain@stable
+        if: ${{ !cancelled() }}
         with:
           components: rustfmt, clippy
       - name: Rust
+        if: ${{ !cancelled() }}
         run: |
           for p in tinyssl commonssl; do
             (cd "crates/$p" && cargo clippy --workspace --all-targets -- -D warnings && cargo run --release --example smoke && cargo test --doc -p "$p")
@@ -1781,13 +1811,13 @@ jobs:
           done
       # there is no PHP for Windows on arm64 (windows.php.net has x64 and x86 builds only)
       - uses: shivammathur/setup-php@v2
-        if: matrix.name != 'windows-arm64'
+        if: ${{ !cancelled() && matrix.name != 'windows-arm64' }}
         with:
           php-version: '8.3'
           extensions: ffi
           ini-values: ffi.enable=1
       - name: PHP
-        if: matrix.name != 'windows-arm64'
+        if: ${{ !cancelled() && matrix.name != 'windows-arm64' }}
         run: |
           for p in tinyssl commonssl; do
             tar -xzf php/$p-php-*.tar.gz -C php
@@ -1795,14 +1825,14 @@ jobs:
             if [ "${{ matrix.name }}" = linux-x64 ]; then composer validate --strict --no-check-lock --working-dir="php/$p"; fi
           done
       - uses: erlef/setup-beam@v1
-        if: runner.os == 'Linux'
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
         with:
           otp-version: '27'
           elixir-version: '1.17'
-      - if: runner.os == 'macOS'
+      - if: ${{ !cancelled() && runner.os == 'macOS' }}
         run: brew install elixir
       - name: Elixir (Linux, macOS)
-        if: runner.os != 'Windows'
+        if: ${{ !cancelled() && runner.os != 'Windows' }}
         run: |
           mix local.hex --force && mix local.rebar --force
           for p in tinyssl commonssl; do (cd "hex/$p" && mix deps.get && mix test --warnings-as-errors && mix hex.build); done
