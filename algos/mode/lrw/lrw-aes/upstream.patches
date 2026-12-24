@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: counter-wrap
+why: when the 128-bit block index wraps, x is -1 here and all 16 bytes changed; upstream then read index -1
+why: (UBSan, CI run 51533721018)
+file: upstream/src/modes/lrw/lrw_process.c
+count: 1
+find: for (; x < 16; x++) {
+replace: for (x = x < 0 ? 0 : x; x < 16; x++) {

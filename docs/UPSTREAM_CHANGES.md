@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (2032 distinct, in 1040 crates)
+## 1. Patches (2033 distinct, in 1041 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -15710,6 +15710,19 @@ The subscalar k1 is declared uint64_t k1[0] (zero length) but is written as k1[0
 ```diff
 - uint64_t k0[2], k1[0];
 + uint64_t k0[2], k1[2];
+```
+
+### counter-wrap
+
+Crates: lrw-aes
+
+File: `upstream/*/modes/lrw/lrw_process.c` (1 occurrence(s))
+
+when the 128-bit block index wraps, x is -1 here and all 16 bytes changed; upstream then read index -1 (UBSan, CI run 51533721018)
+
+```diff
+- for (; x < 16; x++) {
++ for (x = x < 0 ? 0 : x; x < 16; x++) {
 ```
 
 ### mercy-round-loop-bounds-1
