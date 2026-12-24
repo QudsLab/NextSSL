@@ -9,6 +9,11 @@ use nextssl_core::{
     SharedSecret, Sizes, Zeroizing,
 };
 
+/// First byte of every packed key and ciphertext (param.h `PARAM_SET_ID`). The C code looks its parameter set up
+/// by this byte without checking the result, so another value must never reach it.
+const SET_ID: u8 = 0;
+/// The packed public key inside the secret key: 1 + `packsk` (param.c).
+const SK_PK_AT: usize = 1 + 89;
 const PK: usize = 611;
 const SK: usize = 701;
 const CT: usize = 611;
@@ -148,6 +153,9 @@ impl Kem for K {
         if pk.len() != PK {
             return Err(len_err("pk", pk.len(), PK, PK));
         }
+        if pk.as_bytes()[0] != SET_ID {
+            return Err(Error::InvalidInput("pk: wrong parameter set id"));
+        }
         let mut ct = vec![0u8; CT];
         let mut ss = Zeroizing::new(vec![0u8; SS]);
         // SAFETY: ct/ss/pk are valid for CT/SS/PK bytes (pk length checked above).
@@ -171,16 +179,27 @@ impl Kem for K {
         if ct.len() != CT {
             return Err(len_err("ct", ct.len(), CT, CT));
         }
+        if sk.as_bytes()[0] != SET_ID || sk.as_bytes()[SK_PK_AT] != SET_ID {
+            return Err(Error::InvalidInput("sk: wrong parameter set id"));
+        }
+        if ct.as_bytes()[0] != SET_ID {
+            return Err(Error::InvalidInput("ct: wrong parameter set id"));
+        }
         let mut ss = Zeroizing::new(vec![0u8; SS]);
         // SAFETY: ss/ct/sk are valid for SS/CT/SK bytes (lengths checked above).
         #[allow(unsafe_code)]
-        let _rc = unsafe {
+        let rc = unsafe {
             ffi::dec(
                 ss.as_mut_ptr(),
                 ct.as_bytes().as_ptr(),
                 sk.as_bytes().as_ptr(),
             )
         };
+        // The upstream reported a failure and wrote no secret: an error, never the all-zero buffer. (A failure
+        // code next to a written secret is implicit rejection, and that secret is returned.)
+        if rc != 0 && ss.iter().all(|b| *b == 0) {
+            return Err(Error::Backend("decapsulation failed"));
+        }
         SharedSecret::from_bytes(&ss, Len::fixed(SS))
     }
 }

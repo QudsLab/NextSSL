@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: reject-leak
+why: a rejected ciphertext returned without freeing the working vectors
+why: (LeakSanitizer, CI run 51561813282)
+file: upstream/src/kem.c
+count: 1
+find: memset(ss, 0, SHARED_SECRET_BYTES);
+replace: memset(ss, 0, SHARED_SECRET_BYTES); ffi_vec_clear(field, m, PARAM_K); ffi_vec_clear(field, u, PARAM_N); ffi_vec_clear(field, v, PARAM_N); ffi_vec_clear(field, u2, PARAM_N); ffi_vec_clear(field, v2, PARAM_N); free(G_seedexpander); ffi_field_clear(field);

@@ -162,13 +162,18 @@ impl Kem for K {
         let mut ss = Zeroizing::new(vec![0u8; SS]);
         // SAFETY: ss/ct/sk are valid for SS/CT/SK bytes (lengths checked above).
         #[allow(unsafe_code)]
-        let _rc = unsafe {
+        let rc = unsafe {
             ffi::dec(
                 ss.as_mut_ptr(),
                 ct.as_bytes().as_ptr(),
                 sk.as_bytes().as_ptr(),
             )
         };
+        // The upstream reported a failure and wrote no secret: an error, never the all-zero buffer. (A failure
+        // code next to a written secret is implicit rejection, and that secret is returned.)
+        if rc != 0 && ss.iter().all(|b| *b == 0) {
+            return Err(Error::Backend("decapsulation failed"));
+        }
         SharedSecret::from_bytes(&ss, Len::fixed(SS))
     }
 }

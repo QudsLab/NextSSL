@@ -26,6 +26,11 @@ fn base(cpp: bool) -> cc::Build {
         b.flag("-std=gnu17");
     }
     b.warnings(false).opt_level(2);
+    // cl.exe 14.52 at /O2 gives a wrong ciphertext (CI run 51561813282, windows-x64; 14.44, gcc and clang are right and
+    // ASan/UBSan find nothing), so MSVC compiles this small file without optimisation.
+    if b.get_compiler().is_like_msvc() {
+        b.opt_level(0);
+    }
     if cpp {
         b.cpp(true);
     }

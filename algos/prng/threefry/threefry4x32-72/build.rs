@@ -51,6 +51,22 @@ fn base(cpp: bool) -> cc::Build {
     if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
         b.define("R123_USE_GNU_UINT128", Some("1"));
     }
+    // Windows ARM64: msvcfeatures.h assumes x86 and would include the SSE headers; the portable C is used instead.
+    if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc")
+        && std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("aarch64")
+    {
+        for k in [
+            "R123_USE_SSE",
+            "R123_USE_SSE4_1",
+            "R123_USE_SSE4_2",
+            "R123_USE_EMMINTRIN_H",
+            "R123_USE_SMMINTRIN_H",
+            "R123_USE_WMMINTRIN_H",
+            "R123_USE_CPUID_MSVC",
+        ] {
+            b.define(k, Some("0"));
+        }
+    }
     for (k, v) in DEFINES {
         b.define(k, if v.is_empty() { None } else { Some(*v) });
     }

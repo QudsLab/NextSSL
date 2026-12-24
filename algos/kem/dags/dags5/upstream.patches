@@ -56,3 +56,28 @@ file: upstream/dags/decoding.c
 count: 1
 find:     if (pos->deg == -1)
 replace:     if (pos->deg == -1 && (free(ver), poly_free(omega), poly_free(pos), 1)) /* nextssl: free on failure */
+patch: dags-decapsulation-free-on-reject-1
+why: decapsulation() returns in its four failure exits without freeing the buffers allocated so far, so every rejected
+why: ciphertext leaks them (ASan/UBSan layer of CI run 48938371588: LeakSanitizer). The patch frees exactly those that are live at each exit.
+file: upstream/dags/decapsulation.c
+count: 1
+find: if (decode_value == -1 || weight(e_prime, code_length) != n0_w)
+replace: if ((decode_value == -1 || weight(e_prime, code_length) != n0_w) && (free(e_prime), free(mot), 1))
+patch: dags-decapsulation-free-on-reject-2
+why: part 2 of dags-decapsulation-free-on-reject, see above
+file: upstream/dags/decapsulation.c
+count: 1
+find: if (memcmp(ct + code_length, d1, k_prime) != 0)
+replace: if (memcmp(ct + code_length, d1, k_prime) != 0 && (free(e_prime), free(m1), free(rho1), free(r1), free(d1), 1))
+patch: dags-decapsulation-free-on-reject-3
+why: part 3 of dags-decapsulation-free-on-reject, see above
+file: upstream/dags/decapsulation.c
+count: 1
+find: if (memcmp(rho1, rho2, k_sec) != 0)
+replace: if (memcmp(rho1, rho2, k_sec) != 0 && (free(e_prime), free(m1), free(rho1), free(r1), free(rho2), free(sigma), 1))
+patch: dags-decapsulation-free-on-reject-4
+why: part 4 of dags-decapsulation-free-on-reject, see above
+file: upstream/dags/decapsulation.c
+count: 1
+find: if (memcmp(e_prime, e2, code_length) != 0)
+replace: if (memcmp(e_prime, e2, code_length) != 0 && (free(e_prime), free(m1), free(e2), 1))

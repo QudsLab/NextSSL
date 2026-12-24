@@ -45,6 +45,16 @@ Open:
 - **Short signatures in 0.0.3 and earlier** (research and broken signature ids and one candidate, whose upstream does not check the
   length, for example `gemss*`, `sqisign-lvl*`, `mirith-*`, `wave*`): a shortened signature makes `verify` read past its
   buffer. No forgery was found this way. Fixed for 0.0.4: each id demands the length its format needs.
+- **All-zero KEM secret in 0.0.3 and earlier** (research and broken KEM ids, root API only): the adapter ignored the failure code of
+  the upstream, so a rejected ciphertext gave an all-zero shared secret as if it were valid. An attacker who sends a bad
+  ciphertext then knows the secret. Fixed for 0.0.4: `decaps` returns an error. Affected ids in 0.0.3 (53):
+  `bigquake1`, `bigquake3`, `bike1-l1-r2`, `bike2-l1-r2`, `bike3-l1-r2`, `dags3`, `hqc-128-r3`, `hqc-192-r3`, `hqc-256-r3`, `hqc-rmrs-128`, `hqc-rmrs-192`, `hqc-rmrs-256`, `lepton`, `lima-encapcca`, `lima-encapcpa`, `lima2p1024cca`, `lima2p2048cca`, `limasp1018cca`, `limasp1306cca`, `limasp1822cca`, `limasp2062cca`, `locker-i-r1`, `locker-ii-r1`, `locker-iii-r1`, `locker-iv-r1`, `locker-ix-r1`, `locker-v-r1`, `locker-vi-r1`, `locker-vii-r1`, `locker-viii-r1`, `lotus128`, `lotus192`, `lotus256`, `ntru-plus`, `ntruhrss701-r1`, `ntrukem443`, `ntrulpr4591761`, `ntruplus1152`, `ntruplus576`, `ntruplus768`, `ntruplus864`, `r-emblem1056`, `r-emblem928`, `rollo-ii-128`, `rollo-ii-192`, `rollo-ii-256`, `rqc-128`, `rqc-128-r2-2019`, `rqc-192`, `rqc-192-r2-2019`, `rqc-256`, `rqc-256-r2-2019`, `sntrup4591761`.
+- **`ntrukem443` and `ntrukem743` in 0.0.3 and earlier** (root API only): the upstream picks its parameter set by the first byte of the
+  key or ciphertext without checking it, so a crafted ciphertext could crash the process; and a rejected ciphertext printed values
+  derived from the secret to stderr. Fixed for 0.0.4: the byte is checked first, and nothing is printed.
+- **LIMA in 0.0.3 and earlier** (`lima-encapcca`, `lima-encapcpa`, `lima2p*`, `limasp*`, research, root API only): the upstream takes the
+  parameter set and an element count from the ciphertext without a bound, so a crafted ciphertext writes past an array in `decaps`.
+  Do not decapsulate untrusted LIMA ciphertexts with 0.0.3. Fixed for 0.0.4: any other header is an error before the C code runs.
 - **mirith-\*:** the upstream rejects every signature of the empty message, also a valid one.
 - **wasm32 has no unwinding:** `zk-winterfell`, `fhe-bfv`, `fhe-bgv` and `fhe-ckks` stop the module on some corrupt inputs there;
   other targets return an error.

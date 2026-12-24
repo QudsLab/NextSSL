@@ -11,3 +11,10 @@ file: upstream/ref/fastrandombytes.c
 count: 1
 find: shred(randpool, crypto_stream_salsa20_KEYBYTES);
 replace: shred(randpool, RAND_LEN_BYTES); randpos = RAND_LEN_BYTES;
+patch: ntrukem-no-secret-print
+why: a rejected ciphertext printed r, r*h and the key polynomial h to stderr;
+why: the working buffer is wiped and -1 returned as before, without the output
+file: upstream/ref/NTRUEncrypt.c
+count: 1
+find: fprintf(stderr,"error: \n");
+replace: memset(buf,0, sizeof(uint16_t)*param->padN*8); return -1; fprintf(stderr,"error: \n");

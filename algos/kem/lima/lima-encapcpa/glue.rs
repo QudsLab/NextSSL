@@ -9,6 +9,10 @@ use nextssl_core::{
     SharedSecret, Sizes, Zeroizing,
 };
 
+/// Header of every ciphertext (lima.c `EncodeCT`): the parameter set id, which also starts both keys, and the
+/// element count `ell` = 256 (big endian). `DecodeCT` writes `ell` elements into a fixed array without a bound, so any
+/// other header must never reach the C code.
+const CT_HEADER: [u8; 3] = [0, 1, 0];
 const PK: usize = 6145;
 const SK: usize = 9217;
 const CT: usize = 3843;
@@ -135,6 +139,9 @@ impl Kem for K {
         if pk.len() != PK {
             return Err(len_err("pk", pk.len(), PK, PK));
         }
+        if pk.as_bytes()[0] != CT_HEADER[0] {
+            return Err(Error::InvalidInput("pk: wrong parameter set id"));
+        }
         let mut ct = vec![0u8; CT];
         let mut ss = Zeroizing::new(vec![0u8; SS]);
         // SAFETY: ct/ss/pk are valid for CT/SS/PK bytes (pk length checked above).
@@ -158,16 +165,27 @@ impl Kem for K {
         if ct.len() != CT {
             return Err(len_err("ct", ct.len(), CT, CT));
         }
+        if sk.as_bytes()[0] != CT_HEADER[0] {
+            return Err(Error::InvalidInput("sk: wrong parameter set id"));
+        }
+        if ct.as_bytes()[..3] != CT_HEADER {
+            return Err(Error::InvalidInput("ct: wrong header"));
+        }
         let mut ss = Zeroizing::new(vec![0u8; SS]);
         // SAFETY: ss/ct/sk are valid for SS/CT/SK bytes (lengths checked above).
         #[allow(unsafe_code)]
-        let _rc = unsafe {
+        let rc = unsafe {
             ffi::dec(
                 ss.as_mut_ptr(),
                 ct.as_bytes().as_ptr(),
                 sk.as_bytes().as_ptr(),
             )
         };
+        // The upstream reported a failure and wrote no secret: an error, never the all-zero buffer. (A failure
+        // code next to a written secret is implicit rejection, and that secret is returned.)
+        if rc != 0 && ss.iter().all(|b| *b == 0) {
+            return Err(Error::Backend("decapsulation failed"));
+        }
         SharedSecret::from_bytes(&ss, Len::fixed(SS))
     }
 }

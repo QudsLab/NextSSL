@@ -16,6 +16,11 @@ had a CVE or a published advisory for NextSSL when the release was made.
 - **Security fixes in signature ids behind the root API:** `gcksign-*` accepted a crafted signature of the empty message;
   105 ids and seven more families accepted shortened signatures that made the upstream read past its buffer; `rainbow5640`,
   `rainbow6440`, `3icp`, `tts6440` and `4hfe` wrote six bytes past an array. Details: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+- **Security fix in KEM ids behind the root API:** 56 research and broken KEMs (53 of them in 0.0.3) returned an all-zero shared
+  secret, not an error, for a ciphertext their upstream rejected. `ntrukem443` and `ntrukem743` could also crash the process
+  and print secret-derived values. If you use one of them, upgrade. Details: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+- **Security fix in LIMA (8 research ids behind the root API, all in 0.0.3):** a crafted ciphertext could write past an array in
+  `decaps`. If you use LIMA, upgrade.
 - `frodo-ccs16` gave other keys on Windows than on Linux; both now follow the Linux result.
 - `base85`: invalid text whose group exceeds 32 bits is an error in every build. Before, a build with overflow checks
   (debug) panicked; release builds already rejected it.

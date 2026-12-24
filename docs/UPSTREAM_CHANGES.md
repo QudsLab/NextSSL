@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (2033 distinct, in 1041 crates)
+## 1. Patches (2041 distinct, in 1044 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -6796,7 +6796,7 @@ part 2 of dags-decoding-free-on-failure, see above
 
 ### dags-decapsulation-free-on-reject-1
 
-Crates: dags3
+Crates: dags3, dags5
 
 File: `upstream/*/decapsulation.c` (1 occurrence(s))
 
@@ -6809,7 +6809,7 @@ decapsulation() returns in its four failure exits without freeing the buffers al
 
 ### dags-decapsulation-free-on-reject-2
 
-Crates: dags3
+Crates: dags3, dags5
 
 File: `upstream/*/decapsulation.c` (1 occurrence(s))
 
@@ -6822,7 +6822,7 @@ part 2 of dags-decapsulation-free-on-reject, see above
 
 ### dags-decapsulation-free-on-reject-3
 
-Crates: dags3
+Crates: dags3, dags5
 
 File: `upstream/*/decapsulation.c` (1 occurrence(s))
 
@@ -6835,7 +6835,7 @@ part 3 of dags-decapsulation-free-on-reject, see above
 
 ### dags-decapsulation-free-on-reject-4
 
-Crates: dags3
+Crates: dags3, dags5
 
 File: `upstream/*/decapsulation.c` (1 occurrence(s))
 
@@ -12306,6 +12306,19 @@ part 2 of hk17-free-enc-dec-key, see above
 + 	octonion SK = calculateToken(rsk->OA, RA, bobKey); memset(bobKey, 0, sizeof *bobKey); free(bobKey);
 ```
 
+### hk17-mult-overflow-check
+
+Crates: hk17-implementation-16bit
+
+File: `upstream/*/Reference_Implementation/implementation-16bit/octonions.c` (1 occurrence(s))
+
+bigModMult detects an overflow by letting a signed product overflow, which is undefined, so a compiler may drop the check; the product is formed unsigned: same value, defined
+
+```diff
+- long long x = a * b;
++ long long x = (long long) ((unsigned long long) a * (unsigned long long) b);
+```
+
 ### hk17-free-private-key-polynomials-1
 
 Crates: hk17-implementation-8bit
@@ -12356,6 +12369,19 @@ part 2 of hk17-free-enc-dec-key, see above
 ```diff
 - 	octonion SK = calculateToken(rsk->OA, RA, bobKey);
 + 	octonion SK = calculateToken(rsk->OA, RA, bobKey); memset(bobKey, 0, sizeof *bobKey); free(bobKey);
+```
+
+### hk17-mult-overflow-check
+
+Crates: hk17-implementation-8bit
+
+File: `upstream/*/Reference_Implementation/implementation-8bit/octonions.c` (1 occurrence(s))
+
+bigModMult detects an overflow by letting a signed product overflow, which is undefined, so a compiler may drop the check; the product is formed unsigned: same value, defined
+
+```diff
+- long long x = a * b;
++ long long x = (long long) ((unsigned long long) a * (unsigned long long) b);
 ```
 
 ### unaligned-load
@@ -13788,6 +13814,19 @@ rng_cleanup() wiped only the first 32 bytes of the 4096-byte random pool, leavin
 + shred(randpool, RAND_LEN_BYTES); randpos = RAND_LEN_BYTES;
 ```
 
+### ntrukem-no-secret-print
+
+Crates: ntrukem443, ntrukem743
+
+File: `upstream/*/NTRUEncrypt.c` (1 occurrence(s))
+
+a rejected ciphertext printed r, r*h and the key polynomial h to stderr; the working buffer is wiped and -1 returned as before, without the output
+
+```diff
+- fprintf(stderr,"error: \n");
++ memset(buf,0, sizeof(uint16_t)*param->padN*8); return -1; fprintf(stderr,"error: \n");
+```
+
 ### ntru-prime-encode-unsigned
 
 Crates: ntrulpr4591761, sntrup4591761
@@ -14204,6 +14243,19 @@ kem.c includes <immintrin.h> without using an intrinsic; the header does not exi
 + /* nextssl: unused x86 include removed */
 ```
 
+### r-emblem-return-rejection
+
+Crates: r-emblem1056, r-emblem928
+
+File: `upstream/*/kem.c` (2 occurrence(s))
+
+crypto_kem_dec sets ret = -1 when it rejects a ciphertext but returned 0, with no secret written; both rejections free the buffers and return -1
+
+```diff
+- ret = -1;
++ free(C_tmp); free(r); free(K_tmp); free(pPubKey); free(pPriKey); free(C); return -1;
+```
+
 ### ramstake-binary-compare-e
 
 Crates: ramstakers216091, ramstakers756839
@@ -14503,6 +14555,19 @@ part 3 of rlce-decrypt-free-on-error, see above
 + ret=RLCEpadDecode(paddedMSG,paddedLen, msg, mlen, sk, e0, 2*t); if (ret<0) vector_free(errValue);
 ```
 
+### rlce-setup-free-retry
+
+Crates: rlce-kem-128a-r1, rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-192b-r1, rlce-kem-256a-r1, rlce-kem-256b-r1
+
+File: `upstream/*/rlce.c` (1 occurrence(s))
+
+RLCE_key_setup draws permutation per2 again when the first is unusable and leaked the rejected one; it is freed before the next draw
+
+```diff
+- } else done++;
++ } else { done++; vector_free(per2); }
+```
+
 ### ulong64
 
 Crates: rlce-kem-128b-r1, rlce-kem-192a-r1, rlce-kem-256b-r1
@@ -14774,6 +14839,19 @@ conditional_constant_time_memcpy() turns the CCA re-encryption check result into
 ```diff
 - flag = (unsigned char) (-(flag | -flag) >> 7); // Force flag into 0x00 or 0xff
 + flag = (unsigned char) (0u - (((unsigned) flag | (0u - (unsigned) flag)) >> 31)); // nextssl: 0x00 or 0xff, see docs/UPSTREAM_CHANGES.md
+```
+
+### reject-leak
+
+Crates: rqc-128-r1, rqc-192-r1, rqc-256-r1
+
+File: `upstream/*/kem.c` (1 occurrence(s))
+
+a rejected ciphertext returned without freeing the working vectors (LeakSanitizer, CI run 51561813282)
+
+```diff
+- memset(ss, 0, SHARED_SECRET_BYTES);
++ memset(ss, 0, SHARED_SECRET_BYTES); ffi_vec_clear(field, m, PARAM_K); ffi_vec_clear(field, u, PARAM_N); ffi_vec_clear(field, v, PARAM_N); ffi_vec_clear(field, u2, PARAM_N); ffi_vec_clear(field, v2, PARAM_N); free(G_seedexpander); ffi_field_clear(field);
 ```
 
 ### bsr
@@ -15320,6 +15398,32 @@ rq_encode packs the shifted coefficients (each in [0, q-1]) into crypto_int32 wi
 ```diff
 - crypto_int32 f0, f1, f2, f3, f4;
 + crypto_uint32 f0, f1, f2, f3, f4;
+```
+
+### sntrup-modq-freeze-unsigned-1
+
+Crates: sntrup4591761
+
+File: `upstream/*/modq.h` (1 occurrence(s))
+
+modq_freeze multiplies an input outside its documented range (a ciphertext with unreduced coefficients) past 2^31; the products are formed in crypto_uint32 and converted back, which is the value every supported compiler gave
+
+```diff
+- (228 * a)
++ ((crypto_int32) (228u * (crypto_uint32) a))
+```
+
+### sntrup-modq-freeze-unsigned-2
+
+Crates: sntrup4591761
+
+File: `upstream/*/modq.h` (1 occurrence(s))
+
+part 2 of sntrup-modq-freeze-unsigned, see above
+
+```diff
+- (58470 * a + 134217728)
++ ((crypto_int32) (58470u * (crypto_uint32) a + 134217728u))
 ```
 
 ### threebears-no-weak-symbols

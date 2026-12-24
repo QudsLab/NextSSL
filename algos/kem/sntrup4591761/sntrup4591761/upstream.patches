@@ -28,3 +28,16 @@ file: upstream/ref/rq.c
 count: 1
 find: crypto_int32 f0, f1, f2, f3, f4;
 replace: crypto_uint32 f0, f1, f2, f3, f4;
+patch: sntrup-modq-freeze-unsigned-1
+why: modq_freeze multiplies an input outside its documented range (a ciphertext with unreduced coefficients) past 2^31;
+why: the products are formed in crypto_uint32 and converted back, which is the value every supported compiler gave
+file: upstream/ref/modq.h
+count: 1
+find: (228 * a)
+replace: ((crypto_int32) (228u * (crypto_uint32) a))
+patch: sntrup-modq-freeze-unsigned-2
+why: part 2 of sntrup-modq-freeze-unsigned, see above
+file: upstream/ref/modq.h
+count: 1
+find: (58470 * a + 134217728)
+replace: ((crypto_int32) (58470u * (crypto_uint32) a + 134217728u))

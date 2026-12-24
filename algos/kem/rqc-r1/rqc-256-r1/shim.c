@@ -34,4 +34,4 @@ int randombytes(unsigned char *x, unsigned long long n) { return ns_random(x, (s
 _Static_assert(CRYPTO_PUBLICKEYBYTES == 1795 && CRYPTO_SECRETKEYBYTES == 1835 && CRYPTO_CIPHERTEXTBYTES == 3574 && CRYPTO_BYTES == 64, "sizes");
 int shim_keypair(uint8_t *pk, uint8_t *sk) { return crypto_kem_keypair(pk, sk); }
 int shim_enc(uint8_t *ct, uint8_t *ss, const uint8_t *pk) { return crypto_kem_enc(ct, ss, pk); }
-int shim_dec(uint8_t *ss, const uint8_t *ct, const uint8_t *sk) { (void)crypto_kem_dec(ss, ct, sk); return 0; }
+int shim_dec(uint8_t *ss, const uint8_t *ct, const uint8_t *sk) { return crypto_kem_dec(ss, ct, sk); }

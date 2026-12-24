@@ -1473,6 +1473,28 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
                     assert_ne!(other, ss, "{ctx}");
                 }
             }
+            // A rejection the upstream reports only through its return code must not come out as a secret an attacker
+            // knows: all zero (the untouched buffer) or the same for every bad ciphertext.
+            let (good, _) = k.encaps(&pk, &mut rng_at(ENCAPS_STREAM)).unwrap();
+            let mut secrets = Vec::new();
+            for at in [0, good.len() / 2, good.len() - 1] {
+                let mut b = good.as_bytes().to_vec();
+                b[at] ^= 1;
+                let b = Ciphertext::from_vec(b, nextssl_core::Len::fixed(fixed(s.ct))).unwrap();
+                if let Ok(other) = k.decaps(&sk, &b) {
+                    assert!(
+                        other.as_bytes().iter().any(|x| *x != 0),
+                        "{ctx}: a bad ciphertext (byte {at}) gives the all-zero secret"
+                    );
+                    if other != ss {
+                        assert!(
+                            !secrets.contains(&other),
+                            "{ctx}: bad ciphertexts give one fixed secret"
+                        );
+                        secrets.push(other);
+                    }
+                }
+            }
             let short = Ciphertext::from_vec(vec![0; 3], nextssl_core::Len::fixed(3)).unwrap();
             assert!(k.decaps(&sk, &short).is_err(), "{ctx}: short ct");
         }

@@ -18,3 +18,10 @@ file: upstream/ref/kem.c
 count: 1
 find: 	SHA256(M_tmp, MLen, Digest);
 replace: 	SHA256(M_tmp, MLen, Digest); free(M_tmp);
+patch: r-emblem-return-rejection
+why: crypto_kem_dec sets ret = -1 when it rejects a ciphertext but returned 0, with no secret written;
+why: both rejections free the buffers and return -1
+file: upstream/ref/kem.c
+count: 2
+find: ret = -1;
+replace: free(C_tmp); free(r); free(K_tmp); free(pPubKey); free(pPriKey); free(C); return -1;

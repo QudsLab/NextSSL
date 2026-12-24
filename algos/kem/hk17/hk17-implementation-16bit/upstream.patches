@@ -27,3 +27,10 @@ file: upstream/HK17/Reference_Implementation/implementation-16bit/HK17_api.c
 count: 1
 find: 	octonion SK = calculateToken(rsk->OA, RA, bobKey);
 replace: 	octonion SK = calculateToken(rsk->OA, RA, bobKey); memset(bobKey, 0, sizeof *bobKey); free(bobKey);
+patch: hk17-mult-overflow-check
+why: bigModMult detects an overflow by letting a signed product overflow, which is undefined, so a compiler may drop the check;
+why: the product is formed unsigned: same value, defined
+file: upstream/HK17/Reference_Implementation/implementation-16bit/octonions.c
+count: 1
+find: long long x = a * b;
+replace: long long x = (long long) ((unsigned long long) a * (unsigned long long) b);

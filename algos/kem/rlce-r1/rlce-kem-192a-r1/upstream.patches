@@ -132,3 +132,10 @@ file: upstream/RLCE_KEM_192A/rlce.c
 count: 1
 find: ret=RLCEpadDecode(paddedMSG,paddedLen, msg, mlen, sk, e0, 2*t);
 replace: ret=RLCEpadDecode(paddedMSG,paddedLen, msg, mlen, sk, e0, 2*t); if (ret<0) vector_free(errValue);
+patch: rlce-setup-free-retry
+why: RLCE_key_setup draws permutation per2 again when the first is unusable and leaked the rejected one;
+why: it is freed before the next draw
+file: upstream/RLCE_KEM_192A/rlce.c
+count: 1
+find: } else done++;
+replace: } else { done++; vector_free(per2); }
