@@ -66,6 +66,8 @@ fn base(cpp: bool) -> cc::Build {
         ] {
             b.define(k, Some("0"));
         }
+        // No _umul128 on ARM64: Random123's own portable 64x64->128 multiply.
+        b.define("R123_USE_MULHILO64_C99", Some("1"));
     }
     for (k, v) in DEFINES {
         b.define(k, if v.is_empty() { None } else { Some(*v) });
