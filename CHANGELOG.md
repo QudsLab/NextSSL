@@ -13,6 +13,11 @@ had a CVE or a published advisory for NextSSL when the release was made.
   (RFC 8391), AES key wrap, CMAC, GMAC, more HMAC/HKDF sizes, ARIA and Camellia modes. The libraries grew accordingly.
 - nextssl-tls: optional QUIC packet protection (RFC 9001) and an optional `compat` client for classical web servers.
 - `evidence` is stricter: vectors made by this project itself no longer count as "KAT verified".
+- Security updates: `curve25519-dalek` 5.1.0 (RUSTSEC-2026-0620), `p521` 0.14.1 (RUSTSEC-2026-0662), `serde_json` 1.0.157
+  (RUSTSEC-2026-0649, -0650, -0659). Two affected dependencies remain: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+- `ecdh-secp192r1`, `ecdh-brainpoolp192r1`, `ecdh-brainpoolp192t1` and `trivium` are `legacy` now: below today's minimum
+  strength, so only the root API reaches them.
+- **Upgrade:** recommended because of the security updates. If you use one of the four ids above, move to a stronger one.
 
 ## CommonSSL 0.0.3 (2026-12-16)
 

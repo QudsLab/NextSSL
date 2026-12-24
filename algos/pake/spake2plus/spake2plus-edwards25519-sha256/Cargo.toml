@@ -11,7 +11,7 @@ path = "glue.rs"
 
 [dependencies]
 nextssl-core.workspace = true
-curve25519-dalek = { version = "=5.0.0", default-features = false, features = ["alloc", "zeroize", "precomputed-tables"] }
+curve25519-dalek = { version = "=5.1.0", default-features = false, features = ["alloc", "zeroize", "precomputed-tables"] }
 hkdf = { version = "=0.13.0", default-features = false }
 hmac = { version = "=0.13.0", default-features = false }
 scrypt = { version = "=0.12.0", default-features = false }

@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "p521", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+upstream  = { crate = "p521", version = "=0.14.1", license = "MIT OR Apache-2.0" }
 # CPace (P-521, SHA-512). Arithmetic: the crate above; the scheme steps follow the draft. Spec:
 # draft-irtf-cfrg-cpace-21. The context is the channel identifier CI (put the party names into it), parameter `sid` is
 # the session id and `ad` the own associated data, which is sent after the share. Initiator-responder transcript. One

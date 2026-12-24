@@ -8,7 +8,7 @@ status    = "active"
 standards = ["RFC 9496"]
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Diffie-Hellman in the ristretto255 group. Spec: https://www.rfc-editor.org/rfc/rfc9496
 # RFC 9496 defines the group and its encoding, not a key exchange: the secret is the plain encoding of sk * peer.
 

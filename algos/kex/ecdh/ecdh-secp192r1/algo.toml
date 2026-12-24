@@ -3,7 +3,7 @@ kind      = "kex"
 category  = "kex"
 family    = "ecdh"
 aliases   = []
-tier      = "standard"
+tier      = "legacy"
 status    = "active"
 standards = ["SEC 2 (secp192r1 = NIST P-192)", "RFC 5114 section 2.4", "NIST SP 800-56A Rev. 3 (ECC CDH)"]
 fips      = false

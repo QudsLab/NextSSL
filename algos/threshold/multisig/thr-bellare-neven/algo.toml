@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Bellare-Neven multi-signature in the plain public-key model (CCS 2006). Arithmetic: the crate above; the scheme steps
 # follow the paper, section 5. Spec: M. Bellare, G. Neven: Multi-signatures in the plain public-key model and a general
 # forking lemma. Group: ristretto255, hash: SHA-512. All n parties sign (t = n). Operation Dkg: everybody makes a key

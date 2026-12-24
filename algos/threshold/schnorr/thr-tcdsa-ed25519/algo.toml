@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Threshold Ed25519 signature: the output verifies as a plain Ed25519 signature. Arithmetic: the crate above; the scheme
 # steps follow ZenGo-X/multi-party-eddsa commit f5e825121c7f, src/protocols/thresholdsig (idea; the code is written from
 # the papers). Spec: D. Stinson, R. Strobl: Provably secure distributed Schnorr signatures and a (t, n) threshold scheme

@@ -11,7 +11,7 @@ path = "glue.rs"
 
 [dependencies]
 nextssl-core.workspace = true
-p521 = { version = "=0.14.0", default-features = false, features = ["arithmetic", "hash2curve", "group-digest"] }
+p521 = { version = "=0.14.1", default-features = false, features = ["arithmetic", "hash2curve", "group-digest"] }
 hash2curve = { version = "=0.14.0", default-features = false }
 
 [lints]

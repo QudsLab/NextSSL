@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # MuSig three-round multi-signature with key aggregation (Maxwell, Poelstra, Seurin, Wuille 2018). Arithmetic: the crate
 # above; the scheme steps follow JHUISI/charm commit bf613cc70f9d, charm/schemes/aggrsign_MuSig.py. Spec: G. Maxwell, A.
 # Poelstra, Y. Seurin, P. Wuille: Simple Schnorr multi-signatures with applications to Bitcoin. Group: ristretto255,

@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Abe-Okamoto partially blind signature (CRYPTO 2000). Arithmetic: the crate above; the scheme steps follow JHUISI/charm
 # commit bf613cc70f9d, charm/schemes/protocol_ao00.py. Spec: M. Abe, T. Okamoto: Provably secure partially blind
 # signatures. Group: ristretto255, hash: SHA-512. `sign` runs the signer and the user in one call; the public functions

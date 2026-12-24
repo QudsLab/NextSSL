@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Linkable spontaneous anonymous group signature, LSAG (Liu, Wei, Wong, ACISP 2004). Arithmetic: the crate above; the
 # scheme steps follow sdiehl/aos-signature commit a83dc17cd270, src/LSAG.hs (over ristretto255 instead of secp256k1).
 # Spec: J. K. Liu, V. K. Wei, D. S. Wong: Linkable spontaneous anonymous group signature for ad hoc groups. Group:

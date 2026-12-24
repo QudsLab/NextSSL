@@ -1369,9 +1369,9 @@ dependencies = [
 
 [[package]]
 name = "curve25519-dalek"
-version = "5.0.0"
+version = "5.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5eed333089e2e1c1ac8c6c0398e5e2497b4c9926ca6d0365ed1e099afa5bc23"
+checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.3.1",
@@ -1617,9 +1617,9 @@ dependencies = [
 
 [[package]]
 name = "ecdsa"
-version = "0.17.0"
+version = "0.17.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c0681a4fc24c767085329728d8dfba959af91228aa4610cca4f8ce317ba46ae0"
+checksum = "b31635845eb6b8be1cc614f7362b617641f5cac177e88da15cc759461c832d53"
 dependencies = [
  "der 0.8.3",
  "digest 0.11.3",
@@ -1645,7 +1645,7 @@ version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "ed25519",
  "sha2 0.11.1",
  "subtle",
@@ -2436,12 +2436,12 @@ dependencies = [
  "aead 0.6.1",
  "aes-gcm 0.11.1",
  "chacha20poly1305",
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "hkdf 0.13.0",
  "hybrid-array 0.4.15",
  "p256 0.14.0",
  "p384 0.14.0",
- "p521 0.14.0",
+ "p521 0.14.1",
  "rand_core 0.10.1",
  "sha2 0.11.1",
  "subtle",
@@ -9095,7 +9095,7 @@ dependencies = [
 name = "nextssl-algo-commit-elgamal"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -9134,7 +9134,7 @@ dependencies = [
 name = "nextssl-algo-commit-pedersen"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -13616,7 +13616,7 @@ name = "nextssl-algo-ecdh-p521"
 version = "0.0.2"
 dependencies = [
  "nextssl-core",
- "p521 0.14.0",
+ "p521 0.14.1",
  "serde_json",
  "zeroize",
 ]
@@ -13685,7 +13685,7 @@ dependencies = [
 name = "nextssl-algo-ecdh-ristretto255"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
 ]
@@ -14182,7 +14182,7 @@ name = "nextssl-algo-ecdsa-p521"
 version = "0.0.2"
 dependencies = [
  "nextssl-core",
- "p521 0.14.0",
+ "p521 0.14.1",
  "serde_json",
  "zeroize",
 ]
@@ -16506,7 +16506,7 @@ dependencies = [
 name = "nextssl-algo-fhe-elgamal-exp"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
 ]
@@ -18393,7 +18393,7 @@ dependencies = [
 name = "nextssl-algo-h2c-edwards25519-sha512-ell2"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -18432,7 +18432,7 @@ version = "0.0.2"
 dependencies = [
  "hash2curve",
  "nextssl-core",
- "p521 0.14.0",
+ "p521 0.14.1",
 ]
 
 [[package]]
@@ -30689,7 +30689,7 @@ dependencies = [
 name = "nextssl-algo-okamoto-signature"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -31450,7 +31450,7 @@ dependencies = [
 name = "nextssl-algo-pake-aucpace-spec"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "hmac 0.13.0",
  "nextssl-core",
  "pbkdf2 0.13.0",
@@ -31496,7 +31496,7 @@ version = "0.0.2"
 dependencies = [
  "hash2curve",
  "nextssl-core",
- "p521 0.14.0",
+ "p521 0.14.1",
  "serde_json",
  "sha2 0.11.1",
 ]
@@ -31505,7 +31505,7 @@ dependencies = [
 name = "nextssl-algo-pake-cpace-ristretto255"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -31516,7 +31516,7 @@ name = "nextssl-algo-pake-cpace-x25519"
 version = "0.0.2"
 dependencies = [
  "crypto-bigint 0.7.11",
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -33159,7 +33159,7 @@ version = "0.0.2"
 dependencies = [
  "hash2curve",
  "nextssl-core",
- "p521 0.14.0",
+ "p521 0.14.1",
  "serde_json",
  "sha2 0.11.1",
 ]
@@ -33168,7 +33168,7 @@ dependencies = [
 name = "nextssl-algo-poprf-ristretto255-sha512"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "hash2curve",
  "nextssl-core",
  "serde_json",
@@ -36073,7 +36073,7 @@ dependencies = [
 name = "nextssl-algo-ring-abe-ohkubo-suzuki"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -36083,7 +36083,7 @@ dependencies = [
 name = "nextssl-algo-ring-arcturus"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -36093,7 +36093,7 @@ dependencies = [
 name = "nextssl-algo-ring-borromean"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -36103,7 +36103,7 @@ dependencies = [
 name = "nextssl-algo-ring-clsag"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -36113,7 +36113,7 @@ dependencies = [
 name = "nextssl-algo-ring-cryptonote"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -36123,7 +36123,7 @@ dependencies = [
 name = "nextssl-algo-ring-groth-kohlweiss"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -36133,7 +36133,7 @@ dependencies = [
 name = "nextssl-algo-ring-lelantus"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -36143,7 +36143,7 @@ dependencies = [
 name = "nextssl-algo-ring-lsag"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -36153,7 +36153,7 @@ dependencies = [
 name = "nextssl-algo-ring-mlsag"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -36199,7 +36199,7 @@ dependencies = [
 name = "nextssl-algo-ring-triptych"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -39547,7 +39547,7 @@ dependencies = [
 name = "nextssl-algo-sign-blind-abe-okamoto"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -39567,7 +39567,7 @@ dependencies = [
 name = "nextssl-algo-sign-blind-clause-blind-schnorr"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -39577,7 +39577,7 @@ dependencies = [
 name = "nextssl-algo-sign-blind-okamoto-schnorr"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -39627,7 +39627,7 @@ dependencies = [
 name = "nextssl-algo-sign-blind-schnorr"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -39663,7 +39663,7 @@ dependencies = [
 name = "nextssl-algo-sign-ibs-bellare-namprempre-neven"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -41579,7 +41579,7 @@ dependencies = [
 name = "nextssl-algo-spake2-edwards25519-sha256-hkdf-hmac-rfc9382"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "hkdf 0.13.0",
  "hmac 0.13.0",
  "nextssl-core",
@@ -41688,7 +41688,7 @@ dependencies = [
  "hkdf 0.13.0",
  "hmac 0.13.0",
  "nextssl-core",
- "p521 0.14.0",
+ "p521 0.14.1",
  "scrypt",
  "serde_json",
  "sha2 0.11.1",
@@ -41698,7 +41698,7 @@ dependencies = [
 name = "nextssl-algo-spake2plus-edwards25519-sha256"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "hkdf 0.13.0",
  "hmac 0.13.0",
  "nextssl-core",
@@ -41807,7 +41807,7 @@ dependencies = [
  "hkdf 0.13.0",
  "hmac 0.13.0",
  "nextssl-core",
- "p521 0.14.0",
+ "p521 0.14.1",
  "scrypt",
  "serde_json",
  "sha2 0.11.1",
@@ -43847,7 +43847,7 @@ dependencies = [
 name = "nextssl-algo-sss-feldman-vss"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
 ]
@@ -43937,7 +43937,7 @@ dependencies = [
 name = "nextssl-algo-sss-pedersen-vss"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -43965,7 +43965,7 @@ dependencies = [
 name = "nextssl-algo-sss-schoenmakers-pvss"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -43975,7 +43975,7 @@ dependencies = [
 name = "nextssl-algo-sss-scrape"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -44687,7 +44687,7 @@ dependencies = [
 name = "nextssl-algo-thr-bellare-neven"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -44723,7 +44723,7 @@ dependencies = [
 name = "nextssl-algo-thr-gjkr-dkg"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -44746,7 +44746,7 @@ dependencies = [
 name = "nextssl-algo-thr-musig"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -44766,7 +44766,7 @@ dependencies = [
 name = "nextssl-algo-thr-simple-threshold-schnorr"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -44776,7 +44776,7 @@ dependencies = [
 name = "nextssl-algo-thr-tcdsa-ed25519"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -46782,7 +46782,7 @@ version = "0.0.2"
 dependencies = [
  "hash2curve",
  "nextssl-core",
- "p521 0.14.0",
+ "p521 0.14.1",
  "serde_json",
  "sha2 0.11.1",
 ]
@@ -46791,7 +46791,7 @@ dependencies = [
 name = "nextssl-algo-voprf-ristretto255-sha512"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "hash2curve",
  "nextssl-core",
  "serde_json",
@@ -49273,7 +49273,7 @@ dependencies = [
 name = "nextssl-algo-zk-sigma-chaum-pedersen"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -49283,7 +49283,7 @@ dependencies = [
 name = "nextssl-algo-zk-sigma-cramer-damgard-schoenmakers"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -49313,7 +49313,7 @@ dependencies = [
 name = "nextssl-algo-zk-sigma-okamoto"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -49323,7 +49323,7 @@ dependencies = [
 name = "nextssl-algo-zk-sigma-schnorr"
 version = "0.0.2"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "nextssl-core",
  "serde_json",
  "sha2 0.11.1",
@@ -54234,9 +54234,9 @@ dependencies = [
 
 [[package]]
 name = "p521"
-version = "0.14.0"
+version = "0.14.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ad64cc32c2dc466317c12ee5853e61f159f9eab1fe7efade0395dc2e7b43449"
+checksum = "8e6634cd83c1e13e476d1ffefb06c9c070ec60c3f556cd6f5191fe495759dc08"
 dependencies = [
  "base16ct 1.0.0",
  "ecdsa",
@@ -55023,9 +55023,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.154"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
@@ -55817,7 +55817,7 @@ version = "0.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ca0491d13f5be35d0c97ba64619908993b9165f0cfa1f2575f47623a2b2f5642"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "digest 0.11.3",
  "getrandom 0.4.3",
  "hash2curve",
@@ -56048,7 +56048,7 @@ version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7e8131a03190127fb2263afc72b322ecadae46b6ff8c6f399ff5d02f5559af6"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "getrandom 0.4.3",
  "rand_core 0.10.1",
  "zeroize",

@@ -5697,14 +5697,14 @@
   "ecdh-brainpoolp192r1": {
    "evidence": "kat",
    "vectors": "differential vs OpenSSL",
-   "api": "safe API",
-   "tier": "standard"
+   "api": "root API only",
+   "tier": "legacy"
   },
   "ecdh-brainpoolp192t1": {
    "evidence": "kat",
    "vectors": "differential vs OpenSSL",
-   "api": "safe API",
-   "tier": "standard"
+   "api": "root API only",
+   "tier": "legacy"
   },
   "ecdh-brainpoolp224r1": {
    "evidence": "kat",
@@ -6213,8 +6213,8 @@
   "ecdh-secp192r1": {
    "evidence": "kat",
    "vectors": "NIST KAT",
-   "api": "safe API",
-   "tier": "standard"
+   "api": "root API only",
+   "tier": "legacy"
   },
   "ecdh-secp224k1": {
    "evidence": "self-tested",
@@ -23929,8 +23929,8 @@
   "trivium": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
-   "api": "safe API",
-   "tier": "standard"
+   "api": "root API only",
+   "tier": "legacy"
   },
   "tsc-3": {
    "evidence": "self-tested",

@@ -28074,7 +28074,7 @@
       "copyleft": false,
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -28188,7 +28188,7 @@
       "copyleft": false,
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -46169,7 +46169,7 @@
       "aliases": [
         "curve-brainpoolp192r1"
       ],
-      "tier": "standard",
+      "tier": "legacy",
       "status": "active",
       "standards": [
         "RFC 5639 (brainpoolP192r1)",
@@ -46395,7 +46395,7 @@
       "aliases": [
         "curve-brainpoolp192t1"
       ],
-      "tier": "standard",
+      "tier": "legacy",
       "status": "active",
       "standards": [
         "RFC 5639 (brainpoolP192t1)",
@@ -53124,7 +53124,7 @@
       },
       "upstream": {
         "crate": "p521",
-        "version": "=0.14.0",
+        "version": "=0.14.1",
         "license": "Apache-2.0 OR MIT"
       },
       "params": {},
@@ -53379,7 +53379,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -54815,7 +54815,7 @@
       "category": "kex",
       "family": "ecdh",
       "aliases": [],
-      "tier": "standard",
+      "tier": "legacy",
       "status": "active",
       "standards": [
         "SEC 2 (secp192r1 = NIST P-192)",
@@ -59947,7 +59947,7 @@
       },
       "upstream": {
         "crate": "p521",
-        "version": "=0.14.0",
+        "version": "=0.14.1",
         "license": "Apache-2.0 OR MIT"
       },
       "params": {
@@ -74184,7 +74184,7 @@
       "copyleft": false,
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -82748,7 +82748,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -82882,7 +82882,7 @@
       },
       "upstream": {
         "crate": "p521",
-        "version": "=0.14.0",
+        "version": "=0.14.1",
         "license": "Apache-2.0 OR MIT"
       },
       "params": {},
@@ -164357,7 +164357,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -168150,7 +168150,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {
@@ -168343,7 +168343,7 @@
       },
       "upstream": {
         "crate": "p521",
-        "version": "=0.14.0",
+        "version": "=0.14.1",
         "license": "MIT OR Apache-2.0"
       },
       "params": {
@@ -168391,7 +168391,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {
@@ -168439,7 +168439,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {
@@ -176859,7 +176859,7 @@
       },
       "upstream": {
         "crate": "p521",
-        "version": "=0.14.0",
+        "version": "=0.14.1",
         "license": "MIT OR Apache-2.0"
       },
       "params": {},
@@ -176893,7 +176893,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -192838,7 +192838,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -192882,7 +192882,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -192926,7 +192926,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -192970,7 +192970,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -193014,7 +193014,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -193058,7 +193058,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -193102,7 +193102,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -193146,7 +193146,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -193190,7 +193190,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -193410,7 +193410,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -211301,7 +211301,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -211371,7 +211371,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -211408,7 +211408,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -211627,7 +211627,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -211732,7 +211732,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -221161,7 +221161,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {
@@ -221617,7 +221617,7 @@
       },
       "upstream": {
         "crate": "p521",
-        "version": "=0.14.0",
+        "version": "=0.14.1",
         "license": "MIT OR Apache-2.0"
       },
       "params": {
@@ -221674,7 +221674,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {
@@ -222130,7 +222130,7 @@
       },
       "upstream": {
         "crate": "p521",
-        "version": "=0.14.0",
+        "version": "=0.14.1",
         "license": "MIT OR Apache-2.0"
       },
       "params": {
@@ -233162,7 +233162,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -233457,7 +233457,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -233544,7 +233544,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -233575,7 +233575,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -236271,7 +236271,7 @@
       "copyleft": false,
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "smoke": "skip",
@@ -236374,7 +236374,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -236432,7 +236432,7 @@
       "copyleft": false,
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "smoke": "skip",
@@ -236495,7 +236495,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -236526,7 +236526,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -241294,7 +241294,7 @@
       "category": "stream",
       "family": "trivium",
       "aliases": [],
-      "tier": "standard",
+      "tier": "legacy",
       "status": "active",
       "standards": [],
       "fips": false,
@@ -246177,7 +246177,7 @@
       },
       "upstream": {
         "crate": "p521",
-        "version": "=0.14.0",
+        "version": "=0.14.1",
         "license": "MIT OR Apache-2.0"
       },
       "params": {},
@@ -246211,7 +246211,7 @@
       },
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -257240,7 +257240,7 @@
       "copyleft": false,
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -257268,7 +257268,7 @@
       "copyleft": false,
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -257352,7 +257352,7 @@
       "copyleft": false,
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},
@@ -257380,7 +257380,7 @@
       "copyleft": false,
       "upstream": {
         "crate": "curve25519-dalek",
-        "version": "=5.0.0",
+        "version": "=5.1.0",
         "license": "BSD-3-Clause"
       },
       "params": {},

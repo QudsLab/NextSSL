@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Blind Schnorr signature. Arithmetic: the crate above; the scheme steps follow arnaucube/go-blindsecp256k1 commit
 # 644e7408753f (over ristretto255 instead of secp256k1). Spec: D. Chaum, T. P. Pedersen: Wallet databases with observers
 # (CRYPTO 1992). Group: ristretto255, hash: SHA-512. `sign` runs the signer and the user in one call; the public

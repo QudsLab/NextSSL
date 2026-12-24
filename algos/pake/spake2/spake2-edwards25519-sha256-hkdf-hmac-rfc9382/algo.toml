@@ -8,7 +8,7 @@ status    = "active"
 standards = ["RFC 9382"]
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # SPAKE2 (RFC 9382) over edwards25519 with SHA-256, HKDF and HMAC. Arithmetic: the crate above; the scheme steps follow
 # RFC 9382. Spec: RFC 9382. The password is stretched with scrypt (parameter `ln`, N = 2^ln, r = 8, p = 1) over the
 # length-prefixed password and identities, as section 3.2 of RFC 9383 recommends; the RFC leaves this step to the

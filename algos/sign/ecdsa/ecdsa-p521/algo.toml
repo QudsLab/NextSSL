@@ -10,7 +10,7 @@ cose_alg  = -52  # IANA COSE fully-specified id for NIST P-521 with SHA-512 (RFC
 oid       = "1.2.840.10045.4.3.4"
 fips      = true
 copyleft  = false
-upstream  = { crate = "p521", version = "=0.14.0", license = "Apache-2.0 OR MIT" }
+upstream  = { crate = "p521", version = "=0.14.1", license = "Apache-2.0 OR MIT" }
 # RustCrypto p521 + ecdsa 0.17.0. Hash fixed to SHA-512 (COSE fully-specified id); other curve/hash pairings are not offered. Hedged RFC 6979 nonce by default, deterministic via param. Signature is fixed-width r||s. Private key is the raw scalar d (no seed form is defined by the standard). 
 [params.deterministic]
 type     = "u32"

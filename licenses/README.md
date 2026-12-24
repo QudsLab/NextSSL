@@ -956,8 +956,8 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [ecdh-bn638](ecdh-bn638/) | MIT OR Apache-2.0 | research | `algos/kex/ecdh/ecdh-bn638` | SOURCE.md |
 | [ecdh-brainpoolp160r1](ecdh-brainpoolp160r1/) | BSL-1.0 | legacy | `algos/kex/ecdh/ecdh-brainpoolp160r1` | LICENSE, ORIGIN.md |
 | [ecdh-brainpoolp160t1](ecdh-brainpoolp160t1/) | MIT OR Apache-2.0 | legacy | `algos/kex/ecdh/ecdh-brainpoolp160t1` | SOURCE.md |
-| [ecdh-brainpoolp192r1](ecdh-brainpoolp192r1/) | BSD-2-Clause | standard | `algos/kex/ecdh/ecdh-brainpoolp192r1` | LICENSE, ORIGIN.md |
-| [ecdh-brainpoolp192t1](ecdh-brainpoolp192t1/) | BSD-2-Clause | standard | `algos/kex/ecdh/ecdh-brainpoolp192t1` | LICENSE, ORIGIN.md |
+| [ecdh-brainpoolp192r1](ecdh-brainpoolp192r1/) | BSD-2-Clause | legacy | `algos/kex/ecdh/ecdh-brainpoolp192r1` | LICENSE, ORIGIN.md |
+| [ecdh-brainpoolp192t1](ecdh-brainpoolp192t1/) | BSD-2-Clause | legacy | `algos/kex/ecdh/ecdh-brainpoolp192t1` | LICENSE, ORIGIN.md |
 | [ecdh-brainpoolp224r1](ecdh-brainpoolp224r1/) | BSD-2-Clause | standard | `algos/kex/ecdh/ecdh-brainpoolp224r1` | LICENSE, ORIGIN.md |
 | [ecdh-brainpoolp224t1](ecdh-brainpoolp224t1/) | BSD-2-Clause | standard | `algos/kex/ecdh/ecdh-brainpoolp224t1` | LICENSE, ORIGIN.md |
 | [ecdh-brainpoolp256r1](ecdh-brainpoolp256r1/) | BSD-2-Clause | standard | `algos/kex/ecdh/ecdh-brainpoolp256r1` | LICENSE, ORIGIN.md |
@@ -1042,7 +1042,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [ecdh-secp160r1](ecdh-secp160r1/) | BSL-1.0 | legacy | `algos/kex/ecdh/ecdh-secp160r1` | LICENSE, ORIGIN.md |
 | [ecdh-secp160r2](ecdh-secp160r2/) | BSL-1.0 | legacy | `algos/kex/ecdh/ecdh-secp160r2` | LICENSE, ORIGIN.md |
 | [ecdh-secp192k1](ecdh-secp192k1/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-secp192k1` | LICENSE, ORIGIN.md |
-| [ecdh-secp192r1](ecdh-secp192r1/) | BSD-2-Clause | standard | `algos/kex/ecdh/ecdh-secp192r1` | LICENSE, ORIGIN.md |
+| [ecdh-secp192r1](ecdh-secp192r1/) | BSD-2-Clause | legacy | `algos/kex/ecdh/ecdh-secp192r1` | LICENSE, ORIGIN.md |
 | [ecdh-secp224k1](ecdh-secp224k1/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-secp224k1` | LICENSE, ORIGIN.md |
 | [ecdh-secp256k1](ecdh-secp256k1/) | BSD-2-Clause | candidate | `algos/kex/ecdh/ecdh-secp256k1` | LICENSE, ORIGIN.md |
 | [ecdh-sect113r1](ecdh-sect113r1/) | BSL-1.0 | broken | `algos/kex/ecdh/ecdh-sect113r1` | LICENSE, ORIGIN.md |
@@ -3994,7 +3994,7 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [trivia0v2](trivia0v2/) | NOASSERTION | research | `algos/aead/trivia0/trivia0v2` | LICENSE, ORIGIN.md |
 | [trivia128v1](trivia128v1/) | NOASSERTION | research | `algos/aead/trivia128/trivia128v1` | LICENSE, ORIGIN.md |
 | [trivia128v2](trivia128v2/) | NOASSERTION | research | `algos/aead/trivia128/trivia128v2` | LICENSE, ORIGIN.md |
-| [trivium](trivium/) | NOASSERTION | standard | `algos/stream/trivium/trivium` | LICENSE, ORIGIN.md |
+| [trivium](trivium/) | NOASSERTION | legacy | `algos/stream/trivium/trivium` | LICENSE, ORIGIN.md |
 | [tsc-3](tsc-3/) | NOASSERTION | broken | `algos/stream/tsc/tsc-3` | LICENSE, ORIGIN.md |
 | [tsc-4](tsc-4/) | NOASSERTION | broken | `algos/stream/tsc/tsc-4` | LICENSE, ORIGIN.md |
 | [tth](tth/) | 0BSD | legacy | `algos/hash/p2p/tth` | COPYING, ORIGIN.md |

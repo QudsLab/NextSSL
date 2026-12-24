@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Clause blind Schnorr signature: two parallel sessions, the signer finishes one. Arithmetic: the crate above; the
 # scheme steps follow the paper, figure 8. Spec: G. Fuchsbauer, A. Plouviez, Y. Seurin: Blind Schnorr signatures and
 # signed ElGamal encryption in the algebraic group model (EUROCRYPT 2020). Group: ristretto255, hash: SHA-512. `sign`

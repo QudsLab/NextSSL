@@ -32529,7 +32529,7 @@ pub mod ecdh_brainpoolp160t1 {
     }
 }
 
-/// `ecdh-brainpoolp192r1` (kex, tier standard).
+/// `ecdh-brainpoolp192r1` (kex, tier legacy).
 #[cfg(feature = "full")]
 pub mod ecdh_brainpoolp192r1 {
     /// Registry id.
@@ -32560,7 +32560,7 @@ pub mod ecdh_brainpoolp192r1 {
     }
 }
 
-/// `ecdh-brainpoolp192t1` (kex, tier standard).
+/// `ecdh-brainpoolp192t1` (kex, tier legacy).
 #[cfg(feature = "full")]
 pub mod ecdh_brainpoolp192t1 {
     /// Registry id.
@@ -35195,7 +35195,7 @@ pub mod ecdh_secp192k1 {
     }
 }
 
-/// `ecdh-secp192r1` (kex, tier standard).
+/// `ecdh-secp192r1` (kex, tier legacy).
 #[cfg(feature = "full")]
 pub mod ecdh_secp192r1 {
     /// Registry id.
@@ -137057,7 +137057,7 @@ pub mod trivia128v2 {
     }
 }
 
-/// `trivium` (streamcipher, tier standard).
+/// `trivium` (streamcipher, tier legacy).
 #[cfg(feature = "full")]
 pub mod trivium {
     /// Registry id.

@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Concise linkable spontaneous anonymous group signature, CLSAG. Arithmetic: the crate above; the scheme steps follow
 # monero-project/monero commit 83d90c7cc738, src/ringct/rctSigs.cpp, CLSAG_Gen (over ristretto255). Spec: B. Goodell, S.
 # Noether, RandomRun: Concise linkable ring signatures and forgery against adversarial keys (2019). Group: ristretto255,

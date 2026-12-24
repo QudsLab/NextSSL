@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Borromean ring signature: one signer in each of several rings. Arithmetic: the crate above; the scheme steps follow
 # BlockstreamResearch/secp256k1-zkp commit a2c9ab39ce61, src/modules/rangeproof/borromean_impl.h (over ristretto255).
 # Spec: G. Maxwell, A. Poelstra: Borromean ring signatures (2015). Group: ristretto255, hash: SHA-512. Public key: 1 to

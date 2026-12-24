@@ -1,4 +1,4 @@
-//! Adapter: RFC 9380 edwards25519_XMD:SHA-512_ELL2_RO_ / _NU_ (`curve25519-dalek` 5.0.0, dalek-cryptography/curve25519-dalek@511e2fbd2a9bb66ca61a893afd942efc7e91031d) -> nextssl `HashToCurve`.
+//! Adapter: RFC 9380 edwards25519_XMD:SHA-512_ELL2_RO_ / _NU_ (`curve25519-dalek` 5.1.0, dalek-cryptography/curve25519-dalek@d0d2dd7863decd4db8e05d7c575c16cdca94b83b) -> nextssl `HashToCurve`.
 //! Output: RFC 8032 compressed Edwards point (32 bytes: y little-endian, top bit = parity of x). The domain separation tag must be 1..=255 bytes;
 //! an empty or longer tag is an error (never hashed down, never defaulted), so the upstream panic is unreachable.
 

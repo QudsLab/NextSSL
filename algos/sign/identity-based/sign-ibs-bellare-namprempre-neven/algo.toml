@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Schnorr identity-based signature of Bellare, Namprempre and Neven (EUROCRYPT 2004), BNN-IBS. Arithmetic: the crate
 # above; the scheme steps follow the paper, section 7.3. Spec: M. Bellare, C. Namprempre, G. Neven: Security proofs for
 # identity-based identification and signature schemes. Group: ristretto255, hash: SHA-512. Public key: master public key

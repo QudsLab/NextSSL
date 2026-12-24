@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Pedersen commitment over ristretto255. Arithmetic: the crate above; the scheme steps follow
 # dalek-cryptography/bulletproofs commit be67b6d5f5ad, src/generators.rs (PedersenGens). Spec: T. P. Pedersen:
 # Non-interactive and information-theoretic secure verifiable secret sharing (CRYPTO 1991). Group: ristretto255, hash:

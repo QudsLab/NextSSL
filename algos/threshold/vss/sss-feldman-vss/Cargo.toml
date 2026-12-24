@@ -11,7 +11,7 @@ path = "glue.rs"
 
 [dependencies]
 nextssl-core.workspace = true
-curve25519-dalek = { version = "=5.0.0", default-features = false, features = ["alloc", "zeroize"] }
+curve25519-dalek = { version = "=5.1.0", default-features = false, features = ["alloc", "zeroize"] }
 
 [dev-dependencies]
 serde_json.workspace = true

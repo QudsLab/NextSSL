@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Triptych: logarithmic-sized linkable ring signature. Arithmetic: the crate above; the scheme steps follow the paper,
 # figure 2, as in SarangNoether/skunkworks commit 44bc7e3d584b, triptych/triptych.py (base 2, over ristretto255). Spec:
 # https://eprint.iacr.org/2020/018. Group: ristretto255, hash: SHA-512. Size of the signature is logarithmic in the

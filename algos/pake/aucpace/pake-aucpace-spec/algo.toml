@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # AuCPace over ristretto255 with SHA-512 and PBKDF2-HMAC-SHA-512. Arithmetic: the crate above; the scheme steps follow
 # RustCrypto/PAKEs, aucpace, commit 0985565667cf689cfd2a5b23e0515b33c259bdf4. Spec: https://eprint.iacr.org/2018/286.
 # Hash inputs as in the reference crate; the context is the channel identifier. The password hash is PBKDF2 (the

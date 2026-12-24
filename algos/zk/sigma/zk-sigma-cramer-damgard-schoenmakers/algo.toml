@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Cramer-Damgard-Schoenmakers proof of partial knowledge: one of n discrete logarithms (OR proof). Arithmetic: the crate
 # above; the scheme steps follow cryptobiu/libscapi commit 1f70a8854850, SigmaProtocolOR. Spec: R. Cramer, I. Damgard,
 # B. Schoenmakers: Proofs of partial knowledge and simplified design of witness hiding protocols (CRYPTO 1994). Group:

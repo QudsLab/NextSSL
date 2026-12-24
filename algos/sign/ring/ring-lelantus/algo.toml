@@ -8,7 +8,7 @@ status    = "active"
 standards = []
 fips      = false
 copyleft  = false
-upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+upstream  = { crate = "curve25519-dalek", version = "=5.1.0", license = "BSD-3-Clause" }
 # Lelantus one-out-of-many proof: double-blinded commitments with a serial number. Arithmetic: the crate above; the
 # scheme steps follow the paper, section 4, and BeamMW/beam commit 86a60bd5a2d3, core/lelantus.cpp (base 2, over
 # ristretto255). Spec: https://eprint.iacr.org/2019/373. Group: ristretto255, hash: SHA-512. Size of the signature is
