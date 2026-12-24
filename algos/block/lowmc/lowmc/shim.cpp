@@ -52,6 +52,9 @@ extern "C" int shim_dec(const void *c, const unsigned char *in, unsigned char *o
 
 extern "C" void shim_free(void *c) {
     if (c != NULL) {
+        LowMC *l = ((shim_ctx *)c)->c;
+        l->set_key(0); /* overwrites the key and, in the same storage, every round key */
+        delete l;
         wipe(c, sizeof(shim_ctx));
         free(c);
     }

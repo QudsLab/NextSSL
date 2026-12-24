@@ -38,13 +38,13 @@ fn base(cpp: bool) -> cc::Build {
         b.cpp(true);
     }
     for i in INCLUDES {
-        b.include(i);
+        b.include(up(i));
     }
     for (k, v) in DEFINES {
         b.define(k, if v.is_empty() { None } else { Some(*v) });
     }
     for s in if cpp { CPP_SOURCES } else { SOURCES } {
-        b.file(s);
+        b.file(up(s));
     }
     if std::env::var("NEXTSSL_C_SANITIZE").is_ok_and(|v| v == "1") {
         b.flag("-fsanitize=address,undefined")
@@ -227,16 +227,11 @@ fn main() {
 fn build_main() {
     let out = PathBuf::from(std::env::var("OUT_DIR").unwrap());
     let sets = [
-        (false, SOURCES.is_empty(), "probe", "nextssl_rainbow"),
-        (
-            true,
-            CPP_SOURCES.is_empty(),
-            "probe_cpp",
-            "nextssl_rainbow_cpp",
-        ),
+        (false, SOURCES.is_empty(), "probe"),
+        (true, CPP_SOURCES.is_empty(), "probe_cpp"),
     ];
     let mut objs = Vec::new();
-    for (cpp, empty, dir, _) in sets {
+    for (cpp, empty, dir) in sets {
         if empty {
             continue;
         }
@@ -257,17 +252,33 @@ fn build_main() {
         writeln!(f, "#define {s} {PREFIX}{s}").unwrap();
     }
     drop(f);
-    for (cpp, empty, _, lib) in sets {
-        if empty {
-            continue;
-        }
+    // The C shim calls the C++ code, which calls the C hash. A linker that reads libraries once, in order (GNU ld),
+    // cannot resolve that across two archives, so the C++ objects go into the C library.
+    let mut cpp_objs = Vec::new();
+    for cpp in [true, false] {
         let mut b = base(cpp);
         if b.get_compiler().is_like_msvc() {
             b.flag(format!("/FI{}", hdr.display()));
         } else {
             b.flag("-include").flag(hdr.to_str().unwrap());
         }
-        link_shared(&mut b, lib, cpp);
+        if cpp {
+            if !b.get_compiler().is_like_msvc() {
+                b.flag("-fwrapv");
+            } else if b.get_compiler().is_like_clang_cl() {
+                b.flag("/clang:-fwrapv");
+            }
+            // The wasi C++ runtime has no exception support; the code throws nothing itself.
+            if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
+                b.flag("-fno-exceptions");
+            }
+            cpp_objs = b.cargo_metadata(false).compile_intermediates();
+        } else {
+            for o in &cpp_objs {
+                b.object(o);
+            }
+            link_shared(&mut b, "nextssl_rainbow", true);
+        }
     }
     // The final objects must define no global the -O0 probe missed (see check_prefixed).
     check_prefixed(&out);
@@ -285,6 +296,7 @@ fn build_main() {
         nextssl_cbuild::directive!("cargo:rerun-if-changed=shim.cpp");
     }
     nextssl_cbuild::directive!("cargo:rerun-if-changed=build.rs");
+    nextssl_cbuild::directive!("cargo:rerun-if-changed=upstream.patches");
 }
 
 // BEGIN SHARED LINK (cargo xtask build-link)
@@ -460,4 +472,100 @@ fn clang_cl() -> PathBuf {
         "this algorithm's C upstream needs clang-cl on MSVC targets (it uses variable-length arrays or GNU C): \
          install LLVM or set NEXTSSL_CLANG_CL to clang-cl.exe"
     );
+}
+
+// BEGIN UPSTREAM PATCHES (upstream.patches, listed in docs/UPSTREAM_CHANGES.md)
+/// A path under `upstream/` mapped into the patched copy of the tree; other paths are unchanged.
+fn up(p: &str) -> PathBuf {
+    match p.strip_prefix("upstream") {
+        Some(rest) if rest.is_empty() || rest.starts_with('/') => {
+            patched_upstream().join(rest.trim_start_matches('/'))
+        }
+        _ => PathBuf::from(p),
+    }
+}
+
+/// Copy of upstream/ in OUT_DIR with the replacements of `upstream.patches` applied; the files on
+/// disk stay verbatim. Each patch names a file, the exact text to find, how many times it occurs
+/// and its replacement; any other count stops the build, so a changed upstream is never patched
+/// blindly. The reason for every patch is in upstream.patches and docs/UPSTREAM_CHANGES.md.
+fn patched_upstream() -> &'static std::path::Path {
+    static DIR: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DIR.get_or_init(|| {
+        let dst = PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("patched-upstream");
+        let _ = std::fs::remove_dir_all(&dst);
+        copy_tree(std::path::Path::new("upstream"), &dst);
+        let spec = std::fs::read_to_string("upstream.patches").expect("read upstream.patches");
+        for p in parse_patches(&spec) {
+            let rel = p
+                .file
+                .strip_prefix("upstream/")
+                .expect("patch file under upstream/");
+            let path = dst.join(rel);
+            let text = std::fs::read_to_string(&path).expect("read patched file");
+            let n = text.matches(p.find.as_str()).count();
+            assert_eq!(
+                n, p.count,
+                "{}: `{}` occurs {n} times, expected {}",
+                p.file, p.find, p.count
+            );
+            std::fs::write(&path, text.replace(p.find.as_str(), p.replace.as_str()))
+                .expect("write patched file");
+        }
+        dst
+    })
+}
+
+struct Patch {
+    file: String,
+    count: usize,
+    find: String,
+    replace: String,
+}
+
+/// `patch:` starts a record; `file:`, `count:`, `find:` and `replace:` follow (the value is the
+/// rest of the line after `key: `). `why:` lines and lines starting with `#` are documentation.
+fn parse_patches(spec: &str) -> Vec<Patch> {
+    let mut out: Vec<Patch> = Vec::new();
+    for line in spec.lines() {
+        let line = line.trim_end_matches('\r');
+        if line.starts_with("patch:") {
+            out.push(Patch {
+                file: String::new(),
+                count: 0,
+                find: String::new(),
+                replace: String::new(),
+            });
+        } else if let Some(p) = out.last_mut() {
+            if let Some(v) = line.strip_prefix("file: ") {
+                p.file = v.to_string();
+            } else if let Some(v) = line.strip_prefix("count: ") {
+                p.count = v.parse().expect("count is a number");
+            } else if let Some(v) = line.strip_prefix("find: ") {
+                p.find = v.to_string();
+            } else if let Some(v) = line.strip_prefix("replace: ") {
+                p.replace = v.to_string();
+            }
+        }
+    }
+    for p in &out {
+        assert!(
+            !p.file.is_empty() && p.count > 0 && !p.find.is_empty(),
+            "upstream.patches: incomplete record"
+        );
+    }
+    out
+}
+
+fn copy_tree(from: &std::path::Path, to: &std::path::Path) {
+    std::fs::create_dir_all(to).expect("create patched tree");
+    for e in std::fs::read_dir(from).expect("read upstream dir") {
+        let e = e.expect("dir entry");
+        let target = to.join(e.file_name());
+        if e.file_type().expect("file type").is_dir() {
+            copy_tree(&e.path(), &target);
+        } else {
+            std::fs::copy(e.path(), &target).expect("copy upstream file");
+        }
+    }
 }

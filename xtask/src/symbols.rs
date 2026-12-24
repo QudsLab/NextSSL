@@ -459,6 +459,12 @@ fn header_functions() -> Res<BTreeSet<String>> {
     Ok(set)
 }
 
+/// Whether the build script of the crate in `dir` compiles or links native code.
+fn builds_native_code(dir: &Path) -> bool {
+    std::fs::read_to_string(dir.join("build.rs"))
+        .is_ok_and(|s| s.contains("cc::Build") || s.contains("rustc-link-lib"))
+}
+
 pub fn run() -> Res<()> {
     let Some(tool) = find_nm() else {
         println!(
@@ -471,6 +477,8 @@ pub fn run() -> Res<()> {
     let c_ids: Vec<String> = algos
         .iter()
         .filter(|a| a.upstream.repo.is_some() || a.upstream.url.is_some())
+        // Rust ports and verbatim Rust upstreams keep the source files too, but compile no C.
+        .filter(|a| builds_native_code(&root().join("algos").join(&a.dir)))
         .map(|a| a.id.clone())
         .collect();
     let c_prefix = |id: &str| format!("nextssl__{}__", id.replace('-', "_"));

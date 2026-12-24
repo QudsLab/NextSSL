@@ -28,6 +28,10 @@ fn base(cpp: bool) -> cc::Build {
     b.warnings(false).opt_level(2);
     if cpp {
         b.cpp(true);
+        // The wasi C++ runtime has no exception support; the code throws nothing itself.
+        if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
+            b.flag("-fno-exceptions");
+        }
     }
     for i in INCLUDES {
         b.include(i);

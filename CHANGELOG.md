@@ -17,6 +17,8 @@ had a CVE or a published advisory for NextSSL when the release was made.
   105 ids and seven more families accepted shortened signatures that made the upstream read past its buffer; `rainbow5640`,
   `rainbow6440`, `3icp`, `tts6440` and `4hfe` wrote six bytes past an array. Details: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 - `frodo-ccs16` gave other keys on Windows than on Linux; both now follow the Linux result.
+- `base85`: invalid text whose group exceeds 32 bits is an error in every build. Before, a build with overflow checks
+  (debug) panicked; release builds already rejected it.
 - Security updates: `curve25519-dalek` 5.1.0 (RUSTSEC-2026-0620), `p521` 0.14.1 (RUSTSEC-2026-0662), `serde_json` 1.0.157
   (RUSTSEC-2026-0649, -0650, -0659). Some research and candidate ids still use affected versions: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 - `ecdh-secp192r1`, `ecdh-brainpoolp192r1`, `ecdh-brainpoolp192t1` and `trivium` are `legacy` now: below today's minimum

@@ -1,2 +1,2 @@
 #include "ns_std.h"
-#include "../upstream/GFpow.cpp"
+#include "GFpow.cpp"

@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: gauss-leak
+why: gauss() never frees its two index arrays (LeakSanitizer, CI run 51533721018)
+file: upstream/Gauss.cpp
+count: 1
+find: return ( i00 ) ;
+replace: delete [] ind ; delete [] ij ; return ( i00 ) ;

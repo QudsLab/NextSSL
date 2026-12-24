@@ -20,6 +20,11 @@ fn base(cpp: bool) -> cc::Build {
     if !b.get_compiler().is_like_msvc() {
         b.flag("-fsigned-char");
     }
+    // This copy of ecrypt-config.h takes every CPU it does not list (aarch64, wasm32) for big-endian. `__ultrix` is
+    // its first little-endian case and nothing else reads it, so it states the byte order cargo reports.
+    if std::env::var("CARGO_CFG_TARGET_ENDIAN").as_deref() == Ok("little") {
+        b.define("__ultrix", None);
+    }
     // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
     // K&R-era upstreams. gnu17 is the dialect these sources were written against.
     if !cpp && !b.get_compiler().is_like_msvc() {

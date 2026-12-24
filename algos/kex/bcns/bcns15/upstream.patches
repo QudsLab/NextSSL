@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: shift-32
+why: for j = 5 the shift count is 32, undefined for a 32-bit type; ssr is reverse(0) = 0 then, so the value stays 0
+why: (UBSan, CI run 51533721018)
+file: upstream/fft.c
+count: 2
+find: sr = (ssr >> (32 - 5 + j));
+replace: sr = j < 5 ? (ssr >> (32 - 5 + j)) : 0;

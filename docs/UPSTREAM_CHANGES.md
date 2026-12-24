@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (2025 distinct, in 1036 crates)
+## 1. Patches (2032 distinct, in 1040 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -12358,6 +12358,19 @@ part 2 of hk17-free-enc-dec-key, see above
 + 	octonion SK = calculateToken(rsk->OA, RA, bobKey); memset(bobKey, 0, sizeof *bobKey); free(bobKey);
 ```
 
+### unaligned-load
+
+Crates: dhkem-x25519-elligator-sha256
+
+File: `upstream/*/crypto_ecc_x25519.inc` (2 occurrence(s))
+
+the shared secret is a byte array without 8-byte alignment; the all-zero check reads it through memcpy (ASan/UBSan, local run of 2026-12-24)
+
+```diff
+- checkbyte |= ((uint64_t*) dh)[i];
++ { uint64_t w; memcpy (&w, (const unsigned char *) dh + 8 * i, 8); checkbyte |= w; }
+```
+
 ### nist-randombytes
 
 Crates: hqc-128-r3
@@ -15541,6 +15554,19 @@ keypair zero-pads each b_i row from D+K with K_pad-K+1 words, one word past the 
 ```diff
 - memset(b[i] + (D + K), 0, sizeof(uint32_t) * (K_pad - K + 1));
 + memset(b[i] + (D + K), 0, sizeof(uint32_t) * (K_pad - K));
+```
+
+### shift-32
+
+Crates: bcns15
+
+File: `upstream/fft.c` (2 occurrence(s))
+
+for j = 5 the shift count is 32, undefined for a 32-bit type; ssr is reverse(0) = 0 then, so the value stays 0 (UBSan, CI run 51533721018)
+
+```diff
+- sr = (ssr >> (32 - 5 + j));
++ sr = j < 5 ? (ssr >> (32 - 5 + j)) : 0;
 ```
 
 ### qbatch-vla
@@ -25020,6 +25046,19 @@ crypto_sign_open unpacks the challenge into one byte per bit (c and c2 are unsig
 + 	for( i=0 ; i<RACOSS_N ; i++ )
 ```
 
+### gauss-leak
+
+Crates: rainbow, rainbow181212
+
+File: `upstream/Gauss.cpp` (1 occurrence(s))
+
+gauss() never frees its two index arrays (LeakSanitizer, CI run 51533721018)
+
+```diff
+- return ( i00 ) ;
++ delete [] ind ; delete [] ij ; return ( i00 ) ;
+```
+
 ### array-params-signatureofshorthash
 
 Crates: rainbow5640, rainbow6440
@@ -25837,6 +25876,58 @@ mini-gmp has no mpz_jacobi; here the modulus is a prime, where the Jacobi symbol
 ```diff
 - if (mpz_jacobi(amod, *p) != 1)
 + if (mpz_legendre(amod, *p) != 1)
+```
+
+### debug-block-leak-1
+
+Crates: sqisign-lvl1-r1, sqisign-lvl3-r1, sqisign-lvl5-r1
+
+File: `upstream/*/src/protocols/ref/protocolsx/sign.c` (1 occurrence(s))
+
+the self-check blocks of the signer (built, as asserts stay on) never free their big integers (ASan/UBSan, local run of 2026-12-24)
+
+```diff
+- assert(0==ibz_cmp(&remainder,&ibz_const_zero));
++ assert(0==ibz_cmp(&remainder,&ibz_const_zero)); quat_alg_coord_finalize(&coeffs); ibz_finalize(&temp); ibz_finalize(&remainder);
+```
+
+### debug-block-leak-2
+
+Crates: sqisign-lvl1-r1, sqisign-lvl3-r1, sqisign-lvl5-r1
+
+File: `upstream/*/src/protocols/ref/protocolsx/sign.c` (1 occurrence(s))
+
+part 2 of debug-block-leak, see above
+
+```diff
+- assert(quat_lideal_equals(&ideal_signing_test,&ideal_eichler_rand,&QUATALG_PINFTY));
++ assert(quat_lideal_equals(&ideal_signing_test,&ideal_eichler_rand,&QUATALG_PINFTY)); quat_left_ideal_finalize(&ideal_signing_test);
+```
+
+### zero-length-array
+
+Crates: sqisign-lvl1-r1, sqisign-lvl3-r1, sqisign-lvl5-r1
+
+File: `upstream/*/src/ec/ref/ecx/poly-mul.c` (1 occurrence(s))
+
+for leng = 1 both arrays have zero elements, undefined in C; one spare element, never read (ASan/UBSan, local run of 2026-12-24)
+
+```diff
+- fp2_t fg_low[leng-1], fg_low_reverse[leng-1];
++ fp2_t fg_low[leng], fg_low_reverse[leng];
+```
+
+### zero-length-array-equal
+
+Crates: sqisign-lvl1-r1, sqisign-lvl3-r1, sqisign-lvl5-r1
+
+File: `upstream/*/src/ec/ref/ecx/poly-mul.c` (1 occurrence(s))
+
+for lenf = leng the array F0 has zero elements, undefined in C; one spare element, never read (UBSan, local run of 2026-12-24)
+
+```diff
+- fp2_t F0[lenF0], G[leng];
++ fp2_t F0[lenF0 + 1], G[leng];
 ```
 
 ### msvc-arm64-umul128

@@ -74,6 +74,11 @@ fn base() -> cc::Build {
             .flag("-fno-omit-frame-pointer")
             .flag("-g")
             .opt_level(1);
+        // strongSwan calls every method through its public interface type, by design (METHOD in utils.h); clang's
+        // function-type check reports each such call.
+        if b.get_compiler().is_like_clang() {
+            b.flag("-fno-sanitize=function");
+        }
     }
     b
 }

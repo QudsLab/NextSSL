@@ -4,3 +4,30 @@ file: upstream/Reference_Implementation/src/intbig/ref/generic/intbig.c
 count: 1
 find: if (mpz_jacobi(amod, *p) != 1)
 replace: if (mpz_legendre(amod, *p) != 1)
+patch: debug-block-leak-1
+why: the self-check blocks of the signer (built, as asserts stay on) never free their big integers
+why: (ASan/UBSan, local run of 2026-12-24)
+file: upstream/Reference_Implementation/src/protocols/ref/protocolsx/sign.c
+count: 1
+find: assert(0==ibz_cmp(&remainder,&ibz_const_zero));
+replace: assert(0==ibz_cmp(&remainder,&ibz_const_zero)); quat_alg_coord_finalize(&coeffs); ibz_finalize(&temp); ibz_finalize(&remainder);
+patch: debug-block-leak-2
+why: part 2 of debug-block-leak, see above
+file: upstream/Reference_Implementation/src/protocols/ref/protocolsx/sign.c
+count: 1
+find: assert(quat_lideal_equals(&ideal_signing_test,&ideal_eichler_rand,&QUATALG_PINFTY));
+replace: assert(quat_lideal_equals(&ideal_signing_test,&ideal_eichler_rand,&QUATALG_PINFTY)); quat_left_ideal_finalize(&ideal_signing_test);
+patch: zero-length-array
+why: for leng = 1 both arrays have zero elements, undefined in C; one spare element, never read
+why: (ASan/UBSan, local run of 2026-12-24)
+file: upstream/Reference_Implementation/src/ec/ref/ecx/poly-mul.c
+count: 1
+find: fp2_t fg_low[leng-1], fg_low_reverse[leng-1];
+replace: fp2_t fg_low[leng], fg_low_reverse[leng];
+patch: zero-length-array-equal
+why: for lenf = leng the array F0 has zero elements, undefined in C; one spare element, never read
+why: (UBSan, local run of 2026-12-24)
+file: upstream/Reference_Implementation/src/ec/ref/ecx/poly-mul.c
+count: 1
+find: fp2_t F0[lenF0], G[leng];
+replace: fp2_t F0[lenF0 + 1], G[leng];

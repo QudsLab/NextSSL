@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: unaligned-load
+why: the shared secret is a byte array without 8-byte alignment; the all-zero check reads it through memcpy
+why: (ASan/UBSan, local run of 2026-12-24)
+file: upstream/gnunet/crypto_ecc_x25519.inc
+count: 2
+find: checkbyte |= ((uint64_t*) dh)[i];
+replace: { uint64_t w; memcpy (&w, (const unsigned char *) dh + 8 * i, 8); checkbyte |= w; }

@@ -1,4 +1,4 @@
-//! Adapter: GNUnet's Elligator X25519 KEM (verbatim C, symbols renamed `nextssl__dhkem_x25519_elligator__*`) -> nextssl
+//! Adapter: GNUnet's Elligator X25519 KEM (verbatim C, symbols renamed `nextssl__dhkem_x25519_elligator_sha256__*`) -> nextssl
 //! `Kem`. Generated wiring, no crypto logic. The receiver key is an ordinary X25519 key pair; the encapsulation is the
 //! 32-byte Elligator 2 representative. Encapsulation draws a variable amount of randomness (the upstream retries until
 //! the ephemeral key has a representative), so there is no fixed-size `coins`.
@@ -17,21 +17,21 @@ mod ffi {
     pub type FillFn = unsafe extern "C" fn(*mut c_void, *mut u8, usize) -> c_int;
 
     extern "C" {
-        #[link_name = "nextssl__dhkem_x25519_elligator__ns_public_key"]
+        #[link_name = "nextssl__dhkem_x25519_elligator_sha256__ns_public_key"]
         pub fn public_key(pk: *mut u8, sk: *const u8) -> c_int;
-        #[link_name = "nextssl__dhkem_x25519_elligator__ns_encaps"]
+        #[link_name = "nextssl__dhkem_x25519_elligator_sha256__ns_encaps"]
         pub fn encaps(pk: *const u8, ct: *mut u8, ss: *mut u8) -> c_int;
-        #[link_name = "nextssl__dhkem_x25519_elligator__ns_decaps"]
+        #[link_name = "nextssl__dhkem_x25519_elligator_sha256__ns_decaps"]
         pub fn decaps(sk: *const u8, ct: *const u8, ss: *mut u8) -> c_int;
         #[cfg(test)]
-        #[link_name = "nextssl__dhkem_x25519_elligator__ns_direct_map"]
+        #[link_name = "nextssl__dhkem_x25519_elligator_sha256__ns_direct_map"]
         pub fn direct_map(point: *mut u8, repr: *const u8);
         #[cfg(test)]
-        #[link_name = "nextssl__dhkem_x25519_elligator__ns_inverse_map"]
+        #[link_name = "nextssl__dhkem_x25519_elligator_sha256__ns_inverse_map"]
         pub fn inverse_map(repr: *mut u8, point: *const u8) -> c_int;
-        #[link_name = "nextssl__dhkem_x25519_elligator__ns_rng_set"]
+        #[link_name = "nextssl__dhkem_x25519_elligator_sha256__ns_rng_set"]
         pub fn rng_set(f: Option<FillFn>, ctx: *mut c_void);
-        #[link_name = "nextssl__dhkem_x25519_elligator__ns_rng_failed"]
+        #[link_name = "nextssl__dhkem_x25519_elligator_sha256__ns_rng_failed"]
         pub fn rng_failed() -> c_int;
     }
 

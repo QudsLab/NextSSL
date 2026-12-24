@@ -644,6 +644,26 @@ fn validate_param(name: &str, p: &Param) -> Res<()> {
     Ok(())
 }
 
+/// Whether calls of `a` can reach C/C++ code: its upstream is a git repo or a pinned url (a `crate` is pure Rust), or
+/// it is composed of another algorithm crate for which that holds.
+fn c_backed(a: &Algo, algos: &[Algo]) -> bool {
+    if a.upstream.repo.is_some() || a.upstream.url.is_some() {
+        return true;
+    }
+    let manifest = root().join("algos").join(&a.dir).join("Cargo.toml");
+    let text = std::fs::read_to_string(manifest).unwrap_or_default();
+    let deps = text.split("[dependencies]").nth(1).unwrap_or_default();
+    deps.lines()
+        .take_while(|l| !l.starts_with('['))
+        .filter_map(|l| {
+            l.strip_prefix("nextssl-algo-")?
+                .split([' ', '.', '='])
+                .next()
+        })
+        .filter_map(|id| algos.iter().find(|x| x.id == id))
+        .any(|x| c_backed(x, algos))
+}
+
 fn load() -> Res<Vec<Algo>> {
     let algos_dir = root().join("algos");
     let mut files = Vec::new();
@@ -828,12 +848,7 @@ fn gen_registry(algos: &[Algo]) -> Res<String> {
         let _ = writeln!(s, "        standards: {},", rust_str_list(&a.standards));
         let _ = writeln!(s, "        license: {:?},", a.upstream.license);
         let _ = writeln!(s, "        copyleft: {},", a.copyleft);
-        // C/C++ upstream (git repo or pinned url) is linked through FFI; a crate is pure Rust.
-        let _ = writeln!(
-            s,
-            "        c_backed: {},",
-            a.upstream.repo.is_some() || a.upstream.url.is_some()
-        );
+        let _ = writeln!(s, "        c_backed: {},", c_backed(a, algos));
         let _ = writeln!(s, "        fips: {},", a.fips);
         let _ = match a.cose_alg {
             Some(n) => writeln!(s, "        cose_alg: Some({n}),"),
