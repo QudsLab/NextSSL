@@ -5,6 +5,6 @@
 use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|data: &[u8]| {
-    let _ = nextssl::import_public(data);
-    let _ = nextssl::import_private(data);
+    let _ = nextssl::keyfmt::import_public(data);
+    let _ = nextssl::keyfmt::import_private(data);
 });
