@@ -29,6 +29,11 @@ fn base(cpp: bool) -> cc::Build {
     if !cpp && !b.get_compiler().is_like_msvc() {
         b.flag("-std=gnu17");
     }
+    // Type-punned buffer accesses: GCC -O2 strict aliasing reorders them and changes the output (published vectors, CI run
+    // 51514853409). MSVC does no type-based aliasing.
+    if !b.get_compiler().is_like_msvc() {
+        b.flag("-fno-strict-aliasing");
+    }
     b.warnings(false).opt_level(2);
     if cpp {
         b.cpp(true);

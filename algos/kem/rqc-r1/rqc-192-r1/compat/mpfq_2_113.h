@@ -7,6 +7,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+/* The Windows C runtime defines min in stdlib.h; the upstream uses it without a definition of its own. */
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
 #ifndef GMP_LIMB_BITS
 #define GMP_LIMB_BITS 64
 typedef uint64_t mp_limb_t;

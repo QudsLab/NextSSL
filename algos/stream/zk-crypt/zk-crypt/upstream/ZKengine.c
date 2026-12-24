@@ -866,9 +866,9 @@ DWORD feedbackStorage(ECRYPT_ctx* ctx, DWORD in)
 void cycleClock(ECRYPT_ctx* ctx)
 /*	10P	&	10S1	&	10S3	&	*/
 {
-	BYTE topClockRes;
-	BYTE midClockRes;
-	BYTE botClockRes;
+	BYTE topClockRes = 0;
+	BYTE midClockRes = 0;
+	BYTE botClockRes = 0;
 	/* loads are reveresed LSB is loaded into MSB	*/
 	DWORD tmpCipher = revereseBits(ctx->upCphWrd_1, 32);
 

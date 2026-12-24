@@ -198,11 +198,8 @@ const uint16_t CDF_D4[7] = {9651, 24351, 30841, 32500, 32745, 32766, 32767}; // 
 #endif
 
 typedef struct {
-	uint16_t rnd1 : 11;
-	uint8_t sign1 : 1;
-	uint16_t rnd2 : 11;
-	uint8_t sign2 : 1;
-} __attribute__((__packed__)) three_bytes_packed;
+	uint8_t b[3];  // rnd1: 11 bits, sign1: 1, rnd2: 11, sign2: 1, from the lowest bit up
+} three_bytes_packed;
 
 void lwe_sample_n_inverse_12(uint16_t *s, size_t n) {
 	/* Fills vector s with n samples from the noise distribution which requires
@@ -233,8 +230,8 @@ void lwe_sample_n_inverse_12(uint16_t *s, size_t n) {
 	for (i = 0; i < n; i += 2) {  // two output elements at a time
 		three_bytes_packed *ptr_packed = (three_bytes_packed *)(rnd + 3 * i / 2);
 
-		uint16_t rnd1 = ptr_packed->rnd1;
-		uint16_t rnd2 = ptr_packed->rnd2;
+		uint16_t rnd1 = (uint16_t)((ptr_packed->b[0] | (ptr_packed->b[1] << 8)) & 0x7FF);
+		uint16_t rnd2 = (uint16_t)(((ptr_packed->b[1] >> 4) | (ptr_packed->b[2] << 4)) & 0x7FF);
 
 		uint8_t sample1 = 0;
 		uint8_t sample2 = 0;
@@ -248,8 +245,8 @@ void lwe_sample_n_inverse_12(uint16_t *s, size_t n) {
 			sample2 += (uint16_t)(LWE_CDF_TABLE[j] - rnd2) >> 15;
 		}
 
-		uint8_t sign1 = ptr_packed->sign1;
-		uint8_t sign2 = ptr_packed->sign2;
+		uint8_t sign1 = (ptr_packed->b[1] >> 3) & 1;
+		uint8_t sign2 = ptr_packed->b[2] >> 7;
 
 		// Assuming that sign1 is either 0 or 1, flips sample1 iff sign1 = 1
 		s[i] = ((-sign1) ^ sample1) + sign1;

@@ -12,7 +12,7 @@ const SOURCES: &[&str] = &[
     "upstream/fp.c",
     "upstream/mont.c",
     "upstream/uint.c",
-    "upstream/params/constants.c",
+    "compat/constants.c",
     "shim.c",
 ];
 const CPP_SOURCES: &[&str] = &[];

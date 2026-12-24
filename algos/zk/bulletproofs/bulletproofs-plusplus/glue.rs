@@ -19,10 +19,11 @@ mod circuit;
 
 #[allow(clippy::all, dead_code, non_snake_case, unused_imports)]
 #[rustfmt::skip]
+#[path = "upstream/src/range_proof"]
 mod range_proof {
-    #[path = "../upstream/src/range_proof/reciprocal.rs"]
+    #[path = "reciprocal.rs"]
     pub mod reciprocal;
-    #[path = "../upstream/src/range_proof/u64_proof.rs"]
+    #[path = "u64_proof.rs"]
     pub mod u64_proof;
 }
 
