@@ -1,0 +1,22 @@
+id        = "zk-circle-stark"
+kind      = "zk"
+category  = "zk"
+family    = "stark"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "p3-circle", version = "=0.8.0", license = "MIT OR Apache-2.0" }
+# Circle STARK (eprint 2024/278). The registry row names starkware-libs/stwo; the code here is NOT stwo but Plonky3's
+# p3-circle PCS with p3-uni-stark (crates.io 0.8.0): stwo 2.3.0 pulls crypto-bigint 0.5.5 (RUSTSEC-2026-0387).
+# Mersenne31, challenges in its degree-3 extension, Poseidon2 hashes with the crate's constants. One statement family:
+# "I know x with s^n(x) = result", s(x) = x^3 + 42, n = 2^k - 1. Parameters: one byte k in 3..=16, or nothing for
+# k = 10. Statement: result, 4 bytes little endian, canonical. Witness: x, the same. The proof is NOT zero-knowledge.
+# Proof bytes: postcard of the crate's proof.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

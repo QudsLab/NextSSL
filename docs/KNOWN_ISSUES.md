@@ -38,8 +38,16 @@ Open:
   `frost-ristretto255-sha512`, `spake2-ed25519`, `vrf-schnorrkel-sr25519`, `oprf-*` (4), `opaque-*` (4).
 - **RUSTSEC-2026-0387** (`crypto-bigint` before 0.7.6, secret-dependent timing): 0.5.5 comes in through `elliptic-curve` 0.13.
   Affected: `oprf-*` (4), `opaque-*` (4), `frost-p256-sha256`, `frost-secp256k1-sha256`, `frost-secp256k1-tr`,
-  `bulletproofs-plusplus`.
+  `bulletproofs-plusplus`, `thr-cggmp21`.
   None of these ids is in the safe API, CommonSSL or TinySSL.
+- **GCKSign in 0.0.3 and earlier** (`gcksign-ii`, `gcksign-iii`, `gcksign-v`, research, root API only): any key accepts a
+  crafted signature of the *empty* message, because the upstream reports success when it rejects. Fixed for 0.0.4.
+- **Short signatures in 0.0.3 and earlier** (research and broken signature ids and one candidate, whose upstream does not check the
+  length, for example `gemss*`, `sqisign-lvl*`, `mirith-*`, `wave*`): a shortened signature makes `verify` read past its
+  buffer. No forgery was found this way. Fixed for 0.0.4: each id demands the length its format needs.
+- **mirith-\*:** the upstream rejects every signature of the empty message, also a valid one.
+- **wasm32 has no unwinding:** `zk-winterfell`, `fhe-bfv`, `fhe-bgv` and `fhe-ckks` stop the module on some corrupt inputs there;
+  other targets return an error.
 - **enchilada256v1:** SUPERCOP's checksum comes from the reference code as it is, which reads past its AES context (two
   NextSSL patches in `upstream.patches` fix that). So the published checksum cannot be reproduced by a memory-safe build.
 - **md6d512:** SUPERCOP's only implementation does not reproduce SUPERCOP's own published checksum either.

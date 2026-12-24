@@ -107,7 +107,8 @@ def source_tag(up, algo_dir):
         key = "url:" + host(u)
     if os.path.isdir(os.path.join(algo_dir, "upstream", "port")):
         flags.append("port")
-    r = SOURCE_RULES.get(key, {"tag": "untagged", "label": "no rule in tools/source_tags.tsv for " + key})
+    one = key + "/" + up["repo"].rstrip("/").split("/")[-1] if key.startswith("repo:") else key
+    r = SOURCE_RULES.get(one) or SOURCE_RULES.get(key, {"tag": "untagged", "label": "no rule in tools/source_tags.tsv for " + key})
     return {"tag": r["tag"], "label": r["label"], "flags": flags}
 
 

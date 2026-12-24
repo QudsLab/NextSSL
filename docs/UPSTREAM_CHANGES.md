@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (2013 distinct, in 1026 crates)
+## 1. Patches (2025 distinct, in 1036 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -16104,7 +16104,7 @@ there is no G file to close.
 
 ### cast
 
-Crates: 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
+Crates: 3hfe, 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
 
 File: `upstream/*/bqas.h` (1 occurrence(s))
 
@@ -16117,7 +16117,7 @@ clang rejects the array-pointer declaration inside this template; the same point
 
 ### cast
 
-Crates: 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
+Crates: 3hfe, 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
 
 File: `upstream/*/bqas.h` (1 occurrence(s))
 
@@ -16130,7 +16130,7 @@ clang rejects the array-pointer declaration inside this template; the same point
 
 ### cast
 
-Crates: 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
+Crates: 3hfe, 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
 
 File: `upstream/*/bqas.h` (1 occurrence(s))
 
@@ -16143,7 +16143,7 @@ clang rejects the array-pointer declaration inside this template; the same point
 
 ### div31
 
-Crates: 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
+Crates: 3hfe, 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
 
 File: `upstream/*/conversion.h` (1 occurrence(s))
 
@@ -16156,7 +16156,7 @@ x86-64 inline assembly (division by 31) replaced by the C division of compat/nex
 
 ### mangle
 
-Crates: 4hfe
+Crates: 3hfe, 4hfe
 
 File: `upstream/*/useshort.cpp` (1 occurrence(s))
 
@@ -16169,7 +16169,7 @@ HFE-test.cpp defines shortplaintext/shortciphertext with array parameters, which
 
 ### mangle
 
-Crates: 4hfe
+Crates: 3hfe, 4hfe
 
 File: `upstream/*/useshort.cpp` (1 occurrence(s))
 
@@ -16182,7 +16182,7 @@ File: `upstream/*/useshort.cpp` (1 occurrence(s))
 
 ### mangle
 
-Crates: 4hfe
+Crates: 3hfe, 4hfe
 
 File: `upstream/*/useshort.cpp` (2 occurrence(s))
 
@@ -16195,7 +16195,7 @@ File: `upstream/*/useshort.cpp` (2 occurrence(s))
 
 ### 3icp-srli2-constant-alignr
 
-Crates: 3icp, 4hfe
+Crates: 3hfe, 3icp, 4hfe
 
 File: `upstream/*/tower.h` (1 occurrence(s))
 
@@ -16204,6 +16204,19 @@ srli2() passes its run-time argument i*2 to _mm_alignr_epi8, whose shift must be
 ```diff
 - return _mm_alignr_epi8(a1, a0, i*2);
 + switch (i) { case 0: return _mm_alignr_epi8(a1, a0, 0); case 1: return _mm_alignr_epi8(a1, a0, 2); case 2: return _mm_alignr_epi8(a1, a0, 4); case 3: return _mm_alignr_epi8(a1, a0, 6); case 4: return _mm_alignr_epi8(a1, a0, 8); case 5: return _mm_alignr_epi8(a1, a0, 10); case 6: return _mm_alignr_epi8(a1, a0, 12); case 7: return _mm_alignr_epi8(a1, a0, 14); default: return _mm_alignr_epi8(a1, a0, 16); }
+```
+
+### wij-size
+
+Crates: 3hfe, 3icp, 4hfe, rainbow5640, rainbow6440, tts6440
+
+File: `upstream/*/bqas.h` (2 occurrence(s))
+
+eval() stores eight 16-bit products at a time and for n = 27 the last store ends 6 bytes behind wij[N]. Clang puts other variables there, so every result was wrong; GCC happened to survive (AddressSanitizer, 2026-12-24). One spare element; no value changes.
+
+```diff
+- __m128i wij[N];
++ __m128i wij[N+1];
 ```
 
 ### kindi-decrypt-marker-bound
@@ -18856,6 +18869,136 @@ Same as hawk-no-unaligned-access for the NTRUGEN_UNALIGNED switch in ng_inner.h 
 ```diff
 - #define NTRUGEN_UNALIGNED   1
 + #define NTRUGEN_UNALIGNED   0
+```
+
+### shl55
+
+Crates: hector
+
+File: `upstream/*/x86_64/curve.c` (1 occurrence(s))
+
+x86-64 inline assembly doing a plain left shift; the same shift in C, so the code builds on every target
+
+```diff
+- asm("shlq $55, %0" : "=g" (dummy[0]) : "0" (dummy[0]));
++ dummy[0] <<= 55;
+```
+
+### shl53
+
+Crates: hector
+
+File: `upstream/*/x86_64/curve.c` (1 occurrence(s))
+
+x86-64 inline assembly doing a plain left shift; the same shift in C, so the code builds on every target
+
+```diff
+- asm("shlq $53, %0" : "=g" (dummy[0]) : "0" (dummy[0]));
++ dummy[0] <<= 53;
+```
+
+### shl-x86_32
+
+Crates: hector
+
+File: `upstream/*/x86_32/mpfq_2_113.h` (1 occurrence(s))
+
+GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+
+```diff
+- #define SHL(x,r) (v2di)__builtin_ia32_psllqi128   ((gcc43bugfix) (x),(r))
++ #define SHL(x,r) (v2di)_mm_slli_epi64((__m128i)(x), (r))
+```
+
+### shr-x86_32
+
+Crates: hector
+
+File: `upstream/*/x86_32/mpfq_2_113.h` (1 occurrence(s))
+
+GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+
+```diff
+- #define SHR(x,r) (v2di)__builtin_ia32_psrlqi128   ((gcc43bugfix) (x),(r))
++ #define SHR(x,r) (v2di)_mm_srli_epi64((__m128i)(x), (r))
+```
+
+### shld-x86_32
+
+Crates: hector
+
+File: `upstream/*/x86_32/mpfq_2_113.h` (1 occurrence(s))
+
+GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+
+```diff
+- #define SHLD(x,r) (v2di)__builtin_ia32_pslldqi128 ((gcc43bugfix) (x),(r))
++ #define SHLD(x,r) (v2di)_mm_slli_si128((__m128i)(x), (r)/8)
+```
+
+### shrd-x86_32
+
+Crates: hector
+
+File: `upstream/*/x86_32/mpfq_2_113.h` (1 occurrence(s))
+
+GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+
+```diff
+- #define SHRD(x,r) (v2di)__builtin_ia32_psrldqi128 ((gcc43bugfix) (x),(r))
++ #define SHRD(x,r) (v2di)_mm_srli_si128((__m128i)(x), (r)/8)
+```
+
+### shl-x86_64
+
+Crates: hector
+
+File: `upstream/*/x86_64/mpfq_2_113.h` (1 occurrence(s))
+
+GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+
+```diff
+- #define SHL(x,r) (v2di)__builtin_ia32_psllqi128   ((gcc43bugfix) (x),(r))
++ #define SHL(x,r) (v2di)_mm_slli_epi64((__m128i)(x), (r))
+```
+
+### shr-x86_64
+
+Crates: hector
+
+File: `upstream/*/x86_64/mpfq_2_113.h` (1 occurrence(s))
+
+GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+
+```diff
+- #define SHR(x,r) (v2di)__builtin_ia32_psrlqi128   ((gcc43bugfix) (x),(r))
++ #define SHR(x,r) (v2di)_mm_srli_epi64((__m128i)(x), (r))
+```
+
+### shld-x86_64
+
+Crates: hector
+
+File: `upstream/*/x86_64/mpfq_2_113.h` (1 occurrence(s))
+
+GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+
+```diff
+- #define SHLD(x,r) (v2di)__builtin_ia32_pslldqi128 ((gcc43bugfix) (x),(r))
++ #define SHLD(x,r) (v2di)_mm_slli_si128((__m128i)(x), (r)/8)
+```
+
+### shrd-x86_64
+
+Crates: hector
+
+File: `upstream/*/x86_64/mpfq_2_113.h` (1 occurrence(s))
+
+GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+
+```diff
+- #define SHRD(x,r) (v2di)__builtin_ia32_psrldqi128 ((gcc43bugfix) (x),(r))
++ #define SHRD(x,r) (v2di)_mm_srli_si128((__m128i)(x), (r)/8)
 ```
 
 ### himq-sign-layer12-temp-ans-size
@@ -25683,6 +25826,19 @@ thash() lets haraka256() write its 32-byte output into bitmask[inblocks * SPX_N]
 +         haraka256(outbuf, buf_tmp); memcpy(bitmask, outbuf, inblocks * SPX_N);
 ```
 
+### jacobi-prime
+
+Crates: sqisign-lvl1-r1, sqisign-lvl3-r1, sqisign-lvl5-r1
+
+File: `upstream/*/src/intbig/ref/generic/intbig.c` (1 occurrence(s))
+
+mini-gmp has no mpz_jacobi; here the modulus is a prime, where the Jacobi symbol is the Legendre symbol
+
+```diff
+- if (mpz_jacobi(amod, *p) != 1)
++ if (mpz_legendre(amod, *p) != 1)
+```
+
 ### msvc-arm64-umul128
 
 Crates: sqisign-lvl1, sqisign-lvl3, sqisign-lvl5
@@ -26274,7 +26430,7 @@ Crates: xmss-sha2-10-192, xmss-sha2-10-256, xmss-sha2-10-512, xmss-sha2-16-192, 
 
 Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c reads the signing index with `idx = (unsigned long)bytes_to_ull(...)` into an `unsigned long long`. With a 32-bit `long` the cast drops the high bits, so an index >= 2^32 (total height 40/60) would sign with a reused one-time key, and an exhausted key (index set to all ones) would sign again. The compiled copy (OUT_DIR) casts to `unsigned long long`, the value the code means on LP64; LP64 targets compile the verbatim file.
 
-## 3. Compatibility files (649 distinct files, 317 names)
+## 3. Compatibility files (672 distinct files, 336 names)
 
 | file | variants | crates | purpose (first comment) |
 |---|---|---|---|
@@ -26305,10 +26461,15 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `apu_config.h` | 1 | 1 | NextSSL compat (not upstream code): no configuration values are needed. |
 | `arch.h` | 1 | 4 | NextSSL compat (not upstream, not crypto): the few John the Ripper arch.h names the format plugins use. Scalar (non-SIMD) |
 | `arpa/inet.h` | 1 | 1 | NextSSL compat (not upstream code): htonl for the 32-bit block code (little-endian targets). |
+| `asn1/asn1.h` | 1 | 4 | * Copyright (C) 2011-2017 Tobias Brunner |
+| `asn1/asn1_parser.h` | 1 | 4 | * Copyright (C) 2006 Martin Will |
+| `asn1/oid.h` | 1 | 4 | the OIDs BLISS names; values are only compared with each other |
 | `avr/pgmspace.h` | 1 | 1 | NextSSL compat for avr-libc <avr/pgmspace.h>: flash reads are plain memory reads. |
 | `bc-crypto-base.h` | 1 | 1 |  |
 | `bc-crypto-base/bc-crypto-base.h` | 1 | 1 | NextSSL compat (not upstream, not crypto): the two bc-crypto-base functions bc-shamir uses. |
 | `bc_crypto_cb.c` | 1 | 1 | NextSSL compat (not upstream, not crypto): bc-crypto-base's hmac_sha256() as a call into RustCrypto hmac + sha2 |
+| `bench.h` | 1 | 3 | NextSSL compat (not upstream code): stands in for the upstream's benchmark header. id2iso.c includes it for a timer |
+| `benchmark.h` | 1 | 1 | NextSSL compat: nothing from GNUnet's benchmark.h is used. |
 | `bn_rand_stub.c` | 1 | 3 | NextSSL compat (not upstream code): bn_gf2m.c refers to BN_rand from its quadratic solver, which BIKE never calls: it fails. |
 | `brg_endian.h` | 1 | 2 | --------------------------------------------------------------------------- |
 | `cipherutils.h` | 1 | 1 | NextSSL compat: only what the unused bit stream functions of cipher.c need. |
@@ -26319,6 +26480,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `compat.c` | 1 | 4 | NextSSL portability code for umac.c (not UMAC logic). |
 | `conf.h` | 1 | 1 | ours, NOT upstream: replaces upstream conf/conf.h (the upstream asks every user to configure that file). |
 | `config.h` | 9 | 33 | NextSSL compat (not upstream code): XKCP's generated configuration for this crate. Serial reference |
+| `constants.c` | 1 | 1 | NextSSL wrapper (not upstream code): constants.h declares `primes` extern, but the upstream file defines it `static`, which |
 | `core/crypto_core.h` | 1 | 5 |  |
 | `crc32.h` | 1 | 1 | NextSSL compat header: intentionally empty |
 | `crypt-port.h` | 1 | 1 | NextSSL compat header (not upstream code): the small part of libxcrypt's lib/crypt-port.h that crypt-sunmd5.c and alg-md5.c use. |
@@ -26326,7 +26488,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `crypto_aead.h` | 3 | 454 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
 | `crypto_aead_aes256gcmv1.h` | 1 | 3 | NextSSL compat header (not upstream code): SUPERCOP aes256gcmv1 constants. |
 | `crypto_auth.h` | 1 | 2 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
-| `crypto_core.h` | 4 | 20 | NextSSL compat header (not upstream code): stand-in for the header SUPERCOP's build generates. |
+| `crypto_core.h` | 4 | 21 | NextSSL compat header (not upstream code): stand-in for the header SUPERCOP's build generates. |
 | `crypto_core_aes128decrypt.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_core_aes128decrypt built from core_aes128decrypt/api.h (implementation ref). |
 | `crypto_core_aes128encrypt.h` | 2 | 7 | NextSSL compat header (not upstream code): stand-in for the header SUPERCOP's build generates. |
 | `crypto_core_aes256encrypt.h` | 1 | 1 | NextSSL compat header (not upstream code): stand-in for the header SUPERCOP's build generates. |
@@ -26334,15 +26496,15 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `crypto_core_rainbowcalsecret363232.h` | 3 | 3 | NextSSL compat header (not upstream code). SUPERCOP's crypto_sign/rainbow1aclassic363232 calls the crypto_core |
 | `crypto_core_rainbowcalsecret683248.h` | 3 | 3 | NextSSL compat header (not upstream code). SUPERCOP's crypto_sign/rainbow3cclassic683248 calls the crypto_core |
 | `crypto_core_rainbowcalsecret963664.h` | 3 | 3 | NextSSL compat header (not upstream code). SUPERCOP's crypto_sign/rainbow5cclassic963664 calls the crypto_core |
-| `crypto_core_salsa20.h` | 3 | 17 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_core_salsa20 built from core_salsa20/api.h (implementation ref). |
+| `crypto_core_salsa20.h` | 3 | 18 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_core_salsa20 built from core_salsa20/api.h (implementation ref). |
 | `crypto_declassify.h` | 1 | 157 | NextSSL compat header (not upstream code): valgrind-style declassify marker, a no-op. |
 | `crypto_dh.h` | 3 | 31 | NextSSL compat (not upstream code): SUPERCOP prototypes. |
-| `crypto_encrypt.h` | 4 | 35 | NextSSL compat (not upstream code): SUPERCOP prototypes with C linkage. |
+| `crypto_encrypt.h` | 4 | 36 | NextSSL compat (not upstream code): SUPERCOP prototypes with C linkage. |
 | `crypto_hash.h` | 5 | 185 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
 | `crypto_hash_blake256.h` | 1 | 2 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
 | `crypto_hash_blake512.h` | 1 | 2 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
 | `crypto_hash_sha1.h` | 2 | 2 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
-| `crypto_hash_sha256.h` | 8 | 50 | NextSSL compat header (not upstream code): SUPERCOP crypto_hash_sha256 as a call of the verbatim OpenSSL SHA256 (nextssl-ossl-min). |
+| `crypto_hash_sha256.h` | 8 | 52 | NextSSL compat header (not upstream code): SUPERCOP crypto_hash_sha256 as a call of the verbatim OpenSSL SHA256 (nextssl-ossl-min). |
 | `crypto_hash_sha3512.h` | 2 | 9 | NextSSL compat (not upstream code): SUPERCOP prototype of the sibling hash. |
 | `crypto_hash_sha384.h` | 2 | 13 | NextSSL compat header (not upstream code): SUPERCOP crypto_hash_sha384 as a call of the verbatim OpenSSL SHA384 (nextssl-ossl-min). |
 | `crypto_hash_sha512.h` | 6 | 62 | NextSSL compat (not upstream code): SUPERCOP prototype of the sibling hash. |
@@ -26358,15 +26520,15 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `crypto_onetimeauth.h` | 1 | 1 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_onetimeauth onto that SUPERCOP lib. |
 | `crypto_onetimeauth_poly1305.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_onetimeauth_poly1305 built from onetimeauth_poly1305/api.h (implementation ref). |
 | `crypto_secretbox.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
-| `crypto_sign.h` | 10 | 265 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
+| `crypto_sign.h` | 10 | 266 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
 | `crypto_sort.h` | 2 | 26 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_sort onto that SUPERCOP lib. |
 | `crypto_sort_int32.h` | 2 | 15 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_sort_int32 built from sort_int32/api.h (implementation portable3). |
 | `crypto_sort_int64.h` | 1 | 10 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_sort_int64 built from sort_int64/api.h (implementation portable4). |
 | `crypto_sort_uint32.h` | 1 | 11 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_sort_uint32 built from sort_uint32/api.h (implementation compact). |
-| `crypto_stream.h` | 5 | 18 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_stream onto that SUPERCOP lib. |
+| `crypto_stream.h` | 5 | 19 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_stream onto that SUPERCOP lib. |
 | `crypto_stream_aes256ctr.h` | 3 | 9 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
 | `crypto_stream_chacha12.h` | 1 | 2 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
-| `crypto_stream_salsa20.h` | 4 | 17 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_stream_salsa20 built from stream_salsa20/api.h (implementation ref). |
+| `crypto_stream_salsa20.h` | 4 | 18 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_stream_salsa20 built from stream_salsa20/api.h (implementation ref). |
 | `crypto_stream_xsalsa20.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_stream_xsalsa20 built from stream_xsalsa20/api.h (implementation ref). |
 | `crypto_uint16.h` | 1 | 70 | NextSSL compat header (not upstream code). |
 | `crypto_uint32.h` | 1 | 104 | NextSSL compat header (not upstream code). |
@@ -26392,10 +26554,14 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `estream-functions.h` | 1 | 3 | Key size in bits. |
 | `forced_memzero.c` | 1 | 12 | NextSSL compat: forced_memzero() as defined in hostap src/utils/common.c (BSD-3-Clause, commit 0c4d1511cd249a69b014b09d231fd88449dd6a27), |
 | `getopt.h` | 1 | 1 | not used by the functions this crate calls |
-| `gmp.h` | 1 | 21 | NextSSL compat (not upstream code): ffi includes <gmp.h> and uses nothing of it. |
+| `gmp.h` | 4 | 26 | NextSSL compat (not upstream code): the GMP mpn_sec_* functions crypto_elligator.c calls, which GNU mini-gmp |
+| `gmp_sec.c` | 1 | 1 | NextSSL compat (not upstream code): see gmp.h. Thin wrappers over GNU mini-gmp; variable time. |
+| `gmp_stubs.c` | 1 | 3 | NextSSL compat (not upstream code): mini-gmp has no Kronecker/Jacobi symbol. The upstream wrappers ibz_kronecker and |
+| `gnunet_common.h` | 1 | 1 | NextSSL compat: see platform.h. |
+| `gnunet_util_lib.h` | 1 | 1 | NextSSL compat: see platform.h. |
 | `hash.h` | 1 | 6 | NextSSL compat (not upstream): replaces lib/hash/hash.h of the HQC package, an OpenSSL SHA-512 wrapper. |
 | `hash/crypto_hash.h` | 1 | 7 |  |
-| `hash_sha256.c` | 1 | 7 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha256, computed by SHA256() of nextssl-ossl-min. |
+| `hash_sha256.c` | 1 | 9 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha256, computed by SHA256() of nextssl-ossl-min. |
 | `hash_sha3512.c` | 1 | 6 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha3512, computed by EVP_sha3_512 of nextssl-ossl-min. |
 | `hash_sha512.c` | 1 | 9 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha512, computed by EVP_sha512 of nextssl-ossl-min. |
 | `human.h` | 1 | 2 | NextSSL compat (not upstream): only the never called print functions of src/sum.c use these. |
@@ -26419,6 +26585,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `libkeccak.a.headers/SimpleFIPS202.h` | 3 | 177 | NextSSL compat header (not upstream code): XKCP's SimpleFIPS202 one-shot API mapped onto liboqs' plain C SHA-3/SHAKE |
 | `libkeccak.a.headers/align.h` | 1 | 103 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
 | `libkeccak.a.headers/brg_endian.h` | 2 | 115 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
+| `library.h` | 1 | 4 | NextSSL stand-in for strongSwan's library.h: only what the BLISS plugin and its hashers use. No crypto logic. |
 | `linux/byteorder/little_endian.h` | 1 | 1 | NextSSL compat (not upstream code): every target of the library is little-endian. |
 | `log.h` | 1 | 1 | NextSSL compat (ours): cipher-chachapoly.c includes log.h but logs nothing. |
 | `m_string.h` | 1 | 2 | NextSSL compat (not upstream, not crypto): stands in for a MariaDB header password.c includes. |
@@ -26446,14 +26613,14 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `mysql.h` | 1 | 2 | NextSSL compat (not upstream, not crypto): stands in for a MariaDB header password.c includes. |
 | `newdes2p.h` | 1 | 1 | ours: NEWDES2.C includes "newdes2p.h" (lower case); the file in the archive is NEWDES2P.H |
 | `nextssl_ketje_tag.h` | 1 | 3 | NextSSL compat (not upstream): force-included in this crate's C++ build; see upstream.patches. |
-| `nextssl_pre.h` | 59 | 70 | NextSSL compat header (not upstream code): cl.exe has no GNU __attribute__; the annotations (aligned(16)) carry no semantics for the portable C. |
+| `nextssl_pre.h` | 60 | 71 | NextSSL compat header (not upstream code): cl.exe has no GNU __attribute__; the annotations (aligned(16)) carry no semantics for the portable C. |
 | `nist.c` | 1 | 1 | NextSSL compat (not upstream code): BLS signatures of draft-irtf-cfrg-bls-signature (minimal public key size, basic scheme) as calls of blst; no arithmetic here |
 | `noglibc/printf.h` | 1 | 12 | NextSSL compat (not upstream): glibc-only <printf.h> is included but unused; empty stand-in for other C libraries |
 | `nox86/immintrin.h` | 1 | 6 | NextSSL compat (not upstream), non-x86 targets only. ref/sign.h and ref/poly.h include |
 | `ns_barrier.c` | 1 | 4 | NextSSL compat (not upstream code): wolfCrypt's cl.exe optimisation barrier (wc_port.c is not compiled here). |
 | `ns_bsr.h` | 1 | 6 | NextSSL compat (not upstream code): index of the highest set bit; x86-64 keeps the upstream instruction. The caller |
 | `ns_c_linkage.h` | 1 | 3 | NextSSL compat header (not upstream code): the upstream mixes C and C++ files that call each other (sign.c / sign_openHFE.c call |
-| `ns_crand.c` | 1 | 7 | NextSSL compat (not upstream code): rand() of the reference code, from the caller's entropy through randombytes(). |
+| `ns_crand.c` | 1 | 8 | NextSSL compat (not upstream code): rand() of the reference code, from the caller's entropy through randombytes(). |
 | `ns_decls.h` | 2 | 2 | NextSSL compat (not upstream): declarations mq.c / sign.c rely on without including them. |
 | `ns_drbg_init.c` | 1 | 13 | NextSSL compat (not upstream code): set_prng_seed() is never called (it asserts after this call); the |
 | `ns_dump.c` | 1 | 2 | NextSSL compat (not upstream code): the debug printer of intermediate values; the library prints nothing. |
@@ -26462,7 +26629,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `ns_hash.cpp` | 1 | 21 | NextSSL wrapper (not upstream code): the package builds hash.c with the C++ compiler. |
 | `ns_mpfq.h` | 1 | 11 | NextSSL compat header (NOT upstream code, not crypto), force-included before every source of this crate. |
 | `ns_msvc_bswap.h` | 1 | 6 | NextSSL compat (not upstream code), cl.exe only: the GCC byte-swap builtins. |
-| `ns_msvc_pre.h` | 3 | 35 | NextSSL compat (not upstream), force-included on MSVC targets only. |
+| `ns_msvc_pre.h` | 3 | 38 | NextSSL compat (not upstream), force-included on MSVC targets only. |
 | `ns_msvc_uint.h` | 1 | 1 | NextSSL compat (not upstream code), MSVC only: arch.h declares its own 64-bit UINT; windows.h has a 32-bit one. |
 | `ns_nofs.h` | 1 | 2 | NextSSL compat (not upstream code), wasm32-unknown-unknown only: that target has no file streams (libc++ leaves std::ifstream |
 | `ns_pre.h` | 2 | 128 | NextSSL compat header (not upstream code), force-included into every libecc source. |
@@ -26472,6 +26639,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `ns_smu.h` | 2 | 2 | NextSSL compat (not upstream code): smu_sum_192 is x86-64 add-with-carry assembly. Other CPUs get the same addition in C. |
 | `ns_std.h` | 1 | 2 | NextSSL compat (not upstream code): the standard headers first, then `pow` (a constant of the upstream) gets its own name. |
 | `ns_wasm_clock.h` | 1 | 1 | NextSSL compat (not upstream code), wasm32 only: WASI has no process clock. rng.cpp mixes clock() into an unused |
+| `ns_wasm_cxx.h` | 1 | 3 | NextSSL compat (not upstream), force-included only for C++ upstreams on wasm32. |
 | `ns_wasm_fstream.h` | 1 | 1 | NextSSL compat (not upstream code), force-included on wasm32 only: wasi libc++ has no filesystem, so it declares no file |
 | `ns_xkcp_plain64.c` | 2 | 176 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
 | `ns_xkcp_sha3.c` | 2 | 176 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
@@ -26520,18 +26688,20 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `osmocom/crypt/gprs_cipher.h` | 1 | 11 | ours: replaces libosmocore's crypt/gprs_cipher.h (plugin registry) for gea.c. Enum values are copied from the upstream header. |
 | `params.h` | 7 | 11 | NextSSL compat (not upstream): the John the Ripper params.h constants the format plugins and formats.h use. |
 | `password.h` | 1 | 2 | NextSSL compat (not upstream, not crypto): stands in for a MariaDB header password.c includes. |
+| `platform.h` | 1 | 1 | NextSSL compat (not GNUnet code): the declarations the GNUnet files need. The structs, enum values and the |
 | `pm3_cmd.h` | 1 | 1 |  |
 | `postgres.h` | 1 | 1 | NextSSL compat (not upstream): stands in for PostgreSQL's postgres.h / postgres_fe.h: only the types and macros that |
 | `postgres_fe.h` | 1 | 1 | NextSSL compat (not upstream): stands in for PostgreSQL's postgres.h / postgres_fe.h: only the types and macros that |
 | `pre.h` | 11 | 94 | ours, NOT upstream: force-included before every source of this crate. |
 | `qarmav2.h` | 1 | 1 | NextSSL: the upstream default 4 is a reduced test size; the paper gives r = 9 for the 128-bit key version. The untouched file is upstream/ref/qarmav2.h. |
 | `qruov_config.h` | 25 | 36 | ours, NOT upstream: exactly what qruov_config_h_gen.c of the package prints for this set (-DQRUOV_* values of qruov_config.src, platform refa, PRG aes). |
-| `randombytes.h` | 23 | 532 | NextSSL compat header (not upstream code): randombytes is supplied by shim.c. |
+| `randombytes.h` | 23 | 534 | NextSSL compat header (not upstream code): randombytes is supplied by shim.c. |
 | `rng.h` | 3 | 21 | NextSSL compat (not upstream code): the package's DRBG header; randombytes is the caller's entropy. |
 | `rng_nist.c` | 1 | 15 | NextSSL wrapper (not upstream code): compiles the verbatim NIST rng.c for its seedexpander_init/seedexpander only. |
 | `rng_wrap.c` | 1 | 6 | NextSSL compat (not upstream): compiles the verbatim NIST rng.c with its KAT DRBG entry points renamed, so |
-| `salsa_core.c` | 1 | 1 | NextSSL wrapper (not upstream code): SUPERCOP crypto_core/salsa20/ref/core.c as crypto_core_salsa20. |
-| `salsa_xor.c` | 1 | 1 | NextSSL wrapper (not upstream code): SUPERCOP crypto_stream/salsa20/ref/xor.c as crypto_stream_salsa20_xor. |
+| `salsa_core.c` | 1 | 2 | NextSSL wrapper (not upstream code): SUPERCOP crypto_core/salsa20/ref/core.c as crypto_core_salsa20. |
+| `salsa_xor.c` | 1 | 2 | NextSSL wrapper (not upstream code): SUPERCOP crypto_stream/salsa20/ref/xor.c as crypto_stream_salsa20_xor. |
+| `seal/util/config.h` | 1 | 3 | NextSSL build configuration (not upstream): stands in for the config.h CMake generates from config.h.in. |
 | `selftest.c` | 10 | 10 | NextSSL test harness (ours, not crypto, not upstream): XKCP's own unit test, compiled verbatim on native |
 | `services.c` | 1 | 7 | NextSSL compat (not upstream code): memory, locks, extra data, errors and the random generator of libcrypto: single-threaded use (the adapter serialises calls), |
 | `sha.h` | 1 | 4 | NextSSL compat: the format plugins' <sha.h> is OpenSSL's SHA-1 API; nextssl-ossl-min provides it (renamed nextssl_ossl_*). |
@@ -26570,9 +26740,14 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `user_settings.h` | 2 | 4 | NextSSL build configuration (not upstream) for wolfCrypt. |
 | `utils.c` | 1 | 1 | NextSSL compat: the upstream repository has no utils.c; orthros.c uses only printf from it |
 | `utils.h` | 1 | 1 | NextSSL compat (not upstream code): nothing of utils.h is used by dsaa.c. |
+| `utils/chunk.h` | 1 | 4 |  |
 | `utils/common.h` | 1 | 1 | NextSSL compat header (not upstream code): the few hostap helpers used by the kept parts of tkip.c, wep.c and crc32.c |
 | `utils/crc32.h` | 1 | 1 | NextSSL compat header: intentionally empty |
+| `utils/debug.h` | 1 | 4 |  |
+| `utils/enum.h` | 1 | 4 |  |
+| `utils/identification.h` | 1 | 4 |  |
 | `utils/includes.h` | 1 | 1 | NextSSL compat header: intentionally empty |
+| `utils/utils.h` | 1 | 4 |  |
 | `w_aes256ctr.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
 | `w_api.c` | 2 | 2 | NextSSL wrapper (not upstream code). |
 | `w_blake256.c` | 1 | 2 | NextSSL wrapper (not upstream code). |
@@ -26602,7 +26777,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 
 | line | crates |
 |---|---|
-| `#define __attribute__(x)` | 1946 |
+| `#define __attribute__(x)` | 1952 |
 | `#define weak selectany` | 31 |
 | `#define SUPERCOP 1` | 27 |
 | `#endif` | 27 |
@@ -26895,6 +27070,8 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `ECRYPT_LITTLE_ENDIAN` | 1 |
 | `ECRYPT_VARIANT=2` | 1 |
 | `ECRYPT_VARIANT=3` | 1 |
+| `ENABLE_MODULE_GENERATOR=1` | 1 |
+| `ENABLE_MODULE_RANGEPROOF=1` | 1 |
 | `FUNC_PREFIX=OQS_KEM_bike_l1` | 1 |
 | `FUNC_PREFIX=OQS_KEM_bike_l3` | 1 |
 | `FUNC_PREFIX=OQS_KEM_bike_l5` | 1 |
@@ -26996,6 +27173,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `QRUOV_NAMESPACE_PREFIX=qruov_5q7L10_shake_ref_` | 1 |
 | `RHO=1` | 1 |
 | `RLWE_RANDOMNESS_USE_DEV_URANDOM` | 1 |
+| `SECP256K1_STATIC=1` | 1 |
 | `SLOW_CODE=1` | 1 |
 | `SNOVA_NAME=SNOVA_III_B` | 1 |
 | `SNOVA_NAME=SNOVA_III_B_AES` | 1 |

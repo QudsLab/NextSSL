@@ -1,0 +1,5 @@
+{
+  "algorithm": "dhkem-x25519-elligator-sha256",
+  "vectors": [],
+  "note": "no published KEM vectors; glue.rs replays the Elligator 2 map vectors of GNUnet's test_crypto_elligator.c (from Kleshni/Elligator-2) and checks the shared secret against an independent X25519 + HKDF-SHA256 computation"
+}

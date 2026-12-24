@@ -1,0 +1,19 @@
+id        = "zk-halo2"
+kind      = "zk"
+category  = "zk"
+family    = "snark"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "halo2_proofs", version = "=0.4.2", license = "MIT OR Apache-2.0" }
+# zcash/halo2 PLONKish proofs with the inner-product commitment over Vesta, no trusted setup. One statement family:
+# "I know x with x^3 + x + 5 = y" over the Pallas base field. Parameters: one byte k in 4..=10 (2^k rows), or nothing
+# for k = 4. Statement: y, 32 bytes little endian. Witness: x, 32 bytes little endian.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

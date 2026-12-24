@@ -434,17 +434,6 @@ spec = "https://eprint.iacr.org/2016/997"
 source = "https://github.com/dfaranha/lattice-voting-ctrsa21/blob/54d809ce59ff782a1f6ee598c40129084215d9e0/commit.c"
 license = "NOASSERTION"
 
-["commit-verkle"]
-name = "Verkle tree (IPA)"
-category = "commit"
-family = "vc"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/crate-crypto/rust-verkle/tree/e27b8b4edf1992b4afa636c2fc7983bcc27ddb88"
-spec = "https://math.mit.edu/research/highschool/primes/materials/2018/Kuszmaul.pdf"
-license = "MIT OR Apache-2.0"
-
 ["zk-dark"]
 name = "DARK (groups of unknown order)"
 category = "commit"
@@ -453,17 +442,6 @@ kind = "spec-only"
 status = "proven"
 reason = "not imported yet"
 spec = "https://eprint.iacr.org/2019/1229"
-
-["zk-dory"]
-name = "Dory polynomial commitment"
-category = "commit"
-kind = "code-exists"
-family = "polycommit"
-status = "proven"
-reason = "not imported yet"
-spec = "https://eprint.iacr.org/2020/1274"
-source = "https://github.com/a16z/jolt/blob/5ab378ef96abf9ecf6ded985220b911d67464180/crates/jolt-prover/src/dory/mod.rs"
-license = "Apache-2.0"
 
 ["zk-lattice-plus-folding"]
 name = "Greyhound lattice polynomial commitment"
@@ -495,17 +473,6 @@ reason = "needs a shared dependency, port or trait"
 source = "https://github.com/weidai11/cryptopp/tree/a0156e22fa567099de09778cc7a0a16019db0941"
 license = "BSL-1.0"
 
-["fhe-bfv"]
-name = "BFV FHE"
-category = "fhe"
-family = "bfv"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/microsoft/SEAL/tree/61cc4c779e4fac2ef13f8d3daab716298d345e2e"
-spec = "https://eprint.iacr.org/2012/144"
-license = "MIT"
-
 ["fhe-bfv-hps"]
 name = "BFV HPS RNS variant"
 category = "fhe"
@@ -527,17 +494,6 @@ reason = "not imported yet"
 source = "https://github.com/microsoft/SEAL/blob/61cc4c779e4fac2ef13f8d3daab716298d345e2e/native/bench/bench.cpp"
 spec = "https://eprint.iacr.org/2016/510"
 license = "MIT"
-
-["fhe-bgv"]
-name = "BGV leveled FHE"
-category = "fhe"
-family = "bgv"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/openfheorg/openfhe-development/tree/f87b626a1445a139638313d32c58deedc9f0ee42"
-spec = "https://eprint.iacr.org/2011/277"
-license = "BSD-2-Clause"
 
 ["fhe-bgv-gentry-halevi-smart"]
 name = "BGV with Gentry-Halevi-Smart optimisations (HElib)"
@@ -611,17 +567,6 @@ kind = "composition"
 status = "proven"
 reason = "not imported yet"
 spec = "https://dl.acm.org/doi/10.1145/293347.293350"
-
-["fhe-ckks"]
-name = "CKKS approximate FHE"
-category = "fhe"
-family = "ckks"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/microsoft/SEAL/tree/61cc4c779e4fac2ef13f8d3daab716298d345e2e"
-spec = "https://eprint.iacr.org/2016/421"
-license = "MIT"
 
 ["fhe-ckks-bootstrap"]
 name = "CKKS bootstrapping (Cheon et al.)"
@@ -921,16 +866,6 @@ status = "proven"
 reason = "not imported yet"
 license = "drop"
 
-["dhkem-x25519-elligator-sha256"]
-name = "dhkem-x25519-elligator-sha256"
-category = "kem"
-family = "HPKE"
-kind = "code-exists"
-reason = "being sourced"
-source = "https://git.gnunet.org/gnunet.git"
-license = "AGPL-3.0-or-later"
-license_note = "AGPL-3.0-or-later (crypto_elligator.c header; Elligator-2 parts derived from CC0 code)"
-
 ["layered-rollo-i"]
 name = "layered-rollo-i"
 category = "kem"
@@ -985,7 +920,7 @@ name = "curve2251"
 category = "kex"
 family = "ebats-dh-curve"
 kind = "code-exists"
-reason = "needs a shared dependency, port or trait"
+reason = "field arithmetic only as x86-64 assembly; the mpfq variant is licensed for benchmarking only"
 source = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#crypto_dh/curve2251"
 license = "LGPL-2.1-or-later"
 license_note = "LGPL-2.1-or-later (mpfq-generated code and relic headers; copyleft)"
@@ -1056,20 +991,20 @@ name = "surf127eps"
 category = "kex"
 family = "ebats-dh-curve"
 kind = "code-exists"
-reason = "needs a shared dependency, port or trait"
+reason = "upstream license allows benchmarking only"
 source = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#crypto_dh/surf127eps"
-license = "LGPL-2.1-or-later"
-license_note = "LGPL (stated as 'LGPL presumably' in a source comment; mpfq-derived; copyleft)"
+license = "NOASSERTION"
+license_note = "mpfq/COPYING: non-free, copy, compile and use for benchmarking only; a free license was only announced"
 
 ["surf2113"]
 name = "surf2113"
 category = "kex"
 family = "ebats-dh-curve"
 kind = "code-exists"
-reason = "needs a shared dependency, port or trait"
+reason = "upstream license allows benchmarking only"
 source = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#crypto_dh/surf2113"
-license = "LGPL-2.1-or-later"
-license_note = "LGPL (mpfq-derived, COPYING present; per-file notices absent; copyleft)"
+license = "NOASSERTION"
+license_note = "mpfq/COPYING: non-free, copy, compile and use for benchmarking only; a free license was only announced"
 
 ["badger"]
 name = "Badger MAC"
@@ -1234,15 +1169,6 @@ reason = "not imported yet"
 source = "https://github.com/osu-crypto/libOTe/tree/1acd63e345d638aaebfabff0885dc269c8733873"
 spec = "https://eprint.iacr.org/2022/192"
 license = "MIT"
-
-["bulletproofs-plus"]
-name = "bulletproofs-plus"
-category = "other"
-family = "bulletproofs-plus"
-kind = "code-exists"
-reason = "being sourced"
-source = "https://github.com/tari-project/bulletproofs-plus/blob/58d6c19cbda636b53e44165a3f2cf5574efa080c/src/range_proof.rs"
-license = "BSD-3-Clause"
 
 ["dfc-v2"]
 name = "dfc-v2"
@@ -1512,33 +1438,6 @@ kind = "spec-only"
 reason = "needs a shared dependency, port or trait"
 spec = "https://www.cosic.esat.kuleuven.be/nessie/workshop/submissions/sober-t32.zip"
 
-["sqisign-lvl1-r1"]
-name = "sqisign-lvl1-r1"
-category = "other"
-family = "sqisign-lvl1-r1"
-kind = "code-exists"
-reason = "duplicate check pending"
-source = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/sqisign-submission.zip"
-license = "NOASSERTION"
-
-["sqisign-lvl3-r1"]
-name = "sqisign-lvl3-r1"
-category = "other"
-family = "sqisign-lvl3-r1"
-kind = "code-exists"
-reason = "duplicate check pending"
-source = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/sqisign-submission.zip"
-license = "NOASSERTION"
-
-["sqisign-lvl5-r1"]
-name = "sqisign-lvl5-r1"
-category = "other"
-family = "sqisign-lvl5-r1"
-kind = "code-exists"
-reason = "duplicate check pending"
-source = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/sqisign-submission.zip"
-license = "NOASSERTION"
-
 ["vmpc-r-mac"]
 name = "vmpc-r-mac"
 category = "other"
@@ -1554,16 +1453,6 @@ kind = "spec-only"
 status = "research"
 reason = "not imported yet"
 license = "drop"
-
-["3hfe"]
-name = "3hfe"
-category = "pke"
-family = "3hfe"
-kind = "code-exists"
-reason = "needs a shared dependency, port or trait"
-source = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz#crypto_encrypt/3hfe"
-license = "NOASSERTION"
-license_note = "NOASSERTION (no license text)"
 
 ["ajtai-dwork"]
 name = "Ajtai-Dwork cryptosystem"
@@ -1667,53 +1556,8 @@ source = "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-
 license = "NOASSERTION"
 license_note = "NOASSERTION (no license file found in package listing)"
 
-["bliss"]
-name = "BLISS lattice signature"
-category = "sign"
-kind = "code-exists"
-family = "lattice"
-status = "broken"
-reason = "not imported yet"
-spec = "https://eprint.iacr.org/2013/383"
-notes = "side-channel broken"
-source = "https://github.com/strongswan/strongswan/blob/0a5f23d91f72c3fcabd00b9db9a4ac6dbaf7bf13/src/libstrongswan/plugins/bliss/bliss_private_key.c"
-license = "GPL-2.0"
-
-["bliss-b-i"]
-name = "BLISS-B I"
-category = "sign"
-kind = "code-exists"
-family = "lattice"
-status = "broken"
-reason = "not imported yet"
-spec = "https://eprint.iacr.org/2014/874"
-source = "https://github.com/strongswan/strongswan/blob/0a5f23d91f72c3fcabd00b9db9a4ac6dbaf7bf13/src/libstrongswan/plugins/bliss/bliss_private_key.c"
-license = "GPL-2.0"
-
 ["bliss-b-ii"]
 name = "BLISS-B II"
-category = "sign"
-kind = "code-exists"
-family = "lattice"
-status = "broken"
-reason = "not imported yet"
-spec = "https://eprint.iacr.org/2014/874"
-source = "https://github.com/strongswan/strongswan/blob/0a5f23d91f72c3fcabd00b9db9a4ac6dbaf7bf13/src/libstrongswan/plugins/bliss/bliss_private_key.c"
-license = "GPL-2.0"
-
-["bliss-b-iii"]
-name = "BLISS-B III"
-category = "sign"
-kind = "code-exists"
-family = "lattice"
-status = "broken"
-reason = "not imported yet"
-spec = "https://eprint.iacr.org/2014/874"
-source = "https://github.com/strongswan/strongswan/blob/0a5f23d91f72c3fcabd00b9db9a4ac6dbaf7bf13/src/libstrongswan/plugins/bliss/bliss_private_key.c"
-license = "GPL-2.0"
-
-["bliss-b-iv"]
-name = "BLISS-B IV"
 category = "sign"
 kind = "code-exists"
 family = "lattice"
@@ -1844,16 +1688,6 @@ source = "https://github.com/IBM/idemix/tree/47661515a77ddf0ff8d9e742821db4cf542
 spec = "https://dl.acm.org/doi/10.1145/586110.586114"
 license = "Apache-2.0"
 
-["hector"]
-name = "hector"
-category = "sign"
-family = "hector"
-kind = "code-exists"
-reason = "needs a shared dependency, port or trait"
-source = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz"
-license = "NOASSERTION"
-license_note = "NOASSERTION (SUPERCOP copy carries no license file; owner policy accepts NOASSERTION)"
-
 ["hppc"]
 name = "HPPC"
 category = "sign"
@@ -1872,18 +1706,6 @@ kind = "spec-only"
 status = "proven"
 reason = "not imported yet"
 spec = "https://eprint.iacr.org/2011/537"
-
-["merkle-tree-signature"]
-name = "Merkle signature scheme (MSS)"
-category = "sign"
-kind = "code-exists"
-family = "hash"
-status = "legacy"
-reason = "not imported yet"
-spec = "https://link.springer.com/chapter/10.1007/0-387-34805-0_21"
-source = "https://github.com/gdavidbutler/MerkleLamportSignature/tree/70c2e7ea1220f1302845eb5bc9131ca6fc175783"
-license = "NOASSERTION"
-license_note = "LGPL"
 
 ["ntrusign-2003"]
 name = "NTRUSign (Hoffstein et al.)"
@@ -2150,17 +1972,6 @@ reason = "not imported yet"
 spec = "https://doi.org/10.1007/978-3-662-48116-5_22"
 notes = "FSE 2015 Armknecht and Mikhalev; broken by several attacks"
 
-["thr-cggmp21"]
-name = "CGGMP21 UC non-interactive threshold ECDSA"
-category = "threshold"
-family = "threshold-ecdsa"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/LFDT-Lockness/cggmp21/blob/7c7d49888a11f5e2ea7fd4df13a0c4793d30160a/cggmp24/src/lib.rs"
-spec = "https://eprint.iacr.org/2021/060"
-license = "Apache-2.0"
-
 ["thr-cmp20"]
 name = "CMP20 threshold ECDSA"
 category = "threshold"
@@ -2328,16 +2139,6 @@ source = "https://github.com/IrreducibleOSS/binius/blob/47675e19c86c0fb676f75437
 spec = "https://eprint.iacr.org/2023/1784"
 license = "Apache-2.0"
 
-["zk-borromean-ring-range"]
-name = "Borromean range proof (Confidential Assets)"
-category = "zk"
-family = "rangeproof"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/BlockstreamResearch/secp256k1-zkp/tree/a2c9ab39ce6125a707bba7a69aac66da275b344e"
-license = "MIT"
-
 ["zk-boudot-range"]
 name = "Boudot range proof (efficient proofs interval)"
 category = "zk"
@@ -2346,17 +2147,6 @@ kind = "spec-only"
 status = "proven"
 reason = "not imported yet"
 spec = "https://www.iacr.org/archive/eurocrypt2000/1807/18070437-new.pdf"
-
-["zk-circle-stark"]
-name = "Circle STARK"
-category = "zk"
-family = "stark"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/starkware-libs/stwo/tree/d5a6afa9be3bea86032156401d37c079ddd3204d"
-spec = "https://eprint.iacr.org/2024/278"
-license = "Apache-2.0"
 
 ["zk-fractal"]
 name = "Fractal recursive transparent SNARK"
@@ -2388,17 +2178,6 @@ reason = "not imported yet"
 spec = "https://eprint.iacr.org/2019/1021"
 source = "https://github.com/ebfull/halo/blob/d9d341f19b1122f975c2fc7c583490a830a9020a/src/recursion.rs"
 license = "Apache-2.0"
-
-["zk-halo2"]
-name = "Halo2 (PLONKish IPA)"
-category = "zk"
-family = "snark"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/zcash/halo2/tree/c37a62391559cbc746b84460570c99a6ad6ddcaa"
-spec = "https://zcash.github.io/halo2/"
-license = "MIT OR Apache-2.0"
 
 ["zk-ikos"]
 name = "IKOS MPC-in-the-head"
@@ -2516,16 +2295,6 @@ source = "https://github.com/0xPolygonZero/plonky2/tree/5d9da5a65bbcba2c66eb29c0
 spec = "https://github.com/0xPolygonZero/plonky2/blob/main/plonky2/plonky2.pdf"
 license = "MIT OR Apache-2.0"
 
-["zk-plonky3"]
-name = "Plonky3"
-category = "zk"
-family = "stark"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/Plonky3/Plonky3/blob/0d803737b681774186cd283b1fd2d8e493655c82/uni-stark/src/security.rs"
-license = "MIT OR Apache-2.0"
-
 ["zk-quicksilver"]
 name = "QuickSilver"
 category = "zk"
@@ -2557,16 +2326,6 @@ status = "proven"
 reason = "not imported yet"
 source = "https://github.com/faest-sign/faest-ref/tree/7e128fc102dd7b9eb634f3503f283576f200c2ed"
 spec = "https://eprint.iacr.org/2023/996"
-license = "MIT"
-
-["zk-winterfell"]
-name = "Winterfell STARK prover"
-category = "zk"
-family = "stark"
-kind = "code-exists"
-status = "proven"
-reason = "not imported yet"
-source = "https://github.com/meta/winterfell/tree/2f78ee9bf667a561bdfcdfa68668d0f9b18b8315"
 license = "MIT"
 
 ["zk-wolverine"]

@@ -1,0 +1,19 @@
+id        = "zk-borromean-ring-range"
+kind      = "zk"
+category  = "zk"
+family    = "rangeproof"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/BlockstreamResearch/secp256k1-zkp", commit = "a2c9ab39ce6125a707bba7a69aac66da275b344e", license = "MIT", files = ["include/secp256k1.h", "include/secp256k1_bppp.h", "include/secp256k1_ecdh.h", "include/secp256k1_ecdsa_adaptor.h", "include/secp256k1_ecdsa_s2c.h", "include/secp256k1_ellswift.h", "include/secp256k1_extrakeys.h", "include/secp256k1_generator.h", "include/secp256k1_musig.h", "include/secp256k1_preallocated.h", "include/secp256k1_rangeproof.h", "include/secp256k1_recovery.h", "include/secp256k1_schnorrsig.h", "include/secp256k1_schnorrsig_halfagg.h", "include/secp256k1_silentpayments.h", "include/secp256k1_surjectionproof.h", "include/secp256k1_whitelist.h", "src/assumptions.h", "src/checkmem.h", "src/eccommit.h", "src/eccommit_impl.h", "src/ecdsa.h", "src/ecdsa_impl.h", "src/eckey.h", "src/eckey_impl.h", "src/ecmult.h", "src/ecmult_compute_table.h", "src/ecmult_compute_table_impl.h", "src/ecmult_const.h", "src/ecmult_const_impl.h", "src/ecmult_gen.h", "src/ecmult_gen_compute_table.h", "src/ecmult_gen_compute_table_impl.h", "src/ecmult_gen_impl.h", "src/ecmult_impl.h", "src/field.h", "src/field_10x26.h", "src/field_10x26_impl.h", "src/field_5x52.h", "src/field_5x52_impl.h", "src/field_5x52_int128_impl.h", "src/field_impl.h", "src/group.h", "src/group_impl.h", "src/hash.h", "src/hash_impl.h", "src/hsort.h", "src/hsort_impl.h", "src/int128.h", "src/int128_impl.h", "src/int128_native.h", "src/int128_native_impl.h", "src/int128_struct.h", "src/int128_struct_impl.h", "src/modinv32.h", "src/modinv32_impl.h", "src/modinv64.h", "src/modinv64_impl.h", "src/modules/generator/main_impl.h", "src/modules/generator/pedersen.h", "src/modules/generator/pedersen_impl.h", "src/modules/rangeproof/borromean.h", "src/modules/rangeproof/borromean_impl.h", "src/modules/rangeproof/main_impl.h", "src/modules/rangeproof/rangeproof.h", "src/modules/rangeproof/rangeproof_impl.h", "src/precomputed_ecmult.c", "src/precomputed_ecmult.h", "src/precomputed_ecmult_gen.c", "src/precomputed_ecmult_gen.h", "src/scalar.h", "src/scalar_4x64.h", "src/scalar_4x64_impl.h", "src/scalar_8x32.h", "src/scalar_8x32_impl.h", "src/scalar_impl.h", "src/scalar_low.h", "src/scalar_low_impl.h", "src/scratch.h", "src/scratch_impl.h", "src/secp256k1.c", "src/selftest.h", "src/util.h", "src/util_local_visibility.h"] }
+# Borromean range proof of Confidential Transactions (libsecp256k1-zkp rangeproof module) with the generator H.
+# setup = one byte n in {8, 16, 32, 64} (empty = 64); statement = 33-byte Pedersen commitment v*H + r*G;
+# witness = v (u64 little endian) || r (32-byte scalar). verify accepts a proof whose range lies in [0, 2^n).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

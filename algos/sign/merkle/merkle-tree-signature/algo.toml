@@ -1,0 +1,22 @@
+id        = "merkle-tree-signature"
+kind      = "statefulsign"
+category  = "sign"
+family    = "merkle"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/gdavidbutler/MerkleLamportSignature", commit = "70c2e7ea1220f1302845eb5bc9131ca6fc175783", license = "LGPL-3.0-or-later", files = ["COPYING.LESSER", "LICENSE", "README.md", "mls.c", "mls.h"] }
+# Merkle tree of Lamport one-time keys (G. David Butler). Parameters fixed here: SHA-256, 16 one-time keys per key pair.
+# sk = 4-byte used-key counter and the random one-time key material; reusing a counter value breaks the scheme.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 32
+sk = 262148
+sig = { min = 1, max = 65536 }
+seed = 0

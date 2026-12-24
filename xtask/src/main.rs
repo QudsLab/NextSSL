@@ -292,11 +292,19 @@ fn source_key(up: &Upstream) -> (String, Vec<String>) {
 
 fn source_of(up: &Upstream, dir: &Path) -> Res<Source> {
     let (key, mut flags) = source_key(up);
-    let rule = SOURCE_TAGS
-        .lines()
-        .filter(|l| !l.starts_with('#') && !l.trim().is_empty())
-        .map(|l| l.split('\t').collect::<Vec<_>>())
-        .find(|c| c.len() == 3 && c[0] == key)
+    let find = |key: &str| {
+        SOURCE_TAGS
+            .lines()
+            .filter(|l| !l.starts_with('#') && !l.trim().is_empty())
+            .map(|l| l.split('\t').collect::<Vec<_>>())
+            .find(|c| c.len() == 3 && c[0] == key)
+    };
+    // A rule for one repository (`repo:<owner>/<name>`) wins over the rule of its owner.
+    let name = (up.repo.as_deref())
+        .and_then(|r| r.trim_end_matches('/').rsplit('/').next())
+        .unwrap_or("");
+    let rule = find(&format!("{key}/{name}"))
+        .or_else(|| find(&key))
         .ok_or_else(|| format!("no source tag for `{key}`: add a rule to tools/source_tags.tsv"))?;
     if dir.join("upstream").join("port").is_dir() {
         flags.push("port".into());

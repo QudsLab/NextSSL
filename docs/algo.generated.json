@@ -237,6 +237,66 @@
       }
     },
     {
+      "id": "3hfe",
+      "kind": "pke",
+      "category": "pke",
+      "family": "hfe",
+      "aliases": [],
+      "tier": "broken",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "sizes": {
+        "out": {
+          "min": 1,
+          "max": 4096
+        },
+        "pk": 7616,
+        "sk": 5184,
+        "ct": {
+          "min": 67,
+          "max": 4163
+        },
+        "ctx": 0
+      },
+      "upstream": {
+        "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
+        "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
+        "license": "NOASSERTION",
+        "files": [
+          "sibling/crypto_stream/xor.c",
+          "sibling/crypto_core/core.c",
+          "ref/HFE-test.cpp",
+          "ref/HFE.h",
+          "ref/api.h",
+          "ref/bqas.h",
+          "ref/cantor.h",
+          "ref/conversion.h",
+          "ref/gf.h",
+          "ref/gfv.h",
+          "ref/groebner.h",
+          "ref/polynomial.h",
+          "ref/sizes.h",
+          "ref/tower.h",
+          "ref/transpose8.h",
+          "ref/useshort.cpp",
+          "LICENSE"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "pke/hfe/3hfe",
+      "source": {
+        "tag": "supercop",
+        "label": "SUPERCOP (eBACS)"
+      }
+    },
+    {
       "id": "3icp",
       "kind": "sign",
       "category": "sign",
@@ -8503,10 +8563,7 @@
       "sizes": {
         "pk": 33,
         "sk": 49,
-        "sig": {
-          "min": 1,
-          "max": 5904
-        },
+        "sig": 5904,
         "seed": 0,
         "ctx": 0
       },
@@ -8595,7 +8652,7 @@
         "pk": 33,
         "sk": 49,
         "sig": {
-          "min": 1,
+          "min": 4880,
           "max": 5904
         },
         "seed": 0,
@@ -8686,7 +8743,7 @@
         "pk": 33,
         "sk": 49,
         "sig": {
-          "min": 1,
+          "min": 4176,
           "max": 5904
         },
         "seed": 0,
@@ -8776,10 +8833,7 @@
       "sizes": {
         "pk": 49,
         "sk": 73,
-        "sig": {
-          "min": 1,
-          "max": 13080
-        },
+        "sig": 13080,
         "seed": 0,
         "ctx": 0
       },
@@ -8868,7 +8922,7 @@
         "pk": 49,
         "sk": 73,
         "sig": {
-          "min": 1,
+          "min": 10440,
           "max": 13080
         },
         "seed": 0,
@@ -8959,7 +9013,7 @@
         "pk": 49,
         "sk": 73,
         "sig": {
-          "min": 1,
+          "min": 9144,
           "max": 13080
         },
         "seed": 0,
@@ -9049,10 +9103,7 @@
       "sizes": {
         "pk": 65,
         "sk": 97,
-        "sig": {
-          "min": 1,
-          "max": 25152
-        },
+        "sig": 25152,
         "seed": 0,
         "ctx": 0
       },
@@ -9141,7 +9192,7 @@
         "pk": 65,
         "sk": 97,
         "sig": {
-          "min": 1,
+          "min": 19904,
           "max": 25152
         },
         "seed": 0,
@@ -9232,7 +9283,7 @@
         "pk": 65,
         "sk": 97,
         "sig": {
-          "min": 1,
+          "min": 17088,
           "max": 25152
         },
         "seed": 0,
@@ -9322,10 +9373,7 @@
       "sizes": {
         "pk": 32,
         "sk": 48,
-        "sig": {
-          "min": 1,
-          "max": 5888
-        },
+        "sig": 5888,
         "seed": 0,
         "ctx": 0
       },
@@ -9381,10 +9429,7 @@
       "sizes": {
         "pk": 32,
         "sk": 48,
-        "sig": {
-          "min": 1,
-          "max": 6944
-        },
+        "sig": 6944,
         "seed": 0,
         "ctx": 0
       },
@@ -9439,10 +9484,7 @@
       "sizes": {
         "pk": 32,
         "sk": 48,
-        "sig": {
-          "min": 1,
-          "max": 4160
-        },
+        "sig": 4160,
         "seed": 0,
         "ctx": 0
       },
@@ -9498,10 +9540,7 @@
       "sizes": {
         "pk": 32,
         "sk": 48,
-        "sig": {
-          "min": 1,
-          "max": 4704
-        },
+        "sig": 4704,
         "seed": 0,
         "ctx": 0
       },
@@ -9556,10 +9595,7 @@
       "sizes": {
         "pk": 48,
         "sk": 72,
-        "sig": {
-          "min": 1,
-          "max": 13056
-        },
+        "sig": 13056,
         "seed": 0,
         "ctx": 0
       },
@@ -9615,10 +9651,7 @@
       "sizes": {
         "pk": 48,
         "sk": 72,
-        "sig": {
-          "min": 1,
-          "max": 15408
-        },
+        "sig": 15408,
         "seed": 0,
         "ctx": 0
       },
@@ -9673,10 +9706,7 @@
       "sizes": {
         "pk": 48,
         "sk": 72,
-        "sig": {
-          "min": 1,
-          "max": 9120
-        },
+        "sig": 9120,
         "seed": 0,
         "ctx": 0
       },
@@ -9732,10 +9762,7 @@
       "sizes": {
         "pk": 48,
         "sk": 72,
-        "sig": {
-          "min": 1,
-          "max": 10320
-        },
+        "sig": 10320,
         "seed": 0,
         "ctx": 0
       },
@@ -9790,10 +9817,7 @@
       "sizes": {
         "pk": 64,
         "sk": 96,
-        "sig": {
-          "min": 1,
-          "max": 25120
-        },
+        "sig": 25120,
         "seed": 0,
         "ctx": 0
       },
@@ -9849,10 +9873,7 @@
       "sizes": {
         "pk": 64,
         "sk": 96,
-        "sig": {
-          "min": 1,
-          "max": 31360
-        },
+        "sig": 31360,
         "seed": 0,
         "ctx": 0
       },
@@ -9907,10 +9928,7 @@
       "sizes": {
         "pk": 64,
         "sk": 96,
-        "sig": {
-          "min": 1,
-          "max": 17056
-        },
+        "sig": 17056,
         "seed": 0,
         "ctx": 0
       },
@@ -9966,10 +9984,7 @@
       "sizes": {
         "pk": 64,
         "sk": 96,
-        "sig": {
-          "min": 1,
-          "max": 20224
-        },
+        "sig": 20224,
         "seed": 0,
         "ctx": 0
       },
@@ -10125,10 +10140,7 @@
       "sizes": {
         "pk": 8024,
         "sk": 16,
-        "sig": {
-          "min": 1,
-          "max": 15896
-        },
+        "sig": 15896,
         "seed": 0,
         "ctx": 0
       },
@@ -10182,10 +10194,7 @@
       "sizes": {
         "pk": 523968,
         "sk": 16,
-        "sig": {
-          "min": 1,
-          "max": 9528
-        },
+        "sig": 9528,
         "seed": 0,
         "ctx": 0
       },
@@ -10239,10 +10248,7 @@
       "sizes": {
         "pk": 31944,
         "sk": 24,
-        "sig": {
-          "min": 1,
-          "max": 49000
-        },
+        "sig": 49000,
         "seed": 0,
         "ctx": 0
       },
@@ -10296,10 +10302,7 @@
       "sizes": {
         "pk": 1044264,
         "sk": 24,
-        "sig": {
-          "min": 1,
-          "max": 32504
-        },
+        "sig": 32504,
         "seed": 0,
         "ctx": 0
       },
@@ -10353,10 +10356,7 @@
       "sizes": {
         "pk": 73632,
         "sk": 32,
-        "sig": {
-          "min": 1,
-          "max": 122336
-        },
+        "sig": 122336,
         "seed": 0,
         "ctx": 0
       },
@@ -10410,10 +10410,7 @@
       "sizes": {
         "pk": 2088432,
         "sk": 32,
-        "sig": {
-          "min": 1,
-          "max": 63908
-        },
+        "sig": 63908,
         "seed": 0,
         "ctx": 0
       },
@@ -18886,10 +18883,7 @@
       "sizes": {
         "pk": 50,
         "sk": 115,
-        "sig": {
-          "min": 1,
-          "max": 6726
-        },
+        "sig": 6726,
         "seed": 0,
         "ctx": 0
       },
@@ -18956,10 +18950,7 @@
       "sizes": {
         "pk": 50,
         "sk": 115,
-        "sig": {
-          "min": 1,
-          "max": 4758
-        },
+        "sig": 4758,
         "seed": 0,
         "ctx": 0
       },
@@ -19026,10 +19017,7 @@
       "sizes": {
         "pk": 69,
         "sk": 158,
-        "sig": {
-          "min": 1,
-          "max": 15129
-        },
+        "sig": 15129,
         "seed": 0,
         "ctx": 0
       },
@@ -19096,10 +19084,7 @@
       "sizes": {
         "pk": 69,
         "sk": 158,
-        "sig": {
-          "min": 1,
-          "max": 11349
-        },
+        "sig": 11349,
         "seed": 0,
         "ctx": 0
       },
@@ -19166,10 +19151,7 @@
       "sizes": {
         "pk": 93,
         "sk": 212,
-        "sig": {
-          "min": 1,
-          "max": 27348
-        },
+        "sig": 27348,
         "seed": 0,
         "ctx": 0
       },
@@ -19236,10 +19218,7 @@
       "sizes": {
         "pk": 93,
         "sk": 212,
-        "sig": {
-          "min": 1,
-          "max": 20192
-        },
+        "sig": 20192,
         "seed": 0,
         "ctx": 0
       },
@@ -20608,6 +20587,362 @@
       }
     },
     {
+      "id": "bliss",
+      "kind": "sign",
+      "category": "sign",
+      "family": "bliss",
+      "aliases": [],
+      "tier": "broken",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "pk": 1024,
+        "sk": 2048,
+        "sig": {
+          "min": 1,
+          "max": 4096
+        },
+        "seed": 0,
+        "ctx": 0
+      },
+      "upstream": {
+        "repo": "https://github.com/strongswan/strongswan",
+        "commit": "0a5f23d91f72c3fcabd00b9db9a4ac6dbaf7bf13",
+        "license": "GPL-2.0-or-later",
+        "files": [
+          "LICENSE",
+          "LICENSE.strongswan",
+          "asn1/asn1.h",
+          "asn1/asn1_parser.h",
+          "credentials/builder.h",
+          "credentials/cred_encoding.h",
+          "credentials/keys/private_key.h",
+          "credentials/keys/public_key.h",
+          "credentials/keys/signature_params.h",
+          "crypto/hashers/hasher.h",
+          "crypto/prfs/prf.h",
+          "crypto/rngs/rng.h",
+          "crypto/signers/signer.h",
+          "crypto/xofs/mgf1.h",
+          "crypto/xofs/xof.h",
+          "crypto/xofs/xof_bitspender.c",
+          "crypto/xofs/xof_bitspender.h",
+          "math/libnttfft/ntt_fft.c",
+          "math/libnttfft/ntt_fft.h",
+          "math/libnttfft/ntt_fft_params.c",
+          "math/libnttfft/ntt_fft_params.h",
+          "math/libnttfft/ntt_fft_reduce.h",
+          "plugins/bliss/bliss_bitpacker.c",
+          "plugins/bliss/bliss_bitpacker.h",
+          "plugins/bliss/bliss_huffman_code.c",
+          "plugins/bliss/bliss_huffman_code.h",
+          "plugins/bliss/bliss_huffman_code_1.c",
+          "plugins/bliss/bliss_huffman_code_3.c",
+          "plugins/bliss/bliss_huffman_code_4.c",
+          "plugins/bliss/bliss_huffman_coder.c",
+          "plugins/bliss/bliss_huffman_coder.h",
+          "plugins/bliss/bliss_param_set.c",
+          "plugins/bliss/bliss_param_set.h",
+          "plugins/bliss/bliss_private_key.c",
+          "plugins/bliss/bliss_private_key.h",
+          "plugins/bliss/bliss_public_key.c",
+          "plugins/bliss/bliss_public_key.h",
+          "plugins/bliss/bliss_sampler.c",
+          "plugins/bliss/bliss_sampler.h",
+          "plugins/bliss/bliss_signature.c",
+          "plugins/bliss/bliss_signature.h",
+          "plugins/bliss/bliss_utils.c",
+          "plugins/bliss/bliss_utils.h",
+          "plugins/mgf1/mgf1_xof.c",
+          "plugins/mgf1/mgf1_xof.h",
+          "plugins/sha1/sha1_hasher.c",
+          "plugins/sha1/sha1_hasher.h",
+          "plugins/sha2/sha2_hasher.c",
+          "plugins/sha2/sha2_hasher.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "sign/bliss/bliss",
+      "source": {
+        "tag": "library",
+        "label": "strongSwan (established library)"
+      }
+    },
+    {
+      "id": "bliss-b-i",
+      "kind": "sign",
+      "category": "sign",
+      "family": "bliss",
+      "aliases": [],
+      "tier": "broken",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "pk": 1024,
+        "sk": 2048,
+        "sig": {
+          "min": 1,
+          "max": 4096
+        },
+        "seed": 0,
+        "ctx": 0
+      },
+      "upstream": {
+        "repo": "https://github.com/strongswan/strongswan",
+        "commit": "0a5f23d91f72c3fcabd00b9db9a4ac6dbaf7bf13",
+        "license": "GPL-2.0-or-later",
+        "files": [
+          "LICENSE",
+          "LICENSE.strongswan",
+          "asn1/asn1.h",
+          "asn1/asn1_parser.h",
+          "credentials/builder.h",
+          "credentials/cred_encoding.h",
+          "credentials/keys/private_key.h",
+          "credentials/keys/public_key.h",
+          "credentials/keys/signature_params.h",
+          "crypto/hashers/hasher.h",
+          "crypto/prfs/prf.h",
+          "crypto/rngs/rng.h",
+          "crypto/signers/signer.h",
+          "crypto/xofs/mgf1.h",
+          "crypto/xofs/xof.h",
+          "crypto/xofs/xof_bitspender.c",
+          "crypto/xofs/xof_bitspender.h",
+          "math/libnttfft/ntt_fft.c",
+          "math/libnttfft/ntt_fft.h",
+          "math/libnttfft/ntt_fft_params.c",
+          "math/libnttfft/ntt_fft_params.h",
+          "math/libnttfft/ntt_fft_reduce.h",
+          "plugins/bliss/bliss_bitpacker.c",
+          "plugins/bliss/bliss_bitpacker.h",
+          "plugins/bliss/bliss_huffman_code.c",
+          "plugins/bliss/bliss_huffman_code.h",
+          "plugins/bliss/bliss_huffman_code_1.c",
+          "plugins/bliss/bliss_huffman_code_3.c",
+          "plugins/bliss/bliss_huffman_code_4.c",
+          "plugins/bliss/bliss_huffman_coder.c",
+          "plugins/bliss/bliss_huffman_coder.h",
+          "plugins/bliss/bliss_param_set.c",
+          "plugins/bliss/bliss_param_set.h",
+          "plugins/bliss/bliss_private_key.c",
+          "plugins/bliss/bliss_private_key.h",
+          "plugins/bliss/bliss_public_key.c",
+          "plugins/bliss/bliss_public_key.h",
+          "plugins/bliss/bliss_sampler.c",
+          "plugins/bliss/bliss_sampler.h",
+          "plugins/bliss/bliss_signature.c",
+          "plugins/bliss/bliss_signature.h",
+          "plugins/bliss/bliss_utils.c",
+          "plugins/bliss/bliss_utils.h",
+          "plugins/mgf1/mgf1_xof.c",
+          "plugins/mgf1/mgf1_xof.h",
+          "plugins/sha1/sha1_hasher.c",
+          "plugins/sha1/sha1_hasher.h",
+          "plugins/sha2/sha2_hasher.c",
+          "plugins/sha2/sha2_hasher.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "sign/bliss/bliss-b-i",
+      "source": {
+        "tag": "library",
+        "label": "strongSwan (established library)"
+      }
+    },
+    {
+      "id": "bliss-b-iii",
+      "kind": "sign",
+      "category": "sign",
+      "family": "bliss",
+      "aliases": [],
+      "tier": "broken",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "pk": 1024,
+        "sk": 2048,
+        "sig": {
+          "min": 1,
+          "max": 4096
+        },
+        "seed": 0,
+        "ctx": 0
+      },
+      "upstream": {
+        "repo": "https://github.com/strongswan/strongswan",
+        "commit": "0a5f23d91f72c3fcabd00b9db9a4ac6dbaf7bf13",
+        "license": "GPL-2.0-or-later",
+        "files": [
+          "LICENSE",
+          "LICENSE.strongswan",
+          "asn1/asn1.h",
+          "asn1/asn1_parser.h",
+          "credentials/builder.h",
+          "credentials/cred_encoding.h",
+          "credentials/keys/private_key.h",
+          "credentials/keys/public_key.h",
+          "credentials/keys/signature_params.h",
+          "crypto/hashers/hasher.h",
+          "crypto/prfs/prf.h",
+          "crypto/rngs/rng.h",
+          "crypto/signers/signer.h",
+          "crypto/xofs/mgf1.h",
+          "crypto/xofs/xof.h",
+          "crypto/xofs/xof_bitspender.c",
+          "crypto/xofs/xof_bitspender.h",
+          "math/libnttfft/ntt_fft.c",
+          "math/libnttfft/ntt_fft.h",
+          "math/libnttfft/ntt_fft_params.c",
+          "math/libnttfft/ntt_fft_params.h",
+          "math/libnttfft/ntt_fft_reduce.h",
+          "plugins/bliss/bliss_bitpacker.c",
+          "plugins/bliss/bliss_bitpacker.h",
+          "plugins/bliss/bliss_huffman_code.c",
+          "plugins/bliss/bliss_huffman_code.h",
+          "plugins/bliss/bliss_huffman_code_1.c",
+          "plugins/bliss/bliss_huffman_code_3.c",
+          "plugins/bliss/bliss_huffman_code_4.c",
+          "plugins/bliss/bliss_huffman_coder.c",
+          "plugins/bliss/bliss_huffman_coder.h",
+          "plugins/bliss/bliss_param_set.c",
+          "plugins/bliss/bliss_param_set.h",
+          "plugins/bliss/bliss_private_key.c",
+          "plugins/bliss/bliss_private_key.h",
+          "plugins/bliss/bliss_public_key.c",
+          "plugins/bliss/bliss_public_key.h",
+          "plugins/bliss/bliss_sampler.c",
+          "plugins/bliss/bliss_sampler.h",
+          "plugins/bliss/bliss_signature.c",
+          "plugins/bliss/bliss_signature.h",
+          "plugins/bliss/bliss_utils.c",
+          "plugins/bliss/bliss_utils.h",
+          "plugins/mgf1/mgf1_xof.c",
+          "plugins/mgf1/mgf1_xof.h",
+          "plugins/sha1/sha1_hasher.c",
+          "plugins/sha1/sha1_hasher.h",
+          "plugins/sha2/sha2_hasher.c",
+          "plugins/sha2/sha2_hasher.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "sign/bliss/bliss-b-iii",
+      "source": {
+        "tag": "library",
+        "label": "strongSwan (established library)"
+      }
+    },
+    {
+      "id": "bliss-b-iv",
+      "kind": "sign",
+      "category": "sign",
+      "family": "bliss",
+      "aliases": [],
+      "tier": "broken",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "pk": 1024,
+        "sk": 2048,
+        "sig": {
+          "min": 1,
+          "max": 4096
+        },
+        "seed": 0,
+        "ctx": 0
+      },
+      "upstream": {
+        "repo": "https://github.com/strongswan/strongswan",
+        "commit": "0a5f23d91f72c3fcabd00b9db9a4ac6dbaf7bf13",
+        "license": "GPL-2.0-or-later",
+        "files": [
+          "LICENSE",
+          "LICENSE.strongswan",
+          "asn1/asn1.h",
+          "asn1/asn1_parser.h",
+          "credentials/builder.h",
+          "credentials/cred_encoding.h",
+          "credentials/keys/private_key.h",
+          "credentials/keys/public_key.h",
+          "credentials/keys/signature_params.h",
+          "crypto/hashers/hasher.h",
+          "crypto/prfs/prf.h",
+          "crypto/rngs/rng.h",
+          "crypto/signers/signer.h",
+          "crypto/xofs/mgf1.h",
+          "crypto/xofs/xof.h",
+          "crypto/xofs/xof_bitspender.c",
+          "crypto/xofs/xof_bitspender.h",
+          "math/libnttfft/ntt_fft.c",
+          "math/libnttfft/ntt_fft.h",
+          "math/libnttfft/ntt_fft_params.c",
+          "math/libnttfft/ntt_fft_params.h",
+          "math/libnttfft/ntt_fft_reduce.h",
+          "plugins/bliss/bliss_bitpacker.c",
+          "plugins/bliss/bliss_bitpacker.h",
+          "plugins/bliss/bliss_huffman_code.c",
+          "plugins/bliss/bliss_huffman_code.h",
+          "plugins/bliss/bliss_huffman_code_1.c",
+          "plugins/bliss/bliss_huffman_code_3.c",
+          "plugins/bliss/bliss_huffman_code_4.c",
+          "plugins/bliss/bliss_huffman_coder.c",
+          "plugins/bliss/bliss_huffman_coder.h",
+          "plugins/bliss/bliss_param_set.c",
+          "plugins/bliss/bliss_param_set.h",
+          "plugins/bliss/bliss_private_key.c",
+          "plugins/bliss/bliss_private_key.h",
+          "plugins/bliss/bliss_public_key.c",
+          "plugins/bliss/bliss_public_key.h",
+          "plugins/bliss/bliss_sampler.c",
+          "plugins/bliss/bliss_sampler.h",
+          "plugins/bliss/bliss_signature.c",
+          "plugins/bliss/bliss_signature.h",
+          "plugins/bliss/bliss_utils.c",
+          "plugins/bliss/bliss_utils.h",
+          "plugins/mgf1/mgf1_xof.c",
+          "plugins/mgf1/mgf1_xof.h",
+          "plugins/sha1/sha1_hasher.c",
+          "plugins/sha1/sha1_hasher.h",
+          "plugins/sha2/sha2_hasher.c",
+          "plugins/sha2/sha2_hasher.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "sign/bliss/bliss-b-iv",
+      "source": {
+        "tag": "library",
+        "label": "strongSwan (established library)"
+      }
+    },
+    {
       "id": "block-tea",
       "kind": "blockcipher",
       "category": "block",
@@ -20788,10 +21123,7 @@
       "sizes": {
         "pk": 363609,
         "sk": 16,
-        "sig": {
-          "min": 1,
-          "max": 34
-        },
+        "sig": 34,
         "seed": 0,
         "ctx": 0
       },
@@ -20944,10 +21276,7 @@
       "sizes": {
         "pk": 1264117,
         "sk": 24,
-        "sig": {
-          "min": 1,
-          "max": 53
-        },
+        "sig": 53,
         "seed": 0,
         "ctx": 0
       },
@@ -21100,10 +21429,7 @@
       "sizes": {
         "pk": 3087963,
         "sk": 32,
-        "sig": {
-          "min": 1,
-          "max": 74
-        },
+        "sig": 74,
         "seed": 0,
         "ctx": 0
       },
@@ -22768,6 +23094,35 @@
       "source": {
         "tag": "library",
         "label": "library (RHash)"
+      }
+    },
+    {
+      "id": "bulletproofs-plus",
+      "kind": "zk",
+      "category": "zk",
+      "family": "bulletproofs",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "feature": "bulletproofs",
+      "upstream": {
+        "crate": "tari_bulletproofs_plus",
+        "version": "=0.5.4",
+        "license": "BSD-3-Clause"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "zk/bulletproofs/bulletproofs-plus",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
       }
     },
     {
@@ -28285,6 +28640,77 @@
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "commit-verkle",
+      "kind": "zk",
+      "category": "zk",
+      "family": "commitment",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "upstream": {
+        "repo": "https://github.com/crate-crypto/rust-verkle",
+        "commit": "e27b8b4edf1992b4afa636c2fc7983bcc27ddb88",
+        "license": "MIT OR Apache-2.0",
+        "files": [
+          "LICENSE-APACHE",
+          "LICENSE-MIT",
+          "banderwagon/src/element.rs",
+          "banderwagon/src/lib.rs",
+          "banderwagon/src/msm.rs",
+          "banderwagon/src/msm_windowed_sign.rs",
+          "banderwagon/src/trait_impls.rs",
+          "banderwagon/src/trait_impls/from_to_bytes.rs",
+          "banderwagon/src/trait_impls/ops.rs",
+          "banderwagon/src/trait_impls/serialize.rs",
+          "ipa-multipoint/src/committer.rs",
+          "ipa-multipoint/src/crs.rs",
+          "ipa-multipoint/src/default_crs.rs",
+          "ipa-multipoint/src/ipa.rs",
+          "ipa-multipoint/src/lagrange_basis.rs",
+          "ipa-multipoint/src/lib.rs",
+          "ipa-multipoint/src/main.rs",
+          "ipa-multipoint/src/math_utils.rs",
+          "ipa-multipoint/src/multiproof.rs",
+          "ipa-multipoint/src/transcript.rs",
+          "verkle-db/src/lib.rs",
+          "verkle-db/src/rocksdb_impl.rs",
+          "verkle-db/src/sled_impl.rs",
+          "verkle-trie/src/config.rs",
+          "verkle-trie/src/constants.rs",
+          "verkle-trie/src/database.rs",
+          "verkle-trie/src/database/default.rs",
+          "verkle-trie/src/database/generic.rs",
+          "verkle-trie/src/database/memory_db.rs",
+          "verkle-trie/src/database/meta.rs",
+          "verkle-trie/src/errors.rs",
+          "verkle-trie/src/from_to_bytes.rs",
+          "verkle-trie/src/lib.rs",
+          "verkle-trie/src/proof.rs",
+          "verkle-trie/src/proof/golang_proof_format.rs",
+          "verkle-trie/src/proof/key_path_finder.rs",
+          "verkle-trie/src/proof/opening_data.rs",
+          "verkle-trie/src/proof/prover.rs",
+          "verkle-trie/src/proof/stateless_updater.rs",
+          "verkle-trie/src/proof/verifier.rs",
+          "verkle-trie/src/trie.rs"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "zk/commitment/commit-verkle",
+      "source": {
+        "tag": "library",
+        "label": "rust-verkle (crate-crypto, the Ethereum verkle tree library)"
       }
     },
     {
@@ -38913,6 +39339,165 @@
       }
     },
     {
+      "id": "dhkem-x25519-elligator-sha256",
+      "kind": "kem",
+      "category": "kem",
+      "family": "hpke",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "pk": 32,
+        "sk": 32,
+        "ct": 32,
+        "ss": 32,
+        "seed": 32,
+        "coins": 0
+      },
+      "upstream": {
+        "repo": "https://git.gnunet.org/gnunet.git",
+        "commit": "8c89d43739dcac566dd7e6875a09132d4d3c0285",
+        "license": "AGPL-3.0-or-later AND ISC AND (LGPL-3.0-or-later OR GPL-2.0-or-later)",
+        "files": [
+          "LICENSE",
+          "gnunet/crypto_ecc_x25519.inc",
+          "gnunet/crypto_elligator.c",
+          "gnunet/crypto_hkdf.c",
+          "gnunet/crypto_hpke_common.inc",
+          "gnunet/crypto_hpke_elligator.inc",
+          "libsodium/LICENSE",
+          "libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c",
+          "libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c",
+          "libsodium/src/libsodium/crypto_core/ed25519/core_ed25519.c",
+          "libsodium/src/libsodium/crypto_core/ed25519/core_h2c.c",
+          "libsodium/src/libsodium/crypto_core/ed25519/core_h2c.h",
+          "libsodium/src/libsodium/crypto_core/ed25519/ref10/ed25519_ref10.c",
+          "libsodium/src/libsodium/crypto_core/ed25519/ref10/fe_25_5/base.h",
+          "libsodium/src/libsodium/crypto_core/ed25519/ref10/fe_25_5/base2.h",
+          "libsodium/src/libsodium/crypto_core/ed25519/ref10/fe_25_5/constants.h",
+          "libsodium/src/libsodium/crypto_core/ed25519/ref10/fe_25_5/fe.h",
+          "libsodium/src/libsodium/crypto_core/ed25519/ref10/fe_51/base.h",
+          "libsodium/src/libsodium/crypto_core/ed25519/ref10/fe_51/base2.h",
+          "libsodium/src/libsodium/crypto_core/ed25519/ref10/fe_51/constants.h",
+          "libsodium/src/libsodium/crypto_core/ed25519/ref10/fe_51/fe.h",
+          "libsodium/src/libsodium/crypto_core/ed25519/ref10/safegcd.h",
+          "libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c",
+          "libsodium/src/libsodium/crypto_hash/sha512/cp/hash_sha512_cp.c",
+          "libsodium/src/libsodium/crypto_scalarmult/curve25519/ref10/x25519_ref10.c",
+          "libsodium/src/libsodium/crypto_scalarmult/curve25519/ref10/x25519_ref10.h",
+          "libsodium/src/libsodium/crypto_scalarmult/curve25519/scalarmult_curve25519.c",
+          "libsodium/src/libsodium/crypto_scalarmult/curve25519/scalarmult_curve25519.h",
+          "libsodium/src/libsodium/crypto_scalarmult/ed25519/ref10/scalarmult_ed25519_ref10.c",
+          "libsodium/src/libsodium/crypto_verify/verify.c",
+          "libsodium/src/libsodium/include/sodium.h",
+          "libsodium/src/libsodium/include/sodium/core.h",
+          "libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h",
+          "libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h",
+          "libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h",
+          "libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h",
+          "libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h",
+          "libsodium/src/libsodium/include/sodium/crypto_auth.h",
+          "libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h",
+          "libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h",
+          "libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h",
+          "libsodium/src/libsodium/include/sodium/crypto_box.h",
+          "libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h",
+          "libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h",
+          "libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h",
+          "libsodium/src/libsodium/include/sodium/crypto_core_hchacha20.h",
+          "libsodium/src/libsodium/include/sodium/crypto_core_hsalsa20.h",
+          "libsodium/src/libsodium/include/sodium/crypto_core_keccak1600.h",
+          "libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h",
+          "libsodium/src/libsodium/include/sodium/crypto_core_salsa20.h",
+          "libsodium/src/libsodium/include/sodium/crypto_core_salsa2012.h",
+          "libsodium/src/libsodium/include/sodium/crypto_core_salsa208.h",
+          "libsodium/src/libsodium/include/sodium/crypto_generichash.h",
+          "libsodium/src/libsodium/include/sodium/crypto_generichash_blake2b.h",
+          "libsodium/src/libsodium/include/sodium/crypto_hash.h",
+          "libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h",
+          "libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h",
+          "libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h",
+          "libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h",
+          "libsodium/src/libsodium/include/sodium/crypto_kdf.h",
+          "libsodium/src/libsodium/include/sodium/crypto_kdf_blake2b.h",
+          "libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h",
+          "libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h",
+          "libsodium/src/libsodium/include/sodium/crypto_kem.h",
+          "libsodium/src/libsodium/include/sodium/crypto_kem_mlkem768.h",
+          "libsodium/src/libsodium/include/sodium/crypto_kem_xwing.h",
+          "libsodium/src/libsodium/include/sodium/crypto_kx.h",
+          "libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h",
+          "libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h",
+          "libsodium/src/libsodium/include/sodium/crypto_pwhash.h",
+          "libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h",
+          "libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h",
+          "libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h",
+          "libsodium/src/libsodium/include/sodium/crypto_scalarmult.h",
+          "libsodium/src/libsodium/include/sodium/crypto_scalarmult_curve25519.h",
+          "libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h",
+          "libsodium/src/libsodium/include/sodium/crypto_scalarmult_ristretto255.h",
+          "libsodium/src/libsodium/include/sodium/crypto_secretbox.h",
+          "libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h",
+          "libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h",
+          "libsodium/src/libsodium/include/sodium/crypto_secretstream_xchacha20poly1305.h",
+          "libsodium/src/libsodium/include/sodium/crypto_shorthash.h",
+          "libsodium/src/libsodium/include/sodium/crypto_shorthash_siphash24.h",
+          "libsodium/src/libsodium/include/sodium/crypto_sign.h",
+          "libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h",
+          "libsodium/src/libsodium/include/sodium/crypto_sign_mldsa44.h",
+          "libsodium/src/libsodium/include/sodium/crypto_stream.h",
+          "libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h",
+          "libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h",
+          "libsodium/src/libsodium/include/sodium/crypto_stream_salsa2012.h",
+          "libsodium/src/libsodium/include/sodium/crypto_stream_salsa208.h",
+          "libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h",
+          "libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h",
+          "libsodium/src/libsodium/include/sodium/crypto_verify_16.h",
+          "libsodium/src/libsodium/include/sodium/crypto_verify_32.h",
+          "libsodium/src/libsodium/include/sodium/crypto_verify_64.h",
+          "libsodium/src/libsodium/include/sodium/crypto_xof_shake128.h",
+          "libsodium/src/libsodium/include/sodium/crypto_xof_shake256.h",
+          "libsodium/src/libsodium/include/sodium/crypto_xof_turboshake128.h",
+          "libsodium/src/libsodium/include/sodium/crypto_xof_turboshake256.h",
+          "libsodium/src/libsodium/include/sodium/export.h",
+          "libsodium/src/libsodium/include/sodium/private/asm_cet.h",
+          "libsodium/src/libsodium/include/sodium/private/chacha20_ietf_ext.h",
+          "libsodium/src/libsodium/include/sodium/private/common.h",
+          "libsodium/src/libsodium/include/sodium/private/ed25519_ref10.h",
+          "libsodium/src/libsodium/include/sodium/private/ed25519_ref10_fe_25_5.h",
+          "libsodium/src/libsodium/include/sodium/private/ed25519_ref10_fe_51.h",
+          "libsodium/src/libsodium/include/sodium/private/implementations.h",
+          "libsodium/src/libsodium/include/sodium/private/mutex.h",
+          "libsodium/src/libsodium/include/sodium/private/quirks.h",
+          "libsodium/src/libsodium/include/sodium/private/softaes.h",
+          "libsodium/src/libsodium/include/sodium/private/sse2_64_32.h",
+          "libsodium/src/libsodium/include/sodium/randombytes.h",
+          "libsodium/src/libsodium/include/sodium/randombytes_internal_random.h",
+          "libsodium/src/libsodium/include/sodium/randombytes_sysrandom.h",
+          "libsodium/src/libsodium/include/sodium/runtime.h",
+          "libsodium/src/libsodium/include/sodium/utils.h",
+          "libsodium/src/libsodium/include/sodium/version.h",
+          "libsodium/src/libsodium/sodium/utils.c",
+          "mini-gmp/mini-gmp.c",
+          "mini-gmp/mini-gmp.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "kem/hpke/dhkem-x25519-elligator-sha256",
+      "source": {
+        "tag": "library",
+        "label": "GNUnet (git.gnunet.org)"
+      }
+    },
+    {
       "id": "dicing",
       "kind": "streamcipher",
       "category": "stream",
@@ -41636,10 +42221,7 @@
       "sizes": {
         "pk": 28987,
         "sk": 122,
-        "sig": {
-          "min": 1,
-          "max": 639
-        },
+        "sig": 639,
         "seed": 0,
         "ctx": 0
       },
@@ -64306,10 +64888,7 @@
       "sizes": {
         "pk": 56,
         "sk": 144,
-        "sig": {
-          "min": 1,
-          "max": 112
-        },
+        "sig": 112,
         "seed": 0,
         "ctx": 0
       },
@@ -65307,10 +65886,7 @@
       "sizes": {
         "pk": 840,
         "sk": 32,
-        "sig": {
-          "min": 1,
-          "max": 232
-        },
+        "sig": 232,
         "seed": 0,
         "ctx": 0
       },
@@ -65363,10 +65939,7 @@
       "sizes": {
         "pk": 2576,
         "sk": 32,
-        "sig": {
-          "min": 1,
-          "max": 304
-        },
+        "sig": 304,
         "seed": 0,
         "ctx": 0
       },
@@ -65893,10 +66466,7 @@
       "sizes": {
         "pk": 83490,
         "sk": 368,
-        "sig": {
-          "min": 1,
-          "max": 169
-        },
+        "sig": 169,
         "seed": 0,
         "ctx": 0
       },
@@ -65954,10 +66524,7 @@
       "sizes": {
         "pk": 83490,
         "sk": 368,
-        "sig": {
-          "min": 1,
-          "max": 169
-        },
+        "sig": 169,
         "seed": 0,
         "ctx": 0
       },
@@ -66015,10 +66582,7 @@
       "sizes": {
         "pk": 191574,
         "sk": 532,
-        "sig": {
-          "min": 1,
-          "max": 255
-        },
+        "sig": 255,
         "seed": 0,
         "ctx": 0
       },
@@ -66076,10 +66640,7 @@
       "sizes": {
         "pk": 348975,
         "sk": 701,
-        "sig": {
-          "min": 1,
-          "max": 344
-        },
+        "sig": 344,
         "seed": 0,
         "ctx": 0
       },
@@ -66137,10 +66698,7 @@
       "sizes": {
         "pk": 1107,
         "sk": 419,
-        "sig": {
-          "min": 1,
-          "max": 369
-        },
+        "sig": 369,
         "seed": 0,
         "ctx": 0
       },
@@ -66196,10 +66754,7 @@
       "sizes": {
         "pk": 2623,
         "sk": 925,
-        "sig": {
-          "min": 1,
-          "max": 875
-        },
+        "sig": 875,
         "seed": 0,
         "ctx": 0
       },
@@ -67902,10 +68457,7 @@
       "sizes": {
         "pk": 1285120,
         "sk": 331074,
-        "sig": {
-          "min": 1,
-          "max": 528
-        },
+        "sig": 528,
         "seed": 0,
         "ctx": 0
       },
@@ -67961,10 +68513,7 @@
       "sizes": {
         "pk": 2129400,
         "sk": 24592,
-        "sig": {
-          "min": 1,
-          "max": 1040
-        },
+        "sig": 1040,
         "seed": 0,
         "ctx": 0
       },
@@ -74144,6 +74693,399 @@
       }
     },
     {
+      "id": "fhe-bfv",
+      "kind": "he",
+      "category": "fhe",
+      "family": "bfv",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "upstream": {
+        "repo": "https://github.com/microsoft/SEAL",
+        "commit": "61cc4c779e4fac2ef13f8d3daab716298d345e2e",
+        "license": "MIT",
+        "files": [
+          "LICENSE",
+          "native/src/seal/batchencoder.cpp",
+          "native/src/seal/batchencoder.h",
+          "native/src/seal/ciphertext.cpp",
+          "native/src/seal/ciphertext.h",
+          "native/src/seal/ckks.cpp",
+          "native/src/seal/ckks.h",
+          "native/src/seal/context.cpp",
+          "native/src/seal/context.h",
+          "native/src/seal/decryptor.cpp",
+          "native/src/seal/decryptor.h",
+          "native/src/seal/dynarray.h",
+          "native/src/seal/encryptionparams.cpp",
+          "native/src/seal/encryptionparams.h",
+          "native/src/seal/encryptor.cpp",
+          "native/src/seal/encryptor.h",
+          "native/src/seal/evaluator.cpp",
+          "native/src/seal/evaluator.h",
+          "native/src/seal/galoiskeys.h",
+          "native/src/seal/keygenerator.cpp",
+          "native/src/seal/keygenerator.h",
+          "native/src/seal/kswitchkeys.cpp",
+          "native/src/seal/kswitchkeys.h",
+          "native/src/seal/memorymanager.cpp",
+          "native/src/seal/memorymanager.h",
+          "native/src/seal/modulus.cpp",
+          "native/src/seal/modulus.h",
+          "native/src/seal/plaintext.cpp",
+          "native/src/seal/plaintext.h",
+          "native/src/seal/publickey.h",
+          "native/src/seal/randomgen.cpp",
+          "native/src/seal/randomgen.h",
+          "native/src/seal/randomtostd.h",
+          "native/src/seal/relinkeys.h",
+          "native/src/seal/seal.h",
+          "native/src/seal/secretkey.h",
+          "native/src/seal/serializable.h",
+          "native/src/seal/serialization.cpp",
+          "native/src/seal/serialization.h",
+          "native/src/seal/util/bitpack.cpp",
+          "native/src/seal/util/bitpack.h",
+          "native/src/seal/util/blake2-impl.h",
+          "native/src/seal/util/blake2.h",
+          "native/src/seal/util/blake2b.c",
+          "native/src/seal/util/blake2xb.c",
+          "native/src/seal/util/clang.h",
+          "native/src/seal/util/clipnormal.cpp",
+          "native/src/seal/util/clipnormal.h",
+          "native/src/seal/util/common.cpp",
+          "native/src/seal/util/common.h",
+          "native/src/seal/util/croots.cpp",
+          "native/src/seal/util/croots.h",
+          "native/src/seal/util/defines.h",
+          "native/src/seal/util/dwthandler.h",
+          "native/src/seal/util/fips202.c",
+          "native/src/seal/util/fips202.h",
+          "native/src/seal/util/galois.cpp",
+          "native/src/seal/util/galois.h",
+          "native/src/seal/util/gcc.h",
+          "native/src/seal/util/globals.cpp",
+          "native/src/seal/util/globals.h",
+          "native/src/seal/util/hash.cpp",
+          "native/src/seal/util/hash.h",
+          "native/src/seal/util/hestdparms.h",
+          "native/src/seal/util/iterator.cpp",
+          "native/src/seal/util/iterator.h",
+          "native/src/seal/util/locks.h",
+          "native/src/seal/util/mempool.cpp",
+          "native/src/seal/util/mempool.h",
+          "native/src/seal/util/msvc.h",
+          "native/src/seal/util/ntt.cpp",
+          "native/src/seal/util/ntt.h",
+          "native/src/seal/util/numth.cpp",
+          "native/src/seal/util/numth.h",
+          "native/src/seal/util/pointer.h",
+          "native/src/seal/util/polyarithsmallmod.cpp",
+          "native/src/seal/util/polyarithsmallmod.h",
+          "native/src/seal/util/polycore.h",
+          "native/src/seal/util/rlwe.cpp",
+          "native/src/seal/util/rlwe.h",
+          "native/src/seal/util/rns.cpp",
+          "native/src/seal/util/rns.h",
+          "native/src/seal/util/scalingvariant.cpp",
+          "native/src/seal/util/scalingvariant.h",
+          "native/src/seal/util/streambuf.cpp",
+          "native/src/seal/util/streambuf.h",
+          "native/src/seal/util/uintarith.cpp",
+          "native/src/seal/util/uintarith.h",
+          "native/src/seal/util/uintarithmod.cpp",
+          "native/src/seal/util/uintarithmod.h",
+          "native/src/seal/util/uintarithsmallmod.cpp",
+          "native/src/seal/util/uintarithsmallmod.h",
+          "native/src/seal/util/uintcore.cpp",
+          "native/src/seal/util/uintcore.h",
+          "native/src/seal/util/ztools.cpp",
+          "native/src/seal/util/ztools.h",
+          "native/src/seal/valcheck.cpp",
+          "native/src/seal/valcheck.h",
+          "native/src/seal/version.h"
+        ]
+      },
+      "smoke": "skip",
+      "smoke_reason": "a plaintext is a vector of slots, not the one-byte integer of the smoke test; the crate tests cover every operation",
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "fhe/bfv/fhe-bfv",
+      "source": {
+        "tag": "library",
+        "label": "Microsoft SEAL"
+      }
+    },
+    {
+      "id": "fhe-bgv",
+      "kind": "he",
+      "category": "fhe",
+      "family": "bgv",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "upstream": {
+        "repo": "https://github.com/microsoft/SEAL",
+        "commit": "61cc4c779e4fac2ef13f8d3daab716298d345e2e",
+        "license": "MIT",
+        "files": [
+          "LICENSE",
+          "native/src/seal/batchencoder.cpp",
+          "native/src/seal/batchencoder.h",
+          "native/src/seal/ciphertext.cpp",
+          "native/src/seal/ciphertext.h",
+          "native/src/seal/ckks.cpp",
+          "native/src/seal/ckks.h",
+          "native/src/seal/context.cpp",
+          "native/src/seal/context.h",
+          "native/src/seal/decryptor.cpp",
+          "native/src/seal/decryptor.h",
+          "native/src/seal/dynarray.h",
+          "native/src/seal/encryptionparams.cpp",
+          "native/src/seal/encryptionparams.h",
+          "native/src/seal/encryptor.cpp",
+          "native/src/seal/encryptor.h",
+          "native/src/seal/evaluator.cpp",
+          "native/src/seal/evaluator.h",
+          "native/src/seal/galoiskeys.h",
+          "native/src/seal/keygenerator.cpp",
+          "native/src/seal/keygenerator.h",
+          "native/src/seal/kswitchkeys.cpp",
+          "native/src/seal/kswitchkeys.h",
+          "native/src/seal/memorymanager.cpp",
+          "native/src/seal/memorymanager.h",
+          "native/src/seal/modulus.cpp",
+          "native/src/seal/modulus.h",
+          "native/src/seal/plaintext.cpp",
+          "native/src/seal/plaintext.h",
+          "native/src/seal/publickey.h",
+          "native/src/seal/randomgen.cpp",
+          "native/src/seal/randomgen.h",
+          "native/src/seal/randomtostd.h",
+          "native/src/seal/relinkeys.h",
+          "native/src/seal/seal.h",
+          "native/src/seal/secretkey.h",
+          "native/src/seal/serializable.h",
+          "native/src/seal/serialization.cpp",
+          "native/src/seal/serialization.h",
+          "native/src/seal/util/bitpack.cpp",
+          "native/src/seal/util/bitpack.h",
+          "native/src/seal/util/blake2-impl.h",
+          "native/src/seal/util/blake2.h",
+          "native/src/seal/util/blake2b.c",
+          "native/src/seal/util/blake2xb.c",
+          "native/src/seal/util/clang.h",
+          "native/src/seal/util/clipnormal.cpp",
+          "native/src/seal/util/clipnormal.h",
+          "native/src/seal/util/common.cpp",
+          "native/src/seal/util/common.h",
+          "native/src/seal/util/croots.cpp",
+          "native/src/seal/util/croots.h",
+          "native/src/seal/util/defines.h",
+          "native/src/seal/util/dwthandler.h",
+          "native/src/seal/util/fips202.c",
+          "native/src/seal/util/fips202.h",
+          "native/src/seal/util/galois.cpp",
+          "native/src/seal/util/galois.h",
+          "native/src/seal/util/gcc.h",
+          "native/src/seal/util/globals.cpp",
+          "native/src/seal/util/globals.h",
+          "native/src/seal/util/hash.cpp",
+          "native/src/seal/util/hash.h",
+          "native/src/seal/util/hestdparms.h",
+          "native/src/seal/util/iterator.cpp",
+          "native/src/seal/util/iterator.h",
+          "native/src/seal/util/locks.h",
+          "native/src/seal/util/mempool.cpp",
+          "native/src/seal/util/mempool.h",
+          "native/src/seal/util/msvc.h",
+          "native/src/seal/util/ntt.cpp",
+          "native/src/seal/util/ntt.h",
+          "native/src/seal/util/numth.cpp",
+          "native/src/seal/util/numth.h",
+          "native/src/seal/util/pointer.h",
+          "native/src/seal/util/polyarithsmallmod.cpp",
+          "native/src/seal/util/polyarithsmallmod.h",
+          "native/src/seal/util/polycore.h",
+          "native/src/seal/util/rlwe.cpp",
+          "native/src/seal/util/rlwe.h",
+          "native/src/seal/util/rns.cpp",
+          "native/src/seal/util/rns.h",
+          "native/src/seal/util/scalingvariant.cpp",
+          "native/src/seal/util/scalingvariant.h",
+          "native/src/seal/util/streambuf.cpp",
+          "native/src/seal/util/streambuf.h",
+          "native/src/seal/util/uintarith.cpp",
+          "native/src/seal/util/uintarith.h",
+          "native/src/seal/util/uintarithmod.cpp",
+          "native/src/seal/util/uintarithmod.h",
+          "native/src/seal/util/uintarithsmallmod.cpp",
+          "native/src/seal/util/uintarithsmallmod.h",
+          "native/src/seal/util/uintcore.cpp",
+          "native/src/seal/util/uintcore.h",
+          "native/src/seal/util/ztools.cpp",
+          "native/src/seal/util/ztools.h",
+          "native/src/seal/valcheck.cpp",
+          "native/src/seal/valcheck.h",
+          "native/src/seal/version.h"
+        ]
+      },
+      "smoke": "skip",
+      "smoke_reason": "a plaintext is a vector of slots, not the one-byte integer of the smoke test; the crate tests cover every operation",
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "fhe/bgv/fhe-bgv",
+      "source": {
+        "tag": "library",
+        "label": "Microsoft SEAL"
+      }
+    },
+    {
+      "id": "fhe-ckks",
+      "kind": "he",
+      "category": "fhe",
+      "family": "ckks",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "upstream": {
+        "repo": "https://github.com/microsoft/SEAL",
+        "commit": "61cc4c779e4fac2ef13f8d3daab716298d345e2e",
+        "license": "MIT",
+        "files": [
+          "LICENSE",
+          "native/src/seal/batchencoder.cpp",
+          "native/src/seal/batchencoder.h",
+          "native/src/seal/ciphertext.cpp",
+          "native/src/seal/ciphertext.h",
+          "native/src/seal/ckks.cpp",
+          "native/src/seal/ckks.h",
+          "native/src/seal/context.cpp",
+          "native/src/seal/context.h",
+          "native/src/seal/decryptor.cpp",
+          "native/src/seal/decryptor.h",
+          "native/src/seal/dynarray.h",
+          "native/src/seal/encryptionparams.cpp",
+          "native/src/seal/encryptionparams.h",
+          "native/src/seal/encryptor.cpp",
+          "native/src/seal/encryptor.h",
+          "native/src/seal/evaluator.cpp",
+          "native/src/seal/evaluator.h",
+          "native/src/seal/galoiskeys.h",
+          "native/src/seal/keygenerator.cpp",
+          "native/src/seal/keygenerator.h",
+          "native/src/seal/kswitchkeys.cpp",
+          "native/src/seal/kswitchkeys.h",
+          "native/src/seal/memorymanager.cpp",
+          "native/src/seal/memorymanager.h",
+          "native/src/seal/modulus.cpp",
+          "native/src/seal/modulus.h",
+          "native/src/seal/plaintext.cpp",
+          "native/src/seal/plaintext.h",
+          "native/src/seal/publickey.h",
+          "native/src/seal/randomgen.cpp",
+          "native/src/seal/randomgen.h",
+          "native/src/seal/randomtostd.h",
+          "native/src/seal/relinkeys.h",
+          "native/src/seal/seal.h",
+          "native/src/seal/secretkey.h",
+          "native/src/seal/serializable.h",
+          "native/src/seal/serialization.cpp",
+          "native/src/seal/serialization.h",
+          "native/src/seal/util/bitpack.cpp",
+          "native/src/seal/util/bitpack.h",
+          "native/src/seal/util/blake2-impl.h",
+          "native/src/seal/util/blake2.h",
+          "native/src/seal/util/blake2b.c",
+          "native/src/seal/util/blake2xb.c",
+          "native/src/seal/util/clang.h",
+          "native/src/seal/util/clipnormal.cpp",
+          "native/src/seal/util/clipnormal.h",
+          "native/src/seal/util/common.cpp",
+          "native/src/seal/util/common.h",
+          "native/src/seal/util/croots.cpp",
+          "native/src/seal/util/croots.h",
+          "native/src/seal/util/defines.h",
+          "native/src/seal/util/dwthandler.h",
+          "native/src/seal/util/fips202.c",
+          "native/src/seal/util/fips202.h",
+          "native/src/seal/util/galois.cpp",
+          "native/src/seal/util/galois.h",
+          "native/src/seal/util/gcc.h",
+          "native/src/seal/util/globals.cpp",
+          "native/src/seal/util/globals.h",
+          "native/src/seal/util/hash.cpp",
+          "native/src/seal/util/hash.h",
+          "native/src/seal/util/hestdparms.h",
+          "native/src/seal/util/iterator.cpp",
+          "native/src/seal/util/iterator.h",
+          "native/src/seal/util/locks.h",
+          "native/src/seal/util/mempool.cpp",
+          "native/src/seal/util/mempool.h",
+          "native/src/seal/util/msvc.h",
+          "native/src/seal/util/ntt.cpp",
+          "native/src/seal/util/ntt.h",
+          "native/src/seal/util/numth.cpp",
+          "native/src/seal/util/numth.h",
+          "native/src/seal/util/pointer.h",
+          "native/src/seal/util/polyarithsmallmod.cpp",
+          "native/src/seal/util/polyarithsmallmod.h",
+          "native/src/seal/util/polycore.h",
+          "native/src/seal/util/rlwe.cpp",
+          "native/src/seal/util/rlwe.h",
+          "native/src/seal/util/rns.cpp",
+          "native/src/seal/util/rns.h",
+          "native/src/seal/util/scalingvariant.cpp",
+          "native/src/seal/util/scalingvariant.h",
+          "native/src/seal/util/streambuf.cpp",
+          "native/src/seal/util/streambuf.h",
+          "native/src/seal/util/uintarith.cpp",
+          "native/src/seal/util/uintarith.h",
+          "native/src/seal/util/uintarithmod.cpp",
+          "native/src/seal/util/uintarithmod.h",
+          "native/src/seal/util/uintarithsmallmod.cpp",
+          "native/src/seal/util/uintarithsmallmod.h",
+          "native/src/seal/util/uintcore.cpp",
+          "native/src/seal/util/uintcore.h",
+          "native/src/seal/util/ztools.cpp",
+          "native/src/seal/util/ztools.h",
+          "native/src/seal/valcheck.cpp",
+          "native/src/seal/valcheck.h",
+          "native/src/seal/version.h"
+        ]
+      },
+      "smoke": "skip",
+      "smoke_reason": "a plaintext is a vector of slots, not the one-byte integer of the smoke test; the crate tests cover every operation",
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "fhe/ckks/fhe-ckks",
+      "source": {
+        "tag": "library",
+        "label": "Microsoft SEAL"
+      }
+    },
+    {
       "id": "fhe-damgard-jurik",
       "kind": "he",
       "category": "fhe",
@@ -77476,10 +78418,7 @@
       "sizes": {
         "pk": 10244,
         "sk": 10244,
-        "sig": {
-          "min": 1,
-          "max": 6656
-        },
+        "sig": 6656,
         "seed": 0,
         "ctx": 0
       },
@@ -77523,10 +78462,7 @@
       "sizes": {
         "pk": 24584,
         "sk": 25608,
-        "sig": {
-          "min": 1,
-          "max": 10752
-        },
+        "sig": 10752,
         "seed": 0,
         "ctx": 0
       },
@@ -77570,10 +78506,7 @@
       "sizes": {
         "pk": 55308,
         "sk": 57356,
-        "sig": {
-          "min": 1,
-          "max": 16896
-        },
+        "sig": 16896,
         "seed": 0,
         "ctx": 0
       },
@@ -77617,10 +78550,7 @@
       "sizes": {
         "pk": 110604,
         "sk": 114700,
-        "sig": {
-          "min": 1,
-          "max": 33792
-        },
+        "sig": 33792,
         "seed": 0,
         "ctx": 0
       },
@@ -78092,10 +79022,7 @@
       "sizes": {
         "pk": 1318,
         "sk": 2636,
-        "sig": {
-          "min": 1,
-          "max": 1100
-        },
+        "sig": 1100,
         "seed": 0,
         "ctx": 0
       },
@@ -78150,10 +79077,7 @@
       "sizes": {
         "pk": 1982,
         "sk": 3964,
-        "sig": {
-          "min": 1,
-          "max": 1620
-        },
+        "sig": 1620,
         "seed": 0,
         "ctx": 0
       },
@@ -78208,10 +79132,7 @@
       "sizes": {
         "pk": 2638,
         "sk": 5276,
-        "sig": {
-          "min": 1,
-          "max": 2130
-        },
+        "sig": 2130,
         "seed": 0,
         "ctx": 0
       },
@@ -78763,10 +79684,7 @@
       "sizes": {
         "pk": 1760,
         "sk": 288,
-        "sig": {
-          "min": 1,
-          "max": 1952
-        },
+        "sig": 1952,
         "seed": 0,
         "ctx": 0
       },
@@ -78824,10 +79742,7 @@
       "sizes": {
         "pk": 1952,
         "sk": 288,
-        "sig": {
-          "min": 1,
-          "max": 2080
-        },
+        "sig": 2080,
         "seed": 0,
         "ctx": 0
       },
@@ -78885,10 +79800,7 @@
       "sizes": {
         "pk": 3040,
         "sk": 544,
-        "sig": {
-          "min": 1,
-          "max": 3104
-        },
+        "sig": 3104,
         "seed": 0,
         "ctx": 0
       },
@@ -78982,10 +79894,7 @@
       "sizes": {
         "pk": 417408,
         "sk": 14520,
-        "sig": {
-          "min": 1,
-          "max": 33
-        },
+        "sig": 33,
         "seed": 0,
         "ctx": 0
       },
@@ -79351,10 +80260,7 @@
       "sizes": {
         "pk": 352188,
         "sk": 16,
-        "sig": {
-          "min": 1,
-          "max": 33
-        },
+        "sig": 33,
         "seed": 0,
         "ctx": 0
       },
@@ -79507,10 +80413,7 @@
       "sizes": {
         "pk": 1237964,
         "sk": 24,
-        "sig": {
-          "min": 1,
-          "max": 52
-        },
+        "sig": 52,
         "seed": 0,
         "ctx": 0
       },
@@ -79663,10 +80566,7 @@
       "sizes": {
         "pk": 3040700,
         "sk": 32,
-        "sig": {
-          "min": 1,
-          "max": 72
-        },
+        "sig": 72,
         "seed": 0,
         "ctx": 0
       },
@@ -86137,6 +87037,84 @@
         ]
       },
       "dir": "kex/hisil/hecfp64e2i",
+      "source": {
+        "tag": "supercop",
+        "label": "SUPERCOP (eBACS)"
+      }
+    },
+    {
+      "id": "hector",
+      "kind": "sign",
+      "category": "sign",
+      "family": "hector",
+      "aliases": [],
+      "tier": "legacy",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "pk": 60,
+        "sk": 29,
+        "sig": {
+          "min": 87,
+          "max": 4294967295
+        },
+        "seed": 0,
+        "ctx": 0
+      },
+      "upstream": {
+        "url": "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz",
+        "sha256": "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288",
+        "license": "NOASSERTION AND (LGPL-3.0-or-later OR GPL-2.0-or-later)",
+        "files": [
+          "LICENSE",
+          "mini-gmp.c",
+          "mini-gmp.h",
+          "ref/api.h",
+          "ref/common.c",
+          "ref/common.h",
+          "ref/config.c",
+          "ref/config.h",
+          "ref/conversion.c",
+          "ref/conversion.h",
+          "ref/curve.c",
+          "ref/curve.h",
+          "ref/divclass.c",
+          "ref/divclass.h",
+          "ref/dump_poly.h",
+          "ref/field.h",
+          "ref/generator.c",
+          "ref/generator.h",
+          "ref/hector_sig.c",
+          "ref/implementors",
+          "ref/mpfq.h",
+          "ref/mpfq_2_113.c",
+          "ref/mpfq_2_113.h",
+          "ref/mpfq_name_K.h",
+          "ref/sizes.h",
+          "ref/useshort.c",
+          "ref/wnaf.c",
+          "ref/wnaf.h",
+          "ref/x86_32/curve.c",
+          "ref/x86_32/generator.c",
+          "ref/x86_32/mpfq_2_113.c",
+          "ref/x86_32/mpfq_2_113.h",
+          "ref/x86_32/precompute32_out.c",
+          "ref/x86_64/curve.c",
+          "ref/x86_64/generator.c",
+          "ref/x86_64/mpfq_2_113.c",
+          "ref/x86_64/mpfq_2_113.h",
+          "ref/x86_64/precompute64_out.c"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "sign/hector/hector",
       "source": {
         "tag": "supercop",
         "label": "SUPERCOP (eBACS)"
@@ -106623,10 +107601,7 @@
       "sizes": {
         "pk": 1536,
         "sk": 256,
-        "sig": {
-          "min": 1,
-          "max": 1184
-        },
+        "sig": 1184,
         "seed": 0,
         "ctx": 0
       },
@@ -144088,10 +145063,7 @@
       "sizes": {
         "pk": 13220,
         "sk": 2416,
-        "sig": {
-          "min": 1,
-          "max": 12976
-        },
+        "sig": 12976,
         "seed": 0,
         "ctx": 0
       },
@@ -144147,10 +145119,7 @@
       "sizes": {
         "pk": 134180,
         "sk": 9968,
-        "sig": {
-          "min": 1,
-          "max": 132528
-        },
+        "sig": 132528,
         "seed": 0,
         "ctx": 0
       },
@@ -144206,10 +145175,7 @@
       "sizes": {
         "pk": 167717,
         "sk": 12444,
-        "sig": {
-          "min": 1,
-          "max": 165464
-        },
+        "sig": 165464,
         "seed": 0,
         "ctx": 0
       },
@@ -144265,10 +145231,7 @@
       "sizes": {
         "pk": 41711,
         "sk": 4420,
-        "sig": {
-          "min": 1,
-          "max": 41080
-        },
+        "sig": 41080,
         "seed": 0,
         "ctx": 0
       },
@@ -144324,10 +145287,7 @@
       "sizes": {
         "pk": 55604,
         "sk": 5872,
-        "sig": {
-          "min": 1,
-          "max": 54736
-        },
+        "sig": 54736,
         "seed": 0,
         "ctx": 0
       },
@@ -144383,10 +145343,7 @@
       "sizes": {
         "pk": 9923,
         "sk": 1828,
-        "sig": {
-          "min": 1,
-          "max": 9896
-        },
+        "sig": 9896,
         "seed": 0,
         "ctx": 0
       },
@@ -144467,6 +145424,50 @@
       "source": {
         "tag": "designer",
         "label": "designer's reference (Mercy, Paul Crowley)"
+      }
+    },
+    {
+      "id": "merkle-tree-signature",
+      "kind": "statefulsign",
+      "category": "sign",
+      "family": "merkle",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "pk": 32,
+        "sk": 262148,
+        "sig": {
+          "min": 1,
+          "max": 65536
+        },
+        "seed": 0
+      },
+      "upstream": {
+        "repo": "https://github.com/gdavidbutler/MerkleLamportSignature",
+        "commit": "70c2e7ea1220f1302845eb5bc9131ca6fc175783",
+        "license": "LGPL-3.0-or-later",
+        "files": [
+          "COPYING.LESSER",
+          "LICENSE",
+          "README.md",
+          "mls.c",
+          "mls.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "sign/merkle/merkle-tree-signature",
+      "source": {
+        "tag": "third-party",
+        "label": "G. David Butler implementation of a Merkle-Lamport signature scheme (not by the designer)"
       }
     },
     {
@@ -156842,10 +157843,7 @@
       "sizes": {
         "pk": 206112,
         "sk": 401,
-        "sig": {
-          "min": 1,
-          "max": 20
-        },
+        "sig": 20,
         "seed": 0,
         "ctx": 0
       },
@@ -156889,10 +157887,7 @@
       "sizes": {
         "pk": 333540,
         "sk": 465,
-        "sig": {
-          "min": 1,
-          "max": 24
-        },
+        "sig": 24,
         "seed": 0,
         "ctx": 0
       },
@@ -156935,10 +157930,7 @@
       "sizes": {
         "pk": 529242,
         "sk": 529,
-        "sig": {
-          "min": 1,
-          "max": 28
-        },
+        "sig": 28,
         "seed": 0,
         "ctx": 0
       },
@@ -156981,10 +157973,7 @@
       "sizes": {
         "pk": 789552,
         "sk": 593,
-        "sig": {
-          "min": 1,
-          "max": 32
-        },
+        "sig": 32,
         "seed": 0,
         "ctx": 0
       },
@@ -163211,10 +164200,7 @@
       "sizes": {
         "pk": 972,
         "sk": 1158,
-        "sig": {
-          "min": 1,
-          "max": 853
-        },
+        "sig": 853,
         "seed": 0,
         "ctx": 0
       },
@@ -163278,10 +164264,7 @@
       "sizes": {
         "pk": 1112,
         "sk": 1305,
-        "sig": {
-          "min": 1,
-          "max": 988
-        },
+        "sig": 988,
         "seed": 0,
         "ctx": 0
       },
@@ -163345,10 +164328,7 @@
       "sizes": {
         "pk": 1478,
         "sk": 1742,
-        "sig": {
-          "min": 1,
-          "max": 1335
-        },
+        "sig": 1335,
         "seed": 0,
         "ctx": 0
       },
@@ -163412,10 +164392,7 @@
       "sizes": {
         "pk": 1927,
         "sk": 2267,
-        "sig": {
-          "min": 1,
-          "max": 1765
-        },
+        "sig": 1765,
         "seed": 0,
         "ctx": 0
       },
@@ -170119,10 +171096,7 @@
       "sizes": {
         "pk": 1544,
         "sk": 193,
-        "sig": {
-          "min": 1,
-          "max": 1602
-        },
+        "sig": 1602,
         "seed": 0,
         "ctx": 0
       },
@@ -170186,10 +171160,7 @@
       "sizes": {
         "pk": 1776,
         "sk": 216,
-        "sig": {
-          "min": 1,
-          "max": 1790
-        },
+        "sig": 1790,
         "seed": 0,
         "ctx": 0
       },
@@ -177080,10 +178051,7 @@
       "sizes": {
         "pk": 2065,
         "sk": 2604,
-        "sig": {
-          "min": 1,
-          "max": 2065
-        },
+        "sig": 2065,
         "seed": 0,
         "ctx": 0
       },
@@ -177144,10 +178112,7 @@
       "sizes": {
         "pk": 2065,
         "sk": 2604,
-        "sig": {
-          "min": 1,
-          "max": 2065
-        },
+        "sig": 2065,
         "seed": 0,
         "ctx": 0
       },
@@ -179669,10 +180634,7 @@
       "sizes": {
         "pk": 68326,
         "sk": 203752,
-        "sig": {
-          "min": 1,
-          "max": 160
-        },
+        "sig": 160,
         "seed": 0,
         "ctx": 0
       },
@@ -179731,10 +180693,7 @@
       "sizes": {
         "pk": 215694,
         "sk": 666216,
-        "sig": {
-          "min": 1,
-          "max": 232
-        },
+        "sig": 232,
         "seed": 0,
         "ctx": 0
       },
@@ -179793,10 +180752,7 @@
       "sizes": {
         "pk": 524192,
         "sk": 1597568,
-        "sig": {
-          "min": 1,
-          "max": 304
-        },
+        "sig": 304,
         "seed": 0,
         "ctx": 0
       },
@@ -189383,10 +190339,7 @@
       "sizes": {
         "pk": 102000,
         "sk": 720000,
-        "sig": {
-          "min": 1,
-          "max": 600
-        },
+        "sig": 600,
         "seed": 0,
         "ctx": 0
       },
@@ -191476,10 +192429,7 @@
       "sizes": {
         "pk": 444696,
         "sk": 13824,
-        "sig": {
-          "min": 1,
-          "max": 36
-        },
+        "sig": 36,
         "seed": 0,
         "ctx": 0
       },
@@ -191562,10 +192512,7 @@
       "sizes": {
         "pk": 375213,
         "sk": 16,
-        "sig": {
-          "min": 1,
-          "max": 36
-        },
+        "sig": 36,
         "seed": 0,
         "ctx": 0
       },
@@ -191718,10 +192665,7 @@
       "sizes": {
         "pk": 1359584,
         "sk": 40760,
-        "sig": {
-          "min": 1,
-          "max": 55
-        },
+        "sig": 55,
         "seed": 0,
         "ctx": 0
       },
@@ -191804,10 +192748,7 @@
       "sizes": {
         "pk": 1290543,
         "sk": 24,
-        "sig": {
-          "min": 1,
-          "max": 55
-        },
+        "sig": 55,
         "seed": 0,
         "ctx": 0
       },
@@ -191960,10 +192901,7 @@
       "sizes": {
         "pk": 3141912,
         "sk": 78408,
-        "sig": {
-          "min": 1,
-          "max": 75
-        },
+        "sig": 75,
         "seed": 0,
         "ctx": 0
       },
@@ -192046,10 +192984,7 @@
       "sizes": {
         "pk": 3135591,
         "sk": 32,
-        "sig": {
-          "min": 1,
-          "max": 75
-        },
+        "sig": 75,
         "seed": 0,
         "ctx": 0
       },
@@ -224442,10 +225377,7 @@
       "sizes": {
         "pk": 32,
         "sk": 64,
-        "sig": {
-          "min": 1,
-          "max": 16976
-        },
+        "sig": 16976,
         "seed": 0,
         "ctx": 0
       },
@@ -224617,10 +225549,7 @@
       "sizes": {
         "pk": 32,
         "sk": 64,
-        "sig": {
-          "min": 1,
-          "max": 8080
-        },
+        "sig": 8080,
         "seed": 0,
         "ctx": 0
       },
@@ -224792,10 +225721,7 @@
       "sizes": {
         "pk": 48,
         "sk": 96,
-        "sig": {
-          "min": 1,
-          "max": 35664
-        },
+        "sig": 35664,
         "seed": 0,
         "ctx": 0
       },
@@ -224967,10 +225893,7 @@
       "sizes": {
         "pk": 48,
         "sk": 96,
-        "sig": {
-          "min": 1,
-          "max": 17064
-        },
+        "sig": 17064,
         "seed": 0,
         "ctx": 0
       },
@@ -225142,10 +226065,7 @@
       "sizes": {
         "pk": 64,
         "sk": 128,
-        "sig": {
-          "min": 1,
-          "max": 49216
-        },
+        "sig": 49216,
         "seed": 0,
         "ctx": 0
       },
@@ -225317,10 +226237,7 @@
       "sizes": {
         "pk": 64,
         "sk": 128,
-        "sig": {
-          "min": 1,
-          "max": 29792
-        },
+        "sig": 29792,
         "seed": 0,
         "ctx": 0
       },
@@ -227040,10 +227957,7 @@
       "sizes": {
         "pk": 32,
         "sk": 64,
-        "sig": {
-          "min": 1,
-          "max": 16976
-        },
+        "sig": 16976,
         "seed": 0,
         "ctx": 0
       },
@@ -227215,10 +228129,7 @@
       "sizes": {
         "pk": 32,
         "sk": 64,
-        "sig": {
-          "min": 1,
-          "max": 8080
-        },
+        "sig": 8080,
         "seed": 0,
         "ctx": 0
       },
@@ -227390,10 +228301,7 @@
       "sizes": {
         "pk": 48,
         "sk": 96,
-        "sig": {
-          "min": 1,
-          "max": 35664
-        },
+        "sig": 35664,
         "seed": 0,
         "ctx": 0
       },
@@ -227565,10 +228473,7 @@
       "sizes": {
         "pk": 48,
         "sk": 96,
-        "sig": {
-          "min": 1,
-          "max": 17064
-        },
+        "sig": 17064,
         "seed": 0,
         "ctx": 0
       },
@@ -227740,10 +228645,7 @@
       "sizes": {
         "pk": 64,
         "sk": 128,
-        "sig": {
-          "min": 1,
-          "max": 49216
-        },
+        "sig": 49216,
         "seed": 0,
         "ctx": 0
       },
@@ -227915,10 +228817,7 @@
       "sizes": {
         "pk": 64,
         "sk": 128,
-        "sig": {
-          "min": 1,
-          "max": 29792
-        },
+        "sig": 29792,
         "seed": 0,
         "ctx": 0
       },
@@ -231573,10 +232472,7 @@
       "sizes": {
         "pk": 65,
         "sk": 353,
-        "sig": {
-          "min": 1,
-          "max": 148
-        },
+        "sig": 148,
         "seed": 0,
         "ctx": 0
       },
@@ -231699,6 +232595,133 @@
       }
     },
     {
+      "id": "sqisign-lvl1-r1",
+      "kind": "sign",
+      "category": "sign",
+      "family": "sqisign-r1",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "pk": 64,
+        "sk": 782,
+        "sig": {
+          "min": 177,
+          "max": 177
+        },
+        "seed": 0,
+        "ctx": 0
+      },
+      "upstream": {
+        "url": "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/sqisign-submission.zip",
+        "sha256": "a150723311ee13f916b5663e5caf8cfc72fc4b1ef206a2be8975f983ee8d8fe6",
+        "license": "Apache-2.0 AND (LGPL-3.0-or-later OR GPL-2.0-or-later)",
+        "files": [
+          "LICENSE",
+          "Reference_Implementation/LICENSE",
+          "Reference_Implementation/NOTICE",
+          "Reference_Implementation/README.md",
+          "Reference_Implementation/include/mem.h",
+          "Reference_Implementation/include/rng.h",
+          "Reference_Implementation/include/sig.h",
+          "Reference_Implementation/src/common/generic/aes_c.c",
+          "Reference_Implementation/src/common/generic/fips202.c",
+          "Reference_Implementation/src/common/generic/include/aes.h",
+          "Reference_Implementation/src/common/generic/include/bench.h",
+          "Reference_Implementation/src/common/generic/include/fips202.h",
+          "Reference_Implementation/src/common/generic/include/tutil.h",
+          "Reference_Implementation/src/common/generic/mem.c",
+          "Reference_Implementation/src/common/generic/randombytes_ctrdrbg.c",
+          "Reference_Implementation/src/common/generic/randombytes_system.c",
+          "Reference_Implementation/src/ec/ref/ecx/basis.c",
+          "Reference_Implementation/src/ec/ref/ecx/ec.c",
+          "Reference_Implementation/src/ec/ref/ecx/fp2-test.c",
+          "Reference_Implementation/src/ec/ref/ecx/isog_chains.c",
+          "Reference_Implementation/src/ec/ref/ecx/kps.c",
+          "Reference_Implementation/src/ec/ref/ecx/poly-mul.c",
+          "Reference_Implementation/src/ec/ref/ecx/poly-redc.c",
+          "Reference_Implementation/src/ec/ref/ecx/tedwards.c",
+          "Reference_Implementation/src/ec/ref/ecx/xeval.c",
+          "Reference_Implementation/src/ec/ref/ecx/xisog.c",
+          "Reference_Implementation/src/ec/ref/include/curve_extras.h",
+          "Reference_Implementation/src/ec/ref/include/ec.h",
+          "Reference_Implementation/src/ec/ref/include/isog.h",
+          "Reference_Implementation/src/ec/ref/include/poly.h",
+          "Reference_Implementation/src/ec/ref/include/sdacs.h",
+          "Reference_Implementation/src/ec/ref/include/tedwards.h",
+          "Reference_Implementation/src/gf/ref/lvl1/Makefile",
+          "Reference_Implementation/src/gf/ref/lvl1/fp.c",
+          "Reference_Implementation/src/gf/ref/lvl1/fp2.c",
+          "Reference_Implementation/src/gf/ref/lvl1/fp_p1913.c",
+          "Reference_Implementation/src/gf/ref/lvl1/fp_p3923.c",
+          "Reference_Implementation/src/gf/ref/lvl1/include/fp.h",
+          "Reference_Implementation/src/gf/ref/lvl1/include/fp2.h",
+          "Reference_Implementation/src/id2iso/ref/id2isox/id2iso.c",
+          "Reference_Implementation/src/id2iso/ref/include/id2iso.h",
+          "Reference_Implementation/src/intbig/ref/generic/include/intbig.h",
+          "Reference_Implementation/src/intbig/ref/generic/intbig.c",
+          "Reference_Implementation/src/klpt/ref/include/klpt.h",
+          "Reference_Implementation/src/klpt/ref/klptx/eichler.c",
+          "Reference_Implementation/src/klpt/ref/klptx/equiv.c",
+          "Reference_Implementation/src/klpt/ref/klptx/klpt.c",
+          "Reference_Implementation/src/klpt/ref/klptx/tools.c",
+          "Reference_Implementation/src/klpt/ref/klptx/tools.h",
+          "Reference_Implementation/src/nistapi/lvl1/api.c",
+          "Reference_Implementation/src/nistapi/lvl1/api.h",
+          "Reference_Implementation/src/precomp/ref/lvl1/endomorphism_action.c",
+          "Reference_Implementation/src/precomp/ref/lvl1/include/ec_params.h",
+          "Reference_Implementation/src/precomp/ref/lvl1/include/encoded_sizes.h",
+          "Reference_Implementation/src/precomp/ref/lvl1/include/endomorphism_action.h",
+          "Reference_Implementation/src/precomp/ref/lvl1/include/fp_constants.h",
+          "Reference_Implementation/src/precomp/ref/lvl1/include/klpt_constants.h",
+          "Reference_Implementation/src/precomp/ref/lvl1/include/quaternion_data.h",
+          "Reference_Implementation/src/precomp/ref/lvl1/include/torsion_constants.h",
+          "Reference_Implementation/src/precomp/ref/lvl1/klpt_constants.c",
+          "Reference_Implementation/src/precomp/ref/lvl1/quaternion_data.c",
+          "Reference_Implementation/src/precomp/ref/lvl1/sqisign_parameters.txt",
+          "Reference_Implementation/src/precomp/ref/lvl1/torsion_constants.c",
+          "Reference_Implementation/src/protocols/ref/include/protocols.h",
+          "Reference_Implementation/src/protocols/ref/protocolsx/encode.c",
+          "Reference_Implementation/src/protocols/ref/protocolsx/keygen.c",
+          "Reference_Implementation/src/protocols/ref/protocolsx/sign.c",
+          "Reference_Implementation/src/protocols/ref/protocolsx/verif.c",
+          "Reference_Implementation/src/quaternion/ref/generic/algebra.c",
+          "Reference_Implementation/src/quaternion/ref/generic/dim2.c",
+          "Reference_Implementation/src/quaternion/ref/generic/dim4.c",
+          "Reference_Implementation/src/quaternion/ref/generic/finit.c",
+          "Reference_Implementation/src/quaternion/ref/generic/ideal.c",
+          "Reference_Implementation/src/quaternion/ref/generic/include/quaternion.h",
+          "Reference_Implementation/src/quaternion/ref/generic/integers.c",
+          "Reference_Implementation/src/quaternion/ref/generic/internal.h",
+          "Reference_Implementation/src/quaternion/ref/generic/lattice.c",
+          "Reference_Implementation/src/quaternion/ref/generic/lll.c",
+          "Reference_Implementation/src/quaternion/ref/generic/matkermod.c",
+          "Reference_Implementation/src/quaternion/ref/generic/printer.c",
+          "Reference_Implementation/src/sqisign.c",
+          "mini-gmp/mini-gmp-extra.c",
+          "mini-gmp/mini-gmp-extra.h",
+          "mini-gmp/mini-gmp.c",
+          "mini-gmp/mini-gmp.h",
+          "mini-gmp/mini-mpq.c",
+          "mini-gmp/mini-mpq.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "sign/sqisign-r1/sqisign-lvl1-r1",
+      "source": {
+        "tag": "nist",
+        "label": "NIST submission package"
+      }
+    },
+    {
       "id": "sqisign-lvl3",
       "kind": "sign",
       "category": "sign",
@@ -231712,10 +232735,7 @@
       "sizes": {
         "pk": 97,
         "sk": 529,
-        "sig": {
-          "min": 1,
-          "max": 224
-        },
+        "sig": 224,
         "seed": 0,
         "ctx": 0
       },
@@ -231838,6 +232858,132 @@
       }
     },
     {
+      "id": "sqisign-lvl3-r1",
+      "kind": "sign",
+      "category": "sign",
+      "family": "sqisign-r1",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "pk": 96,
+        "sk": 1138,
+        "sig": {
+          "min": 263,
+          "max": 263
+        },
+        "seed": 0,
+        "ctx": 0
+      },
+      "upstream": {
+        "url": "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/sqisign-submission.zip",
+        "sha256": "a150723311ee13f916b5663e5caf8cfc72fc4b1ef206a2be8975f983ee8d8fe6",
+        "license": "Apache-2.0 AND (LGPL-3.0-or-later OR GPL-2.0-or-later)",
+        "files": [
+          "LICENSE",
+          "Reference_Implementation/LICENSE",
+          "Reference_Implementation/NOTICE",
+          "Reference_Implementation/README.md",
+          "Reference_Implementation/include/mem.h",
+          "Reference_Implementation/include/rng.h",
+          "Reference_Implementation/include/sig.h",
+          "Reference_Implementation/src/common/generic/aes_c.c",
+          "Reference_Implementation/src/common/generic/fips202.c",
+          "Reference_Implementation/src/common/generic/include/aes.h",
+          "Reference_Implementation/src/common/generic/include/bench.h",
+          "Reference_Implementation/src/common/generic/include/fips202.h",
+          "Reference_Implementation/src/common/generic/include/tutil.h",
+          "Reference_Implementation/src/common/generic/mem.c",
+          "Reference_Implementation/src/common/generic/randombytes_ctrdrbg.c",
+          "Reference_Implementation/src/common/generic/randombytes_system.c",
+          "Reference_Implementation/src/ec/ref/ecx/basis.c",
+          "Reference_Implementation/src/ec/ref/ecx/ec.c",
+          "Reference_Implementation/src/ec/ref/ecx/fp2-test.c",
+          "Reference_Implementation/src/ec/ref/ecx/isog_chains.c",
+          "Reference_Implementation/src/ec/ref/ecx/kps.c",
+          "Reference_Implementation/src/ec/ref/ecx/poly-mul.c",
+          "Reference_Implementation/src/ec/ref/ecx/poly-redc.c",
+          "Reference_Implementation/src/ec/ref/ecx/tedwards.c",
+          "Reference_Implementation/src/ec/ref/ecx/xeval.c",
+          "Reference_Implementation/src/ec/ref/ecx/xisog.c",
+          "Reference_Implementation/src/ec/ref/include/curve_extras.h",
+          "Reference_Implementation/src/ec/ref/include/ec.h",
+          "Reference_Implementation/src/ec/ref/include/isog.h",
+          "Reference_Implementation/src/ec/ref/include/poly.h",
+          "Reference_Implementation/src/ec/ref/include/sdacs.h",
+          "Reference_Implementation/src/ec/ref/include/tedwards.h",
+          "Reference_Implementation/src/gf/ref/lvl3/Makefile",
+          "Reference_Implementation/src/gf/ref/lvl3/fp.c",
+          "Reference_Implementation/src/gf/ref/lvl3/fp2.c",
+          "Reference_Implementation/src/gf/ref/lvl3/fp_p47441.c",
+          "Reference_Implementation/src/gf/ref/lvl3/include/fp.h",
+          "Reference_Implementation/src/gf/ref/lvl3/include/fp2.h",
+          "Reference_Implementation/src/id2iso/ref/id2isox/id2iso.c",
+          "Reference_Implementation/src/id2iso/ref/include/id2iso.h",
+          "Reference_Implementation/src/intbig/ref/generic/include/intbig.h",
+          "Reference_Implementation/src/intbig/ref/generic/intbig.c",
+          "Reference_Implementation/src/klpt/ref/include/klpt.h",
+          "Reference_Implementation/src/klpt/ref/klptx/eichler.c",
+          "Reference_Implementation/src/klpt/ref/klptx/equiv.c",
+          "Reference_Implementation/src/klpt/ref/klptx/klpt.c",
+          "Reference_Implementation/src/klpt/ref/klptx/tools.c",
+          "Reference_Implementation/src/klpt/ref/klptx/tools.h",
+          "Reference_Implementation/src/nistapi/lvl3/api.c",
+          "Reference_Implementation/src/nistapi/lvl3/api.h",
+          "Reference_Implementation/src/precomp/ref/lvl3/endomorphism_action.c",
+          "Reference_Implementation/src/precomp/ref/lvl3/include/ec_params.h",
+          "Reference_Implementation/src/precomp/ref/lvl3/include/encoded_sizes.h",
+          "Reference_Implementation/src/precomp/ref/lvl3/include/endomorphism_action.h",
+          "Reference_Implementation/src/precomp/ref/lvl3/include/fp_constants.h",
+          "Reference_Implementation/src/precomp/ref/lvl3/include/klpt_constants.h",
+          "Reference_Implementation/src/precomp/ref/lvl3/include/quaternion_data.h",
+          "Reference_Implementation/src/precomp/ref/lvl3/include/torsion_constants.h",
+          "Reference_Implementation/src/precomp/ref/lvl3/klpt_constants.c",
+          "Reference_Implementation/src/precomp/ref/lvl3/quaternion_data.c",
+          "Reference_Implementation/src/precomp/ref/lvl3/sqisign_parameters.txt",
+          "Reference_Implementation/src/precomp/ref/lvl3/torsion_constants.c",
+          "Reference_Implementation/src/protocols/ref/include/protocols.h",
+          "Reference_Implementation/src/protocols/ref/protocolsx/encode.c",
+          "Reference_Implementation/src/protocols/ref/protocolsx/keygen.c",
+          "Reference_Implementation/src/protocols/ref/protocolsx/sign.c",
+          "Reference_Implementation/src/protocols/ref/protocolsx/verif.c",
+          "Reference_Implementation/src/quaternion/ref/generic/algebra.c",
+          "Reference_Implementation/src/quaternion/ref/generic/dim2.c",
+          "Reference_Implementation/src/quaternion/ref/generic/dim4.c",
+          "Reference_Implementation/src/quaternion/ref/generic/finit.c",
+          "Reference_Implementation/src/quaternion/ref/generic/ideal.c",
+          "Reference_Implementation/src/quaternion/ref/generic/include/quaternion.h",
+          "Reference_Implementation/src/quaternion/ref/generic/integers.c",
+          "Reference_Implementation/src/quaternion/ref/generic/internal.h",
+          "Reference_Implementation/src/quaternion/ref/generic/lattice.c",
+          "Reference_Implementation/src/quaternion/ref/generic/lll.c",
+          "Reference_Implementation/src/quaternion/ref/generic/matkermod.c",
+          "Reference_Implementation/src/quaternion/ref/generic/printer.c",
+          "Reference_Implementation/src/sqisign.c",
+          "mini-gmp/mini-gmp-extra.c",
+          "mini-gmp/mini-gmp-extra.h",
+          "mini-gmp/mini-gmp.c",
+          "mini-gmp/mini-gmp.h",
+          "mini-gmp/mini-mpq.c",
+          "mini-gmp/mini-mpq.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "sign/sqisign-r1/sqisign-lvl3-r1",
+      "source": {
+        "tag": "nist",
+        "label": "NIST submission package"
+      }
+    },
+    {
       "id": "sqisign-lvl5",
       "kind": "sign",
       "category": "sign",
@@ -231851,10 +232997,7 @@
       "sizes": {
         "pk": 129,
         "sk": 701,
-        "sig": {
-          "min": 1,
-          "max": 292
-        },
+        "sig": 292,
         "seed": 0,
         "ctx": 0
       },
@@ -231971,6 +233114,132 @@
         ]
       },
       "dir": "sign/sqisign/sqisign-lvl5",
+      "source": {
+        "tag": "nist",
+        "label": "NIST submission package"
+      }
+    },
+    {
+      "id": "sqisign-lvl5-r1",
+      "kind": "sign",
+      "category": "sign",
+      "family": "sqisign-r1",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": true,
+      "sizes": {
+        "pk": 128,
+        "sk": 1509,
+        "sig": {
+          "min": 335,
+          "max": 335
+        },
+        "seed": 0,
+        "ctx": 0
+      },
+      "upstream": {
+        "url": "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/round-1/submission-pkg/sqisign-submission.zip",
+        "sha256": "a150723311ee13f916b5663e5caf8cfc72fc4b1ef206a2be8975f983ee8d8fe6",
+        "license": "Apache-2.0 AND (LGPL-3.0-or-later OR GPL-2.0-or-later)",
+        "files": [
+          "LICENSE",
+          "Reference_Implementation/LICENSE",
+          "Reference_Implementation/NOTICE",
+          "Reference_Implementation/README.md",
+          "Reference_Implementation/include/mem.h",
+          "Reference_Implementation/include/rng.h",
+          "Reference_Implementation/include/sig.h",
+          "Reference_Implementation/src/common/generic/aes_c.c",
+          "Reference_Implementation/src/common/generic/fips202.c",
+          "Reference_Implementation/src/common/generic/include/aes.h",
+          "Reference_Implementation/src/common/generic/include/bench.h",
+          "Reference_Implementation/src/common/generic/include/fips202.h",
+          "Reference_Implementation/src/common/generic/include/tutil.h",
+          "Reference_Implementation/src/common/generic/mem.c",
+          "Reference_Implementation/src/common/generic/randombytes_ctrdrbg.c",
+          "Reference_Implementation/src/common/generic/randombytes_system.c",
+          "Reference_Implementation/src/ec/ref/ecx/basis.c",
+          "Reference_Implementation/src/ec/ref/ecx/ec.c",
+          "Reference_Implementation/src/ec/ref/ecx/fp2-test.c",
+          "Reference_Implementation/src/ec/ref/ecx/isog_chains.c",
+          "Reference_Implementation/src/ec/ref/ecx/kps.c",
+          "Reference_Implementation/src/ec/ref/ecx/poly-mul.c",
+          "Reference_Implementation/src/ec/ref/ecx/poly-redc.c",
+          "Reference_Implementation/src/ec/ref/ecx/tedwards.c",
+          "Reference_Implementation/src/ec/ref/ecx/xeval.c",
+          "Reference_Implementation/src/ec/ref/ecx/xisog.c",
+          "Reference_Implementation/src/ec/ref/include/curve_extras.h",
+          "Reference_Implementation/src/ec/ref/include/ec.h",
+          "Reference_Implementation/src/ec/ref/include/isog.h",
+          "Reference_Implementation/src/ec/ref/include/poly.h",
+          "Reference_Implementation/src/ec/ref/include/sdacs.h",
+          "Reference_Implementation/src/ec/ref/include/tedwards.h",
+          "Reference_Implementation/src/gf/ref/lvl5/Makefile",
+          "Reference_Implementation/src/gf/ref/lvl5/fp.c",
+          "Reference_Implementation/src/gf/ref/lvl5/fp2.c",
+          "Reference_Implementation/src/gf/ref/lvl5/fp_p318233.c",
+          "Reference_Implementation/src/gf/ref/lvl5/include/fp.h",
+          "Reference_Implementation/src/gf/ref/lvl5/include/fp2.h",
+          "Reference_Implementation/src/id2iso/ref/id2isox/id2iso.c",
+          "Reference_Implementation/src/id2iso/ref/include/id2iso.h",
+          "Reference_Implementation/src/intbig/ref/generic/include/intbig.h",
+          "Reference_Implementation/src/intbig/ref/generic/intbig.c",
+          "Reference_Implementation/src/klpt/ref/include/klpt.h",
+          "Reference_Implementation/src/klpt/ref/klptx/eichler.c",
+          "Reference_Implementation/src/klpt/ref/klptx/equiv.c",
+          "Reference_Implementation/src/klpt/ref/klptx/klpt.c",
+          "Reference_Implementation/src/klpt/ref/klptx/tools.c",
+          "Reference_Implementation/src/klpt/ref/klptx/tools.h",
+          "Reference_Implementation/src/nistapi/lvl5/api.c",
+          "Reference_Implementation/src/nistapi/lvl5/api.h",
+          "Reference_Implementation/src/precomp/ref/lvl5/endomorphism_action.c",
+          "Reference_Implementation/src/precomp/ref/lvl5/include/ec_params.h",
+          "Reference_Implementation/src/precomp/ref/lvl5/include/encoded_sizes.h",
+          "Reference_Implementation/src/precomp/ref/lvl5/include/endomorphism_action.h",
+          "Reference_Implementation/src/precomp/ref/lvl5/include/fp_constants.h",
+          "Reference_Implementation/src/precomp/ref/lvl5/include/klpt_constants.h",
+          "Reference_Implementation/src/precomp/ref/lvl5/include/quaternion_data.h",
+          "Reference_Implementation/src/precomp/ref/lvl5/include/torsion_constants.h",
+          "Reference_Implementation/src/precomp/ref/lvl5/klpt_constants.c",
+          "Reference_Implementation/src/precomp/ref/lvl5/quaternion_data.c",
+          "Reference_Implementation/src/precomp/ref/lvl5/sqisign_parameters.txt",
+          "Reference_Implementation/src/precomp/ref/lvl5/torsion_constants.c",
+          "Reference_Implementation/src/protocols/ref/include/protocols.h",
+          "Reference_Implementation/src/protocols/ref/protocolsx/encode.c",
+          "Reference_Implementation/src/protocols/ref/protocolsx/keygen.c",
+          "Reference_Implementation/src/protocols/ref/protocolsx/sign.c",
+          "Reference_Implementation/src/protocols/ref/protocolsx/verif.c",
+          "Reference_Implementation/src/quaternion/ref/generic/algebra.c",
+          "Reference_Implementation/src/quaternion/ref/generic/dim2.c",
+          "Reference_Implementation/src/quaternion/ref/generic/dim4.c",
+          "Reference_Implementation/src/quaternion/ref/generic/finit.c",
+          "Reference_Implementation/src/quaternion/ref/generic/ideal.c",
+          "Reference_Implementation/src/quaternion/ref/generic/include/quaternion.h",
+          "Reference_Implementation/src/quaternion/ref/generic/integers.c",
+          "Reference_Implementation/src/quaternion/ref/generic/internal.h",
+          "Reference_Implementation/src/quaternion/ref/generic/lattice.c",
+          "Reference_Implementation/src/quaternion/ref/generic/lll.c",
+          "Reference_Implementation/src/quaternion/ref/generic/matkermod.c",
+          "Reference_Implementation/src/quaternion/ref/generic/printer.c",
+          "Reference_Implementation/src/sqisign.c",
+          "mini-gmp/mini-gmp-extra.c",
+          "mini-gmp/mini-gmp-extra.h",
+          "mini-gmp/mini-gmp.c",
+          "mini-gmp/mini-gmp.h",
+          "mini-gmp/mini-mpq.c",
+          "mini-gmp/mini-mpq.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "sign/sqisign-r1/sqisign-lvl5-r1",
       "source": {
         "tag": "nist",
         "label": "NIST submission package"
@@ -236353,6 +237622,36 @@
         ]
       },
       "dir": "sign/bls/thr-bls-min-sig",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "thr-cggmp21",
+      "kind": "threshold",
+      "category": "threshold",
+      "family": "threshold-ecdsa",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "upstream": {
+        "crate": "cggmp24",
+        "version": "=0.7.0",
+        "license": "MIT OR Apache-2.0"
+      },
+      "smoke": "skip",
+      "smoke_reason": "interactive key generation and signing only, not the secret sharing of the smoke test; the crate test runs a 2-of-3 DKG and a signature",
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "threshold/threshold-ecdsa/thr-cggmp21",
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
@@ -240775,10 +242074,7 @@
       "sizes": {
         "pk": 3593,
         "sk": 1042,
-        "sig": {
-          "min": 1,
-          "max": 2132
-        },
+        "sig": 2132,
         "seed": 0,
         "ctx": 0
       },
@@ -247272,7 +248568,7 @@
         "pk": 83,
         "sk": 136,
         "sig": {
-          "min": 1,
+          "min": 2,
           "max": 1100
         },
         "seed": 0,
@@ -247320,7 +248616,7 @@
         "pk": 83,
         "sk": 136,
         "sig": {
-          "min": 1,
+          "min": 2,
           "max": 1200
         },
         "seed": 0,
@@ -247368,7 +248664,7 @@
         "pk": 83,
         "sk": 136,
         "sig": {
-          "min": 1,
+          "min": 2,
           "max": 2000
         },
         "seed": 0,
@@ -247416,7 +248712,7 @@
         "pk": 128,
         "sk": 291,
         "sig": {
-          "min": 1,
+          "min": 2,
           "max": 1800
         },
         "seed": 0,
@@ -247464,7 +248760,7 @@
         "pk": 128,
         "sk": 291,
         "sig": {
-          "min": 1,
+          "min": 2,
           "max": 2100
         },
         "seed": 0,
@@ -247512,7 +248808,7 @@
         "pk": 128,
         "sk": 291,
         "sig": {
-          "min": 1,
+          "min": 2,
           "max": 3400
         },
         "seed": 0,
@@ -249463,10 +250759,7 @@
       "sizes": {
         "pk": 288,
         "sk": 480,
-        "sig": {
-          "min": 1,
-          "max": 96
-        },
+        "sig": 96,
         "seed": 0,
         "ctx": 0
       },
@@ -256459,6 +257752,120 @@
       }
     },
     {
+      "id": "zk-borromean-ring-range",
+      "kind": "zk",
+      "category": "zk",
+      "family": "rangeproof",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "upstream": {
+        "repo": "https://github.com/BlockstreamResearch/secp256k1-zkp",
+        "commit": "a2c9ab39ce6125a707bba7a69aac66da275b344e",
+        "license": "MIT",
+        "files": [
+          "include/secp256k1.h",
+          "include/secp256k1_bppp.h",
+          "include/secp256k1_ecdh.h",
+          "include/secp256k1_ecdsa_adaptor.h",
+          "include/secp256k1_ecdsa_s2c.h",
+          "include/secp256k1_ellswift.h",
+          "include/secp256k1_extrakeys.h",
+          "include/secp256k1_generator.h",
+          "include/secp256k1_musig.h",
+          "include/secp256k1_preallocated.h",
+          "include/secp256k1_rangeproof.h",
+          "include/secp256k1_recovery.h",
+          "include/secp256k1_schnorrsig.h",
+          "include/secp256k1_schnorrsig_halfagg.h",
+          "include/secp256k1_silentpayments.h",
+          "include/secp256k1_surjectionproof.h",
+          "include/secp256k1_whitelist.h",
+          "src/assumptions.h",
+          "src/checkmem.h",
+          "src/eccommit.h",
+          "src/eccommit_impl.h",
+          "src/ecdsa.h",
+          "src/ecdsa_impl.h",
+          "src/eckey.h",
+          "src/eckey_impl.h",
+          "src/ecmult.h",
+          "src/ecmult_compute_table.h",
+          "src/ecmult_compute_table_impl.h",
+          "src/ecmult_const.h",
+          "src/ecmult_const_impl.h",
+          "src/ecmult_gen.h",
+          "src/ecmult_gen_compute_table.h",
+          "src/ecmult_gen_compute_table_impl.h",
+          "src/ecmult_gen_impl.h",
+          "src/ecmult_impl.h",
+          "src/field.h",
+          "src/field_10x26.h",
+          "src/field_10x26_impl.h",
+          "src/field_5x52.h",
+          "src/field_5x52_impl.h",
+          "src/field_5x52_int128_impl.h",
+          "src/field_impl.h",
+          "src/group.h",
+          "src/group_impl.h",
+          "src/hash.h",
+          "src/hash_impl.h",
+          "src/hsort.h",
+          "src/hsort_impl.h",
+          "src/int128.h",
+          "src/int128_impl.h",
+          "src/int128_native.h",
+          "src/int128_native_impl.h",
+          "src/int128_struct.h",
+          "src/int128_struct_impl.h",
+          "src/modinv32.h",
+          "src/modinv32_impl.h",
+          "src/modinv64.h",
+          "src/modinv64_impl.h",
+          "src/modules/generator/main_impl.h",
+          "src/modules/generator/pedersen.h",
+          "src/modules/generator/pedersen_impl.h",
+          "src/modules/rangeproof/borromean.h",
+          "src/modules/rangeproof/borromean_impl.h",
+          "src/modules/rangeproof/main_impl.h",
+          "src/modules/rangeproof/rangeproof.h",
+          "src/modules/rangeproof/rangeproof_impl.h",
+          "src/precomputed_ecmult.c",
+          "src/precomputed_ecmult.h",
+          "src/precomputed_ecmult_gen.c",
+          "src/precomputed_ecmult_gen.h",
+          "src/scalar.h",
+          "src/scalar_4x64.h",
+          "src/scalar_4x64_impl.h",
+          "src/scalar_8x32.h",
+          "src/scalar_8x32_impl.h",
+          "src/scalar_impl.h",
+          "src/scalar_low.h",
+          "src/scalar_low_impl.h",
+          "src/scratch.h",
+          "src/scratch_impl.h",
+          "src/secp256k1.c",
+          "src/selftest.h",
+          "src/util.h",
+          "src/util_local_visibility.h"
+        ]
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "zk/rangeproof/zk-borromean-ring-range",
+      "source": {
+        "tag": "library",
+        "label": "libsecp256k1-zkp (Blockstream)"
+      }
+    },
+    {
       "id": "zk-brakedown",
       "kind": "zk",
       "category": "zk",
@@ -256509,6 +257916,34 @@
         ]
       },
       "dir": "zk/lookup/zk-caulk",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "zk-circle-stark",
+      "kind": "zk",
+      "category": "zk",
+      "family": "stark",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "upstream": {
+        "crate": "p3-circle",
+        "version": "=0.8.0",
+        "license": "MIT OR Apache-2.0"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "zk/stark/zk-circle-stark",
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
@@ -256578,6 +258013,34 @@
         ]
       },
       "dir": "zk/hash-based/zk-deep-fri",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "zk-dory",
+      "kind": "zk",
+      "category": "zk",
+      "family": "commitment",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "upstream": {
+        "crate": "dory-pcs",
+        "version": "=0.6.0",
+        "license": "Apache-2.0 OR MIT"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "zk/commitment/zk-dory",
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
@@ -256718,6 +258181,34 @@
         ]
       },
       "dir": "zk/snark/zk-groth16",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "zk-halo2",
+      "kind": "zk",
+      "category": "zk",
+      "family": "snark",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "upstream": {
+        "crate": "halo2_proofs",
+        "version": "=0.4.2",
+        "license": "MIT OR Apache-2.0"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "zk/snark/zk-halo2",
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
@@ -257110,6 +258601,34 @@
         ]
       },
       "dir": "zk/snark/zk-plonk",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "zk-plonky3",
+      "kind": "zk",
+      "category": "zk",
+      "family": "stark",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "upstream": {
+        "crate": "p3-uni-stark",
+        "version": "=0.8.0",
+        "license": "MIT OR Apache-2.0"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "zk/stark/zk-plonky3",
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"
@@ -257642,6 +259161,34 @@
         ]
       },
       "dir": "zk/commitment/zk-whir",
+      "source": {
+        "tag": "crates-io",
+        "label": "Rust crate (crates.io)"
+      }
+    },
+    {
+      "id": "zk-winterfell",
+      "kind": "zk",
+      "category": "zk",
+      "family": "stark",
+      "aliases": [],
+      "tier": "research",
+      "status": "active",
+      "standards": [],
+      "fips": false,
+      "copyleft": false,
+      "upstream": {
+        "crate": "winterfell",
+        "version": "=0.13.1",
+        "license": "MIT"
+      },
+      "params": {},
+      "kat": {
+        "files": [
+          "kat/kat.json"
+        ]
+      },
+      "dir": "zk/stark/zk-winterfell",
       "source": {
         "tag": "crates-io",
         "label": "Rust crate (crates.io)"

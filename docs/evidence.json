@@ -1,8 +1,8 @@
 {
  "generated_by": "tools/evidence.py",
  "counts": {
-  "kat": 2603,
-  "self-tested": 1710,
+  "kat": 2586,
+  "self-tested": 1750,
   "upstream-limited": 4
  },
  "algorithms": {
@@ -41,6 +41,12 @@
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "root API only",
    "tier": "legacy"
+  },
+  "3hfe": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "broken"
   },
   "3icp": {
    "evidence": "self-tested",
@@ -2490,6 +2496,30 @@
    "api": "root API only",
    "tier": "research"
   },
+  "bliss": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "bliss-b-i": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "bliss-b-iii": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "bliss-b-iv": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "block-tea": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -2675,6 +2705,12 @@
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "legacy"
+  },
+  "bulletproofs-plus": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "bulletproofs-plusplus": {
    "evidence": "self-tested",
@@ -3477,6 +3513,12 @@
   "commit-vector-catalano-fiore": {
    "evidence": "self-tested",
    "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "commit-verkle": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -4991,6 +5033,12 @@
    "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
+  },
+  "dhkem-x25519-elligator-sha256": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
   },
   "dicing": {
    "evidence": "self-tested",
@@ -6511,32 +6559,32 @@
    "tier": "legacy"
   },
   "ecfp256e": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "ecfp256h": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "ecfp256i": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "ecfp256q": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "ecfp256s": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -7681,6 +7729,24 @@
    "tier": "research"
   },
   "fhe-benaloh": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "fhe-bfv": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "fhe-bgv": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "fhe-ckks": {
    "evidence": "self-tested",
    "vectors": "own reference vectors",
    "api": "root API only",
@@ -9069,52 +9135,58 @@
    "tier": "candidate"
   },
   "hecfp127i": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "hecfp128bk": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "hecfp128fkt": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "hecfp128i": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "hecfp61e2bk": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "hecfp61e2i": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "hecfp64e2bk": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "hecfp64e2i": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
+  },
+  "hector": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "legacy"
   },
   "helix": {
    "evidence": "kat",
@@ -10083,14 +10155,14 @@
    "tier": "broken"
   },
   "jacfp127i": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "jacfp128bk": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -11225,32 +11297,32 @@
    "tier": "research"
   },
   "kumfp127g": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "kumfp128g": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "kumfp61e2g": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "kumfp64e2g": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "kumjacfp127g": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -13907,6 +13979,12 @@
    "tier": "research"
   },
   "mercy-6": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "merkle-tree-signature": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
@@ -17249,14 +17327,14 @@
    "tier": "research"
   },
   "prjfp127i": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "prjfp128bk": {
-   "evidence": "kat",
-   "vectors": "competition KAT (authors' package)",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -22678,13 +22756,31 @@
    "api": "root API only",
    "tier": "research"
   },
+  "sqisign-lvl1-r1": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
   "sqisign-lvl3": {
    "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "research"
   },
+  "sqisign-lvl3-r1": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
   "sqisign-lvl5": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sqisign-lvl5-r1": {
    "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "root API only",
@@ -23305,6 +23401,12 @@
   "thr-bls-min-sig": {
    "evidence": "self-tested",
    "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-cggmp21": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
   },
@@ -25618,6 +25720,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "zk-borromean-ring-range": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "zk-brakedown": {
    "evidence": "self-tested",
    "vectors": "own reference vectors",
@@ -25630,6 +25738,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "zk-circle-stark": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "zk-crypt": {
    "evidence": "self-tested",
    "vectors": "own reference vectors",
@@ -25637,6 +25751,12 @@
    "tier": "research"
   },
   "zk-deep-fri": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-dory": {
    "evidence": "self-tested",
    "vectors": "own reference vectors",
    "api": "root API only",
@@ -25667,6 +25787,12 @@
    "tier": "research"
   },
   "zk-groth16": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-halo2": {
    "evidence": "self-tested",
    "vectors": "own reference vectors",
    "api": "root API only",
@@ -25751,6 +25877,12 @@
    "tier": "research"
   },
   "zk-plonk": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-plonky3": {
    "evidence": "self-tested",
    "vectors": "own reference vectors",
    "api": "root API only",
@@ -25865,6 +25997,12 @@
    "tier": "research"
   },
   "zk-whir": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-winterfell": {
    "evidence": "self-tested",
    "vectors": "own reference vectors",
    "api": "root API only",

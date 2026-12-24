@@ -1,0 +1,26 @@
+{
+ "algorithm": "zk-winterfell",
+ "source": "own reference vectors (statement computed by a separate Python iteration)",
+ "independence": "reference-*: not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "setup_hex": "03",
+   "statement_hex": "9877bd7fa9e62dcc77120d053a683c8f",
+   "witness_hex": "03000000000000000000000000000000"
+  },
+  {
+   "id": "reference-1",
+   "setup_hex": "06",
+   "statement_hex": "2b0d71f9886490b2a13879fef6075d83",
+   "witness_hex": "05000000000000000000000000000000"
+  },
+  {
+   "id": "reference-2",
+   "setup_hex": "0a",
+   "statement_hex": "9010ee460ad61868939b38ea4c8ff721",
+   "witness_hex": "07000000000000000000000000000000"
+  }
+ ]
+}

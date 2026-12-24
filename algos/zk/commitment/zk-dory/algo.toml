@@ -1,0 +1,21 @@
+id        = "zk-dory"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "dory-pcs", version = "=0.6.0", license = "Apache-2.0 OR MIT" }
+# Dory polynomial commitment (a16z/dory, the crate behind Jolt's Dory) over BN254, transparent setup, not hiding.
+# Parameters: one byte n in 2..=10 (variables of the multilinear polynomial), or nothing for n = 4. The setup holds
+# random generators drawn from the caller's entropy source. Statement: commitment (target group element, 384 bytes),
+# point (n scalars), value; scalars are 32 bytes little endian. Witness: the 2^n coefficients.
+# dory-pcs pulls bincode 1.3.3 (RUSTSEC-2025-0141, unmaintained; no known vulnerability).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

@@ -8,11 +8,15 @@ had a CVE or a published advisory for NextSSL when the release was made.
 
 ## Unreleased (0.0.4, in development on `dev`)
 
-- NextSSL: 4,317 algorithms (0.0.3 development tree: 3,523); 2,603 of them replay published test vectors.
+- NextSSL: 4,340 algorithms (0.0.3 development tree: 3,523); 2,586 of them replay published test vectors.
 - CommonSSL: 415 algorithms (was 217). TinySSL: 232 (was 137). New in both: composite ML-DSA signatures (RFC 10073), XMSS
   (RFC 8391), AES key wrap, CMAC, GMAC, more HMAC/HKDF sizes, ARIA and Camellia modes. The libraries grew accordingly.
 - nextssl-tls: optional QUIC packet protection (RFC 9001) and an optional `compat` client for classical web servers.
 - `evidence` is stricter: vectors made by this project itself no longer count as "KAT verified".
+- **Security fixes in signature ids behind the root API:** `gcksign-*` accepted a crafted signature of the empty message;
+  105 ids and seven more families accepted shortened signatures that made the upstream read past its buffer; `rainbow5640`,
+  `rainbow6440`, `3icp`, `tts6440` and `4hfe` wrote six bytes past an array. Details: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+- `frodo-ccs16` gave other keys on Windows than on Linux; both now follow the Linux result.
 - Security updates: `curve25519-dalek` 5.1.0 (RUSTSEC-2026-0620), `p521` 0.14.1 (RUSTSEC-2026-0662), `serde_json` 1.0.157
   (RUSTSEC-2026-0649, -0650, -0659). Some research and candidate ids still use affected versions: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 - `ecdh-secp192r1`, `ecdh-brainpoolp192r1`, `ecdh-brainpoolp192t1` and `trivium` are `legacy` now: below today's minimum

@@ -3505,6 +3505,8 @@
 000dd8 e6a618c526c27afb commit-pedersen-secp256k1
 000dd9 7d84dc22f3e51237 commit-rsa-accumulator
 000ddb 49338691e765945a commit-vector-catalano-fiore
+000ddc 19a3d11419eb0d53 commit-verkle
+000dde ce81cd281b43a3e2 zk-dory
 000ddf 4dda45f52daee53b zk-gemini
 000de0 5cec135d8acf3031 zk-hyrax
 000de1 abaf4eacad695234 zk-ipa-pc
@@ -3590,6 +3592,9 @@
 000e33 4be2fde85803d48c curve-wei25519 retired
 000e34 6a2e6e85d2a1b7db curve-wei448 retired
 000e35 7e309d50ba0590ae ed3363 retired
+000e37 e433f71d69018094 fhe-bfv
+000e3a 064204df35e6f34f fhe-bgv
+000e42 3442a622d591e7c7 fhe-ckks
 000e56 704edb25f08fb0be belt-fmt
 000e57 d9c7d685f591b2f2 bps
 000e58 37e8acf5d41307df fe1-fpe
@@ -3659,6 +3664,7 @@
 000ea1 fbcb2e54b95423e7 pbes2
 000ea2 7e57f8e4c6d026c4 srtp-kdf
 000ea3 9414257bc3166af5 ace-kem
+000ea4 30ee6a14b2806109 dhkem-x25519-elligator-sha256
 000ea5 66957efdff9f2d54 kem-ecies-kem
 000ea6 4f1205206cd86cce kem-hpke-mlkem
 000ea7 648ac4419982c0a3 kem-mlkem768x25519-openssh retired
@@ -3788,6 +3794,7 @@
 000f34 a44fa684b952520b xoofff-wbc
 000f35 56847e525b0d4b0b oprf-decaf448-shake256
 000f42 a12da94abed5e10d abc-v2
+000f43 d65a65a2c940caab bulletproofs-plus
 000f44 f5b7b9e7752bd7a2 bulletproofs-plusplus
 000f45 a426c9d22f9607a1 cryptmt-v1
 000f46 3718d4c9df9ba159 cryptmt-v2
@@ -3809,6 +3816,9 @@
 000f70 940aab7a4c2ef82c spake2-p384-sha256-hkdf-hmac-rfc9382
 000f71 b46ea82809c5f389 spake2-p384-sha512-hkdf-hmac-rfc9382
 000f72 ea68e3a1516970ac spake2-p521-sha512-hkdf-hmac-rfc9382
+000f73 8f49e23ae7800aa9 sqisign-lvl1-r1
+000f74 ee2325842d5d8a0a sqisign-lvl3-r1
+000f75 34b31cb6e0402092 sqisign-lvl5-r1
 000f77 3374a3643be35fa9 vrf-pietrzak-vdf
 000f78 408afd6b8d5fa624 vrf-verifiable-delay
 000f79 b1605e65c577e8bb pake-aucpace-spec
@@ -3852,6 +3862,7 @@
 000fa0 da56c6fd0e931e04 simpira-v2
 000fa1 5944ae849448011c vision
 000fa2 f614ffc42c02db2f xoodoo
+000fa3 57186efa728f931c 3hfe
 000fa5 3569f48b3c16b4a0 bf-ibe retired
 000fa6 e5436cb220201c02 blum-goldwasser
 000fa7 e5a70dfb554bc908 cramer-shoup
@@ -3907,6 +3918,10 @@
 000fe1 ee469676e2a69af7 sap-codvn-b
 000fe2 72b210169773d9bf sap-codvn-f-g
 000fe3 11d0f2e70a901d49 scram-hash
+000fe5 3bc5495c132e4fe6 bliss
+000fe6 e1cd645625eddd78 bliss-b-i
+000fe8 d83ead2ef23f67f6 bliss-b-iii
+000fe9 35217a1bb2a202e7 bliss-b-iv
 000fec 8ca9cafe9fba33a7 cha-cheon-ibs
 000fed a3336ea2b30077ca composite-sig-mldsa44-rsa2048-pkcs15-sha256
 000fee 89a4dfbba0a076b7 composite-sig-mldsa44-rsa2048-pss-sha256
@@ -3928,11 +3943,13 @@
 001004 a1b71dac1d9a5ee4 group-bbs retired
 001006 108ee201622315bf group-cl04
 00100a cb3f1c296ce20a0b group-short-bbs04
+00100b 51d3ba50d3e136bc hector
 00100c b2286469ed9643ac hess-ibs
 00100d db5d853b74cdb424 hors
 00100e edab786c5277a54f horst
 001010 a8c7af7fd8b6ee84 kcdsa
 001011 5a6e3cec7eef6cdd lamport
+001013 ff44f79a45750a8d merkle-tree-signature
 001016 02915815fe9abff5 okamoto-signature
 001018 5f1c74ceb364ac61 rabin-signature
 001019 8fced00b6ce28145 rainbow
@@ -4027,6 +4044,7 @@
 001089 8e05cadd61a32b4b thr-aggregate-bls
 00108a 08e044f209a40d17 thr-bellare-neven
 00108b 6cc03365217f8983 thr-bgls-batch
+00108c 681c18dd41c664ff thr-cggmp21
 001090 d4e56b01edc81d51 thr-frost-dkg-pedersen retired
 001091 bdff79b9cb75ba6f thr-frost-ed25519 retired
 001092 fe0dab7e33e6e59c thr-frost-ed448 retired
@@ -4058,14 +4076,17 @@
 0010b6 2f36b6df90412708 zk-banquet
 0010b7 26cffbfa93f4907f zk-basefold
 0010b9 49d1c27caee4fcc1 zk-bctv14
+0010bc 9b09eaac40a8cd27 zk-borromean-ring-range
 0010be 5e79805166fba1ed zk-brakedown
 0010bf bbe4a9a823346ce9 zk-bulletproofs retired
 0010c0 e5d9dca92f7798a6 zk-caulk
+0010c1 a8082d757649ced2 zk-circle-stark
 0010c2 ebe1a1e7153c081e zk-deep-fri
 0010c4 f597981c21a2972e zk-fri
 0010c6 09be617c8aa666ab zk-gkr
 0010c7 937a1a4ef14be1dc zk-gm17
 0010c8 686f66a16c247f48 zk-groth16
+0010ca a5886476c23680aa zk-halo2
 0010cb e225a7c4e911d30c zk-hypernova
 0010cc bac0c3b8dd9b3e6c zk-hyperplonk
 0010cf d34f0ed0e7d64340 zk-kkw
@@ -4077,6 +4098,7 @@
 0010dc ae7707571a853b7a zk-nova
 0010de 83a0ccbfe274fd6c zk-pghr13
 0010df 255caee599c3699d zk-plonk
+0010e1 a57a349ae7041ce1 zk-plonky3
 0010e2 863a295fa6bf9ab4 zk-plookup
 0010e3 db8ff250518e776c zk-protogalaxy
 0010e4 5baa5e9f1af36541 zk-protostar
@@ -4095,6 +4117,7 @@
 0010f3 f9c67041cb4d1d0c zk-ultraplonk
 0010f4 f7d8e0f2f5314141 zk-virgo
 0010f6 9e38db1519ce9fb5 zk-whir
+0010f7 d7434c9ca162c3f4 zk-winterfell
 0010f9 673420b82a45c442 zk-zkb-plus-plus
 0010fa 60f7c08e0c304017 zk-zkboo
 0010fb 4fbc5f6528100b89 ml-kem-1024-libcrux

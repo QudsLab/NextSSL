@@ -1,0 +1,29 @@
+[package]
+name = "nextssl-algo-zk-dory"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+dory-pcs = { version = "=0.6.0", features = ["bn254"] }
+ark-bn254 = "=0.5.0"
+ark-ec = { version = "=0.5.0", default-features = false }
+ark-ff = { version = "=0.5.0", default-features = false }
+ark-serialize = { version = "=0.5.0", default-features = false, features = ["std"] }
+rand_core = { version = "=0.6.4", default-features = false }
+
+# dory-pcs compiles its OsRng code (unused by this adapter); browser wasm needs a getrandom backend for it.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+getrandom = { version = "=0.2.17", default-features = false, features = ["js"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

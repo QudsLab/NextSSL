@@ -1,0 +1,24 @@
+id        = "fhe-bgv"
+kind      = "he"
+category  = "fhe"
+family    = "bgv"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/microsoft/SEAL", commit = "61cc4c779e4fac2ef13f8d3daab716298d345e2e", license = "MIT", files = ["LICENSE", "native/src/seal/batchencoder.cpp", "native/src/seal/batchencoder.h", "native/src/seal/ciphertext.cpp", "native/src/seal/ciphertext.h", "native/src/seal/ckks.cpp", "native/src/seal/ckks.h", "native/src/seal/context.cpp", "native/src/seal/context.h", "native/src/seal/decryptor.cpp", "native/src/seal/decryptor.h", "native/src/seal/dynarray.h", "native/src/seal/encryptionparams.cpp", "native/src/seal/encryptionparams.h", "native/src/seal/encryptor.cpp", "native/src/seal/encryptor.h", "native/src/seal/evaluator.cpp", "native/src/seal/evaluator.h", "native/src/seal/galoiskeys.h", "native/src/seal/keygenerator.cpp", "native/src/seal/keygenerator.h", "native/src/seal/kswitchkeys.cpp", "native/src/seal/kswitchkeys.h", "native/src/seal/memorymanager.cpp", "native/src/seal/memorymanager.h", "native/src/seal/modulus.cpp", "native/src/seal/modulus.h", "native/src/seal/plaintext.cpp", "native/src/seal/plaintext.h", "native/src/seal/publickey.h", "native/src/seal/randomgen.cpp", "native/src/seal/randomgen.h", "native/src/seal/randomtostd.h", "native/src/seal/relinkeys.h", "native/src/seal/seal.h", "native/src/seal/secretkey.h", "native/src/seal/serializable.h", "native/src/seal/serialization.cpp", "native/src/seal/serialization.h", "native/src/seal/util/bitpack.cpp", "native/src/seal/util/bitpack.h", "native/src/seal/util/blake2-impl.h", "native/src/seal/util/blake2.h", "native/src/seal/util/blake2b.c", "native/src/seal/util/blake2xb.c", "native/src/seal/util/clang.h", "native/src/seal/util/clipnormal.cpp", "native/src/seal/util/clipnormal.h", "native/src/seal/util/common.cpp", "native/src/seal/util/common.h", "native/src/seal/util/croots.cpp", "native/src/seal/util/croots.h", "native/src/seal/util/defines.h", "native/src/seal/util/dwthandler.h", "native/src/seal/util/fips202.c", "native/src/seal/util/fips202.h", "native/src/seal/util/galois.cpp", "native/src/seal/util/galois.h", "native/src/seal/util/gcc.h", "native/src/seal/util/globals.cpp", "native/src/seal/util/globals.h", "native/src/seal/util/hash.cpp", "native/src/seal/util/hash.h", "native/src/seal/util/hestdparms.h", "native/src/seal/util/iterator.cpp", "native/src/seal/util/iterator.h", "native/src/seal/util/locks.h", "native/src/seal/util/mempool.cpp", "native/src/seal/util/mempool.h", "native/src/seal/util/msvc.h", "native/src/seal/util/ntt.cpp", "native/src/seal/util/ntt.h", "native/src/seal/util/numth.cpp", "native/src/seal/util/numth.h", "native/src/seal/util/pointer.h", "native/src/seal/util/polyarithsmallmod.cpp", "native/src/seal/util/polyarithsmallmod.h", "native/src/seal/util/polycore.h", "native/src/seal/util/rlwe.cpp", "native/src/seal/util/rlwe.h", "native/src/seal/util/rns.cpp", "native/src/seal/util/rns.h", "native/src/seal/util/scalingvariant.cpp", "native/src/seal/util/scalingvariant.h", "native/src/seal/util/streambuf.cpp", "native/src/seal/util/streambuf.h", "native/src/seal/util/uintarith.cpp", "native/src/seal/util/uintarith.h", "native/src/seal/util/uintarithmod.cpp", "native/src/seal/util/uintarithmod.h", "native/src/seal/util/uintarithsmallmod.cpp", "native/src/seal/util/uintarithsmallmod.h", "native/src/seal/util/uintcore.cpp", "native/src/seal/util/uintcore.h", "native/src/seal/util/ztools.cpp", "native/src/seal/util/ztools.h", "native/src/seal/valcheck.cpp", "native/src/seal/valcheck.h", "native/src/seal/version.h"] }
+# Microsoft SEAL 4.7.3, BGV (ePrint 2011/277), verbatim native/src/seal; shim.cpp and compat/seal/util/config.h are ours.
+# The planned row names OpenFHE; the source used here is SEAL (scheme_type::bgv). Fixed parameters: see glue.rs. The test
+# checks the homomorphic operations against arithmetic modulo t; there are no published vectors.
+# wasm32 has no C++ exceptions: the shim checks the SEAL header, but a ciphertext or key with a valid header and a
+# corrupt body stops the module there; elsewhere it is an error.
+
+smoke = "skip"
+smoke_reason = "a plaintext is a vector of slots, not the one-byte integer of the smoke test; the crate tests cover every operation"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

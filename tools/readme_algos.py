@@ -83,6 +83,10 @@ def own_vectors(d):
             continue
         doc = json.loads(t)
         src = str(doc.get("source") or "") if isinstance(doc, dict) else ""
+        # the file says so itself: own vectors, or outputs recorded from an upstream build
+        if re.match(r"own reference vectors", src, re.I) or re.search(r"\bnot published(?: vectors)?\.?$", src, re.I):
+            own = True
+            continue
         parts = [p.strip() for p in src.split(";") if p.strip()]
         made = [p for p in parts if OWN_PART.match(p)]
         if not made or "plus the vectors printed" in src or any(p not in made and not REMARK.match(p) for p in parts):

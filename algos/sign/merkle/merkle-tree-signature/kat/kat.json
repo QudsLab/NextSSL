@@ -1,0 +1,5 @@
+{
+  "algorithm": "merkle-tree-signature",
+  "vectors": [],
+  "note": "no published vectors (round trip and tamper tests only)"
+}

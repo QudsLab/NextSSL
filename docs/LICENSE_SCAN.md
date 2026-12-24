@@ -5,8 +5,9 @@ file states the same one, or a license text in the tree states one and no source
 
 | Result | Rows |
 |---|---:|
-| still NOASSERTION | 1835 |
-| **Sum** | **1835** |
+| NOASSERTION AND LGPL-3.0-or-later | 1 |
+| still NOASSERTION | 1836 |
+| **Sum** | **1837** |
 
 ## Rows
 
@@ -1113,6 +1114,7 @@ file states the same one, or a license text in the tree states one and no source
 | giophantus-iec602-pke-r1 | NOASSERTION | - | no license statement in any file |
 | giophantus-iec868-pke-r1 | NOASSERTION | - | no license statement in any file |
 | guessagain-pke-r1 | NOASSERTION | - | no license statement in any file |
+| 3hfe | NOASSERTION | - | 2 of 16 source files state LicenseRef-Public-Domain; 9 larger files state nothing |
 | 4hfe | NOASSERTION | - | 2 of 16 source files state LicenseRef-Public-Domain; 9 larger files state nothing |
 | akcn-mlwe-cca-r1 | NOASSERTION | - | no license statement in any file |
 | kindi-256-3-4-2-pke-r1 | NOASSERTION | - | 1 of 16 source files state LicenseRef-Public-Domain; 7 larger files state nothing |
@@ -1329,6 +1331,7 @@ file states the same one, or a license text in the tree states one and no source
 | hawk1024-r2 | NOASSERTION | - | 1 of 20 source files state CC0-1.0; 15 larger files state nothing |
 | hawk256-r2 | NOASSERTION | - | 1 of 20 source files state CC0-1.0; 15 larger files state nothing |
 | hawk512-r2 | NOASSERTION | - | 1 of 20 source files state CC0-1.0; 15 larger files state nothing |
+| hector | NOASSERTION AND (LGPL-3.0-or-later OR GPL-2.0-or-later) | NOASSERTION AND LGPL-3.0-or-later | copyleft grant in 25 of 36 source files; 4 larger files state nothing |
 | himq-3 | NOASSERTION | - | no license statement in any file |
 | himq-3f | NOASSERTION | - | no license statement in any file |
 | lattisigns512 | NOASSERTION | - | 12 of 29 source files state LicenseRef-Public-Domain; 8 larger files state nothing |

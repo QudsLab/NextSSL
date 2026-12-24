@@ -1,0 +1,20 @@
+id        = "bulletproofs-plus"
+kind      = "zk"
+category  = "zk"
+family    = "bulletproofs"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+feature   = "bulletproofs"
+upstream  = { crate = "tari_bulletproofs_plus", version = "=0.5.4", license = "BSD-3-Clause" }
+# tari-project/bulletproofs-plus: single-value Bulletproofs+ range proof over Ristretto255, no trusted setup.
+# Setup: one byte n in {8, 16, 32, 64} (default 64). Statement: the 32-byte Pedersen commitment v*H + r*G of the
+# crate's generators. Witness: v (8 bytes little endian) then r (32 bytes, canonical scalar).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

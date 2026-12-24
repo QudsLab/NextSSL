@@ -1,0 +1,23 @@
+id        = "zk-winterfell"
+kind      = "zk"
+category  = "zk"
+family    = "stark"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "winterfell", version = "=0.13.1", license = "MIT" }
+# STARK with the Winterfell prover and verifier. One statement family: "I know a start value x with
+# s^n(x) = result", s(x) = x^3 + 42 over the 128-bit field of the crate, n = 2^k - 1 steps (trace of 2^k rows).
+# Parameters: one byte k in 3..=16, or nothing for k = 10. Statement: result, 16 bytes little endian. Witness: x,
+# 16 bytes little endian. Winterfell proofs are NOT zero-knowledge. The glue bounds the length prefixes that the
+# upstream parser would otherwise pass to Vec::with_capacity.
+# Some malformed proofs make the upstream panic; the glue returns an error where panics unwind. On a target that
+# aborts on panic (wasm32) such a proof stops the module: do not verify untrusted proofs there.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

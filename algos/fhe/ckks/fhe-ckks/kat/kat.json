@@ -1,0 +1,9 @@
+{
+ "algorithm": "fhe-ckks",
+ "source": "own reference vectors (outputs of this build for a fixed entropy stream), not published",
+ "independence": "reference-self: regression only; correctness is checked by the homomorphic test in glue.rs",
+ "replay": "glue",
+ "vectors": [
+  { "id": "reference-0", "seed": 41, "sk_sha256": "d135016bfe887efd3bb4d83e5ea2f7ddc7b6a715cc6ee76f0897794a26c5bb83", "pk_sha256": "e02a685a1702a85ba7400f4101b1512d94d575db032d9fc250103c293809f238", "evk_sha256": "8aaef9a698a3c2c05aef7bb612204fae431d2949706355049e5591f189640dd7" }
+ ]
+}

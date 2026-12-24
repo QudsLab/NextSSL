@@ -1,0 +1,9 @@
+{
+ "algorithm": "fhe-bgv",
+ "source": "own reference vectors (outputs of this build for a fixed entropy stream), not published",
+ "independence": "reference-self: regression only; correctness is checked by the homomorphic test in glue.rs",
+ "replay": "glue",
+ "vectors": [
+  { "id": "reference-0", "seed": 41, "sk_sha256": "ccfc0e00e033de66c4ff364e5d5bd372d17168e76ae75958c4fe74abc672d7ee", "pk_sha256": "4c16a2c0c81e447efccff448812c8ce03e4d4153088541f50b0a516a870f0faa", "evk_sha256": "e2969c452b59ebbff61c07ba7e3f58467931823cbc749649ec8a598efecedd8c", "ct_sha256": "63d24cc657fcc963ac56214f9bad30afe5a32d32a3871536859bf2c5e9882824" }
+ ]
+}

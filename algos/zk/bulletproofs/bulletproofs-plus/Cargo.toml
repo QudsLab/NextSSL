@@ -1,0 +1,24 @@
+[package]
+name = "nextssl-algo-bulletproofs-plus"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+tari_bulletproofs_plus = { version = "=0.5.4", default-features = false }
+curve25519-dalek = { version = "=5.1.0", default-features = false, features = ["alloc", "zeroize"] }
+rand_core = { version = "=0.10.1", default-features = false }
+# once_cell's critical-section mode (switched on by the upstream) needs an implementation.
+critical-section = { version = "=1.2.0", features = ["std"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

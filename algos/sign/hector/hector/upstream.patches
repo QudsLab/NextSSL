@@ -1,0 +1,60 @@
+patch: shl55
+why: x86-64 inline assembly doing a plain left shift; the same shift in C, so the code builds on every target
+file: upstream/ref/x86_64/curve.c
+count: 1
+find: asm("shlq $55, %0" : "=g" (dummy[0]) : "0" (dummy[0]));
+replace: dummy[0] <<= 55;
+patch: shl53
+why: x86-64 inline assembly doing a plain left shift; the same shift in C, so the code builds on every target
+file: upstream/ref/x86_64/curve.c
+count: 1
+find: asm("shlq $53, %0" : "=g" (dummy[0]) : "0" (dummy[0]));
+replace: dummy[0] <<= 53;
+patch: shl-x86_32
+why: GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+file: upstream/ref/x86_32/mpfq_2_113.h
+count: 1
+find: #define SHL(x,r) (v2di)__builtin_ia32_psllqi128   ((gcc43bugfix) (x),(r))
+replace: #define SHL(x,r) (v2di)_mm_slli_epi64((__m128i)(x), (r))
+patch: shr-x86_32
+why: GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+file: upstream/ref/x86_32/mpfq_2_113.h
+count: 1
+find: #define SHR(x,r) (v2di)__builtin_ia32_psrlqi128   ((gcc43bugfix) (x),(r))
+replace: #define SHR(x,r) (v2di)_mm_srli_epi64((__m128i)(x), (r))
+patch: shld-x86_32
+why: GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+file: upstream/ref/x86_32/mpfq_2_113.h
+count: 1
+find: #define SHLD(x,r) (v2di)__builtin_ia32_pslldqi128 ((gcc43bugfix) (x),(r))
+replace: #define SHLD(x,r) (v2di)_mm_slli_si128((__m128i)(x), (r)/8)
+patch: shrd-x86_32
+why: GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+file: upstream/ref/x86_32/mpfq_2_113.h
+count: 1
+find: #define SHRD(x,r) (v2di)__builtin_ia32_psrldqi128 ((gcc43bugfix) (x),(r))
+replace: #define SHRD(x,r) (v2di)_mm_srli_si128((__m128i)(x), (r)/8)
+patch: shl-x86_64
+why: GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+file: upstream/ref/x86_64/mpfq_2_113.h
+count: 1
+find: #define SHL(x,r) (v2di)__builtin_ia32_psllqi128   ((gcc43bugfix) (x),(r))
+replace: #define SHL(x,r) (v2di)_mm_slli_epi64((__m128i)(x), (r))
+patch: shr-x86_64
+why: GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+file: upstream/ref/x86_64/mpfq_2_113.h
+count: 1
+find: #define SHR(x,r) (v2di)__builtin_ia32_psrlqi128   ((gcc43bugfix) (x),(r))
+replace: #define SHR(x,r) (v2di)_mm_srli_epi64((__m128i)(x), (r))
+patch: shld-x86_64
+why: GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+file: upstream/ref/x86_64/mpfq_2_113.h
+count: 1
+find: #define SHLD(x,r) (v2di)__builtin_ia32_pslldqi128 ((gcc43bugfix) (x),(r))
+replace: #define SHLD(x,r) (v2di)_mm_slli_si128((__m128i)(x), (r)/8)
+patch: shrd-x86_64
+why: GCC-only x86 builtin; the same SSE2 operation as an intrinsic (SIMDe off x86), so clang and every target build it
+file: upstream/ref/x86_64/mpfq_2_113.h
+count: 1
+find: #define SHRD(x,r) (v2di)__builtin_ia32_psrldqi128 ((gcc43bugfix) (x),(r))
+replace: #define SHRD(x,r) (v2di)_mm_srli_si128((__m128i)(x), (r)/8)

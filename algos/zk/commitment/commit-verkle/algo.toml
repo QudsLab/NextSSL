@@ -1,0 +1,18 @@
+id        = "commit-verkle"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/crate-crypto/rust-verkle", commit = "e27b8b4edf1992b4afa636c2fc7983bcc27ddb88", license = "MIT OR Apache-2.0", files = ["LICENSE-APACHE", "LICENSE-MIT", "banderwagon/src/element.rs", "banderwagon/src/lib.rs", "banderwagon/src/msm.rs", "banderwagon/src/msm_windowed_sign.rs", "banderwagon/src/trait_impls.rs", "banderwagon/src/trait_impls/from_to_bytes.rs", "banderwagon/src/trait_impls/ops.rs", "banderwagon/src/trait_impls/serialize.rs", "ipa-multipoint/src/committer.rs", "ipa-multipoint/src/crs.rs", "ipa-multipoint/src/default_crs.rs", "ipa-multipoint/src/ipa.rs", "ipa-multipoint/src/lagrange_basis.rs", "ipa-multipoint/src/lib.rs", "ipa-multipoint/src/main.rs", "ipa-multipoint/src/math_utils.rs", "ipa-multipoint/src/multiproof.rs", "ipa-multipoint/src/transcript.rs", "verkle-db/src/lib.rs", "verkle-db/src/rocksdb_impl.rs", "verkle-db/src/sled_impl.rs", "verkle-trie/src/config.rs", "verkle-trie/src/constants.rs", "verkle-trie/src/database.rs", "verkle-trie/src/database/default.rs", "verkle-trie/src/database/generic.rs", "verkle-trie/src/database/memory_db.rs", "verkle-trie/src/database/meta.rs", "verkle-trie/src/errors.rs", "verkle-trie/src/from_to_bytes.rs", "verkle-trie/src/lib.rs", "verkle-trie/src/proof.rs", "verkle-trie/src/proof/golang_proof_format.rs", "verkle-trie/src/proof/key_path_finder.rs", "verkle-trie/src/proof/opening_data.rs", "verkle-trie/src/proof/prover.rs", "verkle-trie/src/proof/stateless_updater.rs", "verkle-trie/src/proof/verifier.rs", "verkle-trie/src/trie.rs"] }
+# Verkle tree of width 256 with the IPA multipoint argument over banderwagon (the Ethereum proposal's parameters).
+# No trusted setup. All tree, proof and argument code is rust-verkle; the adapter checks the proof framing.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

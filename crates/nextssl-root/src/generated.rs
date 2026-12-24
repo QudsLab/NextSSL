@@ -192,6 +192,54 @@ pub mod a_3des {
     }
 }
 
+/// `3hfe` (pke, tier broken).
+#[cfg(feature = "full")]
+pub mod a_3hfe {
+    /// Registry id.
+    pub const ID: &str = "3hfe";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::pke_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::pke_keygen_with(ID, params)
+    }
+    pub fn encrypt(
+        pk: &::nextssl_core::PublicKey,
+        pt: &[u8],
+        label: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::pke_encrypt(ID, pk, pt, label)
+    }
+    pub fn encrypt_with(
+        params: &::nextssl_core::Params,
+        pk: &::nextssl_core::PublicKey,
+        pt: &[u8],
+        label: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::pke_encrypt_with(ID, params, pk, pt, label)
+    }
+    pub fn decrypt(
+        sk: &::nextssl_core::PrivateKey,
+        ct: &[u8],
+        label: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::pke_decrypt(ID, sk, ct, label)
+    }
+    pub fn decrypt_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        ct: &[u8],
+        label: &[u8],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::pke_decrypt_with(ID, params, sk, ct, label)
+    }
+}
+
 /// `3icp` (sign, tier broken).
 #[cfg(feature = "full")]
 pub mod a_3icp {
@@ -16031,6 +16079,134 @@ pub mod blender_512_sha3r1 {
     }
 }
 
+/// `bliss` (sign, tier broken).
+#[cfg(feature = "copyleft")]
+pub mod bliss {
+    /// Registry id.
+    pub const ID: &str = "bliss";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
+/// `bliss-b-i` (sign, tier broken).
+#[cfg(feature = "copyleft")]
+pub mod bliss_b_i {
+    /// Registry id.
+    pub const ID: &str = "bliss-b-i";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
+/// `bliss-b-iii` (sign, tier broken).
+#[cfg(feature = "copyleft")]
+pub mod bliss_b_iii {
+    /// Registry id.
+    pub const ID: &str = "bliss-b-iii";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
+/// `bliss-b-iv` (sign, tier broken).
+#[cfg(feature = "copyleft")]
+pub mod bliss_b_iv {
+    /// Registry id.
+    pub const ID: &str = "bliss-b-iv";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
 /// `block-tea` (blockcipher, tier broken).
 #[cfg(feature = "full")]
 pub mod block_tea {
@@ -16757,6 +16933,47 @@ pub mod btih {
     }
     pub fn hash_with(params: &::nextssl_core::Params, data: &[u8]) -> crate::Result<Vec<u8>> {
         crate::hash_with(ID, params, data)
+    }
+}
+
+/// `bulletproofs-plus` (zk, tier research).
+#[cfg(feature = "bulletproofs")]
+pub mod bulletproofs_plus {
+    /// Registry id.
+    pub const ID: &str = "bulletproofs-plus";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn setup(setup_params: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_setup(ID, setup_params)
+    }
+    pub fn setup_with(
+        params: &::nextssl_core::Params,
+        setup_params: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_setup_with(ID, params, setup_params)
+    }
+    pub fn prove(setup: &[u8], statement: &[u8], witness: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_prove(ID, setup, statement, witness)
+    }
+    pub fn prove_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        witness: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_prove_with(ID, params, setup, statement, witness)
+    }
+    pub fn verify(setup: &[u8], statement: &[u8], proof: &[u8]) -> crate::Result<bool> {
+        crate::zk_verify(ID, setup, statement, proof)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        proof: &[u8],
+    ) -> crate::Result<bool> {
+        crate::zk_verify_with(ID, params, setup, statement, proof)
     }
 }
 
@@ -22466,6 +22683,47 @@ pub mod commit_rsa_accumulator {
 pub mod commit_vector_catalano_fiore {
     /// Registry id.
     pub const ID: &str = "commit-vector-catalano-fiore";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn setup(setup_params: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_setup(ID, setup_params)
+    }
+    pub fn setup_with(
+        params: &::nextssl_core::Params,
+        setup_params: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_setup_with(ID, params, setup_params)
+    }
+    pub fn prove(setup: &[u8], statement: &[u8], witness: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_prove(ID, setup, statement, witness)
+    }
+    pub fn prove_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        witness: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_prove_with(ID, params, setup, statement, witness)
+    }
+    pub fn verify(setup: &[u8], statement: &[u8], proof: &[u8]) -> crate::Result<bool> {
+        crate::zk_verify(ID, setup, statement, proof)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        proof: &[u8],
+    ) -> crate::Result<bool> {
+        crate::zk_verify_with(ID, params, setup, statement, proof)
+    }
+}
+
+/// `commit-verkle` (zk, tier research).
+#[cfg(feature = "full")]
+pub mod commit_verkle {
+    /// Registry id.
+    pub const ID: &str = "commit-verkle";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -28691,6 +28949,48 @@ pub mod dh_rfc5114_2048_256 {
         peer_pk: &::nextssl_core::PublicKey,
     ) -> crate::Result<::nextssl_core::SharedSecret> {
         crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `dhkem-x25519-elligator-sha256` (kem, tier research).
+#[cfg(feature = "copyleft")]
+pub mod dhkem_x25519_elligator_sha256 {
+    /// Registry id.
+    pub const ID: &str = "dhkem-x25519-elligator-sha256";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kem_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::kem_keygen_with(ID, params)
+    }
+    pub fn encapsulate(
+        pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<(::nextssl_core::Ciphertext, ::nextssl_core::SharedSecret)> {
+        crate::kem_encapsulate(ID, pk)
+    }
+    pub fn encapsulate_with(
+        params: &::nextssl_core::Params,
+        pk: &::nextssl_core::PublicKey,
+    ) -> crate::Result<(::nextssl_core::Ciphertext, ::nextssl_core::SharedSecret)> {
+        crate::kem_encapsulate_with(ID, params, pk)
+    }
+    pub fn decapsulate(
+        sk: &::nextssl_core::PrivateKey,
+        ct: &::nextssl_core::Ciphertext,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kem_decapsulate(ID, sk, ct)
+    }
+    pub fn decapsulate_with(
+        params: &::nextssl_core::Params,
+        sk: &::nextssl_core::PrivateKey,
+        ct: &::nextssl_core::Ciphertext,
+    ) -> crate::Result<::nextssl_core::SharedSecret> {
+        crate::kem_decapsulate_with(ID, params, sk, ct)
     }
 }
 
@@ -42635,6 +42935,36 @@ pub mod fhe_benaloh {
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
+/// `fhe-bfv` (he, tier research).
+#[cfg(feature = "full")]
+pub mod fhe_bfv {
+    /// Registry id.
+    pub const ID: &str = "fhe-bfv";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+}
+
+/// `fhe-bgv` (he, tier research).
+#[cfg(feature = "full")]
+pub mod fhe_bgv {
+    /// Registry id.
+    pub const ID: &str = "fhe-bgv";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+}
+
+/// `fhe-ckks` (he, tier research).
+#[cfg(feature = "full")]
+pub mod fhe_ckks {
+    /// Registry id.
+    pub const ID: &str = "fhe-ckks";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+}
+
 /// `fhe-damgard-jurik` (he, tier research).
 #[cfg(feature = "full")]
 pub mod fhe_damgard_jurik {
@@ -49802,6 +50132,38 @@ pub mod hecfp64e2i {
         peer_pk: &::nextssl_core::PublicKey,
     ) -> crate::Result<::nextssl_core::SharedSecret> {
         crate::kex_agree_with(ID, params, sk, peer_pk)
+    }
+}
+
+/// `hector` (sign, tier legacy).
+#[cfg(feature = "copyleft")]
+pub mod hector {
+    /// Registry id.
+    pub const ID: &str = "hector";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
     }
 }
 
@@ -78252,6 +78614,16 @@ pub mod mercy_6 {
     ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
         crate::blockmode_decrypt_with(ID, params, key, nonce, data)
     }
+}
+
+/// `merkle-tree-signature` (statefulsign, tier research).
+#[cfg(feature = "copyleft")]
+pub mod merkle_tree_signature {
+    /// Registry id.
+    pub const ID: &str = "merkle-tree-signature";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
 }
 
 /// `mersenne-756839` (kem, tier research).
@@ -129795,6 +130167,38 @@ pub mod sqisign_lvl1 {
     }
 }
 
+/// `sqisign-lvl1-r1` (sign, tier research).
+#[cfg(feature = "copyleft")]
+pub mod sqisign_lvl1_r1 {
+    /// Registry id.
+    pub const ID: &str = "sqisign-lvl1-r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
 /// `sqisign-lvl3` (sign, tier research).
 #[cfg(feature = "full")]
 pub mod sqisign_lvl3 {
@@ -129827,11 +130231,75 @@ pub mod sqisign_lvl3 {
     }
 }
 
+/// `sqisign-lvl3-r1` (sign, tier research).
+#[cfg(feature = "copyleft")]
+pub mod sqisign_lvl3_r1 {
+    /// Registry id.
+    pub const ID: &str = "sqisign-lvl3-r1";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
 /// `sqisign-lvl5` (sign, tier research).
 #[cfg(feature = "full")]
 pub mod sqisign_lvl5 {
     /// Registry id.
     pub const ID: &str = "sqisign-lvl5";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn keygen() -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen(ID)
+    }
+    pub fn keygen_with(
+        params: &::nextssl_core::Params,
+    ) -> crate::Result<(::nextssl_core::PublicKey, ::nextssl_core::PrivateKey)> {
+        crate::sign_keygen_with(ID, params)
+    }
+    pub fn sign(
+        sk: &::nextssl_core::PrivateKey,
+        message: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::sign(ID, sk, message, aad)
+    }
+    pub fn verify(
+        pk: &::nextssl_core::PublicKey,
+        envelope: &[u8],
+        aad: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::verify(ID, pk, envelope, aad)
+    }
+}
+
+/// `sqisign-lvl5-r1` (sign, tier research).
+#[cfg(feature = "copyleft")]
+pub mod sqisign_lvl5_r1 {
+    /// Registry id.
+    pub const ID: &str = "sqisign-lvl5-r1";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -133244,6 +133712,38 @@ pub mod thr_bls_min_sig {
         aad: &[u8],
     ) -> crate::Result<Vec<u8>> {
         crate::verify(ID, pk, envelope, aad)
+    }
+}
+
+/// `thr-cggmp21` (threshold, tier research).
+#[cfg(feature = "full")]
+pub mod thr_cggmp21 {
+    /// Registry id.
+    pub const ID: &str = "thr-cggmp21";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn split(secret: &[u8], t: usize, n: usize) -> crate::Result<Vec<::nextssl_core::Share>> {
+        crate::threshold_split(ID, secret, t, n)
+    }
+    pub fn split_with(
+        params: &::nextssl_core::Params,
+        secret: &[u8],
+        t: usize,
+        n: usize,
+    ) -> crate::Result<Vec<::nextssl_core::Share>> {
+        crate::threshold_split_with(ID, params, secret, t, n)
+    }
+    pub fn combine(
+        shares: &[::nextssl_core::Share],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::threshold_combine(ID, shares)
+    }
+    pub fn combine_with(
+        params: &::nextssl_core::Params,
+        shares: &[::nextssl_core::Share],
+    ) -> crate::Result<::nextssl_core::Zeroizing<Vec<u8>>> {
+        crate::threshold_combine_with(ID, params, shares)
     }
 }
 
@@ -144775,6 +145275,47 @@ pub mod zk_bctv14 {
     }
 }
 
+/// `zk-borromean-ring-range` (zk, tier research).
+#[cfg(feature = "full")]
+pub mod zk_borromean_ring_range {
+    /// Registry id.
+    pub const ID: &str = "zk-borromean-ring-range";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn setup(setup_params: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_setup(ID, setup_params)
+    }
+    pub fn setup_with(
+        params: &::nextssl_core::Params,
+        setup_params: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_setup_with(ID, params, setup_params)
+    }
+    pub fn prove(setup: &[u8], statement: &[u8], witness: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_prove(ID, setup, statement, witness)
+    }
+    pub fn prove_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        witness: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_prove_with(ID, params, setup, statement, witness)
+    }
+    pub fn verify(setup: &[u8], statement: &[u8], proof: &[u8]) -> crate::Result<bool> {
+        crate::zk_verify(ID, setup, statement, proof)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        proof: &[u8],
+    ) -> crate::Result<bool> {
+        crate::zk_verify_with(ID, params, setup, statement, proof)
+    }
+}
+
 /// `zk-brakedown` (zk, tier research).
 #[cfg(feature = "full")]
 pub mod zk_brakedown {
@@ -144857,6 +145398,47 @@ pub mod zk_caulk {
     }
 }
 
+/// `zk-circle-stark` (zk, tier research).
+#[cfg(feature = "full")]
+pub mod zk_circle_stark {
+    /// Registry id.
+    pub const ID: &str = "zk-circle-stark";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn setup(setup_params: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_setup(ID, setup_params)
+    }
+    pub fn setup_with(
+        params: &::nextssl_core::Params,
+        setup_params: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_setup_with(ID, params, setup_params)
+    }
+    pub fn prove(setup: &[u8], statement: &[u8], witness: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_prove(ID, setup, statement, witness)
+    }
+    pub fn prove_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        witness: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_prove_with(ID, params, setup, statement, witness)
+    }
+    pub fn verify(setup: &[u8], statement: &[u8], proof: &[u8]) -> crate::Result<bool> {
+        crate::zk_verify(ID, setup, statement, proof)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        proof: &[u8],
+    ) -> crate::Result<bool> {
+        crate::zk_verify_with(ID, params, setup, statement, proof)
+    }
+}
+
 /// `zk-crypt` (streamcipher, tier research).
 #[cfg(feature = "full")]
 pub mod zk_crypt {
@@ -144887,6 +145469,47 @@ pub mod zk_crypt {
 pub mod zk_deep_fri {
     /// Registry id.
     pub const ID: &str = "zk-deep-fri";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn setup(setup_params: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_setup(ID, setup_params)
+    }
+    pub fn setup_with(
+        params: &::nextssl_core::Params,
+        setup_params: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_setup_with(ID, params, setup_params)
+    }
+    pub fn prove(setup: &[u8], statement: &[u8], witness: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_prove(ID, setup, statement, witness)
+    }
+    pub fn prove_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        witness: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_prove_with(ID, params, setup, statement, witness)
+    }
+    pub fn verify(setup: &[u8], statement: &[u8], proof: &[u8]) -> crate::Result<bool> {
+        crate::zk_verify(ID, setup, statement, proof)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        proof: &[u8],
+    ) -> crate::Result<bool> {
+        crate::zk_verify_with(ID, params, setup, statement, proof)
+    }
+}
+
+/// `zk-dory` (zk, tier research).
+#[cfg(feature = "full")]
+pub mod zk_dory {
+    /// Registry id.
+    pub const ID: &str = "zk-dory";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -145092,6 +145715,47 @@ pub mod zk_gm17 {
 pub mod zk_groth16 {
     /// Registry id.
     pub const ID: &str = "zk-groth16";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn setup(setup_params: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_setup(ID, setup_params)
+    }
+    pub fn setup_with(
+        params: &::nextssl_core::Params,
+        setup_params: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_setup_with(ID, params, setup_params)
+    }
+    pub fn prove(setup: &[u8], statement: &[u8], witness: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_prove(ID, setup, statement, witness)
+    }
+    pub fn prove_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        witness: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_prove_with(ID, params, setup, statement, witness)
+    }
+    pub fn verify(setup: &[u8], statement: &[u8], proof: &[u8]) -> crate::Result<bool> {
+        crate::zk_verify(ID, setup, statement, proof)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        proof: &[u8],
+    ) -> crate::Result<bool> {
+        crate::zk_verify_with(ID, params, setup, statement, proof)
+    }
+}
+
+/// `zk-halo2` (zk, tier research).
+#[cfg(feature = "full")]
+pub mod zk_halo2 {
+    /// Registry id.
+    pub const ID: &str = "zk-halo2";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -145666,6 +146330,47 @@ pub mod zk_pghr13 {
 pub mod zk_plonk {
     /// Registry id.
     pub const ID: &str = "zk-plonk";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn setup(setup_params: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_setup(ID, setup_params)
+    }
+    pub fn setup_with(
+        params: &::nextssl_core::Params,
+        setup_params: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_setup_with(ID, params, setup_params)
+    }
+    pub fn prove(setup: &[u8], statement: &[u8], witness: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_prove(ID, setup, statement, witness)
+    }
+    pub fn prove_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        witness: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_prove_with(ID, params, setup, statement, witness)
+    }
+    pub fn verify(setup: &[u8], statement: &[u8], proof: &[u8]) -> crate::Result<bool> {
+        crate::zk_verify(ID, setup, statement, proof)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        proof: &[u8],
+    ) -> crate::Result<bool> {
+        crate::zk_verify_with(ID, params, setup, statement, proof)
+    }
+}
+
+/// `zk-plonky3` (zk, tier research).
+#[cfg(feature = "full")]
+pub mod zk_plonky3 {
+    /// Registry id.
+    pub const ID: &str = "zk-plonky3";
     /// Registry entry: metadata, sizes and parameter schema.
     pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
         ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
@@ -146481,6 +147186,47 @@ pub mod zk_whir {
     }
 }
 
+/// `zk-winterfell` (zk, tier research).
+#[cfg(feature = "full")]
+pub mod zk_winterfell {
+    /// Registry id.
+    pub const ID: &str = "zk-winterfell";
+    /// Registry entry: metadata, sizes and parameter schema.
+    pub static INFO: ::std::sync::LazyLock<&'static ::nextssl_registry::AlgoInfo> =
+        ::std::sync::LazyLock::new(|| ::nextssl_registry::lookup(ID).expect("registered id"));
+    pub fn setup(setup_params: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_setup(ID, setup_params)
+    }
+    pub fn setup_with(
+        params: &::nextssl_core::Params,
+        setup_params: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_setup_with(ID, params, setup_params)
+    }
+    pub fn prove(setup: &[u8], statement: &[u8], witness: &[u8]) -> crate::Result<Vec<u8>> {
+        crate::zk_prove(ID, setup, statement, witness)
+    }
+    pub fn prove_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        witness: &[u8],
+    ) -> crate::Result<Vec<u8>> {
+        crate::zk_prove_with(ID, params, setup, statement, witness)
+    }
+    pub fn verify(setup: &[u8], statement: &[u8], proof: &[u8]) -> crate::Result<bool> {
+        crate::zk_verify(ID, setup, statement, proof)
+    }
+    pub fn verify_with(
+        params: &::nextssl_core::Params,
+        setup: &[u8],
+        statement: &[u8],
+        proof: &[u8],
+    ) -> crate::Result<bool> {
+        crate::zk_verify_with(ID, params, setup, statement, proof)
+    }
+}
+
 /// `zk-zeromorph` (zk, tier research).
 #[cfg(feature = "full")]
 pub mod zk_zeromorph {
@@ -146742,6 +147488,8 @@ mod generated_module_list {
             ("128-eia3", crate::a_128_eia3::INFO.id),
             #[cfg(feature = "full")]
             ("3des", crate::a_3des::INFO.id),
+            #[cfg(feature = "full")]
+            ("3hfe", crate::a_3hfe::INFO.id),
             #[cfg(feature = "full")]
             ("3icp", crate::a_3icp::INFO.id),
             #[cfg(feature = "full")]
@@ -147612,6 +148360,14 @@ mod generated_module_list {
             ("blender-384-sha3r1", crate::blender_384_sha3r1::INFO.id),
             #[cfg(feature = "full")]
             ("blender-512-sha3r1", crate::blender_512_sha3r1::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("bliss", crate::bliss::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("bliss-b-i", crate::bliss_b_i::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("bliss-b-iii", crate::bliss_b_iii::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("bliss-b-iv", crate::bliss_b_iv::INFO.id),
             #[cfg(feature = "full")]
             ("block-tea", crate::block_tea::INFO.id),
             #[cfg(feature = "full")]
@@ -147701,6 +148457,8 @@ mod generated_module_list {
             ("bsdicrypt", crate::bsdicrypt::INFO.id),
             #[cfg(feature = "full")]
             ("btih", crate::btih::INFO.id),
+            #[cfg(feature = "bulletproofs")]
+            ("bulletproofs-plus", crate::bulletproofs_plus::INFO.id),
             #[cfg(feature = "full")]
             (
                 "bulletproofs-plusplus",
@@ -148005,6 +148763,8 @@ mod generated_module_list {
                 "commit-vector-catalano-fiore",
                 crate::commit_vector_catalano_fiore::INFO.id,
             ),
+            #[cfg(feature = "full")]
+            ("commit-verkle", crate::commit_verkle::INFO.id),
             #[cfg(feature = "copyleft")]
             ("comp128-1", crate::comp128_1::INFO.id),
             #[cfg(feature = "copyleft")]
@@ -148596,6 +149356,11 @@ mod generated_module_list {
             ("dh-rfc5114-2048-224", crate::dh_rfc5114_2048_224::INFO.id),
             #[cfg(feature = "full")]
             ("dh-rfc5114-2048-256", crate::dh_rfc5114_2048_256::INFO.id),
+            #[cfg(feature = "copyleft")]
+            (
+                "dhkem-x25519-elligator-sha256",
+                crate::dhkem_x25519_elligator_sha256::INFO.id,
+            ),
             #[cfg(feature = "full")]
             ("dicing", crate::dicing::INFO.id),
             #[cfg(feature = "full")]
@@ -149603,6 +150368,12 @@ mod generated_module_list {
             #[cfg(feature = "full")]
             ("fhe-benaloh", crate::fhe_benaloh::INFO.id),
             #[cfg(feature = "full")]
+            ("fhe-bfv", crate::fhe_bfv::INFO.id),
+            #[cfg(feature = "full")]
+            ("fhe-bgv", crate::fhe_bgv::INFO.id),
+            #[cfg(feature = "full")]
+            ("fhe-ckks", crate::fhe_ckks::INFO.id),
+            #[cfg(feature = "full")]
             ("fhe-damgard-jurik", crate::fhe_damgard_jurik::INFO.id),
             #[cfg(feature = "full")]
             ("fhe-elgamal-exp", crate::fhe_elgamal_exp::INFO.id),
@@ -150153,6 +150924,8 @@ mod generated_module_list {
             ("hecfp64e2bk", crate::hecfp64e2bk::INFO.id),
             #[cfg(feature = "full")]
             ("hecfp64e2i", crate::hecfp64e2i::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("hector", crate::hector::INFO.id),
             #[cfg(feature = "copyleft")]
             ("helix", crate::helix::INFO.id),
             #[cfg(feature = "full")]
@@ -152225,6 +152998,11 @@ mod generated_module_list {
             ("meds9923-r1", crate::meds9923_r1::INFO.id),
             #[cfg(feature = "full")]
             ("mercy-6", crate::mercy_6::INFO.id),
+            #[cfg(feature = "copyleft")]
+            (
+                "merkle-tree-signature",
+                crate::merkle_tree_signature::INFO.id,
+            ),
             #[cfg(feature = "full")]
             ("mersenne-756839", crate::mersenne_756839::INFO.id),
             #[cfg(feature = "full")]
@@ -156110,10 +156888,16 @@ mod generated_module_list {
             ("spritz", crate::spritz::INFO.id),
             #[cfg(feature = "full")]
             ("sqisign-lvl1", crate::sqisign_lvl1::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("sqisign-lvl1-r1", crate::sqisign_lvl1_r1::INFO.id),
             #[cfg(feature = "full")]
             ("sqisign-lvl3", crate::sqisign_lvl3::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("sqisign-lvl3-r1", crate::sqisign_lvl3_r1::INFO.id),
             #[cfg(feature = "full")]
             ("sqisign-lvl5", crate::sqisign_lvl5::INFO.id),
+            #[cfg(feature = "copyleft")]
+            ("sqisign-lvl5-r1", crate::sqisign_lvl5_r1::INFO.id),
             #[cfg(feature = "full")]
             ("sqisign-p324-3", crate::sqisign_p324_3::INFO.id),
             #[cfg(feature = "full")]
@@ -156350,6 +157134,8 @@ mod generated_module_list {
             ("thr-bgls-batch", crate::thr_bgls_batch::INFO.id),
             #[cfg(feature = "full")]
             ("thr-bls-min-sig", crate::thr_bls_min_sig::INFO.id),
+            #[cfg(feature = "full")]
+            ("thr-cggmp21", crate::thr_cggmp21::INFO.id),
             #[cfg(feature = "full")]
             ("thr-gjkr-dkg", crate::thr_gjkr_dkg::INFO.id),
             #[cfg(feature = "full")]
@@ -157367,13 +158153,22 @@ mod generated_module_list {
             #[cfg(feature = "full")]
             ("zk-bctv14", crate::zk_bctv14::INFO.id),
             #[cfg(feature = "full")]
+            (
+                "zk-borromean-ring-range",
+                crate::zk_borromean_ring_range::INFO.id,
+            ),
+            #[cfg(feature = "full")]
             ("zk-brakedown", crate::zk_brakedown::INFO.id),
             #[cfg(feature = "full")]
             ("zk-caulk", crate::zk_caulk::INFO.id),
             #[cfg(feature = "full")]
+            ("zk-circle-stark", crate::zk_circle_stark::INFO.id),
+            #[cfg(feature = "full")]
             ("zk-crypt", crate::zk_crypt::INFO.id),
             #[cfg(feature = "full")]
             ("zk-deep-fri", crate::zk_deep_fri::INFO.id),
+            #[cfg(feature = "full")]
+            ("zk-dory", crate::zk_dory::INFO.id),
             #[cfg(feature = "full")]
             ("zk-fri", crate::zk_fri::INFO.id),
             #[cfg(feature = "full")]
@@ -157384,6 +158179,8 @@ mod generated_module_list {
             ("zk-gm17", crate::zk_gm17::INFO.id),
             #[cfg(feature = "full")]
             ("zk-groth16", crate::zk_groth16::INFO.id),
+            #[cfg(feature = "full")]
+            ("zk-halo2", crate::zk_halo2::INFO.id),
             #[cfg(feature = "full")]
             ("zk-hypernova", crate::zk_hypernova::INFO.id),
             #[cfg(feature = "full")]
@@ -157412,6 +158209,8 @@ mod generated_module_list {
             ("zk-pghr13", crate::zk_pghr13::INFO.id),
             #[cfg(feature = "full")]
             ("zk-plonk", crate::zk_plonk::INFO.id),
+            #[cfg(feature = "full")]
+            ("zk-plonky3", crate::zk_plonky3::INFO.id),
             #[cfg(feature = "full")]
             ("zk-plookup", crate::zk_plookup::INFO.id),
             #[cfg(feature = "full")]
@@ -157459,6 +158258,8 @@ mod generated_module_list {
             ("zk-virgo", crate::zk_virgo::INFO.id),
             #[cfg(feature = "full")]
             ("zk-whir", crate::zk_whir::INFO.id),
+            #[cfg(feature = "full")]
+            ("zk-winterfell", crate::zk_winterfell::INFO.id),
             #[cfg(feature = "full")]
             ("zk-zeromorph", crate::zk_zeromorph::INFO.id),
             #[cfg(feature = "full")]

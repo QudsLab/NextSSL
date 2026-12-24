@@ -1,0 +1,22 @@
+id        = "thr-cggmp21"
+kind      = "threshold"
+category  = "threshold"
+family    = "threshold-ecdsa"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "cggmp24", version = "=0.7.0", license = "MIT OR Apache-2.0" }
+# CGGMP21/24 threshold ECDSA over secp256k1 (SHA-256, 128-bit security, num-bigint backend, no GMP): interactive DKG with
+# auxiliary info, and signing. No split/combine. Records and framing: see glue.rs. Dependency crypto-bigint 0.5.5
+# (through k256 0.13) has advisory RUSTSEC-2026-0387. No published vectors; the test is a round trip.
+
+smoke = "skip"
+smoke_reason = "interactive key generation and signing only, not the secret sharing of the smoke test; the crate test runs a 2-of-3 DKG and a signature"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

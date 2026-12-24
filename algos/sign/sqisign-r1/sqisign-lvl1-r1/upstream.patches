@@ -1,0 +1,6 @@
+patch: jacobi-prime
+why: mini-gmp has no mpz_jacobi; here the modulus is a prime, where the Jacobi symbol is the Legendre symbol
+file: upstream/Reference_Implementation/src/intbig/ref/generic/intbig.c
+count: 1
+find: if (mpz_jacobi(amod, *p) != 1)
+replace: if (mpz_legendre(amod, *p) != 1)

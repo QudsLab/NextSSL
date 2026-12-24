@@ -1,0 +1,6 @@
+{
+ "algorithm": "thr-cggmp21",
+ "source": "no KAT: the protocol is randomized and upstream publishes no vectors",
+ "replay": "glue",
+ "vectors": []
+}

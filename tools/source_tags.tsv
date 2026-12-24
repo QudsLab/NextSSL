@@ -4,6 +4,7 @@
 # Columns (tab-separated): match, tag, label.
 #   match  crate            a Rust crate from crates.io (upstream.crate)
 #          repo:<owner>     a repository https://github.com/<owner>/... (upstream.repo)
+#          repo:<owner>/<name>  one repository, used before the rule of its owner
 #          url:<host>       a download from <host> (upstream.url); an https://web.archive.org/web/<time>/<orig>
 #                           copy is matched by the host of <orig> and also gets the flag `web-archive`
 # Flags added to any tag: `web-archive` (archived copy of the original URL), `port` (upstream/port/: a
@@ -176,6 +177,7 @@ url:link.springer.com	designer	designers' paper (specification only)
 repo:micciancio	designer	designer's reference (SWIFFT)
 repo:jgaztelu	third-party	third-party implementation (jgaztelu)
 url:cl.cam.ac.uk	third-party	third-party implementation (cl.cam.ac.uk)
+repo:microsoft/SEAL	library	Microsoft SEAL
 repo:microsoft	designer	designers' code (Microsoft Research, SIDH)
 repo:newhopecrypto	designer	designers' code (NewHope team)
 repo:dstebila	designer	designers' code (BCNS key exchange)
@@ -196,3 +198,8 @@ repo:hostap.git	library	hostap (wpa_supplicant/hostapd, w1.fi)
 url:chrismitchell.net	designer	ISO/IEC 9979 register entry submitted by the designer (NEC)
 repo:lwe-frodo	designer	designers' code (Frodo, CCS 2016)
 repo:distributed-lab	third-party	Distributed Lab implementation of Bulletproofs++ (not by the designers)
+repo:gdavidbutler	third-party	G. David Butler implementation of a Merkle-Lamport signature scheme (not by the designer)
+repo:strongswan	library	strongSwan (established library)
+repo:BlockstreamResearch	library	libsecp256k1-zkp (Blockstream)
+repo:crate-crypto	library	rust-verkle (crate-crypto, the Ethereum verkle tree library)
+repo:gnunet.git	library	GNUnet (git.gnunet.org)

@@ -1,0 +1,24 @@
+id        = "bliss-b-iv"
+kind      = "sign"
+category  = "sign"
+family    = "bliss"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/strongswan/strongswan", commit = "0a5f23d91f72c3fcabd00b9db9a4ac6dbaf7bf13", license = "GPL-2.0-or-later", files = ["LICENSE", "LICENSE.strongswan", "asn1/asn1.h", "asn1/asn1_parser.h", "credentials/builder.h", "credentials/cred_encoding.h", "credentials/keys/private_key.h", "credentials/keys/public_key.h", "credentials/keys/signature_params.h", "crypto/hashers/hasher.h", "crypto/prfs/prf.h", "crypto/rngs/rng.h", "crypto/signers/signer.h", "crypto/xofs/mgf1.h", "crypto/xofs/xof.h", "crypto/xofs/xof_bitspender.c", "crypto/xofs/xof_bitspender.h", "math/libnttfft/ntt_fft.c", "math/libnttfft/ntt_fft.h", "math/libnttfft/ntt_fft_params.c", "math/libnttfft/ntt_fft_params.h", "math/libnttfft/ntt_fft_reduce.h", "plugins/bliss/bliss_bitpacker.c", "plugins/bliss/bliss_bitpacker.h", "plugins/bliss/bliss_huffman_code.c", "plugins/bliss/bliss_huffman_code.h", "plugins/bliss/bliss_huffman_code_1.c", "plugins/bliss/bliss_huffman_code_3.c", "plugins/bliss/bliss_huffman_code_4.c", "plugins/bliss/bliss_huffman_coder.c", "plugins/bliss/bliss_huffman_coder.h", "plugins/bliss/bliss_param_set.c", "plugins/bliss/bliss_param_set.h", "plugins/bliss/bliss_private_key.c", "plugins/bliss/bliss_private_key.h", "plugins/bliss/bliss_public_key.c", "plugins/bliss/bliss_public_key.h", "plugins/bliss/bliss_sampler.c", "plugins/bliss/bliss_sampler.h", "plugins/bliss/bliss_signature.c", "plugins/bliss/bliss_signature.h", "plugins/bliss/bliss_utils.c", "plugins/bliss/bliss_utils.h", "plugins/mgf1/mgf1_xof.c", "plugins/mgf1/mgf1_xof.h", "plugins/sha1/sha1_hasher.c", "plugins/sha1/sha1_hasher.h", "plugins/sha2/sha2_hasher.c", "plugins/sha2/sha2_hasher.h"] }
+# BLISS-B IV from strongSwan's BLISS plugin (eprint 2014/874); tier broken: published side-channel key recovery.
+# Keys are raw: pk = A as 512 16-bit little endian values; sk = f (512 bytes) || 2g+1 (512 bytes) || pk.
+# The signature is strongSwan's Huffman coding; the message hash follows the set's strength (SHA-256/384/512).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1024
+sk = 2048
+sig = { min = 1, max = 4096 }
+seed = 0
+ctx = 0
