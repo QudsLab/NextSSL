@@ -3,6 +3,29 @@
 `REBUILD_PLAN.md` is the architecture and `docs/UPSTREAM_CHANGES.md` lists every change made to upstream
 code. This file holds the working rules for anyone (person or AI agent) who builds, tests or pushes.
 
+## How to contribute
+
+NextSSL uses GitHub issues and pull requests.
+
+1. **Bug or idea:** open an issue with the bug report or feature request form
+   (<https://github.com/QudsLab/NextSSL/issues/new/choose>). Questions go to
+   [Discussions](https://github.com/QudsLab/NextSSL/discussions).
+2. **Security problem:** never in a public issue. Follow [SECURITY.md](SECURITY.md).
+3. **Change:** fork the repository, make the change on a branch and open a pull request against `main`. Say what changes and
+   why, and name the source (standard, paper or upstream commit) of every cryptographic claim. For a large change or a new
+   algorithm, open an issue first.
+4. A maintainer reviews every pull request, and the CI checks must pass before it is merged.
+
+### What a change must meet
+
+- **No hand-written cryptography.** Algorithm code comes unchanged from a named upstream at a pinned commit, with its license.
+  Changes to upstream code are listed as patches with a reason.
+- **Tests come with the change.** New functionality needs automated tests in the same pull request. A new algorithm needs
+  published test vectors in its `kat/` folder; when none exist, a round-trip test, and the algorithm stays outside the safe API.
+  A bug fix needs a test that fails without it, where that is practical.
+- **No warnings.** `cargo clippy --workspace --all-targets -- -D warnings` and `cargo fmt --all --check` must pass.
+- **Generated files are generated.** Edit `algo.toml` and run `cargo xtask gen`; never edit a generated file by hand.
+
 ## Rule: always use the caches, never waste a run
 
 Every build and test, local or CI, must reuse the existing caches. A cold rebuild of the whole catalog
@@ -95,7 +118,7 @@ Binding rules:
    | cargo target (release) | `target/release` | 5 GB | 14 days |
    | cargo target (other) | other dirs under `target/` | 3 GB | 14 days |
    | C object cache (msvc) | `D:/Dev/nextssl-cache/msvc` | 5 GB | 14 days |
-   | C object cache (linux, wasm, asan) | `D:/Dev/nextssl-cache/{linux,wasm,asan}` | 10, 5, 5 GB | 14 days |
+   | C object cache (linux, wasm, asan) | `D:/Dev/nextssl-cache/{linux,wasm,asan}` | 10, 8, 5 GB | 14 days |
    | test result cache | `D:/Dev/nextssl-cache/results` | 1 GB | 30 days |
    | scratch | `D:/Dev/nextssl-cache/tmp` | 2 GB | 7 days |
    | source collection | `collection/` | 15 GB | (reported, pruned by hand) |

@@ -1,20 +1,37 @@
 {
  "generated_by": "tools/evidence.py",
  "counts": {
-  "kat": 2125,
-  "pending": 91,
-  "self-tested": 1303,
+  "kat": 2603,
+  "self-tested": 1710,
   "upstream-limited": 4
  },
  "algorithms": {
+  "128-eea2": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "128-eea3": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
+  "128-eia1": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "128-eia2": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "128-eia3": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
@@ -103,11 +120,83 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "abc-v2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "abe-bsw07-cp": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "abe-fuzzy-ibe-sahai-waters": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "abe-gofe-fame": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "abe-gpsw06-kp": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "abe-lewko-waters-decentralized": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "abe-ma-abe-rouselakis": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "abe-ostrovsky-sahai-waters-nonmonotone": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "abe-rabe-sahai-waters-ibe-revocation": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "abe-waters11-cp": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "abreast-davies-meyer": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "ace": {
    "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "research"
+  },
+  "ace-kem": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "aceae128v1": {
    "evidence": "kat",
@@ -168,6 +257,24 @@
    "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "research"
+  },
+  "acpkm": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "acpkm-magma": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "adiantum-cipher": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "adler32": {
    "evidence": "kat",
@@ -349,6 +456,12 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "aes-128-cmac": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "aes-128-ctr": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
@@ -388,6 +501,30 @@
   "aes-128-gcm-siv": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-128-gmac": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-128-hctr2": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "aes-128-kw": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-128-kwp": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -439,6 +576,12 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "aes-192-cmac": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "aes-192-ctr": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
@@ -466,6 +609,24 @@
   "aes-192-gcm": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-192-gmac": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-192-kw": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-192-kwp": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -526,6 +687,12 @@
   "aes-256-cfb8": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-256-cmac": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -595,6 +762,30 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "aes-256-gmac": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-256-hctr2": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "aes-256-kw": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-256-kwp": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "aes-256-ocb3": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -626,16 +817,22 @@
    "tier": "standard"
   },
   "aes-cbc-hmac-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
   },
   "aes-cbc-hmac-sha512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aes-cfb1": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "aes-cmac": {
    "evidence": "kat",
@@ -950,7 +1147,7 @@
    "tier": "research"
   },
   "aich": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "legacy"
@@ -1087,6 +1284,12 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "akelarre": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "alteq-1fe": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -1123,9 +1326,21 @@
    "api": "root API only",
    "tier": "research"
   },
+  "alternating-step-generator": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "amastrid": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "anemoi": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -1158,6 +1373,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "legacy"
+  },
+  "areion": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "argon2d": {
    "evidence": "kat",
@@ -1195,9 +1416,63 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "aria-128-cbc": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-128-ccm": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-128-cfb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-128-cfb8": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-128-cmac": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-128-ctr": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "aria-128-gcm": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-128-kw": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-128-kwp": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-128-ofb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "safe API",
    "tier": "standard"
   },
@@ -1207,9 +1482,129 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "aria-192-cbc": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-192-ccm": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-192-cfb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-192-cfb8": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-192-cmac": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-192-ctr": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-192-gcm": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-192-kw": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-192-kwp": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-192-ofb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "aria-256": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-256-cbc": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-256-ccm": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-256-cfb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-256-cfb8": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-256-cmac": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-256-ctr": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-256-gcm": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-256-kw": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-256-kwp": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "aria-256-ofb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "safe API",
    "tier": "standard"
   },
@@ -1234,6 +1629,12 @@
   "arirang-512-sha3r1": {
    "evidence": "kat",
    "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ars4x32-7": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -1417,6 +1818,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "atlassian-pbkdf2-sha1": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "aurora-224-sha3r1": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -1441,6 +1848,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "auth-kpdk-md5": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "bake-bpace": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -1448,16 +1861,22 @@
    "tier": "candidate"
   },
   "bake-kdf": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "balloon": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
+  },
+  "bao": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "base16": {
    "evidence": "kat",
@@ -1568,10 +1987,10 @@
    "tier": "standard"
   },
   "base64url-nopad": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "base85": {
    "evidence": "kat",
@@ -1584,6 +2003,12 @@
    "vectors": "authors' test vectors",
    "api": "safe API",
    "tier": "standard"
+  },
+  "bash-prg": {
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "bash224": {
    "evidence": "self-tested",
@@ -1627,6 +2052,18 @@
    "api": "root API only",
    "tier": "research"
   },
+  "bc-shamir": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "bcns15": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "bcrypt": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
@@ -1645,11 +2082,23 @@
    "api": "root API only",
    "tier": "research"
   },
+  "bcrypt-sha256": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "beamsplitter": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "bear-lion": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "bebb4185": {
    "evidence": "self-tested",
@@ -1687,11 +2136,17 @@
    "api": "safe API",
    "tier": "standard"
   },
-  "belt-hash": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+  "belt-fmt": {
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
    "api": "root API only",
-   "tier": "candidate"
+   "tier": "research"
+  },
+  "belt-hash": {
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "belt-hmac": {
    "evidence": "kat",
@@ -1716,6 +2171,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "candidate"
+  },
+  "bigcrypt": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
   },
   "bign-keytransport": {
    "evidence": "self-tested",
@@ -1801,6 +2262,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "bipbip": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "biscuit-128f-r1": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -1836,6 +2303,12 @@
    "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "research"
+  },
+  "bitlocker-aes-cbc-elephant": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "blake-224-sha3r1": {
    "evidence": "kat",
@@ -2101,6 +2574,24 @@
    "api": "root API only",
    "tier": "research"
   },
+  "blum-blum-shub": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "blum-goldwasser": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "blum-micali": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "bmw": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -2149,17 +2640,23 @@
    "api": "root API only",
    "tier": "research"
   },
-  "brng-ctr": {
+  "bps": {
    "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "vectors": "own reference vectors",
    "api": "root API only",
-   "tier": "candidate"
+   "tier": "research"
+  },
+  "brng-ctr": {
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "brng-hmac": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "bsd-sum": {
    "evidence": "self-tested",
@@ -2173,9 +2670,27 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "btih": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "bulletproofs-plusplus": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
   "bulletproofs-range": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "c-quark": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -2191,6 +2706,36 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "camellia-128-cbc": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-128-ccm": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-128-cfb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-128-cfb8": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-128-cmac": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "camellia-128-ctr": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
@@ -2203,9 +2748,51 @@
    "api": "root API only",
    "tier": "candidate"
   },
+  "camellia-128-kw": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-128-ofb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "camellia-192": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-192-cbc": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-192-ccm": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-192-cfb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-192-cfb8": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-192-cmac": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -2215,9 +2802,51 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "camellia-192-kw": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-192-ofb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "camellia-256": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-256-cbc": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-256-ccm": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-256-cfb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-256-cfb8": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-256-cmac": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -2227,7 +2856,25 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "camellia-256-kw": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-256-ofb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "camellia-ccm": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "camellia-key-wrap": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
    "api": "safe API",
@@ -2329,6 +2976,12 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "ccm-star": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "centrifuge-phc": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -2346,6 +2999,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "broken"
+  },
+  "cha-cheon-ibs": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "chacha12": {
    "evidence": "kat",
@@ -2382,6 +3041,12 @@
    "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
+  },
+  "chacha20-poly1305-openssh": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "chacha20-poly1305-ossl": {
    "evidence": "kat",
@@ -2497,6 +3162,54 @@
    "api": "root API only",
    "tier": "research"
   },
+  "ciminion": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "cipherunicorn-a": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "cipherunicorn-a-128": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "cipherunicorn-a-192": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "cipherunicorn-e": {
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "cisco-asa-md5": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "cisco-pix-md5": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "cisco-type7": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "cityhash": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -2516,22 +3229,28 @@
    "tier": "legacy"
   },
   "clefia-128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "clefia-192": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "clefia-256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "clhash": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
-   "tier": "candidate"
+   "tier": "research"
   },
   "cloc": {
    "evidence": "self-tested",
@@ -2587,6 +3306,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "cmc": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "cmcc22v1": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
@@ -2614,6 +3339,18 @@
   "cmcc84v1": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "cmea": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "coconut98": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -2677,6 +3414,72 @@
    "api": "root API only",
    "tier": "research"
   },
+  "commit-bilinear-accumulator": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "commit-boneh-bunz-fisch-accumulator": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "commit-camenisch-lysyanskaya-accumulator": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "commit-elgamal": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "commit-fujisaki-okamoto": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "commit-halevi-micali": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "commit-naor": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "commit-pedersen": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "commit-pedersen-secp256k1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "commit-rsa-accumulator": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "commit-vector-catalano-fiore": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "comp128-1": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -2703,51 +3506,111 @@
   },
   "composite-sig-mldsa44-ecdsa-p256-sha256": {
    "evidence": "kat",
-   "vectors": "authors' test vectors",
-   "api": "root API only",
-   "tier": "research"
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "composite-sig-mldsa44-ed25519-sha512": {
    "evidence": "kat",
-   "vectors": "authors' test vectors",
-   "api": "root API only",
-   "tier": "research"
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "composite-sig-mldsa44-rsa2048-pkcs15-sha256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "composite-sig-mldsa44-rsa2048-pss-sha256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "composite-sig-mldsa65-ecdsa-brainpoolp256r1-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "composite-sig-mldsa65-ecdsa-p256-sha512": {
    "evidence": "kat",
-   "vectors": "authors' test vectors",
-   "api": "root API only",
-   "tier": "research"
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "composite-sig-mldsa65-ecdsa-p384-sha512": {
    "evidence": "kat",
-   "vectors": "authors' test vectors",
-   "api": "root API only",
-   "tier": "research"
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "composite-sig-mldsa65-ed25519-sha512": {
    "evidence": "kat",
-   "vectors": "authors' test vectors",
-   "api": "root API only",
-   "tier": "research"
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "composite-sig-mldsa65-rsa3072-pkcs15-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "composite-sig-mldsa65-rsa3072-pss-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "composite-sig-mldsa65-rsa4096-pkcs15-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "composite-sig-mldsa65-rsa4096-pss-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "composite-sig-mldsa87-ecdsa-brainpoolp384r1-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "composite-sig-mldsa87-ecdsa-p384-sha512": {
    "evidence": "kat",
-   "vectors": "authors' test vectors",
-   "api": "root API only",
-   "tier": "research"
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "composite-sig-mldsa87-ecdsa-p521-sha512": {
    "evidence": "kat",
-   "vectors": "authors' test vectors",
-   "api": "root API only",
-   "tier": "research"
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "composite-sig-mldsa87-ed448-shake256": {
    "evidence": "kat",
-   "vectors": "authors' test vectors",
-   "api": "root API only",
-   "tier": "research"
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "composite-sig-mldsa87-rsa3072-pss-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "composite-sig-mldsa87-rsa4096-pss-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "concat-kdf": {
    "evidence": "kat",
@@ -2758,6 +3621,24 @@
   "coral256v1": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "craft": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "cramer-shoup": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "cramer-shoup-lite": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -3571,9 +4452,27 @@
    "api": "root API only",
    "tier": "research"
   },
+  "crypt16": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "cryptmt": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "cryptmt-v1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "cryptmt-v2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -3601,6 +4500,18 @@
    "api": "root API only",
    "tier": "research"
   },
+  "cryptopro-key-wrap": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "cs-cipher": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "cshake128": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -3612,6 +4523,30 @@
    "vectors": "NIST KAT",
    "api": "safe API",
    "tier": "standard"
+  },
+  "csidh-1024": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "csidh-512": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "css-cipher": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "cta-pbkdf2-sha1": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
   },
   "ctidh-1024": {
    "evidence": "kat",
@@ -3757,6 +4692,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "d-quark": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "dags3": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -3774,6 +4715,12 @@
    "vectors": "authors' test vectors",
    "api": "safe API",
    "tier": "standard"
+  },
+  "davies-meyer": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "dch-224-sha3r1": {
    "evidence": "kat",
@@ -3925,6 +4872,12 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "des-pcbc": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "descrypt": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
@@ -3946,32 +4899,32 @@
   "dh-ffdhe2048": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "dh-ffdhe3072": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "dh-ffdhe4096": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "dh-ffdhe6144": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "dh-ffdhe8192": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "dh-modp1024": {
    "evidence": "kat",
@@ -3988,29 +4941,29 @@
   "dh-modp2048": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "dh-modp3072": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "dh-modp4096": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "dh-modp6144": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "dh-modp768": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "broken"
@@ -4018,26 +4971,26 @@
   "dh-modp8192": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "dh-rfc5114-1024-160": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "dh-rfc5114-2048-224": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "dh-rfc5114-2048-256": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "dicing": {
    "evidence": "self-tested",
@@ -4237,6 +5190,12 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "dlitz-pbkdf2-sha1": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "dmac-aes-128": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -4278,6 +5237,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "broken"
+  },
+  "drupal7-sha512": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
   },
   "drygascon": {
    "evidence": "kat",
@@ -4369,9 +5334,33 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "dst40": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "dst80": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "dstu4145-m163-pb-test": {
    "evidence": "kat",
    "vectors": "standard's test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "dual-ec-drbg": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "dvb-csa": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -4399,11 +5388,35 @@
    "api": "root API only",
    "tier": "research"
   },
+  "e0": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "e2": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "eaglesign-v2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "eaglesign-v2-5": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "eaglesign-v2-52": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
   },
   "eaglesign3-r1": {
    "evidence": "self-tested",
@@ -4417,8 +5430,14 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "eap-fast-tprf": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "eap-fips186-2-prf": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "legacy"
@@ -4429,11 +5448,29 @@
    "api": "root API only",
    "tier": "research"
   },
-  "eccsi": {
+  "eax-prime": {
    "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "vectors": "own reference vectors",
    "api": "root API only",
-   "tier": "candidate"
+   "tier": "broken"
+  },
+  "eccsi": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecdh-babyjubjub": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bandersnatch": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "ecdh-bign-curve256v1": {
    "evidence": "self-tested",
@@ -4453,20 +5490,218 @@
    "api": "root API only",
    "tier": "candidate"
   },
+  "ecdh-bls12-377": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls12-381": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls12-383": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls12-443": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls12-446": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls12-455": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls12-461": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls12-638": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls24-315": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls24-317": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls24-479": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls48-286": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls48-556": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bls48-581": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn158": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "ecdh-bn190": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "ecdh-bn222": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn254": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn256": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn286": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn318": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn350": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn382": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn414": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn446": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn462": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn478": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn510": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn542": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn574": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn606": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bn638": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "ecdh-brainpoolp160r1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "root API only",
    "tier": "legacy"
   },
+  "ecdh-brainpoolp160t1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "ecdh-brainpoolp192r1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp192t1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
@@ -4478,7 +5713,7 @@
    "tier": "standard"
   },
   "ecdh-brainpoolp224t1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
@@ -4490,50 +5725,194 @@
    "tier": "standard"
   },
   "ecdh-brainpoolp256t1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp320r1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp320t1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp384r1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp384t1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp512r1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
   "ecdh-brainpoolp512t1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "safe API",
    "tier": "standard"
   },
+  "ecdh-bw6-633": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bw6-761": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-bw6-767": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-cp6-782": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-curve1174": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-curve22103": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-curve383187": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-curve41417": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-curve4417": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-curve67254": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-curve9767": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-decaf448": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecdh-e-222": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-e-382": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-e-521": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-ed3363": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-fourq": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-fp224bn": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-fp254bna": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-fp256bn": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-fp384bn": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-fp512bn": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-frp256v1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "ecdh-gc256a": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-gc256b": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "candidate"
   },
@@ -4567,6 +5946,150 @@
    "api": "root API only",
    "tier": "candidate"
   },
+  "ecdh-gost2001-test": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-gost2012-512-test": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-grumpkin": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-jubjub": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-kss16-330": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-kss16-766": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-kss18-354": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-kss18-508": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-kss18-638": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-m-221": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-m-383": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-m-511": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-mdc201601": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-mnt4-298": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-mnt4-753": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-mnt6-298": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-mnt6-753": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-numsp256d1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-numsp256t1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-numsp384d1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-numsp384t1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-numsp512d1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-numsp512t1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-p224": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "ecdh-p256": {
    "evidence": "kat",
    "vectors": "Wycheproof",
@@ -4597,44 +6120,86 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "ecdh-pallas": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-prime192v2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "ecdh-prime192v3": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "ecdh-prime239v1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-prime239v2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-prime239v3": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-ristretto255": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "ecdh-secp112r1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "root API only",
    "tier": "broken"
   },
   "ecdh-secp112r2": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "root API only",
    "tier": "broken"
   },
   "ecdh-secp128r1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "root API only",
    "tier": "broken"
   },
   "ecdh-secp128r2": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "root API only",
    "tier": "broken"
   },
   "ecdh-secp160k1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdh-secp160r1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "root API only",
    "tier": "legacy"
   },
   "ecdh-secp160r2": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "root API only",
    "tier": "legacy"
@@ -4657,26 +6222,32 @@
    "api": "root API only",
    "tier": "candidate"
   },
+  "ecdh-secp256k1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "ecdh-sect113r1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "root API only",
    "tier": "broken"
   },
   "ecdh-sect113r2": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "root API only",
    "tier": "broken"
   },
   "ecdh-sect131r1": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "root API only",
    "tier": "broken"
   },
   "ecdh-sect131r2": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "differential vs OpenSSL",
    "api": "root API only",
    "tier": "broken"
@@ -4762,6 +6333,72 @@
   "ecdh-sect571r1": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "ecdh-sm2p256test": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-sm2p256v1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-sm9-256": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-tom-256": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-tweedledee": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-tweedledum": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-vesta": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ecdh-wei25519": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-wei448": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ecdh-wtls8": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "ecdh-wtls9": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "legacy"
   },
@@ -4975,6 +6612,12 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "ecies-sec1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "ecmqv-p256": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -5011,6 +6654,30 @@
    "api": "root API only",
    "tier": "research"
   },
+  "ecvrf-edwards25519-sha512-ell2": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecvrf-edwards25519-sha512-tai": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecvrf-p256-sha256-sswu": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ecvrf-p256-sha256-tai": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "ed25519": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
@@ -5030,7 +6697,7 @@
    "tier": "research"
   },
   "ed2k": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "legacy"
@@ -5054,10 +6721,10 @@
    "tier": "candidate"
   },
   "ed448ph": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "ed521gs": {
    "evidence": "self-tested",
@@ -5317,6 +6984,12 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "elgamal-signature": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "elmd1000v1": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
@@ -5413,11 +7086,23 @@
    "api": "root API only",
    "tier": "research"
   },
+  "emac": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "emblem-r1": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "eme1": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "emle-sig-i": {
    "evidence": "kat",
@@ -5492,10 +7177,22 @@
    "tier": "research"
   },
   "erp-kdf-sha256": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "erp-kdf-sha384": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "erp-kdf-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "esch-384": {
    "evidence": "self-tested",
@@ -5533,6 +7230,12 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "espresso": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "essence224": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
@@ -5557,6 +7260,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "essiv": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "estate-twegift": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -5575,11 +7284,23 @@
    "api": "root API only",
    "tier": "research"
   },
-  "expand-message-xmd": {
+  "evp-bytestokey": {
    "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "ewcdm": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "candidate"
+  },
+  "expand-message-xmd": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "f-fcsr-16": {
    "evidence": "self-tested",
@@ -5894,7 +7615,19 @@
    "tier": "research"
   },
   "fantomas": {
-   "evidence": "pending",
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "fcbc-mac": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "fe1-fpe": {
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
@@ -5917,15 +7650,75 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "ff3": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "ff3-1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "ff70": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "safe API",
    "tier": "standard"
   },
+  "ffx-a10": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ffx-a2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "fhe-benaloh": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "fhe-damgard-jurik": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "fhe-elgamal-exp": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "fhe-okamoto-uchiyama": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "fhe-paillier": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "fhmqv-p256-sha256": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "fiat-shamir-signature": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -5935,6 +7728,12 @@
    "api": "root API only",
    "tier": "candidate",
    "limit": "the published key generation never ends (its hash overruns its own key buffer); only sizes and rejected input are checked"
+  },
+  "fips186-2-prng": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "legacy"
   },
   "fire-saber-r1": {
    "evidence": "kat",
@@ -5953,6 +7752,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "fish": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
   },
   "fletcher16": {
    "evidence": "kat",
@@ -6038,6 +7843,12 @@
    "api": "root API only",
    "tier": "candidate"
   },
+  "fork-256": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "forkae-paef-128-192": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -6074,6 +7885,18 @@
    "api": "root API only",
    "tier": "research"
   },
+  "fors": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "fortuna": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "fountain": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -6083,6 +7906,12 @@
   "fountain128v1": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "frodo-ccs16": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -6182,6 +8011,42 @@
    "api": "root API only",
    "tier": "research"
   },
+  "frost-ed25519-sha512": {
+   "evidence": "self-tested",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "frost-ed448-shake256": {
+   "evidence": "self-tested",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "frost-p256-sha256": {
+   "evidence": "self-tested",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "frost-ristretto255-sha512": {
+   "evidence": "self-tested",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "frost-secp256k1-sha256": {
+   "evidence": "self-tested",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "frost-secp256k1-tr": {
+   "evidence": "self-tested",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "fsb-160": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -6235,6 +8100,12 @@
    "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "research"
+  },
+  "fshp": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
   },
   "fslwe25": {
    "evidence": "self-tested",
@@ -6314,6 +8185,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "fujisaki-okamoto-pke": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "fuleeca1": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -6331,6 +8208,12 @@
    "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "broken"
+  },
+  "g-des": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
   },
   "gage1h256c224r008": {
    "evidence": "kat",
@@ -6416,6 +8299,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "gcm-sst": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "ge-mss": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -6445,6 +8334,12 @@
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "legacy"
+  },
+  "geffe-generator": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "gemss128v2": {
    "evidence": "self-tested",
@@ -6542,6 +8437,24 @@
    "api": "root API only",
    "tier": "research"
   },
+  "gmimc": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "gmr-1": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "gost-r-34-10-94": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "gost-r-34-11-94": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
@@ -6549,14 +8462,14 @@
    "tier": "legacy"
   },
   "gost28147-89-cryptopro-a": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "gost28147-89-cryptopro-b": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "legacy"
   },
@@ -6567,20 +8480,26 @@
    "tier": "legacy"
   },
   "gost28147-89-cryptopro-d": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "gost28147-89-gostr3411-94-test": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "gost28147-89-mac-cryptopro-a": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "legacy"
   },
   "gost28147-89-mac-cryptopro-b": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "legacy"
   },
@@ -6620,9 +8539,33 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "gost28147-mesh": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "gq-signature": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "grain-128": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "grain-128a": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "grain-128a-mac": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -6659,6 +8602,12 @@
   "gravitysphincss": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "griffin": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -6740,6 +8689,24 @@
    "api": "root API only",
    "tier": "research"
   },
+  "group-cl04": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "group-short-bbs04": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "grub-pbkdf2-sha512": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "guessagain-pke-r1": {
    "evidence": "upstream-limited",
    "vectors": "NIST KAT",
@@ -6766,14 +8733,26 @@
    "tier": "research"
   },
   "h2c-bls12381g1-sha256-sswu": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "h2c-bls12381g2-sha256-sswu": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "h2c-curve25519-sha512-ell2": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
-  "h2c-bls12381g2-sha256-sswu": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+  "h2c-curve448-shake256-ell2": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
@@ -6790,28 +8769,28 @@
    "tier": "standard"
   },
   "h2c-p256-sha256-sswu": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "h2c-p384-sha384-sswu": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "h2c-p521-sha512-sswu": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "h2c-secp256k1-sha256-sswu": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "haetae2": {
    "evidence": "self-tested",
@@ -6933,6 +8912,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "haraka-v2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "has160": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
@@ -6940,10 +8925,10 @@
    "tier": "legacy"
   },
   "hash-drbg-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "hash-drbg-sha512": {
    "evidence": "kat",
@@ -7077,6 +9062,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "hctr": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "hecfp127i": {
    "evidence": "kat",
    "vectors": "competition KAT (authors' package)",
@@ -7125,6 +9116,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "helix": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "hermes8-128": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -7146,6 +9143,12 @@
   "heron256v1": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "hess-ibs": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -7215,9 +9218,15 @@
    "api": "root API only",
    "tier": "broken"
   },
-  "hitag2": {
+  "hirose-hash": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "hitag2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "broken"
   },
@@ -7246,10 +9255,10 @@
    "tier": "standard"
   },
   "hkdf-expand-label": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "hkdf-extract": {
    "evidence": "kat",
@@ -7260,6 +9269,18 @@
   "hkdf-sha256": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "hkdf-sha384": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "hkdf-sha512": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "standard"
   },
@@ -7288,16 +9309,16 @@
    "tier": "standard"
   },
   "hmac-gostr3411-2012-256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "hmac-gostr3411-2012-512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "hmac-md5": {
    "evidence": "kat",
@@ -7311,6 +9332,12 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "hmac-sha224": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "hmac-sha256": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
@@ -7322,6 +9349,12 @@
    "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "safe"
+  },
+  "hmac-sha3-224": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
   },
   "hmac-sha3-256": {
    "evidence": "kat",
@@ -7359,17 +9392,41 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "hmac-sha384": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "hmac-sha512": {
    "evidence": "kat",
    "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "safe"
   },
+  "hmac-sha512-224": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "hmac-sha512-256": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "hmac-sha512-ossl": {
    "evidence": "kat",
    "vectors": "Wycheproof",
    "api": "safe API",
    "tier": "safe"
+  },
+  "hmac-sm3": {
+   "evidence": "kat",
+   "vectors": "Wycheproof",
+   "api": "safe API",
+   "tier": "standard"
   },
   "hmacsha512256": {
    "evidence": "kat",
@@ -7383,6 +9440,24 @@
    "api": "root API only",
    "tier": "research"
   },
+  "hors": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "horst": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "hotp": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "hpc": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -7390,10 +9465,10 @@
    "tier": "research"
   },
   "hpke-p256-sha256-aes128gcm": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "hpke-p256-sha256-chacha20poly1305": {
    "evidence": "self-tested",
@@ -7408,26 +9483,38 @@
    "tier": "candidate"
   },
   "hpke-p521-sha512-aes256gcm": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "hpke-x25519-sha256-aes128gcm": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "hpke-x25519-sha256-aes256gcm": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "hpke-x25519-sha256-chacha20poly1305": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "hpke-x448-sha512-aes256gcm": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
-  "hpke-x25519-sha256-chacha20poly1305": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+  "hpke-x448-sha512-chacha20poly1305": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
@@ -7606,11 +9693,10 @@
    "tier": "candidate"
   },
   "hss-sha256-h15-h15-w8": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "hss-sha256-h5-h5-w4": {
    "evidence": "self-tested",
@@ -7624,6 +9710,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "hummingbird-2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "hyena-v1": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -7633,6 +9725,90 @@
   "hyena-v2": {
    "evidence": "kat",
    "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "iacbc": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "iapm": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ibe-bb2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ibe-boneh-boyen-goh-hibe": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ibe-boneh-franklin-basic": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ibe-boneh-franklin-full": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ibe-cocks-id": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ibe-gentry-silverberg-hibe": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ibe-lewko-waters-hibe": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ibe-rfc5091-bb1": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ibe-rfc5091-bf": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "ibe-sakai-kasahara": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ibe-waters05": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ibe-waters09-dual": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -7684,6 +9860,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "iclass-cipher": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "idea": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
@@ -7703,16 +9885,28 @@
    "tier": "research"
   },
   "ieee80211-kdf-sha256": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ieee80211-kdf-sha384": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "ieee80211-kdf-sha512": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "ieee80211-prf": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
-   "api": "root API only",
-   "tier": "candidate"
+   "api": "safe API",
+   "tier": "standard"
   },
   "ifeed": {
    "evidence": "self-tested",
@@ -7731,6 +9925,18 @@
    "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "research"
+  },
+  "ikev1-prf": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "ikev2-prf-plus": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "ingage1k128n096c224r008": {
    "evidence": "kat",
@@ -7769,10 +9975,10 @@
    "tier": "research"
   },
   "internet-checksum": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "isaac": {
    "evidence": "self-tested",
@@ -7869,6 +10075,12 @@
    "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "research"
+  },
+  "iso9797-macdes": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
   },
   "jacfp127i": {
    "evidence": "kat",
@@ -8166,6 +10378,24 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "katan-32": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "katan-48": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "katan-64": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "kaz-sign": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -8173,34 +10403,40 @@
    "tier": "broken"
   },
   "kbkdf-counter": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "kbkdf-double-pipeline": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "kbkdf-feedback": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "kbkdf-kmac128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "kbkdf-kmac256": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
    "api": "safe API",
    "tier": "standard"
+  },
+  "kcdsa": {
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "kcipher-2": {
    "evidence": "kat",
@@ -8221,34 +10457,34 @@
    "tier": "research"
   },
   "kdf-gostr3411-2012-256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "kdf-ssh": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "kdf1": {
    "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "candidate"
   },
   "kdf1-iso18033": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "kdf2": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "keccak": {
    "evidence": "kat",
@@ -8328,6 +10564,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "keccak-prg": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "keccak256": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -8388,6 +10630,36 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "kem-ecdh-kem-nist-800-56a": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kem-ecies-kem": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kem-hpke-mlkem": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kem-rsa-kem": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kem-x448mlkem1024": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "ketje": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -8430,6 +10702,138 @@
    "api": "root API only",
    "tier": "research"
   },
+  "kex-dh-gost-vko": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "kex-double-ratchet": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-mlkem-aka": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "kex-noise-ik": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-noise-ik-psk": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-noise-kk": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-noise-nk": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-noise-nn": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-noise-xk": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-noise-xx": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-ntor": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-ntorv3": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-pq-wireguard": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-pqxdh": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-sigma": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "kex-ssh-curve25519": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-ssh-curve448": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-ssh-gss": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-unified-model": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kex-x3dh": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kexp15": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "kexp15-magma": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "keyak": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -8463,6 +10867,12 @@
   "khichidi1-512-sha3r1": {
    "evidence": "kat",
    "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "khufu-and-khafre": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -8550,6 +10960,24 @@
    "api": "root API only",
    "tier": "research"
   },
+  "klein-64": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "klein-80": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "klein-96": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "kmac128": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -8573,6 +11001,12 @@
    "vectors": "NIST KAT",
    "api": "safe API",
    "tier": "standard"
+  },
+  "kn-cipher": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "knot-aead-128-256": {
    "evidence": "self-tested",
@@ -8688,17 +11122,107 @@
    "api": "root API only",
    "tier": "research"
   },
-  "krb5kdf-hmac-sha2": {
+  "kravatte": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
+   "tier": "research"
+  },
+  "kravatte-sane": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "kravatte-sanse": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "kravatte-wbc": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "kravatte-wbc-ae": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "krb5-aes-cts-hmac-sha1-96": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
    "tier": "candidate"
+  },
+  "krb5-aes-cts-hmac-sha2": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "krb5-aes256-cts-hmac-sha384-192": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "krb5-camellia-cts-cmac": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "krb5-rc4-hmac": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "krb5kdf": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "krb5kdf-hmac-sha2": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "kreyvium": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "kt256": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
+  },
+  "ktantan-32": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ktantan-48": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ktantan-64": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "kumfp127g": {
    "evidence": "kat",
@@ -8731,16 +11255,28 @@
    "tier": "research"
   },
   "kupyna": {
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "kurosawa-desmedt": {
    "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "vectors": "own reference vectors",
    "api": "root API only",
-   "tier": "candidate"
+   "tier": "research"
   },
   "kuznyechik": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
+  },
+  "kuznyechik-ctr-omac": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "kyber": {
    "evidence": "kat",
@@ -8910,6 +11446,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "ladder-des": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "laemsimon128v1": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -8955,6 +11497,12 @@
   "lakekeyakv2": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "lamport": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -9013,16 +11561,16 @@
    "tier": "research"
   },
   "lblock": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "lea-128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "lea-128-gcm": {
    "evidence": "self-tested",
@@ -9031,10 +11579,10 @@
    "tier": "candidate"
   },
   "lea-192": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "lea-192-gcm": {
    "evidence": "self-tested",
@@ -9043,10 +11591,10 @@
    "tier": "candidate"
   },
   "lea-256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "lea-256-gcm": {
    "evidence": "self-tested",
@@ -9054,8 +11602,20 @@
    "api": "root API only",
    "tier": "candidate"
   },
+  "led-128": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "led-64": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "led-80": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
@@ -9942,9 +12502,21 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "lici": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "light-saber-r1": {
    "evidence": "kat",
    "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "lightmac": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -10092,6 +12664,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "lizard": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "lm-hash": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
@@ -10147,60 +12725,52 @@
    "tier": "candidate"
   },
   "lms-sha256-h20-w1": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "lms-sha256-h20-w2": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "lms-sha256-h20-w4": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "lms-sha256-h20-w8": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "lms-sha256-h25-w1": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "lms-sha256-h25-w2": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "lms-sha256-h25-w4": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "lms-sha256-h25-w8": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "lms-sha256-h5-w1": {
    "evidence": "self-tested",
@@ -10400,6 +12970,18 @@
    "api": "root API only",
    "tier": "research"
   },
+  "lotus-domino-5": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "lotus-domino-6": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "lotus128": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -10435,6 +13017,18 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "lowmc": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "lrw-aes": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
   },
   "lsh-256-224": {
    "evidence": "kat",
@@ -10586,6 +13180,12 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "luks-af-split": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "lunarkeyakv2": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
@@ -10700,11 +13300,41 @@
    "api": "root API only",
    "tier": "research"
   },
+  "maa": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "macguffin": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "broken"
+  },
+  "madryga": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "mag": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "mag-v2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "mag-v3": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "magenta": {
    "evidence": "self-tested",
@@ -10718,9 +13348,33 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "magma-ctr-omac": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "makwa": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "mantis-5": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "mantis-6": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "mantis-7": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -10759,6 +13413,24 @@
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
+  },
+  "mash-1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "mash-2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "matyas-meyer-oseas": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
   },
   "mayo": {
    "evidence": "self-tested",
@@ -10964,6 +13636,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "mcmambo": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "mcnie3q1281": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -11035,6 +13713,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "broken"
+  },
+  "mcrypton": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "mcs-phs": {
    "evidence": "self-tested",
@@ -11168,6 +13852,24 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "mdc-4": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "mdx-mac": {
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "mediawiki-b": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "meds13220-r1": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -11247,20 +13949,32 @@
    "tier": "candidate"
   },
   "mgm-kuznyechik": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "mgm-magma": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "mgrostl256": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "mibs-64": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "mibs-80": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -11282,9 +13996,27 @@
    "api": "root API only",
    "tier": "research"
   },
+  "midori-128": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "midori-64": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "milenage": {
    "evidence": "self-tested",
    "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "mimc": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "candidate"
   },
@@ -11606,6 +14338,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "miyaguchi-preneel": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "ml-dsa-44": {
    "evidence": "kat",
    "vectors": "NIST ACVP/CAVP vectors",
@@ -11690,9 +14428,27 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "mlkem768x25519-sha256": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "mmb": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "mmh": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "monolith": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -11729,6 +14485,18 @@
   "morus640128v2": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "mosquito": {
+   "evidence": "kat",
+   "vectors": "competition KAT (authors' package)",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "moustique": {
+   "evidence": "kat",
+   "vectors": "competition KAT (authors' package)",
    "api": "root API only",
    "tier": "research"
   },
@@ -12146,6 +14914,36 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "ms-chapv2": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "msdcc": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "msdcc2": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "mssql2000": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "mssql2005": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "mt19937": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -12158,6 +14956,12 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "mugi": {
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "multi2": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -12169,6 +14973,30 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "candidate"
+  },
+  "mysql323": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "mysql41": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "n-hash": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "naccache-stern": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "nasha-224-sha3r1": {
    "evidence": "kat",
@@ -12248,6 +15076,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "neptune": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "newdes": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -12263,6 +15097,18 @@
   "newhope": {
    "evidence": "kat",
    "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "newhope-simple": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "newhope-usenix": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -12325,6 +15171,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "nmac": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "noekeon": {
    "evidence": "kat",
@@ -12465,6 +15317,18 @@
    "tier": "research"
   },
   "nt-hash": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "ntlmv1": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "ntlmv2": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
@@ -12740,6 +15604,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "ocra": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "oddmanhattan128": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -12755,6 +15625,12 @@
   "oddmanhattan256": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "okamoto-signature": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -12914,29 +15790,47 @@
    "api": "root API only",
    "tier": "legacy"
   },
-  "oprf-p256-sha256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+  "oprf-decaf448-shake256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
+  },
+  "oprf-p256-sha256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "oprf-p384-sha384": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "oprf-p521-sha512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "oprf-ristretto255-sha512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "oracle10": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
-   "tier": "candidate"
+   "tier": "broken"
+  },
+  "oracle11": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
   },
   "orange": {
    "evidence": "kat",
@@ -12983,6 +15877,12 @@
   "oribatida256v12": {
    "evidence": "kat",
    "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "orthros": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -13142,6 +16042,150 @@
    "api": "root API only",
    "tier": "research"
   },
+  "pake-aucpace-spec": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-cpace-decaf448": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-cpace-p256": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-cpace-p384": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-cpace-p521": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-cpace-ristretto255": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-cpace-x25519": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-cpace-x448": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-deke": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-dragonfly-sae": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-eap-pwd": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-eke": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "pake-j-pake": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-j-pake-p256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-pace-dh-gm": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "pake-pace-dh-im": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "pake-pace-ecdh-cam": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-pace-ecdh-gm": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-pace-ecdh-im": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-sae-pk": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-sesp": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pake-srp-3": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "pake-srp-6": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "pake-srp-6a-sha512": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "paloma128": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -13211,6 +16255,24 @@
   "pass863": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "pasta": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "pbes1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "pbes2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -13419,49 +16481,49 @@
    "tier": "broken"
   },
   "philox2x32-10": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "philox2x32-7": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "philox2x64-10": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "philox2x64-7": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "philox4x32-10": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "philox4x32-7": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "philox4x64-10": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "philox4x64-7": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
@@ -13652,8 +16714,14 @@
    "api": "root API only",
    "tier": "research"
   },
+  "piccolo-64-128": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "piccolo-64-80": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
@@ -13820,11 +16888,29 @@
    "api": "root API only",
    "tier": "research"
   },
+  "pike": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "pkcs12-kdf": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "legacy"
+  },
+  "plantlet": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "pmac-plus": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "polar-bear": {
    "evidence": "self-tested",
@@ -13839,7 +16925,7 @@
    "tier": "standard"
   },
   "poly1305-aes": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
@@ -13850,11 +16936,77 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "pomaranch-v3": {
+   "evidence": "kat",
+   "vectors": "competition KAT (authors' package)",
+   "api": "root API only",
+   "tier": "research"
+  },
   "pomelo-phc": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
+  },
+  "ponic": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "ponic-1280": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "poprf-decaf448-shake256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "poprf-p256-sha256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "poprf-p384-sha384": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "poprf-p521-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "poprf-ristretto255-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "poseidon": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "poseidon2": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "postgres-md5": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
   },
   "ppaev11": {
    "evidence": "kat",
@@ -14084,6 +17236,18 @@
    "api": "root API only",
    "tier": "research"
   },
+  "printcipher-48": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "printcipher-96": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "prjfp127i": {
    "evidence": "kat",
    "vectors": "competition KAT (authors' package)",
@@ -14150,6 +17314,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "psec-kem": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "pufferfish": {
    "evidence": "self-tested",
    "vectors": "authors' test vectors",
@@ -14159,6 +17329,12 @@
   "pufferfish2": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "puffin": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -14249,6 +17425,12 @@
   "qameleon6464tcmev1": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "qarma-v2": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -14870,6 +18052,18 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "rabin-pke": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "rabin-signature": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "raccoon": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -14989,6 +18183,18 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "rainbow": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "rainbow181212": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
   },
   "rainbow1a": {
    "evidence": "kat",
@@ -15140,6 +18346,12 @@
    "api": "root API only",
    "tier": "candidate"
   },
+  "rasta": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "raviyoyla": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -15152,11 +18364,23 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "rc2-key-wrap": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
   "rc4": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "broken"
+  },
+  "rc4a": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "rc5": {
    "evidence": "kat",
@@ -15171,13 +18395,13 @@
    "tier": "research"
   },
   "rectangle-64-128": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "rectangle-64-80": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
@@ -15224,6 +18448,18 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "redoc-iii": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "reinforced-concrete": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "remusm1v1": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
@@ -15254,6 +18490,18 @@
    "api": "root API only",
    "tier": "research"
   },
+  "rescue": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "rescue-prime": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "rfsb509": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
@@ -15281,6 +18529,84 @@
   "rijndael-256-block": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-abe-ohkubo-suzuki": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-arcturus": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-borromean": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-clsag": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-cryptonote": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-groth-kohlweiss": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-lelantus": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-lsag": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-mlsag": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-tesla": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-tesla-709": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-tesla-827": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "ring-triptych": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -15351,25 +18677,37 @@
    "tier": "research"
   },
   "roadrunner-64-128": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "roadrunner-64-80": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "robin": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "robin-star": {
-   "evidence": "pending",
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "rocca": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "rocca-s": {
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
@@ -15656,6 +18994,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "rqc-128-r1": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
   "rqc-128-r2-2019": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -15665,6 +19009,12 @@
   "rqc-192": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "rqc-192-r1": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "research"
   },
@@ -15680,11 +19030,53 @@
    "api": "root API only",
    "tier": "research"
   },
+  "rqc-256-r1": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
   "rqc-256-r2-2019": {
    "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "research"
+  },
+  "rsa-fdh": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "rsa-fdh-vrf-sha256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "rsa-fdh-vrf-sha384": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "rsa-fdh-vrf-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "rsa-kem-iso18033": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "rsa-multi-prime": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "rsa-oaep-2048": {
    "evidence": "self-tested",
@@ -15757,6 +19149,12 @@
    "vectors": "Wycheproof",
    "api": "root API only",
    "tier": "legacy"
+  },
+  "rumba20": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "rw-2048-sha256": {
    "evidence": "self-tested",
@@ -15839,6 +19237,12 @@
   "ryde5s-r2": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "s-quark": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -15980,6 +19384,12 @@
    "api": "root API only",
    "tier": "candidate"
   },
+  "sakura": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "salsa20": {
    "evidence": "kat",
    "vectors": "competition KAT (authors' package)",
@@ -16021,6 +19431,18 @@
    "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "research"
+  },
+  "sap-codvn-b": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "sap-codvn-f-g": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
   },
   "sarmal-224-sha3r1": {
    "evidence": "kat",
@@ -16082,9 +19504,27 @@
    "api": "root API only",
    "tier": "research"
   },
+  "sc2000": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sc2000-256": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "scalarmult-ed25519": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "schnorr-1991": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -16175,6 +19615,12 @@
   "sclaus2048": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "scram-hash": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "legacy"
   },
@@ -16370,6 +19816,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "sea-96": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "seakeyakv1": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
@@ -16400,6 +19852,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "secp256r1-mlkem768": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "secp384r1-mlkem1024": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
@@ -16413,10 +19871,16 @@
    "tier": "research"
   },
   "seed": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "self-shrinking-generator": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
-   "tier": "candidate"
+   "tier": "research"
   },
   "serpent-128": {
    "evidence": "kat",
@@ -16655,6 +20119,12 @@
   "shabal512": {
    "evidence": "kat",
    "vectors": "SUPERCOP published checksum",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "shacal-1": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -16934,6 +20404,138 @@
    "api": "root API only",
    "tier": "research"
   },
+  "shrinking-generator": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sidh-p434": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "sidh-p503": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "sidh-p610": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "sidh-p751": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "sign-bbs-ietf": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sign-bbs-ietf-shake256": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sign-bbs-plus": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sign-blind-abe-okamoto": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sign-blind-chaum": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sign-blind-clause-blind-schnorr": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sign-blind-okamoto-schnorr": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sign-blind-rsa": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "sign-blind-rsa-pss-deterministic": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "sign-blind-rsa-pss-zero": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "sign-blind-rsa-pss-zero-det": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "sign-blind-schnorr": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sign-bls-multi-set": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sign-boneh-boyen-sdh": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sign-ibs-bellare-namprempre-neven": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sign-paterson-ibs": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sign-waters": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "sikep434": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -17066,6 +20668,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "simeck-48": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "simeck-64": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
@@ -17117,6 +20725,12 @@
   "simonjambu96v2": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "simpira-v2": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -17311,6 +20925,12 @@
    "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "research"
+  },
+  "skey-otp": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "legacy"
   },
   "skinny-aead-m1": {
    "evidence": "self-tested",
@@ -17540,6 +21160,12 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "slip39": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "sm2-kdf": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -17564,15 +21190,39 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "sm4-cbc": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "sm4-ccm": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
   },
+  "sm4-cfb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "sm4-ctr": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "sm4-gcm": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "sm4-ofb": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
    "api": "safe API",
    "tier": "standard"
   },
@@ -17587,6 +21237,30 @@
    "vectors": "standard's test vectors",
    "api": "safe API",
    "tier": "standard"
+  },
+  "sm9-encrypt": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "sm9-kem": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "sm9-kex": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "sm9-sign": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "smaug": {
    "evidence": "self-tested",
@@ -17816,6 +21490,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "snow-vi": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "sntrup1013": {
    "evidence": "self-tested",
    "vectors": "NIST KAT",
@@ -17841,6 +21521,12 @@
    "tier": "research"
   },
   "sntrup761": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sntrup761x25519-sha512": {
    "evidence": "kat",
    "vectors": "NIST KAT",
    "api": "root API only",
@@ -17885,6 +21571,114 @@
   "spake2-ed25519": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2-edwards25519-sha256-hkdf-hmac-rfc9382": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2-edwards448-sha512-hkdf-hmac-rfc9382": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2-p256-sha256-hkdf-cmac-aes128-rfc9382": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2-p256-sha256-hkdf-hmac-rfc9382": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2-p256-sha512-hkdf-cmac-aes128-rfc9382": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2-p256-sha512-hkdf-hmac-rfc9382": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2-p384-sha256-hkdf-hmac-rfc9382": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2-p384-sha512-hkdf-hmac-rfc9382": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2-p521-sha512-hkdf-hmac-rfc9382": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2plus-edwards25519-sha256": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2plus-edwards448-sha512": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2plus-p256-sha256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2plus-p256-sha256-cmac-aes128": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2plus-p256-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2plus-p256-sha512-cmac-aes128": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2plus-p384-sha256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2plus-p384-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "spake2plus-p521-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "candidate"
   },
@@ -18002,6 +21796,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "speedy-6-192": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "sphincs-a-sha2-128f": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -18071,6 +21871,42 @@
   "sphincs-a-shake-256s": {
    "evidence": "kat",
    "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sphincs-c-shake-128f": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sphincs-c-shake-128s": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sphincs-c-shake-192f": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sphincs-c-shake-192s": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sphincs-c-shake-256f": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sphincs-c-shake-256s": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -18716,6 +22552,42 @@
    "api": "root API only",
    "tier": "research"
   },
+  "spongent-128": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "spongent-160": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "spongent-224": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "spongent-256": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "spongent-88": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "spongewrap": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "spook": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -18842,11 +22714,41 @@
    "api": "root API only",
    "tier": "research"
   },
+  "square-hash": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "srp-6a-1024-sha1": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "srp-6a-2048-sha256": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "legacy"
+  },
+  "srtp-aes-cm": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "srtp-aes-f8": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "srtp-kdf": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "srtpi-pke-r1": {
    "evidence": "self-tested",
@@ -18859,6 +22761,156 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "broken"
+  },
+  "sss-asmuth-bloom": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-ben-or-goldwasser-wigderson-vss": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-benaloh-leichter": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-blakley": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-blakley-meadows": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-brickell": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-chor-vss": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-feldman-vss": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-hashicorp-vault": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "sss-ito-saito-nishizeki": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-karchmer-wigderson": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-karnin-greene-hellman": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-kothari": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-krawczyk-short": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-massey": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-mignotte": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-packed": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-pedersen-vss": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-rabin-ida": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-ramp": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-schoenmakers-pvss": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-scrape": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "sss-sskr": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "sss-yamamoto": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "stop-and-go-generator": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "streamhash-224-sha3r1": {
    "evidence": "kat",
@@ -18914,6 +22966,18 @@
    "api": "root API only",
    "tier": "research"
   },
+  "strobe": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "strumok": {
+   "evidence": "kat",
+   "vectors": "standard's test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "strumok-512": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -18941,6 +23005,12 @@
   "subterraneanv1-hash": {
    "evidence": "kat",
    "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "summation-generator": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -18997,6 +23067,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "legacy"
+  },
+  "swifft": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "swifftx-224-sha3r1": {
    "evidence": "kat",
@@ -19070,6 +23146,12 @@
    "api": "root API only",
    "tier": "candidate"
   },
+  "tandem-davies-meyer": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "tangle-224-sha3r1": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -19100,15 +23182,33 @@
    "api": "root API only",
    "tier": "research"
   },
+  "tdes-key-wrap": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "tea": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
+  "tet": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "tetra-hurdle": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "tetra-taa1": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -19173,6 +23273,102 @@
    "tier": "research"
   },
   "thin-ice": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-agg-schnorr-cisa": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-aggregate-bls": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-bellare-neven": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-bgls-batch": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-bls-min-sig": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-gjkr-dkg": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-ismail-multisig-boldyreva": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-musig": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-musig2": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-simple-threshold-schnorr": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-tcdsa-ed25519": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-threshold-bls": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-threshold-elgamal": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-threshold-ibe": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-threshold-paillier-dj": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "thr-threshold-rsa-shoup": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
@@ -19377,73 +23573,79 @@
    "tier": "research"
   },
   "threefry2x32-13": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "threefry2x32-20": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "threefry2x32-32": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "threefry2x64-13": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "threefry2x64-20": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "threefry2x64-32": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "threefry4x32-13": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "threefry4x32-20": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "threefry4x32-72": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "threefry4x64-13": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "threefry4x64-20": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "threefry4x64-72": {
-   "evidence": "pending",
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "threshold-generator": {
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
@@ -19568,6 +23770,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "tip5": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "titaniumccahi": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -19604,6 +23812,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "tkip": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "tls10-prf": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
@@ -19611,8 +23825,14 @@
    "tier": "legacy"
   },
   "tls12-prf": {
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "tmac": {
    "evidence": "self-tested",
-   "vectors": "no KAT yet",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "candidate"
   },
@@ -19621,6 +23841,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "totp": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "toy-r1": {
    "evidence": "self-tested",
@@ -19645,6 +23871,18 @@
    "vectors": "SUPERCOP published checksum",
    "api": "root API only",
    "tier": "broken"
+  },
+  "trbdk3-yaea": {
+   "evidence": "kat",
+   "vectors": "competition KAT (authors' package)",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "treyfer": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "triadaev1": {
    "evidence": "kat",
@@ -19707,7 +23945,7 @@
    "tier": "broken"
   },
   "tth": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "legacy"
@@ -19815,16 +24053,16 @@
    "tier": "standard"
   },
   "turboshake128": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "turboshake256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "turing": {
    "evidence": "kat",
@@ -19845,14 +24083,14 @@
    "tier": "research"
   },
   "twine-128": {
-   "evidence": "kat",
-   "vectors": "authors' test vectors",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
   "twine-80": {
-   "evidence": "kat",
-   "vectors": "authors' test vectors",
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
    "api": "root API only",
    "tier": "research"
   },
@@ -19910,26 +24148,56 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "u-quark": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "uea1": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "uea2": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
+  "uia1": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
+  },
+  "uia2": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "safe API",
+   "tier": "standard"
+  },
   "umac-128": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "umac-32": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "umac-64": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "umac-96": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "RFC test vectors",
    "api": "root API only",
    "tier": "research"
@@ -20090,14 +24358,32 @@
    "api": "root API only",
    "tier": "broken"
   },
+  "vision": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "vko-gostr3410-2012-256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "vko-gostr3410-2012-512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "vmac-128-aes": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
   },
   "vmac-64-aes": {
-   "evidence": "pending",
+   "evidence": "kat",
    "vectors": "authors' test vectors",
    "api": "root API only",
    "tier": "research"
@@ -20125,6 +24411,36 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "voprf-decaf448-shake256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "voprf-p256-sha256": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "voprf-p384-sha384": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "voprf-p521-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "voprf-ristretto255-sha512": {
+   "evidence": "kat",
+   "vectors": "RFC test vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "vortex-224-sha3r1": {
    "evidence": "kat",
@@ -20167,6 +24483,36 @@
    "vectors": "NIST KAT",
    "api": "root API only",
    "tier": "broken"
+  },
+  "vrf-dodis-yampolskiy": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "vrf-pietrzak-vdf": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "vrf-schnorrkel-sr25519": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "vrf-verifiable-delay": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "vsh": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
   },
   "wage": {
    "evidence": "kat",
@@ -20258,6 +24604,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "warp": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "waterfall-224-sha3r1": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -20299,6 +24651,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "wep": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "broken"
   },
   "wg-stream-long-iv": {
    "evidence": "self-tested",
@@ -20360,11 +24718,29 @@
    "api": "root API only",
    "tier": "legacy"
   },
+  "winternitz-ots": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "wots-plus": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
   "wyhash": {
    "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "candidate"
+  },
+  "x-wing": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "x25519": {
    "evidence": "kat",
@@ -20384,6 +24760,12 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "x25519kyber768-draft00": {
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "root API only",
+   "tier": "legacy"
+  },
   "x448": {
    "evidence": "kat",
    "vectors": "Wycheproof",
@@ -20397,10 +24779,10 @@
    "tier": "standard"
   },
   "x942-kdf": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST ACVP/CAVP vectors",
+   "api": "safe API",
+   "tier": "standard"
   },
   "x963-kdf": {
    "evidence": "kat",
@@ -20414,6 +24796,18 @@
    "api": "safe API",
    "tier": "standard"
   },
+  "xcb-aes": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "xcbc-encryption": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "xchacha20": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
@@ -20426,6 +24820,18 @@
    "api": "safe API",
    "tier": "safe"
   },
+  "xecb-authentication": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
+  "xex": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "xifrat1-sign-i": {
    "evidence": "kat",
    "vectors": "NIST KAT",
@@ -20433,133 +24839,130 @@
    "tier": "broken"
   },
   "xmss-sha2-10-192": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-sha2-10-256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-sha2-10-512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-sha2-16-192": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-sha2-16-256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-sha2-16-512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-sha2-20-192": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-sha2-20-256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-sha2-20-512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-shake-10-256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-shake-10-512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-shake-16-256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-shake-16-512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-shake-20-256": {
-   "evidence": "pending",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-shake-20-512": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-shake256-10-192": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-shake256-10-256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-shake256-16-192": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-shake256-16-256": {
-   "evidence": "self-tested",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-shake256-20-192": {
-   "evidence": "pending",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmss-shake256-20-256": {
-   "evidence": "pending",
-   "vectors": "no KAT yet",
-   "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "evidence": "kat",
+   "vectors": "NIST KAT",
+   "api": "safe API",
+   "tier": "standard"
   },
   "xmssmt-sha2-20-2-192": {
    "evidence": "self-tested",
@@ -20598,25 +25001,22 @@
    "tier": "candidate"
   },
   "xmssmt-sha2-40-2-192": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "xmssmt-sha2-40-2-256": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "xmssmt-sha2-40-2-512": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "xmssmt-sha2-40-4-192": {
    "evidence": "self-tested",
@@ -20781,11 +25181,10 @@
    "tier": "candidate"
   },
   "xmssmt-shake-60-3-256": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "xmssmt-shake-60-3-512": {
    "evidence": "self-tested",
@@ -20830,18 +25229,16 @@
    "tier": "candidate"
   },
   "xmssmt-shake256-40-2-192": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "xmssmt-shake256-40-2-256": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "xmssmt-shake256-40-4-192": {
    "evidence": "self-tested",
@@ -20880,18 +25277,16 @@
    "tier": "candidate"
   },
   "xmssmt-shake256-60-3-192": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "xmssmt-shake256-60-3-256": {
-   "evidence": "pending",
+   "evidence": "self-tested",
    "vectors": "no KAT yet",
    "api": "root API only",
-   "tier": "candidate",
-   "not_run": "key generation takes longer than a CI job may"
+   "tier": "candidate"
   },
   "xmssmt-shake256-60-6-192": {
    "evidence": "self-tested",
@@ -20904,6 +25299,12 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "candidate"
+  },
+  "xoodoo": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "xoodyak": {
    "evidence": "kat",
@@ -20940,6 +25341,36 @@
    "vectors": "no KAT yet",
    "api": "root API only",
    "tier": "research"
+  },
+  "xoofff-sane": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "xoofff-sanse": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "xoofff-wbc": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "xoofff-wbc-ae": {
+   "evidence": "self-tested",
+   "vectors": "no KAT yet",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "xor-mac": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "legacy"
   },
   "xoroshiro128-plus": {
    "evidence": "self-tested",
@@ -21127,6 +25558,12 @@
    "api": "root API only",
    "tier": "research"
   },
+  "yarrow-160": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "candidate"
+  },
   "yescrypt": {
    "evidence": "kat",
    "vectors": "authors' test vectors",
@@ -21150,6 +25587,312 @@
    "vectors": "RFC test vectors",
    "api": "safe API",
    "tier": "standard"
+  },
+  "zipcrypto": {
+   "evidence": "kat",
+   "vectors": "authors' test vectors",
+   "api": "root API only",
+   "tier": "broken"
+  },
+  "zk-aurora": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-banquet": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-basefold": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-bctv14": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-brakedown": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-caulk": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-crypt": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-deep-fri": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-fri": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-gemini": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-gkr": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-gm17": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-groth16": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-hypernova": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-hyperplonk": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-hyrax": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-ipa-pc": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-kkw": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-kzg": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-libra": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-ligero": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-limbo": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-logup": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-marlin": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-nova": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-pghr13": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-plonk": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-plookup": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-protogalaxy": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-protostar": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-pst13": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-sigma-chaum-pedersen": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-sigma-cramer-damgard-schoenmakers": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-sigma-fiat-shamir": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-sigma-guillou-quisquater": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-sigma-okamoto": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-sigma-schnorr": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-sonic": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-spartan": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-stir": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-sumcheck": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-supernova": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-turboplonk": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-ultraplonk": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-virgo": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-whir": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-zeromorph": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-zkb-plus-plus": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zk-zkboo": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
+  },
+  "zmac": {
+   "evidence": "self-tested",
+   "vectors": "own reference vectors",
+   "api": "root API only",
+   "tier": "research"
   },
   "zorro": {
    "evidence": "self-tested",

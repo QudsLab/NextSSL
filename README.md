@@ -14,14 +14,14 @@
     <a href="#release-files"><img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos%20%7C%20wasm-blue" alt="platforms" /></a>
   </p>
   <p>
-    <a href="docs/algorithms/README.md"><img src="https://img.shields.io/badge/in%20the%20library-3523-2ea043" alt="3523 algorithms in the library" /></a>
-    <a href="docs/PLANNED.md"><img src="https://img.shields.io/badge/planned-897-6e7681" alt="897 planned algorithms" /></a>
+    <a href="docs/algorithms/README.md"><img src="https://img.shields.io/badge/in%20the%20library-4317-2ea043" alt="4317 algorithms in the library" /></a>
+    <a href="docs/PLANNED.md"><img src="https://img.shields.io/badge/planned-249-6e7681" alt="249 planned algorithms" /></a>
   </p>
 </div>
 
-**3523 algorithms** you can call today, taken from trustworthy upstreams, copied verbatim and pinned to a commit,
-behind one safe Rust shell and reachable by name from any language that can call a C ABI. **897 more are planned**
-and listed by name below: 4420 together.
+**4317 algorithms** you can call today, taken from trustworthy upstreams, copied verbatim and pinned to a commit,
+behind one safe Rust shell and reachable by name from any language that can call a C ABI. **249 more are planned**
+and listed by name below: 4566 together.
 
 > [!WARNING]
 > **Early development. Not for production.** No external audit, nothing is FIPS validated, the API may change.
@@ -55,7 +55,7 @@ language for the exact command of each library (CommonSSL, NextSSL with every al
 | | Algorithms | TLS 1.3 | For |
 |---|---|---|---|
 | <a href="https://pypi.org/project/commonssl/"><img src="assets/commonssl_logo.svg" width="24" alt="" /></a> **CommonSSL** | the standard set, post-quantum first [![profile](https://img.shields.io/badge/list-commonssl.toml-257de0)](profiles/commonssl.toml) | yes | most applications |
-| <a href="https://github.com/QudsLab/NextSSL/releases/latest"><img src="assets/nextssl_logo.svg" width="24" alt="" /></a> **NextSSL** | all 3523 | yes, every profile | research, migration, interoperability with old formats |
+| <a href="https://github.com/QudsLab/NextSSL/releases/latest"><img src="assets/nextssl_logo.svg" width="24" alt="" /></a> **NextSSL** | all 4317 | yes, every profile | research, migration, interoperability with old formats |
 | <a href="https://pypi.org/project/tinyssl/"><img src="assets/tinyssl_logo.svg" width="24" alt="" /></a> **TinySSL** | a strict, small subset, NIST category 5 [![profile](https://img.shields.io/badge/list-tinyssl.toml-257de0)](profiles/tinyssl.toml) | yes | embedded, small binaries |
 
 [![CommonSSL on PyPI](https://img.shields.io/pypi/v/commonssl?label=CommonSSL&logo=pypi&logoColor=white)](https://pypi.org/project/commonssl/)
@@ -106,7 +106,7 @@ operation, message size, key setup and timing, one thread) on one machine: AMD R
 [![the benchmark](https://img.shields.io/badge/run%20it-tools%2Fbench-6e7681)](tools/bench)
 
 **The NextSSL package is small, its library is not.** On first use it downloads the [release file](#release-files) of
-your platform (all 3334 algorithms that are not GPL/LGPL), checks its SHA-256, keeps the library in a cache and calls it from there.
+your platform (all 4077 algorithms that are not GPL/LGPL), checks its SHA-256, keeps the library in a cache and calls it from there.
 JavaScript is different: it loads one small WebAssembly module per algorithm, which you serve with your app.
 
 ### apt
@@ -194,7 +194,7 @@ Guides, with complete examples:
 - **Safe by default.** All untrusted input (lengths, parameters, encodings) is validated in Rust; every error is
   explicit. Only `safe`/`standard` tiers are on the default API; legacy, broken and research algorithms need the
   `nextssl_root` API.
-- **Tested.** Published test vectors are replayed where they exist (2125 algorithms; 313 of them against
+- **Tested.** Published test vectors are replayed where they exist (2603 algorithms; 534 of them against
   vectors made independently of the code: NIST ACVP/CAVP, the standard, an RFC, Wycheproof). Every algorithm gets
   round-trip, tamper and size checks and sanitizer builds, in CI on Linux, Windows, macOS and WASM. CommonSSL and
   TinySSL are also checked for secret-dependent branches ([docs/CONSTANT_TIME.md](docs/CONSTANT_TIME.md)).
@@ -209,19 +209,19 @@ Guides, with complete examples:
 
 | | Algorithms | Where |
 |---|---:|---|
-| **In the library**, usable now | **3523** | [docs/algorithms](docs/algorithms/README.md), [registry/algo.txt](registry/algo.txt) |
-| **Planned**, not usable yet | **897** | [docs/PLANNED.md](docs/PLANNED.md), [registry/planned.toml](registry/planned.toml) |
-| Together | **4420** | [docs/algo-index.json](docs/algo-index.json): one permanent number each |
+| **In the library**, usable now | **4317** | [docs/algorithms](docs/algorithms/README.md), [registry/algo.txt](registry/algo.txt) |
+| **Planned**, not usable yet | **249** | [docs/PLANNED.md](docs/PLANNED.md), [registry/planned.toml](registry/planned.toml) |
+| Together | **4566** | [docs/algo-index.json](docs/algo-index.json): one permanent number each |
 
-### In the library <sub>3523</sub>
+### In the library <sub>4317</sub>
 
-🟢 KAT verified **2125** · 🔷 self-tested **1303** · 🟠 upstream limited **4** · ⚪ pending **91**
+🟢 KAT verified **2603** · 🔷 self-tested **1710** · 🟠 upstream limited **4** · ⚪ pending **0**
 
 <sub>🟢 KAT verified: published test vectors replayed, all checks pass · 🔷 self-tested: no published vectors replayed; round trip, tamper and size checks pass · 🟠 upstream limited: the published code itself is incomplete (kept as published) · ⚪ pending: in the library, the full check was not run yet (it needs hours or more memory than a CI machine has). ⚠ = tier broken (kept for completeness and interoperability, not for new security use).</sub>
 
-Tiers: `safe` 59 · `standard` 410 · `legacy` 153 · `broken` 271 · `research` 2325 · `candidate` 305. Only `safe` and `standard` are on the default API; `candidate` means that the source was found and the checks above pass where shown, but nobody independent has reviewed it. 189 algorithms are GPL/LGPL and only in the `copyleft` archives.
+Tiers: `safe` 59 · `standard` 611 · `legacy` 193 · `broken` 323 · `research` 2728 · `candidate` 403. Only `safe` and `standard` are on the default API; `candidate` means that the source was found and the checks above pass where shown, but nobody independent has reviewed it. 240 algorithms are GPL/LGPL and only in the `copyleft` archives.
 
-Of the 2125 KAT-verified algorithms, 313 are checked against vectors made independently of the code (NIST ACVP/CAVP, the standard, an RFC, Wycheproof); the others replay the authors' or SUPERCOP's published vectors.
+Of the 2603 KAT-verified algorithms, 534 are checked against vectors made independently of the code (NIST ACVP/CAVP, the standard, an RFC, Wycheproof); the others replay the authors' or SUPERCOP's published vectors.
 
 Every family with its variants, evidence and links: **[docs/ALGORITHMS.md](docs/ALGORITHMS.md)**.
 

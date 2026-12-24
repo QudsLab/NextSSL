@@ -86,7 +86,28 @@ pub(crate) enum Swept {
 /// `Err` is the ABI error code; a wrong result panics.
 /// Key exchanges whose two sides differ (parameter `role`); the same list as ROLE_KEX in
 /// crates/nextssl-registry/tests/kat.rs.
-const ROLE_KEX: &[&str] = &["crypto-kx", "hmqv-p256-sha256", "fhmqv-p256-sha256"];
+const ROLE_KEX: &[&str] = &[
+    "crypto-kx",
+    "fhmqv-p256-sha256",
+    "hmqv-p256-sha256",
+    "kex-double-ratchet",
+    "kex-noise-ik",
+    "kex-noise-ik-psk",
+    "kex-noise-kk",
+    "kex-noise-nk",
+    "kex-noise-nn",
+    "kex-noise-xk",
+    "kex-noise-xx",
+    "kex-ntor",
+    "kex-ntorv3",
+    "kex-pqxdh",
+    "kex-ssh-curve25519",
+    "kex-ssh-curve448",
+    "kex-ssh-gss",
+    "kex-unified-model",
+    "kex-x3dh",
+    "sm9-kex",
+];
 
 pub(crate) fn sweep_one(a: &AlgoInfo) -> Result<Swept, i32> {
     let fixed = |l: Option<Len>, dflt: usize| l.map_or(dflt, |l| dflt.clamp(l.min(), l.max()));

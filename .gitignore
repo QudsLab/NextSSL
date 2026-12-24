@@ -18,3 +18,6 @@ collection/**/upstream/
 
 # Local notes and owner decisions: never committed (any file named *.memory.md)
 *.memory.md
+
+# Local planning / critique notes: never committed
+/plan

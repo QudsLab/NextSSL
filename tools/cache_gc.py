@@ -20,7 +20,7 @@ CACHES = [
     ("cargo target (other)", os.path.join(REPO, "target"), 3, 14, "old-subdirs"),
     ("C object cache (msvc)", "D:/Dev/nextssl-cache/msvc", 5, 14, "old-files"),
     ("C object cache (linux)", "D:/Dev/nextssl-cache/linux", 10, 14, "old-files"),
-    ("C object cache (wasm)", "D:/Dev/nextssl-cache/wasm", 5, 14, "old-files"),
+    ("C object cache (wasm)", "D:/Dev/nextssl-cache/wasm", 8, 14, "old-files"),
     ("C object cache (asan)", "D:/Dev/nextssl-cache/asan", 5, 14, "old-files"),
     ("test result cache", "D:/Dev/nextssl-cache/results", 1, 30, "old-files"),
     ("scratch", "D:/Dev/nextssl-cache/tmp", 2, 7, "old-subdirs"),

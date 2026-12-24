@@ -280,8 +280,11 @@ def check_disk():
 DOCKER_VHDX = pathlib.Path(os.environ.get('NEXTSSL_DOCKER_VHDX', 'D:/Dev/Docker/wsl/disk/docker_data.vhdx'))
 VHDX_MAX_GB = 125
 STALE_DAYS = 7
-VOLUME_CAP_GB = {'nsl-target': 36, 'nsl-wasm-target': 36, 'nsl-asan-target': 24, 'nsl-miri-target': 8,
-                 'nsl-cargo': 3, 'nsl-cargo-reg': 3}  # sum 110 GB, + images (~12 GB) < VHDX_MAX_GB
+# 2026-12-19: nsl-wasm-target 36 -> 44. It holds two builds (wasm32-unknown-unknown release module + wasm32-wasip1
+# debug tests, ~3700 crates each); at 36 GB the LRU prune removed the release build's base crates (libc, ...) and
+# every following wasm gate rebuilt ~3700 crates and hit the 38 min deadline (gates 6-8).
+VOLUME_CAP_GB = {'nsl-target': 36, 'nsl-wasm-target': 44, 'nsl-asan-target': 24, 'nsl-miri-target': 8,
+                 'nsl-cargo': 3, 'nsl-cargo-reg': 3}  # sum 118 GB; asan/miri volumes exist only when used
 
 
 def check_vhdx():

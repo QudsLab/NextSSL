@@ -1,0 +1,57 @@
+# Changelog
+
+What changed in each release of NextSSL, CommonSSL and TinySSL, and what an upgrade means for you. Downloads:
+<https://github.com/QudsLab/NextSSL/releases>. Fixed and open findings: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+
+Every release so far is a beta: no external audit, not for production use. No vulnerability fixed in these releases
+had a CVE or a published advisory for NextSSL when the release was made.
+
+## Unreleased (0.0.4, in development on `dev`)
+
+- NextSSL: 4,317 algorithms (0.0.3 development tree: 3,523); 2,603 of them replay published test vectors.
+- CommonSSL: 419 algorithms (was 217). TinySSL: 232 (was 137). New in both: composite ML-DSA signatures (RFC 10073), XMSS
+  (RFC 8391), AES key wrap, CMAC, GMAC, more HMAC/HKDF sizes, ARIA and Camellia modes. The libraries grew accordingly.
+- nextssl-tls: optional QUIC packet protection (RFC 9001) and an optional `compat` client for classical web servers.
+- `evidence` is stricter: vectors made by this project itself no longer count as "KAT verified".
+
+## CommonSSL 0.0.3 (2026-12-16)
+
+- Faster ML-KEM-768/1024 (mlkem-native), X25519 (s2n-bignum), AES-256-GCM and AES-256-CTR (Linux kernel assembly),
+  HMAC-SHA-256 (OpenSSL assembly) and SLH-DSA 192/256-bit sets (AVX2). A CPU without the instructions uses the portable code.
+- Faster AES-256-XTS and AES-256-GCM for short messages.
+- 254 algorithms (0.0.2: 244).
+- **Upgrade:** recommended for speed. The new implementations follow the same standards, so keys, ciphertexts and
+  signatures stay compatible.
+
+## TinySSL 0.0.3 (2026-12-16)
+
+- Faster ML-KEM-768/1024, X25519, AES-256-GCM, AES-256-CTR, HMAC-SHA-256 and SLH-DSA 256-bit sets, from the same
+  sources as CommonSSL 0.0.3.
+- 155 algorithms.
+- **Upgrade:** recommended for speed. Keys, ciphertexts and signatures stay compatible.
+
+## CommonSSL 0.0.2 and TinySSL 0.0.2 (2026-12-15)
+
+- First release of both products: TLS 1.3 with post-quantum key exchange and signatures, a C library and Python wheels.
+- CommonSSL holds 244 algorithms.
+
+## NextSSL 0.0.3 (2026-12-13)
+
+- The memory errors that the sanitizers found in upstream code after 0.0.2 are fixed. Eighteen more algorithms, checked
+  separately, had errors when verifying a damaged signature; those are fixed too.
+- `shamir` picks its coefficients without bias.
+- Packages for more languages: Ruby, Java, Rust, Dart, Elixir and Lua.
+- No API change.
+- **Upgrade:** recommended for everyone on 0.0.2, because of the memory errors. Results for valid input are unchanged.
+
+## NextSSL 0.0.2 (2026-12-12)
+
+- Packages for Python, npm, JSR, Go, PHP and .NET.
+- One WebAssembly module per algorithm, and a separate library for copyleft algorithms.
+- Many memory errors and platform bugs in upstream code are fixed (Windows, arm64, WebAssembly).
+- Known at release: sanitizer findings in some algorithms of the root API, fixed in 0.0.3.
+- **Upgrade:** use 0.0.3 or later instead.
+
+## NextSSL 0.0.1 (2026-11-26)
+
+- First beta of the remake: one C ABI over the whole algorithm archive, built for every supported platform.

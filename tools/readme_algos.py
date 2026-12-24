@@ -61,6 +61,36 @@ def kat_replayed(d, kind):
     return os.path.exists(g) and re.search(r'"kat"|kat/', open(g, encoding="utf-8", errors="replace").read()) is not None
 
 
+# Parts of a `source` text that name vectors made by us: a second implementation written for the test, or the output of the
+# very code that is wrapped. They catch porting and build errors but nobody published them, so they are not "kat".
+OWN_PART = re.compile(
+    r"(outputs? of |computed (with|by) |key pairs and |separate Python |independent Python reference|reference-\*|"
+    r"a Python version |Python reference of |Python hashlib: |the original Python code run|"
+    r"differential against (passlib|shamir_mnemonic|the original))", re.I)
+# Remarks that may stand next to such a part and name no other origin.
+REMARK = re.compile(r"(no published |the published Botan|scalars derived |passwords of |upstream has only |with the IV of |fixed and seeded|"
+                    r"generator |_split_secret|the upstream |GF\()", re.I)
+
+
+def own_vectors(d):
+    """True when every kat file with vectors says (in `source`) that all of them were made by us."""
+    kd, own = os.path.join(d, "kat"), False
+    for f in sorted(os.listdir(kd)) if os.path.isdir(kd) else []:
+        if not f.endswith(".json"):
+            continue
+        t = open(os.path.join(kd, f), encoding="utf-8", errors="replace").read()
+        if not kat_vectors(t):
+            continue
+        doc = json.loads(t)
+        src = str(doc.get("source") or "") if isinstance(doc, dict) else ""
+        parts = [p.strip() for p in src.split(";") if p.strip()]
+        made = [p for p in parts if OWN_PART.match(p)]
+        if not made or "plus the vectors printed" in src or any(p not in made and not REMARK.match(p) for p in parts):
+            return False
+        own = True
+    return own
+
+
 def kat_source(d):
     """Classify the KAT provenance of a crate dir from its kat files and algo.toml text."""
     texts = []
@@ -83,6 +113,8 @@ def kat_source(d):
         return "SUPERCOP published checksum"
     if n_vec == 0 and re.search(r'"vectors"\s*:\s*\[\s*\]', t):
         return "no KAT yet"
+    if own_vectors(d):
+        return "own reference vectors"
     pats = ((r"independent implementation: OpenSSL", "differential vs OpenSSL"),
             (r"ACVP|CAVP|CAVS", "NIST ACVP/CAVP vectors"), (r"\.rsp|PQCkemKAT|PQCsignKAT|NIST|FIPS|SP 800", "NIST KAT"),
             (r"Wycheproof", "Wycheproof"), (r"\bRFC ?\d+", "RFC test vectors"), (r"ISO/IEC|GOST|STB|GB/T|KS X|DSTU", "standard's test vectors"),

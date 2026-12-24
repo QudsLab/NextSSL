@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Release archives and Python wheels of the products CommonSSL and TinySSL (profiles/<product>.toml).
 
-The product libraries are small (TinySSL under 5 MB, CommonSSL under 10 MB per platform), so every package
+The product libraries are small (targets: TinySSL 5 MB, CommonSSL 10 MB per platform), so every package
 carries its binary: nothing is downloaded at run time, and the wheel's library is byte-identical to the one in
 the GitHub release archive (its SHA-256 is in the wheel's RECORD and in the release's SHA256SUMS).
 
@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import release_info  # noqa: E402
 
 PRODUCTS = {
-    # name, size limit of the shared library in bytes (owner decision 2026-12-15), Python summary
+    # name, size target of the shared library in bytes (owner decision 2026-12-15), Python summary
     'tinyssl': ('TinySSL', 5_000_000,
                 'TinySSL (Tiny Super Secure Layer): small post-quantum TLS 1.3 and crypto library'),
     'commonssl': ('CommonSSL', 10_000_000,
@@ -74,7 +74,8 @@ def archive(product, platform):
         sys.exit(f'product_pkg: {lib} missing (run tools/product_build.py {product} first)')
     size = lib.stat().st_size
     if size > limit:
-        sys.exit(f'product_pkg: {lib.name} is {size:,} bytes, over the {title} limit of {limit:,}')
+        # a target, not a hard limit (docs/DECISIONS.md, "Library sizes are targets"): said, never hidden
+        print(f'::notice::product_pkg: {lib.name} is {size:,} bytes, over the {title} size target of {limit:,}')
     name = f'{product}-{ver}-{platform}'
     stage = ROOT / 'dist-stage' / name
     shutil.rmtree(ROOT / 'dist-stage', ignore_errors=True)
@@ -94,7 +95,7 @@ def archive(product, platform):
           f"/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
     (stage / 'BUILD_INFO.txt').write_text(
         f'{title} {ver}\ncommit {commit}\nplatform {platform}\nalgorithms {len(ids)}\n'
-        f'library {lib.name} {size} bytes (limit {limit})\nbuilt by {run}\n', encoding='utf-8', newline='\n')
+        f'library {lib.name} {size} bytes (target {limit})\nbuilt by {run}\n', encoding='utf-8', newline='\n')
     out = ROOT / 'dist'
     out.mkdir(exist_ok=True)
     with tarfile.open(out / f'{name}.tar.gz', 'w:gz') as t:

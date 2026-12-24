@@ -74,12 +74,25 @@ STANDARD_FAMILIES = {
     # hashes / XOFs: ISO/IEC 10118-3, DSTU 7564, KS X 3262, STB 34.101.77, ISO/IEC 29192-5, STB 34.101.31, RFC 9861
     'whirlpool', 'kupyna', 'lsh', 'bash224', 'bash256', 'bash384', 'bash512', 'photon', 'lesamnta-lw', 'belt',
     'turboshake',
+    # added 2026-12-24. Modes and MACs over a crate's cipher: SP 800-38A/B/C/D/F, RFC 5794 / 6209 / 9367, RFC 3657 / 6367 /
+    # 5528, GB/T 17964
+    'aes-cfb', 'aes-gmac', 'aes-kw', 'cmac', 'ccm-star', 'aria-cbc', 'aria-ccm', 'aria-cfb', 'aria-ctr', 'aria-kw', 'aria-ofb',
+    'camellia-cbc', 'camellia-ccm', 'camellia-cfb', 'camellia-kw', 'camellia-ofb', 'sm4-cbc', 'sm4-cfb', 'sm4-ctr',
+    'sm4-ofb',
+    # RFC 9380, RFC 9381, RFC 9474, RFC 3711, RFC 4851, IEEE 802.11 and RFC 6696, RFC 8009
+    'curve25519', 'curve448', 'ecvrf', 'rsa-fdh-vrf', 'blind-rsa', 'srtp', 'eap', 'wifi', 'krb5kdf', 'kerberos',
+    # RFC 7296, RFC 4226 / 6238 / 6287, RFC 7664, ICAO 9303, RFC 9383, RFC 8133, RFC 8236, GB/T 38635, ISO/IEC 14888-3,
+    # R 1323565.1.017
+    'ike', 'otp', 'dragonfly', 'pace', 'spake2plus', 'sespake', 'j-pake', 'sm9', 'kcdsa', 'kexp15',
 }
+# The adapter says that the scheme itself is our code (over the primitives of a crate): a port or a composition. It stays
+# `candidate` until somebody independent has reviewed it, whatever its vectors say (owner decision 2026-11-08).
+OUR_CODE = re.compile(r'(steps follow|no code taken from it|ported from|port of|a port\b)', re.I)
 # Not security functions: a standard checksum / encoding is "standard" once its published vectors pass.
 STANDARD_CATEGORIES = {'checksum', 'encoding'}
 
 
-def decide(a, evidence):
+def decide(a, evidence, text=''):
     fam, i = a.get('family'), a['id']
     if evidence in ('pending', 'upstream-limited'):
         return 'candidate', f'evidence {evidence}'
@@ -87,6 +100,8 @@ def decide(a, evidence):
         return 'broken', 'public break or non-cryptographic'
     if fam in LEGACY_FAMILIES or i in LEGACY_IDS:
         return 'legacy', 'obsolete, compatibility only'
+    if OUR_CODE.search(' '.join(x[1:].strip() for x in text.splitlines() if x.startswith('#'))):
+        return 'candidate', 'our own code of the scheme, needs an independent review'
     if i not in RESEARCH_IDS and (fam in STANDARD_FAMILIES or a.get('category') in STANDARD_CATEGORIES):
         if evidence == 'kat':
             return 'standard', 'standardised, published vectors pass'
@@ -104,7 +119,7 @@ def main():
         if a.get('tier') != 'candidate':
             continue
         e = ev.get(a['id'], {}).get('evidence', 'pending')
-        tier, why = decide(a, e)
+        tier, why = decide(a, e, text)
         moves[(tier, why)] += 1
         if tier == 'candidate':
             keep[a.get('family')] += 1

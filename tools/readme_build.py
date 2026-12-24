@@ -45,7 +45,7 @@ EVIDENCE = [("🟢", "kat", "KAT verified", "published test vectors replayed, al
 # Vector sources made independently of the implementation they test (docs/evidence.json `vectors`).
 INDEPENDENT = ("NIST ACVP/CAVP vectors", "standard's test vectors", "RFC test vectors", "Wycheproof")
 TIERS = ("safe", "standard", "legacy", "broken", "research", "candidate")
-KIND = {"code-exists": "code exists", "spec-only": "specification only", "unknown": "no public code found yet"}
+KIND = {"code-exists": "code exists", "composition": "built from algorithms already in the library", "spec-only": "specification only", "unknown": "no public code found yet"}
 
 
 def load(name):

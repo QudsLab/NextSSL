@@ -13,6 +13,10 @@ nextssl = { path = "../crates/nextssl" }
 nextssl-root = { path = "../crates/nextssl-root" }
 nextssl-core = { path = "../crates/nextssl-core" }
 nextssl-ffi = { path = "../crates/nextssl-ffi" }
+nextssl-compose = { path = "../crates/nextssl-compose" }
+# TLS 1.3 record/handshake and PKCS#8 targets: rustls (pinned there) with the NextSSL provider. The algorithm crates it
+# links are its own path dependencies, not registry tables, so `xtask gen --only fuzz/algos.txt` does not cut them.
+nextssl-tls = { path = "../crates/nextssl-tls" }
 
 # Not part of the main workspace (needs nightly to run).
 [workspace]
@@ -38,5 +42,41 @@ doc = false
 [[bin]]
 name = "fuzz_ffi_ops"
 path = "fuzz_targets/fuzz_ffi_ops.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "tls_server"
+path = "fuzz_targets/tls_server.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "tls_client"
+path = "fuzz_targets/tls_client.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "tls_keys"
+path = "fuzz_targets/tls_keys.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "compose_parse"
+path = "fuzz_targets/compose_parse.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "key_import"
+path = "fuzz_targets/key_import.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "profile_untrusted"
+path = "fuzz_targets/profile_untrusted.rs"
 test = false
 doc = false

@@ -7,3 +7,8 @@ stream/a5 stream/gea                                # 3GPP KASUMI-based A5/4 and
 # Real copy, known: hierocrypt-l1 known_answers holds LOKI97's list and is #[ignore = "..."] until the
 # NESSIE Hierocrypt-L1 vectors are fetched (docs/p2/HANDOFF.md). Remove this line with that fix.
 block/hierocrypt block/loki
+# Checked by hand on 2026-12-24: public constants written in the adapters, no expected outputs.
+block/mimc kex/ecdh                                 # BN254 field primes (curve parameters)
+kex/gost pake/sespake                               # GOST R 34.10-2012 curve parameters (RFC 7836)
+hash/reinforced-concrete permutation/anemoi permutation/gmimc permutation/griffin permutation/neptune permutation/poseidon permutation/poseidon2 permutation/rescue   # BN254 scalar field prime
+permutation/anemoi permutation/griffin permutation/rescue   # 1/5 modulo that prime minus 1, the inverse S-box exponent
