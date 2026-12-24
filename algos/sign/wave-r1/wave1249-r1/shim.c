@@ -40,3 +40,18 @@ int randombytes(unsigned char *output, unsigned long long n) {
     }
     return 0;
 }
+
+#include "params.h"
+#include "util/bitstream.h"
+#include "util/compress.h"
+/* Bytes crypto_sign_open takes as body and salt, from the upstream's own decompressor (bs_read stops at siglen). */
+size_t nextssl__wave1249_r1__ns_signed_len(const unsigned char *sig, size_t siglen) {
+    bitstream_t bs;
+    vf3_e *v = vf3_alloc(K);
+    size_t used;
+    bs_init(&bs, (uint8_t *)sig, siglen);
+    decompress(&bs, v);
+    used = bs.byte_pos + (bs.bit_pos > 0 ? 1 : 0) + SALT_SIZE;
+    vf3_free(v);
+    return used;
+}

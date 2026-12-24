@@ -12,7 +12,8 @@ use nextssl_core::{
 const PK: usize = 24584;
 const SK: usize = 25608;
 const SIG_MAX: usize = 10752;
-const SIG_MIN: usize = 1;
+// The upstream format has one length; the upstream only checks signature plus message, so a shorter one stops here.
+const SIG_MIN: usize = SIG_MAX;
 
 mod ffi {
     #![allow(unsafe_code)]
@@ -239,6 +240,11 @@ mod tests {
         assert!(g.verify(&pk, b"message", b"", &sig).unwrap());
         assert!(!g.verify(&pk, b"messagE", b"", &sig).unwrap());
         assert!(g.sign(&sk, b"m", b"ctx", &mut rng).is_err());
+        let short = Signature::from_vec(vec![0; SIG_MAX - 1], Len::fixed(SIG_MAX - 1)).unwrap();
+        assert!(matches!(
+            g.verify(&pk, b"", b"", &short),
+            Err(Error::InvalidLength { .. })
+        ));
         let too_long = Signature::from_vec(vec![0; SIG_MAX + 1], Len::fixed(SIG_MAX + 1)).unwrap();
         assert!(matches!(
             g.verify(&pk, b"m", b"", &too_long),

@@ -14,7 +14,11 @@ const SIG_MAX: usize = 25152;
 /// Layout of the upstream signed message `sm`: `true` = message || signature, `false` = NIST
 /// signature || message. Per-scheme, never guessed (set from the designers' KAT when there is one).
 const MSG_FIRST: bool = true;
-const SIG_MIN: usize = 1;
+/// First byte of this id's keys. The upstream takes its parameter set (and so every length) from it.
+const PARAM_SET: u8 = 11;
+// This parameter set's signatures have one length, below the package-wide CRYPTO_BYTES; crypto_sign_open subtracts it
+// without a check, so a shorter one must never reach it.
+const SIG_MIN: usize = 17088;
 
 mod ffi {
     #![allow(unsafe_code)]
@@ -145,6 +149,9 @@ impl Sign for S {
         if sk.len() != SK {
             return Err(len_err("sk", sk.len(), SK, SK));
         }
+        if sk.as_bytes()[0] != PARAM_SET {
+            return Err(Error::InvalidInput("secret key of another parameter set"));
+        }
         let mut sm = vec![0u8; msg.len() + SIG_MAX];
         let mut smlen: core::ffi::c_ulonglong = 0;
         // SAFETY: sm has room for msg + SIG_MAX bytes (the NIST bound); msg/sk valid for their lengths.
@@ -187,6 +194,9 @@ impl Sign for S {
         }
         if pk.len() != PK {
             return Err(len_err("pk", pk.len(), PK, PK));
+        }
+        if pk.as_bytes()[0] != PARAM_SET {
+            return Err(Error::InvalidInput("public key of another parameter set"));
         }
         if sig.len() < SIG_MIN || sig.len() > SIG_MAX {
             return Err(len_err("sig", sig.len(), SIG_MIN, SIG_MAX));
@@ -244,10 +254,33 @@ mod tests {
         assert!(g.verify(&pk, b"message", b"", &sig).unwrap());
         assert!(!g.verify(&pk, b"messagE", b"", &sig).unwrap());
         assert!(g.sign(&sk, b"m", b"ctx", &mut rng).is_err());
+        let short = Signature::from_vec(vec![0; SIG_MIN - 1], Len::fixed(SIG_MIN - 1)).unwrap();
+        assert!(matches!(
+            g.verify(&pk, b"", b"", &short),
+            Err(Error::InvalidLength { .. })
+        ));
         let too_long = Signature::from_vec(vec![0; SIG_MAX + 1], Len::fixed(SIG_MAX + 1)).unwrap();
         assert!(matches!(
             g.verify(&pk, b"m", b"", &too_long),
             Err(Error::InvalidLength { .. })
+        ));
+    }
+
+    #[test]
+    fn rejects_other_parameter_set() {
+        use nextssl_core::{Len, PublicKey, Signature};
+        let g = new(&nextssl_core::Params::new()).unwrap();
+        let pk = PublicKey::from_vec(vec![0; PK], Len::fixed(PK)).unwrap();
+        let sig = Signature::from_vec(vec![0; SIG_MIN], Len::fixed(SIG_MIN)).unwrap();
+        assert!(matches!(
+            g.verify(&pk, b"", b"", &sig),
+            Err(Error::InvalidInput(_))
+        ));
+        let sk = nextssl_core::PrivateKey::from_vec(vec![0xff; SK], Len::fixed(SK)).unwrap();
+        let mut rng = nextssl_core::testing::FixedEntropy::new(&[0u8; 1]);
+        assert!(matches!(
+            g.sign(&sk, b"m", b"", &mut rng),
+            Err(Error::InvalidInput(_))
         ));
     }
 }

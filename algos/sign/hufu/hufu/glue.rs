@@ -12,6 +12,7 @@ const PK: usize = 2228256;
 const SK: usize = 23172960;
 const SIG_MAX: usize = 3580;
 const SIG_MIN: usize = 1;
+const SALT: usize = 40;
 /// sign.c packs be16 sig_len || signature || message || 40-byte salt into PARAM_SIG_BYTES (3580) and retries until
 /// that fits; signatures are ~3490 bytes, so longer messages would never finish. Longer messages are an error.
 const MSG_MAX: usize = 32;
@@ -199,7 +200,8 @@ impl Sign for S {
             return Ok(false);
         }
         let at = 2 + (((s[0] as usize) << 8) | s[1] as usize);
-        if s.len() < at {
+        // PARAM_SALT_BYTES of salt follow the compressed part; the upstream subtracts both without a check.
+        if s.len() < at + SALT {
             return Ok(false);
         }
         let mut sm = Vec::with_capacity(sig.len() + msg.len());
@@ -273,5 +275,24 @@ mod tests {
             g.verify(&pk, b"m", b"", &too_long),
             Err(Error::InvalidLength { .. })
         ));
+    }
+
+    #[test]
+    fn rejects_malformed_signature() {
+        use nextssl_core::{Len, PublicKey, Signature};
+        let g = new(&nextssl_core::Params::new()).unwrap();
+        let pk = PublicKey::from_vec(vec![0; PK], Len::fixed(PK)).unwrap();
+        let no_salt = vec![0u8; 2];
+        let n = no_salt.len();
+        let no_salt = Signature::from_vec(no_salt, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"", b"", &no_salt).unwrap());
+        let short_salt = vec![0u8; 2 + SALT - 1];
+        let n = short_salt.len();
+        let short_salt = Signature::from_vec(short_salt, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"", b"", &short_salt).unwrap());
+        let huge = vec![0xffu8; 2 + SALT];
+        let n = huge.len();
+        let huge = Signature::from_vec(huge, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"", b"", &huge).unwrap());
     }
 }

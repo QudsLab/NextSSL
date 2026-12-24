@@ -19,6 +19,6 @@ files = ["kat/kat.json"]
 [sizes]
 pk = 524192
 sk = 1597568
-sig = { min = 1, max = 304 }
+sig = 304
 seed = 0
 ctx = 0

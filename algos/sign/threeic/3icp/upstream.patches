@@ -45,3 +45,11 @@ file: upstream/ref/tower.h
 count: 1
 find: return _mm_alignr_epi8(a1, a0, i*2);
 replace: switch (i) { case 0: return _mm_alignr_epi8(a1, a0, 0); case 1: return _mm_alignr_epi8(a1, a0, 2); case 2: return _mm_alignr_epi8(a1, a0, 4); case 3: return _mm_alignr_epi8(a1, a0, 6); case 4: return _mm_alignr_epi8(a1, a0, 8); case 5: return _mm_alignr_epi8(a1, a0, 10); case 6: return _mm_alignr_epi8(a1, a0, 12); case 7: return _mm_alignr_epi8(a1, a0, 14); default: return _mm_alignr_epi8(a1, a0, 16); }
+patch: wij-size
+why: eval() stores eight 16-bit products at a time and for n = 27 the last store ends 6 bytes behind wij[N]. Clang puts
+why: other variables there, so every result was wrong; GCC happened to survive (AddressSanitizer, 2026-12-24). One spare
+why: element; no value changes.
+file: upstream/ref/bqas.h
+count: 2
+find: __m128i wij[N];
+replace: __m128i wij[N+1];

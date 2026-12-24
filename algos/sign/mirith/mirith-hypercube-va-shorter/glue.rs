@@ -185,6 +185,9 @@ impl Sign for S {
         let mut sm = Vec::with_capacity(sig.len() + msg.len());
         sm.extend_from_slice(sig.as_bytes());
         sm.extend_from_slice(msg);
+        // unpack_signature has no length argument and reads up to CRYPTO_BYTES; pad, but pass the real length.
+        let smlen = sm.len();
+        sm.resize(smlen.max(SIG_MAX + 1), 0);
         let mut m = vec![0u8; sm.len()];
         let mut mlen: usize = 0;
         // SAFETY: m and sm are valid for sm.len() bytes; pk length checked above.
@@ -194,7 +197,7 @@ impl Sign for S {
                 m.as_mut_ptr(),
                 &mut mlen,
                 sm.as_ptr(),
-                sm.len(),
+                smlen,
                 pk.as_bytes().as_ptr(),
             )
         };
@@ -251,5 +254,24 @@ mod tests {
             g.verify(&pk, b"m", b"", &too_long),
             Err(Error::InvalidLength { .. })
         ));
+    }
+
+    #[test]
+    fn rejects_malformed_signature() {
+        use nextssl_core::{Len, PublicKey, Signature};
+        let g = new(&nextssl_core::Params::new()).unwrap();
+        let pk = PublicKey::from_vec(vec![0; PK], Len::fixed(PK)).unwrap();
+        let tiny = vec![0xffu8; 1];
+        let n = tiny.len();
+        let tiny = Signature::from_vec(tiny, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"", b"", &tiny).unwrap());
+        let zeros = vec![0u8; 100];
+        let n = zeros.len();
+        let zeros = Signature::from_vec(zeros, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"", b"", &zeros).unwrap());
+        let junk = vec![0x5au8; SIG_MAX];
+        let n = junk.len();
+        let junk = Signature::from_vec(junk, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"m", b"", &junk).unwrap());
     }
 }

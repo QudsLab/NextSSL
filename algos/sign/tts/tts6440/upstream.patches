@@ -35,3 +35,11 @@ file: upstream/ref/TTS_simple-test.cpp
 count: 1
 find: int verification(<<NL>>    const unsigned char m[SHORTHASH_BYTES],const unsigned long long mlen,<<NL>>    const unsigned char sm[SIGNATURE_BYTES],const unsigned long long smlen,<<NL>>    const unsigned char pk[PUBLICKEY_BYTES],const unsigned long long pklen )<<NL>>
 replace: int verification(<<NL>>    const unsigned char *m,const unsigned long long mlen,<<NL>>    const unsigned char *sm,const unsigned long long smlen,<<NL>>    const unsigned char *pk,const unsigned long long pklen )<<NL>>
+patch: wij-size
+why: eval() stores eight 16-bit products at a time and for n = 27 the last store ends 6 bytes behind wij[N]. Clang puts
+why: other variables there, so every result was wrong; GCC happened to survive (AddressSanitizer, 2026-12-24). One spare
+why: element; no value changes.
+file: upstream/ref/bqas.h
+count: 2
+find: __m128i wij[N];
+replace: __m128i wij[N+1];

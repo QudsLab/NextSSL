@@ -185,6 +185,18 @@ impl Sign for S {
         if sig.len() < SIG_MIN || sig.len() > SIG_MAX {
             return Err(len_err("sig", sig.len(), SIG_MIN, SIG_MAX));
         }
+        // The upstream takes both lengths from the signature without a check:
+        // [size_of::<usize>()] [proof length, little endian] [proof].
+        const W: usize = core::mem::size_of::<usize>();
+        let s = sig.as_bytes();
+        if s.len() <= W || usize::from(s[0]) != W {
+            return Ok(false);
+        }
+        let mut proof_len = [0u8; W];
+        proof_len.copy_from_slice(&s[1..=W]);
+        if usize::from_le_bytes(proof_len) != s.len() - 1 - W {
+            return Ok(false);
+        }
         let mut sm = Vec::with_capacity(sig.len() + msg.len());
         sm.extend_from_slice(sig.as_bytes());
         sm.extend_from_slice(msg);
@@ -258,5 +270,26 @@ mod tests {
             g.sign(&sk, b"message", b"", &mut dry),
             Err(Error::EntropyFailure(_))
         ));
+    }
+
+    #[test]
+    fn rejects_malformed_signature() {
+        use nextssl_core::{Len, PublicKey, Signature};
+        let g = new(&nextssl_core::Params::new()).unwrap();
+        let pk = PublicKey::from_vec(vec![0; PK], Len::fixed(PK)).unwrap();
+        let tiny = vec![0u8; 1];
+        let n = tiny.len();
+        let tiny = Signature::from_vec(tiny, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"", b"", &tiny).unwrap());
+        let wrong_width = vec![0xffu8; 64];
+        let n = wrong_width.len();
+        let wrong_width = Signature::from_vec(wrong_width, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"", b"", &wrong_width).unwrap());
+        let mut huge = vec![0xffu8; 64];
+        huge[0] = core::mem::size_of::<usize>() as u8;
+        let huge = huge;
+        let n = huge.len();
+        let huge = Signature::from_vec(huge, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"", b"", &huge).unwrap());
     }
 }

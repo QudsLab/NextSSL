@@ -11,7 +11,8 @@ use nextssl_core::{
 const PK: usize = 1952;
 const SK: usize = 288;
 const SIG_MAX: usize = 2080;
-const SIG_MIN: usize = 1;
+// The upstream format has one length; crypto_sign_open does not check it, so a shorter one must never reach it.
+const SIG_MIN: usize = SIG_MAX;
 
 mod ffi {
     #![allow(unsafe_code)]
@@ -187,7 +188,8 @@ impl Sign for S {
         sm.extend_from_slice(sig.as_bytes());
         sm.extend_from_slice(msg);
         let mut m = vec![0u8; sm.len()];
-        let mut mlen: core::ffi::c_ulonglong = 0;
+        // The upstream returns 0 without setting mlen when it rejects z, so mlen starts at a value no message has.
+        let mut mlen = core::ffi::c_ulonglong::MAX;
         // SAFETY: m and sm are valid for sm.len() bytes; pk length checked above.
         #[allow(unsafe_code)]
         let rc = unsafe {
@@ -231,6 +233,17 @@ mod tests {
         assert!(g.verify(&pk, b"message", b"", &sig).unwrap());
         assert!(!g.verify(&pk, b"messagE", b"", &sig).unwrap());
         assert!(g.sign(&sk, b"m", b"ctx", &mut rng).is_err());
+        let short = Signature::from_vec(vec![0; SIG_MAX - 1], Len::fixed(SIG_MAX - 1)).unwrap();
+        assert!(matches!(
+            g.verify(&pk, b"", b"", &short),
+            Err(Error::InvalidLength { .. })
+        ));
+        // A z coefficient out of range: the upstream returns 0 without setting mlen.
+        let mut forged = vec![0u8; SIG_MAX];
+        forged[0] = 0x7f;
+        forged[1] = 0xff;
+        let forged = Signature::from_vec(forged, Len::fixed(SIG_MAX)).unwrap();
+        assert!(!g.verify(&pk, b"", b"", &forged).unwrap());
         let too_long = Signature::from_vec(vec![0; SIG_MAX + 1], Len::fixed(SIG_MAX + 1)).unwrap();
         assert!(matches!(
             g.verify(&pk, b"m", b"", &too_long),

@@ -41,6 +41,8 @@ mod ffi {
             smlen: core::ffi::c_ulonglong,
             pk: *const u8,
         ) -> c_int;
+        #[link_name = "nextssl__wave1249_r1__ns_signed_len"]
+        pub fn signed_len(sig: *const u8, siglen: usize) -> usize;
         #[link_name = "nextssl__wave1249_r1__rng_set"]
         pub fn rng_set(f: Option<FillFn>, ctx: *mut c_void);
         #[link_name = "nextssl__wave1249_r1__rng_failed"]
@@ -191,6 +193,14 @@ impl Sign for S {
         if sig.len() < SIG_MIN || sig.len() > SIG_MAX {
             return Err(len_err("sig", sig.len(), SIG_MIN, SIG_MAX));
         }
+        // The upstream reads a salt after a variable-length body without checking that it is there, so the
+        // body it would consume plus the salt must be exactly the signature.
+        // SAFETY: sig is valid for sig.len() bytes and is only read.
+        #[allow(unsafe_code)]
+        let used = unsafe { ffi::signed_len(sig.as_bytes().as_ptr(), sig.len()) };
+        if used != sig.len() {
+            return Ok(false);
+        }
         let mut sm = Vec::with_capacity(sig.len() + msg.len());
         if MSG_FIRST {
             sm.extend_from_slice(msg);
@@ -268,5 +278,28 @@ mod tests {
             g.verify(&pk, b"m", b"", &too_long),
             Err(Error::InvalidLength { .. })
         ));
+    }
+
+    #[test]
+    fn rejects_malformed_signature() {
+        use nextssl_core::{Len, PublicKey, Signature};
+        let g = new(&nextssl_core::Params::new()).unwrap();
+        let pk = PublicKey::from_vec(vec![0; PK], Len::fixed(PK)).unwrap();
+        let tiny = vec![0u8; 1];
+        let n = tiny.len();
+        let tiny = Signature::from_vec(tiny, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"", b"", &tiny).unwrap());
+        let salt_only = vec![0u8; 32];
+        let n = salt_only.len();
+        let salt_only = Signature::from_vec(salt_only, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"", b"", &salt_only).unwrap());
+        let zeros = vec![0u8; SIG_MAX];
+        let n = zeros.len();
+        let zeros = Signature::from_vec(zeros, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"m", b"", &zeros).unwrap());
+        let ones = vec![0xffu8; 100];
+        let n = ones.len();
+        let ones = Signature::from_vec(ones, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"", b"", &ones).unwrap());
     }
 }

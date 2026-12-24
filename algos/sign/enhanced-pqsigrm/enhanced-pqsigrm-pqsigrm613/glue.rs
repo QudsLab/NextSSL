@@ -12,7 +12,8 @@ use nextssl_core::{
 const PK: usize = 2129400;
 const SK: usize = 24592;
 const SIG_MAX: usize = 1040;
-const SIG_MIN: usize = 1;
+// The upstream format has one length; crypto_sign_open does not check it, so a shorter one must never reach it.
+const SIG_MIN: usize = SIG_MAX;
 /// Offset of the message inside the upstream signed message: u64 message length || message || signature || u64 counter.
 const MSG_AT: usize = 8;
 
@@ -193,6 +194,12 @@ impl Sign for S {
         if sig.len().checked_sub(MSG_AT).is_none() {
             return Err(len_err("sig", sig.len(), MSG_AT, SIG_MAX));
         }
+        // The first 8 bytes are the message length the upstream trusts; it must be this message's.
+        let mut embedded = [0u8; 8];
+        embedded.copy_from_slice(&sig.as_bytes()[..8]);
+        if u64::from_le_bytes(embedded) != msg.len() as u64 {
+            return Ok(false);
+        }
         let mut sm = Vec::with_capacity(sig.len() + msg.len());
         sm.extend_from_slice(&sig.as_bytes()[..MSG_AT]);
         sm.extend_from_slice(msg);
@@ -262,10 +269,30 @@ mod tests {
         let bad = Signature::from_vec(vec![0xFF; n], Len::range(SIG_MIN, SIG_MAX)).unwrap();
         assert!(!g.verify(&pk, b"message", b"", &bad).unwrap());
         assert!(g.sign(&sk, b"m", b"ctx", &mut rng).is_err());
+        let short = Signature::from_vec(vec![0; SIG_MAX - 1], Len::fixed(SIG_MAX - 1)).unwrap();
+        assert!(matches!(
+            g.verify(&pk, b"", b"", &short),
+            Err(Error::InvalidLength { .. })
+        ));
         let too_long = Signature::from_vec(vec![0; SIG_MAX + 1], Len::fixed(SIG_MAX + 1)).unwrap();
         assert!(matches!(
             g.verify(&pk, b"m", b"", &too_long),
             Err(Error::InvalidLength { .. })
         ));
+    }
+
+    #[test]
+    fn rejects_wrong_embedded_length() {
+        use nextssl_core::{Len, PublicKey, Signature};
+        let g = new(&nextssl_core::Params::new()).unwrap();
+        let pk = PublicKey::from_vec(vec![0; PK], Len::fixed(PK)).unwrap();
+        let huge = vec![0xffu8; SIG_MAX];
+        let n = huge.len();
+        let huge = Signature::from_vec(huge, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"m", b"", &huge).unwrap());
+        let other_length = vec![0u8; SIG_MAX];
+        let n = other_length.len();
+        let other_length = Signature::from_vec(other_length, Len::fixed(n)).unwrap();
+        assert!(!g.verify(&pk, b"m", b"", &other_length).unwrap());
     }
 }

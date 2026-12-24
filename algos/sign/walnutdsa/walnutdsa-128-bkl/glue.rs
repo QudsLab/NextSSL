@@ -11,7 +11,8 @@ use nextssl_core::{
 const PK: usize = 83;
 const SK: usize = 136;
 const SIG_MAX: usize = 1100;
-const SIG_MIN: usize = 1;
+// The parser reads the two-byte braid length at the start of the signature without a check; it bounds the rest.
+const SIG_MIN: usize = 2;
 
 mod ffi {
     #![allow(unsafe_code)]
@@ -231,6 +232,11 @@ mod tests {
         assert!(g.verify(&pk, b"message", b"", &sig).unwrap());
         assert!(!g.verify(&pk, b"messagE", b"", &sig).unwrap());
         assert!(g.sign(&sk, b"m", b"ctx", &mut rng).is_err());
+        let short = Signature::from_vec(vec![0; SIG_MIN - 1], Len::fixed(SIG_MIN - 1)).unwrap();
+        assert!(matches!(
+            g.verify(&pk, b"", b"", &short),
+            Err(Error::InvalidLength { .. })
+        ));
         let too_long = Signature::from_vec(vec![0; SIG_MAX + 1], Len::fixed(SIG_MAX + 1)).unwrap();
         assert!(matches!(
             g.verify(&pk, b"m", b"", &too_long),
